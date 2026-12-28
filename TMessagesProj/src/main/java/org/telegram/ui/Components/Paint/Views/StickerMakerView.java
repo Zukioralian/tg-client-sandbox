@@ -1495,17 +1495,24 @@ public class StickerMakerView extends FrameLayout implements NotificationCenter.
         attr.alt = stickerUploader.emoji;
         attr.stickerset = new TLRPC.TL_inputStickerSetEmpty();
         req.media.attributes.add(attr);
-        ConnectionsManager.getInstance(UserConfig.selectedAccount).sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
-            if (response instanceof TLRPC.TL_messageMediaDocument) {
-                TLRPC.TL_messageMediaDocument mediaDocument = (TLRPC.TL_messageMediaDocument) response;
-                stickerUploader.tlInputStickerSetItem = MediaDataController.getInputStickerSetItem(mediaDocument.document, stickerUploader.emoji);
-                stickerUploader.mediaDocument = mediaDocument;
-                afterUploadingMedia();
-            } else {
-                hideLoadingDialog();
-                showError(error);
-            }
-        }), ConnectionsManager.RequestFlagFailOnServerErrors);
+        ConnectionsManager.getInstance(UserConfig.selectedAccount).sendRequest(req, (response, error) ->
+            AndroidUtilities.runOnUIThread(() -> onStickerMediaUploaded(response, stickerUploader, error)), ConnectionsManager.RequestFlagFailOnServerErrors);
+    }
+
+    public static void s(TLObject response, TLRPC.TL_error error, StickerUploader stickerUploader, StickerMakerView owner) {
+        owner.onStickerMediaUploaded(response, stickerUploader, error);
+    }
+
+    private void onStickerMediaUploaded(TLObject response, StickerUploader stickerUploader, TLRPC.TL_error error) {
+        if (response instanceof TLRPC.TL_messageMediaDocument) {
+            TLRPC.TL_messageMediaDocument mediaDocument = (TLRPC.TL_messageMediaDocument) response;
+            stickerUploader.tlInputStickerSetItem = MediaDataController.getInputStickerSetItem(mediaDocument.document, stickerUploader.emoji);
+            stickerUploader.mediaDocument = mediaDocument;
+            afterUploadingMedia();
+        } else {
+            hideLoadingDialog();
+            showError(error);
+        }
     }
 
     private void showError(TLRPC.TL_error error) {

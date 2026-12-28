@@ -451,46 +451,7 @@ public class ContactAddActivity extends BaseFragment implements NotificationCent
             oldPhotoCell.getImageView().setVisibility(View.VISIBLE);
             oldPhotoCell.setBackground(Theme.getSelectorDrawable(true, resourcesProvider));
             oldPhotoCell.setColors(Theme.key_windowBackgroundWhiteBlueIcon, Theme.key_windowBackgroundWhiteBlueButton);
-            oldPhotoCell.setOnClickListener(v -> {
-                AlertsCreator.createSimpleAlert(context,
-                        LocaleController.getString(R.string.ResetToOriginalPhotoTitle),
-                        LocaleController.formatString(R.string.ResetToOriginalPhotoMessage, user.first_name),
-                        LocaleController.getString(R.string.Reset), () -> {
-                            avatar = null;
-                            sendPhotoChangedRequest(null, null,null, null, null, 0, TYPE_SET);
-
-                            TLRPC.User user1 = getMessagesController().getUser(user_id);
-                            user1.photo.personal = false;
-                            TLRPC.UserFull fullUser = MessagesController.getInstance(currentAccount).getUserFull(user_id);
-                            if (fullUser != null) {
-                                fullUser.personal_photo = null;
-                                fullUser.flags &= ~2097152;
-                                getMessagesStorage().updateUserInfo(fullUser, true);
-                            }
-                            if (prevAvatar != null) {
-                                user1.photo.photo_id = prevAvatar.id;
-                                ArrayList<TLRPC.PhotoSize> sizes = prevAvatar.sizes;
-                                TLRPC.PhotoSize smallSize2 = FileLoader.getClosestPhotoSizeWithSize(sizes, 100);
-                                TLRPC.PhotoSize bigSize2 = FileLoader.getClosestPhotoSizeWithSize(sizes, 1000);
-
-                                if (smallSize2 != null) {
-                                    user1.photo.photo_small = smallSize2.location;
-                                }
-                                if (bigSize2 != null) {
-                                    user1.photo.photo_big = bigSize2.location;
-                                }
-                            } else {
-                                user1.photo = null;
-                                user1.flags &= ~32;
-                            }
-                            ArrayList<TLRPC.User> users = new ArrayList<>();
-                            users.add(user);
-                            getMessagesStorage().putUsersAndChats(users, null, false, true);
-                            updateCustomPhotoInfo();
-                            getNotificationCenter().postNotificationName(NotificationCenter.reloadDialogPhotos);
-                            getNotificationCenter().postNotificationName(NotificationCenter.updateInterfaces, MessagesController.UPDATE_MASK_AVATAR);
-                        }, resourcesProvider).show();
-            });
+            oldPhotoCell.setOnClickListener(v -> confirmResetPhoto(context, user));
 
             suggestBirthday = new TextCell(context, resourcesProvider);
             suggestBirthday.setTextAndIcon(LocaleController.formatString(R.string.UserSuggestBirthday), R.drawable.menu_birthday, false);
@@ -762,6 +723,51 @@ public class ContactAddActivity extends BaseFragment implements NotificationCent
                 }
             }
         }
+    }
+
+    public static void l(ContactAddActivity owner, Context context, TLRPC.User user, View view) {
+        owner.confirmResetPhoto(context, user);
+    }
+
+    private void confirmResetPhoto(Context context, TLRPC.User user) {
+        AlertsCreator.createSimpleAlert(context,
+                LocaleController.getString(R.string.ResetToOriginalPhotoTitle),
+                LocaleController.formatString(R.string.ResetToOriginalPhotoMessage, user.first_name),
+                LocaleController.getString(R.string.Reset), () -> {
+                    avatar = null;
+                    sendPhotoChangedRequest(null, null, null, null, null, 0, TYPE_SET);
+
+                    TLRPC.User user1 = getMessagesController().getUser(user_id);
+                    user1.photo.personal = false;
+                    TLRPC.UserFull fullUser = MessagesController.getInstance(currentAccount).getUserFull(user_id);
+                    if (fullUser != null) {
+                        fullUser.personal_photo = null;
+                        fullUser.flags &= ~2097152;
+                        getMessagesStorage().updateUserInfo(fullUser, true);
+                    }
+                    if (prevAvatar != null) {
+                        user1.photo.photo_id = prevAvatar.id;
+                        ArrayList<TLRPC.PhotoSize> sizes = prevAvatar.sizes;
+                        TLRPC.PhotoSize smallSize2 = FileLoader.getClosestPhotoSizeWithSize(sizes, 100);
+                        TLRPC.PhotoSize bigSize2 = FileLoader.getClosestPhotoSizeWithSize(sizes, 1000);
+
+                        if (smallSize2 != null) {
+                            user1.photo.photo_small = smallSize2.location;
+                        }
+                        if (bigSize2 != null) {
+                            user1.photo.photo_big = bigSize2.location;
+                        }
+                    } else {
+                        user1.photo = null;
+                        user1.flags &= ~32;
+                    }
+                    ArrayList<TLRPC.User> users = new ArrayList<>();
+                    users.add(user);
+                    getMessagesStorage().putUsersAndChats(users, null, false, true);
+                    updateCustomPhotoInfo();
+                    getNotificationCenter().postNotificationName(NotificationCenter.reloadDialogPhotos);
+                    getNotificationCenter().postNotificationName(NotificationCenter.updateInterfaces, MessagesController.UPDATE_MASK_AVATAR);
+                }, resourcesProvider).show();
     }
 
     private void updateCustomPhotoInfo() {

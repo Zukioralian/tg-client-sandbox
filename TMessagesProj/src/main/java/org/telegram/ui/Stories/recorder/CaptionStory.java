@@ -94,47 +94,40 @@ public class CaptionStory extends CaptionContainerView {
         periodButton.setContentDescription(LocaleController.getString(R.string.StoryPeriodHint));
         setPeriod(86400, false);
         addView(periodButton, LayoutHelper.createFrame(44, 44, Gravity.RIGHT | Gravity.BOTTOM, 0, 0, 11 + 44 - 4, 6));
-        periodButton.setOnClickListener(e -> {
-            if (periodPopup != null && periodPopup.isShown()) {
-                return;
+        periodButton.setOnClickListener(e -> showPeriodMenu(rootView, resourcesProvider));
+    }
+
+    public static void x(CaptionStory owner, FrameLayout rootView, Theme.ResourcesProvider resourcesProvider, View view) {
+        owner.showPeriodMenu(rootView, resourcesProvider);
+    }
+
+    private void showPeriodMenu(FrameLayout rootView, Theme.ResourcesProvider resourcesProvider) {
+        if (periodPopup != null && periodPopup.isShown()) {
+            return;
+        }
+
+        final boolean isPremium = UserConfig.getInstance(currentAccount).isPremium();
+
+        periodPopup = ItemOptions.makeOptions(rootView, resourcesProvider, periodButton);
+        periodPopup.addText(LocaleController.getString("StoryPeriodHint"), 13, dp(200));
+        periodPopup.addGap();
+        for (int i = 0; i < periods.length; ++i) {
+            final int period = periods[i];
+            periodPopup.add(
+                    0,
+                    period == Integer.MAX_VALUE ?
+                        LocaleController.getString("StoryPeriodKeep") :
+                        LocaleController.formatPluralString("Hours", period / 3600),
+                    Theme.key_actionBarDefaultSubmenuItem,
+                    () -> lambda$new$1(period)
+            ).putPremiumLock(
+                isPremium || period == 86400 || period == Integer.MAX_VALUE ? null : () -> lambda$new$2(period)
+            );
+            if (periodIndex == i) {
+                periodPopup.putCheck();
             }
-
-            Utilities.Callback<Integer> onPeriodSelected = period -> {
-                setPeriod(period);
-                if (onPeriodUpdate != null) {
-                    onPeriodUpdate.run(period);
-                }
-            };
-
-            final boolean isPremium = UserConfig.getInstance(currentAccount).isPremium();
-
-            Utilities.Callback<Integer> showPremiumHint = isPremium ? null : period -> {
-                if (onPremiumHintShow != null) {
-                    onPremiumHintShow.run(period);
-                }
-            };
-
-            periodPopup = ItemOptions.makeOptions(rootView, resourcesProvider, periodButton);
-            periodPopup.addText(LocaleController.getString("StoryPeriodHint"), 13, dp(200));
-            periodPopup.addGap();
-            for (int i = 0; i < periods.length; ++i) {
-                final int period = periods[i];
-                periodPopup.add(
-                        0,
-                        period == Integer.MAX_VALUE ?
-                            LocaleController.getString("StoryPeriodKeep") :
-                            LocaleController.formatPluralString("Hours", period / 3600),
-                        Theme.key_actionBarDefaultSubmenuItem,
-                        () -> onPeriodSelected.run(period)
-                ).putPremiumLock(
-                    isPremium || period == 86400 || period == Integer.MAX_VALUE ? null : () -> showPremiumHint.run(period)
-                );
-                if (periodIndex == i) {
-                    periodPopup.putCheck();
-                }
-            }
-            periodPopup.setDimAlpha(0).show();
-        });
+        }
+        periodPopup.setDimAlpha(0).show();
     }
 
     private void checkFlipButton() {

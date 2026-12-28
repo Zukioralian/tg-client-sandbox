@@ -520,31 +520,8 @@ public class StickersAlert extends BottomSheet implements NotificationCenter.Not
             }
             req.media = inputStickeredMediaDocument;
         }
-        RequestDelegate requestDelegate = (response, error) -> AndroidUtilities.runOnUIThread(() -> {
-            reqId = 0;
-            if (error == null && response instanceof Vector) {
-                Vector<TLRPC.StickerSetCovered> vector = (Vector<TLRPC.StickerSetCovered>) response;
-                if (vector.objects.isEmpty()) {
-                    dismiss();
-                } else if (vector.objects.size() == 1) {
-                    TLRPC.StickerSetCovered set = vector.objects.get(0);
-                    inputStickerSet = new TLRPC.TL_inputStickerSetID();
-                    inputStickerSet.id = set.set.id;
-                    inputStickerSet.access_hash = set.set.access_hash;
-                    loadStickerSet(false);
-                } else {
-                    stickerSetCovereds = new ArrayList<>();
-                    stickerSetCovereds.addAll(vector.objects);
-                    gridView.setLayoutParams(LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT, Gravity.TOP | Gravity.LEFT, 0, 0, 0, 48));
-                    titleTextView.setVisibility(View.GONE);
-                    shadow[0].setVisibility(View.GONE);
-                    adapter.notifyDataSetChanged();
-                }
-            } else {
-                AlertsCreator.processError(currentAccount, error, parentFragment, req);
-                dismiss();
-            }
-        });
+        RequestDelegate requestDelegate = (response, error) ->
+            AndroidUtilities.runOnUIThread(() -> onAttachedStickersLoaded(error, response, req));
         reqId = ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> {
             if (error != null && FileRefController.isFileRefError(error.text) && parentObject != null) {
                 FileRefController.getInstance(currentAccount).requestReference(parentObject, req, requestDelegate);
@@ -553,6 +530,36 @@ public class StickersAlert extends BottomSheet implements NotificationCenter.Not
             requestDelegate.run(response, error);
         });
         init(context);
+    }
+
+    public static void E0(TLObject response, TLRPC.TL_error error, TLRPC.TL_messages_getAttachedStickers req, StickersAlert owner) {
+        owner.onAttachedStickersLoaded(error, response, req);
+    }
+
+    private void onAttachedStickersLoaded(TLRPC.TL_error error, TLObject response, TLRPC.TL_messages_getAttachedStickers req) {
+        reqId = 0;
+        if (error == null && response instanceof Vector) {
+            Vector<TLRPC.StickerSetCovered> vector = (Vector<TLRPC.StickerSetCovered>) response;
+            if (vector.objects.isEmpty()) {
+                dismiss();
+            } else if (vector.objects.size() == 1) {
+                TLRPC.StickerSetCovered set = vector.objects.get(0);
+                inputStickerSet = new TLRPC.TL_inputStickerSetID();
+                inputStickerSet.id = set.set.id;
+                inputStickerSet.access_hash = set.set.access_hash;
+                loadStickerSet(false);
+            } else {
+                stickerSetCovereds = new ArrayList<>();
+                stickerSetCovereds.addAll(vector.objects);
+                gridView.setLayoutParams(LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT, Gravity.TOP | Gravity.LEFT, 0, 0, 0, 48));
+                titleTextView.setVisibility(View.GONE);
+                shadow[0].setVisibility(View.GONE);
+                adapter.notifyDataSetChanged();
+            }
+        } else {
+            AlertsCreator.processError(currentAccount, error, parentFragment, req);
+            dismiss();
+        }
     }
 
     public StickersAlert(Context context, Vector<TLRPC.StickerSetCovered> vector, Theme.ResourcesProvider resourcesProvider) {
@@ -723,65 +730,8 @@ public class StickersAlert extends BottomSheet implements NotificationCenter.Not
             if (stickerSet == null) {
                 TLRPC.TL_messages_getStickerSet req = new TLRPC.TL_messages_getStickerSet();
                 req.stickerset = inputStickerSet;
-                ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
-                    reqId = 0;
-                    if (error == null) {
-                        Transition addTarget = new Transition() {
-
-                            @Override
-                            public void captureStartValues(TransitionValues transitionValues) {
-                                transitionValues.values.put("start", true);
-                                transitionValues.values.put("offset", containerView.getTop() + scrollOffsetY);
-                            }
-
-                            @Override
-                            public void captureEndValues(TransitionValues transitionValues) {
-                                transitionValues.values.put("start", false);
-                                transitionValues.values.put("offset", containerView.getTop() + scrollOffsetY);
-                            }
-
-                            @Override
-                            public Animator createAnimator(ViewGroup sceneRoot, TransitionValues startValues, TransitionValues endValues) {
-                                int scrollOffsetY = StickersAlert.this.scrollOffsetY;
-                                int startValue = (int) startValues.values.get("offset") - (int) endValues.values.get("offset");
-                                final ValueAnimator animator = ValueAnimator.ofFloat(0f, 1f);
-                                animator.setDuration(250);
-                                animator.addUpdateListener(a -> {
-                                    float fraction = a.getAnimatedFraction();
-                                    gridView.setAlpha(fraction);
-                                    titleTextView.setAlpha(fraction);
-                                    if (startValue != 0) {
-                                        int value = (int) (startValue * (1f - fraction));
-                                        setScrollOffsetY(scrollOffsetY + value);
-                                        gridView.setTranslationY(value);
-                                    }
-                                });
-                                return animator;
-                            }
-                        };
-                        addTarget.addTarget(containerView);
-                        TransitionManager.beginDelayedTransition(container, addTarget);
-                        optionsButton.setVisibility(View.VISIBLE);
-                        stickerSet = (TLRPC.TL_messages_stickerSet) response;
-                        mediaDataController.putStickerSet(stickerSet, false);
-                        if (stickerSet != null && stickerSet.documents.isEmpty()) {
-                            dismiss();
-                            return;
-                        }
-                        showEmoji = stickerSet != null && stickerSet.set != null && !stickerSet.set.masks;
-                        checkPremiumStickers();
-                        mediaDataController.preloadStickerSetThumb(stickerSet);
-                        updateSendButton();
-                        updateFields();
-                        updateDescription();
-                        adapter.notifyDataSetChanged();
-                    } else {
-                        dismiss();
-                        if (parentFragment != null) {
-                            BulletinFactory.of(parentFragment).createErrorBulletin(LocaleController.getString(R.string.AddStickersNotFound)).show();
-                        }
-                    }
-                }));
+                ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) ->
+                    AndroidUtilities.runOnUIThread(() -> onStickerSetLoaded(error, response, mediaDataController)));
             } else {
                 if (adapter != null) {
                     updateSendButton();
@@ -797,6 +747,70 @@ public class StickersAlert extends BottomSheet implements NotificationCenter.Not
             showEmoji = !stickerSet.set.masks;
         }
         checkPremiumStickers();
+    }
+
+    public static void K0(MediaDataController mediaDataController, TLObject response, TLRPC.TL_error error, StickersAlert owner) {
+        owner.onStickerSetLoaded(error, response, mediaDataController);
+    }
+
+    private void onStickerSetLoaded(TLRPC.TL_error error, TLObject response, MediaDataController mediaDataController) {
+        reqId = 0;
+        if (error == null) {
+            Transition addTarget = new Transition() {
+
+                @Override
+                public void captureStartValues(TransitionValues transitionValues) {
+                    transitionValues.values.put("start", true);
+                    transitionValues.values.put("offset", containerView.getTop() + scrollOffsetY);
+                }
+
+                @Override
+                public void captureEndValues(TransitionValues transitionValues) {
+                    transitionValues.values.put("start", false);
+                    transitionValues.values.put("offset", containerView.getTop() + scrollOffsetY);
+                }
+
+                @Override
+                public Animator createAnimator(ViewGroup sceneRoot, TransitionValues startValues, TransitionValues endValues) {
+                    int scrollOffsetY = StickersAlert.this.scrollOffsetY;
+                    int startValue = (int) startValues.values.get("offset") - (int) endValues.values.get("offset");
+                    final ValueAnimator animator = ValueAnimator.ofFloat(0f, 1f);
+                    animator.setDuration(250);
+                    animator.addUpdateListener(a -> {
+                        float fraction = a.getAnimatedFraction();
+                        gridView.setAlpha(fraction);
+                        titleTextView.setAlpha(fraction);
+                        if (startValue != 0) {
+                            int value = (int) (startValue * (1f - fraction));
+                            setScrollOffsetY(scrollOffsetY + value);
+                            gridView.setTranslationY(value);
+                        }
+                    });
+                    return animator;
+                }
+            };
+            addTarget.addTarget(containerView);
+            TransitionManager.beginDelayedTransition(container, addTarget);
+            optionsButton.setVisibility(View.VISIBLE);
+            stickerSet = (TLRPC.TL_messages_stickerSet) response;
+            mediaDataController.putStickerSet(stickerSet, false);
+            if (stickerSet != null && stickerSet.documents.isEmpty()) {
+                dismiss();
+                return;
+            }
+            showEmoji = stickerSet != null && stickerSet.set != null && !stickerSet.set.masks;
+            checkPremiumStickers();
+            mediaDataController.preloadStickerSetThumb(stickerSet);
+            updateSendButton();
+            updateFields();
+            updateDescription();
+            adapter.notifyDataSetChanged();
+        } else {
+            dismiss();
+            if (parentFragment != null) {
+                BulletinFactory.of(parentFragment).createErrorBulletin(LocaleController.getString(R.string.AddStickersNotFound)).show();
+            }
+        }
     }
 
     public void updateStickerSet(TLRPC.TL_messages_stickerSet set) {

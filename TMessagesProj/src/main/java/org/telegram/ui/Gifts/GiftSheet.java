@@ -836,20 +836,7 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
             .setRadius(dp(23))
             .setPadding(dp(ResaleGiftsFragment.BalancePill.GLASS_PADDING_DP)));
         ScaleStateListAnimator.apply(balanceView);
-        balanceView.setOnClickListener(v -> {
-            final BaseFragment lastFragment = LaunchActivity.getLastFragment();
-            if (lastFragment == null) return;
-            final org.telegram.ui.Components.ItemOptions options = org.telegram.ui.Components.ItemOptions.makeOptions(container, resourcesProvider, balanceView);
-            balanceView.open(options, fragment -> showSimpleHeaderFragment(lastFragment, fragment), () -> {
-                if (balanceMenuHost == null) {
-                    balanceMenuHost = new GlassPillMenuHost(getSimpleMenuGlass(), BlurredBackgroundProviderImpl.simpleActionBar(resourcesProvider), resourcesProvider, dp(ResaleGiftsFragment.BalancePill.GLASS_PADDING_DP));
-                }
-                // the menu grows out of the balance's glass, at its edge of the screen
-                if (!balanceMenuHost.show(balanceView, balanceView.getContent(), false, getSimpleMenuOverlay(), options)) {
-                    options.show();
-                }
-            });
-        });
+        balanceView.setOnClickListener(v -> showBalanceMenu(container, balanceView));
         balanceView.setOnWidthChanged(width -> simpleActionBar.setTitleMinSideInset(width + dp(6)));
         simpleActionBar.addView(balanceView, LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, 46 + ResaleGiftsFragment.BalancePill.GLASS_PADDING_DP * 2, Gravity.RIGHT));
 
@@ -858,6 +845,25 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
     }
 
     private GlassPillMenuHost balanceMenuHost;
+
+    public static void P0(GiftSheet owner, FrameLayout container, ResaleGiftsFragment.BalancePill balanceView, View view) {
+        owner.showBalanceMenu(container, balanceView);
+    }
+
+    private void showBalanceMenu(FrameLayout container, ResaleGiftsFragment.BalancePill balanceView) {
+        final BaseFragment lastFragment = LaunchActivity.getLastFragment();
+        if (lastFragment == null) return;
+        final ItemOptions options = ItemOptions.makeOptions(container, resourcesProvider, balanceView);
+        balanceView.open(options, fragment -> showSimpleHeaderFragment(lastFragment, fragment), () -> {
+            if (balanceMenuHost == null) {
+                balanceMenuHost = new GlassPillMenuHost(getSimpleMenuGlass(), BlurredBackgroundProviderImpl.simpleActionBar(resourcesProvider), resourcesProvider, dp(ResaleGiftsFragment.BalancePill.GLASS_PADDING_DP));
+            }
+            // the menu grows out of the balance's glass, at its edge of the screen
+            if (!balanceMenuHost.show(balanceView, balanceView.getContent(), false, getSimpleMenuOverlay(), options)) {
+                options.show();
+            }
+        });
+    }
 
     private void setTabs(ArrayList<CharSequence> tabs) {
         if (tabsView == null) {

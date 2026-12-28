@@ -1315,6 +1315,39 @@ public class TwoStepVerificationSetupActivity extends BaseFragment {
         }
     }
 
+    public static void y(String code, TLObject response, TLRPC.TL_error error, TwoStepVerificationSetupActivity owner) {
+        owner.onRecoveryCodeChecked(response, code, error);
+    }
+
+    private void onRecoveryCodeChecked(TLObject response, String code, TLRPC.TL_error error) {
+        if (response instanceof TLRPC.TL_boolTrue) {
+            animateSuccess(()->{
+                TwoStepVerificationSetupActivity fragment = new TwoStepVerificationSetupActivity(currentAccount, TYPE_CREATE_PASSWORD_STEP_1, currentPassword);
+                fragment.fromRegistration = fromRegistration;
+                fragment.fragmentsToClose.addAll(fragmentsToClose);
+                fragment.addFragmentToClose(TwoStepVerificationSetupActivity.this);
+                fragment.setCurrentEmailCode(code);
+                fragment.setBlockingAlert(otherwiseReloginDays);
+                presentFragment(fragment, true);
+            });
+        } else {
+            if (error == null || error.text.startsWith("CODE_INVALID")) {
+                onCodeFieldError(true);
+            } else if (error.text.startsWith("FLOOD_WAIT")) {
+                int time = Utilities.parseInt(error.text);
+                String timeString;
+                if (time < 60) {
+                    timeString = LocaleController.formatPluralString("Seconds", time);
+                } else {
+                    timeString = LocaleController.formatPluralString("Minutes", time / 60);
+                }
+                showAlertWithText(LocaleController.getString(R.string.TwoStepVerificationTitle), LocaleController.formatString("FloodWaitTime", R.string.FloodWaitTime, timeString));
+            } else {
+                showAlertWithText(LocaleController.getString(R.string.TwoStepVerificationTitle), error.text);
+            }
+        }
+    }
+
     private void processNext() {
         if (getParentActivity() == null) {
             return;
@@ -1510,34 +1543,8 @@ public class TwoStepVerificationSetupActivity extends BaseFragment {
                 String code = codeFieldContainer.getCode();
                 TLRPC.TL_auth_checkRecoveryPassword req = new TLRPC.TL_auth_checkRecoveryPassword();
                 req.code = code;
-                ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
-                    if (response instanceof TLRPC.TL_boolTrue) {
-                        animateSuccess(()->{
-                            TwoStepVerificationSetupActivity fragment = new TwoStepVerificationSetupActivity(currentAccount, TYPE_CREATE_PASSWORD_STEP_1, currentPassword);
-                            fragment.fromRegistration = fromRegistration;
-                            fragment.fragmentsToClose.addAll(fragmentsToClose);
-                            fragment.addFragmentToClose(TwoStepVerificationSetupActivity.this);
-                            fragment.setCurrentEmailCode(code);
-                            fragment.setBlockingAlert(otherwiseReloginDays);
-                            presentFragment(fragment, true);
-                        });
-                    } else {
-                        if (error == null || error.text.startsWith("CODE_INVALID")) {
-                            onCodeFieldError(true);
-                        } else if (error.text.startsWith("FLOOD_WAIT")) {
-                            int time = Utilities.parseInt(error.text);
-                            String timeString;
-                            if (time < 60) {
-                                timeString = LocaleController.formatPluralString("Seconds", time);
-                            } else {
-                                timeString = LocaleController.formatPluralString("Minutes", time / 60);
-                            }
-                            showAlertWithText(LocaleController.getString(R.string.TwoStepVerificationTitle), LocaleController.formatString("FloodWaitTime", R.string.FloodWaitTime, timeString));
-                        } else {
-                            showAlertWithText(LocaleController.getString(R.string.TwoStepVerificationTitle), error.text);
-                        }
-                    }
-                }), ConnectionsManager.RequestFlagFailOnServerErrors | ConnectionsManager.RequestFlagWithoutLogin);
+                ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) ->
+                    AndroidUtilities.runOnUIThread(() -> onRecoveryCodeChecked(response, code, error)), ConnectionsManager.RequestFlagFailOnServerErrors | ConnectionsManager.RequestFlagWithoutLogin);
                 break;
             }
             case TYPE_EMAIL_CONFIRM: {

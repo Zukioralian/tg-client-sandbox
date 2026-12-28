@@ -128,31 +128,37 @@ public class BusinessBotButton extends FrameLayout {
         menuView.setImageResource(R.drawable.msg_mini_customize);
         ThemeBind.selectorBackground(menuView, Theme.createCircleSelectorDrawable(Theme.getColor(Theme.key_listSelector, resourcesProvider), 0, 0), null, ThemeBind.of(Theme.key_listSelector), resourcesProvider);
         ThemeBind.colorFilter(menuView, Theme.key_chat_topPanelClose, resourcesProvider, PorterDuff.Mode.MULTIPLY);
-        menuView.setOnClickListener(e -> {
-            ItemOptions itemOptions = ItemOptions.makeOptions(chatActivity.getLayoutContainer(), resourcesProvider, menuView);
-            itemOptions.add(R.drawable.msg_cancel, LocaleController.getString(R.string.BizBotRemove), true, () -> {
-                TL_account.disablePeerConnectedBot req = new TL_account.disablePeerConnectedBot();
-                req.peer = MessagesController.getInstance(currentAccount).getInputPeer(dialogId);
-                ConnectionsManager.getInstance(currentAccount).sendRequest(req, null);
-
-                MessagesController.getNotificationsSettings(currentAccount).edit()
-                    .remove("dialog_botid" + dialogId).remove("dialog_boturl" + dialogId).remove("dialog_botflags" + dialogId)
-                    .apply();
-                NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.peerSettingsDidLoad, dialogId);
-
-                BusinessChatbotController.getInstance(currentAccount).invalidate(false);
-
-            }).makeMultiline(false);
-            if (manageUrl != null) {
-                itemOptions.add(R.drawable.msg_settings, LocaleController.getString(R.string.BizBotManage), () -> {
-                    Browser.openUrl(getContext(), manageUrl);
-                });
-            }
-            itemOptions.translate(dp(10), dp(7));
-            itemOptions.setDimAlpha(0);
-            itemOptions.show();
-        });
+        menuView.setOnClickListener(e -> showBotMenu(chatActivity, resourcesProvider));
         addView(menuView, LayoutHelper.createFrame(32, 32, Gravity.RIGHT | Gravity.CENTER_VERTICAL, 8, 0, 6, 0));
+    }
+
+    public static void b(BusinessBotButton owner, ChatActivity chatActivity, Theme.ResourcesProvider resourcesProvider, View view) {
+        owner.showBotMenu(chatActivity, resourcesProvider);
+    }
+
+    private void showBotMenu(ChatActivity chatActivity, Theme.ResourcesProvider resourcesProvider) {
+        ItemOptions itemOptions = ItemOptions.makeOptions(chatActivity.getLayoutContainer(), resourcesProvider, menuView);
+        itemOptions.add(R.drawable.msg_cancel, LocaleController.getString(R.string.BizBotRemove), true, () -> {
+            TL_account.disablePeerConnectedBot req = new TL_account.disablePeerConnectedBot();
+            req.peer = MessagesController.getInstance(currentAccount).getInputPeer(dialogId);
+            ConnectionsManager.getInstance(currentAccount).sendRequest(req, null);
+
+            MessagesController.getNotificationsSettings(currentAccount).edit()
+                .remove("dialog_botid" + dialogId).remove("dialog_boturl" + dialogId).remove("dialog_botflags" + dialogId)
+                .apply();
+            NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.peerSettingsDidLoad, dialogId);
+
+            BusinessChatbotController.getInstance(currentAccount).invalidate(false);
+
+        }).makeMultiline(false);
+        if (manageUrl != null) {
+            itemOptions.add(R.drawable.msg_settings, LocaleController.getString(R.string.BizBotManage), () -> {
+                Browser.openUrl(getContext(), manageUrl);
+            });
+        }
+        itemOptions.translate(dp(10), dp(7));
+        itemOptions.setDimAlpha(0);
+        itemOptions.show();
     }
 
     private float leftMargin;

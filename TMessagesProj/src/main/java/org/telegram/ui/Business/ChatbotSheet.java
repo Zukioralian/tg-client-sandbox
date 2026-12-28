@@ -160,24 +160,7 @@ public class ChatbotSheet extends BottomSheetWithRecyclerListView {
         terminateButton = new ButtonWithCounterView(context, resourcesProvider).setRound();
         terminateButton.setColor(themedTerminateColor = getThemedColor(Theme.key_color_red));
         terminateButton.setText(getString(R.string.TerminateSession));
-        terminateButton.setOnClickListener(v -> {
-            if (terminateButton.isLoading()) return;
-            terminateButton.setLoading(true);
-
-            final TL_account.updateConnectedBot req = new TL_account.updateConnectedBot();
-            req.deleted = true;
-            req.bot = MessagesController.getInstance(currentAccount).getInputUser(bot.bot_id);
-            req.recipients = new TL_account.TL_inputBusinessBotRecipients();
-            ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> {
-                AndroidUtilities.runOnUIThread(() -> {
-                    BusinessChatbotController.getInstance(currentAccount).invalidate(true);
-                    if (onTerminated != null) {
-                        onTerminated.run();
-                    }
-                    dismiss();
-                });
-            });
-        });
+        terminateButton.setOnClickListener(v -> terminateBot(bot, onTerminated));
         buttonContainer.addView(terminateButton, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 48, Gravity.BOTTOM | Gravity.FILL_HORIZONTAL, 0, 0, 0, 0));
 
         updateButton = new ButtonWithCounterView(context, resourcesProvider).setRound();
@@ -225,6 +208,30 @@ public class ChatbotSheet extends BottomSheetWithRecyclerListView {
         if (adapter != null) {
             adapter.update(false);
         }
+    }
+
+    public static void v0(ChatbotSheet owner, TL_account.TL_connectedBot bot, Runnable onTerminated, View view) {
+        owner.terminateBot(bot, onTerminated);
+    }
+
+    private void terminateBot(TL_account.TL_connectedBot bot, Runnable onTerminated) {
+        if (terminateButton.isLoading()) return;
+        terminateButton.setLoading(true);
+
+        final TL_account.updateConnectedBot req = new TL_account.updateConnectedBot();
+        req.deleted = true;
+        req.bot = MessagesController.getInstance(currentAccount).getInputUser(bot.bot_id);
+        req.recipients = new TL_account.TL_inputBusinessBotRecipients();
+        ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) ->
+            AndroidUtilities.runOnUIThread(() -> onBotTerminated(onTerminated)));
+    }
+
+    private void onBotTerminated(Runnable onTerminated) {
+        BusinessChatbotController.getInstance(currentAccount).invalidate(true);
+        if (onTerminated != null) {
+            onTerminated.run();
+        }
+        dismiss();
     }
 
     @Override
@@ -425,17 +432,8 @@ public static void r0(org.telegram.ui.Business.ChatbotSheet p0, java.lang.Runnab
     }
 
 
-public static void q0(org.telegram.ui.Business.ChatbotSheet p0, java.lang.Runnable p1) {
-        p0.lambda$new$2(p1);
-    }
-
-
-    public /* synthetic */ void lambda$new$2(Runnable runnable) {
-        BusinessChatbotController.getInstance(this.currentAccount).invalidate(true);
-        if (runnable != null) {
-            runnable.run();
-        }
-        lambda$new$0();
+    public static void q0(ChatbotSheet owner, Runnable onTerminated) {
+        owner.onBotTerminated(onTerminated);
     }
 
 

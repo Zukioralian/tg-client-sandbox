@@ -78,47 +78,54 @@ public class UserNameResolver {
             }
             req = resolveUsername;
         }
-        final int reqId = ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
-            ArrayList<Utilities.Callback<Long>> finalConsumers = resolvingConsumers.remove(username);
-            if (finalConsumers == null) {
-                return;
-            }
-            if (error != null) {
-                if (error != null && error.text != null && "STARREF_EXPIRED".equals(error.text)) {
-                    for (int i = 0; i < finalConsumers.size(); i++) {
-                        finalConsumers.get(i).run(Long.MAX_VALUE);
-                    }
-                    return;
-                }
-                for (int i = 0; i < finalConsumers.size(); i++) {
-                    finalConsumers.get(i).run(null);
-                }
-
-                if (error != null && error.text != null && error.text.contains("FLOOD_WAIT")) {
-                    BaseFragment fragment = LaunchActivity.getLastFragment();
-                    if (fragment != null) {
-                        BulletinFactory.of(fragment).createErrorBulletin(LocaleController.getString(R.string.FloodWait)).show();
-                    }
-                }
-                return;
-            }
-            TLRPC.TL_contacts_resolvedPeer res = (TLRPC.TL_contacts_resolvedPeer) response;
-
-            MessagesController.getInstance(currentAccount).putUsers(res.users, false);
-            MessagesController.getInstance(currentAccount).putChats(res.chats, false);
-            MessagesStorage.getInstance(currentAccount).putUsersAndChats(res.users, res.chats, false, true);
-
-            long peerId = MessageObject.getPeerId(res.peer);
-            resolvedCache.put(username, new CachedPeer(peerId));
-            for (int i = 0; i < finalConsumers.size(); i++) {
-                finalConsumers.get(i).run(peerId);
-            }
-        }, ConnectionsManager.RequestFlagFailOnServerErrors));
+        final int reqId = ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) ->
+            AndroidUtilities.runOnUIThread(() -> onUsernameResolved(username, error, response), ConnectionsManager.RequestFlagFailOnServerErrors));
         return () -> {
             resolvingConsumers.remove(username);
             ConnectionsManager.getInstance(currentAccount).cancelRequest(reqId, true);
         };
     };
+
+    public static void b(String username, UserNameResolver owner, TLObject response, TLRPC.TL_error error) {
+        owner.onUsernameResolved(username, error, response);
+    }
+
+    private void onUsernameResolved(String username, TLRPC.TL_error error, TLObject response) {
+        ArrayList<Utilities.Callback<Long>> finalConsumers = resolvingConsumers.remove(username);
+        if (finalConsumers == null) {
+            return;
+        }
+        if (error != null) {
+            if (error != null && error.text != null && "STARREF_EXPIRED".equals(error.text)) {
+                for (int i = 0; i < finalConsumers.size(); i++) {
+                    finalConsumers.get(i).run(Long.MAX_VALUE);
+                }
+                return;
+            }
+            for (int i = 0; i < finalConsumers.size(); i++) {
+                finalConsumers.get(i).run(null);
+            }
+
+            if (error != null && error.text != null && error.text.contains("FLOOD_WAIT")) {
+                BaseFragment fragment = LaunchActivity.getLastFragment();
+                if (fragment != null) {
+                    BulletinFactory.of(fragment).createErrorBulletin(LocaleController.getString(R.string.FloodWait)).show();
+                }
+            }
+            return;
+        }
+        TLRPC.TL_contacts_resolvedPeer res = (TLRPC.TL_contacts_resolvedPeer) response;
+
+        MessagesController.getInstance(currentAccount).putUsers(res.users, false);
+        MessagesController.getInstance(currentAccount).putChats(res.chats, false);
+        MessagesStorage.getInstance(currentAccount).putUsersAndChats(res.users, res.chats, false, true);
+
+        long peerId = MessageObject.getPeerId(res.peer);
+        resolvedCache.put(username, new CachedPeer(peerId));
+        for (int i = 0; i < finalConsumers.size(); i++) {
+            finalConsumers.get(i).run(peerId);
+        }
+    }
 
     public void update(TLRPC.User oldUser, TLRPC.User user) {
         if (oldUser == null || user == null || oldUser.username == null || TextUtils.equals(oldUser.username, user.username)) {

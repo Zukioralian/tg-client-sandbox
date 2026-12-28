@@ -108,6 +108,18 @@ import org.telegram.ui.Stories.HighlightMessageSheet;
 import org.telegram.ui.Opexgram.rl;
 
 public class AuctionBidSheet extends BottomSheetWithRecyclerListView implements GiftAuctionController.OnAuctionUpdateListener {
+    public static void v0(AuctionBidSheet owner, boolean[] pending, Theme.ResourcesProvider resourcesProvider, View view) {
+        owner.requestAcquiredGifts(pending, resourcesProvider);
+    }
+
+    private void requestAcquiredGifts(boolean[] pending, Theme.ResourcesProvider resourcesProvider) {
+        if (pending[0]) {
+            return;
+        }
+        pending[0] = true;
+        GiftAuctionController.getInstance(currentAccount).getOrRequestAcquiredGifts(giftId, gifts -> showAcquiredGiftsResult(pending, resourcesProvider, gifts));
+    }
+
     public static void p0(AuctionBidSheet owner, boolean[] pending, Theme.ResourcesProvider resourcesProvider, List<TL_stars.TL_StarGiftAuctionAcquiredGift> gifts) {
         owner.showAcquiredGiftsResult(pending, resourcesProvider, gifts);
     }
@@ -248,13 +260,7 @@ public class AuctionBidSheet extends BottomSheetWithRecyclerListView implements 
             itemsBought.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 16);
             ThemeBind.textColor(itemsBought, Theme.key_windowBackgroundWhiteLinkText, resourcesProvider);
             ThemeBind.linkTextColor(itemsBought, Theme.key_windowBackgroundWhiteLinkText, resourcesProvider);
-            itemsBought.setOnClickListener((v) -> {
-                if (pending[0]) {
-                    return;
-                }
-                pending[0] = true;
-                GiftAuctionController.getInstance(currentAccount).getOrRequestAcquiredGifts(giftId, gifts -> showAcquiredGiftsResult(pending, resourcesProvider, gifts));
-            });
+            itemsBought.setOnClickListener((v) -> requestAcquiredGifts(pending, resourcesProvider));
 
             SpannableStringBuilder emoji = new SpannableStringBuilder("*");
             emoji.setSpan(

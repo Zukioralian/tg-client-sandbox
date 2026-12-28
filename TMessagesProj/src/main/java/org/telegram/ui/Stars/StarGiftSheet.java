@@ -11339,51 +11339,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
                 animation
                     .run(() -> setupFinishFace(endFace, craftedGift))
                     .steerTo(endFace, steerDuration, endFaceRotation)
-                    .start(() -> {
-                        crafting = false;
-                        if (craftedGift == null) {
-                            if (brokenGiftImage != null) {
-                                brokenGiftImage.playAnimation();
-                                AndroidUtilities.runOnUIThread(() -> {
-                                    BotWebViewVibrationEffect.APP_ERROR.vibrate();
-                                }, 750);
-                            }
-                            precraftingLayout.animate().alpha(0.0f).start();
-                            failedLayout.animate().alpha(1.0f).start();
-                            button.animate().alpha(1.0f).start();
-                            craftingLayout.animate().alpha(0.0f).start();
-                            buttonsLayout.animate().alpha(1.0f).start();
-
-                            failedSubtitle.setText(AndroidUtilities.replaceTags(formatPluralString("GiftCraftFailedText", gifts.size())));
-
-                            buttonTitle.setText(getString(R.string.GiftCraftButtonFailed));
-                            buttonTitle.setTranslationY(dp(6));
-                            buttonSubtitle.setAlpha(0.0f);
-
-                            if (failedGifts != null) {
-                                for (int i = 0; i < failedGifts.length; ++i) {
-                                    AndroidUtilities.removeFromParent(failedGifts[i]);
-                                }
-                                failedGifts = null;
-                            }
-
-                            failedGifts = new GiftSheet.GiftCell[gifts.size()];
-                            for (int i = 0; i < gifts.size(); ++i) {
-                                final TL_stars.StarGift gift = gifts.get(i);
-                                final GiftSheet.GiftCell cell = new GiftSheet.GiftCell(getContext(), currentAccount, resourcesProvider);
-
-                                cell.setStarsGift(gift, false, false, false, false, true);
-                                cell.chanceTextView.setVisibility(View.GONE);
-                                cell.setRibbonColor(0xFFD13A3A);
-                                cell.imageView.setLayoutParams(cell.imageViewLayoutParams = LayoutHelper.createFrame(42, 42, Gravity.CENTER));
-
-                                final boolean last = i + 1 >= gifts.size();
-                                failedGiftsLayout.addView(failedGifts[i] = cell, LayoutHelper.createLinear(74, 74, 0, Gravity.TOP | Gravity.LEFT, 0, 0, last ? 0 : 6, 0));
-                            }
-                        } else {
-                            AndroidUtilities.runOnUIThread(openCraftedGift);
-                        }
-                    });
+                    .start(() -> finishCraftAnimation(craftedGift, gifts, openCraftedGift));
             }, () -> {
                 crafting = false;
                 openCraftedGift = null;
@@ -11391,6 +11347,56 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
 
                 setup();
             });
+        }
+
+        public static void c(Runnable openCraftedGift, ArrayList<TL_stars.StarGift> gifts, TL_stars.StarGift craftedGift, CraftTopView owner) {
+            owner.finishCraftAnimation(craftedGift, gifts, openCraftedGift);
+        }
+
+        private void finishCraftAnimation(TL_stars.StarGift craftedGift, ArrayList<TL_stars.StarGift> gifts, Runnable openCraftedGift) {
+            crafting = false;
+            if (craftedGift == null) {
+                if (brokenGiftImage != null) {
+                    brokenGiftImage.playAnimation();
+                    AndroidUtilities.runOnUIThread(() -> {
+                        BotWebViewVibrationEffect.APP_ERROR.vibrate();
+                    }, 750);
+                }
+                precraftingLayout.animate().alpha(0.0f).start();
+                failedLayout.animate().alpha(1.0f).start();
+                button.animate().alpha(1.0f).start();
+                craftingLayout.animate().alpha(0.0f).start();
+                buttonsLayout.animate().alpha(1.0f).start();
+
+                failedSubtitle.setText(AndroidUtilities.replaceTags(formatPluralString("GiftCraftFailedText", gifts.size())));
+
+                buttonTitle.setText(getString(R.string.GiftCraftButtonFailed));
+                buttonTitle.setTranslationY(dp(6));
+                buttonSubtitle.setAlpha(0.0f);
+
+                if (failedGifts != null) {
+                    for (int i = 0; i < failedGifts.length; ++i) {
+                        AndroidUtilities.removeFromParent(failedGifts[i]);
+                    }
+                    failedGifts = null;
+                }
+
+                failedGifts = new GiftSheet.GiftCell[gifts.size()];
+                for (int i = 0; i < gifts.size(); ++i) {
+                    final TL_stars.StarGift gift = gifts.get(i);
+                    final GiftSheet.GiftCell cell = new GiftSheet.GiftCell(getContext(), currentAccount, resourcesProvider);
+
+                    cell.setStarsGift(gift, false, false, false, false, true);
+                    cell.chanceTextView.setVisibility(View.GONE);
+                    cell.setRibbonColor(0xFFD13A3A);
+                    cell.imageView.setLayoutParams(cell.imageViewLayoutParams = LayoutHelper.createFrame(42, 42, Gravity.CENTER));
+
+                    final boolean last = i + 1 >= gifts.size();
+                    failedGiftsLayout.addView(failedGifts[i] = cell, LayoutHelper.createLinear(74, 74, 0, Gravity.TOP | Gravity.LEFT, 0, 0, last ? 0 : 6, 0));
+                }
+            } else {
+                AndroidUtilities.runOnUIThread(openCraftedGift);
+            }
         }
 
         private RLottieImageView brokenGiftImage;

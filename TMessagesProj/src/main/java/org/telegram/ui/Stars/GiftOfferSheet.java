@@ -344,11 +344,7 @@ public class GiftOfferSheet extends BottomSheet {
 
         balanceCloud = new BalanceCloud(context, currentAccount, resourcesProvider);
         ScaleStateListAnimator.apply(balanceCloud);
-        balanceCloud.setOnClickListener(v -> {
-            if (inputAmount.currency == AmountUtils.Currency.STARS) {
-                new StarsIntroActivity.StarsOptionsSheet(context, resourcesProvider).show();
-            }
-        });
+        balanceCloud.setOnClickListener(v -> showStarsOptions(context, resourcesProvider));
         container.addView(balanceCloud, LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, Gravity.TOP | Gravity.CENTER_HORIZONTAL,
             0, AndroidUtilities.statusBarHeight / AndroidUtilities.density + 8, 0, 0));
 
@@ -410,6 +406,16 @@ public class GiftOfferSheet extends BottomSheet {
         options.setGravity(Gravity.RIGHT);
         // the sheet's glass menu, growing out of "24 hours ⇕", as on the on-chain offer
         showSimpleMenu(anchor, options, true); // down from the row, up over it only when the room below runs out
+    }
+
+    public static void v0(GiftOfferSheet owner, Context context, Theme.ResourcesProvider resourcesProvider, View view) {
+        owner.showStarsOptions(context, resourcesProvider);
+    }
+
+    private void showStarsOptions(Context context, Theme.ResourcesProvider resourcesProvider) {
+        if (inputAmount.currency == AmountUtils.Currency.STARS) {
+            new StarsIntroActivity.StarsOptionsSheet(context, resourcesProvider).show();
+        }
     }
 
     private final ColoredImageSpan[] spanRefStars = new ColoredImageSpan[1];

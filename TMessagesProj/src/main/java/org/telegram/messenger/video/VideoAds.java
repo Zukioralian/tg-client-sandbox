@@ -275,6 +275,14 @@ public static VideoAds make(
     private ItemOptions currentMenu;
     private float currentMenuTranslationY;
 
+    public static void q(Context context, VideoAds owner, TLRPC.TL_sponsoredMessage ad, ItemOptions o) {
+        owner.reportSponsoredMessage(context, ad, o);
+    }
+
+    private void reportSponsoredMessage(Context context, TLRPC.TL_sponsoredMessage ad, ItemOptions o) {
+        ReportBottomSheet.openSponsored(currentAccount, context, dialogId, ad, bulletinFactory, new DarkBlueThemeResourcesProvider(), this::showPremium, o::dismiss);
+    }
+
     private void show() {
         if (ads.isEmpty()) return;
         final TLRPC.TL_sponsoredMessage ad = ads.get(0);
@@ -537,9 +545,7 @@ public static VideoAds make(
                 o.add(R.drawable.msg_info, getString(R.string.AboutRevenueSharingAds), () -> {
                     RevenueSharingAdsInfoBottomSheet.showAlert(context, null, false, resourcesProvider1);
                 });
-                o.add(R.drawable.msg_block2, getString(R.string.ReportAd), () -> {
-                    ReportBottomSheet.openSponsored(currentAccount, context, dialogId, ad, bulletinFactory, new DarkBlueThemeResourcesProvider(), this::showPremium, o::dismiss);
-                });
+                o.add(R.drawable.msg_block2, getString(R.string.ReportAd), () -> reportSponsoredMessage(context, ad, o));
                 if (!MessagesController.getInstance(currentAccount).premiumFeaturesBlocked()) {
                     o.addGap();
                     o.add(R.drawable.msg_cancel, getString(R.string.RemoveAds), () -> {

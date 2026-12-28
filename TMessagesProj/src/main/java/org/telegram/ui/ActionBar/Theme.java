@@ -6771,41 +6771,48 @@ public class Theme {
             inputTheme.access_hash = info.access_hash;
             inputTheme.id = info.id;
             req.theme = inputTheme;
-            ConnectionsManager.getInstance(account).sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
-                loadingCurrentTheme--;
-                boolean changed = false;
-                if (response instanceof TLRPC.TL_theme) {
-                    TLRPC.TL_theme theme = (TLRPC.TL_theme) response;
-                    TLRPC.ThemeSettings settings = null;
-                    if (theme.settings.size() > 0) {
-                        settings = theme.settings.get(0);
+            ConnectionsManager.getInstance(account).sendRequest(req, (response, error) ->
+                AndroidUtilities.runOnUIThread(() -> onCurrentRemoteThemeLoaded(response, accent, themeInfo, info)));
+        }
+    }
+
+    public static void i(TLObject response, ThemeAccent accent, ThemeInfo themeInfo, TLRPC.TL_theme info) {
+        onCurrentRemoteThemeLoaded(response, accent, themeInfo, info);
+    }
+
+    private static void onCurrentRemoteThemeLoaded(TLObject response, ThemeAccent accent, ThemeInfo themeInfo, TLRPC.TL_theme info) {
+        loadingCurrentTheme--;
+        boolean changed = false;
+        if (response instanceof TLRPC.TL_theme) {
+            TLRPC.TL_theme theme = (TLRPC.TL_theme) response;
+            TLRPC.ThemeSettings settings = null;
+            if (theme.settings.size() > 0) {
+                settings = theme.settings.get(0);
+            }
+            if (accent != null && settings != null) {
+                if (!ThemeInfo.accentEquals(accent, settings)) {
+                    ThemeInfo.fillAccentValues(accent, settings);
+                    if (currentTheme == themeInfo && currentTheme.currentAccentId == accent.id) {
+                        refreshThemeColors();
+                        createChatResources(ApplicationLoader.applicationContext, false);
+                        switchThemeWithReveal(currentTheme, currentNightTheme == currentTheme, -1, null);
                     }
-                    if (accent != null && settings != null) {
-                        if (!ThemeInfo.accentEquals(accent, settings)) {
-                            ThemeInfo.fillAccentValues(accent, settings);
-                            if (currentTheme == themeInfo && currentTheme.currentAccentId == accent.id) {
-                                refreshThemeColors();
-                                createChatResources(ApplicationLoader.applicationContext, false);
-                                switchThemeWithReveal(currentTheme, currentNightTheme == currentTheme, -1, null);
-                            }
-                            changed = true;
-                        }
-                        accent.patternMotion = settings.wallpaper != null && settings.wallpaper.settings != null && settings.wallpaper.settings.motion;
-                    } else if (theme.document != null && theme.document.id != info.document.id) {
-                        if (accent != null) {
-                            accent.info = theme;
-                        } else {
-                            themeInfo.info = theme;
-                            themeInfo.loadThemeDocument();
-                        }
-                        changed = true;
-                    }
+                    changed = true;
                 }
-                if (loadingCurrentTheme == 0) {
-                    lastLoadingCurrentThemeTime = (int) (System.currentTimeMillis() / 1000);
-                    saveOtherThemes(changed);
+                accent.patternMotion = settings.wallpaper != null && settings.wallpaper.settings != null && settings.wallpaper.settings.motion;
+            } else if (theme.document != null && theme.document.id != info.document.id) {
+                if (accent != null) {
+                    accent.info = theme;
+                } else {
+                    themeInfo.info = theme;
+                    themeInfo.loadThemeDocument();
                 }
-            }));
+                changed = true;
+            }
+        }
+        if (loadingCurrentTheme == 0) {
+            lastLoadingCurrentThemeTime = (int) (System.currentTimeMillis() / 1000);
+            saveOtherThemes(changed);
         }
     }
 

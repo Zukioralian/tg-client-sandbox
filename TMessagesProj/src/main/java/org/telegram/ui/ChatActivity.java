@@ -711,6 +711,39 @@ public class ChatActivity extends BaseFragment implements
     public static void m6(ChatActivity activity, View cell, TLRPC.ReactionCount reaction, View view) {
         activity.pressedReaction(cell, reaction, 0f, 0f);
     }
+
+    public static void x8(ChatActivity activity, TL_keyboard.KeyboardInlineButton botButton, MessageObject buttonMessage, View view) {
+        activity.onPinnedBotButtonClick(botButton, buttonMessage);
+    }
+
+    public static void f(ReactedUsersListView users, ActionBarPopupWindow.ActionBarPopupWindowLayout popupLayout, int[] foregroundIndex, View view) {
+        onReactedUsersClick(users, popupLayout, foregroundIndex);
+    }
+
+    public static void P(ChatActivity activity, boolean[] byButtonPress, Context context, View view) {
+        activity.onReplyLayoutClick(byButtonPress, context);
+    }
+
+    public static void g7(ChatActivity activity, ChatActivityEnterTopView.EditViewButton button, boolean[] byButtonPress, View view) {
+        activity.onEditViewButtonClick(button, byButtonPress);
+    }
+
+    public static void g(ChatActivity activity, Uri uri, boolean notify, int scheduleDate, int scheduleRepeatPeriod) {
+        activity.onPhotoScheduleDateSelected(uri, notify, scheduleDate);
+    }
+
+    public static void N7(ChatActivity activity, String command, boolean notify, int scheduleDate, int scheduleRepeatPeriod) {
+        activity.onBotCommandScheduleDateSelected(command, notify, scheduleDate);
+    }
+
+    public static void U7(AtomicBoolean waitForLangDetection, AtomicReference<Runnable> onLangDetectionDone, Exception e) {
+        onLanguageDetectionFailed(waitForLangDetection, onLangDetectionDone);
+    }
+
+    public static boolean w0(ChatActivity activity, Context context, TLRPC.TL_error err) {
+        return activity.onJoinRequestError(context, err);
+    }
+
     private final static boolean PULL_DOWN_BACK_FRAGMENT = false;
     private final static boolean DISABLE_PROGRESS_VIEW = true;
     private final static int SKELETON_DISAPPEAR_MS = 200;
@@ -3965,6 +3998,79 @@ public class ChatActivity extends BaseFragment implements
 
     private GlassEngine getGlassEngine() {
         return parentChatActivity != null ? parentChatActivity.getGlassEngine() : glassEngine;
+    }
+
+    private void onBotCommandScheduleDateSelected(String command, boolean notify, int scheduleDate) {
+        getSendMessagesHelper().sendMessage(SendMessagesHelper.SendMessageParams.of(command, dialog_id, replyingMessageObject, getThreadMessage(), null, false, null, null, null, notify, scheduleDate, 0, null, false));
+        chatActivityEnterView.setFieldText("");
+        hideFieldPanel(false);
+    }
+
+    private void onReplyLayoutClick(boolean[] byButtonPress, Context context) {
+        if (replyingMessageObject != null && replyingMessageObject.isEphemeral()) {
+            return;
+        }
+
+        final boolean isButtonPress = byButtonPress[0];
+        if (isButtonPress) {
+            byButtonPress[0] = false;
+        }
+
+        if (fieldPanelShown == 5) {
+            new MessageSuggestionOfferSheet(context, currentAccount, dialog_id, messageSuggestionParams != null ? messageSuggestionParams : MessageSuggestionParams.empty(), this, getResourceProvider(), MessageSuggestionOfferSheet.MODE_INPUT, this::showFieldPanelForSuggestionParams).show();
+        } else if (fieldPanelShown == 1 && editingMessageObject != null) {
+            if (editingMessageObject.needResendWhenEdit() && !isButtonPress) {
+                showSuggestionOfferForEditMessage(messageSuggestionParams != null ? messageSuggestionParams : MessageSuggestionParams.empty());
+            } else if (editingMessageObject.canEditMedia() && editingMessageObjectReqId == 0) {
+                if (chatAttachAlert == null) {
+                    createChatAttachView();
+                }
+                chatAttachAlert.setEditingMessageObject(ChatAttachAlert.EDITMEDIA_TYPE_ANY, editingMessageObject);
+                openAttachMenu();
+            } else {
+                scrollToMessageId(editingMessageObject.getId(), 0, true, 0, true, 0);
+            }
+        } else if (messagePreviewParams != null) {
+            forbidForwardingWithDismiss = false;
+            if (fieldPanelShown == 2) {
+                if (DialogObject.isEncryptedDialog(dialog_id) || messagePreviewParams.hasSecretMessages || chatMode == MODE_QUICK_REPLIES) {
+                    if (replyingMessageObject != null) {
+                        scrollToMessageId(replyingMessageObject.getId(), 0, true, 0, true, 0);
+                    }
+                } else {
+                    forbidForwardingWithDismiss = messagePreviewParams.quote == null;
+                    SharedConfig.replyingOptionsHintHintShowed();
+                    openForwardingPreview(MessagePreviewView.TAB_REPLY);
+                }
+            } else if (fieldPanelShown == 3) {
+                SharedConfig.forwardingOptionsHintHintShowed();
+                openForwardingPreview(MessagePreviewView.TAB_FORWARD);
+            } else if (fieldPanelShown == 4) {
+                openForwardingPreview(MessagePreviewView.TAB_LINK);
+            }
+        }
+    }
+
+    private void onEditViewButtonClick(ChatActivityEnterTopView.EditViewButton button, boolean[] byButtonPress) {
+        if (editingMessageObject == null || !editingMessageObject.canEditMedia() || editingMessageObjectReqId != 0) {
+            return;
+        }
+        if (button.isEditButton()) {
+            openEditingMessageInPhotoEditor();
+        } else {
+            byButtonPress[0] = true;
+            replyLayout.callOnClick();
+        }
+    }
+
+    private boolean onJoinRequestError(Context context, TLRPC.TL_error err) {
+        SharedPreferences preferences = MessagesController.getNotificationsSettings(currentAccount);
+        preferences.edit().putLong("dialog_join_requested_time_" + dialog_id, System.currentTimeMillis()).commit();
+        if (err != null && "INVITE_REQUEST_SENT".equals(err.text)) {
+            JoinGroupAlert.showBulletin(context, this, ChatObject.isChannel(currentChat) && !currentChat.megagroup);
+        }
+        showBottomOverlayProgress(false, true);
+        return false;
     }
 
     @Override
@@ -7950,11 +8056,8 @@ public class ChatActivity extends BaseFragment implements
             } else if (object instanceof String) {
                 if (mentionContainer.getAdapter().isBotCommands()) {
                     if (chatMode == MODE_SCHEDULED) {
-                        AlertsCreator.createScheduleDatePickerDialog(getParentActivity(), dialog_id, (notify, scheduleDate, scheduleRepeatPeriod) -> {
-                            getSendMessagesHelper().sendMessage(SendMessagesHelper.SendMessageParams.of((String) object, dialog_id, replyingMessageObject, getThreadMessage(), null, false, null, null, null, notify, scheduleDate, 0, null, false));
-                            chatActivityEnterView.setFieldText("");
-                            hideFieldPanel(false);
-                        }, themeDelegate);
+                        AlertsCreator.createScheduleDatePickerDialog(getParentActivity(), dialog_id, (notify, scheduleDate, scheduleRepeatPeriod) ->
+                                onBotCommandScheduleDateSelected((String) object, notify, scheduleDate), themeDelegate);
                     } else {
                         if (checkSlowMode(view)) {
                             return;
@@ -8732,53 +8835,7 @@ public class ChatActivity extends BaseFragment implements
         chatActivityEnterTopView.addReplyView(replyLayout, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT, Gravity.NO_GRAVITY, 0, 0, 52, 0));
 
         boolean[] byButtonPress = new boolean[1];
-        replyLayout.setOnClickListener(v -> {
-            if (replyingMessageObject != null && replyingMessageObject.isEphemeral()) {
-                return;
-            }
-
-            final boolean isButtonPress = byButtonPress[0];
-            if (isButtonPress) {
-                byButtonPress[0] = false;
-            }
-
-            if (fieldPanelShown == 5) {
-                new MessageSuggestionOfferSheet(context, currentAccount, dialog_id, messageSuggestionParams != null ? messageSuggestionParams: MessageSuggestionParams.empty(), this, getResourceProvider(), MessageSuggestionOfferSheet.MODE_INPUT, this::showFieldPanelForSuggestionParams).show();
-            } else if (fieldPanelShown == 1 && editingMessageObject != null) {
-                if (editingMessageObject.needResendWhenEdit() && !isButtonPress) {
-                    showSuggestionOfferForEditMessage(messageSuggestionParams != null ? messageSuggestionParams: MessageSuggestionParams.empty());
-                } else if (editingMessageObject.canEditMedia() && editingMessageObjectReqId == 0) {
-                    Utilities.Callback<Integer> open = type -> {
-                        if (chatAttachAlert == null) {
-                            createChatAttachView();
-                        }
-                        chatAttachAlert.setEditingMessageObject(type, editingMessageObject);
-                        openAttachMenu();
-                    };
-                    open.run(ChatAttachAlert.EDITMEDIA_TYPE_ANY);
-                } else {
-                    scrollToMessageId(editingMessageObject.getId(), 0, true, 0, true, 0);
-                }
-            } else if (messagePreviewParams != null) {
-                forbidForwardingWithDismiss = false;
-                if (fieldPanelShown == 2) {
-                    if (DialogObject.isEncryptedDialog(dialog_id) || messagePreviewParams.hasSecretMessages || chatMode == MODE_QUICK_REPLIES) {
-                        if (replyingMessageObject != null) {
-                            scrollToMessageId(replyingMessageObject.getId(), 0, true, 0, true, 0);
-                        }
-                    } else {
-                        forbidForwardingWithDismiss = messagePreviewParams.quote == null;
-                        SharedConfig.replyingOptionsHintHintShowed();
-                        openForwardingPreview(MessagePreviewView.TAB_REPLY);
-                    }
-                } else if (fieldPanelShown == 3) {
-                    SharedConfig.forwardingOptionsHintHintShowed();
-                    openForwardingPreview(MessagePreviewView.TAB_FORWARD);
-                } else if (fieldPanelShown == 4) {
-                    openForwardingPreview(MessagePreviewView.TAB_LINK);
-                }
-            }
-        });
+        replyLayout.setOnClickListener(v -> onReplyLayoutClick(byButtonPress, context));
         replyLayout.setOnLongClickListener(v -> {
             if (fieldPanelShown == 1 && editingMessageObject != null) {
                 scrollToMessageId(editingMessageObject.getId(), 0, true, 0, true, 0);
@@ -8904,17 +8961,7 @@ public class ChatActivity extends BaseFragment implements
             button.addTextView(textView, LayoutHelper.createLinear(LayoutHelper.WRAP_CONTENT, LayoutHelper.MATCH_PARENT));
 
             button.updateColors();
-            button.setOnClickListener(v -> {
-                if (editingMessageObject == null || !editingMessageObject.canEditMedia() || editingMessageObjectReqId != 0) {
-                    return;
-                }
-                if (button.isEditButton()) {
-                    openEditingMessageInPhotoEditor();
-                } else {
-                    byButtonPress[0] = true;
-                    replyLayout.callOnClick();
-                }
-            });
+            button.setOnClickListener(v -> onEditViewButtonClick(button, byButtonPress));
         }
         searchContainer = null;
 
@@ -9162,15 +9209,7 @@ public class ChatActivity extends BaseFragment implements
                                 null,
                                 true,
                                 this::hideJoinChatProgress,
-                                err -> {
-                                    SharedPreferences preferences = MessagesController.getNotificationsSettings(currentAccount);
-                                    preferences.edit().putLong("dialog_join_requested_time_" + dialog_id, System.currentTimeMillis()).commit();
-                                    if (err != null && "INVITE_REQUEST_SENT".equals(err.text)) {
-                                        JoinGroupAlert.showBulletin(context, this, ChatObject.isChannel(currentChat) && !currentChat.megagroup);
-                                    }
-                                    showBottomOverlayProgress(false, true);
-                                    return false;
-                                }, null, isNewsChannel()
+                                err -> onJoinRequestError(context, err), null, isNewsChannel()
                             );
                         } else {
                             if (chatInviteRunnable != null) {
@@ -21983,6 +22022,11 @@ public static void C(org.telegram.ui.ChatActivity.ChatActivityFragmentView p0, i
         }
     }
 
+    private void onPhotoScheduleDateSelected(Uri uri, boolean notify, int scheduleDate) {
+        fillEditingMediaWithFieldText();
+        SendMessagesHelper.prepareSendingPhoto(getAccountInstance(), null, uri, dialog_id, replyingMessageObject, getThreadMessage(), replyingQuote, null, null, null, null, 0, editingMessageObject, notify, scheduleDate, chatMode, getMessageChatSendParams());
+    }
+
     // External pickers have no caption field, so the text being edited stays as the caption
     private void fillEditingMediaWithFieldText() {
         fillEditingMediaWithCaption(chatActivityEnterView != null ? chatActivityEnterView.getFieldText() : null, null);
@@ -22115,10 +22159,8 @@ public static void C(org.telegram.ui.ChatActivity.ChatActivityFragmentView p0, i
                     }
                 } else {
                     if (editingMessageObject == null && chatMode == MODE_SCHEDULED) {
-                        AlertsCreator.createScheduleDatePickerDialog(getParentActivity(), dialog_id, (notify, scheduleDate, scheduleRepeatPeriod) -> {
-                            fillEditingMediaWithFieldText();
-                            SendMessagesHelper.prepareSendingPhoto(getAccountInstance(), null, uri, dialog_id, replyingMessageObject, getThreadMessage(), replyingQuote, null, null, null, null, 0, editingMessageObject, notify, scheduleDate, chatMode, getMessageChatSendParams());
-                        }, themeDelegate);
+                        AlertsCreator.createScheduleDatePickerDialog(getParentActivity(), dialog_id, (notify, scheduleDate, scheduleRepeatPeriod) ->
+                                onPhotoScheduleDateSelected(uri, notify, scheduleDate), themeDelegate);
                     } else {
                         fillEditingMediaWithFieldText();
                         SendMessagesHelper.prepareSendingPhoto(getAccountInstance(), null, uri, dialog_id, replyingMessageObject, getThreadMessage(), replyingQuote, null, null, null, null, 0, editingMessageObject, true, 0, chatMode, getMessageChatSendParams());
@@ -30280,6 +30322,20 @@ public static void C(org.telegram.ui.ChatActivity.ChatActivityFragmentView p0, i
         return null;
     }
 
+    private void onPinnedBotButtonClick(TL_keyboard.KeyboardInlineButton botButton, MessageObject buttonMessage) {
+        if (getParentActivity() == null || bottomChannelButtonsLayout.getVisibility() == View.VISIBLE &&
+                !TLKeyboardHelper.isType(botButton, TL_keyboard.TL_inlineButtonTypeSwitchInline.class) &&
+                !TLKeyboardHelper.isType(botButton, TL_keyboard.TL_inlineButtonTypeCallback.class) &&
+                !TLKeyboardHelper.isType(botButton, TL_keyboard.TL_inlineButtonTypeGame.class) &&
+                !TLKeyboardHelper.isType(botButton, TL_keyboard.TL_inlineButtonTypeUrl.class) &&
+                !TLKeyboardHelper.isType(botButton, TL_keyboard.TL_inlineButtonTypeBuy.class) &&
+                !TLKeyboardHelper.isType(botButton, TL_keyboard.TL_inlineButtonTypeUrlAuth.class) &&
+                !TLKeyboardHelper.isType(botButton, TL_keyboard.TL_inlineButtonTypeUserProfile.class)) {
+            return;
+        }
+        chatActivityEnterView.didPressedBotButton(botButton, buttonMessage, buttonMessage);
+    }
+
     private void updatePinnedMessageView(boolean animated, int animateToNext) {
         if (currentEncryptedChat != null || chatMode != 0) {
             return;
@@ -30355,19 +30411,7 @@ public static void C(org.telegram.ui.ChatActivity.ChatActivityFragmentView p0, i
                     string = Emoji.replaceEmoji(string, buttonTextView.getPaint().getFontMetricsInt(), false);
                     buttonTextView.setText(string);
                     final MessageObject buttonMessage = pinnedMessageObject;
-                    buttonTextView.setOnClickListener(e -> {
-                        if (getParentActivity() == null || bottomChannelButtonsLayout.getVisibility() == View.VISIBLE &&
-                                !TLKeyboardHelper.isType(botButton, TL_keyboard.TL_inlineButtonTypeSwitchInline.class) &&
-                                !TLKeyboardHelper.isType(botButton, TL_keyboard.TL_inlineButtonTypeCallback.class) &&
-                                !TLKeyboardHelper.isType(botButton, TL_keyboard.TL_inlineButtonTypeGame.class) &&
-                                !TLKeyboardHelper.isType(botButton, TL_keyboard.TL_inlineButtonTypeUrl.class) &&
-                                !TLKeyboardHelper.isType(botButton, TL_keyboard.TL_inlineButtonTypeBuy.class) &&
-                                !TLKeyboardHelper.isType(botButton, TL_keyboard.TL_inlineButtonTypeUrlAuth.class) &&
-                                !TLKeyboardHelper.isType(botButton, TL_keyboard.TL_inlineButtonTypeUserProfile.class)) {
-                            return;
-                        }
-                        chatActivityEnterView.didPressedBotButton(botButton, buttonMessage, buttonMessage);
-                    });
+                    buttonTextView.setOnClickListener(e -> onPinnedBotButtonClick(botButton, buttonMessage));
                     buttonTextView.setOnLongClickListener(e -> {
                         final TL_keyboard.TL_inlineButtonTypeUrl buttonTypeUrl = TLKeyboardHelper.getType(botButton, TL_keyboard.TL_inlineButtonTypeUrl.class);
                         if (getParentActivity() == null || bottomChannelButtonsLayout.getVisibility() == View.VISIBLE &&
@@ -32692,6 +32736,21 @@ public static void C(org.telegram.ui.ChatActivity.ChatActivityFragmentView p0, i
         }
     }
 
+    private static void onReactedUsersClick(ReactedUsersListView users, ActionBarPopupWindow.ActionBarPopupWindowLayout popupLayout, int[] foregroundIndex) {
+        if (users == null || users.isLoaded) {
+            popupLayout.getSwipeBack().openForeground(foregroundIndex[0]);
+        }
+    }
+
+    private static void onLanguageDetectionFailed(AtomicBoolean waitForLangDetection, AtomicReference<Runnable> onLangDetectionDone) {
+        FileLog.e("mlkit: failed to detect language in message");
+        waitForLangDetection.set(false);
+        if (onLangDetectionDone.get() != null) {
+            onLangDetectionDone.get().run();
+            onLangDetectionDone.set(null);
+        }
+    }
+
     private boolean createMenu(View v, boolean single, boolean listView, float x, float y, boolean longpress) {
         return createMenu(v, single, listView, x, y, true, longpress);
     }
@@ -33470,11 +33529,7 @@ public static void C(org.telegram.ui.ChatActivity.ChatActivityFragmentView p0, i
                     foregroundIndex[0] = popupLayout.addViewToSwipeBack(linearLayout);
 
                     ReactedUsersListView finalReactedUsersListView = reactedUsersListView;
-                    reactedView.setOnClickListener(v1 -> {
-                        if (finalReactedUsersListView == null || finalReactedUsersListView.isLoaded) {
-                            popupLayout.getSwipeBack().openForeground(foregroundIndex[0]);
-                        }
-                    });
+                    reactedView.setOnClickListener(v1 -> onReactedUsersClick(finalReactedUsersListView, popupLayout, foregroundIndex));
                     popupLayout.addView(reactedView, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 48));
                     addGap = true;
                 }
@@ -34057,14 +34112,7 @@ public static void C(org.telegram.ui.ChatActivity.ChatActivityFragmentView p0, i
                                         onLangDetectionDone.set(null);
                                     }
                                 },
-                                (Exception e) -> {
-                                    FileLog.e("mlkit: failed to detect language in message");
-                                    waitForLangDetection.set(false);
-                                    if (onLangDetectionDone.get() != null) {
-                                        onLangDetectionDone.get().run();
-                                        onLangDetectionDone.set(null);
-                                    }
-                                }
+                                (Exception e) -> onLanguageDetectionFailed(waitForLangDetection, onLangDetectionDone)
                             );
                             cell.setOnClickListener(e -> {
                                 if (selectedObject == null || i >= options.size() || getParentActivity() == null) {
@@ -46041,6 +46089,21 @@ public static void C(org.telegram.ui.ChatActivity.ChatActivityFragmentView p0, i
             }
         }
 
+        public static void h(ThemeDelegate delegate, MotionBackgroundDrawable motionDrawable, Pair<Long, Bitmap> pair) {
+            delegate.onGiftPatternLoaded(motionDrawable, pair);
+        }
+
+        private void onGiftPatternLoaded(MotionBackgroundDrawable motionDrawable, Pair<Long, Bitmap> pair) {
+            if (pair == null) {
+                return;
+            }
+            long themeId = pair.first;
+            Bitmap bitmap = pair.second;
+            if (chatTheme != null && themeId == chatTheme.getThemeId(isDark ? 1 : 0) && bitmap != null) {
+                motionDrawable.setGiftPatternBitmap(bitmap);
+            }
+        }
+
         private Drawable getBackgroundDrawableFromTheme(EmojiThemes chatTheme, int prevPhase) {
             Drawable drawable;
             if (chatTheme.showAsDefaultStub) {
@@ -46064,16 +46127,7 @@ public static void C(org.telegram.ui.ChatActivity.ChatActivityFragmentView p0, i
                 int patternColor = motionDrawable.getPatternColor();
                 final boolean isDarkTheme = isDark;
 
-                chatTheme.loadWallpaperGiftPattern(isDark ? 1 : 0, pair -> {
-                    if (pair == null) {
-                        return;
-                    }
-                    long themeId = pair.first;
-                    Bitmap bitmap = pair.second;
-                    if (this.chatTheme != null && themeId == this.chatTheme.getThemeId(isDark ? 1 : 0) && bitmap != null) {
-                        motionDrawable.setGiftPatternBitmap(bitmap);
-                    }
-                });
+                chatTheme.loadWallpaperGiftPattern(isDark ? 1 : 0, pair -> onGiftPatternLoaded(motionDrawable, pair));
 
                 chatTheme.loadWallpaper(isDark ? 1 : 0, pair -> {
                     if (pair == null) {

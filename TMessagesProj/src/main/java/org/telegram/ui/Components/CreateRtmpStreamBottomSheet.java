@@ -343,7 +343,7 @@ public class CreateRtmpStreamBottomSheet extends BottomSheetWithRecyclerListView
             Drawable drawable = ContextCompat.getDrawable(context, R.drawable.msg_copy).mutate();
             ThemeBind.drawableColorFilter(view, drawable, Theme.key_windowBackgroundWhiteBlueHeader, resourcesProvider, PorterDuff.Mode.MULTIPLY);
             view.setImage(drawable);
-            view.setImageClickListener(v -> copyRtmpValue(context, view.textView.getText().toString()));
+            view.setImageClickListener(v -> copyCellValue(context, view));
             return view;
         }
 
@@ -364,6 +364,14 @@ public class CreateRtmpStreamBottomSheet extends BottomSheetWithRecyclerListView
             item.hideDivider = !divider;
             item.enabled = false;
             return item;
+        }
+
+        public static void a(TextDetailCellFactory owner, Context context, TextDetailCell cell, View view) {
+            owner.copyCellValue(context, cell);
+        }
+
+        private void copyCellValue(Context context, TextDetailCell cell) {
+            copyRtmpValue(context, cell.textView.getText().toString());
         }
 
         private void copyRtmpValue(Context context, String value) {

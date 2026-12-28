@@ -1235,6 +1235,17 @@ public class StoryCaptionView extends NestedScrollView implements ItemOptions.Sc
                 }
             }
 
+            public static void e(TextState owner, LinkSpanDrawable<CharacterStyle> savedPressedLink) {
+                owner.handleLinkLongPress(savedPressedLink);
+            }
+
+            private void handleLinkLongPress(LinkSpanDrawable<CharacterStyle> savedPressedLink) {
+                if (savedPressedLink == pressedLink && pressedLink != null && pressedLink.getSpan() instanceof URLSpan) {
+                    onLinkLongPress((URLSpan) pressedLink.getSpan(), StoryCaptionTextView.this, links::clear);
+                    pressedLink = null;
+                }
+            }
+
             public boolean touch(MotionEvent event) {
                 boolean allowIntercept = true;
                 if (showMore != null) {
@@ -1277,13 +1288,7 @@ public class StoryCaptionView extends NestedScrollView implements ItemOptions.Sc
 
                                 final LinkSpanDrawable<CharacterStyle> savedPressedLink = pressedLink;
                                 textSelectionHelper.clear();
-                                postDelayed(() -> {
-
-                                    if (savedPressedLink == pressedLink && pressedLink != null && pressedLink.getSpan() instanceof URLSpan) {
-                                        onLinkLongPress((URLSpan) pressedLink.getSpan(), StoryCaptionTextView.this, links::clear);
-                                        pressedLink = null;
-                                    }
-                                }, ViewConfiguration.getLongPressTimeout());
+                                postDelayed(() -> TextState.e(this, savedPressedLink), ViewConfiguration.getLongPressTimeout());
                             }
                         }
                         if (pressedLink == null && !linkResult) {

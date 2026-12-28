@@ -1609,72 +1609,8 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
                     req.video_emoji_markup = emojiMarkup;
                     req.flags |= 16;
                 }
-                avatarUploadingRequest = getConnectionsManager().sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
-                    avatarUploadingRequest = -1;
-                    if (error == null) {
-                        TLRPC.User user = getMessagesController().getUser(getUserConfig().getClientUserId());
-                        if (user == null) {
-                            user = getUserConfig().getCurrentUser();
-                            if (user == null) {
-                                return;
-                            }
-                            getMessagesController().putUser(user, false);
-                        } else {
-                            getUserConfig().setCurrentUser(user);
-                        }
-
-                        final TLRPC.TL_photos_photo photos_photo = (TLRPC.TL_photos_photo) response;
-                        final ArrayList<TLRPC.PhotoSize> sizes = photos_photo.photo.sizes;
-                        final TLRPC.PhotoSize small = FileLoader.getClosestPhotoSizeWithSize(sizes, 150);
-                        final TLRPC.PhotoSize big = FileLoader.getClosestPhotoSizeWithSize(sizes, 800);
-                        final TLRPC.VideoSize videoSize = photos_photo.photo.video_sizes.isEmpty() ? null : FileLoader.getClosestVideoSizeWithSize(photos_photo.photo.video_sizes, 1000);
-                        user.photo = new TLRPC.TL_userProfilePhoto();
-                        user.photo.photo_id = photos_photo.photo.id;
-                        if (small != null) {
-                            user.photo.photo_small = small.location;
-                        }
-                        if (big != null) {
-                            user.photo.photo_big = big.location;
-                        }
-
-                        if (small != null && avatar != null) {
-                            final File destFile = FileLoader.getInstance(currentAccount).getPathToAttach(small, true);
-                            final File src = FileLoader.getInstance(currentAccount).getPathToAttach(avatar, true);
-                            src.renameTo(destFile);
-                            final String oldKey = avatar.volume_id + "_" + avatar.local_id + "@90_90";
-                            final String newKey = small.location.volume_id + "_" + small.location.local_id + "@90_90";
-                            ImageLoader.getInstance().replaceImageInCache(oldKey, newKey, ImageLocation.getForUserOrChat(currentAccount, user, ImageLocation.TYPE_SMALL), false);
-                        }
-
-                        if (videoSize != null && videoPath != null) {
-                            final File destFile = FileLoader.getInstance(currentAccount).getPathToAttach(videoSize, "mp4", true);
-                            final File src = new File(videoPath);
-                            src.renameTo(destFile);
-                        } else if (big != null && avatarBig != null) {
-                            final File destFile = FileLoader.getInstance(currentAccount).getPathToAttach(big, true);
-                            final File src = FileLoader.getInstance(currentAccount).getPathToAttach(avatarBig, true);
-                            src.renameTo(destFile);
-                        }
-                        getMessagesController().getDialogPhotos(user.id).addPhotoAtStart(((TLRPC.TL_photos_photo) response).photo);
-                        final ArrayList<TLRPC.User> users = new ArrayList<>();
-                        users.add(user);
-                        getMessagesStorage().putUsersAndChats(users, null, false, true);
-                        final TLRPC.UserFull userFull = getMessagesController().getUserFull(getUserConfig().getClientUserId());
-                        if (userFull != null) {
-                            userFull.profile_photo = photos_photo.photo;
-                            getMessagesStorage().updateUserInfo(userFull, false);
-                        }
-
-                        setInfo(user);
-                    }
-
-                    avatar = null;
-                    avatarBig = null;
-                    showAvatarProgress(false, true);
-                    getNotificationCenter().postNotificationName(NotificationCenter.updateInterfaces, MessagesController.UPDATE_MASK_ALL);
-                    getNotificationCenter().postNotificationName(NotificationCenter.mainUserInfoChanged);
-                    getUserConfig().saveConfig(true);
-                }));
+                avatarUploadingRequest = getConnectionsManager().sendRequest(req, (response, error) ->
+                    AndroidUtilities.runOnUIThread(() -> onAvatarUploadResult(error, response, videoPath)));
             } else {
                 avatar = smallSize.location;
                 avatarBig = bigSize.location;
@@ -1683,6 +1619,77 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
             }
             simpleActionBar.createMenu().requestLayout();
         });
+    }
+
+    public static void r(String videoPath, TLObject response, TLRPC.TL_error error, SettingsActivity owner) {
+        owner.onAvatarUploadResult(error, response, videoPath);
+    }
+
+    private void onAvatarUploadResult(TLRPC.TL_error error, TLObject response, String videoPath) {
+        avatarUploadingRequest = -1;
+        if (error == null) {
+            TLRPC.User user = getMessagesController().getUser(getUserConfig().getClientUserId());
+            if (user == null) {
+                user = getUserConfig().getCurrentUser();
+                if (user == null) {
+                    return;
+                }
+                getMessagesController().putUser(user, false);
+            } else {
+                getUserConfig().setCurrentUser(user);
+            }
+
+            final TLRPC.TL_photos_photo photos_photo = (TLRPC.TL_photos_photo) response;
+            final ArrayList<TLRPC.PhotoSize> sizes = photos_photo.photo.sizes;
+            final TLRPC.PhotoSize small = FileLoader.getClosestPhotoSizeWithSize(sizes, 150);
+            final TLRPC.PhotoSize big = FileLoader.getClosestPhotoSizeWithSize(sizes, 800);
+            final TLRPC.VideoSize videoSize = photos_photo.photo.video_sizes.isEmpty() ? null : FileLoader.getClosestVideoSizeWithSize(photos_photo.photo.video_sizes, 1000);
+            user.photo = new TLRPC.TL_userProfilePhoto();
+            user.photo.photo_id = photos_photo.photo.id;
+            if (small != null) {
+                user.photo.photo_small = small.location;
+            }
+            if (big != null) {
+                user.photo.photo_big = big.location;
+            }
+
+            if (small != null && avatar != null) {
+                final File destFile = FileLoader.getInstance(currentAccount).getPathToAttach(small, true);
+                final File src = FileLoader.getInstance(currentAccount).getPathToAttach(avatar, true);
+                src.renameTo(destFile);
+                final String oldKey = avatar.volume_id + "_" + avatar.local_id + "@90_90";
+                final String newKey = small.location.volume_id + "_" + small.location.local_id + "@90_90";
+                ImageLoader.getInstance().replaceImageInCache(oldKey, newKey, ImageLocation.getForUserOrChat(currentAccount, user, ImageLocation.TYPE_SMALL), false);
+            }
+
+            if (videoSize != null && videoPath != null) {
+                final File destFile = FileLoader.getInstance(currentAccount).getPathToAttach(videoSize, "mp4", true);
+                final File src = new File(videoPath);
+                src.renameTo(destFile);
+            } else if (big != null && avatarBig != null) {
+                final File destFile = FileLoader.getInstance(currentAccount).getPathToAttach(big, true);
+                final File src = FileLoader.getInstance(currentAccount).getPathToAttach(avatarBig, true);
+                src.renameTo(destFile);
+            }
+            getMessagesController().getDialogPhotos(user.id).addPhotoAtStart(((TLRPC.TL_photos_photo) response).photo);
+            final ArrayList<TLRPC.User> users = new ArrayList<>();
+            users.add(user);
+            getMessagesStorage().putUsersAndChats(users, null, false, true);
+            final TLRPC.UserFull userFull = getMessagesController().getUserFull(getUserConfig().getClientUserId());
+            if (userFull != null) {
+                userFull.profile_photo = photos_photo.photo;
+                getMessagesStorage().updateUserInfo(userFull, false);
+            }
+
+            setInfo(user);
+        }
+
+        avatar = null;
+        avatarBig = null;
+        showAvatarProgress(false, true);
+        getNotificationCenter().postNotificationName(NotificationCenter.updateInterfaces, MessagesController.UPDATE_MASK_ALL);
+        getNotificationCenter().postNotificationName(NotificationCenter.mainUserInfoChanged);
+        getUserConfig().saveConfig(true);
     }
 
     private void showAvatarProgress(boolean show, boolean animated) {

@@ -2087,15 +2087,21 @@ public class StoriesController {
             } else {
                 final File destFile = StoryEntry.makeCacheFile(currentAccount, false);
                 path = destFile.getAbsolutePath();
-                Utilities.themeQueue.postRunnable(() -> {
-                    entry.buildPhoto(destFile);
-                    AndroidUtilities.runOnUIThread(() -> {
-                        ready = true;
-                        upload();
-                    });
-                });
+                Utilities.themeQueue.postRunnable(() -> UploadingStory.e(this, destFile));
             }
             startForeground();
+        }
+
+        public static void e(UploadingStory owner, File destFile) {
+            owner.buildUploadPhoto(destFile);
+        }
+
+        private void buildUploadPhoto(File destFile) {
+            entry.buildPhoto(destFile);
+            AndroidUtilities.runOnUIThread(() -> {
+                ready = true;
+                upload();
+            });
         }
 
         public void tryAgain() {
@@ -2520,9 +2526,7 @@ public class StoriesController {
                             TL_stories.TL_updateStory tl_updateStory = new TL_stories.TL_updateStory();
                             tl_updateStory.peer = MessagesController.getInstance(currentAccount).getPeer(did);
                             tl_updateStory.story = storyItem;
-                            AndroidUtilities.runOnUIThread(() -> {
-                                MessagesController.getInstance(currentAccount).getStoriesController().processUpdate(tl_updateStory);
-                            });
+                            AndroidUtilities.runOnUIThread(() -> UploadingStory.f(this, tl_updateStory));
                         }
                         final TL_stories.StoryItem storyItemFinal = storyItem;
                         if (storyItemFinal.media != null && storyItemFinal.attachPath != null) {
@@ -2562,17 +2566,7 @@ public class StoriesController {
                     entry.updateDocumentRef = null;
                     return;
                 } else if (error != null && !edit) {
-                    AndroidUtilities.runOnUIThread(() -> {
-                        entry.isError = true;
-                        if (checkStoryError(error)) {
-                            entry.error = null;
-                        } else {
-                            entry.error = error;
-                        }
-                        entryDestroyed = true;
-                        hadFailed = failed = true;
-                        getDraftsController().edit(entry);
-                    });
+                    AndroidUtilities.runOnUIThread(() -> UploadingStory.a(this, error));
                 }
 
                 AndroidUtilities.runOnUIThread(this::cleanup);
@@ -2586,6 +2580,30 @@ public class StoriesController {
             } else {
                 currentRequest = ConnectionsManager.getInstance(currentAccount).sendRequest(req, requestDelegate, ConnectionsManager.RequestFlagInvokeAfter);
             }
+        }
+
+        public static void f(UploadingStory owner, TL_stories.TL_updateStory updateStory) {
+            owner.applyUploadedStory(updateStory);
+        }
+
+        private void applyUploadedStory(TL_stories.TL_updateStory updateStory) {
+            MessagesController.getInstance(currentAccount).getStoriesController().processUpdate(updateStory);
+        }
+
+        public static void a(UploadingStory owner, TLRPC.TL_error error) {
+            owner.handleUploadError(error);
+        }
+
+        private void handleUploadError(TLRPC.TL_error error) {
+            entry.isError = true;
+            if (checkStoryError(error)) {
+                entry.error = null;
+            } else {
+                entry.error = error;
+            }
+            entryDestroyed = true;
+            hadFailed = failed = true;
+            getDraftsController().edit(entry);
         }
 
         private TL_bots.botPreviewMedia previewMedia;
@@ -3228,35 +3246,41 @@ public static void b(org.telegram.ui.Stories.StoriesController.UploadingStory p0
 //                    req.hashtag = req.hashtag.substring(1);
             }
 
-            this.reqId = ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
-                this.reqId = 0;
-                if (res instanceof TL_stories.TL_foundStories) {
-                    TL_stories.TL_foundStories r = (TL_stories.TL_foundStories) res;
-                    MessagesController.getInstance(currentAccount).putUsers(r.users, false);
-                    MessagesController.getInstance(currentAccount).putChats(r.chats, false);
-                    for (TL_stories.TL_foundStory s : r.stories) {
-                        s.storyItem.dialogId = DialogObject.getPeerDialogId(s.peer);
-                        s.storyItem.messageId = messageObjects.size();
-                        MessageObject msg = new MessageObject(currentAccount, s.storyItem);
-                        msg.generateThumbs(false);
-                        ArrayList<Integer> day = new ArrayList<>();
-                        day.add(messageObjects.size());
-                        fakeDays.add(day);
-                        messageObjects.add(msg);
-                    }
-                    this.count = Math.max(messageObjects.size(), r.count);
-                    if (r.stories.isEmpty()) {
-                        this.count = messageObjects.size();
-                    }
-                    last_offset = messageObjects.size() >= r.count || r.stories.isEmpty() ? null : r.next_offset;
-                    this.loading = false;
-
-                    AndroidUtilities.cancelRunOnUIThread(super.notify);
-                    AndroidUtilities.runOnUIThread(super.notify);
-                }
-            }));
-
+            this.reqId = ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) ->
+                    AndroidUtilities.runOnUIThread(() -> SearchStoriesList.t(this, res)));
             return true;
+        }
+
+        public static void t(SearchStoriesList owner, TLObject res) {
+            owner.finishSearch(res);
+        }
+
+        private void finishSearch(TLObject res) {
+            this.reqId = 0;
+            if (res instanceof TL_stories.TL_foundStories) {
+                TL_stories.TL_foundStories r = (TL_stories.TL_foundStories) res;
+                MessagesController.getInstance(currentAccount).putUsers(r.users, false);
+                MessagesController.getInstance(currentAccount).putChats(r.chats, false);
+                for (TL_stories.TL_foundStory s : r.stories) {
+                    s.storyItem.dialogId = DialogObject.getPeerDialogId(s.peer);
+                    s.storyItem.messageId = messageObjects.size();
+                    MessageObject msg = new MessageObject(currentAccount, s.storyItem);
+                    msg.generateThumbs(false);
+                    ArrayList<Integer> day = new ArrayList<>();
+                    day.add(messageObjects.size());
+                    fakeDays.add(day);
+                    messageObjects.add(msg);
+                }
+                this.count = Math.max(messageObjects.size(), r.count);
+                if (r.stories.isEmpty()) {
+                    this.count = messageObjects.size();
+                }
+                last_offset = messageObjects.size() >= r.count || r.stories.isEmpty() ? null : r.next_offset;
+                this.loading = false;
+
+                AndroidUtilities.cancelRunOnUIThread(super.notify);
+                AndroidUtilities.runOnUIThread(super.notify);
+            }
         }
 
         @Override
@@ -3498,12 +3522,16 @@ public static void b(org.telegram.ui.Stories.StoriesController.UploadingStory p0
 
         protected Utilities.CallbackReturn<Integer, Boolean> toLoad;
 
+        public static void h(StoriesList owner, Utilities.Callback<StoriesList> destroy) {
+            destroy.run(owner);
+        }
+
         private StoriesList(int currentAccount, long dialogId, int type, int albumId, Utilities.Callback<StoriesList> destroy) {
             this.currentAccount = currentAccount;
             this.dialogId = dialogId;
             this.type = type;
             this.albumId = albumId;
-            this.destroyRunnable = () -> destroy.run(this);
+            this.destroyRunnable = () -> StoriesList.h(this, destroy);
 
             /*if (BuildConfig.DEBUG_PRIVATE_VERSION && type != TYPE_ALBUMS && albumId > 0 || type == TYPE_ALBUMS && albumId <= 0) {
                 throw new IllegalArgumentException();
@@ -5042,59 +5070,63 @@ public static void b(org.telegram.ui.Stories.StoriesController.UploadingStory p0
             loading = true;
 
             if (!loadedCache) {
-                MessagesStorage.getInstance(currentAccount).loadStoryAlbumsCache(dialogId, albums -> {
-                    AndroidUtilities.runOnUIThread(() -> {
-                        collections.clear();
-                        collections.addAll(albums);
-                        loadedCache = true;
-                        loading = false;
-                        load();
-
-                        NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.storyAlbumsCollectionsUpdate, dialogId, StoriesCollections.this);
-                    });
-                });
+                MessagesStorage.getInstance(currentAccount).loadStoryAlbumsCache(dialogId, albums ->
+                        AndroidUtilities.runOnUIThread(() -> StoriesCollections.a(this, albums)));
                 return;
             }
 
             TL_stories.TL_getAlbums req = new TL_stories.TL_getAlbums();
             req.peer = MessagesController.getInstance(currentAccount).getInputPeer(dialogId);
             // req.hash = getHash(collections.isEmpty() ? lastCollections : collections);
-            currentRequestId = ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
-                if (res instanceof TL_stories.TL_albums) {
-                    final TL_stories.TL_albums r = (TL_stories.TL_albums) res;
-                    ArrayList<StoryAlbum> albums = new ArrayList<>(r.albums.size());
-                    for (TL_stories.TL_storyAlbum album: r.albums) {
-                        albums.add(StoryAlbum.from(album));
-                    }
+            currentRequestId = ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) ->
+                    AndroidUtilities.runOnUIThread(() -> StoriesCollections.f(this, res)));
+        }
 
-                    collections.clear();
-                    collections.addAll(albums);
+        public static void a(StoriesCollections owner, List<StoryAlbum> albums) {
+            owner.applyCachedAlbums(albums);
+        }
 
-                    lastCollections.clear();
-                    lastCollections.addAll(albums);
+        private void applyCachedAlbums(List<StoryAlbum> albums) {
+            collections.clear();
+            collections.addAll(albums);
+            loadedCache = true;
+            loading = false;
+            load();
 
-                    /*for (TL_stories.StoryAlbum collection : collections) {
-                        StoriesList list = getListById(collection.album_id);
-                        if (list != null) continue;
-                        list = new StoriesList(currentAccount, dialogId, collection.album_id, false);
-                        list.setCollectionId(collection.album_id);
-                        gifts.put(collection.album_id, list);
-                    }*/
+            NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.storyAlbumsCollectionsUpdate, dialogId, StoriesCollections.this);
+        }
 
-                    loaded = true;
-                    loading = false;
+        public static void f(StoriesCollections owner, TLObject res) {
+            owner.applyAlbums(res);
+        }
 
-                    updateAlbumsListCache(true);
-                } else if (res instanceof TL_stories.TL_albumsNotModified) {
-                    collections.clear();
-                    collections.addAll(lastCollections);
-
-                    loaded = true;
-                    loading = false;
-
-                    NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.storyAlbumsCollectionsUpdate, dialogId, StoriesCollections.this);
+        private void applyAlbums(TLObject res) {
+            if (res instanceof TL_stories.TL_albums) {
+                final TL_stories.TL_albums r = (TL_stories.TL_albums) res;
+                ArrayList<StoryAlbum> albums = new ArrayList<>(r.albums.size());
+                for (TL_stories.TL_storyAlbum album: r.albums) {
+                    albums.add(StoryAlbum.from(album));
                 }
-            }));
+
+                collections.clear();
+                collections.addAll(albums);
+
+                lastCollections.clear();
+                lastCollections.addAll(albums);
+
+                loaded = true;
+                loading = false;
+
+                updateAlbumsListCache(true);
+            } else if (res instanceof TL_stories.TL_albumsNotModified) {
+                collections.clear();
+                collections.addAll(lastCollections);
+
+                loaded = true;
+                loading = false;
+
+                NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.storyAlbumsCollectionsUpdate, dialogId, StoriesCollections.this);
+            }
         }
 
         private void updateAlbumsListCache(boolean notify) {

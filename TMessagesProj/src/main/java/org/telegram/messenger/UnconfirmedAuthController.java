@@ -77,34 +77,40 @@ public class UnconfirmedAuthController {
                 }
             }
 
-            AndroidUtilities.runOnUIThread(() -> {
-                MessagesController.getInstance(currentAccount).putUsers(users, true);
-
-                boolean wasEmpty = auths.isEmpty();
-                for (int i = 0; i < auths.size(); ++i) {
-                    UnconfirmedAuth existingAuth = auths.get(i);
-                    if (existingAuth == null || existingAuth.expired() || hashes.contains(existingAuth.hash)) {
-                        auths.remove(i);
-                        i--;
-                    }
-                }
-                auths.addAll(result);
-                boolean isEmpty = auths.isEmpty();
-
-                fetchedCache = true;
-                fetchingCache = false;
-
-                if (wasEmpty != isEmpty) {
-                    NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.unconfirmedAuthUpdate);
-                }
-                scheduleAuthExpireCheck();
-
-                if (saveAfterFetch) {
-                    saveAfterFetch = false;
-                    saveCache();
-                }
-            });
+            AndroidUtilities.runOnUIThread(() -> onAuthCacheLoaded(users, hashes, result));
         });
+    }
+
+    public static void e(UnconfirmedAuthController owner, ArrayList<TLRPC.User> users, HashSet<Long> hashes, ArrayList<UnconfirmedAuth> result) {
+        owner.onAuthCacheLoaded(users, hashes, result);
+    }
+
+    private void onAuthCacheLoaded(ArrayList<TLRPC.User> users, HashSet<Long> hashes, ArrayList<UnconfirmedAuth> result) {
+        MessagesController.getInstance(currentAccount).putUsers(users, true);
+
+        boolean wasEmpty = auths.isEmpty();
+        for (int i = 0; i < auths.size(); ++i) {
+            UnconfirmedAuth existingAuth = auths.get(i);
+            if (existingAuth == null || existingAuth.expired() || hashes.contains(existingAuth.hash)) {
+                auths.remove(i);
+                i--;
+            }
+        }
+        auths.addAll(result);
+        boolean isEmpty = auths.isEmpty();
+
+        fetchedCache = true;
+        fetchingCache = false;
+
+        if (wasEmpty != isEmpty) {
+            NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.unconfirmedAuthUpdate);
+        }
+        scheduleAuthExpireCheck();
+
+        if (saveAfterFetch) {
+            saveAfterFetch = false;
+            saveCache();
+        }
     }
 
     private void scheduleAuthExpireCheck() {

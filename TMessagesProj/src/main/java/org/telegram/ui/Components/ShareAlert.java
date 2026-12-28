@@ -1945,6 +1945,15 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
         bulletin.show();
     }
 
+    public static void C0(ShareAlert owner, AtomicReference<Runnable> timeoutRef, NotificationCenter.NotificationCenterDelegate delegate, TLRPC.Dialog dialog) {
+        owner.onTopicsTimeout(timeoutRef, delegate, dialog);
+    }
+
+    private void onTopicsTimeout(AtomicReference<Runnable> timeoutRef, NotificationCenter.NotificationCenterDelegate delegate, TLRPC.Dialog dialog) {
+        timeoutRef.set(null);
+        delegate.didReceivedNotification(NotificationCenter.topicsDidLoaded, currentAccount, -dialog.id);
+    }
+
     private int shiftDp = 4;
     private void selectDialog(View cell, TLRPC.Dialog dialog) {
         if (dialog instanceof ShareDialogsAdapter.MyStoryDialog) {
@@ -2082,10 +2091,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
                         }
                     }
                 };
-                timeoutRef.set(() -> {
-                    timeoutRef.set(null);
-                    delegate.didReceivedNotification(NotificationCenter.topicsDidLoaded, currentAccount, -dialog.id);
-                });
+                timeoutRef.set(() -> onTopicsTimeout(timeoutRef, delegate, dialog));
                 NotificationCenter.getInstance(currentAccount).addObserver(delegate, NotificationCenter.topicsDidLoaded);
                 if (MessagesController.getInstance(currentAccount).getTopicsController().getTopics(-dialog.id) != null) {
                     delegate.didReceivedNotification(NotificationCenter.topicsDidLoaded, currentAccount, -dialog.id);

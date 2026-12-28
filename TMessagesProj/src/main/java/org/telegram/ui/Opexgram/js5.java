@@ -95,7 +95,7 @@ public final /* synthetic */ class js5 implements Runnable {
                 ((StarGiftSheet) obj4).lambda$openTONTransferPassword$197((Runnable) obj3, (Browser.Progress) obj2, (TwoStepVerificationActivity) obj);
                 break;
             case 9:
-                ((StarGiftSheet.CraftTopView) obj4).lambda$playAnimation$11((TL_stars.StarGift) obj3, (ArrayList) obj2, (Runnable) obj);
+                StarGiftSheet.CraftTopView.c((Runnable) obj, (ArrayList) obj2, (TL_stars.StarGift) obj3, (StarGiftSheet.CraftTopView) obj4);
                 break;
             case 10:
                 StarsController.n1((Utilities.Callback) obj, (TLObject) obj2, (TLRPC.TL_error) obj3, (StarsController) obj4);

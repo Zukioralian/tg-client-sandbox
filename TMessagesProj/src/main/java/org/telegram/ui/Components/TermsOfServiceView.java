@@ -111,26 +111,8 @@ public class TermsOfServiceView extends FrameLayout {
 
                     TL_account.deleteAccount req = new TL_account.deleteAccount();
                     req.reason = "Decline ToS update";
-                    ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
-                        try {
-                            progressDialog.dismiss();
-                        } catch (Exception e) {
-                            FileLog.e(e);
-                        }
-                        if (response instanceof TLRPC.TL_boolTrue) {
-                            MessagesController.getInstance(currentAccount).performLogout(0);
-                        } else if (error == null || error.code != -1000) {
-                            String errorText = LocaleController.getString(R.string.ErrorOccurred);
-                            if (error != null) {
-                                errorText += "\n" + error.text;
-                            }
-                            AlertDialog.Builder builder1 = new AlertDialog.Builder(getContext());
-                            builder1.setTitle(LocaleController.getString(R.string.AppName));
-                            builder1.setMessage(errorText);
-                            builder1.setPositiveButton(LocaleController.getString(R.string.OK), null);
-                            builder1.show();
-                        }
-                    }));
+                    ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) ->
+                        AndroidUtilities.runOnUIThread(() -> onAccountDeletionResult(progressDialog, response, error)));
                     progressDialog.show();
                 });
                 builder12.setNegativeButton(LocaleController.getString(R.string.Cancel), null);
@@ -169,6 +151,31 @@ public class TermsOfServiceView extends FrameLayout {
         params.bottomMargin = AndroidUtilities.dp(75f);
         params.gravity = Gravity.BOTTOM;
         addView(lineView, params);
+    }
+
+    public static void f(TermsOfServiceView owner, AlertDialog progressDialog, TLObject response, TLRPC.TL_error error) {
+        owner.onAccountDeletionResult(progressDialog, response, error);
+    }
+
+    private void onAccountDeletionResult(AlertDialog progressDialog, TLObject response, TLRPC.TL_error error) {
+        try {
+            progressDialog.dismiss();
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+        if (response instanceof TLRPC.TL_boolTrue) {
+            MessagesController.getInstance(currentAccount).performLogout(0);
+        } else if (error == null || error.code != -1000) {
+            String errorText = LocaleController.getString(R.string.ErrorOccurred);
+            if (error != null) {
+                errorText += "\n" + error.text;
+            }
+            AlertDialog.Builder builder1 = new AlertDialog.Builder(getContext());
+            builder1.setTitle(LocaleController.getString(R.string.AppName));
+            builder1.setMessage(errorText);
+            builder1.setPositiveButton(LocaleController.getString(R.string.OK), null);
+            builder1.show();
+        }
     }
 
     private void accept() {

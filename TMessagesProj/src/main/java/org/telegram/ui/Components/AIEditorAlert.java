@@ -3057,46 +3057,52 @@ public class AIEditorAlert extends BottomSheetWithRecyclerListView implements No
 
             button = new ButtonWithCounterView(context, resourcesProvider).setRound();
             button.setText(getString(isAlreadyAdded() ? R.string.AIEditorStyleDone : R.string.AIEditorAddStyle));
-            button.setOnClickListener(v -> {
-                if (!button.isEnabled() || button.isLoading()) return;
-                if (isAlreadyAdded()) {
-                    dismiss();
-                    return;
-                }
-
-                button.setLoading(true);
-                final TL_aicompose.saveTone req = new TL_aicompose.saveTone();
-                req.tone = TL_aicompose.InputAiComposeTone.from(tone);
-                ConnectionsManager.getInstance(currentAccount).sendRequestTyped(req, AndroidUtilities::runOnUIThread, (bool, err) -> {
-                    button.setLoading(false);
-
-                    if (err != null) {
-                        if ("TONES_SAVED_TOO_MANY".equalsIgnoreCase(err.text)) {
-                            showStylesLimitToast(BulletinFactory.of(bulletinContainer, resourcesProvider), currentAccount);
-                            return;
-                        }
-                        BulletinFactory.of(bulletinContainer, resourcesProvider)
-                            .showForError(err);
-                    } else {
-                        MessagesController.getInstance(currentAccount).getTonesController().add(tone);
-                        dismiss();
-
-                        BaseFragment lastFragment = LaunchActivity.getSafeLastFragment();
-                        if (lastFragment != null) {
-                            BulletinFactory.of(lastFragment)
-                                .createEmojiBulletin(
-                                    tone.emoji_id,
-                                    getString(R.string.AIEditorToneAddedTitle),
-                                    formatString(R.string.AIEditorToneAddedText, tone.title)
-                                )
-                                .show();
-                        }
-                    }
-                });
-            });
+            button.setOnClickListener(v -> saveStyle(tone, resourcesProvider));
             buttonContainer.addView(button, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 48, Gravity.FILL));
 
             adapter.update(false);
+        }
+
+        public static void p0(AiStyleAlert owner, TL_aicompose.AiComposeTone tone, Theme.ResourcesProvider resourcesProvider, View view) {
+            owner.saveStyle(tone, resourcesProvider);
+        }
+
+        private void saveStyle(TL_aicompose.AiComposeTone tone, Theme.ResourcesProvider resourcesProvider) {
+            if (!button.isEnabled() || button.isLoading()) return;
+            if (isAlreadyAdded()) {
+                dismiss();
+                return;
+            }
+
+            button.setLoading(true);
+            final TL_aicompose.saveTone req = new TL_aicompose.saveTone();
+            req.tone = TL_aicompose.InputAiComposeTone.from(tone);
+            ConnectionsManager.getInstance(currentAccount).sendRequestTyped(req, AndroidUtilities::runOnUIThread, (bool, err) -> {
+                button.setLoading(false);
+
+                if (err != null) {
+                    if ("TONES_SAVED_TOO_MANY".equalsIgnoreCase(err.text)) {
+                        showStylesLimitToast(BulletinFactory.of(bulletinContainer, resourcesProvider), currentAccount);
+                        return;
+                    }
+                    BulletinFactory.of(bulletinContainer, resourcesProvider)
+                        .showForError(err);
+                } else {
+                    MessagesController.getInstance(currentAccount).getTonesController().add(tone);
+                    dismiss();
+
+                    BaseFragment lastFragment = LaunchActivity.getSafeLastFragment();
+                    if (lastFragment != null) {
+                        BulletinFactory.of(lastFragment)
+                            .createEmojiBulletin(
+                                tone.emoji_id,
+                                getString(R.string.AIEditorToneAddedTitle),
+                                formatString(R.string.AIEditorToneAddedText, tone.title)
+                            )
+                            .show();
+                    }
+                }
+            });
         }
 
         private boolean isAlreadyAdded() {

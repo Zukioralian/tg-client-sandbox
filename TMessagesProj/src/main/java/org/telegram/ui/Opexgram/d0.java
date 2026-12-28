@@ -72,7 +72,7 @@ public final /* synthetic */ class d0 implements View.OnClickListener {
         Object obj3 = this.b;
         switch (b) {
             case 0:
-                ((AIEditorAlert.AiStyleAlert) obj3).lambda$new$3((TL_aicompose.AiComposeTone) obj2, (Theme.ResourcesProvider) obj, view);
+                AIEditorAlert.AiStyleAlert.p0((AIEditorAlert.AiStyleAlert) obj3, (TL_aicompose.AiComposeTone) obj2, (Theme.ResourcesProvider) obj, view);
                 break;
             case 1:
                 AlertsCreator.lambda$showSecretLocationAlert$41((ArrayList) obj3, (Runnable) obj2, (AlertDialog.Builder) obj, view);
@@ -144,7 +144,7 @@ public final /* synthetic */ class d0 implements View.OnClickListener {
                 ((CreateRtmpStreamBottomSheet) obj3).lambda$new$2((Utilities.Callback) obj2, (ButtonWithCounterView) obj, view);
                 break;
             case 24:
-                ((CreateRtmpStreamBottomSheet.TextDetailCellFactory) obj3).lambda$createView$0((Context) obj2, (TextDetailCell) obj, view);
+                CreateRtmpStreamBottomSheet.TextDetailCellFactory.a((CreateRtmpStreamBottomSheet.TextDetailCellFactory) obj3, (Context) obj2, (TextDetailCell) obj, view);
                 break;
             case 25:
                 EditTextCaption.t((EditTextCaption) obj3, (EditTextBoldCursor) obj2, (my) obj, view);

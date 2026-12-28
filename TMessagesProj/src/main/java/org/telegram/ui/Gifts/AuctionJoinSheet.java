@@ -95,6 +95,18 @@ import org.telegram.ui.Gifts.GiftSheet;
 import org.telegram.ui.Opexgram.nb;
 
 public class AuctionJoinSheet extends BottomSheetWithRecyclerListView implements GiftAuctionController.OnAuctionUpdateListener {
+    public static void F0(AuctionJoinSheet owner, boolean[] pending, Theme.ResourcesProvider resourcesProvider, View view) {
+        owner.requestAcquiredGifts(pending, resourcesProvider);
+    }
+
+    private void requestAcquiredGifts(boolean[] pending, Theme.ResourcesProvider resourcesProvider) {
+        if (pending[0]) {
+            return;
+        }
+        pending[0] = true;
+        GiftAuctionController.getInstance(currentAccount).getOrRequestAcquiredGifts(giftId, gifts -> showAcquiredGiftsResult(pending, resourcesProvider, gifts));
+    }
+
     public static void p0(AuctionJoinSheet owner, boolean[] pending, Theme.ResourcesProvider resourcesProvider, List<TL_stars.TL_StarGiftAuctionAcquiredGift> gifts) {
         owner.showAcquiredGiftsResult(pending, resourcesProvider, gifts);
     }
@@ -265,13 +277,7 @@ public class AuctionJoinSheet extends BottomSheetWithRecyclerListView implements
         itemsBought.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 16);
         ThemeBind.textColor(itemsBought, Theme.key_windowBackgroundWhiteLinkText, resourcesProvider);
         ThemeBind.linkTextColor(itemsBought, Theme.key_windowBackgroundWhiteLinkText, resourcesProvider);
-        itemsBought.setOnClickListener((v) -> {
-            if (pending[0]) {
-                return;
-            }
-            pending[0] = true;
-            GiftAuctionController.getInstance(currentAccount).getOrRequestAcquiredGifts(giftId, gifts -> showAcquiredGiftsResult(pending, resourcesProvider, gifts));
-        });
+        itemsBought.setOnClickListener((v) -> requestAcquiredGifts(pending, resourcesProvider));
         ScaleStateListAnimator.apply(itemsBought, 0.02f, 1.5f);
 
         if (starGift.sticker != null) {
@@ -443,10 +449,7 @@ public class AuctionJoinSheet extends BottomSheetWithRecyclerListView implements
             itemsVariants.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 16);
             ThemeBind.textColor(itemsVariants, Theme.key_windowBackgroundWhiteLinkText, resourcesProvider);
             ThemeBind.linkTextColor(itemsVariants, Theme.key_windowBackgroundWhiteLinkText, resourcesProvider);
-            itemsVariants.setOnClickListener((v) -> {
-                new StarGiftPreviewSheet(context, resourcesProvider, currentAccount, auction.gift.title, auction.previewAttributes, false).show();
-                dismiss();
-            });
+            itemsVariants.setOnClickListener((v) -> showVariants(context, resourcesProvider));
             ScaleStateListAnimator.apply(itemsVariants, 0.02f, 1.5f);
             linearLayout.addView(itemsVariants, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, 16, 0, 14, 18));
 
@@ -465,6 +468,15 @@ public class AuctionJoinSheet extends BottomSheetWithRecyclerListView implements
 
 
         updateTable(false);
+    }
+
+    public static void r0(AuctionJoinSheet owner, Context context, Theme.ResourcesProvider resourcesProvider, View view) {
+        owner.showVariants(context, resourcesProvider);
+    }
+
+    private void showVariants(Context context, Theme.ResourcesProvider resourcesProvider) {
+        new StarGiftPreviewSheet(context, resourcesProvider, currentAccount, auction.gift.title, auction.previewAttributes, false).show();
+        dismiss();
     }
 
     private void showAveragePriceHint() {

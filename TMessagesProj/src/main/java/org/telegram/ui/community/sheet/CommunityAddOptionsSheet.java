@@ -105,7 +105,7 @@ public class CommunityAddOptionsSheet extends BottomSheetWithRecyclerListView {
         }
 
         button.setRound();
-        button.setOnClickListener(v -> apply(callback, isHidden, community != null && !ChatObject.canAddChatToCommunity(community)));
+        button.setOnClickListener(v -> applySelection(callback, community));
 
         containerView.addView(button, LayoutHelper.createFrameMarginPx(
                 LayoutHelper.MATCH_PARENT, 48, Gravity.BOTTOM,
@@ -114,6 +114,14 @@ public class CommunityAddOptionsSheet extends BottomSheetWithRecyclerListView {
                 dp(12) + AndroidUtilities.navigationBarHeight));
 
         adapter.update(false);
+    }
+
+    public static void o0(CommunityAddOptionsSheet owner, Utilities.Callback<Boolean> callback, TLRPC.Chat community, View view) {
+        owner.applySelection(callback, community);
+    }
+
+    private void applySelection(Utilities.Callback<Boolean> callback, TLRPC.Chat community) {
+        apply(callback, isHidden, community != null && !ChatObject.canAddChatToCommunity(community));
     }
 
     private void apply(Utilities.Callback<Boolean> callback, boolean isHidden, boolean ask) {

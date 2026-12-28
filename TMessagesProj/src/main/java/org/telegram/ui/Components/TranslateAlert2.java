@@ -463,32 +463,38 @@ public class TranslateAlert2 extends BottomSheet implements NotificationCenter.N
 //        }
         req.to_lang = normalizeLanguage(lang);
         reqId = ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> {
-            AndroidUtilities.runOnUIThread(() -> {
-                reqId = null;
-                if (err != null && "TRANSLATIONS_DISABLED_ALT".equalsIgnoreCase(err.text)) {
-                    translateAlt();
-                } else if (res instanceof TLRPC.TL_messages_translateResult &&
-                    !((TLRPC.TL_messages_translateResult) res).result.isEmpty() &&
-                    ((TLRPC.TL_messages_translateResult) res).result.get(0) != null &&
-                    ((TLRPC.TL_messages_translateResult) res).result.get(0).text != null
-                ) {
-                    firstTranslation = false;
-                    TLRPC.TL_textWithEntities text = preprocess(textWithEntities, ((TLRPC.TL_messages_translateResult) res).result.get(0));
-                    CharSequence translated = SpannableStringBuilder.valueOf(text.text);
-                    MessageObject.addEntitiesToText(translated, text.entities, false, true, false, false);
-                    translated = preprocessText(translated);
-                    textView.setText(translated);
-                    adapter.updateMainView(textViewContainer);
-                } else if (firstTranslation) {
-                    dismiss();
-                    NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.showBulletin, Bulletin.TYPE_ERROR, LocaleController.getString(R.string.TranslationFailedAlert2));
-                } else {
-                    BulletinFactory.of((FrameLayout) containerView, resourcesProvider).createErrorBulletin(LocaleController.getString(R.string.TranslationFailedAlert2)).show();
-                    headerView.toLanguageTextView.setText(languageName(toLanguage = prevToLanguage));
-                    adapter.updateMainView(textViewContainer);
-                }
-            });
+            AndroidUtilities.runOnUIThread(() -> onTranslationResult(err, res, textWithEntities));
         });
+    }
+
+    public static void o0(TLObject res, TLRPC.TL_error err, TLRPC.TL_textWithEntities textWithEntities, TranslateAlert2 owner) {
+        owner.onTranslationResult(err, res, textWithEntities);
+    }
+
+    private void onTranslationResult(TLRPC.TL_error err, TLObject res, TLRPC.TL_textWithEntities textWithEntities) {
+        reqId = null;
+        if (err != null && "TRANSLATIONS_DISABLED_ALT".equalsIgnoreCase(err.text)) {
+            translateAlt();
+        } else if (res instanceof TLRPC.TL_messages_translateResult &&
+            !((TLRPC.TL_messages_translateResult) res).result.isEmpty() &&
+            ((TLRPC.TL_messages_translateResult) res).result.get(0) != null &&
+            ((TLRPC.TL_messages_translateResult) res).result.get(0).text != null
+        ) {
+            firstTranslation = false;
+            TLRPC.TL_textWithEntities text = preprocess(textWithEntities, ((TLRPC.TL_messages_translateResult) res).result.get(0));
+            CharSequence translated = SpannableStringBuilder.valueOf(text.text);
+            MessageObject.addEntitiesToText(translated, text.entities, false, true, false, false);
+            translated = preprocessText(translated);
+            textView.setText(translated);
+            adapter.updateMainView(textViewContainer);
+        } else if (firstTranslation) {
+            dismiss();
+            NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.showBulletin, Bulletin.TYPE_ERROR, LocaleController.getString(R.string.TranslationFailedAlert2));
+        } else {
+            BulletinFactory.of((FrameLayout) containerView, resourcesProvider).createErrorBulletin(LocaleController.getString(R.string.TranslationFailedAlert2)).show();
+            headerView.toLanguageTextView.setText(languageName(toLanguage = prevToLanguage));
+            adapter.updateMainView(textViewContainer);
+        }
     }
 
     public static final String[] userAgents = new String[] {

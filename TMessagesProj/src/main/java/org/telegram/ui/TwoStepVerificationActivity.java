@@ -1049,6 +1049,44 @@ public class TwoStepVerificationActivity extends BaseFragment implements Notific
         return true;
     }
 
+    public static void h(TwoStepVerificationActivity owner, byte[] oldPasswordBytes, TLObject response, byte[] x_bytes) {
+        owner.onPasswordSettingsLoaded(oldPasswordBytes, response, x_bytes);
+    }
+
+    private void onPasswordSettingsLoaded(byte[] oldPasswordBytes, TLObject response, byte[] x_bytes) {
+        boolean secretOk = checkSecretValues(oldPasswordBytes, (TL_account.passwordSettings) response);
+        AndroidUtilities.runOnUIThread(() -> {
+            if (delegate == null || !secretOk) {
+                needHideProgress();
+            }
+            if (secretOk) {
+                currentPasswordHash = x_bytes;
+                passwordEntered = true;
+                if (delegate != null) {
+                    AndroidUtilities.hideKeyboard(passwordEditText);
+                    delegate.didEnterPassword(getNewSrpPassword());
+                } else {
+                    if (!TextUtils.isEmpty(currentPassword.email_unconfirmed_pattern)) {
+                        TwoStepVerificationSetupActivity fragment = new TwoStepVerificationSetupActivity(currentAccount, TwoStepVerificationSetupActivity.TYPE_EMAIL_CONFIRM, currentPassword);
+                        fragment.setCurrentPasswordParams(currentPasswordHash, currentSecretId, currentSecret, true);
+                        presentFragment(fragment, true);
+                    } else {
+                        AndroidUtilities.hideKeyboard(passwordEditText);
+                        TwoStepVerificationActivity fragment = new TwoStepVerificationActivity();
+                        fragment.passwordEntered = true;
+                        fragment.currentPasswordHash = currentPasswordHash;
+                        fragment.currentPassword = currentPassword;
+                        fragment.currentSecret = currentSecret;
+                        fragment.currentSecretId = currentSecretId;
+                        presentFragment(fragment, true);
+                    }
+                }
+            } else {
+                AlertsCreator.showUpdateAppAlert(getParentActivity(), getString(R.string.UpdateAppAlert), true);
+            }
+        });
+    }
+
     private void processDone() {
         if (!passwordEntered) {
             String oldPassword = passwordEditText.getText().toString();
@@ -1071,39 +1109,7 @@ public class TwoStepVerificationActivity extends BaseFragment implements Notific
 
                 RequestDelegate requestDelegate = (response, error) -> {
                     if (error == null) {
-                        Utilities.globalQueue.postRunnable(() -> {
-                            boolean secretOk = checkSecretValues(oldPasswordBytes, (TL_account.passwordSettings) response);
-                            AndroidUtilities.runOnUIThread(() -> {
-                                if (delegate == null || !secretOk) {
-                                    needHideProgress();
-                                }
-                                if (secretOk) {
-                                    currentPasswordHash = x_bytes;
-                                    passwordEntered = true;
-                                    if (delegate != null) {
-                                        AndroidUtilities.hideKeyboard(passwordEditText);
-                                        delegate.didEnterPassword(getNewSrpPassword());
-                                    } else {
-                                        if (!TextUtils.isEmpty(currentPassword.email_unconfirmed_pattern)) {
-                                            TwoStepVerificationSetupActivity fragment = new TwoStepVerificationSetupActivity(currentAccount, TwoStepVerificationSetupActivity.TYPE_EMAIL_CONFIRM, currentPassword);
-                                            fragment.setCurrentPasswordParams(currentPasswordHash, currentSecretId, currentSecret, true);
-                                            presentFragment(fragment, true);
-                                        } else {
-                                            AndroidUtilities.hideKeyboard(passwordEditText);
-                                            TwoStepVerificationActivity fragment = new TwoStepVerificationActivity();
-                                            fragment.passwordEntered = true;
-                                            fragment.currentPasswordHash = currentPasswordHash;
-                                            fragment.currentPassword = currentPassword;
-                                            fragment.currentSecret = currentSecret;
-                                            fragment.currentSecretId = currentSecretId;
-                                            presentFragment(fragment, true);
-                                        }
-                                    }
-                                } else {
-                                    AlertsCreator.showUpdateAppAlert(getParentActivity(), getString(R.string.UpdateAppAlert), true);
-                                }
-                            });
-                        });
+                        Utilities.globalQueue.postRunnable(() -> onPasswordSettingsLoaded(oldPasswordBytes, response, x_bytes));
                     } else {
                         AndroidUtilities.runOnUIThread(() -> {
                             if ("SRP_ID_INVALID".equals(error.text)) {

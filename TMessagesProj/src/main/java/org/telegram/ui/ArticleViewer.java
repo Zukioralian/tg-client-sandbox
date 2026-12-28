@@ -4518,13 +4518,7 @@ public class ArticleViewer extends IArticleViewer implements NotificationCenter.
                                 AndroidUtilities.showKeyboard(actionBar.addressEditText);
                             },
                             ArticleViewer.this::openBookmark,
-                            view -> {
-                                actionBar.showAddress(false, true);
-                                AndroidUtilities.hideKeyboard(actionBar.addressEditText);
-                                final String link = TextUtils.isEmpty(url) ? "about:blank" : url;
-                                AndroidUtilities.addToClipboard(link);
-                                BulletinFactory.of(page.webViewContainer, getResourcesProvider()).createCopyLinkBulletin().show(true);
-                            }
+                            view -> copyPageAddress(url, page)
                         );
                     }
                     actionBar.showAddress("", url -> {
@@ -5158,6 +5152,18 @@ public class ArticleViewer extends IArticleViewer implements NotificationCenter.
         });
         backgroundPaint.setColor(getThemedColor(Theme.key_iv_background));
         updatePaintColors(this);
+    }
+
+    public static void R(ArticleViewer owner, String url, PageLayout page, View view) {
+        owner.copyPageAddress(url, page);
+    }
+
+    private void copyPageAddress(String url, PageLayout page) {
+        actionBar.showAddress(false, true);
+        AndroidUtilities.hideKeyboard(actionBar.addressEditText);
+        final String link = TextUtils.isEmpty(url) ? "about:blank" : url;
+        AndroidUtilities.addToClipboard(link);
+        BulletinFactory.of(page.webViewContainer, getResourcesProvider()).createCopyLinkBulletin().show(true);
     }
 
     public static void addBookmark(String url, int currentAccount, FrameLayout container, Sheet sheet, Theme.ResourcesProvider resourcesProvider) {

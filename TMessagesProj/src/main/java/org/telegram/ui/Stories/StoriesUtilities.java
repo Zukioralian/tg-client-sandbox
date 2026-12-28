@@ -1326,6 +1326,25 @@ public class StoriesUtilities {
             return false;
         }
 
+        public static void a(AvatarStoryParams owner, View view) {
+            owner.handleAvatarLongPress(view);
+        }
+
+        private void handleAvatarLongPress(View view) {
+            try {
+                view.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
+            } catch (Exception ignored) {}
+            if (buttonBounce != null) {
+                buttonBounce.setPressed(false);
+            }
+            ViewParent parent = view.getParent();
+            if (parent instanceof ViewGroup) {
+                ((ViewGroup) parent).requestDisallowInterceptTouchEvent(false);
+            }
+            pressed = false;
+            onLongPress();
+        }
+
         public boolean checkOnTouchEvent(MotionEvent event, View view) {
             child = view;
             StoriesController storiesController = MessagesController.getInstance(UserConfig.selectedAccount).getStoriesController();
@@ -1367,20 +1386,8 @@ public class StoriesUtilities {
                         if (longPressRunnable != null) {
                             AndroidUtilities.cancelRunOnUIThread(longPressRunnable);
                         }
-                        AndroidUtilities.runOnUIThread(longPressRunnable = () -> {
-                            try {
-                                view.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
-                            } catch (Exception ignored) {}
-                            if (buttonBounce != null) {
-                                buttonBounce.setPressed(false);
-                            }
-                            ViewParent parent = view.getParent();
-                            if (parent instanceof ViewGroup) {
-                                ((ViewGroup) parent).requestDisallowInterceptTouchEvent(false);
-                            }
-                            pressed = false;
-                            onLongPress();
-                        }, ViewConfiguration.getLongPressTimeout());
+                        longPressRunnable = () -> AvatarStoryParams.a(this, view);
+                        AndroidUtilities.runOnUIThread(longPressRunnable, ViewConfiguration.getLongPressTimeout());
                     }
                 }
             } else if (event.getAction() == MotionEvent.ACTION_MOVE && pressed) {

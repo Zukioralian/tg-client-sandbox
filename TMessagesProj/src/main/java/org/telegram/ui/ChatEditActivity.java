@@ -1091,14 +1091,7 @@ public class ChatEditActivity extends BaseFragment implements ImageUpdater.Image
                             }
                         }
                         linearLayoutInviteContainer.addView(buttons[a], LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT));
-                        buttons[a].setOnClickListener(v2 -> {
-                            Integer tag = (Integer) v2.getTag();
-                            buttons[0].setChecked(tag == 0, true);
-                            buttons[1].setChecked(tag == 1, true);
-                            historyHidden = tag == 1;
-                            builder.getDismissRunnable().run();
-                            updateFields(true, true);
-                        });
+                        buttons[a].setOnClickListener(v2 -> selectHistoryVisibility(buttons, builder, v2));
                     }
 
                     builder.setCustomView(linearLayout);
@@ -2344,6 +2337,19 @@ public class ChatEditActivity extends BaseFragment implements ImageUpdater.Image
             }
         }
         checkWelcomeMessagesValue();
+    }
+
+    public static void j0(ChatEditActivity owner, RadioButtonCell[] buttons, BottomSheet.Builder builder, View view) {
+        owner.selectHistoryVisibility(buttons, builder, view);
+    }
+
+    private void selectHistoryVisibility(RadioButtonCell[] buttons, BottomSheet.Builder builder, View view) {
+        int tag = (Integer) view.getTag();
+        buttons[0].setChecked(tag == 0, true);
+        buttons[1].setChecked(tag == 1, true);
+        historyHidden = tag == 1;
+        builder.getDismissRunnable().run();
+        updateFields(true, true);
     }
 
     private void updateFields(boolean updateChat, boolean animated) {

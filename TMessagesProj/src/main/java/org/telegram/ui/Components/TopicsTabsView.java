@@ -948,6 +948,16 @@ public class TopicsTabsView extends FrameLayout implements NotificationCenter.No
         MessagesController.getInstance(view.currentAccount).loadFullChat(chat.id, 0, true);
     }
 
+    public static void i(TopicsTabsView owner, ItemOptions options, MessagesController messagesController, TLRPC.TL_forumTopic topic) {
+        owner.toggleTopicPin(options, messagesController, topic);
+    }
+
+    private void toggleTopicPin(ItemOptions options, MessagesController messagesController, TLRPC.TL_forumTopic topic) {
+        options.dismiss();
+        messagesController.getTopicsController()
+                .pinTopic(-dialogId, topic.id, !topic.pinned, fragment);
+    }
+
     /** The topic's menu, over its tab, or over its row in the side panel (TopicsSidePanel), where there is no reordering. */
     public boolean showTopicOptions(TLRPC.TL_forumTopic topic, View view, boolean fromSidePanel) {
         {
@@ -1020,11 +1030,7 @@ public class TopicsTabsView extends FrameLayout implements NotificationCenter.No
                     options.add(
                             topic.pinned ? R.drawable.msg_unpin : R.drawable.msg_pin,
                             getString(topic.pinned ? R.string.DialogUnpin : R.string.DialogPin),
-                            () -> {
-                                options.dismiss();
-                                messagesController.getTopicsController()
-                                        .pinTopic(-dialogId, topic.id, !topic.pinned, fragment);
-                            }
+                            () -> toggleTopicPin(options, messagesController, topic)
                     );
 
                     if (topic.pinned && !fromSidePanel) {

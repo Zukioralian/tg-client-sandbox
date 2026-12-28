@@ -4819,6 +4819,36 @@ public class AndroidUtilities {
         return true;
     }
 
+    public static void c(ProxySettings settings, Activity activity, Runnable dismiss, View view) {
+        connectProxy(settings, activity, dismiss);
+    }
+
+    private static void connectProxy(ProxySettings settings, Activity activity, Runnable dismiss) {
+        SharedPreferences.Editor editor = MessagesController.getGlobalMainSettings().edit();
+        editor.putBoolean("proxy_enabled", true);
+        settings.toSharedPreferences(editor);
+        editor.commit();
+
+        final SharedConfig.ProxyInfo info = new SharedConfig.ProxyInfo(settings);
+        SharedConfig.currentProxy = SharedConfig.addProxy(info);
+
+        ConnectionsManager.setProxySettings(true, settings);
+        NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.proxySettingsChanged);
+        UndoView undoView = null;
+        if (activity instanceof LaunchActivity) {
+            BaseFragment fragment = ((LaunchActivity) activity).getActionBarLayout().getLastFragment();
+            if (fragment instanceof ChatActivity) {
+                undoView = ((ChatActivity) fragment).getUndoView();
+            }
+        }
+        if (undoView != null) {
+            undoView.showWithAction(0, UndoView.ACTION_PROXY_ADDED, null);
+        } else {
+            NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.showBulletin, Bulletin.TYPE_SUCCESS, getString(R.string.ProxyAddedSuccess));
+        }
+        dismiss.run();
+    }
+
     public static void showProxyAlert(Activity activity, final ProxySettings settings) {
         if (settings == null || !settings.isValid()) {
             return;
@@ -4919,36 +4949,7 @@ public class AndroidUtilities {
 
         final ButtonWithCounterView buttonView = new ButtonWithCounterView(activity, null).setRound();
         buttonView.setText(getString(R.string.ConnectingConnectProxy));
-        buttonView.setOnClickListener(v -> {
-            SharedPreferences.Editor editor = MessagesController.getGlobalMainSettings().edit();
-            editor.putBoolean("proxy_enabled", true);
-            settings.toSharedPreferences(editor);
-            editor.commit();
-
-            final SharedConfig.ProxyInfo info = new SharedConfig.ProxyInfo(settings);
-            SharedConfig.currentProxy = SharedConfig.addProxy(info);
-
-            ConnectionsManager.setProxySettings(true, settings);
-            NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.proxySettingsChanged);
-            if (activity instanceof LaunchActivity) {
-                INavigationLayout layout = ((LaunchActivity) activity).getActionBarLayout();
-                BaseFragment fragment = layout.getLastFragment();
-                boolean bulletinSent = false;
-                if (fragment instanceof ChatActivity) {
-                    UndoView undoView = ((ChatActivity) fragment).getUndoView();
-                    if (undoView != null) {
-                        undoView.showWithAction(0, UndoView.ACTION_PROXY_ADDED, null);
-                        bulletinSent = true;
-                    }
-                }
-                if (!bulletinSent) {
-                    NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.showBulletin, Bulletin.TYPE_SUCCESS, getString(R.string.ProxyAddedSuccess));
-                }
-            } else {
-                NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.showBulletin, Bulletin.TYPE_SUCCESS, getString(R.string.ProxyAddedSuccess));
-            }
-            dismiss.run();
-        });
+        buttonView.setOnClickListener(v -> connectProxy(settings, activity, dismiss));
         linearLayout.addView(buttonView, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 48, Gravity.TOP | Gravity.FILL_HORIZONTAL, 14, 18, 14, 14));
 
         builder.show();

@@ -157,22 +157,22 @@ public final /* synthetic */ class c16 implements Runnable {
                 StoriesController.SearchStoriesList.t((StoriesController.SearchStoriesList) obj2, (TLObject) obj);
                 break;
             case 12:
-                ((StoriesController.StoriesCollections) obj2).lambda$load$0((List) obj);
+                StoriesController.StoriesCollections.a((StoriesController.StoriesCollections) obj2, (List) obj);
                 break;
             case 13:
-                ((StoriesController.StoriesCollections) obj2).lambda$load$2((TLObject) obj);
+                StoriesController.StoriesCollections.f((StoriesController.StoriesCollections) obj2, (TLObject) obj);
                 break;
             case 14:
-                ((StoriesController.StoriesList) obj2).lambda$new$1((Utilities.Callback) obj);
+                StoriesController.StoriesList.h((StoriesController.StoriesList) obj2, (Utilities.Callback) obj);
                 break;
             case 15:
-                ((StoriesController.UploadingStory) obj2).lambda$sendUploadedRequest$4((TL_stories.TL_updateStory) obj);
+                StoriesController.UploadingStory.f((StoriesController.UploadingStory) obj2, (TL_stories.TL_updateStory) obj);
                 break;
             case PeerConnectionFactory.Options.ADAPTER_TYPE_LOOPBACK /* 16 */:
-                ((StoriesController.UploadingStory) obj2).lambda$sendUploadedRequest$7((TLRPC.TL_error) obj);
+                StoriesController.UploadingStory.a((StoriesController.UploadingStory) obj2, (TLRPC.TL_error) obj);
                 break;
             case 17:
-                ((StoriesController.UploadingStory) obj2).lambda$start$2((File) obj);
+                StoriesController.UploadingStory.e((StoriesController.UploadingStory) obj2, (File) obj);
                 break;
             case 18:
                 ((StoriesStorage) obj2).lambda$processUpdate$9((TL_stories.TL_updateStory) obj);
@@ -193,10 +193,10 @@ public final /* synthetic */ class c16 implements Runnable {
                 StoriesUtilities.lambda$ensureStoryFileLoaded$1((Runnable[]) obj2, (StoriesUtilities.EnsureStoryFileLoadedObject) obj);
                 break;
             case 24:
-                ((StoriesUtilities.AvatarStoryParams) obj2).lambda$checkOnTouchEvent$0((View) obj);
+                StoriesUtilities.AvatarStoryParams.a((StoriesUtilities.AvatarStoryParams) obj2, (View) obj);
                 break;
             case 25:
-                ((StoryCaptionView.StoryCaptionTextView.TextState) obj2).lambda$touch$5((LinkSpanDrawable) obj);
+                StoryCaptionView.StoryCaptionTextView.TextState.e((StoryCaptionView.StoryCaptionTextView.TextState) obj2, (LinkSpanDrawable) obj);
                 break;
             case 26:
                 ((StoryCaptions) obj2).lambda$new$0((DictationAsr.Route) obj);
