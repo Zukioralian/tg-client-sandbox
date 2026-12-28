@@ -2502,6 +2502,9 @@ public class ItemOptions {
     }
 
     public class DimView extends View {
+        public static void b(DimView owner, float dx, float dy, Path shape) {
+            owner.occlusionPath.addPath(shape, dx, dy);
+        }
         /** [NEWS-ADS] Closing with the card fading out in place (see leaveScrimInPlace). */
         boolean leaving;
 
@@ -2604,7 +2607,7 @@ public class ItemOptions {
                 if (!occluder.isShown() || occluder.getAlpha() <= 0) continue;
                 occluder.getLocationInWindow(occluderLocation);
                 final float dx = occluderLocation[0] - dimLocation[0], dy = occluderLocation[1] - dimLocation[1];
-                ((ScrimOccluder) occluder).getScrimOcclusions(shape -> occlusionPath.addPath(shape, dx, dy));
+                ((ScrimOccluder) occluder).getScrimOcclusions(new org.telegram.ui.Opexgram.bn2(this, dx, dy, (byte) 0));
             }
             return !occlusionPath.isEmpty();
         }

@@ -76,6 +76,23 @@ import org.telegram.ui.Opexgram.bf5;
 import org.telegram.ui.Opexgram.q92;
 
 public class WalletSendSelectSender extends UniversalFragment {
+    public static void u(WalletSendSelectSender owner, Utilities.Callback<String> done, String sendError) {
+        owner.onCollectibleSent(done, sendError);
+    }
+
+    private void onCollectibleSent(Utilities.Callback<String> done, String sendError) {
+        done.run(sendError);
+        if (sendError == null && !destroyed) {
+            if (getParentLayout() != null) {
+                for (BaseFragment fragment : getParentLayout().getFragmentStack()) {
+                    if (fragment instanceof WalletActivity) {
+                        ((WalletActivity) fragment).showTransactions();
+                    }
+                }
+            }
+            finishFragment();
+        }
+    }
 
     private static final int CAMERA_PERMISSION_REQUEST_CODE = 44;
 
@@ -944,19 +961,7 @@ public class WalletSendSelectSender extends UniversalFragment {
                 done.run("WALLET_CHANGED");
                 return;
             }
-            wallet.sendNFT(user, recipient, collectible, comment, sendError -> {
-                done.run(sendError);
-                if (sendError == null && !destroyed) {
-                    if (getParentLayout() != null) {
-                        for (BaseFragment fragment : getParentLayout().getFragmentStack()) {
-                            if (fragment instanceof WalletActivity) {
-                                ((WalletActivity) fragment).showTransactions();
-                            }
-                        }
-                    }
-                    finishFragment();
-                }
-            });
+            wallet.sendNFT(user, recipient, collectible, comment, sendError -> onCollectibleSent(done, sendError));
         }, (comment, encrypted) -> selectingRecipient = false, getResourceProvider());
     }
 }

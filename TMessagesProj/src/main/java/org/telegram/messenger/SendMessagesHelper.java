@@ -196,6 +196,14 @@ import org.telegram.messenger.utils.tlutils.AmountUtils.Amount;
 import org.telegram.messenger.utils.tlutils.AmountUtils.Currency;
 
 public class SendMessagesHelper extends BaseController implements NotificationCenter.NotificationCenterDelegate {
+    public static void q0(SendMessagesHelper owner, SendMessageParams sendMessageParams, Long newPayStars) {
+        owner.sendAfterStarsConfirmation(sendMessageParams, newPayStars);
+    }
+
+    private void sendAfterStarsConfirmation(SendMessageParams sendMessageParams, Long newPayStars) {
+        sendMessageParams.payStars = newPayStars;
+        sendMessage(sendMessageParams);
+    }
     public static void M1(SendMessagesHelper owner, TLRPC.Updates updates, TLRPC.TL_error error) {
         if (updates != null) {
             owner.getMessagesController().processUpdates(updates, false);
@@ -4665,10 +4673,7 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
 
         final long payStars = ephemeralReceiverBotId != 0 ? 0 : _payStars;
         if (payStars != sendMessageParams.payStars && !isGroup && ephemeralReceiverBotId == 0) {
-            AlertsCreator.ensurePaidMessageConfirmation(currentAccount, peer, 1, newPayStars -> {
-                sendMessageParams.payStars = newPayStars;
-                sendMessage(sendMessageParams);
-            });
+            AlertsCreator.ensurePaidMessageConfirmation(currentAccount, peer, 1, newPayStars -> sendAfterStarsConfirmation(sendMessageParams, newPayStars));
             return;
         }
 

@@ -132,6 +132,23 @@ import org.telegram.ui.Components.Premium.GiftPremiumBottomSheet.GiftTier;
 import org.telegram.ui.Components.Premium.GiftPremiumBottomSheet.GiftTier;
 
 public class SendGiftSheet extends BottomSheetWithRecyclerListView implements NotificationCenter.NotificationCenterDelegate, GiftAuctionController.OnAuctionUpdateListener {
+    public static void H0(SendGiftSheet owner, TLRPC.User user, Void result) {
+        owner.onPremiumTierBought(user, result);
+    }
+
+    private void onPremiumTierBought(TLRPC.User user, Void result) {
+        if (closeParentSheet != null) {
+            closeParentSheet.run();
+        }
+        dismiss();
+        NotificationCenter.getInstance(UserConfig.selectedAccount).postNotificationName(NotificationCenter.giftsToUserSent);
+        AndroidUtilities.runOnUIThread(() -> PremiumPreviewGiftSentBottomSheet.show(new ArrayList<>(Arrays.asList(user))), 250);
+
+        MessagesController.getInstance(currentAccount).getMainSettings().edit()
+            .putBoolean("show_gift_for_" + dialogId, true)
+            .putBoolean(Calendar.getInstance().get(Calendar.YEAR) + "show_gift_for_" + dialogId, true)
+            .apply();
+    }
 
     private final boolean self;
     private final int currentAccount;
@@ -832,19 +849,7 @@ public class SendGiftSheet extends BottomSheetWithRecyclerListView implements No
                         return SendGiftSheet.this.resourcesProvider;
                     }
                 };
-                BoostRepository.payGiftCode(new ArrayList<>(Arrays.asList(user)), o, null, getMessage(), fragment, result -> {
-                    if (closeParentSheet != null) {
-                        closeParentSheet.run();
-                    }
-                    dismiss();
-                    NotificationCenter.getInstance(UserConfig.selectedAccount).postNotificationName(NotificationCenter.giftsToUserSent);
-                    AndroidUtilities.runOnUIThread(() -> PremiumPreviewGiftSentBottomSheet.show(new ArrayList<>(Arrays.asList(user))), 250);
-
-                    MessagesController.getInstance(currentAccount).getMainSettings().edit()
-                        .putBoolean("show_gift_for_" + dialogId, true)
-                        .putBoolean(Calendar.getInstance().get(Calendar.YEAR) + "show_gift_for_" + dialogId, true)
-                        .apply();
-                }, error -> {
+                BoostRepository.payGiftCode(new ArrayList<>(Arrays.asList(user)), o, null, getMessage(), fragment, result -> onPremiumTierBought(user, result), error -> {
                     BoostDialogs.showToastError(getContext(), error);
                 });
             }

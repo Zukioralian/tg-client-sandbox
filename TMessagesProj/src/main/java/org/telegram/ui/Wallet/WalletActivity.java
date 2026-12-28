@@ -224,6 +224,21 @@ import org.telegram.messenger.R.raw;
 import org.telegram.messenger.R.string;
 
 public class WalletActivity extends UniversalFragment implements NotificationCenter.NotificationCenterDelegate {
+    public static void I0(WalletActivity owner, GramWallet wallet, String error) {
+        owner.onSendBackupChecked(wallet, error);
+    }
+
+    private void onSendBackupChecked(GramWallet wallet, String error) {
+        sendButton.setLoading(false);
+        if ("NO_LOCAL_BACKUP".equalsIgnoreCase(error)) {
+            presentFragment(new WalletImportFragment().setMatchPublicKey(wallet.getPublicKey()));
+            return;
+        } else if (error != null) {
+            BulletinFactory.of(WalletActivity.this).showForError(error);
+            return;
+        }
+        presentFragment(new WalletSendSelectSender());
+    }
     public static void Q0(View view, Runnable action) {
         action.run();
     }
@@ -936,17 +951,7 @@ public class WalletActivity extends UniversalFragment implements NotificationCen
             final GramWallet wallet = GramWallet.getInstance(currentAccount);
             if (sendButton.isLoading()) return;
             sendButton.setLoading(true);
-            wallet.makeSureSecretPhraseBackedUpLocally(false, false, error -> {
-                sendButton.setLoading(false);
-                if ("NO_LOCAL_BACKUP".equalsIgnoreCase(error)) {
-                    presentFragment(new WalletImportFragment().setMatchPublicKey(wallet.getPublicKey()));
-                    return;
-                } else if (error != null) {
-                    BulletinFactory.of(WalletActivity.this).showForError(error);
-                    return;
-                }
-                presentFragment(new WalletSendSelectSender());
-            });
+            wallet.makeSureSecretPhraseBackedUpLocally(false, false, error -> onSendBackupChecked(wallet, error));
         });
         buttonsContainer.addView(sendButton, LayoutHelper.createLinear(0, 48, 1.0f, 4, 0, 0, 0));
         updateButtonColors(card.getStickerStyle());

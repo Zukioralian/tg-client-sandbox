@@ -8,8 +8,7 @@ import java.util.concurrent.atomic.AtomicReference;
 import org.telegram.messenger.MessagesController;
 import org.telegram.messenger.SendMessagesHelper;
 import org.telegram.messenger.Utilities;
-import org.telegram.messenger.utils.tlutils.AmountUtils.Amount;
-import org.telegram.messenger.utils.tlutils.AmountUtils.Currency;
+import org.telegram.messenger.utils.tlutils.AmountUtils;
 import org.telegram.messenger.voip.VoIPDebugToSend;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
@@ -67,94 +66,94 @@ public final /* synthetic */ class bf5 implements Utilities.Callback {
         Object obj3 = this.b;
         switch (b) {
             case 0:
-                ((RichEditText) obj3).lambda$openMathEditor$4((MathSpan) obj2, (String) obj);
+                RichEditText.C((RichEditText) obj3, (MathSpan) obj2, (String) obj);
                 break;
             case 1:
-                ((RichEditor) obj3).lambda$createView$29((TL_iv.pageBlockMath) obj2, (String) obj);
+                RichEditor.r((RichEditor) obj3, (TL_iv.pageBlockMath) obj2, (String) obj);
                 break;
             case 2:
-                ((RichEditorListView) obj3).lambda$openMathEditor$19((TL_iv.pageBlockMath) obj2, (String) obj);
+                RichEditorListView.Y0((RichEditorListView) obj3, (TL_iv.pageBlockMath) obj2, (String) obj);
                 break;
             case 3:
-                ((RtmpStreamPipContent) obj3).lambda$closeFloatingForSheet$0((PipEglRenderer) obj2, (SurfaceTexture) obj);
+                RtmpStreamPipContent.b((RtmpStreamPipContent) obj3, (PipEglRenderer) obj2, (SurfaceTexture) obj);
                 break;
             case 4:
                 ((gk5) obj3).n0((String) obj2, (Integer) obj);
                 break;
             case 5:
-                ScrimOptions.lambda$makeGlobalBlurBitmaps$8((View) obj3, (Utilities.Callback2) obj2, (Bitmap) obj);
+                ScrimOptions.c((View) obj3, (Utilities.Callback2) obj2, (Bitmap) obj);
                 break;
             case 6:
-                ((SecretVoicePlayer) obj3).lambda$prepareBlur$2((View) obj2, (Bitmap) obj);
+                SecretVoicePlayer.a((SecretVoicePlayer) obj3, (View) obj2, (Bitmap) obj);
                 break;
             case 7:
-                ((SendGiftSheet) obj3).lambda$buyPremiumTier$13((TLRPC.User) obj2, (Void) obj);
+                SendGiftSheet.H0((SendGiftSheet) obj3, (TLRPC.User) obj2, (Void) obj);
                 break;
             case 8:
-                ((SendMessagesHelper) obj3).lambda$sendMessage$51((SendMessagesHelper.SendMessageParams) obj2, (Long) obj);
+                SendMessagesHelper.q0((SendMessagesHelper) obj3, (SendMessagesHelper.SendMessageParams) obj2, (Long) obj);
                 break;
             case 9:
-                ((SettingsActivity) obj3).lambda$onClick$15((TLRPC.TL_attachMenuBot) obj2, (Boolean) obj);
+                SettingsActivity.u((SettingsActivity) obj3, (TLRPC.TL_attachMenuBot) obj2, (Boolean) obj);
                 break;
             case 10:
-                ((SharedMediaLayout) obj3).lambda$onItemLongClick$52((TL_stories.StoryItem) obj2, (StoriesController.StoryAlbum) obj);
+                SharedMediaLayout.p((SharedMediaLayout) obj3, (TL_stories.StoryItem) obj2, (StoriesController.StoryAlbum) obj);
                 break;
             case 11:
-                SharedMediaLayout.lambda$new$10((MessagesController) obj3, (bn2) obj2, (Boolean) obj);
+                SharedMediaLayout.y0((MessagesController) obj3, (bn2) obj2, (Boolean) obj);
                 break;
             case 12:
-                ((StarGiftSheet) obj3).lambda$show$131((AlertDialog) obj2, (TL_stars.SavedStarGift) obj);
+                StarGiftSheet.c1((StarGiftSheet) obj3, (AlertDialog) obj2, (TL_stars.SavedStarGift) obj);
                 break;
             case 13:
-                ((StarGiftSheet) obj3).lambda$openAsLearnMore$112((String) obj2, (TL_stars.starGiftUpgradePreview) obj);
+                StarGiftSheet.j1((StarGiftSheet) obj3, (String) obj2, (TL_stars.starGiftUpgradePreview) obj);
                 break;
             case 14:
-                ((StarGiftSheet) obj3).lambda$openWalletTransfer$175((GiftRecipientSheet[]) obj2, (Long) obj);
+                StarGiftSheet.n4((Long) obj, (StarGiftSheet) obj3, (GiftRecipientSheet[]) obj2);
                 break;
             case 15:
-                ((StarGiftSheet.ResaleBuyTransferAlert) obj3).lambda$onUpdateCurrency$4((AmountUtils.Currency) obj2, (TLRPC.TL_payments_paymentFormStarGift) obj);
+                StarGiftSheet.ResaleBuyTransferAlert.b((StarGiftSheet.ResaleBuyTransferAlert) obj3, (AmountUtils.Currency) obj2, (TLRPC.TL_payments_paymentFormStarGift) obj);
                 break;
             case 16:
-                StarsIntroActivity.lambda$showGiftResellPriceSheet$104((Utilities.Callback2) obj3, (SellGiftEnterPriceSheet[]) obj2, (AmountUtils.Amount) obj);
+                StarsIntroActivity.T0((Utilities.Callback2) obj3, (SellGiftEnterPriceSheet[]) obj2, (AmountUtils.Amount) obj);
                 break;
             case 17:
-                ((StoryEntry) obj3).lambda$setupGradient$8((Runnable) obj2, (int[]) obj);
+                StoryEntry.m((StoryEntry) obj3, (Runnable) obj2, (int[]) obj);
                 break;
             case Maneuver.TYPE_ON_RAMP_SHARP_RIGHT /* 18 */:
-                ((StoryLinkPreviewDialog) obj3).lambda$prepareBlur$5((View) obj2, (Bitmap) obj);
+                StoryLinkPreviewDialog.a((StoryLinkPreviewDialog) obj3, (View) obj2, (Bitmap) obj);
                 break;
             case Maneuver.TYPE_ON_RAMP_U_TURN_LEFT /* 19 */:
-                ((ThemeActivity) obj3).lambda$createView$6((AtomicReference) obj2, (Boolean) obj);
+                ThemeActivity.g((ThemeActivity) obj3, (AtomicReference) obj2, (Boolean) obj);
                 break;
             case 20:
-                ((ThemeActivity) obj3).lambda$createView$9((Runnable) obj2, (Boolean) obj);
+                ThemeActivity.s((ThemeActivity) obj3, (Runnable) obj2, (Boolean) obj);
                 break;
             case 21:
-                ((VoIPDebugToSend) obj3).lambda$done$0((TL_phone.saveCallDebug) obj2, (TLRPC.InputFile) obj);
+                VoIPDebugToSend.a((VoIPDebugToSend) obj3, (TL_phone.saveCallDebug) obj2, (TLRPC.InputFile) obj);
                 break;
             case 22:
-                ((WalletActivity) obj3).lambda$createView$32((GramWallet) obj2, (String) obj);
+                WalletActivity.I0((WalletActivity) obj3, (GramWallet) obj2, (String) obj);
                 break;
             case 23:
-                ((WalletImportFragment) obj3).lambda$onImportPressed$7((GramWallet) obj2, (String) obj);
+                WalletImportFragment.g((WalletImportFragment) obj3, (GramWallet) obj2, (String) obj);
                 break;
             case Maneuver.TYPE_OFF_RAMP_NORMAL_RIGHT /* 24 */:
-                ((WalletKeysBackupFragment) obj3).lambda$onClick$24((BaseFragment) obj2, (String) obj);
+                WalletKeysBackupFragment.r((WalletKeysBackupFragment) obj3, (BaseFragment) obj2, (String) obj);
                 break;
             case Maneuver.TYPE_FORK_LEFT /* 25 */:
-                ((WalletKeysBackupFragment) obj3).lambda$onClick$30((Utilities.Callback) obj2, (String) obj);
+                WalletKeysBackupFragment.B((WalletKeysBackupFragment) obj3, (Utilities.Callback) obj2, (String) obj);
                 break;
             case Maneuver.TYPE_FORK_RIGHT /* 26 */:
-                ((WalletKeysBackupFragment) obj3).lambda$onClick$28((tx6) obj2, (String) obj);
+                WalletKeysBackupFragment.I((WalletKeysBackupFragment) obj3, (tx6) obj2, (String) obj);
                 break;
             case Maneuver.TYPE_MERGE_LEFT /* 27 */:
-                ((WalletSendSelectSender) obj3).lambda$selectRecipient$0((Utilities.Callback) obj2, (String) obj);
+                WalletSendSelectSender.u((WalletSendSelectSender) obj3, (Utilities.Callback) obj2, (String) obj);
                 break;
             case Maneuver.TYPE_MERGE_RIGHT /* 28 */:
-                ((WalletTonConnectSessionsFragment) obj3).lambda$onClick$0((TL_wallet.tonConnectSession) obj2, (Utilities.Callback) obj);
+                WalletTonConnectSessionsFragment.g((WalletTonConnectSessionsFragment) obj3, (TL_wallet.tonConnectSession) obj2, (Utilities.Callback) obj);
                 break;
             default:
-                ((WebBrowserSettings) obj3).lambda$onClick$6((HistoryFragment[]) obj2, (BrowserHistory.Entry) obj);
+                WebBrowserSettings.g((WebBrowserSettings) obj3, (HistoryFragment[]) obj2, (BrowserHistory.Entry) obj);
                 break;
         }
     }

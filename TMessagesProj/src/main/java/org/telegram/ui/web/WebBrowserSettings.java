@@ -78,6 +78,19 @@ import org.telegram.ui.web.BrowserHistory;
 import org.telegram.ui.web.WebBrowserSettings;
 
 public class WebBrowserSettings extends UniversalFragment implements NotificationCenter.NotificationCenterDelegate {
+    public static void g(WebBrowserSettings owner, HistoryFragment[] fragment, BrowserHistory.Entry e) {
+        owner.onHistoryEntrySelected(fragment, e);
+    }
+
+    private void onHistoryEntrySelected(HistoryFragment[] fragment, BrowserHistory.Entry e) {
+        fragment[0].finishFragment();
+        if (whenHistoryClicked != null) {
+            finishFragment();
+            whenHistoryClicked.run(e);
+        } else {
+            Browser.openUrl(getContext(), e.url);
+        }
+    }
 
     private Drawable addIcon;
 
@@ -471,15 +484,7 @@ public class WebBrowserSettings extends UniversalFragment implements Notificatio
                 .show();
         } else if (item.id == BUTTON_OPEN_HISTORY) {
             final HistoryFragment[] fragment = new HistoryFragment[] { null };
-            fragment[0] = new HistoryFragment(null, e -> {
-                fragment[0].finishFragment();
-                if (whenHistoryClicked != null) {
-                    finishFragment();
-                    whenHistoryClicked.run(e);
-                } else {
-                    Browser.openUrl(getContext(), e.url);
-                }
-            });
+            fragment[0] = new HistoryFragment(null, e -> onHistoryEntrySelected(fragment, e));
             presentFragment(fragment[0]);
         } else if (item.id == BUTTON_CLEAR_LIST) {
             new AlertDialog.Builder(getContext(), getResourceProvider())

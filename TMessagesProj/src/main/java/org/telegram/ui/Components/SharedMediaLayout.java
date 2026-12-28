@@ -161,6 +161,7 @@ import org.telegram.ui.Gifts.ProfileGiftsContainer;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.LocationActivity;
 import org.telegram.ui.Opexgram.OpexgramStories;
+import org.telegram.ui.Opexgram.bn2;
 import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.PremiumPreviewFragment;
 import org.telegram.ui.ProfileActivity;
@@ -250,6 +251,41 @@ import org.telegram.messenger.R.string;
 
 @SuppressWarnings("unchecked")
 public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, NotificationCenter.NotificationCenterDelegate, DialogCell.DialogCellDelegate, RecyclerListView.SectionContentAboveTop {
+    public static void k0(SharedPhotoVideoCell2 cell, float x, float y, Boolean all) {
+        cell.startRevealMedia(x, y);
+    }
+
+    public static void p(SharedMediaLayout owner, TL_stories.StoryItem storyItem, StoriesController.StoryAlbum album) {
+        owner.addStoryToCreatedAlbum(storyItem, album);
+    }
+
+    private void addStoryToCreatedAlbum(TL_stories.StoryItem storyItem, StoriesController.StoryAlbum album) {
+        getStoriesController().addStoryToAlbum(dialog_id, album.album_id, storyItem);
+        onStoryAlbumCreate(album);
+    }
+
+    public static void y0(MessagesController messagesController, bn2 reveal, Boolean passed) {
+        onRevealAgeVerified(messagesController, reveal, passed);
+    }
+
+    private static void onRevealAgeVerified(MessagesController messagesController, Utilities.Callback<Boolean> reveal, Boolean passed) {
+        final BaseFragment lastFragment2 = LaunchActivity.getSafeLastFragment();
+        if (passed) {
+            messagesController.setContentSettings(true);
+            if (lastFragment2 != null) {
+                BulletinFactory.of(lastFragment2)
+                    .createSimpleBulletinDetail(R.raw.chats_infotip, AndroidUtilities.replaceArrows(AndroidUtilities.premiumText(getString(R.string.SensitiveContentSettingsToast), () -> {
+                        lastFragment2.presentFragment(new ThemeActivity(ThemeActivity.THEME_TYPE_BASIC).highlightSensitiveRow());
+                    }), true))
+                    .show(true);
+            }
+            reveal.run(true);
+        } else if (lastFragment2 != null) {
+            BulletinFactory.of(lastFragment2)
+                .createSimpleBulletin(R.raw.error, getString(R.string.AgeVerificationFailedTitle), getString(R.string.AgeVerificationFailedText))
+                .show();
+        }
+    }
     public static void H0(SharedMediaLayout layout, int id, View view) {
         layout.onActionBarItemClick(view, id);
     }
@@ -3117,30 +3153,11 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
                                 .setNegativeButton(getString(cannotView ? R.string.MessageShowSensitiveContentMediaTextClosedButton : R.string.Cancel), null);
                             if (!cannotView) {
                                 alert.setPositiveButton(getString(R.string.MessageShowSensitiveContentButton), (di, w) -> {
-                                    final Utilities.Callback<Boolean> reveal = (all) -> {
-                                        cell.startRevealMedia(x, y);
-                                    };
+                                    final bn2 reveal = new bn2(cell, x, y, (byte) 1);
                                     if (always[0]) {
                                         if (needsVerification || settings != null && settings.sensitive_can_change) {
                                             final BaseFragment lastFragment1 = LaunchActivity.getSafeLastFragment();
-                                            ThemeActivity.verifyAge(context, currentAccount, passed -> {
-                                                final BaseFragment lastFragment2 = LaunchActivity.getSafeLastFragment();
-                                                if (passed) {
-                                                    messagesController.setContentSettings(true);
-                                                    if (lastFragment2 != null) {
-                                                        BulletinFactory.of(lastFragment2)
-                                                            .createSimpleBulletinDetail(R.raw.chats_infotip, AndroidUtilities.replaceArrows(AndroidUtilities.premiumText(getString(R.string.SensitiveContentSettingsToast), () -> {
-                                                                lastFragment2.presentFragment(new ThemeActivity(ThemeActivity.THEME_TYPE_BASIC).highlightSensitiveRow());
-                                                            }), true))
-                                                            .show(true);
-                                                    }
-                                                    reveal.run(true);
-                                                } else if (lastFragment2 != null) {
-                                                    BulletinFactory.of(lastFragment2)
-                                                        .createSimpleBulletin(R.raw.error, getString(R.string.AgeVerificationFailedTitle), getString(R.string.AgeVerificationFailedText))
-                                                        .show();
-                                                }
-                                            }, lastFragment1 == null ? null : lastFragment1.getResourceProvider());
+                                            ThemeActivity.verifyAge(context, currentAccount, passed -> y0(messagesController, reveal, passed), lastFragment1 == null ? null : lastFragment1.getResourceProvider());
                                         } else {
                                             reveal.run(true);
                                         }
@@ -7589,10 +7606,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
 
     private void createAlbumForStory(TL_stories.StoryItem storyItem, ItemOptions options) {
         AlertsCreator.createStoriesAlbumEnterNameForCreate(getContext(), null, resourcesProvider, name -> {
-            getStoriesController().createAlbum(dialog_id, name, album -> {
-                getStoriesController().addStoryToAlbum(dialog_id, album.album_id, storyItem);
-                onStoryAlbumCreate(album);
-            });
+            getStoriesController().createAlbum(dialog_id, name, album -> addStoryToCreatedAlbum(storyItem, album));
         });
         options.dismiss();
     }

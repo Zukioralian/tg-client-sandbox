@@ -63,6 +63,38 @@ import org.telegram.ui.Components.chat.ViewPositionWatcher;
 import java.util.ArrayList;
 
 public class ScrimOptions extends Dialog {
+    public static void c(View cutToContainer, Utilities.Callback2<Bitmap, Bitmap> bitmaps, Bitmap bitmap) {
+        makeBlurPair(cutToContainer, bitmaps, bitmap);
+    }
+
+    private static void makeBlurPair(View cutToContainer, Utilities.Callback2<Bitmap, Bitmap> bitmaps, Bitmap bitmap) {
+        if (cutToContainer.getWidth() > 0 && cutToContainer.getHeight() > 0) {
+            int[] pos = new int[2];
+            cutToContainer.getLocationOnScreen(pos);
+            final int x = Utilities.clamp((int) ((float) pos[0] / AndroidUtilities.displaySize.x * bitmap.getWidth()), bitmap.getWidth(), 0);
+            final int y = Utilities.clamp((int) ((float) pos[1] / (AndroidUtilities.displaySize.y + AndroidUtilities.statusBarHeight + AndroidUtilities.navigationBarHeight) * bitmap.getHeight()), bitmap.getHeight(), 0);
+            final int w = Utilities.clamp((int) ((float) (cutToContainer.getWidth()) / AndroidUtilities.displaySize.x * bitmap.getWidth()), bitmap.getWidth() - x, 0);
+            final int h = Utilities.clamp((int) ((float) (cutToContainer.getHeight()) / (AndroidUtilities.displaySize.y + AndroidUtilities.statusBarHeight + AndroidUtilities.navigationBarHeight) * bitmap.getHeight()), bitmap.getHeight() - y, 0);
+            if ((x != 0 || y != 0 || w != bitmap.getWidth() || h != bitmap.getHeight()) && w > 0 && h > 0) {
+                bitmap = Bitmap.createBitmap(bitmap, x, y, w, h);
+            }
+        }
+
+        final ColorMatrix colorMatrixBg = new ColorMatrix();
+        AndroidUtilities.adjustSaturationColorMatrix(colorMatrixBg, Theme.isCurrentThemeDark() ? .04f : +.25f);
+        AndroidUtilities.adjustBrightnessColorMatrix(colorMatrixBg, Theme.isCurrentThemeDark() ? -.04f : -.07f);
+        final Bitmap bitmapBg = AndroidUtilities.applyColorMatrix(bitmap, colorMatrixBg);
+        bitmapBg.setHasAlpha(false);
+
+        final ColorMatrix colorMatrixOptions = new ColorMatrix();
+        colorMatrixOptions.setSaturation(Theme.isCurrentThemeDark() ? 2 : 3);
+        AndroidUtilities.adjustBrightnessColorMatrix(colorMatrixOptions, Theme.isCurrentThemeDark() ? -.2f : -.07f);
+        final Bitmap bitmapOptions = AndroidUtilities.applyColorMatrix(bitmap, colorMatrixOptions);
+        bitmapOptions.setHasAlpha(false);
+
+        bitmap.recycle();
+        bitmaps.run(bitmapBg, bitmapOptions);
+    }
     public final Context context;
     public final Theme.ResourcesProvider resourcesProvider;
     public final int currentAccount = UserConfig.selectedAccount;
@@ -372,34 +404,7 @@ public class ScrimOptions extends Dialog {
             makeGlobalBlurBitmaps(bitmaps);
             return;
         }
-        AndroidUtilities.makeGlobalBlurBitmap(bitmap -> {
-            if (cutToContainer.getWidth() > 0 && cutToContainer.getHeight() > 0) {
-                int[] pos = new int[2];
-                cutToContainer.getLocationOnScreen(pos);
-                final int x = Utilities.clamp((int) ((float) pos[0] / AndroidUtilities.displaySize.x * bitmap.getWidth()), bitmap.getWidth(), 0);
-                final int y = Utilities.clamp((int) ((float) pos[1] / (AndroidUtilities.displaySize.y + AndroidUtilities.statusBarHeight + AndroidUtilities.navigationBarHeight) * bitmap.getHeight()), bitmap.getHeight(), 0);
-                final int w = Utilities.clamp((int) ((float) (cutToContainer.getWidth()) / AndroidUtilities.displaySize.x * bitmap.getWidth()), bitmap.getWidth() - x, 0);
-                final int h = Utilities.clamp((int) ((float) (cutToContainer.getHeight()) / (AndroidUtilities.displaySize.y + AndroidUtilities.statusBarHeight + AndroidUtilities.navigationBarHeight) * bitmap.getHeight()), bitmap.getHeight() - y, 0);
-                if ((x != 0 || y != 0 || w != bitmap.getWidth() || h != bitmap.getHeight()) && w > 0 && h > 0) {
-                    bitmap = Bitmap.createBitmap(bitmap, x, y, w, h);
-                }
-            }
-
-            final ColorMatrix colorMatrixBg = new ColorMatrix();
-            AndroidUtilities.adjustSaturationColorMatrix(colorMatrixBg, Theme.isCurrentThemeDark() ? .04f : +.25f);
-            AndroidUtilities.adjustBrightnessColorMatrix(colorMatrixBg, Theme.isCurrentThemeDark() ? -.04f : -.07f);
-            final Bitmap bitmapBg = AndroidUtilities.applyColorMatrix(bitmap, colorMatrixBg);
-            bitmapBg.setHasAlpha(false);
-
-            final ColorMatrix colorMatrixOptions = new ColorMatrix();
-            colorMatrixOptions.setSaturation(Theme.isCurrentThemeDark() ? 2 : 3);
-            AndroidUtilities.adjustBrightnessColorMatrix(colorMatrixOptions, Theme.isCurrentThemeDark() ? -.2f : -.07f);
-            final Bitmap bitmapOptions = AndroidUtilities.applyColorMatrix(bitmap, colorMatrixOptions);
-            bitmapOptions.setHasAlpha(false);
-
-            bitmap.recycle();
-            bitmaps.run(bitmapBg, bitmapOptions);
-        }, 15);
+        AndroidUtilities.makeGlobalBlurBitmap(bitmap -> c(cutToContainer, bitmaps, bitmap), 15);
     }
 
     private void checkBitmapMatrix() {

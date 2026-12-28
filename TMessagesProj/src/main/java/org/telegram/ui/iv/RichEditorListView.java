@@ -116,6 +116,18 @@ import org.telegram.ui.iv.RichTextCell;
 import org.webrtc.MediaStreamTrack;
 
 public class RichEditorListView extends UniversalRecyclerView {
+    public static void Y0(RichEditorListView owner, TL_iv.pageBlockMath math, String source) {
+        owner.updateMathSource(math, source);
+    }
+
+    private void updateMathSource(TL_iv.pageBlockMath math, String source) {
+        if (TextUtils.equals(source, math.source)) return;
+        if (history != null) history.flush();
+        math.source = source;
+        adapter.update(false);
+        if (history != null) history.record();
+        delegate.onContentChanged();
+    }
     public static void X0(RichEditorListView owner, int position, ArrayList<UItem> items) {
         owner.onRowsReordered(position, items);
     }
@@ -3015,14 +3027,7 @@ public class RichEditorListView extends UniversalRecyclerView {
     private void openMathEditor(BlockRow row) {
         if (row == null || !(row.block instanceof TL_iv.pageBlockMath)) return;
         final TL_iv.pageBlockMath math = (TL_iv.pageBlockMath) row.block;
-        ChatAttachAlertRichLayout.showEditLatexSheet(getContext(), TextUtils.isEmpty(math.source) ? "" : math.source, source -> {
-            if (TextUtils.equals(source, math.source)) return;
-            if (history != null) history.flush();
-            math.source = source;
-            adapter.update(false);
-            if (history != null) history.record();
-            delegate.onContentChanged();
-        }, resourcesProvider);
+        ChatAttachAlertRichLayout.showEditLatexSheet(getContext(), TextUtils.isEmpty(math.source) ? "" : math.source, source -> updateMathSource(math, source), resourcesProvider);
     }
 
     private final RichTableCell.Delegate tableDelegate = new RichTableCell.Delegate() {

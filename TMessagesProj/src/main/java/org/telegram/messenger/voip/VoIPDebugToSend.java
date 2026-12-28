@@ -18,6 +18,18 @@ import java.io.File;
 import java.util.HashMap;
 
 public class VoIPDebugToSend {
+    public static void a(VoIPDebugToSend owner, TL_phone.saveCallDebug req, TLRPC.InputFile file) {
+        owner.onCallLogUploaded(req, file);
+    }
+
+    private void onCallLogUploaded(TL_phone.saveCallDebug req, TLRPC.InputFile file) {
+        if (file == null) return;
+
+        final TL_phone.saveCallLog req2 = new TL_phone.saveCallLog();
+        req2.peer = req.peer;
+        req2.file = file;
+        ConnectionsManager.getInstance(currentAccount).sendRequest(req2, null);
+    }
 
     private final int currentAccount;
     public VoIPDebugToSend(int account) {
@@ -69,14 +81,7 @@ public class VoIPDebugToSend {
                     if (!AndroidUtilities.gzip(new File(data.logPath), gzippedLog))
                         return;
                     AndroidUtilities.runOnUIThread(() -> {
-                        FileLoader.getInstance(currentAccount).uploadFile(gzippedLog.getAbsolutePath(), file -> {
-                            if (file == null) return;
-
-                            final TL_phone.saveCallLog req2 = new TL_phone.saveCallLog();
-                            req2.peer = req.peer;
-                            req2.file = file;
-                            ConnectionsManager.getInstance(currentAccount).sendRequest(req2, null);
-                        });
+                        FileLoader.getInstance(currentAccount).uploadFile(gzippedLog.getAbsolutePath(), file -> onCallLogUploaded(req, file));
                     });
                 });
             }

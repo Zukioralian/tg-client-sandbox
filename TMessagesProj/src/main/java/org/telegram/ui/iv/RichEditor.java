@@ -136,6 +136,20 @@ import org.telegram.ui.iv.RichEditor;
 import org.telegram.ui.iv.RichEditorListView;
 
 public class RichEditor extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
+    public static void r(RichEditor owner, TL_iv.pageBlockMath math, String source) {
+        owner.applyMathBlock(math, source);
+    }
+
+    private void applyMathBlock(TL_iv.pageBlockMath math, String source) {
+        if (math != null) {
+            math.source = source;
+            listView.adapter.update(false);
+        } else {
+            final TL_iv.pageBlockMath newMath = new TL_iv.pageBlockMath();
+            newMath.source = source;
+            listView.addBlock(newMath);
+        }
+    }
     public static void Q(RichEditor editor, int action, View view) {
         editor.listView.onFormattingClicked(action);
     }
@@ -772,16 +786,7 @@ public class RichEditor extends BaseFragment implements NotificationCenter.Notif
             }
             final BlockRow row = listView.findFocusedRow();
             final TL_iv.pageBlockMath math = row != null && row.block instanceof TL_iv.pageBlockMath ? (TL_iv.pageBlockMath) row.block : null;
-            ChatAttachAlertRichLayout.showEditLatexSheet(getContext(), math == null || TextUtils.isEmpty(math.source) ? "" : math.source, source -> {
-                if (math != null) {
-                    math.source = source;
-                    listView.adapter.update(false);
-                } else {
-                    final TL_iv.pageBlockMath newMath = new TL_iv.pageBlockMath();
-                    newMath.source = source;
-                    listView.addBlock(newMath);
-                }
-            }, getResourceProvider());
+            ChatAttachAlertRichLayout.showEditLatexSheet(getContext(), math == null || TextUtils.isEmpty(math.source) ? "" : math.source, source -> applyMathBlock(math, source), getResourceProvider());
         });
 
         addButton = new ImageView(context);

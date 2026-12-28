@@ -235,6 +235,9 @@ import org.telegram.messenger.R.raw;
 import org.telegram.messenger.R.string;
 
 public class StarsIntroActivity extends GradientHeaderActivity implements NotificationCenter.NotificationCenterDelegate {
+    public static void T0(Utilities.Callback2<AmountUtils.Amount, Runnable> whenDone, SellGiftEnterPriceSheet[] sheets, AmountUtils.Amount amount) {
+        whenDone.run(amount, () -> P(sheets));
+    }
 
     private y46 spendingEntry;
     private StarsBalanceView balanceView;
@@ -5717,7 +5720,7 @@ public class StarsIntroActivity extends GradientHeaderActivity implements Notifi
         }
 
         SellGiftEnterPriceSheet[] sheets = new SellGiftEnterPriceSheet[1];
-        sheets[0] = new SellGiftEnterPriceSheet(context, resourcesProvider, currentAccount, price, (a) -> whenDone.run(a, () -> sheets[0].dismiss()));
+        sheets[0] = new SellGiftEnterPriceSheet(context, resourcesProvider, currentAccount, price, amount -> T0(whenDone, sheets, amount));
         sheets[0].show();
         return sheets[0];
 

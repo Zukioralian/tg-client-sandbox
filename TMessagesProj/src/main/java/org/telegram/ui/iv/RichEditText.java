@@ -43,6 +43,28 @@ import org.telegram.ui.ActionBar.FloatingActionMode;
 import org.telegram.ui.Opexgram.zi;
 
 public class RichEditText extends EditTextCaption implements Theme.Colorable {
+    public static void C(RichEditText owner, MathSpan span, String newSource) {
+        owner.replaceMathSpan(span, newSource);
+    }
+
+    private void replaceMathSpan(MathSpan span, String newSource) {
+        if (TextUtils.isEmpty(newSource)) return;
+        final Editable text = getText();
+        final int s = text.getSpanStart(span);
+        final int e = text.getSpanEnd(span);
+        if (s < 0 || e < 0) return;
+        final MathSpan ns = MathSpan.create(newSource, getCurrentTextColor(), AndroidUtilities.dp(4 + SharedConfig.fontSize));
+        if (ns == null) return;
+        final boolean wasLocked = locked;
+        if (wasLocked) setLocked(false);
+        final SpannableString placeholder = new SpannableString(" ");
+        placeholder.setSpan(ns, 0, 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        final int f = Math.max(0, Math.min(s, length()));
+        final int t = Math.max(f, Math.min(e, length()));
+        text.replace(f, t, placeholder);
+        setSelection(Math.min(f + 1, length()));
+        if (wasLocked) setLocked(true);
+    }
 
     public interface Listener {
         default void onEnterPressed(RichEditText editText) {}
@@ -618,24 +640,7 @@ public class RichEditText extends EditTextCaption implements Theme.Colorable {
     }
 
     private void openMathEditor(MathSpan span) {
-        ChatAttachAlertRichLayout.showEditLatexSheet(getContext(), span.source, newSource -> {
-            if (TextUtils.isEmpty(newSource)) return;
-            final Editable text = getText();
-            final int s = text.getSpanStart(span);
-            final int e = text.getSpanEnd(span);
-            if (s < 0 || e < 0) return;
-            final MathSpan ns = MathSpan.create(newSource, getCurrentTextColor(), AndroidUtilities.dp(4 + SharedConfig.fontSize));
-            if (ns == null) return;
-            final boolean wasLocked = locked;
-            if (wasLocked) setLocked(false);
-            final SpannableString placeholder = new SpannableString(" ");
-            placeholder.setSpan(ns, 0, 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-            final int f = Math.max(0, Math.min(s, length()));
-            final int t = Math.max(f, Math.min(e, length()));
-            text.replace(f, t, placeholder);
-            setSelection(Math.min(f + 1, length()));
-            if (wasLocked) setLocked(true);
-        }, resourcesProvider);
+        ChatAttachAlertRichLayout.showEditLatexSheet(getContext(), span.source, newSource -> replaceMathSpan(span, newSource), resourcesProvider);
     }
 
     @Override

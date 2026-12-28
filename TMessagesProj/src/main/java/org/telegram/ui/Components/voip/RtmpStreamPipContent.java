@@ -60,6 +60,21 @@ import java.nio.ByteBuffer;
  * Closing the window never leaves the stream (the sheet or the call bar stay).
  */
 public class RtmpStreamPipContent implements PipContent, NotificationCenter.NotificationCenterDelegate {
+    public static void b(RtmpStreamPipContent owner, PipEglRenderer renderer, SurfaceTexture texture) {
+        owner.finishFloatingClose(renderer, texture);
+    }
+
+    private void finishFloatingClose(PipEglRenderer renderer, SurfaceTexture texture) {
+        if (renderer != null) {
+            renderer.release();
+        }
+        if (texture != null) {
+            texture.release();
+        }
+        // only now: the sheet has subscribed its own renderer meanwhile, the native video
+        // output is kept instead of being removed and added again
+        bindStream();
+    }
     private static final int PRIORITY = 10;
     /**
      * A live stream comes in parts of about a second: a gap of a couple of seconds is normal and
@@ -281,17 +296,7 @@ public class RtmpStreamPipContent implements PipContent, NotificationCenter.Noti
         final PipEglRenderer renderer = floatingRenderer;
         floatingRenderer = null;
         fanout.floating = null;
-        session.completeExpand(texture -> {
-            if (renderer != null) {
-                renderer.release();
-            }
-            if (texture != null) {
-                texture.release();
-            }
-            // only now: the sheet has subscribed its own renderer meanwhile, the native video
-            // output is kept instead of being removed and added again
-            bindStream();
-        });
+        session.completeExpand(texture -> finishFloatingClose(renderer, texture));
         notifyVisibility();
     }
 

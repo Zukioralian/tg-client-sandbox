@@ -93,6 +93,46 @@ import org.telegram.messenger.R.raw;
 import org.telegram.messenger.R.string;
 
 public class WalletKeysBackupFragment extends UniversalFragment implements NotificationCenter.NotificationCenterDelegate {
+    public static void N(WalletActivity walletFragment) {
+        if (BulletinFactory.canShowBulletin(walletFragment)) {
+            BulletinFactory.of(walletFragment)
+                .createSimpleBulletin(R.raw.contact_check, LocaleController.getString(R.string.WalletCreated), LocaleController.getString(R.string.WalletCreatedInfo))
+                .show();
+        }
+    }
+
+    public static void r(WalletKeysBackupFragment owner, BaseFragment previousFragment, String error) {
+        owner.onNewWalletCreated(previousFragment, error);
+    }
+
+    private void onNewWalletCreated(BaseFragment previousFragment, String error) {
+        if (error != null) {
+            BulletinFactory.of(WalletKeysBackupFragment.this).showForError(error);
+            return;
+        }
+        finishFragment();
+        if (previousFragment instanceof WalletActivity) {
+            AndroidUtilities.runOnUIThread(() -> N((WalletActivity) previousFragment), 300);
+        }
+    }
+
+    public static void B(WalletKeysBackupFragment owner, Utilities.Callback<String> done2, String error2) {
+        owner.onWalletImportResult(done2, error2);
+    }
+
+    private void onWalletImportResult(Utilities.Callback<String> done2, String error2) {
+        listView.adapter.update(true);
+        done2.run(error2);
+    }
+
+    public static void I(WalletKeysBackupFragment owner, tx6 replaceWallet, String error) {
+        owner.onReplacementBackupChecked(replaceWallet, error);
+    }
+
+    private void onReplacementBackupChecked(Runnable replaceWallet, String error) {
+        if (error != null) BulletinFactory.of(WalletKeysBackupFragment.this).showForError(error);
+        else replaceWallet.run();
+    }
 
     private final ArrayList<GramWallet.PreparedDisableBackup> preparedBackups = new ArrayList<>();
     private boolean destroyed;
@@ -617,23 +657,7 @@ public class WalletKeysBackupFragment extends UniversalFragment implements Notif
                                 BaseFragment previousFragment = getParentLayout() != null && getParentLayout().getFragmentStack().size() > 1
                                         ? getParentLayout().getFragmentStack().get(getParentLayout().getFragmentStack().size() - 2)
                                         : null;
-                                wallet.createNewWallet(error -> {
-                                    if (error != null) {
-                                        BulletinFactory.of(WalletKeysBackupFragment.this).showForError(error);
-                                        return;
-                                    }
-                                    finishFragment();
-                                    if (previousFragment instanceof WalletActivity) {
-                                        final BaseFragment walletFragment = previousFragment;
-                                        AndroidUtilities.runOnUIThread(() -> {
-                                            if (BulletinFactory.canShowBulletin(walletFragment)) {
-                                                BulletinFactory.of(walletFragment)
-                                                    .createSimpleBulletin(R.raw.contact_check, LocaleController.getString(R.string.WalletCreated), LocaleController.getString(R.string.WalletCreatedInfo))
-                                                    .show();
-                                            }
-                                        }, 300);
-                                    }
-                                });
+                                wallet.createNewWallet(error -> onNewWalletCreated(previousFragment, error));
                             })
                             .setNegativeButton(LocaleController.getString(R.string.WalletImportExisting), (di2, w2) -> {
                                 di2.dismiss();
@@ -642,10 +666,7 @@ public class WalletKeysBackupFragment extends UniversalFragment implements Notif
                             .show();
                     };
                     if (saveLocally && BuildVars.DEBUG_PRIVATE_VERSION) {
-                        wallet.makeSureSecretPhraseBackedUpLocally(error -> {
-                            if (error != null) BulletinFactory.of(WalletKeysBackupFragment.this).showForError(error);
-                            else replaceWallet.run();
-                        });
+                        wallet.makeSureSecretPhraseBackedUpLocally(error -> onReplacementBackupChecked(replaceWallet, error));
                     } else {
                         replaceWallet.run();
                     }
@@ -994,10 +1015,7 @@ public static void P(org.telegram.ui.ActionBar.AlertDialog p0, int p1) {
             return;
         }
         try (SecretPhrase imported = SecretPhrase.fromWords(displayedWords)) {
-            wallet.importWallet(true, false, imported, error2 -> {
-                fragment.listView.adapter.update(true);
-                done2.run(error2);
-            });
+            wallet.importWallet(true, false, imported, error2 -> B(fragment, done2, error2));
         }
     }
 }

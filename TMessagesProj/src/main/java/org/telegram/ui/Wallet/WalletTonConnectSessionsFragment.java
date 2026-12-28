@@ -59,6 +59,13 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
 public class WalletTonConnectSessionsFragment extends UniversalFragment implements NotificationCenter.NotificationCenterDelegate {
+    public static void g(WalletTonConnectSessionsFragment owner, TL_wallet.tonConnectSession session, Utilities.Callback<String> done) {
+        owner.disconnectSelectedSession(session, done);
+    }
+
+    private void disconnectSelectedSession(TL_wallet.tonConnectSession session, Utilities.Callback<String> done) {
+        GramWallet.getInstance(currentAccount).tonConnect.disconnectSession(session, done);
+    }
 
     public WalletTonConnectSessionsFragment() {
 
@@ -121,9 +128,7 @@ public class WalletTonConnectSessionsFragment extends UniversalFragment implemen
     public void onClick(UItem item, View view, int position, float x, float y) {
         if (item.object instanceof TL_wallet.tonConnectSession) {;
             final TL_wallet.tonConnectSession session = (TL_wallet.tonConnectSession) item.object;
-            openSessionSheet(getContext(), session, getResourceProvider(), done -> {
-                GramWallet.getInstance(currentAccount).tonConnect.disconnectSession(session, done);
-            });
+            openSessionSheet(getContext(), session, getResourceProvider(), done -> disconnectSelectedSession(session, done));
         }
     }
 

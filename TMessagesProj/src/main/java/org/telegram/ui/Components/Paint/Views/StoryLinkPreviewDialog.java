@@ -59,6 +59,24 @@ import org.telegram.ui.Stories.DarkThemeResourceProvider;
 import org.telegram.ui.Stories.recorder.PreviewView;
 
 public class StoryLinkPreviewDialog extends Dialog {
+    public static void a(StoryLinkPreviewDialog owner, View withoutView, Bitmap bitmap) {
+        owner.applyBlurBitmap(withoutView, bitmap);
+    }
+
+    private void applyBlurBitmap(View withoutView, Bitmap bitmap) {
+        if (withoutView != null) {
+            withoutView.setVisibility(View.VISIBLE);
+        }
+        blurBitmap = bitmap;
+
+        blurBitmapPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        blurBitmapPaint.setShader(blurBitmapShader = new BitmapShader(blurBitmap, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP));
+        ColorMatrix colorMatrix = new ColorMatrix();
+        AndroidUtilities.adjustSaturationColorMatrix(colorMatrix, Theme.isCurrentThemeDark() ? .08f : +.25f);
+        AndroidUtilities.adjustBrightnessColorMatrix(colorMatrix, Theme.isCurrentThemeDark() ? -.02f : -.07f);
+        blurBitmapPaint.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
+        blurMatrix = new Matrix();
+    }
 
     private final int currentAccount;
     private final Theme.ResourcesProvider resourcesProvider = new DarkThemeResourceProvider();
@@ -334,20 +352,7 @@ public class StoryLinkPreviewDialog extends Dialog {
         if (withoutView != null) {
             withoutView.setVisibility(View.INVISIBLE);
         }
-        AndroidUtilities.makeGlobalBlurBitmap(bitmap -> {
-            if (withoutView != null) {
-                withoutView.setVisibility(View.VISIBLE);
-            }
-            blurBitmap = bitmap;
-
-            blurBitmapPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-            blurBitmapPaint.setShader(blurBitmapShader = new BitmapShader(blurBitmap, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP));
-            ColorMatrix colorMatrix = new ColorMatrix();
-            AndroidUtilities.adjustSaturationColorMatrix(colorMatrix, Theme.isCurrentThemeDark() ? .08f : +.25f);
-            AndroidUtilities.adjustBrightnessColorMatrix(colorMatrix, Theme.isCurrentThemeDark() ? -.02f : -.07f);
-            blurBitmapPaint.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
-            blurMatrix = new Matrix();
-        }, 14);
+        AndroidUtilities.makeGlobalBlurBitmap(bitmap -> applyBlurBitmap(withoutView, bitmap), 14);
     }
 
     @Override

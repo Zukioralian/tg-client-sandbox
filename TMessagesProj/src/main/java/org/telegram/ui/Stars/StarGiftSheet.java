@@ -299,6 +299,68 @@ import org.telegram.messenger.R.string;
 import org.telegram.ui.Opexgram.ma2;
 
 public class StarGiftSheet extends BottomSheetWithRecyclerListView implements NotificationCenter.NotificationCenterDelegate {
+    public static void c1(StarGiftSheet owner, AlertDialog progressDialog, TL_stars.SavedStarGift savedGift) {
+        owner.onSavedGiftRepolled(progressDialog, savedGift);
+    }
+
+    private void onSavedGiftRepolled(AlertDialog progressDialog, TL_stars.SavedStarGift savedGift) {
+        if (savedGift != null) {
+            progressDialog.dismiss();
+            userStarGiftRepolled = true;
+            set(savedGift, null);
+            super.show();
+        } else {
+            progressDialog.dismiss();
+            final BaseFragment lastFragment = LaunchActivity.getSafeLastFragment();
+            if (lastFragment != null) {
+                BulletinFactory.of(lastFragment)
+                    .createSimpleBulletin(R.raw.error, getString(R.string.MessageNotFound))
+                    .ignoreDetach()
+                    .show();
+            }
+        }
+    }
+
+    public static void j1(StarGiftSheet owner, String username, TL_stars.starGiftUpgradePreview preview) {
+        owner.showUpgradePreview(username, preview);
+    }
+
+    private void showUpgradePreview(String username, TL_stars.starGiftUpgradePreview preview) {
+        if (preview == null) return;
+
+        topView.setPreviewingAttributes(preview.sample_attributes);
+        switchPage(PAGE_UPGRADE, false);
+
+        topView.setText(1, getString(R.string.Gift2LearnMoreTitle), formatString(R.string.Gift2LearnMoreText, username), null, null);
+
+        upgradeFeatureCells[0].setText(getString(R.string.Gift2UpgradeFeature1TextLearn));
+        upgradeFeatureCells[1].setText(getString(R.string.Gift2UpgradeFeature2TextLearn));
+        upgradeFeatureCells[2].setText(getString(R.string.Gift2UpgradeFeature3TextLearn));
+        checkboxLayout.setVisibility(View.GONE);
+        checkboxSeparator.setVisibility(View.GONE);
+
+        button.setFilled(true);
+        button.setText(getString(R.string.OK), false);
+        button.setSubText(null, false);
+        button.setOnClickListener(v -> dismiss());
+
+        show();
+    }
+
+    public static void n4(Long selectedId, StarGiftSheet owner, GiftRecipientSheet[] sheet) {
+        owner.onWalletRecipientSelected(sheet, selectedId);
+    }
+
+    private void onWalletRecipientSelected(GiftRecipientSheet[] sheet, Long selectedId) {
+        if (selectedId == GiftRecipientSheet.OPTION_MY_GIFTS) {
+            openMoveToMyGiftsAlert(sheet[0]);
+            return;
+        }
+        if (selectedId == GiftRecipientSheet.OPTION_FRAGMENT || selectedId == GiftRecipientSheet.OPTION_MY_WALLET) {
+            return;
+        }
+        openWalletTransferAlert(selectedId, sheet[0]);
+    }
     public static void p3(StarGiftSheet owner, org.telegram.ui.Opexgram.fl5 done, TLObject response, TLRPC.TL_error error) {
         org.telegram.messenger.AndroidUtilities.runOnUIThread(new org.telegram.ui.Opexgram.js5(owner, response, done, error, (byte) 5));
     }
@@ -6252,27 +6314,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
     private boolean isLearnMore;
     public void openAsLearnMore(long gift_id, String username) {
         isLearnMore = true;
-        StarsController.getInstance(currentAccount).getStarGiftPreview(gift_id, preview -> {
-            if (preview == null) return;
-
-            topView.setPreviewingAttributes(preview.sample_attributes);
-            switchPage(PAGE_UPGRADE, false);
-
-            topView.setText(1, getString(R.string.Gift2LearnMoreTitle), formatString(R.string.Gift2LearnMoreText, username), null, null);
-
-            upgradeFeatureCells[0].setText(getString(R.string.Gift2UpgradeFeature1TextLearn));
-            upgradeFeatureCells[1].setText(getString(R.string.Gift2UpgradeFeature2TextLearn));
-            upgradeFeatureCells[2].setText(getString(R.string.Gift2UpgradeFeature3TextLearn));
-            checkboxLayout.setVisibility(View.GONE);
-            checkboxSeparator.setVisibility(View.GONE);
-
-            button.setFilled(true);
-            button.setText(getString(R.string.OK), false);
-            button.setSubText(null, false);
-            button.setOnClickListener(v -> dismiss());
-
-            show();
-        });
+        StarsController.getInstance(currentAccount).getStarGiftPreview(gift_id, preview -> showUpgradePreview(username, preview));
     }
 
     private long getDialogId() {
@@ -6849,23 +6891,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
                     final AlertDialog progressDialog = new AlertDialog(getContext(), AlertDialog.ALERT_TYPE_SPINNER);
                     progressDialog.showDelayed(500);
 
-                    StarsController.getInstance(currentAccount).getUserStarGift(getInputStarGift(), savedGift -> {
-                        if (savedGift != null) {
-                            progressDialog.dismiss();
-                            userStarGiftRepolled = true;
-                            set(savedGift, null);
-                            super.show();
-                        } else {
-                            progressDialog.dismiss();
-                            final BaseFragment lastFragment = LaunchActivity.getSafeLastFragment();
-                            if (lastFragment != null) {
-                                BulletinFactory.of(lastFragment)
-                                    .createSimpleBulletin(R.raw.error, getString(R.string.MessageNotFound))
-                                    .ignoreDetach()
-                                    .show();
-                            }
-                        }
-                    });
+                    StarsController.getInstance(currentAccount).getUserStarGift(getInputStarGift(), savedGift -> onSavedGiftRepolled(progressDialog, savedGift));
                     return;
                 }
             }
@@ -7992,16 +8018,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         final GiftRecipientSheet.Transfer transfer = new GiftRecipientSheet.Transfer();
         transfer.title = getString(R.string.Gift2TransferShort);
         transfer.myGiftsOption = true;
-        transfer.onSelected = selectedId -> {
-            if (selectedId == GiftRecipientSheet.OPTION_MY_GIFTS) {
-                openMoveToMyGiftsAlert(sheet[0]);
-                return;
-            }
-            if (selectedId == GiftRecipientSheet.OPTION_FRAGMENT || selectedId == GiftRecipientSheet.OPTION_MY_WALLET) {
-                return;
-            }
-            openWalletTransferAlert(selectedId, sheet[0]);
-        };
+        transfer.onSelected = selectedId -> onWalletRecipientSelected(sheet, selectedId);
         sheet[0] = GiftRecipientSheet.createTransfer(getContext(), currentAccount, BirthdayController.getInstance(currentAccount).getState(), transfer, resourcesProvider);
         sheet[0].show();
     }
@@ -9906,6 +9923,20 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
     }
 
     public static class ResaleBuyTransferAlert {
+        public static void b(ResaleBuyTransferAlert owner, AmountUtils.Currency currency, TLRPC.TL_payments_paymentFormStarGift form) {
+            owner.onCurrencyFormLoaded(currency, form);
+        }
+
+        private void onCurrencyFormLoaded(AmountUtils.Currency currency, TLRPC.TL_payments_paymentFormStarGift form) {
+            if (lastPositiveButtonProgress != null && currency == selectedCurrency) {
+                lastPositiveButtonProgress.end();
+            }
+            loadingForms.remove(currency);
+            if (form != null) {
+                forms.put(currency, new PaymentFormState(currency, form));
+                onUpdateCurrency(true);
+            }
+        }
         public final TL_stars.TL_starGiftUnique gift;
         public final Context context;
         public final int currentAccount;
@@ -10170,16 +10201,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
                 lastPositiveButtonProgress.init();
 
                 if (loadingForms.add(currency)) {
-                    StarsController.getInstance(currentAccount, currency).getResellingGiftForm(gift, dialogId, giftMessage, hideMyName, form -> {
-                        if (lastPositiveButtonProgress != null && currency == selectedCurrency) {
-                            lastPositiveButtonProgress.end();
-                        }
-                        loadingForms.remove(currency);
-                        if (form != null) {
-                            forms.put(currency, new PaymentFormState(currency, form));
-                            onUpdateCurrency(true);
-                        }
-                    });
+                    StarsController.getInstance(currentAccount, currency).getResellingGiftForm(gift, dialogId, giftMessage, hideMyName, form -> onCurrencyFormLoaded(currency, form));
                 }
             }
         }

@@ -155,6 +155,17 @@ import org.telegram.ui.Opexgram.dl5;
 import org.telegram.ui.Opexgram.js5;
 
 public class SettingsActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate, ImageUpdater.ImageUpdaterDelegate, MainTabsActivity.TabFragmentDelegate, FactorAnimator.Target {
+    public static void u(SettingsActivity owner, TLRPC.TL_attachMenuBot attachMenuBot, Boolean allowSendMessage) {
+        owner.enableAttachMenuBot(attachMenuBot, allowSendMessage);
+    }
+
+    private void enableAttachMenuBot(TLRPC.TL_attachMenuBot attachMenuBot, Boolean allowSendMessage) {
+        TLRPC.TL_messages_toggleBotInAttachMenu botRequest = new TLRPC.TL_messages_toggleBotInAttachMenu();
+        botRequest.bot = MessagesController.getInstance(currentAccount).getInputUser(attachMenuBot.bot_id);
+        botRequest.enabled = true;
+        botRequest.write_allowed = true;
+        ConnectionsManager.getInstance(currentAccount).sendRequest(botRequest, (response2, error2) -> AndroidUtilities.runOnUIThread(() -> launchAttachMenuBot(attachMenuBot)), ConnectionsManager.RequestFlagInvokeAfter | ConnectionsManager.RequestFlagFailOnServerErrors);
+    }
     public static void m(SettingsActivity owner, ArrayList<UItem> items, UniversalAdapter adapter) {
         owner.fillItems(items, adapter);
     }
@@ -887,13 +898,7 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
         if (item.object instanceof TLRPC.TL_attachMenuBot) {
             TLRPC.TL_attachMenuBot attachMenuBot = (TLRPC.TL_attachMenuBot) item.object;
             if (attachMenuBot.inactive || attachMenuBot.side_menu_disclaimer_needed) {
-                WebAppDisclaimerAlert.show(getContext(), (allowSendMessage) -> {
-                    TLRPC.TL_messages_toggleBotInAttachMenu botRequest = new TLRPC.TL_messages_toggleBotInAttachMenu();
-                    botRequest.bot = MessagesController.getInstance(currentAccount).getInputUser(attachMenuBot.bot_id);
-                    botRequest.enabled = true;
-                    botRequest.write_allowed = true;
-                    ConnectionsManager.getInstance(currentAccount).sendRequest(botRequest, (response2, error2) -> AndroidUtilities.runOnUIThread(() -> launchAttachMenuBot(attachMenuBot)), ConnectionsManager.RequestFlagInvokeAfter | ConnectionsManager.RequestFlagFailOnServerErrors);
-                }, null, null);
+                WebAppDisclaimerAlert.show(getContext(), (allowSendMessage) -> enableAttachMenuBot(attachMenuBot, allowSendMessage), null, null);
             } else {
                 LaunchActivity.showAttachMenuBot(LaunchActivity.instance, currentAccount, attachMenuBot, null, true);
             }

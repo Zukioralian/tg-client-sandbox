@@ -50,6 +50,19 @@ import java.util.Arrays;
 import java.util.List;
 
 public class WalletImportFragment extends BaseFragment {
+    public static void g(WalletImportFragment owner, GramWallet wallet, String error) {
+        owner.onLocalImportFinished(wallet, error);
+    }
+
+    private void onLocalImportFinished(GramWallet wallet, String error) {
+        importButton.setLoading(false);
+        if (error != null) {
+            BulletinFactory.of(this).showForError(error);
+            return;
+        }
+        finishFragment();
+        wallet.notifyUpdate();
+    }
 
     private int currentCount = 12;
 
@@ -308,15 +321,7 @@ public class WalletImportFragment extends BaseFragment {
                     return;
                 } else {
                     final GramWallet wallet = GramWallet.getInstance(currentAccount);
-                    wallet.storage.init(UserConfig.getInstance(currentAccount).getClientUserId(), publicKey, phrase, error -> {
-                        importButton.setLoading(false);
-                        if (error != null) {
-                            BulletinFactory.of(this).showForError(error);
-                            return;
-                        }
-                        finishFragment();
-                        wallet.notifyUpdate();
-                    });
+                    wallet.storage.init(UserConfig.getInstance(currentAccount).getClientUserId(), publicKey, phrase, error -> onLocalImportFinished(wallet, error));
                     return;
                 }
             }

@@ -152,6 +152,39 @@ import org.telegram.ui.PeerColorActivity;
 import org.telegram.ui.ThemeActivity;
 
 public class ThemeActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
+    public static void g(ThemeActivity owner, AtomicReference<Dialog> dialogRef, Boolean granted) {
+        owner.onScoPermissionResult(dialogRef, granted);
+    }
+
+    private void onScoPermissionResult(AtomicReference<Dialog> dialogRef, Boolean granted) {
+        if (!granted) {
+            SharedConfig.recordViaSco = false;
+            SharedConfig.saveConfig();
+            updateRecordViaSco = true;
+            dialogRef.get().dismiss();
+
+            if (listView != null && listView.isAttachedToWindow()) {
+                RecyclerView.ViewHolder holder = listView.findViewHolderForAdapterPosition(bluetoothScoRow);
+                if (holder != null) {
+                    listAdapter.onBindViewHolder(holder, bluetoothScoRow);
+                }
+            }
+        }
+    }
+
+    public static void s(ThemeActivity owner, Runnable set, Boolean passed) {
+        owner.onAgeVerificationResult(set, passed);
+    }
+
+    private void onAgeVerificationResult(Runnable set, Boolean passed) {
+        if (passed) {
+            set.run();
+        } else {
+            BulletinFactory.of(this)
+                .createSimpleBulletin(R.raw.error, getString(R.string.AgeVerificationFailedTitle), getString(R.string.AgeVerificationFailedText))
+                .show();
+        }
+    }
 
     public final static int THEME_TYPE_BASIC = 0;
     public final static int THEME_TYPE_NIGHT = 1;
@@ -1412,21 +1445,7 @@ public class ThemeActivity extends BaseFragment implements NotificationCenter.No
                 ThemeBind.selectorBackground(cell, Theme.createSelectorDrawable(Theme.getColor(Theme.key_listSelector), Theme.RIPPLE_MASK_ALL), null, ThemeBind.of(Theme.key_listSelector));
                 linearLayout.addView(cell);
                 cell.setOnClickListener(v -> {
-                    PermissionRequest.ensurePermission(R.raw.permission_request_microphone, R.string.PermissionNoBluetoothWithHint, Manifest.permission.BLUETOOTH_CONNECT, granted -> {
-                        if (!granted) {
-                            SharedConfig.recordViaSco = false;
-                            SharedConfig.saveConfig();
-                            updateRecordViaSco = true;
-                            dialogRef.get().dismiss();
-
-                            if (listView != null && listView.isAttachedToWindow()) {
-                                RecyclerView.ViewHolder holder = listView.findViewHolderForAdapterPosition(bluetoothScoRow);
-                                if (holder != null) {
-                                    listAdapter.onBindViewHolder(holder, bluetoothScoRow);
-                                }
-                            }
-                        }
-                    });
+                    PermissionRequest.ensurePermission(R.raw.permission_request_microphone, R.string.PermissionNoBluetoothWithHint, Manifest.permission.BLUETOOTH_CONNECT, granted -> onScoPermissionResult(dialogRef, granted));
 
                     SharedConfig.recordViaSco = true;
                     SharedConfig.saveConfig();
@@ -1464,15 +1483,7 @@ public class ThemeActivity extends BaseFragment implements NotificationCenter.No
                             .setTitle(getString(R.string.ConfirmSensitiveContentTitle))
                             .setMessage(getString(R.string.ConfirmSensitiveContentText))
                             .setPositiveButton(getString(R.string.Confirm), (di, w) -> {
-                                verifyAge(getContext(), currentAccount, passed -> {
-                                    if (passed) {
-                                        set.run();
-                                    } else {
-                                        BulletinFactory.of(this)
-                                            .createSimpleBulletin(R.raw.error, getString(R.string.AgeVerificationFailedTitle), getString(R.string.AgeVerificationFailedText))
-                                            .show();
-                                    }
-                                }, getResourceProvider());
+                                verifyAge(getContext(), currentAccount, passed -> onAgeVerificationResult(set, passed), getResourceProvider());
                             })
                             .setNegativeButton(getString(R.string.Cancel), null)
                             .create()

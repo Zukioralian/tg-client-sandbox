@@ -54,7 +54,7 @@ public final /* synthetic */ class q0 implements View.OnClickListener {
                 AcquiredGiftsSheet.n0((AcquiredGiftsSheet) obj, view);
                 break;
             case 3:
-                ((ActionBarMenu) obj).lambda$addItemAt$0(view);
+                ActionBarMenu.a((ActionBarMenu) obj, view);
                 break;
             case 4:
                 ActiveGiftAuctionsHintCell.a((ActiveGiftAuctionsHintCell) obj, view);

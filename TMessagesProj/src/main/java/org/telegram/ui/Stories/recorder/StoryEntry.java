@@ -74,6 +74,17 @@ import org.telegram.ui.Opexgram.n20;
 import org.telegram.ui.Opexgram.w66;
 
 public class StoryEntry {
+    public static void m(StoryEntry owner, Runnable done, int[] colors) {
+        owner.onGradientColors(done, colors);
+    }
+
+    private void onGradientColors(Runnable done, int[] colors) {
+        gradientTopColor = colors[0];
+        gradientBottomColor = colors[1];
+        if (done != null) {
+            done.run();
+        }
+    }
     public static Bitmap o(File file, BitmapFactory.Options options) {
         return BitmapFactory.decodeFile(file.getPath(), options);
     }
@@ -1168,13 +1179,7 @@ public class StoryEntry {
                     });
                 }
             } else if (thumbPathBitmap != null) {
-                DominantColors.getColors(true, thumbPathBitmap, true, colors -> {
-                    gradientTopColor = colors[0];
-                    gradientBottomColor = colors[1];
-                    if (done != null) {
-                        done.run();
-                    }
-                });
+                DominantColors.getColors(true, thumbPathBitmap, true, colors -> onGradientColors(done, colors));
             }
         }
     }

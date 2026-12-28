@@ -139,18 +139,7 @@ public class ActionBarMenu extends LinearLayout {
             }
             addView(menuItem, index, new LinearLayout.LayoutParams(width, ViewGroup.LayoutParams.MATCH_PARENT));
         }
-        menuItem.setOnClickListener(view -> {
-            ActionBarMenuItem item = (ActionBarMenuItem) view;
-            if (item.hasSubMenu()) {
-                if (parentActionBar.actionBarMenuOnItemClick.canOpenMenu()) {
-                    item.toggleSubMenu();
-                }
-            } else if (item.isSearchField()) {
-                parentActionBar.onSearchFieldVisibilityChanged(item.toggleSearch(true));
-            } else {
-                onItemClick((Integer) view.getTag());
-            }
-        });
+        menuItem.setOnClickListener(this::onMenuItemClicked);
         if (title != null) {
             menuItem.setContentDescription(title);
         }
@@ -718,7 +707,11 @@ public class ActionBarMenu extends LinearLayout {
     }
 
 
-        public /* synthetic */ void lambda$addItemAt$0(View view) {
+    public static void a(ActionBarMenu owner, View view) {
+        owner.onMenuItemClicked(view);
+    }
+
+    private void onMenuItemClicked(View view) {
         ActionBarMenuItem actionBarMenuItem = (ActionBarMenuItem) view;
         if (actionBarMenuItem.hasSubMenu()) {
             if (this.parentActionBar.actionBarMenuOnItemClick.canOpenMenu()) {
