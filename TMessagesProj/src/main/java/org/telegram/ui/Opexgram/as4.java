@@ -117,7 +117,7 @@ public final /* synthetic */ class as4 implements Runnable {
                 ((ProfileBirthdayEffect) obj).lambda$onDraw$0();
                 break;
             case 21:
-                ((ProfileBirthdayEffect.BirthdayEffectFetcher) obj).lambda$new$2();
+                ProfileBirthdayEffect.BirthdayEffectFetcher.a((ProfileBirthdayEffect.BirthdayEffectFetcher) obj);
                 break;
             case 22:
                 ((ProfilePremiumCell) obj).invalidate();

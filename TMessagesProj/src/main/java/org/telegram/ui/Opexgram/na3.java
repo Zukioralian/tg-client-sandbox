@@ -18,61 +18,61 @@ public final /* synthetic */ class na3 implements Runnable {
         MediaDataController mediaDataController = this.b;
         switch (b) {
             case 0:
-                mediaDataController.lambda$fetchEmojiStatuses$232();
+                MediaDataController.j(mediaDataController);
                 break;
             case 1:
-                mediaDataController.lambda$processLoadedMenuBots$5();
+                MediaDataController.v0(mediaDataController);
                 break;
             case 2:
-                mediaDataController.lambda$fetchEmojiStatuses$234();
+                MediaDataController.B(mediaDataController);
                 break;
             case 3:
-                mediaDataController.lambda$processLoadedPremiumPromo$9();
+                MediaDataController.Y(mediaDataController);
                 break;
             case 4:
-                mediaDataController.lambda$cleanupStickerSetCache$39();
+                MediaDataController.k3(mediaDataController);
                 break;
             case 5:
-                mediaDataController.lambda$cleanup$2();
+                MediaDataController.J0(mediaDataController);
                 break;
             case 6:
-                mediaDataController.lambda$loadHints$146();
+                MediaDataController.Q(mediaDataController);
                 break;
             case 7:
-                mediaDataController.lambda$addRecentSticker$20();
+                MediaDataController.w1(mediaDataController);
                 break;
             case 8:
-                mediaDataController.lambda$processLoadedReactions$15();
+                MediaDataController.q(mediaDataController);
                 break;
             case 9:
-                mediaDataController.lambda$clearRecentEmojiStatuses$231();
+                MediaDataController.K0(mediaDataController);
                 break;
             case 10:
-                mediaDataController.lambda$fetchNewEmojiKeywords$212();
+                MediaDataController.d1(mediaDataController);
                 break;
             case 11:
-                mediaDataController.lambda$loadDraftsIfNeed$187();
+                MediaDataController.o0(mediaDataController);
                 break;
             case 12:
-                mediaDataController.lambda$loadDraftsIfNeed$188();
+                MediaDataController.L3(mediaDataController);
                 break;
             case 13:
-                mediaDataController.lambda$clearRecentStickers$17();
+                MediaDataController.w0(mediaDataController);
                 break;
             case 14:
-                mediaDataController.lambda$loadHints$145();
+                MediaDataController.c2(mediaDataController);
                 break;
             case 15:
-                mediaDataController.lambda$loadReactions$12();
+                MediaDataController.t1(mediaDataController);
                 break;
             case 16:
-                mediaDataController.lambda$loadAttachMenuBots$3();
+                MediaDataController.e1(mediaDataController);
                 break;
             case 17:
-                mediaDataController.lambda$clearTopPeers$149();
+                MediaDataController.W1(mediaDataController);
                 break;
             default:
-                mediaDataController.lambda$loadPremiumPromo$7();
+                MediaDataController.F3(mediaDataController);
                 break;
         }
     }

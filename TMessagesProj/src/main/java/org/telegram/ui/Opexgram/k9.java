@@ -26,10 +26,10 @@ public final /* synthetic */ class k9 implements Runnable {
         AlertsCreator.ThemedCursorEditText themedCursorEditText = this.b;
         switch (b) {
             case 0:
-                AlertsCreator.lambda$createThemeCreateDialog$241(themedCursorEditText, alertDialog, baseFragment);
+                AlertsCreator.S0(themedCursorEditText, alertDialog, baseFragment);
                 break;
             default:
-                AlertsCreator.processCreate(themedCursorEditText, alertDialog, baseFragment);
+                AlertsCreator.k(themedCursorEditText, alertDialog, baseFragment);
                 break;
         }
     }

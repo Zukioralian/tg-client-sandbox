@@ -8430,6 +8430,14 @@ public class AlertsCreator {
         });
     }
 
+    public static void S0(ThemedCursorEditText editText, AlertDialog dialog, BaseFragment fragment) {
+        AndroidUtilities.runOnUIThread(new org.telegram.ui.Opexgram.k9(editText, dialog, fragment, (byte) 1));
+    }
+
+    public static void k(ThemedCursorEditText editText, AlertDialog dialog, BaseFragment fragment) {
+        processCreate(editText, dialog, fragment);
+    }
+
     private static void processCreate(EditTextBoldCursor editText, AlertDialog alertDialog, BaseFragment fragment) {
         if (fragment == null || fragment.getParentActivity() == null) {
             return;

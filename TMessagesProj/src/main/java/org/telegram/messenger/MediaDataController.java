@@ -555,12 +555,7 @@ public class MediaDataController extends BaseController {
         inlineBots.clear();
         guestBots.clear();
         webapps.clear();
-        AndroidUtilities.runOnUIThread(() -> {
-            getNotificationCenter().postNotificationName(NotificationCenter.reloadHints);
-            getNotificationCenter().postNotificationName(NotificationCenter.reloadInlineHints);
-            getNotificationCenter().postNotificationName(NotificationCenter.reloadGuestBotHints);
-            getNotificationCenter().postNotificationName(NotificationCenter.reloadWebappsHints);
-        });
+        AndroidUtilities.runOnUIThread(() -> J0(this));
 
         drafts.clear();
         draftMessages.clear();
@@ -678,41 +673,7 @@ public class MediaDataController extends BaseController {
     public void loadAttachMenuBots(boolean cache, boolean force, Runnable onDone) {
         isLoadingMenuBots = true;
         if (cache) {
-            getMessagesStorage().getStorageQueue().postRunnable(() -> {
-                SQLiteCursor c = null;
-                long hash = 0;
-                int date = 0;
-                TLRPC.TL_attachMenuBots bots = null;
-                try {
-                    c = getMessagesStorage().getDatabase().queryFinalized("SELECT data, hash, date FROM attach_menu_bots");
-                    if (c.next()) {
-                        NativeByteBuffer data = c.byteBufferValue(0);
-                        if (data != null) {
-                            TLRPC.AttachMenuBots attachMenuBots = TLRPC.TL_attachMenuBots.TLdeserialize(data, data.readInt32(false), true);
-                            if (attachMenuBots instanceof TLRPC.TL_attachMenuBots) {
-                                bots = (TLRPC.TL_attachMenuBots) attachMenuBots;
-                            }
-                            data.reuse();
-                        }
-                        hash = c.longValue(1);
-                        date = c.intValue(2);
-                    }
-                    if (bots != null) {
-                        ArrayList<Long> usersToLoad = new ArrayList<>();
-                        for (int i = 0; i < bots.bots.size(); i++) {
-                            usersToLoad.add(bots.bots.get(i).bot_id);
-                        }
-                        bots.users.addAll(getMessagesStorage().getUsers(usersToLoad));
-                    }
-                } catch (Exception e) {
-                    FileLog.e(e, false);
-                } finally {
-                    if (c != null) {
-                        c.dispose();
-                    }
-                }
-                processLoadedMenuBots(bots, hash, date, true);
-            });
+            getMessagesStorage().getStorageQueue().postRunnable(() -> e1(this));
         } else {
             TLRPC.TL_messages_getAttachMenuBots req = new TLRPC.TL_messages_getAttachMenuBots();
             req.hash = force ? 0 : menuBotsUpdateHash;
@@ -800,29 +761,7 @@ public class MediaDataController extends BaseController {
     public void loadPremiumPromo(boolean cache) {
         isLoadingPremiumPromo = true;
         if (cache) {
-            getMessagesStorage().getStorageQueue().postRunnable(() -> {
-                SQLiteCursor c = null;
-                int date = 0;
-                TLRPC.TL_help_premiumPromo premiumPromo = null;
-                try {
-                    c = getMessagesStorage().getDatabase().queryFinalized("SELECT data, date FROM premium_promo");
-                    if (c.next()) {
-                        NativeByteBuffer data = c.byteBufferValue(0);
-                        if (data != null) {
-                            premiumPromo = TLRPC.TL_help_premiumPromo.TLdeserialize(data, data.readInt32(false), true);
-                            data.reuse();
-                        }
-                        date = c.intValue(1);
-                    }
-                } catch (Exception e) {
-                    FileLog.e(e, false);
-                } finally {
-                    if (c != null) {
-                        c.dispose();
-                    }
-                }
-                processLoadedPremiumPromo(premiumPromo, date, true);
-            });
+            getMessagesStorage().getStorageQueue().postRunnable(() -> F3(this));
         } else {
             TLRPC.TL_help_getPremiumPromo req = new TLRPC.TL_help_getPremiumPromo();
             getConnectionsManager().sendRequest(req, (response, error) -> {
@@ -891,41 +830,7 @@ public class MediaDataController extends BaseController {
     public void loadReactions(boolean cache, Integer lastHash) {
         isLoadingReactions = true;
         if (cache) {
-            getMessagesStorage().getStorageQueue().postRunnable(() -> {
-                SQLiteCursor c = null;
-                int hash = 0;
-                int date = 0;
-                List<TLRPC.TL_availableReaction> reactions = null;
-                try {
-                    c = getMessagesStorage().getDatabase().queryFinalized("SELECT data, hash, date FROM reactions");
-                    if (c.next()) {
-                        NativeByteBuffer data = c.byteBufferValue(0);
-                        if (data != null) {
-                            int count = data.readInt32(false);
-                            reactions = new ArrayList<>(count);
-                            for (int i = 0; i < count; i++) {
-                                TLRPC.TL_availableReaction react = TLRPC.TL_availableReaction.TLdeserialize(data, data.readInt32(false), true);
-                                reactions.add(react);
-                            }
-                            data.reuse();
-                        }
-                        hash = c.intValue(1);
-                        date = c.intValue(2);
-                    }
-                } catch (Exception e) {
-                    FileLog.e(e, false);
-                } finally {
-                    if (c != null) {
-                        c.dispose();
-                    }
-                }
-                List<TLRPC.TL_availableReaction> finalReactions = reactions;
-                int finalHash = hash;
-                int finalDate = date;
-                AndroidUtilities.runOnUIThread(() -> {
-                    processLoadedReactions(finalReactions, finalHash, finalDate, true);
-                });
-            });
+            getMessagesStorage().getStorageQueue().postRunnable(() -> t1(this));
         } else {
             TLRPC.TL_messages_getAvailableReactions req = new TLRPC.TL_messages_getAvailableReactions();
             req.hash = lastHash != null ? lastHash : reactionsUpdateHash;
@@ -958,10 +863,7 @@ public class MediaDataController extends BaseController {
         }
         reactionsUpdateDate = date;
         if (reactions != null) {
-            AndroidUtilities.runOnUIThread(() -> {
-                preloadDefaultReactions();
-                NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.reactionsDidLoad);
-            });
+            AndroidUtilities.runOnUIThread(() -> q(this));
         }
 
         isLoadingReactions = false;
@@ -1092,13 +994,7 @@ public class MediaDataController extends BaseController {
         TLRPC.TL_messages_clearRecentStickers req = new TLRPC.TL_messages_clearRecentStickers();
         getConnectionsManager().sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
             if (response instanceof TLRPC.TL_boolTrue) {
-                getMessagesStorage().getStorageQueue().postRunnable(() -> {
-                    try {
-                        getMessagesStorage().getDatabase().executeFast("DELETE FROM web_recent_v3 WHERE type = " + 3).stepThis().dispose();
-                    } catch (Exception e) {
-                        FileLog.e(e);
-                    }
-                });
+                getMessagesStorage().getStorageQueue().postRunnable(() -> w0(this));
 
                 recentStickers[TYPE_IMAGE].clear();
                 NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.recentDocumentsDidLoad, false, TYPE_IMAGE);
@@ -1674,14 +1570,7 @@ public class MediaDataController extends BaseController {
             return;
         }
         cleanedupStickerSetCache = true;
-        getMessagesStorage().getStorageQueue().postRunnable(() -> {
-            try {
-                final long minDate = (System.currentTimeMillis() - 1000 * 60 * 60 * 24 * 7);
-                getMessagesStorage().getDatabase().executeFast("DELETE FROM stickersets2 WHERE date < " + minDate).stepThis().dispose();
-            } catch (Exception e) {
-                FileLog.e(e);
-            }
-        });
+        getMessagesStorage().getStorageQueue().postRunnable(() -> k3(this));
     }
 
     private void saveStickerSetIntoCache(TLRPC.TL_messages_stickerSet set) {
@@ -5365,75 +5254,7 @@ public class MediaDataController extends BaseController {
                 return;
             }
             loading = true;
-            getMessagesStorage().getStorageQueue().postRunnable(() -> {
-                ArrayList<TLRPC.TL_topPeer> hintsNew = new ArrayList<>();
-                ArrayList<TLRPC.TL_topPeer> inlineBotsNew = new ArrayList<>();
-                ArrayList<TLRPC.TL_topPeer> guestsBotsNew = new ArrayList<>();
-                ArrayList<TLRPC.TL_topPeer> webappsNew = new ArrayList<>();
-                ArrayList<TLRPC.User> users = new ArrayList<>();
-                ArrayList<TLRPC.Chat> chats = new ArrayList<>();
-                long selfUserId = getUserConfig().getClientUserId();
-                try {
-                    ArrayList<Long> usersToLoad = new ArrayList<>();
-                    ArrayList<Long> chatsToLoad = new ArrayList<>();
-                    SQLiteCursor cursor = getMessagesStorage().getDatabase().queryFinalized("SELECT did, type, rating FROM chat_hints WHERE 1 ORDER BY rating DESC");
-                    while (cursor.next()) {
-                        long did = cursor.longValue(0);
-                        if (did == selfUserId) {
-                            continue;
-                        }
-                        int type = cursor.intValue(1);
-                        TLRPC.TL_topPeer peer = new TLRPC.TL_topPeer();
-                        peer.rating = cursor.doubleValue(2);
-                        if (did > 0) {
-                            peer.peer = new TLRPC.TL_peerUser();
-                            peer.peer.user_id = did;
-                            usersToLoad.add(did);
-                        } else {
-                            peer.peer = new TLRPC.TL_peerChat();
-                            peer.peer.chat_id = -did;
-                            chatsToLoad.add(-did);
-                        }
-                        if (type == 0) {
-                            hintsNew.add(peer);
-                        } else if (type == TOP_PEER_TYPE_BOT_INLINE) {
-                            inlineBotsNew.add(peer);
-                        } else if (type == 2) {
-                            webappsNew.add(peer);
-                        } else if (type == TOP_PEER_TYPE_BOT_GUEST) {
-                            guestsBotsNew.add(peer);
-                        }
-                    }
-                    cursor.dispose();
-                    if (!usersToLoad.isEmpty()) {
-                        getMessagesStorage().getUsersInternal(usersToLoad, users);
-                    }
-
-                    if (!chatsToLoad.isEmpty()) {
-                        getMessagesStorage().getChatsInternal(TextUtils.join(",", chatsToLoad), chats);
-                    }
-                    AndroidUtilities.runOnUIThread(() -> {
-                        getMessagesController().putUsers(users, true);
-                        getMessagesController().putChats(chats, true);
-                        loading = false;
-                        loaded = true;
-                        hints = hintsNew;
-                        inlineBots = inlineBotsNew;
-                        guestBots = guestsBotsNew;
-                        webapps = webappsNew;
-                        buildShortcuts();
-                        getNotificationCenter().postNotificationName(NotificationCenter.reloadHints);
-                        getNotificationCenter().postNotificationName(NotificationCenter.reloadInlineHints);
-                        getNotificationCenter().postNotificationName(NotificationCenter.reloadGuestBotHints);
-                        getNotificationCenter().postNotificationName(NotificationCenter.reloadWebappsHints);
-                        if (Math.abs(getUserConfig().lastHintsSyncTime - (int) (System.currentTimeMillis() / 1000)) >= 24 * 60 * 60 || BuildVars.DEBUG_PRIVATE_VERSION) {
-                            loadHints(false);
-                        }
-                    });
-                } catch (Exception e) {
-                    FileLog.e(e);
-                }
-            });
+            getMessagesStorage().getStorageQueue().postRunnable(() -> c2(this));
             loaded = true;
         } else {
             loading = true;
@@ -5518,11 +5339,7 @@ public class MediaDataController extends BaseController {
                             state.dispose();
 
                             getMessagesStorage().getDatabase().commitTransaction();
-                            AndroidUtilities.runOnUIThread(() -> {
-                                getUserConfig().suggestContacts = true;
-                                getUserConfig().lastHintsSyncTime = (int) (System.currentTimeMillis() / 1000);
-                                getUserConfig().saveConfig(false);
-                            });
+                            AndroidUtilities.runOnUIThread(() -> Q(this));
                         } catch (Exception e) {
                             FileLog.e(e);
                         }
@@ -5546,13 +5363,7 @@ public class MediaDataController extends BaseController {
         getNotificationCenter().postNotificationName(NotificationCenter.reloadInlineHints);
         getNotificationCenter().postNotificationName(NotificationCenter.reloadGuestBotHints);
         getNotificationCenter().postNotificationName(NotificationCenter.reloadWebappsHints);
-        getMessagesStorage().getStorageQueue().postRunnable(() -> {
-            try {
-                getMessagesStorage().getDatabase().executeFast("DELETE FROM chat_hints WHERE 1").stepThis().dispose();
-            } catch (Exception ignore) {
-
-            }
-        });
+        getMessagesStorage().getStorageQueue().postRunnable(() -> W1(this));
         buildShortcuts();
     }
 
@@ -8159,12 +7970,7 @@ public class MediaDataController extends BaseController {
                 AndroidUtilities.runOnUIThread(() -> loadingDrafts = false);
             } else {
                 getMessagesController().processUpdates((TLRPC.Updates) response, false);
-                AndroidUtilities.runOnUIThread(() -> {
-                    loadingDrafts = false;
-                    UserConfig userConfig = getUserConfig();
-                    userConfig.draftsLoaded = true;
-                    userConfig.saveConfig(false);
-                });
+                AndroidUtilities.runOnUIThread(() -> L3(this));
             }
         });
     }
@@ -9900,11 +9706,7 @@ public class MediaDataController extends BaseController {
             emojiStatuses[type].clear();
         }
         emojiStatusesHash[type] = 0;
-        getMessagesStorage().getStorageQueue().postRunnable(() -> {
-            try {
-                getMessagesStorage().getDatabase().executeFast("DELETE FROM emoji_statuses WHERE type = " + type).stepThis().dispose();
-            } catch (Exception e) {}
-        });
+        getMessagesStorage().getStorageQueue().postRunnable(() -> K0(this));
         return emojiStatuses[type];
     }
 
@@ -10565,6 +10367,304 @@ public class MediaDataController extends BaseController {
         });
     }
 
+
+    public static void j(MediaDataController controller) {
+        controller.getNotificationCenter().postNotificationName(NotificationCenter.recentEmojiStatusesUpdate);
+    }
+
+    public static void v0(MediaDataController controller) {
+        NotificationCenter.getInstance(controller.currentAccount).postNotificationName(NotificationCenter.attachMenuBotsDidLoad);
+    }
+
+    public static void B(MediaDataController controller) {
+        controller.getNotificationCenter().postNotificationName(NotificationCenter.recentEmojiStatusesUpdate);
+    }
+
+    public static void Y(MediaDataController controller) {
+        controller.getNotificationCenter().postNotificationName(NotificationCenter.premiumPromoUpdated);
+    }
+
+    public static void k3(MediaDataController controller) {
+        controller.deleteExpiredStickerSets();
+    }
+
+    private void deleteExpiredStickerSets() {
+        try {
+            final long minDate = (System.currentTimeMillis() - 1000 * 60 * 60 * 24 * 7);
+            getMessagesStorage().getDatabase().executeFast("DELETE FROM stickersets2 WHERE date < " + minDate).stepThis().dispose();
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+    }
+
+    public static void J0(MediaDataController controller) {
+        controller.notifyHintsReloaded();
+    }
+
+    private void notifyHintsReloaded() {
+        getNotificationCenter().postNotificationName(NotificationCenter.reloadHints);
+        getNotificationCenter().postNotificationName(NotificationCenter.reloadInlineHints);
+        getNotificationCenter().postNotificationName(NotificationCenter.reloadGuestBotHints);
+        getNotificationCenter().postNotificationName(NotificationCenter.reloadWebappsHints);
+    }
+
+    public static void Q(MediaDataController controller) {
+        controller.markHintsSynced();
+    }
+
+    private void markHintsSynced() {
+        getUserConfig().suggestContacts = true;
+        getUserConfig().lastHintsSyncTime = (int) (System.currentTimeMillis() / 1000);
+        getUserConfig().saveConfig(false);
+    }
+
+    public static void w1(MediaDataController controller) {
+        controller.getMediaDataController().loadRecents(TYPE_FAVE, false, false, true);
+    }
+
+    public static void q(MediaDataController controller) {
+        controller.notifyReactionsLoaded();
+    }
+
+    private void notifyReactionsLoaded() {
+        preloadDefaultReactions();
+        NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.reactionsDidLoad);
+    }
+
+    public static void K0(MediaDataController controller) {
+        controller.deleteRecentEmojiStatuses();
+    }
+
+    private void deleteRecentEmojiStatuses() {
+        try {
+            getMessagesStorage().getDatabase().executeFast("DELETE FROM emoji_statuses WHERE type = 0").stepThis().dispose();
+        } catch (Exception e) {}
+    }
+
+    public static void d1(MediaDataController controller) {
+        controller.getNotificationCenter().postNotificationName(NotificationCenter.emojiKeywordsLoaded);
+    }
+
+    public static void o0(MediaDataController controller) {
+        controller.loadingDrafts = false;
+    }
+
+    public static void L3(MediaDataController controller) {
+        controller.finishLoadingDrafts();
+    }
+
+    private void finishLoadingDrafts() {
+        loadingDrafts = false;
+        UserConfig userConfig = getUserConfig();
+        userConfig.draftsLoaded = true;
+        userConfig.saveConfig(false);
+    }
+
+    public static void w0(MediaDataController controller) {
+        controller.deleteRecentStickers();
+    }
+
+    private void deleteRecentStickers() {
+        try {
+            getMessagesStorage().getDatabase().executeFast("DELETE FROM web_recent_v3 WHERE type = " + 3).stepThis().dispose();
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+    }
+
+    public static void c2(MediaDataController controller) {
+        controller.readCachedHints();
+    }
+
+    private void readCachedHints() {
+        ArrayList<TLRPC.TL_topPeer> hintsNew = new ArrayList<>();
+        ArrayList<TLRPC.TL_topPeer> inlineBotsNew = new ArrayList<>();
+        ArrayList<TLRPC.TL_topPeer> guestsBotsNew = new ArrayList<>();
+        ArrayList<TLRPC.TL_topPeer> webappsNew = new ArrayList<>();
+        ArrayList<TLRPC.User> users = new ArrayList<>();
+        ArrayList<TLRPC.Chat> chats = new ArrayList<>();
+        long selfUserId = getUserConfig().getClientUserId();
+        try {
+            ArrayList<Long> usersToLoad = new ArrayList<>();
+            ArrayList<Long> chatsToLoad = new ArrayList<>();
+            SQLiteCursor cursor = getMessagesStorage().getDatabase().queryFinalized("SELECT did, type, rating FROM chat_hints WHERE 1 ORDER BY rating DESC");
+            while (cursor.next()) {
+                long did = cursor.longValue(0);
+                if (did == selfUserId) {
+                    continue;
+                }
+                int type = cursor.intValue(1);
+                TLRPC.TL_topPeer peer = new TLRPC.TL_topPeer();
+                peer.rating = cursor.doubleValue(2);
+                if (did > 0) {
+                    peer.peer = new TLRPC.TL_peerUser();
+                    peer.peer.user_id = did;
+                    usersToLoad.add(did);
+                } else {
+                    peer.peer = new TLRPC.TL_peerChat();
+                    peer.peer.chat_id = -did;
+                    chatsToLoad.add(-did);
+                }
+                if (type == 0) {
+                    hintsNew.add(peer);
+                } else if (type == TOP_PEER_TYPE_BOT_INLINE) {
+                    inlineBotsNew.add(peer);
+                } else if (type == 2) {
+                    webappsNew.add(peer);
+                } else if (type == TOP_PEER_TYPE_BOT_GUEST) {
+                    guestsBotsNew.add(peer);
+                }
+            }
+            cursor.dispose();
+            if (!usersToLoad.isEmpty()) {
+                getMessagesStorage().getUsersInternal(usersToLoad, users);
+            }
+
+            if (!chatsToLoad.isEmpty()) {
+                getMessagesStorage().getChatsInternal(TextUtils.join(",", chatsToLoad), chats);
+            }
+            AndroidUtilities.runOnUIThread(() -> {
+                getMessagesController().putUsers(users, true);
+                getMessagesController().putChats(chats, true);
+                loading = false;
+                loaded = true;
+                hints = hintsNew;
+                inlineBots = inlineBotsNew;
+                guestBots = guestsBotsNew;
+                webapps = webappsNew;
+                buildShortcuts();
+                getNotificationCenter().postNotificationName(NotificationCenter.reloadHints);
+                getNotificationCenter().postNotificationName(NotificationCenter.reloadInlineHints);
+                getNotificationCenter().postNotificationName(NotificationCenter.reloadGuestBotHints);
+                getNotificationCenter().postNotificationName(NotificationCenter.reloadWebappsHints);
+                if (Math.abs(getUserConfig().lastHintsSyncTime - (int) (System.currentTimeMillis() / 1000)) >= 24 * 60 * 60 || BuildVars.DEBUG_PRIVATE_VERSION) {
+                    loadHints(false);
+                }
+            });
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+    }
+
+    public static void t1(MediaDataController controller) {
+        controller.readCachedReactions();
+    }
+
+    private void readCachedReactions() {
+        SQLiteCursor c = null;
+        int hash = 0;
+        int date = 0;
+        List<TLRPC.TL_availableReaction> reactions = null;
+        try {
+            c = getMessagesStorage().getDatabase().queryFinalized("SELECT data, hash, date FROM reactions");
+            if (c.next()) {
+                NativeByteBuffer data = c.byteBufferValue(0);
+                if (data != null) {
+                    int count = data.readInt32(false);
+                    reactions = new ArrayList<>(count);
+                    for (int i = 0; i < count; i++) {
+                        TLRPC.TL_availableReaction react = TLRPC.TL_availableReaction.TLdeserialize(data, data.readInt32(false), true);
+                        reactions.add(react);
+                    }
+                    data.reuse();
+                }
+                hash = c.intValue(1);
+                date = c.intValue(2);
+            }
+        } catch (Exception e) {
+            FileLog.e(e, false);
+        } finally {
+            if (c != null) {
+                c.dispose();
+            }
+        }
+        List<TLRPC.TL_availableReaction> finalReactions = reactions;
+        int finalHash = hash;
+        int finalDate = date;
+        AndroidUtilities.runOnUIThread(() -> {
+            processLoadedReactions(finalReactions, finalHash, finalDate, true);
+        });
+    }
+
+    public static void e1(MediaDataController controller) {
+        controller.readCachedMenuBots();
+    }
+
+    private void readCachedMenuBots() {
+        SQLiteCursor c = null;
+        long hash = 0;
+        int date = 0;
+        TLRPC.TL_attachMenuBots bots = null;
+        try {
+            c = getMessagesStorage().getDatabase().queryFinalized("SELECT data, hash, date FROM attach_menu_bots");
+            if (c.next()) {
+                NativeByteBuffer data = c.byteBufferValue(0);
+                if (data != null) {
+                    TLRPC.AttachMenuBots attachMenuBots = TLRPC.TL_attachMenuBots.TLdeserialize(data, data.readInt32(false), true);
+                    if (attachMenuBots instanceof TLRPC.TL_attachMenuBots) {
+                        bots = (TLRPC.TL_attachMenuBots) attachMenuBots;
+                    }
+                    data.reuse();
+                }
+                hash = c.longValue(1);
+                date = c.intValue(2);
+            }
+            if (bots != null) {
+                ArrayList<Long> usersToLoad = new ArrayList<>();
+                for (int i = 0; i < bots.bots.size(); i++) {
+                    usersToLoad.add(bots.bots.get(i).bot_id);
+                }
+                bots.users.addAll(getMessagesStorage().getUsers(usersToLoad));
+            }
+        } catch (Exception e) {
+            FileLog.e(e, false);
+        } finally {
+            if (c != null) {
+                c.dispose();
+            }
+        }
+        processLoadedMenuBots(bots, hash, date, true);
+    }
+
+    public static void W1(MediaDataController controller) {
+        controller.deleteCachedHints();
+    }
+
+    private void deleteCachedHints() {
+        try {
+            getMessagesStorage().getDatabase().executeFast("DELETE FROM chat_hints WHERE 1").stepThis().dispose();
+        } catch (Exception ignore) {
+
+        }
+    }
+
+    public static void F3(MediaDataController controller) {
+        controller.readCachedPremiumPromo();
+    }
+
+    private void readCachedPremiumPromo() {
+        SQLiteCursor c = null;
+        int date = 0;
+        TLRPC.TL_help_premiumPromo premiumPromo = null;
+        try {
+            c = getMessagesStorage().getDatabase().queryFinalized("SELECT data, date FROM premium_promo");
+            if (c.next()) {
+                NativeByteBuffer data = c.byteBufferValue(0);
+                if (data != null) {
+                    premiumPromo = TLRPC.TL_help_premiumPromo.TLdeserialize(data, data.readInt32(false), true);
+                    data.reuse();
+                }
+                date = c.intValue(1);
+            }
+        } catch (Exception e) {
+            FileLog.e(e, false);
+        } finally {
+            if (c != null) {
+                c.dispose();
+            }
+        }
+        processLoadedPremiumPromo(premiumPromo, date, true);
+    }
 
     public /* synthetic */ void lambda$saveToRingtones$206(TLRPC.Document document, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new wr2(this, tLObject, document, false, (byte) 29));

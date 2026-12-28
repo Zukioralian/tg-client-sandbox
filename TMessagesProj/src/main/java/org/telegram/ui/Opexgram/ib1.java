@@ -17,7 +17,7 @@ public final class ib1 {
         this.d = t71Var;
     }
 
-    public final ib1 a(long j, xc5 xc5Var) {
+    public final ib1 a(long j, xc5 xc5Var) throws rv {
         long x;
         t71 c = this.b.c();
         t71 c2 = xc5Var.c();

@@ -14,9 +14,9 @@ public final class bg1 implements DialogInterface.OnCancelListener {
         Dialog dialog;
         Dialog dialog2;
         eg1 eg1Var = this.a;
-        dialog = eg1Var.mDialog;
+        dialog = eg1.access$000(eg1Var);
         if (dialog != null) {
-            dialog2 = eg1Var.mDialog;
+            dialog2 = eg1.access$000(eg1Var);
             eg1Var.onCancel(dialog2);
         }
     }

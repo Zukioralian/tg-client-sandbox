@@ -599,14 +599,7 @@ public class Utilities {
             return;
         }
         final int[] finished = new int[] { 0 };
-        Runnable checkFinish = () -> {
-            finished[0]++;
-            if (finished[0] == actions.length) {
-                if (onFinish != null) {
-                    onFinish.run();
-                }
-            }
-        };
+        Runnable checkFinish = () -> a(finished, actions, onFinish);
         for (int i = 0; i < actions.length; ++i) {
             actions[i].run(checkFinish);
         }
@@ -661,7 +654,7 @@ public class Utilities {
     }
 
 
-        public static /* synthetic */ void lambda$raceCallbacks$1(int[] iArr, Callback[] callbackArr, Runnable runnable) {
+    public static void a(int[] iArr, Callback[] callbackArr, Runnable runnable) {
         int i = iArr[0] + 1;
         iArr[0] = i;
         if (i != callbackArr.length || runnable == null) {

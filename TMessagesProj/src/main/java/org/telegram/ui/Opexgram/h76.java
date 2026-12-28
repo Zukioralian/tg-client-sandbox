@@ -161,7 +161,7 @@ public final /* synthetic */ class h76 implements Runnable {
                 }
                 break;
             case 21:
-                Utilities.lambda$raceCallbacks$1((int[]) this.b, (Utilities.Callback[]) this.c, (Runnable) this.d);
+                Utilities.a((int[]) this.b, (Utilities.Callback[]) this.c, (Runnable) this.d);
                 break;
             case 22:
                 VideoAds.c((VideoAds) this.b, (Bulletin) this.c, (TLRPC.TL_sponsoredMessage) this.d);

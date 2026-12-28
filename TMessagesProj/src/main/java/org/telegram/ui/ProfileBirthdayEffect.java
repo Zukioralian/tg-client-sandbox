@@ -241,10 +241,7 @@ public class ProfileBirthdayEffect extends View {
             allAssets.add(interactionAsset);
             final int w = EmojiAnimationsOverlay.getFilterWidth();
             interactionAsset.setAutoRepeat(0);
-            interactionAsset.setEmoji(document, w + "_" + w + "_precache", set, () -> {
-                loadedAssets.add(interactionAsset);
-                checkWhenLoaded();
-            });
+            interactionAsset.setEmoji(document, w + "_" + w + "_precache", set, () -> a(this));
             interactionAsset.onAttachedToWindow();
 
             setsLoaded[1] = true;
@@ -356,6 +353,11 @@ public class ProfileBirthdayEffect extends View {
         }
 
         private ArrayList<Runnable> callbacks = new ArrayList<>();
+        public static void a(BirthdayEffectFetcher fetcher) {
+            fetcher.loadedAssets.add(fetcher.interactionAsset);
+            fetcher.checkWhenLoaded();
+        }
+
         public void checkWhenLoaded() {
             if (loaded || loadedAssets.size() < allAssets.size()) {
                 return;

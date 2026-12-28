@@ -34,7 +34,7 @@ public final /* synthetic */ class ou6 implements Runnable {
                 ((VideoFramesRewinder) obj2).lambda$new$1((ArrayList) obj, j);
                 break;
             default:
-                sr1 sr1Var = ((nv6) obj2).b;
+                sr1 sr1Var = (sr1) ((nv6) obj2).b;
                 String str = et6.a;
                 xr1 xr1Var = sr1Var.a;
                 xa1 xa1Var = xr1Var.s;

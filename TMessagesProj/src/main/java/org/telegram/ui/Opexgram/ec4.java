@@ -74,11 +74,11 @@ public abstract class ec4 {
         return dc4Var2;
     }
 
-    public static List c(int i) {
+    public static List<dc4> c(int i) {
         if (!a(i)) {
             return Collections.EMPTY_LIST;
         }
-        ArrayList arrayList = new ArrayList();
+        ArrayList<dc4> arrayList = new ArrayList<>();
         ArrayList arrayList2 = (ArrayList) a.get(i);
         int size = arrayList2.size();
         int i2 = 0;

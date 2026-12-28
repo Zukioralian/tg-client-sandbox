@@ -334,7 +334,6 @@ public final class s71 extends bv {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void z(boolean z) {
-        Exception e = null;
         tu4 tu4Var;
         long j;
         long j2;
@@ -358,8 +357,6 @@ public final class s71 extends bv {
         SparseArray sparseArray;
         int i2;
         boolean z4;
-        SparseArray sparseArray2;
-        ht0[] ht0VarArr;
         o71 o71Var = this.x;
         long j11 = this.q;
         SparseArray sparseArray3 = this.v;
@@ -397,31 +394,14 @@ public final class s71 extends bv {
                             kb1Var.k = i4;
                             long d = j71Var2.d(i4);
                             ArrayList a = kb1Var.a();
-                            sparseArray2 = sparseArray3;
-                            ht0VarArr = ht0VarArr2;
-                            int i7 = 0;
-                            while (i7 < ib1VarArr.length) {
-                                try {
-                                    ib1[] ib1VarArr2 = ib1VarArr;
-                                    ib1VarArr2[i7] = ib1VarArr2[i7].a(d, (xc5) a.get(kb1Var.i.j(i7)));
-                                    i7++;
-                                    ib1VarArr = ib1VarArr2;
-                                } catch (rv e$1) {
-                                    e = e$1;
-                                    kb1Var.l = e;
-                                    i6++;
-                                    sparseArray3 = sparseArray2;
-                                    ht0VarArr2 = ht0VarArr;
-                                }
+                            for (int i7 = 0; i7 < ib1VarArr.length; i7++) {
+                                xc5 representation = (xc5) a.get(kb1Var.i.j(i7));
+                                ib1VarArr[i7] = ib1VarArr[i7].a(d, representation);
                             }
-                        } catch (rv e2) {
-                            e = e2;
-                            sparseArray2 = sparseArray3;
-                            ht0VarArr = ht0VarArr2;
+                        } catch (rv error) {
+                            kb1Var.l = error;
                         }
                         i6++;
-                        sparseArray3 = sparseArray2;
-                        ht0VarArr2 = ht0VarArr;
                     }
                     sparseArray = sparseArray3;
                     z4 = true;
