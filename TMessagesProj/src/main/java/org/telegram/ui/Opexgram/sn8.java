@@ -112,7 +112,7 @@ public abstract class sn8 {
                 throw th;
             } catch (Throwable th2) {
                 if (z) {
-                    CancellationException cancellationException = th instanceof CancellationException ? th : null;
+                    CancellationException cancellationException = th instanceof CancellationException ? (CancellationException) th : null;
                     if (cancellationException == null) {
                         cancellationException = new CancellationException("Channel was consumed, consumer had failed");
                         cancellationException.initCause(th);

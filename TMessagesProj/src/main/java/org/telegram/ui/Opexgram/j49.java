@@ -985,7 +985,7 @@ public final class j49 implements q69 {
                                 break;
                             } else {
                                 i16 = p89.i(bArr2, i26, hk7Var2);
-                                ca9.c.o(obj5, j, hk7Var2.b != 0 ? i9 : 0);
+                                ca9.c.o(obj5, j, hk7Var2.b != 0);
                                 i20 |= i36;
                                 i18 = i31;
                                 i17 = i10;

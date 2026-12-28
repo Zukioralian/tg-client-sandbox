@@ -117,11 +117,11 @@ public final class yo6 implements wa6 {
             int m = sr4Var.m();
             int m2 = sr4Var.m();
             if (m2 == 1937013100) {
-                wy8.g(sr4Var.a() >= i7 ? i5 : i6);
+                wy8.g(sr4Var.a() >= i7);
                 int H2 = sr4Var.H();
                 int i11 = i6;
                 while (i11 < H2) {
-                    wy8.g(sr4Var.a() >= 12 ? i5 : i6);
+                    wy8.g(sr4Var.a() >= 12);
                     int H3 = sr4Var.H();
                     int H4 = sr4Var.H();
                     sr4Var.O(i7);

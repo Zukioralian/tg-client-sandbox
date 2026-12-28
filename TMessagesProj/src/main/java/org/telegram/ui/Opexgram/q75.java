@@ -45,7 +45,7 @@ public final class q75 extends RecyclerListView.SelectionAdapter {
                 }
                 return;
             }
-            ChatMessageCell chatMessageCell2 = chatMessageCell;
+            ChatMessageCell chatMessageCell2 = (ChatMessageCell) chatMessageCell;
             TLRPC.User user = r75Var.e;
             MessageObject messageObject = (MessageObject) r75Var.t.a.get(e);
             MessageObject.GroupedMessages a = r75Var.t.a(messageObject);

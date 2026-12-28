@@ -89,7 +89,7 @@ public final class q43 {
     /* JADX WARN: Type inference failed for: r1v1, types: [android.graphics.drawable.Drawable, org.telegram.ui.Components.blur3.drawable.BlurredBackgroundDrawable] */
     public static void a(BlurredBackgroundDrawableViewFactory blurredBackgroundDrawableViewFactory, BlurredBackgroundColorProvider blurredBackgroundColorProvider, View view, Theme.ResourcesProvider resourcesProvider) {
         xe4.d();
-        if (!xe4.c || blurredBackgroundDrawableViewFactory == null || blurredBackgroundColorProvider == null || view == 0) {
+        if (!xe4.c || blurredBackgroundDrawableViewFactory == null || blurredBackgroundColorProvider == null || view == null) {
             return;
         }
         ArrayList arrayList = t43.h;

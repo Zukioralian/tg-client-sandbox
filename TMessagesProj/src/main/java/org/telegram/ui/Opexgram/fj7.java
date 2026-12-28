@@ -263,8 +263,8 @@ public abstract class fj7 {
                     i7 = d[c2.f(4)];
                     int f9 = c2.f(8) + 1;
                     if (c2.e()) {
-                        int e3 = f9 > 2 ? c2.e() : i4;
-                        int e4 = f9 > 6 ? c2.e() : i4;
+                        int e3 = f9 > 2 ? (c2.e() ? 1 : 0) : i4;
+                        int e4 = f9 > 6 ? (c2.e() ? 1 : 0) : i4;
                         if (c2.e()) {
                             i12 = 1;
                             i17 = (c2.f(2) + 1) << 2;

@@ -32,7 +32,7 @@ public abstract class eb4 {
     }
 
     public static void b(Context context, Theme.ResourcesProvider resourcesProvider, long j) {
-        ImageView imageView;
+        View imageView;
         if (context == null || !lb4.j()) {
             return;
         }
@@ -46,13 +46,14 @@ public abstract class eb4 {
             h = lb4.b.b;
         }
         if (h == 0) {
-            imageView = new ImageView(context);
-            imageView.setScaleType(ImageView.ScaleType.CENTER);
-            imageView.setImageResource(R.drawable.msg_premium_liststar);
-            imageView.setColorFilter(new PorterDuffColorFilter(uh4.g(resourcesProvider), PorterDuff.Mode.SRC_IN));
-            imageView.setBackground(Theme.createCircleDrawable(AndroidUtilities.dp(100.0f), Theme.getColor(Theme.key_featuredStickers_addButton, resourcesProvider)));
+            ImageView icon = new ImageView(context);
+            icon.setScaleType(ImageView.ScaleType.CENTER);
+            icon.setImageResource(R.drawable.msg_premium_liststar);
+            icon.setColorFilter(new PorterDuffColorFilter(uh4.g(resourcesProvider), PorterDuff.Mode.SRC_IN));
+            icon.setBackground(Theme.createCircleDrawable(AndroidUtilities.dp(100.0f), Theme.getColor(Theme.key_featuredStickers_addButton, resourcesProvider)));
+            imageView = icon;
         } else {
-            ImageView backupImageView = new BackupImageView(context);
+            BackupImageView backupImageView = new BackupImageView(context);
             backupImageView.setAnimatedEmojiDrawable(new AnimatedEmojiDrawable(24, i, h));
             ColorDrawable colorDrawable = ua4.a;
             backupImageView.setEmojiColorFilter(new PorterDuffColorFilter(Theme.getColor(Theme.key_chats_verifiedBackground, resourcesProvider), PorterDuff.Mode.SRC_IN));
@@ -71,10 +72,10 @@ public abstract class eb4 {
         a(m, context, resourcesProvider, R.drawable.msg_smile_status, LocaleController.getString(R.string.OpexgramBadgeSheetStep1Title), LocaleController.formatString(R.string.OpexgramBadgeSheetStep1Text, new Object[]{lb4.g(1)}));
         a(m, context, resourcesProvider, R.drawable.msg_bot, LocaleController.getString(R.string.OpexgramBadgeSheetStep2Title), LocaleController.getString(R.string.OpexgramBadgeSheetStep2Text));
         a(m, context, resourcesProvider, R.drawable.msg_emoji_stickers, LocaleController.getString(R.string.OpexgramBadgeSheetStep3Title), LocaleController.getString(R.string.OpexgramBadgeSheetStep3Text));
-        View q = of4.q(context, resourcesProvider);
+        ButtonWithCounterView q = of4.q(context, resourcesProvider);
         boolean z = lb4.o() == 0 && !TextUtils.isEmpty(lb4.e(1));
         q.setText(LocaleController.getString(z ? R.string.OpexgramBadgeSheetButton : R.string.Close), false);
-        q.setOnClickListener(new p81(z, bottomSheetArr, (ButtonWithCounterView) q, context));
+        q.setOnClickListener(new p81(z, bottomSheetArr, q, context));
         m.addView(q, LayoutHelper.createLinear(-1, 48, 7, 0, 13, 0, 4));
         builder.setCustomView(m);
         BottomSheet create = builder.create();

@@ -620,7 +620,7 @@ public final class n71 implements re3, zq5 {
                         i3 = i18;
                         by4 by4Var2 = by4Var;
                         iArr2 = iArr3;
-                        ht0 ht0Var = new ht0(m71Var.b, iArr5, t02VarArr, new kb1((k50) ni3Var.c, ty2Var, j71Var3, ir5Var, i26, iArr8, is1Var2, i27, createDataSource, j5, r29, f2, by4Var), this, this.n, j, this.d, this.x, this.e, this.w, r13, j4, null);
+                        ht0 ht0Var = new ht0(m71Var.b, iArr5, t02VarArr, new kb1((k50) ni3Var.c, ty2Var, j71Var3, ir5Var, i26, iArr8, is1Var2, i27, createDataSource, j5, r29 != 0, f2, by4Var), this, this.n, j, this.d, this.x, this.e, this.w, r13, j4, null);
                         long j6 = this.M;
                         z2 = false;
                         if (ht0Var.N) {
