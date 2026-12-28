@@ -9498,6 +9498,21 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
         return dialog.pinned;
     }
 
+    public static void b0(DialogsActivity activity, ArrayList<Long> selectedDialogs, boolean report, boolean delete) {
+        for (int a = 0, N = selectedDialogs.size(); a < N; a++) {
+            long did = selectedDialogs.get(a);
+            if (report) {
+                TLRPC.User u = activity.getMessagesController().getUser(did);
+                activity.getMessagesController().reportSpam(did, u, null, null, false);
+            }
+            if (delete) {
+                activity.getMessagesController().deleteDialog(did, 0, true);
+            }
+            activity.getMessagesController().blockPeer(did);
+        }
+        activity.hideActionMode(false);
+    }
+
     private void performSelectedDialogsAction(ArrayList<Long> selectedDialogs, int action, boolean alert, boolean longPress) {
         performSelectedDialogsAction(selectedDialogs, action, alert, longPress, null);
     }
@@ -9679,20 +9694,8 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
             } else {
                 user = null;
             }
-            AlertsCreator.createBlockDialogAlert(DialogsActivity.this, count, canReportSpamCount != 0, user, (report, delete) -> {
-                for (int a = 0, N = selectedDialogs.size(); a < N; a++) {
-                    long did = selectedDialogs.get(a);
-                    if (report) {
-                        TLRPC.User u = getMessagesController().getUser(did);
-                        getMessagesController().reportSpam(did, u, null, null, false);
-                    }
-                    if (delete) {
-                        getMessagesController().deleteDialog(did, 0, true);
-                    }
-                    getMessagesController().blockPeer(did);
-                }
-                hideActionMode(false);
-            });
+            AlertsCreator.createBlockDialogAlert(DialogsActivity.this, count, canReportSpamCount != 0, user,
+                    (report, delete) -> b0(this, selectedDialogs, report, delete));
             return;
         }
         int minPinnedNum = Integer.MAX_VALUE;

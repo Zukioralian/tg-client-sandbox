@@ -49,6 +49,11 @@ public final /* synthetic */ class x01 implements AlertDialog.OnButtonClickListe
     public final /* synthetic */ Object b;
     public final /* synthetic */ Object c;
 
+    @Override
+    public final void run(boolean report, boolean delete) {
+        DialogsActivity.b0((DialogsActivity) this.b, (ArrayList<Long>) this.c, report, delete);
+    }
+
     public /* synthetic */ x01(Object obj, Object obj2, byte b) {
         this.a = b;
         this.b = obj;

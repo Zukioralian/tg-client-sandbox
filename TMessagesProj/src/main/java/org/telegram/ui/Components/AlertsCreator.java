@@ -242,6 +242,178 @@ import org.telegram.ui.Opexgram.ha;
 
 public class AlertsCreator {
 
+    public static void B(TLRPC.TL_langPackLanguage language, LaunchActivity activity, AlertDialog dialogInterface, int i) {
+        String key;
+        if (language.official) {
+            key = "remote_" + language.lang_code;
+        } else {
+            key = "unofficial_" + language.lang_code;
+        }
+        LocaleController.LocaleInfo localeInfo = LocaleController.getInstance().getLanguageFromDict(key);
+        if (localeInfo == null) {
+            localeInfo = new LocaleController.LocaleInfo();
+            localeInfo.name = language.native_name;
+            localeInfo.nameEnglish = language.name;
+            localeInfo.shortName = language.lang_code;
+            localeInfo.baseLangCode = language.base_lang_code;
+            localeInfo.pluralLangCode = language.plural_code;
+            localeInfo.isRtl = language.rtl;
+            if (language.official) {
+                localeInfo.pathToFile = "remote";
+            } else {
+                localeInfo.pathToFile = "unofficial";
+            }
+        }
+        LocaleController.getInstance().applyLanguage(localeInfo, true, false, false, true, UserConfig.selectedAccount, null);
+        activity.rebuildAllFragments(true);
+    }
+
+    public static void E1(ThemedCursorEditText editText, Utilities.Callback<String> whenDone, AlertDialog dialogInterface, int i) {
+        final String text = editText.getText().toString().trim();
+        if (!isValidUrl(text)) {
+            AndroidUtilities.shakeView(editText);
+            return;
+        }
+        whenDone.run(text);
+        dialogInterface.dismiss();
+    }
+
+    public static void t1(AccountInstance accountInstance, TLObject response, TLRPC.TL_error error) {
+        if (response instanceof TLRPC.Updates) {
+            accountInstance.getMessagesController().processUpdates((TLRPC.Updates) response, false);
+        }
+    }
+
+    public static void q2(long dialog_id, int globalType, Runnable onSelect, AlertDialog dialog, int which) {
+        final SharedPreferences preferences12 = MessagesController.getNotificationsSettings(UserConfig.selectedAccount);
+        SharedPreferences.Editor editor = preferences12.edit();
+        if (dialog_id != 0) {
+            editor.putInt("color_" + dialog_id, 0);
+        } else if (globalType == NotificationsController.TYPE_PRIVATE) {
+            editor.putInt("MessagesLed", 0);
+        } else if (globalType == NotificationsController.TYPE_GROUP) {
+            editor.putInt("GroupLed", 0);
+        } else if (globalType == NotificationsController.TYPE_STORIES) {
+            editor.putInt("StoriesLed", 0);
+        } else if (globalType == NotificationsController.TYPE_REACTIONS_STORIES || globalType == NotificationsController.TYPE_REACTIONS_MESSAGES) {
+            editor.putInt("ReactionsLed", 0);
+        } else {
+            editor.putInt("ChannelLed", 0);
+        }
+        editor.commit();
+        if (onSelect != null) {
+            onSelect.run();
+        }
+    }
+
+    public static void r3(String key, Runnable onSelect, AlertDialog dialog, int which) {
+        final SharedPreferences preferences13 = MessagesController.getNotificationsSettings(UserConfig.selectedAccount);
+        SharedPreferences.Editor editor = preferences13.edit();
+        editor.remove("color_" + key);
+        editor.commit();
+        if (onSelect != null) {
+            onSelect.run();
+        }
+    }
+
+    public static void r2(int[] selected, MessagesStorage.IntCallback callback, AlertDialog dialog, int which) {
+        int choice = selected[0];
+        int time;
+        if (choice == 0) {
+            time = 15 * 60;
+        } else if (choice == 1) {
+            time = 60 * 60;
+        } else if (choice == 2) {
+            time = 8 * 60 * 60;
+        } else {
+            time = 0x7FFFFFFF;
+        }
+        callback.run(time);
+    }
+
+    public static void u3(TLRPC.EncryptedChat encryptedChat, NumberPicker numberPicker, AlertDialog dialog, int which) {
+        int oldValue = encryptedChat.ttl;
+        which = numberPicker.getValue();
+        if (which >= 0 && which < 16) {
+            encryptedChat.ttl = which;
+        } else if (which == 16) {
+            encryptedChat.ttl = 30;
+        } else if (which == 17) {
+            encryptedChat.ttl = 60;
+        } else if (which == 18) {
+            encryptedChat.ttl = 60 * 60;
+        } else if (which == 19) {
+            encryptedChat.ttl = 60 * 60 * 24;
+        } else if (which == 20) {
+            encryptedChat.ttl = 60 * 60 * 24 * 7;
+        }
+        if (oldValue != encryptedChat.ttl) {
+            SecretChatHelper.getInstance(UserConfig.selectedAccount).sendTTLMessage(encryptedChat, null);
+            MessagesStorage.getInstance(UserConfig.selectedAccount).updateEncryptedChatTTL(encryptedChat);
+        }
+    }
+
+    public static void c0(Utilities.Callback<String> onDecline, EditText editTextView, AlertDialog dialogInterface, int i) {
+        dialogInterface.dismiss();
+        if (onDecline != null) {
+            onDecline.run(editTextView.getText().toString());
+        }
+    }
+
+    public static void J1(long peerId, int currentAccount, EditText editTextView, AlertDialog dialogInterface, int i) {
+        if (peerId > 0) {
+            final TLRPC.UserFull userFull = MessagesController.getInstance(currentAccount).getUserFull(UserConfig.getInstance(currentAccount).getClientUserId());
+            final String newName = editTextView.getText().toString().replace("\n", " ").replaceAll(" +", " ").trim();
+            if (userFull != null) {
+                String currentName = userFull.about;
+                if (currentName == null) {
+                    currentName = "";
+                }
+                if (currentName.equals(newName)) {
+                    AndroidUtilities.hideKeyboard(editTextView);
+                    dialogInterface.dismiss();
+                    return;
+                }
+                userFull.about = newName;
+                NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.userInfoDidLoad, peerId, userFull);
+            }
+
+            final TL_account.updateProfile req = new TL_account.updateProfile();
+            req.about = newName;
+            req.flags |= 4;
+            NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.showBulletin, Bulletin.TYPE_BIO_CHANGED, peerId);
+            ConnectionsManager.getInstance(currentAccount).sendRequest(req, new ab((byte) 1), ConnectionsManager.RequestFlagFailOnServerErrors);
+        } else {
+            TLRPC.ChatFull chatFull = MessagesController.getInstance(currentAccount).getChatFull(-peerId);
+            final String newAbout = editTextView.getText().toString();
+            if (chatFull != null) {
+                String currentName = chatFull.about;
+                if (currentName == null) {
+                    currentName = "";
+                }
+                if (currentName.equals(newAbout)) {
+                    AndroidUtilities.hideKeyboard(editTextView);
+                    dialogInterface.dismiss();
+                    return;
+                }
+                chatFull.about = newAbout;
+                NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.chatInfoDidLoad, chatFull, 0, false, false);
+            }
+            NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.showBulletin, Bulletin.TYPE_BIO_CHANGED, peerId);
+            MessagesController.getInstance(currentAccount).updateChatAbout(-peerId, newAbout, chatFull);
+        }
+        dialogInterface.dismiss();
+    }
+
+    public static void N0(BlockDialogCallback callback, boolean[] flags, AlertDialog dialog, int which) {
+        callback.run(flags[0], flags[1]);
+    }
+
+    public static void m0(AtomicBoolean gotCallback, n01 callback, AlertDialog dialog, int which) {
+        gotCallback.set(true);
+        callback.accept(Boolean.FALSE);
+    }
+
     public static void dispatchClearOrDeleteResult(MessagesStorage.BooleanCallback callback, boolean result) {
         AndroidUtilities.runOnUIThread(() -> callback.run(result));
     }
@@ -856,31 +1028,7 @@ public class AlertsCreator {
                 } else {
                     str = LocaleController.formatString("LanguageCustomAlert", R.string.LanguageCustomAlert, language.name, (int) Math.ceil(language.translated_count / (float) language.strings_count * 100));
                 }
-                builder.setPositiveButton(LocaleController.getString(R.string.Change), (dialogInterface, i) -> {
-                    String key;
-                    if (language.official) {
-                        key = "remote_" + language.lang_code;
-                    } else {
-                        key = "unofficial_" + language.lang_code;
-                    }
-                    LocaleController.LocaleInfo localeInfo = LocaleController.getInstance().getLanguageFromDict(key);
-                    if (localeInfo == null) {
-                        localeInfo = new LocaleController.LocaleInfo();
-                        localeInfo.name = language.native_name;
-                        localeInfo.nameEnglish = language.name;
-                        localeInfo.shortName = language.lang_code;
-                        localeInfo.baseLangCode = language.base_lang_code;
-                        localeInfo.pluralLangCode = language.plural_code;
-                        localeInfo.isRtl = language.rtl;
-                        if (language.official) {
-                            localeInfo.pathToFile = "remote";
-                        } else {
-                            localeInfo.pathToFile = "unofficial";
-                        }
-                    }
-                    LocaleController.getInstance().applyLanguage(localeInfo, true, false, false, true, UserConfig.selectedAccount, null);
-                    activity.rebuildAllFragments(true);
-                });
+                builder.setPositiveButton(LocaleController.getString(R.string.Change), (dialogInterface, i) -> B(language, activity, dialogInterface, i));
                 builder.setNegativeButton(LocaleController.getString(R.string.Cancel), null);
             }
         }
@@ -1173,15 +1321,7 @@ public class AlertsCreator {
         builder.setView(container);
         builder.setWidth(Math.min(dp(320), AndroidUtilities.displaySize.x * 85 / 100));
 
-        builder.setPositiveButton(getString(R.string.Done), (dialogInterface, i) -> {
-            final String text = editText.getText().toString().trim();
-            if (!isValidUrl(text)) {
-                AndroidUtilities.shakeView(editText);
-                return;
-            }
-            whenDone.run(text);
-            dialogInterface.dismiss();
-        });
+        builder.setPositiveButton(getString(R.string.Done), (dialogInterface, i) -> E1(editText, whenDone, dialogInterface, i));
         builder.setNegativeButton(getString(R.string.Cancel), (dialogInterface, i) -> dialogInterface.dismiss());
         if (onDelete != null) {
             builder.setNeutralButton(getString(R.string.Delete), (alertDialog, which) -> {
@@ -1524,11 +1664,7 @@ public class AlertsCreator {
                     }
                 }
             }
-            accountInstance.getConnectionsManager().sendRequest(request, (response, error) -> {
-                if (response instanceof TLRPC.Updates) {
-                    accountInstance.getMessagesController().processUpdates((TLRPC.Updates) response, false);
-                }
-            });
+            accountInstance.getConnectionsManager().sendRequest(request, (response, error) -> t1(accountInstance, response, error));
         });
         builder.setNegativeButton(LocaleController.getString(R.string.Cancel), null);
         AlertDialog dialog = builder.create();
@@ -3464,52 +3600,7 @@ public class AlertsCreator {
         editTextView.setSelection(editTextView.getText().toString().length());
 
         builder.setView(dialogView);
-        AlertDialog.OnButtonClickListener onDoneListener = (dialogInterface, i) -> {
-            if (peerId > 0) {
-                final TLRPC.UserFull userFull = MessagesController.getInstance(currentAccount).getUserFull(UserConfig.getInstance(currentAccount).getClientUserId());
-                final String newName = editTextView.getText().toString().replace("\n", " ").replaceAll(" +", " ").trim();
-                if (userFull != null) {
-                    String currentName = userFull.about;
-                    if (currentName == null) {
-                        currentName = "";
-                    }
-                    if (currentName.equals(newName)) {
-                        AndroidUtilities.hideKeyboard(editTextView);
-                        dialogInterface.dismiss();
-                        return;
-                    }
-                    userFull.about = newName;
-                    NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.userInfoDidLoad, peerId, userFull);
-                }
-
-                final TL_account.updateProfile req = new TL_account.updateProfile();
-                req.about = newName;
-                req.flags |= 4;
-                NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.showBulletin, Bulletin.TYPE_BIO_CHANGED, peerId);
-                ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> {
-
-                }, ConnectionsManager.RequestFlagFailOnServerErrors);
-            } else {
-                TLRPC.ChatFull chatFull = MessagesController.getInstance(currentAccount).getChatFull(-peerId);
-                final String newAbout = editTextView.getText().toString();
-                if (chatFull != null) {
-                    String currentName = chatFull.about;
-                    if (currentName == null) {
-                        currentName = "";
-                    }
-                    if (currentName.equals(newAbout)) {
-                        AndroidUtilities.hideKeyboard(editTextView);
-                        dialogInterface.dismiss();
-                        return;
-                    }
-                    chatFull.about = newAbout;
-                    NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.chatInfoDidLoad, chatFull, 0, false, false);
-                }
-                NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.showBulletin, Bulletin.TYPE_BIO_CHANGED, peerId);
-                MessagesController.getInstance(currentAccount).updateChatAbout(-peerId, newAbout, chatFull);
-            }
-            dialogInterface.dismiss();
-        };
+        AlertDialog.OnButtonClickListener onDoneListener = (dialogInterface, i) -> J1(peerId, currentAccount, editTextView, dialogInterface, i);
         builder.setPositiveButton(LocaleController.getString(R.string.Save), onDoneListener);
         builder.setNegativeButton(LocaleController.getString(R.string.Cancel), null);
         builder.setOnPreDismissListener(dialogInterface -> AndroidUtilities.hideKeyboard(editTextView));
@@ -3870,7 +3961,7 @@ public class AlertsCreator {
             });
         }
 
-        builder.setPositiveButton(actionText, (dialogInterface, i) -> onProcessRunnable.run(checks[0], checks[1]));
+        builder.setPositiveButton(actionText, (dialogInterface, i) -> N0(onProcessRunnable, checks, dialogInterface, i));
         builder.setNegativeButton(LocaleController.getString(R.string.Cancel), null);
         AlertDialog alertDialog = builder.create();
         fragment.showDialog(alertDialog);
@@ -7115,37 +7206,9 @@ public class AlertsCreator {
                 onSelect.run();
             }
         });
-        builder.setNeutralButton(LocaleController.getString(R.string.LedDisabled), (dialog, which) -> {
-            final SharedPreferences preferences12 = MessagesController.getNotificationsSettings(UserConfig.selectedAccount);
-            SharedPreferences.Editor editor = preferences12.edit();
-            if (dialog_id != 0) {
-                editor.putInt("color_" + dialog_id, 0);
-            } else if (globalType == NotificationsController.TYPE_PRIVATE) {
-                editor.putInt("MessagesLed", 0);
-            } else if (globalType == NotificationsController.TYPE_GROUP) {
-                editor.putInt("GroupLed", 0);
-            } else if (globalType == NotificationsController.TYPE_STORIES) {
-                editor.putInt("StoriesLed", 0);
-            } else if (globalType == NotificationsController.TYPE_REACTIONS_STORIES || globalType == NotificationsController.TYPE_REACTIONS_MESSAGES) {
-                editor.putInt("ReactionsLed", 0);
-            } else {
-                editor.putInt("ChannelLed", 0);
-            }
-            editor.commit();
-            if (onSelect != null) {
-                onSelect.run();
-            }
-        });
+        builder.setNeutralButton(LocaleController.getString(R.string.LedDisabled), (dialog, which) -> q2(dialog_id, globalType, onSelect, dialog, which));
         if (dialog_id != 0) {
-            builder.setNegativeButton(LocaleController.getString(R.string.Default), (dialog, which) -> {
-                final SharedPreferences preferences13 = MessagesController.getNotificationsSettings(UserConfig.selectedAccount);
-                SharedPreferences.Editor editor = preferences13.edit();
-                editor.remove("color_" + key);
-                editor.commit();
-                if (onSelect != null) {
-                    onSelect.run();
-                }
-            });
+            builder.setNegativeButton(LocaleController.getString(R.string.Default), (dialog, which) -> r3(key, onSelect, dialog, which));
         }
         return builder.create();
     }
@@ -7323,19 +7386,7 @@ public class AlertsCreator {
             }
         }
         builder.setView(linearLayout);
-        builder.setPositiveButton(LocaleController.getString(R.string.ShareFile), (dialog, which) -> {
-            int time;
-            if (selected[0] == 0) {
-                time = 15 * 60;
-            } else if (selected[0] == 1) {
-                time = 60 * 60;
-            } else if (selected[0] == 2) {
-                time = 8 * 60 * 60;
-            } else {
-                time = 0x7FFFFFFF;
-            }
-            callback.run(time);
-        });
+        builder.setPositiveButton(LocaleController.getString(R.string.ShareFile), (dialog, which) -> r2(selected, callback, dialog, which));
         builder.setNeutralButton(LocaleController.getString(R.string.Cancel), null);
         return builder.create();
     }
@@ -7672,27 +7723,7 @@ public class AlertsCreator {
             return "";
         });
         builder.setView(numberPicker);
-        builder.setNegativeButton(LocaleController.getString(R.string.Done), (dialog, which) -> {
-            int oldValue = encryptedChat.ttl;
-            which = numberPicker.getValue();
-            if (which >= 0 && which < 16) {
-                encryptedChat.ttl = which;
-            } else if (which == 16) {
-                encryptedChat.ttl = 30;
-            } else if (which == 17) {
-                encryptedChat.ttl = 60;
-            } else if (which == 18) {
-                encryptedChat.ttl = 60 * 60;
-            } else if (which == 19) {
-                encryptedChat.ttl = 60 * 60 * 24;
-            } else if (which == 20) {
-                encryptedChat.ttl = 60 * 60 * 24 * 7;
-            }
-            if (oldValue != encryptedChat.ttl) {
-                SecretChatHelper.getInstance(UserConfig.selectedAccount).sendTTLMessage(encryptedChat, null);
-                MessagesStorage.getInstance(UserConfig.selectedAccount).updateEncryptedChatTTL(encryptedChat);
-            }
-        });
+        builder.setNegativeButton(LocaleController.getString(R.string.Done), (dialog, which) -> u3(encryptedChat, numberPicker, dialog, which));
         return builder;
     }
 
@@ -8846,12 +8877,7 @@ public class AlertsCreator {
         editTextView.setSelection(editTextView.getText().toString().length());
 
         builder.setView(dialogView);
-        AlertDialog.OnButtonClickListener onDoneListener = (dialogInterface, i) -> {
-            dialogInterface.dismiss();
-            if (onDecline != null) {
-                onDecline.run(editTextView.getText().toString());
-            }
-        };
+        AlertDialog.OnButtonClickListener onDoneListener = (dialogInterface, i) -> c0(onDecline, editTextView, dialogInterface, i);
         builder.setPositiveButton(LocaleController.getString(R.string.Decline), onDoneListener);
         builder.setNegativeButton(LocaleController.getString(R.string.Cancel), null);
         builder.setOnPreDismissListener(dialogInterface -> AndroidUtilities.hideKeyboard(editTextView));

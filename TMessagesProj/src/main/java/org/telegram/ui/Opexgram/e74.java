@@ -210,7 +210,7 @@ public final /* synthetic */ class e74 implements Runnable {
                     }
                     View findViewByItemId = zj4Var.listView.findViewByItemId(3);
                     if (findViewByItemId instanceof TextCell) {
-                        findViewByItemId.setValue(string, true);
+                        ((TextCell) findViewByItemId).setValue(string, true);
                     }
                     zj4Var.a.a(null, true);
                     break;

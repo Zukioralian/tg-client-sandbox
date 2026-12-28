@@ -15,6 +15,35 @@ public abstract class we1 {
     public static final int[] a = {16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15};
     public static final Type[] b = new Type[0];
 
+    // The root dex class a is distinct from android.support.v4.media.session.a.
+    private static final class a implements GenericArrayType, java.io.Serializable {
+        public final Type a;
+
+        public a(Type component) {
+            this.a = we1.a(Objects.requireNonNull(component));
+        }
+
+        @Override
+        public Type getGenericComponentType() {
+            return a;
+        }
+
+        @Override
+        public boolean equals(Object other) {
+            return other instanceof GenericArrayType && we1.c(this, (GenericArrayType) other);
+        }
+
+        @Override
+        public int hashCode() {
+            return a.hashCode();
+        }
+
+        @Override
+        public String toString() {
+            return we1.k(a) + "[]";
+        }
+    }
+
     public static Type a(Type type) {
         if (type instanceof Class) {
             Class cls = (Class) type;
@@ -397,141 +426,88 @@ public abstract class we1 {
         }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:25:0x013a, code lost:
-
-        if (r1 == null) goto L83;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:26:0x013c, code lost:
-
-        r12.put(r1, r11);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:27:0x013f, code lost:
-
-        return r11;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:24:0x013a A[EDGE_INSN: B:24:0x013a->B:25:0x013a BREAK  A[LOOP:0: B:2:0x0002->B:29:?], SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:29:? A[LOOP:0: B:2:0x0002->B:29:?, LOOP_END, SYNTHETIC] */
-    /* JADX WARN: Type inference failed for: r11v0, types: [java.lang.reflect.Type] */
-    /* JADX WARN: Type inference failed for: r11v1, types: [java.lang.reflect.Type] */
-    /* JADX WARN: Type inference failed for: r11v10, types: [java.lang.Object, java.lang.reflect.Type] */
-    /* JADX WARN: Type inference failed for: r11v14 */
-    /* JADX WARN: Type inference failed for: r11v15 */
-    /* JADX WARN: Type inference failed for: r11v17, types: [java.lang.reflect.Type[]] */
-    /* JADX WARN: Type inference failed for: r11v18 */
-    /* JADX WARN: Type inference failed for: r11v2, types: [java.lang.reflect.WildcardType] */
-    /* JADX WARN: Type inference failed for: r11v3, types: [c] */
-    /* JADX WARN: Type inference failed for: r11v4, types: [c] */
-    /* JADX WARN: Type inference failed for: r11v5, types: [java.lang.reflect.ParameterizedType] */
-    /* JADX WARN: Type inference failed for: r11v6, types: [java.lang.reflect.GenericArrayType] */
-    /* JADX WARN: Type inference failed for: r11v7 */
-    /* JADX WARN: Type inference failed for: r11v9 */
-    /* JADX WARN: Type inference failed for: r12v0, types: [java.util.HashMap] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
     public static Type j(Type type, Class cls, Type type2, HashMap hashMap) {
-        Type bVar;
-        TypeVariable typeVariable = null;
-        while (true) {
-            int i = 0;
-            if (type2 instanceof TypeVariable) {
-                TypeVariable typeVariable2 = type2;
-                Type type3 = (Type) hashMap.get(typeVariable2);
-                Class cls2 = Void.TYPE;
-                if (type3 != null) {
-                    return type3 == cls2 ? type2 : type3;
+        TypeVariable<?> first = null;
+        while (type2 instanceof TypeVariable) {
+            TypeVariable<?> variable = (TypeVariable<?>) type2;
+            Type cached = (Type) hashMap.get(variable);
+            if (cached != null) {
+                return cached == Void.TYPE ? type2 : cached;
+            }
+            hashMap.put(variable, Void.TYPE);
+            if (first == null) {
+                first = variable;
+            }
+            GenericDeclaration declaration = variable.getGenericDeclaration();
+            if (!(declaration instanceof Class)) {
+                break;
+            }
+            Class<?> owner = (Class<?>) declaration;
+            Type supertype = d(type, cls, owner);
+            if (!(supertype instanceof ParameterizedType)) {
+                break;
+            }
+            TypeVariable<?>[] parameters = owner.getTypeParameters();
+            int index = 0;
+            while (index < parameters.length && !variable.equals(parameters[index])) {
+                index++;
+            }
+            if (index == parameters.length) {
+                throw new java.util.NoSuchElementException();
+            }
+            type2 = ((ParameterizedType) supertype).getActualTypeArguments()[index];
+            if (type2 == variable) {
+                break;
+            }
+        }
+        if ((type2 instanceof Class && ((Class<?>) type2).isArray()) || type2 instanceof GenericArrayType) {
+            Type component = type2 instanceof Class ? ((Class<?>) type2).getComponentType()
+                    : ((GenericArrayType) type2).getGenericComponentType();
+            Type resolved = j(type, cls, component, hashMap);
+            if (!Objects.equals(component, resolved)) {
+                type2 = new a(resolved);
+            }
+        } else if (type2 instanceof ParameterizedType) {
+            ParameterizedType parameterized = (ParameterizedType) type2;
+            Type owner = parameterized.getOwnerType();
+            Type newOwner = j(type, cls, owner, hashMap);
+            boolean changed = !Objects.equals(newOwner, owner);
+            Type[] arguments = parameterized.getActualTypeArguments();
+            for (int i = 0; i < arguments.length; i++) {
+                Type resolved = j(type, cls, arguments[i], hashMap);
+                if (!Objects.equals(resolved, arguments[i])) {
+                    if (!changed) {
+                        arguments = arguments.clone();
+                        changed = true;
+                    }
+                    arguments[i] = resolved;
                 }
-                hashMap.put(typeVariable2, cls2);
-                if (typeVariable == null) {
-                    typeVariable = typeVariable2;
+            }
+            if (changed) {
+                type2 = new b(newOwner, parameterized.getRawType(), arguments);
+            }
+        } else if (type2 instanceof WildcardType) {
+            WildcardType wildcard = (WildcardType) type2;
+            Type[] lower = wildcard.getLowerBounds();
+            Type[] upper = wildcard.getUpperBounds();
+            if (lower.length == 1) {
+                Type resolved = j(type, cls, lower[0], hashMap);
+                if (resolved != lower[0]) {
+                    type2 = new c(new Type[]{Object.class}, resolved instanceof WildcardType
+                            ? ((WildcardType) resolved).getLowerBounds() : new Type[]{resolved});
                 }
-                GenericDeclaration genericDeclaration = typeVariable2.getGenericDeclaration();
-                Class cls3 = genericDeclaration instanceof Class ? (Class) genericDeclaration : null;
-                if (cls3 != null) {
-                    Type d = d(type, cls, cls3);
-                    if (d instanceof ParameterizedType) {
-                        TypeVariable[] typeParameters = cls3.getTypeParameters();
-                        int length = typeParameters.length;
-                        while (i < length) {
-                            if (typeVariable2.equals(typeParameters[i])) {
-                                type2 = ((ParameterizedType) d).getActualTypeArguments()[i];
-                                if (type2 != typeVariable2) {
-                                    break;
-                                }
-                            } else {
-                                i++;
-                            }
-                        }
-                        bq2.h();
-                        return null;
-                    }
-                }
-                type2 = typeVariable2;
-                if (type2 != typeVariable2) {
-                }
-            } else {
-                if (type2 instanceof Class) {
-                    Class cls4 = type2;
-                    if (cls4.isArray()) {
-                        Class<?> componentType = cls4.getComponentType();
-                        Type j = j(type, cls, componentType, hashMap);
-                        if (Objects.equals(componentType, j)) {
-                            type2 = cls4;
-                        } else {
-                            bVar = new a(j);
-                            type2 = bVar;
-                        }
-                    }
-                }
-                if (type2 instanceof GenericArrayType) {
-                    type2 = (GenericArrayType) type2;
-                    Type genericComponentType = type2.getGenericComponentType();
-                    Type j2 = j(type, cls, genericComponentType, hashMap);
-                    if (!Objects.equals(genericComponentType, j2)) {
-                        bVar = new a(j2);
-                        type2 = bVar;
-                    }
-                } else if (type2 instanceof ParameterizedType) {
-                    type2 = (ParameterizedType) type2;
-                    Type ownerType = type2.getOwnerType();
-                    Type j3 = j(type, cls, ownerType, hashMap);
-                    boolean z = !Objects.equals(j3, ownerType);
-                    Type[] actualTypeArguments = type2.getActualTypeArguments();
-                    int length2 = actualTypeArguments.length;
-                    while (i < length2) {
-                        Type j4 = j(type, cls, actualTypeArguments[i], hashMap);
-                        if (!Objects.equals(j4, actualTypeArguments[i])) {
-                            if (!z) {
-                                actualTypeArguments = (Type[]) actualTypeArguments.clone();
-                                z = true;
-                            }
-                            actualTypeArguments[i] = j4;
-                        }
-                        i++;
-                    }
-                    if (z) {
-                        bVar = new b(j3, type2.getRawType(), actualTypeArguments);
-                        type2 = bVar;
-                    }
-                } else if (type2 instanceof WildcardType) {
-                    type2 = (WildcardType) type2;
-                    Type[] lowerBounds = type2.getLowerBounds();
-                    Type[] upperBounds = type2.getUpperBounds();
-                    if (lowerBounds.length == 1) {
-                        Type j5 = j(type, cls, lowerBounds[0], hashMap);
-                        if (j5 != lowerBounds[0]) {
-                            type2 = new c(new Type[]{Object.class}, j5 instanceof WildcardType ? ((WildcardType) j5).getLowerBounds() : new Type[]{j5});
-                        }
-                    } else if (upperBounds.length == 1) {
-                        Type j6 = j(type, cls, upperBounds[0], hashMap);
-                        if (j6 != upperBounds[0]) {
-                            type2 = new c(j6 instanceof WildcardType ? ((WildcardType) j6).getUpperBounds() : new Type[]{j6}, b);
-                        }
-                    }
+            } else if (upper.length == 1) {
+                Type resolved = j(type, cls, upper[0], hashMap);
+                if (resolved != upper[0]) {
+                    type2 = new c(resolved instanceof WildcardType
+                            ? ((WildcardType) resolved).getUpperBounds() : new Type[]{resolved}, b);
                 }
             }
         }
+        if (first != null) {
+            hashMap.put(first, type2);
+        }
+        return type2;
     }
 
     public static String k(Type type) {

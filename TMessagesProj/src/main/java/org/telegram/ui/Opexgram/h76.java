@@ -109,7 +109,7 @@ public final /* synthetic */ class h76 implements Runnable {
                 TopicsTabsView.C((TopicsTabsView) this.b, (ArrayList) this.c, (Runnable) this.d);
                 break;
             case Maneuver.TYPE_ON_RAMP_SHARP_LEFT /* 17 */:
-                ((TranslateController) this.b).lambda$checkDialogMessageSure$10((ArrayList) this.c, (ArrayList) this.d);
+                ((TranslateController) this.b).applyCachedMessageTranslations((ArrayList) this.c, (ArrayList) this.d);
                 break;
             case Maneuver.TYPE_ON_RAMP_SHARP_RIGHT /* 18 */:
                 UsersSelectActivity.GroupCreateAdapter.e((UsersSelectActivity.GroupCreateAdapter) this.b, (ArrayList) this.c, (ArrayList) this.d);

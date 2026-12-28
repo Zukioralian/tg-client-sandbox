@@ -153,10 +153,10 @@ public final /* synthetic */ class dt3 implements Runnable {
                 ((TopicsController) obj2).lambda$updateTopicsWithDeletedMessages$10((ArrayList) obj, j);
                 break;
             case Maneuver.TYPE_MERGE_RIGHT /* 28 */:
-                ((TranslateController) obj2).lambda$invalidateTranslation$9((MessageObject) obj, j);
+                ((TranslateController) obj2).notifyTranslationInvalidated((MessageObject) obj, j);
                 break;
             default:
-                ((TranslateController) obj2).lambda$setDialogTranslateTo$0(j, (String) obj);
+                ((TranslateController) obj2).enableDialogTranslation(j, (String) obj);
                 break;
         }
     }

@@ -50,7 +50,7 @@ public final /* synthetic */ class v9 implements RequestDelegate {
         Object obj = this.b;
         switch (b) {
             case 0:
-                AlertsCreator.lambda$showBlockReportSpamReplyAlert$36((AccountInstance) obj, tLObject, tL_error);
+                AlertsCreator.t1((AccountInstance) obj, tLObject, tL_error);
                 break;
             case 1:
                 ((ArchivedStickersActivity) obj).lambda$getStickers$2(tLObject, tL_error);

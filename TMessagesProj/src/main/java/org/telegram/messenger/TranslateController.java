@@ -2563,7 +2563,7 @@ public static void c(org.telegram.messenger.TranslateController p0) {
         p0.loadTranslatingDialogsCached();
     }
 
-        public /* synthetic */ void lambda$checkDialogMessageSure$10(ArrayList arrayList, ArrayList arrayList2) {
+    public /* synthetic */ void applyCachedMessageTranslations(ArrayList arrayList, ArrayList arrayList2) {
         TLRPC.Message message;
         boolean z = false;
         for (int i = 0; i < Math.min(arrayList.size(), arrayList2.size()); i++) {
@@ -2583,7 +2583,7 @@ public static void c(org.telegram.messenger.TranslateController p0) {
         }
     }
 
-        public /* synthetic */ void lambda$setDialogTranslateTo$0(long j, String str) {
+    public /* synthetic */ void enableDialogTranslation(long j, String str) {
         Boolean bool;
         synchronized (this) {
             this.translateDialogLanguage.put(Long.valueOf(j), str);
@@ -2595,7 +2595,7 @@ public static void c(org.telegram.messenger.TranslateController p0) {
         NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.dialogTranslate, Long.valueOf(j), bool);
     }
 
-        public /* synthetic */ void lambda$invalidateTranslation$9(MessageObject messageObject, long j) {
+    public /* synthetic */ void notifyTranslationInvalidated(MessageObject messageObject, long j) {
         NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.messageTranslated, messageObject, Boolean.FALSE, Boolean.valueOf(isTranslatingDialog(j)));
     }
 }

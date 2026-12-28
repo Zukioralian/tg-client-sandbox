@@ -164,7 +164,8 @@ public final class ze4 extends View implements Theme.Colorable {
         } else {
             long elapsedRealtime = SystemClock.elapsedRealtime();
             paint = paint3;
-            float f9 = this.s == 0 ? 0.0f : (elapsedRealtime - r13) / 1000.0f;
+            long previousTime = this.s;
+            float f9 = previousTime == 0 ? 0.0f : (elapsedRealtime - previousTime) / 1000.0f;
             this.s = elapsedRealtime;
             float[][] fArr = t;
             g53[] g53VarArr = this.h;

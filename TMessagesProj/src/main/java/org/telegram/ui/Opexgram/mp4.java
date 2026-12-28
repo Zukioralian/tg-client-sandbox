@@ -266,13 +266,7 @@ public final class mp4 extends UniversalFragment {
             int a2 = fp4.a(h2);
             ItemOptions makeOptions = kh5.b(this, this.listView, view);
             for (int i5 = 0; i5 < i4.length; i5++) {
-                int i6 = i5;
-                makeOptions.addChecked(a2 == i5, LocaleController.getString(i4[i5]), () -> {
-                    fp4.f(h2, i6);
-                    if (this.listView != null && this.listView.adapter != null) {
-                        this.listView.adapter.update(true);
-                    }
-                });
+                makeOptions.addChecked(a2 == i5, LocaleController.getString(i4[i5]), new ua3(this, h2, i5, (byte) 23));
             }
             makeOptions.show();
         }

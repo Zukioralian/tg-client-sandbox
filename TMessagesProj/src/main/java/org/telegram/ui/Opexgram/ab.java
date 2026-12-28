@@ -15,7 +15,6 @@ import org.telegram.ui.ArchiveSettingsActivity;
 import org.telegram.ui.ChangeNameActivity;
 import org.telegram.ui.ChangeUsernameActivity;
 import org.telegram.ui.ChatUsersActivity;
-import org.telegram.ui.Components.AlertsCreator;
 import org.telegram.ui.Components.FilterTabsView;
 import org.telegram.ui.Stories.recorder.DualCameraView;
 
@@ -29,11 +28,9 @@ public final /* synthetic */ class ab implements RequestDelegate {
     public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         switch (this.a) {
             case 0:
-                AlertsCreator.L2(tLObject, tL_error);
-                break;
             case 1:
-                AlertsCreator.b3(tLObject, tL_error);
-                break;
+                // The profile editors update the local model before sending the request.
+                return;
             case 2:
                 ArchiveSettingsActivity.g(tLObject, tL_error);
                 break;
