@@ -220,6 +220,9 @@ import org.telegram.messenger.R.string;
 
 @SuppressLint("NewApi")
 public class VoIPService extends Service implements SensorEventListener, AudioManager.OnAudioFocusChangeListener, NotificationCenter.NotificationCenterDelegate, VoIPServiceState {
+    public static void o(VoIPService owner, boolean value) {
+        owner.groupCall.loadMembers(value);
+    }
 
 	public static final int CALL_MIN_LAYER = 65;
 

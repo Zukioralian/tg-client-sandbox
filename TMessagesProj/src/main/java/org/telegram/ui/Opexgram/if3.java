@@ -45,15 +45,18 @@ public final class if3 extends zf {
     public ListView y;
     public gf3 z;
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
     public if3(Context context) {
-        super(r3, r1 == 0 ? pv8.e(r3) : r1);
+        this(pv8.a(context, false));
+    }
+
+    private static int resolveTheme(ContextThemeWrapper context) {
+        int theme = pv8.g(context, 0x7f04012c);
+        return theme == 0 ? pv8.e(context) : theme;
+    }
+
+    private if3(ContextThemeWrapper context) {
+        super(context, resolveTheme(context));
         byte b = 0;
-        ContextThemeWrapper a = pv8.a(context, false);
-        int g = pv8.g(a, 2130968876);
         this.h = wg3.c;
         this.H = new bl(this, (byte) 4);
         this.e = eh3.d(getContext());

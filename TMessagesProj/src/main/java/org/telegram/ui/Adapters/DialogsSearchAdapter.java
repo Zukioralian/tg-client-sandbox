@@ -104,6 +104,13 @@ import org.telegram.messenger.R.raw;
 import org.telegram.messenger.R.string;
 
 public class DialogsSearchAdapter extends RecyclerListView.SelectionAdapter {
+    public static void b(android.view.View view, Runnable action) {
+        action.run();
+    }
+
+    public static void t(android.view.View view, Runnable action) {
+        action.run();
+    }
     public static void i(DialogsSearchAdapter owner, int id, String query, TLObject response, TLRPC.TL_error error) {
         org.telegram.messenger.AndroidUtilities.runOnUIThread(new org.telegram.ui.Opexgram.n4(owner, id, response, query, (byte) 19));
     }

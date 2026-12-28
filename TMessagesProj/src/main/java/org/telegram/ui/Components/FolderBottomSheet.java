@@ -1182,6 +1182,11 @@ public class FolderBottomSheet extends BottomSheetWithRecyclerListView {
     }
 
     public static class HeaderCell extends FrameLayout {
+        public static void a(android.view.View view, Runnable action) {
+            if (action != null) {
+                action.run();
+            }
+        }
         public AnimatedTextView textView;
         public AnimatedTextView actionTextView;
         public HeaderCell(Context context) {

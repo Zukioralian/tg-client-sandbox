@@ -57,6 +57,9 @@ import org.telegram.ui.Opexgram.xr1;
  * Everything except the public methods runs on one thread.
  */
 public final class RtmpStreamPlayer implements BroadcastController.Host {
+    public static void a(RtmpStreamPlayer owner, boolean value) {
+        owner.controller.setNetworkClass(value ? 0 : 1);
+    }
 
     public void applyVideoOutput(VideoOutput output, Runnable onDetached) {
         if (videoOutput != output) {

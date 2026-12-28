@@ -1808,6 +1808,13 @@ public class BotPreviewsEditContainer extends FrameLayout implements Theme.Color
         }
 
         public class FooterView extends LinearLayout {
+            public static void a(android.view.View view, Runnable action) {
+                action.run();
+            }
+
+            public static void b(android.view.View view, Runnable action) {
+                action.run();
+            }
 
             private final TextView textView;
             private final ButtonWithCounterView buttonView;

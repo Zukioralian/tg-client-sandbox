@@ -328,301 +328,7 @@ public class DataSettingsActivity extends BaseFragment {
         frameLayout.addView(listView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT, Gravity.TOP | Gravity.LEFT));
         listView.setAdapter(listAdapter);
         listView.setSectionsDrawBackground(true);
-        listView.setOnItemClickListener((view, position, x, y) -> {
-            if (position == saveToGalleryGroupsRow || position == saveToGalleryChannelsRow || position == saveToGalleryPeerRow) {
-                int flag;
-                if (position == saveToGalleryGroupsRow) {
-                    flag = SharedConfig.SAVE_TO_GALLERY_FLAG_GROUP;
-                } else if (position == saveToGalleryChannelsRow) {
-                    flag = SharedConfig.SAVE_TO_GALLERY_FLAG_CHANNELS;
-                } else {
-                    flag = SharedConfig.SAVE_TO_GALLERY_FLAG_PEER;
-                }
-                if (LocaleController.isRTL && x <= AndroidUtilities.dp(76) || !LocaleController.isRTL && x >= view.getMeasuredWidth() - AndroidUtilities.dp(76)) {
-                    SaveToGallerySettingsHelper.getSettings(flag).toggle();
-                    AndroidUtilities.updateVisibleRows(listView);
-                } else {
-                    Bundle bundle = new Bundle();
-                    bundle.putInt("type", flag);
-                    presentFragment(new SaveToGallerySettingsActivity(bundle));
-                }
-
-            } else if (position == mobileRow || position == roamingRow || position == wifiRow) {
-                if (LocaleController.isRTL && x <= AndroidUtilities.dp(76) || !LocaleController.isRTL && x >= view.getMeasuredWidth() - AndroidUtilities.dp(76)) {
-                    boolean wasEnabled = listAdapter.isRowEnabled(resetDownloadRow);
-
-                    NotificationsCheckCell cell = (NotificationsCheckCell) view;
-                    boolean checked = cell.isChecked();
-
-                    DownloadController.Preset preset;
-                    DownloadController.Preset defaultPreset;
-                    String key;
-                    String key2;
-                    int num;
-                    if (position == mobileRow) {
-                        preset = DownloadController.getInstance(currentAccount).mobilePreset;
-                        defaultPreset = DownloadController.getInstance(currentAccount).mediumPreset;
-                        key = "mobilePreset";
-                        key2 = "currentMobilePreset";
-                        num = 0;
-                    } else if (position == wifiRow) {
-                        preset = DownloadController.getInstance(currentAccount).wifiPreset;
-                        defaultPreset = DownloadController.getInstance(currentAccount).highPreset;
-                        key = "wifiPreset";
-                        key2 = "currentWifiPreset";
-                        num = 1;
-                    } else {
-                        preset = DownloadController.getInstance(currentAccount).roamingPreset;
-                        defaultPreset = DownloadController.getInstance(currentAccount).lowPreset;
-                        key = "roamingPreset";
-                        key2 = "currentRoamingPreset";
-                        num = 2;
-                    }
-                    if (!checked && preset.enabled) {
-                        preset.set(defaultPreset);
-                    } else {
-                        preset.enabled = !preset.enabled;
-                    }
-                    SharedPreferences.Editor editor = MessagesController.getMainSettings(currentAccount).edit();
-                    editor.putString(key, preset.toString());
-                    editor.putInt(key2, 3);
-                    editor.commit();
-
-                    cell.setChecked(!checked);
-                    RecyclerView.ViewHolder holder = listView.findContainingViewHolder(view);
-                    if (holder != null) {
-                        listAdapter.onBindViewHolder(holder, position);
-                    }
-                    DownloadController.getInstance(currentAccount).checkAutodownloadSettings();
-                    DownloadController.getInstance(currentAccount).savePresetToServer(num);
-                    updateRows(false);
-                } else {
-                    int type;
-                    if (position == mobileRow) {
-                        type = 0;
-                    } else if (position == wifiRow) {
-                        type = 1;
-                    } else {
-                        type = 2;
-                    }
-                    presentFragment(new DataAutoDownloadActivity(type));
-                }
-            } else if (position == resetDownloadRow) {
-                if (getParentActivity() == null || !view.isEnabled()) {
-                    return;
-                }
-                AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
-                builder.setTitle(LocaleController.getString(R.string.ResetAutomaticMediaDownloadAlertTitle));
-                builder.setMessage(LocaleController.getString(R.string.ResetAutomaticMediaDownloadAlert));
-                builder.setPositiveButton(LocaleController.getString(R.string.Reset), (dialogInterface, i) -> {
-                    DownloadController.Preset preset;
-                    DownloadController.Preset defaultPreset;
-                    String key;
-
-                    SharedPreferences.Editor editor = MessagesController.getMainSettings(currentAccount).edit();
-                    for (int a = 0; a < 3; a++) {
-                        if (a == 0) {
-                            preset = DownloadController.getInstance(currentAccount).mobilePreset;
-                            defaultPreset = DownloadController.getInstance(currentAccount).mediumPreset;
-                            key = "mobilePreset";
-                        } else if (a == 1) {
-                            preset = DownloadController.getInstance(currentAccount).wifiPreset;
-                            defaultPreset = DownloadController.getInstance(currentAccount).highPreset;
-                            key = "wifiPreset";
-                        } else {
-                            preset = DownloadController.getInstance(currentAccount).roamingPreset;
-                            defaultPreset = DownloadController.getInstance(currentAccount).lowPreset;
-                            key = "roamingPreset";
-                        }
-                        preset.set(defaultPreset);
-                        preset.enabled = defaultPreset.isEnabled();
-                        editor.putInt("currentMobilePreset", DownloadController.getInstance(currentAccount).currentMobilePreset = 3);
-                        editor.putInt("currentWifiPreset", DownloadController.getInstance(currentAccount).currentWifiPreset = 3);
-                        editor.putInt("currentRoamingPreset", DownloadController.getInstance(currentAccount).currentRoamingPreset = 3);
-                        editor.putString(key, preset.toString());
-                    }
-                    editor.commit();
-                    DownloadController.getInstance(currentAccount).checkAutodownloadSettings();
-                    for (int a = 0; a < 3; a++) {
-                        DownloadController.getInstance(currentAccount).savePresetToServer(a);
-                    }
-                    listAdapter.notifyItemRangeChanged(mobileRow, 4);
-                    updateRows(false);
-                });
-                builder.setNegativeButton(LocaleController.getString(R.string.Cancel), null);
-                AlertDialog dialog = builder.create();
-                showDialog(dialog);
-                TextView button = (TextView) dialog.getButton(DialogInterface.BUTTON_POSITIVE);
-                if (button != null) {
-                    ThemeBind.textColor(button, Theme.key_text_RedBold);
-                }
-            } else if (position == storageUsageRow) {
-                presentFragment(new CacheControlActivity());
-            } else if (position == useLessDataForCallsRow) {
-                final SharedPreferences preferences = MessagesController.getGlobalMainSettings();
-                int selected = 0;
-                switch (preferences.getInt("VoipDataSaving", VoIPHelper.getDataSavingDefault())) {
-                    case Instance.DATA_SAVING_NEVER:
-                        selected = 0;
-                        break;
-                    case Instance.DATA_SAVING_ROAMING:
-                        selected = 1;
-                        break;
-                    case Instance.DATA_SAVING_MOBILE:
-                        selected = 2;
-                        break;
-                    case Instance.DATA_SAVING_ALWAYS:
-                        selected = 3;
-                        break;
-                }
-                Dialog dlg = AlertsCreator.createSingleChoiceDialog(getParentActivity(), new String[]{
-                                LocaleController.getString(R.string.UseLessDataNever),
-                                LocaleController.getString(R.string.UseLessDataOnRoaming),
-                                LocaleController.getString(R.string.UseLessDataOnMobile),
-                                LocaleController.getString(R.string.UseLessDataAlways)},
-                        LocaleController.getString(R.string.VoipUseLessData), selected, (dialog, which) -> {
-                            int val = -1;
-                            switch (which) {
-                                case 0:
-                                    val = Instance.DATA_SAVING_NEVER;
-                                    break;
-                                case 1:
-                                    val = Instance.DATA_SAVING_ROAMING;
-                                    break;
-                                case 2:
-                                    val = Instance.DATA_SAVING_MOBILE;
-                                    break;
-                                case 3:
-                                    val = Instance.DATA_SAVING_ALWAYS;
-                                    break;
-                            }
-                            if (val != -1) {
-                                preferences.edit().putInt("VoipDataSaving", val).commit();
-                                updateVoipUseLessData = true;
-                            }
-                            if (listAdapter != null) {
-                                listAdapter.notifyItemChanged(position);
-                            }
-                        });
-                setVisibleDialog(dlg);
-                dlg.show();
-            } else if (position == dataUsageRow) {
-                presentFragment(new DataUsage2Activity());
-            } else if (position == storageNumRow) {
-                AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
-                builder.setTitle(LocaleController.getString(R.string.StoragePath));
-                final LinearLayout linearLayout = new LinearLayout(getParentActivity());
-                linearLayout.setOrientation(LinearLayout.VERTICAL);
-                builder.setView(linearLayout);
-
-                String dir = storageDirs.get(0).getAbsolutePath();
-                if (!TextUtils.isEmpty(SharedConfig.storageCacheDir)) {
-                    for (int a = 0, N = storageDirs.size(); a < N; a++) {
-                        String path = storageDirs.get(a).getAbsolutePath();
-                        if (path.startsWith(SharedConfig.storageCacheDir)) {
-                            dir = path;
-                            break;
-                        }
-                    }
-                }
-
-                boolean fullString = true;
-                try {
-                    fullString = storageDirs.size() != 2 || storageDirs.get(0).getAbsolutePath().contains("/storage/emulated/") == storageDirs.get(1).getAbsolutePath().contains("/storage/emulated/");
-                } catch (Exception ignore) {}
-
-                for (int a = 0, N = storageDirs.size(); a < N; a++) {
-                    File file = storageDirs.get(a);
-                    String storageDir = file.getAbsolutePath();
-                    LanguageCell cell = new LanguageCell(context);
-                    cell.setPadding(AndroidUtilities.dp(4), 0, AndroidUtilities.dp(4), 0);
-                    cell.setTag(a);
-                    String description;
-                    boolean isInternal = storageDir.contains("/storage/emulated/");
-                    if (fullString && !isInternal) {
-                        description = LocaleController.formatString(R.string.StoragePathFreeValueExternal, AndroidUtilities.formatFileSize(file.getFreeSpace()), storageDir);
-                    } else {
-                        if (isInternal) {
-                            description = LocaleController.formatString(R.string.StoragePathFreeInternal, AndroidUtilities.formatFileSize(file.getFreeSpace()));
-                        } else {
-                            description = LocaleController.formatString(R.string.StoragePathFreeExternal, AndroidUtilities.formatFileSize(file.getFreeSpace()));
-                        }
-                    }
-
-                    cell.setValue(
-                            isInternal ? LocaleController.getString(R.string.InternalStorage) : LocaleController.getString(R.string.SdCard),
-                            description
-                    );
-                    cell.setLanguageSelected(storageDir.startsWith(dir), false);
-                    cell.setBackground(Theme.createSelectorDrawable(Theme.getColor(Theme.key_dialogButtonSelector), 2));
-                    linearLayout.addView(cell);
-                    cell.setOnClickListener(v -> {
-                        if (!TextUtils.equals(SharedConfig.storageCacheDir, storageDir)) {
-                            if (!isInternal) {
-                                AlertDialog.Builder confirAlert = new AlertDialog.Builder(getContext());
-                                confirAlert.setTitle(LocaleController.getString(R.string.DecreaseSpeed));
-                                confirAlert.setMessage(LocaleController.getString(R.string.SdCardAlert));
-                                confirAlert.setPositiveButton(LocaleController.getString(R.string.Proceed), (dialog, which) -> {
-                                   setStorageDirectory(storageDir);
-                                   builder.getDismissRunnable().run();
-                                });
-                                confirAlert.setNegativeButton(LocaleController.getString(R.string.Back), null);
-                                confirAlert.show();
-                            } else {
-                                setStorageDirectory(storageDir);
-                                builder.getDismissRunnable().run();
-                            }
-
-                        }
-                    });
-                }
-                builder.setNegativeButton(LocaleController.getString(R.string.Cancel), null);
-                showDialog(builder.create());
-            } else if (position == proxyRow) {
-                presentFragment(new ProxyListActivity());
-            } else if (position == enableStreamRow) {
-                SharedConfig.toggleStreamMedia();
-                TextCheckCell textCheckCell = (TextCheckCell) view;
-                textCheckCell.setChecked(SharedConfig.streamMedia);
-            } else if (position == enableAllStreamRow) {
-                SharedConfig.toggleStreamAllVideo();
-                TextCheckCell textCheckCell = (TextCheckCell) view;
-                textCheckCell.setChecked(SharedConfig.streamAllVideo);
-            } else if (position == enableMkvRow) {
-                SharedConfig.toggleStreamMkv();
-                TextCheckCell textCheckCell = (TextCheckCell) view;
-                textCheckCell.setChecked(SharedConfig.streamMkv);
-            } else if (position == enableCacheStreamRow) {
-                SharedConfig.toggleSaveStreamMedia();
-                TextCheckCell textCheckCell = (TextCheckCell) view;
-                textCheckCell.setChecked(SharedConfig.saveStreamMedia);
-            } else if (position == autoplayGifsRow) {
-                SharedConfig.toggleAutoplayGifs();
-                if (view instanceof TextCheckCell) {
-                    ((TextCheckCell) view).setChecked(SharedConfig.isAutoplayGifs());
-                }
-            } else if (position == autoplayVideoRow) {
-                SharedConfig.toggleAutoplayVideo();
-                if (view instanceof TextCheckCell) {
-                    ((TextCheckCell) view).setChecked(SharedConfig.isAutoplayVideo());
-                }
-            } else if (position == clearDraftsRow) {
-                AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
-                builder.setTitle(LocaleController.getString(R.string.AreYouSureClearDraftsTitle));
-                builder.setMessage(LocaleController.getString(R.string.AreYouSureClearDrafts));
-                builder.setPositiveButton(LocaleController.getString(R.string.Delete), (dialogInterface, i) -> {
-                    TLRPC.TL_messages_clearAllDrafts req = new TLRPC.TL_messages_clearAllDrafts();
-                    getConnectionsManager().sendRequest(req, (response, error) -> DataSettingsActivity.i(this, response, error));
-                });
-                builder.setNegativeButton(LocaleController.getString(R.string.Cancel), null);
-                AlertDialog alertDialog = builder.create();
-                showDialog(alertDialog);
-                TextView button = (TextView) alertDialog.getButton(DialogInterface.BUTTON_POSITIVE);
-                if (button != null) {
-                    ThemeBind.textColor(button, Theme.key_text_RedBold);
-                }
-            }
-        });
+        listView.setOnItemClickListener((view, position, x, y) -> o(this, context, view, position, x, y));
         DefaultItemAnimator itemAnimator = new DefaultItemAnimator();
         itemAnimator.setDurations(350);
         itemAnimator.setInterpolator(CubicBezierInterpolator.EASE_OUT_QUINT);
@@ -1048,7 +754,303 @@ public static void m(org.telegram.ui.DataSettingsActivity p0, java.lang.String p
     }
 
 
-public static void o(org.telegram.ui.DataSettingsActivity p0, android.content.Context p1, android.view.View p2, int p3, float p4, float p5) {
-        p0.lambda$createView$9(p1, p2, p3, p4, p5);
+    public static void o(DataSettingsActivity owner, Context context, View view, int position, float x, float y) {
+        owner.onSettingsItemClick(context, view, position, x, y);
+    }
+
+    private void onSettingsItemClick(Context context, View view, int position, float x, float y) {
+        if (position == saveToGalleryGroupsRow || position == saveToGalleryChannelsRow || position == saveToGalleryPeerRow) {
+            int flag;
+            if (position == saveToGalleryGroupsRow) {
+                flag = SharedConfig.SAVE_TO_GALLERY_FLAG_GROUP;
+            } else if (position == saveToGalleryChannelsRow) {
+                flag = SharedConfig.SAVE_TO_GALLERY_FLAG_CHANNELS;
+            } else {
+                flag = SharedConfig.SAVE_TO_GALLERY_FLAG_PEER;
+            }
+            if (LocaleController.isRTL && x <= AndroidUtilities.dp(76) || !LocaleController.isRTL && x >= view.getMeasuredWidth() - AndroidUtilities.dp(76)) {
+                SaveToGallerySettingsHelper.getSettings(flag).toggle();
+                AndroidUtilities.updateVisibleRows(listView);
+            } else {
+                Bundle bundle = new Bundle();
+                bundle.putInt("type", flag);
+                presentFragment(new SaveToGallerySettingsActivity(bundle));
+            }
+
+        } else if (position == mobileRow || position == roamingRow || position == wifiRow) {
+            if (LocaleController.isRTL && x <= AndroidUtilities.dp(76) || !LocaleController.isRTL && x >= view.getMeasuredWidth() - AndroidUtilities.dp(76)) {
+                boolean wasEnabled = listAdapter.isRowEnabled(resetDownloadRow);
+
+                NotificationsCheckCell cell = (NotificationsCheckCell) view;
+                boolean checked = cell.isChecked();
+
+                DownloadController.Preset preset;
+                DownloadController.Preset defaultPreset;
+                String key;
+                String key2;
+                int num;
+                if (position == mobileRow) {
+                    preset = DownloadController.getInstance(currentAccount).mobilePreset;
+                    defaultPreset = DownloadController.getInstance(currentAccount).mediumPreset;
+                    key = "mobilePreset";
+                    key2 = "currentMobilePreset";
+                    num = 0;
+                } else if (position == wifiRow) {
+                    preset = DownloadController.getInstance(currentAccount).wifiPreset;
+                    defaultPreset = DownloadController.getInstance(currentAccount).highPreset;
+                    key = "wifiPreset";
+                    key2 = "currentWifiPreset";
+                    num = 1;
+                } else {
+                    preset = DownloadController.getInstance(currentAccount).roamingPreset;
+                    defaultPreset = DownloadController.getInstance(currentAccount).lowPreset;
+                    key = "roamingPreset";
+                    key2 = "currentRoamingPreset";
+                    num = 2;
+                }
+                if (!checked && preset.enabled) {
+                    preset.set(defaultPreset);
+                } else {
+                    preset.enabled = !preset.enabled;
+                }
+                SharedPreferences.Editor editor = MessagesController.getMainSettings(currentAccount).edit();
+                editor.putString(key, preset.toString());
+                editor.putInt(key2, 3);
+                editor.commit();
+
+                cell.setChecked(!checked);
+                RecyclerView.ViewHolder holder = listView.findContainingViewHolder(view);
+                if (holder != null) {
+                    listAdapter.onBindViewHolder(holder, position);
+                }
+                DownloadController.getInstance(currentAccount).checkAutodownloadSettings();
+                DownloadController.getInstance(currentAccount).savePresetToServer(num);
+                updateRows(false);
+            } else {
+                int type;
+                if (position == mobileRow) {
+                    type = 0;
+                } else if (position == wifiRow) {
+                    type = 1;
+                } else {
+                    type = 2;
+                }
+                presentFragment(new DataAutoDownloadActivity(type));
+            }
+        } else if (position == resetDownloadRow) {
+            if (getParentActivity() == null || !view.isEnabled()) {
+                return;
+            }
+            AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
+            builder.setTitle(LocaleController.getString(R.string.ResetAutomaticMediaDownloadAlertTitle));
+            builder.setMessage(LocaleController.getString(R.string.ResetAutomaticMediaDownloadAlert));
+            builder.setPositiveButton(LocaleController.getString(R.string.Reset), (dialogInterface, i) -> {
+                DownloadController.Preset preset;
+                DownloadController.Preset defaultPreset;
+                String key;
+
+                SharedPreferences.Editor editor = MessagesController.getMainSettings(currentAccount).edit();
+                for (int a = 0; a < 3; a++) {
+                    if (a == 0) {
+                        preset = DownloadController.getInstance(currentAccount).mobilePreset;
+                        defaultPreset = DownloadController.getInstance(currentAccount).mediumPreset;
+                        key = "mobilePreset";
+                    } else if (a == 1) {
+                        preset = DownloadController.getInstance(currentAccount).wifiPreset;
+                        defaultPreset = DownloadController.getInstance(currentAccount).highPreset;
+                        key = "wifiPreset";
+                    } else {
+                        preset = DownloadController.getInstance(currentAccount).roamingPreset;
+                        defaultPreset = DownloadController.getInstance(currentAccount).lowPreset;
+                        key = "roamingPreset";
+                    }
+                    preset.set(defaultPreset);
+                    preset.enabled = defaultPreset.isEnabled();
+                    editor.putInt("currentMobilePreset", DownloadController.getInstance(currentAccount).currentMobilePreset = 3);
+                    editor.putInt("currentWifiPreset", DownloadController.getInstance(currentAccount).currentWifiPreset = 3);
+                    editor.putInt("currentRoamingPreset", DownloadController.getInstance(currentAccount).currentRoamingPreset = 3);
+                    editor.putString(key, preset.toString());
+                }
+                editor.commit();
+                DownloadController.getInstance(currentAccount).checkAutodownloadSettings();
+                for (int a = 0; a < 3; a++) {
+                    DownloadController.getInstance(currentAccount).savePresetToServer(a);
+                }
+                listAdapter.notifyItemRangeChanged(mobileRow, 4);
+                updateRows(false);
+            });
+            builder.setNegativeButton(LocaleController.getString(R.string.Cancel), null);
+            AlertDialog dialog = builder.create();
+            showDialog(dialog);
+            TextView button = (TextView) dialog.getButton(DialogInterface.BUTTON_POSITIVE);
+            if (button != null) {
+                ThemeBind.textColor(button, Theme.key_text_RedBold);
+            }
+        } else if (position == storageUsageRow) {
+            presentFragment(new CacheControlActivity());
+        } else if (position == useLessDataForCallsRow) {
+            final SharedPreferences preferences = MessagesController.getGlobalMainSettings();
+            int selected = 0;
+            switch (preferences.getInt("VoipDataSaving", VoIPHelper.getDataSavingDefault())) {
+                case Instance.DATA_SAVING_NEVER:
+                    selected = 0;
+                    break;
+                case Instance.DATA_SAVING_ROAMING:
+                    selected = 1;
+                    break;
+                case Instance.DATA_SAVING_MOBILE:
+                    selected = 2;
+                    break;
+                case Instance.DATA_SAVING_ALWAYS:
+                    selected = 3;
+                    break;
+            }
+            Dialog dlg = AlertsCreator.createSingleChoiceDialog(getParentActivity(), new String[]{
+                            LocaleController.getString(R.string.UseLessDataNever),
+                            LocaleController.getString(R.string.UseLessDataOnRoaming),
+                            LocaleController.getString(R.string.UseLessDataOnMobile),
+                            LocaleController.getString(R.string.UseLessDataAlways)},
+                    LocaleController.getString(R.string.VoipUseLessData), selected, (dialog, which) -> {
+                        int val = -1;
+                        switch (which) {
+                            case 0:
+                                val = Instance.DATA_SAVING_NEVER;
+                                break;
+                            case 1:
+                                val = Instance.DATA_SAVING_ROAMING;
+                                break;
+                            case 2:
+                                val = Instance.DATA_SAVING_MOBILE;
+                                break;
+                            case 3:
+                                val = Instance.DATA_SAVING_ALWAYS;
+                                break;
+                        }
+                        if (val != -1) {
+                            preferences.edit().putInt("VoipDataSaving", val).commit();
+                            updateVoipUseLessData = true;
+                        }
+                        if (listAdapter != null) {
+                            listAdapter.notifyItemChanged(position);
+                        }
+                    });
+            setVisibleDialog(dlg);
+            dlg.show();
+        } else if (position == dataUsageRow) {
+            presentFragment(new DataUsage2Activity());
+        } else if (position == storageNumRow) {
+            AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
+            builder.setTitle(LocaleController.getString(R.string.StoragePath));
+            final LinearLayout linearLayout = new LinearLayout(getParentActivity());
+            linearLayout.setOrientation(LinearLayout.VERTICAL);
+            builder.setView(linearLayout);
+
+            String dir = storageDirs.get(0).getAbsolutePath();
+            if (!TextUtils.isEmpty(SharedConfig.storageCacheDir)) {
+                for (int a = 0, N = storageDirs.size(); a < N; a++) {
+                    String path = storageDirs.get(a).getAbsolutePath();
+                    if (path.startsWith(SharedConfig.storageCacheDir)) {
+                        dir = path;
+                        break;
+                    }
+                }
+            }
+
+            boolean fullString = true;
+            try {
+                fullString = storageDirs.size() != 2 || storageDirs.get(0).getAbsolutePath().contains("/storage/emulated/") == storageDirs.get(1).getAbsolutePath().contains("/storage/emulated/");
+            } catch (Exception ignore) {}
+
+            for (int a = 0, N = storageDirs.size(); a < N; a++) {
+                File file = storageDirs.get(a);
+                String storageDir = file.getAbsolutePath();
+                LanguageCell cell = new LanguageCell(context);
+                cell.setPadding(AndroidUtilities.dp(4), 0, AndroidUtilities.dp(4), 0);
+                cell.setTag(a);
+                String description;
+                boolean isInternal = storageDir.contains("/storage/emulated/");
+                if (fullString && !isInternal) {
+                    description = LocaleController.formatString(R.string.StoragePathFreeValueExternal, AndroidUtilities.formatFileSize(file.getFreeSpace()), storageDir);
+                } else {
+                    if (isInternal) {
+                        description = LocaleController.formatString(R.string.StoragePathFreeInternal, AndroidUtilities.formatFileSize(file.getFreeSpace()));
+                    } else {
+                        description = LocaleController.formatString(R.string.StoragePathFreeExternal, AndroidUtilities.formatFileSize(file.getFreeSpace()));
+                    }
+                }
+
+                cell.setValue(
+                        isInternal ? LocaleController.getString(R.string.InternalStorage) : LocaleController.getString(R.string.SdCard),
+                        description
+                );
+                cell.setLanguageSelected(storageDir.startsWith(dir), false);
+                cell.setBackground(Theme.createSelectorDrawable(Theme.getColor(Theme.key_dialogButtonSelector), 2));
+                linearLayout.addView(cell);
+                cell.setOnClickListener(v -> {
+                    if (!TextUtils.equals(SharedConfig.storageCacheDir, storageDir)) {
+                        if (!isInternal) {
+                            AlertDialog.Builder confirAlert = new AlertDialog.Builder(getContext());
+                            confirAlert.setTitle(LocaleController.getString(R.string.DecreaseSpeed));
+                            confirAlert.setMessage(LocaleController.getString(R.string.SdCardAlert));
+                            confirAlert.setPositiveButton(LocaleController.getString(R.string.Proceed), (dialog, which) -> {
+                               setStorageDirectory(storageDir);
+                               builder.getDismissRunnable().run();
+                            });
+                            confirAlert.setNegativeButton(LocaleController.getString(R.string.Back), null);
+                            confirAlert.show();
+                        } else {
+                            setStorageDirectory(storageDir);
+                            builder.getDismissRunnable().run();
+                        }
+
+                    }
+                });
+            }
+            builder.setNegativeButton(LocaleController.getString(R.string.Cancel), null);
+            showDialog(builder.create());
+        } else if (position == proxyRow) {
+            presentFragment(new ProxyListActivity());
+        } else if (position == enableStreamRow) {
+            SharedConfig.toggleStreamMedia();
+            TextCheckCell textCheckCell = (TextCheckCell) view;
+            textCheckCell.setChecked(SharedConfig.streamMedia);
+        } else if (position == enableAllStreamRow) {
+            SharedConfig.toggleStreamAllVideo();
+            TextCheckCell textCheckCell = (TextCheckCell) view;
+            textCheckCell.setChecked(SharedConfig.streamAllVideo);
+        } else if (position == enableMkvRow) {
+            SharedConfig.toggleStreamMkv();
+            TextCheckCell textCheckCell = (TextCheckCell) view;
+            textCheckCell.setChecked(SharedConfig.streamMkv);
+        } else if (position == enableCacheStreamRow) {
+            SharedConfig.toggleSaveStreamMedia();
+            TextCheckCell textCheckCell = (TextCheckCell) view;
+            textCheckCell.setChecked(SharedConfig.saveStreamMedia);
+        } else if (position == autoplayGifsRow) {
+            SharedConfig.toggleAutoplayGifs();
+            if (view instanceof TextCheckCell) {
+                ((TextCheckCell) view).setChecked(SharedConfig.isAutoplayGifs());
+            }
+        } else if (position == autoplayVideoRow) {
+            SharedConfig.toggleAutoplayVideo();
+            if (view instanceof TextCheckCell) {
+                ((TextCheckCell) view).setChecked(SharedConfig.isAutoplayVideo());
+            }
+        } else if (position == clearDraftsRow) {
+            AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
+            builder.setTitle(LocaleController.getString(R.string.AreYouSureClearDraftsTitle));
+            builder.setMessage(LocaleController.getString(R.string.AreYouSureClearDrafts));
+            builder.setPositiveButton(LocaleController.getString(R.string.Delete), (dialogInterface, i) -> {
+                TLRPC.TL_messages_clearAllDrafts req = new TLRPC.TL_messages_clearAllDrafts();
+                getConnectionsManager().sendRequest(req, (response, error) -> DataSettingsActivity.i(this, response, error));
+            });
+            builder.setNegativeButton(LocaleController.getString(R.string.Cancel), null);
+            AlertDialog alertDialog = builder.create();
+            showDialog(alertDialog);
+            TextView button = (TextView) alertDialog.getButton(DialogInterface.BUTTON_POSITIVE);
+            if (button != null) {
+                ThemeBind.textColor(button, Theme.key_text_RedBold);
+            }
+        }
     }
 }

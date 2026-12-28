@@ -69,6 +69,9 @@ import org.telegram.ui.Stories.recorder.LiveStreamTextureView;
  * Only one of them is shown; {@link #attachPlayer} picks it by the player.
  */
 public class LivePlayerView extends FrameLayout implements RendererCommon.RendererEvents, NotificationCenter.NotificationCenterDelegate {
+    public static void a(View view, Runnable action) {
+        action.run();
+    }
 
     /** How often the blurred background of a stream takes the picture. */
     private static final long STREAM_BLUR_INTERVAL_MS = 100;

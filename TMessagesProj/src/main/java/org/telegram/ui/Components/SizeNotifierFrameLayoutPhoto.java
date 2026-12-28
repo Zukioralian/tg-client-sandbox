@@ -18,6 +18,15 @@ import android.widget.FrameLayout;
 import org.telegram.messenger.AndroidUtilities;
 
 public class SizeNotifierFrameLayoutPhoto extends SizeNotifierFrameLayout {
+    public static void C(SizeNotifierFrameLayoutPhoto owner, boolean value) {
+        SizeNotifierFrameLayoutDelegate delegate = owner.delegate;
+        if (delegate != null) {
+            delegate.onSizeChanged(owner.keyboardHeight, value);
+        }
+        for (int i = 0; i < owner.delegates.size(); i++) {
+            owner.delegates.get(i).onSizeChanged(owner.keyboardHeight, value);
+        }
+    }
 
     private Activity activity;
     private Rect rect = new Rect();

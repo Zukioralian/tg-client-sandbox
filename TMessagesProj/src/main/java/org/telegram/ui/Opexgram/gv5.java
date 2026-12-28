@@ -93,9 +93,10 @@ public final class gv5 extends gu {
     @Override // gu
     public final void h() {
         if (isActive()) {
-            int i = this.b.b << 1;
+            ao format = this.b;
+            int i = format.b << 1;
             this.i = i;
-            int i2 = ((((((int) ((100000 * r0.a) / 1000000)) * i) / 2) / i) * i) << 1;
+            int i2 = ((((((int) ((100000L * format.a) / 1000000L)) * i) / 2) / i) * i) << 1;
             if (this.n.length != i2) {
                 this.n = new byte[i2];
                 this.q = new byte[i2];
@@ -174,8 +175,9 @@ public final class gv5 extends gu {
             int i2 = this.o + length;
             this.o = i2;
             this.o = i2 % this.n.length;
-            this.m = (l / this.i) + this.m;
-            this.l += (length - l) / r2;
+            int frameSize = this.i;
+            this.m = (l / frameSize) + this.m;
+            this.l += (length - l) / frameSize;
         }
     }
 

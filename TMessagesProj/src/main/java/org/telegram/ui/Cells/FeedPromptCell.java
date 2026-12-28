@@ -62,6 +62,9 @@ import org.telegram.ui.Components.AnimatedEmojiSpan;
  * over while the height glides; a dismissed card folds away. The interests block (FeedCategoriesCell) is one of these.
  */
 public class FeedPromptCell extends ViewGroup implements NotificationCenter.NotificationCenterDelegate {
+    public static void i(android.view.View view, Runnable action) {
+        action.run();
+    }
     protected final Theme.ResourcesProvider resourcesProvider;
     protected final int currentAccount;
     protected final TextView title;

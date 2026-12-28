@@ -49,6 +49,9 @@ import org.telegram.ui.Opexgram.fl5;
 
 @SuppressLint("ViewConstructor")
 public class SearchDownloadsContainer extends FrameLayout implements NotificationCenter.NotificationCenterDelegate {
+    public static void e(SearchDownloadsContainer owner, boolean value) {
+        owner.parentFragment.presentFragment(new PremiumPreviewFragment(value ? "upload_speed" : "download_speed"));
+    }
 
     private final FlickerLoadingView loadingView;
     StickerEmptyView emptyView;

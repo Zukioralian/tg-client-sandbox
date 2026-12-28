@@ -59,7 +59,7 @@ public final /* synthetic */ class ii implements View.OnClickListener {
                 FeedPromptCell.i(view, runnable);
                 break;
             case Instance.NET_TYPE_OTHER_LOW_SPEED /* 9 */:
-                FolderBottomSheet.HeaderCell.lambda$setAction$0(runnable, view);
+                FolderBottomSheet.HeaderCell.a(view, runnable);
                 break;
             case 10:
                 runnable.run();

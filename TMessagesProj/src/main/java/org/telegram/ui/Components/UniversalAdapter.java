@@ -61,6 +61,9 @@ import java.util.ArrayList;
 import me.vkryl.core.BitwiseUtils;
 
 public class UniversalAdapter extends AdapterWithDiffUtils {
+    public static void b(UniversalAdapter owner, boolean value) {
+        owner.updateInternal(value);
+    }
     public static void d(UItem item, int value) {
         if (item.intCallback != null) {
             item.intCallback.run(value);

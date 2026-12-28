@@ -36,6 +36,15 @@ import org.telegram.ui.ChatBackgroundDrawable;
 import java.util.ArrayList;
 
 public class SizeNotifierFrameLayout extends FrameLayout implements Theme.Colorable {
+    public static void a(SizeNotifierFrameLayout owner, boolean value) {
+        SizeNotifierFrameLayoutDelegate delegate = owner.delegate;
+        if (delegate != null) {
+            delegate.onSizeChanged(owner.keyboardHeight, value);
+        }
+        for (int i = 0; i < owner.delegates.size(); i++) {
+            owner.delegates.get(i).onSizeChanged(owner.keyboardHeight, value);
+        }
+    }
 
     private Rect rect = new Rect();
     private Drawable backgroundDrawable;

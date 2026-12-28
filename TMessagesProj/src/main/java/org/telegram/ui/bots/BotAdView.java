@@ -53,6 +53,17 @@ import org.telegram.messenger.R.drawable;
 import org.telegram.messenger.R.string;
 
 public class BotAdView extends FrameLayout {
+    public static void d(android.view.View view, Runnable action) {
+        if (action != null) {
+            action.run();
+        }
+    }
+
+    public static void e(android.view.View view, Runnable action) {
+        if (action != null) {
+            action.run();
+        }
+    }
 
     private final LinearLayout layout;
     private final Theme.ResourcesProvider resourcesProvider;

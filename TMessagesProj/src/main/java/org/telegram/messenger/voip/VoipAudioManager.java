@@ -14,6 +14,9 @@ import org.telegram.messenger.ApplicationLoader;
 import org.telegram.messenger.Utilities;
 
 public class VoipAudioManager {
+    public static void e(AudioManager owner, boolean value) {
+        owner.setSpeakerphoneOn(value);
+    }
 
     private Boolean isSpeakerphoneOn;
 
