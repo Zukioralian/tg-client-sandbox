@@ -28,7 +28,7 @@ public final /* synthetic */ class pd9 implements Runnable {
                 vd9 vd9Var = (vd9) obj2;
                 wy7 wy7Var = (wy7) obj;
                 HashMap hashMap = vd9Var.j;
-                x29 x29Var = x29.AGGREGATED_ON_DEVICE_IMAGE_LABEL_DETECTION;
+                x29 x29Var = x29.f;
                 if (!hashMap.containsKey(x29Var)) {
                     jx0 jx0Var = new jx0((byte) 2);
                     yg7 yg7Var = new yg7();

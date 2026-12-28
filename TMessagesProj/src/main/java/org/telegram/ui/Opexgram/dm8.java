@@ -35,7 +35,7 @@ public final class dm8 extends i53 {
         j59.a(1, objArr);
         by5Var.c = new uo7(1, objArr);
         agVar.d = new u69(by5Var);
-        s47.a(1, new ka0(vd9Var, new zk(agVar, 0), x29.ON_DEVICE_IMAGE_LABEL_LOAD, vd9Var.b(), (byte) 4));
+        s47.a(1, new ka0(vd9Var, new zk(agVar, 0), x29.e, vd9Var.b(), (byte) 4));
     }
 
     @Override // xv3
@@ -45,7 +45,7 @@ public final class dm8 extends i53 {
         vd9 vd9Var = this.g;
         ag agVar = new ag();
         agVar.c = m29.TYPE_THIN;
-        s47.a(1, new ka0(vd9Var, new zk(agVar, 0), x29.ON_DEVICE_IMAGE_LABEL_CLOSE, vd9Var.b(), (byte) 4));
+        s47.a(1, new ka0(vd9Var, new zk(agVar, 0), x29.d, vd9Var.b(), (byte) 4));
     }
 
     @Override // i53
@@ -68,7 +68,7 @@ public final class dm8 extends i53 {
     public final void f(r29 r29Var, kl2 kl2Var, long j) {
         long elapsedRealtime = SystemClock.elapsedRealtime() - j;
         vd9 vd9Var = this.g;
-        x29 x29Var = x29.ON_DEVICE_IMAGE_LABEL_DETECT;
+        x29 x29Var = x29.b;
         vd9Var.getClass();
         long elapsedRealtime2 = SystemClock.elapsedRealtime();
         boolean z = false;

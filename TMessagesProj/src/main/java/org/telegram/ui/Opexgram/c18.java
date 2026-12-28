@@ -2,13 +2,11 @@ package org.telegram.ui.Opexgram;
 
 public abstract class c18 {
     public static final void a(t21 t21Var, Throwable th) {
-        Throwable th = null;
         try {
             ed edVar = (ed) t21Var.get(ke2.b);
             if (edVar != null) {
                 edVar.c(th);
-            } else {
-                b18.a(t21Var, th);
+                return;
             }
         } catch (Throwable th2) {
             if (th != th2) {
@@ -16,7 +14,7 @@ public abstract class c18 {
                 bn8.a(runtimeException, th);
                 th = runtimeException;
             }
-            b18.a(t21Var, th);
         }
+        b18.a(t21Var, th);
     }
 }

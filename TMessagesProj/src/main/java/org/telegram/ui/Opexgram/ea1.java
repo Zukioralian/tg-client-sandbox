@@ -39,7 +39,7 @@ public abstract class ea1 {
             return ((yj1) j21Var).toString();
         }
         try {
-            me5Var = j21Var + '@' + a(j21Var);
+            me5Var = new StringBuilder().append(j21Var).append('@').append(a(j21Var)).toString();
         } catch (Throwable th) {
             me5Var = new me5(th);
         }

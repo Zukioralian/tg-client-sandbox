@@ -11,7 +11,8 @@ public final class ef1 extends w2 implements ScheduledFuture {
     }
 
     @Override // java.lang.Comparable
-    public final int compareTo(Delayed delayed) {
+    public final int compareTo(Object value) {
+        Delayed delayed = (Delayed) value;
         return this.l.compareTo(delayed);
     }
 

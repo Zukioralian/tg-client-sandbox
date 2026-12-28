@@ -12,10 +12,9 @@ public final class nb7 implements OnCompleteListener {
     public final long d;
     public final long e;
 
-    /* JADX WARN: Multi-variable type inference failed */
     public nb7(o82 o82Var, int i, cf cfVar, long j, long j2) {
         this.a = o82Var;
-        this.b = i;
+        this.b = (char) i;
         this.c = cfVar;
         this.d = j;
         this.e = j2;

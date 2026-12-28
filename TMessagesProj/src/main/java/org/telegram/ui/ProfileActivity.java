@@ -484,6 +484,9 @@ import org.telegram.ui.Opexgram.js4;
 import org.telegram.ui.Opexgram.l26;
 
 public class ProfileActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate, DialogsActivity.DialogsActivityDelegate, SharedMediaLayout.SharedMediaPreloaderDelegate, ImageUpdater.ImageUpdaterDelegate, SharedMediaLayout.Delegate, MainTabsActivity.TabFragmentDelegate {
+    public static void J1(View view, Runnable action) {
+        action.run();
+    }
     public static void H1(ProfileActivity owner, boolean value) {
         owner.updateListAnimated(value, true);
     }

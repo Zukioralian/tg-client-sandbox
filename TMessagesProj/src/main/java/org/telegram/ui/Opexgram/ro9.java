@@ -90,9 +90,8 @@ public final class ro9 {
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     public ro9(String str, int i, int i2, int i3, np9 np9Var) {
-        this.a = i2;
+        this.a = (byte) i2;
         int i4 = i3 - 1;
         if (i4 == 1) {
             Class cls = np9Var.a;

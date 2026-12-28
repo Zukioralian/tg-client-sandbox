@@ -20,6 +20,11 @@ import org.telegram.ui.Components.LayoutHelper;
 import org.telegram.ui.Components.chat.ViewPositionWatcher;
 
 public class ReadAllMentionsMenu {
+    public static void a(View view, Runnable action) {
+        if (action != null) {
+            action.run();
+        }
+    }
 
     public final static int TYPE_REACTIONS = 0;
     public final static int TYPE_MENTIONS = 1;

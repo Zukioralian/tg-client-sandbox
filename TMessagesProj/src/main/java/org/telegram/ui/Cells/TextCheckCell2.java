@@ -35,6 +35,9 @@ import org.telegram.ui.Components.LayoutHelper;
 import org.telegram.ui.Components.Switch;
 
 public class TextCheckCell2 extends FrameLayout {
+    public static void a(View view, Runnable action) {
+        action.run();
+    }
 
     public int id;
     private TextView textView;

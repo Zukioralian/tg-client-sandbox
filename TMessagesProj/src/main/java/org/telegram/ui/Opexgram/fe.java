@@ -259,7 +259,7 @@ public final class fe extends Drawable.ConstantState {
             return 0;
         }
         jx5 jx5Var = this.J;
-        int i2 = 0;
+        Integer i2 = Integer.valueOf(0);
         jx5Var.getClass();
         int b = jq6.b(jx5Var.c, i, jx5Var.a);
         if (b >= 0 && (r3 = jx5Var.b[b]) != lm7.a) {

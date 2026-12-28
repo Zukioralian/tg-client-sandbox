@@ -88,7 +88,7 @@ public final class ad5 implements Runnable {
         lp9 lp9Var;
         za9 za9Var = (za9) this.b;
         by5 by5Var = (by5) this.c;
-        ov8 ov8Var = ov8.INPUT_IMAGE_CONSTRUCTION;
+        ov8 ov8Var = ov8.b;
         String str2 = (String) this.d;
         nv8 nv8Var = (nv8) by5Var.b;
         nv8Var.b = ov8Var;
