@@ -88,7 +88,7 @@ public final /* synthetic */ class js4 implements Runnable {
                 ((VideoCapturerDevice) obj2).lambda$init$4(z, (String) obj);
                 break;
             case 14:
-                ((VoIPEglRenderer) obj2).lambda$releaseEglSurface$5(z, (Runnable) obj);
+                VoIPEglRenderer.e((VoIPEglRenderer) obj2, z, (Runnable) obj);
                 break;
             case 15:
                 ((VoIPService) obj2).lambda$startConferenceGroupCall$55((ArrayList) obj, z);

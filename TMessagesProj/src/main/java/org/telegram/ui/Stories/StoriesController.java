@@ -3768,62 +3768,68 @@ public static void b(org.telegram.ui.Stories.StoriesController.UploadingStory p0
             fill(toSave, true, true);
 
             final MessagesStorage storage = MessagesStorage.getInstance(currentAccount);
-            storage.getStorageQueue().postRunnable(() -> {
-                SQLitePreparedStatement state = null;
-                SQLitePreparedStatement state2 = null;
-                FileLog.d("StoriesList " + type + "{"+ dialogId +"} saveCache {" + storyItemMessageIds(toSave) + "}");
-                try {
-                    SQLiteDatabase database = storage.getDatabase();
-                    // database.executeFast(String.format(Locale.US, "DELETE FROM profile_stories WHERE dialog_id = %d AND type = %d", dialogId, type)).stepThis().dispose();
-                    state = database.executeFast("REPLACE INTO profile_stories VALUES(?, ?, ?, ?, ?, ?)");
+            storage.getStorageQueue().postRunnable(() -> StoriesList.b(this, toSave, storage, pinnedIds));
+        }
 
-                    database.executeFast(String.format(Locale.US, "DELETE FROM profile_stories_albums_links WHERE dialog_id = %d AND album_id = %d", dialogId, this.albumId)).stepThis().dispose();
-                    state2 = database.executeFast("REPLACE INTO profile_stories_albums_links VALUES(?, ?, ?, ?)");
+        public static void b(StoriesList owner, ArrayList<MessageObject> toSave, MessagesStorage storage, ArrayList<Integer> pinnedIds) {
+            owner.writeStoryCache(toSave, storage, pinnedIds);
+        }
 
-                    for (int i = 0; i < toSave.size(); ++i) {
-                        MessageObject messageObject = toSave.get(i);
-                        TL_stories.StoryItem storyItem = messageObject.storyItem;
-                        if (storyItem == null) {
-                            continue;
-                        }
+        private void writeStoryCache(ArrayList<MessageObject> toSave, MessagesStorage storage, ArrayList<Integer> pinnedIds) {
+            SQLitePreparedStatement state = null;
+            SQLitePreparedStatement state2 = null;
+            FileLog.d("StoriesList " + type + "{"+ dialogId +"} saveCache {" + storyItemMessageIds(toSave) + "}");
+            try {
+                SQLiteDatabase database = storage.getDatabase();
+                // database.executeFast(String.format(Locale.US, "DELETE FROM profile_stories WHERE dialog_id = %d AND type = %d", dialogId, type)).stepThis().dispose();
+                state = database.executeFast("REPLACE INTO profile_stories VALUES(?, ?, ?, ?, ?, ?)");
 
-                        NativeByteBuffer data = new NativeByteBuffer(storyItem.getObjectSize());
-                        storyItem.serializeToStream(data);
+                database.executeFast(String.format(Locale.US, "DELETE FROM profile_stories_albums_links WHERE dialog_id = %d AND album_id = %d", dialogId, this.albumId)).stepThis().dispose();
+                state2 = database.executeFast("REPLACE INTO profile_stories_albums_links VALUES(?, ?, ?, ?)");
 
-                        state.requery();
-                        state.bindLong(1, dialogId);
-                        state.bindInteger(2, storyItem.id);
-                        state.bindByteBuffer(3, data);
-                        state.bindInteger(4, type);
-                        state.bindInteger(5, seenStories.contains(storyItem.id) ? 1 : 0);
-                        state.bindInteger(6, 1 + pinnedIds.indexOf(storyItem.id));
-                        state.step();
-                        data.reuse();
-
-                        state2.requery();
-                        state2.bindLong(1, dialogId);
-                        state2.bindInteger(2, albumId);
-                        state2.bindInteger(3, storyItem.id);
-                        state2.bindInteger(4, i);
-                        state2.step();
+                for (int i = 0; i < toSave.size(); ++i) {
+                    MessageObject messageObject = toSave.get(i);
+                    TL_stories.StoryItem storyItem = messageObject.storyItem;
+                    if (storyItem == null) {
+                        continue;
                     }
 
-                } catch (Throwable e) {
-                    storage.checkSQLException(e);
-                } finally {
-                    if (state != null) {
-                        state.dispose();
-                        state = null;
-                    }
-                    if (state2 != null) {
-                        state2.dispose();
-                        state2 = null;
-                    }
+                    NativeByteBuffer data = new NativeByteBuffer(storyItem.getObjectSize());
+                    storyItem.serializeToStream(data);
+
+                    state.requery();
+                    state.bindLong(1, dialogId);
+                    state.bindInteger(2, storyItem.id);
+                    state.bindByteBuffer(3, data);
+                    state.bindInteger(4, type);
+                    state.bindInteger(5, seenStories.contains(storyItem.id) ? 1 : 0);
+                    state.bindInteger(6, 1 + pinnedIds.indexOf(storyItem.id));
+                    state.step();
+                    data.reuse();
+
+                    state2.requery();
+                    state2.bindLong(1, dialogId);
+                    state2.bindInteger(2, albumId);
+                    state2.bindInteger(3, storyItem.id);
+                    state2.bindInteger(4, i);
+                    state2.step();
                 }
 
-                AndroidUtilities.runOnUIThread(() -> {
-                    saving = false;
-                });
+            } catch (Throwable e) {
+                storage.checkSQLException(e);
+            } finally {
+                if (state != null) {
+                    state.dispose();
+                    state = null;
+                }
+                if (state2 != null) {
+                    state2.dispose();
+                    state2 = null;
+                }
+            }
+
+            AndroidUtilities.runOnUIThread(() -> {
+                saving = false;
             });
         }
 
@@ -5132,28 +5138,34 @@ public static void b(org.telegram.ui.Stories.StoriesController.UploadingStory p0
             final TL_stories.TL_createAlbum req = new TL_stories.TL_createAlbum();
             req.peer = MessagesController.getInstance(currentAccount).getInputPeer(dialogId);
             req.title = title;
-            ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
-                creating = false;
-                if (res instanceof TL_stories.TL_storyAlbum) {
-                    final StoryAlbum loaded = StoryAlbum.from((TL_stories.TL_storyAlbum) res);
-                    //collections.remove(tempCollection);
-                    collections.add(loaded);
+            ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> StoriesCollections.d(created, res, err, this)));
+        }
 
-                    updateAlbumsListCache(true);
-                    if (created != null) {
-                        created.run(loaded);
-                    }
-                } else {
-                    if (err != null) {
-                        BaseFragment lastFragment = LaunchActivity.getSafeLastFragment();
-                        if (lastFragment != null) {
-                            BulletinFactory.of(lastFragment).showForError(err);
-                        }
-                    }
-                    //collections.remove(tempCollection);
-                    NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.storyAlbumsCollectionsUpdate, dialogId, StoriesCollections.this);
+        public static void d(Utilities.Callback<StoryAlbum> created, TLObject res, TLRPC.TL_error err, StoriesCollections owner) {
+            owner.finishCreateCollection(created, res, err);
+        }
+
+        private void finishCreateCollection(Utilities.Callback<StoryAlbum> created, TLObject res, TLRPC.TL_error err) {
+            creating = false;
+            if (res instanceof TL_stories.TL_storyAlbum) {
+                final StoryAlbum loaded = StoryAlbum.from((TL_stories.TL_storyAlbum) res);
+                //collections.remove(tempCollection);
+                collections.add(loaded);
+
+                updateAlbumsListCache(true);
+                if (created != null) {
+                    created.run(loaded);
                 }
-            }));
+            } else {
+                if (err != null) {
+                    BaseFragment lastFragment = LaunchActivity.getSafeLastFragment();
+                    if (lastFragment != null) {
+                        BulletinFactory.of(lastFragment).showForError(err);
+                    }
+                }
+                //collections.remove(tempCollection);
+                NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.storyAlbumsCollectionsUpdate, dialogId, StoriesCollections.this);
+            }
         }
 
         public StoryAlbum findById(int id) {

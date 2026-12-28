@@ -147,7 +147,7 @@ public final /* synthetic */ class d0 implements View.OnClickListener {
                 ((CreateRtmpStreamBottomSheet.TextDetailCellFactory) obj3).lambda$createView$0((Context) obj2, (TextDetailCell) obj, view);
                 break;
             case 25:
-                ((EditTextCaption) obj3).lambda$showInputDialog$5((EditTextBoldCursor) obj2, (my) obj, view);
+                EditTextCaption.t((EditTextCaption) obj3, (EditTextBoldCursor) obj2, (my) obj, view);
                 break;
             case 26:
                 ((EditTextEmoji) obj3).lambda$new$1((SizeNotifierFrameLayout) obj2, (Theme.ResourcesProvider) obj, view);

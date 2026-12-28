@@ -440,31 +440,8 @@ public class EditTextCaption extends EditTextBoldCursor implements FloatingToolb
         container.addView(pasteTextView, LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, 26, Gravity.RIGHT | Gravity.CENTER_VERTICAL, 0, 0, 24, 3));
         pasteTextView.setVisibility(showPaste ? VISIBLE : GONE);
 
-        Runnable checkPaste = () -> {
-            ClipboardManager clipboardManager = (ClipboardManager) getContext().getSystemService(Context.CLIPBOARD_SERVICE);
-            final boolean show = showPaste && (TextUtils.isEmpty(editText.getText()) || TextUtils.equals(editText.getText().toString(), def)) && clipboardManager != null && clipboardManager.hasPrimaryClip();
-            pasteTextView.animate()
-                .alpha(show ? 1f : 0f)
-                .scaleX(show ? 1f : .7f)
-                .scaleY(show ? 1f : .7f)
-                .setInterpolator(CubicBezierInterpolator.EASE_OUT_QUINT)
-                .setDuration(300)
-                .start();
-        };
-        pasteTextView.setOnClickListener(v -> {
-            ClipboardManager clipboardManager = (ClipboardManager) getContext().getSystemService(Context.CLIPBOARD_SERVICE);
-            CharSequence text = null;
-            try {
-                text = clipboardManager.getPrimaryClip().getItemAt(0).coerceToText(getContext());
-            } catch (Exception e) {
-                FileLog.e(e);
-            }
-            if (text != null) {
-                editText.setText(text);
-                editText.setSelection(0, editText.getText().length());
-            }
-            checkPaste.run();
-        });
+        my checkPaste = new my(this, showPaste, editText, def, pasteTextView);
+        pasteTextView.setOnClickListener(new org.telegram.ui.Opexgram.d0(this, editText, checkPaste, (byte) 25));
         editText.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
@@ -494,9 +471,7 @@ public class EditTextCaption extends EditTextBoldCursor implements FloatingToolb
 
         builder.setView(container);
 
-        builder.setPositiveButton(LocaleController.getString(R.string.OK), (dialogInterface, i) -> {
-            callback.run(editText.getText().toString().trim());
-        });
+        builder.setPositiveButton(LocaleController.getString(R.string.OK), new x01(callback, editText, (byte) 14));
         builder.setNegativeButton(LocaleController.getString(R.string.Cancel), null);
         if (adaptive) {
             creationLinkDialog = builder.create();
@@ -1049,41 +1024,32 @@ public class EditTextCaption extends EditTextBoldCursor implements FloatingToolb
         return super.onTextContextMenuItem(id);
     }
 
+    public static void o(InputDialogCallback callback, EditTextBoldCursor editText, AlertDialog dialog, int which) {
+        callback.run(editText.getText().toString().trim());
+    }
 
-        public /* synthetic */ void lambda$showInputDialog$5(EditTextBoldCursor editTextBoldCursor, Runnable runnable, View view) {
-        CharSequence charSequence;
+    public static void t(EditTextCaption owner, EditTextBoldCursor editText, my checkPaste, View view) {
+        owner.pasteFromClipboard(editText, checkPaste);
+    }
+
+    private void pasteFromClipboard(EditTextBoldCursor editText, Runnable checkPaste) {
+        ClipboardManager clipboardManager = (ClipboardManager) getContext().getSystemService(Context.CLIPBOARD_SERVICE);
+        CharSequence text = null;
         try {
-            charSequence = ((ClipboardManager) getContext().getSystemService("clipboard")).getPrimaryClip().getItemAt(0).coerceToText(getContext());
+            text = clipboardManager.getPrimaryClip().getItemAt(0).coerceToText(getContext());
         } catch (Exception e) {
             FileLog.e(e);
-            charSequence = null;
         }
-        if (charSequence != null) {
-            editTextBoldCursor.setText(charSequence);
-            editTextBoldCursor.setSelection(0, editTextBoldCursor.getText().length());
+        if (text != null) {
+            editText.setText(text);
+            editText.setSelection(0, editText.getText().length());
         }
-        runnable.run();
+        checkPaste.run();
     }
 
-
-public static void o(org.telegram.ui.Components.EditTextCaption.InputDialogCallback p0, org.telegram.ui.Components.EditTextBoldCursor p1, org.telegram.ui.ActionBar.AlertDialog p2, int p3) {
-        org.telegram.ui.Components.EditTextCaption.lambda$showInputDialog$6(p0, p1, p2, p3);
-    }
-
-
-    public static /* synthetic */ void lambda$showInputDialog$6(InputDialogCallback inputDialogCallback, EditTextBoldCursor editTextBoldCursor, AlertDialog alertDialog, int i) {
-        inputDialogCallback.run(editTextBoldCursor.getText().toString().trim());
-    }
-
-
-public static void x(org.telegram.ui.Components.EditTextCaption p0, boolean p1, org.telegram.ui.Components.EditTextBoldCursor p2, java.lang.String p3, android.widget.TextView p4) {
-        p0.lambda$showInputDialog$4(p1, p2, p3, p4);
-    }
-
-
-    public /* synthetic */ void lambda$showInputDialog$4(boolean z, EditTextBoldCursor editTextBoldCursor, String str, TextView textView) {
-        ClipboardManager clipboardManager = (ClipboardManager) getContext().getSystemService("clipboard");
-        boolean z2 = z && (TextUtils.isEmpty(editTextBoldCursor.getText()) || TextUtils.equals(editTextBoldCursor.getText().toString(), str)) && clipboardManager != null && clipboardManager.hasPrimaryClip();
-        x93.y(textView.animate().alpha(z2 ? 1.0f : 0.0f).scaleX(z2 ? 1.0f : 0.7f).scaleY(z2 ? 1.0f : 0.7f), CubicBezierInterpolator.EASE_OUT_QUINT, 300L);
+    public static void x(EditTextCaption owner, boolean showPaste, EditTextBoldCursor editText, String def, TextView pasteTextView) {
+        ClipboardManager clipboardManager = (ClipboardManager) owner.getContext().getSystemService(Context.CLIPBOARD_SERVICE);
+        boolean show = showPaste && (TextUtils.isEmpty(editText.getText()) || TextUtils.equals(editText.getText().toString(), def)) && clipboardManager != null && clipboardManager.hasPrimaryClip();
+        x93.y(pasteTextView.animate().alpha(show ? 1f : 0f).scaleX(show ? 1f : .7f).scaleY(show ? 1f : .7f), CubicBezierInterpolator.EASE_OUT_QUINT, 300L);
     }
 }

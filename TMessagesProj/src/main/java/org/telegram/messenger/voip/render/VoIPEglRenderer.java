@@ -254,15 +254,21 @@ public class VoIPEglRenderer implements VideoSink {
       // Create EGL context on the newly created render thread. It should be possibly to create the
       // context on this thread and make it current on the render thread, but this causes failure on
       // some Marvel based JB devices. https://bugs.chromium.org/p/webrtc/issues/detail?id=6350.
-      renderThreadHandler.post(() -> {
-        // If sharedContext is null, then texture frames are disabled. This is typically for old
-        // devices that might not be fully spec compliant, so force EGL 1.0 since EGL 1.4 has
-        // caused trouble on some weird devices.
-        logD("VoIPEglBase.create context, shared: " + (sharedContext != null));
-        eglBase = VoIPEglBase.create(sharedContext, configAttributes);
-      });
+      renderThreadHandler.post(() -> VoIPEglRenderer.f(this, sharedContext, configAttributes));
       renderThreadHandler.post(eglSurfaceCreationRunnable);
     }
+  }
+
+  public static void f(VoIPEglRenderer owner, EglBase.Context sharedContext, int[] configAttributes) {
+    owner.createContextOnRenderThread(sharedContext, configAttributes);
+  }
+
+  private void createContextOnRenderThread(EglBase.Context sharedContext, int[] configAttributes) {
+    // If sharedContext is null, then texture frames are disabled. This is typically for old
+    // devices that might not be fully spec compliant, so force EGL 1.0 since EGL 1.4 has
+    // caused trouble on some weird devices.
+    logD("VoIPEglBase.create context, shared: " + (sharedContext != null));
+    eglBase = VoIPEglBase.create(sharedContext, configAttributes);
   }
 
   /**
@@ -555,17 +561,23 @@ public class VoIPEglRenderer implements VideoSink {
     synchronized (handlerLock) {
       if (renderThreadHandler != null) {
         renderThreadHandler.removeCallbacks(eglSurfaceCreationRunnable);
-        renderThreadHandler.postAtFrontOfQueue(() -> {
-          if (eglBase != null) {
-            eglBase.detachCurrent();
-            eglBase.releaseSurface(background);
-          }
-          if (completionCallback != null) {
-            completionCallback.run();
-          }
-        });
+        renderThreadHandler.postAtFrontOfQueue(() -> VoIPEglRenderer.e(this, background, completionCallback));
         return;
       }
+    }
+    if (completionCallback != null) {
+      completionCallback.run();
+    }
+  }
+
+  public static void e(VoIPEglRenderer owner, boolean background, Runnable completionCallback) {
+    owner.releaseSurfaceOnRenderThread(background, completionCallback);
+  }
+
+  private void releaseSurfaceOnRenderThread(boolean background, Runnable completionCallback) {
+    if (eglBase != null) {
+      eglBase.detachCurrent();
+      eglBase.releaseSurface(background);
     }
     if (completionCallback != null) {
       completionCallback.run();

@@ -1669,22 +1669,28 @@ public class StatisticActivity extends BaseFragment implements NotificationCente
                 }
 
                 ChartData finalChildData = childData;
-                AndroidUtilities.runOnUIThread(() -> {
-                    if (finalChildData != null) {
-                        childDataCache.put(cacheKey, finalChildData);
-                    }
-                    if (finalChildData != null && !finalCancelable.canceled && finalCancelable.adapterPosition >= 0) {
-                        View view = layoutManager.findViewByPosition(finalCancelable.adapterPosition);
-                        if (view instanceof ChartCell) {
-                            data.childChartData = finalChildData;
-                            ((ChartCell) view).chartView.legendSignatureView.showProgress(false, false);
-                            ((ChartCell) view).zoomChart(false);
-                        }
-                    }
-                    cancelZoom();
-                });
+                AndroidUtilities.runOnUIThread(() -> ChartCell.h(this, finalChildData, cacheKey, finalCancelable));
             }, null, null, 0, chat.stats_dc, ConnectionsManager.ConnectionTypeGeneric, true);
             ConnectionsManager.getInstance(currentAccount).bindRequestToGuid(reqId, classGuid);
+        }
+
+        public static void h(ChartCell owner, ChartData finalChildData, String cacheKey, ZoomCancelable finalCancelable) {
+            owner.applyZoomResult(finalChildData, cacheKey, finalCancelable);
+        }
+
+        private void applyZoomResult(ChartData finalChildData, String cacheKey, ZoomCancelable finalCancelable) {
+            if (finalChildData != null) {
+                childDataCache.put(cacheKey, finalChildData);
+            }
+            if (finalChildData != null && !finalCancelable.canceled && finalCancelable.adapterPosition >= 0) {
+                View view = layoutManager.findViewByPosition(finalCancelable.adapterPosition);
+                if (view instanceof ChartCell) {
+                    data.childChartData = finalChildData;
+                    ((ChartCell) view).chartView.legendSignatureView.showProgress(false, false);
+                    ((ChartCell) view).zoomChart(false);
+                }
+            }
+            cancelZoom();
         }
 
         @Override
@@ -2373,18 +2379,24 @@ public class StatisticActivity extends BaseFragment implements NotificationCente
 
                     ChartData finalChartData = chartData;
                     String finalZoomToken = zoomToken;
-                    AndroidUtilities.runOnUIThread(() -> {
-                        loading = false;
-                        this.chartData = finalChartData;
-                        this.zoomToken = finalZoomToken;
-
-                        BaseChartCell me = findMe.run();
-                        if (me != null) {
-                            me.updateData(this, true);
-                        }
-                    });
+                    AndroidUtilities.runOnUIThread(() -> ChartViewData.a(this, finalChartData, finalZoomToken, findMe));
                 }, null, null, 0, dc, ConnectionsManager.ConnectionTypeGeneric, true);
                 ConnectionsManager.getInstance(accountId).bindRequestToGuid(reqId, classGuid);
+            }
+        }
+
+        public static void a(ChartViewData owner, ChartData finalChartData, String finalZoomToken, Utilities.Callback0Return<BaseChartCell> findMe) {
+            owner.applyLoadResult(finalChartData, finalZoomToken, findMe);
+        }
+
+        private void applyLoadResult(ChartData finalChartData, String finalZoomToken, Utilities.Callback0Return<BaseChartCell> findMe) {
+            loading = false;
+            this.chartData = finalChartData;
+            this.zoomToken = finalZoomToken;
+
+            BaseChartCell me = findMe.run();
+            if (me != null) {
+                me.updateData(this, true);
             }
         }
     }

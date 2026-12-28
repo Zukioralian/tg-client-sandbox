@@ -49,7 +49,7 @@ public final /* synthetic */ class tx6 implements Runnable {
                 ((VoIPDebugToSend) obj3).lambda$done$1((File) obj2, (TL_phone.saveCallDebug) obj);
                 break;
             case 1:
-                ((VoIPEglRenderer) obj3).lambda$init$0((EglBase.Context) obj2, (int[]) obj);
+                VoIPEglRenderer.f((VoIPEglRenderer) obj3, (EglBase.Context) obj2, (int[]) obj);
                 break;
             case 2:
                 ((VoIPService) obj3).lambda$startConferenceGroupCall$56((TLRPC.TL_error) obj2, (String) obj);

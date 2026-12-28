@@ -123,10 +123,10 @@ public final /* synthetic */ class js5 implements Runnable {
                 StickersAlert.K0(mediaDataController, tLObject3, (TLRPC.TL_error) obj3, (StickersAlert) obj4);
                 break;
             case 17:
-                ((StoriesController.StoriesCollections) obj4).lambda$createCollection$4((TLObject) obj2, (Utilities.Callback) obj, (TLRPC.TL_error) obj3);
+                StoriesController.StoriesCollections.d((Utilities.Callback) obj, (TLObject) obj2, (TLRPC.TL_error) obj3, (StoriesController.StoriesCollections) obj4);
                 break;
             case 18:
-                ((StoriesController.StoriesList) obj4).lambda$saveCache$8((ArrayList) obj3, (MessagesStorage) obj2, (ArrayList) obj);
+                StoriesController.StoriesList.b((StoriesController.StoriesList) obj4, (ArrayList) obj3, (MessagesStorage) obj2, (ArrayList) obj);
                 break;
             case 19:
                 ((StoryEntry) obj4).lambda$getVideoEditedInfo$9((String) obj, (int[][]) obj3, (Utilities.Callback) obj2);
