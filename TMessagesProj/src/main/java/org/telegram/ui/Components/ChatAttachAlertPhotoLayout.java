@@ -176,6 +176,10 @@ import org.telegram.messenger.R.string;
 
 @SuppressLint("ViewConstructor")
 public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayout implements NotificationCenter.NotificationCenterDelegate {
+    public static void H(int id, View view, ChatAttachAlertPhotoLayout owner) {
+        owner.parentAlert.actionBar.getActionBarMenuOnItemClick().onItemClick(id);
+        owner.parentAlert.simpleActionBar.closeMenuOverlay(true);
+    }
 
     private static final float RADIUS = 16f;
     private static final int VIEW_TYPE_AVATAR_CONSTRUCTOR = 4;

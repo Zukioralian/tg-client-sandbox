@@ -55,6 +55,9 @@ import org.telegram.ui.NewsSettingsActivity;
  * "Settings saved" waits for all of them.
  */
 public class NewsSettingsActivity extends UniversalFragment implements NotificationCenter.NotificationCenterDelegate {
+    public static void r(int account, TL_feed.TL_feed_setInterestCategories request, org.telegram.ui.Opexgram.g14 callback, TLObject response, TLRPC.TL_error error) {
+        org.telegram.messenger.AndroidUtilities.runOnUIThread(new org.telegram.ui.Opexgram.fy2(response, account, request, callback));
+    }
 
     public interface Delegate {
         /** The page closed with a change: the feed shows it at once. */

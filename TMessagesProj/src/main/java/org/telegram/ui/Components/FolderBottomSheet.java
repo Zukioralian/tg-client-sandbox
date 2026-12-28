@@ -103,6 +103,9 @@ import org.telegram.messenger.R.raw;
 import org.telegram.messenger.R.string;
 
 public class FolderBottomSheet extends BottomSheetWithRecyclerListView {
+    public static void p0(BaseFragment fragment, int id, Utilities.Callback callback, TLObject response, TLRPC.TL_error error) {
+        org.telegram.messenger.AndroidUtilities.runOnUIThread(new org.telegram.ui.Opexgram.n4(fragment, response, id, callback, (byte) 22));
+    }
     public static void C0(FolderBottomSheet sheet, Pair pair) {
         sheet.reqId = -1;
         ((Runnable) pair.first).run();

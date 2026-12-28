@@ -222,6 +222,9 @@ public class EmojiView extends FrameLayout implements
         FactorAnimator.Target,
         NotificationCenter.NotificationCenterDelegate,
         InAppKeyboardInsetView {
+    public static Integer u(Integer position) {
+        return 0;
+    }
 
     private static final int SEARCH_SELECTED_PACK_HEADER_ANIMATION_SIZE = 15;
 

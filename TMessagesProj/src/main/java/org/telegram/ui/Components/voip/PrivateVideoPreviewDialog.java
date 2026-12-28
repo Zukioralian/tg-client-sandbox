@@ -67,6 +67,9 @@ import org.telegram.tgnet.TLObject;
 
 @TargetApi(21)
 public abstract class PrivateVideoPreviewDialog extends FrameLayout implements VoIPService.StateListener {
+    public static void c(PrivateVideoPreviewDialog owner, int page, View view) {
+        owner.viewPager.setCurrentItem(page, true);
+    }
 
     private boolean isDismissed;
     private float outProgress;

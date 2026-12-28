@@ -38,6 +38,9 @@ import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.ActionBar.ThemeBind;
 
 public class GroupCallRecordAlert extends BottomSheet {
+    public static void l0(GroupCallRecordAlert owner, int page, View view) {
+        owner.viewPager.setCurrentItem(page, true);
+    }
 
     private ViewPager viewPager;
     private TextView positiveButton;

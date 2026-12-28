@@ -52,6 +52,11 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class EmojiTabsStrip extends ScrollableHorizontalScrollView {
+    public static void e(EmojiTabsStrip owner, float from, float to, ValueAnimator animator) {
+        owner.selectAnimationT = (float) animator.getAnimatedValue();
+        owner.selectT = AndroidUtilities.lerp(from, to, owner.selectAnimationT);
+        owner.contentView.invalidate();
+    }
 
     private int recentDrawableId = R.drawable.msg_emoji_recent;
     private int giftsDrawableId = R.drawable.msg_emoji_gem;

@@ -27,6 +27,12 @@ import me.vkryl.android.animator.FactorAnimator;
 
 @SuppressLint("ViewConstructor")
 public class ChatActivitySideControlsButtonsLayout extends FrameLayout implements FactorAnimator.Target {
+    public static void a(ChatActivitySideControlsButtonsLayout owner, int id, android.view.View view) {
+        ButtonOnClickListener listener = owner.onClickListener;
+        if (listener != null) {
+            listener.onClick(id, view);
+        }
+    }
     public static final int BUTTON_ATTACH = 0;
     public static final int BUTTON_PAGE_DOWN = 1;
     public static final int BUTTON_MENTION = 2;

@@ -59,6 +59,12 @@ import org.telegram.ui.Business.ChatbotSheet;
 import org.telegram.ui.Opexgram.j20;
 
 public class ChatbotSheet extends BottomSheetWithRecyclerListView {
+    public static void u0(ChatbotSheet owner, View view, int position) {
+        UItem item = owner.adapter.getItem(position - 1);
+        if (item != null) {
+            owner.onItemClick(item, view, position);
+        }
+    }
 
     private final TL_account.TL_connectedBot bot;
     private final TLRPC.User user;

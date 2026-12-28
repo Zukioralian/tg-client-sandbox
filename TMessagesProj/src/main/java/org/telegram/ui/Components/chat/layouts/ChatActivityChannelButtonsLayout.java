@@ -42,6 +42,12 @@ import me.vkryl.android.animator.FactorAnimator;
 
 @SuppressLint("ViewConstructor")
 public class ChatActivityChannelButtonsLayout extends FrameLayout implements FactorAnimator.Target, Theme.Colorable {
+    public static void a(ChatActivityChannelButtonsLayout owner, int id, View view) {
+        android.view.View.OnClickListener listener = owner.onClickListeners[id];
+        if (listener != null) {
+            listener.onClick(view);
+        }
+    }
     public static final int BUTTON_SEARCH = 0;
     public static final int BUTTON_GIFT = 1;
     public static final int BUTTON_DIRECT = 2;

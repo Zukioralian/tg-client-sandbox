@@ -84,6 +84,9 @@ import org.telegram.messenger.ImageLocation;
 import org.telegram.tgnet.TLObject;
 
 public class ShareDialogCell extends FrameLayout implements NotificationCenter.NotificationCenterDelegate {
+    public static void a(ShareDialogCell owner, im1 animation, boolean canceled, float value, float velocity) {
+        owner.topicTextView.setTag(R.id.spring_tag, null);
+    }
 
     private final BackupImageView imageView;
     private final TextView nameTextView;

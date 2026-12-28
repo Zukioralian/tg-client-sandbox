@@ -1834,42 +1834,44 @@ public class FileLoadOperation {
         TLRPC.TL_upload_getCdnFileHashes req = new TLRPC.TL_upload_getCdnFileHashes();
         req.file_token = cdnToken;
         req.offset = offset;
-        ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> {
-            if (error != null) {
-                onFail(false, 0);
-            } else if (response instanceof Vector) {
-                requestingCdnOffsets = false;
-                final Vector<TLRPC.TL_fileHash> vector = (Vector) response;
-                if (!vector.objects.isEmpty()) {
-                    if (cdnHashes == null) {
-                        cdnHashes = new HashMap<>();
-                    }
-                    for (int a = 0; a < vector.objects.size(); a++) {
-                        final TLRPC.TL_fileHash hash = vector.objects.get(a);
-                        cdnHashes.put(hash.offset, hash);
-                    }
+        ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> f(this, response, error), null, null, 0, datacenterId, ConnectionsManager.ConnectionTypeGeneric, true);
+    }
+
+    public static void f(FileLoadOperation owner, TLObject response, TLRPC.TL_error error) {
+        if (error != null) {
+            owner.onFail(false, 0);
+        } else if (response instanceof Vector) {
+            owner.requestingCdnOffsets = false;
+            final Vector<TLRPC.TL_fileHash> vector = (Vector) response;
+            if (!vector.objects.isEmpty()) {
+                if (owner.cdnHashes == null) {
+                    owner.cdnHashes = new HashMap<>();
                 }
-                for (int a = 0; a < delayedRequestInfos.size(); a++) {
-                    RequestInfo delayedRequestInfo = delayedRequestInfos.get(a);
-                    if (notLoadedBytesRanges != null || downloadedBytes == delayedRequestInfo.offset) {
-                        delayedRequestInfos.remove(a);
-                        if (!processRequestResult(delayedRequestInfo, null)) {
-                            if (delayedRequestInfo.response != null) {
-                                delayedRequestInfo.response.disableFree = false;
-                                delayedRequestInfo.response.freeResources();
-                            } else if (delayedRequestInfo.responseWeb != null) {
-                                delayedRequestInfo.responseWeb.disableFree = false;
-                                delayedRequestInfo.responseWeb.freeResources();
-                            } else if (delayedRequestInfo.responseCdn != null) {
-                                delayedRequestInfo.responseCdn.disableFree = false;
-                                delayedRequestInfo.responseCdn.freeResources();
-                            }
-                        }
-                        break;
-                    }
+                for (int a = 0; a < vector.objects.size(); a++) {
+                    final TLRPC.TL_fileHash hash = vector.objects.get(a);
+                    owner.cdnHashes.put(hash.offset, hash);
                 }
             }
-        }, null, null, 0, datacenterId, ConnectionsManager.ConnectionTypeGeneric, true);
+            for (int a = 0; a < owner.delayedRequestInfos.size(); a++) {
+                RequestInfo delayedRequestInfo = owner.delayedRequestInfos.get(a);
+                if (owner.notLoadedBytesRanges != null || owner.downloadedBytes == delayedRequestInfo.offset) {
+                    owner.delayedRequestInfos.remove(a);
+                    if (!owner.processRequestResult(delayedRequestInfo, null)) {
+                        if (delayedRequestInfo.response != null) {
+                            delayedRequestInfo.response.disableFree = false;
+                            delayedRequestInfo.response.freeResources();
+                        } else if (delayedRequestInfo.responseWeb != null) {
+                            delayedRequestInfo.responseWeb.disableFree = false;
+                            delayedRequestInfo.responseWeb.freeResources();
+                        } else if (delayedRequestInfo.responseCdn != null) {
+                            delayedRequestInfo.responseCdn.disableFree = false;
+                            delayedRequestInfo.responseCdn.freeResources();
+                        }
+                    }
+                    break;
+                }
+            }
+        }
     }
 
     protected boolean processRequestResult(RequestInfo requestInfo, TLRPC.TL_error error) {

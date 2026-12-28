@@ -132,6 +132,9 @@ import org.telegram.ui.Opexgram.nd;
 
 @SuppressLint("ViewConstructor")
 public class DialogStoriesCell extends FrameLayout implements NotificationCenter.NotificationCenterDelegate, FactorAnimator.Target {
+    public static void n(DialogStoriesCell owner, View view, int position) {
+        owner.openStoryForCell((StoryCell) view, false);
+    }
 
     public final static int TYPE_DIALOGS = 0;
     public final static int TYPE_ARCHIVE= 1;

@@ -85,6 +85,12 @@ import java.io.File;
 import java.util.ArrayList;
 
 public class PopupNotificationActivity extends Activity implements NotificationCenter.NotificationCenterDelegate {
+    public static void a(int account, MessageObject message, View view) {
+        TL_keyboard.KeyboardButtonProto button = (TL_keyboard.KeyboardButtonProto) view.getTag();
+        if (button != null) {
+            SendMessagesHelper.getInstance(account).sendNotificationCallback(message.getDialogId(), message.getId(), button.getData());
+        }
+    }
 
     private ActionBar actionBar;
     private ChatActivityEnterView chatActivityEnterView;

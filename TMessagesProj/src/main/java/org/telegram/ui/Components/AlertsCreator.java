@@ -241,6 +241,12 @@ import org.telegram.messenger.R.style;
 import org.telegram.ui.Opexgram.ha;
 
 public class AlertsCreator {
+    public static void v1(boolean[] checked, int index, View view) {
+        CheckBoxCell cell = (CheckBoxCell) view;
+        boolean value = !checked[index];
+        checked[index] = value;
+        cell.setChecked(value, true);
+    }
     public static void V0(ThemedCursorEditText editText) {
         editText.requestFocus();
         AndroidUtilities.showKeyboard(editText);

@@ -38,6 +38,9 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Opexgram.lg1;
 
 public class ShareTopView extends FrameLayout implements NotificationCenter.NotificationCenterDelegate {
+    public static void d(ShareTopView owner, int id, String query, TLObject response, TLRPC.TL_error error) {
+        org.telegram.messenger.AndroidUtilities.runOnUIThread(new org.telegram.ui.Opexgram.x65(owner, id, response, query, (byte) 5));
+    }
 
     public static final int MODE_NONE = 0;
     public static final int MODE_MEDIA = 1;

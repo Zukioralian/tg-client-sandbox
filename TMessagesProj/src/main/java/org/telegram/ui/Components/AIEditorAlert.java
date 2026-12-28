@@ -136,6 +136,11 @@ import org.telegram.messenger.R.raw;
 import org.telegram.messenger.R.string;
 
 public class AIEditorAlert extends BottomSheetWithRecyclerListView implements NotificationCenter.NotificationCenterDelegate {
+    public static void x0(AIEditorAlert owner, Browser.Progress progress, TL_aicompose.TL_aiComposeTone tone, TLRPC.Bool response, TLRPC.TL_error error) {
+        progress.end();
+        MessagesController.getInstance(owner.currentAccount).getTonesController().remove(tone);
+        owner.updateStyles();
+    }
 
     public static class PromptTone extends TL_aicompose.AiComposeTone {}
 

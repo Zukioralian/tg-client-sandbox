@@ -97,6 +97,15 @@ import org.telegram.ui.ContactAddActivity;
 import org.telegram.ui.PhotoViewer;
 
 public class ContactAddActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate, ImageUpdater.ImageUpdaterDelegate {
+    public static void o(ContactAddActivity owner, TLRPC.User user, AlertDialog dialog, int which) {
+        ArrayList<TLRPC.User> users = new ArrayList<>();
+        users.add(user);
+        owner.getContactsController().deleteContact(users, true);
+        if (user != null) {
+            user.contact = false;
+        }
+        owner.finishFragment();
+    }
 
     private SimpleActionBarDoneButton doneButton;
     private EditTextCell firstNameField;
@@ -499,9 +508,7 @@ public class ContactAddActivity extends BaseFragment implements NotificationCent
                         final TLRPC.TL_users_suggestBirthday req = new TLRPC.TL_users_suggestBirthday();
                         req.id = getMessagesController().getInputUser(user_id);
                         req.birthday = birthday;
-                        ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
-                            presentFragment(ChatActivity.of(user_id), true);
-                        }));
+                        ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> p(this, res, err));
                     },
                     null,
                     false, false, resourcesProvider
@@ -615,12 +622,7 @@ public class ContactAddActivity extends BaseFragment implements NotificationCent
             });
             firstSet = false;
 
-            AndroidUtilities.runOnUIThread(() -> {
-                if (focusNotes) {
-                    noteField.editText.requestFocus();
-                    AndroidUtilities.showKeyboard(noteField.editText);
-                }
-            }, 200);
+            AndroidUtilities.runOnUIThread(new org.telegram.ui.Opexgram.o01(this, (byte) 1), 200);
         }
     }
 
@@ -853,15 +855,34 @@ public class ContactAddActivity extends BaseFragment implements NotificationCent
         });
     }
 
+    public static void p(ContactAddActivity owner, TLObject response, TLRPC.TL_error error) {
+        AndroidUtilities.runOnUIThread(new org.telegram.ui.Opexgram.o01(owner, (byte) 2));
+    }
+
+    public static void C(ContactAddActivity owner) {
+        owner.presentFragment(ChatActivity.of(owner.user_id), true);
+    }
+
+    public static void q(ContactAddActivity owner) {
+        if (owner.focusNotes) {
+            owner.noteField.editText.requestFocus();
+            AndroidUtilities.showKeyboard(owner.noteField.editText);
+        }
+    }
+
+    public static void w(ContactAddActivity owner) {
+        if (owner.suggestPhotoMessageFinal != null) {
+            ArrayList<Integer> ids = new ArrayList<>();
+            ids.add(owner.suggestPhotoMessageFinal.getId());
+            NotificationCenter.getInstance(owner.currentAccount).postNotificationName(NotificationCenter.messagesDeleted, ids, 0L, false);
+        }
+    }
+
     @Override
     public void didUploadFailed() {
         AndroidUtilities.runOnUIThread(() -> {
             ImageUpdater.ImageUpdaterDelegate.super.didUploadFailed();
-            if (suggestPhotoMessageFinal != null) {
-                ArrayList<Integer> ids = new ArrayList<>();
-                ids.add(suggestPhotoMessageFinal.getId());
-                NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.messagesDeleted, ids, 0L, false);
-            }
+            w(this);
         });
     }
 

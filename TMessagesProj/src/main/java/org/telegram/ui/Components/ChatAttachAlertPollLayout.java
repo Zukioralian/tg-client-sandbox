@@ -134,6 +134,12 @@ import org.telegram.ui.Opexgram.ij;
 import org.telegram.ui.Opexgram.xf0;
 
 public class ChatAttachAlertPollLayout extends ChatAttachAlert.AttachAlertLayout implements Theme.Colorable, SizeNotifierFrameLayout.SizeNotifierFrameLayoutDelegate, NotificationCenter.NotificationCenterDelegate {
+    public static void s(Utilities.Callback callback, ChatAttachAlert alert, ArrayList audios, CharSequence caption, boolean notify, int scheduleDate, int repeatPeriod, long effectId, boolean invertMedia, long payStars) {
+        if (audios != null && !audios.isEmpty()) {
+            callback.run(new PollAttachedMediaMusic((MessageObject) audios.get(0)));
+        }
+        alert.dismiss(true);
+    }
     public static void e(ChatAttachAlertPollLayout layout, float from, float to, ValueAnimator animation) {
         layout.emojiView.setTranslationY(AndroidUtilities.lerp(from, to, (Float) animation.getAnimatedValue()));
     }

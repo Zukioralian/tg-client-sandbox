@@ -68,6 +68,9 @@ import org.telegram.ui.Components.SharedMediaLayout;
 
 /** The shared media of a chat, or the stories of a peer, as a simple glass screen: fullscreen pages under the glass header and tabs. */
 public class MediaActivity extends BaseFragment implements SharedMediaLayout.SharedMediaPreloaderDelegate, FloatingDebugProvider, NotificationCenter.NotificationCenterDelegate {
+    public static void f(MediaActivity owner, int page, View view) {
+        owner.sharedMediaLayout.scrollToPage(page + 8);
+    }
 
     public static final int TYPE_MEDIA = 0;
     public static final int TYPE_STORIES = 1;

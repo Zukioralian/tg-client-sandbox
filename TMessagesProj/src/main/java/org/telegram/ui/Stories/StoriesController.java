@@ -121,6 +121,9 @@ import java.util.Comparator;
 import org.telegram.messenger.R.string;
 
 public class StoriesController {
+    public static void j(StoriesController owner, long dialogId, TLObject response, TLRPC.TL_error error) {
+        org.telegram.messenger.AndroidUtilities.runOnUIThread(new org.telegram.ui.Opexgram.dt3(owner, dialogId, response, (byte) 20));
+    }
 
     public final static int STATE_READ = 0;
     public final static int STATE_UNREAD = 1;

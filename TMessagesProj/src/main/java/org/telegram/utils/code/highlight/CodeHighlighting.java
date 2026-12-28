@@ -45,6 +45,13 @@ import org.telegram.utils.code.highlight.PrismaHighlightingService;
 
 /** Drop-in adapter for Telegram Android's CodeHighlighting public API. */
 public class CodeHighlighting {
+    public static void a(Spannable text, Runnable done, PrismaHighlightingService.Result result) {
+        org.telegram.messenger.AndroidUtilities.runOnUIThread(new org.telegram.ui.Opexgram.wb0(text, result, done, (byte) 28));
+    }
+
+    public static void b(SpannableString text, Utilities.Callback callback, PrismaHighlightingService.Result result) {
+        org.telegram.messenger.AndroidUtilities.runOnUIThread(new org.telegram.ui.Opexgram.wb0(text, result, callback, (byte) 29));
+    }
 
     public static final int MATCH_NONE = 0;
     public static final int MATCH_KEYWORD = 1;

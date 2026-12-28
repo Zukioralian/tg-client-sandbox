@@ -21,6 +21,9 @@ import org.telegram.ui.Opexgram.m72;
 import org.telegram.tgnet.TLObject;
 
 public class HashtagsSearchAdapter extends UniversalAdapter {
+    public static void e(HashtagsSearchAdapter owner, int id, String query, TLObject response, TLRPC.TL_error error) {
+        org.telegram.messenger.AndroidUtilities.runOnUIThread(new org.telegram.ui.Opexgram.n4(owner, id, response, query, (byte) 25));
+    }
 
     private final int currentAccount;
     private final ArrayList<MessageObject> messages = new ArrayList<>();

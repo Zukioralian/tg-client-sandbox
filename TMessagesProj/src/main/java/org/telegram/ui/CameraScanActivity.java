@@ -126,6 +126,12 @@ import org.telegram.ui.PhotoAlbumPickerActivity;
 import org.telegram.ui.Opexgram.yk7;
 
 public class CameraScanActivity extends BaseFragment {
+    public static void o(CameraScanActivity owner, im1 animation, boolean canceled, float value, float velocity) {
+        if (owner.qrAppearing != null) {
+            owner.qrAppearing.cancel();
+            owner.qrAppearing = null;
+        }
+    }
 
     private @Nullable OrientationController.Request portraitRequest;
     private TextView titleTextView;

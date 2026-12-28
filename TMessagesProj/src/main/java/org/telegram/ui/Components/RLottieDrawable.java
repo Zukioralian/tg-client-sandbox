@@ -64,6 +64,13 @@ import org.telegram.ui.Opexgram.se0;
 import java.util.Iterator;
 
 public class RLottieDrawable extends BitmapDrawable implements Animatable, BitmapsCache.Cacheable {
+    public static Thread d(Runnable task) {
+        return new Thread(task, "Lottie-" + threadId.getAndIncrement());
+    }
+
+    public static Thread i(Runnable task) {
+        return new Thread(task, "LottieLow-" + threadId2.getAndIncrement());
+    }
 
     public boolean skipFrameUpdate;
 

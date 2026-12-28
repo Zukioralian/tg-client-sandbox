@@ -216,13 +216,28 @@ public class DataSettingsActivity extends BaseFragment {
         }
     }
 
+    public static void i(DataSettingsActivity owner, TLObject response, TLRPC.TL_error error) {
+        AndroidUtilities.runOnUIThread(new org.telegram.ui.Opexgram.l81(owner, (byte) 0));
+    }
+
+    public static void h(DataSettingsActivity owner) {
+        owner.getMediaDataController().clearAllDrafts(true);
+    }
+
+    public static void g(DataSettingsActivity owner) {
+        owner.storageUsageLoading = true;
+        if (owner.listAdapter != null && owner.storageUsageRow >= 0) {
+            owner.rebind(owner.storageUsageRow);
+        }
+    }
+
+    public static void e(DataSettingsActivity owner) {
+        CacheControlActivity.resetCalculatedTotalSIze();
+        owner.loadCacheSize();
+    }
+
     private void loadCacheSize() {
-        final Runnable fireLoading = () -> {
-            storageUsageLoading = true;
-            if (listAdapter != null && storageUsageRow >= 0) {
-                rebind(storageUsageRow);
-            }
-        };
+        final Runnable fireLoading = new org.telegram.ui.Opexgram.l81(this, (byte) 1);
         AndroidUtilities.runOnUIThread(fireLoading, 100);
 
         final long start = System.currentTimeMillis();
@@ -597,7 +612,7 @@ public class DataSettingsActivity extends BaseFragment {
                 builder.setMessage(LocaleController.getString(R.string.AreYouSureClearDrafts));
                 builder.setPositiveButton(LocaleController.getString(R.string.Delete), (dialogInterface, i) -> {
                     TLRPC.TL_messages_clearAllDrafts req = new TLRPC.TL_messages_clearAllDrafts();
-                    getConnectionsManager().sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> getMediaDataController().clearAllDrafts(true)));
+                    getConnectionsManager().sendRequest(req, (response, error) -> DataSettingsActivity.i(this, response, error));
                 });
                 builder.setNegativeButton(LocaleController.getString(R.string.Cancel), null);
                 AlertDialog alertDialog = builder.create();
@@ -630,10 +645,7 @@ public class DataSettingsActivity extends BaseFragment {
             SharedConfig.readOnlyStorageDirAlertShowed = false;
         }
         rebind(storageNumRow);
-        ImageLoader.getInstance().checkMediaPaths(() -> {
-            CacheControlActivity.resetCalculatedTotalSIze();
-            loadCacheSize();
-        });
+        ImageLoader.getInstance().checkMediaPaths(new org.telegram.ui.Opexgram.l81(this, (byte) 2));
     }
 
     @Override

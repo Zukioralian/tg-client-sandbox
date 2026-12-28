@@ -89,13 +89,13 @@ public final /* synthetic */ class v9 implements RequestDelegate {
                 ChatUsersActivity.D(((ChatUsersActivity) obj), tLObject, tL_error);
                 break;
             case 13:
-                ((ContactAddActivity) obj).lambda$createView$12(tLObject, tL_error);
+                ContactAddActivity.p((ContactAddActivity) obj, tLObject, tL_error);
                 break;
             case 14:
                 CreateRtmpStreamBottomSheet.m0(((CreateRtmpStreamBottomSheet) obj), tLObject, tL_error);
                 break;
             case 15:
-                ((DataSettingsActivity) obj).lambda$createView$7(tLObject, tL_error);
+                DataSettingsActivity.i((DataSettingsActivity) obj, tLObject, tL_error);
                 break;
             case 16:
                 DialogsBotsAdapter.PopularBots.b(((DialogsBotsAdapter.PopularBots) obj), tLObject, tL_error);
@@ -107,7 +107,7 @@ public final /* synthetic */ class v9 implements RequestDelegate {
                 DownloadController.n(((DownloadController) obj), tLObject, tL_error);
                 break;
             case Maneuver.TYPE_ON_RAMP_U_TURN_LEFT /* 19 */:
-                ((FileLoadOperation) obj).lambda$requestFileOffsets$22(tLObject, tL_error);
+                FileLoadOperation.f((FileLoadOperation) obj, tLObject, tL_error);
                 break;
             case 20:
                 FilterCreateActivity.FilterInvitesBottomSheet.o0(tLObject, tL_error, ((FilterCreateActivity.FilterInvitesBottomSheet) obj));

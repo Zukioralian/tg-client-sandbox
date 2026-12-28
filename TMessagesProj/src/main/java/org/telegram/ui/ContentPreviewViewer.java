@@ -135,6 +135,9 @@ import org.telegram.ui.Components.Reactions.ReactionsLayoutInBubble;
 import org.telegram.ui.Opexgram.j20;
 
 public class ContentPreviewViewer {
+    public static void p(ActionBarPopupWindow.ActionBarPopupWindowLayout layout, int id, View view) {
+        layout.getSwipeBack().openForeground(id);
+    }
 
     private class FrameLayoutDrawer extends FrameLayout {
         public FrameLayoutDrawer(Context context) {

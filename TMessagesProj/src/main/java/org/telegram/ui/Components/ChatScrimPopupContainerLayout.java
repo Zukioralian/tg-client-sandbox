@@ -12,6 +12,12 @@ import org.telegram.messenger.AndroidUtilities;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow;
 
 public class ChatScrimPopupContainerLayout extends LinearLayout {
+    public static void b(ChatScrimPopupContainerLayout owner, ActionBarPopupWindow.ActionBarPopupWindowLayout layout) {
+        if (owner.bottomView != null) {
+            owner.bottomViewYOffset = layout.getVisibleHeight() - layout.getMeasuredHeight();
+            owner.updateBottomViewPosition();
+        }
+    }
 
     private ReactionsContainerLayout reactionsLayout;
     private ActionBarPopupWindow.ActionBarPopupWindowLayout popupWindowLayout;

@@ -64,6 +64,10 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.Theme;
 
 public class ActionBarMenuSlider extends FrameLayout implements Theme.Colorable {
+    public static void c(ActionBarMenuSlider owner) {
+        owner.preparingBlur = true;
+        org.telegram.messenger.AndroidUtilities.makeGlobalBlurBitmap(new org.telegram.ui.Opexgram.z4(owner, (byte) 0), 8.0f);
+    }
 
     private static final float BLUR_RADIUS = 8f;
 

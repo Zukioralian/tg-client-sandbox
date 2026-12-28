@@ -113,6 +113,15 @@ import org.telegram.ui.Components.ChatAttachAlertLocationLayout;
 import org.telegram.ui.Components.RecyclerListView;
 
 public class ChatAttachAlertLocationLayout extends ChatAttachAlert.AttachAlertLayout implements Theme.Colorable, NotificationCenter.NotificationCenterDelegate {
+    public static void d(ChatAttachAlertLocationLayout owner, TLRPC.TL_messageMediaVenue venue, boolean notify, int scheduleDate, int repeatPeriod) {
+        owner.delegate.didSelectLocation(venue, owner.locationType, notify, scheduleDate, 0L);
+        owner.parentAlert.dismiss(true);
+    }
+
+    public static void k(ChatAttachAlertLocationLayout owner, Object venue, boolean notify, int scheduleDate, int repeatPeriod) {
+        owner.delegate.didSelectLocation((TLRPC.TL_messageMediaVenue) venue, owner.locationType, notify, scheduleDate, 0L);
+        owner.parentAlert.dismiss(true);
+    }
 
     private ImageView locationButton;
     private ActionBarMenuItem mapTypeButton;

@@ -67,6 +67,11 @@ import org.telegram.ui.Components.voip.PrivateVideoPreviewDialogNew;
 
 @TargetApi(21)
 public abstract class PrivateVideoPreviewDialogNew extends FrameLayout implements VoIPService.StateListener {
+    public static void c(PrivateVideoPreviewDialogNew owner, int page, View view) {
+        if (owner.scrollAnimator == null && view.getAlpha() != 0.0f) {
+            owner.setCurrentPage(page, true);
+        }
+    }
 
     private boolean isDismissed;
 
