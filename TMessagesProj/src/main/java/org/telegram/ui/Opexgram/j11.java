@@ -29,19 +29,19 @@ public final /* synthetic */ class j11 implements Runnable {
         ContactsController contactsController = this.b;
         switch (b) {
             case 0:
-                contactsController.lambda$performSyncPhoneBook$15(hashMap2, arrayList, hashMap);
+                ContactsController.Q(arrayList, hashMap2, hashMap, contactsController);
                 break;
             case 1:
-                contactsController.lambda$performSyncPhoneBook$21(hashMap2, arrayList, hashMap);
+                ContactsController.h0(arrayList, hashMap2, hashMap, contactsController);
                 break;
             case 2:
-                contactsController.lambda$performSyncPhoneBook$23(hashMap2, arrayList, hashMap);
+                ContactsController.s(arrayList, hashMap2, hashMap, contactsController);
                 break;
             case 3:
-                contactsController.lambda$performSyncPhoneBook$17(hashMap2, arrayList, hashMap);
+                ContactsController.r(arrayList, hashMap2, hashMap, contactsController);
                 break;
             default:
-                contactsController.lambda$mergePhonebookAndTelegramContacts$41(arrayList, hashMap2, hashMap);
+                ContactsController.n(arrayList, hashMap2, hashMap, contactsController);
                 break;
         }
     }

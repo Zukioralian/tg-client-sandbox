@@ -69,7 +69,7 @@ public final /* synthetic */ class bj implements Runnable {
                 ((MediaDataController) obj).lambda$processLoadedStickers$106(i2, i);
                 break;
             case 9:
-                ((NotificationsController) obj).lambda$deleteNotificationChannelGlobal$44(i2, i);
+                NotificationsController.d0(((NotificationsController) obj), i2, i);
                 break;
             case 10:
                 ue4 ue4Var = new ue4((we4) obj, i2, (byte) 7);

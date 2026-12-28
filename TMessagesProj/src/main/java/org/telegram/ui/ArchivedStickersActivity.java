@@ -44,6 +44,9 @@ import java.util.List;
 import org.telegram.tgnet.TLObject;
 
 public class ArchivedStickersActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
+    public static void f(TLObject response, TLRPC.TL_error error, ArchivedStickersActivity owner) {
+        org.telegram.messenger.AndroidUtilities.runOnUIThread(new org.telegram.ui.Opexgram.o(owner, error, response, (byte) 3));
+    }
 
     private final LongSparseArray<TLRPC.StickerSetCovered> installingStickerSets = new LongSparseArray<>();
 

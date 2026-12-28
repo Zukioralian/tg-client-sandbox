@@ -153,6 +153,9 @@ import org.telegram.messenger.R.raw;
 import org.telegram.messenger.R.string;
 
 public class CallLogActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate, MainTabsActivity.TabFragmentDelegate {
+    public static void M(TLObject response, TLRPC.TL_error error, CallLogActivity owner) {
+        org.telegram.messenger.AndroidUtilities.runOnUIThread(new org.telegram.ui.Opexgram.o(owner, error, response, (byte) 26));
+    }
 
 	private EmptyTextProgressView emptyView;
 	private LinearLayoutManager layoutManager;

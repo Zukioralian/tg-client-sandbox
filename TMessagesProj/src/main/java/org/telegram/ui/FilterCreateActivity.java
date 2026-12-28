@@ -2422,6 +2422,9 @@ public class FilterCreateActivity extends BaseFragment {
     }
 
     public static class FilterInvitesBottomSheet extends BottomSheetWithRecyclerListView {
+        public static void o0(TLObject response, TLRPC.TL_error error, FilterInvitesBottomSheet owner) {
+            org.telegram.messenger.AndroidUtilities.runOnUIThread(new org.telegram.ui.Opexgram.nu1(owner, error, response, (byte) 5));
+        }
 
         private int themedNavigationBarColor;
 

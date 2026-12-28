@@ -126,7 +126,7 @@ public final /* synthetic */ class ua3 implements Runnable {
                 NotificationCenter.c((NotificationCenter) obj2, i4, (Object[]) obj);
                 break;
             case 16:
-                ((NotificationsController) obj2).lambda$processNewMessages$26((ArrayList) obj, i4);
+                NotificationsController.w(((NotificationsController) obj2), (ArrayList) obj, i4);
                 break;
             case Maneuver.TYPE_ON_RAMP_SHARP_LEFT /* 17 */:
                 OnchainGiftOffers.k((Runnable) obj2, (GramWallet.PreparedMessage) obj, i4);

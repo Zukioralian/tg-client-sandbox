@@ -104,6 +104,9 @@ import org.telegram.messenger.R.raw;
 import org.telegram.messenger.R.string;
 
 public class DialogsSearchAdapter extends RecyclerListView.SelectionAdapter {
+    public static void L(DialogsSearchAdapter owner, TLObject response, TLRPC.TL_error error) {
+        org.telegram.messenger.AndroidUtilities.runOnUIThread(new org.telegram.ui.Opexgram.i51(owner, response, (byte) 18));
+    }
 
     public final static int VIEW_TYPE_PROFILE_CELL = 0;
     public final static int VIEW_TYPE_GRAY_SECTION = 1;

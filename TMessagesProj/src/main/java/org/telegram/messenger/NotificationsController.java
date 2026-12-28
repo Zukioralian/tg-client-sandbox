@@ -6529,31 +6529,31 @@ public class NotificationsController extends BaseController implements Notificat
         }
     }
 
-    public static /* synthetic */ void lambda$dismissNotification$38() {
-        NotificationCenter.getGlobalInstance().lambda$postNotificationNameOnUIThread$1(NotificationCenter.pushMessagesUpdated, new Object[0]);
+    public static void M() {
+        NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.pushMessagesUpdated, new Object[0]);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$forceShowPopupForReply$7(ArrayList arrayList) {
-        this.popupReplyMessages = arrayList;
+    public static void b0(NotificationsController controller, ArrayList arrayList) {
+        controller.popupReplyMessages = arrayList;
         Intent intent = new Intent(ApplicationLoader.applicationContext, (Class<?>) PopupNotificationActivity.class);
         intent.putExtra("force", true);
-        intent.putExtra("currentAccount", this.currentAccount);
+        intent.putExtra("currentAccount", controller.currentAccount);
         intent.setFlags(268763140);
         ApplicationLoader.applicationContext.startActivity(intent);
         ApplicationLoader.applicationContext.sendBroadcast(new Intent("android.intent.action.CLOSE_SYSTEM_DIALOGS"));
     }
 
-        public static /* synthetic */ void lambda$loadTopicsNotificationsExceptions$54(Consumer consumer, HashSet hashSet) {
+    public static void l(Consumer consumer, HashSet hashSet) {
         if (consumer != null) {
             consumer.accept(hashSet);
         }
     }
 
-        public void lambda$deleteNotificationChannel$43(long j, long j2, int i) {
+    public static void X(NotificationsController controller, long j, long j2, int i) {
         if (Build.VERSION.SDK_INT >= 26) {
             try {
-                SharedPreferences notificationsSettings = getAccountInstance().getNotificationsSettings();
+                SharedPreferences notificationsSettings = controller.getAccountInstance().getNotificationsSettings();
                 SharedPreferences.Editor edit = notificationsSettings.edit();
                 if (i == 0 || i == -1) {
                     String str = "org.telegram.key" + j;
@@ -6595,13 +6595,13 @@ public class NotificationsController extends BaseController implements Notificat
         }
     }
 
-        public /* synthetic */ void lambda$didReceivedNotification$39(String str) {
-        if (this.pendingVoiceLoads.remove(str)) {
-            showOrUpdateNotification(true);
+    public static void L(NotificationsController controller, String str) {
+        if (controller.pendingVoiceLoads.remove(str)) {
+            controller.showOrUpdateNotification(true);
         }
     }
 
-        public static /* synthetic */ void lambda$showExtraNotifications$46(Uri uri, File file) {
+    public static void U(Uri uri, File file) {
         try {
             ApplicationLoader.applicationContext.revokeUriPermission(uri, 1);
         } catch (Exception e) {
@@ -6658,15 +6658,15 @@ public class NotificationsController extends BaseController implements Notificat
         }
     }
 
-        public /* synthetic */ void lambda$loadTopicsNotificationsExceptions$55(long j, Consumer consumer) {
+    public static void x(NotificationsController controller, long j, Consumer consumer) {
         HashSet hashSet = new HashSet();
-        Iterator<? extends Map.Entry<String, ?>> it = MessagesController.getNotificationsSettings(this.currentAccount).getAll().entrySet().iterator();
+        Iterator<? extends Map.Entry<String, ?>> it = MessagesController.getNotificationsSettings(controller.currentAccount).getAll().entrySet().iterator();
         while (it.hasNext()) {
             String key = it.next().getKey();
             if (key.startsWith("notify2_" + j)) {
                 Integer parseInt = Utilities.parseInt(key.replace("notify2_" + j, ""));
                 int intValue = parseInt.intValue();
-                if (intValue != 0 && getMessagesController().isDialogMuted(j, intValue) != getMessagesController().isDialogMuted(j, 0L)) {
+                if (intValue != 0 && controller.getMessagesController().isDialogMuted(j, intValue) != controller.getMessagesController().isDialogMuted(j, 0L)) {
                     hashSet.add(parseInt);
                 }
             }
@@ -6674,10 +6674,10 @@ public class NotificationsController extends BaseController implements Notificat
         AndroidUtilities.runOnUIThread(new xt3(consumer, hashSet, (byte) 22));
     }
 
-        public void lambda$deleteNotificationChannelGlobal$44(int i, int i2) {
+    public static void d0(NotificationsController controller, int i, int i2) {
         if (Build.VERSION.SDK_INT >= 26) {
             try {
-                SharedPreferences notificationsSettings = getAccountInstance().getNotificationsSettings();
+                SharedPreferences notificationsSettings = controller.getAccountInstance().getNotificationsSettings();
                 SharedPreferences.Editor edit = notificationsSettings.edit();
                 if (i2 == 0 || i2 == -1) {
                     String str = i == 2 ? "channels" : i == 0 ? "groups" : i == 3 ? "stories" : (i == 4 || i == 5) ? "reactions" : "private";
@@ -6717,8 +6717,8 @@ public class NotificationsController extends BaseController implements Notificat
         }
     }
 
-        public /* synthetic */ void lambda$processNewMessages$26(ArrayList arrayList, int i) {
-        this.popupMessages.addAll(0, arrayList);
+    public static void w(NotificationsController controller, ArrayList arrayList, int i) {
+        controller.popupMessages.addAll(0, arrayList);
         if (ApplicationLoader.mainInterfacePaused || !ApplicationLoader.isScreenOn) {
             if (i == 3 || ((i == 1 && ApplicationLoader.isScreenOn) || (i == 2 && !ApplicationLoader.isScreenOn))) {
                 Intent intent = new Intent(ApplicationLoader.applicationContext, (Class<?>) PopupNotificationActivity.class);
@@ -6875,12 +6875,7 @@ public static void E(org.telegram.messenger.NotificationsController p0, org.tele
     }
 
 
-public static void C(org.telegram.messenger.NotificationsController p0, java.util.ArrayList p1, org.telegram.ui.Opexgram.m33 p2, java.util.ArrayList p3, java.util.Collection p4) {
-        p0.lambda$processLoadedUnreadMessages$34(p1, p2, p3, p4);
-    }
-
-
-    public /* synthetic */ void lambda$processLoadedUnreadMessages$34(ArrayList arrayList, m33 m33Var, ArrayList arrayList2, Collection collection) {
+    public static void C(NotificationsController controller, ArrayList arrayList, m33 m33Var, ArrayList arrayList2, Collection collection) {
         MessageObject messageObject;
         boolean isGlobalNotificationsEnabled;
         long j;
@@ -6898,7 +6893,7 @@ public static void C(org.telegram.messenger.NotificationsController p0, java.uti
         long j5;
         TLRPC.Message message2;
         boolean z;
-        NotificationsController notificationsController = this;
+        NotificationsController notificationsController = controller;
         notificationsController.pushDialogs.clear();
         notificationsController.pushMessages.clear();
         notificationsController.pushMessagesDict.clear();
@@ -6932,7 +6927,7 @@ public static void C(org.telegram.messenger.NotificationsController p0, java.uti
                                 notificationsController.personalCount++;
                             }
                             long dialogId = messageObject2.getDialogId();
-                            long topicId = MessageObject.getTopicId(notificationsController.currentAccount, messageObject2.messageOwner, getMessagesController().isForum(messageObject2));
+                            long topicId = MessageObject.getTopicId(notificationsController.currentAccount, messageObject2.messageOwner, controller.getMessagesController().isForum(messageObject2));
                             if (messageObject2.messageOwner.mentioned) {
                                 i3 = i4;
                                 message = message3;
@@ -6947,7 +6942,7 @@ public static void C(org.telegram.messenger.NotificationsController p0, java.uti
                                 i2 = i3;
                                 j5 = j3;
                                 TLRPC.Message message4 = message;
-                                notificationsController = this;
+                                notificationsController = controller;
                                 int notifyOverride = notificationsController.getNotifyOverride(notificationsSettings, j4, topicId);
                                 boolean isGlobalNotificationsEnabled3 = notifyOverride == -1 ? notificationsController.isGlobalNotificationsEnabled(j4, messageObject2.isReactionPush, messageObject2.isStoryReactionPush) : notifyOverride != 2;
                                 message2 = message4;
@@ -6958,7 +6953,7 @@ public static void C(org.telegram.messenger.NotificationsController p0, java.uti
                                 i2 = i3;
                                 j5 = j3;
                                 message2 = message;
-                                notificationsController = this;
+                                notificationsController = controller;
                             }
                             sharedPreferences2 = notificationsSettings;
                             if (z) {
@@ -7118,38 +7113,26 @@ public static void C(org.telegram.messenger.NotificationsController p0, java.uti
     }
 
 
-    public /* synthetic */ void lambda$removeDeletedHisoryFromNotifications$12(ArrayList arrayList) {
+    public static void S(NotificationsController controller, ArrayList arrayList) {
         int size = arrayList.size();
         for (int i = 0; i < size; i++) {
-            this.popupMessages.remove(arrayList.get(i));
+            controller.popupMessages.remove(arrayList.get(i));
         }
-        NotificationCenter.getGlobalInstance().lambda$postNotificationNameOnUIThread$1(NotificationCenter.pushMessagesUpdated, new Object[0]);
+        NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.pushMessagesUpdated, new Object[0]);
     }
 
 
-    public /* synthetic */ void lambda$processDialogsUpdateRead$29(ArrayList arrayList) {
-        int size = arrayList.size();
-        for (int i = 0; i < size; i++) {
-            this.popupMessages.remove(arrayList.get(i));
-        }
-        NotificationCenter.getGlobalInstance().lambda$postNotificationNameOnUIThread$1(NotificationCenter.pushMessagesUpdated, new Object[0]);
+    public static void d(NotificationsController controller, ArrayList arrayList) {
+        S(controller, arrayList);
     }
 
 
-    public /* synthetic */ void lambda$removeDeletedMessagesFromNotifications$9(ArrayList arrayList) {
-        int size = arrayList.size();
-        for (int i = 0; i < size; i++) {
-            this.popupMessages.remove(arrayList.get(i));
-        }
-        NotificationCenter.getGlobalInstance().lambda$postNotificationNameOnUIThread$1(NotificationCenter.pushMessagesUpdated, new Object[0]);
+    public static void c(NotificationsController controller, ArrayList arrayList) {
+        S(controller, arrayList);
     }
 
 
-    public /* synthetic */ void lambda$processReadMessages$21(ArrayList arrayList) {
-        int size = arrayList.size();
-        for (int i = 0; i < size; i++) {
-            this.popupMessages.remove(arrayList.get(i));
-        }
-        NotificationCenter.getGlobalInstance().lambda$postNotificationNameOnUIThread$1(NotificationCenter.pushMessagesUpdated, new Object[0]);
+    public static void F(NotificationsController controller, ArrayList arrayList) {
+        S(controller, arrayList);
     }
 }

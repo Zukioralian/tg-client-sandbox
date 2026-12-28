@@ -1821,6 +1821,59 @@ public class ContactsController extends BaseController {
         }
     }
 
+    public static void b0(ContactsController controller, ArrayList<TLRPC.User> users) {
+        for (int i = 0, size = users.size(); i < size; i++) {
+            controller.deleteContactFromPhoneBook(users.get(i).id);
+        }
+    }
+
+    public static void c0(ContactsController controller, ArrayList<TLRPC.TL_contact> contacts) {
+        controller.performWriteContactsToPhoneBookInternal(contacts);
+    }
+
+    public static void y(ContactsController controller, ArrayList<TLRPC.User> users) {
+        controller.deleteContact(users, false);
+    }
+
+    public static void Q(ArrayList<String> sections, HashMap<String, ArrayList<Object>> bySection, HashMap<String, Contact> byPhone, ContactsController controller) {
+        controller.mergePhonebookAndTelegramContacts(bySection, sections, byPhone);
+        controller.updateUnregisteredContacts();
+        controller.getNotificationCenter().postNotificationName(NotificationCenter.contactsDidLoad);
+        controller.getNotificationCenter().postNotificationName(NotificationCenter.contactsImported);
+    }
+
+    public static void h0(ArrayList<String> sections, HashMap<String, ArrayList<Object>> bySection, HashMap<String, Contact> byPhone, ContactsController controller) {
+        Q(sections, bySection, byPhone, controller);
+    }
+
+    public static void s(ArrayList<String> sections, HashMap<String, ArrayList<Object>> bySection, HashMap<String, Contact> byPhone, ContactsController controller) {
+        controller.mergePhonebookAndTelegramContacts(bySection, sections, byPhone);
+    }
+
+    public static void r(ArrayList<String> sections, HashMap<String, ArrayList<Object>> bySection, HashMap<String, Contact> byPhone, ContactsController controller) {
+        controller.mergePhonebookAndTelegramContacts(bySection, sections, byPhone);
+        controller.getNotificationCenter().postNotificationName(NotificationCenter.contactsImported);
+    }
+
+    public static void n(ArrayList<String> sections, HashMap<String, Contact> byPhone, HashMap<String, ArrayList<Object>> bySection, ContactsController controller) {
+        controller.phoneBookSectionsArray = sections;
+        controller.phoneBookByShortPhones = byPhone;
+        controller.phoneBookSectionsDict = bySection;
+    }
+
+    public static void J(ContactsController controller, HashMap<String, TLRPC.TL_contact> byPhone, HashMap<String, TLRPC.TL_contact> byShortPhone) {
+        controller.contactsByPhone = byPhone;
+        controller.contactsByShortPhone = byShortPhone;
+    }
+
+    public static void w(ContactsController controller, HashMap<String, TLRPC.TL_contact> byPhone, HashMap<String, TLRPC.TL_contact> byShortPhone) {
+        Utilities.globalQueue.postRunnable(new o11(controller, byPhone, byShortPhone, (byte) 1));
+        if (!controller.contactsSyncInProgress) {
+            controller.contactsSyncInProgress = true;
+            controller.getMessagesStorage().getCachedPhoneBook(false);
+        }
+    }
+
     private void mergePhonebookAndTelegramContacts(final HashMap<String, ArrayList<Object>> phoneBookSectionsDictFinal, final ArrayList<String> phoneBookSectionsArrayFinal, final HashMap<String, Contact> phoneBookByShortPhonesFinal) {
         mergePhonebookAndTelegramContacts(phoneBookSectionsDictFinal, phoneBookSectionsArrayFinal,phoneBookByShortPhonesFinal, true);
     }

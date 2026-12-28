@@ -49,6 +49,9 @@ import org.telegram.ui.Business.AwayMessagesActivity;
 import org.telegram.ui.Business.QuickRepliesController;
 
 public class AwayMessagesActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
+    public static void f(TLObject response, TLRPC.TL_error error, AwayMessagesActivity owner) {
+        org.telegram.messenger.AndroidUtilities.runOnUIThread(new org.telegram.ui.Opexgram.o(owner, error, response, (byte) 7));
+    }
     public static void i(AwayMessagesActivity activity) {
         activity.listView.adapter.update(true);
         activity.checkDone(true);

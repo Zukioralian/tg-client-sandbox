@@ -87,7 +87,7 @@ public final /* synthetic */ class dt3 implements Runnable {
                 ((NotificationsController) obj2).lambda$showTonConnectNotification$2((String) obj, j);
                 break;
             case 10:
-                ((NotificationsController) obj2).lambda$loadTopicsNotificationsExceptions$55(j, (Consumer) obj);
+                NotificationsController.x(((NotificationsController) obj2), j, (Consumer) obj);
                 break;
             case 11:
                 g74 g74Var = (g74) obj2;

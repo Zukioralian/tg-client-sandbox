@@ -25,10 +25,10 @@ public final /* synthetic */ class o11 implements Runnable {
         ContactsController contactsController = this.b;
         switch (b) {
             case 0:
-                contactsController.lambda$processLoadedContacts$36(hashMap2, hashMap);
+                ContactsController.w(contactsController, hashMap2, hashMap);
                 break;
             default:
-                contactsController.lambda$processLoadedContacts$35(hashMap2, hashMap);
+                ContactsController.J(contactsController, hashMap2, hashMap);
                 break;
         }
     }

@@ -447,6 +447,9 @@ public class DialogsBotsAdapter extends UniversalAdapter {
     }
 
     public static class PopularBots {
+        public static void b(PopularBots owner, TLObject response, TLRPC.TL_error error) {
+            org.telegram.messenger.AndroidUtilities.runOnUIThread(new org.telegram.ui.Opexgram.i51(owner, response, (byte) 16));
+        }
 
         private final int currentAccount;
         private final Runnable whenUpdated;

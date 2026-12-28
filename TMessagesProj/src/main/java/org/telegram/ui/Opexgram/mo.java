@@ -41,7 +41,7 @@ public final /* synthetic */ class mo implements Runnable {
                 ((MediaDataController) obj).lambda$getMediaCounts$131(this.c, this.d, this.b);
                 break;
             case 3:
-                ((NotificationsController) obj).lambda$deleteNotificationChannel$43(this.c, this.d, this.b);
+                NotificationsController.X(((NotificationsController) obj), this.c, this.d, this.b);
                 break;
             default:
                 ((TopicsController) obj).lambda$updateMentionsUnread$25(this.c, this.d, this.b);

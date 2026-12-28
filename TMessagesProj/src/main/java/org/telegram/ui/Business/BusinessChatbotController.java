@@ -12,6 +12,9 @@ import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
 
 public class BusinessChatbotController {
+    public static void a(BusinessChatbotController owner, TLObject response, org.telegram.tgnet.TLRPC.TL_error error) {
+        org.telegram.messenger.AndroidUtilities.runOnUIThread(new org.telegram.ui.Opexgram.v20(owner, response, (byte) 9));
+    }
 
     private static volatile BusinessChatbotController[] Instance = new BusinessChatbotController[UserConfig.MAX_ACCOUNT_COUNT];
     private static final Object[] lockObjects = new Object[UserConfig.MAX_ACCOUNT_COUNT];

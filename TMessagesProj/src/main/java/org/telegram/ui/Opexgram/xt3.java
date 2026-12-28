@@ -197,13 +197,13 @@ public final /* synthetic */ class xt3 implements Runnable {
                 ((NotificationBadge.ZukHomeBadger) obj2).lambda$executeBadge$0((Bundle) obj);
                 return;
             case 20:
-                NotificationsController.lambda$showExtraNotifications$46((Uri) obj2, (File) obj);
+                NotificationsController.U((Uri) obj2, (File) obj);
                 return;
             case 21:
-                ((NotificationsController) obj2).lambda$didReceivedNotification$39((String) obj);
+                NotificationsController.L(((NotificationsController) obj2), (String) obj);
                 return;
             case 22:
-                NotificationsController.lambda$loadTopicsNotificationsExceptions$54((Consumer) obj2, (HashSet) obj);
+                NotificationsController.l((Consumer) obj2, (HashSet) obj);
                 return;
             case 23:
                 ((NotificationsController) obj2).lambda$processEditedMessages$23((m33) obj);

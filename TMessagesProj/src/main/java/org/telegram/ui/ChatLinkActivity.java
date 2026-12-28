@@ -83,6 +83,9 @@ import org.telegram.ui.Opexgram.n20;
 import org.telegram.ui.Opexgram.v9;
 
 public class ChatLinkActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
+    public static void n(ChatLinkActivity owner, TLObject response, TLRPC.TL_error error) {
+        org.telegram.messenger.AndroidUtilities.runOnUIThread(new org.telegram.ui.Opexgram.tk0(owner, response, (byte) 22));
+    }
 
     private ListAdapter listViewAdapter;
     private RecyclerListView listView;

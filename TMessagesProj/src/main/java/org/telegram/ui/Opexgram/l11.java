@@ -22,13 +22,13 @@ public final /* synthetic */ class l11 implements Runnable {
         ContactsController contactsController = this.b;
         switch (b) {
             case 0:
-                contactsController.lambda$deleteContact$56(arrayList);
+                ContactsController.b0(contactsController, arrayList);
                 break;
             case 1:
-                contactsController.lambda$performWriteContactsToPhoneBook$46(arrayList);
+                ContactsController.c0(contactsController, arrayList);
                 break;
             default:
-                contactsController.lambda$deleteContactsUndoable$55(arrayList);
+                ContactsController.y(contactsController, arrayList);
                 break;
         }
     }

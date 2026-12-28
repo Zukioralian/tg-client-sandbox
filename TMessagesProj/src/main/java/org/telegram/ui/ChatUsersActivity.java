@@ -128,6 +128,15 @@ import org.telegram.ui.GroupCreateActivity;
 import org.telegram.ui.Opexgram.oi7;
 
 public class ChatUsersActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
+    public static void D(ChatUsersActivity owner, TLObject response, TLRPC.TL_error error) {
+        if (response != null) {
+            org.telegram.tgnet.TLRPC.Updates updates = (org.telegram.tgnet.TLRPC.Updates) response;
+            owner.getMessagesController().processUpdates(updates, false);
+            if (!updates.chats.isEmpty()) {
+                org.telegram.messenger.AndroidUtilities.runOnUIThread(new org.telegram.ui.Opexgram.tk0(owner, updates, (byte) 29), 1000L);
+            }
+        }
+    }
 
     private static final int VIEW_TYPE_INNER_CHECK = 13;
     private static final int VIEW_TYPE_EXPANDABLE_SWITCH = 14;

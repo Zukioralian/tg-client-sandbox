@@ -22,19 +22,19 @@ public final /* synthetic */ class f34 implements Runnable {
         NotificationsController notificationsController = this.b;
         switch (b) {
             case 0:
-                notificationsController.lambda$forceShowPopupForReply$7(arrayList);
+                NotificationsController.b0(notificationsController, arrayList);
                 break;
             case 1:
-                notificationsController.lambda$removeDeletedMessagesFromNotifications$9(arrayList);
+                NotificationsController.c(notificationsController, arrayList);
                 break;
             case 2:
-                notificationsController.lambda$processReadMessages$21(arrayList);
+                NotificationsController.F(notificationsController, arrayList);
                 break;
             case 3:
-                notificationsController.lambda$processDialogsUpdateRead$29(arrayList);
+                NotificationsController.d(notificationsController, arrayList);
                 break;
             default:
-                notificationsController.lambda$removeDeletedHisoryFromNotifications$12(arrayList);
+                NotificationsController.S(notificationsController, arrayList);
                 break;
         }
     }

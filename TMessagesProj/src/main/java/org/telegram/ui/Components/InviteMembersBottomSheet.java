@@ -53,6 +53,9 @@ import org.telegram.ui.LaunchActivity;
 import java.util.ArrayList;
 
 public class InviteMembersBottomSheet extends UsersAlertBase implements NotificationCenter.NotificationCenterDelegate {
+    public static void p0(TLObject response, TLRPC.TL_error error, InviteMembersBottomSheet owner) {
+        org.telegram.messenger.AndroidUtilities.runOnUIThread(new org.telegram.ui.Opexgram.nu1(owner, error, response, (byte) 27));
+    }
 
     private LongSparseArray<TLObject> ignoreUsers;
     private final SpansContainer spansContainer;

@@ -68,6 +68,9 @@ import org.telegram.ui.Business.BusinessIntroActivity;
 import org.telegram.ui.Components.UniversalRecyclerView;
 
 public class BusinessIntroActivity extends UniversalFragment implements NotificationCenter.NotificationCenterDelegate {
+    public static void m(TLObject response, TLRPC.TL_error error, BusinessIntroActivity owner) {
+        org.telegram.messenger.AndroidUtilities.runOnUIThread(new org.telegram.ui.Opexgram.o(owner, error, response, (byte) 20));
+    }
 
     @Override
     public boolean onFragmentCreate() {

@@ -48,6 +48,9 @@ import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 
 public class BlockingUpdateView extends FrameLayout implements NotificationCenter.NotificationCenterDelegate, Theme.Colorable {
+    public static void d(BlockingUpdateView owner, TLObject response, TLRPC.TL_error error) {
+        org.telegram.messenger.AndroidUtilities.runOnUIThread(new org.telegram.ui.Opexgram.m(owner, response, (byte) 21));
+    }
 
     private TextView textView;
     private TextView acceptTextView;

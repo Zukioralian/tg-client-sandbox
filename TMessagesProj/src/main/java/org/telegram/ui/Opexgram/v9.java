@@ -53,16 +53,16 @@ public final /* synthetic */ class v9 implements RequestDelegate {
                 AlertsCreator.t1((AccountInstance) obj, tLObject, tL_error);
                 break;
             case 1:
-                ((ArchivedStickersActivity) obj).lambda$getStickers$2(tLObject, tL_error);
+                ArchivedStickersActivity.f(tLObject, tL_error, ((ArchivedStickersActivity) obj));
                 break;
             case 2:
-                ((AwayMessagesActivity) obj).lambda$processDone$2(tLObject, tL_error);
+                AwayMessagesActivity.f(tLObject, tL_error, ((AwayMessagesActivity) obj));
                 break;
             case 3:
-                ((BirthdayController) obj).lambda$check$3(tLObject, tL_error);
+                BirthdayController.d(((BirthdayController) obj), tLObject, tL_error);
                 break;
             case 4:
-                ((BlockingUpdateView) obj).lambda$show$3(tLObject, tL_error);
+                BlockingUpdateView.d(((BlockingUpdateView) obj), tLObject, tL_error);
                 break;
             case 5:
                 ((BotStarsController.ChannelConnectedBots) obj).lambda$load$1(tLObject, tL_error);
@@ -71,64 +71,64 @@ public final /* synthetic */ class v9 implements RequestDelegate {
                 ((BotStarsController.ChannelSuggestedBots) obj).lambda$load$1(tLObject, tL_error);
                 break;
             case 7:
-                ((BusinessChatbotController) obj).lambda$load$1(tLObject, tL_error);
+                BusinessChatbotController.a(((BusinessChatbotController) obj), tLObject, tL_error);
                 break;
             case 8:
-                ((BusinessIntroActivity) obj).lambda$processDone$4(tLObject, tL_error);
+                BusinessIntroActivity.m(tLObject, tL_error, ((BusinessIntroActivity) obj));
                 break;
             case 9:
-                ((CallLogActivity) obj).lambda$getCalls$15(tLObject, tL_error);
+                CallLogActivity.M(tLObject, tL_error, ((CallLogActivity) obj));
                 break;
             case 10:
-                ((ChatAttachAlertBotWebViewLayout) obj).lambda$new$1(tLObject, tL_error);
+                ChatAttachAlertBotWebViewLayout.l(((ChatAttachAlertBotWebViewLayout) obj), tLObject, tL_error);
                 break;
             case 11:
-                ((ChatLinkActivity) obj).lambda$loadChats$17(tLObject, tL_error);
+                ChatLinkActivity.n(((ChatLinkActivity) obj), tLObject, tL_error);
                 break;
             case 12:
-                ((ChatUsersActivity) obj).lambda$deletePeer$24(tLObject, tL_error);
+                ChatUsersActivity.D(((ChatUsersActivity) obj), tLObject, tL_error);
                 break;
             case 13:
                 ((ContactAddActivity) obj).lambda$createView$12(tLObject, tL_error);
                 break;
             case 14:
-                ((CreateRtmpStreamBottomSheet) obj).lambda$new$13(tLObject, tL_error);
+                CreateRtmpStreamBottomSheet.m0(((CreateRtmpStreamBottomSheet) obj), tLObject, tL_error);
                 break;
             case 15:
                 ((DataSettingsActivity) obj).lambda$createView$7(tLObject, tL_error);
                 break;
             case 16:
-                ((DialogsBotsAdapter.PopularBots) obj).lambda$load$6(tLObject, tL_error);
+                DialogsBotsAdapter.PopularBots.b(((DialogsBotsAdapter.PopularBots) obj), tLObject, tL_error);
                 break;
             case 17:
-                ((DialogsSearchAdapter) obj).lambda$searchDialogs$18(tLObject, tL_error);
+                DialogsSearchAdapter.L(((DialogsSearchAdapter) obj), tLObject, tL_error);
                 break;
             case Maneuver.TYPE_ON_RAMP_SHARP_RIGHT /* 18 */:
-                ((DownloadController) obj).lambda$loadAutoDownloadConfig$2(tLObject, tL_error);
+                DownloadController.n(((DownloadController) obj), tLObject, tL_error);
                 break;
             case Maneuver.TYPE_ON_RAMP_U_TURN_LEFT /* 19 */:
                 ((FileLoadOperation) obj).lambda$requestFileOffsets$22(tLObject, tL_error);
                 break;
             case 20:
-                ((FilterCreateActivity.FilterInvitesBottomSheet) obj).lambda$createLink$4(tLObject, tL_error);
+                FilterCreateActivity.FilterInvitesBottomSheet.o0(tLObject, tL_error, ((FilterCreateActivity.FilterInvitesBottomSheet) obj));
                 break;
             case 21:
                 GramEarningsWithdraw.lambda$loadStatus$4((Utilities.Callback2) obj, tLObject, tL_error);
                 break;
             case 22:
-                ((GreetMessagesActivity) obj).lambda$processDone$2(tLObject, tL_error);
+                GreetMessagesActivity.i(tLObject, tL_error, ((GreetMessagesActivity) obj));
                 break;
             case 23:
-                ((GroupStickersActivity) obj).lambda$saveStickerSet$2(tLObject, tL_error);
+                GroupStickersActivity.e(((GroupStickersActivity) obj), tLObject, tL_error);
                 break;
             case Maneuver.TYPE_OFF_RAMP_NORMAL_RIGHT /* 24 */:
-                ((InviteLinkBottomSheet) obj).lambda$loadCreator$5(tLObject, tL_error);
+                InviteLinkBottomSheet.o0(((InviteLinkBottomSheet) obj), tLObject, tL_error);
                 break;
             case Maneuver.TYPE_FORK_LEFT /* 25 */:
-                ((InviteMembersBottomSheet) obj).lambda$generateLink$8(tLObject, tL_error);
+                InviteMembersBottomSheet.p0(tLObject, tL_error, ((InviteMembersBottomSheet) obj));
                 break;
             case Maneuver.TYPE_FORK_RIGHT /* 26 */:
-                ((LinkManager) obj).lambda$handleSettings$2(tLObject, tL_error);
+                LinkManager.u(((LinkManager) obj), tLObject, tL_error);
                 break;
             case Maneuver.TYPE_MERGE_LEFT /* 27 */:
                 ((LoginActivity.LoginActivityResetWaitView) obj).lambda$new$1(tLObject, tL_error);

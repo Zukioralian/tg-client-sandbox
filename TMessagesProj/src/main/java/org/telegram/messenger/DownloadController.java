@@ -39,6 +39,9 @@ import java.util.Locale;
 import org.telegram.tgnet.TLObject;
 
 public class DownloadController extends BaseController implements NotificationCenter.NotificationCenterDelegate {
+    public static void n(DownloadController owner, TLObject response, TLRPC.TL_error error) {
+        org.telegram.messenger.AndroidUtilities.runOnUIThread(new org.telegram.ui.Opexgram.i51(owner, response, (byte) 29));
+    }
 
     public interface FileDownloadProgressListener {
         void onFailedDownload(String fileName, boolean canceled);

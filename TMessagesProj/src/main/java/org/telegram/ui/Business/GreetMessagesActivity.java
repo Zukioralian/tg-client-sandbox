@@ -40,6 +40,9 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Opexgram.w80;
 
 public class GreetMessagesActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
+    public static void i(TLObject response, TLRPC.TL_error error, GreetMessagesActivity owner) {
+        org.telegram.messenger.AndroidUtilities.runOnUIThread(new org.telegram.ui.Opexgram.nu1(owner, error, response, (byte) 19));
+    }
 
     private static final int done_button = 1;
     private SimpleActionBarDoneButton doneButton;

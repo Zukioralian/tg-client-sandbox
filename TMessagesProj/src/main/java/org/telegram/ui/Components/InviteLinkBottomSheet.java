@@ -98,6 +98,9 @@ import org.telegram.messenger.R.drawable;
 import org.telegram.messenger.R.string;
 
 public class InviteLinkBottomSheet extends BottomSheet {
+    public static void o0(InviteLinkBottomSheet owner, TLObject response, TLRPC.TL_error error) {
+        org.telegram.messenger.AndroidUtilities.runOnUIThread(new org.telegram.ui.Opexgram.py1(owner, response, (byte) 20));
+    }
 
     TLRPC.TL_chatInviteExported invite;
     HashMap<Long, TLRPC.User> users;

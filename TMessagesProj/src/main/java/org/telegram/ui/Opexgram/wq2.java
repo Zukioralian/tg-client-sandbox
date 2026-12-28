@@ -118,7 +118,7 @@ public final /* synthetic */ class wq2 implements Runnable {
                 NotificationCenter.h();
                 return;
             case 16:
-                NotificationsController.lambda$dismissNotification$38();
+                NotificationsController.M();
                 return;
             case Maneuver.TYPE_ON_RAMP_SHARP_LEFT /* 17 */:
                 OAuthSheet.s();
