@@ -236,6 +236,10 @@ public class GlassTabView extends FrameLayout implements MainTabsLayout.Tab, Fac
 
     private boolean hasVisualWidth;
     private float visualWidth;
+    public float getVisualWidth() {
+        return hasVisualWidth ? visualWidth : getWidth();
+    }
+
     public void setVisualWidth(float width) {
         hasVisualWidth = true;
         if (visualWidth != width) {
@@ -264,6 +268,7 @@ public class GlassTabView extends FrameLayout implements MainTabsLayout.Tab, Fac
     private boolean hasGestureSelectedOverride;
     private float gestureSelectedOverride;
     private boolean skipDrawSelector;
+    private boolean selectorSettled;
 
     public void setGestureSelectedOverride(float gestureSelectedOverride, boolean allow) {
         this.gestureSelectedOverride = gestureSelectedOverride;
@@ -274,6 +279,13 @@ public class GlassTabView extends FrameLayout implements MainTabsLayout.Tab, Fac
     public void setSkipDrawSelector(boolean skipDrawSelector) {
         if (this.skipDrawSelector != skipDrawSelector) {
             this.skipDrawSelector = skipDrawSelector;
+            invalidate();
+        }
+    }
+
+    public void settleSelector() {
+        if (!selectorSettled) {
+            selectorSettled = true;
             invalidate();
         }
     }

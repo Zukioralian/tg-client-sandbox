@@ -1227,6 +1227,41 @@ public class PhotoPickerActivity extends BaseFragment implements NotificationCen
         }
     }
 
+    private void lambda$createView$4(boolean notify, int scheduleDate, int scheduleRepeatPeriod) {
+        sendSelectedPhotos(notify, scheduleDate, 0);
+    }
+
+    private void lambda$createView$7(boolean notify, int scheduleDate, int scheduleRepeatPeriod) {
+        sendSelectedPhotos(notify, scheduleDate, 0);
+    }
+
+    private void lambda$createView$0(AlertDialog dialog, int which) {
+        if (searchDelegate != null) {
+            searchDelegate.shouldClearRecentSearch();
+        } else {
+            clearRecentSearch();
+        }
+    }
+
+    private void lambda$createView$6(KeyEvent event) {
+        if (event.getKeyCode() == KeyEvent.KEYCODE_BACK && event.getRepeatCount() == 0 && sendPopupWindow != null && sendPopupWindow.isShowing()) {
+            sendPopupWindow.dismiss();
+        }
+    }
+
+    private boolean lambda$createView$2(View view, int position) {
+        if (listSort) {
+            onListItemClick(view, selectedAlbum.photos.get(position));
+            return true;
+        }
+        if (view instanceof PhotoAttachPhotoCell) {
+            PhotoAttachPhotoCell cell = (PhotoAttachPhotoCell) view;
+            shouldSelect = !cell.isChecked();
+            itemRangeSelector.setIsActive(view, false, position, shouldSelect);
+        }
+        return false;
+    }
+
     private void onListItemClick(View view, Object item) {
         boolean add;
         if (addToSelectedPhotos(item, -1) == -1) {
