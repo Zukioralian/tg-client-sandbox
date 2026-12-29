@@ -899,15 +899,7 @@ public class CameraController implements MediaRecorder.OnInfoListener {
                     } catch (Exception e) {
                         FileLog.e(e);
                     }
-                    threadPool.execute(() -> {
-                        try {
-                            Camera.Parameters params = camera.getParameters();
-                            params.setFlashMode(session.getCurrentFlashMode());
-                            camera.setParameters(params);
-                        } catch (Exception e) {
-                            FileLog.e(e);
-                        }
-                    });
+                    threadPool.execute(new v20(camera, session, (byte) 13));
                 }
                 if (!abandon && onVideoTakeCallback != null) {
                     finishRecordingVideo(createThumbnail);
@@ -917,6 +909,16 @@ public class CameraController implements MediaRecorder.OnInfoListener {
             } catch (Exception ignore) {
             }
         });
+    }
+
+    public static void k(Camera camera, CameraSession session) {
+        try {
+            Camera.Parameters params = camera.getParameters();
+            params.setFlashMode(session.getCurrentFlashMode());
+            camera.setParameters(params);
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
     }
 
     public static Size chooseOptimalSize(List<Size> choices, int width, int height, Size aspectRatio, boolean notBigger) {

@@ -1190,20 +1190,9 @@ public class StoriesUtilities {
         }
 
         EnsureStoryFileLoadedObject ensureStoryFileLoadedObject = new EnsureStoryFileLoadedObject(storiesController, DialogObject.getPeerDialogId(stories.peer));
-        ensureStoryFileLoadedObject.runnable = () -> {
-            if (ensureStoryFileLoadedObject.cancelled) {
-                return;
-            }
-            onDoneOrTimeout.run();
-        };
+        ensureStoryFileLoadedObject.runnable = () -> b(ensureStoryFileLoadedObject, onDoneOrTimeout);
         Runnable[] runnableRef = new Runnable[1];
-        runnableRef[0] = () -> {
-            runnableRef[0] = null;
-            ensureStoryFileLoadedObject.runnable.run();
-            if (ensureStoryFileLoadedObject.imageReceiver != null) {
-                ensureStoryFileLoadedObject.imageReceiver.onDetachedFromWindow();
-            }
-        };
+        runnableRef[0] = () -> a(runnableRef, ensureStoryFileLoadedObject);
         AndroidUtilities.runOnUIThread(runnableRef[0], 3000);
         ensureStoryFileLoadedObject.imageReceiver = new ImageReceiver() {
             @Override
@@ -1709,7 +1698,7 @@ public class StoriesUtilities {
     }
 
 
-        public static /* synthetic */ void lambda$ensureStoryFileLoaded$0(EnsureStoryFileLoadedObject ensureStoryFileLoadedObject, Runnable runnable) {
+        public static void b(EnsureStoryFileLoadedObject ensureStoryFileLoadedObject, Runnable runnable) {
         if (ensureStoryFileLoadedObject.cancelled) {
             return;
         }
@@ -1717,7 +1706,7 @@ public class StoriesUtilities {
     }
 
 
-        public static /* synthetic */ void lambda$ensureStoryFileLoaded$1(Runnable[] runnableArr, EnsureStoryFileLoadedObject ensureStoryFileLoadedObject) {
+        public static void a(Runnable[] runnableArr, EnsureStoryFileLoadedObject ensureStoryFileLoadedObject) {
         runnableArr[0] = null;
         ensureStoryFileLoadedObject.runnable.run();
         ImageReceiver imageReceiver = ensureStoryFileLoadedObject.imageReceiver;

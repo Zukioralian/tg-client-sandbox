@@ -634,7 +634,7 @@ public class StatisticActivity extends BaseFragment implements NotificationCente
         tabsView.setClipChildren(false);
 
         tabsViewWrapper = new FrameLayout(context);
-        tabsViewWrapper.setOnClickListener(view -> {});
+        tabsViewWrapper.setOnClickListener(StatisticActivity::q);
         tabsViewWrapper.addView(tabsView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 72, 81));
         tabsViewWrapper.setClipToPadding(false);
         for (int index = 0; index < tabs.length; index++) {
@@ -2321,6 +2321,9 @@ public class StatisticActivity extends BaseFragment implements NotificationCente
         boolean canceled;
     }
 
+    public static void q(View view) {
+    }
+
     public static class ChartViewData {
 
         public boolean isError;
@@ -3648,3 +3651,4 @@ public class StatisticActivity extends BaseFragment implements NotificationCente
         }
     }
 }
+                                                                                                                  

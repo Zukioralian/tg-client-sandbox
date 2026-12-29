@@ -1455,20 +1455,35 @@ public class StoryEntry {
                 paths[i] = collageContent.get(i).file == null ? null : collageContent.get(i).file.getAbsolutePath();
                 params[i] = new int[AnimatedFileInfo.PARAM_NUM_COUNT];
             }
-            Utilities.globalQueue.postRunnable(() -> {
-                for (int i = 0; i < paths.length; ++i)
-                    if (paths[i] != null)
-                        AnimatedFileNative.getVideoInfo(paths[i], params[i], 0);
-                AndroidUtilities.runOnUIThread(fill);
-            });
+            Utilities.globalQueue.postRunnable(() -> readCollageVideoInfo(paths, params, fill));
         } else if (file == null) {
             fill.run();
         } else {
-            Utilities.globalQueue.postRunnable(() -> {
-                AnimatedFileNative.getVideoInfo(videoPath, params[0], 0);
-                AndroidUtilities.runOnUIThread(fill);
-            });
+            Utilities.globalQueue.postRunnable(() -> readVideoInfo(videoPath, params, fill));
         }
+    }
+
+    public static void f(String[] paths, int[][] params, js5 fill) {
+        readCollageVideoInfo(paths, params, fill);
+    }
+
+    private static void readCollageVideoInfo(String[] paths, int[][] params, Runnable fill) {
+        for (int i = 0; i < paths.length; ++i) {
+            String path = paths[i];
+            if (path != null) {
+                AnimatedFileNative.getVideoInfo(path, params[i], 0);
+            }
+        }
+        AndroidUtilities.runOnUIThread(fill);
+    }
+
+    public static void e(String videoPath, int[][] params, js5 fill) {
+        readVideoInfo(videoPath, params, fill);
+    }
+
+    private static void readVideoInfo(String videoPath, int[][] params, Runnable fill) {
+        AnimatedFileNative.getVideoInfo(videoPath, params[0], 0);
+        AndroidUtilities.runOnUIThread(fill);
     }
 
     public static File makeCacheFile(final int account, boolean video) {

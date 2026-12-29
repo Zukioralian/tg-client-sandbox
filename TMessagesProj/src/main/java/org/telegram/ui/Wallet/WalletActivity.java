@@ -1997,6 +1997,12 @@ public class WalletActivity extends UniversalFragment implements NotificationCen
         });
     }
 
+    public static void v(int account, Utilities.Callback<TLRPC.User> done, Long peerId) {
+        final TLRPC.User user = peerId != null && peerId > 0 && peerId != Long.MAX_VALUE
+                ? MessagesController.getInstance(account).getUser(peerId) : null;
+        done.run(user);
+    }
+
     @Override
     public void onPause() {
         super.onPause();

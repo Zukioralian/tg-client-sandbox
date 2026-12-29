@@ -187,10 +187,10 @@ public final /* synthetic */ class c16 implements Runnable {
                 ((Utilities.Callback) obj2).run((TL_stories.TL_stories_allStories) obj);
                 break;
             case 22:
-                StoriesUtilities.lambda$ensureStoryFileLoaded$0((StoriesUtilities.EnsureStoryFileLoadedObject) obj2, (Runnable) obj);
+                StoriesUtilities.b((StoriesUtilities.EnsureStoryFileLoadedObject) obj2, (Runnable) obj);
                 break;
             case 23:
-                StoriesUtilities.lambda$ensureStoryFileLoaded$1((Runnable[]) obj2, (StoriesUtilities.EnsureStoryFileLoadedObject) obj);
+                StoriesUtilities.a((Runnable[]) obj2, (StoriesUtilities.EnsureStoryFileLoadedObject) obj);
                 break;
             case 24:
                 StoriesUtilities.AvatarStoryParams.a((StoriesUtilities.AvatarStoryParams) obj2, (View) obj);

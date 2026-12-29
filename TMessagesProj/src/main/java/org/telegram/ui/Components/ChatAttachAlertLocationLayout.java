@@ -1182,6 +1182,16 @@ public class ChatAttachAlertLocationLayout extends ChatAttachAlert.AttachAlertLa
         }, resourcesProvider).show();
     }
 
+    public static void F(ChatAttachAlertLocationLayout owner, int period, Long payStars) {
+        final TLRPC.TL_messageMediaGeoLive location = new TLRPC.TL_messageMediaGeoLive();
+        location.geo = new TLRPC.TL_geoPoint();
+        location.geo.lat = AndroidUtilities.fixLocationCoord(owner.myLocation.getLatitude());
+        location.geo._long = AndroidUtilities.fixLocationCoord(owner.myLocation.getLongitude());
+        location.period = period;
+        owner.delegate.didSelectLocation(location, owner.locationType, true, 0, payStars.longValue());
+        owner.parentAlert.dismiss(true);
+    }
+
     private MessagesController getMessagesController() {
         return parentAlert.baseFragment.getMessagesController();
     }

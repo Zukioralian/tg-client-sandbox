@@ -2189,7 +2189,7 @@ public class PremiumPreviewFragment extends BaseFragment implements Notification
         }
         if (!BuildVars.useInvoiceBilling() && (!BillingController.getInstance().isReady() || subscriptionTiers.isEmpty() || selectedTierIndex >= subscriptionTiers.size() || subscriptionTiers.get(selectedTierIndex).googlePlayProductDetails == null)) {
             premiumButtonView.setButton(getString(R.string.Loading), null, animated);
-            buttonContainerInternal.setOnClickListener(v -> {});
+            buttonContainerInternal.setOnClickListener(PremiumPreviewFragment::r);
             premiumButtonView.setFlickerDisabled(true);
             return;
         }
@@ -2747,6 +2747,9 @@ public class PremiumPreviewFragment extends BaseFragment implements Notification
     }
 
 
+    public static void r(View view) {
+    }
+
 public static void z(int p0, org.telegram.tgnet.TLRPC.TL_error p1, org.telegram.ui.ActionBar.BaseFragment p2, org.telegram.tgnet.TLRPC.TL_payments_assignPlayMarketTransaction p3) {
         org.telegram.ui.PremiumPreviewFragment.lambda$buyPremium$10(p0, p1, p2, p3);
     }
@@ -2756,3 +2759,4 @@ public static void z(int p0, org.telegram.tgnet.TLRPC.TL_error p1, org.telegram.
         AlertsCreator.processError(i, tL_error, baseFragment, tL_payments_assignPlayMarketTransaction, new Object[0]);
     }
 }
+                                                                                                                                

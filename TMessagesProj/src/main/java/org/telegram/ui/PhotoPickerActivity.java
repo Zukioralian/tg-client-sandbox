@@ -505,6 +505,26 @@ public class PhotoPickerActivity extends BaseFragment implements NotificationCen
         owner.onSendMenuClick(num);
     }
 
+    public static void onScheduleSelected(PhotoPickerActivity owner, boolean notify, int scheduleDate, int scheduleRepeatPeriod) {
+        owner.lambda$createView$4(notify, scheduleDate, scheduleRepeatPeriod);
+    }
+
+    public static void onScheduleSelectedFromPopup(PhotoPickerActivity owner, boolean notify, int scheduleDate, int scheduleRepeatPeriod) {
+        owner.lambda$createView$7(notify, scheduleDate, scheduleRepeatPeriod);
+    }
+
+    public static void onClearSearchConfirmed(PhotoPickerActivity owner, AlertDialog dialog, int which) {
+        owner.lambda$createView$0(dialog, which);
+    }
+
+    public static void onSendPopupKeyEvent(PhotoPickerActivity owner, KeyEvent event) {
+        owner.lambda$createView$6(event);
+    }
+
+    public static boolean onPhotoLongClick(PhotoPickerActivity owner, View view, int position) {
+        return owner.lambda$createView$2(view, position);
+    }
+
     private void onSendMenuClick(int num) {
         if (sendPopupWindow != null && sendPopupWindow.isShowing()) {
             sendPopupWindow.dismiss();

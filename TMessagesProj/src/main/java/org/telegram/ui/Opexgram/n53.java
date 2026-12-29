@@ -63,7 +63,7 @@ public final /* synthetic */ class n53 implements View.OnClickListener {
                 ProfileWalletCardDialog.lambda$new$5(view);
                 break;
             case 9:
-                StarGiftPreviewSheet.lambda$new$0(view);
+                StarGiftPreviewSheet.n0(view);
                 break;
             case 10:
                 StarGiftPreviewSheet.lambda$new$1(view);
@@ -81,7 +81,7 @@ public final /* synthetic */ class n53 implements View.OnClickListener {
                 StarGiftPreviewSheet.lambda$new$5(view);
                 break;
             case 15:
-                StarGiftSheet.ResaleBuyTransferAlert.lambda$onUpdateCurrency$3(view);
+                StarGiftSheet.ResaleBuyTransferAlert.a(view);
                 break;
             case PeerConnectionFactory.Options.ADAPTER_TYPE_LOOPBACK /* 16 */:
                 StatisticActivity.q(view);

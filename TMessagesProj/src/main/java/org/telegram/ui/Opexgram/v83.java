@@ -736,7 +736,7 @@ public abstract class v83 extends dv {
         return this.codecOutputMediaFormat;
     }
 
-    public abstract List getDecoderInfos(w83 w83Var, t02 t02Var, boolean z);
+    public abstract List getDecoderInfos(w83 w83Var, t02 t02Var, boolean z) throws y83;
 
     @Override // dv, cc5
     public final long getDurationToProgressUs(long j, long j2) {
@@ -907,7 +907,7 @@ public abstract class v83 extends dv {
         return SystemClock.elapsedRealtime() < this.codecHotswapDeadlineMs;
     }
 
-    public final List j(boolean z) {
+    public final List j(boolean z) throws y83 {
         t02 t02Var = this.inputFormat;
         t02Var.getClass();
         List decoderInfos = getDecoderInfos(this.mediaCodecSelector, t02Var, z);
@@ -1754,7 +1754,7 @@ public abstract class v83 extends dv {
         }
     }
 
-    public abstract int supportsFormat(w83 w83Var, t02 t02Var);
+    public abstract int supportsFormat(w83 w83Var, t02 t02Var) throws y83;
 
     @Override // dv, ec5
     public final int supportsMixedMimeTypeAdaptation() {

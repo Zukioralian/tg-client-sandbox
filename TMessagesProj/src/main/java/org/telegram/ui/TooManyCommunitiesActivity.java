@@ -372,43 +372,49 @@ public class TooManyCommunitiesActivity extends BaseFragment {
                         signatures.add(LocaleController.formatString("InactiveChatSignature", R.string.InactiveChatSignature, members, dateFormat));
                     }
                 }
-                AndroidUtilities.runOnUIThread(() -> {
-                    inactiveChatsSignatures.clear();
-                    inactiveChats.clear();
-                    inactiveChatsSignatures.addAll(signatures);
-                    inactiveChats.addAll(chats.chats);
-                    adapter.notifyDataSetChanged();
-                    if (listView.getMeasuredHeight() > 0) {
-                        enterAnimator = ValueAnimator.ofFloat(0, 1f);
-                        enterAnimator.addUpdateListener(animation -> {
-                            enterProgress = (float) animation.getAnimatedValue();
-                            int n = listView.getChildCount();
-                            for (int i = 0; i < n; i++) {
-                                if (listView.getChildAdapterPosition(listView.getChildAt(i)) >= adapter.headerPosition && adapter.headerPosition > 0) {
-                                    listView.getChildAt(i).setAlpha(enterProgress);
-                                } else {
-                                    listView.getChildAt(i).setAlpha(1f);
-                                }
-                            }
-                        });
-                        enterAnimator.setDuration(100);
-                        enterAnimator.start();
-                    } else {
-                        enterProgress = 1f;
-                    }
-
-                    AndroidUtilities.cancelRunOnUIThread(showProgressRunnable);
-                    if (progressBar.getVisibility() == View.VISIBLE) {
-                        progressBar.animate().alpha(0).setListener(new AnimatorListenerAdapter() {
-                            @Override
-                            public void onAnimationEnd(Animator animation) {
-                                progressBar.setVisibility(View.GONE);
-                            }
-                        }).start();
-                    }
-                });
+                AndroidUtilities.runOnUIThread(() -> f(this, signatures, chats));
             }
         }));
+    }
+
+    public static void f(TooManyCommunitiesActivity owner, ArrayList<String> signatures, TLRPC.TL_messages_inactiveChats chats) {
+        owner.onInactiveChannelsLoaded(signatures, chats);
+    }
+
+    private void onInactiveChannelsLoaded(ArrayList<String> signatures, TLRPC.TL_messages_inactiveChats chats) {
+        inactiveChatsSignatures.clear();
+        inactiveChats.clear();
+        inactiveChatsSignatures.addAll(signatures);
+        inactiveChats.addAll(chats.chats);
+        adapter.notifyDataSetChanged();
+        if (listView.getMeasuredHeight() > 0) {
+            enterAnimator = ValueAnimator.ofFloat(0, 1f);
+            enterAnimator.addUpdateListener(animation -> {
+                enterProgress = (float) animation.getAnimatedValue();
+                int n = listView.getChildCount();
+                for (int i = 0; i < n; i++) {
+                    if (listView.getChildAdapterPosition(listView.getChildAt(i)) >= adapter.headerPosition && adapter.headerPosition > 0) {
+                        listView.getChildAt(i).setAlpha(enterProgress);
+                    } else {
+                        listView.getChildAt(i).setAlpha(1f);
+                    }
+                }
+            });
+            enterAnimator.setDuration(100);
+            enterAnimator.start();
+        } else {
+            enterProgress = 1f;
+        }
+
+        AndroidUtilities.cancelRunOnUIThread(showProgressRunnable);
+        if (progressBar.getVisibility() == View.VISIBLE) {
+            progressBar.animate().alpha(0).setListener(new AnimatorListenerAdapter() {
+                @Override
+                public void onAnimationEnd(Animator animation) {
+                    progressBar.setVisibility(View.GONE);
+                }
+            }).start();
+        }
     }
 
     class Adapter extends RecyclerListView.SelectionAdapter {

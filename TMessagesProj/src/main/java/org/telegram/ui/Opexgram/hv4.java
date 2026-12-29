@@ -24,28 +24,28 @@ public final /* synthetic */ class hv4 implements AlertDialog.OnButtonClickListe
         PhotoPickerActivity photoPickerActivity = this.b;
         switch (b) {
             case 1:
-                photoPickerActivity.lambda$createView$4(z, i, i2);
+                PhotoPickerActivity.onScheduleSelected(photoPickerActivity, z, i, i2);
                 break;
             default:
-                photoPickerActivity.lambda$createView$7(z, i, i2);
+                PhotoPickerActivity.onScheduleSelectedFromPopup(photoPickerActivity, z, i, i2);
                 break;
         }
     }
 
     @Override // org.telegram.ui.ActionBar.AlertDialog.OnButtonClickListener
     public final void onClick(AlertDialog alertDialog, int i) {
-        this.b.lambda$createView$0(alertDialog, i);
+        PhotoPickerActivity.onClearSearchConfirmed(this.b, alertDialog, i);
     }
 
     @Override // org.telegram.ui.ActionBar.ActionBarPopupWindow.OnDispatchKeyEventListener
     public final void onDispatchKeyEvent(KeyEvent keyEvent) {
-        this.b.lambda$createView$6(keyEvent);
+        PhotoPickerActivity.onSendPopupKeyEvent(this.b, keyEvent);
     }
 
     @Override // org.telegram.ui.Components.RecyclerListView.OnItemLongClickListener
     public final boolean onItemClick(View view, int i) {
         boolean lambda$createView$2;
-        lambda$createView$2 = this.b.lambda$createView$2(view, i);
+        lambda$createView$2 = PhotoPickerActivity.onPhotoLongClick(this.b, view, i);
         return lambda$createView$2;
     }
 }

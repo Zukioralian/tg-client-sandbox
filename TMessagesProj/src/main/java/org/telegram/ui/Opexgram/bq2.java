@@ -69,7 +69,7 @@ public final /* synthetic */ class bq2 implements GenericProvider, FlagSecureRea
     }
 
     @Override // w83
-    public final List c(String str, boolean z, boolean z2) {
+    public final List c(String str, boolean z, boolean z2) throws y83 {
         return b93.e(str, z, z2);
     }
 

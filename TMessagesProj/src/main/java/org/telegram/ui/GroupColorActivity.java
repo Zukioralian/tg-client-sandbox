@@ -291,6 +291,29 @@ public class GroupColorActivity extends ChannelColorActivity {
         });
     }
 
+    public static void V(GroupColorActivity owner, int type, ChannelBoostsController.CanApplyBoost canApplyBoost) {
+        if (canApplyBoost != null && owner.getContext() != null) {
+            LimitReachedBottomSheet limitReachedBottomSheet = new LimitReachedBottomSheet(owner, owner.getContext(), type, owner.currentAccount, owner.resourceProvider) {
+                @Override
+                public void onOpenAnimationEnd() {
+                    owner.isLoading = false;
+                }
+
+                @Override
+                public void dismiss() {
+                    super.dismiss();
+                    owner.isLoading = false;
+                }
+            };
+            limitReachedBottomSheet.setCanApplyBoost(canApplyBoost);
+            limitReachedBottomSheet.setBoostsStats(owner.boostsStatus, true);
+            limitReachedBottomSheet.setDialogId(owner.dialogId);
+            limitReachedBottomSheet.show();
+        } else {
+            owner.isLoading = false;
+        }
+    }
+
     @Override
     protected void applyThemeColors() {
         applyActionBarThemeColors();

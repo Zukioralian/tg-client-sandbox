@@ -250,7 +250,7 @@ public class StarGiftPreviewSheet extends BottomSheetWithRecyclerListView {
         headerView = new FrameLayout(context);
         headerView.setClipChildren(false);
 
-        topView = new StarGiftSheet.TopView(context, resourcesProvider, this::onBackPressed, v -> {}, null, v -> {}, v -> {}, v -> {}, v -> {}, v -> {}) {
+        topView = new StarGiftSheet.TopView(context, resourcesProvider, this::onBackPressed, StarGiftPreviewSheet::n0, null, v -> {}, v -> {}, v -> {}, v -> {}, v -> {}) {
             @Override
             public float getRealHeight() {
                 return dp(315);
@@ -1068,6 +1068,9 @@ public class StarGiftPreviewSheet extends BottomSheetWithRecyclerListView {
         }
     }
 
+    public static void n0(View view) {
+    }
+
     private enum Mode {
         RANDOM, SELECTED
     }
@@ -1110,3 +1113,4 @@ public class StarGiftPreviewSheet extends BottomSheetWithRecyclerListView {
         public static /* synthetic */ void lambda$new$2(View view) {
     }
 }
+                                                                                                                                         

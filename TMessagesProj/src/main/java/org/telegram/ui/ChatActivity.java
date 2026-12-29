@@ -743,6 +743,25 @@ public class ChatActivity extends BaseFragment implements
     public static boolean w0(ChatActivity activity, Context context, TLRPC.TL_error err) {
         return activity.onJoinRequestError(context, err);
     }
+    public static void onVisiblePartUpdated(ChatActivity activity, boolean inLayout) {
+        activity.lambda$updateMessagesVisiblePart$183(inLayout);
+    }
+
+    public static void onChannelJoinCompleted(ChatActivity activity, boolean addToNews) {
+        activity.lambda$createView$83(addToNews);
+    }
+
+    public static void onPremiumFloodWaitSelected(ChatActivity activity, boolean isUpload) {
+        activity.lambda$showPremiumFloodWaitBulletin$453(isUpload);
+    }
+
+    public static void onMembershipNotificationsSelected(ChatActivity activity, boolean notify) {
+        activity.lambda$showChannelMembershipMenu$184(notify);
+    }
+
+    public static void onMembershipArchiveSelected(ChatActivity activity, boolean archive) {
+        activity.lambda$showChannelMembershipMenu$187(archive);
+    }
 
     private final static boolean PULL_DOWN_BACK_FRAGMENT = false;
     private final static boolean DISABLE_PROGRESS_VIEW = true;

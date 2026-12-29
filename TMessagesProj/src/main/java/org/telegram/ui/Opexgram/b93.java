@@ -99,7 +99,7 @@ public abstract class b93 {
         return null;
     }
 
-    public static synchronized List e(String str, boolean z, boolean z2) {
+    public static synchronized List e(String str, boolean z, boolean z2) throws y83 {
         synchronized (b93.class) {
             x83 x83Var = new x83(str, z, z2);
             HashMap hashMap = a;
@@ -121,144 +121,71 @@ public abstract class b93 {
         }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:35:0x00ac, code lost:
-
-        if (r3 != r11) goto L25;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:80:0x0068, code lost:
-
-        if (r11 == false) goto L24;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:81:0x0059, code lost:
-
-        if (r17 != false) goto L19;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:45:0x00fe A[Catch: Exception -> 0x0148, TRY_ENTER, TryCatch #2 {Exception -> 0x0148, blocks: (B:3:0x000a, B:5:0x001f, B:7:0x0029, B:11:0x011d, B:12:0x002f, B:14:0x003f, B:42:0x00f6, B:45:0x00fe, B:47:0x0104, B:50:0x0125, B:51:0x0146), top: B:2:0x000a }] */
-    /* JADX WARN: Removed duplicated region for block: B:54:0x0125 A[ADDED_TO_REGION, SYNTHETIC] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static ArrayList f(x83 x83Var, z83 z83Var) {
-        Exception e = null;
-        boolean z;
-        String str;
-        int i;
-        boolean j;
-        boolean z2;
-        x83 x83Var2 = x83Var;
-        boolean z3 = x83Var2.b;
+    public static ArrayList f(x83 x83Var, z83 z83Var) throws y83 {
+        boolean secureDecoderRequired = x83Var.b;
         try {
-            ArrayList arrayList = new ArrayList();
-            String str2 = x83Var2.a;
-            int i2 = z83Var.i();
-            boolean k = z83Var.k();
-            int i3 = 0;
-            while (i3 < i2) {
-                MediaCodecInfo a2 = z83Var.a(i3);
-                int i4 = Build.VERSION.SDK_INT;
-                if (i4 < 29 || !a2.isAlias()) {
-                    String name = a2.getName();
-                    if (h(a2, name, k, str2)) {
-                        int i5 = i3;
-                        String d = d(a2, name, str2);
-                        if (d != null) {
-                            try {
-                                MediaCodecInfo.CodecCapabilities capabilitiesForType = a2.getCapabilitiesForType(d);
-                                boolean e = z83Var.e("tunneled-playback", d, capabilitiesForType);
-                                boolean f = z83Var.f("tunneled-playback", capabilitiesForType);
-                                if (!x83Var2.c) {
-                                    if (!f) {
-                                        boolean e2 = z83Var.e("secure-playback", d, capabilitiesForType);
-                                        boolean f2 = z83Var.f("secure-playback", capabilitiesForType);
-                                        if (!z3) {
-                                            if (!f2) {
-                                                boolean i6 = i(a2, str2);
-                                                z = k;
-                                                try {
-                                                    j = j(a2, str2);
-                                                    if (i4 >= 29) {
-                                                        z2 = a2.isVendor();
-                                                    } else {
-                                                        String c = qv7.c(a2.getName());
-                                                        z2 = (c.startsWith("omx.google.") || c.startsWith("c2.android.") || c.startsWith("c2.google.")) ? false : true;
-                                                    }
-                                                    if (!z) {
-                                                        if (z3) {
-                                                            boolean z4 = z2;
-                                                            i = i5;
-                                                            if (e2) {
-                                                                str = name;
-                                                                try {
-                                                                    arrayList.add(s83.i(name + ".secure", str2, d, capabilitiesForType, i6, j, z4, true));
-                                                                    break;
-                                                                } catch (Exception e3) {
-                                                                    e = e3;
-                                                                    if (Build.VERSION.SDK_INT != 23) {
-                                                                    }
-                                                                    ak7.c("MediaCodecUtil", "Failed to query codec " + str + " (" + d + ")");
-                                                                    throw e;
-                                                                }
-                                                            }
-                                                            continue;
-                                                        }
-                                                    }
-                                                    i = i5;
-                                                } catch (Exception e4) {
-                                                    e = e4;
-                                                    str = name;
-                                                    i = i5;
-                                                    if (Build.VERSION.SDK_INT != 23 || arrayList.isEmpty()) {
-                                                        ak7.c("MediaCodecUtil", "Failed to query codec " + str + " (" + d + ")");
-                                                        throw e;
-                                                    }
-                                                    ak7.c("MediaCodecUtil", "Skipping codec " + str + " (failed to query capabilities)");
-                                                    i3 = i + 1;
-                                                    x83Var2 = x83Var;
-                                                    k = z;
-                                                }
-                                                try {
-                                                    arrayList.add(s83.i(name, str2, d, capabilitiesForType, i6, j, z2, false));
-                                                } catch (Exception e5) {
-                                                    e = e5;
-                                                    str = name;
-                                                    if (Build.VERSION.SDK_INT != 23) {
-                                                    }
-                                                    ak7.c("MediaCodecUtil", "Failed to query codec " + str + " (" + d + ")");
-                                                    throw e;
-                                                }
-                                            }
-                                        }
-                                    }
-                                }
-                            } catch (Exception e6) {
-                                e = e6;
-                                z = k;
-                                str = name;
-                            }
-                            i3 = i + 1;
-                            x83Var2 = x83Var;
-                            k = z;
-                        }
-                        z = k;
-                        i = i5;
-                        i3 = i + 1;
-                        x83Var2 = x83Var;
-                        k = z;
-                    }
+            ArrayList<s83> decoderInfos = new ArrayList<>();
+            String mimeType = x83Var.a;
+            int codecCount = z83Var.i();
+            boolean secureDecodersExplicit = z83Var.k();
+            for (int codecIndex = 0; codecIndex < codecCount; codecIndex++) {
+                MediaCodecInfo codecInfo = z83Var.a(codecIndex);
+                int sdkVersion = Build.VERSION.SDK_INT;
+                if (sdkVersion >= 29 && codecInfo.isAlias()) {
+                    continue;
                 }
-                z = k;
-                i = i3;
-                i3 = i + 1;
-                x83Var2 = x83Var;
-                k = z;
+                String codecName = codecInfo.getName();
+                if (!h(codecInfo, codecName, secureDecodersExplicit, mimeType)) {
+                    continue;
+                }
+                String codecMimeType = d(codecInfo, codecName, mimeType);
+                if (codecMimeType == null) {
+                    continue;
+                }
+                try {
+                    MediaCodecInfo.CodecCapabilities capabilities = codecInfo.getCapabilitiesForType(codecMimeType);
+                    boolean tunnelingSupported = z83Var.e("tunneled-playback", codecMimeType, capabilities);
+                    boolean tunnelingRequired = z83Var.f("tunneled-playback", capabilities);
+                    if (x83Var.c ? !tunnelingSupported : tunnelingRequired) {
+                        continue;
+                    }
+                    boolean secureSupported = z83Var.e("secure-playback", codecMimeType, capabilities);
+                    boolean secureRequired = z83Var.f("secure-playback", capabilities);
+                    if (secureDecoderRequired ? !secureSupported : secureRequired) {
+                        continue;
+                    }
+                    boolean hardwareAccelerated = i(codecInfo, mimeType);
+                    boolean softwareOnly = j(codecInfo, mimeType);
+                    boolean vendor;
+                    if (sdkVersion >= 29) {
+                        vendor = codecInfo.isVendor();
+                    } else {
+                        String normalizedName = qv7.c(codecInfo.getName());
+                        vendor = !(normalizedName.startsWith("omx.google.") || normalizedName.startsWith("c2.android.") || normalizedName.startsWith("c2.google."));
+                    }
+                    if (secureDecodersExplicit && secureDecoderRequired != secureSupported) {
+                        continue;
+                    }
+                    if (!secureDecodersExplicit && secureDecoderRequired) {
+                        decoderInfos.add(s83.i(codecName + ".secure", mimeType, codecMimeType, capabilities, hardwareAccelerated, softwareOnly, vendor, true));
+                        return decoderInfos;
+                    }
+                    decoderInfos.add(s83.i(codecName, mimeType, codecMimeType, capabilities, hardwareAccelerated, softwareOnly, vendor, false));
+                } catch (Exception codecException) {
+                    if (Build.VERSION.SDK_INT != 23 || decoderInfos.isEmpty()) {
+                        ak7.c("MediaCodecUtil", "Failed to query codec " + codecName + " (" + codecMimeType + ")");
+                        throw codecException;
+                    }
+                    ak7.c("MediaCodecUtil", "Skipping codec " + codecName + " (failed to query capabilities)");
+                }
             }
-            return arrayList;
-        } catch (Exception e7) {
-            throw new y83("Failed to query underlying media codecs", e7);
+            return decoderInfos;
+        } catch (Exception exception) {
+            throw new y83("Failed to query underlying media codecs", exception);
         }
     }
 
-    public static gb5 g(w83 w83Var, t02 t02Var, boolean z, boolean z2) {
+    public static gb5 g(w83 w83Var, t02 t02Var, boolean z, boolean z2) throws y83 {
         List c;
         List c2 = w83Var.c(t02Var.t, z, z2);
         String c3 = c(t02Var);

@@ -239,7 +239,7 @@ public class h93 extends v83 {
         return t02Var.u + i2;
     }
 
-    public static List x(Context context, w83 w83Var, t02 t02Var, boolean z, boolean z2) {
+    public static List x(Context context, w83 w83Var, t02 t02Var, boolean z, boolean z2) throws y83 {
         List c;
         String str = t02Var.t;
         if (str == null) {
@@ -1810,7 +1810,7 @@ public class h93 extends v83 {
     }
 
     @Override // v83
-    public List<s83> getDecoderInfos(w83 w83Var, t02 t02Var, boolean z) {
+    public List<s83> getDecoderInfos(w83 w83Var, t02 t02Var, boolean z) throws y83 {
         Context context = this.context;
         List x = x(context, w83Var, t02Var, z, this.tunneling);
         HashMap hashMap = b93.a;
@@ -3090,7 +3090,7 @@ public class h93 extends v83 {
     }
 
     @Override // v83
-    public int supportsFormat(w83 w83Var, t02 t02Var) {
+    public int supportsFormat(w83 w83Var, t02 t02Var) throws y83 {
         boolean z;
         Context context = this.context;
         int i = 0;

@@ -283,6 +283,41 @@ public static VideoAds make(
         ReportBottomSheet.openSponsored(currentAccount, context, dialogId, ad, bulletinFactory, new DarkBlueThemeResourcesProvider(), this::showPremium, o::dismiss);
     }
 
+    public static void c(VideoAds owner, Bulletin thisBulletin, TLRPC.TL_sponsoredMessage ad) {
+        owner.allowBulletinHide(thisBulletin, ad);
+    }
+
+    private void allowBulletinHide(Bulletin thisBulletin, TLRPC.TL_sponsoredMessage ad) {
+        if (bulletin != null && bulletin == thisBulletin) {
+            bulletin.setDuration((ad.max_display_duration - ad.min_display_duration) * 1000);
+            bulletin.setCanHide(true);
+        }
+    }
+
+    public static void j(VideoAds owner, Bulletin thisBulletin, boolean[] caughtHidden) {
+        owner.onBulletinHidden(thisBulletin, caughtHidden);
+    }
+
+    private void onBulletinHidden(Bulletin thisBulletin, boolean[] caughtHidden) {
+        if (bulletin == null || bulletin != thisBulletin || caughtHidden[0]) return;
+        caughtHidden[0] = true;
+        if (currentMenu != null) {
+            currentMenu.dismiss();
+            currentMenu = null;
+        }
+        bulletin = null;
+        currentBulletinPassedTime = 0;
+        lastTime = System.currentTimeMillis();
+        if (waitingPaused) {
+            waitingTimeSince = System.currentTimeMillis();
+        }
+        if (!ads.isEmpty()) {
+            ads.remove(0);
+        }
+        first = false;
+        schedule();
+    }
+
     private void show() {
         if (ads.isEmpty()) return;
         final TLRPC.TL_sponsoredMessage ad = ads.get(0);
@@ -368,12 +403,7 @@ public static VideoAds make(
 
         final Bulletin thisBulletin = bulletin = bulletinFactory.create(layout, ad.max_display_duration * 1000);
         bulletin.setCanHide(bulletin.setCanHideOnShow = false);
-        Runnable canHideCallback = () -> {
-            if (bulletin != null && bulletin == thisBulletin) {
-                bulletin.setDuration((ad.max_display_duration - ad.min_display_duration) * 1000);
-                bulletin.setCanHide(true);
-            }
-        };
+        Runnable canHideCallback = () -> c(this, thisBulletin, ad);
         final long[] timeWhilePaused = new long[1];
         final long[] lastPausedTime = new long[1];
         final boolean[] paused = new boolean[1];
@@ -407,27 +437,7 @@ public static VideoAds make(
         AndroidUtilities.runOnUIThread(canHideCallback, ad.min_display_duration * 1000L);
         final boolean[] caughtHidden = new boolean[1];
         bulletin.hideAfterBottomSheet = false;
-        bulletin.setOnHideListener(() -> {
-            if (bulletin != null && bulletin == thisBulletin) {
-                if (caughtHidden[0]) return;
-                caughtHidden[0] = true;
-                if (currentMenu != null) {
-                    currentMenu.dismiss();
-                    currentMenu = null;
-                }
-                bulletin = null;
-                currentBulletinPassedTime = 0;
-                lastTime = System.currentTimeMillis();
-                if (waitingPaused) {
-                    waitingTimeSince = System.currentTimeMillis();
-                }
-                if (!ads.isEmpty()) {
-                    ads.remove(0);
-                }
-                first = false;
-                schedule();
-            }
-        });
+        bulletin.setOnHideListener(() -> j(this, thisBulletin, caughtHidden));
         layout.titleTextView.setRightDrawableOnClick(v -> {
             if (bulletin == null || bulletin != thisBulletin) return;
             ViewGroup container = null;

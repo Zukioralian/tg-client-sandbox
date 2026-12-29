@@ -55,6 +55,7 @@ import org.telegram.ui.Components.UniversalRecyclerView;
 import java.util.ArrayList;
 import java.util.regex.Pattern;
 import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Opexgram.w66;
 import org.telegram.ui.Opexgram.x93;
 
 public class StoryLinkSheet extends BottomSheetWithRecyclerListView implements NotificationCenter.NotificationCenterDelegate {
@@ -352,34 +353,36 @@ public class StoryLinkSheet extends BottomSheetWithRecyclerListView implements N
     private final Runnable requestPreview = () -> {
         final TL_account.getWebPagePreview req = new TL_account.getWebPagePreview();
         req.message = urlEditText.editText.getText().toString();
-        reqId = ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
-            TLRPC.TL_messageMediaWebPage media = null;
-            if (res instanceof TL_account.webPagePreview) {
-                final TL_account.webPagePreview preview = (TL_account.webPagePreview) res;
-                MessagesController.getInstance(currentAccount).putUsers(preview.users, false);
-                MessagesController.getInstance(currentAccount).putChats(preview.chats, false);
-                if (preview.media instanceof TLRPC.TL_messageMediaWebPage) {
-                    media = (TLRPC.TL_messageMediaWebPage) preview.media;
-                }
+        reqId = ConnectionsManager.getInstance(currentAccount).sendRequest(req, new w66(this, (byte) 4));
+    };
+
+    public void lambda$new$5(TLObject res) {
+        TLRPC.TL_messageMediaWebPage media = null;
+        if (res instanceof TL_account.webPagePreview) {
+            final TL_account.webPagePreview preview = (TL_account.webPagePreview) res;
+            MessagesController.getInstance(currentAccount).putUsers(preview.users, false);
+            MessagesController.getInstance(currentAccount).putChats(preview.chats, false);
+            if (preview.media instanceof TLRPC.TL_messageMediaWebPage) {
+                media = (TLRPC.TL_messageMediaWebPage) preview.media;
             }
-            if (media != null) {
-                webpage = media.webpage;
-                if (isPreviewEmpty(webpage)) {
-                    webpageId = webpage == null ? 0 : webpage.id;
-                    webpage = null;
-                } else {
-                    webpageId = 0;
-                }
-            } else {
+        }
+        if (media != null) {
+            webpage = media.webpage;
+            if (isPreviewEmpty(webpage)) {
+                webpageId = webpage == null ? 0 : webpage.id;
                 webpage = null;
+            } else {
                 webpageId = 0;
             }
-            loading = webpageId != 0;
-            if (adapter != null) {
-                adapter.update(true);
-            }
-        }));
-    };
+        } else {
+            webpage = null;
+            webpageId = 0;
+        }
+        loading = webpageId != 0;
+        if (adapter != null) {
+            adapter.update(true);
+        }
+    }
 
     private void closePreview(View view) {
         loading = false;
@@ -597,71 +600,5 @@ public class StoryLinkSheet extends BottomSheetWithRecyclerListView implements N
         ClipboardManager clipboardManager = (ClipboardManager) getContext().getSystemService("clipboard");
         boolean z = (TextUtils.isEmpty(this.urlEditText.editText.getText()) || TextUtils.equals(this.urlEditText.editText.getText(), str) || TextUtils.isEmpty(this.urlEditText.editText.getText().toString())) && clipboardManager != null && clipboardManager.hasPrimaryClip();
         x93.y(textView.animate().alpha(z ? 1.0f : 0.0f).scaleX(z ? 1.0f : 0.7f).scaleY(z ? 1.0f : 0.7f), CubicBezierInterpolator.EASE_OUT_QUINT, 300L);
-    }
-
-
-        public /* synthetic */ void lambda$new$5(org.telegram.tgnet.TLObject r8) {
-        /*
-            r7 = this;
-            boolean r0 = r8 instanceof org.telegram.tgnet.tl.TL_account.webPagePreview
-            r1 = 0
-            r2 = 0
-            if (r0 == 0) goto L27
-            org.telegram.tgnet.tl.TL_account$webPagePreview r8 = (org.telegram.tgnet.tl.TL_account.webPagePreview) r8
-            int r0 = r7.currentAccount
-            org.telegram.messenger.MessagesController r0 = org.telegram.messenger.MessagesController.getInstance(r0)
-            java.util.ArrayList<org.telegram.tgnet.TLRPC$User> r3 = r8.users
-            r0.putUsers(r3, r1)
-            int r0 = r7.currentAccount
-            org.telegram.messenger.MessagesController r0 = org.telegram.messenger.MessagesController.getInstance(r0)
-            java.util.ArrayList<org.telegram.tgnet.TLRPC$Chat> r3 = r8.chats
-            r0.putChats(r3, r1)
-            org.telegram.tgnet.TLRPC$MessageMedia r8 = r8.media
-            boolean r0 = r8 instanceof org.telegram.tgnet.TLRPC.TL_messageMediaWebPage
-            if (r0 == 0) goto L27
-            org.telegram.tgnet.TLRPC$TL_messageMediaWebPage r8 = (org.telegram.tgnet.TLRPC.TL_messageMediaWebPage) r8
-            goto L28
-        L27:
-            r8 = r2
-        L28:
-            r3 = 0
-            if (r8 == 0) goto L47
-            org.telegram.tgnet.TLRPC$WebPage r8 = r8.webpage
-            r7.webpage = r8
-            boolean r8 = isPreviewEmpty(r8)
-            if (r8 == 0) goto L43
-            org.telegram.tgnet.TLRPC$WebPage r8 = r7.webpage
-            if (r8 != 0) goto L3c
-            r5 = r3
-            goto L3e
-        L3c:
-            long r5 = r8.id
-        L3e:
-            r7.webpageId = r5
-            r7.webpage = r2
-            goto L4c
-        L43:
-            r7.webpageId = r3
-        L45:
-            r5 = r3
-            goto L4c
-        L47:
-            r7.webpage = r2
-            r7.webpageId = r3
-            goto L45
-        L4c:
-            int r8 = (r5 > r3 ? 1 : (r5 == r3 ? 0 : -1))
-            r0 = 1
-            if (r8 == 0) goto L52
-            r1 = r0
-        L52:
-            r7.loading = r1
-            org.telegram.ui.Components.UniversalAdapter r7 = r7.adapter
-            if (r7 == 0) goto L5b
-            r7.update(r0)
-        L5b:
-            return
-        */
-        throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.Stories.recorder.StoryLinkSheet.lambda$new$5(org.telegram.tgnet.TLObject):void");
     }
 }

@@ -8,6 +8,7 @@ import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Path;
+import android.graphics.RectF;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
@@ -29,6 +30,13 @@ import org.telegram.ui.Components.CubicBezierInterpolator;
 import org.telegram.ui.Components.ItemOptions;
 import org.telegram.ui.Components.blur3.drawable.BlurredBackgroundDrawable;
 import org.telegram.ui.Components.glass.GlassTabView;
+import org.telegram.ui.Opexgram.g73;
+import org.telegram.ui.Opexgram.gy5;
+import org.telegram.ui.Opexgram.im1;
+import org.telegram.ui.Opexgram.kh4;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.ry1;
+import org.telegram.ui.Opexgram.u40;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -64,6 +72,8 @@ public class MainTabsLayout extends AnimatedLinearLayout implements ItemOptions.
 
     private int maxWidthPx;
     private int md3Style;
+    private boolean md3Navigation;
+    private boolean md3Floating;
     private boolean md3Horizontal;
 
     public void setMainNavigationStyle(int style, boolean horizontal) {
@@ -72,8 +82,13 @@ public class MainTabsLayout extends AnimatedLinearLayout implements ItemOptions.
             return;
         }
         md3Style = style;
+        md3Navigation = style != 0;
+        md3Floating = style == 2;
         md3Horizontal = horizontal;
-        if (style != 0 && style != 2) {
+        if (travelingSelector) {
+            finishSelectorTravel();
+        }
+        if (md3Navigation && !md3Floating) {
             setMaxWidth(0);
             super.setPadding(0, 0, 0, 0);
         }
@@ -347,12 +362,115 @@ public class MainTabsLayout extends AnimatedLinearLayout implements ItemOptions.
     }
 
     private final Runnable restoreDrawSelector = this::restoreSelectorDrawing;
+    private View selectedTabForTravel;
+    private boolean travelingSelector;
+    private View travelTo;
+    private float travelFactor;
+    private final RectF travelFromRect = new RectF();
+    private final RectF travelTargetRect = new RectF();
+    private final RectF travelRect = new RectF();
+
+    private final gy5 travelAnimation = new gy5(this, new ry1("selectorTravel") {
+        @Override
+        public float getValue(Object object) {
+            return ((MainTabsLayout) object).travelFactor;
+        }
+
+        @Override
+        public void setValue(Object object, float value) {
+            MainTabsLayout layout = (MainTabsLayout) object;
+            layout.travelFactor = value;
+            layout.invalidate();
+        }
+    });
+
+    {
+        travelAnimation.u = nv1.f(100f, 380f, 0.82f);
+        travelAnimation.a(new u40(this, (byte) 7));
+    }
+
+    public static void f(MainTabsLayout layout, im1 animation, boolean canceled, float value, float velocity) {
+        if (!canceled) {
+            layout.finishSelectorTravel();
+        }
+    }
+
+    public void onTabSelectionChanged(View tab, boolean animated) {
+        final View previous = selectedTabForTravel;
+        selectedTabForTravel = tab;
+        if (animated && previous != null && previous != tab) {
+            kh4.c(this, "tab_switch");
+            if (md3Floating && !isInLongPress && getWidth() != 0 && isViewVisible(previous) && isViewVisible(tab)) {
+                startSelectorTravel(previous, tab);
+            }
+        }
+    }
+
+    private void setFloatingIndicatorRect(RectF rect, View tab) {
+        final float width = getVisualWidth(tab);
+        final float height = Math.min(getHeight(), dp(48));
+        final float inset = Math.min(dp(4), width / 4f);
+        final float centerY = getHeight() / 2f;
+        rect.set(tab.getX() + inset, centerY - height / 2f, tab.getX() + width - inset, centerY + height / 2f);
+    }
+
+    private void startSelectorTravel(View from, View to) {
+        AndroidUtilities.cancelRunOnUIThread(restoreDrawSelector);
+        if (drawCustomSelector && !travelRect.isEmpty()) {
+            travelFromRect.set(travelRect);
+        } else {
+            setFloatingIndicatorRect(travelFromRect, from);
+        }
+        travelTo = to;
+        travelingSelector = true;
+        travelFactor = 0f;
+        setSkipDrawSelector(true);
+        selectedTabPositionX.cancel();
+        selectedTabPositionOffsetX.cancel();
+        travelAnimation.c();
+        travelAnimation.b = 0f;
+        travelAnimation.c = true;
+        travelAnimation.a = 0f;
+        travelAnimation.g(100f);
+    }
+
+    private void cancelSelectorTravel() {
+        travelAnimation.c();
+        travelingSelector = false;
+        travelTo = null;
+    }
+
+    private void finishSelectorTravel() {
+        if (!travelingSelector) {
+            return;
+        }
+        cancelSelectorTravel();
+        for (int i = 0, count = getChildCount(); i < count; i++) {
+            final View child = getChildAt(i);
+            if (child instanceof GlassTabView) {
+                ((GlassTabView) child).settleSelector();
+            }
+        }
+        setSkipDrawSelector(false);
+    }
+
+    private void settleLongPressSelector() {
+        if (travelingSelector) {
+            return;
+        }
+        if (md3Floating && drawCustomSelector && selectedTabForTravel != null && isViewVisible(selectedTabForTravel) && getWidth() > 0) {
+            startSelectorTravel(selectedTabForTravel, selectedTabForTravel);
+        } else {
+            AndroidUtilities.runOnUIThread(restoreDrawSelector, 450);
+        }
+    }
 
     private boolean drawCustomSelector;
     private void setSkipDrawSelector(boolean skipDrawSelector) {
         drawCustomSelector = skipDrawSelector;
         if (drawCustomSelector) {
-            selectorPaint.setColor(Theme.multAlpha(Theme.getColor(Theme.key_glass_tabSelected, resourcesProvider), 0.09f));
+            selectorPaint.setColor(md3Navigation ? g73.f(resourcesProvider)
+                    : Theme.multAlpha(Theme.getColor(Theme.key_glass_tabSelected, resourcesProvider), 0.09f));
         }
         for (int a = 0, N = getChildCount(); a < N; a++) {
             final View child = getChildAt(a);
@@ -375,15 +493,30 @@ public class MainTabsLayout extends AnimatedLinearLayout implements ItemOptions.
 
     @Override
     protected void dispatchDraw(@NonNull Canvas canvas) {
-        if (drawCustomSelector) {
+        if (travelingSelector && travelTo != null) {
+            setFloatingIndicatorRect(travelTargetRect, travelTo);
+            final float t = travelFactor / 100f;
+            travelRect.set(lerp(travelFromRect.left, travelTargetRect.left, t),
+                    lerp(travelFromRect.top, travelTargetRect.top, t),
+                    lerp(travelFromRect.right, travelTargetRect.right, t),
+                    lerp(travelFromRect.bottom, travelTargetRect.bottom, t));
+            final float radius = Math.min(travelRect.width(), travelRect.height()) / 2f;
+            canvas.drawRoundRect(travelRect, radius, radius, selectorPaint);
+        } else if (drawCustomSelector) {
             final float x = animatedLongSelectedViewCenterX + animatedLongSelectedViewOffsetX;
-            final float sWidth = getInterpolatedWidthByX(x, this);
-            final float sHeight = getHeight() - getPaddingTop() - getPaddingBottom();
-
-            canvas.drawRoundRect(
-                    x - sWidth / 2f, (getHeight() - sHeight) / 2f,
-                    x + sWidth / 2f, (getHeight() + sHeight) / 2f,
-                    sHeight / 2f, sHeight / 2f, selectorPaint);
+            final boolean vertical = md3Navigation && !md3Horizontal && !md3Floating;
+            float width = vertical ? dp(56) : getInterpolatedWidthByX(x, this);
+            if (md3Floating) {
+                width = Math.max(0f, width - 2f * Math.min(dp(4), width / 4f));
+            }
+            final float height = md3Floating ? dp(48) : md3Navigation ? dp(md3Horizontal ? 40 : 32)
+                    : getHeight() - getPaddingTop() - getPaddingBottom();
+            final float centerY = vertical ? dp(6) + height / 2f : getHeight() / 2f;
+            final float minX = getPaddingLeft();
+            final float maxX = Math.max(minX, getWidth() - getPaddingRight());
+            final float left = Math.min(Math.max(x - width / 2f, minX), Math.max(minX, maxX - width));
+            travelRect.set(left, centerY - height / 2f, Math.min(left + width, maxX), centerY + height / 2f);
+            canvas.drawRoundRect(travelRect, height / 2f, height / 2f, selectorPaint);
         }
 
         super.dispatchDraw(canvas);
@@ -465,7 +598,7 @@ public class MainTabsLayout extends AnimatedLinearLayout implements ItemOptions.
         if (start) {
             View selected = findSelectedTab();
             if (selected != null) {
-                animatedLongSelectedViewCenterX = selected.getX() + selected.getWidth() / 2f;
+                animatedLongSelectedViewCenterX = getCenterX(selected);
                 animatedLongSelectedViewOffsetX = animatedLongSelectedViewCenterX - x;
                 selectedTabPositionOffsetX.animateToFinalPosition(0);
                 if (selected != found && found != null) {
@@ -485,8 +618,8 @@ public class MainTabsLayout extends AnimatedLinearLayout implements ItemOptions.
             setTabSelected(found, true);
 
             if (end) {
-                final float vw = found.getWidth();
-                final float cx = found.getX() + vw / 2f;
+                final float vw = getVisualWidth(found);
+                final float cx = getCenterX(found);
                 if (lastLongSelectedViewWidth != vw || lastLongSelectedViewCenterX != cx) {
                     selectedTabPositionX.animateToFinalPosition(cx);
                 }
@@ -534,6 +667,7 @@ public class MainTabsLayout extends AnimatedLinearLayout implements ItemOptions.
             checkPivot(view, x, y);
             isInLongPress = true;
             AndroidUtilities.cancelRunOnUIThread(restoreDrawSelector);
+            cancelSelectorTravel();
             setSkipDrawSelector(true);
             checkLongMove(x, y, true, false);
             invalidate();
@@ -558,11 +692,11 @@ public class MainTabsLayout extends AnimatedLinearLayout implements ItemOptions.
             checkPivot(view, x, y);
             checkLongMove(x, y, false, true);
             isInLongPress = false;
-            AndroidUtilities.runOnUIThread(restoreDrawSelector, 450);
             if (lastLongSelectedView != null) {
                 lastLongSelectedView.performClick();
             }
             lastLongSelectedView = null;
+            settleLongPressSelector();
             invalidate();
             longTouchEnd();
         }
@@ -572,8 +706,8 @@ public class MainTabsLayout extends AnimatedLinearLayout implements ItemOptions.
             checkPivot(view, x, y);
             checkLongMove(x, y, false, true);
             isInLongPress = false;
-            AndroidUtilities.runOnUIThread(restoreDrawSelector, 450);
             lastLongSelectedView = null;
+            settleLongPressSelector();
             invalidate();
             longTouchEnd();
         }
@@ -693,7 +827,7 @@ public class MainTabsLayout extends AnimatedLinearLayout implements ItemOptions.
                 continue;
             }
 
-            float centerX = view.getX() + view.getWidth() * 0.5f;
+            float centerX = getCenterX(view);
 
             if (centerX < min) min = centerX;
             if (centerX > max) max = centerX;
@@ -725,7 +859,7 @@ public class MainTabsLayout extends AnimatedLinearLayout implements ItemOptions.
                 continue;
             }
 
-            float centerX = view.getX() + view.getWidth() * 0.5f;
+            float centerX = getCenterX(view);
             float distance = Math.abs(centerX - x);
 
             if (distance < nearestDistance) {
@@ -751,7 +885,7 @@ public class MainTabsLayout extends AnimatedLinearLayout implements ItemOptions.
                 continue;
             }
 
-            float centerX = view.getX() + view.getWidth() * 0.5f;
+            float centerX = getCenterX(view);
 
             if (centerX <= x && (left == null || centerX > getCenterX(left))) {
                 left = view;
@@ -767,25 +901,29 @@ public class MainTabsLayout extends AnimatedLinearLayout implements ItemOptions.
         }
 
         if (left == null) {
-            return right.getWidth();
+            return getVisualWidth(right);
         }
 
         if (right == null) {
-            return left.getWidth();
+            return getVisualWidth(left);
         }
 
         float leftX = getCenterX(left);
         float rightX = getCenterX(right);
 
         if (left == right || leftX == rightX) {
-            return left.getWidth();
+            return getVisualWidth(left);
         }
 
         float ratio = (x - leftX) / (rightX - leftX);
-        return lerp(left.getWidth(), right.getWidth(), ratio);
+        return lerp(getVisualWidth(left), getVisualWidth(right), ratio);
     }
 
     private static float getCenterX(View v) {
-        return v.getX() + v.getWidth() * 0.5f;
+        return v.getX() + getVisualWidth(v) * 0.5f;
+    }
+
+    private static float getVisualWidth(View view) {
+        return view instanceof GlassTabView ? ((GlassTabView) view).getVisualWidth() : view.getWidth();
     }
 }

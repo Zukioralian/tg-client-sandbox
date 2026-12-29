@@ -173,6 +173,7 @@ import me.vkryl.core.BitwiseUtils;
 import android.app.Dialog;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Opexgram.dw;
+import org.telegram.ui.Opexgram.o;
 import org.telegram.ui.Opexgram.pb0;
 import org.telegram.ui.Opexgram.w80;
 import org.telegram.ui.Opexgram.x93;
@@ -503,48 +504,45 @@ public class ChannelAdminLogActivity extends BaseFragment implements Notificatio
                 req.admins.add(MessagesController.getInstance(currentAccount).getInputUser(selectedAdmins.valueAt(a)));
             }
         }
-        ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> {
-            if (response != null) {
-                final TLRPC.TL_channels_adminLogResults res = (TLRPC.TL_channels_adminLogResults) response;
-                AndroidUtilities.runOnUIThread(() -> {
-                    reloadingLastMessages = false;
-                    chatListItemAnimator.setShouldAnimateEnterFromBottom(false);
-                    saveScrollPosition(false);
-                    MessagesController.getInstance(currentAccount).putUsers(res.users, false);
-                    MessagesController.getInstance(currentAccount).putChats(res.chats, false);
+        ConnectionsManager.getInstance(currentAccount).sendRequest(req, new pb0(this, (byte) 0));
+    }
 
-                    ArrayList<MessageObject> messages = new ArrayList<>();
-                    HashMap<String, ArrayList<MessageObject>> messagesByDays = new HashMap<>();
-                    boolean added = false;
-                    for (int a = 0; a < res.events.size(); a++) {
-                        TLRPC.TL_channelAdminLogEvent event = res.events.get(a);
-                        if (messagesDict.indexOfKey(event.id) >= 0) {
-                            continue;
-                        }
-                        if (event.action instanceof TLRPC.TL_channelAdminLogEventActionParticipantToggleAdmin) {
-                            TLRPC.TL_channelAdminLogEventActionParticipantToggleAdmin action = (TLRPC.TL_channelAdminLogEventActionParticipantToggleAdmin) event.action;
-                            if (action.prev_participant instanceof TLRPC.TL_channelParticipantCreator && !(action.new_participant instanceof TLRPC.TL_channelParticipantCreator)) {
-                                continue;
-                            }
-                        }
-                        minEventId = Math.min(minEventId, event.id);
-                        MessageObject messageObject = new MessageObject(currentAccount, event, messages, messagesByDays, currentChat, mid, false);
-                        if (messageObject.contentType < 0 || messageObject.currentEvent != null && messageObject.currentEvent.action instanceof TLRPC.TL_channelAdminLogEventActionDeleteMessage) {
-                            continue;
-                        }
-                        if (!messagesDict.containsKey(event.id)) {
-                            added = true;
-                            this.messages.add(0, messageObject);
-                            messagesDict.put(event.id, messageObject);
-                        }
-                    }
-                    if (chatAdapter != null && added) {
-                        filterDeletedMessages();
-                        chatAdapter.notifyDataSetChanged();
-                    }
-                });
+    private void lambda$reloadLastMessages$0(TLRPC.TL_channels_adminLogResults res) {
+        reloadingLastMessages = false;
+        chatListItemAnimator.setShouldAnimateEnterFromBottom(false);
+        saveScrollPosition(false);
+        MessagesController.getInstance(currentAccount).putUsers(res.users, false);
+        MessagesController.getInstance(currentAccount).putChats(res.chats, false);
+
+        ArrayList<MessageObject> messages = new ArrayList<>();
+        HashMap<String, ArrayList<MessageObject>> messagesByDays = new HashMap<>();
+        boolean added = false;
+        for (int a = 0; a < res.events.size(); a++) {
+            TLRPC.TL_channelAdminLogEvent event = res.events.get(a);
+            if (messagesDict.indexOfKey(event.id) >= 0) {
+                continue;
             }
-        });
+            if (event.action instanceof TLRPC.TL_channelAdminLogEventActionParticipantToggleAdmin) {
+                TLRPC.TL_channelAdminLogEventActionParticipantToggleAdmin action = (TLRPC.TL_channelAdminLogEventActionParticipantToggleAdmin) event.action;
+                if (action.prev_participant instanceof TLRPC.TL_channelParticipantCreator && !(action.new_participant instanceof TLRPC.TL_channelParticipantCreator)) {
+                    continue;
+                }
+            }
+            minEventId = Math.min(minEventId, event.id);
+            MessageObject messageObject = new MessageObject(currentAccount, event, messages, messagesByDays, currentChat, mid, false);
+            if (messageObject.contentType < 0 || messageObject.currentEvent != null && messageObject.currentEvent.action instanceof TLRPC.TL_channelAdminLogEventActionDeleteMessage) {
+                continue;
+            }
+            if (!messagesDict.containsKey(event.id)) {
+                added = true;
+                this.messages.add(0, messageObject);
+                messagesDict.put(event.id, messageObject);
+            }
+        }
+        if (chatAdapter != null && added) {
+            filterDeletedMessages();
+            chatAdapter.notifyDataSetChanged();
+        }
     }
 
     private void loadMessages(boolean reset) {
@@ -587,91 +585,88 @@ public class ChannelAdminLogActivity extends BaseFragment implements Notificatio
         }
         loadsCount++;
         updateEmptyPlaceholder();
-        ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> {
-            if (response != null) {
-                final TLRPC.TL_channels_adminLogResults res = (TLRPC.TL_channels_adminLogResults) response;
-                AndroidUtilities.runOnUIThread(() -> {
-                    loadsCount--;
-                    chatListItemAnimator.setShouldAnimateEnterFromBottom(false);
-                    saveScrollPosition(false);
-                    MessagesController.getInstance(currentAccount).putUsers(res.users, false);
-                    MessagesController.getInstance(currentAccount).putChats(res.chats, false);
-                    boolean added = false;
-                    int oldRowsCount = messages.size();
-                    for (int a = 0; a < res.events.size(); a++) {
-                        TLRPC.TL_channelAdminLogEvent event = res.events.get(a);
-                        if (messagesDict.indexOfKey(event.id) >= 0) {
-                            continue;
-                        }
-                        if (event.action instanceof TLRPC.TL_channelAdminLogEventActionParticipantToggleAdmin) {
-                            TLRPC.TL_channelAdminLogEventActionParticipantToggleAdmin action = (TLRPC.TL_channelAdminLogEventActionParticipantToggleAdmin) event.action;
-                            if (action.prev_participant instanceof TLRPC.TL_channelParticipantCreator && !(action.new_participant instanceof TLRPC.TL_channelParticipantCreator)) {
-                                continue;
-                            }
-                        }
-                        minEventId = Math.min(minEventId, event.id);
-                        added = true;
-                        MessageObject messageObject = new MessageObject(currentAccount, event, messages, messagesByDays, currentChat, mid, false);
-                        if (messageObject.contentType < 0) {
-                            continue;
-                        }
-                        messagesDict.put(event.id, messageObject);
-                    }
-                    int newRowsCount = messages.size() - oldRowsCount;
-
-                    ArrayList<MessageObject> missingReplies = new ArrayList<>();
-                    for (int i = oldRowsCount; i < messages.size(); ++i) {
-                        MessageObject msg = messages.get(i);
-                        if (msg != null && msg.contentType != 0 && msg.getRealId() >= 0) {
-                            realMessagesDict.put(msg.getRealId(), msg);
-                        }
-                        if (msg == null || msg.messageOwner == null || msg.messageOwner.reply_to == null) {
-                            continue;
-                        }
-                        TLRPC.MessageReplyHeader replyTo = msg.messageOwner.reply_to;
-                        if (replyTo.reply_to_peer_id == null) {
-                            MessageObject replyMessage = null;
-                            for (int j = 0; j < messages.size(); ++j) {
-                                if (i == j) continue;
-                                MessageObject msg2 = messages.get(j);
-                                if (msg2.contentType != 1 && msg2.getRealId() == replyTo.reply_to_msg_id) {
-                                    replyMessage = msg2;
-                                    break;
-                                }
-                            }
-                            if (replyMessage != null) {
-                                msg.replyMessageObject = replyMessage;
-                            }
-                        }
-                        missingReplies.add(msg);
-                    }
-                    if (!missingReplies.isEmpty()) {
-                        MediaDataController.getInstance(currentAccount).loadReplyMessagesForMessages(missingReplies, -currentChat.id, ChatActivity.MODE_DEFAULT, 0, () -> {
-                            saveScrollPosition(false);
-                            chatAdapter.notifyDataSetChanged();
-                        }, getClassGuid(), null);
-                    }
-                    filterDeletedMessages();
-
-                    loading = false;
-                    if (!added) {
-                        endReached = true;
-                    }
-                    AndroidUtilities.updateViewVisibilityAnimated(progressView, false, 0.3f, true);
-                    chatListView.setEmptyView(emptyViewContainer);
-
-                    if (chatAdapter != null) {
-                        chatAdapter.notifyDataSetChanged();
-                    }
-
-                    if (searchItem != null) {
-                        searchItem.setVisibility(filteredMessages.isEmpty() && TextUtils.isEmpty(searchQuery) ? View.GONE : View.VISIBLE);
-                    }
-                });
-            }
-        });
+        ConnectionsManager.getInstance(currentAccount).sendRequest(req, new pb0(this, (byte) 3));
         if (reset && chatAdapter != null) {
             chatAdapter.notifyDataSetChanged();
+        }
+    }
+
+    private void lambda$loadMessages$3(TLRPC.TL_channels_adminLogResults res) {
+        loadsCount--;
+        chatListItemAnimator.setShouldAnimateEnterFromBottom(false);
+        saveScrollPosition(false);
+        MessagesController.getInstance(currentAccount).putUsers(res.users, false);
+        MessagesController.getInstance(currentAccount).putChats(res.chats, false);
+        boolean added = false;
+        int oldRowsCount = messages.size();
+        for (int a = 0; a < res.events.size(); a++) {
+            TLRPC.TL_channelAdminLogEvent event = res.events.get(a);
+            if (messagesDict.indexOfKey(event.id) >= 0) {
+                continue;
+            }
+            if (event.action instanceof TLRPC.TL_channelAdminLogEventActionParticipantToggleAdmin) {
+                TLRPC.TL_channelAdminLogEventActionParticipantToggleAdmin action = (TLRPC.TL_channelAdminLogEventActionParticipantToggleAdmin) event.action;
+                if (action.prev_participant instanceof TLRPC.TL_channelParticipantCreator && !(action.new_participant instanceof TLRPC.TL_channelParticipantCreator)) {
+                    continue;
+                }
+            }
+            minEventId = Math.min(minEventId, event.id);
+            added = true;
+            MessageObject messageObject = new MessageObject(currentAccount, event, messages, messagesByDays, currentChat, mid, false);
+            if (messageObject.contentType < 0) {
+                continue;
+            }
+            messagesDict.put(event.id, messageObject);
+        }
+        int newRowsCount = messages.size() - oldRowsCount;
+
+        ArrayList<MessageObject> missingReplies = new ArrayList<>();
+        for (int i = oldRowsCount; i < messages.size(); ++i) {
+            MessageObject msg = messages.get(i);
+            if (msg != null && msg.contentType != 0 && msg.getRealId() >= 0) {
+                realMessagesDict.put(msg.getRealId(), msg);
+            }
+            if (msg == null || msg.messageOwner == null || msg.messageOwner.reply_to == null) {
+                continue;
+            }
+            TLRPC.MessageReplyHeader replyTo = msg.messageOwner.reply_to;
+            if (replyTo.reply_to_peer_id == null) {
+                MessageObject replyMessage = null;
+                for (int j = 0; j < messages.size(); ++j) {
+                    if (i == j) continue;
+                    MessageObject msg2 = messages.get(j);
+                    if (msg2.contentType != 1 && msg2.getRealId() == replyTo.reply_to_msg_id) {
+                        replyMessage = msg2;
+                        break;
+                    }
+                }
+                if (replyMessage != null) {
+                    msg.replyMessageObject = replyMessage;
+                }
+            }
+            missingReplies.add(msg);
+        }
+        if (!missingReplies.isEmpty()) {
+            MediaDataController.getInstance(currentAccount).loadReplyMessagesForMessages(missingReplies, -currentChat.id, ChatActivity.MODE_DEFAULT, 0, () -> {
+                saveScrollPosition(false);
+                chatAdapter.notifyDataSetChanged();
+            }, getClassGuid(), null);
+        }
+        filterDeletedMessages();
+
+        loading = false;
+        if (!added) {
+            endReached = true;
+        }
+        AndroidUtilities.updateViewVisibilityAnimated(progressView, false, 0.3f, true);
+        chatListView.setEmptyView(emptyViewContainer);
+
+        if (chatAdapter != null) {
+            chatAdapter.notifyDataSetChanged();
+        }
+
+        if (searchItem != null) {
+            searchItem.setVisibility(filteredMessages.isEmpty() && TextUtils.isEmpty(searchQuery) ? View.GONE : View.VISIBLE);
         }
     }
 
@@ -2326,17 +2321,7 @@ public class ChannelAdminLogActivity extends BaseFragment implements Notificatio
                 TLRPC.TL_channels_reportAntiSpamFalsePositive req = new TLRPC.TL_channels_reportAntiSpamFalsePositive();
                 req.channel = getMessagesController().getInputChannel(currentChat.id);
                 req.msg_id = selectedObject.getRealId();
-                getConnectionsManager().sendRequest(req, (res, err) -> {
-                    AndroidUtilities.runOnUIThread(() -> {
-                        if (res instanceof TLRPC.TL_boolTrue) {
-                            BulletinFactory.of(this).createSimpleBulletin(R.raw.msg_antispam, getString(R.string.ChannelAntiSpamFalsePositiveReported)).show();
-                        } else if (res instanceof TLRPC.TL_boolFalse) {
-                            BulletinFactory.of(this).createSimpleBulletin(R.raw.error, getString(R.string.UnknownError)).show();
-                        } else {
-                            BulletinFactory.of(this).createSimpleBulletin(R.raw.error, getString(R.string.UnknownError)).show();
-                        }
-                    });
-                });
+                getConnectionsManager().sendRequest(req, new pb0(this, (byte) 2));
                 break;
             }
             case OPTION_RESTRICT: {
@@ -2447,33 +2432,48 @@ public class ChannelAdminLogActivity extends BaseFragment implements Notificatio
         }
     }
 
+    public void lambda$reloadLastMessages$1(TLObject response, TLRPC.TL_error error) {
+        if (response != null) {
+            TLRPC.TL_channels_adminLogResults results = (TLRPC.TL_channels_adminLogResults) response;
+            AndroidUtilities.runOnUIThread(() -> lambda$reloadLastMessages$0(results));
+        }
+    }
+
+    public void lambda$loadMessages$4(TLObject response, TLRPC.TL_error error) {
+        if (response != null) {
+            TLRPC.TL_channels_adminLogResults results = (TLRPC.TL_channels_adminLogResults) response;
+            AndroidUtilities.runOnUIThread(() -> lambda$loadMessages$3(results));
+        }
+    }
+
+    public void lambda$processSelectedOption$18(TLObject response, TLRPC.TL_error error) {
+        AndroidUtilities.runOnUIThread(new v20(this, response, (byte) 23));
+    }
+
+    public void lambda$loadAdmins$22(TLObject response, TLRPC.TL_error error) {
+        AndroidUtilities.runOnUIThread(new o(this, error, response, (byte) 29));
+    }
+
+    public void lambda$loadAntispamUser$23(TLObject response, TLRPC.TL_error error) {
+        if (response instanceof Vector) {
+            ArrayList<Object> objects = ((Vector) response).objects;
+            ArrayList<TLRPC.User> users = new ArrayList<>();
+            for (int i = 0; i < objects.size(); i++) {
+                if (objects.get(i) instanceof TLRPC.User) {
+                    users.add((TLRPC.User) objects.get(i));
+                }
+            }
+            getMessagesController().putUsers(users, false);
+        }
+    }
+
     private void loadAdmins() {
         TLRPC.TL_channels_getParticipants req = new TLRPC.TL_channels_getParticipants();
         req.channel = MessagesController.getInputChannel(currentChat);
         req.filter = new TLRPC.TL_channelParticipantsAdmins();
         req.offset = 0;
         req.limit = 200;
-        int reqId = ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
-            if (error == null) {
-                TLRPC.TL_channels_channelParticipants res = (TLRPC.TL_channels_channelParticipants) response;
-                getMessagesController().putUsers(res.users, false);
-                getMessagesController().putChats(res.chats, false);
-                admins = res.participants;
-                if (currentChat != null) {
-                    TLRPC.ChatFull chatFull = getMessagesController().getChatFull(currentChat.id);
-                    if (chatFull != null && chatFull.antispam) {
-                        TLRPC.ChannelParticipant antispamParticipant = new TLRPC.ChannelParticipant() {};
-                        antispamParticipant.user_id = getMessagesController().telegramAntispamUserId;
-                        antispamParticipant.peer = getMessagesController().getPeer(antispamParticipant.user_id);
-                        loadAntispamUser(getMessagesController().telegramAntispamUserId);
-                        admins.add(0, antispamParticipant);
-                    }
-                }
-                if (visibleDialog instanceof AdminLogFilterAlert2) {
-                    ((AdminLogFilterAlert2) visibleDialog).setCurrentAdmins(admins);
-                }
-            }
-        }));
+        int reqId = ConnectionsManager.getInstance(currentAccount).sendRequest(req, new pb0(this, (byte) 4));
         ConnectionsManager.getInstance(currentAccount).bindRequestToGuid(reqId, classGuid);
     }
 
@@ -2485,18 +2485,7 @@ public class ChannelAdminLogActivity extends BaseFragment implements Notificatio
         TLRPC.TL_inputUser inputUser = new TLRPC.TL_inputUser();
         inputUser.user_id = userId;
         req.id.add(inputUser);
-        ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> {
-            if (res instanceof Vector) {
-                ArrayList<Object> objects = ((Vector) res).objects;
-                ArrayList<TLRPC.User> users = new ArrayList<>();
-                for (int i = 0; i < objects.size(); ++i) {
-                    if (objects.get(i) instanceof TLRPC.User) {
-                        users.add((TLRPC.User) objects.get(i));
-                    }
-                }
-                getMessagesController().putUsers(users, false);
-            }
-        });
+        ConnectionsManager.getInstance(currentAccount).sendRequest(req, new pb0(this, (byte) 1));
     }
 
     @Override

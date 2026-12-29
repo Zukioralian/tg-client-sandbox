@@ -316,18 +316,20 @@ public class BotWebViewSheet extends Dialog implements NotificationCenter.Notifi
                 prolongWebView.reply_to.monoforum_peer_id = MessagesController.getInstance(currentAccount).getInputPeer(monoforumTopicId);
                 prolongWebView.flags |= 1;
             }
-            ConnectionsManager.getInstance(currentAccount).sendRequest(prolongWebView, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
-                if (dismissed) {
-                    return;
-                }
-                if (error != null) {
-                    dismiss();
-                } else {
-                    AndroidUtilities.runOnUIThread(this.pollRunnable, POLL_PERIOD);
-                }
-            }));
+            ConnectionsManager.getInstance(currentAccount).sendRequest(prolongWebView, (response, error) -> AndroidUtilities.runOnUIThread(new v20(this, error, (byte) 2)));
         }
     };
+
+    public static void F(BotWebViewSheet sheet, TLRPC.TL_error error) {
+        if (sheet.dismissed) {
+            return;
+        }
+        if (error != null) {
+            sheet.dismiss();
+        } else {
+            AndroidUtilities.runOnUIThread(sheet.pollRunnable, POLL_PERIOD);
+        }
+    }
 
     private int actionBarColorKey = -1;
     private WebViewRequestProps requestProps;
@@ -2243,17 +2245,23 @@ public class BotWebViewSheet extends Dialog implements NotificationCenter.Notifi
                 botButtons.animate().translationY(botButtons.getTotalHeight()).alpha(0).setDuration(160).setInterpolator(CubicBezierInterpolator.EASE_OUT_QUINT).start();
             }
             webViewContainer.destroyWebView();
-            swipeContainer.stickTo(swipeContainer.getHeight() + (botButtons != null ? botButtons.getTotalHeight() : 0) + insets.top + insets.bottom + windowView.measureKeyboardHeight() + (isFullSize() ? dp(200) : 0), true, () -> {
-                if (!superDismissed) {
-                    super.dismiss();
-                    superDismissed = true;
-                }
-                if (callback != null) {
-                    callback.run();
-                }
-            });
+            swipeContainer.stickTo(swipeContainer.getHeight() + (botButtons != null ? botButtons.getTotalHeight() : 0) + insets.top + insets.bottom + windowView.measureKeyboardHeight() + (isFullSize() ? dp(200) : 0), true, new v20(this, callback, (byte) 0));
         }
         activeSheets.remove(this);
+    }
+
+    public static void H(BotWebViewSheet sheet, Runnable callback) {
+        sheet.finishDismiss(callback);
+    }
+
+    private void finishDismiss(Runnable callback) {
+        if (!superDismissed) {
+            super.dismiss();
+            superDismissed = true;
+        }
+        if (callback != null) {
+            callback.run();
+        }
     }
 
     public BulletinFactory getBulletinFactory() {

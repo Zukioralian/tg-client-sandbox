@@ -9657,6 +9657,20 @@ public static void T0(int p0) {
         org.telegram.ui.LaunchActivity.lambda$onPause$151(p0);
     }
 
+    public static void K(LaunchActivity launchActivity, ActionIntroActivity fragment, String code) {
+        AlertDialog progressDialog = new AlertDialog(launchActivity, AlertDialog.ALERT_TYPE_SPINNER);
+        progressDialog.setCanCancel(false);
+        progressDialog.show();
+        byte[] token = Base64.decode(code.substring("tg://login?token=".length()), Base64.URL_SAFE);
+        TLRPC.TL_auth_acceptLoginToken request = new TLRPC.TL_auth_acceptLoginToken();
+        request.token = token;
+        ConnectionsManager.getInstance(launchActivity.currentAccount).sendRequest(request, new a02(progressDialog, fragment, (byte) 4));
+    }
+
+    public static void Z(LaunchActivity launchActivity, Intent intent, boolean contactsLoaded) {
+        launchActivity.handleIntent(intent, true, false, false);
+    }
+
 public static void l2(org.telegram.ui.ActionBar.AlertDialog p0, org.telegram.tgnet.TLObject p1, org.telegram.ui.ActionIntroActivity p2, org.telegram.tgnet.TLRPC.TL_error p3) {
         org.telegram.ui.LaunchActivity.lambda$handleIntent$25(p0, p2, p1, p3);
     }

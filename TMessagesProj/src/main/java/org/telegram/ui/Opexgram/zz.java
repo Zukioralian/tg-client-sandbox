@@ -2,12 +2,10 @@ package org.telegram.ui.Opexgram;
 
 import org.telegram.ui.Components.AlertsCreator;
 import org.telegram.ui.Components.Premium.boosts.BoostViaGiftsBottomSheet;
-import org.telegram.ui.Components.Premium.boosts.cells.ChatCell;
-import org.telegram.ui.Components.Premium.boosts.cells.EnterPrizeCell;
 import org.telegram.ui.Components.SlideChooseView;
 
 /* loaded from: classes2.dex */
-public final /* synthetic */ class zz implements AlertsCreator.ScheduleDatePickerDelegate, SlideChooseView.Callback, ChatCell.ChatDeleteListener, EnterPrizeCell.AfterTextChangedListener {
+public final /* synthetic */ class zz implements AlertsCreator.ScheduleDatePickerDelegate, SlideChooseView.Callback {
     public final /* synthetic */ BoostViaGiftsBottomSheet a;
 
     public /* synthetic */ zz(BoostViaGiftsBottomSheet boostViaGiftsBottomSheet) {
@@ -26,10 +24,5 @@ public final /* synthetic */ class zz implements AlertsCreator.ScheduleDatePicke
 
     @Override // org.telegram.ui.Components.SlideChooseView.Callback
     public final void onTouchEnd() {
-    }
-
-    @Override // org.telegram.ui.Components.Premium.boosts.cells.ChatCell.ChatDeleteListener
-    public final void onChatDeleted(org.telegram.tgnet.TLRPC.Chat chat) {
-        throw new AbstractMethodError();
     }
 }

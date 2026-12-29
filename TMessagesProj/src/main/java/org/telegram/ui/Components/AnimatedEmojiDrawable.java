@@ -240,12 +240,14 @@ public class AnimatedEmojiDrawable extends Drawable {
             if (fetchRunnable != null) {
                 return;
             }
-            AndroidUtilities.runOnUIThread(fetchRunnable = () -> {
-                ArrayList<Long> emojiToLoad = new ArrayList<>(toFetchDocuments);
-                toFetchDocuments.clear();
-                loadFromDatabase(emojiToLoad, uiDbCallback == null);
-                fetchRunnable = null;
-            });
+            AndroidUtilities.runOnUIThread(fetchRunnable = () -> h(this));
+        }
+
+        public static void h(EmojiDocumentFetcher fetcher) {
+            ArrayList<Long> emojiToLoad = new ArrayList<>(fetcher.toFetchDocuments);
+            fetcher.toFetchDocuments.clear();
+            fetcher.loadFromDatabase(emojiToLoad, fetcher.uiDbCallback == null);
+            fetcher.fetchRunnable = null;
         }
 
         private boolean checkThread() {

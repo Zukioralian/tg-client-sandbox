@@ -473,7 +473,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
         contentView.addView(fadeView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 0, Gravity.BOTTOM));
 
         tabsViewWrapper = new FrameLayout(context);
-        tabsViewWrapper.setOnClickListener(v -> {});
+        tabsViewWrapper.setOnClickListener(MainTabsActivity::i);
         tabsViewWrapper.addView(tabsView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, DialogsActivity.MAIN_TABS_HEIGHT_WITH_MARGINS, Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL));
         tabsViewWrapper.setClipToPadding(false);
         contentView.addView(tabsViewWrapper, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, Gravity.BOTTOM));
@@ -1546,6 +1546,9 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
     }
 
 
+    public static void i(View view) {
+    }
+
 public static int m(java.lang.Integer p0, java.lang.Integer p1) {
         return org.telegram.ui.MainTabsActivity.lambda$openAccountSelector$9(p0, p1);
     }
@@ -1560,3 +1563,4 @@ public static int m(java.lang.Integer p0, java.lang.Integer p1) {
         return j < j2 ? -1 : 0;
     }
 }
+                                                                                                                    

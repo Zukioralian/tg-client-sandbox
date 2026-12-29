@@ -1024,11 +1024,13 @@ public class TopicsController extends BaseController {
         TLRPC.TL_channels_toggleViewForumAsMessages request = new TLRPC.TL_channels_toggleViewForumAsMessages();
         request.channel_id = getMessagesController().getInputChannel(channelId);
         request.enabled = enabled;
-        getConnectionsManager().sendRequest(request, (res, err) -> {
-            if (res != null) {
-                getMessagesController().processUpdates((TLRPC.Updates) res, false);
-            }
-        });
+        getConnectionsManager().sendRequest(request, new w66(this, (byte) 6));
+    }
+
+    public static void i(TopicsController controller, TLObject response, TLRPC.TL_error error) {
+        if (response != null) {
+            controller.getMessagesController().processUpdates((TLRPC.Updates) response, false);
+        }
     }
 
     public static void E(TopicsController controller, BaseFragment fragment) {

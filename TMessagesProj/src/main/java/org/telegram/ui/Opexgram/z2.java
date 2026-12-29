@@ -62,29 +62,37 @@ public final class z2 extends oz1 implements Runnable {
             n(hx2Var);
             return;
         }
+        Object value;
         try {
-            try {
-                Object apply = ((f42) obj).apply(lo8.a(hx2Var));
-                this.n = null;
-                l(apply);
-            } catch (Throwable th) {
-                try {
-                    if (th instanceof InterruptedException) {
-                        Thread.currentThread().interrupt();
-                    }
-                    m(th);
-                } finally {
-                    this.n = null;
-                }
-            }
-        } catch (Error e) {
-            m(e);
+            value = lo8.a(hx2Var);
         } catch (CancellationException unused) {
             cancel(false);
-        } catch (ExecutionException e2) {
-            m(e2.getCause());
-        } catch (Exception e3) {
-            m(e3);
+            return;
+        } catch (ExecutionException e) {
+            m(e.getCause());
+            return;
+        } catch (Exception e) {
+            m(e);
+            return;
+        } catch (Error e) {
+            m(e);
+            return;
         }
+        Object result;
+        try {
+            result = ((f42) obj).apply(value);
+        } catch (Throwable th) {
+            try {
+                if (th instanceof InterruptedException) {
+                    Thread.currentThread().interrupt();
+                }
+                m(th);
+            } finally {
+                this.n = null;
+            }
+            return;
+        }
+        this.n = null;
+        l(result);
     }
 }

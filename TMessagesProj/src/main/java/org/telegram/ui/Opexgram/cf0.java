@@ -21,19 +21,19 @@ public final /* synthetic */ class cf0 implements Runnable {
         ChatActivity chatActivity = this.b;
         switch (b) {
             case 0:
-                chatActivity.lambda$updateMessagesVisiblePart$183(z);
+                ChatActivity.onVisiblePartUpdated(chatActivity, z);
                 break;
             case 1:
-                chatActivity.lambda$createView$83(z);
+                ChatActivity.onChannelJoinCompleted(chatActivity, z);
                 break;
             case 2:
-                chatActivity.lambda$showPremiumFloodWaitBulletin$453(z);
+                ChatActivity.onPremiumFloodWaitSelected(chatActivity, z);
                 break;
             case 3:
-                chatActivity.lambda$showChannelMembershipMenu$184(z);
+                ChatActivity.onMembershipNotificationsSelected(chatActivity, z);
                 break;
             default:
-                chatActivity.lambda$showChannelMembershipMenu$187(z);
+                ChatActivity.onMembershipArchiveSelected(chatActivity, z);
                 break;
         }
     }

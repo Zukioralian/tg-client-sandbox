@@ -659,6 +659,17 @@ public class WalletSendSelectSender extends UniversalFragment {
         AndroidUtilities.runOnUIThread(searchRunnable, 300);
     }
 
+    public static void x(int id, String query, WalletSendSelectSender owner) {
+        if (owner.destroyed || id != owner.searchId) {
+            return;
+        }
+        owner.dnsRequestId = 0;
+        owner.searchLoading = false;
+        owner.validAddress = owner.isValidAddress(query) ? WalletEngine2.toUserFriendlyAddress(query) : null;
+        owner.updateContinueButton();
+        owner.listView.adapter.update(true);
+    }
+
     private void rebuildSearchUsers(String query) {
         searchUsers.clear();
         if (TextUtils.isEmpty(query) || validAddress != null || recipientDomain != null) {

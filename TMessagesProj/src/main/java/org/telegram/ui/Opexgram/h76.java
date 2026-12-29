@@ -55,7 +55,6 @@ public final /* synthetic */ class h76 implements Runnable {
 
     @Override // java.lang.Runnable
     public final void run() {
-        Exception e = null;
         switch (this.a) {
             case 0:
                 StoriesController.BotPreviewsList.u((StoriesController.BotPreviewsList) this.b, (TLObject) this.c, (Runnable) this.d);
@@ -115,36 +114,29 @@ public final /* synthetic */ class h76 implements Runnable {
                 UsersSelectActivity.GroupCreateAdapter.e((UsersSelectActivity.GroupCreateAdapter) this.b, (ArrayList) this.c, (ArrayList) this.d);
                 break;
             case Maneuver.TYPE_ON_RAMP_U_TURN_LEFT /* 19 */:
-                hx2 hx2Var = (hx2) this.b;
-                gs5 gs5Var = (gs5) this.c;
+                hx2 input = (hx2) this.b;
+                gs5 output = (gs5) this.c;
+                vk transform = (vk) this.d;
+                Object value;
                 try {
-                    try {
-                        gs5Var.n(((vk) this.d).apply(lo8.a(hx2Var)));
-                        break;
-                    } catch (Throwable th) {
-                        gs5Var.m(th);
-                        return;
-                    }
-                } catch (Error e$1) {
-                    e = e$1;
-                    gs5Var.m(e);
-                    return;
+                    value = lo8.a(input);
                 } catch (CancellationException unused) {
-                    gs5Var.cancel(false);
+                    output.cancel(false);
                     return;
-                } catch (RuntimeException e2) {
-                    e = e2;
-                    gs5Var.m(e);
-                    return;
-                } catch (ExecutionException e3) {
-                    e = e3;
+                } catch (ExecutionException e) {
                     Throwable cause = e.getCause();
-                    if (cause != null) {
-                        e = cause;
-                    }
-                    gs5Var.m(e);
+                    output.m(cause != null ? cause : e);
+                    return;
+                } catch (RuntimeException | Error e) {
+                    output.m(e);
                     return;
                 }
+                try {
+                    output.n(transform.apply(value));
+                } catch (Throwable th) {
+                    output.m(th);
+                }
+                break;
             case 20:
                 gs5 gs5Var2 = (gs5) this.b;
                 s23 s23Var = (s23) this.c;

@@ -2,6 +2,7 @@ package org.telegram.ui.Opexgram;
 import android.os.Bundle;
 import android.view.View;
 import android.view.accessibility.AccessibilityEvent;
+import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
 public final class ax6 extends j3 {
@@ -73,7 +74,9 @@ public final class ax6 extends j3 {
                 boolean a = x95Var.a();
                 RecyclerView recyclerView = x95Var.a;
                 if (!a && recyclerView.getLayoutManager() != null) {
-                    recyclerView.getLayoutManager().onInitializeAccessibilityNodeInfoForItem(view, n3Var);
+                    recyclerView.getLayoutManager().onInitializeAccessibilityNodeInfoForItem(
+                            recyclerView.mRecycler, recyclerView.mState, view,
+                            AccessibilityNodeInfoCompat.wrap(n3Var.a));
                     break;
                 }
                 break;
@@ -109,7 +112,8 @@ public final class ax6 extends j3 {
                 if (x95Var.a() || x95Var.a.getLayoutManager() == null) {
                     return false;
                 }
-                return x95Var.a.getLayoutManager().performAccessibilityActionForItem(view, i, bundle);
+                return x95Var.a.getLayoutManager().performAccessibilityActionForItem(
+                        x95Var.a.mRecycler, x95Var.a.mState, view, i, bundle);
         }
     }
 

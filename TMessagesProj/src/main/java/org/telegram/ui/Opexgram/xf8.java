@@ -1,8 +1,10 @@
 package org.telegram.ui.Opexgram;
-import android.content.Context;
+ import android.content.Context;
+ import com.google.mlkit.common.MlKitException;
 import com.google.mlkit.nl.languageid.IdentifiedLanguage;
-import com.google.mlkit.nl.languageid.bundled.internal.ThickLanguageIdentifier;
-import java.util.ArrayList;
+ import com.google.mlkit.nl.languageid.LanguageIdentificationOptions;
+ import com.google.mlkit.nl.languageid.bundled.internal.ThickLanguageIdentifier;
+ import com.google.mlkit.nl.languageid.bundled.internal.zbb;
 import java.util.concurrent.atomic.AtomicReference;
 
 public final class xf8 extends xv3 {
@@ -21,10 +23,20 @@ public final class xf8 extends xv3 {
         vy8.k(Thread.currentThread().equals(((AtomicReference) this.a.d).get()));
         if (this.d == null) {
             this.f.getClass();
-            ThickLanguageIdentifier thickLanguageIdentifier = new ThickLanguageIdentifier(this.e);
-            this.d = thickLanguageIdentifier;
-            thickLanguageIdentifier.b();
+            // The bundled creator owns the package-private constructor in language-id 17.0.6.
+            this.d = (ThickLanguageIdentifier) new zbb().create(this.e, LanguageIdentificationOptions.zza);
+            try {
+                this.d.init();
+            } catch (MlKitException failure) {
+                // xv3.b() has no throws clause; preserve the checked failure for xv3.a().
+                throw xf8.<RuntimeException>throwUnchecked(failure);
+            }
         }
+    }
+
+    @SuppressWarnings("unchecked")
+    private static <T extends Throwable> RuntimeException throwUnchecked(Throwable failure) throws T {
+        throw (T) failure;
     }
 
     @Override // xv3
@@ -32,13 +44,12 @@ public final class xf8 extends xv3 {
         vy8.k(Thread.currentThread().equals(((AtomicReference) this.a.d).get()));
         ThickLanguageIdentifier thickLanguageIdentifier = this.d;
         if (thickLanguageIdentifier != null) {
-            thickLanguageIdentifier.c();
+            thickLanguageIdentifier.release();
             this.d = null;
         }
     }
 
     public final String e(String str) {
-        String str2;
         if (this.d == null) {
             b();
         }
@@ -47,22 +58,12 @@ public final class xf8 extends xv3 {
         }
         ThickLanguageIdentifier thickLanguageIdentifier = this.d;
         vy8.h(thickLanguageIdentifier);
-        ArrayList a = thickLanguageIdentifier.a(str);
-        int size = a.size();
-        int i = 0;
-        while (true) {
-            if (i >= size) {
-                str2 = "";
-                break;
-            }
-            Object obj = a.get(i);
-            i++;
-            IdentifiedLanguage identifiedLanguage = (IdentifiedLanguage) obj;
-            if (!"unknown".equals(identifiedLanguage.a)) {
-                str2 = identifiedLanguage.a;
-                break;
+        for (Object result : thickLanguageIdentifier.identifyPossibleLanguages(str, 0.5f)) {
+            String tag = ((IdentifiedLanguage) result).getLanguageTag();
+            if (!"unknown".equals(tag)) {
+                return tag.isEmpty() ? "und" : "iw".equals(tag) ? "he" : tag;
             }
         }
-        return str2.isEmpty() ? "und" : "iw".equals(str2) ? "he" : str2;
+        return "und";
     }
 }

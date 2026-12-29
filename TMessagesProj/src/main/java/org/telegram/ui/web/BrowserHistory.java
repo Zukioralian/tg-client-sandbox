@@ -61,41 +61,23 @@ public class BrowserHistory {
         historyLoading = true;
         history = new ArrayList<>();
         historyById = new LongSparseArray<>();
-        Utilities.globalQueue.postRunnable(() -> {
-            final ArrayList<Entry> history = new ArrayList<>();
-            final LongSparseArray<Entry> historyById = new LongSparseArray<>();
+        Utilities.globalQueue.postRunnable(BrowserHistory::b);
+    }
 
-            try {
-                final File file = getHistoryFile();
-                if (file.exists()) {
-                    final SerializedData stream = new SerializedData(file);
-                    final long count = stream.readInt64(true);
-                    for (long i = 0; i < count; ++i) {
-                        final BrowserHistory.Entry entry = new BrowserHistory.Entry();
-                        entry.readParams(stream, true);
-                        history.add(entry);
-                        historyById.put(entry.id, entry);
-                    }
-                }
-            } catch (Exception e) {
-                FileLog.e(e);
+    public static void d(ArrayList<Entry> loaded, LongSparseArray<Entry> loadedById) {
+        history.addAll(0, loaded);
+        for (int i = 0; i < loadedById.size(); ++i) {
+            historyById.put(loadedById.keyAt(i), loadedById.valueAt(i));
+        }
+        historyLoaded = true;
+        historyLoading = false;
+        if (callbacks != null) {
+            ArrayList<Utilities.Callback<ArrayList<Entry>>> pending = callbacks;
+            for (int i = 0, count = pending.size(); i < count; ++i) {
+                pending.get(i).run(loaded);
             }
-
-            AndroidUtilities.runOnUIThread(() -> {
-                BrowserHistory.history.addAll(0, history);
-                for (int i = 0; i < historyById.size(); ++i) {
-                    BrowserHistory.historyById.put(historyById.keyAt(i), historyById.valueAt(i));
-                }
-                historyLoaded = true;
-                historyLoading = false;
-                if (callbacks != null) {
-                    for (Utilities.Callback<ArrayList<BrowserHistory.Entry>> callback : callbacks) {
-                        callback.run(history);
-                    }
-                    callbacks = null;
-                }
-            });
-        });
+            callbacks = null;
+        }
     }
 
     public static ArrayList<BrowserHistory.Entry> getHistory() {
@@ -201,8 +183,8 @@ public static void b() {
 
 
     public static /* synthetic */ void lambda$preloadHistory$1() {
-        ArrayList arrayList = new ArrayList();
-        LongSparseArray longSparseArray = new LongSparseArray();
+        ArrayList<Entry> arrayList = new ArrayList<>();
+        LongSparseArray<Entry> longSparseArray = new LongSparseArray<>();
         try {
             File historyFile = getHistoryFile();
             if (historyFile.exists()) {

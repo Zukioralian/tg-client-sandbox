@@ -9917,6 +9917,10 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
     }
 
     public static class ResaleBuyTransferAlert {
+        public static void a(View view) {
+            // Consume balance taps when the selected currency is not Stars.
+        }
+
         public static void d(ResaleBuyTransferAlert owner, View view) {
             owner.onBalanceCloudClick(view);
         }
@@ -10160,7 +10164,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
                 if (currency == AmountUtils.Currency.STARS) {
                     balanceCloud.setOnClickListener(this::onBalanceCloudClick);
                 } else {
-                    balanceCloud.setOnClickListener(v -> {});
+                    balanceCloud.setOnClickListener(ResaleBuyTransferAlert::a);
                 }
             }
 

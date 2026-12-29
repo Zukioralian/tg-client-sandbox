@@ -70,6 +70,10 @@ public class AlertDialogDecor extends AlertDialog {
         }).start();
     };
 
+    public static void d1(AlertDialogDecor dialog) {
+        dialog.showRunnable.run();
+    }
+
     public AlertDialogDecor(Context context, int progressStyle) {
         super(context, progressStyle, null);
     }

@@ -227,6 +227,19 @@ public class MultipleStoriesSelector extends FrameLayout {
         });
     }
 
+    public static void c(MultipleStoriesSelector owner, int selectedStory, View view) {
+        if (view instanceof EntryView) {
+            final int position = owner.listView.getChildAdapterPosition(view);
+            final UItem item = owner.listView.adapter.getItem(position);
+            if (item != null) {
+                final EntryView entryView = (EntryView) view;
+                entryView.setPosition(owner.getPositionOf(position));
+                entryView.setSelected(selectedStory == item.id, true);
+                view.setPressed(false);
+            }
+        }
+    }
+
     private int getPositionOf(int index) {
         if (!selectedOrder.contains(index)) return -1;
         int a = 0;

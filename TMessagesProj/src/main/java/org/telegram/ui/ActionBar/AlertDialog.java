@@ -579,41 +579,47 @@ public class AlertDialog extends Dialog implements Drawable.Callback, Notificati
                 inLayout = false;
 
                 if (lastScreenWidth != AndroidUtilities.displaySize.x) {
-                    AndroidUtilities.runOnUIThread(() -> {
-                        lastScreenWidth = AndroidUtilities.displaySize.x;
-                        final int calculatedWidth = AndroidUtilities.displaySize.x - dp(56);
-                        int maxWidth;
-                        if (AndroidUtilities.isTablet()) {
-                            if (AndroidUtilities.isSmallTablet()) {
-                                maxWidth = dp(446);
-                            } else {
-                                maxWidth = dp(496);
-                            }
-                        } else {
-                            maxWidth = dp(356);
-                        }
-
-                        final int dialogWidth = Math.min(maxWidth, calculatedWidth) + backgroundPaddings.left + backgroundPaddings.right;
-                        if (needStarsBalance) {
-                            // the window is fullscreen here: resize the dialog inside it instead of the window
-                            final ViewGroup.LayoutParams lp = getLayoutParams();
-                            if (lp != null && lp.width != dialogWidth) {
-                                lp.width = dialogWidth;
-                                requestLayout();
-                            }
-                            return;
-                        }
-                        Window window = getWindow();
-                        WindowManager.LayoutParams params = new WindowManager.LayoutParams();
-                        params.copyFrom(window.getAttributes());
-                        params.width = dialogWidth;
-                        try {
-                            window.setAttributes(params);
-                        } catch (Throwable e) {
-                            FileLog.e(e);
-                        }
-                    });
+                    AndroidUtilities.runOnUIThread(this::updateDialogWidth);
                 }
+            }
+        }
+
+        public static void a(AlertDialogView view) {
+            view.updateDialogWidth();
+        }
+
+        private void updateDialogWidth() {
+            lastScreenWidth = AndroidUtilities.displaySize.x;
+            final int calculatedWidth = AndroidUtilities.displaySize.x - dp(56);
+            int maxWidth;
+            if (AndroidUtilities.isTablet()) {
+                if (AndroidUtilities.isSmallTablet()) {
+                    maxWidth = dp(446);
+                } else {
+                    maxWidth = dp(496);
+                }
+            } else {
+                maxWidth = dp(356);
+            }
+
+            final int dialogWidth = Math.min(maxWidth, calculatedWidth) + backgroundPaddings.left + backgroundPaddings.right;
+            if (needStarsBalance) {
+                // the window is fullscreen here: resize the dialog inside it instead of the window
+                final ViewGroup.LayoutParams lp = getLayoutParams();
+                if (lp != null && lp.width != dialogWidth) {
+                    lp.width = dialogWidth;
+                    requestLayout();
+                }
+                return;
+            }
+            Window window = getWindow();
+            WindowManager.LayoutParams params = new WindowManager.LayoutParams();
+            params.copyFrom(window.getAttributes());
+            params.width = dialogWidth;
+            try {
+                window.setAttributes(params);
+            } catch (Throwable e) {
+                FileLog.e(e);
             }
         }
 

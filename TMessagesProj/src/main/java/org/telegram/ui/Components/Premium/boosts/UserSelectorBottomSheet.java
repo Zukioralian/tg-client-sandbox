@@ -1244,11 +1244,18 @@ public static boolean z0(org.telegram.ui.Components.Premium.boosts.UserSelectorB
         boolean z2 = (i == 4 && this.selectedIds.isEmpty()) ? false : true;
         if (z != z2) {
             this.buttonContainer.setVisibility(0);
-            this.buttonContainer.animate().alpha(z2 ? 1.0f : 0.0f).translationY(z2 ? 0.0f : AndroidUtilities.dp(12.0f)).setInterpolator(CubicBezierInterpolator.EASE_OUT_QUINT).setDuration(320L).withEndAction(!z2 ? new ss6(this, (byte) 7) : null).start();
+            this.buttonContainer.animate().alpha(z2 ? 1.0f : 0.0f)
+                    .translationY(z2 ? 0.0f : AndroidUtilities.dp(12.0f))
+                    .setInterpolator(CubicBezierInterpolator.EASE_OUT_QUINT).setDuration(320L)
+                    .withEndAction(!z2 ? () -> buttonContainer.setVisibility(View.GONE) : null)
+                    .start();
             this.selectorAdapter.setCallButtonsVisible(!z2);
         }
         checkEditTextHint();
-        this.searchField.updateSpans(true, this.selectedIds, new ss6(this, (byte) 8), null);
+        this.searchField.updateSpans(true, this.selectedIds, () -> {
+            checkEditTextHint();
+            updateList(true, false);
+        }, null);
         updateList(true, true);
         clearSearchAfterSelect();
         return true;

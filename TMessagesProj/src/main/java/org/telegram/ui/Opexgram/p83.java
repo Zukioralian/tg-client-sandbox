@@ -73,7 +73,7 @@ public class p83 extends v83 implements l83 {
         return renderer.loudnessCodecController;
     }
 
-    public static gb5 z(w83 w83Var, t02 t02Var, boolean z, yo yoVar) {
+    public static gb5 z(w83 w83Var, t02 t02Var, boolean z, yo yoVar) throws y83 {
         if (t02Var.t == null) {
             qj2 qj2Var = sj2.b;
             return gb5.e;
@@ -152,7 +152,7 @@ public class p83 extends v83 implements l83 {
     }
 
     @Override // v83
-    public List<s83> getDecoderInfos(w83 w83Var, t02 t02Var, boolean z) {
+    public List<s83> getDecoderInfos(w83 w83Var, t02 t02Var, boolean z) throws y83 {
         Context context = this.context;
         gb5 z2 = z(w83Var, t02Var, z, this.audioSink);
         HashMap hashMap = b93.a;
@@ -874,7 +874,7 @@ public class p83 extends v83 implements l83 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public int supportsFormat(w83 w83Var, t02 t02Var) {
+    public int supportsFormat(w83 w83Var, t02 t02Var) throws y83 {
         int i;
         boolean z;
         boolean z2 = true;

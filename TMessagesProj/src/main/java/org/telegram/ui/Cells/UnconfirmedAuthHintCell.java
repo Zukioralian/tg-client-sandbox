@@ -128,6 +128,14 @@ public class UnconfirmedAuthHintCell extends FrameLayout implements Theme.Colora
     }
 
 
+    public static void e(UnconfirmedAuthHintCell owner, int currentAccount, ArrayList<UnconfirmedAuthController.UnconfirmedAuth> success) {
+        if (LaunchActivity.isActive) {
+            owner.showLoginPreventedSheet(success);
+        }
+        owner.noButton.setLoading(false);
+        MessagesController.getInstance(currentAccount).getUnconfirmedAuthController().cleanup();
+    }
+
     public void set(final BaseFragment fragment, int currentAccount) {
         final ArrayList<UnconfirmedAuthController.UnconfirmedAuth> auths = MessagesController.getInstance(currentAccount).getUnconfirmedAuthController().auths;
 

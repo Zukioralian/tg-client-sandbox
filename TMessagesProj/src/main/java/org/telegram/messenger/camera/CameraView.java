@@ -312,14 +312,7 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
             if (handler != null) {
                 cameraThread.sendMessage(handler.obtainMessage(cameraThread.BLUR_CAMERA1), 0);
             }
-            cameraSession[0].destroy(false, null, () -> {
-                initFirstCameraAfterSecond = true;
-                updateCameraInfoSize(1);
-                if (handler != null) {
-                    cameraThread.sendMessage(handler.obtainMessage(cameraThread.DO_DUAL_START, info[1].cameraId, 0, dualMatrix), 0);
-                }
-                addToDualWait(1200L);
-            });
+            cameraSession[0].destroy(false, null, new v20(this, handler, (byte) 17));
             cameraSession[0] = null;
             return;
         }
@@ -329,6 +322,16 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
             cameraThread.sendMessage(handler.obtainMessage(cameraThread.DO_DUAL_START, info[1].cameraId, 0, dualMatrix), 0);
         }
         addToDualWait(800L);
+    }
+
+    public static void e(CameraView view, Handler handler) {
+        view.initFirstCameraAfterSecond = true;
+        view.updateCameraInfoSize(1);
+        if (handler != null) {
+            CameraGLThread thread = view.cameraThread;
+            thread.sendMessage(handler.obtainMessage(thread.DO_DUAL_START, view.info[1].cameraId, 0, view.dualMatrix), 0);
+        }
+        view.addToDualWait(1200L);
     }
 
     public void toggleDual() {

@@ -1,6 +1,7 @@
 package org.telegram.ui.Opexgram;
 
 import android.content.SharedPreferences;
+import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.TopicsController;
 import org.telegram.messenger.UserConfig;
 import org.telegram.messenger.video.VideoAds;
@@ -38,7 +39,7 @@ public final /* synthetic */ class w66 implements RequestDelegate {
         Object obj = this.b;
         switch (b) {
             case 0:
-                ((StickersAlert) obj).lambda$updateFields$29(tLObject, tL_error);
+                AndroidUtilities.runOnUIThread(new fl5((StickersAlert) obj, tL_error, tLObject, (byte) 27));
                 break;
             case 1:
                 ((StoriesController.SearchStoriesList) obj).lambda$load$2(tLObject, tL_error);
@@ -50,31 +51,31 @@ public final /* synthetic */ class w66 implements RequestDelegate {
                 ((StoryEntry) obj).lambda$checkStickers$15(tLObject, tL_error);
                 break;
             case 4:
-                ((StoryLinkSheet) obj).lambda$new$6(tLObject, tL_error);
+                AndroidUtilities.runOnUIThread(new c16((StoryLinkSheet) obj, tLObject, (byte) 28));
                 break;
             case 5:
                 ((TooManyCommunitiesActivity) obj).lambda$loadInactiveChannels$5(tLObject, tL_error);
                 break;
             case 6:
-                ((TopicsController) obj).lambda$toggleViewForumAsMessages$22(tLObject, tL_error);
+                TopicsController.i((TopicsController) obj, tLObject, tL_error);
                 break;
             case 7:
                 ((TopicsTabsView) obj).lambda$showTopicOptions$7(tLObject, tL_error);
                 break;
             case 8:
-                ((TranslateAlert2) obj).lambda$translate$2(tLObject, tL_error);
+                AndroidUtilities.runOnUIThread(new d86((TranslateAlert2) obj, tLObject, (byte) 20));
                 break;
             case 9:
-                ((UndoView) obj).lambda$showWithAction$5(tLObject, tL_error);
+                AndroidUtilities.runOnUIThread(new d86((UndoView) obj, tLObject, (byte) 28));
                 break;
             case 10:
-                ((UserConfig) obj).lambda$loadGlobalTTl$4(tLObject, tL_error);
+                AndroidUtilities.runOnUIThread(new os6((UserConfig) obj, tLObject, (byte) 0));
                 break;
             case 11:
-                ((UserInfoActivity.AdminedChannelsFetcher) obj).lambda$fetch$1(tLObject, tL_error);
+                AndroidUtilities.runOnUIThread(new os6((UserInfoActivity.AdminedChannelsFetcher) obj, tLObject, (byte) 1));
                 break;
             case 12:
-                ((UserSelectorBottomSheet) obj).lambda$search$1(tLObject, tL_error);
+                AndroidUtilities.runOnUIThread(new os6((UserSelectorBottomSheet) obj, tLObject, (byte) 2));
                 break;
             case 13:
                 ((VideoAds) obj).lambda$load$1(tLObject, tL_error);
@@ -83,7 +84,7 @@ public final /* synthetic */ class w66 implements RequestDelegate {
                 VoIPService.lambda$updateServerConfig$104((SharedPreferences) obj, tLObject, tL_error);
                 break;
             case 15:
-                ((WallpapersListActivity) obj).lambda$createView$1(tLObject, tL_error);
+                AndroidUtilities.runOnUIThread(new gr6((WallpapersListActivity) obj, (byte) 25));
                 break;
             case 16:
                 ((WebInstantView.Loader) obj).lambda$start$3(tLObject, tL_error);

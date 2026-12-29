@@ -265,6 +265,24 @@ public class DictationRecognizer {
         runAsr(r, forceDownload);
     }
 
+    public static void m(DictationRecognizer r, int epoch, DictationAsr.Route route,
+                        String committed, String partial, boolean join, int openLen) {
+        if (r.finished || epoch != r.asrEpoch) {
+            return;
+        }
+        r.asrText = DictationAsr.concat(committed, partial, join);
+        if (!r.asrText.trim().isEmpty()) {
+            String heard = r.asr != null ? r.asr.heardLanguage() : null;
+            r.shownLanguage(heard != null ? heard : route.first());
+        }
+        int stable = openLen <= 0
+                ? committed.length()
+                : DictationAsr.concat(committed, partial.substring(0, openLen), join).length();
+        if (!r.stopRequested) {
+            r.listener.onText(r.asrText, stable);
+        }
+    }
+
     private void runAsr(DictationAsr.Route r, boolean force) {
         asrStarted = true;
         final int epoch = ++asrEpoch;
@@ -290,17 +308,8 @@ public class DictationRecognizer {
             }
             final DictationAsr.Session.Snapshot restore = !DictationAsr.isHighPerformance() ? savedText.get(key) : null;
             asrRouteKey = key;
-            asr = new DictationAsr.Session(audio, r, restore, (committed, partial, join, openLen) -> {
-                if (finished || epoch != asrEpoch) return;
-                asrText = DictationAsr.concat(committed, partial, join);
-                if (!asrText.trim().isEmpty()) { // words in it: the language heard — the engine's own switch, else the route's
-                    final String heard = asr != null ? asr.heardLanguage() : null;
-                    shownLanguage(heard != null ? heard : r.first());
-                }
-                // [DICT-DRAFT] final: the committed text and the second pass's open words; the streaming tail after them isn't
-                final int stable = openLen <= 0 ? committed.length() : DictationAsr.concat(committed, partial.substring(0, openLen), join).length();
-                if (!stopRequested) listener.onText(asrText, stable);
-            });
+            asr = new DictationAsr.Session(audio, r, restore, (committed, partial, join, openLen) ->
+                    m(this, epoch, r, committed, partial, join, openLen));
             if (restore != null) {
                 FileLog.d("Dictation: tinyasr: restored " + key + " (" + restore.text.length() + " chars) from "
                     + (restore.pos / (DictationAudio.SAMPLE_RATE * 2 / 1000)) + " ms");

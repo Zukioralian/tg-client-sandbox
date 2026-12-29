@@ -425,7 +425,7 @@ public class EntityView extends FrameLayout {
         }
         stickyXAnimator = ValueAnimator.ofFloat(values).setDuration(150);
         stickyXAnimator.setInterpolator(CubicBezierInterpolator.DEFAULT);
-        stickyXAnimator.addUpdateListener(animation -> updatePosition());
+        stickyXAnimator.addUpdateListener(new sp1(this, (byte) 3));
         stickyXAnimator.addListener(new AnimatorListenerAdapter() {
             @Override
             public void onAnimationEnd(Animator animation) {
@@ -443,7 +443,7 @@ public class EntityView extends FrameLayout {
         }
         stickyYAnimator = ValueAnimator.ofFloat(values).setDuration(150);
         stickyYAnimator.setInterpolator(CubicBezierInterpolator.DEFAULT);
-        stickyYAnimator.addUpdateListener(animation -> updatePosition());
+        stickyYAnimator.addUpdateListener(new sp1(this, (byte) 4));
         stickyYAnimator.addListener(new AnimatorListenerAdapter() {
             @Override
             public void onAnimationEnd(Animator animation) {
@@ -625,6 +625,44 @@ public class EntityView extends FrameLayout {
     }
 
     private float angle;
+
+    public void lambda$rotate$3(ValueAnimator animation) {
+        stickyAnimatedAngle = AndroidUtilities.lerpAngle(angle, currentStickyAngle, animation.getAnimatedFraction());
+        rotateInternal(stickyAnimatedAngle);
+    }
+
+    public void lambda$rotate$5(ValueAnimator animation) {
+        rotateInternal(AndroidUtilities.lerpAngle(currentStickyAngle, angle, fromStickyAngleAnimator.getAnimatedFraction()));
+    }
+
+    public void lambda$runStickyXAnimator$1(ValueAnimator animation) {
+        updatePosition();
+    }
+
+    public void lambda$runStickyYAnimator$2(ValueAnimator animation) {
+        updatePosition();
+    }
+
+    public void lambda$updateSelect$6(ValueAnimator animation) {
+        selectT = (float) animation.getAnimatedValue();
+        if (selectionView != null) {
+            selectionView.setScaleX(AndroidUtilities.lerp(0.9f, 1f, selectT) * Utilities.clamp(trashScale * 1.25f, 1f, 0f));
+            selectionView.setScaleY(AndroidUtilities.lerp(0.9f, 1f, selectT) * Utilities.clamp(trashScale * 1.25f, 1f, 0f));
+            selectionView.setAlpha(selectT * Math.max(0f, trashScale - 0.8f) * 5f);
+        }
+    }
+
+    public void lambda$updateTrash$7(ValueAnimator animation) {
+        trashScale = (float) animation.getAnimatedValue();
+        setAlpha(trashScale);
+        if (selectionView != null) {
+            selectionView.setScaleX(AndroidUtilities.lerp(0.9f, 1f, selectT) * Utilities.clamp(trashScale * 1.25f, 1f, 0f));
+            selectionView.setScaleY(AndroidUtilities.lerp(0.9f, 1f, selectT) * Utilities.clamp(trashScale * 1.25f, 1f, 0f));
+            selectionView.setAlpha(selectT * Math.max(0f, trashScale - 0.8f) * 5f);
+        }
+        invalidate();
+    }
+
     public void rotate(float angle) {
         if (stickyX != STICKY_NONE) {
             stickyXRunnableValue = STICKY_NONE;
@@ -644,36 +682,7 @@ public class EntityView extends FrameLayout {
                         if (setStickyAngleRunnable != null) {
                             AndroidUtilities.cancelRunOnUIThread(setStickyAngleRunnable);
                         }
-                        AndroidUtilities.runOnUIThread(setStickyAngleRunnable = () -> {
-                            currentStickyAngle = stickyAngle;
-                            hasStickyAngle = true;
-                            try {
-                                performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP, HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
-                            } catch (Exception ignored) {}
-
-                            if (angleAnimator != null) {
-                                angleAnimator.cancel();
-                            }
-                            if (fromStickyAngleAnimator != null) {
-                                fromStickyAngleAnimator.cancel();
-                            }
-                            angleAnimator = ValueAnimator.ofFloat(0, 1).setDuration(150);
-                            angleAnimator.setInterpolator(CubicBezierInterpolator.DEFAULT);
-                            angleAnimator.addUpdateListener(animation -> {
-                                stickyAnimatedAngle = AndroidUtilities.lerpAngle(this.angle, currentStickyAngle, animation.getAnimatedFraction());
-                                rotateInternal(stickyAnimatedAngle);
-                            });
-                            angleAnimator.addListener(new AnimatorListenerAdapter() {
-                                @Override
-                                public void onAnimationEnd(Animator animation) {
-                                    if (animation == angleAnimator) {
-                                        angleAnimator = null;
-                                        stickyAnimatedAngle = 0;
-                                    }
-                                }
-                            });
-                            angleAnimator.start();
-                        }, STICKY_DURATION);
+                        AndroidUtilities.runOnUIThread(setStickyAngleRunnable = new v8(this, stickyAngle, (byte) 24), STICKY_DURATION);
                         break;
                     }
                     break;
@@ -695,7 +704,7 @@ public class EntityView extends FrameLayout {
 
                 fromStickyAngleAnimator = ValueAnimator.ofFloat(0, 1).setDuration(150);
                 fromStickyAngleAnimator.setInterpolator(CubicBezierInterpolator.DEFAULT);
-                fromStickyAngleAnimator.addUpdateListener(animation -> rotateInternal(AndroidUtilities.lerpAngle(currentStickyAngle, this.angle, fromStickyAngleAnimator.getAnimatedFraction())));
+                fromStickyAngleAnimator.addUpdateListener(new sp1(this, (byte) 0));
                 fromStickyAngleAnimator.addListener(new AnimatorListenerAdapter() {
                     @Override
                     public void onAnimationEnd(Animator animation) {
@@ -772,14 +781,7 @@ public class EntityView extends FrameLayout {
             selectionView.updatePosition();
 
             selectAnimator = ValueAnimator.ofFloat(selectT, select ? 1f : 0f);
-            selectAnimator.addUpdateListener(anm -> {
-                selectT = (float) anm.getAnimatedValue();
-                if (selectionView != null) {
-                    selectionView.setScaleX(AndroidUtilities.lerp(0.9f, 1f, selectT) * Utilities.clamp(trashScale * 1.25f, 1, 0));
-                    selectionView.setScaleY(AndroidUtilities.lerp(0.9f, 1f, selectT) * Utilities.clamp(trashScale * 1.25f, 1, 0));
-                    selectionView.setAlpha(selectT * Math.max(0, trashScale - .8f) * 5);
-                }
-            });
+            selectAnimator.addUpdateListener(new sp1(this, (byte) 2));
             selectAnimator.addListener(new AnimatorListenerAdapter() {
                 @Override
                 public void onAnimationEnd(Animator animation) {
@@ -1003,16 +1005,7 @@ public class EntityView extends FrameLayout {
                 trashAnimator = null;
             }
             trashAnimator = ValueAnimator.ofFloat(trashScale, enter ? .5f : 1f);
-            trashAnimator.addUpdateListener(anm -> {
-                trashScale = (float) anm.getAnimatedValue();
-                setAlpha(trashScale);
-                if (selectionView != null) {
-                    selectionView.setScaleX(AndroidUtilities.lerp(0.9f, 1f, selectT) * Utilities.clamp(trashScale * 1.25f, 1, 0));
-                    selectionView.setScaleY(AndroidUtilities.lerp(0.9f, 1f, selectT) * Utilities.clamp(trashScale * 1.25f, 1, 0));
-                    selectionView.setAlpha(selectT * Math.max(0, trashScale - .8f) * 5);
-                }
-                invalidate();
-            });
+            trashAnimator.addUpdateListener(new sp1(this, (byte) 1));
             trashAnimator.setInterpolator(CubicBezierInterpolator.EASE_OUT_QUINT);
             trashAnimator.setDuration(280);
             trashAnimator.start();

@@ -3,7 +3,6 @@ import android.content.Context;
 import android.hardware.Camera;
 import android.os.Handler;
 import android.util.LongSparseArray;
-import androidx.car.app.hardware.common.CarResultStub;
 import java.util.ArrayList;
 import java.util.Map;
 import org.telegram.messenger.MrzRecognizer;
@@ -116,8 +115,9 @@ public final /* synthetic */ class v20 implements Runnable {
                 CaptionsController.f((CaptionsController) obj2, (CaptionsView) obj);
                 break;
             case 20:
-                CarResultStub.b((Map.Entry) obj2, obj);
-                break;
+                // The optimized CarResultStub.lambda$notifyResults$1 null-checks the key before failing the cast.
+                ((Map.Entry<?, ?>) obj2).getKey().getClass();
+                throw new ClassCastException();
             case 21:
                 ((ChangeUsernameActivity) obj2).lambda$checkUserName$5((String) obj);
                 break;

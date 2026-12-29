@@ -2249,6 +2249,11 @@ public class TopicsTabsView extends FrameLayout implements NotificationCenter.No
         }
     }
 
+    public static void C(TopicsTabsView owner, ArrayList<Integer> topicsToRemove, Runnable runnable) {
+        MessagesController.getInstance(owner.currentAccount).getTopicsController().deleteTopics(-owner.dialogId, topicsToRemove);
+        runnable.run();
+    }
+
     private void deleteTopics(HashSet<Integer> selectedTopics, Runnable runnable) {
         AlertDialog.Builder builder = new AlertDialog.Builder(getContext());
         builder.setTitle(LocaleController.getPluralString("DeleteTopics", selectedTopics.size()));
@@ -2269,10 +2274,9 @@ public class TopicsTabsView extends FrameLayout implements NotificationCenter.No
 
             excludeTopics.addAll(selectedTopics);
             updateTabs();
-            BulletinFactory.of(fragment).createUndoBulletin(LocaleController.getPluralString("TopicsDeleted", selectedTopics.size()), () -> f(this, selectedTopics, topicsToRemove, currentTopic), () -> {
-                MessagesController.getInstance(currentAccount).getTopicsController().deleteTopics(-dialogId, topicsToRemove);
-                runnable.run();
-            }).show();
+            BulletinFactory.of(fragment).createUndoBulletin(LocaleController.getPluralString("TopicsDeleted", selectedTopics.size()),
+                    () -> f(this, selectedTopics, topicsToRemove, currentTopic),
+                    () -> C(this, topicsToRemove, runnable)).show();
             dialog.dismiss();
         });
         builder.setNegativeButton(LocaleController.getString(R.string.Cancel), (dialog, which) -> {

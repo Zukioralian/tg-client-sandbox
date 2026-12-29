@@ -26,6 +26,7 @@ import org.telegram.ui.Components.NumberPicker;
 import org.telegram.ui.Components.SearchTagsList;
 import org.telegram.ui.Components.StickersDialogs;
 import org.telegram.ui.Dictation.DictationAsr;
+import org.telegram.ui.Dictation.DictationRecognizer;
 import org.telegram.ui.Gifts.OnchainGiftSale;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.LocationActivity;
@@ -58,22 +59,22 @@ public final /* synthetic */ class y9 implements AlertDialog.OnButtonClickListen
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void accept(Object obj) {
-        Exception e = null;
+        Exception e;
         rr5 rr5Var;
         wi3 wi3Var = (wi3) this.c;
         rh3 rh3Var = (rh3) this.d;
         try {
             rr5Var = (rr5) ((hx2) obj).get();
             wy8.l(rr5Var, "SessionResult must not be null");
-        } catch (InterruptedException e$1) {
-            e = e$1;
+        } catch (InterruptedException ex) {
+            e = ex;
             ak7.g("MediaSessionStub", "Session operation failed", e);
             rr5Var = new rr5(!(e.getCause() instanceof UnsupportedOperationException) ? -6 : -1);
-        } catch (CancellationException e2) {
-            ak7.g("MediaSessionStub", "Session operation cancelled", e2);
+        } catch (CancellationException ex) {
+            ak7.g("MediaSessionStub", "Session operation cancelled", ex);
             rr5Var = new rr5(1);
-        } catch (ExecutionException e3) {
-            e = e3;
+        } catch (ExecutionException ex) {
+            e = ex;
             ak7.g("MediaSessionStub", "Session operation failed", e);
             rr5Var = new rr5(!(e.getCause() instanceof UnsupportedOperationException) ? -6 : -1);
         }
@@ -138,6 +139,12 @@ public final /* synthetic */ class y9 implements AlertDialog.OnButtonClickListen
                 SessionsActivity.A((SessionsActivity) obj2, i2, (boolean[]) obj, alertDialog, i);
                 break;
         }
+    }
+
+    @Override // org.telegram.ui.Dictation.DictationAsr.Session.Listener
+    public final void onText(String committed, String partial, boolean join, int openLen) {
+        DictationRecognizer.m((DictationRecognizer) this.c, this.b,
+                (DictationAsr.Route) this.d, committed, partial, join, openLen);
     }
 
     @Override // org.telegram.messenger.Utilities.Callback3Return

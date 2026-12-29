@@ -108,6 +108,10 @@ import org.telegram.ui.Stories.HighlightMessageSheet;
 import org.telegram.ui.Opexgram.rl;
 
 public class AuctionBidSheet extends BottomSheetWithRecyclerListView implements GiftAuctionController.OnAuctionUpdateListener {
+    public static void o0(AuctionBidSheet owner) {
+        owner.selfBidderFutureGift.setTranslationX(owner.selfBidderHeader.getAnimatedWidth() + AndroidUtilities.dp(28));
+    }
+
     public static void v0(AuctionBidSheet owner, boolean[] pending, Theme.ResourcesProvider resourcesProvider, View view) {
         owner.requestAcquiredGifts(pending, resourcesProvider);
     }
@@ -283,9 +287,7 @@ public class AuctionBidSheet extends BottomSheetWithRecyclerListView implements 
         selfBidderFutureGift.setPadding(dp(8), 0, dp(8), 0);
         selfBidderFutureGift.setSizeableBackground(Theme.createRadSelectorDrawable(0, 0, 9, 9));
         selfBidderFutureGift.setHideBackgroundIfEmpty(true);
-        selfBidderHeader.setOnWidthUpdateListener(() -> {
-            selfBidderFutureGift.setTranslationX(selfBidderHeader.getAnimatedWidth() + dp(28));
-        });
+        selfBidderHeader.setOnWidthUpdateListener(() -> o0(this));
         selfBidderHeader.addView(selfBidderFutureGift, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 17, Gravity.LEFT | Gravity.TOP, 0, 12, 0, 0));
 
         selfBidderCell = new BidderCell(context, resourcesProvider);

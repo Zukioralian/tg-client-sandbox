@@ -674,6 +674,10 @@ public class AIEditorAlert extends BottomSheetWithRecyclerListView implements No
         adapter.update(true);
     }
 
+    public static void U0(BulletinFactory bulletinFactory) {
+        new PremiumFeatureBottomSheet(bulletinFactory.getContext(), PremiumPreviewFragment.PREMIUM_FEATURE_AI_EDITOR, true, bulletinFactory.getResourcesProvider()).show();
+    }
+
     public static void showStylesLimitToast(BulletinFactory bulletinFactory, int currentAccount) {
         if (bulletinFactory == null || bulletinFactory.getContext() == null) return;
         final MessagesController m = MessagesController.getInstance(currentAccount);
@@ -685,9 +689,7 @@ public class AIEditorAlert extends BottomSheetWithRecyclerListView implements No
                 !isPremium ?
                     formatString(R.string.AIEditorStyleLimitTextPremium, m.config.aicomposeToneSavedLimitDefault.get(), m.config.aicomposeToneSavedLimitPremium.get()) :
                     formatString(R.string.AIEditorStyleLimitText, m.config.aicomposeToneSavedLimitPremium.get()),
-                () -> {
-                    new PremiumFeatureBottomSheet(bulletinFactory.getContext(), PremiumPreviewFragment.PREMIUM_FEATURE_AI_EDITOR, true, bulletinFactory.getResourcesProvider()).show();
-                }
+                () -> U0(bulletinFactory)
             )
         ).show();
     }

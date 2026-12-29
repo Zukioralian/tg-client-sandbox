@@ -89,6 +89,7 @@ import org.telegram.ui.Opexgram.m33;
 import org.telegram.ui.Opexgram.ns3;
 import org.telegram.ui.Opexgram.r9;
 import org.telegram.ui.Opexgram.st3;
+import org.telegram.ui.Opexgram.tt3;
 import org.telegram.ui.Opexgram.x93;
 import org.telegram.ui.Opexgram.xt3;
 import org.telegram.ui.Opexgram.ys3;
@@ -5005,53 +5006,7 @@ public class MessagesStorage extends BaseController {
     }
 
     public void putWallpapers(ArrayList<TLRPC.WallPaper> wallPapers, int action) {
-        storageQueue.postRunnable(() -> {
-            SQLitePreparedStatement state = null;
-            try {
-                if (action == 1) {
-                    database.executeFast("DELETE FROM wallpapers2 WHERE num >= -1").stepThis().dispose();
-                }
-                database.beginTransaction();
-
-                if (action != 0) {
-                    state = database.executeFast("REPLACE INTO wallpapers2 VALUES(?, ?, ?)");
-                } else {
-                    state = database.executeFast("UPDATE wallpapers2 SET data = ? WHERE uid = ?");
-                }
-                for (int a = 0, N = wallPapers.size(); a < N; a++) {
-                    TLRPC.WallPaper wallPaper = (TLRPC.WallPaper) wallPapers.get(a);
-                    state.requery();
-                    NativeByteBuffer data = new NativeByteBuffer(wallPaper.getObjectSize());
-                    wallPaper.serializeToStream(data);
-                    if (action != 0) {
-                        state.bindLong(1, wallPaper.id);
-                        state.bindByteBuffer(2, data);
-                        if (action < 0) {
-                            state.bindInteger(3, action);
-                        } else {
-                            state.bindInteger(3, action == 2 ? -1 : a);
-                        }
-                    } else {
-                        state.bindByteBuffer(1, data);
-                        state.bindLong(2, wallPaper.id);
-                    }
-                    state.step();
-                    data.reuse();
-                }
-                state.dispose();
-                state = null;
-                database.commitTransaction();
-            } catch (Exception e) {
-                checkSQLException(e);
-            } finally {
-                if (database != null) {
-                    database.commitTransaction();
-                }
-                if (state != null) {
-                    state.dispose();
-                }
-            }
-        });
+        storageQueue.postRunnable(new tt3(this, action, wallPapers, (byte) 0));
     }
 
     public void deleteWallpaper(long id) {
@@ -11145,33 +11100,7 @@ public class MessagesStorage extends BaseController {
     }
 
     public void putWidgetDialogs(int widgetId, ArrayList<TopicKey> dids) {
-        storageQueue.postRunnable(() -> {
-            try {
-                database.beginTransaction();
-                database.executeFast("DELETE FROM shortcut_widget WHERE id = " + widgetId).stepThis().dispose();
-                SQLitePreparedStatement state = database.executeFast("REPLACE INTO shortcut_widget VALUES(?, ?, ?)");
-                if (dids.isEmpty()) {
-                    state.requery();
-                    state.bindInteger(1, widgetId);
-                    state.bindLong(2, -1);
-                    state.bindInteger(3, 0);
-                    state.step();
-                } else {
-                    for (int a = 0, N = dids.size(); a < N; a++) {
-                        long did = dids.get(a).dialogId;
-                        state.requery();
-                        state.bindInteger(1, widgetId);
-                        state.bindLong(2, did);
-                        state.bindInteger(3, a);
-                        state.step();
-                    }
-                }
-                state.dispose();
-                database.commitTransaction();
-            } catch (Exception e) {
-                checkSQLException(e);
-            }
-        });
+        storageQueue.postRunnable(new tt3(this, widgetId, dids, (byte) 2));
     }
 
     public void clearWidgetDialogs(int widgetId) {
@@ -12306,7 +12235,7 @@ public class MessagesStorage extends BaseController {
             cursor.dispose();
             cursor = null;
 
-            AndroidUtilities.runOnUIThread(() -> getDownloadController().processDownloadObjects(type, objects));
+            AndroidUtilities.runOnUIThread(new tt3(this, type, objects, (byte) 1));
         } catch (Exception e) {
             checkSQLException(e);
         } finally {
@@ -18327,31 +18256,7 @@ public class MessagesStorage extends BaseController {
         if (dialogDates == null || dialogDates.isEmpty()) {
             return;
         }
-        storageQueue.postRunnable(() -> {
-            SQLitePreparedStatement state = null;
-            try {
-                database.beginTransaction();
-                database.executeFast("DELETE FROM dialog_filter_cache WHERE filter_id = " + filterId).stepThis().dispose();
-                state = database.executeFast("REPLACE INTO dialog_filter_cache VALUES(?, ?, ?)");
-                for (int i = 0, N = dialogDates.size(); i < N; i++) {
-                    Pair<Long, Integer> pair = dialogDates.get(i);
-                    state.requery();
-                    state.bindInteger(1, filterId);
-                    state.bindLong(2, pair.first);
-                    state.bindInteger(3, pair.second);
-                    state.step();
-                }
-                state.dispose();
-                state = null;
-                database.commitTransaction();
-            } catch (Exception e) {
-                checkSQLException(e);
-            } finally {
-                if (state != null) {
-                    state.dispose();
-                }
-            }
-        });
+        storageQueue.postRunnable(new tt3(this, filterId, dialogDates, (byte) 4));
     }
 
     public void loadFilterCachedDialogs(HashSet<Long> excludeDialogIds) {
@@ -19055,44 +18960,7 @@ public class MessagesStorage extends BaseController {
     }
 
     public void unpinAllDialogsExceptNew(ArrayList<Long> dids, int folderId) {
-        storageQueue.postRunnable(() -> {
-            SQLiteCursor cursor = null;
-            SQLitePreparedStatement state = null;
-            try {
-                ArrayList<Long> unpinnedDialogs = new ArrayList<>();
-                cursor = database.queryFinalized(String.format(Locale.US, "SELECT did, folder_id FROM dialogs WHERE pinned > 0 AND did NOT IN (%s)", TextUtils.join(",", dids)));
-                while (cursor.next()) {
-                    long did = cursor.longValue(0);
-                    int fid = cursor.intValue(1);
-                    if (fid == folderId && !DialogObject.isEncryptedDialog(did) && !DialogObject.isFolderDialogId(did)) {
-                        unpinnedDialogs.add(cursor.longValue(0));
-                    }
-                }
-                cursor.dispose();
-                cursor = null;
-                if (!unpinnedDialogs.isEmpty()) {
-                    state = database.executeFast("UPDATE dialogs SET pinned = ? WHERE did = ?");
-                    for (int a = 0; a < unpinnedDialogs.size(); a++) {
-                        long did = unpinnedDialogs.get(a);
-                        state.requery();
-                        state.bindInteger(1, 0);
-                        state.bindLong(2, did);
-                        state.step();
-                    }
-                    state.dispose();
-                    state = null;
-                }
-            } catch (Exception e) {
-                checkSQLException(e);
-            } finally {
-                if (cursor != null) {
-                    cursor.dispose();
-                }
-                if (state != null) {
-                    state.dispose();
-                }
-            }
-        });
+        storageQueue.postRunnable(new tt3(folderId, dids, this));
     }
 
     public void setDialogUnread(long did, boolean unread) {
@@ -22373,6 +22241,150 @@ public class MessagesStorage extends BaseController {
         }
     }
 
+
+    public /* synthetic */ void lambda$getDownloadQueue$206(int type, ArrayList<DownloadObject> objects) {
+        getDownloadController().processDownloadObjects(type, objects);
+    }
+
+    public /* synthetic */ void lambda$putWallpapers$95(int action, ArrayList<TLRPC.WallPaper> wallPapers) {
+        SQLitePreparedStatement state = null;
+        try {
+            if (action == 1) {
+                database.executeFast("DELETE FROM wallpapers2 WHERE num >= -1").stepThis().dispose();
+            }
+            database.beginTransaction();
+            if (action != 0) {
+                state = database.executeFast("REPLACE INTO wallpapers2 VALUES(?, ?, ?)");
+            } else {
+                state = database.executeFast("UPDATE wallpapers2 SET data = ? WHERE uid = ?");
+            }
+            for (int a = 0, N = wallPapers.size(); a < N; a++) {
+                TLRPC.WallPaper wallPaper = (TLRPC.WallPaper) wallPapers.get(a);
+                state.requery();
+                NativeByteBuffer data = new NativeByteBuffer(wallPaper.getObjectSize());
+                wallPaper.serializeToStream(data);
+                if (action != 0) {
+                    state.bindLong(1, wallPaper.id);
+                    state.bindByteBuffer(2, data);
+                    if (action < 0) {
+                        state.bindInteger(3, action);
+                    } else {
+                        state.bindInteger(3, action == 2 ? -1 : a);
+                    }
+                } else {
+                    state.bindByteBuffer(1, data);
+                    state.bindLong(2, wallPaper.id);
+                }
+                state.step();
+                data.reuse();
+            }
+            state.dispose();
+            state = null;
+            database.commitTransaction();
+        } catch (Exception e) {
+            checkSQLException(e);
+        } finally {
+            if (database != null) {
+                database.commitTransaction();
+            }
+            if (state != null) {
+                state.dispose();
+            }
+        }
+    }
+
+    public /* synthetic */ void lambda$putWidgetDialogs$187(int widgetId, ArrayList<TopicKey> dids) {
+        try {
+            database.beginTransaction();
+            database.executeFast("DELETE FROM shortcut_widget WHERE id = " + widgetId).stepThis().dispose();
+            SQLitePreparedStatement state = database.executeFast("REPLACE INTO shortcut_widget VALUES(?, ?, ?)");
+            if (dids.isEmpty()) {
+                state.requery();
+                state.bindInteger(1, widgetId);
+                state.bindLong(2, -1);
+                state.bindInteger(3, 0);
+                state.step();
+            } else {
+                for (int a = 0, N = dids.size(); a < N; a++) {
+                    long did = dids.get(a).dialogId;
+                    state.requery();
+                    state.bindInteger(1, widgetId);
+                    state.bindLong(2, did);
+                    state.bindInteger(3, a);
+                    state.step();
+                }
+            }
+            state.dispose();
+            database.commitTransaction();
+        } catch (Exception e) {
+            checkSQLException(e);
+        }
+    }
+
+    public /* synthetic */ void lambda$saveDialogFilterCache$262(int filterId, ArrayList<Pair<Long, Integer>> dialogDates) {
+        SQLitePreparedStatement state = null;
+        try {
+            database.beginTransaction();
+            database.executeFast("DELETE FROM dialog_filter_cache WHERE filter_id = " + filterId).stepThis().dispose();
+            state = database.executeFast("REPLACE INTO dialog_filter_cache VALUES(?, ?, ?)");
+            for (int i = 0, N = dialogDates.size(); i < N; i++) {
+                Pair<Long, Integer> pair = dialogDates.get(i);
+                state.requery();
+                state.bindInteger(1, filterId);
+                state.bindLong(2, pair.first);
+                state.bindInteger(3, pair.second);
+                state.step();
+            }
+            state.dispose();
+            state = null;
+            database.commitTransaction();
+        } catch (Exception e) {
+            checkSQLException(e);
+        } finally {
+            if (state != null) {
+                state.dispose();
+            }
+        }
+    }
+
+    public /* synthetic */ void lambda$unpinAllDialogsExceptNew$270(ArrayList<Long> dids, int folderId) {
+        SQLiteCursor cursor = null;
+        SQLitePreparedStatement state = null;
+        try {
+            ArrayList<Long> unpinnedDialogs = new ArrayList<>();
+            cursor = database.queryFinalized(String.format(Locale.US, "SELECT did, folder_id FROM dialogs WHERE pinned > 0 AND did NOT IN (%s)", TextUtils.join(",", dids)));
+            while (cursor.next()) {
+                long did = cursor.longValue(0);
+                int fid = cursor.intValue(1);
+                if (fid == folderId && !DialogObject.isEncryptedDialog(did) && !DialogObject.isFolderDialogId(did)) {
+                    unpinnedDialogs.add(cursor.longValue(0));
+                }
+            }
+            cursor.dispose();
+            cursor = null;
+            if (!unpinnedDialogs.isEmpty()) {
+                state = database.executeFast("UPDATE dialogs SET pinned = ? WHERE did = ?");
+                for (int a = 0; a < unpinnedDialogs.size(); a++) {
+                    long did = unpinnedDialogs.get(a);
+                    state.requery();
+                    state.bindInteger(1, 0);
+                    state.bindLong(2, did);
+                    state.step();
+                }
+                state.dispose();
+                state = null;
+            }
+        } catch (Exception e) {
+            checkSQLException(e);
+        } finally {
+            if (cursor != null) {
+                cursor.dispose();
+            }
+            if (state != null) {
+                state.dispose();
+            }
+        }
+    }
 
     public /* synthetic */ void lambda$getDownloadQueue$207(int i) {
         getDownloadQueueInternal(i);

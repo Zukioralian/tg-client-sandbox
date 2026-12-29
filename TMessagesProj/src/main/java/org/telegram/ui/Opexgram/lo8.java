@@ -1,8 +1,9 @@
 package org.telegram.ui.Opexgram;
+import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Future;
 
 public abstract class lo8 {
-    public static Object a(Future future) {
+    public static Object a(Future future) throws ExecutionException {
         Object obj;
         boolean z = false;
         if (!future.isDone()) {

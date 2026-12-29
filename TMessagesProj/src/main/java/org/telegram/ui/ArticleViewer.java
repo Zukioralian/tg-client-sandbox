@@ -7635,7 +7635,13 @@ public class ArticleViewer extends IArticleViewer implements NotificationCenter.
             Utilities.globalQueue.postRunnable(calculateContentHeightRunnable, 100);
         }
 
-        private final Runnable calculateContentHeightRunnable = () -> {
+        private final Runnable calculateContentHeightRunnable = this::calculateContentHeightNow;
+
+        public static void a(WebpageAdapter adapter) {
+            adapter.calculateContentHeightNow();
+        }
+
+        private void calculateContentHeightNow() {
             final ArrayList<TL_iv.PageBlock> blocks = new ArrayList<>(localBlocks);
             final int itemCount = blocks.size() + (sheet != null && sheet.halfSize() ? 1 : 0);
             int fullHeight = 0;
@@ -7675,7 +7681,7 @@ public class ArticleViewer extends IArticleViewer implements NotificationCenter.
                 this.sumItemHeights = sumItemHeights;
                 updatePages();
             });
-        };
+        }
 
         private void cleanup() {
             currentPage = null;

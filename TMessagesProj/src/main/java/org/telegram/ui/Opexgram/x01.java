@@ -92,6 +92,20 @@ public final /* synthetic */ class x01 implements AlertDialog.OnButtonClickListe
         return false;
     }
 
+    @Override
+    public final void didFindQRCode(String code) {
+        if (this.a == 27) {
+            LaunchActivity.K((LaunchActivity) this.b, (ActionIntroActivity) this.c, code);
+        }
+    }
+
+    @Override
+    public final void onResult(boolean contactsLoaded) {
+        if (this.a == 29) {
+            LaunchActivity.Z((LaunchActivity) this.b, (Intent) this.c, contactsLoaded);
+        }
+    }
+
     public final boolean didSelectDialogs(DialogsActivity dialogsActivity, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, TopicsFragment topicsFragment) {
         byte b = this.a;
         Object obj = this.c;

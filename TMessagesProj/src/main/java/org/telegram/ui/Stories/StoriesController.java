@@ -3052,27 +3052,33 @@ public static void b(org.telegram.ui.Stories.StoriesController.UploadingStory p0
         }
 
         public void requestReference(BotPreview story, Utilities.Callback<BotPreview> whenUpdated) {
-            reload(() -> {
-                for (int i = 0; i < messageObjects.size(); ++i) {
-                    MessageObject msg = messageObjects.get(i);
-                    if (msg == null || msg.storyItem == null || msg.storyItem.media == null) continue;
-                    if (story.media.document != null) {
-                        if (msg.storyItem.media.document == null) continue;
-                        if (msg.storyItem.media.document.id == story.media.document.id) {
-                            whenUpdated.run((BotPreview) msg.storyItem);
-                            return;
-                        }
-                    }
-                    if (story.media.photo != null) {
-                        if (msg.storyItem.media.photo == null) continue;
-                        if (msg.storyItem.media.photo.id == story.media.photo.id) {
-                            whenUpdated.run((BotPreview) msg.storyItem);
-                            return;
-                        }
+            reload(() -> t(this, story, whenUpdated));
+        }
+
+        public static void t(BotPreviewsList owner, BotPreview story, Utilities.Callback<BotPreview> whenUpdated) {
+            owner.onReferenceReloaded(story, whenUpdated);
+        }
+
+        private void onReferenceReloaded(BotPreview story, Utilities.Callback<BotPreview> whenUpdated) {
+            for (int i = 0; i < messageObjects.size(); ++i) {
+                MessageObject msg = messageObjects.get(i);
+                if (msg == null || msg.storyItem == null || msg.storyItem.media == null) continue;
+                if (story.media.document != null) {
+                    if (msg.storyItem.media.document == null) continue;
+                    if (msg.storyItem.media.document.id == story.media.document.id) {
+                        whenUpdated.run((BotPreview) msg.storyItem);
+                        return;
                     }
                 }
-                whenUpdated.run(null);
-            });
+                if (story.media.photo != null) {
+                    if (msg.storyItem.media.photo == null) continue;
+                    if (msg.storyItem.media.photo.id == story.media.photo.id) {
+                        whenUpdated.run((BotPreview) msg.storyItem);
+                        return;
+                    }
+                }
+            }
+            whenUpdated.run(null);
         }
 
         @Override
