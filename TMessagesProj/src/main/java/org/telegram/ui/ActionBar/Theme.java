@@ -1816,6 +1816,25 @@ public class Theme {
             return false;
         }
 
+        public static void b(ThemeInfo owner, ThemeInfo themeInfo, TLObject response, TLRPC.TL_error error) {
+            AndroidUtilities.runOnUIThread(() -> ThemeInfo.a(owner, response, themeInfo));
+        }
+
+        public static void a(ThemeInfo owner, TLObject response, ThemeInfo themeInfo) {
+            owner.applyWallpaperResponse(response, themeInfo);
+        }
+
+        private void applyWallpaperResponse(TLObject response, ThemeInfo themeInfo) {
+            if (response instanceof TLRPC.TL_wallPaper) {
+                TLRPC.TL_wallPaper wallPaper = (TLRPC.TL_wallPaper) response;
+                loadingThemeWallpaperName = FileLoader.getAttachFileName(wallPaper.document);
+                addObservers();
+                FileLoader.getInstance(themeInfo.account).loadFile(wallPaper.document, wallPaper, FileLoader.PRIORITY_NORMAL, 1);
+            } else {
+                onFinishLoadingRemoteTheme();
+            }
+        }
+
         public static void d(ThemeInfo themeInfo, File file) {
             themeInfo.lambda$didReceivedNotification$0(file);
         }
@@ -1856,16 +1875,7 @@ public class Theme {
                                         TLRPC.TL_inputWallPaperSlug inputWallPaperSlug = new TLRPC.TL_inputWallPaperSlug();
                                         inputWallPaperSlug.slug = themeInfo.slug;
                                         req.wallpaper = inputWallPaperSlug;
-                                        ConnectionsManager.getInstance(themeInfo.account).sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
-                                            if (response instanceof TLRPC.TL_wallPaper) {
-                                                TLRPC.TL_wallPaper wallPaper = (TLRPC.TL_wallPaper) response;
-                                                loadingThemeWallpaperName = FileLoader.getAttachFileName(wallPaper.document);
-                                                addObservers();
-                                                FileLoader.getInstance(themeInfo.account).loadFile(wallPaper.document, wallPaper, FileLoader.PRIORITY_NORMAL, 1);
-                                            } else {
-                                                onFinishLoadingRemoteTheme();
-                                            }
-                                        }));
+                                        ConnectionsManager.getInstance(themeInfo.account).sendRequest(req, (response, error) -> ThemeInfo.b(this, themeInfo, response, error));
                                         return;
                                     }
                                 }

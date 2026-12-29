@@ -485,17 +485,21 @@ public class TwoStepVerificationActivity extends BaseFragment implements Notific
         AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
         builder.setPositiveButton(getString(R.string.CancelPasswordResetYes), (dialog, which) -> {
             TL_account.declinePasswordReset req = new TL_account.declinePasswordReset();
-            getConnectionsManager().sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
-                if (response instanceof TLRPC.TL_boolTrue) {
-                    currentPassword.pending_reset_date = 0;
-                    updateBottomButton();
-                }
-            }));
+            getConnectionsManager().sendRequest(req, new jo6(this, (byte) 2));
         });
         builder.setNegativeButton(getString(R.string.CancelPasswordResetNo), null);
         builder.setTitle(getString(R.string.CancelReset));
         builder.setMessage(getString(R.string.CancelPasswordReset));
         showDialog(builder.create());
+    }
+
+    public static void D(TLRPC.TL_error error, TLObject response, TwoStepVerificationActivity owner) {
+        AndroidUtilities.runOnUIThread(() -> {
+            if (response instanceof TLRPC.TL_boolTrue) {
+                owner.currentPassword.pending_reset_date = 0;
+                owner.updateBottomButton();
+            }
+        });
     }
 
     public void setForgotPasswordOnShow() {
@@ -505,7 +509,15 @@ public class TwoStepVerificationActivity extends BaseFragment implements Notific
     private void resetPassword() {
         needShowProgress(true);
         TL_account.resetPassword req = new TL_account.resetPassword();
-        getConnectionsManager().sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
+        getConnectionsManager().sendRequest(req, new jo6(this, (byte) 0));
+    }
+
+    public static void p(TLRPC.TL_error error, TLObject response, TwoStepVerificationActivity owner) {
+        owner.onResetPasswordResponse(response);
+    }
+
+    private void onResetPasswordResponse(TLObject response) {
+        AndroidUtilities.runOnUIThread(() -> {
             needHideProgress();
             if (response instanceof TL_account.resetPasswordOk) {
                 AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
@@ -535,7 +547,7 @@ public class TwoStepVerificationActivity extends BaseFragment implements Notific
                 }
                 showAlertWithText(getString(R.string.ResetPassword), LocaleController.formatString("ResetPasswordWait", R.string.ResetPasswordWait, timeString));
             }
-        }));
+        });
     }
 
     private void updateBottomButton() {
@@ -590,35 +602,7 @@ public class TwoStepVerificationActivity extends BaseFragment implements Notific
         if (currentPassword.pending_reset_date == 0 && currentPassword.has_recovery) {
             needShowProgress(true);
             TLRPC.TL_auth_requestPasswordRecovery req = new TLRPC.TL_auth_requestPasswordRecovery();
-            ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
-                needHideProgress();
-                if (error == null) {
-                    final TLRPC.TL_auth_passwordRecovery res = (TLRPC.TL_auth_passwordRecovery) response;
-                    currentPassword.email_unconfirmed_pattern = res.email_pattern;
-                    TwoStepVerificationSetupActivity fragment = new TwoStepVerificationSetupActivity(currentAccount, TwoStepVerificationSetupActivity.TYPE_EMAIL_RECOVERY, currentPassword) {
-                        @Override
-                        protected void onReset() {
-                            resetPasswordOnShow = true;
-                        }
-                    };
-                    fragment.addFragmentToClose(this);
-                    fragment.setCurrentPasswordParams(currentPasswordHash, currentSecretId, currentSecret, false);
-                    presentFragment(fragment);
-                } else {
-                    if (error.text.startsWith("FLOOD_WAIT")) {
-                        int time = Utilities.parseInt(error.text);
-                        String timeString;
-                        if (time < 60) {
-                            timeString = LocaleController.formatPluralString("Seconds", time);
-                        } else {
-                            timeString = LocaleController.formatPluralString("Minutes", time / 60);
-                        }
-                        showAlertWithText(getString(R.string.AppName), LocaleController.formatString("FloodWaitTime", R.string.FloodWaitTime, timeString));
-                    } else {
-                        showAlertWithText(getString(R.string.AppName), error.text);
-                    }
-                }
-            }), ConnectionsManager.RequestFlagFailOnServerErrors | ConnectionsManager.RequestFlagWithoutLogin);
+            ConnectionsManager.getInstance(currentAccount).sendRequest(req, new jo6(this, (byte) 1), ConnectionsManager.RequestFlagFailOnServerErrors | ConnectionsManager.RequestFlagWithoutLogin);
         } else {
             if (getParentActivity() == null) {
                 return;
@@ -647,6 +631,39 @@ public class TwoStepVerificationActivity extends BaseFragment implements Notific
                 builder.setMessage(getString(R.string.RestorePasswordNoEmailText2));
                 showDialog(builder.create());
             }
+        }
+    }
+
+    public static void M(TLRPC.TL_error error, TLObject response, TwoStepVerificationActivity owner) {
+        AndroidUtilities.runOnUIThread(() -> owner.onPasswordRecoveryResponse(response, error));
+    }
+
+    private void onPasswordRecoveryResponse(TLObject response, TLRPC.TL_error error) {
+        needHideProgress();
+        if (error != null) {
+            showPasswordRequestError(error);
+            return;
+        }
+        TLRPC.TL_auth_passwordRecovery res = (TLRPC.TL_auth_passwordRecovery) response;
+        currentPassword.email_unconfirmed_pattern = res.email_pattern;
+        TwoStepVerificationSetupActivity fragment = new TwoStepVerificationSetupActivity(currentAccount, TwoStepVerificationSetupActivity.TYPE_EMAIL_RECOVERY, currentPassword) {
+            @Override
+            protected void onReset() {
+                resetPasswordOnShow = true;
+            }
+        };
+        fragment.addFragmentToClose(this);
+        fragment.setCurrentPasswordParams(currentPasswordHash, currentSecretId, currentSecret, false);
+        presentFragment(fragment);
+    }
+
+    private void showPasswordRequestError(TLRPC.TL_error error) {
+        if (error.text.startsWith("FLOOD_WAIT")) {
+            int time = Utilities.parseInt(error.text);
+            String timeString = time < 60 ? LocaleController.formatPluralString("Seconds", time) : LocaleController.formatPluralString("Minutes", time / 60);
+            showAlertWithText(getString(R.string.AppName), LocaleController.formatString("FloodWaitTime", R.string.FloodWaitTime, timeString));
+        } else {
+            showAlertWithText(getString(R.string.AppName), error.text);
         }
     }
 
@@ -925,7 +942,6 @@ public class TwoStepVerificationActivity extends BaseFragment implements Notific
     }
 
     private void clearPassword() {
-        final String password = firstPassword;
         final TL_account.updatePasswordSettings req = new TL_account.updatePasswordSettings();
         if (currentPasswordHash == null || currentPasswordHash.length == 0) {
             req.password = new TLRPC.TL_inputCheckPasswordEmpty();
@@ -941,63 +957,66 @@ public class TwoStepVerificationActivity extends BaseFragment implements Notific
         req.new_settings.email = "";
 
         needShowProgress();
-        Utilities.globalQueue.postRunnable(() -> {
-            if (req.password == null) {
-                if (currentPassword.current_algo == null) {
-                    TL_account.getPassword getPasswordReq = new TL_account.getPassword();
-                    ConnectionsManager.getInstance(currentAccount).sendRequest(getPasswordReq, (response2, error2) -> AndroidUtilities.runOnUIThread(() -> {
-                        if (error2 == null) {
-                            currentPassword = (TL_account.Password) response2;
-                            initPasswordNewAlgo(currentPassword);
-                            NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.didSetOrRemoveTwoStepPassword, currentPassword);
-                            clearPassword();
-                        }
-                    }), ConnectionsManager.RequestFlagWithoutLogin);
-                    return;
-                }
-                req.password = getNewSrpPassword();
+        Utilities.globalQueue.postRunnable(() -> sendClearPasswordRequest(req));
+    }
+
+    private void sendClearPasswordRequest(TL_account.updatePasswordSettings req) {
+        if (req.password == null) {
+            if (currentPassword.current_algo == null) {
+                TL_account.getPassword getPasswordReq = new TL_account.getPassword();
+                ConnectionsManager.getInstance(currentAccount).sendRequest(getPasswordReq, new jo6(this, (byte) 3), ConnectionsManager.RequestFlagWithoutLogin);
+                return;
             }
+            req.password = getNewSrpPassword();
+        }
+        ConnectionsManager.getInstance(currentAccount).sendRequest(req, new jo6(this, (byte) 4), ConnectionsManager.RequestFlagFailOnServerErrors | ConnectionsManager.RequestFlagWithoutLogin);
+    }
 
-            byte[] newPasswordBytes = null;
-            byte[] newPasswordHash = null;
+    public static void F(TLRPC.TL_error error, TLObject response, TwoStepVerificationActivity owner) {
+        AndroidUtilities.runOnUIThread(() -> owner.onPasswordReloaded(response, error, true));
+    }
 
-            RequestDelegate requestDelegate = (response, error) -> AndroidUtilities.runOnUIThread(() -> {
-                if (error != null && "SRP_ID_INVALID".equals(error.text)) {
-                    TL_account.getPassword getPasswordReq = new TL_account.getPassword();
-                    ConnectionsManager.getInstance(currentAccount).sendRequest(getPasswordReq, (response2, error2) -> AndroidUtilities.runOnUIThread(() -> {
-                        if (error2 == null) {
-                            currentPassword = (TL_account.Password) response2;
-                            initPasswordNewAlgo(currentPassword);
-                            NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.didSetOrRemoveTwoStepPassword, currentPassword);
-                            clearPassword();
-                        }
-                    }), ConnectionsManager.RequestFlagWithoutLogin);
-                    return;
-                }
-                needHideProgress();
-                if (error == null && response instanceof TLRPC.TL_boolTrue) {
-                    currentPassword = null;
-                    currentPasswordHash = new byte[0];
-                    NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.didRemoveTwoStepPassword);
-                    NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.didSetOrRemoveTwoStepPassword);
-                    finishFragment();
-                } else if (error != null) {
-                    if (error.text.startsWith("FLOOD_WAIT")) {
-                        int time = Utilities.parseInt(error.text);
-                        String timeString;
-                        if (time < 60) {
-                            timeString = LocaleController.formatPluralString("Seconds", time);
-                        } else {
-                            timeString = LocaleController.formatPluralString("Minutes", time / 60);
-                        }
-                        showAlertWithText(getString(R.string.AppName), LocaleController.formatString("FloodWaitTime", R.string.FloodWaitTime, timeString));
-                    } else {
-                        showAlertWithText(getString(R.string.AppName), error.text);
-                    }
-                }
-            });
-            ConnectionsManager.getInstance(currentAccount).sendRequest(req, requestDelegate, ConnectionsManager.RequestFlagFailOnServerErrors | ConnectionsManager.RequestFlagWithoutLogin);
-        });
+    public static void A(TLRPC.TL_error error, TLObject response, TwoStepVerificationActivity owner) {
+        AndroidUtilities.runOnUIThread(() -> owner.onPasswordReloaded(response, error, true));
+    }
+
+    public static void I(TLRPC.TL_error error, TLObject response, TwoStepVerificationActivity owner) {
+        AndroidUtilities.runOnUIThread(() -> owner.onPasswordReloaded(response, error, false));
+    }
+
+    private void onPasswordReloaded(TLObject response, TLRPC.TL_error error, boolean retryClearPassword) {
+        if (error == null) {
+            currentPassword = (TL_account.Password) response;
+            initPasswordNewAlgo(currentPassword);
+            NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.didSetOrRemoveTwoStepPassword, currentPassword);
+            if (retryClearPassword) {
+                clearPassword();
+            } else {
+                processDone();
+            }
+        }
+    }
+
+    public static void f(TLRPC.TL_error error, TLObject response, TwoStepVerificationActivity owner) {
+        AndroidUtilities.runOnUIThread(() -> owner.onClearPasswordResponse(response, error));
+    }
+
+    private void onClearPasswordResponse(TLObject response, TLRPC.TL_error error) {
+        if (error != null && "SRP_ID_INVALID".equals(error.text)) {
+            TL_account.getPassword getPasswordReq = new TL_account.getPassword();
+            ConnectionsManager.getInstance(currentAccount).sendRequest(getPasswordReq, new jo6(this, (byte) 6), ConnectionsManager.RequestFlagWithoutLogin);
+            return;
+        }
+        needHideProgress();
+        if (error == null && response instanceof TLRPC.TL_boolTrue) {
+            currentPassword = null;
+            currentPasswordHash = new byte[0];
+            NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.didRemoveTwoStepPassword);
+            NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.didSetOrRemoveTwoStepPassword);
+            finishFragment();
+        } else if (error != null) {
+            showPasswordRequestError(error);
+        }
     }
 
     public TLRPC.TL_inputCheckPasswordSRP getNewSrpPassword() {
@@ -1093,6 +1112,20 @@ public class TwoStepVerificationActivity extends BaseFragment implements Notific
         }
     }
 
+    private void onPasswordSettingsError(TLRPC.TL_error error) {
+        if ("SRP_ID_INVALID".equals(error.text)) {
+            TL_account.getPassword getPasswordReq = new TL_account.getPassword();
+            ConnectionsManager.getInstance(currentAccount).sendRequest(getPasswordReq, new jo6(this, (byte) 5), ConnectionsManager.RequestFlagWithoutLogin);
+            return;
+        }
+        needHideProgress();
+        if ("PASSWORD_HASH_INVALID".equals(error.text)) {
+            onFieldError(passwordOutlineView, passwordEditText, true);
+        } else {
+            showPasswordRequestError(error);
+        }
+    }
+
     private void processDone() {
         if (!passwordEntered) {
             String oldPassword = passwordEditText.getText().toString();
@@ -1117,35 +1150,7 @@ public class TwoStepVerificationActivity extends BaseFragment implements Notific
                     if (error == null) {
                         Utilities.globalQueue.postRunnable(() -> onPasswordSettingsLoaded(oldPasswordBytes, response, x_bytes));
                     } else {
-                        AndroidUtilities.runOnUIThread(() -> {
-                            if ("SRP_ID_INVALID".equals(error.text)) {
-                                TL_account.getPassword getPasswordReq = new TL_account.getPassword();
-                                ConnectionsManager.getInstance(currentAccount).sendRequest(getPasswordReq, (response2, error2) -> AndroidUtilities.runOnUIThread(() -> {
-                                    if (error2 == null) {
-                                        currentPassword = (TL_account.Password) response2;
-                                        initPasswordNewAlgo(currentPassword);
-                                        NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.didSetOrRemoveTwoStepPassword, currentPassword);
-                                        processDone();
-                                    }
-                                }), ConnectionsManager.RequestFlagWithoutLogin);
-                                return;
-                            }
-                            needHideProgress();
-                            if ("PASSWORD_HASH_INVALID".equals(error.text)) {
-                                onFieldError(passwordOutlineView, passwordEditText, true);
-                            } else if (error.text.startsWith("FLOOD_WAIT")) {
-                                int time = Utilities.parseInt(error.text);
-                                String timeString;
-                                if (time < 60) {
-                                    timeString = LocaleController.formatPluralString("Seconds", time);
-                                } else {
-                                    timeString = LocaleController.formatPluralString("Minutes", time / 60);
-                                }
-                                showAlertWithText(getString(R.string.AppName), LocaleController.formatString("FloodWaitTime", R.string.FloodWaitTime, timeString));
-                            } else {
-                                showAlertWithText(getString(R.string.AppName), error.text);
-                            }
-                        });
+                        AndroidUtilities.runOnUIThread(() -> onPasswordSettingsError(error));
                     }
                 };
 
@@ -1358,20 +1363,8 @@ public class TwoStepVerificationActivity extends BaseFragment implements Notific
     }
 
 
-        public /* synthetic */ void lambda$processDone$33(TLRPC.TL_error tL_error) {
-        if ("SRP_ID_INVALID".equals(tL_error.text)) {
-            ConnectionsManager.getInstance(this.currentAccount).sendRequest(new TL_account.getPassword(), new jo6(this, (byte) 5), 8);
-            return;
-        }
-        needHideProgress();
-        if ("PASSWORD_HASH_INVALID".equals(tL_error.text)) {
-            onFieldError(this.passwordOutlineView, this.passwordEditText, true);
-        } else if (!tL_error.text.startsWith("FLOOD_WAIT")) {
-            showAlertWithText(LocaleController.getString(R.string.AppName), tL_error.text);
-        } else {
-            int intValue = Utilities.parseInt(tL_error.text).intValue();
-            showAlertWithText(LocaleController.getString(R.string.AppName), LocaleController.formatString("FloodWaitTime", R.string.FloodWaitTime, intValue < 60 ? LocaleController.formatPluralString("Seconds", intValue, new Object[0]) : LocaleController.formatPluralString("Minutes", intValue / 60, new Object[0])));
-        }
+    public /* synthetic */ void lambda$processDone$33(TLRPC.TL_error tL_error) {
+        onPasswordSettingsError(tL_error);
     }
 
 
@@ -1405,15 +1398,8 @@ public class TwoStepVerificationActivity extends BaseFragment implements Notific
     }
 
 
-        public /* synthetic */ void lambda$clearPassword$27(TL_account.updatePasswordSettings updatepasswordsettings) {
-        if (updatepasswordsettings.password == null) {
-            if (this.currentPassword.current_algo == null) {
-                ConnectionsManager.getInstance(this.currentAccount).sendRequest(new TL_account.getPassword(), new jo6(this, (byte) 3), 8);
-                return;
-            }
-            updatepasswordsettings.password = getNewSrpPassword();
-        }
-        ConnectionsManager.getInstance(this.currentAccount).sendRequest(updatepasswordsettings, new jo6(this, (byte) 4), 10);
+    public /* synthetic */ void lambda$clearPassword$27(TL_account.updatePasswordSettings updatepasswordsettings) {
+        sendClearPasswordRequest(updatepasswordsettings);
     }
 
 

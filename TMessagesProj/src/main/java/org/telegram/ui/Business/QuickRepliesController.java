@@ -135,83 +135,7 @@ public class QuickRepliesController {
         if (cache) {
             MessagesStorage storage = MessagesStorage.getInstance(currentAccount);
             final long selfId = UserConfig.getInstance(currentAccount).getClientUserId();
-            storage.getStorageQueue().postRunnable(() -> {
-                final ArrayList<QuickReply> result = new ArrayList<>();
-                final ArrayList<TLRPC.User> users = new ArrayList<>();
-                final ArrayList<TLRPC.Chat> chats = new ArrayList<>();
-
-                SQLiteCursor cursor = null;
-                try {
-                    SQLiteDatabase db = storage.getDatabase();
-                    cursor = db.queryFinalized("SELECT topic_id, name, order_value, count FROM business_replies ORDER BY order_value ASC");
-                    while (cursor.next()) {
-                        QuickReply reply = new QuickReply();
-                        reply.id = cursor.intValue(0);
-                        reply.name = cursor.stringValue(1);
-                        reply.order = cursor.intValue(2);
-                        reply.messagesCount = cursor.intValue(3);
-                        result.add(reply);
-                    }
-                    cursor.dispose();
-
-                    ArrayList<Long> usersToLoad = new ArrayList<>();
-                    ArrayList<Long> chatsToLoad = new ArrayList<>();
-
-                    for (int i = 0; i < result.size(); ++i) {
-                        QuickReply reply = result.get(i);
-                        cursor = db.queryFinalized("SELECT data, send_state, mid, date, topic_id, ttl FROM quick_replies_messages WHERE topic_id = ? ORDER BY mid ASC", reply.id);
-                        if (cursor.next()) {
-                            NativeByteBuffer data = cursor.byteBufferValue(0);
-                            if (data != null) {
-                                TLRPC.Message message = TLRPC.Message.TLdeserialize(data, data.readInt32(false), false);
-                                message.send_state = cursor.intValue(1);
-                                message.readAttachPath(data, selfId);
-                                data.reuse();
-                                message.id = cursor.intValue(2);
-                                message.date = cursor.intValue(3);
-                                message.flags |= 1073741824;
-                                message.quick_reply_shortcut_id = cursor.intValue(4);
-                                message.ttl = cursor.intValue(5);
-                                MessagesStorage.addUsersAndChatsFromMessage(message, usersToLoad, chatsToLoad, null);
-
-                                reply.topMessage = new MessageObject(currentAccount, message, false, true);
-                                reply.topMessageId = message.id;
-                                reply.topMessage.generateThumbs(false);
-                                reply.topMessage.applyQuickReply(reply.name, reply.id);
-                            }
-                        }
-                        cursor.dispose();
-                    }
-
-                    if (!chatsToLoad.isEmpty()) {
-                        storage.getChatsInternal(TextUtils.join(",", chatsToLoad), chats);
-                    }
-                    if (!usersToLoad.isEmpty()) {
-                        storage.getUsersInternal(usersToLoad, users);
-                    }
-
-                } catch (Exception e) {
-                    FileLog.e(e);
-                } finally {
-                    if (cursor != null) {
-                        cursor.dispose();
-                    }
-                }
-
-                AndroidUtilities.runOnUIThread(() -> {
-                    loading = false;
-                    MessagesController.getInstance(currentAccount).putUsers(users, true);
-                    MessagesController.getInstance(currentAccount).putChats(chats, true);
-                    replies.clear();
-                    replies.addAll(result);
-                    if (whenLoaded != null) {
-                        whenLoaded.run();
-                    } else {
-                        load(false);
-                    }
-                    NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.quickRepliesUpdated);
-                });
-            });
+            storage.getStorageQueue().postRunnable(() -> loadRepliesFromCache(storage, selfId, whenLoaded));
         } else {
             TLRPC.TL_messages_getQuickReplies req = new TLRPC.TL_messages_getQuickReplies();
             req.hash = 0;
@@ -275,6 +199,88 @@ public class QuickRepliesController {
                 NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.quickRepliesUpdated);
             })));
         }
+    }
+
+    public static void f(QuickRepliesController controller, MessagesStorage storage, long selfId, Runnable whenLoaded) {
+        controller.loadRepliesFromCache(storage, selfId, whenLoaded);
+    }
+
+    private void loadRepliesFromCache(MessagesStorage storage, long selfId, Runnable whenLoaded) {
+        final ArrayList<QuickReply> result = new ArrayList<>();
+        final ArrayList<TLRPC.User> users = new ArrayList<>();
+        final ArrayList<TLRPC.Chat> chats = new ArrayList<>();
+
+        SQLiteCursor cursor = null;
+        try {
+            SQLiteDatabase db = storage.getDatabase();
+            cursor = db.queryFinalized("SELECT topic_id, name, order_value, count FROM business_replies ORDER BY order_value ASC");
+            while (cursor.next()) {
+                QuickReply reply = new QuickReply();
+                reply.id = cursor.intValue(0);
+                reply.name = cursor.stringValue(1);
+                reply.order = cursor.intValue(2);
+                reply.messagesCount = cursor.intValue(3);
+                result.add(reply);
+            }
+            cursor.dispose();
+
+            ArrayList<Long> usersToLoad = new ArrayList<>();
+            ArrayList<Long> chatsToLoad = new ArrayList<>();
+
+            for (int i = 0; i < result.size(); ++i) {
+                QuickReply reply = result.get(i);
+                cursor = db.queryFinalized("SELECT data, send_state, mid, date, topic_id, ttl FROM quick_replies_messages WHERE topic_id = ? ORDER BY mid ASC", reply.id);
+                if (cursor.next()) {
+                    NativeByteBuffer data = cursor.byteBufferValue(0);
+                    if (data != null) {
+                        TLRPC.Message message = TLRPC.Message.TLdeserialize(data, data.readInt32(false), false);
+                        message.send_state = cursor.intValue(1);
+                        message.readAttachPath(data, selfId);
+                        data.reuse();
+                        message.id = cursor.intValue(2);
+                        message.date = cursor.intValue(3);
+                        message.flags |= 1073741824;
+                        message.quick_reply_shortcut_id = cursor.intValue(4);
+                        message.ttl = cursor.intValue(5);
+                        MessagesStorage.addUsersAndChatsFromMessage(message, usersToLoad, chatsToLoad, null);
+
+                        reply.topMessage = new MessageObject(currentAccount, message, false, true);
+                        reply.topMessageId = message.id;
+                        reply.topMessage.generateThumbs(false);
+                        reply.topMessage.applyQuickReply(reply.name, reply.id);
+                    }
+                }
+                cursor.dispose();
+            }
+
+            if (!chatsToLoad.isEmpty()) {
+                storage.getChatsInternal(TextUtils.join(",", chatsToLoad), chats);
+            }
+            if (!usersToLoad.isEmpty()) {
+                storage.getUsersInternal(usersToLoad, users);
+            }
+
+        } catch (Exception e) {
+            FileLog.e(e);
+        } finally {
+            if (cursor != null) {
+                cursor.dispose();
+            }
+        }
+
+        AndroidUtilities.runOnUIThread(() -> {
+            loading = false;
+            MessagesController.getInstance(currentAccount).putUsers(users, true);
+            MessagesController.getInstance(currentAccount).putChats(chats, true);
+            replies.clear();
+            replies.addAll(result);
+            if (whenLoaded != null) {
+                whenLoaded.run();
+            } else {
+                load(false);
+            }
+            NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.quickRepliesUpdated);
+        });
     }
 
     private void ensureLoaded(Runnable done) {
@@ -518,61 +524,66 @@ public class QuickRepliesController {
         if (reply == null) return;
         final long selfId = UserConfig.getInstance(currentAccount).getClientUserId();
         final MessagesStorage storage = MessagesStorage.getInstance(currentAccount);
-        storage.getStorageQueue().postRunnable(() -> {
-            SQLiteCursor cursor = null;
-            try {
-                ArrayList<Long> usersToLoad = new ArrayList<>();
-                ArrayList<Long> chatsToLoad = new ArrayList<>();
+        storage.getStorageQueue().postRunnable(() -> loadTopMessage(storage, reply, selfId));
+    }
 
-                MessageObject messageObject = null;
-                cursor = storage.getDatabase().queryFinalized("SELECT data, send_state, mid, date, topic_id, ttl FROM quick_replies_messages WHERE topic_id = ? ORDER BY mid ASC", reply.id);
-                if (cursor.next()) {
-                    NativeByteBuffer data = cursor.byteBufferValue(0);
-                    if (data != null) {
-                        TLRPC.Message message = TLRPC.Message.TLdeserialize(data, data.readInt32(false), false);
-                        message.send_state = cursor.intValue(1);
-                        message.readAttachPath(data, selfId);
-                        data.reuse();
-                        message.id = cursor.intValue(2);
-                        message.date = cursor.intValue(3);
-                        message.flags |= 1073741824;
-                        message.quick_reply_shortcut_id = cursor.intValue(4);
-                        message.ttl = cursor.intValue(5);
-                        MessagesStorage.addUsersAndChatsFromMessage(message, usersToLoad, chatsToLoad, null);
+    public static void a(QuickRepliesController controller, MessagesStorage storage, QuickReply reply, long selfId) {
+        controller.loadTopMessage(storage, reply, selfId);
+    }
 
-                        messageObject = new MessageObject(currentAccount, message, false, true);
-                    }
-                }
-                cursor.dispose();
+    private void loadTopMessage(MessagesStorage storage, QuickReply reply, long selfId) {
+        SQLiteCursor cursor = null;
+        try {
+            ArrayList<Long> usersToLoad = new ArrayList<>();
+            ArrayList<Long> chatsToLoad = new ArrayList<>();
 
-                final ArrayList<TLRPC.User> users = new ArrayList<>();
-                final ArrayList<TLRPC.Chat> chats = new ArrayList<>();
-                if (!chatsToLoad.isEmpty()) {
-                    storage.getChatsInternal(TextUtils.join(",", chatsToLoad), chats);
-                }
-                if (!usersToLoad.isEmpty()) {
-                    storage.getUsersInternal(usersToLoad, users);
-                }
-                final MessageObject finalMessageObject = messageObject;
-                AndroidUtilities.runOnUIThread(() -> {
-                    MessagesController.getInstance(currentAccount).putUsers(users, true);
-                    MessagesController.getInstance(currentAccount).putChats(chats, true);
-                    reply.topMessage = finalMessageObject;
-                    if (reply.topMessage != null) {
-                        reply.topMessage.applyQuickReply(reply.name, reply.id);
-                    }
-                    saveToCache();
-                    NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.quickRepliesUpdated);
-                });
-            } catch (Exception e) {
-                FileLog.e(e);
-            } finally {
-                if (cursor != null) {
-                    cursor.dispose();
+            MessageObject messageObject = null;
+            cursor = storage.getDatabase().queryFinalized("SELECT data, send_state, mid, date, topic_id, ttl FROM quick_replies_messages WHERE topic_id = ? ORDER BY mid ASC", reply.id);
+            if (cursor.next()) {
+                NativeByteBuffer data = cursor.byteBufferValue(0);
+                if (data != null) {
+                    TLRPC.Message message = TLRPC.Message.TLdeserialize(data, data.readInt32(false), false);
+                    message.send_state = cursor.intValue(1);
+                    message.readAttachPath(data, selfId);
+                    data.reuse();
+                    message.id = cursor.intValue(2);
+                    message.date = cursor.intValue(3);
+                    message.flags |= 1073741824;
+                    message.quick_reply_shortcut_id = cursor.intValue(4);
+                    message.ttl = cursor.intValue(5);
+                    MessagesStorage.addUsersAndChatsFromMessage(message, usersToLoad, chatsToLoad, null);
+
+                    messageObject = new MessageObject(currentAccount, message, false, true);
                 }
             }
-        });
-        // TODO
+            cursor.dispose();
+
+            final ArrayList<TLRPC.User> users = new ArrayList<>();
+            final ArrayList<TLRPC.Chat> chats = new ArrayList<>();
+            if (!chatsToLoad.isEmpty()) {
+                storage.getChatsInternal(TextUtils.join(",", chatsToLoad), chats);
+            }
+            if (!usersToLoad.isEmpty()) {
+                storage.getUsersInternal(usersToLoad, users);
+            }
+            final MessageObject finalMessageObject = messageObject;
+            AndroidUtilities.runOnUIThread(() -> {
+                MessagesController.getInstance(currentAccount).putUsers(users, true);
+                MessagesController.getInstance(currentAccount).putChats(chats, true);
+                reply.topMessage = finalMessageObject;
+                if (reply.topMessage != null) {
+                    reply.topMessage.applyQuickReply(reply.name, reply.id);
+                }
+                saveToCache();
+                NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.quickRepliesUpdated);
+            });
+        } catch (Exception e) {
+            FileLog.e(e);
+        } finally {
+            if (cursor != null) {
+                cursor.dispose();
+            }
+        }
     }
 
     public boolean processUpdate(TLRPC.Update update, String quick_reply_shortcut, int quick_reply_shortcut_id) {

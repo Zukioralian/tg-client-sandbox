@@ -53,6 +53,8 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.ui.iv.Latex;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.ui.Opexgram.wg2;
+import org.telegram.ui.Opexgram.zg2;
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -583,6 +585,15 @@ public class MarkdownParser {
         return rt;
     }
 
+    private static int tagLength(int end, int start) {
+        return end - start;
+    }
+
+    public static int a(wg2 tag) {
+        zg2 range = (zg2) tag;
+        return tagLength(range.d, range.b);
+    }
+
     private static TL_iv.RichText pairHtmlConcat(TL_iv.textConcat concat) {
         final StringBuilder buf = new StringBuilder();
         final List<TL_iv.RichText> pieces = new ArrayList<>();
@@ -625,7 +636,7 @@ public class MarkdownParser {
             FileLog.e(t);
         }
 
-        Collections.sort(tags, Comparator.comparingInt(a -> a.end() - a.start()));
+        Collections.sort(tags, Comparator.comparingInt(tag -> tagLength(tag.end(), tag.start())));
 
         for (HtmlTag tag : tags) {
             if (!tag.isClosed()) continue;

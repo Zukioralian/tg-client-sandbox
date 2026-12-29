@@ -22,10 +22,10 @@ public final /* synthetic */ class b70 implements Runnable {
         Utilities.Callback2 callback2 = this.b;
         switch (b) {
             case 0:
-                CacheControlActivity.lambda$getDeviceTotalSize$3(callback2);
+                CacheControlActivity.A(callback2);
                 break;
             case 1:
-                ChatActivity.lambda$requestLinkPreview$165(callback2);
+                ChatActivity.Z2(callback2);
                 break;
             case 2:
                 callback2.run(null, "CANCELLED");
@@ -34,40 +34,40 @@ public final /* synthetic */ class b70 implements Runnable {
                 callback2.run(null, "EMPTY");
                 break;
             case 4:
-                StarsController.lambda$buyGiveaway$58(callback2);
+                StarsController.U(callback2);
                 break;
             case 5:
-                StarsController.lambda$buy$33(callback2);
+                StarsController.H1(callback2);
                 break;
             case 6:
-                StarsController.lambda$buyGift$40(callback2);
+                StarsController.o(callback2);
                 break;
             case 7:
-                StarsController.lambda$buyGift$41(callback2);
+                StarsController.Y(callback2);
                 break;
             case 8:
-                StarsController.lambda$buyGiveaway$53(callback2);
+                StarsController.U1(callback2);
                 break;
             case 9:
-                StarsController.lambda$buyGiveaway$54(callback2);
+                StarsController.a0(callback2);
                 break;
             case 10:
-                StarsController.lambda$buyGift$45(callback2);
+                StarsController.d1(callback2);
                 break;
             case 11:
-                StarsController.lambda$buyGift$44(callback2);
+                StarsController.i1(callback2);
                 break;
             case 12:
-                StarsController.lambda$buyGiveaway$57(callback2);
+                StarsController.N1(callback2);
                 break;
             case 13:
-                StarsController.lambda$buy$29(callback2);
+                StarsController.b1(callback2);
                 break;
             case 14:
-                StarsController.lambda$buy$30(callback2);
+                StarsController.l(callback2);
                 break;
             case 15:
-                StarsController.lambda$buy$34(callback2);
+                StarsController.l0(callback2);
                 break;
             case 16:
                 callback2.run(null, "Wallet engine is closed");

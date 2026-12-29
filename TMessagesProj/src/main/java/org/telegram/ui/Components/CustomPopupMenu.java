@@ -31,11 +31,7 @@ public abstract class CustomPopupMenu {
             }
             return false;
         });
-        popupLayout.setDispatchKeyEventListener(keyEvent -> {
-            if (keyEvent.getKeyCode() == KeyEvent.KEYCODE_BACK && keyEvent.getRepeatCount() == 0 && popupWindow != null && popupWindow.isShowing()) {
-                popupWindow.dismiss();
-            }
-        });
+        popupLayout.setDispatchKeyEventListener(this::onPopupKeyEvent);
         popupLayout.setShownFromBottom(false);
 
         onCreate(popupLayout);
@@ -55,6 +51,16 @@ public abstract class CustomPopupMenu {
             onDismissed();
             isShowing = false;
         });
+    }
+
+    public static void c(CustomPopupMenu owner, KeyEvent keyEvent) {
+        owner.onPopupKeyEvent(keyEvent);
+    }
+
+    private void onPopupKeyEvent(KeyEvent keyEvent) {
+        if (keyEvent.getKeyCode() == KeyEvent.KEYCODE_BACK && keyEvent.getRepeatCount() == 0 && popupWindow != null && popupWindow.isShowing()) {
+            popupWindow.dismiss();
+        }
     }
 
     public void show(View anchorView, int x, int y) {

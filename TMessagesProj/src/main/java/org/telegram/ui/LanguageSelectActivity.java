@@ -546,32 +546,37 @@ public class LanguageSelectActivity extends BaseFragment implements Notification
     }
 
     private void processSearch(final String query) {
-        Utilities.searchQueue.postRunnable(() -> {
+        Utilities.searchQueue.postRunnable(() -> searchLanguages(query));
+    }
 
-            String q = query.trim().toLowerCase();
-            if (q.length() == 0) {
-                updateSearchResults(new ArrayList<>());
-                return;
+    public static void l(LanguageSelectActivity owner, String query) {
+        owner.searchLanguages(query);
+    }
+
+    private void searchLanguages(String query) {
+        String q = query.trim().toLowerCase();
+        if (q.length() == 0) {
+            updateSearchResults(new ArrayList<>());
+            return;
+        }
+        long time = System.currentTimeMillis();
+        ArrayList<LocaleController.LocaleInfo> resultArray = new ArrayList<>();
+
+        for (int a = 0, N = unofficialLanguages.size(); a < N; a++) {
+            LocaleController.LocaleInfo c = unofficialLanguages.get(a);
+            if (c.name.toLowerCase().startsWith(query) || c.nameEnglish.toLowerCase().startsWith(query)) {
+                resultArray.add(c);
             }
-            long time = System.currentTimeMillis();
-            ArrayList<LocaleController.LocaleInfo> resultArray = new ArrayList<>();
+        }
 
-            for (int a = 0, N = unofficialLanguages.size(); a < N; a++) {
-                LocaleController.LocaleInfo c = unofficialLanguages.get(a);
-                if (c.name.toLowerCase().startsWith(query) || c.nameEnglish.toLowerCase().startsWith(query)) {
-                    resultArray.add(c);
-                }
+        for (int a = 0, N = sortedLanguages.size(); a < N; a++) {
+            LocaleController.LocaleInfo c = sortedLanguages.get(a);
+            if (c.name.toLowerCase().startsWith(query) || c.nameEnglish.toLowerCase().startsWith(query)) {
+                resultArray.add(c);
             }
+        }
 
-            for (int a = 0, N = sortedLanguages.size(); a < N; a++) {
-                LocaleController.LocaleInfo c = sortedLanguages.get(a);
-                if (c.name.toLowerCase().startsWith(query) || c.nameEnglish.toLowerCase().startsWith(query)) {
-                    resultArray.add(c);
-                }
-            }
-
-            updateSearchResults(resultArray);
-        });
+        updateSearchResults(resultArray);
     }
 
     private void updateSearchResults(final ArrayList<LocaleController.LocaleInfo> arrCounties) {

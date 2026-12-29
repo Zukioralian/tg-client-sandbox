@@ -897,16 +897,22 @@ public class EditWidgetActivity extends BaseFragment {
     private void onListItemClick(Context context, View view, int position) {
         if (position == selectChatsRow) {
             InviteMembersBottomSheet bottomSheet = new InviteMembersBottomSheet(context, currentAccount, null, 0, EditWidgetActivity.this, null);
-            bottomSheet.setDelegate(dids -> {
-                selectedDialogs.clear();
-                selectedDialogs.addAll(dids);
-                updateRows();
-                if (widgetPreviewCell != null) {
-                    widgetPreviewCell.updateDialogs();
-                }
-            }, selectedDialogs);
+            bottomSheet.setDelegate(this::onDialogsSelected, selectedDialogs);
             bottomSheet.setSelectedContacts(selectedDialogs);
             showDialog(bottomSheet);
+        }
+    }
+
+    public static void f(EditWidgetActivity owner, ArrayList<Long> dids) {
+        owner.onDialogsSelected(dids);
+    }
+
+    private void onDialogsSelected(ArrayList<Long> dids) {
+        selectedDialogs.clear();
+        selectedDialogs.addAll(dids);
+        updateRows();
+        if (widgetPreviewCell != null) {
+            widgetPreviewCell.updateDialogs();
         }
     }
 

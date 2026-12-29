@@ -1417,6 +1417,10 @@ public class SelfStoryViewsPage extends FrameLayout implements Theme.Colorable, 
             }
         }
 
+        public static int a(TL_stories.StoryView view) {
+            return -view.date;
+        }
+
         private void applyLocalFilter() {
             if (isChannel) {
                 return;
@@ -1460,7 +1464,7 @@ public class SelfStoryViewsPage extends FrameLayout implements Theme.Colorable, 
                 views.addAll(originalViews);
             }
             if (!state.sortByReactions) {
-                Collections.sort(views, Comparator.comparingInt(o -> -o.date));
+                Collections.sort(views, Comparator.comparingInt(ViewsModel::a));
             }
         }
 

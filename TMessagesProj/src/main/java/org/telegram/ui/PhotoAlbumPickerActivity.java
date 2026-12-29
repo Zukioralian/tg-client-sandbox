@@ -179,6 +179,25 @@ public class PhotoAlbumPickerActivity extends BaseFragment implements Notificati
         super.onFragmentDestroy();
     }
 
+    public static void l(PhotoAlbumPickerActivity owner, int num, View view) {
+        owner.onSendMenuClick(num);
+    }
+
+    private void onSendMenuClick(int num) {
+        if (sendPopupWindow != null && sendPopupWindow.isShowing()) {
+            sendPopupWindow.dismiss();
+        }
+        if (num == 0) {
+            AlertsCreator.createScheduleDatePickerDialog(getParentActivity(), chatActivity.getDialogId(), (notify, scheduleDate, scheduleRepeatPeriod) -> {
+                sendSelectedPhotos(selectedPhotos, selectedPhotosOrder, notify, scheduleDate);
+                finishFragment();
+            });
+        } else {
+            sendSelectedPhotos(selectedPhotos, selectedPhotosOrder, true, 0);
+            finishFragment();
+        }
+    }
+
     @Override
     public View createView(Context context) {
         ThemeBind.backgroundColor(actionBar, Theme.key_dialogBackground);
@@ -505,20 +524,7 @@ public class PhotoAlbumPickerActivity extends BaseFragment implements Notificati
                     itemCells[a].setMinimumWidth(AndroidUtilities.dp(196));
 
                     sendPopupLayout.addView(itemCells[a], LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 48));
-                    itemCells[a].setOnClickListener(v -> {
-                        if (sendPopupWindow != null && sendPopupWindow.isShowing()) {
-                            sendPopupWindow.dismiss();
-                        }
-                        if (num == 0) {
-                            AlertsCreator.createScheduleDatePickerDialog(getParentActivity(), chatActivity.getDialogId(), (notify, scheduleDate, scheduleRepeatPeriod) -> {
-                                sendSelectedPhotos(selectedPhotos, selectedPhotosOrder, notify, scheduleDate);
-                                finishFragment();
-                            });
-                        } else {
-                            sendSelectedPhotos(selectedPhotos, selectedPhotosOrder, true, 0);
-                            finishFragment();
-                        }
-                    });
+                    itemCells[a].setOnClickListener(v -> onSendMenuClick(num));
                 }
                 sendPopupLayout.setupRadialSelectors(Theme.getColor(Theme.key_dialogButtonSelector));
 

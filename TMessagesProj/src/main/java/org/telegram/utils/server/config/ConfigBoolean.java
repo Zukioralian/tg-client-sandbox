@@ -14,6 +14,10 @@ public interface ConfigBoolean extends Config {
     final class Builder extends ConfigBuilder<Builder> {
         private boolean defaultValue;
 
+        public Builder(int unused) {
+            this();
+        }
+
         private Builder() {
         }
 

@@ -55,7 +55,7 @@ public final /* synthetic */ class y4 implements ValueAnimator.AnimatorUpdateLis
                 ActionBarPopupWindow.c((ActionBarPopupWindow.ActionBarPopupWindowLayout) obj, valueAnimator);
                 break;
             case 2:
-                ((AdjustPanLayoutHelper) obj).lambda$animateHeight$0(valueAnimator);
+                AdjustPanLayoutHelper.a((AdjustPanLayoutHelper) obj, valueAnimator);
                 break;
             case 3:
                 AndroidUtilities.h((View) obj, valueAnimator);

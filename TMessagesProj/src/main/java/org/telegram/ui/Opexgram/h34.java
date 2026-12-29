@@ -21,28 +21,28 @@ public final /* synthetic */ class h34 implements Runnable {
         NotificationsController notificationsController = this.b;
         switch (b) {
             case 0:
-                notificationsController.lambda$processSeenStoryReactions$15(i);
+                NotificationsController.i(notificationsController, i);
                 break;
             case 1:
-                notificationsController.lambda$processNewMessages$25(i);
+                NotificationsController.a(notificationsController, i);
                 break;
             case 2:
-                notificationsController.lambda$processNewMessages$27(i);
+                NotificationsController.c0(notificationsController, i);
                 break;
             case 3:
-                notificationsController.lambda$removeDeletedMessagesFromNotifications$10(i);
+                NotificationsController.G(notificationsController, i);
                 break;
             case 4:
-                notificationsController.lambda$setLastOnlineFromOtherDevice$6(i);
+                NotificationsController.j(notificationsController, i);
                 break;
             case 5:
-                notificationsController.lambda$processDialogsUpdateRead$30(i);
+                NotificationsController.q(notificationsController, i);
                 break;
             case 6:
-                notificationsController.lambda$removeDeletedHisoryFromNotifications$13(i);
+                NotificationsController.h(notificationsController, i);
                 break;
             default:
-                notificationsController.lambda$processLoadedUnreadMessages$33(i);
+                NotificationsController.o(notificationsController, i);
                 break;
         }
     }

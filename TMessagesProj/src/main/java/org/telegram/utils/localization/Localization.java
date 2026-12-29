@@ -84,13 +84,17 @@ public class Localization {
             return this;
         }
 
+        public static int a(Map.Entry<?, ?> entry) {
+            return ((String) entry.getKey()).hashCode();
+        }
+
         public Builder addLocalization(HashMap<String, String> localization) {
             if (localizations == null) {
                 localizations = new SparseArray<>(localization.size());
                 // SparseArray.put shifts existing entries for out-of-order keys.
                 // A stable sort also preserves the last value for colliding hashes.
                 final ArrayList<Map.Entry<String, String>> entries = new ArrayList<>(localization.entrySet());
-                Collections.sort(entries, Comparator.comparingInt(a -> a.getKey().hashCode()));
+                Collections.sort(entries, Comparator.comparingInt(Builder::a));
                 for (Map.Entry<String, String> entry : entries) {
                     localizations.append(entry.getKey().hashCode(), entry.getValue());
                 }

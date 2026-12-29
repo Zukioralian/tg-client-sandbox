@@ -1547,32 +1547,38 @@ public class GramWallet implements GramWalletStreaming.IGramWalletStreamingSubsc
 
     public void enableBackup(Utilities.Callback<String> whenDone) {
         log("enable backup: when ready...");
-        whenReady(() -> {
-            log("enable backup: ready! getting secret phrase...");
-            getSecretPhrase((borrowed, error3) -> {
-                if (borrowed == null) {
-                    err("enable backup: didnt get secret phrase: " + (error3 == null ? "NULL_ERROR" : error3));
-                    whenDone.run(error3 == null ? "NULL_ERROR" : error3);
-                    return;
-                }
-                final SecretPhrase phrase = borrowed.copy();
-                final Utilities.Callback<String> finish = error -> {
-                    phrase.close();
-                    whenDone.run(error);
-                };
-                log("enable backup: got secret phrase");
-                final byte[] public_key;
-                try {
-                    public_key = WalletEngine2.secretPhraseToPublicKey(phrase);
-                } catch (Exception e) {
-                    err("failed to get public key from secret phrase", e);
-                    finish.run(e == null || e.getMessage() == null ? "NULL_ERROR" : e.getMessage());
-                    return;
-                }
+        whenReady(() -> enableBackupWhenReady(whenDone));
+    }
 
-                getConnectionsManager().sendRequestTyped(new TL_wallet.getBackupHolderDcs(), AndroidUtilities::runOnUIThread, (holders, error) ->
-                        onBackupHolders(finish, phrase, public_key, holders, error));
-            });
+    public static void e0(GramWallet owner, Utilities.Callback<String> whenDone) {
+        owner.enableBackupWhenReady(whenDone);
+    }
+
+    private void enableBackupWhenReady(Utilities.Callback<String> whenDone) {
+        log("enable backup: ready! getting secret phrase...");
+        getSecretPhrase((borrowed, error3) -> {
+            if (borrowed == null) {
+                err("enable backup: didnt get secret phrase: " + (error3 == null ? "NULL_ERROR" : error3));
+                whenDone.run(error3 == null ? "NULL_ERROR" : error3);
+                return;
+            }
+            final SecretPhrase phrase = borrowed.copy();
+            final Utilities.Callback<String> finish = error -> {
+                phrase.close();
+                whenDone.run(error);
+            };
+            log("enable backup: got secret phrase");
+            final byte[] public_key;
+            try {
+                public_key = WalletEngine2.secretPhraseToPublicKey(phrase);
+            } catch (Exception e) {
+                err("failed to get public key from secret phrase", e);
+                finish.run(e == null || e.getMessage() == null ? "NULL_ERROR" : e.getMessage());
+                return;
+            }
+
+            getConnectionsManager().sendRequestTyped(new TL_wallet.getBackupHolderDcs(), AndroidUtilities::runOnUIThread, (holders, error) ->
+                    onBackupHolders(finish, phrase, public_key, holders, error));
         });
     }
 
@@ -2432,73 +2438,79 @@ public class GramWallet implements GramWalletStreaming.IGramWalletStreamingSubsc
             }
         }
 
-        Utilities.stageQueue.postRunnable(() -> {
-            SecretPhrase phrase = null;
-            byte[] seed = null;
-            try {
-                for (int i = 0; i < parts.length; ++i) {
-                    final int index = i;
-                    final byte[] partFirst = Arrays.copyOfRange(parts[i].data, 0, 32);
-                    final byte[] partSecond = Arrays.copyOfRange(parts[i].data, 32, parts[i].data.length);
-                    final long pubId = ConferenceCall.key_from_public_key(partFirst);
-                    final long symId = ConferenceCall.key_from_ecdh(private_key, pubId);
-                    final byte[] plain = ConferenceCall.decrypt_message_for_one(symId, partSecond);
-                    ConferenceCall.key_destroy(pubId);
-                    final SerializedData data = new SerializedData(plain);
-                    TL_wallet.mnemonic_decryptedKeyPart part = null;
-                    try {
-                        part = TL_wallet.mnemonic_decryptedKeyPart.TLdeserialize(data, data.readInt32(false), false);
-                        if (part == null || part.share == null) {
-                            err("getSecretPhrase: couldn't decrypt " + index + " part");
-                            done.run(null, "WALLET_PART_" + index + "_CANT_DECRYPT");
+        Utilities.stageQueue.postRunnable(() -> processFetchedParts(parts, private_key, done));
+    }
+
+    public static void u0(GramWallet owner, TL_wallet.encryptedSecretPhrasePart[] parts, long privateKey, org.telegram.ui.Opexgram.w done) {
+        owner.processFetchedParts(parts, privateKey, done);
+    }
+
+    private void processFetchedParts(TL_wallet.encryptedSecretPhrasePart[] parts, long private_key, Utilities.Callback2<SecretPhrase, String> done) {
+        SecretPhrase phrase = null;
+        byte[] seed = null;
+        try {
+            for (int i = 0; i < parts.length; ++i) {
+                final int index = i;
+                final byte[] partFirst = Arrays.copyOfRange(parts[i].data, 0, 32);
+                final byte[] partSecond = Arrays.copyOfRange(parts[i].data, 32, parts[i].data.length);
+                final long pubId = ConferenceCall.key_from_public_key(partFirst);
+                final long symId = ConferenceCall.key_from_ecdh(private_key, pubId);
+                final byte[] plain = ConferenceCall.decrypt_message_for_one(symId, partSecond);
+                ConferenceCall.key_destroy(pubId);
+                final SerializedData data = new SerializedData(plain);
+                TL_wallet.mnemonic_decryptedKeyPart part = null;
+                try {
+                    part = TL_wallet.mnemonic_decryptedKeyPart.TLdeserialize(data, data.readInt32(false), false);
+                    if (part == null || part.share == null) {
+                        err("getSecretPhrase: couldn't decrypt " + index + " part");
+                        done.run(null, "WALLET_PART_" + index + "_CANT_DECRYPT");
+                        return;
+                    }
+                    if (seed == null) {
+                        seed = part.share.clone();
+                    } else {
+                        if (part.share.length != seed.length) {
+                            err("getSecretPhrase: part " + index + " has length " + part.share.length + " while other had " + seed.length);
+                            done.run(null, "WALLET_PART_SHARE_UNEQUAL_LENGHTS");
                             return;
                         }
-                        if (seed == null) {
-                            seed = part.share.clone();
-                        } else {
-                            if (part.share.length != seed.length) {
-                                err("getSecretPhrase: part " + index + " has length " + part.share.length + " while other had " + seed.length);
-                                done.run(null, "WALLET_PART_SHARE_UNEQUAL_LENGHTS");
-                                return;
-                            }
-                            for (int j = 0; j < seed.length; ++j) seed[j] ^= part.share[j];
-                        }
-                    } finally {
-                        if (part != null && part.share != null) Arrays.fill(part.share, (byte) 0);
-                        Arrays.fill(plain, (byte) 0);
-                        data.cleanup();
+                        for (int j = 0; j < seed.length; ++j) seed[j] ^= part.share[j];
                     }
+                } finally {
+                    if (part != null && part.share != null) Arrays.fill(part.share, (byte) 0);
+                    Arrays.fill(plain, (byte) 0);
+                    data.cleanup();
                 }
-                if (seed == null) {
-                    err("getSecretPhrase: no parts???");
-                    done.run(null, "WALLET_NO_PARTS");
-                    return;
-                }
-
-                phrase = new SecretPhrase(seed);
-                Arrays.fill(seed, (byte) 0);
-                final byte[] derivedPublicKey = WalletEngine2.secretPhraseToPublicKey(phrase);
-                final byte[] serverPublicKey = state instanceof TL_wallet.TL_walletState ? ((TL_wallet.TL_walletState) state).public_key : null;
-                final boolean mnemonicMatchesServerKey = derivedPublicKey != null && serverPublicKey != null && Arrays.equals(derivedPublicKey, serverPublicKey);
-                if (!mnemonicMatchesServerKey) {
-                    err("getSecretPhrase: mnemonic public key doesn't match one from server: server=" + Utilities.bytesToHex(serverPublicKey) + " derived=" + Utilities.bytesToHex(derivedPublicKey));
-                    phrase.close();
-                    done.run(null, "WALLET_WORDS_DONT_MATCH");
-                    return;
-                }
-            } catch (Throwable e) {
-                if (phrase != null) phrase.close();
-                final String error = e == null || e.getMessage() == null ? "NULL_ERROR" : e.getMessage();
-                done.run(null, error);
-                err("getSecretPhrase: encryption error", e);
+            }
+            if (seed == null) {
+                err("getSecretPhrase: no parts???");
+                done.run(null, "WALLET_NO_PARTS");
                 return;
-            } finally {
-                if (seed != null) Arrays.fill(seed, (byte) 0);
             }
 
-            log("getSecretPhrase, received the phrase!");
-            done.run(phrase, null);
-        });
+            phrase = new SecretPhrase(seed);
+            Arrays.fill(seed, (byte) 0);
+            final byte[] derivedPublicKey = WalletEngine2.secretPhraseToPublicKey(phrase);
+            final byte[] serverPublicKey = state instanceof TL_wallet.TL_walletState ? ((TL_wallet.TL_walletState) state).public_key : null;
+            final boolean mnemonicMatchesServerKey = derivedPublicKey != null && serverPublicKey != null && Arrays.equals(derivedPublicKey, serverPublicKey);
+            if (!mnemonicMatchesServerKey) {
+                err("getSecretPhrase: mnemonic public key doesn't match one from server: server=" + Utilities.bytesToHex(serverPublicKey) + " derived=" + Utilities.bytesToHex(derivedPublicKey));
+                phrase.close();
+                done.run(null, "WALLET_WORDS_DONT_MATCH");
+                return;
+            }
+        } catch (Throwable e) {
+            if (phrase != null) phrase.close();
+            final String error = e == null || e.getMessage() == null ? "NULL_ERROR" : e.getMessage();
+            done.run(null, error);
+            err("getSecretPhrase: encryption error", e);
+            return;
+        } finally {
+            if (seed != null) Arrays.fill(seed, (byte) 0);
+        }
+
+        log("getSecretPhrase, received the phrase!");
+        done.run(phrase, null);
     }
 
     public void makeSureSecretPhraseBackedUpLocally(Utilities.Callback<String /* error */> whenDone) {

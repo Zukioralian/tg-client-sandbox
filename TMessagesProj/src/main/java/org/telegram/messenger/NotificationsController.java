@@ -68,7 +68,6 @@ import androidx.core.content.pm.ShortcutManagerCompat;
 import androidx.core.graphics.ColorUtils;
 import androidx.core.graphics.drawable.IconCompat;
 
-import com.google.common.collect.Lists;
 
 import org.telegram.messenger.support.LongSparseIntArray;
 import org.telegram.messenger.utils.tlutils.TLKeyboardHelper;
@@ -513,12 +512,14 @@ public class NotificationsController extends BaseController implements Notificat
     }
 
     public void setLastOnlineFromOtherDevice(int time) {
-        notificationsQueue.postRunnable(() -> {
-            if (BuildVars.LOGS_ENABLED) {
-                FileLog.d("set last online from other device = " + time);
-            }
-            lastOnlineFromOtherDevice = time;
-        });
+        notificationsQueue.postRunnable(new h34(this, time, (byte) 4));
+    }
+
+    public static void j(NotificationsController controller, int time) {
+        if (BuildVars.LOGS_ENABLED) {
+            FileLog.d("set last online from other device = " + time);
+        }
+        controller.lastOnlineFromOtherDevice = time;
     }
 
     public void removeNotificationsForDialog(long did) {
@@ -571,6 +572,17 @@ public class NotificationsController extends BaseController implements Notificat
                 });
             }
         });
+    }
+
+    public static void a(NotificationsController controller, int messageId) {
+        m33 deletedMessages = new m33();
+        deletedMessages.k(0L, ut8.a(messageId));
+        controller.removeDeletedMessagesFromNotifications(deletedMessages, false);
+    }
+
+    public void removeDeletedMessagesFromNotifications(m33 deletedMessages, boolean isReactions) {
+        ArrayList<MessageObject> popupArrayRemove = new ArrayList<>(0);
+        notificationsQueue.postRunnable(new u04(this, deletedMessages, popupArrayRemove, isReactions, (byte) 2));
     }
 
     public void removeDeletedMessagesFromNotifications(LongSparseArray<ArrayList<Integer>> deletedMessages, boolean isReactions) {
@@ -649,11 +661,7 @@ public class NotificationsController extends BaseController implements Notificat
                 } else {
                     scheduleNotificationDelay(lastOnlineFromOtherDevice > getConnectionsManager().getCurrentTime());
                 }
-                int pushDialogsCount = pushDialogs.size();
-                AndroidUtilities.runOnUIThread(() -> {
-                    NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.notificationsCountUpdated, currentAccount);
-                    getNotificationCenter().postNotificationName(NotificationCenter.dialogsUnreadCounterChanged, pushDialogsCount);
-                });
+                AndroidUtilities.runOnUIThread(new h34(this, pushDialogs.size(), (byte) 3));
             }
             notifyCheck = false;
             if (showBadgeNumber) {
@@ -735,11 +743,7 @@ public class NotificationsController extends BaseController implements Notificat
                 } else {
                     scheduleNotificationDelay(lastOnlineFromOtherDevice > getConnectionsManager().getCurrentTime());
                 }
-                int pushDialogsCount = pushDialogs.size();
-                AndroidUtilities.runOnUIThread(() -> {
-                    NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.notificationsCountUpdated, currentAccount);
-                    getNotificationCenter().postNotificationName(NotificationCenter.dialogsUnreadCounterChanged, pushDialogsCount);
-                });
+                AndroidUtilities.runOnUIThread(new h34(this, pushDialogs.size(), (byte) 6));
             }
             notifyCheck = false;
             if (showBadgeNumber) {
@@ -751,26 +755,30 @@ public class NotificationsController extends BaseController implements Notificat
     public void processSeenStoryReactions(long dialogId, int storyId) {
         if (dialogId != getUserConfig().getClientUserId())
             return;
-        notificationsQueue.postRunnable(() -> {
-            boolean changed = false;
-            for (int i = 0; i < pushMessages.size(); ++i) {
-                MessageObject msgObject = pushMessages.get(i);
-                if (msgObject.isStoryReactionPush && Math.abs(msgObject.getId()) == storyId) {
-                    pushMessages.remove(i);
-                    SparseArray<MessageObject> msgs = pushMessagesDict.get(msgObject.getDialogId());
-                    if (msgs != null) msgs.remove(msgObject.getId());
-                    if (msgs != null && msgs.size() <= 0) pushMessagesDict.remove(msgObject.getDialogId());
-                    ArrayList<Integer> ids = new ArrayList<>();
-                    ids.add(msgObject.getId());
-                    getMessagesStorage().deletePushMessages(msgObject.getDialogId(), ids);
-                    i--;
-                    changed = true;
+        notificationsQueue.postRunnable(new h34(this, storyId, (byte) 0));
+    }
+
+    public static void i(NotificationsController controller, int storyId) {
+        boolean changed = false;
+        for (int i = 0; i < controller.pushMessages.size(); ++i) {
+            MessageObject msgObject = controller.pushMessages.get(i);
+            if (msgObject.isStoryReactionPush && Math.abs(msgObject.getId()) == storyId) {
+                controller.pushMessages.remove(i);
+                SparseArray<MessageObject> msgs = controller.pushMessagesDict.get(msgObject.getDialogId());
+                if (msgs != null) {
+                    msgs.remove(msgObject.getId());
+                    if (msgs.size() <= 0) controller.pushMessagesDict.remove(msgObject.getDialogId());
                 }
+                ArrayList<Integer> ids = new ArrayList<>();
+                ids.add(msgObject.getId());
+                controller.getMessagesStorage().deletePushMessages(msgObject.getDialogId(), ids);
+                i--;
+                changed = true;
             }
-            if (changed) {
-                showOrUpdateNotification(false);
-            }
-        });
+        }
+        if (changed) {
+            controller.showOrUpdateNotification(false);
+        }
     }
 
     public void processDeleteStory(long dialogId, int storyId) {
@@ -1173,11 +1181,7 @@ public class NotificationsController extends BaseController implements Notificat
                     long expire_date = date + 60;
                     long now = ConnectionsManager.getInstance(currentAccount).getCurrentTime();
                     if (now > expire_date) continue;
-                    AndroidUtilities.runOnUIThread(() -> {
-                        final LongSparseArray<ArrayList<Integer>> deletedMessages = new LongSparseArray<>();
-                        deletedMessages.put(0, Lists.newArrayList(msg_id));
-                        removeDeletedMessagesFromNotifications(deletedMessages, false);
-                    }, (expire_date - now) * 1000L);
+                    AndroidUtilities.runOnUIThread(new h34(this, msg_id, (byte) 1), (expire_date - now) * 1000L);
                 }
                 int mid = messageObject.getId();
                 long randomId = messageObject.isFcmMessage() ? messageObject.messageOwner.random_id : 0;
@@ -1401,11 +1405,7 @@ public class NotificationsController extends BaseController implements Notificat
                             FileLog.d("NotificationsController processNewMessages: added branch: " + notifyCheck);
                         }
                         showOrUpdateNotification(notifyCheck);
-                        int pushDialogsCount = pushDialogs.size();
-                        AndroidUtilities.runOnUIThread(() -> {
-                            NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.notificationsCountUpdated, currentAccount);
-                            getNotificationCenter().postNotificationName(NotificationCenter.dialogsUnreadCounterChanged, pushDialogsCount);
-                        });
+                        AndroidUtilities.runOnUIThread(new h34(this, pushDialogs.size(), (byte) 2));
                     }
                     notifyCheck = false;
                     if (showBadgeNumber) {
@@ -1552,17 +1552,42 @@ public class NotificationsController extends BaseController implements Notificat
                 } else {
                     scheduleNotificationDelay(lastOnlineFromOtherDevice > getConnectionsManager().getCurrentTime());
                 }
-                int pushDialogsCount = pushDialogs.size();
-                AndroidUtilities.runOnUIThread(() -> {
-                    NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.notificationsCountUpdated, currentAccount);
-                    getNotificationCenter().postNotificationName(NotificationCenter.dialogsUnreadCounterChanged, pushDialogsCount);
-                });
+                AndroidUtilities.runOnUIThread(new h34(this, pushDialogs.size(), (byte) 5));
             }
             notifyCheck = false;
             if (showBadgeNumber) {
                 setBadge(getTotalAllUnreadCount());
             }
         });
+    }
+
+    private void postNotificationCounts(int pushDialogsCount) {
+        NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.notificationsCountUpdated, currentAccount);
+        getNotificationCenter().postNotificationName(NotificationCenter.dialogsUnreadCounterChanged, pushDialogsCount);
+    }
+
+    public static void c0(NotificationsController controller, int pushDialogsCount) {
+        controller.postNotificationCounts(pushDialogsCount);
+    }
+
+    public static void G(NotificationsController controller, int pushDialogsCount) {
+        controller.postNotificationCounts(pushDialogsCount);
+    }
+
+    public static void q(NotificationsController controller, int pushDialogsCount) {
+        controller.postNotificationCounts(pushDialogsCount);
+    }
+
+    public static void h(NotificationsController controller, int pushDialogsCount) {
+        controller.postNotificationCounts(pushDialogsCount);
+    }
+
+    public static void o(NotificationsController controller, int pushDialogsCount) {
+        if (controller.total_unread_count == 0) {
+            controller.popupMessages.clear();
+            NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.pushMessagesUpdated);
+        }
+        controller.postNotificationCounts(pushDialogsCount);
     }
 
     public void processLoadedUnreadMessages(m33 dialogs, ArrayList<TLRPC.Message> messages, ArrayList<MessageObject> push, ArrayList<TLRPC.User> users, ArrayList<TLRPC.Chat> chats, ArrayList<TLRPC.EncryptedChat> encryptedChats, Collection<StoryNotification> storyPushes) {
@@ -1761,15 +1786,7 @@ public class NotificationsController extends BaseController implements Notificat
                 Collections.sort(storyPushMessages, Comparator.comparingLong(n -> n.date));
             }
 
-            int pushDialogsCount = pushDialogs.size();
-            AndroidUtilities.runOnUIThread(() -> {
-                if (total_unread_count == 0) {
-                    popupMessages.clear();
-                    NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.pushMessagesUpdated);
-                }
-                NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.notificationsCountUpdated, currentAccount);
-                getNotificationCenter().postNotificationName(NotificationCenter.dialogsUnreadCounterChanged, pushDialogsCount);
-            });
+            AndroidUtilities.runOnUIThread(new h34(this, pushDialogs.size(), (byte) 7));
             showOrUpdateNotification(SystemClock.elapsedRealtime() / 1000 < 60);
 
             if (showBadgeNumber) {

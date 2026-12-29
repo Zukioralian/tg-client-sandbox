@@ -378,6 +378,32 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
         }
     }
 
+    public static void r(MainTabsActivity owner, int index, View view) {
+        owner.onTabClick(index);
+    }
+
+    private void onTabClick(int index) {
+        if (viewPager.isManualScrolling() || viewPager.isTouch()) {
+            return;
+        }
+
+        final int position = tabPositions[index];
+        if (position < 0) {
+            return;
+        }
+
+        if (viewPager.getCurrentPosition() == position) {
+            final BaseFragment fragment = getCurrentVisibleFragment();
+            if (fragment instanceof MainTabsActivity.TabFragmentDelegate) {
+                ((MainTabsActivity.TabFragmentDelegate) fragment).onParentScrollToTop();
+            }
+            return;
+        }
+
+        selectTab(position, true);
+        viewPager.scrollToPosition(position);
+    }
+
     @Override
     public View createView(Context context) {
         super.createView(context);
@@ -410,24 +436,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
         for (final int index : li4.c()) {
             final GlassTabView view = tabs[index];
 
-            tabs[index].setOnClickListener(v -> {
-                if (viewPager.isManualScrolling() || viewPager.isTouch()) {
-                    return;
-                }
-
-                final int position = indexToPosition(index); // News moves Chats: the position is the one now
-
-                if (viewPager.getCurrentPosition() == position) {
-                    final BaseFragment fragment = getCurrentVisibleFragment();
-                    if (fragment instanceof MainTabsActivity.TabFragmentDelegate) {
-                        ((MainTabsActivity.TabFragmentDelegate) fragment).onParentScrollToTop();
-                    }
-                    return;
-                }
-
-                selectTab(position, true);
-                viewPager.scrollToPosition(position);
-            });
+            tabs[index].setOnClickListener(v -> onTabClick(index));
 
             tabsView.addView(tabs[index]);
             tabsView.setViewVisible(view, true, false);

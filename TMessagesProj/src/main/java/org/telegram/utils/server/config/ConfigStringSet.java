@@ -22,6 +22,10 @@ public interface ConfigStringSet extends Config {
     final class Builder extends ConfigBuilder<Builder> {
         private Set<String> defaultValue = Collections.emptySet();
 
+        public Builder(int unused) {
+            this();
+        }
+
         private Builder() {
         }
 

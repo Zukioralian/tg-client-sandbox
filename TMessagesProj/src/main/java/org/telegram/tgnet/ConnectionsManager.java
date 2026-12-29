@@ -813,6 +813,10 @@ public class ConnectionsManager extends BaseController {
         return native_checkProxy(currentAccount, settings.getAddress(), settings.getPort(), settings.getUser(), settings.getPassword(), settings.getSecret(), requestTimeDelegate);
     }
 
+    public static void d(ConnectionsManager owner, ProxySettings settings, int port, RequestTimeDelegate requestTimeDelegate) {
+        owner.checkWebProxyInternal(settings, port, requestTimeDelegate);
+    }
+
     private void checkWebProxyInternal(ProxySettings settings, int port, RequestTimeDelegate requestTimeDelegate) {
         native_checkProxy(currentAccount, "127.0.0.1", port, "", "", settings.getSecret(), requestTimeDelegate);
     }

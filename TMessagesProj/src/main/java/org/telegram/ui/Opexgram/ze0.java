@@ -24,44 +24,44 @@ public final /* synthetic */ class ze0 implements Utilities.Callback {
         ChatActivity chatActivity = this.b;
         switch (b) {
             case 0:
-                chatActivity.lambda$showSuggestionOfferForEditMessage$403((MessageSuggestionParams) obj);
+                ChatActivity.M5(chatActivity, (MessageSuggestionParams) obj);
                 break;
             case 1:
-                chatActivity.lambda$opexgramPageUp$142((Integer) obj);
+                ChatActivity.Y7(chatActivity, (Integer) obj);
                 break;
             case 2:
-                chatActivity.lambda$createView$78((Boolean) obj);
+                ChatActivity.M1(chatActivity, (Boolean) obj);
                 break;
             case 3:
             case 12:
                 chatActivity.showFieldPanelForSuggestionParams((MessageSuggestionParams) obj);
                 break;
             case 4:
-                chatActivity.lambda$openHashtagSearch$414((String) obj);
+                chatActivity.openHashtagSearch((String) obj);
                 break;
             case 5:
-                chatActivity.lambda$didReceivedNotification4$211((TL_stories.TL_premium_boostsStatus) obj);
+                ChatActivity.O0(chatActivity, (TL_stories.TL_premium_boostsStatus) obj);
                 break;
             case 6:
-                chatActivity.lambda$opexgramJumpToStart$143((Integer) obj);
+                ChatActivity.p2(chatActivity, (Integer) obj);
                 break;
             case 7:
-                chatActivity.lambda$createTopicsTabs$107((View) obj);
+                ChatActivity.K6(chatActivity, (View) obj);
                 break;
             case 8:
-                chatActivity.lambda$processSelectedOption$361((Boolean) obj);
+                ChatActivity.H0(chatActivity, (Boolean) obj);
                 break;
             case 9:
-                chatActivity.lambda$didReceivedNotification4$210((ChannelBoostsController.CanApplyBoost) obj);
+                ChatActivity.w7(chatActivity, (ChannelBoostsController.CanApplyBoost) obj);
                 break;
             case 10:
-                chatActivity.lambda$createView$36((Long) obj);
+                ChatActivity.p5(chatActivity, (Long) obj);
                 break;
             case 11:
-                chatActivity.lambda$createView$31((ActionBarMenuItem) obj);
+                ChatActivity.v8(chatActivity, (ActionBarMenuItem) obj);
                 break;
             default:
-                chatActivity.processSelectedOption(((Integer) obj).intValue());
+                ChatActivity.uk(chatActivity, ((Integer) obj).intValue());
                 break;
         }
     }

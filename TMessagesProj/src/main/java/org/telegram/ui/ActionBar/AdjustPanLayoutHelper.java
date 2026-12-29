@@ -140,11 +140,7 @@ public class AdjustPanLayoutHelper {
             return;
         }
         startTransition(previousHeight, contentHeight, isKeyboardVisible);
-        animator.addUpdateListener(animation -> {
-            if (!usingInsetAnimator) {
-                updateTransition((float) animation.getAnimatedValue());
-            }
-        });
+        animator.addUpdateListener(animation -> a(this, animation));
         animator.addListener(new AnimatorListenerAdapter() {
             @Override
             public void onAnimationEnd(Animator animation) {
@@ -453,10 +449,9 @@ public class AdjustPanLayoutHelper {
     }
 
 
-    public /* synthetic */ void lambda$animateHeight$0(ValueAnimator valueAnimator) {
-        if (this.usingInsetAnimator) {
-            return;
+    public static void a(AdjustPanLayoutHelper owner, ValueAnimator animation) {
+        if (!owner.usingInsetAnimator) {
+            owner.updateTransition((float) animation.getAnimatedValue());
         }
-        updateTransition(((Float) valueAnimator.getAnimatedValue()).floatValue());
     }
 }

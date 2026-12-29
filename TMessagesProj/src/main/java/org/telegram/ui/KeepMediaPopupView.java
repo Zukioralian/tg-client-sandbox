@@ -147,19 +147,7 @@ public class KeepMediaPopupView extends ActionBarPopupWindow.ActionBarPopupWindo
 
         for (int i = 0; i < checkItems.size(); i++) {
             int keepMedia = checkItems.get(i).type;
-            checkItems.get(i).item.setOnClickListener(v -> {
-                window.dismiss();
-                if (currentType >= 0) {
-                    cacheByChatsController.setKeepMedia(currentType, keepMedia);
-                    if (callback != null) {
-                        callback.onKeepMediaChange(currentType, keepMedia);
-                    }
-                } else {
-                    if (callback != null) {
-                        callback.onKeepMediaChange(currentType, keepMedia);
-                    }
-                }
-            });
+            checkItems.get(i).item.setOnClickListener(v -> onKeepMediaClick(keepMedia));
         }
 
         description = new LinkSpanDrawable.LinksTextView(context);
@@ -174,6 +162,24 @@ public class KeepMediaPopupView extends ActionBarPopupWindow.ActionBarPopupWindo
 
     }
 
+
+    public static void k(KeepMediaPopupView owner, int keepMedia, View view) {
+        owner.onKeepMediaClick(keepMedia);
+    }
+
+    private void onKeepMediaClick(int keepMedia) {
+        window.dismiss();
+        if (currentType >= 0) {
+            cacheByChatsController.setKeepMedia(currentType, keepMedia);
+            if (callback != null) {
+                callback.onKeepMediaChange(currentType, keepMedia);
+            }
+        } else {
+            if (callback != null) {
+                callback.onKeepMediaChange(currentType, keepMedia);
+            }
+        }
+    }
 
     public void update(int type) {
         currentType = type;

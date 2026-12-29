@@ -692,12 +692,14 @@ public class NotificationCenter {
             //skip
             return;
         }
-        final Runnable runnable = () -> {
-            postNotificationNameInternal(id, false, args);
-            alreadyPostedRunnubles.remove(hash);
-        };
+        final Runnable runnable = new b01(this, id, args, hash, (byte) 7);
         alreadyPostedRunnubles.put(hash, runnable);
         AndroidUtilities.runOnUIThread(runnable, 250);
+    }
+
+    public static void e(NotificationCenter center, int id, Object[] args, int hash) {
+        center.postNotificationNameInternal(id, false, args);
+        center.alreadyPostedRunnubles.remove(hash);
     }
 
     private boolean shouldDebounce(int id, Object[] args) {

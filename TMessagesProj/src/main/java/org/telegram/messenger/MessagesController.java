@@ -6837,10 +6837,7 @@ public class MessagesController extends BaseController implements NotificationCe
                     if (error == null) {
                         final TLRPC.photos_Photos res = (TLRPC.photos_Photos) response;
                         getMessagesStorage().putUsersAndChats(res.users, null, true, true);
-                        AndroidUtilities.runOnUIThread(() -> {
-                            putUsers(res.users, false);
-                            onLoaded(offset, count, res);
-                        });
+                        AndroidUtilities.runOnUIThread(() -> d(this, res, offset, count));
                     }
                 });
             } else {
@@ -6855,29 +6852,44 @@ public class MessagesController extends BaseController implements NotificationCe
                     if (error == null) {
                         TLRPC.messages_Messages messages = (TLRPC.messages_Messages) response;
                         getMessagesStorage().putUsersAndChats(messages.users, messages.chats, true, true);
-                        AndroidUtilities.runOnUIThread(() -> {
-                            putUsers(messages.users, false);
-                            putChats(messages.chats, false);
-                            TLRPC.photos_Photos res = new TLRPC.TL_photos_photos();
-                            res.count = messages.count;
-                            int skipped = 0;
-                            for (int a = 0; a < messages.messages.size(); a++) {
-                                TLRPC.Message message = messages.messages.get(a);
-                                if (message.action == null || !(message.action.photo instanceof TLRPC.TL_photo)) {
-                                    skipped++;
-                                    continue;
-                                }
-                                res.photos.add(message.action.photo);
-                            }
-                            // only when the whole history came in one response, so the count stays the same across pages
-                            if (offset == 0 && messages.messages.size() >= messages.count) {
-                                res.count -= skipped;
-                            }
-                            onLoaded(offset, count, res);
-                        });
+                        AndroidUtilities.runOnUIThread(() -> b(this, messages, offset, count));
                     }
                 });
             }
+        }
+
+        public static void d(DialogPhotos owner, TLRPC.photos_Photos res, int offset, int count) {
+            owner.applyUserPhotos(res, offset, count);
+        }
+
+        private void applyUserPhotos(TLRPC.photos_Photos res, int offset, int count) {
+            putUsers(res.users, false);
+            onLoaded(offset, count, res);
+        }
+
+        public static void b(DialogPhotos owner, TLRPC.messages_Messages messages, int offset, int count) {
+            owner.applyChatPhotos(messages, offset, count);
+        }
+
+        private void applyChatPhotos(TLRPC.messages_Messages messages, int offset, int count) {
+            putUsers(messages.users, false);
+            putChats(messages.chats, false);
+            TLRPC.photos_Photos res = new TLRPC.TL_photos_photos();
+            res.count = messages.count;
+            int skipped = 0;
+            for (int a = 0; a < messages.messages.size(); a++) {
+                TLRPC.Message message = messages.messages.get(a);
+                if (message.action == null || !(message.action.photo instanceof TLRPC.TL_photo)) {
+                    skipped++;
+                    continue;
+                }
+                res.photos.add(message.action.photo);
+            }
+            // only when the whole history came in one response, so the count stays the same across pages
+            if (offset == 0 && messages.messages.size() >= messages.count) {
+                res.count -= skipped;
+            }
+            onLoaded(offset, count, res);
         }
 
         private void onLoaded(int offset, int count, TLRPC.photos_Photos res) {
@@ -23307,25 +23319,31 @@ public static void Y1(org.telegram.messenger.MessagesController p0, org.telegram
             req.max_id = chats.isEmpty() ? 0 : chats.get(chats.size() - 1).id;
             req.limit = first ? 15 : 30;
             final int[] reqId = new int[1];
-            reqId[0] = currentRequestId = ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
-                if (reqId[0] != currentRequestId) return;
-                loading = false;
-                currentRequestId = -1;
-                if (res instanceof TLRPC.messages_Chats) {
-                    final TLRPC.messages_Chats rez = (TLRPC.messages_Chats) res;
-                    MessagesController.getInstance(currentAccount).putChats(rez.chats, false);
+            reqId[0] = currentRequestId = ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> a(this, reqId, res, first)));
+        }
 
-                    if (first) {
-                        chats.clear();
-                    }
-                    chats.addAll(rez.chats);
-                    totalCount = rez instanceof TLRPC.TL_messages_chatsSlice ? rez.count : rez.chats.size();
-                    endReached = chats.size() >= totalCount;
-                } else {
-                    endReached = true;
+        public static void a(CommonChatsList owner, int[] reqId, TLObject res, boolean first) {
+            owner.applyLoadedCommonChats(reqId, res, first);
+        }
+
+        private void applyLoadedCommonChats(int[] reqId, TLObject res, boolean first) {
+            if (reqId[0] != currentRequestId) return;
+            loading = false;
+            currentRequestId = -1;
+            if (res instanceof TLRPC.messages_Chats) {
+                final TLRPC.messages_Chats rez = (TLRPC.messages_Chats) res;
+                MessagesController.getInstance(currentAccount).putChats(rez.chats, false);
+
+                if (first) {
+                    chats.clear();
                 }
-                NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.commonChatsLoaded, dialogId, MessagesController.CommonChatsList.this);
-            }));
+                chats.addAll(rez.chats);
+                totalCount = rez instanceof TLRPC.TL_messages_chatsSlice ? rez.count : rez.chats.size();
+                endReached = chats.size() >= totalCount;
+            } else {
+                endReached = true;
+            }
+            NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.commonChatsLoaded, dialogId, MessagesController.CommonChatsList.this);
         }
 
         public void cancel() {

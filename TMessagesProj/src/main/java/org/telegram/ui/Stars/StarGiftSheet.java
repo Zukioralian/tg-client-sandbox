@@ -6830,18 +6830,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
 
             final TL_stars.getUniqueStarGift req = new TL_stars.getUniqueStarGift();
             req.slug = slug;
-            ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> {
-                if (res instanceof TL_stars.TL_payments_uniqueStarGift) {
-                    final TL_stars.TL_payments_uniqueStarGift r = (TL_stars.TL_payments_uniqueStarGift) res;
-                    MessagesController.getInstance(currentAccount).putUsers(r.users, false);
-                    MessagesController.getInstance(currentAccount).putChats(r.chats, false);
-                    if (r.gift instanceof TL_stars.TL_starGiftUnique) {
-                        AndroidUtilities.runOnUIThread(() -> showLoadedUniqueGift(r));
-                        return;
-                    }
-                }
-                AndroidUtilities.runOnUIThread(() -> showUniqueGiftLoadError(progressDialog, err));
-            });
+            ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> StarGiftSheet.d1(this, progressDialog, res, err));
         } else if (savedStarGift == null && messageObject != null && messageObject.messageOwner != null && messageObject.messageOwner.action instanceof TLRPC.TL_messageActionStarGift) {
             final TLRPC.TL_messageActionStarGift action = (TLRPC.TL_messageActionStarGift) messageObject.messageOwner.action;
             if (action.upgraded) {
@@ -7348,6 +7337,19 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         MessagesController.getInstance(currentAccount).processUpdates(updates, false);
     }
 
+    public static void d1(StarGiftSheet owner, AlertDialog progressDialog, TLObject res, TLRPC.TL_error err) {
+        if (res instanceof TL_stars.TL_payments_uniqueStarGift) {
+            final TL_stars.TL_payments_uniqueStarGift r = (TL_stars.TL_payments_uniqueStarGift) res;
+            MessagesController.getInstance(owner.currentAccount).putUsers(r.users, false);
+            MessagesController.getInstance(owner.currentAccount).putChats(r.chats, false);
+            if (r.gift instanceof TL_stars.TL_starGiftUnique) {
+                AndroidUtilities.runOnUIThread(() -> owner.showLoadedUniqueGift(r));
+                return;
+            }
+        }
+        AndroidUtilities.runOnUIThread(() -> showUniqueGiftLoadError(progressDialog, err));
+    }
+
     public void showLoadedUniqueGift(TL_stars.TL_payments_uniqueStarGift result) {
         slugStarGift = (TL_stars.TL_starGiftUnique) result.gift;
         set(slugStarGift, false);
@@ -7394,6 +7396,14 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         )).ignoreDetach().show();
     }
 
+    public static void L3(TLObject res, TLRPC.TL_error err, TL_stars.InputSavedStarGift inputStarGift, StarGiftSheet owner) {
+        if (res instanceof TLRPC.Updates) {
+            MessagesController.getInstance(owner.currentAccount).putUsers(((TLRPC.Updates) res).users, false);
+            MessagesController.getInstance(owner.currentAccount).putChats(((TLRPC.Updates) res).chats, false);
+        }
+        AndroidUtilities.runOnUIThread(new js5(owner, (Object) err, res, inputStarGift, (byte) 7));
+    }
+
     private void doUpgrade() {
         if (button.isLoading()) return;
 
@@ -7427,28 +7437,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
             final TL_stars.upgradeStarGift req = new TL_stars.upgradeStarGift();
             req.keep_original_details = checkbox.isChecked();
             req.stargift = inputStarGift;
-            ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> {
-                if (res instanceof TLRPC.Updates) {
-                    MessagesController.getInstance(currentAccount).putUsers(((TLRPC.Updates) res).users, false);
-                    MessagesController.getInstance(currentAccount).putChats(((TLRPC.Updates) res).chats, false);
-                }
-                AndroidUtilities.runOnUIThread(() -> {
-                    if (err != null || !(res instanceof TLRPC.Updates)) {
-                        getBulletinFactory()
-                            .showForError(err);
-                        return;
-                    }
-
-                    upgradedOnce = true;
-                    upgrade_form = null;
-                    applyNewGiftFromUpdates(inputStarGift, (TLRPC.Updates) res, () -> {
-                        button.setLoading(false);
-                        switchPage(PAGE_INFO, true);
-                    });
-
-                    Utilities.stageQueue.postRunnable(() -> applyUpgradeUpdates((TLRPC.Updates) res));
-                });
-            });
+            ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> StarGiftSheet.L3(res, err, inputStarGift, this));
         } else {
 
             StarsController s = StarsController.getInstance(currentAccount);

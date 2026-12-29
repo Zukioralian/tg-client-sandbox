@@ -330,6 +330,10 @@ public class TableModel {
         return true;
     }
 
+    public static int a(Object[] item) {
+        return (Integer) item[1];
+    }
+
     public boolean unmergeCell(TL_iv.pageTableCell anchorCell) {
         if (anchorCell == null) return false;
         int anchorR = anchorRowOf(anchorCell);
@@ -361,7 +365,7 @@ public class TableModel {
                 applyPlainText(nc, "");
                 items.add(new Object[] { nc, cc });
             }
-            Collections.sort(items, Comparator.comparingInt(a -> (int) a[1]));
+            Collections.sort(items, Comparator.comparingInt(TableModel::a));
             row.cells.clear();
             for (Object[] item : items) row.cells.add((TL_iv.pageTableCell) item[0]);
         }

@@ -4824,6 +4824,44 @@ public class PassportActivity extends BaseFragment implements NotificationCenter
         }
     }
 
+    public static void n(PassportActivity owner, int type, View view) {
+        owner.onDocumentClick(type, view);
+    }
+
+    private void onDocumentClick(int type, View v) {
+        uploadingFileType = type;
+        if (type == UPLOADING_TYPE_SELFIE) {
+            currentPhotoViewerLayout = selfieLayout;
+        } else if (type == UPLOADING_TYPE_TRANSLATION) {
+            currentPhotoViewerLayout = translationLayout;
+        } else if (type == UPLOADING_TYPE_FRONT) {
+            currentPhotoViewerLayout = frontLayout;
+        } else if (type == UPLOADING_TYPE_REVERSE) {
+            currentPhotoViewerLayout = reverseLayout;
+        } else {
+            currentPhotoViewerLayout = documentsLayout;
+        }
+        SecureDocument document1 = (SecureDocument) v.getTag();
+        PhotoViewer.getInstance().setParentActivity(this);
+        if (type == UPLOADING_TYPE_SELFIE) {
+            ArrayList<SecureDocument> arrayList = new ArrayList<>();
+            arrayList.add(selfieDocument);
+            PhotoViewer.getInstance().openPhoto(arrayList, 0, provider);
+        } else if (type == UPLOADING_TYPE_FRONT) {
+            ArrayList<SecureDocument> arrayList = new ArrayList<>();
+            arrayList.add(frontDocument);
+            PhotoViewer.getInstance().openPhoto(arrayList, 0, provider);
+        } else if (type == UPLOADING_TYPE_REVERSE) {
+            ArrayList<SecureDocument> arrayList = new ArrayList<>();
+            arrayList.add(reverseDocument);
+            PhotoViewer.getInstance().openPhoto(arrayList, 0, provider);
+        } else if (type == UPLOADING_TYPE_DOCUMENTS) {
+            PhotoViewer.getInstance().openPhoto(documents, documents.indexOf(document1), provider);
+        } else {
+            PhotoViewer.getInstance().openPhoto(translationDocuments, translationDocuments.indexOf(document1), provider);
+        }
+    }
+
     private void addDocumentView(final SecureDocument document, final int type) {
         if (type == UPLOADING_TYPE_SELFIE) {
             selfieDocument = document;
@@ -4898,39 +4936,7 @@ public class PassportActivity extends BaseFragment implements NotificationCenter
         }
 
         cell.setTextAndValueAndImage(text, value, document);
-        cell.setOnClickListener(v -> {
-            uploadingFileType = type;
-            if (type == UPLOADING_TYPE_SELFIE) {
-                currentPhotoViewerLayout = selfieLayout;
-            } else if (type == UPLOADING_TYPE_TRANSLATION) {
-                currentPhotoViewerLayout = translationLayout;
-            } else if (type == UPLOADING_TYPE_FRONT) {
-                currentPhotoViewerLayout = frontLayout;
-            } else if (type == UPLOADING_TYPE_REVERSE) {
-                currentPhotoViewerLayout = reverseLayout;
-            } else {
-                currentPhotoViewerLayout = documentsLayout;
-            }
-            SecureDocument document1 = (SecureDocument) v.getTag();
-            PhotoViewer.getInstance().setParentActivity(PassportActivity.this);
-            if (type == UPLOADING_TYPE_SELFIE) {
-                ArrayList<SecureDocument> arrayList = new ArrayList<>();
-                arrayList.add(selfieDocument);
-                PhotoViewer.getInstance().openPhoto(arrayList, 0, provider);
-            } else if (type == UPLOADING_TYPE_FRONT) {
-                ArrayList<SecureDocument> arrayList = new ArrayList<>();
-                arrayList.add(frontDocument);
-                PhotoViewer.getInstance().openPhoto(arrayList, 0, provider);
-            } else if (type == UPLOADING_TYPE_REVERSE) {
-                ArrayList<SecureDocument> arrayList = new ArrayList<>();
-                arrayList.add(reverseDocument);
-                PhotoViewer.getInstance().openPhoto(arrayList, 0, provider);
-            } else if (type == UPLOADING_TYPE_DOCUMENTS) {
-                PhotoViewer.getInstance().openPhoto(documents, documents.indexOf(document1), provider);
-            } else {
-                PhotoViewer.getInstance().openPhoto(translationDocuments, translationDocuments.indexOf(document1), provider);
-            }
-        });
+        cell.setOnClickListener(v -> onDocumentClick(type, v));
         cell.setOnLongClickListener(v -> {
             AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
             if (type == UPLOADING_TYPE_SELFIE) {

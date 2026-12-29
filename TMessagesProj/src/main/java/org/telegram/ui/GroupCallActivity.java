@@ -5685,10 +5685,7 @@ public class GroupCallActivity extends BottomSheet implements NotificationCenter
                         }
                         accountInstance.getMessagesController().processUpdates(updates, false);
                     } else {
-                        AndroidUtilities.runOnUIThread(() -> {
-                            accountInstance.getNotificationCenter().postNotificationName(NotificationCenter.needShowAlert, 6, error.text);
-                            dismiss();
-                        });
+                        AndroidUtilities.runOnUIThread(() -> w0(GroupCallActivity.this, error));
                     }
                 }, ConnectionsManager.RequestFlagFailOnServerErrors);
             });
@@ -5979,6 +5976,35 @@ public class GroupCallActivity extends BottomSheet implements NotificationCenter
         return menuItemsContainer;
     }
 
+    public static void w0(GroupCallActivity owner, TLRPC.TL_error error) {
+        owner.accountInstance.getNotificationCenter().postNotificationName(NotificationCenter.needShowAlert, 6, error.text);
+        owner.dismiss();
+    }
+
+    public static void o0(GroupCallActivity owner, ArrayList<ChatObject.VideoParticipant> activeSinks) {
+        owner.removeDetachedSinks(activeSinks);
+    }
+
+    private void removeDetachedSinks(ArrayList<ChatObject.VideoParticipant> activeSinks) {
+        for (int i = 0; i < attachedRenderers.size(); i++) {
+            if (attachedRenderers.get(i).participant != null) {
+                activeSinks.remove(attachedRenderers.get(i).participant);
+            }
+        }
+        for (int i = 0; i < activeSinks.size(); i++) {
+            ChatObject.VideoParticipant participant = activeSinks.get(i);
+            if (participant.participant.self) {
+                if (VoIPService.getSharedInstance() != null) {
+                    VoIPService.getSharedInstance().setLocalSink(null, participant.presentation);
+                }
+            } else {
+                if (VoIPService.getSharedInstance() != null) {
+                    VoIPService.getSharedInstance().removeRemoteSink(participant.participant, participant.presentation);
+                }
+            }
+        }
+    }
+
     public void fullscreenFor(ChatObject.VideoParticipant videoParticipant) {
         if (videoParticipant == null) {
             parentActivity.setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED);
@@ -6048,25 +6074,7 @@ public class GroupCallActivity extends BottomSheet implements NotificationCenter
                 tabletGridAdapter.setVisibility(tabletVideoGridView, false, false);
 
                 if (!activeSinks.isEmpty()) {
-                    AndroidUtilities.runOnUIThread(() -> {
-                        for (int i = 0; i < attachedRenderers.size(); i++) {
-                            if (attachedRenderers.get(i).participant != null) {
-                                activeSinks.remove(attachedRenderers.get(i).participant);
-                            }
-                        }
-                        for (int i = 0; i < activeSinks.size(); i++) {
-                            ChatObject.VideoParticipant participant = activeSinks.get(i);
-                            if (participant.participant.self) {
-                                if (VoIPService.getSharedInstance() != null) {
-                                    VoIPService.getSharedInstance().setLocalSink(null, participant.presentation);
-                                }
-                            } else {
-                                if (VoIPService.getSharedInstance() != null) {
-                                    VoIPService.getSharedInstance().removeRemoteSink(participant.participant, participant.presentation);
-                                }
-                            }
-                        }
-                    });
+                    AndroidUtilities.runOnUIThread(() -> removeDetachedSinks(activeSinks));
                 }
             }
             boolean updateScroll = !renderersContainer.inFullscreenMode;
@@ -6730,6 +6738,26 @@ public class GroupCallActivity extends BottomSheet implements NotificationCenter
     }
 
 
+    public static void S0(GroupCallActivity owner, long id, AlertDialog[] progressDialog, TLRPC.User user) {
+        owner.onUserInvitedToCall(id, progressDialog, user);
+    }
+
+    private void onUserInvitedToCall(long id, AlertDialog[] progressDialog, TLRPC.User user) {
+        if (call != null && !delayedGroupCallUpdated) {
+            call.addInvitedUser(id);
+            applyCallParticipantUpdates(true);
+            if (groupVoipInviteAlert != null) {
+                groupVoipInviteAlert.dismiss();
+            }
+            try {
+                progressDialog[0].dismiss();
+            } catch (Throwable ignore) {
+            }
+            progressDialog[0] = null;
+            getUndoView().showWithAction(0, UndoView.ACTION_VOIP_INVITED, user, currentChat, null, null);
+        }
+    }
+
     private void inviteUserToCall(long id, boolean shouldAdd) {
         if (call == null) {
             return;
@@ -6748,22 +6776,7 @@ public class GroupCallActivity extends BottomSheet implements NotificationCenter
         int requestId = accountInstance.getConnectionsManager().sendRequest(req, (response, error) -> {
             if (response != null) {
                 accountInstance.getMessagesController().processUpdates((TLRPC.Updates) response, false);
-                AndroidUtilities.runOnUIThread(() -> {
-                    if (call != null && !delayedGroupCallUpdated) {
-                        call.addInvitedUser(id);
-                        applyCallParticipantUpdates(true);
-                        if (groupVoipInviteAlert != null) {
-                            groupVoipInviteAlert.dismiss();
-                        }
-                        try {
-                            progressDialog[0].dismiss();
-                        } catch (Throwable ignore) {
-
-                        }
-                        progressDialog[0] = null;
-                        getUndoView().showWithAction(0, UndoView.ACTION_VOIP_INVITED, user, currentChat, null, null);
-                    }
-                });
+                AndroidUtilities.runOnUIThread(() -> onUserInvitedToCall(id, progressDialog, user));
             } else {
                 AndroidUtilities.runOnUIThread(() -> {
                     try {

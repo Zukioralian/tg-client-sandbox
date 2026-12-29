@@ -30,7 +30,6 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
 import org.telegram.ui.Opexgram.c16;
-import org.telegram.ui.Opexgram.ce;
 import org.telegram.ui.Opexgram.dt3;
 import org.telegram.ui.Opexgram.dz;
 import org.telegram.ui.Opexgram.ek7;
@@ -52,6 +51,11 @@ public class StoriesStorage {
         this.currentAccount = currentAccount;
         storage = MessagesStorage.getInstance(currentAccount);
 
+    }
+
+    public static int o(TL_stories.PeerStories peer) {
+        ArrayList<TL_stories.StoryItem> stories = peer.stories;
+        return -stories.get(stories.size() - 1).date;
     }
 
     public void getAllStories(Utilities.Callback<TL_stories.TL_stories_allStories> consumer) {
@@ -148,7 +152,7 @@ public class StoriesStorage {
 
                 Collections.sort(userStories.stories, StoriesController.storiesComparator);
             }
-            Collections.sort(storiesResponse.peer_stories, Comparator.comparingInt(o -> -o.stories.get(o.stories.size() - 1).date));
+            Collections.sort(storiesResponse.peer_stories, Comparator.comparingInt(StoriesStorage::o));
 
             AndroidUtilities.runOnUIThread(() -> consumer.run(storiesResponse));
         });

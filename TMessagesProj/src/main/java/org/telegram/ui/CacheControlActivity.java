@@ -310,36 +310,38 @@ public class CacheControlActivity extends BaseFragment implements NotificationCe
             }
             return;
         }
-        Utilities.cacheClearQueue.postRunnable(() -> {
-            File path;
-            ArrayList<File> storageDirs = AndroidUtilities.getRootDirs();
-            String dir = (path = storageDirs.get(0)).getAbsolutePath();
-            if (!TextUtils.isEmpty(SharedConfig.storageCacheDir)) {
-                for (int a = 0, N = storageDirs.size(); a < N; a++) {
-                    File file = storageDirs.get(a);
-                    if (file.getAbsolutePath().startsWith(SharedConfig.storageCacheDir) && file.canWrite()) {
-                        path = file;
-                        break;
-                    }
+        Utilities.cacheClearQueue.postRunnable(new b70(onDone, (byte) 0));
+    }
+
+    public static void A(Utilities.Callback2<Long, Long> onDone) {
+        ArrayList<File> storageDirs = AndroidUtilities.getRootDirs();
+        File path = storageDirs.get(0);
+        path.getAbsolutePath();
+        if (!TextUtils.isEmpty(SharedConfig.storageCacheDir)) {
+            for (int a = 0, N = storageDirs.size(); a < N; a++) {
+                File file = storageDirs.get(a);
+                if (file.getAbsolutePath().startsWith(SharedConfig.storageCacheDir) && file.canWrite()) {
+                    path = file;
+                    break;
                 }
             }
-            try {
-                StatFs stat = new StatFs(path.getPath());
-                final long blockSize = stat.getBlockSizeLong();
-                final long availableBlocks = stat.getAvailableBlocksLong();
-                final long blocksTotal = stat.getBlockCountLong();
+        }
+        try {
+            StatFs stat = new StatFs(path.getPath());
+            final long blockSize = stat.getBlockSizeLong();
+            final long availableBlocks = stat.getAvailableBlocksLong();
+            final long blocksTotal = stat.getBlockCountLong();
 
-                AndroidUtilities.runOnUIThread(() -> {
-                    lastDeviceTotalSize = blocksTotal * blockSize;
-                    lastDeviceTotalFreeSize = availableBlocks * blockSize;
-                    if (onDone != null) {
-                        onDone.run(lastDeviceTotalSize, lastDeviceTotalFreeSize);
-                    }
-                });
-            } catch (Exception e) {
-                FileLog.e(e);
-            }
-        });
+            AndroidUtilities.runOnUIThread(() -> {
+                lastDeviceTotalSize = blocksTotal * blockSize;
+                lastDeviceTotalFreeSize = availableBlocks * blockSize;
+                if (onDone != null) {
+                    onDone.run(lastDeviceTotalSize, lastDeviceTotalFreeSize);
+                }
+            });
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
     }
 
     @Override

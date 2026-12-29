@@ -15,31 +15,29 @@ public final /* synthetic */ class jo6 implements RequestDelegate {
         this.b = twoStepVerificationActivity;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        TwoStepVerificationActivity twoStepVerificationActivity = this.b;
-        switch (b) {
+    @Override
+    public final void run(TLObject response, TLRPC.TL_error error) {
+        switch (a) {
             case 0:
-                twoStepVerificationActivity.lambda$resetPassword$13(tLObject, tL_error);
+                TwoStepVerificationActivity.p(error, response, b);
                 break;
             case 1:
-                twoStepVerificationActivity.lambda$onPasswordForgot$15(tLObject, tL_error);
+                TwoStepVerificationActivity.M(error, response, b);
                 break;
             case 2:
-                twoStepVerificationActivity.lambda$cancelPasswordReset$9(tLObject, tL_error);
+                TwoStepVerificationActivity.D(error, response, b);
                 break;
             case 3:
-                twoStepVerificationActivity.lambda$clearPassword$22(tLObject, tL_error);
+                TwoStepVerificationActivity.F(error, response, b);
                 break;
             case 4:
-                twoStepVerificationActivity.lambda$clearPassword$26(tLObject, tL_error);
+                TwoStepVerificationActivity.f(error, response, b);
                 break;
             case 5:
-                twoStepVerificationActivity.lambda$processDone$32(tLObject, tL_error);
+                TwoStepVerificationActivity.I(error, response, b);
                 break;
             default:
-                twoStepVerificationActivity.lambda$clearPassword$24(tLObject, tL_error);
+                TwoStepVerificationActivity.A(error, response, b);
                 break;
         }
     }

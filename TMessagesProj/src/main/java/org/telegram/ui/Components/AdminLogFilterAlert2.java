@@ -27,7 +27,6 @@ import org.telegram.ui.Stories.recorder.ButtonWithCounterView;
 
 import java.util.ArrayList;
 import android.view.ViewGroup;
-import org.telegram.ui.Opexgram.e7;
 import org.telegram.ui.Opexgram.m33;
 import org.telegram.ui.Opexgram.x93;
 import org.telegram.ui.Opexgram.yc1;
@@ -209,22 +208,27 @@ public class AdminLogFilterAlert2 extends BottomSheetWithRecyclerListView {
     }
 
     private View.OnClickListener getGroupClick(int a) {
-        return v -> {
-//            saveScrollPosition();
-            switch (a) {
-                case 0:
-                    sectionMembersExpanded = !sectionMembersExpanded;
-                    break;
-                case 1:
-                    sectionSettingsExpanded = !sectionSettingsExpanded;
-                    break;
-                case 2:
-                    sectionMessagesExpanded = !sectionMessagesExpanded;
-                    break;
-            }
-            adapter.update(true);
-            applyScrolledPosition();
-        };
+        return v -> onGroupClick(a);
+    }
+
+    public static void m0(AdminLogFilterAlert2 owner, int section, View view) {
+        owner.onGroupClick(section);
+    }
+
+    private void onGroupClick(int section) {
+        switch (section) {
+            case 0:
+                sectionMembersExpanded = !sectionMembersExpanded;
+                break;
+            case 1:
+                sectionSettingsExpanded = !sectionSettingsExpanded;
+                break;
+            case 2:
+                sectionMessagesExpanded = !sectionMessagesExpanded;
+                break;
+        }
+        adapter.update(true);
+        applyScrolledPosition();
     }
 
     public void fillItems(ArrayList<UItem> items, UniversalAdapter adapter) {

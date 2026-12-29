@@ -577,18 +577,24 @@ public class ChatObject {
             req.call = getInputGroupCall();
             req.offset = nextLoadOffset != null ? nextLoadOffset : "";
             req.limit = isConference ? currentAccount.getMessagesController().config.conferenceCallSizeLimit.get() : 20;
-            currentAccount.getConnectionsManager().sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
-                loadingMembers = false;
-                if (fromBegin) {
-                    reloadingMembers = false;
-                }
-                if (response != null) {
-                    TL_phone.groupParticipants groupParticipants = (TL_phone.groupParticipants) response;
-                    currentAccount.getMessagesController().putUsers(groupParticipants.users, false);
-                    currentAccount.getMessagesController().putChats(groupParticipants.chats, false);
-                    onParticipantsLoad(groupParticipants.participants, fromBegin, req.offset, groupParticipants.next_offset, groupParticipants.version, groupParticipants.count);
-                }
-            }));
+            currentAccount.getConnectionsManager().sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> h(this, fromBegin, response, req)));
+        }
+
+        public static void h(Call owner, boolean fromBegin, TLObject response, TL_phone.getGroupParticipants req) {
+            owner.applyLoadedMembers(fromBegin, response, req);
+        }
+
+        private void applyLoadedMembers(boolean fromBegin, TLObject response, TL_phone.getGroupParticipants req) {
+            loadingMembers = false;
+            if (fromBegin) {
+                reloadingMembers = false;
+            }
+            if (response != null) {
+                TL_phone.groupParticipants groupParticipants = (TL_phone.groupParticipants) response;
+                currentAccount.getMessagesController().putUsers(groupParticipants.users, false);
+                currentAccount.getMessagesController().putChats(groupParticipants.chats, false);
+                onParticipantsLoad(groupParticipants.participants, fromBegin, req.offset, groupParticipants.next_offset, groupParticipants.version, groupParticipants.count);
+            }
         }
 
         private void setParticiapantsVolume() {

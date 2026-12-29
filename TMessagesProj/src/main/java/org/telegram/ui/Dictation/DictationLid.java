@@ -28,7 +28,6 @@ import org.telegram.ui.Opexgram.ar0;
 import org.telegram.ui.Opexgram.i51;
 import org.telegram.ui.Opexgram.io;
 import org.telegram.ui.Opexgram.n4;
-import org.telegram.ui.Opexgram.rs0;
 import org.telegram.ui.Opexgram.v8;
 import java.util.Arrays;
 import java.util.concurrent.Callable;
@@ -178,14 +177,7 @@ public final class DictationLid {
                 final TLRPC.TL_transcriptionModel entry = DictationModels.find(DictationModels.fresh(), DictationModels.LID);
                 if (entry == null && !f.exists()) FileLog.d("Dictation: tinylid: not on the server");
                 if (DictationModels.hasUpdate(entry, f)) FileLog.d("Dictation: tinylid: a newer model on the server, updating");
-                final int r = DictationModels.download(entry, f, true, (read, total) -> {
-                    DictationAsr.missingProgress(FILE_NAME, read, total);
-                    final long now = SystemClock.elapsedRealtime();
-                    if (now - lastNotify[0] > 100) {
-                        lastNotify[0] = now;
-                        DictationAsr.notifyChanged();
-                    }
-                });
+                final int r = DictationModels.download(entry, f, true, (read, total) -> f(lastNotify, read, total));
                 if (r >= 0) prefs.edit().putLong("tinylid_checked", System.currentTimeMillis()).apply();
                 if (r > 0) {
                     loadStarted = true;
@@ -220,6 +212,15 @@ public final class DictationLid {
             model = 0;
             if (m != 0) nativeFree(m);
         });
+    }
+
+    public static void f(long[] lastNotify, long read, long total) {
+        DictationAsr.missingProgress(FILE_NAME, read, total);
+        final long now = SystemClock.elapsedRealtime();
+        if (now - lastNotify[0] > 100) {
+            lastNotify[0] = now;
+            DictationAsr.notifyChanged();
+        }
     }
 
     public static boolean isReady() {

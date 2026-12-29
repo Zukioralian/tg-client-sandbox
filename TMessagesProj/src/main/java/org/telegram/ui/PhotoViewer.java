@@ -6855,76 +6855,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
             final long time = coverEditor.getTime();
             final String coverPath = getTempFileAbsolutePath();
             coverEditor.button.setLoading(true);
-            Utilities.globalQueue.postRunnable(() -> {
-
-                final Utilities.Callback<Bitmap> onFrame = frame -> {
-                    if (frame == null) {
-                        AndroidUtilities.runOnUIThread(() -> {
-                            coverEditor.button.setLoading(false);
-                            switchToEditMode(EDIT_MODE_NONE);
-                        });
-                        return;
-                    }
-
-                    try {
-                        FileOutputStream stream = new FileOutputStream(new File(coverPath));
-                        frame.compress(Bitmap.CompressFormat.JPEG, 90, stream);
-                        stream.close();
-                    } catch (Exception e) {
-                        FileLog.e(e);
-                        AndroidUtilities.runOnUIThread(() -> {
-                            coverEditor.button.setLoading(false);
-                            switchToEditMode(EDIT_MODE_NONE);
-                        });
-                        return;
-                    }
-                    final Bitmap bitmap = Bitmap.createBitmap(dp(26), dp(26), Bitmap.Config.ARGB_8888);
-                    final Canvas canvas = new Canvas(bitmap);
-                    final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
-                    canvas.translate(bitmap.getWidth() / 2.0f, bitmap.getHeight() / 2.0f);
-                    final float scale = Math.max((float) bitmap.getWidth() / frame.getWidth(), (float) bitmap.getHeight() / frame.getHeight());
-                    canvas.scale(scale, scale);
-                    canvas.drawBitmap(frame, -frame.getWidth() / 2.0f, -frame.getHeight() / 2.0f, paint);
-                    AndroidUtilities.runOnUIThread(() -> {
-                        if (entry.coverPath != null) {
-                            try {
-                                new File(entry.coverPath).delete();
-                            } catch (Exception e) {
-                                FileLog.e(e);
-                            }
-                        }
-                        entry.coverSavedPosition = time;
-                        entry.coverPath = coverPath;
-                        entry.coverPhoto = null;
-                        entry.coverPhotoParentObject = null;
-                        coverEditor.button.setLoading(false);
-                        if (placeProvider != null) {
-                            placeProvider.updatePhotoAtIndex(currentIndex);
-                        }
-                        if (editCoverButton != null) {
-                            editCoverButton.setImage(bitmap);
-                        }
-                        switchToEditMode(EDIT_MODE_NONE);
-                        if (!checkImageView.isChecked()) {
-                            checkImageView.callOnClick();
-                        }
-                    });
-                };
-
-                if (usedSurfaceView) {
-                    Bitmap toBitmap = Bitmap.createBitmap(videoSurfaceView.getWidth(), videoSurfaceView.getHeight(), Bitmap.Config.ARGB_8888);
-                    AndroidUtilities.getBitmapFromSurface(videoSurfaceView, toBitmap, () -> {
-                        onFrame.run(toBitmap);
-                    });
-                } else {
-                    Bitmap src = videoTextureView.getBitmap(videoTextureView.getWidth(), videoTextureView.getHeight());
-                    if (src == null) {
-                        onFrame.run(SendMessagesHelper.createVideoThumbnailAtTime(entry.path, time, null, true));
-                    } else {
-                        onFrame.run(src);
-                    }
-                }
-            });
+            Utilities.globalQueue.postRunnable(() -> captureVideoCover(coverPath, entry, time));
         });
         coverEditor.setOnGalleryImage(fromEntry -> {
             if (coverEditor.button.isLoading() || currentIndex < 0 || currentIndex >= imagesArrLocals.size() || !(imagesArrLocals.get(currentIndex) instanceof MediaController.PhotoEntry)) {
@@ -8227,6 +8158,80 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
         textSelectionHelper.setInvalidateParent();
 
         animatorPollAttachButtonsVisibility.setValue(false, false);
+    }
+
+    public static void u(PhotoViewer viewer, String coverPath, MediaController.PhotoEntry entry, long time) {
+        viewer.captureVideoCover(coverPath, entry, time);
+    }
+
+    private void captureVideoCover(String coverPath, MediaController.PhotoEntry entry, long time) {
+        final Utilities.Callback<Bitmap> onFrame = frame -> {
+            if (frame == null) {
+                AndroidUtilities.runOnUIThread(() -> {
+                    coverEditor.button.setLoading(false);
+                    switchToEditMode(EDIT_MODE_NONE);
+                });
+                return;
+            }
+
+            try {
+                FileOutputStream stream = new FileOutputStream(new File(coverPath));
+                frame.compress(Bitmap.CompressFormat.JPEG, 90, stream);
+                stream.close();
+            } catch (Exception e) {
+                FileLog.e(e);
+                AndroidUtilities.runOnUIThread(() -> {
+                    coverEditor.button.setLoading(false);
+                    switchToEditMode(EDIT_MODE_NONE);
+                });
+                return;
+            }
+            final Bitmap bitmap = Bitmap.createBitmap(dp(26), dp(26), Bitmap.Config.ARGB_8888);
+            final Canvas canvas = new Canvas(bitmap);
+            final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
+            canvas.translate(bitmap.getWidth() / 2.0f, bitmap.getHeight() / 2.0f);
+            final float scale = Math.max((float) bitmap.getWidth() / frame.getWidth(), (float) bitmap.getHeight() / frame.getHeight());
+            canvas.scale(scale, scale);
+            canvas.drawBitmap(frame, -frame.getWidth() / 2.0f, -frame.getHeight() / 2.0f, paint);
+            AndroidUtilities.runOnUIThread(() -> {
+                if (entry.coverPath != null) {
+                    try {
+                        new File(entry.coverPath).delete();
+                    } catch (Exception e) {
+                        FileLog.e(e);
+                    }
+                }
+                entry.coverSavedPosition = time;
+                entry.coverPath = coverPath;
+                entry.coverPhoto = null;
+                entry.coverPhotoParentObject = null;
+                coverEditor.button.setLoading(false);
+                if (placeProvider != null) {
+                    placeProvider.updatePhotoAtIndex(currentIndex);
+                }
+                if (editCoverButton != null) {
+                    editCoverButton.setImage(bitmap);
+                }
+                switchToEditMode(EDIT_MODE_NONE);
+                if (!checkImageView.isChecked()) {
+                    checkImageView.callOnClick();
+                }
+            });
+        };
+
+        if (usedSurfaceView) {
+            Bitmap toBitmap = Bitmap.createBitmap(videoSurfaceView.getWidth(), videoSurfaceView.getHeight(), Bitmap.Config.ARGB_8888);
+            AndroidUtilities.getBitmapFromSurface(videoSurfaceView, toBitmap, () -> {
+                onFrame.run(toBitmap);
+            });
+        } else {
+            Bitmap src = videoTextureView.getBitmap(videoTextureView.getWidth(), videoTextureView.getHeight());
+            if (src == null) {
+                onFrame.run(SendMessagesHelper.createVideoThumbnailAtTime(entry.path, time, null, true));
+            } else {
+                onFrame.run(src);
+            }
+        }
     }
 
     public void invalidateAllGlassAttachedViews() {

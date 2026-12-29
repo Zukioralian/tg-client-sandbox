@@ -119,7 +119,6 @@ import org.telegram.ui.Opexgram.kc5;
 import org.telegram.ui.Opexgram.kj;
 import org.telegram.ui.Opexgram.me1;
 import org.telegram.ui.Opexgram.q95;
-import org.telegram.ui.Opexgram.rs0;
 import org.telegram.ui.Opexgram.to4;
 import org.telegram.ui.Opexgram.v95;
 import org.telegram.ui.Opexgram.w80;
@@ -343,12 +342,7 @@ public class DialogStoriesCell extends FrameLayout implements NotificationCenter
             openStoryForCell(cell, false);
         };
         recyclerListView.setOnItemClickListener(itemClickListener);
-        recyclerListView.setOnItemLongClickListener((view, position) -> {
-            if (collapsedProgress == 0 && overscrollProgress == 0) {
-                onUserLongPressed(view, ((StoryCell) view).dialogId);
-            }
-            return false;
-        });
+        recyclerListView.setOnItemLongClickListener(this::onStoryLongClick);
 
         recyclerListView.setAdapter(adapter);
         addView(recyclerListView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, 0, 0, FAKE_TOP_PADDING, 0, 0));
@@ -1290,6 +1284,17 @@ public class DialogStoriesCell extends FrameLayout implements NotificationCenter
         if (layoutManager.findFirstVisibleItemPosition() != 0) {
             recyclerListView.smoothScrollToPosition(0);
             return true;
+        }
+        return false;
+    }
+
+    public static boolean e(DialogStoriesCell owner, View view, int position) {
+        return owner.onStoryLongClick(view, position);
+    }
+
+    private boolean onStoryLongClick(View view, int position) {
+        if (collapsedProgress == 0 && overscrollProgress == 0) {
+            onUserLongPressed(view, ((StoryCell) view).dialogId);
         }
         return false;
     }

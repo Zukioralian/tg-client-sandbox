@@ -7,9 +7,22 @@ import android.view.View;
 
 import org.telegram.messenger.AndroidUtilities;
 
+import java.util.ArrayList;
+
 public class ContactsWidgetConfigActivity extends ExternalActionActivity {
 
     private int creatingAppWidgetId = AppWidgetManager.INVALID_APPWIDGET_ID;
+
+    public static void o(ContactsWidgetConfigActivity owner, ArrayList<Long> dialogs) {
+        owner.onWidgetConfigured(dialogs);
+    }
+
+    private void onWidgetConfigured(ArrayList<Long> dialogs) {
+        Intent resultValue = new Intent();
+        resultValue.putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, creatingAppWidgetId);
+        setResult(RESULT_OK, resultValue);
+        finish();
+    }
 
     @Override
     protected boolean handleIntent(Intent intent, boolean isNew, boolean restore, boolean fromPassword, int intentAccount, int state) {
@@ -26,12 +39,7 @@ public class ContactsWidgetConfigActivity extends ExternalActionActivity {
             args.putInt("dialogsType", DialogsActivity.DIALOGS_TYPE_WIDGET);
             args.putBoolean("allowSwitchAccount", true);
             EditWidgetActivity fragment = new EditWidgetActivity(EditWidgetActivity.TYPE_CONTACTS, creatingAppWidgetId);
-            fragment.setDelegate(dialogs -> {
-                Intent resultValue = new Intent();
-                resultValue.putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, creatingAppWidgetId);
-                setResult(RESULT_OK, resultValue);
-                finish();
-            });
+            fragment.setDelegate(this::onWidgetConfigured);
 
             if (AndroidUtilities.isTablet()) {
                 if (layersActionBarLayout.getFragmentStack().isEmpty()) {

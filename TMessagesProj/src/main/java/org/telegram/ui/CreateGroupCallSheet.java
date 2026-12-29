@@ -49,7 +49,6 @@ import java.util.HashSet;
 import android.view.View;
 import org.telegram.ui.Opexgram.i80;
 import org.telegram.ui.Opexgram.js0;
-import org.telegram.ui.Opexgram.rs0;
 import org.telegram.ui.Opexgram.x93;
 import org.telegram.ui.Opexgram.yc1;
 import org.telegram.messenger.LocaleController;
@@ -120,28 +119,7 @@ public class CreateGroupCallSheet extends BottomSheetWithRecyclerListView {
         itemAnimator.setInterpolator(CubicBezierInterpolator.EASE_OUT_QUINT);
         itemAnimator.setDurations(350);
         recyclerListView.setItemAnimator(itemAnimator);
-        recyclerListView.setOnItemClickListener((view, position, x, y) -> {
-            if (creatingCall) return;
-            UItem item = adapter.getItem(position - 1);
-            if (item != null && item.object != null) {
-                final long did;
-                if (item.object instanceof TLRPC.User) {
-                    did = ((TLRPC.User) item.object).id;
-                } else if (item.object instanceof TLRPC.Chat) {
-                    did = ((TLRPC.Chat) item.object).id;
-                } else {
-                    return;
-                }
-                if (selectedParticipants.contains(did)) {
-                    selectedParticipants.remove(did);
-                } else {
-                    selectedParticipants.add(did);
-                }
-                if (view instanceof SelectorUserCell) {
-                    ((SelectorUserCell) view).setChecked(selectedParticipants.contains(did), true);
-                }
-            }
-        });
+        recyclerListView.setOnItemClickListener(this::onParticipantClick);
 
 
 
@@ -175,6 +153,33 @@ public class CreateGroupCallSheet extends BottomSheetWithRecyclerListView {
 
         containerView.addView(buttonsContainer, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, Gravity.BOTTOM | Gravity.FILL_HORIZONTAL));
         recyclerListView.setPadding(backgroundPaddingLeft, 0, backgroundPaddingLeft, dp(76));
+    }
+
+    public static void p0(CreateGroupCallSheet owner, View view, int position, float x, float y) {
+        owner.onParticipantClick(view, position, x, y);
+    }
+
+    private void onParticipantClick(View view, int position, float x, float y) {
+        if (creatingCall) return;
+        UItem item = adapter.getItem(position - 1);
+        if (item != null && item.object != null) {
+            final long did;
+            if (item.object instanceof TLRPC.User) {
+                did = ((TLRPC.User) item.object).id;
+            } else if (item.object instanceof TLRPC.Chat) {
+                did = ((TLRPC.Chat) item.object).id;
+            } else {
+                return;
+            }
+            if (selectedParticipants.contains(did)) {
+                selectedParticipants.remove(did);
+            } else {
+                selectedParticipants.add(did);
+            }
+            if (view instanceof SelectorUserCell) {
+                ((SelectorUserCell) view).setChecked(selectedParticipants.contains(did), true);
+            }
+        }
     }
 
     private boolean creatingCall;

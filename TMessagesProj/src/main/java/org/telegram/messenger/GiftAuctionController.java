@@ -26,7 +26,6 @@ import java.util.List;
 import me.vkryl.core.reference.ReferenceList;
 import me.vkryl.core.reference.ReferenceMap;
 import org.telegram.ui.Opexgram.sc0;
-import org.telegram.ui.Opexgram.ce;
 import org.telegram.ui.Opexgram.ij;
 import org.telegram.ui.Opexgram.p7;
 import org.telegram.ui.Opexgram.py1;
@@ -465,6 +464,10 @@ public class GiftAuctionController extends BaseController {
         return auction;
     }
 
+    public static int d(Auction auction) {
+        return auction.auctionUserState.bid_date;
+    }
+
     private void updateActiveAuctions() {
         getMessagesController().putLastGiftAuctionUpdate();
 
@@ -483,7 +486,7 @@ public class GiftAuctionController extends BaseController {
             }
         }
 
-        activeAuctions.sort(Comparator.comparingInt(a -> a.auctionUserState.bid_date));
+        activeAuctions.sort(Comparator.comparingInt(GiftAuctionController::d));
 
         performUpdateActiveAuctions();
     }

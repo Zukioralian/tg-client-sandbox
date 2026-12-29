@@ -1435,8 +1435,13 @@ public class GroupCallMiniTextureView extends FrameLayout implements GroupCallSt
     public void onThumbnailCaptured(Bitmap bitmap, int rotation) {
         if (bitmap != null && bitmap.getPixel(0, 0) != Color.TRANSPARENT) {
             Utilities.stackBlurBitmap(bitmap, Math.max(7, Math.max(bitmap.getWidth(), bitmap.getHeight()) / 180));
-            AndroidUtilities.runOnUIThread(() -> call.thumbs.put(participant.presentation ? participant.participant.presentationEndpoint : participant.participant.videoEndpoint, bitmap));
+            AndroidUtilities.runOnUIThread(() -> e(this, bitmap));
         }
+    }
+
+    public static void e(GroupCallMiniTextureView owner, Bitmap bitmap) {
+        ChatObject.VideoParticipant participant = owner.participant;
+        owner.call.thumbs.put(participant.presentation ? participant.participant.presentationEndpoint : participant.participant.videoEndpoint, bitmap);
     }
 
     public void setViews(GroupCallGridCell primaryView, GroupCallFullscreenAdapter.GroupCallUserCell secondaryView, GroupCallGridCell tabletGrid) {

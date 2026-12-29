@@ -869,6 +869,23 @@ public class StarsController {
         return true;
     }
 
+    public static void b1(Utilities.Callback2<Boolean, String> whenDone) {
+        whenDone.run(false, "PRODUCT_NOT_FOUND");
+    }
+
+    public static void l(Utilities.Callback2<Boolean, String> whenDone) {
+        whenDone.run(false, "PRODUCT_NO_ONETIME_OFFER_DETAILS");
+    }
+
+    public static void H1(Utilities.Callback2<Boolean, String> whenDone) {
+        whenDone.run(false, null);
+    }
+
+    public static void l0(Utilities.Callback2<Boolean, String> whenDone) {
+        FileLog.d("StarsController.buy onCanceled");
+        AndroidUtilities.runOnUIThread(new b70(whenDone, (byte) 5));
+    }
+
     public void buy(
         Activity activity,
         TL_stars.TL_starsTopupOption option,
@@ -976,7 +993,7 @@ public class StarsController {
         BillingController.getInstance().queryProductDetails(Arrays.asList(product), (billingResult, list) -> AndroidUtilities.runOnUIThread(() -> {
             if (list.isEmpty()) {
                 FileLog.d("StarsController.buy queryProductDetails done: no products");
-                AndroidUtilities.runOnUIThread(() -> whenDone.run(false, "PRODUCT_NOT_FOUND"));
+                AndroidUtilities.runOnUIThread(new b70(whenDone, (byte) 13));
                 return;
             }
 
@@ -984,7 +1001,7 @@ public class StarsController {
             ProductDetails.OneTimePurchaseOfferDetails offerDetails = productDetails.getOneTimePurchaseOfferDetails();
             if (offerDetails == null) {
                 FileLog.d("StarsController.buy queryProductDetails done: no details");
-                AndroidUtilities.runOnUIThread(() -> whenDone.run(false, "PRODUCT_NO_ONETIME_OFFER_DETAILS"));
+                AndroidUtilities.runOnUIThread(new b70(whenDone, (byte) 14));
                 return;
             }
 
@@ -997,10 +1014,7 @@ public class StarsController {
                 FileLog.d("StarsController.buy onResult " + success + " " + error);
                 AndroidUtilities.runOnUIThread(() -> whenDone.run(success, error));
             });
-            BillingController.getInstance().setOnCanceled(() -> {
-                FileLog.d("StarsController.buy onCanceled");
-                AndroidUtilities.runOnUIThread(() -> whenDone.run(false, null));
-            });
+            BillingController.getInstance().setOnCanceled(new b70(whenDone, (byte) 15));
             FileLog.d("StarsController.buy launchBillingFlow");
             BillingController.getInstance().launchBillingFlow(
                     activity, AccountInstance.getInstance(UserConfig.selectedAccount), payload,
@@ -1009,6 +1023,22 @@ public class StarsController {
                             .build())
             );
         }));
+    }
+
+    public static void o(Utilities.Callback2<Boolean, String> whenDone) {
+        whenDone.run(false, "PRODUCT_NOT_FOUND");
+    }
+
+    public static void Y(Utilities.Callback2<Boolean, String> whenDone) {
+        whenDone.run(false, "PRODUCT_NO_ONETIME_OFFER_DETAILS");
+    }
+
+    public static void i1(Utilities.Callback2<Boolean, String> whenDone) {
+        whenDone.run(false, null);
+    }
+
+    public static void d1(Utilities.Callback2<Boolean, String> whenDone) {
+        AndroidUtilities.runOnUIThread(new b70(whenDone, (byte) 11));
     }
 
     public void buyGift(Activity activity, TL_stars.TL_starsGiftOption option, long user_id, Utilities.Callback2<Boolean, String> whenDone) {
@@ -1105,14 +1135,14 @@ public class StarsController {
                 .build();
         BillingController.getInstance().queryProductDetails(Arrays.asList(product), (billingResult, list) -> AndroidUtilities.runOnUIThread(() -> {
             if (list.isEmpty()) {
-                AndroidUtilities.runOnUIThread(() -> whenDone.run(false, "PRODUCT_NOT_FOUND"));
+                AndroidUtilities.runOnUIThread(new b70(whenDone, (byte) 6));
                 return;
             }
 
             ProductDetails productDetails = list.get(0);
             ProductDetails.OneTimePurchaseOfferDetails offerDetails = productDetails.getOneTimePurchaseOfferDetails();
             if (offerDetails == null) {
-                AndroidUtilities.runOnUIThread(() -> whenDone.run(false, "PRODUCT_NO_ONETIME_OFFER_DETAILS"));
+                AndroidUtilities.runOnUIThread(new b70(whenDone, (byte) 7));
                 return;
             }
 
@@ -1128,9 +1158,7 @@ public class StarsController {
                         final String error = success ? null : BillingController.getResponseCodeString(billingResult.getResponseCode());
                         AndroidUtilities.runOnUIThread(() -> whenDone.run(success, error));
                     });
-                    BillingController.getInstance().setOnCanceled(() -> {
-                        AndroidUtilities.runOnUIThread(() -> whenDone.run(false, null));
-                    });
+                    BillingController.getInstance().setOnCanceled(new b70(whenDone, (byte) 10));
                     BillingController.getInstance().launchBillingFlow(
                             activity, AccountInstance.getInstance(UserConfig.selectedAccount), payload,
                             Collections.singletonList(BillingFlowParams.ProductDetailsParams.newBuilder()
@@ -1148,6 +1176,22 @@ public class StarsController {
                 }
             }));
         }));
+    }
+
+    public static void U1(Utilities.Callback2<Boolean, String> whenDone) {
+        whenDone.run(false, "PRODUCT_NOT_FOUND");
+    }
+
+    public static void a0(Utilities.Callback2<Boolean, String> whenDone) {
+        whenDone.run(false, "PRODUCT_NO_ONETIME_OFFER_DETAILS");
+    }
+
+    public static void N1(Utilities.Callback2<Boolean, String> whenDone) {
+        whenDone.run(false, null);
+    }
+
+    public static void U(Utilities.Callback2<Boolean, String> whenDone) {
+        AndroidUtilities.runOnUIThread(new b70(whenDone, (byte) 12));
     }
 
     public void buyGiveaway(
@@ -1271,14 +1315,14 @@ public class StarsController {
                 .build();
         BillingController.getInstance().queryProductDetails(Arrays.asList(product), (billingResult, list) -> AndroidUtilities.runOnUIThread(() -> {
             if (list.isEmpty()) {
-                AndroidUtilities.runOnUIThread(() -> whenDone.run(false, "PRODUCT_NOT_FOUND"));
+                AndroidUtilities.runOnUIThread(new b70(whenDone, (byte) 8));
                 return;
             }
 
             ProductDetails productDetails = list.get(0);
             ProductDetails.OneTimePurchaseOfferDetails offerDetails = productDetails.getOneTimePurchaseOfferDetails();
             if (offerDetails == null) {
-                AndroidUtilities.runOnUIThread(() -> whenDone.run(false, "PRODUCT_NO_ONETIME_OFFER_DETAILS"));
+                AndroidUtilities.runOnUIThread(new b70(whenDone, (byte) 9));
                 return;
             }
 
@@ -1291,9 +1335,7 @@ public class StarsController {
                         final String error = success ? null : BillingController.getResponseCodeString(billingResult.getResponseCode());
                         AndroidUtilities.runOnUIThread(() -> whenDone.run(success, error));
                     });
-                    BillingController.getInstance().setOnCanceled(() -> {
-                        AndroidUtilities.runOnUIThread(() -> whenDone.run(false, null));
-                    });
+                    BillingController.getInstance().setOnCanceled(new b70(whenDone, (byte) 4));
                     BillingController.getInstance().launchBillingFlow(
                             activity, AccountInstance.getInstance(UserConfig.selectedAccount), payload,
                             Collections.singletonList(BillingFlowParams.ProductDetailsParams.newBuilder()
@@ -2393,6 +2435,30 @@ public class StarsController {
         loadStarGifts();
     }
 
+    public static int y0(TL_stars.StarGift gift) {
+        return gift.sold_out ? 1 : 0;
+    }
+
+    public static int e0(TL_stars.StarGift gift) {
+        return gift.birthday ? -1 : 0;
+    }
+
+    public static int A(TL_stars.StarGift gift) {
+        return gift.sold_out ? 1 : 0;
+    }
+
+    public static int j0(TL_stars.StarGift gift) {
+        return gift.sold_out ? 1 : 0;
+    }
+
+    public static int S0(TL_stars.StarGift gift) {
+        return gift.birthday ? -1 : 0;
+    }
+
+    public static int v(TL_stars.StarGift gift) {
+        return gift.sold_out ? 1 : 0;
+    }
+
     public void loadStarGifts() {
         if (giftsLoading || giftsLoaded && (System.currentTimeMillis() - giftsRemoteTime) < 1000 * 60) return;
         giftsLoading = true;
@@ -2407,10 +2473,10 @@ public class StarsController {
                 gifts.addAll(giftsCached);
                 birthdaySortedGifts.clear();
                 birthdaySortedGifts.addAll(gifts);
-                Collections.sort(birthdaySortedGifts, Comparator.comparingInt((TL_stars.StarGift a) -> (a.sold_out ? 1 : 0)).thenComparingInt((TL_stars.StarGift a) -> (a.birthday ? -1 : 0)));
+                Collections.sort(birthdaySortedGifts, Comparator.comparingInt(StarsController::y0).thenComparingInt(StarsController::e0));
                 sortedGifts.clear();
                 sortedGifts.addAll(gifts);
-                Collections.sort(sortedGifts, Comparator.comparingInt((TL_stars.StarGift a) -> (a.sold_out ? 1 : 0)));
+                Collections.sort(sortedGifts, Comparator.comparingInt(StarsController::A));
                 giftsHash = hash;
                 giftsRemoteTime = time;
                 giftsLoading = false;
@@ -2431,10 +2497,10 @@ public class StarsController {
                     gifts.addAll(res.gifts);
                     birthdaySortedGifts.clear();
                     birthdaySortedGifts.addAll(gifts);
-                    Collections.sort(birthdaySortedGifts, Comparator.comparingInt((TL_stars.StarGift a) -> (a.sold_out ? 1 : 0)).thenComparingInt((TL_stars.StarGift a) -> (a.birthday ? -1 : 0)));
+                    Collections.sort(birthdaySortedGifts, Comparator.comparingInt(StarsController::j0).thenComparingInt(StarsController::S0));
                     sortedGifts.clear();
                     sortedGifts.addAll(gifts);
-                    Collections.sort(sortedGifts, Comparator.comparingInt((TL_stars.StarGift a) -> (a.sold_out ? 1 : 0)));
+                    Collections.sort(sortedGifts, Comparator.comparingInt(StarsController::v));
                     giftsHash = res.hash;
                     giftsRemoteTime = System.currentTimeMillis();
                     NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.starGiftsLoaded);

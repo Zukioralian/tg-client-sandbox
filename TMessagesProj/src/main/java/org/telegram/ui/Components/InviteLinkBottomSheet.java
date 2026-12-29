@@ -552,17 +552,17 @@ public class InviteLinkBottomSheet extends BottomSheet {
     private void loadCreator() {
         TLRPC.TL_users_getUsers req = new TLRPC.TL_users_getUsers();
         req.id.add(MessagesController.getInstance(UserConfig.selectedAccount).getInputUser(invite.admin_id));
-        ConnectionsManager.getInstance(UserConfig.selectedAccount).sendRequest(req, (response, error) -> {
-            AndroidUtilities.runOnUIThread(() -> {
-                if (response instanceof Vector) {
-                    Vector<TLRPC.User> vector = (Vector<TLRPC.User>) response;
-                    if (vector.objects.isEmpty()) return;
-                    TLRPC.User user = vector.objects.get(0);
-                    users.put(invite.admin_id, user);
-                    adapter.notifyDataSetChanged();
-                }
-            });
-        });
+        ConnectionsManager.getInstance(UserConfig.selectedAccount).sendRequest(req, (response, error) -> o0(this, response, error));
+    }
+
+    public static void m0(InviteLinkBottomSheet owner, TLObject response) {
+        if (response instanceof Vector) {
+            Vector<?> vector = (Vector<?>) response;
+            if (vector.objects.isEmpty()) return;
+            TLRPC.User user = (TLRPC.User) vector.objects.get(0);
+            owner.users.put(owner.invite.admin_id, user);
+            owner.adapter.notifyDataSetChanged();
+        }
     }
 
     @Override

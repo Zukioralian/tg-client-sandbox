@@ -54,7 +54,6 @@ import android.view.KeyEvent;
 import org.telegram.ui.Opexgram.nv1;
 import org.telegram.ui.Opexgram.of4;
 import org.telegram.ui.Opexgram.rq5;
-import org.telegram.ui.Opexgram.rs0;
 import org.telegram.ui.Opexgram.wl;
 import org.telegram.ui.Opexgram.xu0;
 import org.telegram.tgnet.TLObject;
@@ -606,13 +605,7 @@ public class ColorPicker extends FrameLayout implements Theme.Colorable {
             menuItem.addSubItem(item_delete, R.drawable.msg_delete, LocaleController.getString(R.string.DeleteTheme));
             menuItem.setMenuYOffset(-AndroidUtilities.dp(80));
             menuItem.setSubMenuOpenSide(2);
-            menuItem.setDelegate(id -> {
-                if (id == item_edit || id == item_share) {
-                    delegate.openThemeCreate(id == item_share);
-                } else if (id == item_delete) {
-                    delegate.deleteTheme();
-                }
-            });
+            menuItem.setDelegate(this::onMenuItemClick);
             menuItem.setAdditionalYOffset(AndroidUtilities.dp(72));
             menuItem.setTranslationX(AndroidUtilities.dp(6));
             ThemeBind.selectorBackground(menuItem, Theme.createSelectorDrawable(getThemedColor(Theme.key_dialogButtonSelector), 1), null, ThemeBind.of(Theme.key_dialogButtonSelector), resourcesProvider);
@@ -620,6 +613,18 @@ public class ColorPicker extends FrameLayout implements Theme.Colorable {
             menuItem.setOnClickListener(v -> menuItem.toggleSubMenu());
         }
         updateColorsPosition(null, 0, false, getMeasuredWidth());
+    }
+
+    public static void f(ColorPicker owner, int id) {
+        owner.onMenuItemClick(id);
+    }
+
+    private void onMenuItemClick(int id) {
+        if (id == item_edit || id == item_share) {
+            delegate.openThemeCreate(id == item_share);
+        } else if (id == item_delete) {
+            delegate.deleteTheme();
+        }
     }
 
     private int getThemedColor(int key) {

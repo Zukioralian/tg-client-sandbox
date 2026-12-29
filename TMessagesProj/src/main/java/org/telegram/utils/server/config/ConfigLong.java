@@ -16,6 +16,10 @@ public interface ConfigLong extends Config {
         private long min = Long.MIN_VALUE;
         private long max = Long.MAX_VALUE;
 
+        public Builder(int unused) {
+            this();
+        }
+
         private Builder() {
         }
 

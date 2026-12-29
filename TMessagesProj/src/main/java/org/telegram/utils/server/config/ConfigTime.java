@@ -29,6 +29,10 @@ public interface ConfigTime extends Config {
         private long max = Long.MAX_VALUE;
         private TimeUnit unit;
 
+        public Builder(int unused) {
+            this();
+        }
+
         private Builder() {
         }
 

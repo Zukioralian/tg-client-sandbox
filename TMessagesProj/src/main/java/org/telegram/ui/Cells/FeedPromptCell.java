@@ -726,11 +726,19 @@ public class FeedPromptCell extends ViewGroup implements NotificationCenter.Noti
             PromptButton button = addButton(spec.text, spec.primary);
             button.setEnabled(spec.enabled);
             final int index = i;
-            button.setOnClickListener(v -> {
-                if (bound != null && index < bound.buttons.size() && bound.buttons.get(index).enabled) bound.buttons.get(index).onClick.run();
-            });
+            button.setOnClickListener(v -> onPromptButtonClick(index));
         }
         requestLayout();
+    }
+
+    public static void f(FeedPromptCell owner, int index, View view) {
+        owner.onPromptButtonClick(index);
+    }
+
+    private void onPromptButtonClick(int index) {
+        if (bound != null && index < bound.buttons.size() && bound.buttons.get(index).enabled) {
+            bound.buttons.get(index).onClick.run();
+        }
     }
 
     private void updateInPlace(Prompt prompt) {

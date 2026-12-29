@@ -4185,6 +4185,38 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
     }
 
 
+    public static void F2(LaunchActivity owner, TLRPC.TL_chatInviteJoinResultWebView resultWebView) {
+        MessagesController.getInstance(owner.currentAccount).putUsers(resultWebView.users, false);
+        BotGuardHelper.getInstance(owner.currentAccount).openGuardBotWebApp(resultWebView.bot_id,
+                resultWebView.bot_id, resultWebView.query_id);
+    }
+
+    public static void l0(LaunchActivity owner, TLObject res) {
+        owner.onBusinessLinkResolved(res);
+    }
+
+    private void onBusinessLinkResolved(TLObject res) {
+        if (res instanceof TL_account.resolvedBusinessChatLinks) {
+            TL_account.resolvedBusinessChatLinks resolvedLink = (TL_account.resolvedBusinessChatLinks) res;
+
+            MessagesController.getInstance(currentAccount).putUsers(resolvedLink.users, false);
+            MessagesController.getInstance(currentAccount).putChats(resolvedLink.chats, false);
+            MessagesStorage.getInstance(currentAccount).putUsersAndChats(resolvedLink.users, resolvedLink.chats, true, true);
+
+            Bundle args = new Bundle();
+            if (resolvedLink.peer instanceof TLRPC.TL_peerUser) {
+                args.putLong("user_id", resolvedLink.peer.user_id);
+            } else if (resolvedLink.peer instanceof TLRPC.TL_peerChat || resolvedLink.peer instanceof TLRPC.TL_peerChannel) {
+                args.putLong("chat_id", resolvedLink.peer.channel_id);
+            }
+            ChatActivity chatActivity = new ChatActivity(args);
+            chatActivity.setResolvedChatLink(resolvedLink);
+            presentFragment(chatActivity, false, true);
+        } else {
+            showAlertDialog(AlertsCreator.createSimpleAlert(this, LocaleController.getString(R.string.BusinessLink), LocaleController.getString(R.string.BusinessLinkInvalid)));
+        }
+    }
+
     private void runLinkRequest(
         final int intentAccount,
         final String username,
@@ -5268,11 +5300,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
                         MessagesController.getInstance(currentAccount).processUpdates(updates, false);
                     } else if (response instanceof TLRPC.TL_chatInviteJoinResultWebView) {
                         TLRPC.TL_chatInviteJoinResultWebView resultWebView = (TLRPC.TL_chatInviteJoinResultWebView) response;
-                        AndroidUtilities.runOnUIThread(() -> {
-                            MessagesController.getInstance(currentAccount).putUsers(resultWebView.users, false);
-                            BotGuardHelper.getInstance(currentAccount).openGuardBotWebApp(resultWebView.bot_id,
-                                    resultWebView.bot_id, resultWebView.query_id);
-                        });
+                        AndroidUtilities.runOnUIThread(() -> F2(LaunchActivity.this, resultWebView));
 
                         updates = null;
                     } else {
@@ -5689,27 +5717,8 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
             TL_account.resolveBusinessChatLink req = new TL_account.resolveBusinessChatLink();
             req.slug = chatLinkSlug;
 
-            ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
-                if (res instanceof TL_account.resolvedBusinessChatLinks) {
-                    TL_account.resolvedBusinessChatLinks resolvedLink = (TL_account.resolvedBusinessChatLinks) res;
-
-                    MessagesController.getInstance(currentAccount).putUsers(resolvedLink.users, false);
-                    MessagesController.getInstance(currentAccount).putChats(resolvedLink.chats, false);
-                    MessagesStorage.getInstance(currentAccount).putUsersAndChats(resolvedLink.users, resolvedLink.chats, true, true);
-
-                    Bundle args = new Bundle();
-                    if (resolvedLink.peer instanceof TLRPC.TL_peerUser) {
-                        args.putLong("user_id", resolvedLink.peer.user_id);
-                    } else if (resolvedLink.peer instanceof TLRPC.TL_peerChat || resolvedLink.peer instanceof TLRPC.TL_peerChannel) {
-                        args.putLong("chat_id", resolvedLink.peer.channel_id);
-                    }
-                    ChatActivity chatActivity = new ChatActivity(args);
-                    chatActivity.setResolvedChatLink(resolvedLink);
-                    presentFragment(chatActivity, false, true);
-                } else {
-                    showAlertDialog(AlertsCreator.createSimpleAlert(LaunchActivity.this, LocaleController.getString(R.string.BusinessLink), LocaleController.getString(R.string.BusinessLinkInvalid)));
-                }
-            }));
+            ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) ->
+                    AndroidUtilities.runOnUIThread(() -> onBusinessLinkResolved(res)));
         }
 
         if (requestId[0] != 0) {
@@ -6217,6 +6226,16 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
         return foundContacts;
     }
 
+    public static void C(Browser.Progress progress, TLRPC.TL_error error) {
+        if (progress != null) {
+            progress.end();
+            BaseFragment fragment = getLastFragment();
+            if (fragment != null) {
+                BulletinFactory.of(fragment).showForError(error);
+            }
+        }
+    }
+
     private boolean firstAppUpdateCheck = true;
     public void checkAppUpdate(boolean force, Browser.Progress progress) {
         if (!ApplicationLoader.isStandaloneBuild() && !ApplicationLoader.isBetaBuild()) {
@@ -6298,15 +6317,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
                     }
                 });
             } else if (error != null) {
-                AndroidUtilities.runOnUIThread(() -> {
-                    if (progress != null) {
-                        progress.end();
-                        BaseFragment fragment = getLastFragment();
-                        if (fragment != null) {
-                            BulletinFactory.of(fragment).showForError(error);
-                        }
-                    }
-                });
+                AndroidUtilities.runOnUIThread(() -> C(progress, error));
             }
         });
         if (progress != null) {

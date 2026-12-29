@@ -20,6 +20,10 @@ public interface ConfigInt extends Config {
         private int max = Integer.MAX_VALUE;
         private Integer valueForTrue;
 
+        public Builder(int unused) {
+            this();
+        }
+
         private Builder() {
         }
 

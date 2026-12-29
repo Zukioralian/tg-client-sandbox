@@ -220,16 +220,32 @@ public class AnimatedLinearLayout extends LinearLayout {
         return listAnimator.getEntry(index);
     }
 
-    private static final Comparator<Holder> comparator = Comparator.comparingInt((Holder it) -> it.priority)
-        .thenComparingInt(it -> it.order);
+    public static int c(Holder holder) {
+        return Holder.d(holder);
+    }
 
-    protected static class Holder implements ListAnimator.Measurable, Destroyable {
+    public static int a(Holder holder) {
+        return Holder.c(holder);
+    }
+
+    private static final Comparator<Holder> comparator = Comparator.comparingInt(AnimatedLinearLayout::c)
+        .thenComparingInt(AnimatedLinearLayout::a);
+
+    public static class Holder implements ListAnimator.Measurable, Destroyable {
         public final View view;
         private boolean isVisible;
         private boolean hasInAnimator;
         private String tag;
         private int priority;
         private int order;
+
+        public static int d(Holder holder) {
+            return holder.priority;
+        }
+
+        public static int c(Holder holder) {
+            return holder.order;
+        }
 
         public Holder(@NonNull View view) {
             this.view = view;

@@ -104,7 +104,7 @@ public final /* synthetic */ class w15 implements RequestDelegate {
                 StarsController.f((StarsController) obj2, (Runnable) obj, tLObject, tL_error);
                 break;
             case 18:
-                ((StatisticActivity.ChartViewData) obj2).lambda$load$1((Utilities.Callback0Return) obj, tLObject, tL_error);
+                StatisticActivity.ChartViewData.b((StatisticActivity.ChartViewData) obj2, (Utilities.Callback0Return) obj, tLObject, tL_error);
                 break;
             case 19:
                 StickerMakerView.b(tLObject, tL_error, (StickerMakerView.StickerUploader) obj, (StickerMakerView) obj2);
@@ -125,7 +125,7 @@ public final /* synthetic */ class w15 implements RequestDelegate {
                 TermsOfServiceView.a((TermsOfServiceView) obj2, (AlertDialog) obj, tLObject, tL_error);
                 break;
             case 25:
-                ((Theme.ThemeInfo) obj2).lambda$didReceivedNotification$2((Theme.ThemeInfo) obj, tLObject, tL_error);
+                Theme.ThemeInfo.b((Theme.ThemeInfo) obj2, (Theme.ThemeInfo) obj, tLObject, tL_error);
                 break;
             case 26:
                 ((ThemeSetUrlActivity) obj2).lambda$checkUrl$7((String) obj, tLObject, tL_error);

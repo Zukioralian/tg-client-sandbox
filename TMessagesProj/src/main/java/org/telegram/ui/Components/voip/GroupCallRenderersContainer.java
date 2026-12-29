@@ -679,6 +679,19 @@ public class GroupCallRenderersContainer extends FrameLayout {
         }
     }
 
+    public static void h(GroupCallRenderersContainer owner, GroupCallMiniTextureView newSmallTextureView) {
+        owner.animateSmallTextureEntry(newSmallTextureView);
+    }
+
+    private void animateSmallTextureEntry(GroupCallMiniTextureView newSmallTextureView) {
+        newSmallTextureView.animate().alpha(1f).scaleY(1f).scaleX(1f).setListener(new AnimatorListenerAdapter() {
+            @Override
+            public void onAnimationEnd(Animator animation) {
+                newSmallTextureView.animateEnter = false;
+            }
+        }).setDuration(150).start();
+    }
+
     public void requestFullscreen(ChatObject.VideoParticipant videoParticipant) {
         if ((videoParticipant == null && fullscreenParticipant == null) || (videoParticipant != null && videoParticipant.equals(fullscreenParticipant))) {
             return;
@@ -864,12 +877,7 @@ public class GroupCallRenderersContainer extends FrameLayout {
                         newSmallTextureView.setScaleX(0.5f);
                         newSmallTextureView.setScaleY(0.5f);
                         newSmallTextureView.animateEnter = true;
-                        newSmallTextureView.runOnFrameRendered(() -> newSmallTextureView.animate().alpha(1f).scaleY(1f).scaleX(1f).setListener(new AnimatorListenerAdapter() {
-                            @Override
-                            public void onAnimationEnd(Animator animation) {
-                                newSmallTextureView.animateEnter = false;
-                            }
-                        }).setDuration(150).start());
+                        newSmallTextureView.runOnFrameRendered(() -> animateSmallTextureEntry(newSmallTextureView));
                     } else {
                         fullscreenTextureView.forceDetach(true);
                     }

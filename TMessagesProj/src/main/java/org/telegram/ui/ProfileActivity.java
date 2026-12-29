@@ -3551,6 +3551,138 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         }
     }
 
+    public static void X(int buttonIndex, View view, ProfileActivity owner) {
+        owner.onBottomButtonClick(buttonIndex);
+    }
+
+    private void onBottomButtonClick(int buttonIndex) {
+        if (buttonIndex == 0 && !sharedMediaLayout.isActionModeShown()) {
+            if (SharedMediaLayout.isStoryAlbumPageType(sharedMediaLayout.getClosestTab())) {
+                int albumId = sharedMediaLayout.storyAlbums_getAlbumIdByTabType(sharedMediaLayout.getClosestTab());
+                sharedMediaLayout.openAddStoriesToAlbumSheet(this, getDialogId(), albumId);
+            } else {
+                if (!getMessagesController().storiesEnabled()) {
+                    showDialog(new PremiumFeatureBottomSheet(this, PremiumPreviewFragment.PREMIUM_FEATURE_STORIES, true));
+                    return;
+                }
+                getMessagesController().getMainSettings().edit().putBoolean("story_keep", true).apply();
+                StoryRecorder.getInstance(getParentActivity(), getCurrentAccount())
+                        .closeToWhenSent(new StoryRecorder.ClosingViewProvider() {
+                            @Override
+                            public void preLayout(long dialogId, Runnable runnable) {
+                                avatarImage.setHasStories(needInsetForStories());
+                                if (dialogId == getDialogId()) {
+                                    collapseAvatarInstant();
+                                }
+                                AndroidUtilities.runOnUIThread(runnable, 30);
+                            }
+
+                            @Override
+                            public StoryRecorder.SourceView getView(long dialogId) {
+                                if (dialogId != getDialogId()) {
+                                    return null;
+                                }
+                                updateAvatarRoundRadius();
+                                return StoryRecorder.SourceView.fromAvatarImage(avatarImage, ChatObject.isForum(currentChat));
+                            }
+                        })
+                        .open(null);
+            }
+        } else {
+            if (SharedMediaLayout.isStoryAlbumPageType(sharedMediaLayout.getClosestTab())) {
+                final long dialogId = getDialogId();
+                final int albumId = sharedMediaLayout.storyAlbums_getAlbumIdByTabType(sharedMediaLayout.getClosestTab());
+                final String albumName = getMessagesController().getStoriesController().getAlbumName(dialogId, albumId);
+                if (applyBulletin != null) {
+                    applyBulletin.run();
+                    applyBulletin = null;
+                }
+                Bulletin.hideVisible();
+                ArrayList<TL_stories.StoryItem> storyItems = new ArrayList<>();
+                SparseArray<MessageObject> actionModeMessageObjects = sharedMediaLayout.getActionModeSelected();
+                if (actionModeMessageObjects != null) {
+                    for (int i = 0; i < actionModeMessageObjects.size(); ++i) {
+                        MessageObject messageObject = actionModeMessageObjects.valueAt(i);
+                        if (messageObject.storyItem != null) {
+                            storyItems.add(messageObject.storyItem);
+                        }
+                    }
+                }
+                sharedMediaLayout.closeActionMode(false);
+                if (storyItems.isEmpty()) {
+                    return;
+                }
+
+                Runnable undo = () -> getMessagesController().getStoriesController().addStoriesToAlbum(dialogId, albumId, storyItems);
+                getMessagesController().getStoriesController().removeStoriesFromAlbum(dialogId, albumId, storyItems);
+                BulletinFactory.of(this).createSimpleBulletin(
+                        R.raw.chats_archived,
+                        AndroidUtilities.replaceTags(LocaleController.formatPluralString("StoryRemovedFromAlbumTitle", storyItems.size(), albumName)),
+                        LocaleController.getString(R.string.UndoNoCaps), undo
+                ).show();
+            } else {
+                final long dialogId = getUserConfig().getClientUserId();
+                if (applyBulletin != null) {
+                    applyBulletin.run();
+                    applyBulletin = null;
+                }
+                Bulletin.hideVisible();
+                boolean pin = sharedMediaLayout.getClosestTab() == SharedMediaLayout.TAB_ARCHIVED_STORIES;
+                int count = 0;
+                ArrayList<TL_stories.StoryItem> storyItems = new ArrayList<>();
+                SparseArray<MessageObject> actionModeMessageObjects = sharedMediaLayout.getActionModeSelected();
+                if (actionModeMessageObjects != null) {
+                    for (int i = 0; i < actionModeMessageObjects.size(); ++i) {
+                        MessageObject messageObject = actionModeMessageObjects.valueAt(i);
+                        if (messageObject.storyItem != null) {
+                            storyItems.add(messageObject.storyItem);
+                            count++;
+                        }
+                    }
+                }
+                sharedMediaLayout.closeActionMode(false);
+                if (pin) {
+                    sharedMediaLayout.scrollToPage(SharedMediaLayout.TAB_STORIES);
+                }
+                if (storyItems.isEmpty()) {
+                    return;
+                }
+                boolean[] pastValues = new boolean[storyItems.size()];
+                for (int i = 0; i < storyItems.size(); ++i) {
+                    TL_stories.StoryItem storyItem = storyItems.get(i);
+                    pastValues[i] = storyItem.pinned;
+                    storyItem.pinned = pin;
+                }
+                getMessagesController().getStoriesController().updateStoriesInLists(dialogId, storyItems);
+                final boolean[] undone = new boolean[]{false};
+                applyBulletin = () -> {
+                    getMessagesController().getStoriesController().updateStoriesPinned(dialogId, storyItems, pin, null);
+                };
+                final Runnable undo = () -> {
+                    undone[0] = true;
+                    AndroidUtilities.cancelRunOnUIThread(applyBulletin);
+                    for (int i = 0; i < storyItems.size(); ++i) {
+                        TL_stories.StoryItem storyItem = storyItems.get(i);
+                        storyItem.pinned = pastValues[i];
+                    }
+                    getMessagesController().getStoriesController().updateStoriesInLists(dialogId, storyItems);
+                };
+                Bulletin bulletin;
+                if (pin) {
+                    bulletin = BulletinFactory.of(this).createSimpleBulletin(R.raw.contact_check, LocaleController.formatPluralString("StorySavedTitle", count), LocaleController.getString(R.string.StorySavedSubtitle), LocaleController.getString(R.string.UndoNoCaps), undo).show();
+                } else {
+                    bulletin = BulletinFactory.of(this).createSimpleBulletin(R.raw.chats_archived, LocaleController.formatPluralString("StoryArchived", count), LocaleController.getString(R.string.UndoNoCaps), Bulletin.DURATION_PROLONG, undo).show();
+                }
+                bulletin.setOnHideListener(() -> {
+                    if (!undone[0] && applyBulletin != null) {
+                        applyBulletin.run();
+                    }
+                    applyBulletin = null;
+                });
+            }
+        }
+    }
+
     @Override
     public View createView(Context context) {
         Theme.createProfileResources(context);
@@ -4563,135 +4695,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                     bottomButton[a].setText(getString(R.string.StorySave), false);
                 }
                 final int finalA = a;
-                button2.setOnClickListener(v -> {
-                    if (finalA == 0 && !sharedMediaLayout.isActionModeShown()) {
-                        if (SharedMediaLayout.isStoryAlbumPageType(sharedMediaLayout.getClosestTab())) {
-                            int albumId = sharedMediaLayout.storyAlbums_getAlbumIdByTabType(sharedMediaLayout.getClosestTab());
-                            sharedMediaLayout.openAddStoriesToAlbumSheet(this, getDialogId(), albumId);
-                        } else {
-                            if (!getMessagesController().storiesEnabled()) {
-                                showDialog(new PremiumFeatureBottomSheet(this, PremiumPreviewFragment.PREMIUM_FEATURE_STORIES, true));
-                                return;
-                            }
-                            getMessagesController().getMainSettings().edit().putBoolean("story_keep", true).apply();
-                            StoryRecorder.getInstance(getParentActivity(), getCurrentAccount())
-                                    .closeToWhenSent(new StoryRecorder.ClosingViewProvider() {
-                                        @Override
-                                        public void preLayout(long dialogId, Runnable runnable) {
-                                            avatarImage.setHasStories(needInsetForStories());
-                                            if (dialogId == getDialogId()) {
-                                                collapseAvatarInstant();
-                                            }
-                                            AndroidUtilities.runOnUIThread(runnable, 30);
-                                        }
-
-                                        @Override
-                                        public StoryRecorder.SourceView getView(long dialogId) {
-                                            if (dialogId != getDialogId()) {
-                                                return null;
-                                            }
-                                            updateAvatarRoundRadius();
-                                            return StoryRecorder.SourceView.fromAvatarImage(avatarImage, ChatObject.isForum(currentChat));
-                                        }
-                                    })
-                                    .open(null);
-                        }
-                    } else {
-                        if (SharedMediaLayout.isStoryAlbumPageType(sharedMediaLayout.getClosestTab())) {
-                            final long dialogId = getDialogId();
-                            final int albumId = sharedMediaLayout.storyAlbums_getAlbumIdByTabType(sharedMediaLayout.getClosestTab());
-                            final String albumName = getMessagesController().getStoriesController().getAlbumName(dialogId, albumId);
-                            if (applyBulletin != null) {
-                                applyBulletin.run();
-                                applyBulletin = null;
-                            }
-                            Bulletin.hideVisible();
-                            int count = 0;
-                            ArrayList<TL_stories.StoryItem> storyItems = new ArrayList<>();
-                            SparseArray<MessageObject> actionModeMessageObjects = sharedMediaLayout.getActionModeSelected();
-                            if (actionModeMessageObjects != null) {
-                                for (int i = 0; i < actionModeMessageObjects.size(); ++i) {
-                                    MessageObject messageObject = actionModeMessageObjects.valueAt(i);
-                                    if (messageObject.storyItem != null) {
-                                        storyItems.add(messageObject.storyItem);
-                                        count++;
-                                    }
-                                }
-                            }
-                            sharedMediaLayout.closeActionMode(false);
-                            if (storyItems.isEmpty()) {
-                                return;
-                            }
-
-                            Runnable undo = () -> getMessagesController().getStoriesController().addStoriesToAlbum(dialogId, albumId, storyItems);
-                            getMessagesController().getStoriesController().removeStoriesFromAlbum(dialogId, albumId, storyItems);
-                            BulletinFactory.of(this).createSimpleBulletin(
-                                    R.raw.chats_archived,
-                                    AndroidUtilities.replaceTags(LocaleController.formatPluralString("StoryRemovedFromAlbumTitle", storyItems.size(), albumName)),
-                                    LocaleController.getString(R.string.UndoNoCaps), undo
-                            ).show();
-                        } else {
-                            final long dialogId = getUserConfig().getClientUserId();
-                            if (applyBulletin != null) {
-                                applyBulletin.run();
-                                applyBulletin = null;
-                            }
-                            Bulletin.hideVisible();
-                            boolean pin = sharedMediaLayout.getClosestTab() == SharedMediaLayout.TAB_ARCHIVED_STORIES;
-                            int count = 0;
-                            ArrayList<TL_stories.StoryItem> storyItems = new ArrayList<>();
-                            SparseArray<MessageObject> actionModeMessageObjects = sharedMediaLayout.getActionModeSelected();
-                            if (actionModeMessageObjects != null) {
-                                for (int i = 0; i < actionModeMessageObjects.size(); ++i) {
-                                    MessageObject messageObject = actionModeMessageObjects.valueAt(i);
-                                    if (messageObject.storyItem != null) {
-                                        storyItems.add(messageObject.storyItem);
-                                        count++;
-                                    }
-                                }
-                            }
-                            sharedMediaLayout.closeActionMode(false);
-                            if (pin) {
-                                sharedMediaLayout.scrollToPage(SharedMediaLayout.TAB_STORIES);
-                            }
-                            if (storyItems.isEmpty()) {
-                                return;
-                            }
-                            boolean[] pastValues = new boolean[storyItems.size()];
-                            for (int i = 0; i < storyItems.size(); ++i) {
-                                TL_stories.StoryItem storyItem = storyItems.get(i);
-                                pastValues[i] = storyItem.pinned;
-                                storyItem.pinned = pin;
-                            }
-                            getMessagesController().getStoriesController().updateStoriesInLists(dialogId, storyItems);
-                            final boolean[] undone = new boolean[]{false};
-                            applyBulletin = () -> {
-                                getMessagesController().getStoriesController().updateStoriesPinned(dialogId, storyItems, pin, null);
-                            };
-                            final Runnable undo = () -> {
-                                undone[0] = true;
-                                AndroidUtilities.cancelRunOnUIThread(applyBulletin);
-                                for (int i = 0; i < storyItems.size(); ++i) {
-                                    TL_stories.StoryItem storyItem = storyItems.get(i);
-                                    storyItem.pinned = pastValues[i];
-                                }
-                                getMessagesController().getStoriesController().updateStoriesInLists(dialogId, storyItems);
-                            };
-                            Bulletin bulletin;
-                            if (pin) {
-                                bulletin = BulletinFactory.of(this).createSimpleBulletin(R.raw.contact_check, LocaleController.formatPluralString("StorySavedTitle", count), LocaleController.getString(R.string.StorySavedSubtitle), LocaleController.getString(R.string.UndoNoCaps), undo).show();
-                            } else {
-                                bulletin = BulletinFactory.of(this).createSimpleBulletin(R.raw.chats_archived, LocaleController.formatPluralString("StoryArchived", count), LocaleController.getString(R.string.UndoNoCaps), Bulletin.DURATION_PROLONG, undo).show();
-                            }
-                            bulletin.setOnHideListener(() -> {
-                                if (!undone[0] && applyBulletin != null) {
-                                    applyBulletin.run();
-                                }
-                                applyBulletin = null;
-                            });
-                        }
-                    }
-                });
+                button2.setOnClickListener(v -> onBottomButtonClick(finalA));
                 ScaleStateListAnimator.apply(button2, .02f, 1.2f);
                 bottomButton[a].setStateListAnimator(null);
                 button2.addView(bottomButton[a], LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, LayoutHelper.MATCH_PARENT, Gravity.CENTER));

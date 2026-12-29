@@ -210,20 +210,13 @@ public final class zf2 implements xr4 {
         String str9;
         int i5;
         bl1 bl1Var3;
-        String k;
         String str10;
-        String str11;
         Matcher a;
-        String str12;
         ArrayList arrayList6;
         ArrayList arrayList7;
         ArrayList arrayList8;
         ArrayList arrayList9;
         char c2;
-        ArrayList arrayList10;
-        Matcher matcher;
-        boolean z2;
-        ArrayList arrayList11;
         kf2 kf2Var;
         int i6;
         char c3;
@@ -982,510 +975,448 @@ public final class zf2 implements xr4 {
                                                             String flagValue = k(P2, P0, null, hashMap3, s32Var);
                                                             Boolean valueOf = flagValue != null ? Boolean.valueOf(!flagValue.equals("NO")) : null;
                                                             String k15 = k(P2, Q0, null, hashMap3, s32Var);
-                                                            if (k15 != null) {
-                                                                if (k15.equals("RANGE")) {
-                                                                    str19 = "RANGE";
+                                                            if ("RANGE".equals(k15)) {
+                                                                str19 = "RANGE";
+                                                            } else if (!str19.equals(k15)) {
+                                                                str19 = null;
+                                                            }
+                                                            String style = k(P2, R0, null, hashMap3, s32Var);
+                                                            if ("PRIMARY".equals(style)) {
+                                                                str10 = "PRIMARY";
+                                                            } else if ("HIGHLIGHT".equals(style)) {
+                                                                str10 = "HIGHLIGHT";
+                                                            } else {
+                                                                str10 = null;
+                                                            }
+                                                            double g8 = g(P2, S0, -1.0d, s32Var);
+                                                            long j39 = g8 >= 0.0d ? (long) (g8 * 1000000.0d) : -9223372036854775807L;
+                                                            double g9 = g(P2, T0, -1.0d, s32Var);
+                                                            long j40 = g9 >= 0.0d ? (long) (g9 * 1000000.0d) : -9223372036854775807L;
+                                                            String k16 = k(P2, U0, null, hashMap3, s32Var);
+                                                            ArrayList arrayList32 = new ArrayList();
+                                                            String substring = P2.substring(17);
+                                                            int i29 = s32.b;
+                                                            a = s32Var.a(W0, substring);
+                                                            while (a.find()) {
+                                                                String group = a.group();
+                                                                group.getClass();
+                                                                switch (group.hashCode()) {
+                                                                    case -2136701954:
+                                                                        if (group.equals("X-SNAP=")) {
+                                                                            c2 = 0;
+                                                                            break;
+                                                                        }
+                                                                        c2 = 65535;
+                                                                        break;
+                                                                    case -1843050726:
+                                                                        if (group.equals("X-CONTENT-MAY-VARY=")) {
+                                                                            c2 = 1;
+                                                                            break;
+                                                                        }
+                                                                        c2 = 65535;
+                                                                        break;
+                                                                    case -148960310:
+                                                                        if (group.equals("X-PLAYOUT-LIMIT=")) {
+                                                                            c2 = 2;
+                                                                            break;
+                                                                        }
+                                                                        c2 = 65535;
+                                                                        break;
+                                                                    case -36345757:
+                                                                        if (group.equals("X-TIMELINE-STYLE=")) {
+                                                                            c2 = 3;
+                                                                            break;
+                                                                        }
+                                                                        c2 = 65535;
+                                                                        break;
+                                                                    case 397239341:
+                                                                        if (group.equals("X-ASSET-LIST=")) {
+                                                                            c2 = 4;
+                                                                            break;
+                                                                        }
+                                                                        c2 = 65535;
+                                                                        break;
+                                                                    case 850193465:
+                                                                        if (group.equals("X-TIMELINE-OCCUPIES=")) {
+                                                                            c2 = 5;
+                                                                            break;
+                                                                        }
+                                                                        c2 = 65535;
+                                                                        break;
+                                                                    case 1065650400:
+                                                                        if (group.equals("X-SKIP-CONTROL-DURATION=")) {
+                                                                            c2 = 6;
+                                                                            break;
+                                                                        }
+                                                                        c2 = 65535;
+                                                                        break;
+                                                                    case 1274498945:
+                                                                        if (group.equals("X-SKIP-CONTROL-OFFSET=")) {
+                                                                            c2 = 7;
+                                                                            break;
+                                                                        }
+                                                                        c2 = 65535;
+                                                                        break;
+                                                                    case 1472528844:
+                                                                        if (group.equals("X-RESTRICT=")) {
+                                                                            c2 = '\b';
+                                                                            break;
+                                                                        }
+                                                                        c2 = 65535;
+                                                                        break;
+                                                                    case 1748487807:
+                                                                        if (group.equals("X-RESUME-OFFSET=")) {
+                                                                            c2 = '\t';
+                                                                            break;
+                                                                        }
+                                                                        c2 = 65535;
+                                                                        break;
+                                                                    case 1814205923:
+                                                                        if (group.equals("X-ASSET-URI=")) {
+                                                                            c2 = '\n';
+                                                                            break;
+                                                                        }
+                                                                        c2 = 65535;
+                                                                        break;
+                                                                    case 2080546752:
+                                                                        if (group.equals("X-SKIP-CONTROL-LABEL-ID=")) {
+                                                                            c2 = 11;
+                                                                            break;
+                                                                        }
+                                                                        c2 = 65535;
+                                                                        break;
+                                                                    default:
+                                                                        c2 = 65535;
+                                                                        break;
                                                                 }
-                                                                k = k(P2, R0, null, hashMap3, s32Var);
-                                                                if (k != null) {
-                                                                    str10 = "PRIMARY";
-                                                                    if (!k.equals("PRIMARY")) {
-                                                                        str10 = "HIGHLIGHT";
-                                                                    }
-                                                                    double g8 = g(P2, S0, -1.0d, s32Var);
-                                                                    long j39 = g8 >= 0.0d ? (long) (g8 * 1000000.0d) : -9223372036854775807L;
-                                                                    str11 = str19;
-                                                                    double g9 = g(P2, T0, -1.0d, s32Var);
-                                                                    long j40 = g9 >= 0.0d ? (long) (g9 * 1000000.0d) : -9223372036854775807L;
-                                                                    String k16 = k(P2, U0, null, hashMap3, s32Var);
-                                                                    ArrayList arrayList32 = new ArrayList();
-                                                                    String substring = P2.substring(17);
-                                                                    int i29 = s32.b;
-                                                                    a = s32Var.a(W0, substring);
-                                                                    while (true) {
-                                                                        str12 = str11;
-                                                                        if (a.find()) {
-                                                                            String group = a.group();
-                                                                            group.getClass();
-                                                                            nf2 nf2Var9 = nf2Var8;
-                                                                            switch (group.hashCode()) {
-                                                                                case -2136701954:
-                                                                                    if (group.equals("X-SNAP=")) {
-                                                                                        c2 = 0;
-                                                                                        break;
-                                                                                    }
-                                                                                    c2 = 65535;
-                                                                                    break;
-                                                                                case -1843050726:
-                                                                                    if (group.equals("X-CONTENT-MAY-VARY=")) {
-                                                                                        c2 = 1;
-                                                                                        break;
-                                                                                    }
-                                                                                    c2 = 65535;
-                                                                                    break;
-                                                                                case -148960310:
-                                                                                    if (group.equals("X-PLAYOUT-LIMIT=")) {
-                                                                                        c2 = 2;
-                                                                                        break;
-                                                                                    }
-                                                                                    c2 = 65535;
-                                                                                    break;
-                                                                                case -36345757:
-                                                                                    if (group.equals("X-TIMELINE-STYLE=")) {
-                                                                                        c2 = 3;
-                                                                                        break;
-                                                                                    }
-                                                                                    c2 = 65535;
-                                                                                    break;
-                                                                                case 397239341:
-                                                                                    if (group.equals("X-ASSET-LIST=")) {
-                                                                                        c2 = 4;
-                                                                                        break;
-                                                                                    }
-                                                                                    c2 = 65535;
-                                                                                    break;
-                                                                                case 850193465:
-                                                                                    if (group.equals("X-TIMELINE-OCCUPIES=")) {
-                                                                                        c2 = 5;
-                                                                                        break;
-                                                                                    }
-                                                                                    c2 = 65535;
-                                                                                    break;
-                                                                                case 1065650400:
-                                                                                    if (group.equals("X-SKIP-CONTROL-DURATION=")) {
-                                                                                        c2 = 6;
-                                                                                        break;
-                                                                                    }
-                                                                                    c2 = 65535;
-                                                                                    break;
-                                                                                case 1274498945:
-                                                                                    if (group.equals("X-SKIP-CONTROL-OFFSET=")) {
-                                                                                        c2 = 7;
-                                                                                        break;
-                                                                                    }
-                                                                                    c2 = 65535;
-                                                                                    break;
-                                                                                case 1472528844:
-                                                                                    if (group.equals("X-RESTRICT=")) {
-                                                                                        c2 = '\b';
-                                                                                        break;
-                                                                                    }
-                                                                                    c2 = 65535;
-                                                                                    break;
-                                                                                case 1748487807:
-                                                                                    if (group.equals("X-RESUME-OFFSET=")) {
-                                                                                        c2 = '\t';
-                                                                                        break;
-                                                                                    }
-                                                                                    c2 = 65535;
-                                                                                    break;
-                                                                                case 1814205923:
-                                                                                    if (group.equals("X-ASSET-URI=")) {
-                                                                                        c2 = '\n';
-                                                                                        break;
-                                                                                    }
-                                                                                    c2 = 65535;
-                                                                                    break;
-                                                                                case 2080546752:
-                                                                                    if (group.equals("X-SKIP-CONTROL-LABEL-ID=")) {
-                                                                                        c2 = 11;
-                                                                                        break;
-                                                                                    }
-                                                                                    c2 = 65535;
-                                                                                    break;
-                                                                                default:
-                                                                                    c2 = 65535;
-                                                                                    break;
-                                                                            }
-                                                                            switch (c2) {
-                                                                                case 0:
-                                                                                case 1:
-                                                                                case 2:
-                                                                                case 3:
-                                                                                case 4:
-                                                                                case 5:
-                                                                                case 6:
-                                                                                case 7:
-                                                                                case '\b':
-                                                                                case '\t':
-                                                                                case '\n':
-                                                                                case 11:
-                                                                                    arrayList10 = arrayList29;
-                                                                                    matcher = a;
-                                                                                    z2 = f5;
-                                                                                    arrayList11 = arrayList12;
-                                                                                    break;
-                                                                                default:
-                                                                                    matcher = a;
-                                                                                    String p2 = xu0.p(1, 0, group);
-                                                                                    String concat = p2.concat("=");
-                                                                                    int length4 = concat.length() + substring.indexOf(concat);
-                                                                                    z2 = f5;
-                                                                                    String substring2 = substring.substring(length4, (substring.length() == length4 + 1 ? 1 : 2) + length4);
-                                                                                    if (substring2.startsWith("\"")) {
-                                                                                        kf2Var = new kf2(0, p2, l(substring, Pattern.compile(p2.concat("=\"((?:.|\f)+?)\"")), hashMap3, s32Var));
-                                                                                        arrayList11 = arrayList12;
-                                                                                        arrayList10 = arrayList29;
-                                                                                    } else if (substring2.equals("0x") || substring2.equals("0X")) {
-                                                                                        arrayList11 = arrayList12;
-                                                                                        arrayList10 = arrayList29;
-                                                                                        kf2Var = new kf2(1, p2, l(substring, Pattern.compile(p2.concat("=(0[xX][A-F0-9]+)")), hashMap3, s32Var));
-                                                                                    } else {
-                                                                                        arrayList11 = arrayList12;
-                                                                                        arrayList10 = arrayList29;
-                                                                                        kf2Var = new kf2(p2, Double.parseDouble(l(substring, Pattern.compile(p2.concat("=([\\d\\.]+)\\b")), Collections.EMPTY_MAP, s32Var)));
-                                                                                    }
-                                                                                    arrayList32.add(kf2Var);
-                                                                                    break;
-                                                                            }
-                                                                            arrayList12 = arrayList11;
-                                                                            str11 = str12;
-                                                                            a = matcher;
-                                                                            f5 = z2;
-                                                                            arrayList29 = arrayList10;
-                                                                            nf2Var8 = nf2Var9;
+                                                                switch (c2) {
+                                                                    case 0:
+                                                                    case 1:
+                                                                    case 2:
+                                                                    case 3:
+                                                                    case 4:
+                                                                    case 5:
+                                                                    case 6:
+                                                                    case 7:
+                                                                    case '\b':
+                                                                    case '\t':
+                                                                    case '\n':
+                                                                    case 11:
+                                                                        break;
+                                                                    default:
+                                                                        String p2 = xu0.p(1, 0, group);
+                                                                        String concat = p2.concat("=");
+                                                                        int length4 = concat.length() + substring.indexOf(concat);
+                                                                        String substring2 = substring.substring(length4, (substring.length() == length4 + 1 ? 1 : 2) + length4);
+                                                                        if (substring2.startsWith("\"")) {
+                                                                            kf2Var = new kf2(0, p2, l(substring, Pattern.compile(p2.concat("=\"((?:.|\f)+?)\"")), hashMap3, s32Var));
+                                                                        } else if (substring2.equals("0x") || substring2.equals("0X")) {
+                                                                            kf2Var = new kf2(1, p2, l(substring, Pattern.compile(p2.concat("=(0[xX][A-F0-9]+)")), hashMap3, s32Var));
                                                                         } else {
-                                                                            ArrayList arrayList33 = arrayList29;
-                                                                            nf2Var = nf2Var8;
-                                                                            boolean z11 = f5;
-                                                                            linkedHashMap2 = linkedHashMap;
-                                                                            ArrayList arrayList34 = arrayList12;
-                                                                            lf2 lf2Var2 = linkedHashMap2.containsKey(l9) ? (lf2) linkedHashMap2.get(l9) : new lf2(l9);
-                                                                            if (parse == null) {
-                                                                                lf2Var2.getClass();
+                                                                            kf2Var = new kf2(p2, Double.parseDouble(l(substring, Pattern.compile(p2.concat("=([\\d\\.]+)\\b")), Collections.EMPTY_MAP, s32Var)));
+                                                                        }
+                                                                        arrayList32.add(kf2Var);
+                                                                        break;
+                                                                }
+                                                            }
+                                                            ArrayList arrayList33 = arrayList29;
+                                                            nf2Var = nf2Var8;
+                                                            boolean z11 = f5;
+                                                            linkedHashMap2 = linkedHashMap;
+                                                            ArrayList arrayList34 = arrayList12;
+                                                            lf2 lf2Var2 = linkedHashMap2.containsKey(l9) ? (lf2) linkedHashMap2.get(l9) : new lf2(l9);
+                                                            if (parse == null) {
+                                                                lf2Var2.getClass();
+                                                            } else {
+                                                                Uri uri6 = lf2Var2.c;
+                                                                if (uri6 != null) {
+                                                                    wy8.i(uri6.equals(parse), "Can't change assetUri from %s to %s", lf2Var2.c, parse);
+                                                                }
+                                                                lf2Var2.c = parse;
+                                                            }
+                                                            if (parse2 != null) {
+                                                                Uri uri7 = lf2Var2.d;
+                                                                if (uri7 != null) {
+                                                                    wy8.i(uri7.equals(parse2), "Can't change assetListUri from %s to %s", lf2Var2.d, parse2);
+                                                                }
+                                                                lf2Var2.d = parse2;
+                                                            }
+                                                            if (T2 != -9223372036854775807L) {
+                                                                long j41 = lf2Var2.e;
+                                                                if (j41 != -9223372036854775807L) {
+                                                                    wy8.e("Can't change startDateUnixUs from %s to %s", j41, T2, j41 == T2);
+                                                                }
+                                                                lf2Var2.e = T2;
+                                                            }
+                                                            if (T3 != -9223372036854775807L) {
+                                                                long j42 = lf2Var2.f;
+                                                                if (j42 != -9223372036854775807L) {
+                                                                    wy8.e("Can't change endDateUnixUs from %s to %s", j42, T3, j42 == T3);
+                                                                }
+                                                                lf2Var2.f = T3;
+                                                            }
+                                                            if (j35 != -9223372036854775807L) {
+                                                                long j43 = lf2Var2.g;
+                                                                if (j43 != -9223372036854775807L) {
+                                                                    wy8.e("Can't change durationUs from %s to %s", j43, j35, j43 == j35);
+                                                                }
+                                                                lf2Var2.g = j35;
+                                                            }
+                                                            if (j36 != -9223372036854775807L) {
+                                                                long j44 = lf2Var2.h;
+                                                                if (j44 != -9223372036854775807L) {
+                                                                    wy8.e("Can't change plannedDurationUs from %s to %s", j44, j36, j44 == j36);
+                                                                }
+                                                                lf2Var2.h = j36;
+                                                            }
+                                                            if (arrayList33.isEmpty()) {
+                                                                arrayList5 = arrayList34;
+                                                            } else {
+                                                                if (lf2Var2.i.isEmpty()) {
+                                                                    arrayList5 = arrayList34;
+                                                                    arrayList6 = arrayList33;
+                                                                } else {
+                                                                    arrayList6 = arrayList33;
+                                                                    boolean equals = lf2Var2.i.equals(arrayList6);
+                                                                    StringBuilder sb = new StringBuilder("Can't change cue from ");
+                                                                    ArrayList arrayList35 = lf2Var2.i;
+                                                                    StringBuilder sb2 = new StringBuilder();
+                                                                    Iterator it3 = arrayList35.iterator();
+                                                                    if (it3.hasNext()) {
+                                                                        arrayList5 = arrayList34;
+                                                                        Object next = it3.next();
+                                                                        while (true) {
+                                                                            sb2.append((CharSequence) next);
+                                                                            if (it3.hasNext()) {
+                                                                                sb2.append((CharSequence) ", ");
+                                                                                next = it3.next();
                                                                             } else {
-                                                                                Uri uri6 = lf2Var2.c;
-                                                                                if (uri6 != null) {
-                                                                                    wy8.i(uri6.equals(parse), "Can't change assetUri from %s to %s", lf2Var2.c, parse);
-                                                                                }
-                                                                                lf2Var2.c = parse;
+                                                                                break;
                                                                             }
-                                                                            if (parse2 != null) {
-                                                                                Uri uri7 = lf2Var2.d;
-                                                                                if (uri7 != null) {
-                                                                                    wy8.i(uri7.equals(parse2), "Can't change assetListUri from %s to %s", lf2Var2.d, parse2);
-                                                                                }
-                                                                                lf2Var2.d = parse2;
-                                                                            }
-                                                                            if (T2 != -9223372036854775807L) {
-                                                                                long j41 = lf2Var2.e;
-                                                                                if (j41 != -9223372036854775807L) {
-                                                                                    wy8.e("Can't change startDateUnixUs from %s to %s", j41, T2, j41 == T2);
-                                                                                }
-                                                                                lf2Var2.e = T2;
-                                                                            }
-                                                                            if (T3 != -9223372036854775807L) {
-                                                                                long j42 = lf2Var2.f;
-                                                                                if (j42 != -9223372036854775807L) {
-                                                                                    wy8.e("Can't change endDateUnixUs from %s to %s", j42, T3, j42 == T3);
-                                                                                }
-                                                                                lf2Var2.f = T3;
-                                                                            }
-                                                                            if (j35 != -9223372036854775807L) {
-                                                                                long j43 = lf2Var2.g;
-                                                                                if (j43 != -9223372036854775807L) {
-                                                                                    wy8.e("Can't change durationUs from %s to %s", j43, j35, j43 == j35);
-                                                                                }
-                                                                                lf2Var2.g = j35;
-                                                                            }
-                                                                            if (j36 != -9223372036854775807L) {
-                                                                                long j44 = lf2Var2.h;
-                                                                                if (j44 != -9223372036854775807L) {
-                                                                                    wy8.e("Can't change plannedDurationUs from %s to %s", j44, j36, j44 == j36);
-                                                                                }
-                                                                                lf2Var2.h = j36;
-                                                                            }
-                                                                            if (arrayList33.isEmpty()) {
-                                                                                arrayList5 = arrayList34;
+                                                                        }
+                                                                    } else {
+                                                                        arrayList5 = arrayList34;
+                                                                    }
+                                                                    sb.append(sb2.toString());
+                                                                    sb.append(" to ");
+                                                                    StringBuilder sb3 = new StringBuilder();
+                                                                    Iterator it4 = arrayList6.iterator();
+                                                                    if (it4.hasNext()) {
+                                                                        Object next2 = it4.next();
+                                                                        while (true) {
+                                                                            sb3.append((CharSequence) next2);
+                                                                            if (it4.hasNext()) {
+                                                                                sb3.append((CharSequence) ", ");
+                                                                                next2 = it4.next();
                                                                             } else {
-                                                                                if (lf2Var2.i.isEmpty()) {
-                                                                                    arrayList5 = arrayList34;
-                                                                                    arrayList6 = arrayList33;
-                                                                                } else {
-                                                                                    arrayList6 = arrayList33;
-                                                                                    boolean equals = lf2Var2.i.equals(arrayList6);
-                                                                                    StringBuilder sb = new StringBuilder("Can't change cue from ");
-                                                                                    ArrayList arrayList35 = lf2Var2.i;
-                                                                                    StringBuilder sb2 = new StringBuilder();
-                                                                                    Iterator it3 = arrayList35.iterator();
-                                                                                    if (it3.hasNext()) {
-                                                                                        arrayList5 = arrayList34;
-                                                                                        Object next = it3.next();
-                                                                                        while (true) {
-                                                                                            sb2.append((CharSequence) next);
-                                                                                            if (it3.hasNext()) {
-                                                                                                sb2.append((CharSequence) ", ");
-                                                                                                next = it3.next();
-                                                                                            }
-                                                                                        }
-                                                                                    } else {
-                                                                                        arrayList5 = arrayList34;
-                                                                                    }
-                                                                                    sb.append(sb2.toString());
-                                                                                    sb.append(" to ");
-                                                                                    StringBuilder sb3 = new StringBuilder();
-                                                                                    Iterator it4 = arrayList6.iterator();
-                                                                                    if (it4.hasNext()) {
-                                                                                        Object next2 = it4.next();
-                                                                                        while (true) {
-                                                                                            sb3.append((CharSequence) next2);
-                                                                                            if (it4.hasNext()) {
-                                                                                                sb3.append((CharSequence) ", ");
-                                                                                                next2 = it4.next();
-                                                                                            }
-                                                                                        }
-                                                                                    }
-                                                                                    sb.append(sb3.toString());
-                                                                                    wy8.f(sb.toString(), equals);
-                                                                                }
-                                                                                lf2Var2.i = arrayList6;
+                                                                                break;
                                                                             }
-                                                                            if (z11) {
-                                                                                lf2Var2.j = true;
-                                                                            }
-                                                                            if (j37 != -9223372036854775807L) {
-                                                                                long j45 = lf2Var2.k;
-                                                                                if (j45 != -9223372036854775807L) {
-                                                                                    wy8.e("Can't change resumeOffsetUs from %s to %s", j45, j37, j45 == j37);
-                                                                                }
-                                                                                lf2Var2.k = j37;
-                                                                            }
-                                                                            if (j38 != -9223372036854775807L) {
-                                                                                long j46 = lf2Var2.l;
-                                                                                if (j46 != -9223372036854775807L) {
-                                                                                    wy8.e("Can't change playoutLimitUs from %s to %s", j46, j38, j46 == j38);
-                                                                                }
-                                                                                lf2Var2.l = j38;
-                                                                            }
-                                                                            if (!arrayList30.isEmpty()) {
-                                                                                if (lf2Var2.m.isEmpty()) {
-                                                                                    arrayList9 = arrayList30;
-                                                                                } else {
-                                                                                    arrayList9 = arrayList30;
-                                                                                    boolean equals2 = lf2Var2.m.equals(arrayList9);
-                                                                                    StringBuilder sb4 = new StringBuilder("Can't change snapTypes from ");
-                                                                                    ArrayList arrayList36 = lf2Var2.m;
-                                                                                    StringBuilder sb5 = new StringBuilder();
-                                                                                    Iterator it5 = arrayList36.iterator();
-                                                                                    if (it5.hasNext()) {
-                                                                                        Object next3 = it5.next();
-                                                                                        while (true) {
-                                                                                            sb5.append((CharSequence) next3);
-                                                                                            if (it5.hasNext()) {
-                                                                                                sb5.append((CharSequence) ", ");
-                                                                                                next3 = it5.next();
-                                                                                            }
-                                                                                        }
-                                                                                    }
-                                                                                    sb4.append(sb5.toString());
-                                                                                    sb4.append(" to ");
-                                                                                    StringBuilder sb6 = new StringBuilder();
-                                                                                    Iterator it6 = arrayList9.iterator();
-                                                                                    if (it6.hasNext()) {
-                                                                                        Object next4 = it6.next();
-                                                                                        while (true) {
-                                                                                            sb6.append((CharSequence) next4);
-                                                                                            if (it6.hasNext()) {
-                                                                                                sb6.append((CharSequence) ", ");
-                                                                                                next4 = it6.next();
-                                                                                            }
-                                                                                        }
-                                                                                    }
-                                                                                    sb4.append(sb6.toString());
-                                                                                    wy8.f(sb4.toString(), equals2);
-                                                                                }
-                                                                                lf2Var2.m = arrayList9;
-                                                                            }
-                                                                            if (!arrayList31.isEmpty()) {
-                                                                                if (lf2Var2.n.isEmpty()) {
-                                                                                    arrayList8 = arrayList31;
-                                                                                } else {
-                                                                                    arrayList8 = arrayList31;
-                                                                                    boolean equals3 = lf2Var2.n.equals(arrayList8);
-                                                                                    StringBuilder sb7 = new StringBuilder("Can't change restrictions from ");
-                                                                                    ArrayList arrayList37 = lf2Var2.n;
-                                                                                    StringBuilder sb8 = new StringBuilder();
-                                                                                    Iterator it7 = arrayList37.iterator();
-                                                                                    if (it7.hasNext()) {
-                                                                                        Object next5 = it7.next();
-                                                                                        while (true) {
-                                                                                            sb8.append((CharSequence) next5);
-                                                                                            if (it7.hasNext()) {
-                                                                                                sb8.append((CharSequence) ", ");
-                                                                                                next5 = it7.next();
-                                                                                            }
-                                                                                        }
-                                                                                    }
-                                                                                    sb7.append(sb8.toString());
-                                                                                    sb7.append(" to ");
-                                                                                    StringBuilder sb9 = new StringBuilder();
-                                                                                    Iterator it8 = arrayList8.iterator();
-                                                                                    if (it8.hasNext()) {
-                                                                                        while (true) {
-                                                                                            sb9.append((CharSequence) it8.next());
-                                                                                            if (it8.hasNext()) {
-                                                                                                sb9.append((CharSequence) ", ");
-                                                                                            }
-                                                                                        }
-                                                                                    }
-                                                                                    sb7.append(sb9.toString());
-                                                                                    wy8.f(sb7.toString(), equals3);
-                                                                                }
-                                                                                lf2Var2.n = arrayList8;
-                                                                            }
-                                                                            HashMap hashMap8 = lf2Var2.b;
-                                                                            if (!arrayList32.isEmpty()) {
-                                                                                int i30 = 0;
-                                                                                while (i30 < arrayList32.size()) {
-                                                                                    kf2 kf2Var2 = (kf2) arrayList32.get(i30);
-                                                                                    String str38 = kf2Var2.a;
-                                                                                    kf2 kf2Var3 = (kf2) hashMap8.get(str38);
-                                                                                    if (kf2Var3 != null) {
-                                                                                        boolean equals4 = kf2Var3.equals(kf2Var2);
-                                                                                        arrayList7 = arrayList32;
-                                                                                        Object[] objArr = {str38, kf2Var3.d, Double.valueOf(kf2Var3.c), kf2Var2.d, Double.valueOf(kf2Var2.c)};
-                                                                                        if (!equals4) {
-                                                                                            bq2.j(e19.a("Can't change %s from %s %s to %s %s", objArr));
-                                                                                            return null;
-                                                                                        }
-                                                                                    } else {
-                                                                                        arrayList7 = arrayList32;
-                                                                                    }
-                                                                                    hashMap8.put(str38, kf2Var2);
-                                                                                    i30++;
-                                                                                    arrayList32 = arrayList7;
-                                                                                }
-                                                                            }
-                                                                            if (valueOf != null) {
-                                                                                Boolean bool2 = lf2Var2.o;
-                                                                                if (bool2 != null) {
-                                                                                    wy8.i(bool2.equals(valueOf), "Can't change contentMayVary from %s to %s", lf2Var2.o, valueOf);
-                                                                                }
-                                                                                lf2Var2.o = valueOf;
-                                                                            }
-                                                                            if (str12 != null) {
-                                                                                String str39 = lf2Var2.p;
-                                                                                if (str39 != null) {
-                                                                                    wy8.i(str39.equals(str12), "Can't change timelineOccupies from %s to %s", lf2Var2.p, str12);
-                                                                                }
-                                                                                lf2Var2.p = str12;
-                                                                            }
-                                                                            if (str10 != null) {
-                                                                                String str40 = lf2Var2.q;
-                                                                                if (str40 != null) {
-                                                                                    wy8.i(str40.equals(str10), "Can't change timelineStyle from %s to %s", lf2Var2.q, str10);
-                                                                                }
-                                                                                lf2Var2.q = str10;
-                                                                            }
-                                                                            if (j39 != -9223372036854775807L) {
-                                                                                long j47 = lf2Var2.r;
-                                                                                if (j47 != -9223372036854775807L) {
-                                                                                    wy8.e("Can't change skipControlOffsetUs from %s to %s", j47, j39, j47 == j39);
-                                                                                }
-                                                                                lf2Var2.r = j39;
-                                                                            }
-                                                                            if (j40 != -9223372036854775807L) {
-                                                                                long j48 = lf2Var2.s;
-                                                                                if (j48 != -9223372036854775807L) {
-                                                                                    wy8.e("Can't change skipControlDurationUs from %s to %s", j48, j40, j48 == j40);
-                                                                                }
-                                                                                lf2Var2.s = j40;
-                                                                            }
-                                                                            if (k16 != null) {
-                                                                                String str41 = lf2Var2.t;
-                                                                                if (str41 != null) {
-                                                                                    wy8.i(str41.equals(k16), "Can't change skipControlLabelId from %s to %s", lf2Var2.t, k16);
-                                                                                }
-                                                                                lf2Var2.t = k16;
-                                                                            }
-                                                                            linkedHashMap2.put(l9, lf2Var2);
-                                                                            str3 = str8;
-                                                                            j = j5;
-                                                                            i3 = i10;
-                                                                            j2 = j15;
-                                                                            str4 = str15;
-                                                                            hashMap2 = hashMap7;
-                                                                            arrayList3 = arrayList5;
-                                                                            arrayList2 = arrayList4;
-                                                                            i2 = 0;
-                                                                            wf2Var2 = wf2Var;
-                                                                            linkedHashMap3 = linkedHashMap2;
-                                                                            arrayList13 = arrayList2;
-                                                                            i7 = i2;
-                                                                            arrayList12 = arrayList3;
-                                                                            str15 = str4;
-                                                                            j15 = j2;
-                                                                            i8 = i;
-                                                                            str16 = str;
-                                                                            i10 = i3;
-                                                                            uri2 = str5;
-                                                                            treeMap2 = treeMap;
-                                                                            rf2Var = rf2Var2;
-                                                                            str17 = str26;
-                                                                            arrayList14 = arrayList27;
-                                                                            nf2Var2 = nf2Var;
-                                                                            sf2Var2 = sf2Var;
-                                                                            hashMap4 = hashMap2;
-                                                                            str18 = str3;
-                                                                            j5 = j;
-                                                                            arrayList15 = arrayList;
-                                                                            str14 = str2;
                                                                         }
                                                                     }
+                                                                    sb.append(sb3.toString());
+                                                                    wy8.f(sb.toString(), equals);
                                                                 }
-                                                                str10 = null;
-                                                                double g82 = g(P2, S0, -1.0d, s32Var);
-                                                                if (g82 >= 0.0d) {
+                                                                lf2Var2.i = arrayList6;
+                                                            }
+                                                            if (z11) {
+                                                                lf2Var2.j = true;
+                                                            }
+                                                            if (j37 != -9223372036854775807L) {
+                                                                long j45 = lf2Var2.k;
+                                                                if (j45 != -9223372036854775807L) {
+                                                                    wy8.e("Can't change resumeOffsetUs from %s to %s", j45, j37, j45 == j37);
                                                                 }
-                                                                str11 = str19;
-                                                                double g92 = g(P2, T0, -1.0d, s32Var);
-                                                                if (g92 >= 0.0d) {
+                                                                lf2Var2.k = j37;
+                                                            }
+                                                            if (j38 != -9223372036854775807L) {
+                                                                long j46 = lf2Var2.l;
+                                                                if (j46 != -9223372036854775807L) {
+                                                                    wy8.e("Can't change playoutLimitUs from %s to %s", j46, j38, j46 == j38);
                                                                 }
-                                                                String k162 = k(P2, U0, null, hashMap3, s32Var);
-                                                                ArrayList arrayList322 = new ArrayList();
-                                                                String substring3 = P2.substring(17);
-                                                                int i292 = s32.b;
-                                                                a = s32Var.a(W0, substring3);
-                                                                while (true) {
-                                                                    str12 = str11;
-                                                                    if (a.find()) {
+                                                                lf2Var2.l = j38;
+                                                            }
+                                                            if (!arrayList30.isEmpty()) {
+                                                                if (lf2Var2.m.isEmpty()) {
+                                                                    arrayList9 = arrayList30;
+                                                                } else {
+                                                                    arrayList9 = arrayList30;
+                                                                    boolean equals2 = lf2Var2.m.equals(arrayList9);
+                                                                    StringBuilder sb4 = new StringBuilder("Can't change snapTypes from ");
+                                                                    ArrayList arrayList36 = lf2Var2.m;
+                                                                    StringBuilder sb5 = new StringBuilder();
+                                                                    Iterator it5 = arrayList36.iterator();
+                                                                    if (it5.hasNext()) {
+                                                                        Object next3 = it5.next();
+                                                                        while (true) {
+                                                                            sb5.append((CharSequence) next3);
+                                                                            if (it5.hasNext()) {
+                                                                                sb5.append((CharSequence) ", ");
+                                                                                next3 = it5.next();
+                                                                            } else {
+                                                                                break;
+                                                                            }
+                                                                        }
                                                                     }
-                                                                    arrayList12 = arrayList11;
-                                                                    str11 = str12;
-                                                                    a = matcher;
-                                                                    f5 = z2;
-                                                                    arrayList29 = arrayList10;
-                                                                    nf2Var8 = nf2Var9;
+                                                                    sb4.append(sb5.toString());
+                                                                    sb4.append(" to ");
+                                                                    StringBuilder sb6 = new StringBuilder();
+                                                                    Iterator it6 = arrayList9.iterator();
+                                                                    if (it6.hasNext()) {
+                                                                        Object next4 = it6.next();
+                                                                        while (true) {
+                                                                            sb6.append((CharSequence) next4);
+                                                                            if (it6.hasNext()) {
+                                                                                sb6.append((CharSequence) ", ");
+                                                                                next4 = it6.next();
+                                                                            } else {
+                                                                                break;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    sb4.append(sb6.toString());
+                                                                    wy8.f(sb4.toString(), equals2);
+                                                                }
+                                                                lf2Var2.m = arrayList9;
+                                                            }
+                                                            if (!arrayList31.isEmpty()) {
+                                                                if (lf2Var2.n.isEmpty()) {
+                                                                    arrayList8 = arrayList31;
+                                                                } else {
+                                                                    arrayList8 = arrayList31;
+                                                                    boolean equals3 = lf2Var2.n.equals(arrayList8);
+                                                                    StringBuilder sb7 = new StringBuilder("Can't change restrictions from ");
+                                                                    ArrayList arrayList37 = lf2Var2.n;
+                                                                    StringBuilder sb8 = new StringBuilder();
+                                                                    Iterator it7 = arrayList37.iterator();
+                                                                    if (it7.hasNext()) {
+                                                                        Object next5 = it7.next();
+                                                                        while (true) {
+                                                                            sb8.append((CharSequence) next5);
+                                                                            if (it7.hasNext()) {
+                                                                                sb8.append((CharSequence) ", ");
+                                                                                next5 = it7.next();
+                                                                            } else {
+                                                                                break;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    sb7.append(sb8.toString());
+                                                                    sb7.append(" to ");
+                                                                    StringBuilder sb9 = new StringBuilder();
+                                                                    Iterator it8 = arrayList8.iterator();
+                                                                    if (it8.hasNext()) {
+                                                                        while (true) {
+                                                                            sb9.append((CharSequence) it8.next());
+                                                                            if (it8.hasNext()) {
+                                                                                sb9.append((CharSequence) ", ");
+                                                                            } else {
+                                                                                break;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    sb7.append(sb9.toString());
+                                                                    wy8.f(sb7.toString(), equals3);
+                                                                }
+                                                                lf2Var2.n = arrayList8;
+                                                            }
+                                                            HashMap hashMap8 = lf2Var2.b;
+                                                            if (!arrayList32.isEmpty()) {
+                                                                int i30 = 0;
+                                                                while (i30 < arrayList32.size()) {
+                                                                    kf2 kf2Var2 = (kf2) arrayList32.get(i30);
+                                                                    String str38 = kf2Var2.a;
+                                                                    kf2 kf2Var3 = (kf2) hashMap8.get(str38);
+                                                                    if (kf2Var3 != null) {
+                                                                        boolean equals4 = kf2Var3.equals(kf2Var2);
+                                                                        arrayList7 = arrayList32;
+                                                                        Object[] objArr = {str38, kf2Var3.d, Double.valueOf(kf2Var3.c), kf2Var2.d, Double.valueOf(kf2Var2.c)};
+                                                                        if (!equals4) {
+                                                                            bq2.j(e19.a("Can't change %s from %s %s to %s %s", objArr));
+                                                                            return null;
+                                                                        }
+                                                                    } else {
+                                                                        arrayList7 = arrayList32;
+                                                                    }
+                                                                    hashMap8.put(str38, kf2Var2);
+                                                                    i30++;
+                                                                    arrayList32 = arrayList7;
                                                                 }
                                                             }
-                                                            str19 = null;
-                                                            k = k(P2, R0, null, hashMap3, s32Var);
-                                                            if (k != null) {
-                                                            }
-                                                            str10 = null;
-                                                            double g822 = g(P2, S0, -1.0d, s32Var);
-                                                            if (g822 >= 0.0d) {
-                                                            }
-                                                            str11 = str19;
-                                                            double g922 = g(P2, T0, -1.0d, s32Var);
-                                                            if (g922 >= 0.0d) {
-                                                            }
-                                                            String k1622 = k(P2, U0, null, hashMap3, s32Var);
-                                                            ArrayList arrayList3222 = new ArrayList();
-                                                            String substring32 = P2.substring(17);
-                                                            int i2922 = s32.b;
-                                                            a = s32Var.a(W0, substring32);
-                                                            while (true) {
-                                                                str12 = str11;
-                                                                if (a.find()) {
+                                                            if (valueOf != null) {
+                                                                Boolean bool2 = lf2Var2.o;
+                                                                if (bool2 != null) {
+                                                                    wy8.i(bool2.equals(valueOf), "Can't change contentMayVary from %s to %s", lf2Var2.o, valueOf);
                                                                 }
-                                                                arrayList12 = arrayList11;
-                                                                str11 = str12;
-                                                                a = matcher;
-                                                                f5 = z2;
-                                                                arrayList29 = arrayList10;
-                                                                nf2Var8 = nf2Var9;
+                                                                lf2Var2.o = valueOf;
                                                             }
+                                                            if (str19 != null) {
+                                                                String str39 = lf2Var2.p;
+                                                                if (str39 != null) {
+                                                                    wy8.i(str39.equals(str19), "Can't change timelineOccupies from %s to %s", lf2Var2.p, str19);
+                                                                }
+                                                                lf2Var2.p = str19;
+                                                            }
+                                                            if (str10 != null) {
+                                                                String str40 = lf2Var2.q;
+                                                                if (str40 != null) {
+                                                                    wy8.i(str40.equals(str10), "Can't change timelineStyle from %s to %s", lf2Var2.q, str10);
+                                                                }
+                                                                lf2Var2.q = str10;
+                                                            }
+                                                            if (j39 != -9223372036854775807L) {
+                                                                long j47 = lf2Var2.r;
+                                                                if (j47 != -9223372036854775807L) {
+                                                                    wy8.e("Can't change skipControlOffsetUs from %s to %s", j47, j39, j47 == j39);
+                                                                }
+                                                                lf2Var2.r = j39;
+                                                            }
+                                                            if (j40 != -9223372036854775807L) {
+                                                                long j48 = lf2Var2.s;
+                                                                if (j48 != -9223372036854775807L) {
+                                                                    wy8.e("Can't change skipControlDurationUs from %s to %s", j48, j40, j48 == j40);
+                                                                }
+                                                                lf2Var2.s = j40;
+                                                            }
+                                                            if (k16 != null) {
+                                                                String str41 = lf2Var2.t;
+                                                                if (str41 != null) {
+                                                                    wy8.i(str41.equals(k16), "Can't change skipControlLabelId from %s to %s", lf2Var2.t, k16);
+                                                                }
+                                                                lf2Var2.t = k16;
+                                                            }
+                                                            linkedHashMap2.put(l9, lf2Var2);
+                                                            str3 = str8;
+                                                            j = j5;
+                                                            i3 = i10;
+                                                            j2 = j15;
+                                                            str4 = str15;
+                                                            hashMap2 = hashMap7;
+                                                            arrayList3 = arrayList5;
+                                                            arrayList2 = arrayList4;
+                                                            i2 = 0;
+                                                            wf2Var2 = wf2Var;
+                                                            linkedHashMap3 = linkedHashMap2;
+                                                            arrayList13 = arrayList2;
+                                                            i7 = i2;
+                                                            arrayList12 = arrayList3;
+                                                            str15 = str4;
+                                                            j15 = j2;
+                                                            i8 = i;
+                                                            str16 = str;
+                                                            i10 = i3;
+                                                            uri2 = str5;
+                                                            treeMap2 = treeMap;
+                                                            rf2Var = rf2Var2;
+                                                            str17 = str26;
+                                                            arrayList14 = arrayList27;
+                                                            nf2Var2 = nf2Var;
+                                                            sf2Var2 = sf2Var;
+                                                            hashMap4 = hashMap2;
+                                                            str18 = str3;
+                                                            j5 = j;
+                                                            arrayList15 = arrayList;
+                                                            str14 = str2;
+                                                            continue;
                                                         } else {
                                                             str2 = str2;
                                                         }
@@ -1716,21 +1647,17 @@ public final class zf2 implements xr4 {
         ArrayList arrayList5;
         ArrayList arrayList6;
         ArrayList arrayList7;
-        int i4;
         String str4;
         String str5;
         String w2;
         xv0 xv0Var;
         String k;
-        String str6;
         int i5;
         int i6;
         Uri d2;
         ArrayList arrayList8;
         HashMap hashMap2;
         ArrayList arrayList9;
-        xv0 xv0Var2;
-        String sb;
         String uri2 = uri.toString();
         HashMap hashMap3 = new HashMap();
         HashMap hashMap4 = new HashMap();
@@ -2114,204 +2041,110 @@ public final class zf2 implements xr4 {
                         String str11 = et6.a;
                         String[] split2 = k9.split(",", 2)[0].split("/", -1);
                         str4 = split2[0];
-                        if (split2.length > 1) {
-                            str5 = split2[1];
-                            arrayList7 = arrayList10;
-                            i4 = 2;
-                            w2 = et6.w(i4, k8);
-                            if (ev3.j(w2, str4) || (str4 != null && (k7 == null || str5 == null || ((k7.equals("PQ") && !str5.equals("db1p")) || ((k7.equals("SDR") && !str5.equals("db2g")) || (k7.equals("HLG") && !str5.startsWith("db4"))))))) {
-                                xv0Var = null;
-                            } else {
-                                xv0 x2 = et6.x(k8, str4, str5);
-                                if (str4 == null) {
-                                    str4 = w2;
-                                }
-                                String[] e02 = et6.e0(k8);
-                                if (e02.length == 0) {
-                                    xv0Var2 = x2;
-                                } else {
-                                    StringBuilder sb2 = new StringBuilder();
-                                    int length = e02.length;
-                                    int i12 = 0;
-                                    while (true) {
-                                        xv0Var2 = x2;
-                                        if (i12 >= length) {
-                                            break;
-                                        }
-                                        String str12 = e02[i12];
-                                        String[] strArr = e02;
-                                        int i13 = length;
-                                        if (2 != ev3.h(ev3.d(str12))) {
-                                            if (sb2.length() > 0) {
-                                                sb2.append(",");
-                                            }
-                                            sb2.append(str12);
-                                        }
-                                        i12++;
-                                        x2 = xv0Var2;
-                                        length = i13;
-                                        e02 = strArr;
-                                    }
+                        str5 = split2.length > 1 ? split2[1] : null;
+                    } else {
+                        str4 = null;
+                        str5 = null;
+                    }
+                    arrayList7 = arrayList10;
+                    w2 = et6.w(2, k8);
+                    if (!ev3.j(w2, str4) || (str4 != null && (k7 == null || str5 == null
+                            || (k7.equals("PQ") && !str5.equals("db1p"))
+                            || (k7.equals("SDR") && !str5.equals("db2g"))
+                            || (k7.equals("HLG") && !str5.startsWith("db4"))))) {
+                        xv0Var = null;
+                    } else {
+                        xv0Var = et6.x(k8, str4, str5);
+                        if (str4 == null) {
+                            str4 = w2;
+                        }
+                        String[] e02 = et6.e0(k8);
+                        String remaining = null;
+                        if (e02.length != 0) {
+                            StringBuilder sb2 = new StringBuilder();
+                            for (String str12 : e02) {
+                                if (2 != ev3.h(ev3.d(str12))) {
                                     if (sb2.length() > 0) {
-                                        sb = sb2.toString();
-                                        k8 = sb == null ? nv1.l(str4, ",", sb) : str4;
-                                        xv0Var = xv0Var2;
+                                        sb2.append(",");
                                     }
+                                    sb2.append(str12);
                                 }
-                                sb = null;
-                                if (sb == null) {
-                                }
-                                xv0Var = xv0Var2;
                             }
-                            boolean equals = TextUtils.equals(k(P2, w, null, hashMap4, s32Var), "true");
-                            String k10 = k(P2, v, null, hashMap4, s32Var);
-                            String k11 = k(P2, x, null, hashMap4, s32Var);
-                            String k12 = k(P2, y, null, hashMap4, s32Var);
-                            String k13 = k(P2, z, null, hashMap4, s32Var);
-                            k = k(P2, E, null, hashMap4, s32Var);
-                            if (k == null) {
-                                str6 = k11;
-                                String[] split3 = k.split("x", -1);
-                                i6 = Integer.parseInt(split3[0]);
-                                i5 = Integer.parseInt(split3[1]);
-                                if (i6 > 0) {
-                                }
-                            } else {
-                                str6 = k11;
+                            if (sb2.length() > 0) {
+                                remaining = sb2.toString();
                             }
+                        }
+                        k8 = remaining != null ? nv1.l(str4, ",", remaining) : str4;
+                    }
+                    boolean equals = TextUtils.equals(k(P2, w, null, hashMap4, s32Var), "true");
+                    String k10 = k(P2, v, null, hashMap4, s32Var);
+                    String k11 = k(P2, x, null, hashMap4, s32Var);
+                    String k12 = k(P2, y, null, hashMap4, s32Var);
+                    String k13 = k(P2, z, null, hashMap4, s32Var);
+                    k = k(P2, E, null, hashMap4, s32Var);
+                    if (k != null) {
+                        String[] split3 = k.split("x", -1);
+                        i6 = Integer.parseInt(split3[0]);
+                        i5 = Integer.parseInt(split3[1]);
+                        if (i6 <= 0 || i5 <= 0) {
                             i5 = -1;
                             i6 = -1;
-                            String k14 = k(P2, F, null, hashMap4, s32Var);
-                            float parseFloat = k14 == null ? Float.parseFloat(k14) : -1.0f;
-                            String k15 = k(P2, G, null, hashMap4, s32Var);
-                            float parseFloat2 = k15 != null ? Float.parseFloat(k15) : -1.0f;
-                            String k16 = k(P2, pattern3, null, hashMap4, s32Var);
-                            String k17 = k(P2, d, null, hashMap4, s32Var);
-                            String k18 = k(P2, e, null, hashMap4, s32Var);
-                            String k19 = k(P2, f, null, hashMap4, s32Var);
-                            String k20 = k(P2, h, null, hashMap4, s32Var);
-                            String k21 = k(P2, J, null, hashMap4, s32Var);
-                            if (!startsWith) {
-                                d2 = k39.d(uri2, l(P2, pattern, hashMap4, s32Var));
-                            } else {
-                                if (!diVar.I()) {
-                                    throw wr4.b("#EXT-X-STREAM-INF must be followed by another line", null);
-                                }
-                                d2 = k39.d(uri2, m(diVar.P(), hashMap4, s32Var));
-                            }
-                            Uri uri4 = d2;
-                            s02 s02Var2 = new s02();
-                            s02Var2.a = Integer.toString(arrayList7.size());
-                            s02Var2.r = ev3.n("application/x-mpegURL");
-                            s02Var2.k = k8;
-                            s02Var2.i = h3;
-                            s02Var2.j = parseInt2;
-                            s02Var2.z = i6;
-                            s02Var2.A = i5;
-                            s02Var2.a(parseFloat);
-                            s02Var2.g = parseFloat2;
-                            s02Var2.f = i3;
-                            s02Var2.K = xv0Var;
-                            s02Var2.n = equals;
-                            s02Var2.s = ev3.n(k10);
-                            s02Var2.o = Long.parseLong(str6);
-                            s02Var2.p = k12;
-                            s02Var2.q = Integer.parseInt(k13);
-                            arrayList8 = arrayList7;
-                            arrayList8.add(new vf2(uri4, new t02(s02Var2), k17, k18, k19, k20, k16, k21));
-                            hashMap2 = hashMap7;
-                            arrayList9 = (ArrayList) hashMap2.get(uri4);
-                            if (arrayList9 == null) {
-                                arrayList9 = new ArrayList();
-                                hashMap2.put(uri4, arrayList9);
-                            }
-                            arrayList9.add(new kg2(h3, k17, parseInt2, k18, k19, k20));
-                            z2 = z4;
-                            z3 = z5;
-                            HashMap hashMap622 = hashMap2;
-                            arrayList10 = arrayList8;
-                            hashMap3 = hashMap622;
-                            arrayList14 = arrayList18;
-                            arrayList13 = arrayList34;
-                            arrayList17 = arrayList35;
-                            arrayList16 = arrayList3;
-                            arrayList12 = arrayList4;
-                            arrayList11 = arrayList5;
-                            arrayList15 = arrayList6;
-                        } else {
-                            arrayList7 = arrayList10;
-                            i4 = 2;
                         }
                     } else {
-                        arrayList7 = arrayList10;
-                        i4 = 2;
-                        str4 = null;
+                        i5 = -1;
+                        i6 = -1;
                     }
-                    str5 = null;
-                    w2 = et6.w(i4, k8);
-                    if (ev3.j(w2, str4)) {
+                    String k14 = k(P2, F, null, hashMap4, s32Var);
+                    float parseFloat = k14 != null ? Float.parseFloat(k14) : -1.0f;
+                    String k15 = k(P2, G, null, hashMap4, s32Var);
+                    float parseFloat2 = k15 != null ? Float.parseFloat(k15) : -1.0f;
+                    String k16 = k(P2, pattern3, null, hashMap4, s32Var);
+                    String k17 = k(P2, d, null, hashMap4, s32Var);
+                    String k18 = k(P2, e, null, hashMap4, s32Var);
+                    String k19 = k(P2, f, null, hashMap4, s32Var);
+                    String k20 = k(P2, h, null, hashMap4, s32Var);
+                    String k21 = k(P2, J, null, hashMap4, s32Var);
+                    if (startsWith) {
+                        d2 = k39.d(uri2, l(P2, pattern, hashMap4, s32Var));
+                    } else {
+                        if (!diVar.I()) {
+                            throw wr4.b("#EXT-X-STREAM-INF must be followed by another line", null);
+                        }
+                        d2 = k39.d(uri2, m(diVar.P(), hashMap4, s32Var));
                     }
-                    xv0Var = null;
-                    boolean equals2 = TextUtils.equals(k(P2, w, null, hashMap4, s32Var), "true");
-                    String k102 = k(P2, v, null, hashMap4, s32Var);
-                    String k112 = k(P2, x, null, hashMap4, s32Var);
-                    String k122 = k(P2, y, null, hashMap4, s32Var);
-                    String k132 = k(P2, z, null, hashMap4, s32Var);
-                    k = k(P2, E, null, hashMap4, s32Var);
-                    if (k == null) {
+                    Uri uri4 = d2;
+                    s02 s02Var2 = new s02();
+                    s02Var2.a = Integer.toString(arrayList7.size());
+                    s02Var2.r = ev3.n("application/x-mpegURL");
+                    s02Var2.k = k8;
+                    s02Var2.i = h3;
+                    s02Var2.j = parseInt2;
+                    s02Var2.z = i6;
+                    s02Var2.A = i5;
+                    s02Var2.a(parseFloat);
+                    s02Var2.g = parseFloat2;
+                    s02Var2.f = i3;
+                    s02Var2.K = xv0Var;
+                    s02Var2.n = equals;
+                    s02Var2.s = ev3.n(k10);
+                    try {
+                        s02Var2.o = Long.parseLong(k11);
+                    } catch (Exception ignored) {
                     }
-                    i5 = -1;
-                    i6 = -1;
-                    String k142 = k(P2, F, null, hashMap4, s32Var);
-                    if (k142 == null) {
+                    s02Var2.p = k12;
+                    try {
+                        s02Var2.q = Integer.parseInt(k13);
+                    } catch (Exception ignored) {
                     }
-                    String k152 = k(P2, G, null, hashMap4, s32Var);
-                    float parseFloat22 = k152 != null ? Float.parseFloat(k152) : -1.0f;
-                    String k162 = k(P2, pattern3, null, hashMap4, s32Var);
-                    String k172 = k(P2, d, null, hashMap4, s32Var);
-                    String k182 = k(P2, e, null, hashMap4, s32Var);
-                    String k192 = k(P2, f, null, hashMap4, s32Var);
-                    String k202 = k(P2, h, null, hashMap4, s32Var);
-                    String k212 = k(P2, J, null, hashMap4, s32Var);
-                    if (!startsWith) {
-                    }
-                    Uri uri42 = d2;
-                    s02 s02Var22 = new s02();
-                    s02Var22.a = Integer.toString(arrayList7.size());
-                    s02Var22.r = ev3.n("application/x-mpegURL");
-                    s02Var22.k = k8;
-                    s02Var22.i = h3;
-                    s02Var22.j = parseInt2;
-                    s02Var22.z = i6;
-                    s02Var22.A = i5;
-                    s02Var22.a(parseFloat);
-                    s02Var22.g = parseFloat22;
-                    s02Var22.f = i3;
-                    s02Var22.K = xv0Var;
-                    s02Var22.n = equals2;
-                    s02Var22.s = ev3.n(k102);
-                    s02Var22.o = Long.parseLong(str6);
-                    s02Var22.p = k122;
-                    s02Var22.q = Integer.parseInt(k132);
                     arrayList8 = arrayList7;
-                    arrayList8.add(new vf2(uri42, new t02(s02Var22), k172, k182, k192, k202, k162, k212));
+                    arrayList8.add(new vf2(uri4, new t02(s02Var2), k17, k18, k19, k20, k16, k21));
                     hashMap2 = hashMap7;
-                    arrayList9 = (ArrayList) hashMap2.get(uri42);
+                    arrayList9 = (ArrayList) hashMap2.get(uri4);
                     if (arrayList9 == null) {
+                        arrayList9 = new ArrayList();
+                        hashMap2.put(uri4, arrayList9);
                     }
-                    arrayList9.add(new kg2(h3, k172, parseInt2, k182, k192, k202));
-                    z2 = z4;
-                    z3 = z5;
-                    HashMap hashMap6222 = hashMap2;
-                    arrayList10 = arrayList8;
-                    hashMap3 = hashMap6222;
-                    arrayList14 = arrayList18;
-                    arrayList13 = arrayList34;
-                    arrayList17 = arrayList35;
-                    arrayList16 = arrayList3;
-                    arrayList12 = arrayList4;
-                    arrayList11 = arrayList5;
-                    arrayList15 = arrayList6;
+                    arrayList9.add(new kg2(h3, k17, parseInt2, k18, k19, k20));
                 }
             }
             ArrayList arrayList38 = arrayList10;

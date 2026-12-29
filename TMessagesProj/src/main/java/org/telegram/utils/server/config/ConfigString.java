@@ -22,6 +22,10 @@ public interface ConfigString extends Config {
     final class Builder extends ConfigBuilder<Builder> {
         private String defaultValue;
 
+        public Builder(int unused) {
+            this();
+        }
+
         private Builder() {
         }
 

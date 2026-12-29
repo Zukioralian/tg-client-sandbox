@@ -501,6 +501,21 @@ public class PhotoPickerActivity extends BaseFragment implements NotificationCen
         super.onFragmentDestroy();
     }
 
+    public static void f(int num, View view, PhotoPickerActivity owner) {
+        owner.onSendMenuClick(num);
+    }
+
+    private void onSendMenuClick(int num) {
+        if (sendPopupWindow != null && sendPopupWindow.isShowing()) {
+            sendPopupWindow.dismiss();
+        }
+        if (num == 0) {
+            AlertsCreator.createScheduleDatePickerDialog(getParentActivity(), chatActivity.getDialogId(), (notify, scheduleDate, scheduleRepeatPeriod) -> sendSelectedPhotos(notify, scheduleDate, 0));
+        } else {
+            sendSelectedPhotos(true, 0, 0);
+        }
+    }
+
     @SuppressWarnings("unchecked")
     @Override
     public View createView(Context context) {
@@ -1085,16 +1100,7 @@ public class PhotoPickerActivity extends BaseFragment implements NotificationCen
                         itemCells[a].setMinimumWidth(AndroidUtilities.dp(196));
 
                         sendPopupLayout.addView(itemCells[a], LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 48));
-                        itemCells[a].setOnClickListener(v -> {
-                            if (sendPopupWindow != null && sendPopupWindow.isShowing()) {
-                                sendPopupWindow.dismiss();
-                            }
-                            if (num == 0) {
-                                AlertsCreator.createScheduleDatePickerDialog(getParentActivity(), chatActivity.getDialogId(), (notify, scheduleDate, scheduleRepeatPeriod) -> sendSelectedPhotos(notify, scheduleDate, 0));
-                            } else {
-                                sendSelectedPhotos(true, 0, 0);
-                            }
-                        });
+                        itemCells[a].setOnClickListener(v -> onSendMenuClick(num));
                     }
                     sendPopupLayout.setupRadialSelectors(Theme.getColor(selectorKey));
 

@@ -813,19 +813,25 @@ public class CameraController implements MediaRecorder.OnInfoListener {
         SharedConfig.saveConfig();
         final long durationFinal = duration;
         final Bitmap bitmapFinal = bitmap;
-        AndroidUtilities.runOnUIThread(() -> {
-            if (onVideoTakeCallback != null) {
-                String path = null;
-                if (cacheFile != null) {
-                    path = cacheFile.getAbsolutePath();
-                    if (bitmapFinal != null) {
-                        ImageLoader.getInstance().putImageToCache(new BitmapDrawable(bitmapFinal), Utilities.MD5(path), false);
-                    }
+        AndroidUtilities.runOnUIThread(() -> deliverVideoRecording(cacheFile, bitmapFinal, durationFinal));
+    }
+
+    public static void i(CameraController controller, File cacheFile, Bitmap bitmap, long duration) {
+        controller.deliverVideoRecording(cacheFile, bitmap, duration);
+    }
+
+    private void deliverVideoRecording(File cacheFile, Bitmap bitmap, long duration) {
+        if (onVideoTakeCallback != null) {
+            String path = null;
+            if (cacheFile != null) {
+                path = cacheFile.getAbsolutePath();
+                if (bitmap != null) {
+                    ImageLoader.getInstance().putImageToCache(new BitmapDrawable(bitmap), Utilities.MD5(path), false);
                 }
-                onVideoTakeCallback.onFinishVideoRecording(path, durationFinal);
-                onVideoTakeCallback = null;
             }
-        });
+            onVideoTakeCallback.onFinishVideoRecording(path, duration);
+            onVideoTakeCallback = null;
+        }
     }
 
     @Override

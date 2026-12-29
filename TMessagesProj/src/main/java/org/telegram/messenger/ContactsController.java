@@ -1724,27 +1724,8 @@ public class ContactsController extends BaseController {
                     }
                 }
 
-                Collections.sort(sortedSectionsArray, (s, s2) -> {
-                    char cv1 = s.charAt(0);
-                    char cv2 = s2.charAt(0);
-                    if (cv1 == '#') {
-                        return 1;
-                    } else if (cv2 == '#') {
-                        return -1;
-                    }
-                    return collator.compare(s, s2);
-                });
-
-                Collections.sort(sortedSectionsArrayMutual, (s, s2) -> {
-                    char cv1 = s.charAt(0);
-                    char cv2 = s2.charAt(0);
-                    if (cv1 == '#') {
-                        return 1;
-                    } else if (cv2 == '#') {
-                        return -1;
-                    }
-                    return collator.compare(s, s2);
-                });
+                Collections.sort(sortedSectionsArray, (s, s2) -> e0(collator, s, s2));
+                Collections.sort(sortedSectionsArrayMutual, (s, s2) -> o(collator, s, s2));
 
                 boolean finalReloadContacts = reloadContacts;
                 AndroidUtilities.runOnUIThread(() -> {
@@ -1877,6 +1858,61 @@ public class ContactsController extends BaseController {
         }
     }
 
+    private static int compareContactSections(Collator collator, String s, String s2) {
+        char cv1 = s.charAt(0);
+        char cv2 = s2.charAt(0);
+        if (cv1 == '#') {
+            return 1;
+        } else if (cv2 == '#') {
+            return -1;
+        }
+        return collator.compare(s, s2);
+    }
+
+    public static int g0(Collator collator, String s, String s2) {
+        return compareContactSections(collator, s, s2);
+    }
+
+    public static int G(Collator collator, String s, String s2) {
+        return compareContactSections(collator, s, s2);
+    }
+
+    public static int e0(Collator collator, String s, String s2) {
+        return compareContactSections(collator, s, s2);
+    }
+
+    public static int o(Collator collator, String s, String s2) {
+        return compareContactSections(collator, s, s2);
+    }
+
+    private static String phoneBookSortName(Object obj) {
+        if (obj instanceof TLRPC.User) {
+            TLRPC.User user = (TLRPC.User) obj;
+            return formatName(user.first_name, user.last_name);
+        } else if (obj instanceof Contact) {
+            Contact contact = (Contact) obj;
+            TLRPC.User user = contact.user;
+            return user != null ? formatName(user.first_name, user.last_name) : formatName(contact.first_name, contact.last_name);
+        }
+        return "";
+    }
+
+    public static int R(Collator collator, Object o1, Object o2) {
+        return collator.compare(phoneBookSortName(o1), phoneBookSortName(o2));
+    }
+
+    public static int i0(Collator collator, Contact contact, Contact contact2) {
+        String toCompare1 = contact.first_name;
+        if (toCompare1.length() == 0) {
+            toCompare1 = contact.last_name;
+        }
+        String toCompare2 = contact2.first_name;
+        if (toCompare2.length() == 0) {
+            toCompare2 = contact2.last_name;
+        }
+        return collator.compare(toCompare1, toCompare2);
+    }
+
     private void mergePhonebookAndTelegramContacts(final HashMap<String, ArrayList<Object>> phoneBookSectionsDictFinal, final ArrayList<String> phoneBookSectionsArrayFinal, final HashMap<String, Contact> phoneBookByShortPhonesFinal) {
         mergePhonebookAndTelegramContacts(phoneBookSectionsDictFinal, phoneBookSectionsArrayFinal,phoneBookByShortPhonesFinal, true);
     }
@@ -1911,50 +1947,9 @@ public class ContactsController extends BaseController {
             }
             final Collator collator = getLocaleCollator();
             for (ArrayList<Object> arrayList : phoneBookSectionsDictFinal.values()) {
-                Collections.sort(arrayList, (o1, o2) -> {
-                    String name1;
-                    String name2;
-                    if (o1 instanceof TLRPC.User) {
-                        TLRPC.User user = (TLRPC.User) o1;
-                        name1 = ContactsController.formatName(user.first_name, user.last_name);
-                    } else if (o1 instanceof Contact) {
-                        Contact contact = (Contact) o1;
-                        if (contact.user != null) {
-                            name1 = ContactsController.formatName(contact.user.first_name, contact.user.last_name);
-                        } else {
-                            name1 = ContactsController.formatName(contact.first_name, contact.last_name);
-                        }
-                    } else {
-                        name1 = "";
-                    }
-
-                    if (o2 instanceof TLRPC.User) {
-                        TLRPC.User user = (TLRPC.User) o2;
-                        name2 = ContactsController.formatName(user.first_name, user.last_name);
-                    } else if (o2 instanceof Contact) {
-                        Contact contact = (Contact) o2;
-                        if (contact.user != null) {
-                            name2 = ContactsController.formatName(contact.user.first_name, contact.user.last_name);
-                        } else {
-                            name2 = ContactsController.formatName(contact.first_name, contact.last_name);
-                        }
-                    } else {
-                        name2 = "";
-                    }
-
-                    return collator.compare(name1, name2);
-                });
+                Collections.sort(arrayList, (o1, o2) -> R(collator, o1, o2));
             }
-            Collections.sort(phoneBookSectionsArrayFinal, (s, s2) -> {
-                char cv1 = s.charAt(0);
-                char cv2 = s2.charAt(0);
-                if (cv1 == '#') {
-                    return 1;
-                } else if (cv2 == '#') {
-                    return -1;
-                }
-                return collator.compare(s, s2);
-            });
+            Collections.sort(phoneBookSectionsArrayFinal, (s, s2) -> G(collator, s, s2));
             AndroidUtilities.runOnUIThread(() -> {
                 phoneBookSectionsArray = phoneBookSectionsArrayFinal;
                 phoneBookByShortPhones = phoneBookByShortPhonesFinal;
@@ -1994,17 +1989,7 @@ public class ContactsController extends BaseController {
             sortedPhoneBookContacts.add(value);
         }
         final Collator collator = getLocaleCollator();
-        Collections.sort(sortedPhoneBookContacts, (contact, contact2) -> {
-            String toCompare1 = contact.first_name;
-            if (toCompare1.length() == 0) {
-                toCompare1 = contact.last_name;
-            }
-            String toCompare2 = contact2.first_name;
-            if (toCompare2.length() == 0) {
-                toCompare2 = contact2.last_name;
-            }
-            return collator.compare(toCompare1, toCompare2);
-        });
+        Collections.sort(sortedPhoneBookContacts, (contact, contact2) -> i0(collator, contact, contact2));
 
         phoneBookContacts = sortedPhoneBookContacts;
     }
@@ -2053,16 +2038,7 @@ public class ContactsController extends BaseController {
             arr.add(value);
         }
 
-        Collections.sort(sortedSectionsArray, (s, s2) -> {
-            char cv1 = s.charAt(0);
-            char cv2 = s2.charAt(0);
-            if (cv1 == '#') {
-                return 1;
-            } else if (cv2 == '#') {
-                return -1;
-            }
-            return collator.compare(s, s2);
-        });
+        Collections.sort(sortedSectionsArray, (s, s2) -> g0(collator, s, s2));
 
         usersSectionsDict = sectionsDict;
         sortedUsersSectionsArray = sortedSectionsArray;

@@ -16,6 +16,10 @@ public interface ConfigFloat extends Config {
         private float min = -Float.MAX_VALUE;
         private float max = Float.MAX_VALUE;
 
+        public Builder(int unused) {
+            this();
+        }
+
         private Builder() {
         }
 

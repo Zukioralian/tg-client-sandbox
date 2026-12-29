@@ -1836,7 +1836,11 @@ public class ResaleGiftsFragment extends BaseFragment implements FactorAnimator.
             loading = true;
             final String offset = last_offset == null ? "" : last_offset;
             final TLObject req = isMerged() && !for_craft && !offchainOnly ? buildMergedRequest(offset) : buildRequest(offset);
-            reqId = ConnectionsManager.getInstance(account).sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> onResaleGiftsLoaded(res, offset)));
+            reqId = ConnectionsManager.getInstance(account).sendRequest(req, (res, err) -> ResaleGiftsList.c(this, offset, res, err));
+        }
+
+        public static void c(ResaleGiftsList owner, String offset, TLObject res, TLRPC.TL_error err) {
+            AndroidUtilities.runOnUIThread(() -> owner.onResaleGiftsLoaded(res, offset));
         }
 
         private TL_stars.getResaleStarGifts buildRequest(String offset) {

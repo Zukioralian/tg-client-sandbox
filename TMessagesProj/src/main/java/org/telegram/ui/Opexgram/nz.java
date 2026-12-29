@@ -16,35 +16,22 @@ public final /* synthetic */ class nz implements Comparator {
 
     @Override // java.util.Comparator
     public final int compare(Object obj, Object obj2) {
-        int lambda$buildContactsSectionsArrays$45;
-        int lambda$updateUnregisteredContacts$43;
-        int lambda$mergePhonebookAndTelegramContacts$39;
-        int lambda$mergePhonebookAndTelegramContacts$40;
-        int lambda$processLoadedContacts$32;
-        int lambda$processLoadedContacts$33;
-        byte b = this.a;
         Collator collator = this.b;
-        switch (b) {
+        switch (this.a) {
             case 0:
                 return collator.compare((String) obj, (String) obj2);
             case 1:
-                lambda$buildContactsSectionsArrays$45 = ContactsController.lambda$buildContactsSectionsArrays$45(collator, (String) obj, (String) obj2);
-                return lambda$buildContactsSectionsArrays$45;
+                return ContactsController.g0(collator, (String) obj, (String) obj2);
             case 2:
-                lambda$updateUnregisteredContacts$43 = ContactsController.lambda$updateUnregisteredContacts$43(collator, (ContactsController.Contact) obj, (ContactsController.Contact) obj2);
-                return lambda$updateUnregisteredContacts$43;
+                return ContactsController.i0(collator, (ContactsController.Contact) obj, (ContactsController.Contact) obj2);
             case 3:
-                lambda$mergePhonebookAndTelegramContacts$39 = ContactsController.lambda$mergePhonebookAndTelegramContacts$39(collator, obj, obj2);
-                return lambda$mergePhonebookAndTelegramContacts$39;
+                return ContactsController.R(collator, obj, obj2);
             case 4:
-                lambda$mergePhonebookAndTelegramContacts$40 = ContactsController.lambda$mergePhonebookAndTelegramContacts$40(collator, (String) obj, (String) obj2);
-                return lambda$mergePhonebookAndTelegramContacts$40;
+                return ContactsController.G(collator, (String) obj, (String) obj2);
             case 5:
-                lambda$processLoadedContacts$32 = ContactsController.lambda$processLoadedContacts$32(collator, (String) obj, (String) obj2);
-                return lambda$processLoadedContacts$32;
+                return ContactsController.e0(collator, (String) obj, (String) obj2);
             default:
-                lambda$processLoadedContacts$33 = ContactsController.lambda$processLoadedContacts$33(collator, (String) obj, (String) obj2);
-                return lambda$processLoadedContacts$33;
+                return ContactsController.o(collator, (String) obj, (String) obj2);
         }
     }
 }

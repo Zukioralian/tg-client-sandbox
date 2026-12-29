@@ -145,6 +145,23 @@ public class MultipleStoriesSelector extends FrameLayout {
         }
     }
 
+    public static void f(MultipleStoriesSelector owner, int index, View view) {
+        owner.onStoryClick(index);
+    }
+
+    private void onStoryClick(int index) {
+        final boolean checked = selectedStories.contains(index);
+        if (checked) {
+            if (selectedStories.size() <= 1) {
+                return;
+            }
+            selectedStories.remove((Integer) index);
+        } else {
+            selectedStories.add((Integer) index);
+        }
+        updateItemsAnimated();
+    }
+
     private void fillItems(ArrayList<UItem> items, UniversalAdapter adapter) {
         adapter.reorderSectionStart();
         int currentIndex = 0;
@@ -154,18 +171,7 @@ public class MultipleStoriesSelector extends FrameLayout {
                 EntryView.Factory.asStoryEntry(index, currentIndex, stories.get(index))
                     .setChecked(selectedStory == index)
                     .setCollapsed(selectedStories.contains(index))
-                    .setClickCallback(v -> {
-                        final boolean checked = selectedStories.contains(index);
-                        if (checked) {
-                            if (selectedStories.size() <= 1) {
-                                return;
-                            }
-                            selectedStories.remove((Integer) index);
-                        } else {
-                            selectedStories.add((Integer) index);
-                        }
-                        updateItemsAnimated();
-                    })
+                    .setClickCallback(v -> onStoryClick(index))
             );
             if (selectedStories.contains(index)) {
                 currentIndex++;

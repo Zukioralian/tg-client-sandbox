@@ -8827,16 +8827,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                     previewMenu[0].getSwipeBack().openForeground(foldersMenu[0])
             );
             previewMenu[0].addView(addToFolderItem);
-            previewMenu[0].getSwipeBack().setOnHeightUpdateListener(height -> {
-                if (previewActivity[0] == null || previewActivity[0].getFragmentView() == null || !previewActivity[0].isInPreviewMode()) {
-                    return;
-                }
-                ViewGroup.LayoutParams lp = previewActivity[0].getFragmentView().getLayoutParams();
-                if (lp instanceof ViewGroup.MarginLayoutParams) {
-                    ((ViewGroup.MarginLayoutParams) lp).bottomMargin = dp(24 + 16 + 8) + height;
-                    previewActivity[0].getFragmentView().setLayoutParams(lp);
-                }
-            });
+            previewMenu[0].getSwipeBack().setOnHeightUpdateListener(height -> L0(previewActivity, height));
         }
 
         if (!isCommunityCell) {
@@ -8927,53 +8918,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
             unpinItem.setMinimumWidth(160);
             unpinItem.setOnClickListener(e -> {
                 finishPreviewFragment();
-                AndroidUtilities.runOnUIThread(() -> {
-                    int minPinnedNum = Integer.MAX_VALUE;
-                    if (filter != null && isDialogPinned(dialog)) {
-                        for (int c = 0, N = filter.pinnedDialogs.size(); c < N; c++) {
-                            minPinnedNum = Math.min(minPinnedNum, filter.pinnedDialogs.valueAt(c));
-                        }
-                        minPinnedNum -= canPinCount;
-                    }
-                    TLRPC.EncryptedChat encryptedChat = null;
-                    if (DialogObject.isEncryptedDialog(dialogId)) {
-                        encryptedChat = getMessagesController().getEncryptedChat(DialogObject.getEncryptedChatId(dialogId));
-                    }
-                    UndoView undoView = getUndoView();
-                    if (undoView == null) {
-                        return;
-                    }
-                    if (!isDialogPinned(dialog)) {
-                        pinDialog(dialogId, true, filter, minPinnedNum, true);
-                        undoView.showWithAction(0, UndoView.ACTION_PIN_DIALOGS, 1, 1600, null, null);
-                        if (filter != null) {
-                            if (encryptedChat != null) {
-                                if (!filter.alwaysShow.contains(encryptedChat.user_id)) {
-                                    filter.alwaysShow.add(encryptedChat.user_id);
-                                }
-                            } else {
-                                if (!filter.alwaysShow.contains(dialogId)) {
-                                    filter.alwaysShow.add(dialogId);
-                                }
-                            }
-                        }
-                    } else {
-                        pinDialog(dialogId, false, filter, minPinnedNum, true);
-                        undoView.showWithAction(0, UndoView.ACTION_UNPIN_DIALOGS, 1, 1600, null, null);
-                    }
-                    if (filter != null) {
-                        FilterCreateActivity.saveFilterToServer(filter, filter.flags, filter.name, filter.entities, filter.title_noanimate, filter.color, filter.alwaysShow, filter.neverShow, filter.pinnedDialogs, false, false, true, true, false, DialogsActivity.this, null);
-                    }
-                    getMessagesController().reorderPinnedDialogs(folderId, null, 0);
-                    updateCounters(true);
-                    if (viewPages != null) {
-                        for (int a = 0; a < viewPages.length; a++) {
-                            viewPages[a].dialogsAdapter.onReorderStateChanged(false);
-                        }
-                    }
-                    updateVisibleRows(MessagesController.UPDATE_MASK_REORDER | MessagesController.UPDATE_MASK_CHECK);
-
-                }, 100);
+                AndroidUtilities.runOnUIThread(() -> togglePreviewPin(filter, dialog, dialogId), 100);
             });
             previewMenu[0].addView(unpinItem);
         }
@@ -9051,6 +8996,68 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
             return true;
         }
         return false;
+    }
+
+    public static void L0(BaseFragment[] previewActivity, int height) {
+        if (previewActivity[0] == null || previewActivity[0].getFragmentView() == null || !previewActivity[0].isInPreviewMode()) {
+            return;
+        }
+        ViewGroup.LayoutParams lp = previewActivity[0].getFragmentView().getLayoutParams();
+        if (lp instanceof ViewGroup.MarginLayoutParams) {
+            ((ViewGroup.MarginLayoutParams) lp).bottomMargin = AndroidUtilities.dp(48) + height;
+            previewActivity[0].getFragmentView().setLayoutParams(lp);
+        }
+    }
+
+    public static void l2(DialogsActivity activity, MessagesController.DialogFilter filter, TLRPC.Dialog dialog, long dialogId) {
+        activity.togglePreviewPin(filter, dialog, dialogId);
+    }
+
+    private void togglePreviewPin(MessagesController.DialogFilter filter, TLRPC.Dialog dialog, long dialogId) {
+        int minPinnedNum = Integer.MAX_VALUE;
+        if (filter != null && isDialogPinned(dialog)) {
+            for (int c = 0, N = filter.pinnedDialogs.size(); c < N; c++) {
+                minPinnedNum = Math.min(minPinnedNum, filter.pinnedDialogs.valueAt(c));
+            }
+            minPinnedNum -= canPinCount;
+        }
+        TLRPC.EncryptedChat encryptedChat = null;
+        if (DialogObject.isEncryptedDialog(dialogId)) {
+            encryptedChat = getMessagesController().getEncryptedChat(DialogObject.getEncryptedChatId(dialogId));
+        }
+        UndoView undoView = getUndoView();
+        if (undoView == null) {
+            return;
+        }
+        if (!isDialogPinned(dialog)) {
+            pinDialog(dialogId, true, filter, minPinnedNum, true);
+            undoView.showWithAction(0, UndoView.ACTION_PIN_DIALOGS, 1, 1600, null, null);
+            if (filter != null) {
+                if (encryptedChat != null) {
+                    if (!filter.alwaysShow.contains(encryptedChat.user_id)) {
+                        filter.alwaysShow.add(encryptedChat.user_id);
+                    }
+                } else {
+                    if (!filter.alwaysShow.contains(dialogId)) {
+                        filter.alwaysShow.add(dialogId);
+                    }
+                }
+            }
+        } else {
+            pinDialog(dialogId, false, filter, minPinnedNum, true);
+            undoView.showWithAction(0, UndoView.ACTION_UNPIN_DIALOGS, 1, 1600, null, null);
+        }
+        if (filter != null) {
+            FilterCreateActivity.saveFilterToServer(filter, filter.flags, filter.name, filter.entities, filter.title_noanimate, filter.color, filter.alwaysShow, filter.neverShow, filter.pinnedDialogs, false, false, true, true, false, this, null);
+        }
+        getMessagesController().reorderPinnedDialogs(folderId, null, 0);
+        updateCounters(true);
+        if (viewPages != null) {
+            for (int a = 0; a < viewPages.length; a++) {
+                viewPages[a].dialogsAdapter.onReorderStateChanged(false);
+            }
+        }
+        updateVisibleRows(MessagesController.UPDATE_MASK_REORDER | MessagesController.UPDATE_MASK_CHECK);
     }
 
     private void updateFloatingButtonVisibility(boolean animated) {

@@ -250,11 +250,13 @@ public class GramWalletStorage {
                 phrase = null;
             }
             final SecretPhrase result = phrase;
-            AndroidUtilities.runOnUIThread(() -> {
-                SecretPhrase.deliver(result, value -> {
-                    if (whenDone != null) whenDone.run(epoch == epoch() ? value : null);
-                });
-            });
+            AndroidUtilities.runOnUIThread(() -> e(epoch, whenDone, result, this));
+        });
+    }
+
+    public static void e(long epoch, Utilities.Callback<SecretPhrase> whenDone, SecretPhrase result, GramWalletStorage storage) {
+        SecretPhrase.deliver(result, value -> {
+            if (whenDone != null) whenDone.run(epoch == storage.epoch() ? value : null);
         });
     }
 
@@ -676,7 +678,11 @@ public class GramWalletStorage {
     }
     private void checkEpoch(long value) throws StorageException { if (value != epoch()) throw new StorageException("STORAGE_CANCELED"); }
     private void deliver(long epoch, Utilities.Callback<String> callback, String error) {
-        AndroidUtilities.runOnUIThread(() -> { if (callback != null) callback.run(epoch == epoch() ? error : "STORAGE_CANCELED"); });
+        AndroidUtilities.runOnUIThread(() -> c(this, callback, epoch, error));
+    }
+
+    public static void c(GramWalletStorage storage, Utilities.Callback<String> callback, long epoch, String error) {
+        if (callback != null) callback.run(epoch == storage.epoch() ? error : "STORAGE_CANCELED");
     }
     private static class StorageException extends Exception { StorageException(String error) { super(error); } }
     private static String encode(byte[] bytes) { return Base64.encodeToString(bytes, Base64.NO_WRAP); }

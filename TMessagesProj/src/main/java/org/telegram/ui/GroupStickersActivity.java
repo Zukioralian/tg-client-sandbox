@@ -451,40 +451,46 @@ public class GroupStickersActivity extends BaseFragment implements NotificationC
             }
             reqObject = req;
         }
-        ConnectionsManager.getInstance(currentAccount).sendRequest(reqObject, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
-            if (error == null) {
-                if (selectedStickerSet == null) {
-                    setStickerSet(null);
-                } else {
-                    setStickerSet(selectedStickerSet.set);
-                    MediaDataController.getInstance(currentAccount).putGroupStickerSet(selectedStickerSet);
-                }
-                updateSelectedStickerSetIndex();
+        ConnectionsManager.getInstance(currentAccount).sendRequest(reqObject, (response, error) -> e(this, response, error));
+    }
 
-                if (isEmoji) {
-                    if (info.emojiset != null) {
-                        info.flags2 |= 1024;
-                    } else {
-                        info.flags2 = info.flags2 & ~1024;
-                    }
-                } else {
-                    if (info.stickerset == null) {
-                        info.flags |= 256;
-                    } else {
-                        info.flags = info.flags & ~256;
-                    }
-                }
+    public static void f(GroupStickersActivity owner, TLRPC.TL_error error) {
+        owner.onStickerSetSaved(error);
+    }
 
-                MessagesStorage.getInstance(currentAccount).updateChatInfo(info, false);
-                NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.chatInfoDidLoad, info, 0, true, false);
-                NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.groupPackUpdated, info.id, isEmoji);
-                finishFragment();
+    private void onStickerSetSaved(TLRPC.TL_error error) {
+        if (error == null) {
+            if (selectedStickerSet == null) {
+                setStickerSet(null);
             } else {
-                if (getParentActivity() != null) {
-                    Toast.makeText(getParentActivity(), LocaleController.getString(R.string.ErrorOccurred) + "\n" + error.text, Toast.LENGTH_SHORT).show();
+                setStickerSet(selectedStickerSet.set);
+                MediaDataController.getInstance(currentAccount).putGroupStickerSet(selectedStickerSet);
+            }
+            updateSelectedStickerSetIndex();
+
+            if (isEmoji) {
+                if (info.emojiset != null) {
+                    info.flags2 |= 1024;
+                } else {
+                    info.flags2 = info.flags2 & ~1024;
+                }
+            } else {
+                if (info.stickerset == null) {
+                    info.flags |= 256;
+                } else {
+                    info.flags = info.flags & ~256;
                 }
             }
-        }));
+
+            MessagesStorage.getInstance(currentAccount).updateChatInfo(info, false);
+            NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.chatInfoDidLoad, info, 0, true, false);
+            NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.groupPackUpdated, info.id, isEmoji);
+            finishFragment();
+        } else {
+            if (getParentActivity() != null) {
+                Toast.makeText(getParentActivity(), LocaleController.getString(R.string.ErrorOccurred) + "\n" + error.text, Toast.LENGTH_SHORT).show();
+            }
+        }
     }
 
     private int getStickerSetType() {

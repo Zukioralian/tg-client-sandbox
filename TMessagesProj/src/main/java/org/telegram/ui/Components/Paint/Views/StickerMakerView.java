@@ -1497,7 +1497,11 @@ public class StickerMakerView extends FrameLayout implements NotificationCenter.
         attr.stickerset = new TLRPC.TL_inputStickerSetEmpty();
         req.media.attributes.add(attr);
         ConnectionsManager.getInstance(UserConfig.selectedAccount).sendRequest(req, (response, error) ->
-            AndroidUtilities.runOnUIThread(() -> onStickerMediaUploaded(response, stickerUploader, error)), ConnectionsManager.RequestFlagFailOnServerErrors);
+            StickerMakerView.b(response, error, stickerUploader, this), ConnectionsManager.RequestFlagFailOnServerErrors);
+    }
+
+    public static void b(TLObject response, TLRPC.TL_error error, StickerUploader stickerUploader, StickerMakerView owner) {
+        AndroidUtilities.runOnUIThread(() -> StickerMakerView.s(response, error, stickerUploader, owner));
     }
 
     public static void s(TLObject response, TLRPC.TL_error error, StickerUploader stickerUploader, StickerMakerView owner) {

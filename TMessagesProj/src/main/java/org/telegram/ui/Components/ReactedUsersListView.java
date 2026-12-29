@@ -36,7 +36,6 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
-import org.telegram.ui.Opexgram.ce;
 import org.telegram.ui.Opexgram.gn3;
 import org.telegram.ui.Opexgram.gs4;
 import org.telegram.ui.Opexgram.nv1;
@@ -201,6 +200,15 @@ public class ReactedUsersListView extends FrameLayout {
         loadingView.setViewType(customReactionsEmoji.isEmpty() ? FlickerLoadingView.REACTED_TYPE : FlickerLoadingView.REACTED_TYPE_WITH_EMOJI_HINT);
     }
 
+    public static int a(TLRPC.MessagePeerReaction peer) {
+        int date = peer.date;
+        return date <= 0 || peer.reaction != null ? Integer.MIN_VALUE : -date;
+    }
+
+    public static int g(TLRPC.MessagePeerReaction peer) {
+        return a(peer);
+    }
+
     @SuppressLint("NotifyDataSetChanged")
     public ReactedUsersListView setSeenUsers(List<ReactedHeaderView.UserSeen> users) {
         if (userReactions != null && !userReactions.isEmpty()) {
@@ -244,7 +252,7 @@ public class ReactedUsersListView extends FrameLayout {
             onlySeenNow = true;
         }
         userReactions.addAll(nr);
-        Collections.sort(userReactions, Comparator.comparingInt(o -> o.date <= 0 || o.reaction != null ? Integer.MIN_VALUE : -o.date));
+        Collections.sort(userReactions, Comparator.comparingInt(ReactedUsersListView::a));
 
         adapter.notifyDataSetChanged();
         updateHeight();
@@ -325,7 +333,7 @@ public class ReactedUsersListView extends FrameLayout {
                         updateCustomReactionsButton();
                     }
 
-                    Collections.sort(userReactions, Comparator.comparingInt(o -> o.date <= 0 || o.reaction != null ? Integer.MIN_VALUE : -o.date));
+                    Collections.sort(userReactions, Comparator.comparingInt(ReactedUsersListView::g));
 
                     adapter.notifyDataSetChanged();
 

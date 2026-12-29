@@ -4053,19 +4053,8 @@ public class ChatAttachAlert extends AttachSheetDialog implements NotificationCe
             if ((currentAttachLayout == photoLayout || currentAttachLayout == photoPreviewLayout) && currentAttachLayout.getSelectedItemsCount() == 1 && chatActivity != null && ChatObject.isMonoForum(chatActivity.getCurrentChat())) {
                 final ChatActivity finalChatActivity = chatActivity;
                 final long finalDialogId1 = dialogId;
-                options.add(R.drawable.input_suggest_paid_24, getString(R.string.PostSuggestionsSendWithOffer), () -> {
-                    new MessageSuggestionOfferSheet(getContext(), currentAccount, finalDialogId1,
-                            finalChatActivity.messageSuggestionParams != null ? finalChatActivity.messageSuggestionParams: MessageSuggestionParams.empty(),
-                            finalChatActivity, resourcesProvider, MessageSuggestionOfferSheet.MODE_INPUT, (params) -> {
-
-                        finalChatActivity.messageSuggestionParams = params;
-                        final boolean shownDialog = sendPressed(true, 0, 0, effectId, isCaptionAbove());
-                        if (messageSendPreview != null) {
-                            messageSendPreview.dismiss(!shownDialog);
-                            messageSendPreview = null;
-                        }
-                    }).show();
-                });
+                options.add(R.drawable.input_suggest_paid_24, getString(R.string.PostSuggestionsSendWithOffer),
+                        () -> showMessageSuggestionOffer(finalDialogId1, finalChatActivity, resourcesProvider));
             }
             if (editingMessageObject == null && !self) {
                 options.add(R.drawable.input_notify_off, getString(R.string.SendWithoutSound), () -> {
@@ -4216,6 +4205,17 @@ public class ChatAttachAlert extends AttachSheetDialog implements NotificationCe
             // what moves under the glass is captured again in the frame it moved, by whatever moved it
             glassEngine.setCaptureSignatureWriter(this::writeCaptureSignature);
         }
+    }
+
+    public static void C0(ChatAttachAlert alert, long dialogId, ChatActivity chatActivity, Theme.ResourcesProvider resourcesProvider) {
+        alert.showMessageSuggestionOffer(dialogId, chatActivity, resourcesProvider);
+    }
+
+    private void showMessageSuggestionOffer(long dialogId, ChatActivity chatActivity, Theme.ResourcesProvider resourcesProvider) {
+        new MessageSuggestionOfferSheet(getContext(), currentAccount, dialogId,
+                chatActivity.messageSuggestionParams != null ? chatActivity.messageSuggestionParams : MessageSuggestionParams.empty(),
+                chatActivity, resourcesProvider, MessageSuggestionOfferSheet.MODE_INPUT,
+                params -> applyMessageSuggestionOffer(chatActivity, params)).show();
     }
 
     private boolean hasOverridenWebviewBackgroundColor;
@@ -9511,6 +9511,10 @@ public static void I0(org.telegram.ui.Components.ChatAttachAlert p0, org.telegra
 
 
     public /* synthetic */ void lambda$new$28(ChatActivity chatActivity, MessageSuggestionParams messageSuggestionParams) {
+        applyMessageSuggestionOffer(chatActivity, messageSuggestionParams);
+    }
+
+    private void applyMessageSuggestionOffer(ChatActivity chatActivity, MessageSuggestionParams messageSuggestionParams) {
         chatActivity.messageSuggestionParams = messageSuggestionParams;
         boolean sendPressed = sendPressed(true, 0, 0, this.effectId, isCaptionAbove());
         MessageSendPreview messageSendPreview = this.messageSendPreview;

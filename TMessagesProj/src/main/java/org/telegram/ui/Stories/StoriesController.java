@@ -2909,64 +2909,73 @@ public static void b(org.telegram.ui.Stories.StoriesController.UploadingStory p0
 
             loading = true;
 
-            this.reqId = ConnectionsManager.getInstance(currentAccount).sendRequest(reqObj, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
-                this.reqId = 0;
-                this.loading = false;
-                this.loaded = true;
-                this.done = true;
-
-                final ArrayList<TL_bots.botPreviewMedia> medias = new ArrayList<>();
-                if (res instanceof Vector) {
-                    ArrayList<Object> objects = ((Vector) res).objects;
-                    for (Object o : objects) {
-                        TL_bots.botPreviewMedia media = (TL_bots.botPreviewMedia) o;
-                        medias.add(media);
-                    }
-                } else if (res instanceof TL_bots.previewInfo) {
-                    TL_bots.previewInfo info = (TL_bots.previewInfo) res;
-
-                    lang_codes.clear();
-                    lang_codes.addAll(info.lang_codes);
-
-                    medias.addAll(info.media);
-                } else {
-                    return;
-                }
-
-                ArrayList<MessageObject> oldMessageObjects = new ArrayList<>(messageObjects);
-                messageObjects.clear();
-                fakeDays.clear();
-
-                for (TL_bots.botPreviewMedia media : medias) {
-                    MessageObject msg = new MessageObject(currentAccount, new BotPreview(this, dialogId, media));
-
-                    MessageObject old = null;
-                    for (int i = 0; i < oldMessageObjects.size(); ++i) {
-                        if (MessagesController.equals(oldMessageObjects.get(i).storyItem.media, media.media)) {
-                            old = oldMessageObjects.get(i);
-                            break;
-                        }
-                    }
-
-                    msg.storyItem.id = msg.messageOwner.id = old == null ? lastId++ : old.getId();
-                    msg.parentStoriesList = this;
-                    msg.generateThumbs(false);
-                    if (fakeDays.isEmpty()) {
-                        fakeDays.add(new ArrayList<>());
-                    }
-                    fakeDays.get(0).add(msg.getId());
-                    messageObjects.add(msg);
-                }
-
-                AndroidUtilities.cancelRunOnUIThread(super.notify);
-                AndroidUtilities.runOnUIThread(super.notify);
-
-                if (callback != null) {
-                    AndroidUtilities.runOnUIThread(callback);
-                }
-            }));
-
+            this.reqId = ConnectionsManager.getInstance(currentAccount).sendRequest(reqObj, (res, err) -> BotPreviewsList.v(this, callback, res, err));
             return true;
+        }
+
+        public static void v(BotPreviewsList owner, Runnable callback, TLObject res, TLRPC.TL_error err) {
+            AndroidUtilities.runOnUIThread(() -> BotPreviewsList.u(owner, res, callback));
+        }
+
+        public static void u(BotPreviewsList owner, TLObject res, Runnable callback) {
+            owner.onPreviewsLoaded(res, callback);
+        }
+
+        private void onPreviewsLoaded(TLObject res, Runnable callback) {
+            this.reqId = 0;
+            this.loading = false;
+            this.loaded = true;
+            this.done = true;
+
+            final ArrayList<TL_bots.botPreviewMedia> medias = new ArrayList<>();
+            if (res instanceof Vector) {
+                ArrayList<Object> objects = ((Vector) res).objects;
+                for (Object o : objects) {
+                    TL_bots.botPreviewMedia media = (TL_bots.botPreviewMedia) o;
+                    medias.add(media);
+                }
+            } else if (res instanceof TL_bots.previewInfo) {
+                TL_bots.previewInfo info = (TL_bots.previewInfo) res;
+
+                lang_codes.clear();
+                lang_codes.addAll(info.lang_codes);
+
+                medias.addAll(info.media);
+            } else {
+                return;
+            }
+
+            ArrayList<MessageObject> oldMessageObjects = new ArrayList<>(messageObjects);
+            messageObjects.clear();
+            fakeDays.clear();
+
+            for (TL_bots.botPreviewMedia media : medias) {
+                MessageObject msg = new MessageObject(currentAccount, new BotPreview(this, dialogId, media));
+
+                MessageObject old = null;
+                for (int i = 0; i < oldMessageObjects.size(); ++i) {
+                    if (MessagesController.equals(oldMessageObjects.get(i).storyItem.media, media.media)) {
+                        old = oldMessageObjects.get(i);
+                        break;
+                    }
+                }
+
+                msg.storyItem.id = msg.messageOwner.id = old == null ? lastId++ : old.getId();
+                msg.parentStoriesList = this;
+                msg.generateThumbs(false);
+                if (fakeDays.isEmpty()) {
+                    fakeDays.add(new ArrayList<>());
+                }
+                fakeDays.get(0).add(msg.getId());
+                messageObjects.add(msg);
+            }
+
+            AndroidUtilities.cancelRunOnUIThread(super.notify);
+            AndroidUtilities.runOnUIThread(super.notify);
+
+            if (callback != null) {
+                AndroidUtilities.runOnUIThread(callback);
+            }
         }
 
         public void push(TL_bots.botPreviewMedia media) {
@@ -5176,7 +5185,11 @@ public static void b(org.telegram.ui.Stories.StoriesController.UploadingStory p0
             final TL_stories.TL_createAlbum req = new TL_stories.TL_createAlbum();
             req.peer = MessagesController.getInstance(currentAccount).getInputPeer(dialogId);
             req.title = title;
-            ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> StoriesCollections.d(created, res, err, this)));
+            ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> StoriesCollections.b(created, res, err, this));
+        }
+
+        public static void b(Utilities.Callback<StoryAlbum> created, TLObject res, TLRPC.TL_error err, StoriesCollections owner) {
+            AndroidUtilities.runOnUIThread(() -> StoriesCollections.d(created, res, err, owner));
         }
 
         public static void d(Utilities.Callback<StoryAlbum> created, TLObject res, TLRPC.TL_error err, StoriesCollections owner) {

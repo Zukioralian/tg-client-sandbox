@@ -2352,37 +2352,43 @@ public class StatisticActivity extends BaseFragment implements NotificationCente
                 loading = true;
                 TL_stats.TL_loadAsyncGraph request = new TL_stats.TL_loadAsyncGraph();
                 request.token = token;
-                int reqId = ConnectionsManager.getInstance(accountId).sendRequest(request, (response, error) -> {
-                    ChartData chartData = null;
-                    String zoomToken = null;
-                    if (error == null) {
-                        if (response instanceof TL_stats.TL_statsGraph) {
-                            String json = ((TL_stats.TL_statsGraph) response).json.data;
-                            try {
-                                chartData = createChartData(new JSONObject(json), graphType, isLanguages);
-                                zoomToken = ((TL_stats.TL_statsGraph) response).zoom_token;
-                                if (graphType == 4 && chartData.x != null && chartData.x.length > 0) {
-                                    long x = chartData.x[chartData.x.length - 1];
-                                    childChartData = new StackLinearChartData(chartData, x);
-                                    activeZoom = x;
-                                }
-                            } catch (JSONException e) {
-                                e.printStackTrace();
-                            }
-                        }
-                        if (response instanceof TL_stats.TL_statsGraphError) {
-                            isEmpty = false;
-                            isError = true;
-                            errorMessage = ((TL_stats.TL_statsGraphError) response).error;
-                        }
-                    }
-
-                    ChartData finalChartData = chartData;
-                    String finalZoomToken = zoomToken;
-                    AndroidUtilities.runOnUIThread(() -> ChartViewData.a(this, finalChartData, finalZoomToken, findMe));
-                }, null, null, 0, dc, ConnectionsManager.ConnectionTypeGeneric, true);
+                int reqId = ConnectionsManager.getInstance(accountId).sendRequest(request, (response, error) -> ChartViewData.b(this, findMe, response, error), null, null, 0, dc, ConnectionsManager.ConnectionTypeGeneric, true);
                 ConnectionsManager.getInstance(accountId).bindRequestToGuid(reqId, classGuid);
             }
+        }
+
+        public static void b(ChartViewData owner, Utilities.Callback0Return<BaseChartCell> findMe, TLObject response, TLRPC.TL_error error) {
+            owner.handleGraphResponse(findMe, response, error);
+        }
+
+        private void handleGraphResponse(Utilities.Callback0Return<BaseChartCell> findMe, TLObject response, TLRPC.TL_error error) {
+            ChartData chartData = null;
+            String zoomToken = null;
+            if (error == null) {
+                if (response instanceof TL_stats.TL_statsGraph) {
+                    String json = ((TL_stats.TL_statsGraph) response).json.data;
+                    try {
+                        chartData = createChartData(new JSONObject(json), graphType, isLanguages);
+                        zoomToken = ((TL_stats.TL_statsGraph) response).zoom_token;
+                        if (graphType == 4 && chartData.x != null && chartData.x.length > 0) {
+                            long x = chartData.x[chartData.x.length - 1];
+                            childChartData = new StackLinearChartData(chartData, x);
+                            activeZoom = x;
+                        }
+                    } catch (JSONException e) {
+                        e.printStackTrace();
+                    }
+                }
+                if (response instanceof TL_stats.TL_statsGraphError) {
+                    isEmpty = false;
+                    isError = true;
+                    errorMessage = ((TL_stats.TL_statsGraphError) response).error;
+                }
+            }
+
+            ChartData finalChartData = chartData;
+            String finalZoomToken = zoomToken;
+            AndroidUtilities.runOnUIThread(() -> ChartViewData.a(this, finalChartData, finalZoomToken, findMe));
         }
 
         public static void a(ChartViewData owner, ChartData finalChartData, String finalZoomToken, Utilities.Callback0Return<BaseChartCell> findMe) {

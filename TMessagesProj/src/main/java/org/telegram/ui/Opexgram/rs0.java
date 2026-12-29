@@ -6,8 +6,11 @@ import com.google.android.gms.tasks.OnSuccessListener;
 import java.io.IOException;
 import java.util.ArrayList;
 import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestTimeDelegate;
 import org.telegram.ui.ActionBar.ActionBarMenuItem;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow;
+import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.DrawerLayoutContainer;
 import org.telegram.ui.ChatsWidgetConfigActivity;
 import org.telegram.ui.Components.ColorPicker;
@@ -22,11 +25,13 @@ import org.telegram.ui.Components.spoilers.SpoilersClickDetector;
 import org.telegram.ui.ContactsWidgetConfigActivity;
 import org.telegram.ui.CreateGroupCallSheet;
 import org.telegram.ui.DataAutoDownloadActivity;
+import org.telegram.ui.DialogsActivity;
 import org.telegram.ui.Dictation.DictationLid;
 import org.telegram.ui.Dictation.DictationModels;
 import org.telegram.ui.EditWidgetActivity;
 import org.telegram.ui.EnableTopicsActivity;
 import org.telegram.ui.Stories.DialogStoriesCell;
+import org.telegram.utils.proxy.ProxySettings;
 import org.telegram.utils.proxy.WebProxyConnectionTester;
 
 public final /* synthetic */ class rs0 implements EditWidgetActivity.EditWidgetActivityDelegate, ActionBarMenuItem.ActionBarMenuItemDelegate, WebProxyConnectionTester.TestImplementation, RecyclerListView.OnItemClickListenerExtended, OnSuccessListener, ActionBarPopupWindow.OnDispatchKeyEventListener, lx2, m01, ke1, ay1, RecyclerListView.OnItemLongClickListener, PopupSwipeBackLayout.IntCallback, DictationModels.Progress, b54, SpoilersClickDetector.OnSpoilerClickedListener, InviteMembersBottomSheet.InviteMembersBottomSheetDelegate, Utilities.Callback5 {
@@ -69,7 +74,18 @@ public final /* synthetic */ class rs0 implements EditWidgetActivity.EditWidgetA
         av6Var.c(false);
     }
 
-    public final void didSelectDialogs(ArrayList arrayList) {
+    @Override
+    public final void doCheck(ProxySettings settings, int port, RequestTimeDelegate delegate) {
+        ConnectionsManager.d((ConnectionsManager) this.b, settings, port, delegate);
+    }
+
+    @Override
+    public final void run(int height) {
+        DialogsActivity.L0((BaseFragment[]) this.b, height);
+    }
+
+    @Override
+    public final void didSelectDialogs(ArrayList<Long> arrayList) {
         byte b = this.a;
         Object obj = this.b;
         switch (b) {
