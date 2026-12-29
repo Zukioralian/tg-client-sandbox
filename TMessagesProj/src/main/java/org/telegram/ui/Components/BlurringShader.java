@@ -611,6 +611,10 @@ public class BlurringShader {
     }
 
     public static class ThumbBlurer {
+        public static void a(ThumbBlurer blurer, String key, Bitmap bitmap, boolean flag, Bitmap result) {
+            blurer.lambda$getBitmap$0(key, bitmap, flag, result);
+        }
+
 
         private String thumbKey;
         private Bitmap thumbBitmap;

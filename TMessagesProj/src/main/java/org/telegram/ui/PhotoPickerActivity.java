@@ -506,23 +506,23 @@ public class PhotoPickerActivity extends BaseFragment implements NotificationCen
     }
 
     public static void onScheduleSelected(PhotoPickerActivity owner, boolean notify, int scheduleDate, int scheduleRepeatPeriod) {
-        owner.lambda$createView$4(notify, scheduleDate, scheduleRepeatPeriod);
+        owner.sendScheduledPhotos(notify, scheduleDate, scheduleRepeatPeriod);
     }
 
     public static void onScheduleSelectedFromPopup(PhotoPickerActivity owner, boolean notify, int scheduleDate, int scheduleRepeatPeriod) {
-        owner.lambda$createView$7(notify, scheduleDate, scheduleRepeatPeriod);
+        owner.sendScheduledPhotosFromMenu(notify, scheduleDate, scheduleRepeatPeriod);
     }
 
     public static void onClearSearchConfirmed(PhotoPickerActivity owner, AlertDialog dialog, int which) {
-        owner.lambda$createView$0(dialog, which);
+        owner.clearRecentSearchFromDialog(dialog, which);
     }
 
     public static void onSendPopupKeyEvent(PhotoPickerActivity owner, KeyEvent event) {
-        owner.lambda$createView$6(event);
+        owner.dismissSendPopupOnBack(event);
     }
 
     public static boolean onPhotoLongClick(PhotoPickerActivity owner, View view, int position) {
-        return owner.lambda$createView$2(view, position);
+        return owner.onPickerListItemClick(view, position);
     }
 
     private void onSendMenuClick(int num) {
@@ -1227,15 +1227,15 @@ public class PhotoPickerActivity extends BaseFragment implements NotificationCen
         }
     }
 
-    private void lambda$createView$4(boolean notify, int scheduleDate, int scheduleRepeatPeriod) {
+    public void sendScheduledPhotos(boolean notify, int scheduleDate, int scheduleRepeatPeriod) {
         sendSelectedPhotos(notify, scheduleDate, 0);
     }
 
-    private void lambda$createView$7(boolean notify, int scheduleDate, int scheduleRepeatPeriod) {
+    public void sendScheduledPhotosFromMenu(boolean notify, int scheduleDate, int scheduleRepeatPeriod) {
         sendSelectedPhotos(notify, scheduleDate, 0);
     }
 
-    private void lambda$createView$0(AlertDialog dialog, int which) {
+    public void clearRecentSearchFromDialog(AlertDialog dialog, int which) {
         if (searchDelegate != null) {
             searchDelegate.shouldClearRecentSearch();
         } else {
@@ -1243,13 +1243,13 @@ public class PhotoPickerActivity extends BaseFragment implements NotificationCen
         }
     }
 
-    private void lambda$createView$6(KeyEvent event) {
+    public void dismissSendPopupOnBack(KeyEvent event) {
         if (event.getKeyCode() == KeyEvent.KEYCODE_BACK && event.getRepeatCount() == 0 && sendPopupWindow != null && sendPopupWindow.isShowing()) {
             sendPopupWindow.dismiss();
         }
     }
 
-    private boolean lambda$createView$2(View view, int position) {
+    public boolean onPickerListItemClick(View view, int position) {
         if (listSort) {
             onListItemClick(view, selectedAlbum.photos.get(position));
             return true;

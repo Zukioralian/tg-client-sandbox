@@ -744,31 +744,23 @@ public class ChatActivity extends BaseFragment implements
         return activity.onJoinRequestError(context, err);
     }
     public static void onVisiblePartUpdated(ChatActivity activity, boolean inLayout) {
-        activity.updatePinnedMessageView(inLayout, 0);
+        activity.dispatchVisiblePartUpdated(inLayout);
     }
 
     public static void onChannelJoinCompleted(ChatActivity activity, boolean addToNews) {
-        activity.currentChat = activity.getMessagesController().getChat(activity.currentChat.id);
-        if (activity.isNewsChannel() && (activity.currentChat.in_news || !ChatObject.isNotInChat(activity.currentChat))) {
-            activity.channelRemovedFromNews = false;
-            if (addToNews && !activity.currentChat.in_news) {
-                activity.changeChannelNews(true, false, true);
-                return;
-            }
-            activity.showChannelMembershipBulletin(activity.currentChat.in_news ? R.string.ChannelAddedToNewsToast : R.string.ChannelAddedToChatsToast);
-        }
+        activity.dispatchChannelJoinCompleted(addToNews);
     }
 
     public static void onPremiumFloodWaitSelected(ChatActivity activity, boolean isUpload) {
-        activity.presentFragment(new PremiumPreviewFragment(isUpload ? "upload_speed" : "download_speed"));
+        activity.dispatchPremiumFloodWaitSelected(isUpload);
     }
 
     public static void onMembershipNotificationsSelected(ChatActivity activity, boolean notify) {
-        activity.lambda$showChannelMembershipMenu$184(notify);
+        activity.dispatchMembershipNotificationsSelected(notify);
     }
 
     public static void onMembershipArchiveSelected(ChatActivity activity, boolean archive) {
-        activity.lambda$showChannelMembershipMenu$187(archive);
+        activity.dispatchMembershipArchiveSelected(archive);
     }
 
     private final static boolean PULL_DOWN_BACK_FRAGMENT = false;
@@ -18095,11 +18087,11 @@ public class ChatActivity extends BaseFragment implements
     }
 
     /** A channel with the News membership button and menu; without News for this user (news_feed app config) it's the plain Join / Mute button. */
-    private void lambda$updateMessagesVisiblePart$183(boolean inLayout) {
+    public void dispatchVisiblePartUpdated(boolean inLayout) {
         updatePinnedMessageView(inLayout, 0);
     }
 
-    private void lambda$createView$83(boolean addToNews) {
+    public void dispatchChannelJoinCompleted(boolean addToNews) {
         currentChat = getMessagesController().getChat(currentChat.id);
         if (isNewsChannel() && (currentChat.in_news || !ChatObject.isNotInChat(currentChat))) {
             showChannelMembershipBulletin(currentChat.in_news ? R.string.ChannelAddedToNewsToast : R.string.ChannelAddedToChatsToast);
@@ -18107,17 +18099,48 @@ public class ChatActivity extends BaseFragment implements
         updateBottomOverlay();
     }
 
-    private void lambda$showPremiumFloodWaitBulletin$453(boolean isUpload) {
+    public void dispatchPremiumFloodWaitSelected(boolean isUpload) {
         presentFragment(new PremiumPreviewFragment(isUpload ? "upload_speed" : "download_speed"));
     }
 
-    private void lambda$showChannelMembershipMenu$184(boolean notify) {
+    public void dispatchMembershipNotificationsSelected(boolean notify) {
         getNotificationsController().muteDialog(dialog_id, 0, !notify);
         updateBottomOverlay();
         showChannelMembershipBulletin(notify ? R.string.ChannelNotifyBulletin : R.string.ChannelDoNotNotifyBulletin);
     }
 
-    private void lambda$showChannelMembershipMenu$187(boolean archive) {
+    public void dispatchMembershipArchiveSelected(boolean archive) {
+        getMessagesController().addDialogToFolder(dialog_id, archive ? 0 : 1, 0, 0);
+        showChannelMembershipBulletin(archive ? R.string.ChannelUnarchivedBulletin : R.string.ChannelArchivedBulletin);
+    }
+
+    public void dispatchVisiblePartUpdated(boolean inLayout) {
+        updatePinnedMessageView(inLayout, 0);
+    }
+
+    public void dispatchChannelJoinCompleted(boolean addToNews) {
+        currentChat = getMessagesController().getChat(currentChat.id);
+        if (isNewsChannel() && (currentChat.in_news || !ChatObject.isNotInChat(currentChat))) {
+            channelRemovedFromNews = false;
+            if (addToNews && !currentChat.in_news) {
+                changeChannelNews(true, false, true);
+                return;
+            }
+            showChannelMembershipBulletin(currentChat.in_news ? R.string.ChannelAddedToNewsToast : R.string.ChannelAddedToChatsToast);
+        }
+    }
+
+    public void dispatchPremiumFloodWaitSelected(boolean isUpload) {
+        presentFragment(new PremiumPreviewFragment(isUpload ? "upload_speed" : "download_speed"));
+    }
+
+    public void dispatchMembershipNotificationsSelected(boolean notify) {
+        getNotificationsController().muteDialog(dialog_id, 0, !notify);
+        updateBottomOverlay();
+        showChannelMembershipBulletin(notify ? R.string.ChannelNotifyBulletin : R.string.ChannelDoNotNotifyBulletin);
+    }
+
+    public void dispatchMembershipArchiveSelected(boolean archive) {
         getMessagesController().addDialogToFolder(dialog_id, archive ? 0 : 1, 0, 0);
         showChannelMembershipBulletin(archive ? R.string.ChannelUnarchivedBulletin : R.string.ChannelArchivedBulletin);
     }
