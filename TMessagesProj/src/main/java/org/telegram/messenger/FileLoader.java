@@ -691,21 +691,27 @@ public class FileLoader extends BaseController {
         } else {
             fileName = name;
         }
-        fileLoaderQueue.postRunnable(() -> {
-            FileLoadOperation operation = loadOperationPaths.get(fileName);
-            if (operation != null) {
-                int newPriority = getPriorityValue(priority);
-                if (operation.getPriority() == newPriority) {
-                    return;
-                }
-                operation.setPriority(newPriority);
-                FileLoaderPriorityQueue queue = operation.getQueue();
-                queue.remove(operation);
-                queue.add(operation);
-                queue.checkLoadingOperations();
-                FileLog.d("update priority " + fileName + " position in queue " + operation.getPositionInQueue() + " account=" + currentAccount);
+        fileLoaderQueue.postRunnable(() -> c(this, fileName, priority));
+    }
+
+    public static void c(FileLoader owner, String fileName, int priority) {
+        owner.applyFilePriority(fileName, priority);
+    }
+
+    private void applyFilePriority(String fileName, int priority) {
+        FileLoadOperation operation = loadOperationPaths.get(fileName);
+        if (operation != null) {
+            int newPriority = getPriorityValue(priority);
+            if (operation.getPriority() == newPriority) {
+                return;
             }
-        });
+            operation.setPriority(newPriority);
+            FileLoaderPriorityQueue queue = operation.getQueue();
+            queue.remove(operation);
+            queue.add(operation);
+            queue.checkLoadingOperations();
+            FileLog.d("update priority " + fileName + " position in queue " + operation.getPositionInQueue() + " account=" + currentAccount);
+        }
     }
 
 

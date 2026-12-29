@@ -410,18 +410,19 @@ public class StickerSetCell extends FrameLayout implements Theme.Colorable {
             imageView.setImageDrawable(null);
             if (set.set.thumb_document_id != 0) {
                 AnimatedEmojiDrawable.getDocumentFetcher(UserConfig.selectedAccount)
-                        .fetchDocument(set.set.thumb_document_id, document -> {
-                            AndroidUtilities.runOnUIThread(() -> {
-                                if (stickersSet.documents.isEmpty() && stickersSet.set.thumb_document_id == document.id) {
-                                    stickersSet.documents.add(document);
-                                    setStickersSet(stickersSet, needDivider, groupSearch);
-                                }
-                            });
-                        });
+                        .fetchDocument(set.set.thumb_document_id, document ->
+                                AndroidUtilities.runOnUIThread(() -> b(this, document)));
             }
         }
         if (groupSearch) {
             valueTextView.setText((set.set.emojis ? LINK_PREFIX_EMOJI : LINK_PREFIX) + set.set.short_name);
+        }
+    }
+
+    public static void b(StickerSetCell cell, TLRPC.Document document) {
+        if (cell.stickersSet.documents.isEmpty() && cell.stickersSet.set.thumb_document_id == document.id) {
+            cell.stickersSet.documents.add(document);
+            cell.setStickersSet(cell.stickersSet, cell.needDivider, cell.groupSearch);
         }
     }
 

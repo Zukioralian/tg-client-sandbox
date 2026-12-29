@@ -459,24 +459,26 @@ public class VoIPPreNotificationService { // } extends Service implements AudioM
         req.peer = new TLRPC.TL_inputPhoneCall();
         req.peer.id = call.id;
         req.peer.access_hash = call.access_hash;
-        ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
+        ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> VoIPPreNotificationService.c(context, whenAcknowledged, response, error)), ConnectionsManager.RequestFlagFailOnServerErrors);
+    }
+
+    public static void c(Context context, Runnable whenAcknowledged, TLObject response, TLRPC.TL_error error) {
+        if (BuildVars.LOGS_ENABLED) {
+            FileLog.w("(VoIPPreNotification) receivedCall response = " + response);
+        }
+        if (error != null) {
             if (BuildVars.LOGS_ENABLED) {
-                FileLog.w("(VoIPPreNotification) receivedCall response = " + response);
+                FileLog.e("error on receivedCall: " + error);
             }
-            if (error != null) {
-                if (BuildVars.LOGS_ENABLED) {
-                    FileLog.e("error on receivedCall: " + error);
-                }
-                pendingVoIP = null;
-                pendingCall = null;
-                if (currentState != null) {
-                    currentState.destroy();
-                }
-                dismiss(context, false);
-            } else if (whenAcknowledged != null) {
-                whenAcknowledged.run();
+            pendingVoIP = null;
+            pendingCall = null;
+            if (currentState != null) {
+                currentState.destroy();
             }
-        }), ConnectionsManager.RequestFlagFailOnServerErrors);
+            dismiss(context, false);
+        } else if (whenAcknowledged != null) {
+            whenAcknowledged.run();
+        }
     }
 
     public static boolean open(Context context) {

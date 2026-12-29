@@ -80,6 +80,20 @@ public class SaveToGallerySettingsActivity extends BaseFragment {
         owner.saveNewGalleryException(view);
     }
 
+    public static void j(SaveToGallerySettingsActivity activity, ActionBarPopupWindow popupWindow, int position, View view) {
+        activity.editGalleryException(popupWindow, position);
+    }
+
+    private void editGalleryException(ActionBarPopupWindow popupWindow, int position) {
+        popupWindow.dismiss();
+        Bundle args2 = new Bundle();
+        args2.putLong("dialog_id", items.get(position).exception.dialogId);
+        args2.putInt("type", type);
+        SaveToGallerySettingsActivity addExceptionActivity = new SaveToGallerySettingsActivity(args2);
+        presentFragment(addExceptionActivity);
+    }
+
+
     private void saveNewGalleryException(View v) {
         if (isNewException) {
             LongSparseArray<SaveToGallerySettingsHelper.DialogException> allExceptions = getUserConfig().getSaveGalleryExceptions(type);
@@ -266,14 +280,7 @@ public class SaveToGallerySettingsActivity extends BaseFragment {
                 ActionBarPopupWindow popupWindow = AlertsCreator.createSimplePopup(SaveToGallerySettingsActivity.this, actionBarPopupWindowLayout, view, x, y);
                 actionBarPopupWindowLayout.setParentWindow(popupWindow);
 
-                edit.setOnClickListener(v -> {
-                    popupWindow.dismiss();
-                    Bundle args2 = new Bundle();
-                    args2.putLong("dialog_id", items.get(position).exception.dialogId);
-                    args2.putInt("type", type);
-                    SaveToGallerySettingsActivity addExceptionActivity = new SaveToGallerySettingsActivity(args2);
-                    presentFragment(addExceptionActivity);
-                });
+                edit.setOnClickListener(v -> editGalleryException(popupWindow, position));
                 delete.setOnClickListener(v -> {
                     popupWindow.dismiss();
                     LongSparseArray<SaveToGallerySettingsHelper.DialogException> allExceptions = getUserConfig().getSaveGalleryExceptions(type);

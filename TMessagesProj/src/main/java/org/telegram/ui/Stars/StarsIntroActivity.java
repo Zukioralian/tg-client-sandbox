@@ -4153,6 +4153,15 @@ public class StarsIntroActivity extends GradientHeaderActivity implements Notifi
         };
     }
 
+    public static void H0(Context context, int currentAccount, TL_stars.TL_starGiftUnique gift, View view) {
+        openResaleGift(context, currentAccount, gift);
+    }
+
+    private static void openResaleGift(Context context, int currentAccount, TL_stars.TL_starGiftUnique gift) {
+        Browser.openUrl(context, "https://" + MessagesController.getInstance(currentAccount).linkPrefix + "/nft/" + gift.slug);
+    }
+
+
     public static BottomSheet showTransactionSheet(Context context, boolean bot, long dialogId, int currentAccount, TL_stars.StarsTransaction transaction, Theme.ResourcesProvider resourcesProvider) {
         if (transaction == null || context == null)
             return null;
@@ -4228,9 +4237,7 @@ public class StarsIntroActivity extends GradientHeaderActivity implements Notifi
             topView.addView(imageView, LayoutHelper.createLinear(160, 160, Gravity.CENTER, 0, 20, 0, 0));
             if (!TextUtils.isEmpty(gift.slug)) {
                 ScaleStateListAnimator.apply(imageView);
-                imageView.setOnClickListener(v -> {
-                    Browser.openUrl(context, "https://" + MessagesController.getInstance(currentAccount).linkPrefix + "/nft/" + gift.slug);
-                });
+                imageView.setOnClickListener(v -> openResaleGift(context, currentAccount, gift));
             }
 
             TextView textView = TextHelper.makeTextView(context, 20, 0, true);

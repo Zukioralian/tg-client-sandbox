@@ -3,14 +3,23 @@ package org.telegram.ui.Opexgram;
 import android.text.TextUtils;
 import java.util.ArrayList;
 import java.util.Locale;
+import java.util.Map;
+import java.util.regex.Matcher;
+import org.json.JSONArray;
+import org.json.JSONObject;
+import org.json.JSONTokener;
+import org.telegram.messenger.FileLog;
 import org.telegram.messenger.LocaleController;
+import org.telegram.messenger.MessageObject;
+import org.telegram.messenger.NotificationCenter;
 import org.telegram.messenger.R;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.Components.BulletinFactory;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-public final /* synthetic */ class ez implements AlertDialog.OnButtonClickListener, m01 {
+public final /* synthetic */ class ez implements AlertDialog.OnButtonClickListener, m01, l74 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ int b;
     public final /* synthetic */ Object c;
@@ -25,12 +34,166 @@ public final /* synthetic */ class ez implements AlertDialog.OnButtonClickListen
         this.e = obj3;
     }
 
+    public /* synthetic */ ez(Object obj, Object obj2, int i, Object obj3, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.b = i;
+        this.e = obj3;
+    }
+
     public /* synthetic */ ez(Object obj, Object obj2, Object obj3, int i, byte b) {
         this.a = b;
         this.c = obj;
         this.d = obj2;
         this.e = obj3;
         this.b = i;
+    }
+
+    @Override
+    public final void a(lj3 result, String error) {
+        yb callback = (yb) this.c;
+        String model = (String) this.d;
+        MessageObject message = (MessageObject) this.e;
+        if (result == null) {
+            callback.a(null, error);
+            return;
+        }
+
+        String answer = (String) result.c;
+        ArrayList sources = (ArrayList) result.d;
+        JSONObject data = null;
+        int start = TextUtils.isEmpty(answer) ? -1 : answer.indexOf('{');
+        if (start >= 0) {
+            String json = answer.substring(start);
+            try {
+                Object value = new JSONTokener(json).nextValue();
+                if (value instanceof JSONObject) {
+                    data = (JSONObject) value;
+                }
+            } catch (Throwable ignored) {
+            }
+            // Recover individual fields from a malformed or truncated answer.
+            if (data == null) {
+                String verdict = u74.q(json, "verdict");
+                if (verdict != null) {
+                    try {
+                        JSONObject recovered = new JSONObject();
+                        recovered.put("verdict", verdict);
+                        Matcher confidence = u74.a.matcher(json);
+                        if (confidence.find()) {
+                            recovered.put("confidence", Integer.parseInt(confidence.group(1)));
+                        }
+                        recovered.put("headline", u74.q(json, "headline"));
+                        recovered.put("summary", u74.q(json, "summary"));
+                        String section = u74.o(json, "details", "sources");
+                        JSONArray details = new JSONArray();
+                        int pos = section.indexOf('[');
+                        while (pos >= 0) {
+                            int quote = section.indexOf('"', pos + 1);
+                            if (quote < 0) {
+                                break;
+                            }
+                            pos = u74.h(quote + 1, section);
+                            details.put(u74.s(section.substring(quote + 1, pos)));
+                        }
+                        recovered.put("details", details);
+                        JSONArray links = new JSONArray();
+                        Matcher matches = u74.b.matcher(u74.o(json, "sources", null));
+                        while (matches.find()) {
+                            String source = matches.group();
+                            links.put(new JSONObject().put("title", u74.q(source, "title"))
+                                    .put("url", u74.q(source, "url")));
+                        }
+                        recovered.put("sources", links);
+                        data = recovered;
+                    } catch (Throwable ignored) {
+                        data = null;
+                    }
+                }
+            }
+        }
+
+        t74 check = new t74();
+        check.e = model;
+        check.f = result.a;
+        check.i = result.b;
+        check.j = ConnectionsManager.getInstance(0).getCurrentTime();
+        check.need_check = false;
+        check.country = "";
+        if (data == null) {
+            check.a = 4;
+            check.d = u74.g(140, answer.replace("\n", " ").trim());
+            check.c = String.valueOf(u74.u(check.a));
+        } else {
+            String verdict = u74.t("verdict", data);
+            verdict = verdict == null ? "" : verdict.trim().toLowerCase(Locale.ROOT);
+            if (verdict.startsWith("true")) {
+                check.a = 0;
+            } else if (verdict.startsWith("mostly")) {
+                check.a = 1;
+            } else if (verdict.startsWith("mislead") || verdict.startsWith("mixed") || verdict.startsWith("partly")) {
+                check.a = 2;
+            } else if (verdict.startsWith("false")) {
+                check.a = 3;
+            } else {
+                check.a = 4;
+            }
+            check.b = Math.max(0, Math.min(100, data.optInt("confidence", 0)));
+            check.c = u74.e(u74.t("headline", data));
+            check.d = u74.e(u74.t("summary", data));
+            JSONArray details = data.optJSONArray("details");
+            if (details != null) {
+                for (int i = 0; i < details.length() && check.k.size() < 4; i++) {
+                    String detail = details.isNull(i) ? "" : u74.e(details.optString(i, ""));
+                    if (!TextUtils.isEmpty(detail)) {
+                        check.k.add(detail);
+                    }
+                }
+            }
+            JSONArray links = data.optJSONArray("sources");
+            if (links != null) {
+                for (int i = 0; i < links.length(); i++) {
+                    JSONObject source = links.optJSONObject(i);
+                    if (source != null) {
+                        u74.a(check.l, new z84(u74.t("title", source), u74.t("url", source)));
+                    }
+                }
+            }
+        }
+        for (int i = 0; i < sources.size(); i++) {
+            u74.a(check.l, (z84) sources.get(i));
+        }
+        while (check.l.size() > 6) {
+            nv1.s(1, check.l);
+        }
+        u74.j(check);
+        u74.b(check);
+        u74.i();
+        Map<String, t74> cache = u74.d;
+        long dialogId = message.getDialogId();
+        cache.put(u74.k(this.b, message.getId(), dialogId), check);
+        while (cache.size() > 200) {
+            int oldest = Integer.MAX_VALUE;
+            String key = null;
+            for (Map.Entry<String, t74> entry : cache.entrySet()) {
+                if (entry.getValue().j <= oldest) {
+                    oldest = entry.getValue().j;
+                    key = entry.getKey();
+                }
+            }
+            if (key == null) {
+                break;
+            }
+            cache.remove(key);
+        }
+        u74.n();
+        try {
+            NotificationCenter.getInstance(this.b).postNotificationName(NotificationCenter.factCheckLoaded);
+        } catch (Throwable t) {
+            FileLog.e(t, false);
+        }
+        callback.a(check, null);
     }
 
     @Override

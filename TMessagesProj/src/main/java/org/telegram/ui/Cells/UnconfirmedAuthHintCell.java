@@ -113,6 +113,21 @@ public class UnconfirmedAuthHintCell extends FrameLayout implements Theme.Colora
         updateColors();
     }
 
+    public static void f(UnconfirmedAuthHintCell cell, int currentAccount, ArrayList<UnconfirmedAuthController.UnconfirmedAuth> auths, View view) {
+        cell.denyUnconfirmedAuths(currentAccount, auths);
+    }
+
+    private void denyUnconfirmedAuths(int currentAccount, ArrayList<UnconfirmedAuthController.UnconfirmedAuth> auths) {
+        noButton.setLoading(true);
+        MessagesController.getInstance(currentAccount).getUnconfirmedAuthController().deny(auths, success -> {
+            if (LaunchActivity.isActive)
+                showLoginPreventedSheet(success);
+            noButton.setLoading(false);
+            MessagesController.getInstance(currentAccount).getUnconfirmedAuthController().cleanup();
+        });
+    }
+
+
     public void set(final BaseFragment fragment, int currentAccount) {
         final ArrayList<UnconfirmedAuthController.UnconfirmedAuth> auths = MessagesController.getInstance(currentAccount).getUnconfirmedAuthController().auths;
 
@@ -174,15 +189,7 @@ public class UnconfirmedAuthHintCell extends FrameLayout implements Theme.Colora
             });
             MessagesController.getInstance(currentAccount).getUnconfirmedAuthController().cleanup();
         });
-        noButton.setOnClickListener(v -> {
-            noButton.setLoading(true);
-            MessagesController.getInstance(currentAccount).getUnconfirmedAuthController().deny(auths, success -> {
-                if (LaunchActivity.isActive)
-                    showLoginPreventedSheet(success);
-                noButton.setLoading(false);
-                MessagesController.getInstance(currentAccount).getUnconfirmedAuthController().cleanup();
-            });
-        });
+        noButton.setOnClickListener(v -> denyUnconfirmedAuths(currentAccount, auths));
     }
 
     @Override

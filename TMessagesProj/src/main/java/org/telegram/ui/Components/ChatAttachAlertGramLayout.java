@@ -196,6 +196,21 @@ public class ChatAttachAlertGramLayout extends ChatAttachAlert.AttachAlertLayout
         return null;
     }
 
+    public static void u(ChatAttachAlertGramLayout owner, int currentAccount, Theme.ResourcesProvider resourcesProvider) {
+        WalletActivity.openWalletQRAlert(owner.getContext(), currentAccount, resourcesProvider);
+    }
+
+    public static void E(ChatAttachAlertGramLayout owner, Theme.ResourcesProvider resourcesProvider, int currentAccount, View view) {
+        ItemOptions.makeOptions(owner, resourcesProvider, owner.inlineMoreItem)
+            .dontFocus()
+            .add(R.drawable.msg_addbot, getString(R.string.WalletDepositFunds), () -> u(owner, currentAccount, resourcesProvider))
+            .add(R.drawable.menu_comments, getString(R.string.WalletAddComment), owner::openAddCommentAlert)
+            .setDimAlpha(0)
+            .translate(0, -dp(48))
+            .show();
+    }
+
+
     public ChatAttachAlertGramLayout(
             ChatAttachAlert alert,
             Context context,
@@ -237,21 +252,7 @@ public class ChatAttachAlertGramLayout extends ChatAttachAlert.AttachAlertLayout
                 getThemedColor(Theme.key_listSelector),
                 Theme.RIPPLE_MASK_CIRCLE_20DP
         ), null, ThemeBind.of(Theme.key_listSelector), resourcesProvider);
-        inlineMoreItem.setOnClickListener(v -> {
-            ItemOptions.makeOptions(ChatAttachAlertGramLayout.this, resourcesProvider, inlineMoreItem)
-                .dontFocus()
-                .add(R.drawable.msg_addbot, getString(R.string.WalletDepositFunds), () -> {
-                    WalletActivity.openWalletQRAlert(getContext(), currentAccount, resourcesProvider);
-                })
-                .add(
-                    R.drawable.menu_comments,
-                    getString(R.string.WalletAddComment),
-                    this::openAddCommentAlert
-                )
-                .setDimAlpha(0)
-                .translate(0, -dp(48))
-                .show();
-        });
+        inlineMoreItem.setOnClickListener(v -> E(this, resourcesProvider, currentAccount, v));
 //        addView(inlineMoreItem, LayoutHelper.createFrame(
 //                48,
 //                48,

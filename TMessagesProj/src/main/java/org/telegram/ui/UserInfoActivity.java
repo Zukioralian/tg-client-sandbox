@@ -841,19 +841,26 @@ public class UserInfoActivity extends UniversalFragment implements NotificationC
             loading = true;
             TLRPC.TL_channels_getAdminedPublicChannels req = new TLRPC.TL_channels_getAdminedPublicChannels();
             req.for_personal = for_personal;
-            ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
-                if (res instanceof TLRPC.messages_Chats) {
-                    chats.clear();
-                    chats.addAll(((TLRPC.messages_Chats) res).chats);
-                }
-                MessagesController.getInstance(currentAccount).putChats(chats, false);
-                loading = false;
-                loaded = true;
-                for (Runnable callback : callbacks) {
-                    callback.run();
-                }
-                callbacks.clear();
-            }));
+            ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) ->
+                    AndroidUtilities.runOnUIThread(() -> onAdminedChannelsLoaded(res)));
+        }
+
+        public static void b(AdminedChannelsFetcher fetcher, TLObject res) {
+            fetcher.onAdminedChannelsLoaded(res);
+        }
+
+        private void onAdminedChannelsLoaded(TLObject res) {
+            if (res instanceof TLRPC.messages_Chats) {
+                chats.clear();
+                chats.addAll(((TLRPC.messages_Chats) res).chats);
+            }
+            MessagesController.getInstance(currentAccount).putChats(chats, false);
+            loading = false;
+            loaded = true;
+            for (int i = 0, count = callbacks.size(); i < count; i++) {
+                callbacks.get(i).run();
+            }
+            callbacks.clear();
         }
 
         private ArrayList<Runnable> callbacks = new ArrayList<>();

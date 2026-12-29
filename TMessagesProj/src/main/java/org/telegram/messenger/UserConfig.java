@@ -16,6 +16,7 @@ import android.util.LongSparseArray;
 
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
 
@@ -610,15 +611,21 @@ public class UserConfig extends BaseController {
         }
         ttlIsLoading = true;
         TLRPC.TL_messages_getDefaultHistoryTTL getDefaultHistoryTTL = new TLRPC.TL_messages_getDefaultHistoryTTL();
-        getConnectionsManager().sendRequest(getDefaultHistoryTTL, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
-            if (response != null) {
-                globalTtl = ((TLRPC.TL_defaultHistoryTTL) response).period / 60;
-                getNotificationCenter().postNotificationName(NotificationCenter.didUpdateGlobalAutoDeleteTimer);
-                ttlIsLoading = false;
-                lastLoadingTime = System.currentTimeMillis();
-            }
-        }));
+        getConnectionsManager().sendRequest(getDefaultHistoryTTL, (response, error) ->
+                AndroidUtilities.runOnUIThread(() -> onGlobalTtlLoaded(response)));
+    }
 
+    public static void e(UserConfig config, TLObject response) {
+        config.onGlobalTtlLoaded(response);
+    }
+
+    private void onGlobalTtlLoaded(TLObject response) {
+        if (response != null) {
+            globalTtl = ((TLRPC.TL_defaultHistoryTTL) response).period / 60;
+            getNotificationCenter().postNotificationName(NotificationCenter.didUpdateGlobalAutoDeleteTimer);
+            ttlIsLoading = false;
+            lastLoadingTime = System.currentTimeMillis();
+        }
     }
 
     public void setGlobalTtl(int ttl) {

@@ -936,19 +936,20 @@ public class StickerMakerView extends FrameLayout implements NotificationCenter.
 
                 segmentingLoaded = true;
                 segmentingLoading = false;
-                AndroidUtilities.runOnUIThread(() -> {
-                    empty = false;
-                    objects = finalObjects.toArray(new SegmentedObject[0]);
-                    if (objects.length > 0) {
-                        stickerCutOutBtn.setScaleX(0.3f);
-                        stickerCutOutBtn.setScaleY(0.3f);
-                        stickerCutOutBtn.setAlpha(0f);
-                        stickerCutOutBtn.animate().alpha(1f).scaleX(1f).scaleY(1f).setDuration(250).setInterpolator(CubicBezierInterpolator.DEFAULT).start();
-                    }
-                });
-
+                AndroidUtilities.runOnUIThread(() -> m(this, finalObjects));
             });
         }, whenEmpty);
+    }
+
+    public static void m(StickerMakerView maker, ArrayList<SegmentedObject> segments) {
+        maker.empty = false;
+        maker.objects = segments.toArray(new SegmentedObject[0]);
+        if (maker.objects.length > 0) {
+            maker.stickerCutOutBtn.setScaleX(0.3f);
+            maker.stickerCutOutBtn.setScaleY(0.3f);
+            maker.stickerCutOutBtn.setAlpha(0f);
+            maker.stickerCutOutBtn.animate().alpha(1f).scaleX(1f).scaleY(1f).setDuration(250).setInterpolator(CubicBezierInterpolator.DEFAULT).start();
+        }
     }
 
     private static class SubjectMock {

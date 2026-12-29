@@ -1563,37 +1563,55 @@ public class VoIPFragment implements
             notificationsLayout.setAlpha(0f);
 
             currentUserCameraFloatingLayout.switchingToPip = true;
-            AndroidUtilities.runOnUIThread(() -> {
-                VoIPPiPView.switchingToPip = false;
-                VoIPPiPView.finish();
-
-                speakerPhoneIcon.animate().setDuration(150).setInterpolator(CubicBezierInterpolator.DEFAULT).start();
-                backIcon.animate().alpha(1f).setDuration(150).setInterpolator(CubicBezierInterpolator.DEFAULT).start();
-                addIcon.animate().alpha(1f).setDuration(150).setInterpolator(CubicBezierInterpolator.DEFAULT).start();
-                emojiLayout.animate().alpha(1f).setDuration(150).setInterpolator(CubicBezierInterpolator.DEFAULT).start();
-                statusLayout.animate().alpha(1f).setDuration(150).setInterpolator(CubicBezierInterpolator.DEFAULT).start();
-                buttonsLayout.animate().alpha(1f).setDuration(150).setInterpolator(CubicBezierInterpolator.DEFAULT).start();
-                bottomShadow.animate().alpha(1f).setDuration(350).setInterpolator(CubicBezierInterpolator.DEFAULT).start();
-                topShadow.animate().alpha(1f).setDuration(350).setInterpolator(CubicBezierInterpolator.DEFAULT).start();
-                notificationsLayout.animate().alpha(1f).setDuration(350).setInterpolator(CubicBezierInterpolator.DEFAULT).start();
-
-                animator.addListener(new AnimatorListenerAdapter() {
-                    @Override
-                    public void onAnimationEnd(Animator animation) {
-                        notificationsLocker.unlock();
-                        currentUserCameraFloatingLayout.setCornerRadius(-1f);
-                        switchingToPip = false;
-                        currentUserCameraFloatingLayout.switchingToPip = false;
-                        previousState = currentState;
-                        updateViewState();
-                    }
-                });
-                animator.setDuration(350);
-                animator.setInterpolator(CubicBezierInterpolator.DEFAULT);
-                animator.start();
-            }, 32);
+            AndroidUtilities.runOnUIThread(() -> startPiPTransitionAnimation(animator), 32);
         }, 32);
+    }
 
+    public static void k(VoIPFragment fragment, Animator animator) {
+        fragment.startPiPTransitionAnimation(animator);
+    }
+
+    private void startPiPTransitionAnimation(Animator animator) {
+        VoIPPiPView.switchingToPip = false;
+        VoIPPiPView.finish();
+
+        speakerPhoneIcon.animate().setDuration(150).setInterpolator(CubicBezierInterpolator.DEFAULT).start();
+        backIcon.animate().alpha(1f).setDuration(150).setInterpolator(CubicBezierInterpolator.DEFAULT).start();
+        addIcon.animate().alpha(1f).setDuration(150).setInterpolator(CubicBezierInterpolator.DEFAULT).start();
+        emojiLayout.animate().alpha(1f).setDuration(150).setInterpolator(CubicBezierInterpolator.DEFAULT).start();
+        statusLayout.animate().alpha(1f).setDuration(150).setInterpolator(CubicBezierInterpolator.DEFAULT).start();
+        buttonsLayout.animate().alpha(1f).setDuration(150).setInterpolator(CubicBezierInterpolator.DEFAULT).start();
+        bottomShadow.animate().alpha(1f).setDuration(350).setInterpolator(CubicBezierInterpolator.DEFAULT).start();
+        topShadow.animate().alpha(1f).setDuration(350).setInterpolator(CubicBezierInterpolator.DEFAULT).start();
+        notificationsLayout.animate().alpha(1f).setDuration(350).setInterpolator(CubicBezierInterpolator.DEFAULT).start();
+
+        animator.addListener(new AnimatorListenerAdapter() {
+            @Override
+            public void onAnimationEnd(Animator animation) {
+                notificationsLocker.unlock();
+                currentUserCameraFloatingLayout.setCornerRadius(-1f);
+                switchingToPip = false;
+                currentUserCameraFloatingLayout.switchingToPip = false;
+                previousState = currentState;
+                updateViewState();
+            }
+        });
+        animator.setDuration(350);
+        animator.setInterpolator(CubicBezierInterpolator.DEFAULT);
+        animator.start();
+    }
+
+    public static void O(VoIPFragment fragment, VoIPService service) {
+        fragment.switchEndCallToClose(service, true);
+    }
+
+    private void switchEndCallToClose(VoIPService service, boolean animated) {
+        endCloseLayout.switchToClose(v -> {
+            AndroidUtilities.runOnUIThread(() -> windowView.finish());
+            if (selectedRating > 0) {
+                service.sendCallRating(selectedRating);
+            }
+        }, animated);
     }
 
     public Animator createPiPTransition(boolean enter) {
@@ -1880,12 +1898,7 @@ public class VoIPFragment implements
                         endCloseLayout.setAlpha(1f);
                         endCloseLayout.setLayoutParams(lpCloseBtn);
                         buttonsLayout.animate().alpha(0f).setDuration(80).start();
-                        AndroidUtilities.runOnUIThread(() -> endCloseLayout.switchToClose(v -> {
-                            AndroidUtilities.runOnUIThread(() -> windowView.finish());
-                            if (selectedRating > 0) {
-                                service.sendCallRating(selectedRating);
-                            }
-                        }, true), 2);
+                        AndroidUtilities.runOnUIThread(() -> switchEndCallToClose(service, true), 2);
                     } else {
                         buttonsLayout.setVisibility(View.GONE);
                         FrameLayout.LayoutParams lpCloseBtn = (FrameLayout.LayoutParams) endCloseLayout.getLayoutParams();
@@ -1898,12 +1911,7 @@ public class VoIPFragment implements
                         lpCloseBtn.gravity = Gravity.BOTTOM;
                         endCloseLayout.setLayoutParams(lpCloseBtn);
                         endCloseLayout.animate().alpha(1f).setDuration(250).start();
-                        endCloseLayout.switchToClose(v -> {
-                            AndroidUtilities.runOnUIThread(() -> windowView.finish());
-                            if (selectedRating > 0) {
-                                service.sendCallRating(selectedRating);
-                            }
-                        }, false);
+                        switchEndCallToClose(service, false);
                     }
 
                     rateCallLayout.setVisibility(View.VISIBLE);

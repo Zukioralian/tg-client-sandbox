@@ -14512,6 +14512,36 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
         return btn;
     }
 
+    public static void m0(DialogsActivity activity, int account, ItemOptions options, View view) {
+        activity.onAccountSelectedForSharing(account, options);
+    }
+
+    private void onAccountSelectedForSharing(int account, ItemOptions o) {
+        if (currentAccount == account) return;
+        o.dismiss();
+
+        if (getParentActivity() == null) return;
+        final DialogsActivityDelegate oldDelegate = delegate;
+        final LaunchActivity launchActivity = (LaunchActivity) getParentActivity();
+        final ArrayList<MediaController.PhotoEntry> carryEntries = sharedMediaEntries;
+        final String carryLink = sharedLink;
+        final CharSequence carrySeed = sharedTextSeed;
+        final CharSequence carryCaption = commentView != null ? commentView.getFieldText() : null;
+        launchActivity.switchToAccount(account, true);
+
+        final DialogsActivity dialogsActivity = new DialogsActivity(arguments);
+        dialogsActivity.setDelegate(oldDelegate);
+        if (carryEntries != null && !carryEntries.isEmpty()) {
+            dialogsActivity.setSharedMedia(carryEntries, carryCaption);
+        } else if (carryLink != null) {
+            dialogsActivity.setSharedLink(carryLink, carryCaption);
+        } else if (carrySeed != null) {
+            dialogsActivity.setSharedText(carrySeed, carryCaption);
+        }
+        launchActivity.presentFragment(dialogsActivity, false, true);
+    }
+
+
     private boolean openAccountSelector(View view) {
         final ArrayList<Integer> accountNumbers = new ArrayList<>();
 
@@ -14540,30 +14570,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                 final int account = acc;
                 final View btn = accountView(acc, currentAccount == acc);
                 accountViews.add(btn);
-                btn.setOnClickListener(v -> {
-                    if (currentAccount == account) return;
-                    o.dismiss();
-
-                    if (getParentActivity() == null) return;
-                    final DialogsActivityDelegate oldDelegate = delegate;
-                    final LaunchActivity launchActivity = (LaunchActivity) getParentActivity();
-                    final ArrayList<MediaController.PhotoEntry> carryEntries = sharedMediaEntries;
-                    final String carryLink = sharedLink;
-                    final CharSequence carrySeed = sharedTextSeed;
-                    final CharSequence carryCaption = commentView != null ? commentView.getFieldText() : null;
-                    launchActivity.switchToAccount(account, true);
-
-                    final DialogsActivity dialogsActivity = new DialogsActivity(arguments);
-                    dialogsActivity.setDelegate(oldDelegate);
-                    if (carryEntries != null && !carryEntries.isEmpty()) {
-                        dialogsActivity.setSharedMedia(carryEntries, carryCaption);
-                    } else if (carryLink != null) {
-                        dialogsActivity.setSharedLink(carryLink, carryCaption);
-                    } else if (carrySeed != null) {
-                        dialogsActivity.setSharedText(carrySeed, carryCaption);
-                    }
-                    launchActivity.presentFragment(dialogsActivity, false, true);
-                });
+                btn.setOnClickListener(v -> onAccountSelectedForSharing(account, o));
                 o.addView(btn, LayoutHelper.createLinear(230, 48));
             }
         }

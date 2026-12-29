@@ -149,25 +149,27 @@ public class StickerCategoriesListView extends RecyclerListView implements Theme
         long start = System.currentTimeMillis();
         fetcher.fetch(UserConfig.selectedAccount, categoriesType, (emojiGroups) -> {
             if (emojiGroups != null) {
-                Runnable action = () -> {
-                    categories = new EmojiCategory[(additionalCategories == null ? 0 : additionalCategories.length) + emojiGroups.groups.size()];
-                    int i = 0;
-                    if (additionalCategories != null) {
-                        for (; i < additionalCategories.length; ++i) {
-                            categories[i] = additionalCategories[i];
-                        }
-                    }
-                    for (int j = 0; j < emojiGroups.groups.size(); ++j) {
-                        categories[i + j] = EmojiCategory.remote(emojiGroups.groups.get(j));
-                    }
-                    categories = preprocessCategories(categories);
-                    adapter.notifyDataSetChanged();
-                    setCategoriesShownT(0);
-                    updateCategoriesShown(categoriesShouldShow, System.currentTimeMillis() - start > 16);
-                };
+                Runnable action = () -> n0(start, emojiGroups, this, additionalCategories);
                 NotificationCenter.getInstance(UserConfig.selectedAccount).doOnIdle(action);
             }
         });
+    }
+
+    public static void n0(long start, TLRPC.TL_messages_emojiGroups emojiGroups, StickerCategoriesListView owner, EmojiCategory[] additionalCategories) {
+        owner.categories = new EmojiCategory[(additionalCategories == null ? 0 : additionalCategories.length) + emojiGroups.groups.size()];
+        int i = 0;
+        if (additionalCategories != null) {
+            for (; i < additionalCategories.length; ++i) {
+                owner.categories[i] = additionalCategories[i];
+            }
+        }
+        for (int j = 0; j < emojiGroups.groups.size(); ++j) {
+            owner.categories[i + j] = EmojiCategory.remote(emojiGroups.groups.get(j));
+        }
+        owner.categories = owner.preprocessCategories(owner.categories);
+        owner.adapter.notifyDataSetChanged();
+        owner.setCategoriesShownT(0);
+        owner.updateCategoriesShown(owner.categoriesShouldShow, System.currentTimeMillis() - start > 16);
     }
 
     protected EmojiCategory[] preprocessCategories(StickerCategoriesListView.EmojiCategory[] categories) {

@@ -610,68 +610,7 @@ public class ManageLinksActivity extends BaseFragment implements NotificationCen
         listView.setVerticalScrollbarPosition(LocaleController.isRTL ? RecyclerListView.SCROLLBAR_POSITION_LEFT : RecyclerListView.SCROLLBAR_POSITION_RIGHT);
         frameLayout.addView(listView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT));
 
-        listView.setOnItemClickListener((view, position) -> {
-            if (position == creatorRow) {
-                TLRPC.User user = users.get(invite.admin_id);
-                if (user != null) {
-                    Bundle bundle = new Bundle();
-                    bundle.putLong("user_id", user.id);
-                    MessagesController.getInstance(UserConfig.selectedAccount).putUser(user, false);
-                    ProfileActivity profileActivity = new ProfileActivity(bundle);
-                    presentFragment(profileActivity);
-                }
-            } else if (position == createNewLinkRow) {
-                LinkEditActivity linkEditActivity = new LinkEditActivity(LinkEditActivity.CREATE_TYPE, currentChatId);
-                linkEditActivity.setCallback(linkEditActivityCallback);
-                presentFragment(linkEditActivity);
-            } else if (position >= linksStartRow && position < linksEndRow) {
-                TLRPC.TL_chatInviteExported invite = invites.get(position - linksStartRow);
-                inviteLinkBottomSheet = new InviteLinkBottomSheet(context, invite, info, users, this, currentChatId, false, isChannel);
-                inviteLinkBottomSheet.setCanEdit(canEdit);
-                inviteLinkBottomSheet.show();
-            } else if (position >= revokedLinksStartRow && position < revokedLinksEndRow) {
-                TLRPC.TL_chatInviteExported invite = revokedInvites.get(position - revokedLinksStartRow);
-                inviteLinkBottomSheet = new InviteLinkBottomSheet(context, invite, info, users, this, currentChatId, false, isChannel);
-                inviteLinkBottomSheet.show();
-            } else if (position == revokeAllRow) {
-                if (deletingRevokedLinks) {
-                    return;
-                }
-
-                AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
-                builder.setTitle(getString(R.string.DeleteAllRevokedLinks));
-                builder.setMessage(getString(R.string.DeleteAllRevokedLinkHelp));
-                builder.setPositiveButton(getString(R.string.Delete), (dialogInterface2, i2) -> {
-                    TLRPC.TL_messages_deleteRevokedExportedChatInvites req = new TLRPC.TL_messages_deleteRevokedExportedChatInvites();
-                    req.peer = getMessagesController().getInputPeer(-currentChatId);
-                    if (adminId == getUserConfig().getClientUserId()) {
-                        req.admin_id = getMessagesController().getInputUser(getUserConfig().getCurrentUser());
-                    } else {
-                        req.admin_id = getMessagesController().getInputUser(adminId);
-                    }
-                    deletingRevokedLinks = true;
-                    getConnectionsManager().sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
-                        deletingRevokedLinks = false;
-                        if (error == null) {
-                            DiffCallback callback = saveListState();
-                            revokedInvites.clear();
-                            updateRecyclerViewAnimated(callback);
-                        }
-                    }));
-                });
-                builder.setNegativeButton(getString(R.string.Cancel), null);
-                showDialog(builder.create());
-            } else if (position >= adminsStartRow && position < adminsEndRow) {
-                int p = position - adminsStartRow;
-                TLRPC.TL_chatAdminWithInvites admin = admins.get(p);
-                if (users.containsKey(admin.admin_id)) {
-                    getMessagesController().putUser(users.get(admin.admin_id), false);
-                }
-                ManageLinksActivity fragment = new ManageLinksActivity(currentChatId, admin.admin_id, admin.invites_count);
-                fragment.setInfo(info, null);
-                presentFragment(fragment);
-            }
-        });
+        listView.setOnItemClickListener((view, position) -> onListItemClick(context, view, position));
         listView.setOnItemLongClickListener((view, position) -> {
             if ((position >= linksStartRow && position < linksEndRow) || (position >= revokedLinksStartRow && position < revokedLinksEndRow)) {
                 LinkCell cell = (LinkCell) view;
@@ -692,6 +631,73 @@ public class ManageLinksActivity extends BaseFragment implements NotificationCen
 
         timeDif = getConnectionsManager().getCurrentTime() - (System.currentTimeMillis() / 1000L);
         return fragmentView;
+    }
+
+    public static void j(ManageLinksActivity activity, Context context, View view, int position) {
+        activity.onListItemClick(context, view, position);
+    }
+
+    private void onListItemClick(Context context, View view, int position) {
+        if (position == creatorRow) {
+            TLRPC.User user = users.get(invite.admin_id);
+            if (user != null) {
+                Bundle bundle = new Bundle();
+                bundle.putLong("user_id", user.id);
+                MessagesController.getInstance(UserConfig.selectedAccount).putUser(user, false);
+                ProfileActivity profileActivity = new ProfileActivity(bundle);
+                presentFragment(profileActivity);
+            }
+        } else if (position == createNewLinkRow) {
+            LinkEditActivity linkEditActivity = new LinkEditActivity(LinkEditActivity.CREATE_TYPE, currentChatId);
+            linkEditActivity.setCallback(linkEditActivityCallback);
+            presentFragment(linkEditActivity);
+        } else if (position >= linksStartRow && position < linksEndRow) {
+            TLRPC.TL_chatInviteExported invite = invites.get(position - linksStartRow);
+            inviteLinkBottomSheet = new InviteLinkBottomSheet(context, invite, info, users, this, currentChatId, false, isChannel);
+            inviteLinkBottomSheet.setCanEdit(canEdit);
+            inviteLinkBottomSheet.show();
+        } else if (position >= revokedLinksStartRow && position < revokedLinksEndRow) {
+            TLRPC.TL_chatInviteExported invite = revokedInvites.get(position - revokedLinksStartRow);
+            inviteLinkBottomSheet = new InviteLinkBottomSheet(context, invite, info, users, this, currentChatId, false, isChannel);
+            inviteLinkBottomSheet.show();
+        } else if (position == revokeAllRow) {
+            if (deletingRevokedLinks) {
+                return;
+            }
+
+            AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
+            builder.setTitle(getString(R.string.DeleteAllRevokedLinks));
+            builder.setMessage(getString(R.string.DeleteAllRevokedLinkHelp));
+            builder.setPositiveButton(getString(R.string.Delete), (dialogInterface2, i2) -> {
+                TLRPC.TL_messages_deleteRevokedExportedChatInvites req = new TLRPC.TL_messages_deleteRevokedExportedChatInvites();
+                req.peer = getMessagesController().getInputPeer(-currentChatId);
+                if (adminId == getUserConfig().getClientUserId()) {
+                    req.admin_id = getMessagesController().getInputUser(getUserConfig().getCurrentUser());
+                } else {
+                    req.admin_id = getMessagesController().getInputUser(adminId);
+                }
+                deletingRevokedLinks = true;
+                getConnectionsManager().sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
+                    deletingRevokedLinks = false;
+                    if (error == null) {
+                        DiffCallback callback = saveListState();
+                        revokedInvites.clear();
+                        updateRecyclerViewAnimated(callback);
+                    }
+                }));
+            });
+            builder.setNegativeButton(getString(R.string.Cancel), null);
+            showDialog(builder.create());
+        } else if (position >= adminsStartRow && position < adminsEndRow) {
+            int p = position - adminsStartRow;
+            TLRPC.TL_chatAdminWithInvites admin = admins.get(p);
+            if (users.containsKey(admin.admin_id)) {
+                getMessagesController().putUser(users.get(admin.admin_id), false);
+            }
+            ManageLinksActivity fragment = new ManageLinksActivity(currentChatId, admin.admin_id, admin.invites_count);
+            fragment.setInfo(info, null);
+            presentFragment(fragment);
+        }
     }
 
     public void setInfo(TLRPC.ChatFull chatFull, TLRPC.ExportedChatInvite invite) {

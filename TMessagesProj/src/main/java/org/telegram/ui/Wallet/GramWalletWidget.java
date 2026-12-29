@@ -120,13 +120,19 @@ public final class GramWalletWidget {
         }
         waiting.add(start);
         wallet.whenReady(start);
-        AndroidUtilities.runOnUIThread(() -> {
-            waiting.remove(start);
-            if (started[0]) return;
-            started[0] = true;
-            BulletinFactory.showError(LocaleController.getString(R.string.WalletWidgetNoWallet));
-            once.badRequest();
-        }, READY_WAIT_MS);
+        AndroidUtilities.runOnUIThread(() -> onReadyTimeout(start, started, once), READY_WAIT_MS);
+    }
+
+    public static void h(uj start, boolean[] started, Delegate once) {
+        onReadyTimeout(start, started, once);
+    }
+
+    private static void onReadyTimeout(Runnable start, boolean[] started, Delegate once) {
+        waiting.remove(start);
+        if (started[0]) return;
+        started[0] = true;
+        BulletinFactory.showError(LocaleController.getString(R.string.WalletWidgetNoWallet));
+        once.badRequest();
     }
 
     private static void show(Context context, int account, TLRPC.User bot, JSONObject call,

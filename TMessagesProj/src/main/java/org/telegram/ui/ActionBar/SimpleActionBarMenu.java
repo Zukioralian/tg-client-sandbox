@@ -64,6 +64,25 @@ public class SimpleActionBarMenu extends LinearLayout {
         return addItemAt(-1, id, 0, null, drawable, width, title);
     }
 
+    public static void b(SimpleActionBarMenu menu, SimpleActionBarMenuItem item, int id, View view) {
+        menu.onMenuItemClicked(item, id);
+    }
+
+    private void onMenuItemClicked(SimpleActionBarMenuItem item, int id) {
+        if (item.hasSubMenu()) {
+            if (parentBar.canOpenMenu()) {
+                item.toggleSubMenu();
+            }
+        } else if (item.isSearchField()) {
+            // a bar shared by several pages (the attach sheet's) has a search item of each
+            parentBar.setSearchItem(item);
+            parentBar.openSearchField(true, true);
+        } else {
+            onItemClick(id);
+        }
+    }
+
+
     public SimpleActionBarMenuItem addItemAt(int index, int id, int icon, CharSequence text, Drawable drawable, int width, CharSequence title) {
         final SimpleActionBarMenuItem item = new SimpleActionBarMenuItem(getContext(), this,
             parentBar.getItemsBackgroundColor(isActionMode), parentBar.getItemsColor(isActionMode), text != null, parentBar.resourcesProvider);
@@ -85,19 +104,7 @@ public class SimpleActionBarMenu extends LinearLayout {
             lp.leftMargin = lp.rightMargin = -dp(5);
         }
         addView(item, index, lp);
-        item.setOnClickListener(v -> {
-            if (item.hasSubMenu()) {
-                if (parentBar.canOpenMenu()) {
-                    item.toggleSubMenu();
-                }
-            } else if (item.isSearchField()) {
-                // a bar shared by several pages (the attach sheet's) has a search item of each
-                parentBar.setSearchItem(item);
-                parentBar.openSearchField(true, true);
-            } else {
-                onItemClick(id);
-            }
-        });
+        item.setOnClickListener(v -> onMenuItemClicked(item, id));
         if (title != null) {
             item.setContentDescription(title);
         }

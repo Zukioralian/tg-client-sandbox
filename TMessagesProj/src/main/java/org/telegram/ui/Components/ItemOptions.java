@@ -2303,6 +2303,17 @@ public class ItemOptions {
         dontDismiss = true;
     }
 
+    public static void p(ItemOptions owner, OverScroller scroller, Runnable[] fling) {
+        owner.advanceScrimFling(scroller, fling);
+    }
+
+    private void advanceScrimFling(OverScroller scroller, Runnable[] fling) {
+        if (dimView == null || !scroller.computeScrollOffset()) return;
+        moveScrimScroll = Math.max(0, Math.min(moveScrimMaxScroll, scroller.getCurrY()));
+        dimView.invalidate();
+        dimView.postOnAnimation(fling[0]);
+    }
+
     /**
      * [NEWS-PREVIEW] The menu's window takes every touch while it shows (a touch outside it closes it): a tall card is
      * moved from there. A drag outside the menu moves the card up and down and a fling carries on; a tap closes the
@@ -2313,12 +2324,7 @@ public class ItemOptions {
         final int touchSlop = ViewConfiguration.get(context).getScaledTouchSlop();
         final OverScroller scroller = new OverScroller(context);
         final Runnable[] fling = new Runnable[1];
-        fling[0] = () -> {
-            if (dimView == null || !scroller.computeScrollOffset()) return;
-            moveScrimScroll = Math.max(0, Math.min(moveScrimMaxScroll, scroller.getCurrY()));
-            dimView.invalidate();
-            dimView.postOnAnimation(fling[0]);
-        };
+        fling[0] = () -> advanceScrimFling(scroller, fling);
         actionBarPopupWindow.setTouchInterceptor(new View.OnTouchListener() {
             private boolean tracking, dragging;
             private float startY, lastY;

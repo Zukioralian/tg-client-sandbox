@@ -110,7 +110,15 @@ public class SimBindController extends BaseController {
      */
     public void beforeLogout(Runnable sendLogOut) {
         final boolean enabled = diagnostics.isEnabled();
-        Utilities.stageQueue.postRunnable(() -> diagnostics.beforeLogout(enabled, enabled ? diagEvent(SimBindDiagnostics.TRIGGER_LOGOUT) : null, sendLogOut));
+        Utilities.stageQueue.postRunnable(() -> beforeLogoutOnStageQueue(enabled, sendLogOut));
+    }
+
+    public static void a(SimBindController owner, boolean enabled, Runnable sendLogOut) {
+        owner.beforeLogoutOnStageQueue(enabled, sendLogOut);
+    }
+
+    private void beforeLogoutOnStageQueue(boolean enabled, Runnable sendLogOut) {
+        diagnostics.beforeLogout(enabled, enabled ? diagEvent(SimBindDiagnostics.TRIGGER_LOGOUT) : null, sendLogOut);
     }
 
     public void cleanup() {

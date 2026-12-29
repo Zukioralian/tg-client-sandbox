@@ -18,43 +18,43 @@ public final /* synthetic */ class hu4 implements Runnable {
         PeerStoriesView peerStoriesView = this.b;
         switch (b) {
             case 0:
-                peerStoriesView.lambda$new$43();
+                PeerStoriesView.R(peerStoriesView);
                 break;
             case 1:
-                peerStoriesView.lambda$new$51();
+                PeerStoriesView.l0(peerStoriesView);
                 break;
             case 2:
-                peerStoriesView.lambda$updatePosition$49();
+                PeerStoriesView.K(peerStoriesView);
                 break;
             case 3:
-                peerStoriesView.lambda$updatePosition$50();
+                PeerStoriesView.C0(peerStoriesView);
                 break;
             case 4:
-                peerStoriesView.openChat();
+                PeerStoriesView.G(peerStoriesView);
                 break;
             case 5:
-                peerStoriesView.lambda$needEnterText$54();
+                PeerStoriesView.F0(peerStoriesView);
                 break;
             case 6:
-                peerStoriesView.lambda$updatePosition$46();
+                PeerStoriesView.O(peerStoriesView);
                 break;
             case 7:
-                peerStoriesView.lambda$updatePosition$47();
+                PeerStoriesView.X(peerStoriesView);
                 break;
             case 8:
-                peerStoriesView.openRepostStory();
+                PeerStoriesView.w0(peerStoriesView);
                 break;
             case 9:
-                peerStoriesView.lambda$new$9();
+                PeerStoriesView.P(peerStoriesView);
                 break;
             case 10:
-                peerStoriesView.lambda$new$3();
+                PeerStoriesView.Z(peerStoriesView);
                 break;
             case 11:
-                peerStoriesView.lambda$showPremiumBlockedToast$24();
+                PeerStoriesView.z0(peerStoriesView);
                 break;
             default:
-                peerStoriesView.lambda$openRepostStory$33();
+                PeerStoriesView.E0(peerStoriesView);
                 break;
         }
     }

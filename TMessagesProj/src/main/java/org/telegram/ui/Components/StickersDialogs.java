@@ -192,6 +192,10 @@ public class StickersDialogs {
         }
     }
 
+    public static void m(TLRPC.TL_messages_stickerSet set, TLRPC.Document document) {
+        NotificationCenter.getInstance(UserConfig.selectedAccount).postNotificationNameOnUIThread(NotificationCenter.customStickerCreated, false, set, document, null, false);
+    }
+
     private static void openStickerPickerDialog(TLRPC.TL_messages_stickerSet stickerSet, BaseFragment fragment, Theme.ResourcesProvider resourcesProvider) {
         final int currentAccount = UserConfig.selectedAccount;
         Context context = fragment.getContext();
@@ -226,7 +230,7 @@ public class StickersDialogs {
                     if (!MediaDataController.getInstance(currentAccount).isStickerPackInstalled(set.set.id)) {
                         MediaDataController.getInstance(currentAccount).toggleStickerSet(null, response, 2, null, false, false);
                     }
-                    AndroidUtilities.runOnUIThread(() -> NotificationCenter.getInstance(UserConfig.selectedAccount).postNotificationNameOnUIThread(NotificationCenter.customStickerCreated, false, response, document, null, false), 250);
+                    AndroidUtilities.runOnUIThread(() -> m(set, document), 250);
                 } else if (error != null) {
                     if (FileRefController.isFileRefError(error.text)) {
                         FileRefController.getInstance(currentAccount).requestReference(parentObject, req);
@@ -351,7 +355,7 @@ public static void b(org.telegram.ui.Components.EditTextBoldCursor p0, org.teleg
 
 
 public static void d(org.telegram.ui.ActionBar.AlertDialog p0, int p1, org.telegram.tgnet.TLRPC.Document p2, java.lang.Object p3, org.telegram.tgnet.TLRPC.TL_stickers_addStickerToSet p4, org.telegram.tgnet.TLObject p5, org.telegram.tgnet.TLRPC.TL_error p6) {
-        org.telegram.ui.Components.StickersDialogs.lambda$openStickerPickerDialog$9(p0, p1, p2, p3, p4, p5, p6);
+        org.telegram.ui.Components.StickersDialogs.lambda$openStickerPickerDialog$9(p0, p5, p1, p2, p6, p3, p4);
     }
 
 

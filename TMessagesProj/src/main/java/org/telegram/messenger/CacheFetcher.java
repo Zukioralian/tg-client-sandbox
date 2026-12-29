@@ -1,14 +1,9 @@
 package org.telegram.messenger;
 
-import android.content.SharedPreferences;
-import android.os.Looper;
 import android.util.Pair;
 
 import java.util.ArrayList;
 import java.util.HashMap;
-import org.telegram.ui.Opexgram.b9;
-import org.telegram.messenger.CacheFetcher;
-import org.telegram.messenger.Utilities;
 
 public abstract class CacheFetcher<Args, R> {
 
@@ -73,32 +68,47 @@ public abstract class CacheFetcher<Args, R> {
         }
 
         saveCallback(key, onResult);
-        getLocal(currentAccount, arguments, (hash, data) -> {
-            if (shouldRequest(key)) {
-                if (data != null && emitLocal(arguments)) {
-                    cacheResult(key, data);
-                    callCallbacks(key, data, false);
-                }
-                getRemote(currentAccount, arguments, hash, (notModified, remoteData, newHash, requestSuccess) -> {
-                    if (requestSuccess) {
-                        saveLastRequested(key);
-                    }
-                    if (notModified) {
-                        cacheResult(key, data);
-                        callCallbacks(key, data, true);
-                    } else {
-                        if (remoteData != null) {
-                            setLocal(currentAccount, arguments, remoteData, newHash);
-                            cacheResult(key, remoteData);
-                        }
-                        callCallbacks(key, remoteData, true);
-                    }
-                });
-            } else {
-                cacheResult(key, data);
-                callCallbacks(key, data, true);
-            }
-        });
+        getLocal(currentAccount, arguments, (hash, data) -> onLocalResult(key, arguments, currentAccount, hash, data));
+    }
+
+    public static <Args, R> void b(CacheFetcher<Args, R> fetcher, Pair<Integer, Args> key, Args arguments, int currentAccount, Long hash, R data) {
+        fetcher.onLocalResult(key, arguments, currentAccount, hash, data);
+    }
+
+    private void onLocalResult(Pair<Integer, Args> key, Args arguments, int currentAccount, Long hash, R data) {
+        if (!shouldRequest(key)) {
+            cacheResult(key, data);
+            callCallbacks(key, data, true);
+            return;
+        }
+        if (data != null && emitLocal(arguments)) {
+            cacheResult(key, data);
+            callCallbacks(key, data, false);
+        }
+        getRemote(currentAccount, arguments, hash, (notModified, remoteData, newHash, requestSuccess) ->
+                onRemoteResult(key, data, currentAccount, arguments, notModified, remoteData, newHash, requestSuccess));
+    }
+
+    public static <Args, R> void c(CacheFetcher<Args, R> fetcher, Pair<Integer, Args> key, R data, int currentAccount, Args arguments,
+                                 Boolean notModified, R remoteData, Long newHash, Boolean requestSuccess) {
+        fetcher.onRemoteResult(key, data, currentAccount, arguments, notModified, remoteData, newHash, requestSuccess);
+    }
+
+    private void onRemoteResult(Pair<Integer, Args> key, R data, int currentAccount, Args arguments,
+                                Boolean notModified, R remoteData, Long newHash, Boolean requestSuccess) {
+        if (requestSuccess) {
+            saveLastRequested(key);
+        }
+        if (notModified) {
+            cacheResult(key, data);
+            callCallbacks(key, data, true);
+            return;
+        }
+        if (remoteData != null) {
+            setLocal(currentAccount, arguments, remoteData, newHash);
+            cacheResult(key, remoteData);
+        }
+        callCallbacks(key, remoteData, true);
     }
 
     private R getCachedResult(Pair<Integer, Args> key) {
@@ -156,127 +166,48 @@ public abstract class CacheFetcher<Args, R> {
         if (callback == null) {
             return;
         }
-        AndroidUtilities.runOnUIThread(() -> {
-            if (loadingCallbacks == null) {
-                loadingCallbacks = new HashMap<>();
-            }
-            ArrayList<Utilities.Callback<R>> callbacks = loadingCallbacks.get(key);
-            if (callbacks == null) {
-                loadingCallbacks.put(key, callbacks = new ArrayList<>());
-            }
-            callbacks.add(callback);
-        });
+        AndroidUtilities.runOnUIThread(() -> addCallback(key, callback));
+    }
+
+    public static <Args, R> void d(CacheFetcher<Args, R> fetcher, Pair<Integer, Args> key, Utilities.Callback<R> callback) {
+        fetcher.addCallback(key, callback);
+    }
+
+    private void addCallback(Pair<Integer, Args> key, Utilities.Callback<R> callback) {
+        if (loadingCallbacks == null) {
+            loadingCallbacks = new HashMap<>();
+        }
+        ArrayList<Utilities.Callback<R>> callbacks = loadingCallbacks.get(key);
+        if (callbacks == null) {
+            callbacks = new ArrayList<>();
+            loadingCallbacks.put(key, callbacks);
+        }
+        callbacks.add(callback);
     }
 
     private void callCallbacks(Pair<Integer, Args> key, R result, boolean remove) {
-        AndroidUtilities.runOnUIThread(() -> {
-            if (loadingCallbacks == null) {
-                return;
-            }
-
-            final ArrayList<Utilities.Callback<R>> callbacks = loadingCallbacks.get(key);
-            if (callbacks == null) {
-                return;
-            }
-            for (Utilities.Callback<R> callback: callbacks) {
-                callback.run(result);
-            }
-            if (remove) {
-                callbacks.clear();
-            }
-
-            if (remove) {
-                loadingCallbacks.remove(key);
-            }
-        });
+        AndroidUtilities.runOnUIThread(() -> dispatchCallbacks(key, result, remove));
     }
 
+    public static <Args, R> void a(CacheFetcher<Args, R> fetcher, Pair<Integer, Args> key, R result, boolean remove) {
+        fetcher.dispatchCallbacks(key, result, remove);
+    }
 
-        public /* synthetic */ void lambda$callCallbacks$3(Pair pair, R r, boolean z) {
-        ArrayList<Utilities.Callback<R>> arrayList;
-        HashMap<Pair<Integer, Args>, ArrayList<Utilities.Callback<R>>> hashMap = this.loadingCallbacks;
-        if (hashMap == null || (arrayList = hashMap.get(pair)) == null) {
+    private void dispatchCallbacks(Pair<Integer, Args> key, R result, boolean remove) {
+        if (loadingCallbacks == null) {
             return;
         }
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Utilities.Callback<R> callback = arrayList.get(i);
-            i++;
-            callback.run(r);
-        }
-        if (z) {
-            arrayList.clear();
-            this.loadingCallbacks.remove(pair);
-        }
-    }
-
-
-public static void b(org.telegram.messenger.CacheFetcher p0, android.util.Pair p1, java.lang.Object p2, int p3, java.lang.Long p4, java.lang.Object p5) {
-        p0.lambda$fetch$1(p1, p2, p3, p4, p5);
-    }
-
-
-    public /* synthetic */ void lambda$fetch$1(final Pair pair, final Args obj, final int i, Long l, final R obj2) {
-        if (!shouldRequest(pair)) {
-            cacheResult(pair, obj2);
-            callCallbacks(pair, obj2, true);
+        final ArrayList<Utilities.Callback<R>> callbacks = loadingCallbacks.get(key);
+        if (callbacks == null) {
             return;
         }
-        if (obj2 != null && emitLocal(obj)) {
-            cacheResult(pair, obj2);
-            callCallbacks(pair, obj2, false);
+        final int size = callbacks.size();
+        for (int i = 0; i < size; i++) {
+            callbacks.get(i).run(result);
         }
-        getRemote(i, obj, l.longValue(), new Utilities.Callback4() { // from class: i70
-            @Override // org.telegram.messenger.Utilities.Callback4
-            public final void run(Object obj3, Object obj4, Object obj5, Object obj6) {
-                CacheFetcher.this.lambda$fetch$0(pair, obj2, i, obj, (Boolean) obj3, (R) obj4, (Long) obj5, (Boolean) obj6);
-            }
-        });
-    }
-
-
-    public /* synthetic */ void lambda$fetch$0(Pair pair, R obj, int i, Args obj2, Boolean bool, R obj3, Long l, Boolean bool2) {
-        CacheFetcher<Args, R> cacheFetcher;
-        R r;
-        if (bool2.booleanValue()) {
-            saveLastRequested(pair);
+        if (remove) {
+            callbacks.clear();
+            loadingCallbacks.remove(key);
         }
-        if (bool.booleanValue()) {
-            cacheResult(pair, obj);
-            callCallbacks(pair, obj, true);
-            return;
-        }
-        if (obj3 != null) {
-            cacheFetcher = this;
-            r = obj3;
-            cacheFetcher.setLocal(i, obj2, r, l.longValue());
-            cacheFetcher.cacheResult(pair, r);
-        } else {
-            cacheFetcher = this;
-            r = obj3;
-        }
-        cacheFetcher.callCallbacks(pair, r, true);
-    }
-
-
-public static void d(org.telegram.messenger.CacheFetcher p0, android.util.Pair p1, org.telegram.messenger.Utilities.Callback p2) {
-        p0.lambda$saveCallback$2(p1, p2);
-    }
-
-
-    public /* synthetic */ void lambda$saveCallback$2(Pair pair, Utilities.Callback callback) {
-        HashMap<Pair<Integer, Args>, ArrayList<Utilities.Callback<R>>> hashMap = this.loadingCallbacks;
-        if (hashMap == null) {
-            hashMap = new HashMap<>();
-            this.loadingCallbacks = hashMap;
-        }
-        ArrayList<Utilities.Callback<R>> arrayList = hashMap.get(pair);
-        if (arrayList == null) {
-            HashMap<Pair<Integer, Args>, ArrayList<Utilities.Callback<R>>> hashMap2 = this.loadingCallbacks;
-            arrayList = new ArrayList<>();
-            hashMap2.put(pair, arrayList);
-        }
-        arrayList.add(callback);
     }
 }

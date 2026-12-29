@@ -2800,15 +2800,7 @@ public class GramWallet implements GramWalletStreaming.IGramWalletStreamingSubsc
         cachedAddressInfos.put(address, info);
 
         Utilities.raceCallbacks(
-            () -> {
-                if (cachedAddressInfos.get(address) != info) return;
-                info.done = true;
-                updatePreviousWallet(info);
-                for (Utilities.Callback<AddressInfo> callback : info.whenDone)
-                    callback.run(info);
-                info.whenDone.clear();
-                notifyUpdate();
-            },
+            () -> finishAddressLookup(address, info),
             done -> {
                 final TL_toncenter.performApiRequest request = new TL_toncenter.performApiRequest();
                 request.endpoint = "/api/v3/walletInformation";
@@ -2829,6 +2821,21 @@ public class GramWallet implements GramWalletStreaming.IGramWalletStreamingSubsc
         );
 
         return null;
+    }
+
+    public static void t(GramWallet owner, String address, AddressInfo info) {
+        owner.finishAddressLookup(address, info);
+    }
+
+    private void finishAddressLookup(String address, AddressInfo info) {
+        if (cachedAddressInfos.get(address) != info) return;
+        info.done = true;
+        updatePreviousWallet(info);
+        for (int i = 0, count = info.whenDone.size(); i < count; i++) {
+            info.whenDone.get(i).run(info);
+        }
+        info.whenDone.clear();
+        notifyUpdate();
     }
 
     public static void G(GramWallet owner, AddressInfo info, String address, Runnable done,

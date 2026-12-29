@@ -213,38 +213,43 @@ public class WebInstantView {
             }
             currentImageReceivers = new ArrayList<>();
             loadingPhotos.put(photo.url, currentImageReceivers);
-            new HttpGetBitmapTask(bitmap -> AndroidUtilities.runOnUIThread(() -> {
-                if (loadingPhotos == null) return;
-                final boolean updatedSize = (photo.w <= 0 || photo.h <= 0) && bitmap != null;
-                if (bitmap != null) {
-                    loadedPhotos.put(photo.url, bitmap);
-                    if (updatedSize) {
-                        if (photo.w == 0 && photo.h == 0) {
-                            photo.w = bitmap.getWidth();
-                            photo.h = bitmap.getHeight();
-                        } else if (photo.w == 0) {
-                            photo.w = (int) ((float) bitmap.getWidth() / bitmap.getHeight() * photo.h);
-                        } else if (photo.h == 0) {
-                            photo.h = (int) ((float) bitmap.getHeight() / bitmap.getWidth() * photo.w);
-                        }
-                        if (photo.inlineImage != null) {
-                            photo.inlineImage.w = photo.w;
-                            photo.inlineImage.h = photo.h;
-                        }
-                    }
-                }
-                final ArrayList<Pair<ImageReceiver, Runnable>> receivingImageReceivers = loadingPhotos.remove(photo.url);
-                if (receivingImageReceivers == null) return;
-                for (Pair<ImageReceiver, Runnable> pair : receivingImageReceivers) {
-                    pair.first.setImageBitmap(bitmap);
-                    if (updatedSize && pair.second != null) {
-                        pair.second.run();
-                    }
-                }
-
-            })).execute(photo.url);
+            new HttpGetBitmapTask(bitmap -> AndroidUtilities.runOnUIThread(() -> onPhotoLoaded(photo, bitmap))).execute(photo.url);
         } catch (Exception e) {
             FileLog.e(e);
+        }
+    }
+
+    public static void i(WebInstantView owner, WebPhoto photo, Bitmap bitmap) {
+        owner.onPhotoLoaded(photo, bitmap);
+    }
+
+    private void onPhotoLoaded(WebPhoto photo, Bitmap bitmap) {
+        if (loadingPhotos == null) return;
+        final boolean updatedSize = (photo.w <= 0 || photo.h <= 0) && bitmap != null;
+        if (bitmap != null) {
+            loadedPhotos.put(photo.url, bitmap);
+            if (updatedSize) {
+                if (photo.w == 0 && photo.h == 0) {
+                    photo.w = bitmap.getWidth();
+                    photo.h = bitmap.getHeight();
+                } else if (photo.w == 0) {
+                    photo.w = (int) ((float) bitmap.getWidth() / bitmap.getHeight() * photo.h);
+                } else if (photo.h == 0) {
+                    photo.h = (int) ((float) bitmap.getHeight() / bitmap.getWidth() * photo.w);
+                }
+                if (photo.inlineImage != null) {
+                    photo.inlineImage.w = photo.w;
+                    photo.inlineImage.h = photo.h;
+                }
+            }
+        }
+        final ArrayList<Pair<ImageReceiver, Runnable>> receivingImageReceivers = loadingPhotos.remove(photo.url);
+        if (receivingImageReceivers == null) return;
+        for (Pair<ImageReceiver, Runnable> pair : receivingImageReceivers) {
+            pair.first.setImageBitmap(bitmap);
+            if (updatedSize && pair.second != null) {
+                pair.second.run();
+            }
         }
     }
 

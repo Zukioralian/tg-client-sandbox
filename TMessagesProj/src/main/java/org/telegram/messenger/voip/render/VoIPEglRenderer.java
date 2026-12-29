@@ -325,26 +325,7 @@ public class VoIPEglRenderer implements VideoSink {
         return;
       }
       // Release EGL and GL resources on render thread.
-      renderThreadHandler.postAtFrontOfQueue(() -> {
-        // Detach current shader program.
-        synchronized (EglBase.lock) {
-          GLES20.glUseProgram(/* program= */ 0);
-        }
-        if (drawer != null) {
-          drawer.release();
-          drawer = null;
-        }
-        frameDrawer.release();
-        bitmapTextureFramebuffer.release();
-        if (eglBase != null) {
-          logD("eglBase detach and release.");
-          eglBase.detachCurrent();
-          eglBase.release();
-          eglBase = null;
-        }
-        frameListeners.clear();
-        eglCleanupBarrier.countDown();
-      });
+      renderThreadHandler.postAtFrontOfQueue(() -> releaseOnRenderThread(eglCleanupBarrier));
       final Looper renderLooper = renderThreadHandler.getLooper();
       // TODO(magjed): Replace this post() with renderLooper.quitSafely() when API support >= 18.
       renderThreadHandler.post(() -> {
@@ -363,6 +344,31 @@ public class VoIPEglRenderer implements VideoSink {
       }
     }
     logD("Releasing done.");
+  }
+
+  public static void b(VoIPEglRenderer renderer, CountDownLatch eglCleanupBarrier) {
+    renderer.releaseOnRenderThread(eglCleanupBarrier);
+  }
+
+  private void releaseOnRenderThread(CountDownLatch eglCleanupBarrier) {
+    // Detach current shader program.
+    synchronized (EglBase.lock) {
+      GLES20.glUseProgram(/* program= */ 0);
+    }
+    if (drawer != null) {
+      drawer.release();
+      drawer = null;
+    }
+    frameDrawer.release();
+    bitmapTextureFramebuffer.release();
+    if (eglBase != null) {
+      logD("eglBase detach and release.");
+      eglBase.detachCurrent();
+      eglBase.release();
+      eglBase = null;
+    }
+    frameListeners.clear();
+    eglCleanupBarrier.countDown();
   }
 
   public void printStackTrace() {

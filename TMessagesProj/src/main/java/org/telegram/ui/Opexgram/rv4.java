@@ -2,10 +2,12 @@ package org.telegram.ui.Opexgram;
 import android.graphics.drawable.Drawable;
 import android.view.View;
 import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.MessageObject;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ChooseDownloadQualityLayout;
 import org.telegram.ui.Components.AlertsCreator;
 import org.telegram.ui.Components.PaintingOverlay;
+import org.telegram.ui.Components.VideoPlayer;
 import org.telegram.ui.Components.VideoSeekPreviewImage;
 import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.SpeedButtonsLayout;
@@ -18,11 +20,31 @@ public final /* synthetic */ class rv4 implements SpeedButtonsLayout.Callback, A
     }
 
     public final void a() {
-        this.a.lambda$createVideoControlsInterface$104();
+        PhotoViewer.g1(this.a);
     }
 
     public final void b(float f, boolean z, boolean z2) {
-        this.a.chooseSpeed(f, z, z2);
+        PhotoViewer.K1(this.a, f, z, z2);
+    }
+
+    @Override
+    public final void onReady() {
+        a();
+    }
+
+    @Override
+    public final void onSpeedSelected(float speed, boolean isFinal, boolean closeMenu) {
+        b(speed, isFinal, closeMenu);
+    }
+
+    @Override
+    public final long get() {
+        return PhotoViewer.T0(this.a);
+    }
+
+    @Override
+    public final void onQualitySelected(MessageObject messageObject, VideoPlayer.Quality quality) {
+        PhotoViewer.k(this.a, messageObject, quality);
     }
 
     public final void didSelectDate(boolean z, int i, int i2) {

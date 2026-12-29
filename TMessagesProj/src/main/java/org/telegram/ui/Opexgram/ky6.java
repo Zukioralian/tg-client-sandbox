@@ -48,43 +48,43 @@ public final /* synthetic */ class ky6 implements Runnable {
         Object obj4 = this.c;
         switch (b) {
             case 0:
-                VoIPPreNotificationService.lambda$acknowledge$2((TLObject) obj4, (TLRPC.TL_error) obj3, (Context) obj2, (Runnable) obj);
+                VoIPPreNotificationService.c((Context) obj2, (Runnable) obj, (TLObject) obj4, (TLRPC.TL_error) obj3);
                 break;
             case 1:
-                ((VoIPService) obj2).lambda$startGroupCheckShortpoll$66((TLRPC.TL_error) obj3, (TLObject) obj4, (TL_phone.checkGroupCall) obj);
+                VoIPService.N0((VoIPService) obj2, (TLObject) obj4, (TLRPC.TL_error) obj3, (TL_phone.checkGroupCall) obj);
                 break;
             case 2:
-                ((VoIPService) obj2).lambda$startConferenceGroupCall$34((TLObject) obj4, (AccountInstance) obj, (TLRPC.TL_error) obj3);
+                VoIPService.J((AccountInstance) obj, (VoIPService) obj2, (TLObject) obj4, (TLRPC.TL_error) obj3);
                 break;
             case 3:
-                ((VoIPService) obj2).lambda$startOutgoingCall$9((TLRPC.TL_error) obj3, (TLObject) obj4, (byte[]) obj);
+                VoIPService.s((VoIPService) obj2, (TLObject) obj4, (TLRPC.TL_error) obj3, (byte[]) obj);
                 break;
             case 4:
-                ((VoIPService) obj3).lambda$startConferenceGroupCall$47((TLObject) obj4, (TL_phone.PhoneCall) obj2, (TL_phone.exportGroupCallInvite) obj);
+                VoIPService.r0((VoIPService) obj3, (TLObject) obj4, (TL_phone.PhoneCall) obj2, (TL_phone.exportGroupCallInvite) obj);
                 break;
             case 5:
-                ((WalletActivity) obj4).lambda$createView$6((LinearLayout) obj3, (GramWallet) obj2, (ItemOptions) obj);
+                WalletActivity.n0((WalletActivity) obj4, (LinearLayout) obj3, (GramWallet) obj2, (ItemOptions) obj);
                 break;
             case 6:
-                WalletActivity.lambda$createView$8((GramWallet) obj4, (boolean[]) obj3, (ActionBarMenuSubItem) obj2, (ky6) obj);
+                WalletActivity.C0((GramWallet) obj4, (boolean[]) obj3, (ActionBarMenuSubItem) obj2, (ky6) obj);
                 break;
             case 7:
-                ((WalletEngine2) obj4).lambda$signMessage$13((Utilities.Callback2) obj3, (String) obj2, (String) obj);
+                WalletEngine2.O((WalletEngine2) obj4, (Utilities.Callback2) obj3, (String) obj2, (String) obj);
                 break;
             case 8:
-                ((WalletEngine2) obj4).lambda$decryptTransactionComment$48((String) obj3, (byte[]) obj2, (Utilities.Callback2) obj);
+                WalletEngine2.d0((WalletEngine2) obj4, (String) obj3, (byte[]) obj2, (Utilities.Callback2) obj);
                 break;
             case 9:
-                ((WalletEngine2) obj4).lambda$prepareRotateKey$38((byte[]) obj3, (String) obj2, (Utilities.Callback4) obj);
+                WalletEngine2.K((WalletEngine2) obj4, (byte[]) obj3, (String) obj2, (Utilities.Callback4) obj);
                 break;
             case 10:
-                WalletEngine2.lambda$emulateSend$18((AtomicBoolean) obj4, (Utilities.Callback2) obj3, (TL_wallet.walletTransaction) obj2, (String) obj);
+                WalletEngine2.U((AtomicBoolean) obj4, (Utilities.Callback2) obj3, (TL_wallet.walletTransaction) obj2, (String) obj);
                 break;
             case 11:
-                ((WebProxyConnectionTester) obj4).lambda$checkProxy$0((WebProxyConnectionTester.TestImplementation) obj3, (ProxySettings) obj2, (RequestTimeDelegate) obj);
+                WebProxyConnectionTester.g((WebProxyConnectionTester) obj4, (WebProxyConnectionTester.TestImplementation) obj3, (ProxySettings) obj2, (RequestTimeDelegate) obj);
                 break;
             default:
-                WidgetStressRunner.lambda$ui$5((Object[]) obj4, (Callable) obj3, (Exception[]) obj2, (CountDownLatch) obj);
+                WidgetStressRunner.d((Object[]) obj4, (Callable) obj3, (Exception[]) obj2, (CountDownLatch) obj);
                 break;
         }
     }

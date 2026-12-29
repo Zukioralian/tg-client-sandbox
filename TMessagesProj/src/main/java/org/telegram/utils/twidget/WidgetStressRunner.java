@@ -359,18 +359,20 @@ public final class WidgetStressRunner {
         Object[] result = new Object[1];
         Exception[] failure = new Exception[1];
         CountDownLatch done = new CountDownLatch(1);
-        main.post(() -> {
-            try {
-                result[0] = task.call();
-            } catch (Exception e) {
-                failure[0] = e;
-            }
-            done.countDown();
-        });
+        main.post(() -> WidgetStressRunner.d(result, task, failure, done));
         if (!done.await(10, TimeUnit.SECONDS)) throw new IllegalStateException("UI thread busy");
         if (failure[0] != null) throw failure[0];
         @SuppressWarnings("unchecked") T value = (T) result[0];
         return value;
+    }
+
+    public static void d(Object[] result, java.util.concurrent.Callable<?> task, Exception[] failure, CountDownLatch done) {
+        try {
+            result[0] = task.call();
+        } catch (Exception e) {
+            failure[0] = e;
+        }
+        done.countDown();
     }
 
     private void uiRun(Runnable task) throws Exception {

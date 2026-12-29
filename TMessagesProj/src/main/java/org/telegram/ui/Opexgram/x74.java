@@ -71,6 +71,12 @@ public final class x74 extends y84 {
         baseFragment.showDialog(new x74(baseFragment, messageObject));
     }
 
+    // In the DEX this implementation is inherited from BottomSheetWithRecyclerListView.
+    @Override
+    public final CharSequence getTitle() {
+        return LocaleController.getString(R.string.OpexgramAiFactCheckTitle);
+    }
+
     public final void m0(ArrayList arrayList) {
         t74 t74Var;
         arrayList.add(UItem.asCustom(((y84) this).b));
@@ -133,29 +139,14 @@ public final class x74 extends y84 {
         Browser.openUrl(getContext(), str);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:44:0x029c, code lost:
-
-        if (android.text.TextUtils.isEmpty(r3) != false) goto L82;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
     public final void request() {
         String str;
-        long j;
         String a;
         String a2;
         String sb;
-        boolean z;
-        String l;
-        ed1 ed1Var;
-        StringBuilder sb2;
-        String a3;
-        String str2;
         int i = this.x + 1;
         this.x = i;
         this.w = true;
-        n74 d = null;
         this.v = null;
         String string = LocaleController.getString(R.string.OpexgramAiFactCheckTitle);
         Pattern pattern = u74.a;
@@ -186,7 +177,6 @@ public final class x74 extends y84 {
         String r = u74.r(messageObject);
         if (TextUtils.isEmpty(r)) {
             sb = null;
-            j = -103648171529768L;
         } else {
             StringBuilder sb3 = new StringBuilder("Chat: ");
             long dialogId = messageObject.getDialogId();
@@ -206,9 +196,7 @@ public final class x74 extends y84 {
             sb3.append("Author: ");
             if (messageObject.isOutOwner()) {
                 a = "the user themselves";
-                j = -103648171529768L;
             } else {
-                j = -103648171529768L;
                 long senderId = messageObject.getSenderId();
                 if (senderId > 0) {
                     TLRPC.User user = MessagesController.getInstance(currentAccount).getUser(Long.valueOf(senderId));
@@ -222,7 +210,7 @@ public final class x74 extends y84 {
             sb3.append('\n');
             sb3.append("Posted: ");
             try {
-                a2 = LocaleController.getInstance().getFormatterYear().format(messageObject.messageOwner.date * 1000);
+                a2 = LocaleController.getInstance().getFormatterYear().format(messageObject.messageOwner.date * 1000L);
             } catch (Throwable unused) {
                 a2 = "";
             }
@@ -243,33 +231,38 @@ public final class x74 extends y84 {
         }
         if (TextUtils.isEmpty(sb)) {
             ybVar.a(null, LocaleController.getString(R.string.OpexgramAiFactCheckEmpty));
-        } else {
-            z = p74.h(li7.a(j)) && p74.s() != 0;
-            l = p74.l();
-            ed1Var = new ed1();
-            sb2 = new StringBuilder("You are a fact checking engine built into a Telegram client. ");
-            x93.v(-9867560621608L, -10082308986408L, sb2);
-            if (z) {
-                sb2.append("Search the web first and rely on recent, primary and reputable sources. ");
-            } else {
-                sb2.append("You have no web access, so rely on your own knowledge and stay careful. ");
-            }
-            sb2.append("Today is ");
-            try {
-                a3 = LocaleController.getInstance().getFormatterYear().format(new Date());
-            } catch (Throwable unused2) {
-                a3 = "";
-            }
-            x93.w(-10928417543720L, a3, sb2);
-            sb2.append("Write every text field in ");
-            try {
-                Locale currentLocale = LocaleController.getInstance().getCurrentLocale();
-                str2 = currentLocale != null ? currentLocale.getDisplayLanguage(Locale.ENGLISH) : null;
-            } catch (Throwable unused3) {
-            }
+            this.z = null;
+            return;
         }
-        this.z = d;
-        str2 = "English";
+        boolean z = p74.h("web_search") && p74.s() != 0;
+        String l = p74.l();
+        ed1 ed1Var = new ed1();
+        StringBuilder sb2 = new StringBuilder("You are a fact checking engine built into a Telegram client. ");
+        x93.v(-9867560621608L, -10082308986408L, sb2);
+        if (z) {
+            sb2.append("Search the web first and rely on recent, primary and reputable sources. ");
+        } else {
+            sb2.append("You have no web access, so rely on your own knowledge and stay careful. ");
+        }
+        sb2.append("Today is ");
+        String a3;
+        try {
+            a3 = LocaleController.getInstance().getFormatterYear().format(new Date());
+        } catch (Throwable unused2) {
+            a3 = "";
+        }
+        x93.w(-10928417543720L, a3, sb2);
+        sb2.append("Write every text field in ");
+        String str2;
+        try {
+            Locale currentLocale = LocaleController.getInstance().getCurrentLocale();
+            str2 = currentLocale != null ? currentLocale.getDisplayLanguage(Locale.ENGLISH) : null;
+            if (TextUtils.isEmpty(str2)) {
+                str2 = "English";
+            }
+        } catch (Throwable unused3) {
+            str2 = "English";
+        }
         x93.w(-11057266562600L, str2, sb2);
         x93.v(-11070151464488L, -11353619306024L, sb2);
         x93.v(-11615612311080L, -11701511657000L, sb2);
@@ -280,8 +273,7 @@ public final class x74 extends y84 {
         ed1Var.b(sb);
         ed1Var.a = z;
         ed1Var.b = true;
-        d = o74.d(ed1Var, new ez(ybVar, l, currentAccount, messageObject, (byte) 4));
-        this.z = d;
+        this.z = o74.d(ed1Var, new ez(ybVar, l, currentAccount, messageObject, (byte) 4));
     }
 
     public final void u0(t74 t74Var) {

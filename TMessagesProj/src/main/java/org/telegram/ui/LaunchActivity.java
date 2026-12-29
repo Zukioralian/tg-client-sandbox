@@ -4173,6 +4173,18 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
         }, 300);
     }
 
+    public static void i0(int intentAccount, int[] requestId, ct2 cancelRunnable) {
+        cancelLinkRequest(intentAccount, requestId, cancelRunnable);
+    }
+
+    private static void cancelLinkRequest(int intentAccount, int[] requestId, Runnable cancelRunnable) {
+        ConnectionsManager.getInstance(intentAccount).cancelRequest(requestId[0], true);
+        if (cancelRunnable != null) {
+            cancelRunnable.run();
+        }
+    }
+
+
     private void runLinkRequest(
         final int intentAccount,
         final String username,
@@ -5702,19 +5714,9 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
 
         if (requestId[0] != 0) {
             final Runnable cancelRunnableFinal = cancelRunnable;
-            progressDialog.setOnCancelListener(dialog -> {
-                ConnectionsManager.getInstance(intentAccount).cancelRequest(requestId[0], true);
-                if (cancelRunnableFinal != null) {
-                    cancelRunnableFinal.run();
-                }
-            });
+            progressDialog.setOnCancelListener(dialog -> cancelLinkRequest(intentAccount, requestId, cancelRunnableFinal));
             if (progress != null) {
-                progress.onCancel(() -> {
-                    ConnectionsManager.getInstance(intentAccount).cancelRequest(requestId[0], true);
-                    if (cancelRunnableFinal != null) {
-                        cancelRunnableFinal.run();
-                    }
-                });
+                progress.onCancel(() -> cancelLinkRequest(intentAccount, requestId, cancelRunnableFinal));
             }
             try {
                 if (progress != null) {

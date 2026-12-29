@@ -369,6 +369,18 @@ public class NotificationsCustomSettingsActivity extends BaseFragment implements
         return true;
     }
 
+    public static void j(boolean[] contacts, int option, RadioColorCell[] cells, View view) {
+        selectReactionSource(contacts, option, cells);
+    }
+
+    private static void selectReactionSource(boolean[] contacts, int option, RadioColorCell[] cells) {
+        contacts[0] = option == 1;
+        for (int i = 0; i < cells.length; ++i) {
+            cells[i].setChecked(contacts[0] == (i == 1), true);
+        }
+    }
+
+
     @Override
     public View createView(Context context) {
         setHasOwnBackground(true);
@@ -993,12 +1005,7 @@ public class NotificationsCustomSettingsActivity extends BaseFragment implements
                         ThemeBind.selectorBackground(cells[a], Theme.createSelectorDrawable(Theme.getColor(Theme.key_listSelector), Theme.RIPPLE_MASK_ALL), null, ThemeBind.of(Theme.key_listSelector));
                         linearLayout.addView(cells[a]);
                         final int finalA = a;
-                        cells[a].setOnClickListener(v -> {
-                            contacts[0] = finalA == 1;
-                            for (int i = 0; i < cells.length; ++i) {
-                                cells[i].setChecked(contacts[0] == (i == 1), true);
-                            }
-                        });
+                        cells[a].setOnClickListener(v -> selectReactionSource(contacts, finalA, cells));
                     }
 
                     showDialog(

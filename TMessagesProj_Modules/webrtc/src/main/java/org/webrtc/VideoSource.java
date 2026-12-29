@@ -164,14 +164,16 @@ public class VideoSource extends MediaSource {
       }
       videoProcessor = newVideoProcessor;
       if (newVideoProcessor != null) {
-        newVideoProcessor.setSink(
-            (frame)
-                -> runWithReference(() -> nativeAndroidVideoTrackSource.onFrameCaptured(frame)));
+        newVideoProcessor.setSink(frame -> runWithReference(() -> d(this, frame)));
         if (isCapturerRunning) {
           newVideoProcessor.onCapturerStarted(/* success= */ true);
         }
       }
     }
+  }
+
+  public static void d(VideoSource source, VideoFrame frame) {
+    source.nativeAndroidVideoTrackSource.onFrameCaptured(frame);
   }
 
   public CapturerObserver getCapturerObserver() {

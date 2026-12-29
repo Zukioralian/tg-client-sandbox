@@ -650,6 +650,35 @@ public class GroupCallRenderersContainer extends FrameLayout {
 
     ValueAnimator replaceFullscreenViewAnimator;
 
+    public static void d(GroupCallRenderersContainer owner, GroupCallMiniTextureView removingMiniView, GroupCallMiniTextureView finalNewSmallTextureView) {
+        owner.animateFullscreenReplacement(removingMiniView, finalNewSmallTextureView);
+    }
+
+    private void animateFullscreenReplacement(GroupCallMiniTextureView removingMiniView, GroupCallMiniTextureView finalNewSmallTextureView) {
+        if (replaceFullscreenViewAnimator != null) {
+            replaceFullscreenViewAnimator.start();
+        }
+
+        removingMiniView.animate().scaleX(0.5f).scaleY(0.5f).alpha(0).setListener(new AnimatorListenerAdapter() {
+            @Override
+            public void onAnimationEnd(Animator animation) {
+                if (removingMiniView.getParent() != null) {
+                    removeView(removingMiniView);
+                    removingMiniView.release();
+                }
+            }
+        }).setDuration(100).start();
+
+        if (finalNewSmallTextureView != null) {
+            finalNewSmallTextureView.animate().alpha(1f).scaleX(1f).scaleY(1f).setDuration(100).setListener(new AnimatorListenerAdapter() {
+                @Override
+                public void onAnimationEnd(Animator animation) {
+                    finalNewSmallTextureView.animateEnter = false;
+                }
+            }).start();
+        }
+    }
+
     public void requestFullscreen(ChatObject.VideoParticipant videoParticipant) {
         if ((videoParticipant == null && fullscreenParticipant == null) || (videoParticipant != null && videoParticipant.equals(fullscreenParticipant))) {
             return;
@@ -805,30 +834,8 @@ public class GroupCallRenderersContainer extends FrameLayout {
                     }
 
                     GroupCallMiniTextureView finalNewSmallTextureView = newSmallTextureView;
-                    newFullscreenTextureView.runOnFrameRendered(() -> {
-                        if (replaceFullscreenViewAnimator != null) {
-                            replaceFullscreenViewAnimator.start();
-                        }
-
-                        removingMiniView.animate().scaleX(0.5f).scaleY(0.5f).alpha(0).setListener(new AnimatorListenerAdapter() {
-                            @Override
-                            public void onAnimationEnd(Animator animation) {
-                                if (removingMiniView.getParent() != null) {
-                                    removeView(removingMiniView);
-                                    removingMiniView.release();
-                                }
-                            }
-                        }).setDuration(100).start();
-
-                        if (finalNewSmallTextureView != null) {
-                            finalNewSmallTextureView.animate().alpha(1f).scaleX(1f).scaleY(1f).setDuration(100).setListener(new AnimatorListenerAdapter() {
-                                @Override
-                                public void onAnimationEnd(Animator animation) {
-                                    finalNewSmallTextureView.animateEnter = false;
-                                }
-                            }).start();
-                        }
-                    });
+                    newFullscreenTextureView.runOnFrameRendered(() ->
+                            animateFullscreenReplacement(removingMiniView, finalNewSmallTextureView));
 
                     clearCurrentFullscreenTextureView();
                     fullscreenTextureView = newFullscreenTextureView;

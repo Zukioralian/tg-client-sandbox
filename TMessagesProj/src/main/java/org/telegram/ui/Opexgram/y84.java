@@ -70,7 +70,7 @@ public abstract class y84 extends BottomSheetWithRecyclerListView {
 
     /* JADX WARN: Multi-variable type inference failed */
     public final void l0() {
-        View buttonWithCounterView = new ButtonWithCounterView(getContext(), ((BottomSheet) this).resourcesProvider);
+        ButtonWithCounterView buttonWithCounterView = new ButtonWithCounterView(getContext(), ((BottomSheet) this).resourcesProvider);
         buttonWithCounterView.setText(LocaleController.getString(R.string.Close), false);
         buttonWithCounterView.setOnClickListener(new d44(this, (byte) 3));
         this.d.addView(buttonWithCounterView, LayoutHelper.createFrame(-1, 48.0f, 87, 16.0f, 16.0f, 16.0f, 16.0f));

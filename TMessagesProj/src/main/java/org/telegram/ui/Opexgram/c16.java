@@ -61,7 +61,7 @@ public final /* synthetic */ class c16 implements Runnable {
                 StarsController.j1((StarsController) obj2, (TLRPC.Updates) obj);
                 break;
             case 2:
-                ((StarsController.GiftsList) obj2).lambda$processCrafting$2((TLObject) obj);
+                StarsController.GiftsList.b((StarsController.GiftsList) obj2, (TLObject) obj);
                 break;
             case 3:
                 StarsIntroActivity.lambda$showTransactionSheet$65((BottomSheet[]) obj2, (Theme.ResourcesProvider) obj);

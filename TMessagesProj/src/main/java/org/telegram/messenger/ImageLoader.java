@@ -2870,25 +2870,31 @@ public class ImageLoader {
             return;
         }
         int newPriority = imageReceiver.getFileLoadingPriority();
-        imageLoadQueue.postRunnable(() -> {
-            for (int a = 0; a < 3; a++) {
-                int type;
-                if (a == 0) {
-                    type = ImageReceiver.TYPE_THUMB;
-                } else if (a == 1) {
-                    type = ImageReceiver.TYPE_IMAGE;
-                } else {
-                    type = ImageReceiver.TYPE_MEDIA;
-                }
-                int TAG = imageReceiver.getTag(type);
-                if (TAG != 0) {
-                    CacheImage ei = imageLoadingByTag.get(TAG);
-                    if (ei != null) {
-                        ei.changePriority(newPriority);
-                    }
+        imageLoadQueue.postRunnable(() -> l(this, imageReceiver, newPriority));
+    }
+
+    public static void l(ImageLoader owner, ImageReceiver imageReceiver, int newPriority) {
+        owner.applyImageReceiverPriority(imageReceiver, newPriority);
+    }
+
+    private void applyImageReceiverPriority(ImageReceiver imageReceiver, int newPriority) {
+        for (int a = 0; a < 3; a++) {
+            int type;
+            if (a == 0) {
+                type = ImageReceiver.TYPE_THUMB;
+            } else if (a == 1) {
+                type = ImageReceiver.TYPE_IMAGE;
+            } else {
+                type = ImageReceiver.TYPE_MEDIA;
+            }
+            int TAG = imageReceiver.getTag(type);
+            if (TAG != 0) {
+                CacheImage ei = imageLoadingByTag.get(TAG);
+                if (ei != null) {
+                    ei.changePriority(newPriority);
                 }
             }
-        });
+        }
     }
 
     public void cancelLoadingForImageReceiver(final ImageReceiver imageReceiver, final boolean cancelAll) {

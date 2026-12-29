@@ -1455,6 +1455,18 @@ public class HintView2 extends View {
     private LinkSpanDrawable.LinksTextView.OnLinkPress onLongPressListener;
 
     private LinkSpanDrawable<ClickableSpan> pressedLink;
+    public static void a(HintView2 owner, LinkSpanDrawable link, ClickableSpan span) {
+        owner.onLinkLongPress(link, span);
+    }
+
+    private void onLinkLongPress(LinkSpanDrawable link, ClickableSpan span) {
+        if (onLongPressListener != null && pressedLink == link) {
+            onLongPressListener.run(span);
+            pressedLink = null;
+            links.clear();
+        }
+    }
+
     private boolean checkTouchLinks(MotionEvent event) {
         if (textLayout != null) {
             ClickableSpan span;
@@ -1470,13 +1482,7 @@ public class HintView2 extends View {
                     path.setCurrentLayout(textLayout, start, 0);
                     textLayout.getSelectionPath(start, end, path);
                     invalidate();
-                    AndroidUtilities.runOnUIThread(() -> {
-                        if (onLongPressListener != null && pressedLink == link) {
-                            onLongPressListener.run(span);
-                            pressedLink = null;
-                            links.clear();
-                        }
-                    }, ViewConfiguration.getLongPressTimeout());
+                    AndroidUtilities.runOnUIThread(() -> onLinkLongPress(link, span), ViewConfiguration.getLongPressTimeout());
                     pause();
                     return true;
                 }

@@ -740,6 +740,29 @@ public static void l0(org.telegram.ui.Gifts.GiftRecipientSheet p0, android.view.
         searchRequestId = -1;
     }
 
+    public static void B0(GiftRecipientSheet owner, String query, TLObject res) {
+        owner.applySearchResults(query, res);
+    }
+
+    private void applySearchResults(String query, TLObject res) {
+        if (!TextUtils.equals(this.query, query)) {
+            return;
+        }
+        searchRequestId = -1;
+        searchResult.clear();
+        searchChats.clear();
+        if (res instanceof TLRPC.TL_contacts_found) {
+            final TLRPC.TL_contacts_found found = (TLRPC.TL_contacts_found) res;
+            final MessagesController messagesController = MessagesController.getInstance(currentAccount);
+            messagesController.putUsers(found.users, false);
+            messagesController.putChats(found.chats, false);
+            final HashSet<Long> added = new HashSet<>();
+            addSearchResults(found.my_results, added);
+            addSearchResults(found.results, added);
+        }
+        adapter.update(true);
+    }
+
     private void search(String query) {
         if (TextUtils.isEmpty(query)) {
             return;
@@ -747,24 +770,8 @@ public static void l0(org.telegram.ui.Gifts.GiftRecipientSheet p0, android.view.
         final TLRPC.TL_contacts_search req = new TLRPC.TL_contacts_search();
         req.q = query;
         req.limit = 50;
-        searchRequestId = ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
-            if (!TextUtils.equals(this.query, query)) {
-                return;
-            }
-            searchRequestId = -1;
-            searchResult.clear();
-            searchChats.clear();
-            if (res instanceof TLRPC.TL_contacts_found) {
-                final TLRPC.TL_contacts_found found = (TLRPC.TL_contacts_found) res;
-                final MessagesController messagesController = MessagesController.getInstance(currentAccount);
-                messagesController.putUsers(found.users, false);
-                messagesController.putChats(found.chats, false);
-                final HashSet<Long> added = new HashSet<>();
-                addSearchResults(found.my_results, added);
-                addSearchResults(found.results, added);
-            }
-            adapter.update(true);
-        }));
+        searchRequestId = ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) ->
+                AndroidUtilities.runOnUIThread(() -> applySearchResults(query, res)));
     }
 
     private void addSearchResults(ArrayList<TLRPC.Peer> peers, HashSet<Long> added) {

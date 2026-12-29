@@ -524,6 +524,17 @@ public class ChatAttachAlertBotWebViewLayout extends ChatAttachAlert.AttachAlert
         requestWebView(currentAccount, peerId, botId, silent, replyToMsgId, null, 0);
     }
 
+    public static void i(ChatAttachAlertBotWebViewLayout owner, TLObject response, int currentAccount) {
+        if (response instanceof TLRPC.TL_webViewResultUrl) {
+            TLRPC.TL_webViewResultUrl resultUrl = (TLRPC.TL_webViewResultUrl) response;
+            owner.queryId = resultUrl.query_id;
+            owner.webViewContainer.loadUrl(currentAccount, resultUrl.url, resultUrl.same_origin);
+
+            AndroidUtilities.runOnUIThread(owner.pollRunnable);
+        }
+    }
+
+
     public void requestWebView(int currentAccount, long peerId, long botId, boolean silent, int replyToMsgId, String startCommand, long monoforumTopicId) {
         this.currentAccount = currentAccount;
         this.peerId = peerId;
@@ -584,15 +595,8 @@ public class ChatAttachAlertBotWebViewLayout extends ChatAttachAlert.AttachAlert
             req.flags |= 4;
         }
 
-        ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
-            if (response instanceof TLRPC.TL_webViewResultUrl) {
-                TLRPC.TL_webViewResultUrl resultUrl = (TLRPC.TL_webViewResultUrl) response;
-                queryId = resultUrl.query_id;
-                webViewContainer.loadUrl(currentAccount, resultUrl.url, resultUrl.same_origin);
-
-                AndroidUtilities.runOnUIThread(pollRunnable);
-            }
-        }));
+        ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) ->
+            AndroidUtilities.runOnUIThread(() -> i(this, response, currentAccount)));
 
         NotificationCenter.getInstance(currentAccount).addWeakObserver(this, NotificationCenter.webViewResultSent);
     }

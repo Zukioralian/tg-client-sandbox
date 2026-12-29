@@ -46,55 +46,55 @@ public final /* synthetic */ class js4 implements Runnable {
         Object obj2 = this.c;
         switch (b) {
             case 0:
-                ((PasscodeView) obj2).lambda$new$4(z, (MotionBackgroundDrawable) obj);
+                PasscodeView.l((PasscodeView) obj2, z, (MotionBackgroundDrawable) obj);
                 break;
             case 1:
-                ((PassportActivity) obj2).lambda$onPasswordDone$13(z, (String) obj);
+                PassportActivity.d0((PassportActivity) obj2, z, (String) obj);
                 break;
             case 2:
-                ((PhotoPickerActivity) obj2).lambda$searchBotUser$10((TLObject) obj, z);
+                PhotoPickerActivity.h((PhotoPickerActivity) obj2, (TLObject) obj, z);
                 break;
             case 3:
-                ((PhotoViewer) obj2).lambda$setItemVisible$134(z, (View) obj);
+                PhotoViewer.u2((PhotoViewer) obj2, z, (View) obj);
                 break;
             case 4:
                 ((PhotoViewer) obj2).lambda$detectFaces$111((String) obj, z);
                 break;
             case 5:
-                ((PostsSearchContainer) obj2).lambda$load$0(z, (ArrayList) obj);
+                PostsSearchContainer.g((PostsSearchContainer) obj2, z, (ArrayList) obj);
                 break;
             case 6:
-                ((ProfileActivity) obj2).lambda$onJoinClicked$61(z, (boolean[]) obj);
+                ProfileActivity.p1((ProfileActivity) obj2, z, (boolean[]) obj);
                 break;
             case 7:
-                ProfileActivity.lambda$sendLogs$127((AlertDialog) obj2, z, (Activity) obj);
+                ProfileActivity.F1((AlertDialog) obj2, z, (Activity) obj);
                 break;
             case 8:
                 RichEditorListView.w1((RichEditorListView) obj2, (RichTableCell) obj, z);
                 break;
             case 9:
-                RichInlineButtonEditor.showInlineUserPicker((BaseFragment) obj2, (RichEditorListView.InlineButtonEdit) obj, z);
+                RichInlineButtonEditor.l((BaseFragment) obj2, (RichEditorListView.InlineButtonEdit) obj, z);
                 break;
             case 10:
                 ((SearchAdsInfoBottomSheet) obj2).lambda$new$0(z, (Runnable) obj);
                 break;
             case 11:
-                ((SimBindController) obj2).lambda$beforeLogout$2(z, (Runnable) obj);
+                SimBindController.a((SimBindController) obj2, z, (Runnable) obj);
                 break;
             case 12:
-                ((TwoStepVerificationActivity) obj2).lambda$processDone$29(z, (byte[]) obj);
+                TwoStepVerificationActivity.O((TwoStepVerificationActivity) obj2, z, (byte[]) obj);
                 break;
             case 13:
-                ((VideoCapturerDevice) obj2).lambda$init$4(z, (String) obj);
+                VideoCapturerDevice.b((VideoCapturerDevice) obj2, z, (String) obj);
                 break;
             case 14:
                 VoIPEglRenderer.e((VoIPEglRenderer) obj2, z, (Runnable) obj);
                 break;
             case 15:
-                ((VoIPService) obj2).lambda$startConferenceGroupCall$55((ArrayList) obj, z);
+                VoIPService.J0((VoIPService) obj2, (ArrayList) obj, z);
                 break;
             default:
-                ((WallpapersListActivity) obj2).lambda$loadWallpapers$6((TLObject) obj, z);
+                WallpapersListActivity.f((WallpapersListActivity) obj2, (TLObject) obj, z);
                 break;
         }
     }

@@ -431,113 +431,7 @@ public class ChannelColorActivity extends BaseFragment implements NotificationCe
         layoutManager = new GridLayoutManager(context, 3);
         listView.setLayoutManager(new LinearLayoutManager(context));
         contentView.addView(listView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT, Gravity.FILL, 0, 0, 0, isGroup ? 68 : 0));
-        listView.setOnItemClickListener((view, position) -> {
-            if (view instanceof EmojiCell) {
-                if (position == packStickerRow) {
-                    if (chatFull == null) return;
-                    GroupStickersActivity fragment = new GroupStickersActivity(-dialogId);
-                    fragment.setInfo(chatFull);
-                    presentFragment(fragment);
-                    return;
-                }
-                long selectedEmojiId = 0;
-                if (position == replyEmojiRow) {
-                    selectedEmojiId = selectedReplyEmoji;
-                } else if (position == profileEmojiRow) {
-                    selectedEmojiId = selectedProfileEmoji;
-                } else if (position == statusEmojiRow) {
-                    if (selectedStatusEmoji instanceof TLRPC.TL_emojiStatusCollectible) {
-                        selectedEmojiId = ((TLRPC.TL_emojiStatusCollectible) selectedStatusEmoji).collectible_id;
-                    } else {
-                        selectedEmojiId = DialogObject.getEmojiStatusDocumentId(selectedStatusEmoji);
-                    }
-                }
-                if (position == packEmojiRow) {
-                    final int requiredLvl = getEmojiStickersLevelMin();
-                    if (boostsStatus != null && boostsStatus.level < requiredLvl) {
-                        openBoostDialog(TYPE_BOOSTS_FOR_CUSTOM_EMOJI_PACK);
-                        return;
-                    }
-                    GroupStickersActivity fragment = new GroupStickersActivity(-dialogId, true);
-                    fragment.setInfo(chatFull);
-                    presentFragment(fragment);
-                    return;
-                }
-                final EmojiCell cell = (EmojiCell) view;
-                showSelectStatusDialog(cell, selectedEmojiId, position == statusEmojiRow, (documentId, until, gift) -> {
-                    if (position == replyEmojiRow) {
-                        selectedReplyEmoji = documentId;
-                        updateMessagesPreview(true);
-                    } else if (position == profileEmojiRow) {
-                        selectedProfileEmoji = documentId;
-                        updateProfilePreview(true);
-                    } else if (position == statusEmojiRow) {
-                        if (documentId == 0) {
-                            selectedStatusEmoji = null;
-                        } else if (gift != null) {
-                            final TLRPC.TL_emojiStatusCollectible status = MessagesController.emojiStatusCollectibleFromGift(gift);
-                            if (until != null) {
-                                status.flags |= 1;
-                                status.until = until;
-                            }
-                            selectedStatusEmoji = status;
-                            selectedProfileColor = -1;
-                            selectedProfileEmoji = 0;
-                        } else {
-                            final TLRPC.TL_emojiStatus status = new TLRPC.TL_emojiStatus();
-                            status.document_id = documentId;
-                            if (until != null) {
-                                status.flags |= 1;
-                                status.until = until;
-                            }
-                            selectedStatusEmoji = status;
-                        }
-                        updateProfilePreview(true);
-                    }
-                    updateButton(true);
-                    ((EmojiCell) view).setEmoji(documentId, gift != null, true);
-                    updateColors(true);
-                }, selectedStatusEmoji instanceof TLRPC.TL_emojiStatusCollectible ? Theme.getColor(Theme.key_windowBackgroundWhiteBlueIcon, resourceProvider) : cell.getColor());
-            } else if (position == removeProfileColorRow) {
-                selectedProfileColor = -1;
-                selectedProfileEmoji = 0;
-                if (selectedStatusEmoji instanceof TLRPC.TL_emojiStatusCollectible) {
-                    selectedStatusEmoji = null;
-                }
-                updateProfilePreview(true);
-                updateButton(true);
-                updateRows();
-                updateColors(true);
-            } else if (position == wallpaperRow) {
-                ChatThemeBottomSheet.openGalleryForBackground(getParentActivity(), this, dialogId, resourceProvider, wallpaper -> {
-                    this.currentWallpaper = wallpaper;
-                    this.selectedWallpaper = wallpaper;
-                    this.galleryWallpaper = wallpaper;
-                    updateButton(false);
-                    updateMessagesPreview(false);
-                    AndroidUtilities.runOnUIThread(() -> BulletinFactory.of(this).createSimpleBulletin(R.raw.done, LocaleController.getString(R.string.ChannelWallpaperUpdated)).show(), 350);
-                }, new ThemePreviewActivity.DayNightSwitchDelegate() {
-                    @Override
-                    public boolean isDark() {
-                        return ChannelColorActivity.this.resourceProvider != null ? ChannelColorActivity.this.resourceProvider.isDark() : Theme.isCurrentThemeDark();
-                    }
-
-                    @Override
-                    public void switchDayNight(boolean animated) {
-                        if (resourceProvider instanceof ChannelColorActivity.ThemeDelegate) {
-                            ((ChannelColorActivity.ThemeDelegate) resourceProvider).toggle();
-                        }
-                        setForceDark(isDark(), false);
-                        updateColors(false);
-                    }
-
-                    @Override
-                    public boolean supportsAnimation() {
-                        return false;
-                    }
-                }, boostsStatus);
-            }
-        });
+        listView.setOnItemClickListener((view, position) -> onListItemClick(chatFull, view, position));
         DefaultItemAnimator itemAnimator = new DefaultItemAnimator();
         itemAnimator.setDurations(350);
         itemAnimator.setInterpolator(CubicBezierInterpolator.EASE_OUT_QUINT);
@@ -566,6 +460,118 @@ public class ChannelColorActivity extends BaseFragment implements NotificationCe
             }
         });
         return fragmentView = contentView;
+    }
+
+    public static void k(ChannelColorActivity activity, TLRPC.ChatFull chatFull, View view, int position) {
+        activity.onListItemClick(chatFull, view, position);
+    }
+
+    private void onListItemClick(TLRPC.ChatFull chatFull, View view, int position) {
+        if (view instanceof EmojiCell) {
+            if (position == packStickerRow) {
+                if (chatFull == null) return;
+                GroupStickersActivity fragment = new GroupStickersActivity(-dialogId);
+                fragment.setInfo(chatFull);
+                presentFragment(fragment);
+                return;
+            }
+            long selectedEmojiId = 0;
+            if (position == replyEmojiRow) {
+                selectedEmojiId = selectedReplyEmoji;
+            } else if (position == profileEmojiRow) {
+                selectedEmojiId = selectedProfileEmoji;
+            } else if (position == statusEmojiRow) {
+                if (selectedStatusEmoji instanceof TLRPC.TL_emojiStatusCollectible) {
+                    selectedEmojiId = ((TLRPC.TL_emojiStatusCollectible) selectedStatusEmoji).collectible_id;
+                } else {
+                    selectedEmojiId = DialogObject.getEmojiStatusDocumentId(selectedStatusEmoji);
+                }
+            }
+            if (position == packEmojiRow) {
+                final int requiredLvl = getEmojiStickersLevelMin();
+                if (boostsStatus != null && boostsStatus.level < requiredLvl) {
+                    openBoostDialog(TYPE_BOOSTS_FOR_CUSTOM_EMOJI_PACK);
+                    return;
+                }
+                GroupStickersActivity fragment = new GroupStickersActivity(-dialogId, true);
+                fragment.setInfo(chatFull);
+                presentFragment(fragment);
+                return;
+            }
+            final EmojiCell cell = (EmojiCell) view;
+            showSelectStatusDialog(cell, selectedEmojiId, position == statusEmojiRow, (documentId, until, gift) -> {
+                if (position == replyEmojiRow) {
+                    selectedReplyEmoji = documentId;
+                    updateMessagesPreview(true);
+                } else if (position == profileEmojiRow) {
+                    selectedProfileEmoji = documentId;
+                    updateProfilePreview(true);
+                } else if (position == statusEmojiRow) {
+                    if (documentId == 0) {
+                        selectedStatusEmoji = null;
+                    } else if (gift != null) {
+                        final TLRPC.TL_emojiStatusCollectible status = MessagesController.emojiStatusCollectibleFromGift(gift);
+                        if (until != null) {
+                            status.flags |= 1;
+                            status.until = until;
+                        }
+                        selectedStatusEmoji = status;
+                        selectedProfileColor = -1;
+                        selectedProfileEmoji = 0;
+                    } else {
+                        final TLRPC.TL_emojiStatus status = new TLRPC.TL_emojiStatus();
+                        status.document_id = documentId;
+                        if (until != null) {
+                            status.flags |= 1;
+                            status.until = until;
+                        }
+                        selectedStatusEmoji = status;
+                    }
+                    updateProfilePreview(true);
+                }
+                updateButton(true);
+                ((EmojiCell) view).setEmoji(documentId, gift != null, true);
+                updateColors(true);
+            }, selectedStatusEmoji instanceof TLRPC.TL_emojiStatusCollectible ? Theme.getColor(Theme.key_windowBackgroundWhiteBlueIcon, resourceProvider) : cell.getColor());
+        } else if (position == removeProfileColorRow) {
+            selectedProfileColor = -1;
+            selectedProfileEmoji = 0;
+            if (selectedStatusEmoji instanceof TLRPC.TL_emojiStatusCollectible) {
+                selectedStatusEmoji = null;
+            }
+            updateProfilePreview(true);
+            updateButton(true);
+            updateRows();
+            updateColors(true);
+        } else if (position == wallpaperRow) {
+            ChatThemeBottomSheet.openGalleryForBackground(getParentActivity(), this, dialogId, resourceProvider, wallpaper -> {
+                this.currentWallpaper = wallpaper;
+                this.selectedWallpaper = wallpaper;
+                this.galleryWallpaper = wallpaper;
+                updateButton(false);
+                updateMessagesPreview(false);
+                AndroidUtilities.runOnUIThread(() -> BulletinFactory.of(this).createSimpleBulletin(R.raw.done, LocaleController.getString(R.string.ChannelWallpaperUpdated)).show(), 350);
+            }, new ThemePreviewActivity.DayNightSwitchDelegate() {
+                @Override
+                public boolean isDark() {
+                    return ChannelColorActivity.this.resourceProvider != null ? ChannelColorActivity.this.resourceProvider.isDark() : Theme.isCurrentThemeDark();
+                }
+
+                @Override
+                public void switchDayNight(boolean animated) {
+                    if (resourceProvider instanceof ChannelColorActivity.ThemeDelegate) {
+                        ((ChannelColorActivity.ThemeDelegate) resourceProvider).toggle();
+                    }
+                    setForceDark(isDark(), false);
+                    updateColors(false);
+                }
+
+                @Override
+                public boolean supportsAnimation() {
+                    return false;
+                }
+            }, boostsStatus);
+        }
     }
 
     @Override

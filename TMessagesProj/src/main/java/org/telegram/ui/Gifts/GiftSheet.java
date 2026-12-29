@@ -850,19 +850,26 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
         owner.showBalanceMenu(container, balanceView);
     }
 
+    public static void H0(GiftSheet owner, ResaleGiftsFragment.BalancePill balanceView, ItemOptions options) {
+        owner.showBalanceOptions(balanceView, options);
+    }
+
+    private void showBalanceOptions(ResaleGiftsFragment.BalancePill balanceView, ItemOptions options) {
+        if (balanceMenuHost == null) {
+            balanceMenuHost = new GlassPillMenuHost(getSimpleMenuGlass(), BlurredBackgroundProviderImpl.simpleActionBar(resourcesProvider), resourcesProvider, dp(ResaleGiftsFragment.BalancePill.GLASS_PADDING_DP));
+        }
+        // the menu grows out of the balance's glass, at its edge of the screen
+        if (!balanceMenuHost.show(balanceView, balanceView.getContent(), false, getSimpleMenuOverlay(), options)) {
+            options.show();
+        }
+    }
+
     private void showBalanceMenu(FrameLayout container, ResaleGiftsFragment.BalancePill balanceView) {
         final BaseFragment lastFragment = LaunchActivity.getLastFragment();
         if (lastFragment == null) return;
         final ItemOptions options = ItemOptions.makeOptions(container, resourcesProvider, balanceView);
-        balanceView.open(options, fragment -> showSimpleHeaderFragment(lastFragment, fragment), () -> {
-            if (balanceMenuHost == null) {
-                balanceMenuHost = new GlassPillMenuHost(getSimpleMenuGlass(), BlurredBackgroundProviderImpl.simpleActionBar(resourcesProvider), resourcesProvider, dp(ResaleGiftsFragment.BalancePill.GLASS_PADDING_DP));
-            }
-            // the menu grows out of the balance's glass, at its edge of the screen
-            if (!balanceMenuHost.show(balanceView, balanceView.getContent(), false, getSimpleMenuOverlay(), options)) {
-                options.show();
-            }
-        });
+        balanceView.open(options, fragment -> showSimpleHeaderFragment(lastFragment, fragment),
+                () -> showBalanceOptions(balanceView, options));
     }
 
     private void setTabs(ArrayList<CharSequence> tabs) {

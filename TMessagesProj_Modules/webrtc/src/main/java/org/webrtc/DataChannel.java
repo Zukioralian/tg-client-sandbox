@@ -114,13 +114,14 @@ public class DataChannel {
 
   /** Register `observer`, replacing any previously-registered observer. */
   public void registerObserver(Observer observer) {
-    lifecycleLock.run(
-        () -> {
-          if (nativeObserver != 0) {
-            DataChannelJni.get().unregisterObserver(this, nativeObserver);
-          }
-          nativeObserver = DataChannelJni.get().registerObserver(this, observer);
-        });
+    lifecycleLock.run(() -> f(this, observer));
+  }
+
+  public static void f(DataChannel channel, Observer observer) {
+    if (channel.nativeObserver != 0) {
+      DataChannelJni.get().unregisterObserver(channel, channel.nativeObserver);
+    }
+    channel.nativeObserver = DataChannelJni.get().registerObserver(channel, observer);
   }
 
   /** Unregister the (only) observer. */
@@ -159,14 +160,13 @@ public class DataChannel {
 
   /** Send `data` to the remote peer; return success. */
   public boolean send(Buffer buffer) {
-    return lifecycleLock.call(
-        () -> {
-          // TODO(fischman): this could be cleverer about avoiding copies if the
-          // ByteBuffer is direct and/or is backed by an array.
-          byte[] data = new byte[buffer.data.remaining()];
-          buffer.data.get(data);
-          return DataChannelJni.get().send(this, data, buffer.binary);
-        });
+    return lifecycleLock.call(() -> h(this, buffer));
+  }
+
+  public static Boolean h(DataChannel channel, Buffer buffer) {
+    byte[] data = new byte[buffer.data.remaining()];
+    buffer.data.get(data);
+    return Boolean.valueOf(DataChannelJni.get().send(channel, data, buffer.binary));
   }
 
   /** Dispose of native resources attached to this channel. */

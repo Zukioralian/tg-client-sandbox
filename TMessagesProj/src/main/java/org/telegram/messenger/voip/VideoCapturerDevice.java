@@ -240,44 +240,56 @@ public class VideoCapturerDevice {
                         }
                     });
                     videoCapturerSurfaceTextureHelper = SurfaceTextureHelper.create("VideoCapturerThread", eglBase.getEglBaseContext());
-                    handler.post(() -> {
-                        if (videoCapturerSurfaceTextureHelper == null) {
-                            return;
-                        }
-                        nativeCapturerObserver = nativeGetJavaVideoCapturerObserver(nativePtr);
-                        cameraRotationObserver = new CameraRotationObserver(nativeCapturerObserver, enumerator.isFrontFacing(cameraName));
-                        videoCapturer.initialize(videoCapturerSurfaceTextureHelper, ApplicationLoader.applicationContext, cameraRotationObserver);
-                        FileLog.d("VideoCapturerDevice init(" + ptr + "): videoCapturer.startCapture CAMERA");
-                        videoCapturer.startCapture(CAPTURE_WIDTH, CAPTURE_HEIGHT, CAPTURE_FPS);
-                    });
+                    handler.post(() -> VideoCapturerDevice.d(this, enumerator, cameraName, ptr));
                 } else {
                     FileLog.d("VideoCapturerDevice init(" + ptr + "): videoCapturer.switchCamera CAMERA");
                     final boolean frontFacing = enumerator.isFrontFacing(cameraName);
-                    handler.post(() -> {
-                        if (cameraRotationObserver != null) {
-                            cameraRotationObserver.setFrontFacing(frontFacing);
-                        }
-                        ((CameraVideoCapturer) videoCapturer).switchCamera(new CameraVideoCapturer.CameraSwitchHandler() {
-                        @Override
-                        public void onCameraSwitchDone(boolean isFrontCamera) {
-                            AndroidUtilities.runOnUIThread(() -> {
-                                if (VoIPService.getSharedInstance() != null) {
-                                    VoIPService.getSharedInstance().setSwitchingCamera(false, isFrontCamera);
-                                }
-                            });
-                        }
-
-                        @Override
-                        public void onCameraSwitchError(String errorDescription) {
-                            if (cameraRotationObserver != null) {
-                                cameraRotationObserver.setFrontFacing(!frontFacing);
-                            }
-                        }
-                    }, cameraName);
-                    });
+                    handler.post(() -> switchCamera(frontFacing, cameraName));
                 }
             }
         });
+    }
+
+    public static void d(VideoCapturerDevice owner, CameraEnumerator enumerator, String cameraName, long ptr) {
+        owner.startCameraCapture(enumerator, cameraName, ptr);
+    }
+
+    private void startCameraCapture(CameraEnumerator enumerator, String cameraName, long ptr) {
+        if (videoCapturerSurfaceTextureHelper == null) {
+            return;
+        }
+        nativeCapturerObserver = nativeGetJavaVideoCapturerObserver(nativePtr);
+        cameraRotationObserver = new CameraRotationObserver(nativeCapturerObserver, enumerator.isFrontFacing(cameraName));
+        videoCapturer.initialize(videoCapturerSurfaceTextureHelper, ApplicationLoader.applicationContext, cameraRotationObserver);
+        FileLog.d("VideoCapturerDevice init(" + ptr + "): videoCapturer.startCapture CAMERA");
+        videoCapturer.startCapture(CAPTURE_WIDTH, CAPTURE_HEIGHT, CAPTURE_FPS);
+    }
+
+    public static void b(VideoCapturerDevice owner, boolean frontFacing, String cameraName) {
+        owner.switchCamera(frontFacing, cameraName);
+    }
+
+    private void switchCamera(boolean frontFacing, String cameraName) {
+        if (cameraRotationObserver != null) {
+            cameraRotationObserver.setFrontFacing(frontFacing);
+        }
+        ((CameraVideoCapturer) videoCapturer).switchCamera(new CameraVideoCapturer.CameraSwitchHandler() {
+            @Override
+            public void onCameraSwitchDone(boolean isFrontCamera) {
+                AndroidUtilities.runOnUIThread(() -> {
+                    if (VoIPService.getSharedInstance() != null) {
+                        VoIPService.getSharedInstance().setSwitchingCamera(false, isFrontCamera);
+                    }
+                });
+            }
+
+            @Override
+            public void onCameraSwitchError(String errorDescription) {
+                if (cameraRotationObserver != null) {
+                    cameraRotationObserver.setFrontFacing(!frontFacing);
+                }
+            }
+        }, cameraName);
     }
 
     public static MediaProjection getMediaProjection() {

@@ -1302,9 +1302,7 @@ public class PeerStoriesView extends SizeNotifierFrameLayout implements Notifica
         likeButtonContainer.setWillNotDraw(false);
         likeButtonContainer.setOnClickListener(v -> {
             if (currentStory.storyItem != null && currentStory.storyItem.sent_reaction == null) {
-                applyMessageToChat(() -> {
-                    likeStory(null);
-                });
+                applyMessageToChat(() -> PeerStoriesView.Z(this));
             } else {
                 likeStory(null);
             }
@@ -1437,7 +1435,7 @@ public class PeerStoriesView extends SizeNotifierFrameLayout implements Notifica
                     privacyHint = new HintView2(getContext(), HintView2.DIRECTION_TOP)
                             .setMultilineText(true)
                             .setTextAlign(Layout.Alignment.ALIGN_CENTER)
-                            .setOnHiddenListener(() -> delegate.setIsHintVisible(false));
+                            .setOnHiddenListener(() -> PeerStoriesView.P(this));
                     privacyHint.setPadding(dp(8), 0, dp(8), 0);
                     storyContainer.addView(privacyHint, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 60, Gravity.FILL_HORIZONTAL | Gravity.TOP, 0, 52, 0, 0));
                 }
@@ -2159,11 +2157,7 @@ public class PeerStoriesView extends SizeNotifierFrameLayout implements Notifica
                     .createSimpleBulletin(R.raw.star_premium_2, AndroidUtilities.replaceTags(LocaleController.formatString(R.string.UserBlockedRepliesNonPremium, username)));
         } else {
             bulletin = BulletinFactory.of(storyContainer, resourcesProvider)
-                .createSimpleBulletin(R.raw.star_premium_2, AndroidUtilities.replaceTags(LocaleController.formatString(R.string.UserBlockedRepliesNonPremium, username)), getString(R.string.UserBlockedNonPremiumButton), () -> {
-                    if (storyViewer != null) {
-                        storyViewer.presentFragment(new PremiumPreviewFragment("noncontacts"));
-                    }
-                });
+                .createSimpleBulletin(R.raw.star_premium_2, AndroidUtilities.replaceTags(LocaleController.formatString(R.string.UserBlockedRepliesNonPremium, username)), getString(R.string.UserBlockedNonPremiumButton), () -> PeerStoriesView.z0(this));
         }
         bulletin.show();
     }
@@ -3201,10 +3195,7 @@ public class PeerStoriesView extends SizeNotifierFrameLayout implements Notifica
             }
             StoryEntry entry = StoryEntry.repostStoryItem(currentStory.getPath(), currentStory.storyItem);
             editor.openForward(StoryRecorder.SourceView.fromStoryViewer(storyViewer), entry, time, true);
-            editor.setOnFullyOpenListener(() -> {
-                editOpened = true;
-                setActive(false);
-            });
+            editor.setOnFullyOpenListener(() -> PeerStoriesView.E0(this));
             editor.setOnPrepareCloseListener((t, close, sent, did) -> {
                 if (sent) {
                     DialogStoriesCell.StoryCell cell = null;
@@ -4059,7 +4050,7 @@ public class PeerStoriesView extends SizeNotifierFrameLayout implements Notifica
         }
     }
 
-    Runnable updateStealthModeTimer = () -> checkStealthMode(true);
+    Runnable updateStealthModeTimer = () -> PeerStoriesView.R(this);
 
     private void checkStealthMode(boolean animated) {
         if (chatActivityEnterView == null || !isVisible || !attachedToWindow) {
@@ -4565,17 +4556,8 @@ public class PeerStoriesView extends SizeNotifierFrameLayout implements Notifica
                         return false;
                     }
                     ItemOptions.makeOptions(storyViewer.containerView, resourcesProvider, v)
-                        .add(R.drawable.msg_edit, getString(R.string.LiveStoryMessageEditStars), () -> {
-                            onHighlightLiveMessage();
-                        })
-                        .addIf(messageStars > 0, R.drawable.menu_delete_paid, getString(R.string.LiveStoryMessageRemoveStars), () -> {
-                            messageStars = 0;
-                            if (chatActivityEnterView != null) {
-                                chatActivityEnterView.checkSendButton(true);
-                                chatActivityEnterView.updateSendButtonPaid();
-                                checkStealthMode(true);
-                            }
-                        })
+                        .add(R.drawable.msg_edit, getString(R.string.LiveStoryMessageEditStars), () -> PeerStoriesView.O(this))
+                        .addIf(messageStars > 0, R.drawable.menu_delete_paid, getString(R.string.LiveStoryMessageRemoveStars), () -> PeerStoriesView.X(this))
                         .setGravity(Gravity.RIGHT)
                         .forceTop(true)
                         .show();
@@ -4762,7 +4744,7 @@ public class PeerStoriesView extends SizeNotifierFrameLayout implements Notifica
                 failViewAnimator = null;
             }
             if (sameId && failView.getVisibility() == View.VISIBLE) {
-                failViewAnimator = failView.animate().alpha(0f).setDuration(180).setInterpolator(CubicBezierInterpolator.EASE_OUT_QUINT).withEndAction(() -> failView.setVisibility(View.GONE));
+                failViewAnimator = failView.animate().alpha(0f).setDuration(180).setInterpolator(CubicBezierInterpolator.EASE_OUT_QUINT).withEndAction(() -> PeerStoriesView.K(this));
                 failViewAnimator.start();
             } else {
                 failView.setAlpha(0f);
@@ -4782,22 +4764,7 @@ public class PeerStoriesView extends SizeNotifierFrameLayout implements Notifica
         MessagesController.getInstance(currentAccount).getTranslateController().detectStoryLanguage(currentStory.storyItem);
 
         if (!preload && !isSelf && reactionsTooltipRunnable == null && !SharedConfig.storyReactionsLongPressHint && SharedConfig.storiesIntroShown) {
-            AndroidUtilities.runOnUIThread(reactionsTooltipRunnable = () -> {
-                if (!storyViewer.isShown()) {
-                    return;
-                }
-                reactionsTooltipRunnable = null;
-                if (reactionsLongpressTooltip == null) {
-                    reactionsLongpressTooltip = new HintView2(getContext(), HintView2.DIRECTION_BOTTOM).setJoint(1, -22);
-                    reactionsLongpressTooltip.setBgColor(ColorUtils.setAlphaComponent(ColorUtils.blendARGB(Color.BLACK, Color.WHITE, 0.13f), 240));
-                    reactionsLongpressTooltip.setBounce(false);
-                    reactionsLongpressTooltip.setText(getString(R.string.ReactionLongTapHint));
-                    reactionsLongpressTooltip.setPadding(AndroidUtilities.dp(8), 0, AndroidUtilities.dp(8), AndroidUtilities.dp(1));
-                    storyContainer.addView(reactionsLongpressTooltip, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, Gravity.RIGHT | Gravity.BOTTOM, 0, 0, 0, BIG_SCREEN ? 0 : 56));
-                }
-                reactionsLongpressTooltip.show();
-                SharedConfig.setStoriesReactionsLongPressHintUsed(true);
-            }, 500);
+            AndroidUtilities.runOnUIThread(reactionsTooltipRunnable = () -> PeerStoriesView.C0(this), 500);
         }
 
         if ((soundTooltip == null || !soundTooltip.shown()) && currentStory.hasSound() && !storyViewer.soundEnabled() && MessagesController.getGlobalMainSettings().getInt("taptostorysoundhint", 0) < 2) {
@@ -4827,10 +4794,7 @@ public class PeerStoriesView extends SizeNotifierFrameLayout implements Notifica
         );
     }
 
-    private final Runnable showTapToSoundHint = () -> {
-        showNoSoundHint(false);
-        MessagesController.getGlobalMainSettings().edit().putInt("taptostorysoundhint", MessagesController.getGlobalMainSettings().getInt("taptostorysoundhint", 0) + 1).apply();
-    };
+    private final Runnable showTapToSoundHint = () -> PeerStoriesView.l0(this);
 
     private void onHighlightLiveMessage() {
         MessagesController.getGlobalMainSettings().edit().putInt("taptostoryhighlighthint", 3).apply();
@@ -7339,9 +7303,7 @@ public class PeerStoriesView extends SizeNotifierFrameLayout implements Notifica
         if (keyboardVisible) {
             chatActivityEnterView.showEmojiView();
         }
-        AndroidUtilities.runOnUIThread(() -> {
-            delegate.requestAdjust(true);
-        }, 300);
+        AndroidUtilities.runOnUIThread(() -> PeerStoriesView.F0(this), 300);
 
         return keyboardVisible;
     }
@@ -7511,6 +7473,80 @@ public class PeerStoriesView extends SizeNotifierFrameLayout implements Notifica
             return true;
         }
         return false;
+    }
+
+    public static void R(PeerStoriesView view) {
+        view.checkStealthMode(true);
+    }
+
+    public static void l0(PeerStoriesView view) {
+        view.showNoSoundHint(false);
+        MessagesController.getGlobalMainSettings().edit().putInt("taptostorysoundhint", MessagesController.getGlobalMainSettings().getInt("taptostorysoundhint", 0) + 1).apply();
+    }
+
+    public static void K(PeerStoriesView view) {
+        view.failView.setVisibility(View.GONE);
+    }
+
+    public static void C0(PeerStoriesView view) {
+        if (!view.storyViewer.isShown()) {
+            return;
+        }
+        view.reactionsTooltipRunnable = null;
+        if (view.reactionsLongpressTooltip == null) {
+            view.reactionsLongpressTooltip = new HintView2(view.getContext(), HintView2.DIRECTION_BOTTOM).setJoint(1, -22);
+            view.reactionsLongpressTooltip.setBgColor(ColorUtils.setAlphaComponent(ColorUtils.blendARGB(Color.BLACK, Color.WHITE, 0.13f), 240));
+            view.reactionsLongpressTooltip.setBounce(false);
+            view.reactionsLongpressTooltip.setText(getString(R.string.ReactionLongTapHint));
+            view.reactionsLongpressTooltip.setPadding(AndroidUtilities.dp(8), 0, AndroidUtilities.dp(8), AndroidUtilities.dp(1));
+            view.storyContainer.addView(view.reactionsLongpressTooltip, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, Gravity.RIGHT | Gravity.BOTTOM, 0, 0, 0, view.BIG_SCREEN ? 0 : 56));
+        }
+        view.reactionsLongpressTooltip.show();
+        SharedConfig.setStoriesReactionsLongPressHintUsed(true);
+    }
+
+    public static void G(PeerStoriesView view) {
+        view.openChat();
+    }
+
+    public static void F0(PeerStoriesView view) {
+        view.delegate.requestAdjust(true);
+    }
+
+    public static void O(PeerStoriesView view) {
+        view.onHighlightLiveMessage();
+    }
+
+    public static void X(PeerStoriesView view) {
+        view.messageStars = 0;
+        if (view.chatActivityEnterView != null) {
+            view.chatActivityEnterView.checkSendButton(true);
+            view.chatActivityEnterView.updateSendButtonPaid();
+            view.checkStealthMode(true);
+        }
+    }
+
+    public static void w0(PeerStoriesView view) {
+        view.openRepostStory();
+    }
+
+    public static void P(PeerStoriesView view) {
+        view.delegate.setIsHintVisible(false);
+    }
+
+    public static void Z(PeerStoriesView view) {
+        view.likeStory(null);
+    }
+
+    public static void z0(PeerStoriesView view) {
+        if (view.storyViewer != null) {
+            view.storyViewer.presentFragment(new PremiumPreviewFragment("noncontacts"));
+        }
+    }
+
+    public static void E0(PeerStoriesView view) {
+        view.editOpened = true;
+        view.setActive(false);
     }
 
     public static void s0(PeerStoriesView view, boolean forceCloseOnDiscard, AlertDialog dialog, int which) {

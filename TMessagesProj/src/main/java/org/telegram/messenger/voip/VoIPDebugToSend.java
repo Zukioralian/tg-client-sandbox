@@ -61,6 +61,14 @@ public class VoIPDebugToSend {
         pending.put(callId, data);
     }
 
+    public static void c(VoIPDebugToSend owner, File gzippedLog, TL_phone.saveCallDebug req) {
+        owner.uploadCallLog(gzippedLog, req);
+    }
+
+    private void uploadCallLog(File gzippedLog, TL_phone.saveCallDebug req) {
+        FileLoader.getInstance(currentAccount).uploadFile(gzippedLog.getAbsolutePath(), file -> onCallLogUploaded(req, file));
+    }
+
     public void done(long callId, boolean need_debug) {
         final Data data = pending.remove(callId);
         if (data == null || !need_debug) return;
@@ -80,9 +88,7 @@ public class VoIPDebugToSend {
                 Utilities.searchQueue.postRunnable(() -> {
                     if (!AndroidUtilities.gzip(new File(data.logPath), gzippedLog))
                         return;
-                    AndroidUtilities.runOnUIThread(() -> {
-                        FileLoader.getInstance(currentAccount).uploadFile(gzippedLog.getAbsolutePath(), file -> onCallLogUploaded(req, file));
-                    });
+                    AndroidUtilities.runOnUIThread(() -> uploadCallLog(gzippedLog, req));
                 });
             }
         });

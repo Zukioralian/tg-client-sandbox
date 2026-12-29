@@ -30,20 +30,26 @@ public class WearAuthListenerService extends WearableListenerService {
                 FileLog.e("wear-auth: failed to pop LaunchActivity", e);
             }
         }
-        AndroidUtilities.runOnUIThread(() -> {
-            switch (path) {
-                case PATH_OFFER:
-                    FileLog.d("wear-auth: offer from " + node + " (" + data.length + " bytes)");
-                    WearAuthSheet.onOfferReceived(data, node);
-                    break;
-                case PATH_CANCEL:
-                    FileLog.d("wear-auth: cancel from " + node);
-                    WearAuthSheet.onCancelReceived();
-                    break;
-                default:
-                    FileLog.d("wear-auth: unexpected path " + path);
-                    break;
-            }
-        });
+        AndroidUtilities.runOnUIThread(() -> handleWearMessage(path, node, data));
+    }
+
+    public static void a(String path, String node, byte[] data) {
+        handleWearMessage(path, node, data);
+    }
+
+    private static void handleWearMessage(String path, String node, byte[] data) {
+        switch (path) {
+            case PATH_OFFER:
+                FileLog.d("wear-auth: offer from " + node + " (" + data.length + " bytes)");
+                WearAuthSheet.onOfferReceived(data, node);
+                break;
+            case PATH_CANCEL:
+                FileLog.d("wear-auth: cancel from " + node);
+                WearAuthSheet.onCancelReceived();
+                break;
+            default:
+                FileLog.d("wear-auth: unexpected path " + path);
+                break;
+        }
     }
 }

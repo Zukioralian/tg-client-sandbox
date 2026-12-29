@@ -81,6 +81,10 @@ public class VideoFileRenderer implements VideoSink {
     renderThreadHandler.post(() -> renderFrameOnRenderThread(frame));
   }
 
+  public static void a(VideoFileRenderer renderer, VideoFrame frame) {
+    renderer.renderFrameOnRenderThread(frame);
+  }
+
   private void renderFrameOnRenderThread(VideoFrame frame) {
     final VideoFrame.Buffer buffer = frame.getBuffer();
 
@@ -128,17 +132,23 @@ public class VideoFileRenderer implements VideoSink {
     });
   }
 
+  public static void c(VideoFileRenderer renderer, CountDownLatch cleanupBarrier) {
+    renderer.releaseOnRenderThread(cleanupBarrier);
+  }
+
+  private void releaseOnRenderThread(CountDownLatch cleanupBarrier) {
+    yuvConverter.release();
+    eglBase.release();
+    renderThread.quit();
+    cleanupBarrier.countDown();
+  }
+
   /**
    * Release all resources. All already posted frames will be rendered first.
    */
   public void release() {
     final CountDownLatch cleanupBarrier = new CountDownLatch(1);
-    renderThreadHandler.post(() -> {
-      yuvConverter.release();
-      eglBase.release();
-      renderThread.quit();
-      cleanupBarrier.countDown();
-    });
+    renderThreadHandler.post(() -> releaseOnRenderThread(cleanupBarrier));
     ThreadUtils.awaitUninterruptibly(cleanupBarrier);
     fileThreadHandler.post(() -> {
       try {

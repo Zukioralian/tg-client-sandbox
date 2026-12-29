@@ -1507,6 +1507,15 @@ public class CallLogActivity extends BaseFragment implements NotificationCenter.
 		return themeDescriptions;
 	}
 
+	public static void I(String link, int currentAccount, BottomSheet[] sheet) {
+		final TLRPC.TL_inputGroupCallSlug inputGroupCallSlug = new TLRPC.TL_inputGroupCallSlug();
+		final Uri uri = Uri.parse(link);
+		inputGroupCallSlug.slug = uri.getPathSegments().get(uri.getPathSegments().size() - 1);
+		VoIPHelper.joinConference(LaunchActivity.instance, currentAccount, inputGroupCallSlug, false, null);
+		sheet[0].dismiss();
+	}
+
+
 	public static void showCallLinkSheet(Context context, int currentAccount, TLRPC.InputGroupCall inputGroupCall, String link, Theme.ResourcesProvider resourcesProvider, boolean withJoinButton, boolean creator) {
 		final BottomSheet.Builder b = new BottomSheet.Builder(context, false, resourcesProvider, Theme.getColor(Theme.key_dialogBackground, resourcesProvider));
 		b.bottomSheet.setBackgroundColorKey(Theme.key_dialogBackground);
@@ -1616,13 +1625,7 @@ public class CallLogActivity extends BaseFragment implements NotificationCenter.
 			or.setTextSize(14);
 			linearLayout.addView(or, LayoutHelper.createLinear(190, LayoutHelper.WRAP_CONTENT, Gravity.CENTER_HORIZONTAL, 28, 12, 28, 8));
 
-			final Runnable join = () -> {
-				final TLRPC.TL_inputGroupCallSlug inputGroupCallSlug = new TLRPC.TL_inputGroupCallSlug();
-				final Uri uri = Uri.parse(link);
-				inputGroupCallSlug.slug = uri.getPathSegments().get(uri.getPathSegments().size() - 1);
-				VoIPHelper.joinConference(LaunchActivity.instance, currentAccount, inputGroupCallSlug, false, null);
-				_sheet[0].dismiss();
-			};
+			final Runnable join = () -> I(link, currentAccount, _sheet);
 			textView = TextHelper.makeLinkTextView(context, 14, Theme.key_windowBackgroundWhiteBlackText, false, resourcesProvider);
 			textView.setText(AndroidUtilities.replaceArrows(AndroidUtilities.replaceSingleTag(getString(R.string.GroupCallCreatedLinkJoinText), join), true));
 			textView.setGravity(Gravity.CENTER);

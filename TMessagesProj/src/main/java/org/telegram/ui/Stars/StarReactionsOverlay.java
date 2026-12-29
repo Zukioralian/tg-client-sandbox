@@ -125,6 +125,10 @@ public class StarReactionsOverlay extends View {
         }
     }
 
+    public static void e(StarReactionsOverlay owner, StarsController starsController, MessageObject msg, long totalStars) {
+        starsController.sendPaidReaction(msg, owner.chatActivity, totalStars, true, true, null);
+    }
+
     private void checkBalance() {
         if (getMessageObject() != null) {
             final MessageObject msg = getMessageObject();
@@ -141,9 +145,7 @@ public class StarReactionsOverlay extends View {
                     TLRPC.Chat chat = chatActivity.getMessagesController().getChat(-dialogId);
                     name = chat == null ? "" : chat.title;
                 }
-                new StarsIntroActivity.StarsNeededSheet(chatActivity.getContext(), chatActivity.getResourceProvider(), totalStars, StarsIntroActivity.StarsNeededSheet.TYPE_REACTIONS, name, () -> {
-                    starsController.sendPaidReaction(msg, chatActivity, totalStars, true, true, null);
-                }, 0).show();
+                new StarsIntroActivity.StarsNeededSheet(chatActivity.getContext(), chatActivity.getResourceProvider(), totalStars, StarsIntroActivity.StarsNeededSheet.TYPE_REACTIONS, name, () -> e(this, starsController, msg, totalStars), 0).show();
             }
         }
     }

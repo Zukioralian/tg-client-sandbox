@@ -616,17 +616,19 @@ public class ChatLinkActivity extends BaseFragment implements NotificationCenter
         showDialog(builder.create());
     }
 
+    public static void r(ChatLinkActivity owner, BaseFragment createFragment, long param) {
+        if (param != 0) {
+            owner.getMessagesController().toggleChannelInvitesHistory(param, false);
+            owner.linkChat(owner.getMessagesController().getChat(param), createFragment);
+        }
+    }
+
     private void linkChat(TLRPC.Chat chat, BaseFragment createFragment) {
         if (chat == null) {
             return;
         }
         if (!ChatObject.isChannel(chat)) {
-            getMessagesController().convertToMegaGroup(getParentActivity(), chat.id, this, param -> {
-                if (param != 0) {
-                    getMessagesController().toggleChannelInvitesHistory(param, false);
-                    linkChat(getMessagesController().getChat(param), createFragment);
-                }
-            });
+            getMessagesController().convertToMegaGroup(getParentActivity(), chat.id, this, param -> r(this, createFragment, param));
             return;
         }
         final AlertDialog[] progressDialog = new AlertDialog[]{createFragment != null ? null : new AlertDialog(getParentActivity(), AlertDialog.ALERT_TYPE_SPINNER)};

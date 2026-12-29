@@ -846,21 +846,7 @@ public class EditWidgetActivity extends BaseFragment {
         frameLayout.addView(listView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT));
         itemTouchHelper = new ItemTouchHelper(new TouchHelperCallback());
         itemTouchHelper.attachToRecyclerView(listView);
-        listView.setOnItemClickListener((view, position) -> {
-            if (position == selectChatsRow) {
-                InviteMembersBottomSheet bottomSheet = new InviteMembersBottomSheet(context, currentAccount, null, 0, EditWidgetActivity.this, null);
-                bottomSheet.setDelegate(dids -> {
-                    selectedDialogs.clear();
-                    selectedDialogs.addAll(dids);
-                    updateRows();
-                    if (widgetPreviewCell != null) {
-                        widgetPreviewCell.updateDialogs();
-                    }
-                }, selectedDialogs);
-                bottomSheet.setSelectedContacts(selectedDialogs);
-                showDialog(bottomSheet);
-            }
-        });
+        listView.setOnItemClickListener((view, position) -> onListItemClick(context, view, position));
         listView.setOnItemLongClickListener(new RecyclerListView.OnItemLongClickListenerExtended() {
 
             private Rect rect = new Rect();
@@ -902,6 +888,26 @@ public class EditWidgetActivity extends BaseFragment {
         });
 
         return fragmentView;
+    }
+
+    public static void e(EditWidgetActivity activity, Context context, View view, int position) {
+        activity.onListItemClick(context, view, position);
+    }
+
+    private void onListItemClick(Context context, View view, int position) {
+        if (position == selectChatsRow) {
+            InviteMembersBottomSheet bottomSheet = new InviteMembersBottomSheet(context, currentAccount, null, 0, EditWidgetActivity.this, null);
+            bottomSheet.setDelegate(dids -> {
+                selectedDialogs.clear();
+                selectedDialogs.addAll(dids);
+                updateRows();
+                if (widgetPreviewCell != null) {
+                    widgetPreviewCell.updateDialogs();
+                }
+            }, selectedDialogs);
+            bottomSheet.setSelectedContacts(selectedDialogs);
+            showDialog(bottomSheet);
+        }
     }
 
     private void finishActivity() {

@@ -6,7 +6,6 @@ import android.os.ParcelFileDescriptor;
 import android.os.Parcelable;
 import androidx.car.app.navigation.model.Maneuver;
 import com.google.android.gms.common.data.DataHolder;
-import com.google.android.gms.identity.intents.model.UserAddress;
 import com.google.android.gms.maps.model.LatLng;
 import com.google.android.gms.wallet.FullWallet;
 import java.util.ArrayList;
@@ -641,73 +640,7 @@ public final class vn8 implements Parcelable.Creator {
                 ytVar.b = str24;
                 return ytVar;
             case Maneuver.TYPE_OFF_RAMP_NORMAL_RIGHT /* 24 */:
-                int z32 = b09.z(parcel);
-                String str25 = null;
-                ah7 ah7Var = null;
-                String str26 = null;
-                me7 me7Var = null;
-                me7 me7Var2 = null;
-                String[] strArr2 = null;
-                UserAddress userAddress = null;
-                UserAddress userAddress2 = null;
-                rl2[] rl2VarArr = null;
-                nt4 nt4Var = null;
-                String str27 = null;
-                while (parcel.dataPosition() < z32) {
-                    int readInt25 = parcel.readInt();
-                    switch ((char) readInt25) {
-                        case 2:
-                            str27 = b09.h(parcel, readInt25);
-                            break;
-                        case 3:
-                            str25 = b09.h(parcel, readInt25);
-                            break;
-                        case 4:
-                            ah7Var = (ah7) b09.g(parcel, readInt25, ah7.CREATOR);
-                            break;
-                        case 5:
-                            str26 = b09.h(parcel, readInt25);
-                            break;
-                        case 6:
-                            me7Var = (me7) b09.g(parcel, readInt25, me7.CREATOR);
-                            break;
-                        case 7:
-                            me7Var2 = (me7) b09.g(parcel, readInt25, me7.CREATOR);
-                            break;
-                        case '\b':
-                            strArr2 = b09.i(parcel, readInt25);
-                            break;
-                        case '\t':
-                            userAddress = (UserAddress) b09.g(parcel, readInt25, UserAddress.CREATOR);
-                            break;
-                        case '\n':
-                            userAddress2 = (UserAddress) b09.g(parcel, readInt25, UserAddress.CREATOR);
-                            break;
-                        case 11:
-                            rl2VarArr = (rl2[]) b09.k(parcel, readInt25, rl2.CREATOR);
-                            break;
-                        case '\f':
-                            nt4Var = (nt4) b09.g(parcel, readInt25, nt4.CREATOR);
-                            break;
-                        default:
-                            b09.y(parcel, readInt25);
-                            break;
-                    }
-                }
-                b09.m(parcel, z32);
-                FullWallet fullWallet = new FullWallet();
-                fullWallet.a = str27;
-                fullWallet.b = str25;
-                fullWallet.c = ah7Var;
-                fullWallet.d = str26;
-                fullWallet.e = me7Var;
-                fullWallet.f = me7Var2;
-                fullWallet.h = strArr2;
-                fullWallet.l = userAddress;
-                fullWallet.n = userAddress2;
-                fullWallet.p = rl2VarArr;
-                fullWallet.r = nt4Var;
-                return fullWallet;
+                return FullWallet.CREATOR.createFromParcel(parcel);
             case Maneuver.TYPE_FORK_LEFT /* 25 */:
                 int z33 = b09.z(parcel);
                 long j2 = 0;

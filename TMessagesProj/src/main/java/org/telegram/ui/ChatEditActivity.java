@@ -1164,37 +1164,9 @@ public class ChatEditActivity extends BaseFragment implements ImageUpdater.Image
                                 final AlertDialog progressDialog = new AlertDialog(context2, AlertDialog.ALERT_TYPE_SPINNER);
                                 donePressed = true;
                                 progressDialog.showDelayed(250);
-                                getMessagesController().convertToMegaGroup(getParentActivity(), chatId, this, param -> {
-                                    progressDialog.dismiss();
-                                    donePressed = false;
-                                    if (param == 0) {
-                                        return;
-                                    }
-                                    chatId = param;
-                                    currentChat = getMessagesController().getChat(param);
-                                    if (info != null) {
-                                        info.hidden_prehistory = true;
-                                    }
-                                    final boolean changedTabs = currentChat.forum_tabs != forumTabs;
-                                    final boolean changedSidebar = currentChat.forum_sidebar != forumSidebar;
-                                    getMessagesController().toggleChannelForum(chatId, forum, forumTabs, forumSidebar);
-                                    currentChat.forum = forum;
-                                    currentChat.forum_tabs = forumTabs;
-                                    currentChat.forum_sidebar = forumSidebar;
-                                    if (changedTabs || changedSidebar) {
-                                        updatePastFragmentsOnTabs(changedTabs);
-                                    }
-                                });
+                                getMessagesController().convertToMegaGroup(getParentActivity(), chatId, this, param -> e0(this, progressDialog, param));
                             } else {
-                                final boolean changedTabs = currentChat.forum_tabs != forumTabs;
-                                final boolean changedSidebar = currentChat.forum_sidebar != forumSidebar;
-                                getMessagesController().toggleChannelForum(chatId, forum, forumTabs, forumSidebar);
-                                currentChat.forum = forum;
-                                currentChat.forum_tabs = forumTabs;
-                                currentChat.forum_sidebar = forumSidebar;
-                                if (changedTabs || changedSidebar) {
-                                    updatePastFragmentsOnTabs(changedTabs);
-                                }
+                                applyForumSettings();
                             }
                         }
                     });
@@ -1730,6 +1702,36 @@ public class ChatEditActivity extends BaseFragment implements ImageUpdater.Image
         cameraDrawable.setCurrentFrame(0);
         cameraDrawable.setCustomEndFrame(43);
         setAvatarCell.imageView.playAnimation();
+    }
+
+    public static void e0(ChatEditActivity owner, AlertDialog progressDialog, long param) {
+        owner.onForumGroupConverted(progressDialog, param);
+    }
+
+    private void onForumGroupConverted(AlertDialog progressDialog, long param) {
+        progressDialog.dismiss();
+        donePressed = false;
+        if (param == 0) {
+            return;
+        }
+        chatId = param;
+        currentChat = getMessagesController().getChat(param);
+        if (info != null) {
+            info.hidden_prehistory = true;
+        }
+        applyForumSettings();
+    }
+
+    private void applyForumSettings() {
+        final boolean changedTabs = currentChat.forum_tabs != forumTabs;
+        final boolean changedSidebar = currentChat.forum_sidebar != forumSidebar;
+        getMessagesController().toggleChannelForum(chatId, forum, forumTabs, forumSidebar);
+        currentChat.forum = forum;
+        currentChat.forum_tabs = forumTabs;
+        currentChat.forum_sidebar = forumSidebar;
+        if (changedTabs || changedSidebar) {
+            updatePastFragmentsOnTabs(changedTabs);
+        }
     }
 
     /** Rebuilds the chat's open screens; only a change of the tabs swaps them for the topics list and back. */
@@ -3042,17 +3044,7 @@ public static void g0(org.telegram.ui.ChatEditActivity p0, org.telegram.tgnet.tl
             }
             return;
         }
-        TLRPC.Chat chat2 = this.currentChat;
-        boolean z = chat2.forum_tabs != this.forumTabs;
-        boolean z2 = chat2.forum_sidebar != this.forumSidebar;
-        getMessagesController().toggleChannelForum(this.chatId, this.forum, this.forumTabs, this.forumSidebar);
-        TLRPC.Chat chat3 = this.currentChat;
-        chat3.forum = this.forum;
-        chat3.forum_tabs = this.forumTabs;
-        chat3.forum_sidebar = this.forumSidebar;
-        if (z || z2) {
-            updatePastFragmentsOnTabs(z);
-        }
+        applyForumSettings();
     }
 
 

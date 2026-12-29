@@ -2790,6 +2790,24 @@ public class FilterCreateActivity extends BaseFragment {
             }
         }
 
+        public static void p0(TLObject res, TLRPC.TL_error err, FilterInvitesBottomSheet owner) {
+            owner.onInviteCreated(err, res);
+        }
+
+        private void onInviteCreated(TLRPC.TL_error err, TLObject res) {
+            if (
+                processErrors(err, getBaseFragment(), BulletinFactory.of(bulletinContainer, null)) &&
+                res instanceof TL_chatlists.TL_chatlists_exportedChatlistInvite
+            ) {
+                FilterCreateActivity.hideNew(0);
+                dismiss();
+
+                getBaseFragment().getMessagesController().loadRemoteFilters(true);
+                TL_chatlists.TL_chatlists_exportedChatlistInvite inv = (TL_chatlists.TL_chatlists_exportedChatlistInvite) res;
+                getBaseFragment().presentFragment(new FilterChatlistActivity(filter, inv.invite));
+            }
+        }
+
         private void createLink() {
             ArrayList<TLRPC.InputPeer> peers = new ArrayList<>();
             for (int i = 0; i < filter.alwaysShow.size(); ++i) {
@@ -2811,19 +2829,8 @@ public class FilterCreateActivity extends BaseFragment {
                 req.chatlist.filter_id = filter.id;
                 req.peers = peers;
                 req.title = "";
-                getBaseFragment().getConnectionsManager().sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
-                    if (
-                        processErrors(err, getBaseFragment(), BulletinFactory.of(bulletinContainer, null)) &&
-                        res instanceof TL_chatlists.TL_chatlists_exportedChatlistInvite
-                    ) {
-                        FilterCreateActivity.hideNew(0);
-                        dismiss();
-
-                        getBaseFragment().getMessagesController().loadRemoteFilters(true);
-                        TL_chatlists.TL_chatlists_exportedChatlistInvite inv = (TL_chatlists.TL_chatlists_exportedChatlistInvite) res;
-                        getBaseFragment().presentFragment(new FilterChatlistActivity(filter, inv.invite));
-                    }
-                }));
+                getBaseFragment().getConnectionsManager().sendRequest(req, (res, err) ->
+                        AndroidUtilities.runOnUIThread(() -> onInviteCreated(err, res)));
             }
         }
 

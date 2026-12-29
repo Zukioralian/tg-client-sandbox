@@ -894,112 +894,118 @@ public class StoriesController {
             storiesStorage.processUpdate(updateStory);
         }
         TLRPC.User finalUser = user;
-        AndroidUtilities.runOnUIThread(() -> {
-            FileLog.d("StoriesController update stories for dialog " + dialogId);
-            updateStoriesInLists(dialogId, Collections.singletonList(updateStory.story));
-            updateStoriesForFullPeer(dialogId, Collections.singletonList(updateStory.story), true);
-            TL_stories.PeerStories currentUserStory = allStoriesMap.get(dialogId);
-            ArrayList<TL_stories.StoryItem> newStoryItems = new ArrayList<>();
-            int oldStoriesCount = totalStoriesCount;
-            boolean notify = false;
+        AndroidUtilities.runOnUIThread(() -> p(this, dialogId, updateStory, finalUser));
+    }
 
-            if (currentUserStory != null) {
-                boolean changed = false;
-                TL_stories.StoryItem newStory = updateStory.story;
-                if (newStory instanceof TL_stories.TL_storyItemDeleted) {
-                    NotificationsController.getInstance(currentAccount).processDeleteStory(dialogId, newStory.id);
-                }
-                boolean found = false;
-                for (int i = 0; i < currentUserStory.stories.size(); i++) {
-                    if (currentUserStory.stories.get(i).id == newStory.id) {
-                        found = true;
-                        if (newStory instanceof TL_stories.TL_storyItemDeleted) {
-                            currentUserStory.stories.remove(i);
-                            FileLog.d("StoriesController remove story id=" + newStory.id);
-                            changed = true;
-                        } else {
-                            TL_stories.StoryItem oldStory = currentUserStory.stories.get(i);
-                            newStory = applyStoryUpdate(oldStory, newStory);
-                            newStoryItems.add(newStory);
-                            currentUserStory.stories.set(i, newStory);
-                            if (newStory.attachPath == null) {
-                                newStory.attachPath = oldStory.attachPath;
-                            }
-                            if (newStory.firstFramePath == null) {
-                                newStory.firstFramePath = oldStory.firstFramePath;
-                            }
-                            FileLog.d("StoriesController update story id=" + newStory.id);
-                        }
-                        break;
-                    }
-                }
-                if (!found) {
+    public static void p(StoriesController owner, long dialogId, TL_stories.TL_updateStory updateStory, TLRPC.User finalUser) {
+        owner.applyStoryUpdateOnUiThread(dialogId, updateStory, finalUser);
+    }
+
+    private void applyStoryUpdateOnUiThread(long dialogId, TL_stories.TL_updateStory updateStory, TLRPC.User finalUser) {
+        FileLog.d("StoriesController update stories for dialog " + dialogId);
+        updateStoriesInLists(dialogId, Collections.singletonList(updateStory.story));
+        updateStoriesForFullPeer(dialogId, Collections.singletonList(updateStory.story), true);
+        TL_stories.PeerStories currentUserStory = allStoriesMap.get(dialogId);
+        ArrayList<TL_stories.StoryItem> newStoryItems = new ArrayList<>();
+        int oldStoriesCount = totalStoriesCount;
+        boolean notify = false;
+
+        if (currentUserStory != null) {
+            boolean changed = false;
+            TL_stories.StoryItem newStory = updateStory.story;
+            if (newStory instanceof TL_stories.TL_storyItemDeleted) {
+                NotificationsController.getInstance(currentAccount).processDeleteStory(dialogId, newStory.id);
+            }
+            boolean found = false;
+            for (int i = 0; i < currentUserStory.stories.size(); i++) {
+                if (currentUserStory.stories.get(i).id == newStory.id) {
+                    found = true;
                     if (newStory instanceof TL_stories.TL_storyItemDeleted) {
-                        FileLog.d("StoriesController can't add new story DELETED");
-                        return;
-                    }
-                    if (StoriesUtilities.isExpired(currentAccount, newStory)) {
-                        FileLog.d("StoriesController can't add new story isExpired");
-                        return;
-                    }
-                    if (dialogId > 0 && (finalUser == null || (!finalUser.self && !isContactOrService(finalUser)))) {
-                        FileLog.d("StoriesController can't add new story user is not contact");
-                        return;
-                    }
-                    newStoryItems.add(newStory);
-                    changed = true;
-                    currentUserStory.stories.add(newStory);
-                    FileLog.d("StoriesController add new story id=" + newStory.id + " total stories count " + currentUserStory.stories.size());
-                    preloadStory(dialogId, newStory);
-                    notify = true;
-                    applyToList(currentUserStory);
-                }
-                if (changed) {
-                    if (currentUserStory.stories.isEmpty() && !hasUploadingStories(dialogId)) {
-                        dialogListStories.remove(currentUserStory);
-                        hiddenListStories.remove(currentUserStory);
-                        allStoriesMap.remove(DialogObject.getPeerDialogId(currentUserStory.peer));
-                        totalStoriesCount--;
+                        currentUserStory.stories.remove(i);
+                        FileLog.d("StoriesController remove story id=" + newStory.id);
+                        changed = true;
                     } else {
-                        Collections.sort(currentUserStory.stories, storiesComparator);
+                        TL_stories.StoryItem oldStory = currentUserStory.stories.get(i);
+                        newStory = applyStoryUpdate(oldStory, newStory);
+                        newStoryItems.add(newStory);
+                        currentUserStory.stories.set(i, newStory);
+                        if (newStory.attachPath == null) {
+                            newStory.attachPath = oldStory.attachPath;
+                        }
+                        if (newStory.firstFramePath == null) {
+                            newStory.firstFramePath = oldStory.firstFramePath;
+                        }
+                        FileLog.d("StoriesController update story id=" + newStory.id);
                     }
-                    notify = true;
+                    break;
                 }
-            } else {
-                if (updateStory.story instanceof TL_stories.TL_storyItemDeleted) {
-                    FileLog.d("StoriesController can't add user " + dialogId + " with new story DELETED");
+            }
+            if (!found) {
+                if (newStory instanceof TL_stories.TL_storyItemDeleted) {
+                    FileLog.d("StoriesController can't add new story DELETED");
                     return;
                 }
-                if (StoriesUtilities.isExpired(currentAccount, updateStory.story)) {
-                    FileLog.d("StoriesController can't add user " + dialogId + " with new story isExpired");
+                if (StoriesUtilities.isExpired(currentAccount, newStory)) {
+                    FileLog.d("StoriesController can't add new story isExpired");
                     return;
                 }
                 if (dialogId > 0 && (finalUser == null || (!finalUser.self && !isContactOrService(finalUser)))) {
-                    FileLog.d("StoriesController can't add user cause is not contact");
+                    FileLog.d("StoriesController can't add new story user is not contact");
                     return;
                 }
-                currentUserStory = new TL_stories.TL_peerStories();
-                currentUserStory.peer = updateStory.peer;
-                currentUserStory.stories.add(updateStory.story);
-                FileLog.d("StoriesController add new user with story id=" + updateStory.story.id);
-                applyNewStories(currentUserStory);
+                newStoryItems.add(newStory);
+                changed = true;
+                currentUserStory.stories.add(newStory);
+                FileLog.d("StoriesController add new story id=" + newStory.id + " total stories count " + currentUserStory.stories.size());
+                preloadStory(dialogId, newStory);
                 notify = true;
-                totalStoriesCount++;
-                loadAllStoriesForDialog(dialogId);
+                applyToList(currentUserStory);
             }
-            if (oldStoriesCount != totalStoriesCount) {
-                mainSettings.edit().putInt("total_stores", totalStoriesCount).apply();
-            }
-            fixDeletedAndNonContactsStories(dialogListStories);
-            fixDeletedAndNonContactsStories(hiddenListStories);
-            if (notify) {
-                if (updateStory.story instanceof TL_stories.TL_storyItemDeleted) {
-                    NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.storyDeleted, dialogId, updateStory.story.id);
+            if (changed) {
+                if (currentUserStory.stories.isEmpty() && !hasUploadingStories(dialogId)) {
+                    dialogListStories.remove(currentUserStory);
+                    hiddenListStories.remove(currentUserStory);
+                    allStoriesMap.remove(DialogObject.getPeerDialogId(currentUserStory.peer));
+                    totalStoriesCount--;
+                } else {
+                    Collections.sort(currentUserStory.stories, storiesComparator);
                 }
-                NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.storiesUpdated);
+                notify = true;
             }
-            MessagesController.getInstance(currentAccount).checkArchiveFolder();
-        });
+        } else {
+            if (updateStory.story instanceof TL_stories.TL_storyItemDeleted) {
+                FileLog.d("StoriesController can't add user " + dialogId + " with new story DELETED");
+                return;
+            }
+            if (StoriesUtilities.isExpired(currentAccount, updateStory.story)) {
+                FileLog.d("StoriesController can't add user " + dialogId + " with new story isExpired");
+                return;
+            }
+            if (dialogId > 0 && (finalUser == null || (!finalUser.self && !isContactOrService(finalUser)))) {
+                FileLog.d("StoriesController can't add user cause is not contact");
+                return;
+            }
+            currentUserStory = new TL_stories.TL_peerStories();
+            currentUserStory.peer = updateStory.peer;
+            currentUserStory.stories.add(updateStory.story);
+            FileLog.d("StoriesController add new user with story id=" + updateStory.story.id);
+            applyNewStories(currentUserStory);
+            notify = true;
+            totalStoriesCount++;
+            loadAllStoriesForDialog(dialogId);
+        }
+        if (oldStoriesCount != totalStoriesCount) {
+            mainSettings.edit().putInt("total_stores", totalStoriesCount).apply();
+        }
+        fixDeletedAndNonContactsStories(dialogListStories);
+        fixDeletedAndNonContactsStories(hiddenListStories);
+        if (notify) {
+            if (updateStory.story instanceof TL_stories.TL_storyItemDeleted) {
+                NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.storyDeleted, dialogId, updateStory.story.id);
+            }
+            NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.storiesUpdated);
+        }
+        MessagesController.getInstance(currentAccount).checkArchiveFolder();
     }
 
     private void updateStoriesForFullPeer(long dialogId, List<TL_stories.StoryItem> newStories, boolean addIfNotFound) {

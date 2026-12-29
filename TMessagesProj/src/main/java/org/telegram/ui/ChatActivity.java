@@ -11854,13 +11854,8 @@ public class ChatActivity extends BaseFragment implements
                 themeDelegate,
                 true
         );
-        instantCameraView.setAnimationCallback((open, fromPaused) ->
-                animatorRoundMessageCameraVisibility.setValue(open, true));
-        instantCameraView.setTrimCallback((start, end) -> {
-            if (chatActivityEnterView != null) {
-                chatActivityEnterView.setVideoTimelineTrim(start, end);
-            }
-        });
+        instantCameraView.setAnimationCallback((open, fromPaused) -> N1(this, open, fromPaused));
+        instantCameraView.setTrimCallback((start, end) -> i4(this, start, end));
         instantCameraView.setRecordingUiFrameCallback(
                 new InstantCameraViewBase.RecordingUiFrameCallback() {
                     @Override
@@ -32829,6 +32824,30 @@ public static void C(org.telegram.ui.ChatActivity.ChatActivityFragmentView p0, i
         return createMenu(v, single, listView, x, y, searchGroup, longpress, false);
     }
 
+    public static void W2(ChatActivity owner, MessageSeenView messageSeenView, View view, int position) {
+        TLObject object = messageSeenView.users.get(position);
+        if (object == null) {
+            return;
+        }
+        owner.closeMenu(true);
+        Bundle args = new Bundle();
+        if (object instanceof TLRPC.User) {
+            args.putLong("user_id", ((TLRPC.User) object).id);
+        } else if (object instanceof TLRPC.Chat) {
+            args.putLong("chat_id", ((TLRPC.Chat) object).id);
+        }
+        ProfileActivity fragment = new ProfileActivity(args);
+        owner.presentFragment(fragment);
+    }
+
+    public static void z7(ChatActivity owner, int index, ArrayList<Integer> options, View view) {
+        if (owner.selectedObject == null || index >= options.size()) {
+            return;
+        }
+        owner.processSelectedOption(options.get(index));
+    }
+
+
     @SuppressLint("ClickableViewAccessibility")
     private boolean createMenu(View v, boolean single, boolean listView, float x, float y, boolean searchGroup, boolean longpress, boolean suggestEdit) {
         if (actionBar.isActionModeShowed() || isReport()) {
@@ -33626,21 +33645,7 @@ public static void C(org.telegram.ui.ChatActivity.ChatActivityFragmentView p0, i
                     });
                     linearLayout.addView(listView2, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT));
 
-                    listView2.setOnItemClickListener((view1, position) -> {
-                        TLObject object = finalMessageSeenView.users.get(position);
-                        if (object == null) {
-                            return;
-                        }
-                        closeMenu(true);
-                        Bundle args = new Bundle();
-                        if (object instanceof TLRPC.User) {
-                            args.putLong("user_id", ((TLRPC.User) object).id);
-                        } else if (object instanceof TLRPC.Chat) {
-                            args.putLong("chat_id", ((TLRPC.Chat) object).id);
-                        }
-                        ProfileActivity fragment = new ProfileActivity(args);
-                        presentFragment(fragment);
-                    });
+                    listView2.setOnItemClickListener((view1, position) -> W2(this, finalMessageSeenView, view1, position));
 
                     foregroundIndex[0] = popupLayout.addViewToSwipeBack(linearLayout);
 
@@ -34015,12 +34020,7 @@ public static void C(org.telegram.ui.ChatActivity.ChatActivityFragmentView p0, i
                     }
                     popupLayout.addView(cell);
                     final int i = a;
-                    cell.setOnClickListener(v1 -> {
-                        if (selectedObject == null || i >= options.size()) {
-                            return;
-                        }
-                        processSelectedOption(options.get(i));
-                    });
+                    cell.setOnClickListener(v1 -> z7(this, i, options, v1));
                     if (option == OPTION_TRANSLATE) {
                         final boolean translateEnabled = getMessagesController().getTranslateController().isContextTranslateEnabled();
                         String toLangDefault = LocaleController.getInstance().getCurrentLocale().getLanguage();
@@ -49295,6 +49295,21 @@ public static void c(org.telegram.ui.ChatActivity.ThemeDelegate p0, org.telegram
         }
     }
 
+    public static void N1(ChatActivity owner, boolean open, boolean fromPaused) {
+        owner.animatorRoundMessageCameraVisibility.setValue(open, true);
+    }
+
+    public static void i4(ChatActivity owner, float start, float end) {
+        ChatActivityEnterView enterView = owner.chatActivityEnterView;
+        if (enterView != null) {
+            enterView.setVideoTimelineTrim(start, end);
+        }
+    }
+
+    public static boolean p(ChatActivity owner, int buttonId, View view) {
+        return owner.onSideControlButtonOnLongClick(buttonId, view);
+    }
+
     private boolean onSideControlButtonOnLongClick(int buttonId, View view) {
         final Runnable onRead;
         final int type;
@@ -49409,6 +49424,16 @@ public static void c(org.telegram.ui.ChatActivity.ThemeDelegate p0, org.telegram
 
     private PollAddOptionFieldLayout pollAddOptionFieldLayout;
 
+    public static void z8(ChatActivity owner, int scrollBy, EditTextBoldCursor textView) {
+        owner.chatListView.smoothScrollBy(0, scrollBy);
+        if (!AndroidUtilities.showKeyboard(textView)) {
+            textView.clearFocus();
+            textView.requestFocus();
+        }
+        AndroidUtilities.runOnUIThread(() -> AndroidUtilities.showKeyboard(textView), 100);
+    }
+
+
     private void pollAddOptionModeStart(ChatMessageCell cell) {
         if (cell == null || chatActivityEnterView == null || isInPollAddOptionMode() || cell.getMessageObject() == null) {
             return;
@@ -49469,14 +49494,7 @@ public static void c(org.telegram.ui.ChatActivity.ThemeDelegate p0, org.telegram
         });
 
         chatActivityEnterView.overrideEditTextView(textView);
-        AndroidUtilities.runOnUIThread(() -> {
-            chatListView.smoothScrollBy(0, scrollBy);
-            if (!AndroidUtilities.showKeyboard(textView)) {
-                textView.clearFocus();
-                textView.requestFocus();
-            }
-            AndroidUtilities.runOnUIThread(() -> AndroidUtilities.showKeyboard(textView), 100);
-        }, 100);
+        AndroidUtilities.runOnUIThread(() -> z8(this, scrollBy, textView), 100);
 
         animatorPollAddAnswerVisibility.setValue(true, true);
     }

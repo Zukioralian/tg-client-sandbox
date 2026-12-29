@@ -495,17 +495,8 @@ public class ChatAttachAlertPollLayout extends ChatAttachAlert.AttachAlertLayout
                         }
                     });
                 }
-                io.add(R.drawable.msg_customize, getString(R.string.PollV2PollDurationOptionCustom), () -> AlertsCreator.createPollCloseDatePickerDialog(context, pollLimitDeadline, (notify, scheduleDate, scheduleRepeatPeriod) -> {
-                    if (notify) {
-                        pollLimitDeadline = scheduleDate;
-                        pollLimitDuration = 0;
-                        if (view instanceof TextCell) {
-                            checkDurationInfoRow((TextCell) view, true);
-                        } else {
-                            listAdapter.notifyItemChanged(poll2vLimitDurationTimeRow);
-                        }
-                    }
-                }, () -> {}, new AlertsCreator.ScheduleDatePickerColors(resourcesProvider), resourcesProvider));
+                io.add(R.drawable.msg_customize, getString(R.string.PollV2PollDurationOptionCustom), () -> AlertsCreator.createPollCloseDatePickerDialog(context, pollLimitDeadline, (notify, scheduleDate, scheduleRepeatPeriod) ->
+                        B(this, view, notify, scheduleDate, scheduleRepeatPeriod), () -> {}, new AlertsCreator.ScheduleDatePickerColors(resourcesProvider), resourcesProvider));
                 io.setDrawScrim(false);
                 io.setDimAlpha(0);
                 io.show();
@@ -1962,6 +1953,18 @@ public class ChatAttachAlertPollLayout extends ChatAttachAlert.AttachAlertLayout
 
     private void checkAllowedCountriesList(TextCell cell, boolean animated) {
         cell.setTextAndValue(getString(R.string.PollV2AllowedCountries), formatCountriesList(countriesList), animated, true);
+    }
+
+    public static void B(ChatAttachAlertPollLayout owner, View view, boolean notify, int scheduleDate, int scheduleRepeatPeriod) {
+        if (notify) {
+            owner.pollLimitDeadline = scheduleDate;
+            owner.pollLimitDuration = 0;
+            if (view instanceof TextCell) {
+                owner.checkDurationInfoRow((TextCell) view, true);
+            } else {
+                owner.listAdapter.notifyItemChanged(owner.poll2vLimitDurationTimeRow);
+            }
+        }
     }
 
     private void checkDurationInfoRow(TextCell cell, boolean animated) {

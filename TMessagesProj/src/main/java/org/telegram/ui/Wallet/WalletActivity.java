@@ -483,6 +483,76 @@ public class WalletActivity extends UniversalFragment implements NotificationCen
         canvas.restoreToCount(save);
     }
 
+    public static void n0(WalletActivity owner, LinearLayout currenciesLayout, GramWallet wallet, ItemOptions options) {
+        owner.populateCurrencies(currenciesLayout, wallet, options);
+    }
+
+    private void populateCurrencies(LinearLayout currenciesLayout, GramWallet wallet, ItemOptions options) {
+        currenciesLayout.removeAllViews();
+        final String currency = wallet.currencies.getCurrency();
+        final TL_wallet.currencyRates rates = wallet.currencies.getCurrencies();
+        if (rates == null) {
+            for (int i = 0; i < 3; ++i) {
+                final FlickerLoadingView flickerView = new FlickerLoadingView(getContext(), getResourceProvider());
+                flickerView.setIsSingleCell(true);
+                flickerView.setViewType(FlickerLoadingView.STAR_TIER);
+                currenciesLayout.addView(flickerView, LayoutHelper.createLinear(200, LayoutHelper.WRAP_CONTENT));
+            }
+            return;
+        }
+
+        final Utilities.Callback<TL_wallet.currencyRate> addCurrency = rate -> {
+            if (rate == null) return;
+            final ActionBarMenuSubItem button = new ActionBarMenuSubItem(getContext(), 2, false, false, resourceProvider);
+            button.setPadding(dp(18), 0, dp(18), 0);
+            button.setText(rate.currency);
+            button.setSubtext(!TextUtils.isEmpty(rate.translatedTitle) ? rate.translatedTitle : rate.title);
+            final boolean checked = TextUtils.equals(currency, rate.currency);
+            button.subtextView.setPadding(0, 0, dp(checked ? 42 : 0), 0);
+            button.setChecked(checked);
+            button.setOnClickListener(b -> {
+                wallet.currencies.setCurrency(rate.currency);
+                options.dismiss();
+            });
+            currenciesLayout.addView(button, LayoutHelper.createLinear(200, LayoutHelper.WRAP_CONTENT));
+        };
+
+        final ArrayList<TL_wallet.currencyRate> hintCurrencies = wallet.currencies.getHintCurrencies();
+        final HashSet<String> hintedCurrencyCodes = new HashSet<>();
+        for (int i = 0; i < hintCurrencies.size(); ++i) {
+            final TL_wallet.currencyRate rate = hintCurrencies.get(i);
+            if (rate != null && hintedCurrencyCodes.add(rate.currency)) {
+                addCurrency.run(rate);
+            }
+        }
+
+        if (!hintedCurrencyCodes.isEmpty() && !rates.rates.isEmpty()) {
+            currenciesLayout.addView(
+                    new ActionBarPopupWindow.GapView(getContext(), resourceProvider),
+                    LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 8)
+            );
+        }
+
+        for (int i = 0; i < rates.rates.size(); ++i) {
+            final TL_wallet.currencyRate rate = rates.rates.get(i);
+            if (rate != null && !hintedCurrencyCodes.contains(rate.currency)) {
+                addCurrency.run(rate);
+            }
+        }
+    }
+
+    public static void C0(GramWallet wallet, boolean[] loaded, ActionBarMenuSubItem currencyItem, ky6 layoutCurrencies) {
+        onCurrenciesLoaded(wallet, loaded, currencyItem, layoutCurrencies);
+    }
+
+    private static void onCurrenciesLoaded(GramWallet wallet, boolean[] loaded, ActionBarMenuSubItem currencyItem, Runnable layoutCurrencies) {
+        final TL_wallet.currencyRates rates = wallet.currencies.getCurrencies();
+        if (rates == null || loaded[0]) return;
+        currencyItem.setSubtext(wallet.currencies.getCurrencyTitle());
+        layoutCurrencies.run();
+        loaded[0] = true;
+    }
+
     @Override
     public View createView(Context context) {
         cancelHistoryTabsAnimation();
@@ -533,59 +603,7 @@ public class WalletActivity extends UniversalFragment implements NotificationCen
             final LinearLayout currenciesLayout = new LinearLayout(context);
             currenciesLayout.setOrientation(LinearLayout.VERTICAL);
             scrollView.addView(currenciesLayout);
-            final Runnable layoutCurrencies = () -> {
-                currenciesLayout.removeAllViews();
-                final String currency = wallet.currencies.getCurrency();
-                final TL_wallet.currencyRates rates = wallet.currencies.getCurrencies();
-                if (rates == null) {
-                    for (int i = 0; i < 3; ++i) {
-                        final FlickerLoadingView flickerView = new FlickerLoadingView(getContext(), getResourceProvider());
-                        flickerView.setIsSingleCell(true);
-                        flickerView.setViewType(FlickerLoadingView.STAR_TIER);
-                        currenciesLayout.addView(flickerView, LayoutHelper.createLinear(200, LayoutHelper.WRAP_CONTENT));
-                    }
-                    return;
-                }
-
-                final Utilities.Callback<TL_wallet.currencyRate> addCurrency = rate -> {
-                    if (rate == null) return;
-                    final ActionBarMenuSubItem button = new ActionBarMenuSubItem(getContext(), 2, false, false, resourceProvider);
-                    button.setPadding(dp(18), 0, dp(18), 0);
-                    button.setText(rate.currency);
-                    button.setSubtext(!TextUtils.isEmpty(rate.translatedTitle) ? rate.translatedTitle : rate.title);
-                    final boolean checked = TextUtils.equals(currency, rate.currency);
-                    button.subtextView.setPadding(0, 0, dp(checked ? 42 : 0), 0);
-                    button.setChecked(checked);
-                    button.setOnClickListener(b -> {
-                        wallet.currencies.setCurrency(rate.currency);
-                        o.dismiss();
-                    });
-                    currenciesLayout.addView(button, LayoutHelper.createLinear(200, LayoutHelper.WRAP_CONTENT));
-                };
-
-                final ArrayList<TL_wallet.currencyRate> hintCurrencies = wallet.currencies.getHintCurrencies();
-                final HashSet<String> hintedCurrencyCodes = new HashSet<>();
-                for (int i = 0; i < hintCurrencies.size(); ++i) {
-                    final TL_wallet.currencyRate rate = hintCurrencies.get(i);
-                    if (rate != null && hintedCurrencyCodes.add(rate.currency)) {
-                        addCurrency.run(rate);
-                    }
-                }
-
-                if (!hintedCurrencyCodes.isEmpty() && !rates.rates.isEmpty()) {
-                    currenciesLayout.addView(
-                            new ActionBarPopupWindow.GapView(getContext(), resourceProvider),
-                            LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 8)
-                    );
-                }
-
-                for (int i = 0; i < rates.rates.size(); ++i) {
-                    final TL_wallet.currencyRate rate = rates.rates.get(i);
-                    if (rate != null && !hintedCurrencyCodes.contains(rate.currency)) {
-                        addCurrency.run(rate);
-                    }
-                }
-            };
+            final Runnable layoutCurrencies = () -> populateCurrencies(currenciesLayout, wallet, o);
             oc.addView(scrollView, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 350));
 
             final ActionBarMenuSubItem currencyItem = o.add(R.drawable.wallet_globe, LocaleController.getString(R.string.WalletCurrency), () -> {
@@ -601,13 +619,7 @@ public class WalletActivity extends UniversalFragment implements NotificationCen
             }
             currencyItem.setSubtext(currencyTitle);
             final boolean[] loaded = new boolean[] { wallet.currencies.getCurrencies() != null };
-            final Runnable currenciesLoaded = () -> {
-                final TL_wallet.currencyRates rates = wallet.currencies.getCurrencies();
-                if (rates == null || loaded[0]) return;
-                currencyItem.setSubtext(wallet.currencies.getCurrencyTitle());
-                layoutCurrencies.run();
-                loaded[0] = true;
-            };
+            final Runnable currenciesLoaded = () -> onCurrenciesLoaded(wallet, loaded, currencyItem, layoutCurrencies);
             updateRunnables.add(currenciesLoaded);
             layoutCurrencies.run();
             o.add(R.drawable.wallet_lock, getString(R.string.Passcode), () -> {
@@ -3075,6 +3087,31 @@ public class WalletActivity extends UniversalFragment implements NotificationCen
         sheet[0].show();
     }
 
+    public static void d1(Utilities.Callback3<String, Boolean, Utilities.Callback<String>> onSend, NewBottomSheet[] sheet, TL_wallet.walletTransactionPeerUser peer) {
+        if (onSend != null) return;
+        if (sheet[0] != null) {
+            sheet[0].dismiss();
+        }
+        final BaseFragment lastFragment = LaunchActivity.getSafeLastFragment();
+        if (lastFragment == null) return;
+        lastFragment.presentFragment(ChatActivity.of(peer.user_id));
+    }
+
+    public static void N(NewBottomSheet[] sheet, TLRPC.User user, TL_wallet.walletTransactionPeerUser peer) {
+        sheet[0].setOnDismissListener(new da(user, peer, (byte) 11));
+        sheet[0].dismiss();
+    }
+
+    public static void S(Utilities.Callback3<String, Boolean, Utilities.Callback<String>> onSend, NewBottomSheet[] sheet, TL_wallet.WalletTransactionPeer peer) {
+        if (onSend != null) return;
+        if (sheet[0] != null) {
+            sheet[0].dismiss();
+        }
+        final BaseFragment lastFragment = LaunchActivity.getSafeLastFragment();
+        if (lastFragment == null) return;
+        lastFragment.presentFragment(ChatActivity.of(-peer.channel_id));
+    }
+
     private static LinearLayout createTransactionSheetContent(
             Context context,
             int currentAccount,
@@ -3513,15 +3550,8 @@ public class WalletActivity extends UniversalFragment implements NotificationCen
                 final TL_wallet.walletTransactionPeerUser peer = (TL_wallet.walletTransactionPeerUser) t.peer;
                 final TLRPC.User user = MessagesController.getInstance(currentAccount).getUser(peer.user_id);
                 if (user != null && !UserObject.isService(user.id)) {
-                    table.addRowUser(incoming ? LocaleController.getString(R.string.WalletSender) : LocaleController.getString(R.string.WalletRecipient), currentAccount, peer.user_id, () -> {
-                        if (onSend != null) return;
-                        if (sheet[0] != null) {
-                            sheet[0].dismiss();
-                        }
-                        final BaseFragment lastFragment = LaunchActivity.getSafeLastFragment();
-                        if (lastFragment == null) return;
-                        lastFragment.presentFragment(ChatActivity.of(peer.user_id));
-                    }, LocaleController.getString(R.string.WalletSend), onSend != null ? null : () -> {
+                    table.addRowUser(incoming ? LocaleController.getString(R.string.WalletSender) : LocaleController.getString(R.string.WalletRecipient), currentAccount, peer.user_id,
+                            () -> d1(onSend, sheet, peer), LocaleController.getString(R.string.WalletSend), onSend != null ? null : () -> {
                         sheet[0].setOnDismissListener(dialog -> {
                             final BaseFragment lastFragment = LaunchActivity.getSafeLastFragment();
                             if (lastFragment == null) return;
@@ -3531,28 +3561,14 @@ public class WalletActivity extends UniversalFragment implements NotificationCen
                     });
                 }
                 if (!TextUtils.isEmpty(peer.domain) && !TextUtils.isEmpty(peer.address)) {
-                    table.addRowLink(LocaleController.getString(R.string.WalletDomain), peer.domain, () -> {
-                        sheet[0].setOnDismissListener(dialog -> {
-                            final BaseFragment lastFragment = LaunchActivity.getSafeLastFragment();
-                            if (lastFragment == null) return;
-                            lastFragment.presentFragment(user != null ? new WalletSendEnterAmount(user) : new WalletSendEnterAmount(peer.address).setRecipientDomain(peer.domain));
-                        });
-                        sheet[0].dismiss();
-                    });
+                    table.addRowLink(LocaleController.getString(R.string.WalletDomain), peer.domain, () -> N(sheet, user, peer));
                 }
             } else if (t.peer instanceof TL_wallet.walletTransactionPeerChannel) {
                 final TL_wallet.WalletTransactionPeer peer = t.peer;
                 final TLRPC.Chat chat = MessagesController.getInstance(currentAccount).getChat(peer.channel_id);
                 if (chat != null) {
-                    table.addRowUser(incoming ? LocaleController.getString(R.string.WalletSender) : LocaleController.getString(R.string.WalletRecipient), currentAccount, -peer.channel_id, () -> {
-                        if (onSend != null) return;
-                        if (sheet[0] != null) {
-                            sheet[0].dismiss();
-                        }
-                        final BaseFragment lastFragment = LaunchActivity.getSafeLastFragment();
-                        if (lastFragment == null) return;
-                        lastFragment.presentFragment(ChatActivity.of(-peer.channel_id));
-                    });
+                    table.addRowUser(incoming ? LocaleController.getString(R.string.WalletSender) : LocaleController.getString(R.string.WalletRecipient), currentAccount, -peer.channel_id,
+                            () -> S(onSend, sheet, peer));
                 }
                 if (!TextUtils.isEmpty(peer.domain) && !TextUtils.isEmpty(peer.address)) {
                     table.addRowLink(LocaleController.getString(R.string.WalletDomain), peer.domain, () -> {
@@ -5017,6 +5033,11 @@ public class WalletActivity extends UniversalFragment implements NotificationCen
 
         private final AnimatedFloat animatedSelected;
 
+        public static void c(TabsView owner, Utilities.Callback<Integer> onTabClick, int index, View view) {
+            if (onTabClick != null) onTabClick.run(index);
+            owner.setSelected(index);
+        }
+
         public TabsView(Context context, CharSequence[] tabTitles, Utilities.Callback<Integer> onTabClick, Theme.ResourcesProvider resourcesProvider) {
             super(context);
             this.resourcesProvider = resourcesProvider;
@@ -5057,10 +5078,7 @@ public class WalletActivity extends UniversalFragment implements NotificationCen
                 tab.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 14);
                 tab.setText(tabTitles[i]);
                 final int index = i;
-                tab.setOnClickListener(v -> {
-                    if (onTabClick != null) onTabClick.run(index);
-                    setSelected(index);
-                });
+                tab.setOnClickListener(v -> c(this, onTabClick, index, v));
                 ScaleStateListAnimator.apply(tab);
                 layout.addView(tab, LayoutHelper.createLinear(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, 0.0f, Gravity.LEFT | Gravity.CENTER_VERTICAL, i == 0 ? 0 : 3, 0, 0, 0));
                 this.tabs[i] = tab;

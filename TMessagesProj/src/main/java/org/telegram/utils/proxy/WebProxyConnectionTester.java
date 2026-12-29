@@ -70,15 +70,12 @@ public final class WebProxyConnectionTester {
             return;
         }
 
-        AndroidUtilities.runOnUIThread(() -> {
-            queue.addLast(new Request(
-                    testImplementation,
-                    settings,
-                    delegate
-            ));
+        AndroidUtilities.runOnUIThread(() -> WebProxyConnectionTester.g(this, testImplementation, settings, delegate));
+    }
 
-            processNext();
-        });
+    public static void g(WebProxyConnectionTester owner, TestImplementation testImplementation, ProxySettings settings, RequestTimeDelegate delegate) {
+        owner.queue.addLast(new Request(testImplementation, settings, delegate));
+        owner.processNext();
     }
 
     private void processNext() {

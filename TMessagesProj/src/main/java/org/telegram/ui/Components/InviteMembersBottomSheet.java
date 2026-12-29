@@ -1283,6 +1283,31 @@ public class InviteMembersBottomSheet extends UsersAlertBase implements Notifica
     boolean linkGenerating;
     TLRPC.TL_chatInviteExported invite;
 
+    public static void o0(TLObject response, TLRPC.TL_error error, InviteMembersBottomSheet owner) {
+        owner.onInviteGenerated(error, response);
+    }
+
+    private void onInviteGenerated(TLRPC.TL_error error, TLObject response) {
+        if (error == null) {
+            invite = (TLRPC.TL_chatInviteExported) response;
+
+            TLRPC.ChatFull chatInfo = MessagesController.getInstance(currentAccount).getChatFull(chatId);
+            if (chatInfo != null) {
+                chatInfo.exported_invite = invite;
+            }
+
+            if (invite.link == null) {
+                return;
+            }
+            android.content.ClipboardManager clipboard = (android.content.ClipboardManager) ApplicationLoader.applicationContext.getSystemService(Context.CLIPBOARD_SERVICE);
+            android.content.ClipData clip = android.content.ClipData.newPlainText("label", invite.link);
+            clipboard.setPrimaryClip(clip);
+            BulletinFactory.createCopyLinkBulletin(parentFragment).show();
+            dismiss();
+        }
+        linkGenerating = false;
+    }
+
     private void generateLink() {
         if (linkGenerating) {
             return;
@@ -1291,26 +1316,7 @@ public class InviteMembersBottomSheet extends UsersAlertBase implements Notifica
         TLRPC.TL_messages_exportChatInvite req = new TLRPC.TL_messages_exportChatInvite();
         req.legacy_revoke_permanent = true;
         req.peer = MessagesController.getInstance(currentAccount).getInputPeer(-chatId);
-        ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
-            if (error == null) {
-                invite = (TLRPC.TL_chatInviteExported) response;
-
-                TLRPC.ChatFull chatInfo = MessagesController.getInstance(currentAccount).getChatFull(chatId);
-                if (chatInfo != null) {
-                    chatInfo.exported_invite = invite;
-                }
-
-                if (invite.link == null) {
-                    return;
-                }
-                android.content.ClipboardManager clipboard = (android.content.ClipboardManager) ApplicationLoader.applicationContext.getSystemService(Context.CLIPBOARD_SERVICE);
-                android.content.ClipData clip = android.content.ClipData.newPlainText("label", invite.link);
-                clipboard.setPrimaryClip(clip);
-                BulletinFactory.createCopyLinkBulletin(parentFragment).show();
-                dismiss();
-
-            }
-            linkGenerating = false;
-        }));
+        ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) ->
+                AndroidUtilities.runOnUIThread(() -> onInviteGenerated(error, response)));
     }
 }

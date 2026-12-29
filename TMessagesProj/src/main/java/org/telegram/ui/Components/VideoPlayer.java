@@ -131,7 +131,6 @@ import org.telegram.ui.Opexgram.fo;
 import org.telegram.ui.Opexgram.fu;
 import org.telegram.ui.Opexgram.gb5;
 import org.telegram.ui.Opexgram.gf;
-import org.telegram.ui.Opexgram.gr6;
 import org.telegram.ui.Opexgram.gs4;
 import org.telegram.ui.Opexgram.hc1;
 import org.telegram.ui.Opexgram.hd1;
@@ -1808,64 +1807,68 @@ public class VideoPlayer implements Player.Listener, VideoListener, AnalyticsLis
 
     @Override
     public void onPlayerError(PlaybackException error) {
-        AndroidUtilities.runOnUIThread(() -> {
-            Throwable cause = error.getCause();
-            if (cause instanceof MediaCodecDecoderException) {
-                if (cause.toString().contains("av1") || cause.toString().contains("av01")) {
-                    FileLog.e(error);
-                    FileLog.e("av1 codec failed, we think this codec is not supported");
-                    MessagesController.getGlobalMainSettings().edit().putBoolean("unsupport_video/av01", true).commit();
-                    if (cachedSupportedCodec != null) {
-                        cachedSupportedCodec.clear();
-                    }
-                    videoQualities = Quality.filterByCodec(videoQualities);
-                    if (videoQualities != null) {
-                        preparePlayer(videoQualities, videoQualityToSelect);
-                    }
-                    return;
+        AndroidUtilities.runOnUIThread(() -> handlePlayerError(error));
+    }
+
+    public static void t(VideoPlayer owner, hx4 error) {
+        owner.handlePlayerError(error);
+    }
+
+    private void handlePlayerError(Exception error) {
+        Throwable cause = error.getCause();
+        boolean obfuscated = error instanceof hx4;
+        if ((obfuscated ? cause instanceof r83 : cause instanceof MediaCodecDecoderException)
+                && (cause.toString().contains("av1") || cause.toString().contains("av01"))) {
+            FileLog.e(error);
+            FileLog.e("av1 codec failed, we think this codec is not supported");
+            MessagesController.getGlobalMainSettings().edit().putBoolean("unsupport_video/av01", true).commit();
+            if (cachedSupportedCodec != null) {
+                cachedSupportedCodec.clear();
+            }
+            videoQualities = Quality.filterByCodec(videoQualities);
+            if (videoQualities != null) {
+                preparePlayer(videoQualities, videoQualityToSelect);
+            }
+            return;
+        }
+        if (textureView != null && ((!triedReinit && (obfuscated ? cause instanceof t83 : cause instanceof MediaCodecRenderer.DecoderInitializationException))
+                || (obfuscated ? cause instanceof ob6 : cause instanceof SurfaceNotValidException))) {
+            triedReinit = true;
+            if (player != null) {
+                ViewGroup parent = (ViewGroup) textureView.getParent();
+                if (parent != null) {
+                    int i = parent.indexOfChild(textureView);
+                    parent.removeView(textureView);
+                    parent.addView(textureView, i);
+                }
+                if (workerQueue != null) {
+                    workerQueue.postRunnable(() -> B(this));
+                } else {
+                    reinitializePlayer();
                 }
             }
-            if (textureView != null && (!triedReinit && cause instanceof MediaCodecRenderer.DecoderInitializationException || cause instanceof SurfaceNotValidException)) {
-                triedReinit = true;
-                if (player != null) {
-                    ViewGroup parent = (ViewGroup) textureView.getParent();
-                    if (parent != null) {
-                        int i = parent.indexOfChild(textureView);
-                        parent.removeView(textureView);
-                        parent.addView(textureView, i);
-                    }
-                    if (workerQueue != null) {
-                        workerQueue.postRunnable(() -> {
-                            if (player != null) {
-                                player.clearVideoTextureView(textureView);
-                                player.setVideoTextureView(textureView);
-                                if (videoQualities != null) {
-                                    preparePlayer(videoQualities, videoQualityToSelect);
-                                } else if (loopingMediaSource) {
-                                    preparePlayerLoop(videoUri, videoType, audioUri, audioType);
-                                } else {
-                                    preparePlayer(videoUri, videoType);
-                                }
-                                play();
-                            }
-                        });
-                    } else {
-                        player.clearVideoTextureView(textureView);
-                        player.setVideoTextureView(textureView);
-                        if (videoQualities != null) {
-                            preparePlayer(videoQualities, videoQualityToSelect);
-                        } else if (loopingMediaSource) {
-                            preparePlayerLoop(videoUri, videoType, audioUri, audioType);
-                        } else {
-                            preparePlayer(videoUri, videoType);
-                        }
-                        play();
-                    }
-                }
-            } else {
-                delegate.onError(this, error);
-            }
-        });
+        } else {
+            delegate.onError(this, error);
+        }
+    }
+
+    public static void B(VideoPlayer owner) {
+        if (owner.player != null) {
+            owner.reinitializePlayer();
+        }
+    }
+
+    private void reinitializePlayer() {
+        player.clearVideoTextureView(textureView);
+        player.setVideoTextureView(textureView);
+        if (videoQualities != null) {
+            preparePlayer(videoQualities, videoQualityToSelect);
+        } else if (loopingMediaSource) {
+            preparePlayerLoop(videoUri, videoType, audioUri, audioType);
+        } else {
+            preparePlayer(videoUri, videoType);
+        }
+        play();
     }
 
     public VideoSize getVideoSize() {
@@ -2227,36 +2230,5 @@ public class VideoPlayer implements Player.Listener, VideoListener, AnalyticsLis
 
         public /* synthetic */ s81 lambda$mediaSourceFromUri$0(long j) {
         return new OffsetDataSource(this.mediaDataSourceFactory.createDataSource(), j);
-    }
-
-
-public static void B(org.telegram.ui.Components.VideoPlayer p0) {
-        p0.lambda$onPlayerError$1();
-    }
-
-
-    public void lambda$onPlayerError$1() {
-        if (this.player != null) {
-            TextureView textureView = this.textureView;
-            this.player.stop();
-            if (textureView != null) {
-                this.player.clearVideoTextureView(textureView);
-            }
-            this.player.setVideoTextureView(textureView);
-            ArrayList<Quality> arrayList = this.videoQualities;
-            if (arrayList != null) {
-                preparePlayer(arrayList, this.videoQualityToSelect);
-            } else {
-                boolean z = this.loopingMediaSource;
-                Uri uri = this.videoUri;
-                String str = this.videoType;
-                if (z) {
-                    preparePlayerLoop(uri, str, this.audioUri, this.audioType);
-                } else {
-                    preparePlayer(uri, str);
-                }
-            }
-            play();
-        }
     }
 }

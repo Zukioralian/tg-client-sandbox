@@ -1568,6 +1568,11 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         );
     }
 
+    public static void j2(StarGiftSheet owner, long userId, TL_stars.TL_starGiftUnique giftUnique, DialogsActivity fragment) {
+        ChatThemeController.getInstance(owner.currentAccount).setDialogTheme(userId, ThemeKey.ofGiftSlug(giftUnique.slug));
+        fragment.presentFragment(ChatActivity.of(userId), true);
+    }
+
     private void openSetAsTheme() {
         dismiss();
 
@@ -1588,15 +1593,11 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
             final long userId = dids.get(0).dialogId;
             final long busyBy = ChatThemeController.getInstance(currentAccount).getGiftThemeUser(giftUnique.slug);
             if (busyBy != 0 && busyBy != userId) {
-                AlertsCreator.showGiftThemeApplyConfirm(getContext(), resourcesProvider, currentAccount, giftUnique, busyBy, () -> {
-                    ChatThemeController.getInstance(currentAccount).setDialogTheme(userId, ThemeKey.ofGiftSlug(giftUnique.slug));
-                    fragment.presentFragment(ChatActivity.of(userId), true);
-                });
+                AlertsCreator.showGiftThemeApplyConfirm(getContext(), resourcesProvider, currentAccount, giftUnique, busyBy, () -> j2(this, userId, giftUnique, fragment));
                 return true;
             }
 
-            ChatThemeController.getInstance(currentAccount).setDialogTheme(userId, ThemeKey.ofGiftSlug(giftUnique.slug));
-            fragment.presentFragment(ChatActivity.of(userId), true);
+            j2(this, userId, giftUnique, fragment);
 
             return true;
         });
@@ -8806,6 +8807,23 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         }
     }
 
+    public static void I4(StarGiftSheet owner, StarsController stars, long dialogId, Utilities.Callback<TLRPC.TL_error> done) {
+        if (!stars.balanceAvailable()) {
+            owner.getBulletinFactory()
+                .createSimpleBulletin(R.raw.error, formatString(R.string.UnknownErrorCode, "NO_BALANCE"))
+                .ignoreDetach()
+                .show();
+            return;
+        }
+        owner.doTransfer(dialogId, done);
+    }
+
+    public static void C3(StarGiftSheet owner, boolean[] purchased, long dialogId, Utilities.Callback<TLRPC.TL_error> done) {
+        purchased[0] = true;
+        owner.button.setLoading(false);
+        owner.doTransfer(dialogId, done);
+    }
+
     public void doTransfer(long dialogId, Utilities.Callback<TLRPC.TL_error> done) {
         final long transfer_stars;
         final TL_stars.InputSavedStarGift inputStarGift = getInputStarGift();
@@ -8865,16 +8883,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
 
             StarsController s = StarsController.getInstance(currentAccount);
             if (!s.balanceAvailable()) {
-                s.getBalance(() -> {
-                    if (!s.balanceAvailable()) {
-                        getBulletinFactory()
-                            .createSimpleBulletin(R.raw.error, formatString(R.string.UnknownErrorCode, "NO_BALANCE"))
-                            .ignoreDetach()
-                            .show();
-                        return;
-                    }
-                    doTransfer(dialogId, done);
-                });
+                s.getBalance(() -> I4(this, s, dialogId, done));
                 return;
             }
 
@@ -8951,11 +8960,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
                             }
                             StarsController.getInstance(currentAccount).invalidateBalance(() -> {
                                 final boolean[] purchased = new boolean[]{false};
-                                StarsIntroActivity.StarsNeededSheet sheet = new StarsIntroActivity.StarsNeededSheet(getContext(), resourcesProvider, stars, StarsIntroActivity.StarsNeededSheet.TYPE_STAR_GIFT_TRANSFER, null, () -> {
-                                    purchased[0] = true;
-                                    button.setLoading(false);
-                                    doTransfer(dialogId, done);
-                                }, 0);
+                                StarsIntroActivity.StarsNeededSheet sheet = new StarsIntroActivity.StarsNeededSheet(getContext(), resourcesProvider, stars, StarsIntroActivity.StarsNeededSheet.TYPE_STAR_GIFT_TRANSFER, null, () -> C3(this, purchased, dialogId, done), 0);
                                 sheet.setOnDismissListener(d -> {
                                     button.setLoading(false);
                                 });

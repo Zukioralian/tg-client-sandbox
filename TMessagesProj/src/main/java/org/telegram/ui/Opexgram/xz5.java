@@ -50,46 +50,46 @@ public final /* synthetic */ class xz5 implements Runnable {
         Object obj3 = this.b;
         switch (b) {
             case 0:
-                ((StarGiftSheet) obj3).lambda$doTransfer$209((StarsController) obj2, j, (Utilities.Callback) obj);
+                StarGiftSheet.I4((StarGiftSheet) obj3, (StarsController) obj2, j, (Utilities.Callback) obj);
                 break;
             case 1:
-                ((StarGiftSheet) obj3).lambda$openSetAsTheme$18(j, (TL_stars.TL_starGiftUnique) obj2, (DialogsActivity) obj);
+                StarGiftSheet.j2((StarGiftSheet) obj3, j, (TL_stars.TL_starGiftUnique) obj2, (DialogsActivity) obj);
                 break;
             case 2:
-                ((StarGiftSheet) obj3).lambda$doTransfer$212((boolean[]) obj2, j, (Utilities.Callback) obj);
+                StarGiftSheet.C3((StarGiftSheet) obj3, (boolean[]) obj2, j, (Utilities.Callback) obj);
                 break;
             case 3:
-                ((StarReactionsOverlay) obj3).lambda$checkBalance$2((StarsController) obj2, (MessageObject) obj, j);
+                StarReactionsOverlay.e((StarReactionsOverlay) obj3, (StarsController) obj2, (MessageObject) obj, j);
                 break;
             case 4:
-                StarsController.lambda$buyStarGift$129((ChatActivity) obj3, (TL_stars.StarGift) obj2, (SpannableStringBuilder) obj, j);
+                StarsController.f0((ChatActivity) obj3, (TL_stars.StarGift) obj2, (SpannableStringBuilder) obj, j);
                 break;
             case 5:
                 StarsController.z1((StarsController) obj2, (Activity) obj3, j, (String) obj);
                 break;
             case 6:
-                ((StarsController) obj2).lambda$getStarGiftPreview$143((TLObject) obj3, j, (Utilities.Callback) obj);
+                StarsController.V1((StarsController) obj2, (TLObject) obj3, j, (Utilities.Callback) obj);
                 break;
             case 7:
-                ((StickerCategoriesListView) obj3).lambda$new$2((StickerCategoriesListView.EmojiCategory[]) obj2, (TLRPC.TL_messages_emojiGroups) obj, j);
+                StickerCategoriesListView.n0(j, (TLRPC.TL_messages_emojiGroups) obj, (StickerCategoriesListView) obj3, (StickerCategoriesListView.EmojiCategory[]) obj2);
                 break;
             case 8:
-                ((StoriesController) obj3).lambda$processUpdate$10(j, (TL_stories.TL_updateStory) obj2, (TLRPC.User) obj);
+                StoriesController.p((StoriesController) obj3, j, (TL_stories.TL_updateStory) obj2, (TLRPC.User) obj);
                 break;
             case 9:
-                ((StoriesUtilities.UserStoriesLoadOperation) obj3).lambda$load$1((View) obj2, j, (StoriesUtilities.AvatarStoryParams) obj);
+                StoriesUtilities.UserStoriesLoadOperation.b((StoriesUtilities.UserStoriesLoadOperation) obj3, (View) obj2, j, (StoriesUtilities.AvatarStoryParams) obj);
                 break;
             case 10:
-                ((TopicsController) obj3).lambda$searchTopics$17((TLObject) obj2, j, (Utilities.Callback3) obj);
+                TopicsController.v((TopicsController) obj3, (TLObject) obj2, j, (Utilities.Callback3) obj);
                 break;
             case 11:
-                ((TopicsTabsView) obj3).lambda$showTopicOptions$5((ItemOptions) obj2, j, (TLRPC.Chat) obj);
+                TopicsTabsView.p((TopicsTabsView) obj3, (ItemOptions) obj2, j, (TLRPC.Chat) obj);
                 break;
             case 12:
-                ((TopicsTabsView) obj3).lambda$deleteTopics$18((HashSet) obj2, (ArrayList) obj, j);
+                TopicsTabsView.f((TopicsTabsView) obj3, (HashSet) obj2, (ArrayList) obj, j);
                 break;
             default:
-                ((VideoCapturerDevice) obj3).lambda$init$3((CameraEnumerator) obj2, (String) obj, j);
+                VideoCapturerDevice.d((VideoCapturerDevice) obj3, (CameraEnumerator) obj2, (String) obj, j);
                 break;
         }
     }

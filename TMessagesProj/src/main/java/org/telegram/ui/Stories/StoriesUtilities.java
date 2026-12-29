@@ -1493,6 +1493,11 @@ public class StoriesUtilities {
     }
 
     public static class UserStoriesLoadOperation {
+        public static void b(UserStoriesLoadOperation operation, View view, long dialogId, AvatarStoryParams params) {
+            AndroidUtilities.runOnUIThread(() -> c(operation, view, dialogId), 500);
+            params.openStory(dialogId, null);
+        }
+
         public static void c(UserStoriesLoadOperation operation, View view, long dialogId) {
             view.invalidate();
             MessagesController.getInstance(operation.currentAccount).getStoriesController().setLoading(dialogId, false);
@@ -1531,13 +1536,7 @@ public class StoriesUtilities {
                     if (!stories.stories.isEmpty()) {
                         MessagesController.getInstance(currentAccount).getStoriesController().putStories(dialogId, stories);
                         finished = false;
-                        ensureStoryFileLoaded(stories, () -> {
-                            AndroidUtilities.runOnUIThread(() -> {
-                                view.invalidate();
-                                MessagesController.getInstance(currentAccount).getStoriesController().setLoading(dialogId, false);
-                            }, 500);
-                            params.openStory(dialogId, null);
-                        });
+                        ensureStoryFileLoaded(stories, () -> b(this, view, dialogId, params));
                     }
                 }
                 if (!openned) {

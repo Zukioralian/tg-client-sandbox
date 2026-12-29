@@ -6721,6 +6721,15 @@ public class GroupCallActivity extends BottomSheet implements NotificationCenter
         }
     }
 
+    public static void n1(GroupCallActivity owner, AlertDialog[] progressDialog, int requestId) {
+        if (progressDialog[0] == null) {
+            return;
+        }
+        progressDialog[0].setOnCancelListener(dialog -> owner.accountInstance.getConnectionsManager().cancelRequest(requestId, true));
+        progressDialog[0].show();
+    }
+
+
     private void inviteUserToCall(long id, boolean shouldAdd) {
         if (call == null) {
             return;
@@ -6773,13 +6782,7 @@ public class GroupCallActivity extends BottomSheet implements NotificationCenter
             }
         });
         if (requestId != 0) {
-            AndroidUtilities.runOnUIThread(() -> {
-                if (progressDialog[0] == null) {
-                    return;
-                }
-                progressDialog[0].setOnCancelListener(dialog -> accountInstance.getConnectionsManager().cancelRequest(requestId, true));
-                progressDialog[0].show();
-            }, 500);
+            AndroidUtilities.runOnUIThread(() -> n1(this, progressDialog, requestId), 500);
         }
     }
 

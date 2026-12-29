@@ -317,6 +317,126 @@ public class GroupCreateActivity extends BaseFragment implements NotificationCen
         }
     }
 
+    public static void k(GroupCreateActivity owner, Context context, View view, int position) {
+        owner.onGroupItemClick(context, view, position);
+    }
+
+    private void onGroupItemClick(Context context, View view, int position) {
+        if (position == adapter.createCallLinkRow) {
+            CallLogActivity.createCallLink(context, currentAccount, resourceProvider, this::finishFragment);
+        } else if (position == 0 && adapter.inviteViaLink != 0 && !adapter.searching) {
+            sharedLinkBottomSheet = new PermanentLinkBottomSheet(context, false, this, info, chatId, channelId != 0);
+            showDialog(sharedLinkBottomSheet);
+        } else if (view instanceof GroupCreateUserCell) {
+            GroupCreateUserCell cell = (GroupCreateUserCell) view;
+            if (cell.currentPremium) {
+                if (selectedPremium == null) {
+                    selectedPremium = new GroupCreateSpan(searchField.editText.getContext(), "premium");
+                    spansContainer.addSpan(selectedPremium);
+                    selectedPremium.setOnClickListener(GroupCreateActivity.this);
+                } else {
+                    spansContainer.removeSpan(selectedPremium);
+                    selectedPremium = null;
+                }
+                checkVisibleRows();
+                return;
+            }
+            if (cell.currentMiniapps) {
+                if (selectedMiniApps == null) {
+                    selectedMiniApps = new GroupCreateSpan(searchField.editText.getContext(), "miniapps");
+                    spansContainer.addSpan(selectedMiniApps);
+                    selectedMiniApps.setOnClickListener(GroupCreateActivity.this);
+                } else {
+                    spansContainer.removeSpan(selectedMiniApps);
+                    selectedMiniApps = null;
+                }
+                checkVisibleRows();
+                return;
+            }
+            Object object = cell.getObject();
+            long id;
+            if (object instanceof TLRPC.User) {
+                id = ((TLRPC.User) object).id;
+            } else if (object instanceof TLRPC.Chat) {
+                id = -((TLRPC.Chat) object).id;
+            } else {
+                return;
+            }
+            if (ignoreUsers != null && ignoreUsers.indexOfKey(id) >= 0) {
+                return;
+            }
+            if (cell.isBlocked()) {
+                showPremiumBlockedToast(cell, id);
+                return;
+            }
+            final GroupCreateSpan selectedSpan = selectedContacts.get(id);
+            if (selectedSpan != null) {
+                spansContainer.removeSpan(selectedSpan);
+            } else {
+                if (maxCount != 0 && selectedContacts.size() == maxCount) {
+                    return;
+                }
+                if (chatType == ChatObject.CHAT_TYPE_CHAT && selectedContacts.size() == getMessagesController().maxGroupCount) {
+                    AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
+                    builder.setTitle(getString(R.string.AppName));
+                    builder.setMessage(getString(R.string.SoftUserLimitAlert));
+                    builder.setPositiveButton(getString(R.string.OK), null);
+                    showDialog(builder.create());
+                    return;
+                }
+                if (object instanceof TLRPC.User) {
+                    TLRPC.User user = (TLRPC.User) object;
+                    if (addToGroup && user.bot) {
+                        if (channelId == 0 && user.bot_nochats) {
+                            try {
+                                BulletinFactory.of(this).createErrorBulletin(getString(R.string.BotCantJoinGroups)).show();
+                            } catch (Exception e) {
+                                FileLog.e(e);
+                            }
+                            return;
+                        }
+                        if (channelId != 0) {
+                            TLRPC.Chat chat = getMessagesController().getChat(channelId);
+                            AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
+                            if (ChatObject.canAddAdmins(chat)) {
+                                builder.setTitle(getString(R.string.AddBotAdminAlert));
+                                builder.setMessage(getString(R.string.AddBotAsAdmin));
+                                builder.setPositiveButton(getString(R.string.AddAsAdmin), (dialogInterface, i) -> {
+                                    delegate2.needAddBot(user);
+                                    if (searchField.editText.length() > 0) {
+                                        searchField.editText.setText(null);
+                                    }
+                                });
+                                builder.setNegativeButton(getString(R.string.Cancel), null);
+                            } else {
+                                builder.setMessage(getString(R.string.CantAddBotAsAdmin));
+                                builder.setPositiveButton(getString(R.string.OK), null);
+                            }
+                            showDialog(builder.create());
+                            return;
+                        }
+                    }
+                    getMessagesController().putUser(user, !searching);
+                } else if (object instanceof TLRPC.Chat) {
+                    TLRPC.Chat chat = (TLRPC.Chat) object;
+                    getMessagesController().putChat(chat, !searching);
+                }
+                GroupCreateSpan span = new GroupCreateSpan(searchField.editText.getContext(), object);
+                spansContainer.addSpan(span);
+                span.setOnClickListener(GroupCreateActivity.this);
+            }
+            updateHint();
+            if (searching || searchWas) {
+                AndroidUtilities.showKeyboard(searchField.editText);
+            } else {
+                checkVisibleRows();
+            }
+            if (searchField.editText.length() > 0) {
+                searchField.editText.setText(null);
+            }
+        }
+    }
+
     @Override
     public View createView(Context context) {
         searching = false;
@@ -547,121 +667,7 @@ public class GroupCreateActivity extends BaseFragment implements NotificationCen
         listView.setVerticalScrollbarPosition(LocaleController.isRTL ? View.SCROLLBAR_POSITION_LEFT : View.SCROLLBAR_POSITION_RIGHT);
         contentView.addView(listView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT, Gravity.FILL, 0, -ADDITIONAL_LIST_HEIGHT_DP, 0,  -ADDITIONAL_LIST_HEIGHT_DP));
         contentView.addView(emptyView);
-        listView.setOnItemClickListener((view, position) -> {
-            if (position == adapter.createCallLinkRow) {
-                CallLogActivity.createCallLink(context, currentAccount, resourceProvider, this::finishFragment);
-            } else if (position == 0 && adapter.inviteViaLink != 0 && !adapter.searching) {
-                sharedLinkBottomSheet = new PermanentLinkBottomSheet(context, false, this, info, chatId, channelId != 0);
-                showDialog(sharedLinkBottomSheet);
-            } else if (view instanceof GroupCreateUserCell) {
-                GroupCreateUserCell cell = (GroupCreateUserCell) view;
-                if (cell.currentPremium) {
-                    if (selectedPremium == null) {
-                        selectedPremium = new GroupCreateSpan(searchField.editText.getContext(), "premium");
-                        spansContainer.addSpan(selectedPremium);
-                        selectedPremium.setOnClickListener(GroupCreateActivity.this);
-                    } else {
-                        spansContainer.removeSpan(selectedPremium);
-                        selectedPremium = null;
-                    }
-                    checkVisibleRows();
-                    return;
-                }
-                if (cell.currentMiniapps) {
-                    if (selectedMiniApps == null) {
-                        selectedMiniApps = new GroupCreateSpan(searchField.editText.getContext(), "miniapps");
-                        spansContainer.addSpan(selectedMiniApps);
-                        selectedMiniApps.setOnClickListener(GroupCreateActivity.this);
-                    } else {
-                        spansContainer.removeSpan(selectedMiniApps);
-                        selectedMiniApps = null;
-                    }
-                    checkVisibleRows();
-                    return;
-                }
-                Object object = cell.getObject();
-                long id;
-                if (object instanceof TLRPC.User) {
-                    id = ((TLRPC.User) object).id;
-                } else if (object instanceof TLRPC.Chat) {
-                    id = -((TLRPC.Chat) object).id;
-                } else {
-                    return;
-                }
-                if (ignoreUsers != null && ignoreUsers.indexOfKey(id) >= 0) {
-                    return;
-                }
-                if (cell.isBlocked()) {
-                    showPremiumBlockedToast(cell, id);
-                    return;
-                }
-                final GroupCreateSpan selectedSpan = selectedContacts.get(id);
-                if (selectedSpan != null) {
-                    spansContainer.removeSpan(selectedSpan);
-                } else {
-                    if (maxCount != 0 && selectedContacts.size() == maxCount) {
-                        return;
-                    }
-                    if (chatType == ChatObject.CHAT_TYPE_CHAT && selectedContacts.size() == getMessagesController().maxGroupCount) {
-                        AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
-                        builder.setTitle(getString(R.string.AppName));
-                        builder.setMessage(getString(R.string.SoftUserLimitAlert));
-                        builder.setPositiveButton(getString(R.string.OK), null);
-                        showDialog(builder.create());
-                        return;
-                    }
-                    if (object instanceof TLRPC.User) {
-                        TLRPC.User user = (TLRPC.User) object;
-                        if (addToGroup && user.bot) {
-                            if (channelId == 0 && user.bot_nochats) {
-                                try {
-                                    BulletinFactory.of(this).createErrorBulletin(getString(R.string.BotCantJoinGroups)).show();
-                                } catch (Exception e) {
-                                    FileLog.e(e);
-                                }
-                                return;
-                            }
-                            if (channelId != 0) {
-                                TLRPC.Chat chat = getMessagesController().getChat(channelId);
-                                AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
-                                if (ChatObject.canAddAdmins(chat)) {
-                                    builder.setTitle(getString(R.string.AddBotAdminAlert));
-                                    builder.setMessage(getString(R.string.AddBotAsAdmin));
-                                    builder.setPositiveButton(getString(R.string.AddAsAdmin), (dialogInterface, i) -> {
-                                        delegate2.needAddBot(user);
-                                        if (searchField.editText.length() > 0) {
-                                            searchField.editText.setText(null);
-                                        }
-                                    });
-                                    builder.setNegativeButton(getString(R.string.Cancel), null);
-                                } else {
-                                    builder.setMessage(getString(R.string.CantAddBotAsAdmin));
-                                    builder.setPositiveButton(getString(R.string.OK), null);
-                                }
-                                showDialog(builder.create());
-                                return;
-                            }
-                        }
-                        getMessagesController().putUser(user, !searching);
-                    } else if (object instanceof TLRPC.Chat) {
-                        TLRPC.Chat chat = (TLRPC.Chat) object;
-                        getMessagesController().putChat(chat, !searching);
-                    }
-                    GroupCreateSpan span = new GroupCreateSpan(searchField.editText.getContext(), object);
-                    spansContainer.addSpan(span);
-                    span.setOnClickListener(GroupCreateActivity.this);
-                }
-                updateHint();
-                if (searching || searchWas) {
-                    AndroidUtilities.showKeyboard(searchField.editText);
-                } else {
-                    checkVisibleRows();
-                }
-                if (searchField.editText.length() > 0) {
-                    searchField.editText.setText(null);
-                }
-            }
-        });
+        listView.setOnItemClickListener((view, position) -> onGroupItemClick(context, view, position));
         listView.setOnScrollListener(new RecyclerView.OnScrollListener() {
             @Override
             public void onScrolled(@NonNull RecyclerView recyclerView, int dx, int dy) {
@@ -1699,21 +1705,27 @@ public class GroupCreateActivity extends BaseFragment implements NotificationCen
             }
         }
 
+        public static void f(GroupCreateAdapter owner, ArrayList<Object> users, ArrayList<CharSequence> names) {
+            owner.applySearchResults(users, names);
+        }
+
+        private void applySearchResults(ArrayList<Object> users, ArrayList<CharSequence> names) {
+            if (!searching) {
+                return;
+            }
+            searchRunnable = null;
+            searchResult = users;
+            searchResultNames = names;
+            searchAdapterHelper.mergeResults(searchResult);
+            showItemsAnimated(currentItemsCount);
+            notifyDataSetChanged();
+            if (searching && !searchAdapterHelper.isSearchInProgress() && getItemCount() == 0) {
+                emptyView.showProgress(false, true);
+            }
+        }
+
         private void updateSearchResults(final ArrayList<Object> users, final ArrayList<CharSequence> names) {
-            AndroidUtilities.runOnUIThread(() -> {
-                if (!searching) {
-                    return;
-                }
-                searchRunnable = null;
-                searchResult = users;
-                searchResultNames = names;
-                searchAdapterHelper.mergeResults(searchResult);
-                showItemsAnimated(currentItemsCount);
-                notifyDataSetChanged();
-                if (searching && !searchAdapterHelper.isSearchInProgress() && getItemCount() == 0) {
-                    emptyView.showProgress(false, true);
-                }
-            });
+            AndroidUtilities.runOnUIThread(() -> applySearchResults(users, names));
         }
     
 

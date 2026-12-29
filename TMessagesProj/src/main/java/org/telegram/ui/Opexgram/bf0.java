@@ -166,6 +166,21 @@ public final /* synthetic */ class bf0 implements AlertDialog.OnButtonClickListe
         }
     }
 
+    @Override
+    public final void onAnimation(boolean open, boolean fromPaused) {
+        ChatActivity.N1(this.b, open, fromPaused);
+    }
+
+    @Override
+    public final void onTrimChanged(float start, float end) {
+        ChatActivity.i4(this.b, start, end);
+    }
+
+    @Override
+    public final boolean onLongClick(int buttonId, View view) {
+        return ChatActivity.p(this.b, buttonId, view);
+    }
+
     @Override // org.telegram.ui.Components.chat.layouts.ButtonOnClickListener
     public final void onClick(int i, View view) {
         this.b.onSideControlButtonOnClick(i, view);

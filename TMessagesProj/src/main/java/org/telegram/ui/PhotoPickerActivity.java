@@ -1557,17 +1557,23 @@ public class PhotoPickerActivity extends BaseFragment implements NotificationCen
         req.username = gif ? MessagesController.getInstance(currentAccount).gifSearchBot : MessagesController.getInstance(currentAccount).imageSearchBot;
         ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> {
             if (response != null) {
-                AndroidUtilities.runOnUIThread(() -> {
-                    TLRPC.TL_contacts_resolvedPeer res = (TLRPC.TL_contacts_resolvedPeer) response;
-                    MessagesController.getInstance(currentAccount).putUsers(res.users, false);
-                    MessagesController.getInstance(currentAccount).putChats(res.chats, false);
-                    MessagesStorage.getInstance(currentAccount).putUsersAndChats(res.users, res.chats, true, true);
-                    String str = lastSearchImageString;
-                    lastSearchImageString = null;
-                    searchImages(gif, str, "", false);
-                });
+                AndroidUtilities.runOnUIThread(() -> onBotUserResolved(response, gif));
             }
         });
+    }
+
+    public static void h(PhotoPickerActivity owner, TLObject response, boolean gif) {
+        owner.onBotUserResolved(response, gif);
+    }
+
+    private void onBotUserResolved(TLObject response, boolean gif) {
+        TLRPC.TL_contacts_resolvedPeer res = (TLRPC.TL_contacts_resolvedPeer) response;
+        MessagesController.getInstance(currentAccount).putUsers(res.users, false);
+        MessagesController.getInstance(currentAccount).putChats(res.chats, false);
+        MessagesStorage.getInstance(currentAccount).putUsersAndChats(res.users, res.chats, true, true);
+        String str = lastSearchImageString;
+        lastSearchImageString = null;
+        searchImages(gif, str, "", false);
     }
 
     private void searchImages(boolean gif, final String query, final String offset, boolean searchUser) {

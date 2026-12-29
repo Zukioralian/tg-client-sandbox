@@ -181,21 +181,29 @@ public class WalletEngine2 implements AutoCloseable {
 
     void previewTonConnect(GramWalletTonConnect.Transaction request, Utilities.Callback2<TL_wallet.walletTransaction, String> callback) {
         try {
-            worker.execute(() -> {
-                TL_wallet.walletTransaction result = null;
-                String error = null;
-                try {
-                    if (closed) throw new IllegalStateException("Wallet engine is closed");
-                    result = nativePreviewTonConnect(ptr, request.fields(), request.validUntil);
-                } catch (RuntimeException e) { error = GramWalletTonConnect.exception("wallet-engine transaction", e); }
-                final TL_wallet.walletTransaction preview = result;
-                final String failure = error;
-                AndroidUtilities.runOnUIThread(() -> callback.run(closed ? null : preview, closed ? "Wallet engine is closed" : failure));
-            });
+            worker.execute(() -> previewTonConnectOnWorker(request, callback));
         } catch (RejectedExecutionException e) {
             String failure = GramWalletTonConnect.exception("schedule transaction preview", e);
             AndroidUtilities.runOnUIThread(() -> callback.run(null, failure));
         }
+    }
+
+    public static void N(WalletEngine2 engine, GramWalletTonConnect.Transaction request,
+            Utilities.Callback2<TL_wallet.walletTransaction, String> callback) {
+        engine.previewTonConnectOnWorker(request, callback);
+    }
+
+    private void previewTonConnectOnWorker(GramWalletTonConnect.Transaction request,
+            Utilities.Callback2<TL_wallet.walletTransaction, String> callback) {
+        TL_wallet.walletTransaction result = null;
+        String error = null;
+        try {
+            if (closed) throw new IllegalStateException("Wallet engine is closed");
+            result = nativePreviewTonConnect(ptr, request.fields(), request.validUntil);
+        } catch (RuntimeException e) { error = GramWalletTonConnect.exception("wallet-engine transaction", e); }
+        final TL_wallet.walletTransaction preview = result;
+        final String failure = error;
+        AndroidUtilities.runOnUIThread(() -> callback.run(closed ? null : preview, closed ? "Wallet engine is closed" : failure));
     }
 
     void prepareTonConnectTransfer(SecretPhrase secretPhrase, GramWalletTonConnect.Transaction request, String operationId,
@@ -279,16 +287,22 @@ public class WalletEngine2 implements AutoCloseable {
 
     void previewSignMessage(GramWalletTonConnect.Transaction request, Utilities.Callback<String> callback) {
         try {
-            worker.execute(() -> {
-                String error = null;
-                try {
-                    if (closed) throw new IllegalStateException("Wallet engine is closed");
-                    nativePreviewSignMessage(ptr, request.fields(), request.validUntil);
-                } catch (RuntimeException e) { error = GramWalletTonConnect.exception("preview signing", e); }
-                final String failure = error;
-                AndroidUtilities.runOnUIThread(() -> callback.run(closed ? "Wallet engine is closed" : failure));
-            });
+            worker.execute(() -> previewSignMessageOnWorker(request, callback));
         } catch (RejectedExecutionException e) { AndroidUtilities.runOnUIThread(() -> callback.run("Wallet engine is closed")); }
+    }
+
+    public static void o(WalletEngine2 engine, GramWalletTonConnect.Transaction request, Utilities.Callback<String> callback) {
+        engine.previewSignMessageOnWorker(request, callback);
+    }
+
+    private void previewSignMessageOnWorker(GramWalletTonConnect.Transaction request, Utilities.Callback<String> callback) {
+        String error = null;
+        try {
+            if (closed) throw new IllegalStateException("Wallet engine is closed");
+            nativePreviewSignMessage(ptr, request.fields(), request.validUntil);
+        } catch (RuntimeException e) { error = GramWalletTonConnect.exception("preview signing", e); }
+        final String failure = error;
+        AndroidUtilities.runOnUIThread(() -> callback.run(closed ? "Wallet engine is closed" : failure));
     }
 
     void signMessage(SecretPhrase secretPhrase, GramWalletTonConnect.Transaction request, String operationId,
@@ -303,12 +317,20 @@ public class WalletEngine2 implements AutoCloseable {
                 } catch (RuntimeException e) { error = GramWalletTonConnect.exception("sign message", e); }
                 finally { Arrays.fill(phrase, (byte) 0); }
                 final String signed = boc, failure = error;
-                AndroidUtilities.runOnUIThread(() -> callback.run(closed ? null : signed, closed ? "Wallet engine is closed" : failure));
+                AndroidUtilities.runOnUIThread(() -> deliverSignMessageResult(callback, signed, failure));
             });
         } catch (RejectedExecutionException e) {
             Arrays.fill(phrase, (byte) 0);
             AndroidUtilities.runOnUIThread(() -> callback.run(null, "Wallet engine is closed"));
         }
+    }
+
+    public static void O(WalletEngine2 engine, Utilities.Callback2<String, String> callback, String signed, String failure) {
+        engine.deliverSignMessageResult(callback, signed, failure);
+    }
+
+    private void deliverSignMessageResult(Utilities.Callback2<String, String> callback, String signed, String failure) {
+        callback.run(closed ? null : signed, closed ? "Wallet engine is closed" : failure);
     }
 
     /** Signs protocol-specific data hashes; never exposes a generic raw-key signing operation. */
@@ -529,9 +551,7 @@ public class WalletEngine2 implements AutoCloseable {
             }
             final TL_wallet.walletTransaction result = transaction;
             final String failure = error;
-            AndroidUtilities.runOnUIThread(() -> {
-                if (!cancelled.get()) onResult.run(result, failure);
-            });
+            AndroidUtilities.runOnUIThread(() -> deliverEmulateSendResult(cancelled, onResult, result, failure));
             return null;
         });
         try {
@@ -545,6 +565,16 @@ public class WalletEngine2 implements AutoCloseable {
             cancelled.set(true);
             task.cancel(false);
         };
+    }
+
+    public static void U(AtomicBoolean cancelled, Utilities.Callback2<TL_wallet.walletTransaction, String> onResult,
+            TL_wallet.walletTransaction result, String failure) {
+        deliverEmulateSendResult(cancelled, onResult, result, failure);
+    }
+
+    private static void deliverEmulateSendResult(AtomicBoolean cancelled, Utilities.Callback2<TL_wallet.walletTransaction, String> onResult,
+            TL_wallet.walletTransaction result, String failure) {
+        if (!cancelled.get()) onResult.run(result, failure);
     }
 
     // Application funding policy, matching wallet-engine's NFT example. These are
@@ -751,41 +781,49 @@ public class WalletEngine2 implements AutoCloseable {
         }
         final byte[] phrase = secret_phrase.copyBytes();
         try {
-            worker.execute(() -> {
-                PreparedRotation prepared = null;
-                String error = null;
-                try {
-                    resolveBeforeNewSend();
-                    if (isPendingPhase(nativeResolvePending(ptr).phase)) {
-                        throw new IllegalStateException("Previous wallet send is still unresolved");
-                    }
-                    prepared = nativePrepareRotateKey(ptr, phrase, gasless_address);
-                    if (prepared == null) throw new IllegalStateException("Could not prepare key rotation");
-                } catch (RuntimeException e) {
-                    error = errorMessage(e);
-                } finally {
-                    Arrays.fill(phrase, (byte) 0);
-                }
-                final PreparedRotation result = prepared;
-                final String failure = error;
-                AndroidUtilities.runOnUIThread(() -> {
-                    try {
-                        if (closed) {
-                            onResult.run(null, null, null, "NO_WALLET_ENGINE");
-                        } else if (result == null) {
-                            onResult.run(null, null, null, failure);
-                        } else {
-                            onResult.run(result.transfer, result.newSecretPhrase, result.newPublicKey, null);
-                        }
-                    } finally {
-                        if (result != null) result.newSecretPhrase.close();
-                    }
-                });
-            });
+            worker.execute(() -> prepareRotateKeyOnWorker(phrase, gasless_address, onResult));
         } catch (RejectedExecutionException e) {
             Arrays.fill(phrase, (byte) 0);
             AndroidUtilities.runOnUIThread(() -> onResult.run(null, null, null, "NO_WALLET_ENGINE"));
         }
+    }
+
+    public static void K(WalletEngine2 engine, byte[] phrase, @Nullable String gasless_address,
+            Utilities.Callback4<TL_wallet.sendTransfer, SecretPhrase, byte[], String> onResult) {
+        engine.prepareRotateKeyOnWorker(phrase, gasless_address, onResult);
+    }
+
+    private void prepareRotateKeyOnWorker(byte[] phrase, @Nullable String gasless_address,
+            Utilities.Callback4<TL_wallet.sendTransfer, SecretPhrase, byte[], String> onResult) {
+        PreparedRotation prepared = null;
+        String error = null;
+        try {
+            resolveBeforeNewSend();
+            if (isPendingPhase(nativeResolvePending(ptr).phase)) {
+                throw new IllegalStateException("Previous wallet send is still unresolved");
+            }
+            prepared = nativePrepareRotateKey(ptr, phrase, gasless_address);
+            if (prepared == null) throw new IllegalStateException("Could not prepare key rotation");
+        } catch (RuntimeException e) {
+            error = errorMessage(e);
+        } finally {
+            Arrays.fill(phrase, (byte) 0);
+        }
+        final PreparedRotation result = prepared;
+        final String failure = error;
+        AndroidUtilities.runOnUIThread(() -> {
+            try {
+                if (closed) {
+                    onResult.run(null, null, null, "NO_WALLET_ENGINE");
+                } else if (result == null) {
+                    onResult.run(null, null, null, failure);
+                } else {
+                    onResult.run(result.transfer, result.newSecretPhrase, result.newPublicKey, null);
+                }
+            } finally {
+                if (result != null) result.newSecretPhrase.close();
+            }
+        });
     }
 
     /**
@@ -1023,29 +1061,37 @@ public class WalletEngine2 implements AutoCloseable {
 
         final byte[] phrase = secretPhrase.copyBytes();
         try {
-            worker.execute(() -> {
-                String comment = null;
-                String error = null;
-                try {
-                    final String encodedHash = URLEncoder.encode(transactionTxHash, "UTF-8");
-                    final String url = "https://toncenter.com/api/v3/transactions?hash="
-                        + encodedHash + "&limit=1";
-                    final byte[] response = transport.execute(
-                        nextAuxiliaryRequestId--, url, false, new byte[0], 15000);
-                    comment = decryptTransactionCommentResponse(phrase, response);
-                } catch (Exception e) {
-                    error = e.getMessage() == null ? "Could not decrypt transaction comment" : e.getMessage();
-                } finally {
-                    Arrays.fill(phrase, (byte) 0);
-                }
-                final String result = comment;
-                final String failure = error;
-                AndroidUtilities.runOnUIThread(() -> onResult.run(result, failure));
-            });
+            worker.execute(() -> decryptTransactionCommentOnWorker(transactionTxHash, phrase, onResult));
         } catch (RejectedExecutionException e) {
             Arrays.fill(phrase, (byte) 0);
             AndroidUtilities.runOnUIThread(() -> onResult.run(null, "NO_WALLET_ENGINE"));
         }
+    }
+
+    public static void d0(WalletEngine2 engine, String transactionTxHash, byte[] phrase,
+            Utilities.Callback2<String, String> onResult) {
+        engine.decryptTransactionCommentOnWorker(transactionTxHash, phrase, onResult);
+    }
+
+    private void decryptTransactionCommentOnWorker(String transactionTxHash, byte[] phrase,
+            Utilities.Callback2<String, String> onResult) {
+        String comment = null;
+        String error = null;
+        try {
+            final String encodedHash = URLEncoder.encode(transactionTxHash, "UTF-8");
+            final String url = "https://toncenter.com/api/v3/transactions?hash="
+                + encodedHash + "&limit=1";
+            final byte[] response = transport.execute(
+                nextAuxiliaryRequestId--, url, false, new byte[0], 15000);
+            comment = decryptTransactionCommentResponse(phrase, response);
+        } catch (Exception e) {
+            error = e.getMessage() == null ? "Could not decrypt transaction comment" : e.getMessage();
+        } finally {
+            Arrays.fill(phrase, (byte) 0);
+        }
+        final String result = comment;
+        final String failure = error;
+        AndroidUtilities.runOnUIThread(() -> onResult.run(result, failure));
     }
 
     private String decryptTransactionCommentResponse(byte[] phrase, byte[] response) throws Exception {

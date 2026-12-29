@@ -83,54 +83,7 @@ public class DefaultThemesPreviewCell extends LinearLayout implements Theme.Colo
 
         recyclerView.setFocusable(false);
         recyclerView.setPadding(AndroidUtilities.dp(12), 0, AndroidUtilities.dp(12), 0);
-        recyclerView.setOnItemClickListener((view, position) -> {
-            ChatThemeBottomSheet.ChatThemeItem chatTheme = adapter.items.get(position);
-            Theme.ThemeInfo info = chatTheme.chatTheme.getThemeInfo(themeIndex);
-            int accentId = -1;
-            if (chatTheme.chatTheme.getEmoticonOrSlug().equals("\uD83C\uDFE0") || chatTheme.chatTheme.getEmoticonOrSlug().equals("\uD83C\uDFA8")) {
-                accentId = chatTheme.chatTheme.getAccentId(themeIndex);
-            }
-            if (info == null) {
-                TLRPC.TL_theme theme = chatTheme.chatTheme.getTlTheme(themeIndex);
-                int settingsIndex = chatTheme.chatTheme.getSettingsIndex(themeIndex);
-                TLRPC.ThemeSettings settings = theme.settings.get(settingsIndex);
-                String key = Theme.getBaseThemeKey(settings);
-                info = Theme.getTheme(key);
-
-                if (info != null) {
-                    Theme.ThemeAccent accent = info.accentsByThemeId.get(theme.id);
-                    if (accent == null) {
-                        accent = info.createNewAccent(theme, parentFragment.getCurrentAccount());
-                    }
-                    accentId = accent.id;
-                    info.setCurrentAccentId(accentId);
-                }
-            }
-
-            Theme.switchThemeWithReveal(info, false, accentId, view);
-
-            selectedPosition = position;
-            for (int i = 0; i < adapter.items.size(); i++) {
-                adapter.items.get(i).isSelected = i == selectedPosition;
-            }
-            adapter.setSelectedItem(selectedPosition);
-
-            for (int i = 0; i < recyclerView.getChildCount(); i++) {
-                ThemeSmallPreviewView child = (ThemeSmallPreviewView) recyclerView.getChildAt(i);
-                if (child != view) {
-                    child.cancelAnimation();
-                }
-            }
-            ((ThemeSmallPreviewView) view).playEmojiAnimation();
-
-            if (info != null) {
-                SharedPreferences.Editor editor = ApplicationLoader.applicationContext.getSharedPreferences("themeconfig", Activity.MODE_PRIVATE).edit();
-                editor.putString(currentType == ThemeActivity.THEME_TYPE_NIGHT || info.isDark() ? "lastDarkTheme" : "lastDayTheme", info.getKey());
-                editor.commit();
-            }
-
-            Theme.turnOffAutoNight(parentFragment);
-        });
+        recyclerView.setOnItemClickListener((view, position) -> onListItemClick(parentFragment, view, position));
 
         progressView = new FlickerLoadingView(getContext(), null);
         progressView.setViewType(FlickerLoadingView.CHAT_THEMES_TYPE);
@@ -263,6 +216,59 @@ public class DefaultThemesPreviewCell extends LinearLayout implements Theme.Colo
         if (selectedPosition >= 0 && layoutManager != null) {
             layoutManager.scrollToPositionWithOffset(selectedPosition, AndroidUtilities.dp(16));
         }
+    }
+
+    public static void a(DefaultThemesPreviewCell cell, BaseFragment parentFragment, View view, int position) {
+        cell.onListItemClick(parentFragment, view, position);
+    }
+
+    private void onListItemClick(BaseFragment parentFragment, View view, int position) {
+        ChatThemeBottomSheet.ChatThemeItem chatTheme = adapter.items.get(position);
+        Theme.ThemeInfo info = chatTheme.chatTheme.getThemeInfo(themeIndex);
+        int accentId = -1;
+        if (chatTheme.chatTheme.getEmoticonOrSlug().equals("\uD83C\uDFE0") || chatTheme.chatTheme.getEmoticonOrSlug().equals("\uD83C\uDFA8")) {
+            accentId = chatTheme.chatTheme.getAccentId(themeIndex);
+        }
+        if (info == null) {
+            TLRPC.TL_theme theme = chatTheme.chatTheme.getTlTheme(themeIndex);
+            int settingsIndex = chatTheme.chatTheme.getSettingsIndex(themeIndex);
+            TLRPC.ThemeSettings settings = theme.settings.get(settingsIndex);
+            String key = Theme.getBaseThemeKey(settings);
+            info = Theme.getTheme(key);
+
+            if (info != null) {
+                Theme.ThemeAccent accent = info.accentsByThemeId.get(theme.id);
+                if (accent == null) {
+                    accent = info.createNewAccent(theme, parentFragment.getCurrentAccount());
+                }
+                accentId = accent.id;
+                info.setCurrentAccentId(accentId);
+            }
+        }
+
+        Theme.switchThemeWithReveal(info, false, accentId, view);
+
+        selectedPosition = position;
+        for (int i = 0; i < adapter.items.size(); i++) {
+            adapter.items.get(i).isSelected = i == selectedPosition;
+        }
+        adapter.setSelectedItem(selectedPosition);
+
+        for (int i = 0; i < recyclerView.getChildCount(); i++) {
+            ThemeSmallPreviewView child = (ThemeSmallPreviewView) recyclerView.getChildAt(i);
+            if (child != view) {
+                child.cancelAnimation();
+            }
+        }
+        ((ThemeSmallPreviewView) view).playEmojiAnimation();
+
+        if (info != null) {
+            SharedPreferences.Editor editor = ApplicationLoader.applicationContext.getSharedPreferences("themeconfig", Activity.MODE_PRIVATE).edit();
+            editor.putString(currentType == ThemeActivity.THEME_TYPE_NIGHT || info.isDark() ? "lastDarkTheme" : "lastDayTheme", info.getKey());
+            editor.commit();
+        }
+
+        Theme.turnOffAutoNight(parentFragment);
     }
 
     public void updateLayoutManager() {

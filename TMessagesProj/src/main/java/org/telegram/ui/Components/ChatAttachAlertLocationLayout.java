@@ -644,45 +644,7 @@ public class ChatAttachAlertLocationLayout extends ChatAttachAlert.AttachAlertLa
             }
             return result;
         });
-        mapView.setOnInterceptTouchEventInterceptor((ev, origMethod) -> {
-            if (ev.getAction() == MotionEvent.ACTION_DOWN || ev.getAction() == MotionEvent.ACTION_MOVE) {
-                pokeMapSnapshot();
-            }
-            if (ev.getAction() == MotionEvent.ACTION_DOWN) {
-                if (animatorSet != null) {
-                    animatorSet.cancel();
-                }
-                animatorSet = new AnimatorSet();
-                animatorSet.setDuration(200);
-                animatorSet.playTogether(ObjectAnimator.ofFloat(markerImageView, View.TRANSLATION_Y, markerTop - AndroidUtilities.dp(10)));
-                animatorSet.start();
-            } else if (ev.getAction() == MotionEvent.ACTION_UP) {
-                if (animatorSet != null) {
-                    animatorSet.cancel();
-                }
-                yOffset = 0;
-                animatorSet = new AnimatorSet();
-                animatorSet.setDuration(200);
-                animatorSet.playTogether(ObjectAnimator.ofFloat(markerImageView, View.TRANSLATION_Y, markerTop));
-                animatorSet.start();
-//                adapter.fetchLocationAddress();
-            }
-            if (ev.getAction() == MotionEvent.ACTION_MOVE) {
-                if (!userLocationMoved) {
-                    ThemeBind.colorFilter(locationButton, Theme.key_location_actionIcon, resourcesProvider, PorterDuff.Mode.MULTIPLY);
-                    locationButton.setTag(Theme.key_location_actionIcon);
-                    userLocationMoved = true;
-                }
-                if (map != null) {
-                    if (userLocation != null) {
-                        userLocation.setLatitude(map.getCameraPosition().target.latitude);
-                        userLocation.setLongitude(map.getCameraPosition().target.longitude);
-                    }
-                }
-                adapter.setCustomLocation(userLocation);
-            }
-            return origMethod.call(ev);
-        });
+        mapView.setOnInterceptTouchEventInterceptor((ev, origMethod) -> z(this, resourcesProvider, ev, origMethod));
         final IMapsProvider.IMapView map = mapView;
         new Thread(() -> {
             try {
@@ -945,6 +907,49 @@ public class ChatAttachAlertLocationLayout extends ChatAttachAlert.AttachAlertLa
             captureView(canvas, position, markerImageView);
         }
         canvas.restore();
+    }
+
+    public static boolean z(ChatAttachAlertLocationLayout owner, Theme.ResourcesProvider resourcesProvider, MotionEvent ev, IMapsProvider.ICallableMethod<Boolean, MotionEvent> origMethod) {
+        return owner.onMapInterceptTouch(resourcesProvider, ev, origMethod);
+    }
+
+    private boolean onMapInterceptTouch(Theme.ResourcesProvider resourcesProvider, MotionEvent ev, IMapsProvider.ICallableMethod<Boolean, MotionEvent> origMethod) {
+        if (ev.getAction() == MotionEvent.ACTION_DOWN || ev.getAction() == MotionEvent.ACTION_MOVE) {
+            pokeMapSnapshot();
+        }
+        if (ev.getAction() == MotionEvent.ACTION_DOWN) {
+            if (animatorSet != null) {
+                animatorSet.cancel();
+            }
+            animatorSet = new AnimatorSet();
+            animatorSet.setDuration(200);
+            animatorSet.playTogether(ObjectAnimator.ofFloat(markerImageView, View.TRANSLATION_Y, markerTop - AndroidUtilities.dp(10)));
+            animatorSet.start();
+        } else if (ev.getAction() == MotionEvent.ACTION_UP) {
+            if (animatorSet != null) {
+                animatorSet.cancel();
+            }
+            yOffset = 0;
+            animatorSet = new AnimatorSet();
+            animatorSet.setDuration(200);
+            animatorSet.playTogether(ObjectAnimator.ofFloat(markerImageView, View.TRANSLATION_Y, markerTop));
+            animatorSet.start();
+        }
+        if (ev.getAction() == MotionEvent.ACTION_MOVE) {
+            if (!userLocationMoved) {
+                ThemeBind.colorFilter(locationButton, Theme.key_location_actionIcon, resourcesProvider, PorterDuff.Mode.MULTIPLY);
+                locationButton.setTag(Theme.key_location_actionIcon);
+                userLocationMoved = true;
+            }
+            if (map != null) {
+                if (userLocation != null) {
+                    userLocation.setLatitude(map.getCameraPosition().target.latitude);
+                    userLocation.setLongitude(map.getCameraPosition().target.longitude);
+                }
+            }
+            adapter.setCustomLocation(userLocation);
+        }
+        return origMethod.call(ev);
     }
 
     /** The map changes (a touch, a camera move, tiles loaded): a GL map's surface is copied on every frame for a while. */

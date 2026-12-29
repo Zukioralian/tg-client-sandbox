@@ -1329,6 +1329,27 @@ public class ChatEditTypeActivity extends BaseFragment implements NotificationCe
         return false;
     }
 
+    public static void s(ChatEditTypeActivity owner, TLRPC.Chat channel, AlertDialog dialog, int which) {
+        owner.revokePublicLink(channel);
+    }
+
+    private void revokePublicLink(TLRPC.Chat channel) {
+        TLRPC.TL_channels_updateUsername req1 = new TLRPC.TL_channels_updateUsername();
+        req1.channel = MessagesController.getInputChannel(channel);
+        req1.username = "";
+        getConnectionsManager().sendRequest(req1, (response1, error1) -> {
+            if (response1 instanceof TLRPC.TL_boolTrue) {
+                AndroidUtilities.runOnUIThread(() -> {
+                    canCreatePublic = true;
+                    if (usernameTextView.length() > 0) {
+                        checkUserName(usernameTextView.getText().toString());
+                    }
+                    updatePrivatePublic();
+                });
+            }
+        }, ConnectionsManager.RequestFlagInvokeAfter);
+    }
+
     private void loadAdminedChannels() {
         if (loadingAdminedChannels || adminnedChannelsLayout == null) {
             return;
@@ -1360,22 +1381,7 @@ public class ChatEditTypeActivity extends BaseFragment implements NotificationCe
                             builder.setMessage(AndroidUtilities.replaceTags(LocaleController.formatString("RevokeLinkAlert", R.string.RevokeLinkAlert, getMessagesController().linkPrefix + "/" + ChatObject.getPublicUsername(channel), channel.title)));
                         }
                         builder.setNegativeButton(LocaleController.getString(R.string.Cancel), null);
-                        builder.setPositiveButton(LocaleController.getString(R.string.RevokeButton), (dialogInterface, i) -> {
-                            TLRPC.TL_channels_updateUsername req1 = new TLRPC.TL_channels_updateUsername();
-                            req1.channel = MessagesController.getInputChannel(channel);
-                            req1.username = "";
-                            getConnectionsManager().sendRequest(req1, (response1, error1) -> {
-                                if (response1 instanceof TLRPC.TL_boolTrue) {
-                                    AndroidUtilities.runOnUIThread(() -> {
-                                        canCreatePublic = true;
-                                        if (usernameTextView.length() > 0) {
-                                            checkUserName(usernameTextView.getText().toString());
-                                        }
-                                        updatePrivatePublic();
-                                    });
-                                }
-                            }, ConnectionsManager.RequestFlagInvokeAfter);
-                        });
+                        builder.setPositiveButton(LocaleController.getString(R.string.RevokeButton), (dialogInterface, i) -> s(this, channel, dialogInterface, i));
                         showDialog(builder.create());
                     }, false, 0);
                     adminedChannelCell.setChannel(res.chats.get(a), a == res.chats.size() - 1);

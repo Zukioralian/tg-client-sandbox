@@ -343,6 +343,72 @@ public class WearAuthSheet {
         sheet.show();
     }
 
+    public static void j(ButtonWithCounterView button, int account, BottomSheet sheet, View view) {
+        onEmojiLoginClick(button, account, sheet, view);
+    }
+
+    private static void onEmojiLoginClick(ButtonWithCounterView button, int account, BottomSheet sheet, View v) {
+        if (button.isLoading()) return;
+        final AuthSession session = currentSession;
+        if (session == null || session.sharedKey == null) {
+            FileLog.d("wear-auth: login pressed with no session/key");
+            return;
+        }
+
+        button.setLoading(true);
+        final TLRPC.TL_messages_requestUrlAuth req = new TLRPC.TL_messages_requestUrlAuth();
+        req.flags |= TLObject.FLAG_2;
+        req.url = "https://web.telegram.org/";
+        ConnectionsManager.getInstance(account).sendRequestTyped(req, AndroidUtilities::runOnUIThread, (res, err) -> {
+            button.setLoading(false);
+            if (res instanceof TLRPC.TL_urlAuthResultAccepted) {
+                final Uri uri = Uri.parse(((TLRPC.TL_urlAuthResultAccepted) res).url);
+                final Uri query = Uri.parse("?" + uri.getFragment());
+                final String tgWebAuthToken = query.getQueryParameter("tgWebAuthToken");
+                if (tgWebAuthToken == null) {
+                    BulletinFactory.of(sheet.topBulletinContainer, sheet.getResourcesProvider())
+                        .showForError("NO_TOKEN");
+                    return;
+                }
+
+                final int dcId = ConnectionsManager.getInstance(account).getCurrentDatacenterId();
+                final boolean isTest = ConnectionsManager.getInstance(account).isTestBackend();
+                FileLog.d("wear-auth: sending /token account=" + account
+                        + " dcId=" + dcId + " isTest=" + isTest);
+                final Context ctx = v.getContext().getApplicationContext();
+                final byte[] wire;
+                try {
+                    wire = buildEncryptedTokenWire(session, tgWebAuthToken, dcId, isTest);
+                } catch (Exception e) {
+                    FileLog.e(e);
+                    BulletinFactory.of(sheet.topBulletinContainer, sheet.getResourcesProvider())
+                        .showForError(e.getMessage());
+                    return;
+                }
+                Wearable.getMessageClient(ctx)
+                    .sendMessage(session.originNodeId, PATH_TOKEN, wire)
+                    .addOnSuccessListener(id -> {
+                        FileLog.d("wear-auth: /token delivered to " + session.originNodeId);
+                        button.setLoading(false);
+                        currentSession = null;
+                        cancel();
+                    })
+                    .addOnFailureListener(e -> {
+                        FileLog.e("wear-auth: /token send failed: " + e.getMessage());
+                        button.setLoading(false);
+                    });
+                sheet.dismiss();
+            } else if (err != null) {
+                BulletinFactory.of(sheet.topBulletinContainer, sheet.getResourcesProvider())
+                    .showForError(err);
+            } else {
+                BulletinFactory.of(sheet.topBulletinContainer, sheet.getResourcesProvider())
+                    .showForError("NO_TOKEN");
+            }
+        });
+    }
+
+
     public static void showEmojis(final int account, List<String> emojis) {
         if (emojis == null || emojis.isEmpty()) return;
 
@@ -395,66 +461,7 @@ public class WearAuthSheet {
         currentSheet = sheet;
         sheet.show();
 
-        button.setOnClickListener(v -> {
-            if (button.isLoading()) return;
-            final AuthSession session = currentSession;
-            if (session == null || session.sharedKey == null) {
-                FileLog.d("wear-auth: login pressed with no session/key");
-                return;
-            }
-
-            button.setLoading(true);
-            final TLRPC.TL_messages_requestUrlAuth req = new TLRPC.TL_messages_requestUrlAuth();
-            req.flags |= TLObject.FLAG_2;
-            req.url = "https://web.telegram.org/";
-            ConnectionsManager.getInstance(account).sendRequestTyped(req, AndroidUtilities::runOnUIThread, (res, err) -> {
-                button.setLoading(false);
-                if (res instanceof TLRPC.TL_urlAuthResultAccepted) {
-                    final Uri uri = Uri.parse(((TLRPC.TL_urlAuthResultAccepted) res).url);
-                    final Uri query = Uri.parse("?" + uri.getFragment());
-                    final String tgWebAuthToken = query.getQueryParameter("tgWebAuthToken");
-                    if (tgWebAuthToken == null) {
-                        BulletinFactory.of(sheet.topBulletinContainer, sheet.getResourcesProvider())
-                            .showForError("NO_TOKEN");
-                        return;
-                    }
-
-                    final int dcId = ConnectionsManager.getInstance(account).getCurrentDatacenterId();
-                    final boolean isTest = ConnectionsManager.getInstance(account).isTestBackend();
-                    FileLog.d("wear-auth: sending /token account=" + account
-                            + " dcId=" + dcId + " isTest=" + isTest);
-                    final Context ctx = v.getContext().getApplicationContext();
-                    final byte[] wire;
-                    try {
-                        wire = buildEncryptedTokenWire(session, tgWebAuthToken, dcId, isTest);
-                    } catch (Exception e) {
-                        FileLog.e(e);
-                        BulletinFactory.of(sheet.topBulletinContainer, sheet.getResourcesProvider())
-                            .showForError(e.getMessage());
-                        return;
-                    }
-                    Wearable.getMessageClient(ctx)
-                        .sendMessage(session.originNodeId, PATH_TOKEN, wire)
-                        .addOnSuccessListener(id -> {
-                            FileLog.d("wear-auth: /token delivered to " + session.originNodeId);
-                            button.setLoading(false);
-                            currentSession = null;
-                            cancel();
-                        })
-                        .addOnFailureListener(e -> {
-                            FileLog.e("wear-auth: /token send failed: " + e.getMessage());
-                            button.setLoading(false);
-                        });
-                    sheet.dismiss();
-                } else if (err != null) {
-                    BulletinFactory.of(sheet.topBulletinContainer, sheet.getResourcesProvider())
-                        .showForError(err);
-                } else {
-                    BulletinFactory.of(sheet.topBulletinContainer, sheet.getResourcesProvider())
-                        .showForError("NO_TOKEN");
-                }
-            });
-        });
+        button.setOnClickListener(v -> onEmojiLoginClick(button, account, sheet, v));
     }
 
     private static byte[] buildEncryptedTokenWire(AuthSession session, String token,

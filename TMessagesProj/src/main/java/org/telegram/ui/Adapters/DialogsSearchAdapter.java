@@ -1150,6 +1150,28 @@ public class DialogsSearchAdapter extends RecyclerListView.SelectionAdapter {
 
     int waitingResponseCount;
 
+    public static void J(DialogsSearchAdapter owner, int searchId, String hashtag) {
+        owner.requestHashtagPosts(searchId, hashtag);
+    }
+
+    private void requestHashtagPosts(int searchId, String hashtag) {
+        searchHashtagRunnable = null;
+        if (searchId != lastSearchId) {
+            return;
+        }
+        if (searchHashtagRequest >= 0) {
+            ConnectionsManager.getInstance(currentAccount).cancelRequest(searchHashtagRequest, true);
+        }
+        TLRPC.TL_channels_searchPosts req = new TLRPC.TL_channels_searchPosts();
+        req.flags |= 1;
+        req.hashtag = hashtag;
+        req.limit = 3;
+        req.offset_peer = new TLRPC.TL_inputPeerEmpty();
+        searchHashtagRequest = ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) ->
+            AndroidUtilities.runOnUIThread(() -> lambda$searchDialogs$21(searchId, res, hashtag)));
+    }
+
+
     public void searchDialogs(String text, int folderId, boolean allowPublicPosts) {
         if (text != null && text.equals(lastSearchText) && (folderId == this.folderId || TextUtils.isEmpty(text))) {
             return;
@@ -1354,47 +1376,7 @@ public class DialogsSearchAdapter extends RecyclerListView.SelectionAdapter {
 
             if (finalHashtag != null) {
                 waitingResponseCount++;
-                AndroidUtilities.runOnUIThread(searchHashtagRunnable = () -> {
-                    searchHashtagRunnable = null;
-                    if (searchId != lastSearchId) {
-                        return;
-                    }
-                    if (searchHashtagRequest >= 0) {
-                        ConnectionsManager.getInstance(currentAccount).cancelRequest(searchHashtagRequest, true);
-                    }
-                    TLRPC.TL_channels_searchPosts req = new TLRPC.TL_channels_searchPosts();
-                    req.flags |= 1;
-                    req.hashtag = finalHashtag;
-                    req.limit = 3;
-                    req.offset_peer = new TLRPC.TL_inputPeerEmpty();
-                    searchHashtagRequest = ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
-                        if (searchId != lastSearchId) {
-                            return;
-                        }
-                        if (res instanceof TLRPC.messages_Messages) {
-                            TLRPC.messages_Messages msgs = (TLRPC.messages_Messages) res;
-                            int totalCount = 0;
-                            if (msgs instanceof TLRPC.TL_messages_messages) {
-                                totalCount = ((TLRPC.TL_messages_messages) msgs).messages.size();
-                            } else if (msgs instanceof TLRPC.TL_messages_messagesSlice) {
-                                totalCount = ((TLRPC.TL_messages_messagesSlice) msgs).count;
-                            }
-                            publicPostsTotalCount = totalCount;
-                            publicPostsLastRate = msgs.next_rate;
-                            publicPostsHashtag = finalHashtag;
-                            MessagesController.getInstance(currentAccount).putUsers(msgs.users, false);
-                            MessagesController.getInstance(currentAccount).putChats(msgs.chats, false);
-                            for (int i = 0; i < msgs.messages.size(); ++i) {
-                                TLRPC.Message msg = msgs.messages.get(i);
-                                publicPosts.add(new MessageObject(currentAccount, msg, false, true));
-                            }
-                            if (delegate != null) {
-                                delegate.searchStateChanged(waitingResponseCount > 0, true);
-                            }
-                            notifyDataSetChanged();
-                        }
-                    }));
-                }, 300);
+                AndroidUtilities.runOnUIThread(searchHashtagRunnable = () -> J(this, searchId, finalHashtag), 300);
             }
         }
     }

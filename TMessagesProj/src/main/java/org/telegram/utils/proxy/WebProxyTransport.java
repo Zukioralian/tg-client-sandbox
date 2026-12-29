@@ -26,6 +26,7 @@ import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.ApplicationLoader;
 import org.telegram.messenger.FileLog;
 import org.telegram.ui.Components.ForegroundDetector;
+import org.telegram.ui.Opexgram.eo2;
 
 import java.io.ByteArrayInputStream;
 import java.io.InputStream;
@@ -656,23 +657,30 @@ public final class WebProxyTransport implements ForegroundDetector.Listener {
         }
     }
 
+    public static void g(WebProxyTransport owner, WebView sourceView, eo2 sourceReplyProxy) {
+        owner.onBase64BridgeTimeout(sourceView, sourceReplyProxy);
+    }
+
+    // The DEX and AndroidX proxy types are distinct; the timeout checks identity only.
+    private void onBase64BridgeTimeout(WebView sourceView, Object sourceReplyProxy) {
+        synchronized (lock) {
+            if (stopped || webView != sourceView || replyProxy != sourceReplyProxy || bridgeReady) {
+                return;
+            }
+        }
+        if (base64InstallTimeoutRetried) {
+            FileLog.e("WEB proxy: Base64 bridge installation timed out again; transport stopped");
+            stopInternal();
+        } else {
+            base64InstallTimeoutRetried = true;
+            FileLog.e("WEB proxy: Base64 bridge installation timed out; retrying once");
+            failCarrier();
+        }
+    }
+
     private void installBase64Bridge(WebView sourceView, JavaScriptReplyProxy sourceReplyProxy) {
         // The provider has installed onmessage, but cannot start its session until HELLO.
-        Runnable timeout = () -> {
-            synchronized (lock) {
-                if (stopped || webView != sourceView || replyProxy != sourceReplyProxy || bridgeReady) {
-                    return;
-                }
-            }
-            if (base64InstallTimeoutRetried) {
-                FileLog.e("WEB proxy: Base64 bridge installation timed out again; transport stopped");
-                stopInternal();
-            } else {
-                base64InstallTimeoutRetried = true;
-                FileLog.e("WEB proxy: Base64 bridge installation timed out; retrying once");
-                failCarrier();
-            }
-        };
+        Runnable timeout = () -> onBase64BridgeTimeout(sourceView, sourceReplyProxy);
         AndroidUtilities.runOnUIThread(timeout, 5000);
         try {
             sourceView.evaluateJavascript(BASE64_BRIDGE_SCRIPT, result -> {

@@ -10,7 +10,6 @@ import androidx.car.app.navigation.model.Maneuver;
 import com.google.android.gms.cast.CastDevice;
 import com.google.android.gms.common.api.Scope;
 import com.google.android.gms.common.api.Status;
-import com.google.android.gms.identity.intents.model.UserAddress;
 import com.google.android.gms.maps.model.LatLng;
 import com.google.android.gms.vision.face.internal.client.LandmarkParcel;
 import com.google.android.gms.wallet.MaskedWallet;
@@ -70,7 +69,6 @@ public final class t99 implements Parcelable.Creator {
         String str = null;
         ArrayList arrayList = null;
         ArrayList arrayList2 = null;
-        String str2 = null;
         String str3 = null;
         ArrayList arrayList3 = null;
         String[] strArr = null;
@@ -694,89 +692,7 @@ public final class t99 implements Parcelable.Creator {
                 b09.m(parcel, z33);
                 return new ij9(j, bArr3, bArr4, bArr5);
             case 22:
-                int z34 = b09.z(parcel);
-                int i15 = -1;
-                int i16 = 0;
-                int i17 = 0;
-                int i18 = 0;
-                boolean z35 = false;
-                String str33 = null;
-                String str34 = null;
-                String str35 = null;
-                String str36 = null;
-                String str37 = null;
-                ArrayList arrayList9 = null;
-                String str38 = null;
-                String str39 = null;
-                String str40 = null;
-                byte[] bArr6 = null;
-                String str41 = null;
-                cs9 cs9Var = null;
-                Integer num = null;
-                while (parcel.dataPosition() < z34) {
-                    int readInt22 = parcel.readInt();
-                    switch ((char) readInt22) {
-                        case 2:
-                            str33 = b09.h(parcel, readInt22);
-                            break;
-                        case 3:
-                            str34 = b09.h(parcel, readInt22);
-                            break;
-                        case 4:
-                            str35 = b09.h(parcel, readInt22);
-                            break;
-                        case 5:
-                            str36 = b09.h(parcel, readInt22);
-                            break;
-                        case 6:
-                            str37 = b09.h(parcel, readInt22);
-                            break;
-                        case 7:
-                            i16 = b09.u(parcel, readInt22);
-                            break;
-                        case '\b':
-                            arrayList9 = b09.l(parcel, readInt22, d47.CREATOR);
-                            break;
-                        case '\t':
-                            i17 = b09.u(parcel, readInt22);
-                            break;
-                        case '\n':
-                            i15 = b09.u(parcel, readInt22);
-                            break;
-                        case 11:
-                            str38 = b09.h(parcel, readInt22);
-                            break;
-                        case '\f':
-                            str39 = b09.h(parcel, readInt22);
-                            break;
-                        case '\r':
-                            i18 = b09.u(parcel, readInt22);
-                            break;
-                        case Maneuver.TYPE_ON_RAMP_SLIGHT_RIGHT /* 14 */:
-                            str40 = b09.h(parcel, readInt22);
-                            break;
-                        case Maneuver.TYPE_ON_RAMP_NORMAL_LEFT /* 15 */:
-                            bArr6 = b09.b(parcel, readInt22);
-                            break;
-                        case 16:
-                            str41 = b09.h(parcel, readInt22);
-                            break;
-                        case Maneuver.TYPE_ON_RAMP_SHARP_LEFT /* 17 */:
-                            z35 = b09.n(parcel, readInt22);
-                            break;
-                        case Maneuver.TYPE_ON_RAMP_SHARP_RIGHT /* 18 */:
-                            cs9Var = (cs9) b09.g(parcel, readInt22, cs9.CREATOR);
-                            break;
-                        case Maneuver.TYPE_ON_RAMP_U_TURN_LEFT /* 19 */:
-                            num = b09.v(parcel, readInt22);
-                            break;
-                        default:
-                            b09.y(parcel, readInt22);
-                            break;
-                    }
-                }
-                b09.m(parcel, z34);
-                return new CastDevice(str33, str34, str35, str36, str37, i16, arrayList9, i17, i15, str38, str39, i18, str40, bArr6, str41, z35, cs9Var, num);
+                return CastDevice.CREATOR.createFromParcel(parcel);
             case 23:
                 int z36 = b09.z(parcel);
                 ArrayList arrayList10 = new ArrayList();
@@ -971,72 +887,7 @@ public final class t99 implements Parcelable.Creator {
                 b09.m(parcel, z38);
                 return new bl9(str53, i19, i20, str54, str55, z39, str56, z40, i21);
             case Maneuver.TYPE_FORK_LEFT /* 25 */:
-                int z41 = b09.z(parcel);
-                String str57 = null;
-                String[] strArr3 = null;
-                String str58 = null;
-                me7 me7Var = null;
-                me7 me7Var2 = null;
-                v33[] v33VarArr = null;
-                u44[] u44VarArr = null;
-                UserAddress userAddress = null;
-                UserAddress userAddress2 = null;
-                rl2[] rl2VarArr = null;
-                while (parcel.dataPosition() < z41) {
-                    int readInt25 = parcel.readInt();
-                    switch ((char) readInt25) {
-                        case 2:
-                            str2 = b09.h(parcel, readInt25);
-                            break;
-                        case 3:
-                            str57 = b09.h(parcel, readInt25);
-                            break;
-                        case 4:
-                            strArr3 = b09.i(parcel, readInt25);
-                            break;
-                        case 5:
-                            str58 = b09.h(parcel, readInt25);
-                            break;
-                        case 6:
-                            me7Var = (me7) b09.g(parcel, readInt25, me7.CREATOR);
-                            break;
-                        case 7:
-                            me7Var2 = (me7) b09.g(parcel, readInt25, me7.CREATOR);
-                            break;
-                        case '\b':
-                            v33VarArr = (v33[]) b09.k(parcel, readInt25, v33.CREATOR);
-                            break;
-                        case '\t':
-                            u44VarArr = (u44[]) b09.k(parcel, readInt25, u44.CREATOR);
-                            break;
-                        case '\n':
-                            userAddress = (UserAddress) b09.g(parcel, readInt25, UserAddress.CREATOR);
-                            break;
-                        case 11:
-                            userAddress2 = (UserAddress) b09.g(parcel, readInt25, UserAddress.CREATOR);
-                            break;
-                        case '\f':
-                            rl2VarArr = (rl2[]) b09.k(parcel, readInt25, rl2.CREATOR);
-                            break;
-                        default:
-                            b09.y(parcel, readInt25);
-                            break;
-                    }
-                }
-                b09.m(parcel, z41);
-                MaskedWallet maskedWallet = new MaskedWallet();
-                maskedWallet.a = str2;
-                maskedWallet.b = str57;
-                maskedWallet.c = strArr3;
-                maskedWallet.d = str58;
-                maskedWallet.e = me7Var;
-                maskedWallet.f = me7Var2;
-                maskedWallet.h = v33VarArr;
-                maskedWallet.l = u44VarArr;
-                maskedWallet.n = userAddress;
-                maskedWallet.p = userAddress2;
-                maskedWallet.r = rl2VarArr;
-                return maskedWallet;
+                return MaskedWallet.CREATOR.createFromParcel(parcel);
             case Maneuver.TYPE_FORK_RIGHT /* 26 */:
                 int z42 = b09.z(parcel);
                 while (parcel.dataPosition() < z42) {

@@ -810,53 +810,59 @@ public class BoostsActivity extends GradientHeaderActivity implements Notificati
         defaultItemAnimator.setSupportsChangeAnimations(false);
         defaultItemAnimator.setDelayAnimations(false);
         listView.setItemAnimator(defaultItemAnimator);
-        listView.setOnItemClickListener((view, position) -> {
-            if (view instanceof GiftedUserCell) {
-                GiftedUserCell cell = (GiftedUserCell) view;
-                TL_stories.Boost boost = cell.getBoost();
-                if (boost.giveaway && boost.stars > 0) {
-                    StarsIntroActivity.showBoostsSheet(context, currentAccount, dialogId, boost, getResourceProvider());
-                } else if (((boost.gift || boost.giveaway) && boost.user_id >= 0) || boost.unclaimed) {
-                    TLRPC.TL_payments_checkedGiftCode giftCode = new TLRPC.TL_payments_checkedGiftCode();
-                    giftCode.giveaway_msg_id = boost.giveaway_msg_id;
-                    giftCode.to_id = boost.user_id;
-                    giftCode.from_id = MessagesController.getInstance(UserConfig.selectedAccount).getPeer(-currentChat.id);
-                    giftCode.date = boost.date;
-                    giftCode.via_giveaway = boost.giveaway;
-                    giftCode.days = (boost.expires - boost.date) / 86400;
-                    giftCode.months = (boost.expires - boost.date) / 30 / 86400;
-                    if (boost.unclaimed) {
-                        giftCode.to_id = NO_USER_ID;
-                        giftCode.flags = -1;
-                    } else {
-                        giftCode.boost = boost;
-                    }
-                    new GiftInfoBottomSheet(this, false, true, giftCode, boost.used_gift_slug).show();
-                } else if (boost.giveaway && boost.user_id == NO_USER_ID) {
-                    final Bulletin.LottieLayout layout = new Bulletin.LottieLayout(getParentActivity(), getResourceProvider());
-                    layout.setAnimation(R.raw.chats_infotip, 36, 36);
-                    layout.textView.setText(LocaleController.getString(R.string.BoostingRecipientWillBeSelected));
-                    layout.textView.setSingleLine(false);
-                    layout.textView.setMaxLines(2);
-                    Bulletin.make(this, layout, Bulletin.DURATION_LONG).show();
-                } else if (!boost.gift && !boost.giveaway) {
-                    presentFragment(ProfileActivity.of(cell.getDialogId()));
-                }
-            }
-            if (view instanceof TextCell) {
-                BoostPagerBottomSheet.show(this, dialogId, resourceProvider);
-            }
-            if (view instanceof GiveawayCell) {
-                BoostPagerBottomSheet.show(this, resourceProvider, dialogId, ((GiveawayCell) view).getPrepaidGiveaway());
-            }
-            if (items.get(position).viewType == SHOW_MORE_VIEW_TYPE) {
-                loadUsers(selectedTab == TAB_GIFTS);
-            }
-        });
+        listView.setOnItemClickListener((view, position) -> onListItemClick(context, view, position));
 
         createEmptyView(getContext());
         loadStatistic();
         updateRows(false);
         return rootView;
+    }
+
+    public static void I(BoostsActivity activity, Context context, View view, int position) {
+        activity.onListItemClick(context, view, position);
+    }
+
+    private void onListItemClick(Context context, View view, int position) {
+        if (view instanceof GiftedUserCell) {
+            GiftedUserCell cell = (GiftedUserCell) view;
+            TL_stories.Boost boost = cell.getBoost();
+            if (boost.giveaway && boost.stars > 0) {
+                StarsIntroActivity.showBoostsSheet(context, currentAccount, dialogId, boost, getResourceProvider());
+            } else if (((boost.gift || boost.giveaway) && boost.user_id >= 0) || boost.unclaimed) {
+                TLRPC.TL_payments_checkedGiftCode giftCode = new TLRPC.TL_payments_checkedGiftCode();
+                giftCode.giveaway_msg_id = boost.giveaway_msg_id;
+                giftCode.to_id = boost.user_id;
+                giftCode.from_id = MessagesController.getInstance(UserConfig.selectedAccount).getPeer(-currentChat.id);
+                giftCode.date = boost.date;
+                giftCode.via_giveaway = boost.giveaway;
+                giftCode.days = (boost.expires - boost.date) / 86400;
+                giftCode.months = (boost.expires - boost.date) / 30 / 86400;
+                if (boost.unclaimed) {
+                    giftCode.to_id = NO_USER_ID;
+                    giftCode.flags = -1;
+                } else {
+                    giftCode.boost = boost;
+                }
+                new GiftInfoBottomSheet(this, false, true, giftCode, boost.used_gift_slug).show();
+            } else if (boost.giveaway && boost.user_id == NO_USER_ID) {
+                final Bulletin.LottieLayout layout = new Bulletin.LottieLayout(getParentActivity(), getResourceProvider());
+                layout.setAnimation(R.raw.chats_infotip, 36, 36);
+                layout.textView.setText(LocaleController.getString(R.string.BoostingRecipientWillBeSelected));
+                layout.textView.setSingleLine(false);
+                layout.textView.setMaxLines(2);
+                Bulletin.make(this, layout, Bulletin.DURATION_LONG).show();
+            } else if (!boost.gift && !boost.giveaway) {
+                presentFragment(ProfileActivity.of(cell.getDialogId()));
+            }
+        }
+        if (view instanceof TextCell) {
+            BoostPagerBottomSheet.show(this, dialogId, resourceProvider);
+        }
+        if (view instanceof GiveawayCell) {
+            BoostPagerBottomSheet.show(this, resourceProvider, dialogId, ((GiveawayCell) view).getPrepaidGiveaway());
+        }
+        if (items.get(position).viewType == SHOW_MORE_VIEW_TYPE) {
+            loadUsers(selectedTab == TAB_GIFTS);
+        }
     }
 }

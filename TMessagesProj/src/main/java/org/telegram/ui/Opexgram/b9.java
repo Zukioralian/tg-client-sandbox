@@ -69,7 +69,7 @@ public final /* synthetic */ class b9 implements Runnable {
                 BoostDialogs.f((BulletinFactory) this.d, this.b, (TLRPC.Chat) this.c, (Theme.ResourcesProvider) this.e);
                 return;
             case 2:
-                ((CacheFetcher) this.c).lambda$callCallbacks$3((Pair) this.d, this.e, this.b);
+                CacheFetcher.a((CacheFetcher) this.c, (Pair) this.d, this.e, this.b);
                 return;
             case 3:
                 CameraController.p((CameraController) this.c, this.b, (Exception) this.d, (Runnable) this.e);

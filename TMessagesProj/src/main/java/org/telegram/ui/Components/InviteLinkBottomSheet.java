@@ -160,6 +160,18 @@ public class InviteLinkBottomSheet extends BottomSheet {
     private boolean canEdit = true;
     public boolean isNeedReopen = false;
 
+    public static void k0(InviteLinkBottomSheet owner, TLRPC.User user, BaseFragment fragment) {
+        owner.openUserProfile(user, fragment);
+    }
+
+    private void openUserProfile(TLRPC.User user, BaseFragment fragment) {
+        Bundle bundle = new Bundle();
+        bundle.putLong("user_id", user.id);
+        ProfileActivity profileActivity = new ProfileActivity(bundle);
+        fragment.presentFragment(profileActivity);
+        isNeedReopen = true;
+    }
+
     public InviteLinkBottomSheet(Context context, TLRPC.TL_chatInviteExported invite, TLRPC.ChatFull info, HashMap<Long, TLRPC.User> users, BaseFragment fragment, long chatId, boolean permanent, boolean isChannel) {
         super(context, false);
         this.invite = invite;
@@ -395,13 +407,7 @@ public class InviteLinkBottomSheet extends BottomSheet {
                             showSubscriptionSheet(context, currentAccount, -chatId, invite.subscription_pricing, importer, part, resourcesProvider);
                         }
                     } else {
-                        AndroidUtilities.runOnUIThread(() -> {
-                            Bundle bundle = new Bundle();
-                            bundle.putLong("user_id", user.id);
-                            ProfileActivity profileActivity = new ProfileActivity(bundle);
-                            fragment.presentFragment(profileActivity);
-                            isNeedReopen = true;
-                        }, 100);
+                        AndroidUtilities.runOnUIThread(() -> openUserProfile(user, fragment), 100);
                         dismiss();
                     }
                 }

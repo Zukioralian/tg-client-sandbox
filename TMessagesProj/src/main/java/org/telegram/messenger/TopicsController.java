@@ -656,38 +656,44 @@ public class TopicsController extends BaseController {
             req.offset_topic = offset.topic;
         }
         req.limit = limit;
-        return getConnectionsManager().sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
-            final ArrayList<TLRPC.TL_forumTopic> result = new ArrayList<>();
-            TopicsSearchOffset next = null;
-            int count = 0;
-            if (response instanceof TLRPC.TL_messages_forumTopics) {
-                final TLRPC.TL_messages_forumTopics topics = (TLRPC.TL_messages_forumTopics) response;
-                final LongSparseArray<TLRPC.Message> messagesMap = new LongSparseArray<>();
-                for (int i = 0; i < topics.messages.size(); i++) {
-                    messagesMap.put(topics.messages.get(i).id, topics.messages.get(i));
-                }
-                getMessagesController().putUsers(topics.users, false);
-                getMessagesController().putChats(topics.chats, false);
+        return getConnectionsManager().sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> v(this, response, chatId, onResult)));
+    }
 
-                processTopics(chatId, topics.topics, messagesMap, false, LOAD_TYPE_LOAD_UNKNOWN, -1);
-                getMessagesStorage().saveTopics(-chatId, topicsByChatId.get(chatId), true, true, getConnectionsManager().getCurrentTime());
-                getMessagesStorage().putMessages(topics.messages, false, true, false, 0, false, 0, 0);
-                for (TLRPC.TL_forumTopic topic : topics.topics) {
-                    final TLRPC.TL_forumTopic kept = findTopic(chatId, topic.id);
-                    result.add(kept != null ? kept : topic);
-                }
-                count = topics.count;
-                if (!topics.topics.isEmpty()) {
-                    final TLRPC.TL_forumTopic last = topics.topics.get(topics.topics.size() - 1);
-                    final TLRPC.Message lastMessage = messagesMap.get(last.top_message);
-                    next = new TopicsSearchOffset();
-                    next.date = topics.order_by_create_date ? last.date : lastMessage != null ? lastMessage.date : 0;
-                    next.id = last.top_message;
-                    next.topic = last.id;
-                }
+    public static void v(TopicsController owner, TLObject response, long chatId, Utilities.Callback3<ArrayList<TLRPC.TL_forumTopic>, TopicsSearchOffset, Integer> onResult) {
+        owner.applyTopicSearchResult(response, chatId, onResult);
+    }
+
+    private void applyTopicSearchResult(TLObject response, long chatId, Utilities.Callback3<ArrayList<TLRPC.TL_forumTopic>, TopicsSearchOffset, Integer> onResult) {
+        final ArrayList<TLRPC.TL_forumTopic> result = new ArrayList<>();
+        TopicsSearchOffset next = null;
+        int count = 0;
+        if (response instanceof TLRPC.TL_messages_forumTopics) {
+            final TLRPC.TL_messages_forumTopics topics = (TLRPC.TL_messages_forumTopics) response;
+            final LongSparseArray<TLRPC.Message> messagesMap = new LongSparseArray<>();
+            for (int i = 0; i < topics.messages.size(); i++) {
+                messagesMap.put(topics.messages.get(i).id, topics.messages.get(i));
             }
-            onResult.run(result, next, count);
-        }));
+            getMessagesController().putUsers(topics.users, false);
+            getMessagesController().putChats(topics.chats, false);
+
+            processTopics(chatId, topics.topics, messagesMap, false, LOAD_TYPE_LOAD_UNKNOWN, -1);
+            getMessagesStorage().saveTopics(-chatId, topicsByChatId.get(chatId), true, true, getConnectionsManager().getCurrentTime());
+            getMessagesStorage().putMessages(topics.messages, false, true, false, 0, false, 0, 0);
+            for (TLRPC.TL_forumTopic topic : topics.topics) {
+                final TLRPC.TL_forumTopic kept = findTopic(chatId, topic.id);
+                result.add(kept != null ? kept : topic);
+            }
+            count = topics.count;
+            if (!topics.topics.isEmpty()) {
+                final TLRPC.TL_forumTopic last = topics.topics.get(topics.topics.size() - 1);
+                final TLRPC.Message lastMessage = messagesMap.get(last.top_message);
+                next = new TopicsSearchOffset();
+                next.date = topics.order_by_create_date ? last.date : lastMessage != null ? lastMessage.date : 0;
+                next.id = last.top_message;
+                next.topic = last.id;
+            }
+        }
+        onResult.run(result, next, count);
     }
 
     private void putTopIcons(long chatId, ArrayList<Long> icons) {

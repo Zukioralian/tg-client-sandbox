@@ -328,11 +328,7 @@ public class PostsSearchContainer extends FrameLayout {
                 }
                 listView.adapter.update(true);
                 if (!messages.isEmpty() && !(news ? newsMessagesEndReached : endReached)) {
-                    AndroidUtilities.runOnUIThread(() -> {
-                        if (!(news ? newsMessages : messages).isEmpty() && (!listView.canScrollVertically(1) || isLoadingVisible())) {
-                            load(false);
-                        }
-                    });
+                    AndroidUtilities.runOnUIThread(() -> loadMoreIfNeeded(news, messages));
                 }
 
                 if (pay && paying > 0 && !news) {
@@ -376,6 +372,16 @@ public class PostsSearchContainer extends FrameLayout {
 
         updateEmptyView();
         listView.adapter.update(true);
+    }
+
+    public static void g(PostsSearchContainer owner, boolean news, ArrayList<?> messages) {
+        owner.loadMoreIfNeeded(news, messages);
+    }
+
+    private void loadMoreIfNeeded(boolean news, ArrayList<?> messages) {
+        if (!(news ? newsMessages : messages).isEmpty() && (!listView.canScrollVertically(1) || isLoadingVisible())) {
+            load(false);
+        }
     }
 
     private int reqId = -1;

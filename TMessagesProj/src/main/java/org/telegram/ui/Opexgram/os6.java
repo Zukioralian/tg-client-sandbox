@@ -97,34 +97,34 @@ public final /* synthetic */ class os6 implements Runnable {
             case VoIPService.STATE_REQUESTING /* 14 */:
                 nv6 nv6Var = (nv6) this.c;
                 bv0 bv0Var = (bv0) this.b;
-                sr1 sr1Var = nv6Var.b;
+                ov6 listener = nv6Var.b;
                 String str = et6.a;
-                sr1Var.a.G.L(bv0Var);
+                ((sr1) listener).a.G.L(bv0Var);
                 break;
             case VoIPService.STATE_WAITING_INCOMING /* 15 */:
                 nv6 nv6Var2 = (nv6) this.c;
                 uv6 uv6Var = (uv6) this.b;
-                sr1 sr1Var2 = nv6Var2.b;
+                ov6 listener2 = nv6Var2.b;
                 String str2 = et6.a;
-                xr1 xr1Var = sr1Var2.a;
+                xr1 xr1Var = ((sr1) listener2).a;
                 xr1Var.k0 = uv6Var;
                 xr1Var.m.e(25, new va1(uv6Var));
                 break;
             case 16:
                 nv6 nv6Var3 = (nv6) this.c;
                 Exception exc = (Exception) this.b;
-                sr1 sr1Var3 = nv6Var3.b;
+                ov6 listener3 = nv6Var3.b;
                 String str3 = et6.a;
-                xa1 xa1Var = sr1Var3.a.s;
+                xa1 xa1Var = ((sr1) listener3).a.s;
                 wc K = xa1Var.K();
                 xa1Var.L(K, 1030, new bw0(K, exc, (byte) 16));
                 break;
             case VoIPService.STATE_BUSY /* 17 */:
                 nv6 nv6Var4 = (nv6) this.c;
                 String str4 = (String) this.b;
-                sr1 sr1Var4 = nv6Var4.b;
+                ov6 listener4 = nv6Var4.b;
                 String str5 = et6.a;
-                xa1 xa1Var2 = sr1Var4.a.s;
+                xa1 xa1Var2 = ((sr1) listener4).a.s;
                 wc K2 = xa1Var2.K();
                 xa1Var2.L(K2, 1019, new bw0(K2, str4, (byte) 23));
                 break;

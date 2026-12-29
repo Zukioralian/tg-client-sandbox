@@ -3967,6 +3967,17 @@ public class ArticleViewer extends IArticleViewer implements NotificationCenter.
         openWebpageUrlInternal(url, anchor, progress);
     }
 
+    public static void s0(ArticleViewer viewer, int reqId, Browser.Progress progress) {
+        if (viewer.lastReqId == reqId && viewer.openUrlReqId != 0) {
+            ConnectionsManager.getInstance(viewer.currentAccount).cancelRequest(viewer.openUrlReqId, false);
+            viewer.openUrlReqId = 0;
+        }
+        if (viewer.loadingProgress == progress) {
+            viewer.loadingProgress = null;
+        }
+    }
+
+
     public static void g(ArticleViewer viewer, Browser.Progress progress) {
         if (viewer.sheet != null) {
             viewer.sheet.dismiss(true);
@@ -4050,15 +4061,7 @@ public class ArticleViewer extends IArticleViewer implements NotificationCenter.
             }
         }));
         if (progress != null) {
-            progress.onCancel(() -> {
-                if (lastReqId == reqId && openUrlReqId != 0) {
-                    ConnectionsManager.getInstance(currentAccount).cancelRequest(openUrlReqId, false);
-                    openUrlReqId = 0;
-                }
-                if (loadingProgress == progress) {
-                    loadingProgress = null;
-                }
-            });
+            progress.onCancel(() -> s0(this, reqId, progress));
             progress.init();
         }
 
@@ -5339,6 +5342,49 @@ public class ArticleViewer extends IArticleViewer implements NotificationCenter.
         private TL_iv.PageBlock block;
     }
 
+    public static void i(ArticleViewer viewer, String text, int searchIndex) {
+        viewer.runSearch(text, searchIndex);
+    }
+
+    private void runSearch(String text, int searchIndex) {
+        HashMap<Object, TL_iv.PageBlock> copy = new HashMap<>(pages[0].adapter.textToBlocks);
+        ArrayList<Object> array = new ArrayList<>(pages[0].adapter.textBlocks);
+        searchRunnable = null;
+        Utilities.searchQueue.postRunnable(() -> {
+            ArrayList<SearchResult> results = new ArrayList<>();
+            for (int b = 0, N = array.size(); b < N; b++) {
+                Object object = array.get(b);
+                TL_iv.PageBlock block = copy.get(object);
+                String textToSearchIn = null;
+                if (object instanceof TL_iv.RichText) {
+                    TL_iv.RichText richText = (TL_iv.RichText) object;
+                    CharSequence innerText = getText(pages[0].adapter, null, richText, richText, block, 1000);
+                    if (!TextUtils.isEmpty(innerText)) {
+                        textToSearchIn = innerText.toString().toLowerCase();
+                    }
+                } else if (object instanceof String) {
+                    textToSearchIn = ((String) object).toLowerCase();
+                }
+                if (textToSearchIn != null) {
+                    int startIndex = 0;
+                    int index;
+                    while ((index = textToSearchIn.indexOf(text, startIndex)) >= 0) {
+                        startIndex = index + text.length();
+                        if (index == 0 || AndroidUtilities.isPunctuationCharacter(textToSearchIn.charAt(index - 1))) {
+                            SearchResult result = new SearchResult();
+                            result.index = index;
+                            result.block = block;
+                            result.text = object;
+                            results.add(result);
+                        }
+                    }
+                }
+            }
+            AndroidUtilities.runOnUIThread(() -> lambda$processSearch$48(searchIndex, results, text));
+        });
+    }
+
+
     private void processSearch(final String text) {
         if (searchRunnable != null) {
             AndroidUtilities.cancelRunOnUIThread(searchRunnable);
@@ -5369,52 +5415,7 @@ public class ArticleViewer extends IArticleViewer implements NotificationCenter.
                 updateSearchButtons();
             }
         } else {
-            AndroidUtilities.runOnUIThread(searchRunnable = () -> {
-                HashMap<Object, TL_iv.PageBlock> copy = new HashMap<>(pages[0].adapter.textToBlocks);
-                ArrayList<Object> array = new ArrayList<>(pages[0].adapter.textBlocks);
-                searchRunnable = null;
-                Utilities.searchQueue.postRunnable(() -> {
-                    ArrayList<SearchResult> results = new ArrayList<>();
-                    for (int b = 0, N = array.size(); b < N; b++) {
-                        Object object = array.get(b);
-                        TL_iv.PageBlock block = copy.get(object);
-                        String textToSearchIn = null;
-                        if (object instanceof TL_iv.RichText) {
-                            TL_iv.RichText richText = (TL_iv.RichText) object;
-                            CharSequence innerText = getText(pages[0].adapter, null, richText, richText, block, 1000);
-                            if (!TextUtils.isEmpty(innerText)) {
-                                textToSearchIn = innerText.toString().toLowerCase();
-                            }
-                        } else if (object instanceof String) {
-                            textToSearchIn = ((String) object).toLowerCase();
-                        }
-                        if (textToSearchIn != null) {
-                            int startIndex = 0;
-                            int index;
-                            while ((index = textToSearchIn.indexOf(text, startIndex)) >= 0) {
-                                startIndex = index + text.length();
-                                if (index == 0 || AndroidUtilities.isPunctuationCharacter(textToSearchIn.charAt(index - 1))) {
-                                    SearchResult result = new SearchResult();
-                                    result.index = index;
-                                    result.block = block;
-                                    result.text = object;
-                                    results.add(result);
-                                }
-                            }
-                        }
-                    }
-                    AndroidUtilities.runOnUIThread(() -> {
-                        if (searchIndex == lastSearchIndex) {
-                            showSearchPanel(true);
-                            searchResults = results;
-                            searchText = text;
-                            pages[0].adapter.searchTextOffset.clear();
-                            pages[0].listView.invalidateViews();
-                            scrollToSearchIndex(0);
-                        }
-                    });
-                });
-            }, 400);
+            AndroidUtilities.runOnUIThread(searchRunnable = () -> i(this, text, searchIndex), 400);
         }
     }
 
@@ -6216,6 +6217,13 @@ public class ArticleViewer extends IArticleViewer implements NotificationCenter.
         }));
     }
 
+    public static void p(int currentAccount, TLRPC.TL_chatInviteJoinResultWebView resultWebView, TLRPC.Chat channel) {
+        MessagesController.getInstance(currentAccount).putUsers(resultWebView.users, false);
+        BotGuardHelper.getInstance(currentAccount).openGuardBotWebApp(-channel.id,
+            resultWebView.bot_id, resultWebView.query_id);
+    }
+
+
     public static void joinChannel(int currentAccount, final BlockChannelCell cell, final TLRPC.Chat channel) {
         final TLRPC.TL_channels_joinChannel req = new TLRPC.TL_channels_joinChannel();
         req.channel = MessagesController.getInputChannel(channel);
@@ -6243,11 +6251,7 @@ public class ArticleViewer extends IArticleViewer implements NotificationCenter.
                 MessagesController.getInstance(currentAccount).processUpdates(updates, false);
             } else if (response instanceof TLRPC.TL_chatInviteJoinResultWebView) {
                 TLRPC.TL_chatInviteJoinResultWebView resultWebView = (TLRPC.TL_chatInviteJoinResultWebView) response;
-                AndroidUtilities.runOnUIThread(() -> {
-                    MessagesController.getInstance(currentAccount).putUsers(resultWebView.users, false);
-                    BotGuardHelper.getInstance(currentAccount).openGuardBotWebApp(-channel.id,
-                        resultWebView.bot_id, resultWebView.query_id);
-                });
+                AndroidUtilities.runOnUIThread(() -> p(currentAccount, resultWebView, channel));
                 hasJoinMessage = true; // do not generate join message
             }
 

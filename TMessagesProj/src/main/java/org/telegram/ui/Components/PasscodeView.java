@@ -944,14 +944,7 @@ public class PasscodeView extends FrameLayout implements NotificationCenter.Noti
                             if (progress >= 1f) {
                                 animateBackground(motionBackgroundDrawable);
                             } else {
-                                backgroundSpringQueue.offer(()-> {
-                                    if (next) {
-                                        motionBackgroundDrawable.switchToNextPosition(true);
-                                    } else {
-                                        motionBackgroundDrawable.switchToPrevPosition(true);
-                                    }
-                                    animateBackground(motionBackgroundDrawable);
-                                });
+                                backgroundSpringQueue.offer(() -> runBackgroundStep(next, motionBackgroundDrawable));
                                 backgroundSpringNextQueue.offer(next);
 
                                 List<Runnable> remove = new ArrayList<>();
@@ -988,6 +981,19 @@ public class PasscodeView extends FrameLayout implements NotificationCenter.Noti
             numbersFrameLayout.addView(frameLayout, LayoutHelper.createFrame(BUTTON_SIZE, BUTTON_SIZE, Gravity.TOP | Gravity.LEFT));
         }
         checkFingerprintButton();
+    }
+
+    public static void l(PasscodeView owner, boolean next, MotionBackgroundDrawable motionBackgroundDrawable) {
+        owner.runBackgroundStep(next, motionBackgroundDrawable);
+    }
+
+    private void runBackgroundStep(boolean next, MotionBackgroundDrawable motionBackgroundDrawable) {
+        if (next) {
+            motionBackgroundDrawable.switchToNextPosition(true);
+        } else {
+            motionBackgroundDrawable.switchToPrevPosition(true);
+        }
+        animateBackground(motionBackgroundDrawable);
     }
 
     private void animateBackground(MotionBackgroundDrawable motionBackgroundDrawable) {

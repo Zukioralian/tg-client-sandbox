@@ -678,295 +678,258 @@ public class ChatRightsEditActivity extends BaseFragment implements Notification
         });
         listView.setSectionsDrawBackground(true);
 
-        listView.setOnItemClickListener((view, position) -> {
-            if (!canEdit && (!currentChat.creator || currentType != TYPE_ADMIN || position != anonymousRow)) {
+        listView.setOnItemClickListener((view, position) -> onListItemClick(context, view, position));
+
+        return fragmentView;
+    }
+
+    public static void e(ChatRightsEditActivity activity, Context context, View view, int position) {
+        activity.onListItemClick(context, view, position);
+    }
+
+    private void onListItemClick(Context context, View view, int position) {
+        if (!canEdit && (!currentChat.creator || currentType != TYPE_ADMIN || position != anonymousRow)) {
+            return;
+        }
+        if (position == sendMediaRow) {
+            if (view instanceof TextCheckCell2 && !((TextCheckCell2) view).isEnabled()) {
                 return;
             }
-            if (position == sendMediaRow) {
-                if (view instanceof TextCheckCell2 && !((TextCheckCell2) view).isEnabled()) {
-                    return;
-                }
-                sendMediaExpanded = !sendMediaExpanded;
-                updateRows(false);
-                listViewAdapter.notifyItemChanged(sendMediaRow);
-                if (sendMediaExpanded) {
-                    listViewAdapter.notifyItemRangeInserted(sendMediaRow + 1, 10);
-                } else {
-                    listViewAdapter.notifyItemRangeRemoved(sendMediaRow + 1, 10);
-                }
-                return;
-            } else if (position == channelMessagesRow) {
-                if (view instanceof TextCheckCell2 && !((TextCheckCell2) view).isEnabled()) {
-                    return;
-                }
-                channelMessagesExpanded = !channelMessagesExpanded;
-                updateRows(false);
-                listViewAdapter.notifyItemChanged(channelMessagesRow);
-                if (channelMessagesExpanded) {
-                    listViewAdapter.notifyItemRangeInserted(channelMessagesRow + 1, 3);
-                } else {
-                    listViewAdapter.notifyItemRangeRemoved(channelMessagesRow + 1, 3);
-                }
-                return;
-            } else if (position == channelStoriesRow) {
-                if (view instanceof TextCheckCell2 && !((TextCheckCell2) view).isEnabled()) {
-                    return;
-                }
-                channelStoriesExpanded = !channelStoriesExpanded;
-                updateRows(false);
-                listViewAdapter.notifyItemChanged(channelStoriesRow);
-                if (channelStoriesExpanded) {
-                    listViewAdapter.notifyItemRangeInserted(channelStoriesRow + 1, 3);
-                } else {
-                    listViewAdapter.notifyItemRangeRemoved(channelStoriesRow + 1, 3);
-                }
+            sendMediaExpanded = !sendMediaExpanded;
+            updateRows(false);
+            listViewAdapter.notifyItemChanged(sendMediaRow);
+            if (sendMediaExpanded) {
+                listViewAdapter.notifyItemRangeInserted(sendMediaRow + 1, 10);
+            } else {
+                listViewAdapter.notifyItemRangeRemoved(sendMediaRow + 1, 10);
+            }
+            return;
+        } else if (position == channelMessagesRow) {
+            if (view instanceof TextCheckCell2 && !((TextCheckCell2) view).isEnabled()) {
                 return;
             }
-            if (position == 0) {
-                Bundle args = new Bundle();
-                args.putLong("user_id", currentUser.id);
-                presentFragment(new ProfileActivity(args));
-            } else if (position == removeAdminRow) {
-                if (currentType == TYPE_ADMIN) {
-                    MessagesController.getInstance(currentAccount).setUserAdminRole(chatId, currentUser, new TLRPC.TL_chatAdminRights(), currentRank, isChannel, getFragmentForAlert(0), isAddingNew, false, null, null);
-                    if (delegate != null) {
-                        delegate.didSetRights(0, adminRights, bannedRights, currentRank);
-                    }
-                    finishFragment();
-                } else if (currentType == TYPE_BANNED) {
-                    banning = true;
-                    bannedRights = new TLRPC.TL_chatBannedRights();
-                    bannedRights.view_messages = true;
-                    bannedRights.send_media = true;
-                    bannedRights.send_messages = true;
-                    bannedRights.send_stickers = true;
-                    bannedRights.send_gifs = true;
-                    bannedRights.send_games = true;
-                    bannedRights.send_inline = true;
-                    bannedRights.embed_links = true;
-                    bannedRights.pin_messages = true;
-                    bannedRights.edit_rank = true;
-                    bannedRights.send_reactions = true;
-                    bannedRights.send_polls = true;
-                    bannedRights.invite_users = true;
-                    bannedRights.change_info = true;
-                    bannedRights.manage_topics = true;
-                    bannedRights.until_date = 0;
-                    onDonePressed();
+            channelMessagesExpanded = !channelMessagesExpanded;
+            updateRows(false);
+            listViewAdapter.notifyItemChanged(channelMessagesRow);
+            if (channelMessagesExpanded) {
+                listViewAdapter.notifyItemRangeInserted(channelMessagesRow + 1, 3);
+            } else {
+                listViewAdapter.notifyItemRangeRemoved(channelMessagesRow + 1, 3);
+            }
+            return;
+        } else if (position == channelStoriesRow) {
+            if (view instanceof TextCheckCell2 && !((TextCheckCell2) view).isEnabled()) {
+                return;
+            }
+            channelStoriesExpanded = !channelStoriesExpanded;
+            updateRows(false);
+            listViewAdapter.notifyItemChanged(channelStoriesRow);
+            if (channelStoriesExpanded) {
+                listViewAdapter.notifyItemRangeInserted(channelStoriesRow + 1, 3);
+            } else {
+                listViewAdapter.notifyItemRangeRemoved(channelStoriesRow + 1, 3);
+            }
+            return;
+        }
+        if (position == 0) {
+            Bundle args = new Bundle();
+            args.putLong("user_id", currentUser.id);
+            presentFragment(new ProfileActivity(args));
+        } else if (position == removeAdminRow) {
+            if (currentType == TYPE_ADMIN) {
+                MessagesController.getInstance(currentAccount).setUserAdminRole(chatId, currentUser, new TLRPC.TL_chatAdminRights(), currentRank, isChannel, getFragmentForAlert(0), isAddingNew, false, null, null);
+                if (delegate != null) {
+                    delegate.didSetRights(0, adminRights, bannedRights, currentRank);
                 }
-            } else if (position == transferOwnerRow) {
-                initTransfer(null, null);
-            } else if (position == untilDateRow) {
-                if (getParentActivity() == null) {
-                    return;
+                finishFragment();
+            } else if (currentType == TYPE_BANNED) {
+                banning = true;
+                bannedRights = new TLRPC.TL_chatBannedRights();
+                bannedRights.view_messages = true;
+                bannedRights.send_media = true;
+                bannedRights.send_messages = true;
+                bannedRights.send_stickers = true;
+                bannedRights.send_gifs = true;
+                bannedRights.send_games = true;
+                bannedRights.send_inline = true;
+                bannedRights.embed_links = true;
+                bannedRights.pin_messages = true;
+                bannedRights.edit_rank = true;
+                bannedRights.send_reactions = true;
+                bannedRights.send_polls = true;
+                bannedRights.invite_users = true;
+                bannedRights.change_info = true;
+                bannedRights.manage_topics = true;
+                bannedRights.until_date = 0;
+                onDonePressed();
+            }
+        } else if (position == transferOwnerRow) {
+            initTransfer(null, null);
+        } else if (position == untilDateRow) {
+            if (getParentActivity() == null) {
+                return;
+            }
+            BottomSheet.Builder builder = new BottomSheet.Builder(context);
+            builder.setApplyTopPadding(false);
+
+            LinearLayout linearLayout = new LinearLayout(context);
+            linearLayout.setOrientation(LinearLayout.VERTICAL);
+
+            HeaderCell headerCell = new HeaderCell(context, Theme.key_dialogTextBlue2, 23, 15, false);
+            headerCell.setHeight(47);
+            headerCell.setText(LocaleController.getString(R.string.UserRestrictionsDuration));
+            linearLayout.addView(headerCell);
+
+            LinearLayout linearLayoutInviteContainer = new LinearLayout(context);
+            linearLayoutInviteContainer.setOrientation(LinearLayout.VERTICAL);
+            linearLayout.addView(linearLayoutInviteContainer, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT));
+
+            BottomSheet.BottomSheetCell[] buttons = new BottomSheet.BottomSheetCell[5];
+
+            for (int a = 0; a < buttons.length; a++) {
+                buttons[a] = new BottomSheet.BottomSheetCell(context, 0);
+                buttons[a].setPadding(AndroidUtilities.dp(7), 0, AndroidUtilities.dp(7), 0);
+                buttons[a].setTag(a);
+                buttons[a].setBackgroundDrawable(Theme.getSelectorDrawable(false));
+                String text;
+                switch (a) {
+                    case 0:
+                        text = LocaleController.getString(R.string.UserRestrictionsUntilForever);
+                        break;
+                    case 1:
+                        text = LocaleController.formatPluralString("Days", 1);
+                        break;
+                    case 2:
+                        text = LocaleController.formatPluralString("Weeks", 1);
+                        break;
+                    case 3:
+                        text = LocaleController.formatPluralString("Months", 1);
+                        break;
+                    case 4:
+                    default:
+                        text = LocaleController.getString(R.string.UserRestrictionsCustom);
+                        break;
                 }
-                BottomSheet.Builder builder = new BottomSheet.Builder(context);
-                builder.setApplyTopPadding(false);
-
-                LinearLayout linearLayout = new LinearLayout(context);
-                linearLayout.setOrientation(LinearLayout.VERTICAL);
-
-                HeaderCell headerCell = new HeaderCell(context, Theme.key_dialogTextBlue2, 23, 15, false);
-                headerCell.setHeight(47);
-                headerCell.setText(LocaleController.getString(R.string.UserRestrictionsDuration));
-                linearLayout.addView(headerCell);
-
-                LinearLayout linearLayoutInviteContainer = new LinearLayout(context);
-                linearLayoutInviteContainer.setOrientation(LinearLayout.VERTICAL);
-                linearLayout.addView(linearLayoutInviteContainer, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT));
-
-                BottomSheet.BottomSheetCell[] buttons = new BottomSheet.BottomSheetCell[5];
-
-                for (int a = 0; a < buttons.length; a++) {
-                    buttons[a] = new BottomSheet.BottomSheetCell(context, 0);
-                    buttons[a].setPadding(AndroidUtilities.dp(7), 0, AndroidUtilities.dp(7), 0);
-                    buttons[a].setTag(a);
-                    buttons[a].setBackgroundDrawable(Theme.getSelectorDrawable(false));
-                    String text;
-                    switch (a) {
+                buttons[a].setTextAndIcon(text, 0);
+                linearLayoutInviteContainer.addView(buttons[a], LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT));
+                buttons[a].setOnClickListener(v2 -> {
+                    Integer tag = (Integer) v2.getTag();
+                    switch (tag) {
                         case 0:
-                            text = LocaleController.getString(R.string.UserRestrictionsUntilForever);
+                            bannedRights.until_date = 0;
+                            listViewAdapter.notifyItemChanged(untilDateRow);
                             break;
                         case 1:
-                            text = LocaleController.formatPluralString("Days", 1);
+                            bannedRights.until_date = ConnectionsManager.getInstance(currentAccount).getCurrentTime() + 60 * 60 * 24;
+                            listViewAdapter.notifyItemChanged(untilDateRow);
                             break;
                         case 2:
-                            text = LocaleController.formatPluralString("Weeks", 1);
+                            bannedRights.until_date = ConnectionsManager.getInstance(currentAccount).getCurrentTime() + 60 * 60 * 24 * 7;
+                            listViewAdapter.notifyItemChanged(untilDateRow);
                             break;
                         case 3:
-                            text = LocaleController.formatPluralString("Months", 1);
+                            bannedRights.until_date = ConnectionsManager.getInstance(currentAccount).getCurrentTime() + 60 * 60 * 24 * 30;
+                            listViewAdapter.notifyItemChanged(untilDateRow);
                             break;
-                        case 4:
-                        default:
-                            text = LocaleController.getString(R.string.UserRestrictionsCustom);
-                            break;
-                    }
-                    buttons[a].setTextAndIcon(text, 0);
-                    linearLayoutInviteContainer.addView(buttons[a], LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT));
-                    buttons[a].setOnClickListener(v2 -> {
-                        Integer tag = (Integer) v2.getTag();
-                        switch (tag) {
-                            case 0:
-                                bannedRights.until_date = 0;
-                                listViewAdapter.notifyItemChanged(untilDateRow);
-                                break;
-                            case 1:
-                                bannedRights.until_date = ConnectionsManager.getInstance(currentAccount).getCurrentTime() + 60 * 60 * 24;
-                                listViewAdapter.notifyItemChanged(untilDateRow);
-                                break;
-                            case 2:
-                                bannedRights.until_date = ConnectionsManager.getInstance(currentAccount).getCurrentTime() + 60 * 60 * 24 * 7;
-                                listViewAdapter.notifyItemChanged(untilDateRow);
-                                break;
-                            case 3:
-                                bannedRights.until_date = ConnectionsManager.getInstance(currentAccount).getCurrentTime() + 60 * 60 * 24 * 30;
-                                listViewAdapter.notifyItemChanged(untilDateRow);
-                                break;
-                            case 4: {
-                                Calendar calendar = Calendar.getInstance();
-                                int year = calendar.get(Calendar.YEAR);
-                                int monthOfYear = calendar.get(Calendar.MONTH);
-                                int dayOfMonth = calendar.get(Calendar.DAY_OF_MONTH);
-                                try {
-                                    DatePickerDialog dialog = new DatePickerDialog(getParentActivity(), (view1, year1, month, dayOfMonth1) -> {
-                                        Calendar calendar1 = Calendar.getInstance();
-                                        calendar1.clear();
-                                        calendar1.set(year1, month, dayOfMonth1);
-                                        final int time = (int) (calendar1.getTime().getTime() / 1000);
-                                        try {
-                                            TimePickerDialog dialog13 = new TimePickerDialog(getParentActivity(), (view11, hourOfDay, minute) -> {
-                                                bannedRights.until_date = time + hourOfDay * 3600 + minute * 60;
-                                                listViewAdapter.notifyItemChanged(untilDateRow);
-                                            }, 0, 0, true);
-                                            dialog13.setButton(DialogInterface.BUTTON_POSITIVE, LocaleController.getString(R.string.Set), dialog13);
-                                            dialog13.setButton(DialogInterface.BUTTON_NEGATIVE, LocaleController.getString(R.string.Cancel), (dialog131, which) -> {
+                        case 4: {
+                            Calendar calendar = Calendar.getInstance();
+                            int year = calendar.get(Calendar.YEAR);
+                            int monthOfYear = calendar.get(Calendar.MONTH);
+                            int dayOfMonth = calendar.get(Calendar.DAY_OF_MONTH);
+                            try {
+                                DatePickerDialog dialog = new DatePickerDialog(getParentActivity(), (view1, year1, month, dayOfMonth1) -> {
+                                    Calendar calendar1 = Calendar.getInstance();
+                                    calendar1.clear();
+                                    calendar1.set(year1, month, dayOfMonth1);
+                                    final int time = (int) (calendar1.getTime().getTime() / 1000);
+                                    try {
+                                        TimePickerDialog dialog13 = new TimePickerDialog(getParentActivity(), (view11, hourOfDay, minute) -> {
+                                            bannedRights.until_date = time + hourOfDay * 3600 + minute * 60;
+                                            listViewAdapter.notifyItemChanged(untilDateRow);
+                                        }, 0, 0, true);
+                                        dialog13.setButton(DialogInterface.BUTTON_POSITIVE, LocaleController.getString(R.string.Set), dialog13);
+                                        dialog13.setButton(DialogInterface.BUTTON_NEGATIVE, LocaleController.getString(R.string.Cancel), (dialog131, which) -> {
 
-                                            });
-                                            showDialog(dialog13);
-                                        } catch (Exception e) {
-                                            FileLog.e(e);
-                                        }
-                                    }, year, monthOfYear, dayOfMonth);
-
-                                    final DatePicker datePicker = dialog.getDatePicker();
-
-                                    Calendar date = Calendar.getInstance();
-                                    date.setTimeInMillis(System.currentTimeMillis());
-                                    date.set(Calendar.HOUR_OF_DAY, date.getMinimum(Calendar.HOUR_OF_DAY));
-                                    date.set(Calendar.MINUTE, date.getMinimum(Calendar.MINUTE));
-                                    date.set(Calendar.SECOND, date.getMinimum(Calendar.SECOND));
-                                    date.set(Calendar.MILLISECOND, date.getMinimum(Calendar.MILLISECOND));
-                                    datePicker.setMinDate(date.getTimeInMillis());
-
-                                    date.setTimeInMillis(System.currentTimeMillis() + 31536000000L);
-                                    date.set(Calendar.HOUR_OF_DAY, date.getMaximum(Calendar.HOUR_OF_DAY));
-                                    date.set(Calendar.MINUTE, date.getMaximum(Calendar.MINUTE));
-                                    date.set(Calendar.SECOND, date.getMaximum(Calendar.SECOND));
-                                    date.set(Calendar.MILLISECOND, date.getMaximum(Calendar.MILLISECOND));
-                                    datePicker.setMaxDate(date.getTimeInMillis());
-
-                                    dialog.setButton(DialogInterface.BUTTON_POSITIVE, LocaleController.getString(R.string.Set), dialog);
-                                    dialog.setButton(DialogInterface.BUTTON_NEGATIVE, LocaleController.getString(R.string.Cancel), (dialog1, which) -> {
-
-                                    });
-                                    if (Build.VERSION.SDK_INT >= 21) {
-                                        dialog.setOnShowListener(dialog12 -> {
-                                            int count = datePicker.getChildCount();
-                                            for (int b = 0; b < count; b++) {
-                                                View child = datePicker.getChildAt(b);
-                                                ViewGroup.LayoutParams layoutParams = child.getLayoutParams();
-                                                layoutParams.width = LayoutHelper.MATCH_PARENT;
-                                                child.setLayoutParams(layoutParams);
-                                            }
                                         });
+                                        showDialog(dialog13);
+                                    } catch (Exception e) {
+                                        FileLog.e(e);
                                     }
-                                    showDialog(dialog);
-                                } catch (Exception e) {
-                                    FileLog.e(e);
+                                }, year, monthOfYear, dayOfMonth);
+
+                                final DatePicker datePicker = dialog.getDatePicker();
+
+                                Calendar date = Calendar.getInstance();
+                                date.setTimeInMillis(System.currentTimeMillis());
+                                date.set(Calendar.HOUR_OF_DAY, date.getMinimum(Calendar.HOUR_OF_DAY));
+                                date.set(Calendar.MINUTE, date.getMinimum(Calendar.MINUTE));
+                                date.set(Calendar.SECOND, date.getMinimum(Calendar.SECOND));
+                                date.set(Calendar.MILLISECOND, date.getMinimum(Calendar.MILLISECOND));
+                                datePicker.setMinDate(date.getTimeInMillis());
+
+                                date.setTimeInMillis(System.currentTimeMillis() + 31536000000L);
+                                date.set(Calendar.HOUR_OF_DAY, date.getMaximum(Calendar.HOUR_OF_DAY));
+                                date.set(Calendar.MINUTE, date.getMaximum(Calendar.MINUTE));
+                                date.set(Calendar.SECOND, date.getMaximum(Calendar.SECOND));
+                                date.set(Calendar.MILLISECOND, date.getMaximum(Calendar.MILLISECOND));
+                                datePicker.setMaxDate(date.getTimeInMillis());
+
+                                dialog.setButton(DialogInterface.BUTTON_POSITIVE, LocaleController.getString(R.string.Set), dialog);
+                                dialog.setButton(DialogInterface.BUTTON_NEGATIVE, LocaleController.getString(R.string.Cancel), (dialog1, which) -> {
+
+                                });
+                                if (Build.VERSION.SDK_INT >= 21) {
+                                    dialog.setOnShowListener(dialog12 -> {
+                                        int count = datePicker.getChildCount();
+                                        for (int b = 0; b < count; b++) {
+                                            View child = datePicker.getChildAt(b);
+                                            ViewGroup.LayoutParams layoutParams = child.getLayoutParams();
+                                            layoutParams.width = LayoutHelper.MATCH_PARENT;
+                                            child.setLayoutParams(layoutParams);
+                                        }
+                                    });
                                 }
-                                break;
+                                showDialog(dialog);
+                            } catch (Exception e) {
+                                FileLog.e(e);
                             }
+                            break;
                         }
-                        builder.getDismissRunnable().run();
-                    });
+                    }
+                    builder.getDismissRunnable().run();
+                });
+            }
+            builder.setCustomView(linearLayout);
+            showDialog(builder.create());
+        } else if (view instanceof CheckBoxCell) {
+            CheckBoxCell checkBoxCell = (CheckBoxCell) view;
+            if (position == channelPostMessagesRow || position == channelEditMessagesRow || position == channelDeleteMessagesRow) {
+                boolean value;
+                if (position == channelPostMessagesRow) {
+                    value = adminRights.post_messages = !adminRights.post_messages;
+                } else if (position == channelEditMessagesRow) {
+                    value = adminRights.edit_messages = !adminRights.edit_messages;
+                } else {
+                    value = adminRights.delete_messages = !adminRights.delete_messages;
                 }
-                builder.setCustomView(linearLayout);
-                showDialog(builder.create());
-            } else if (view instanceof CheckBoxCell) {
-                CheckBoxCell checkBoxCell = (CheckBoxCell) view;
-                if (position == channelPostMessagesRow || position == channelEditMessagesRow || position == channelDeleteMessagesRow) {
-                    boolean value;
-                    if (position == channelPostMessagesRow) {
-                        value = adminRights.post_messages = !adminRights.post_messages;
-                    } else if (position == channelEditMessagesRow) {
-                        value = adminRights.edit_messages = !adminRights.edit_messages;
-                    } else {
-                        value = adminRights.delete_messages = !adminRights.delete_messages;
-                    }
-                    listViewAdapter.notifyItemChanged(channelMessagesRow);
-                    checkBoxCell.setChecked(value, true);
-                } else if (position == channelPostStoriesRow || position == channelEditStoriesRow || position == channelDeleteStoriesRow) {
-                    boolean value;
-                    if (position == channelPostStoriesRow) {
-                        value = adminRights.post_stories = !adminRights.post_stories;
-                    } else if (position == channelEditStoriesRow) {
-                        value = adminRights.edit_stories = !adminRights.edit_stories;
-                    } else {
-                        value = adminRights.delete_stories = !adminRights.delete_stories;
-                    }
-                    listViewAdapter.notifyItemChanged(channelStoriesRow);
-                    checkBoxCell.setChecked(value, true);
-                } else if (currentType == TYPE_BANNED && bannedRights != null) {
-                    boolean disabled = !checkBoxCell.isChecked();
-                    boolean value = false;
-
-                    if (checkBoxCell.hasIcon()) {
-                        if (currentType != TYPE_ADD_BOT) {
-                            new AlertDialog.Builder(getParentActivity())
-                                    .setTitle(LocaleController.getString(R.string.UserRestrictionsCantModify))
-                                    .setMessage(LocaleController.getString(R.string.UserRestrictionsCantModifyDisabled))
-                                    .setPositiveButton(LocaleController.getString(R.string.OK), null)
-                                    .create()
-                                    .show();
-                        }
-                        return;
-                    }
-
-                    if (position == sendPhotosRow) {
-                        value = bannedRights.send_photos = !bannedRights.send_photos;
-                    } else if (position == sendVideosRow) {
-                        value = bannedRights.send_videos = !bannedRights.send_videos;
-                    } else if (position == sendMusicRow) {
-                        value = bannedRights.send_audios = !bannedRights.send_audios;
-                    } else if (position == sendReactionsRow) {
-                        value = bannedRights.send_reactions = !bannedRights.send_reactions;
-                    } else if (position == sendFilesRow) {
-                        value = bannedRights.send_docs = !bannedRights.send_docs;
-                    } else if (position == sendRoundRow) {
-                        value = bannedRights.send_roundvideos = !bannedRights.send_roundvideos;
-                    } else if (position == sendVoiceRow) {
-                        value = bannedRights.send_voices = !bannedRights.send_voices;
-                    } else if (position == sendStickersRow) {
-                        value = bannedRights.send_stickers = bannedRights.send_games = bannedRights.send_gifs = bannedRights.send_inline = !bannedRights.send_stickers;
-                    } else if (position == embedLinksRow) {
-                        if (bannedRights.send_plain || defaultBannedRights.send_plain) {
-                            View senMessagesView = linearLayoutManager.findViewByPosition(sendMessagesRow);
-                            if (senMessagesView != null) {
-                                AndroidUtilities.shakeViewSpring(senMessagesView);
-                                BotWebViewVibrationEffect.APP_ERROR.vibrate();
-                                return;
-                            }
-                        }
-                        value = bannedRights.embed_links = !bannedRights.embed_links;
-                    } else if (position == sendPollsRow) {
-                        value = bannedRights.send_polls = !bannedRights.send_polls;
-                    }
-                    listViewAdapter.notifyItemChanged(sendMediaRow);
-                    checkBoxCell.setChecked(!value, true);
+                listViewAdapter.notifyItemChanged(channelMessagesRow);
+                checkBoxCell.setChecked(value, true);
+            } else if (position == channelPostStoriesRow || position == channelEditStoriesRow || position == channelDeleteStoriesRow) {
+                boolean value;
+                if (position == channelPostStoriesRow) {
+                    value = adminRights.post_stories = !adminRights.post_stories;
+                } else if (position == channelEditStoriesRow) {
+                    value = adminRights.edit_stories = !adminRights.edit_stories;
+                } else {
+                    value = adminRights.delete_stories = !adminRights.delete_stories;
                 }
-            } else if (view instanceof TextCheckCell2) {
-                TextCheckCell2 checkCell = (TextCheckCell2) view;
-                if (checkCell.hasIcon()) {
+                listViewAdapter.notifyItemChanged(channelStoriesRow);
+                checkBoxCell.setChecked(value, true);
+            } else if (currentType == TYPE_BANNED && bannedRights != null) {
+                boolean disabled = !checkBoxCell.isChecked();
+                boolean value = false;
+
+                if (checkBoxCell.hasIcon()) {
                     if (currentType != TYPE_ADD_BOT) {
                         new AlertDialog.Builder(getParentActivity())
                                 .setTitle(LocaleController.getString(R.string.UserRestrictionsCantModify))
@@ -978,133 +941,176 @@ public class ChatRightsEditActivity extends BaseFragment implements Notification
                     return;
                 }
 
-                if (!checkCell.isEnabled()) {
-                    if ((currentType == TYPE_ADD_BOT || currentType == TYPE_ADMIN) && (
-                        position == changeInfoRow && defaultBannedRights != null && !defaultBannedRights.change_info ||
-                        position == pinMessagesRow && defaultBannedRights != null && !defaultBannedRights.pin_messages ||
-                        position == editTagsRow && defaultBannedRights != null && !defaultBannedRights.edit_rank
-                    )) {
-                        new AlertDialog.Builder(getParentActivity())
-                                .setTitle(LocaleController.getString(R.string.UserRestrictionsCantModify))
-                                .setMessage(LocaleController.getString(R.string.UserRestrictionsCantModifyEnabled))
-                                .setPositiveButton(LocaleController.getString(R.string.OK), null)
-                                .create()
-                                .show();
+                if (position == sendPhotosRow) {
+                    value = bannedRights.send_photos = !bannedRights.send_photos;
+                } else if (position == sendVideosRow) {
+                    value = bannedRights.send_videos = !bannedRights.send_videos;
+                } else if (position == sendMusicRow) {
+                    value = bannedRights.send_audios = !bannedRights.send_audios;
+                } else if (position == sendReactionsRow) {
+                    value = bannedRights.send_reactions = !bannedRights.send_reactions;
+                } else if (position == sendFilesRow) {
+                    value = bannedRights.send_docs = !bannedRights.send_docs;
+                } else if (position == sendRoundRow) {
+                    value = bannedRights.send_roundvideos = !bannedRights.send_roundvideos;
+                } else if (position == sendVoiceRow) {
+                    value = bannedRights.send_voices = !bannedRights.send_voices;
+                } else if (position == sendStickersRow) {
+                    value = bannedRights.send_stickers = bannedRights.send_games = bannedRights.send_gifs = bannedRights.send_inline = !bannedRights.send_stickers;
+                } else if (position == embedLinksRow) {
+                    if (bannedRights.send_plain || defaultBannedRights.send_plain) {
+                        View senMessagesView = linearLayoutManager.findViewByPosition(sendMessagesRow);
+                        if (senMessagesView != null) {
+                            AndroidUtilities.shakeViewSpring(senMessagesView);
+                            BotWebViewVibrationEffect.APP_ERROR.vibrate();
+                            return;
+                        }
                     }
-                    return;
+                    value = bannedRights.embed_links = !bannedRights.embed_links;
+                } else if (position == sendPollsRow) {
+                    value = bannedRights.send_polls = !bannedRights.send_polls;
                 }
-                if (currentType != TYPE_ADD_BOT && position != guardBotRow) {
-                    checkCell.setChecked(!checkCell.isChecked());
+                listViewAdapter.notifyItemChanged(sendMediaRow);
+                checkBoxCell.setChecked(!value, true);
+            }
+        } else if (view instanceof TextCheckCell2) {
+            TextCheckCell2 checkCell = (TextCheckCell2) view;
+            if (checkCell.hasIcon()) {
+                if (currentType != TYPE_ADD_BOT) {
+                    new AlertDialog.Builder(getParentActivity())
+                            .setTitle(LocaleController.getString(R.string.UserRestrictionsCantModify))
+                            .setMessage(LocaleController.getString(R.string.UserRestrictionsCantModifyDisabled))
+                            .setPositiveButton(LocaleController.getString(R.string.OK), null)
+                            .create()
+                            .show();
                 }
-                boolean value = checkCell.isChecked();
-                if (position == manageRow) {
-                    value = asAdmin = !asAdmin;
-                    updateAsAdmin(true);
-                } else if (position == changeInfoRow) {
-                    if (currentType == TYPE_ADMIN || currentType == TYPE_ADD_BOT) {
-                        value = adminRights.change_info = !adminRights.change_info;
-                    } else {
-                        value = bannedRights.change_info = !bannedRights.change_info;
-                    }
-                } else if (position == postMessagesRow) {
-                    value = adminRights.post_messages = !adminRights.post_messages;
-                } else if (position == guardBotRow) {
-                    final boolean newValue = !value;
+                return;
+            }
 
-                    final String botName = DialogObject.getShortName(currentUser);
-                    final String title = getString(R.string.ApproveNewMembersTitle);
-                    final String button = getString(newValue ? R.string.ApproveNewMembersEnable : R.string.ApproveNewMembersDisable);
-                    final CharSequence message = AndroidUtilities.replaceTags(formatString(!newValue ?
-                        (isChannel ? R.string.ApproveNewMembersDisabledMessageChannel : R.string.ApproveNewMembersDisabledMessageGroup) :
-                        (isChannel ? R.string.ApproveNewMembersMessageChannel : R.string.ApproveNewMembersMessageGroup), botName));
-                    final long newGuardBotId = newValue ? currentUser.id : 0;
+            if (!checkCell.isEnabled()) {
+                if ((currentType == TYPE_ADD_BOT || currentType == TYPE_ADMIN) && (
+                    position == changeInfoRow && defaultBannedRights != null && !defaultBannedRights.change_info ||
+                    position == pinMessagesRow && defaultBannedRights != null && !defaultBannedRights.pin_messages ||
+                    position == editTagsRow && defaultBannedRights != null && !defaultBannedRights.edit_rank
+                )) {
+                    new AlertDialog.Builder(getParentActivity())
+                            .setTitle(LocaleController.getString(R.string.UserRestrictionsCantModify))
+                            .setMessage(LocaleController.getString(R.string.UserRestrictionsCantModifyEnabled))
+                            .setPositiveButton(LocaleController.getString(R.string.OK), null)
+                            .create()
+                            .show();
+                }
+                return;
+            }
+            if (currentType != TYPE_ADD_BOT && position != guardBotRow) {
+                checkCell.setChecked(!checkCell.isChecked());
+            }
+            boolean value = checkCell.isChecked();
+            if (position == manageRow) {
+                value = asAdmin = !asAdmin;
+                updateAsAdmin(true);
+            } else if (position == changeInfoRow) {
+                if (currentType == TYPE_ADMIN || currentType == TYPE_ADD_BOT) {
+                    value = adminRights.change_info = !adminRights.change_info;
+                } else {
+                    value = bannedRights.change_info = !bannedRights.change_info;
+                }
+            } else if (position == postMessagesRow) {
+                value = adminRights.post_messages = !adminRights.post_messages;
+            } else if (position == guardBotRow) {
+                final boolean newValue = !value;
 
-                    AlertsCreator.showSimpleConfirmAlert(this, title, message, button, false, () -> {
-                        final long currentGuardBotId = chatInfo != null ? chatInfo.guard_bot_id : 0;
-                        final TLRPC.User currentGuardBot = currentGuardBotId != 0 ? getMessagesController().getUser(currentGuardBotId) : null;
-                        if (currentGuardBot != null && newGuardBotId != 0 && currentGuardBot.id != newGuardBotId) {
-                            GuardBotReplaceSheet.show(getContext(), resourceProvider, currentAccount, currentGuardBot, currentUser, () -> {
-                                guardBotIdToSet = newGuardBotId;
-                                hasGuardBotToSet = true;
-                                checkGuardBotRow();
-                            });
-                        } else {
+                final String botName = DialogObject.getShortName(currentUser);
+                final String title = getString(R.string.ApproveNewMembersTitle);
+                final String button = getString(newValue ? R.string.ApproveNewMembersEnable : R.string.ApproveNewMembersDisable);
+                final CharSequence message = AndroidUtilities.replaceTags(formatString(!newValue ?
+                    (isChannel ? R.string.ApproveNewMembersDisabledMessageChannel : R.string.ApproveNewMembersDisabledMessageGroup) :
+                    (isChannel ? R.string.ApproveNewMembersMessageChannel : R.string.ApproveNewMembersMessageGroup), botName));
+                final long newGuardBotId = newValue ? currentUser.id : 0;
+
+                AlertsCreator.showSimpleConfirmAlert(this, title, message, button, false, () -> {
+                    final long currentGuardBotId = chatInfo != null ? chatInfo.guard_bot_id : 0;
+                    final TLRPC.User currentGuardBot = currentGuardBotId != 0 ? getMessagesController().getUser(currentGuardBotId) : null;
+                    if (currentGuardBot != null && newGuardBotId != 0 && currentGuardBot.id != newGuardBotId) {
+                        GuardBotReplaceSheet.show(getContext(), resourceProvider, currentAccount, currentGuardBot, currentUser, () -> {
                             guardBotIdToSet = newGuardBotId;
                             hasGuardBotToSet = true;
                             checkGuardBotRow();
-                        }
-                    });
-                } else if (position == manageWelcomeRow) {
-                    value = adminRights.manage_welcome_messages = !adminRights.manage_welcome_messages;
-                } else if (position == manageDirectRow) {
-                    value = adminRights.manage_direct_messages = !adminRights.manage_direct_messages;
-                } else if (position == editMesagesRow) {
-                    value = adminRights.edit_messages = !adminRights.edit_messages;
-                } else if (position == deleteMessagesRow) {
-                    value = adminRights.delete_messages = !adminRights.delete_messages;
-                } else if (position == addAdminsRow) {
-                    value = adminRights.add_admins = !adminRights.add_admins;
-                } else if (position == anonymousRow) {
-                    value = adminRights.anonymous = !adminRights.anonymous;
-                } else if (position == banUsersRow) {
-                    value = adminRights.ban_users = !adminRights.ban_users;
-                } else if (position == startVoiceChatRow) {
-                    value = adminRights.manage_call = !adminRights.manage_call;
-                } else if (position == manageTopicsRow) {
-                    if (currentType == TYPE_ADMIN || currentType == TYPE_ADD_BOT) {
-                        value = adminRights.manage_topics = !adminRights.manage_topics;
+                        });
                     } else {
-                        value = bannedRights.manage_topics = !bannedRights.manage_topics;
+                        guardBotIdToSet = newGuardBotId;
+                        hasGuardBotToSet = true;
+                        checkGuardBotRow();
                     }
-                } else if (position == manageLinkedPeersRow) {
-                    if (currentType == TYPE_ADMIN || currentType == TYPE_ADD_BOT) {
-                        value = adminRights.manage_linked_peers = !adminRights.manage_linked_peers;
-                    } else {
-                        value = bannedRights.manage_linked_peers = !bannedRights.manage_linked_peers;
-                    }
-                } else if (position == addUsersRow) {
-                    if (currentType == TYPE_ADMIN || currentType == TYPE_ADD_BOT) {
-                        value = adminRights.invite_users = !adminRights.invite_users;
-                    } else {
-                        value = bannedRights.invite_users = !bannedRights.invite_users;
-                    }
-                } else if (position == pinMessagesRow) {
-                    if (currentType == TYPE_ADMIN || currentType == TYPE_ADD_BOT) {
-                        value = adminRights.pin_messages = !adminRights.pin_messages;
-                    } else {
-                        value = bannedRights.pin_messages = !bannedRights.pin_messages;
-                    }
-                } else if (position == editTagsRow) {
-                    if (currentType == TYPE_ADMIN || currentType == TYPE_ADD_BOT) {
-                        value = adminRights.manage_ranks = !adminRights.manage_ranks;
-                    } else {
-                        value = bannedRights.edit_rank = !bannedRights.edit_rank;
-                    }
-                } else if (currentType == TYPE_BANNED && bannedRights != null) {
-                    boolean disabled = !checkCell.isChecked();
-                    if (position == sendMessagesRow) {
-                        value = bannedRights.send_plain = !bannedRights.send_plain;
-                    }
-                    if (!disabled) {
-                        if ((!bannedRights.send_plain || !bannedRights.embed_links || !bannedRights.send_inline || !bannedRights.send_photos || !bannedRights.send_videos || !bannedRights.send_audios || !bannedRights.send_docs || !bannedRights.send_voices || !bannedRights.send_roundvideos || !bannedRights.send_polls || !bannedRights.send_reactions) && bannedRights.view_messages) {
-                            bannedRights.view_messages = false;
-                        }
-                    }
-                    if (embedLinksRow >= 0) {
-                        listViewAdapter.notifyItemChanged(embedLinksRow);
-                    }
-                    if (sendMediaRow >= 0) {
-                        listViewAdapter.notifyItemChanged(sendMediaRow);
+                });
+            } else if (position == manageWelcomeRow) {
+                value = adminRights.manage_welcome_messages = !adminRights.manage_welcome_messages;
+            } else if (position == manageDirectRow) {
+                value = adminRights.manage_direct_messages = !adminRights.manage_direct_messages;
+            } else if (position == editMesagesRow) {
+                value = adminRights.edit_messages = !adminRights.edit_messages;
+            } else if (position == deleteMessagesRow) {
+                value = adminRights.delete_messages = !adminRights.delete_messages;
+            } else if (position == addAdminsRow) {
+                value = adminRights.add_admins = !adminRights.add_admins;
+            } else if (position == anonymousRow) {
+                value = adminRights.anonymous = !adminRights.anonymous;
+            } else if (position == banUsersRow) {
+                value = adminRights.ban_users = !adminRights.ban_users;
+            } else if (position == startVoiceChatRow) {
+                value = adminRights.manage_call = !adminRights.manage_call;
+            } else if (position == manageTopicsRow) {
+                if (currentType == TYPE_ADMIN || currentType == TYPE_ADD_BOT) {
+                    value = adminRights.manage_topics = !adminRights.manage_topics;
+                } else {
+                    value = bannedRights.manage_topics = !bannedRights.manage_topics;
+                }
+            } else if (position == manageLinkedPeersRow) {
+                if (currentType == TYPE_ADMIN || currentType == TYPE_ADD_BOT) {
+                    value = adminRights.manage_linked_peers = !adminRights.manage_linked_peers;
+                } else {
+                    value = bannedRights.manage_linked_peers = !bannedRights.manage_linked_peers;
+                }
+            } else if (position == addUsersRow) {
+                if (currentType == TYPE_ADMIN || currentType == TYPE_ADD_BOT) {
+                    value = adminRights.invite_users = !adminRights.invite_users;
+                } else {
+                    value = bannedRights.invite_users = !bannedRights.invite_users;
+                }
+            } else if (position == pinMessagesRow) {
+                if (currentType == TYPE_ADMIN || currentType == TYPE_ADD_BOT) {
+                    value = adminRights.pin_messages = !adminRights.pin_messages;
+                } else {
+                    value = bannedRights.pin_messages = !bannedRights.pin_messages;
+                }
+            } else if (position == editTagsRow) {
+                if (currentType == TYPE_ADMIN || currentType == TYPE_ADD_BOT) {
+                    value = adminRights.manage_ranks = !adminRights.manage_ranks;
+                } else {
+                    value = bannedRights.edit_rank = !bannedRights.edit_rank;
+                }
+            } else if (currentType == TYPE_BANNED && bannedRights != null) {
+                boolean disabled = !checkCell.isChecked();
+                if (position == sendMessagesRow) {
+                    value = bannedRights.send_plain = !bannedRights.send_plain;
+                }
+                if (!disabled) {
+                    if ((!bannedRights.send_plain || !bannedRights.embed_links || !bannedRights.send_inline || !bannedRights.send_photos || !bannedRights.send_videos || !bannedRights.send_audios || !bannedRights.send_docs || !bannedRights.send_voices || !bannedRights.send_roundvideos || !bannedRights.send_polls || !bannedRights.send_reactions) && bannedRights.view_messages) {
+                        bannedRights.view_messages = false;
                     }
                 }
-                if (currentType == TYPE_ADD_BOT) {
-                    checkCell.setChecked(asAdmin && value);
+                if (embedLinksRow >= 0) {
+                    listViewAdapter.notifyItemChanged(embedLinksRow);
                 }
-                updateRows(true);
+                if (sendMediaRow >= 0) {
+                    listViewAdapter.notifyItemChanged(sendMediaRow);
+                }
             }
-        });
-
-        return fragmentView;
+            if (currentType == TYPE_ADD_BOT) {
+                checkCell.setChecked(asAdmin && value);
+            }
+            updateRows(true);
+        }
     }
 
     private void setGuardBotImpl(long guardBotId) {

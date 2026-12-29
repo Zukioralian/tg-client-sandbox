@@ -2722,6 +2722,11 @@ public class StarsController {
         }));
     }
 
+    public static void f0(ChatActivity chatActivity, TL_stars.StarGift gift, SpannableStringBuilder subtitle, long stars) {
+        BulletinFactory.of(chatActivity).createEmojiBulletin(gift.sticker, getString(R.string.StarsGiftCompleted),
+                subtitle != null ? subtitle : AndroidUtilities.replaceTags(formatPluralString("StarsGiftCompletedText", (int) stars))).show(true);
+    }
+
     public void buyStarGift(TL_stars.StarGift gift, boolean anonymous, boolean upgraded, long dialogId, TLRPC.TL_textWithEntities text, Utilities.Callback2<Boolean, String> whenDone) {
         final Context context = LaunchActivity.instance != null ? LaunchActivity.instance : ApplicationLoader.applicationContext;
         final Theme.ResourcesProvider resourcesProvider = getResourceProvider();
@@ -2839,12 +2844,12 @@ public class StarsController {
                     MessagesController.getInstance(currentAccount).getMainSettings().edit().putBoolean(Calendar.getInstance().get(Calendar.YEAR) + "bdayhint_" + dialogId, false).apply();
                 }
 
-                CharSequence _overrideToastSubtitle = null;
+                SpannableStringBuilder _overrideToastSubtitle = null;
                 if (gift != null && gift.limited_per_user) {
                     gift.per_user_remains--;
                     _overrideToastSubtitle = AndroidUtilities.replaceTags(formatPluralStringComma("Gift2SentRemainsLimit", Math.max(0, gift.per_user_remains)));
                 }
-                final CharSequence overrideToastSubtitle = _overrideToastSubtitle;
+                final SpannableStringBuilder overrideToastSubtitle = _overrideToastSubtitle;
 
                 if (dialogId < 0) {
                     TLRPC.ChatFull chatFull = MessagesController.getInstance(currentAccount).getChatFull(-dialogId);
@@ -2878,14 +2883,12 @@ public class StarsController {
                     }
                 } else {
                     if (fragment instanceof ChatActivity && ((ChatActivity) fragment).getDialogId() == dialogId) {
-                        BulletinFactory.of(fragment).createEmojiBulletin(gift.sticker, getString(R.string.StarsGiftCompleted), overrideToastSubtitle != null ? overrideToastSubtitle : AndroidUtilities.replaceTags(formatPluralString("StarsGiftCompletedText", (int) stars/*, UserObject.getForcedFirstName(user)*/))).show(true);
+                        f0((ChatActivity) fragment, gift, overrideToastSubtitle, stars);
                     } else {
                         NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.closeProfileActivity, dialogId, false);
                         NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.closeChatActivity, dialogId, false);
                         final ChatActivity chatActivity = ChatActivity.of(dialogId);
-                        chatActivity.whenFullyVisible(() -> {
-                            BulletinFactory.of(chatActivity).createEmojiBulletin(gift.sticker, getString(R.string.StarsGiftCompleted), overrideToastSubtitle != null ? overrideToastSubtitle : AndroidUtilities.replaceTags(formatPluralString("StarsGiftCompletedText", (int) stars/*, UserObject.getForcedFirstName(user)*/))).show(true);
-                        });
+                        chatActivity.whenFullyVisible(() -> f0(chatActivity, gift, overrideToastSubtitle, stars));
                         fragment.presentFragment(chatActivity);
                     }
                 }
@@ -3926,6 +3929,21 @@ public class StarsController {
             loading = false;
         }
 
+        public static void b(GiftsList owner, TLObject res) {
+            if (res instanceof TL_stars.TL_payments_savedStarGifts) {
+                final TL_stars.TL_payments_savedStarGifts r = (TL_stars.TL_payments_savedStarGifts) res;
+                MessagesController.getInstance(owner.currentAccount).putUsers(r.users, false);
+                MessagesController.getInstance(owner.currentAccount).putChats(r.chats, false);
+                if (r.gifts.size() > 0) {
+                    final TL_stars.SavedStarGift savedGift = r.gifts.get(0);
+                    int index = 0;
+                    while (index < owner.gifts.size() && owner.gifts.get(index).pinned_to_top) index++;
+                    owner.gifts.add(index, savedGift);
+                    NotificationCenter.getInstance(owner.currentAccount).postNotificationName(NotificationCenter.starUserGiftsLoaded, owner.dialogId, owner);
+                }
+            }
+        }
+
         public void processCrafting(ArrayList<TL_stars.StarGift> giftsToRemove, TL_stars.StarGift giftToAdd) {
             if (giftsToRemove != null && !giftsToRemove.isEmpty()) {
                 boolean changed = false;
@@ -3949,20 +3967,7 @@ public class StarsController {
                 final TL_stars.TL_inputSavedStarGiftSlug input = new TL_stars.TL_inputSavedStarGiftSlug();
                 input.slug = giftToAdd.slug;
                 req.stargift.add(input);
-                ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
-                    if (res instanceof TL_stars.TL_payments_savedStarGifts) {
-                        final TL_stars.TL_payments_savedStarGifts r = (TL_stars.TL_payments_savedStarGifts) res;
-                        MessagesController.getInstance(currentAccount).putUsers(r.users, false);
-                        MessagesController.getInstance(currentAccount).putChats(r.chats, false);
-                        if (r.gifts.size() > 0) {
-                            final TL_stars.SavedStarGift savedGift = r.gifts.get(0);
-                            int index = 0;
-                            while (index < gifts.size() && gifts.get(index).pinned_to_top) index++;
-                            gifts.add(index, savedGift);
-                            NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.starUserGiftsLoaded, dialogId, GiftsList.this);
-                        }
-                    }
-                }));
+                ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> b(this, res)));
             }
         }
 
@@ -4207,6 +4212,15 @@ public class StarsController {
 
     private ConcurrentHashMap<Long, TL_stars.starGiftUpgradePreview> giftPreviews = new ConcurrentHashMap<>();
 
+    public static void V1(StarsController owner, TLObject res, long gift_id, Utilities.Callback<TL_stars.starGiftUpgradePreview> got) {
+        if (res instanceof TL_stars.starGiftUpgradePreview) {
+            owner.giftPreviews.put(gift_id, (TL_stars.starGiftUpgradePreview) res);
+            got.run((TL_stars.starGiftUpgradePreview) res);
+        } else {
+            got.run(null);
+        }
+    }
+
     public void getStarGiftPreview(long gift_id, Utilities.Callback<TL_stars.starGiftUpgradePreview> got) {
         if (got == null) return;
         TL_stars.starGiftUpgradePreview cached = giftPreviews.get(gift_id);
@@ -4217,14 +4231,7 @@ public class StarsController {
 
         TL_stars.getStarGiftUpgradePreview req = new TL_stars.getStarGiftUpgradePreview();
         req.gift_id = gift_id;
-        ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
-            if (res instanceof TL_stars.starGiftUpgradePreview) {
-                giftPreviews.put(gift_id, (TL_stars.starGiftUpgradePreview) res);
-                got.run((TL_stars.starGiftUpgradePreview) res);
-            } else {
-                got.run(null);
-            }
-        }));
+        ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> V1(this, res, gift_id, got)));
     }
 
     public void getUserStarGift(TL_stars.InputSavedStarGift inputSavedStarGift, Utilities.Callback<TL_stars.SavedStarGift> got) {

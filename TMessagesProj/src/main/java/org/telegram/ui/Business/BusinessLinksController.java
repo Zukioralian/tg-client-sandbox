@@ -192,6 +192,12 @@ public class BusinessLinksController {
         }));
     }
 
+    public static void l(BusinessLinksController owner, int index, TL_account.TL_businessChatLink link) {
+        owner.links.add(index, link);
+        NotificationCenter.getInstance(owner.currentAccount).postNotificationName(NotificationCenter.businessLinksUpdated);
+    }
+
+
     public void deleteLinkUndoable(BaseFragment fragment, String slug) {
         TL_account.TL_businessChatLink link = findLink(slug);
         if (link != null) {
@@ -200,10 +206,7 @@ public class BusinessLinksController {
             NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.businessLinksUpdated);
 
             BulletinFactory.of(fragment).createUndoBulletin(LocaleController.getString(R.string.BusinessLinkDeleted), true,
-                    () -> {
-                        links.add(index, link);
-                        NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.businessLinksUpdated);
-                    },
+                    () -> l(this, index, link),
                     () -> {
                         TL_account.deleteBusinessChatLink req = new TL_account.deleteBusinessChatLink();
                         req.slug = slug;

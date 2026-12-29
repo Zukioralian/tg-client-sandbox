@@ -108,10 +108,7 @@ public class CreateRtmpStreamBottomSheet extends BottomSheetWithRecyclerListView
             startBtn.setOnClickListener(view -> {
                 start.run(new Browser.Progress(() -> {
                     startBtn.setLoading(true);
-                }, () -> {
-                    startBtn.setLoading(false);
-                    dismiss();
-                }));
+                }, () -> p0(this, startBtn)));
             });
 
             if (hasRevokeButton) {
@@ -158,6 +155,21 @@ public class CreateRtmpStreamBottomSheet extends BottomSheetWithRecyclerListView
         fixNavigationBar();
         updateTitle();
 
+        applyRtmpConfig(config);
+    }
+
+    public static void p0(CreateRtmpStreamBottomSheet sheet, ButtonWithCounterView startBtn) {
+        startBtn.setLoading(false);
+        sheet.dismiss();
+    }
+
+    public static void n0(CreateRtmpStreamBottomSheet sheet, TLObject response) {
+        if (response != null && response instanceof TL_phone.groupCallStreamRtmpUrl) {
+            sheet.applyRtmpConfig((TL_phone.groupCallStreamRtmpUrl) response);
+        }
+    }
+
+    private void applyRtmpConfig(TL_phone.groupCallStreamRtmpUrl config) {
         this.rtmpUrl = config.url;
         this.rtmpKey = config.key;
 
@@ -253,24 +265,7 @@ public class CreateRtmpStreamBottomSheet extends BottomSheetWithRecyclerListView
         final TL_phone.getGroupCallStreamRtmpUrl req = new TL_phone.getGroupCallStreamRtmpUrl();
         req.peer = MessagesController.getInstance(currentAccount).getInputPeer(dialogId);
         req.revoke = false;
-        ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
-            if (response != null) {
-                if (response instanceof TL_phone.groupCallStreamRtmpUrl) {
-                    TL_phone.groupCallStreamRtmpUrl rtmpUrl = (TL_phone.groupCallStreamRtmpUrl) response;
-                    this.rtmpUrl = rtmpUrl.url;
-                    this.rtmpKey = rtmpUrl.key;
-
-                    this.rtmpKeySpoiled = new SpannableStringBuilder(rtmpKey);
-                    TextStyleSpan.TextStyleRun run = new TextStyleSpan.TextStyleRun();
-                    run.flags |= TextStyleSpan.FLAG_STYLE_SPOILER;
-                    run.start = 0;
-                    run.end = rtmpKeySpoiled.length();
-                    rtmpKeySpoiled.setSpan(new TextStyleSpan(run), 0, rtmpKeySpoiled.length(), 0);
-
-                    adapter.update(false);
-                }
-            }
-        }));
+        ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> n0(this, response)));
     }
 
     @Override
@@ -385,15 +380,5 @@ public class CreateRtmpStreamBottomSheet extends BottomSheetWithRecyclerListView
 
         public /* synthetic */ void lambda$new$2(Utilities.Callback callback, ButtonWithCounterView buttonWithCounterView, View view) {
         callback.run(new Browser.Progress(new s41(buttonWithCounterView, (byte) 0), new js0(this, buttonWithCounterView, (byte) 27)));
-    }
-
-
-public static void p0(org.telegram.ui.Components.CreateRtmpStreamBottomSheet p0, org.telegram.ui.Stories.recorder.ButtonWithCounterView p1) {
-        p0.lambda$new$1(p1);
-    }
-
-
-public static void n0(org.telegram.ui.Components.CreateRtmpStreamBottomSheet p0, org.telegram.tgnet.TLObject p1) {
-        p0.lambda$new$12(p1);
     }
 }

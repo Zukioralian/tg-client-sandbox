@@ -959,6 +959,15 @@ public class TopicsTabsView extends FrameLayout implements NotificationCenter.No
     }
 
     /** The topic's menu, over its tab, or over its row in the side panel (TopicsSidePanel), where there is no reordering. */
+    public static void p(TopicsTabsView owner, ItemOptions options, long topicId, TLRPC.Chat currentChat) {
+        options.dismiss();
+        final TLRPC.User user = MessagesController.getInstance(owner.currentAccount).getUser(topicId);
+        if (user != null) {
+            AlertsCreator.createClearDaysDialogAlert(owner.fragment, -1, user, currentChat, true,
+                revoke -> a(owner, topicId, revoke), owner.fragment.getResourceProvider());
+        }
+    }
+
     public boolean showTopicOptions(TLRPC.TL_forumTopic topic, View view, boolean fromSidePanel) {
         {
             final MessagesController messagesController = MessagesController.getInstance(currentAccount);
@@ -974,17 +983,7 @@ public class TopicsTabsView extends FrameLayout implements NotificationCenter.No
                 options.add(
                     R.drawable.msg_clear,
                     getString(R.string.ClearHistory),
-                    () -> {
-                        options.dismiss();
-                        final TLRPC.User user = MessagesController.getInstance(currentAccount).getUser(topicId);
-                        if (user != null) {
-                            AlertsCreator.createClearDaysDialogAlert(fragment, -1, user, currentChat, true, revoke -> {
-                                if (fragment instanceof ChatActivity) {
-                                    ((ChatActivity) fragment).performHistoryClear(topicId, false, true);
-                                }
-                            }, fragment.getResourceProvider());
-                        }
-                    }
+                    () -> p(this, options, topicId, currentChat)
                 );
                 long _chatId = currentChat.id;
                 if (ChatObject.isMonoForum(currentChat) && ChatObject.canManageMonoForum(currentAccount, currentChat) && currentChat.linked_monoforum_id != 0) {
@@ -2239,6 +2238,17 @@ public class TopicsTabsView extends FrameLayout implements NotificationCenter.No
 
 
     private final HashSet<Integer> excludeTopics = new HashSet<>();
+    public static void f(TopicsTabsView owner, HashSet<Integer> selectedTopics, ArrayList<Integer> topicsToRemove, long currentTopic) {
+        owner.excludeTopics.removeAll(selectedTopics);
+        owner.updateTabs();
+        for (int topicId : topicsToRemove) {
+            if (currentTopic == topicId) {
+                owner.selectTopic(topicId, false);
+                break;
+            }
+        }
+    }
+
     private void deleteTopics(HashSet<Integer> selectedTopics, Runnable runnable) {
         AlertDialog.Builder builder = new AlertDialog.Builder(getContext());
         builder.setTitle(LocaleController.getPluralString("DeleteTopics", selectedTopics.size()));
@@ -2259,16 +2269,7 @@ public class TopicsTabsView extends FrameLayout implements NotificationCenter.No
 
             excludeTopics.addAll(selectedTopics);
             updateTabs();
-            BulletinFactory.of(fragment).createUndoBulletin(LocaleController.getPluralString("TopicsDeleted", selectedTopics.size()), () -> {
-                excludeTopics.removeAll(selectedTopics);
-                updateTabs();
-                for (int topicId : topicsToRemove) {
-                    if (currentTopic == topicId) {
-                        selectTopic(topicId, false);
-                        break;
-                    }
-                }
-            }, () -> {
+            BulletinFactory.of(fragment).createUndoBulletin(LocaleController.getPluralString("TopicsDeleted", selectedTopics.size()), () -> f(this, selectedTopics, topicsToRemove, currentTopic), () -> {
                 MessagesController.getInstance(currentAccount).getTopicsController().deleteTopics(-dialogId, topicsToRemove);
                 runnable.run();
             }).show();

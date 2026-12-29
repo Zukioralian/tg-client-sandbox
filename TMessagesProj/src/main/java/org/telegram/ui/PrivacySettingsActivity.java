@@ -346,357 +346,363 @@ public class PrivacySettingsActivity extends BaseFragment implements Notificatio
         listView.setItemAnimator(null);
         frameLayout.addView(listView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT));
         listView.setAdapter(listAdapter);
-        listView.setOnItemClickListener((view, position) -> {
-            if (!view.isEnabled()) {
-                return;
-            }
-            if (position == autoDeleteMesages) {
-                if (getUserConfig().getGlobalTTl() >= 0) {
-                    presentFragment(new AutoDeleteMessagesActivity());
-                }
-            } else if (position == blockedRow) {
-                presentFragment(new PrivacyUsersActivity());
-            } else if (position == sessionsRow) {
-                devicesActivityPreload.resetFragment();
-                presentFragment(devicesActivityPreload);
-            } else if (position == webSessionsRow) {
-                webSessionsActivityPreload.resetFragment();
-                presentFragment(webSessionsActivityPreload);
-            } else if (position == deleteAccountRow) {
-                if (getParentActivity() == null) {
-                    return;
-                }
-                int ttl = getContactsController().getDeleteAccountTTL();
-                int selected;
-                if (ttl <= 31) {
-                    selected = 0;
-                } else if (ttl <= 93) {
-                    selected = 1;
-                } else if (ttl <= 182) {
-                    selected = 2;
-                } else if (ttl == 548) {
-                    selected = 4;
-                } else if (ttl == 730) {
-                    selected = 5;
-                } else {
-                    selected = 3;
-                }
-                AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
-                builder.setTitle(getString("DeleteAccountTitle", R.string.DeleteAccountTitle));
-                String[] items = new String[]{
-                    formatPluralString("Months", 1),
-                    formatPluralString("Months", 3),
-                    formatPluralString("Months", 6),
-                    formatPluralString("Months", 12),
-                    formatPluralString("Months", 18),
-                    formatPluralString("Months", 24)
-                };
-                final LinearLayout linearLayout = new LinearLayout(getParentActivity());
-                linearLayout.setOrientation(LinearLayout.VERTICAL);
-                builder.setView(linearLayout);
-
-                for (int a = 0; a < items.length; a++) {
-                    RadioColorCell cell = new RadioColorCell(getParentActivity());
-                    cell.setPadding(dp(4), 0, dp(4), 0);
-                    cell.setTag(a);
-                    cell.setCheckColor(Theme.getColor(Theme.key_radioBackground), Theme.getColor(Theme.key_dialogRadioBackgroundChecked));
-                    cell.setTextAndValue(items[a], selected == a);
-                    linearLayout.addView(cell);
-                    cell.setOnClickListener(v -> {
-                        builder.getDismissRunnable().run();
-                        Integer which = (Integer) v.getTag();
-
-                        int value = 0;
-                        if (which == 0) {
-                            value = 30;
-                        } else if (which == 1) {
-                            value = 90;
-                        } else if (which == 2) {
-                            value = 182;
-                        } else if (which == 3) {
-                            value = 365;
-                        } else if (which == 4) {
-                            value = 548;
-                        } else if (which == 5) {
-                            value = 730;
-                        }
-                        final AlertDialog progressDialog = new AlertDialog(getParentActivity(), AlertDialog.ALERT_TYPE_SPINNER);
-                        progressDialog.setCanCancel(false);
-                        progressDialog.show();
-
-                        final TL_account.setAccountTTL req = new TL_account.setAccountTTL();
-                        req.ttl = new TLRPC.TL_accountDaysTTL();
-                        req.ttl.days = value;
-                        getConnectionsManager().sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
-                            try {
-                                progressDialog.dismiss();
-                            } catch (Exception e) {
-                                FileLog.e(e);
-                            }
-                            if (response instanceof TLRPC.TL_boolTrue) {
-                                deleteAccountUpdate = true;
-                                getContactsController().setDeleteAccountTTL(req.ttl.days);
-                                listAdapter.notifyDataSetChanged();
-                            }
-                        }));
-                    });
-                }
-                builder.setNegativeButton(getString(R.string.Cancel), null);
-                showDialog(builder.create());
-            } else if (position == lastSeenRow) {
-                presentFragment(new PrivacyControlActivity(ContactsController.PRIVACY_RULES_TYPE_LASTSEEN));
-            } else if (position == phoneNumberRow) {
-                presentFragment(new PrivacyControlActivity(ContactsController.PRIVACY_RULES_TYPE_PHONE));
-            } else if (position == groupsRow) {
-                presentFragment(new PrivacyControlActivity(ContactsController.PRIVACY_RULES_TYPE_INVITE));
-            } else if (position == callsRow) {
-                presentFragment(new PrivacyControlActivity(ContactsController.PRIVACY_RULES_TYPE_CALLS));
-            } else if (position == profilePhotoRow) {
-                presentFragment(new PrivacyControlActivity(ContactsController.PRIVACY_RULES_TYPE_PHOTO));
-            } else if (position == bioRow) {
-                presentFragment(new PrivacyControlActivity(ContactsController.PRIVACY_RULES_TYPE_BIO));
-            } else if (position == musicRow) {
-                presentFragment(new PrivacyControlActivity(ContactsController.PRIVACY_RULES_TYPE_MUSIC));
-            } else if (position == birthdayRow) {
-                presentFragment(new PrivacyControlActivity(ContactsController.PRIVACY_RULES_TYPE_BIRTHDAY));
-            } else if (position == giftsRow) {
-                presentFragment(new PrivacyControlActivity(ContactsController.PRIVACY_RULES_TYPE_GIFTS));
-            } else if (position == forwardsRow) {
-                presentFragment(new PrivacyControlActivity(ContactsController.PRIVACY_RULES_TYPE_FORWARDS));
-            } else if (position == voicesRow) {
-                presentFragment(new PrivacyControlActivity(ContactsController.PRIVACY_RULES_TYPE_VOICE_MESSAGES));
-            } else if (position == noncontactsRow) {
-                presentFragment(new PrivacyControlActivity(ContactsController.PRIVACY_RULES_TYPE_MESSAGES));
-            } else if (position == emailLoginRow) {
-                if (currentPassword == null || currentPassword.login_email_pattern == null) {
-                    return;
-                }
-
-                SpannableStringBuilder spannable = SpannableStringBuilder.valueOf(currentPassword.login_email_pattern);
-                int startIndex = currentPassword.login_email_pattern.indexOf('*');
-                int endIndex = currentPassword.login_email_pattern.lastIndexOf('*');
-                if (startIndex != endIndex && startIndex != -1 && endIndex != -1) {
-                    TextStyleSpan.TextStyleRun run = new TextStyleSpan.TextStyleRun();
-                    run.flags |= TextStyleSpan.FLAG_STYLE_SPOILER;
-                    run.start = startIndex;
-                    run.end = endIndex + 1;
-                    spannable.setSpan(new TextStyleSpan(run), startIndex, endIndex + 1, 0);
-                }
-
-                new AlertDialog.Builder(context)
-                        .setTitle(spannable)
-                        .setMessage(getString(R.string.EmailLoginChangeMessage))
-                        .setPositiveButton(getString(R.string.ChangeEmail), (dialog, which) -> presentFragment(new LoginActivity().changeEmail(() -> {
-                            Bulletin.LottieLayout layout = new Bulletin.LottieLayout(getContext(), null);
-                            layout.setAnimation(R.raw.email_check_inbox);
-                            layout.textView.setText(getString(R.string.YourLoginEmailChangedSuccess));
-                            int duration = Bulletin.DURATION_SHORT;
-                            Bulletin.make(PrivacySettingsActivity.this, layout, duration).show();
-
-                            try {
-                                fragmentView.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP, HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
-                            } catch (Exception ignored) {}
-
-                            loadPasswordSettings();
-                        })))
-                        .setNegativeButton(getString(R.string.Cancel), null)
-                        .show();
-            } else if (position == passwordRow) {
-                if (currentPassword == null) {
-                    return;
-                }
-                if (!TwoStepVerificationActivity.canHandleCurrentPassword(currentPassword, false)) {
-                    AlertsCreator.showUpdateAppAlert(getParentActivity(), getString("UpdateAppAlert", R.string.UpdateAppAlert), true);
-                }
-                if (currentPassword.has_password) {
-                    TwoStepVerificationActivity fragment = new TwoStepVerificationActivity();
-                    fragment.setPassword(currentPassword);
-                    presentFragment(fragment);
-                } else {
-                    int type;
-                    if (TextUtils.isEmpty(currentPassword.email_unconfirmed_pattern)) {
-                        type = TwoStepVerificationSetupActivity.TYPE_INTRO;
-                    } else {
-                        type = TwoStepVerificationSetupActivity.TYPE_EMAIL_CONFIRM;
-                    }
-                    presentFragment(new TwoStepVerificationSetupActivity(type, currentPassword));
-                }
-            } else if (position == passkeysRow) {
-                if (Build.VERSION.SDK_INT < 28 || !BuildVars.SUPPORTS_PASSKEYS) return;
-                if (currentPasskeys != null && currentPasskeys.size() > 0) {
-                    presentFragment(new PasskeysActivity(currentPasskeys));
-                } else {
-                    PasskeysActivity.showLearnSheet(context, currentAccount, resourceProvider, true);
-                }
-            } else if (position == passcodeRow) {
-                presentFragment(PasscodeActivity.determineOpenFragment());
-            } else if (position == secretWebpageRow) {
-                if (getMessagesController().secretWebpagePreview == 1) {
-                    getMessagesController().secretWebpagePreview = 0;
-                } else {
-                    getMessagesController().secretWebpagePreview = 1;
-                }
-                MessagesController.getGlobalMainSettings().edit().putInt("secretWebpage2", getMessagesController().secretWebpagePreview).commit();
-                if (view instanceof TextCheckCell) {
-                    ((TextCheckCell) view).setChecked(getMessagesController().secretWebpagePreview == 1);
-                }
-            } else if (position == contactsDeleteRow) {
-                if (getParentActivity() == null) {
-                    return;
-                }
-                AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
-                builder.setTitle(getString("SyncContactsDeleteTitle", R.string.SyncContactsDeleteTitle));
-                builder.setMessage(AndroidUtilities.replaceTags(getString("SyncContactsDeleteText", R.string.SyncContactsDeleteText)));
-                builder.setNegativeButton(getString("Cancel", R.string.Cancel), null);
-                builder.setPositiveButton(getString("Delete", R.string.Delete), (dialogInterface, i) -> {
-                    AlertDialog.Builder builder12 = new AlertDialog.Builder(getParentActivity(), 3, null);
-                    progressDialog = builder12.show();
-                    progressDialog.setCanCancel(false);
-
-                    if (currentSync != newSync) {
-                        currentSync = getUserConfig().syncContacts = newSync;
-                        getUserConfig().saveConfig(false);
-                    }
-                    getContactsController().deleteAllContacts(() -> progressDialog.dismiss());
-                });
-                AlertDialog alertDialog = builder.create();
-                showDialog(alertDialog);
-                TextView button = (TextView) alertDialog.getButton(DialogInterface.BUTTON_POSITIVE);
-                if (button != null) {
-                    ThemeBind.textColor(button, Theme.key_text_RedBold);
-                }
-            } else if (position == contactsSuggestRow) {
-                final TextCheckCell cell = (TextCheckCell) view;
-                if (newSuggest) {
-                    AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
-                    builder.setTitle(getString("SuggestContactsTitle", R.string.SuggestContactsTitle));
-                    builder.setMessage(getString("SuggestContactsAlert", R.string.SuggestContactsAlert));
-                    builder.setPositiveButton(getString("MuteDisable", R.string.MuteDisable), (dialogInterface, i) -> {
-                        TLRPC.TL_payments_clearSavedInfo req = new TLRPC.TL_payments_clearSavedInfo();
-                        req.credentials = clear[1];
-                        req.info = clear[0];
-                        getUserConfig().tmpPassword = null;
-                        getUserConfig().saveConfig(false);
-                        getConnectionsManager().sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
-                            newSuggest = !newSuggest;
-                            cell.setChecked(newSuggest);
-                        }));
-                    });
-                    builder.setNegativeButton(getString("Cancel", R.string.Cancel), null);
-                    AlertDialog alertDialog = builder.create();
-                    showDialog(alertDialog);
-                    TextView button = (TextView) alertDialog.getButton(DialogInterface.BUTTON_POSITIVE);
-                    if (button != null) {
-                        ThemeBind.textColor(button, Theme.key_text_RedBold);
-                    }
-                } else {
-                    cell.setChecked(newSuggest = true);
-                }
-            } else if (position == newChatsRow) {
-                final TextCheckCell cell = (TextCheckCell) view;
-                archiveChats = !archiveChats;
-                cell.setChecked(archiveChats);
-            } else if (position == contactsSyncRow) {
-                newSync = !newSync;
-                if (view instanceof TextCheckCell) {
-                    ((TextCheckCell) view).setChecked(newSync);
-                }
-            } else if (position == secretMapRow) {
-                AlertsCreator.showSecretLocationAlert(getParentActivity(), currentAccount, () -> {
-                    listAdapter.notifyDataSetChanged();
-                    secretMapUpdate = true;
-                }, false, null);
-            } else if (position == paymentsClearRow) {
-                AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
-                builder.setTitle(getString("PrivacyPaymentsClearAlertTitle", R.string.PrivacyPaymentsClearAlertTitle));
-                builder.setMessage(getString("PrivacyPaymentsClearAlertText", R.string.PrivacyPaymentsClearAlertText));
-
-                LinearLayout linearLayout = new LinearLayout(getParentActivity());
-                linearLayout.setOrientation(LinearLayout.VERTICAL);
-                builder.setView(linearLayout);
-
-                for (int a = 0; a < 2; a++) {
-                    String name;
-                    if (a == 0) {
-                        name = getString("PrivacyClearShipping", R.string.PrivacyClearShipping);
-                    } else {
-                        name = getString("PrivacyClearPayment", R.string.PrivacyClearPayment);
-                    }
-                    clear[a] = true;
-                    CheckBoxCell checkBoxCell = new CheckBoxCell(getParentActivity(), 1, 21, null);
-                    checkBoxCell.setTag(a);
-                    checkBoxCell.setBackgroundDrawable(Theme.getSelectorDrawable(false));
-                    checkBoxCell.setPadding(dp(4), 0, dp(4), 0);
-                    linearLayout.addView(checkBoxCell, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 50));
-                    checkBoxCell.setText(name, null, true, false);
-                    checkBoxCell.setTextColor(Theme.getColor(Theme.key_dialogTextBlack));
-                    checkBoxCell.setOnClickListener(v -> {
-                        CheckBoxCell cell = (CheckBoxCell) v;
-                        int num = (Integer) cell.getTag();
-                        clear[num] = !clear[num];
-                        cell.setChecked(clear[num], true);
-                    });
-                }
-                builder.setPositiveButton(getString("ClearButton", R.string.ClearButton), (dialogInterface, i) -> {
-                    try {
-                        if (visibleDialog != null) {
-                            visibleDialog.dismiss();
-                        }
-                    } catch (Exception e) {
-                        FileLog.e(e);
-                    }
-                    AlertDialog.Builder builder1 = new AlertDialog.Builder(getParentActivity());
-                    builder1.setTitle(getString("PrivacyPaymentsClearAlertTitle", R.string.PrivacyPaymentsClearAlertTitle));
-                    builder1.setMessage(getString("PrivacyPaymentsClearAlert", R.string.PrivacyPaymentsClearAlert));
-                    builder1.setPositiveButton(getString("ClearButton", R.string.ClearButton), (dialogInterface2, i2) -> {
-                        TLRPC.TL_payments_clearSavedInfo req = new TLRPC.TL_payments_clearSavedInfo();
-                        req.credentials = clear[1];
-                        req.info = clear[0];
-                        getUserConfig().tmpPassword = null;
-                        getUserConfig().saveConfig(false);
-                        getConnectionsManager().sendRequest(req, (response, error) -> {
-
-                        });
-                        String text;
-                        if (clear[0] && clear[1]) {
-                            text = getString("PrivacyPaymentsPaymentShippingCleared", R.string.PrivacyPaymentsPaymentShippingCleared);
-                        } else if (clear[0]) {
-                            text = getString("PrivacyPaymentsShippingInfoCleared", R.string.PrivacyPaymentsShippingInfoCleared);
-                        } else if (clear[1]) {
-                            text = getString("PrivacyPaymentsPaymentInfoCleared", R.string.PrivacyPaymentsPaymentInfoCleared);
-                        } else {
-                            return;
-                        }
-                        BulletinFactory.of(PrivacySettingsActivity.this).createSimpleBulletin(R.raw.chats_infotip, text).show();
-                    });
-                    builder1.setNegativeButton(getString("Cancel", R.string.Cancel), null);
-                    showDialog(builder1.create());
-                    AlertDialog alertDialog = builder1.create();
-                    showDialog(alertDialog);
-                    TextView button = (TextView) alertDialog.getButton(DialogInterface.BUTTON_POSITIVE);
-                    if (button != null) {
-                        ThemeBind.textColor(button, Theme.key_text_RedBold);
-                    }
-                });
-                builder.setNegativeButton(getString("Cancel", R.string.Cancel), null);
-
-                showDialog(builder.create());
-                AlertDialog alertDialog = builder.create();
-                showDialog(alertDialog);
-                TextView button = (TextView) alertDialog.getButton(DialogInterface.BUTTON_POSITIVE);
-                if (button != null) {
-                    ThemeBind.textColor(button, Theme.key_text_RedBold);
-                }
-            } else if (position == passportRow) {
-                presentFragment(new PassportActivity(PassportActivity.TYPE_PASSWORD, 0, "", "", null, null, null, null, null));
-            } else if (position == botsBiometryRow) {
-                presentFragment(new BotBiometrySettings());
-            }
-        });
+        listView.setOnItemClickListener((view, position) -> onListItemClick(context, view, position));
 
         BotBiometry.getBots(getContext(), currentAccount, this::opexBiometryBotsLoaded);
 
         return fragmentView;
+    }
+
+    public static void t(PrivacySettingsActivity activity, Context context, View view, int position) {
+        activity.onListItemClick(context, view, position);
+    }
+
+    private void onListItemClick(Context context, View view, int position) {
+        if (!view.isEnabled()) {
+            return;
+        }
+        if (position == autoDeleteMesages) {
+            if (getUserConfig().getGlobalTTl() >= 0) {
+                presentFragment(new AutoDeleteMessagesActivity());
+            }
+        } else if (position == blockedRow) {
+            presentFragment(new PrivacyUsersActivity());
+        } else if (position == sessionsRow) {
+            devicesActivityPreload.resetFragment();
+            presentFragment(devicesActivityPreload);
+        } else if (position == webSessionsRow) {
+            webSessionsActivityPreload.resetFragment();
+            presentFragment(webSessionsActivityPreload);
+        } else if (position == deleteAccountRow) {
+            if (getParentActivity() == null) {
+                return;
+            }
+            int ttl = getContactsController().getDeleteAccountTTL();
+            int selected;
+            if (ttl <= 31) {
+                selected = 0;
+            } else if (ttl <= 93) {
+                selected = 1;
+            } else if (ttl <= 182) {
+                selected = 2;
+            } else if (ttl == 548) {
+                selected = 4;
+            } else if (ttl == 730) {
+                selected = 5;
+            } else {
+                selected = 3;
+            }
+            AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
+            builder.setTitle(getString("DeleteAccountTitle", R.string.DeleteAccountTitle));
+            String[] items = new String[]{
+                formatPluralString("Months", 1),
+                formatPluralString("Months", 3),
+                formatPluralString("Months", 6),
+                formatPluralString("Months", 12),
+                formatPluralString("Months", 18),
+                formatPluralString("Months", 24)
+            };
+            final LinearLayout linearLayout = new LinearLayout(getParentActivity());
+            linearLayout.setOrientation(LinearLayout.VERTICAL);
+            builder.setView(linearLayout);
+
+            for (int a = 0; a < items.length; a++) {
+                RadioColorCell cell = new RadioColorCell(getParentActivity());
+                cell.setPadding(dp(4), 0, dp(4), 0);
+                cell.setTag(a);
+                cell.setCheckColor(Theme.getColor(Theme.key_radioBackground), Theme.getColor(Theme.key_dialogRadioBackgroundChecked));
+                cell.setTextAndValue(items[a], selected == a);
+                linearLayout.addView(cell);
+                cell.setOnClickListener(v -> {
+                    builder.getDismissRunnable().run();
+                    Integer which = (Integer) v.getTag();
+
+                    int value = 0;
+                    if (which == 0) {
+                        value = 30;
+                    } else if (which == 1) {
+                        value = 90;
+                    } else if (which == 2) {
+                        value = 182;
+                    } else if (which == 3) {
+                        value = 365;
+                    } else if (which == 4) {
+                        value = 548;
+                    } else if (which == 5) {
+                        value = 730;
+                    }
+                    final AlertDialog progressDialog = new AlertDialog(getParentActivity(), AlertDialog.ALERT_TYPE_SPINNER);
+                    progressDialog.setCanCancel(false);
+                    progressDialog.show();
+
+                    final TL_account.setAccountTTL req = new TL_account.setAccountTTL();
+                    req.ttl = new TLRPC.TL_accountDaysTTL();
+                    req.ttl.days = value;
+                    getConnectionsManager().sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
+                        try {
+                            progressDialog.dismiss();
+                        } catch (Exception e) {
+                            FileLog.e(e);
+                        }
+                        if (response instanceof TLRPC.TL_boolTrue) {
+                            deleteAccountUpdate = true;
+                            getContactsController().setDeleteAccountTTL(req.ttl.days);
+                            listAdapter.notifyDataSetChanged();
+                        }
+                    }));
+                });
+            }
+            builder.setNegativeButton(getString(R.string.Cancel), null);
+            showDialog(builder.create());
+        } else if (position == lastSeenRow) {
+            presentFragment(new PrivacyControlActivity(ContactsController.PRIVACY_RULES_TYPE_LASTSEEN));
+        } else if (position == phoneNumberRow) {
+            presentFragment(new PrivacyControlActivity(ContactsController.PRIVACY_RULES_TYPE_PHONE));
+        } else if (position == groupsRow) {
+            presentFragment(new PrivacyControlActivity(ContactsController.PRIVACY_RULES_TYPE_INVITE));
+        } else if (position == callsRow) {
+            presentFragment(new PrivacyControlActivity(ContactsController.PRIVACY_RULES_TYPE_CALLS));
+        } else if (position == profilePhotoRow) {
+            presentFragment(new PrivacyControlActivity(ContactsController.PRIVACY_RULES_TYPE_PHOTO));
+        } else if (position == bioRow) {
+            presentFragment(new PrivacyControlActivity(ContactsController.PRIVACY_RULES_TYPE_BIO));
+        } else if (position == musicRow) {
+            presentFragment(new PrivacyControlActivity(ContactsController.PRIVACY_RULES_TYPE_MUSIC));
+        } else if (position == birthdayRow) {
+            presentFragment(new PrivacyControlActivity(ContactsController.PRIVACY_RULES_TYPE_BIRTHDAY));
+        } else if (position == giftsRow) {
+            presentFragment(new PrivacyControlActivity(ContactsController.PRIVACY_RULES_TYPE_GIFTS));
+        } else if (position == forwardsRow) {
+            presentFragment(new PrivacyControlActivity(ContactsController.PRIVACY_RULES_TYPE_FORWARDS));
+        } else if (position == voicesRow) {
+            presentFragment(new PrivacyControlActivity(ContactsController.PRIVACY_RULES_TYPE_VOICE_MESSAGES));
+        } else if (position == noncontactsRow) {
+            presentFragment(new PrivacyControlActivity(ContactsController.PRIVACY_RULES_TYPE_MESSAGES));
+        } else if (position == emailLoginRow) {
+            if (currentPassword == null || currentPassword.login_email_pattern == null) {
+                return;
+            }
+
+            SpannableStringBuilder spannable = SpannableStringBuilder.valueOf(currentPassword.login_email_pattern);
+            int startIndex = currentPassword.login_email_pattern.indexOf('*');
+            int endIndex = currentPassword.login_email_pattern.lastIndexOf('*');
+            if (startIndex != endIndex && startIndex != -1 && endIndex != -1) {
+                TextStyleSpan.TextStyleRun run = new TextStyleSpan.TextStyleRun();
+                run.flags |= TextStyleSpan.FLAG_STYLE_SPOILER;
+                run.start = startIndex;
+                run.end = endIndex + 1;
+                spannable.setSpan(new TextStyleSpan(run), startIndex, endIndex + 1, 0);
+            }
+
+            new AlertDialog.Builder(context)
+                    .setTitle(spannable)
+                    .setMessage(getString(R.string.EmailLoginChangeMessage))
+                    .setPositiveButton(getString(R.string.ChangeEmail), (dialog, which) -> presentFragment(new LoginActivity().changeEmail(() -> {
+                        Bulletin.LottieLayout layout = new Bulletin.LottieLayout(getContext(), null);
+                        layout.setAnimation(R.raw.email_check_inbox);
+                        layout.textView.setText(getString(R.string.YourLoginEmailChangedSuccess));
+                        int duration = Bulletin.DURATION_SHORT;
+                        Bulletin.make(PrivacySettingsActivity.this, layout, duration).show();
+
+                        try {
+                            fragmentView.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP, HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
+                        } catch (Exception ignored) {}
+
+                        loadPasswordSettings();
+                    })))
+                    .setNegativeButton(getString(R.string.Cancel), null)
+                    .show();
+        } else if (position == passwordRow) {
+            if (currentPassword == null) {
+                return;
+            }
+            if (!TwoStepVerificationActivity.canHandleCurrentPassword(currentPassword, false)) {
+                AlertsCreator.showUpdateAppAlert(getParentActivity(), getString("UpdateAppAlert", R.string.UpdateAppAlert), true);
+            }
+            if (currentPassword.has_password) {
+                TwoStepVerificationActivity fragment = new TwoStepVerificationActivity();
+                fragment.setPassword(currentPassword);
+                presentFragment(fragment);
+            } else {
+                int type;
+                if (TextUtils.isEmpty(currentPassword.email_unconfirmed_pattern)) {
+                    type = TwoStepVerificationSetupActivity.TYPE_INTRO;
+                } else {
+                    type = TwoStepVerificationSetupActivity.TYPE_EMAIL_CONFIRM;
+                }
+                presentFragment(new TwoStepVerificationSetupActivity(type, currentPassword));
+            }
+        } else if (position == passkeysRow) {
+            if (Build.VERSION.SDK_INT < 28 || !BuildVars.SUPPORTS_PASSKEYS) return;
+            if (currentPasskeys != null && currentPasskeys.size() > 0) {
+                presentFragment(new PasskeysActivity(currentPasskeys));
+            } else {
+                PasskeysActivity.showLearnSheet(context, currentAccount, resourceProvider, true);
+            }
+        } else if (position == passcodeRow) {
+            presentFragment(PasscodeActivity.determineOpenFragment());
+        } else if (position == secretWebpageRow) {
+            if (getMessagesController().secretWebpagePreview == 1) {
+                getMessagesController().secretWebpagePreview = 0;
+            } else {
+                getMessagesController().secretWebpagePreview = 1;
+            }
+            MessagesController.getGlobalMainSettings().edit().putInt("secretWebpage2", getMessagesController().secretWebpagePreview).commit();
+            if (view instanceof TextCheckCell) {
+                ((TextCheckCell) view).setChecked(getMessagesController().secretWebpagePreview == 1);
+            }
+        } else if (position == contactsDeleteRow) {
+            if (getParentActivity() == null) {
+                return;
+            }
+            AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
+            builder.setTitle(getString("SyncContactsDeleteTitle", R.string.SyncContactsDeleteTitle));
+            builder.setMessage(AndroidUtilities.replaceTags(getString("SyncContactsDeleteText", R.string.SyncContactsDeleteText)));
+            builder.setNegativeButton(getString("Cancel", R.string.Cancel), null);
+            builder.setPositiveButton(getString("Delete", R.string.Delete), (dialogInterface, i) -> {
+                AlertDialog.Builder builder12 = new AlertDialog.Builder(getParentActivity(), 3, null);
+                progressDialog = builder12.show();
+                progressDialog.setCanCancel(false);
+
+                if (currentSync != newSync) {
+                    currentSync = getUserConfig().syncContacts = newSync;
+                    getUserConfig().saveConfig(false);
+                }
+                getContactsController().deleteAllContacts(() -> progressDialog.dismiss());
+            });
+            AlertDialog alertDialog = builder.create();
+            showDialog(alertDialog);
+            TextView button = (TextView) alertDialog.getButton(DialogInterface.BUTTON_POSITIVE);
+            if (button != null) {
+                ThemeBind.textColor(button, Theme.key_text_RedBold);
+            }
+        } else if (position == contactsSuggestRow) {
+            final TextCheckCell cell = (TextCheckCell) view;
+            if (newSuggest) {
+                AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
+                builder.setTitle(getString("SuggestContactsTitle", R.string.SuggestContactsTitle));
+                builder.setMessage(getString("SuggestContactsAlert", R.string.SuggestContactsAlert));
+                builder.setPositiveButton(getString("MuteDisable", R.string.MuteDisable), (dialogInterface, i) -> {
+                    TLRPC.TL_payments_clearSavedInfo req = new TLRPC.TL_payments_clearSavedInfo();
+                    req.credentials = clear[1];
+                    req.info = clear[0];
+                    getUserConfig().tmpPassword = null;
+                    getUserConfig().saveConfig(false);
+                    getConnectionsManager().sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
+                        newSuggest = !newSuggest;
+                        cell.setChecked(newSuggest);
+                    }));
+                });
+                builder.setNegativeButton(getString("Cancel", R.string.Cancel), null);
+                AlertDialog alertDialog = builder.create();
+                showDialog(alertDialog);
+                TextView button = (TextView) alertDialog.getButton(DialogInterface.BUTTON_POSITIVE);
+                if (button != null) {
+                    ThemeBind.textColor(button, Theme.key_text_RedBold);
+                }
+            } else {
+                cell.setChecked(newSuggest = true);
+            }
+        } else if (position == newChatsRow) {
+            final TextCheckCell cell = (TextCheckCell) view;
+            archiveChats = !archiveChats;
+            cell.setChecked(archiveChats);
+        } else if (position == contactsSyncRow) {
+            newSync = !newSync;
+            if (view instanceof TextCheckCell) {
+                ((TextCheckCell) view).setChecked(newSync);
+            }
+        } else if (position == secretMapRow) {
+            AlertsCreator.showSecretLocationAlert(getParentActivity(), currentAccount, () -> {
+                listAdapter.notifyDataSetChanged();
+                secretMapUpdate = true;
+            }, false, null);
+        } else if (position == paymentsClearRow) {
+            AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
+            builder.setTitle(getString("PrivacyPaymentsClearAlertTitle", R.string.PrivacyPaymentsClearAlertTitle));
+            builder.setMessage(getString("PrivacyPaymentsClearAlertText", R.string.PrivacyPaymentsClearAlertText));
+
+            LinearLayout linearLayout = new LinearLayout(getParentActivity());
+            linearLayout.setOrientation(LinearLayout.VERTICAL);
+            builder.setView(linearLayout);
+
+            for (int a = 0; a < 2; a++) {
+                String name;
+                if (a == 0) {
+                    name = getString("PrivacyClearShipping", R.string.PrivacyClearShipping);
+                } else {
+                    name = getString("PrivacyClearPayment", R.string.PrivacyClearPayment);
+                }
+                clear[a] = true;
+                CheckBoxCell checkBoxCell = new CheckBoxCell(getParentActivity(), 1, 21, null);
+                checkBoxCell.setTag(a);
+                checkBoxCell.setBackgroundDrawable(Theme.getSelectorDrawable(false));
+                checkBoxCell.setPadding(dp(4), 0, dp(4), 0);
+                linearLayout.addView(checkBoxCell, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 50));
+                checkBoxCell.setText(name, null, true, false);
+                checkBoxCell.setTextColor(Theme.getColor(Theme.key_dialogTextBlack));
+                checkBoxCell.setOnClickListener(v -> {
+                    CheckBoxCell cell = (CheckBoxCell) v;
+                    int num = (Integer) cell.getTag();
+                    clear[num] = !clear[num];
+                    cell.setChecked(clear[num], true);
+                });
+            }
+            builder.setPositiveButton(getString("ClearButton", R.string.ClearButton), (dialogInterface, i) -> {
+                try {
+                    if (visibleDialog != null) {
+                        visibleDialog.dismiss();
+                    }
+                } catch (Exception e) {
+                    FileLog.e(e);
+                }
+                AlertDialog.Builder builder1 = new AlertDialog.Builder(getParentActivity());
+                builder1.setTitle(getString("PrivacyPaymentsClearAlertTitle", R.string.PrivacyPaymentsClearAlertTitle));
+                builder1.setMessage(getString("PrivacyPaymentsClearAlert", R.string.PrivacyPaymentsClearAlert));
+                builder1.setPositiveButton(getString("ClearButton", R.string.ClearButton), (dialogInterface2, i2) -> {
+                    TLRPC.TL_payments_clearSavedInfo req = new TLRPC.TL_payments_clearSavedInfo();
+                    req.credentials = clear[1];
+                    req.info = clear[0];
+                    getUserConfig().tmpPassword = null;
+                    getUserConfig().saveConfig(false);
+                    getConnectionsManager().sendRequest(req, (response, error) -> {
+
+                    });
+                    String text;
+                    if (clear[0] && clear[1]) {
+                        text = getString("PrivacyPaymentsPaymentShippingCleared", R.string.PrivacyPaymentsPaymentShippingCleared);
+                    } else if (clear[0]) {
+                        text = getString("PrivacyPaymentsShippingInfoCleared", R.string.PrivacyPaymentsShippingInfoCleared);
+                    } else if (clear[1]) {
+                        text = getString("PrivacyPaymentsPaymentInfoCleared", R.string.PrivacyPaymentsPaymentInfoCleared);
+                    } else {
+                        return;
+                    }
+                    BulletinFactory.of(PrivacySettingsActivity.this).createSimpleBulletin(R.raw.chats_infotip, text).show();
+                });
+                builder1.setNegativeButton(getString("Cancel", R.string.Cancel), null);
+                showDialog(builder1.create());
+                AlertDialog alertDialog = builder1.create();
+                showDialog(alertDialog);
+                TextView button = (TextView) alertDialog.getButton(DialogInterface.BUTTON_POSITIVE);
+                if (button != null) {
+                    ThemeBind.textColor(button, Theme.key_text_RedBold);
+                }
+            });
+            builder.setNegativeButton(getString("Cancel", R.string.Cancel), null);
+
+            showDialog(builder.create());
+            AlertDialog alertDialog = builder.create();
+            showDialog(alertDialog);
+            TextView button = (TextView) alertDialog.getButton(DialogInterface.BUTTON_POSITIVE);
+            if (button != null) {
+                ThemeBind.textColor(button, Theme.key_text_RedBold);
+            }
+        } else if (position == passportRow) {
+            presentFragment(new PassportActivity(PassportActivity.TYPE_PASSWORD, 0, "", "", null, null, null, null, null));
+        } else if (position == botsBiometryRow) {
+            presentFragment(new BotBiometrySettings());
+        }
     }
 
     @Override

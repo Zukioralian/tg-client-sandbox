@@ -1046,6 +1046,28 @@ public class MediaDataController extends BaseController {
         }
     }
 
+    public static void Q0(MediaDataController owner, int type, TLRPC.Document old) {
+        owner.deleteRecentStickerFromStorage(type, old);
+    }
+
+    private void deleteRecentStickerFromStorage(int type, TLRPC.Document old) {
+        int cacheType;
+        if (type == TYPE_IMAGE) {
+            cacheType = 3;
+        } else if (type == TYPE_MASK) {
+            cacheType = 4;
+        } else if (type == TYPE_EMOJIPACKS) {
+            cacheType = 7;
+        } else {
+            cacheType = 5;
+        }
+        try {
+            getMessagesStorage().getDatabase().executeFast("DELETE FROM web_recent_v3 WHERE id = '" + old.id + "' AND type = " + cacheType).stepThis().dispose();
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+    }
+
     public void addRecentSticker(int type, Object parentObject, TLRPC.Document document, int date, boolean remove) {
         if (type == TYPE_GREETINGS || !MessageObject.isStickerDocument(document) && !MessageObject.isAnimatedStickerDocument(document, true)) {
             return;
@@ -1108,23 +1130,7 @@ public class MediaDataController extends BaseController {
         }
         if (recentStickers[type].size() > maxCount || remove) {
             TLRPC.Document old = remove ? document : recentStickers[type].remove(recentStickers[type].size() - 1);
-            getMessagesStorage().getStorageQueue().postRunnable(() -> {
-                int cacheType;
-                if (type == TYPE_IMAGE) {
-                    cacheType = 3;
-                } else if (type == TYPE_MASK) {
-                    cacheType = 4;
-                } else if (type == TYPE_EMOJIPACKS) {
-                    cacheType = 7;
-                } else {
-                    cacheType = 5;
-                }
-                try {
-                    getMessagesStorage().getDatabase().executeFast("DELETE FROM web_recent_v3 WHERE id = '" + old.id + "' AND type = " + cacheType).stepThis().dispose();
-                } catch (Exception e) {
-                    FileLog.e(e);
-                }
-            });
+            getMessagesStorage().getStorageQueue().postRunnable(() -> Q0(this, type, old));
         }
         if (!remove) {
             ArrayList<TLRPC.Document> arrayList = new ArrayList<>();

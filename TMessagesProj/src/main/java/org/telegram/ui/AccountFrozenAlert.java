@@ -72,20 +72,23 @@ public class AccountFrozenAlert {
         show(context, currentAccount, lastFragment != null ? lastFragment.getResourceProvider() : null);
     }
 
+    public static void a(int currentAccount, Context context, BottomSheet[] sheet) {
+        String url = MessagesController.getInstance(currentAccount).config.freezeAppealUrl.get();
+        if (!url.startsWith("http://") && !url.startsWith("https://")) {
+            url = "https://" + url;
+        }
+        Browser.openUrl(context, url);
+        sheet[0].dismiss();
+    }
+
+
     public static void show(Context context, int currentAccount, Theme.ResourcesProvider resourcesProvider) {
         if (shown) return;
 
         BottomSheet.Builder b = new BottomSheet.Builder(context, false, resourcesProvider);
         BottomSheet[] sheet = new BottomSheet[1];
 
-        final Runnable openAppeal = () -> {
-            String url = MessagesController.getInstance(currentAccount).config.freezeAppealUrl.get();
-            if (!url.startsWith("http://") && !url.startsWith("https://")) {
-                url = "https://" + url;
-            }
-            Browser.openUrl(context, url);
-            sheet[0].dismiss();
-        };
+        final Runnable openAppeal = () -> a(currentAccount, context, sheet);
 
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(LinearLayout.VERTICAL);

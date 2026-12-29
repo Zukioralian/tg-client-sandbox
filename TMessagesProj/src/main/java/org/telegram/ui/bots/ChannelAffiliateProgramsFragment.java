@@ -142,6 +142,54 @@ public class ChannelAffiliateProgramsFragment extends GradientHeaderActivity imp
         NotificationCenter.getInstance(currentAccount).removeObserver(this, NotificationCenter.channelSuggestedBotsUpdate);
     }
 
+    public static void G(ChannelAffiliateProgramsFragment owner, Context context, View view, int position) {
+        owner.onProgramClick(context, position);
+    }
+
+    private void onProgramClick(Context context, int position) {
+        if (adapter == null) return;
+        UItem item = adapter.getItem(position);
+        if (item.object instanceof TL_payments.starRefProgram) {
+            showConnectAffiliateAlert(context, currentAccount, ((TL_payments.starRefProgram) item.object), dialogId, resourceProvider, false);
+        } else if (item.object instanceof TL_payments.connectedBotStarRef) {
+            showShareAffiliateAlert(context, currentAccount, ((TL_payments.connectedBotStarRef) item.object), dialogId, resourceProvider);
+        }
+    }
+
+    public static boolean K(ChannelAffiliateProgramsFragment owner, Context context, View view, int position) {
+        return owner.onProgramLongClick(context, view, position);
+    }
+
+    private boolean onProgramLongClick(Context context, View view, int position) {
+        if (adapter == null) {
+            return false;
+        }
+        UItem item = adapter.getItem(position);
+        if (!(item.object instanceof TL_payments.connectedBotStarRef)) {
+            return false;
+        }
+        TL_payments.connectedBotStarRef bot = (TL_payments.connectedBotStarRef) item.object;
+        TLRPC.User botUser = MessagesController.getInstance(currentAccount).getUser(bot.bot_id);
+        ItemOptions.makeOptions(this, view)
+                .addIf(botUser.bot_has_main_app, R.drawable.msg_bot, getString(R.string.ProfileBotOpenApp), () -> V(this, botUser))
+                .addIf(!botUser.bot_has_main_app, R.drawable.msg_bot, getString(R.string.BotWebViewOpenBot), () -> R(this, bot))
+                .add(R.drawable.msg_link2, getString(R.string.CopyLink), () -> F(this, bot, botUser))
+                .addIf(!bot.revoked, R.drawable.msg_leave, getString(R.string.LeaveAffiliateLinkButton), true, () -> H(this, context, botUser, bot))
+                .setGravity(Gravity.RIGHT)
+                .show();
+        return true;
+    }
+
+    public static void A(ChannelAffiliateProgramsFragment owner, TL_payments.connectedBotStarRef bot, AlertDialog dialog, int which) {
+        AlertDialog progressDialog = new AlertDialog(owner.getParentActivity(), AlertDialog.ALERT_TYPE_SPINNER);
+        progressDialog.showDelayed(200);
+        TL_payments.editConnectedStarRefBot req = new TL_payments.editConnectedStarRefBot();
+        req.link = bot.url;
+        req.peer = MessagesController.getInstance(owner.currentAccount).getInputPeer(owner.dialogId);
+        req.revoked = true;
+        owner.getConnectionsManager().sendRequest(req, (response, error) -> Q(owner, progressDialog, response, error));
+    }
+
     @Override
     public View createView(Context context) {
         useFillLastLayoutManager = false;
@@ -166,69 +214,8 @@ public class ChannelAffiliateProgramsFragment extends GradientHeaderActivity imp
         aboveTitleView.addView(iconTextureView, LayoutHelper.createFrame(190, 190, Gravity.CENTER, 0, 32, 0, 12));
         configureHeader(getString(R.string.ChannelAffiliateProgramTitle), AndroidUtilities.replaceTags(getString(R.string.ChannelAffiliateProgramText)), aboveTitleView, null);
 
-        listView.setOnItemClickListener((view, position) -> {
-            if (adapter == null) return;
-            UItem item = adapter.getItem(position);
-            if (item.object instanceof TL_payments.starRefProgram) {
-                showConnectAffiliateAlert(context, currentAccount, ((TL_payments.starRefProgram) item.object), dialogId, resourceProvider, false);
-            } else if (item.object instanceof TL_payments.connectedBotStarRef) {
-                showShareAffiliateAlert(context, currentAccount, ((TL_payments.connectedBotStarRef) item.object), dialogId, resourceProvider);
-            }
-        });
-        listView.setOnItemLongClickListener((view, position) -> {
-            if (adapter == null) return false;
-            UItem item = adapter.getItem(position);
-            if (item.object instanceof TL_payments.connectedBotStarRef) {
-                TL_payments.connectedBotStarRef bot = (TL_payments.connectedBotStarRef) item.object;
-                TLRPC.User botUser = MessagesController.getInstance(currentAccount).getUser(bot.bot_id);
-                ItemOptions.makeOptions(this, view)
-                    .addIf(botUser.bot_has_main_app, R.drawable.msg_bot, getString(R.string.ProfileBotOpenApp), () -> {
-                        getMessagesController().openApp(botUser, getClassGuid());
-                    })
-                    .addIf(!botUser.bot_has_main_app, R.drawable.msg_bot, getString(R.string.BotWebViewOpenBot), () -> {
-                        presentFragment(ChatActivity.of(bot.bot_id));
-                    })
-                    .add(R.drawable.msg_link2, getString(R.string.CopyLink), () -> F(this, bot, botUser))
-//                    .addIf(bot.revoked, R.drawable.msg_leave, getString(R.string.Restore), () -> {
-//                        final AlertDialog progressDialog = new AlertDialog(getParentActivity(), AlertDialog.ALERT_TYPE_SPINNER);
-//                        progressDialog.showDelayed(200);
-//                        TL_payments.editConnectedStarRefBot req = new TL_payments.editConnectedStarRefBot();
-//                        req.link = bot.url;
-//                        req.peer = MessagesController.getInstance(currentAccount).getInputPeer(dialogId);
-//                        req.revoked = false;
-//                        getConnectionsManager().sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
-//                            if (res instanceof TL_payments.connectedStarRefBots) {
-//                                TL_payments.connectedStarRefBots r = (TL_payments.connectedStarRefBots) res;
-//                                BotStarsController.getInstance(currentAccount).getChannelConnectedBots(dialogId).applyEdit(r);
-//                                adapter.update(true);
-//                            }
-//                            progressDialog.dismiss();
-//                        }));
-//                    })
-                    .addIf(!bot.revoked, R.drawable.msg_leave, getString(R.string.LeaveAffiliateLinkButton), true, () -> {
-                        new AlertDialog.Builder(context, resourceProvider)
-                            .setTitle(getString(R.string.LeaveAffiliateLink))
-                            .setMessage(AndroidUtilities.replaceTags(formatString(R.string.LeaveAffiliateLinkAlert, UserObject.getUserName(botUser))))
-                            .setPositiveButton(getString(R.string.LeaveAffiliateLinkButton), (d, w) -> {
-                                final AlertDialog progressDialog = new AlertDialog(getParentActivity(), AlertDialog.ALERT_TYPE_SPINNER);
-                                progressDialog.showDelayed(200);
-                                TL_payments.editConnectedStarRefBot req = new TL_payments.editConnectedStarRefBot();
-                                req.link = bot.url;
-                                req.peer = MessagesController.getInstance(currentAccount).getInputPeer(dialogId);
-                                req.revoked = true;
-                                getConnectionsManager().sendRequest(req, (res, err) ->
-                                        AndroidUtilities.runOnUIThread(() -> T(this, res, progressDialog)));
-                            })
-                            .setNegativeButton(getString(R.string.Cancel), null)
-                            .makeRed(AlertDialog.BUTTON_POSITIVE)
-                            .show();
-                    })
-                    .setGravity(Gravity.RIGHT)
-                    .show();
-                return true;
-            }
-            return false;
-        });
+        listView.setOnItemClickListener((view, position) -> G(this, context, view, position));
+        listView.setOnItemLongClickListener((view, position) -> K(this, context, view, position));
         DefaultItemAnimator itemAnimator = new DefaultItemAnimator();
         itemAnimator.setSupportsChangeAnimations(false);
         itemAnimator.setDelayAnimations(false);

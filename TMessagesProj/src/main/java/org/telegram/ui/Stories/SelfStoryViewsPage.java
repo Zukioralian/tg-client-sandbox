@@ -237,72 +237,7 @@ public class SelfStoryViewsPage extends FrameLayout implements Theme.Colorable, 
                 }
             }
         });
-        recyclerListView.setOnItemClickListener((view, position) -> {
-            if (position < 0 || position >= listAdapter.items.size()) {
-                return;
-            }
-            Item item = listAdapter.items.get(position);
-            if (item.view instanceof TL_stories.TL_storyView) {
-                storyViewer.presentFragment(ProfileActivity.of(item.view.user_id));
-            } else if (item.view instanceof TL_stories.TL_storyViewPublicRepost) {
-                storyViewer.fragment.createOverlayStoryViewer().open(getContext(), ((TL_stories.TL_storyViewPublicRepost) item.view).story, StoriesListPlaceProvider.of(recyclerListView));
-            } else if (item.reaction instanceof TL_stories.TL_storyReaction) {
-                storyViewer.presentFragment(ProfileActivity.of(DialogObject.getPeerDialogId(item.reaction.peer_id)));
-            } else if (item.reaction instanceof TL_stories.TL_storyReactionPublicRepost) {
-                ArrayList<TL_stories.StoryItem> repostStories = new ArrayList<>();
-                int clickedIndex = -1;
-                int consumed = 0;
-                if (currentModel != null && currentModel.reactions != null) {
-                    consumed = currentModel.reactions.size();
-                    for (int i = 0; i < currentModel.reactions.size(); i++) {
-                        TL_stories.StoryReaction r = currentModel.reactions.get(i);
-                        if (r instanceof TL_stories.TL_storyReactionPublicRepost) {
-                            TL_stories.TL_storyReactionPublicRepost repost = (TL_stories.TL_storyReactionPublicRepost) r;
-                            TL_stories.StoryItem story = repost.story;
-                            if (story == null) continue;
-                            story.dialogId = DialogObject.getPeerDialogId(repost.peer_id);
-                            if (r == item.reaction) {
-                                clickedIndex = repostStories.size();
-                            }
-                            repostStories.add(story);
-                        }
-                    }
-                }
-                if (clickedIndex >= 0 && repostStories.size() > 1) {
-                    currentRepostsList = new StoriesController.StoryRepostsList(currentAccount, repostStories);
-                    repostsListConsumedCount = consumed;
-                    final ViewsModel modelRef = currentModel;
-                    storyViewer.fragment.createOverlayStoryViewer().open(
-                        getContext(), clickedIndex, currentRepostsList,
-                        StoriesListPlaceProvider.of(recyclerListView).with(forward -> {
-                            if (modelRef != null) {
-                                modelRef.loadNext();
-                            }
-                        })
-                    );
-                } else {
-                    currentRepostsList = null;
-                    storyViewer.fragment.createOverlayStoryViewer().open(getContext(), ((TL_stories.TL_storyReactionPublicRepost) item.reaction).story, StoriesListPlaceProvider.of(recyclerListView));
-                }
-            } else if (item.reaction instanceof TL_stories.TL_storyReactionPublicForward || item.view instanceof TL_stories.TL_storyViewPublicForward) {
-                TLRPC.Message message;
-                if (item.reaction instanceof TL_stories.TL_storyReactionPublicForward) {
-                    message = item.reaction.message;
-                } else {
-                    message = item.view.message;
-                }
-                Bundle args = new Bundle();
-                long dialogId = DialogObject.getPeerDialogId(message.peer_id);
-                if (dialogId >= 0) {
-                    args.putLong("user_id", dialogId);
-                } else {
-                    args.putLong("chat_id", -dialogId);
-                }
-                args.putInt("message_id", message.id);
-                ChatActivity chatActivity = new ChatActivity(args);
-                storyViewer.presentFragment(chatActivity);
-            }
-        });
+        recyclerListView.setOnItemClickListener((view, position) -> onListItemClick(storyViewer, view, position));
         recyclerListView.setOnItemLongClickListener(new RecyclerListView.OnItemLongClickListener() {
             @Override
             public boolean onItemClick(View view, int position) {
@@ -480,6 +415,77 @@ public class SelfStoryViewsPage extends FrameLayout implements Theme.Colorable, 
         topViewsContainer.addView(searchField, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT, Gravity.TOP | Gravity.LEFT, 0, 36, 0, 0));
 
         addView(topViewsContainer);
+    }
+
+    public static void a(SelfStoryViewsPage page, StoryViewer storyViewer, View view, int position) {
+        page.onListItemClick(storyViewer, view, position);
+    }
+
+    private void onListItemClick(StoryViewer storyViewer, View view, int position) {
+        if (position < 0 || position >= listAdapter.items.size()) {
+            return;
+        }
+        Item item = listAdapter.items.get(position);
+        if (item.view instanceof TL_stories.TL_storyView) {
+            storyViewer.presentFragment(ProfileActivity.of(item.view.user_id));
+        } else if (item.view instanceof TL_stories.TL_storyViewPublicRepost) {
+            storyViewer.fragment.createOverlayStoryViewer().open(getContext(), ((TL_stories.TL_storyViewPublicRepost) item.view).story, StoriesListPlaceProvider.of(recyclerListView));
+        } else if (item.reaction instanceof TL_stories.TL_storyReaction) {
+            storyViewer.presentFragment(ProfileActivity.of(DialogObject.getPeerDialogId(item.reaction.peer_id)));
+        } else if (item.reaction instanceof TL_stories.TL_storyReactionPublicRepost) {
+            ArrayList<TL_stories.StoryItem> repostStories = new ArrayList<>();
+            int clickedIndex = -1;
+            int consumed = 0;
+            if (currentModel != null && currentModel.reactions != null) {
+                consumed = currentModel.reactions.size();
+                for (int i = 0; i < currentModel.reactions.size(); i++) {
+                    TL_stories.StoryReaction r = currentModel.reactions.get(i);
+                    if (r instanceof TL_stories.TL_storyReactionPublicRepost) {
+                        TL_stories.TL_storyReactionPublicRepost repost = (TL_stories.TL_storyReactionPublicRepost) r;
+                        TL_stories.StoryItem story = repost.story;
+                        if (story == null) continue;
+                        story.dialogId = DialogObject.getPeerDialogId(repost.peer_id);
+                        if (r == item.reaction) {
+                            clickedIndex = repostStories.size();
+                        }
+                        repostStories.add(story);
+                    }
+                }
+            }
+            if (clickedIndex >= 0 && repostStories.size() > 1) {
+                currentRepostsList = new StoriesController.StoryRepostsList(currentAccount, repostStories);
+                repostsListConsumedCount = consumed;
+                final ViewsModel modelRef = currentModel;
+                storyViewer.fragment.createOverlayStoryViewer().open(
+                    getContext(), clickedIndex, currentRepostsList,
+                    StoriesListPlaceProvider.of(recyclerListView).with(forward -> {
+                        if (modelRef != null) {
+                            modelRef.loadNext();
+                        }
+                    })
+                );
+            } else {
+                currentRepostsList = null;
+                storyViewer.fragment.createOverlayStoryViewer().open(getContext(), ((TL_stories.TL_storyReactionPublicRepost) item.reaction).story, StoriesListPlaceProvider.of(recyclerListView));
+            }
+        } else if (item.reaction instanceof TL_stories.TL_storyReactionPublicForward || item.view instanceof TL_stories.TL_storyViewPublicForward) {
+            TLRPC.Message message;
+            if (item.reaction instanceof TL_stories.TL_storyReactionPublicForward) {
+                message = item.reaction.message;
+            } else {
+                message = item.view.message;
+            }
+            Bundle args = new Bundle();
+            long dialogId = DialogObject.getPeerDialogId(message.peer_id);
+            if (dialogId >= 0) {
+                args.putLong("user_id", dialogId);
+            } else {
+                args.putLong("chat_id", -dialogId);
+            }
+            args.putInt("message_id", message.id);
+            ChatActivity chatActivity = new ChatActivity(args);
+            storyViewer.presentFragment(chatActivity);
+        }
     }
 
 

@@ -5184,7 +5184,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
                         WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS;
 
         paintingOverlay = new PaintingOverlay(parentActivity);
-        paintingOverlay.setVideoPosition(() -> videoPlayer != null ? videoPlayer.getCurrentPosition() : 0); // for a video's captions
+        paintingOverlay.setVideoPosition(this::getPaintingVideoPosition); // for a video's captions
         containerView.addView(paintingOverlay, LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT));
         leftPaintingOverlay = new PaintingOverlay(parentActivity);
         containerView.addView(leftPaintingOverlay, LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT));
@@ -6194,31 +6194,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
         menuItem.getPopupLayout().swipeBackGravityRight = true;
         menuItem.getPopupLayout().setFitItems(true);
 
-        chooseDownloadQualityLayout = new ChooseDownloadQualityLayout(activityContext, menuItem.getPopupLayout().getSwipeBack(), (messageObject, quality) -> {
-            if (quality == null) return;
-            TLRPC.Document document = quality.getDownloadDocument();
-            if (document == null) return;
-            File f = FileLoader.getInstance(currentAccount).getPathToAttach(document, null, false, true);
-            if (f == null || !f.exists()) {
-                f = FileLoader.getInstance(currentAccount).getPathToAttach(document, null, true, true);
-            }
-            if (f != null && f.exists()) {
-                MediaController.saveFile(f.toString(), parentActivity, 1, null, null, uri -> BulletinFactory.createSaveToGalleryBulletin(containerView, true, 0xf9222222, 0xffffffff).show());
-            } else {
-                ArrayList<MessageObject> messageObjects = new ArrayList<>();
-                messageObject.qualityToSave = document;
-                messageObjects.add(messageObject);
-                MediaController.saveFilesFromMessages(parentActivity, AccountInstance.getInstance(currentAccount), messageObjects, (count) -> {
-                    if (parentActivity == null || containerView == null) {
-                        return;
-                    }
-                    if (count > 0) {
-                        BulletinFactory.createSaveToGalleryBulletin(containerView, true, 0xf9222222, 0xffffffff).show();
-                    }
-                });
-            }
-            menuItem.toggleSubMenu();
-        });
+        chooseDownloadQualityLayout = new ChooseDownloadQualityLayout(activityContext, menuItem.getPopupLayout().getSwipeBack(), this::saveSelectedVideoQuality);
 
         galleryButton = menuItem.addSwipeBackItem(R.drawable.msg_gallery, null, getString(R.string.SaveToGallery), chooseDownloadQualityLayout.layout).setColors(0xfffafafa, 0xfffafafa);
         galleryButton.setOnClickListener(v -> {
@@ -9954,11 +9930,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
         videoPlayerSeekbar.setColors(0x33ffffff, 0x33ffffff, Color.WHITE, Color.WHITE, Color.WHITE, 0x59ffffff);
         videoPlayerSeekbar.setDelegate(seekBarDelegate);
 
-        videoPreviewFrame = new VideoSeekPreviewImage(containerView.getContext(), () -> {
-            if (needShowOnReady) {
-                showVideoSeekPreviewPosition(true);
-            }
-        }) {
+        videoPreviewFrame = new VideoSeekPreviewImage(containerView.getContext(), this::onVideoSeekPreviewReady) {
             @Override
             protected void onLayout(boolean changed, int left, int top, int right, int bottom) {
                 super.onLayout(changed, left, top, right, bottom);
@@ -14220,18 +14192,24 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
                 if (visible) {
                     itemView.setVisibility(View.VISIBLE);
                 }
-                itemView.animate().alpha(alpha).setDuration(100).setUpdateListener(anm -> updateActionBarTitlePadding()).setInterpolator(new LinearInterpolator()).withEndAction(() -> {
-                    if (!visible) {
-                        itemView.setVisibility(View.GONE);
-                    }
-                    updateActionBarTitlePadding();
-                }).start();
+                itemView.animate().alpha(alpha).setDuration(100).setUpdateListener(anm -> updateActionBarTitlePadding()).setInterpolator(new LinearInterpolator()).withEndAction(() -> finishItemVisibility(visible, itemView)).start();
             } else {
                 itemView.setVisibility(visible ? View.VISIBLE : View.GONE);
                 itemView.setAlpha(alpha);
                 updateActionBarTitlePadding();
             }
         }
+    }
+
+    public static void u2(PhotoViewer owner, boolean visible, View itemView) {
+        owner.finishItemVisibility(visible, itemView);
+    }
+
+    private void finishItemVisibility(boolean visible, View itemView) {
+        if (!visible) {
+            itemView.setVisibility(View.GONE);
+        }
+        updateActionBarTitlePadding();
     }
 
     public static int comparePhotoIds(MessageObject a, MessageObject b) {
@@ -24884,10 +24862,57 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
     }
 
 
-        public /* synthetic */ void lambda$createVideoControlsInterface$104() {
-        if (this.needShowOnReady) {
+    public static void g1(PhotoViewer owner) {
+        owner.onVideoSeekPreviewReady();
+    }
+
+    public static void K1(PhotoViewer owner, float speed, boolean isFinal, boolean closeMenu) {
+        owner.chooseSpeed(speed, isFinal, closeMenu);
+    }
+
+    public static long T0(PhotoViewer owner) {
+        return owner.getPaintingVideoPosition();
+    }
+
+    private long getPaintingVideoPosition() {
+        VideoPlayer player = videoPlayer;
+        return player != null ? player.getCurrentPosition() : 0;
+    }
+
+    public static void k(PhotoViewer owner, MessageObject messageObject, VideoPlayer.Quality quality) {
+        owner.saveSelectedVideoQuality(messageObject, quality);
+    }
+
+    private void onVideoSeekPreviewReady() {
+        if (needShowOnReady) {
             showVideoSeekPreviewPosition(true);
         }
+    }
+
+    private void saveSelectedVideoQuality(MessageObject messageObject, VideoPlayer.Quality quality) {
+        if (quality == null) return;
+        TLRPC.Document document = quality.getDownloadDocument();
+        if (document == null) return;
+        File f = FileLoader.getInstance(currentAccount).getPathToAttach(document, null, false, true);
+        if (f == null || !f.exists()) {
+            f = FileLoader.getInstance(currentAccount).getPathToAttach(document, null, true, true);
+        }
+        if (f != null && f.exists()) {
+            MediaController.saveFile(f.toString(), parentActivity, 1, null, null, uri -> BulletinFactory.createSaveToGalleryBulletin(containerView, true, 0xf9222222, 0xffffffff).show());
+        } else {
+            ArrayList<MessageObject> messageObjects = new ArrayList<>();
+            messageObject.qualityToSave = document;
+            messageObjects.add(messageObject);
+            MediaController.saveFilesFromMessages(parentActivity, AccountInstance.getInstance(currentAccount), messageObjects, (count) -> {
+                if (parentActivity == null || containerView == null) {
+                    return;
+                }
+                if (count > 0) {
+                    BulletinFactory.createSaveToGalleryBulletin(containerView, true, 0xf9222222, 0xffffffff).show();
+                }
+            });
+        }
+        menuItem.toggleSubMenu();
     }
 
 

@@ -166,6 +166,29 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
         update.run();
     }
 
+    public static void p(ProfileGiftsContainer container, BaseFragment fragment, int currentAccount, View view) {
+        container.toggleGiftNotifications(fragment, currentAccount);
+    }
+
+    private void toggleGiftNotifications(BaseFragment fragment, int currentAccount) {
+        checkbox.setChecked(!checkbox.isChecked(), true);
+        final boolean willBeNotified = checkbox.isChecked();
+        BulletinFactory.of(fragment)
+            .createSimpleBulletinDetail(willBeNotified ? R.raw.silent_unmute : R.raw.silent_mute, getString(willBeNotified ? R.string.Gift2ChannelNotifyChecked : R.string.Gift2ChannelNotifyNotChecked))
+            .show();
+
+        list.chat_notifications_enabled = willBeNotified;
+        if (checkboxRequestId >= 0) {
+            ConnectionsManager.getInstance(currentAccount).cancelRequest(checkboxRequestId, true);
+            checkboxRequestId = -1;
+        }
+        final TL_stars.toggleChatStarGiftNotifications req = new TL_stars.toggleChatStarGiftNotifications();
+        req.peer = MessagesController.getInstance(currentAccount).getInputPeer(dialogId);
+        req.enabled = willBeNotified;
+        ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> onGiftSettingsUpdated(err, fragment)));
+    }
+
+
     public void onGiftSettingsUpdated(TLRPC.TL_error err, BaseFragment fragment) {
         checkboxRequestId = -1;
         if (err != null) {
@@ -1505,23 +1528,7 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
         checkboxLayout.addView(checkboxTextView, LayoutHelper.createLinear(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, Gravity.CENTER_VERTICAL, 9, 0, 0, 0));
         button2.addView(checkboxLayout, LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, 38, Gravity.CENTER, 0, 6, 0, 6));
         ScaleStateListAnimator.apply(checkboxLayout, 0.025f, 1.5f);
-        checkboxLayout.setOnClickListener(v -> {
-            checkbox.setChecked(!checkbox.isChecked(), true);
-            final boolean willBeNotified = checkbox.isChecked();
-            BulletinFactory.of(fragment)
-                .createSimpleBulletinDetail(willBeNotified ? R.raw.silent_unmute : R.raw.silent_mute, getString(willBeNotified ? R.string.Gift2ChannelNotifyChecked : R.string.Gift2ChannelNotifyNotChecked))
-                .show();
-
-            list.chat_notifications_enabled = willBeNotified;
-            if (checkboxRequestId >= 0) {
-                ConnectionsManager.getInstance(currentAccount).cancelRequest(checkboxRequestId, true);
-                checkboxRequestId = -1;
-            }
-            final TL_stars.toggleChatStarGiftNotifications req = new TL_stars.toggleChatStarGiftNotifications();
-            req.peer = MessagesController.getInstance(currentAccount).getInputPeer(dialogId);
-            req.enabled = willBeNotified;
-            ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> onGiftSettingsUpdated(err, fragment)));
-        });
+        checkboxLayout.setOnClickListener(v -> toggleGiftNotifications(fragment, currentAccount));
         if (list.chat_notifications_enabled != null) {
             checkbox.setChecked(list.chat_notifications_enabled, false);
         }

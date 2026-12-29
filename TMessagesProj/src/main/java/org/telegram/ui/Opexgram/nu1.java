@@ -79,7 +79,7 @@ public final /* synthetic */ class nu1 implements Runnable {
                 ((FilterCreateActivity) obj3).lambda$onClickCreateLink$11((TLRPC.TL_error) obj2, (TLObject) obj);
                 break;
             case 5:
-                ((FilterCreateActivity.FilterInvitesBottomSheet) obj3).lambda$createLink$3((TLRPC.TL_error) obj2, (TLObject) obj);
+                FilterCreateActivity.FilterInvitesBottomSheet.p0((TLObject) obj, (TLRPC.TL_error) obj2, (FilterCreateActivity.FilterInvitesBottomSheet) obj3);
                 break;
             case 6:
                 FilterGLThread.h((FilterGLThread) obj3, (Bitmap[]) obj2, (CountDownLatch) obj);
@@ -128,7 +128,7 @@ public final /* synthetic */ class nu1 implements Runnable {
                 GroupCallRenderersContainer.d((GroupCallRenderersContainer) obj3, (GroupCallMiniTextureView) obj2, (GroupCallMiniTextureView) obj);
                 break;
             case 21:
-                ((GroupCreateActivity.GroupCreateAdapter) obj3).lambda$updateSearchResults$5((ArrayList) obj2, (ArrayList) obj);
+                GroupCreateActivity.GroupCreateAdapter.f((GroupCreateActivity.GroupCreateAdapter) obj3, (ArrayList) obj2, (ArrayList) obj);
                 break;
             case 22:
                 HintView2.a((HintView2) obj3, (LinkSpanDrawable) obj2, (ClickableSpan) obj);
@@ -140,7 +140,7 @@ public final /* synthetic */ class nu1 implements Runnable {
                 ((IntroActivity) obj3).lambda$checkContinueText$3((TLRPC.TL_langPackString) obj2, (String) obj);
                 break;
             case 25:
-                ((InviteContactsActivity.InviteAdapter) obj3).lambda$updateSearchResults$0((ArrayList) obj2, (ArrayList) obj);
+                InviteContactsActivity.InviteAdapter.a((InviteContactsActivity.InviteAdapter) obj3, (ArrayList) obj2, (ArrayList) obj);
                 break;
             case 26:
                 InviteLinkBottomSheet.k0((InviteLinkBottomSheet) obj3, (TLRPC.User) obj2, (BaseFragment) obj);

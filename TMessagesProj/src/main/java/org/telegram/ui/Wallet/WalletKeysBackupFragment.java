@@ -596,26 +596,7 @@ public class WalletKeysBackupFragment extends UniversalFragment implements Notif
                                 presentFragment(
                                     new WalletSecretPhraseFragment()
                                         .setPhrase(prepared.newSecretPhrase)
-                                        .onTested(() -> {
-                                            new AlertDialog.Builder(getContext(), getResourceProvider())
-                                                .setTitle(LocaleController.getString(R.string.WalletDisableBackupTitle))
-                                                .setMessage(LocaleController.getString(R.string.WalletDisableBackupConfirmInfo))
-                                                .setNegativeButton(getString(R.string.Cancel), null)
-                                                .setPositiveButton(LocaleController.getString(R.string.WalletDisable), (di3, w3) -> {
-                                                    final Browser.Progress progress3 = di3.makeButtonLoading(w3);
-                                                    progress3.init();
-                                                    wallet.disableBackup(prepared, (error3) -> {
-                                                        progress3.end();
-                                                        if (error3 != null) {
-                                                            BulletinFactory.of(this).showForError(error3);
-                                                            return;
-                                                        }
-                                                        returnToWallet();
-                                                    });
-                                                })
-                                                .makeRed(AlertDialog.BUTTON_POSITIVE)
-                                                .show();
-                                        })
+                                        .onTested(() -> showDisableBackupConfirmation(wallet, prepared))
                                 );
                             });
                         }
@@ -647,24 +628,7 @@ public class WalletKeysBackupFragment extends UniversalFragment implements Notif
                 LocaleController.getString(R.string.WalletDeleteAnyway),
                 saveLocally -> {
                     final GramWallet wallet = GramWallet.getInstance(currentAccount);
-                    final Runnable replaceWallet = () -> {
-                        new AlertDialog.Builder(getContext(), getResourceProvider())
-                            .setTitle(LocaleController.getString(R.string.WalletReplaceWalletTitle))
-                            .setPositiveButton(LocaleController.getString(R.string.WalletCreateNew), (di2, w2) -> {
-                                if (!saveLocally) {
-                                    wallet.storage.wipe();
-                                }
-                                BaseFragment previousFragment = getParentLayout() != null && getParentLayout().getFragmentStack().size() > 1
-                                        ? getParentLayout().getFragmentStack().get(getParentLayout().getFragmentStack().size() - 2)
-                                        : null;
-                                wallet.createNewWallet(error -> onNewWalletCreated(previousFragment, error));
-                            })
-                            .setNegativeButton(LocaleController.getString(R.string.WalletImportExisting), (di2, w2) -> {
-                                di2.dismiss();
-                                presentFragment(new WalletImportFragment().setWipe(!saveLocally));
-                            })
-                            .show();
-                    };
+                    final Runnable replaceWallet = () -> showReplaceWalletDialog(saveLocally, wallet);
                     if (saveLocally && BuildVars.DEBUG_PRIVATE_VERSION) {
                         wallet.makeSureSecretPhraseBackedUpLocally(error -> onReplacementBackupChecked(replaceWallet, error));
                     } else {
@@ -679,6 +643,54 @@ public class WalletKeysBackupFragment extends UniversalFragment implements Notif
             final GramWalletStorage storage = new GramWalletStorage(getContext(), currentAccount, address);
             showRecoveryPhraseLearnAlert(getContext(), getResourceProvider(), done -> O(this, wallet, address, storage, done));
         }
+    }
+
+    public static void G(WalletKeysBackupFragment owner, GramWallet wallet, GramWallet.PreparedDisableBackup prepared) {
+        owner.showDisableBackupConfirmation(wallet, prepared);
+    }
+
+    private void showDisableBackupConfirmation(GramWallet wallet, GramWallet.PreparedDisableBackup prepared) {
+        new AlertDialog.Builder(getContext(), getResourceProvider())
+            .setTitle(LocaleController.getString(R.string.WalletDisableBackupTitle))
+            .setMessage(LocaleController.getString(R.string.WalletDisableBackupConfirmInfo))
+            .setNegativeButton(getString(R.string.Cancel), null)
+            .setPositiveButton(LocaleController.getString(R.string.WalletDisable), (di3, w3) -> {
+                final Browser.Progress progress3 = di3.makeButtonLoading(w3);
+                progress3.init();
+                wallet.disableBackup(prepared, (error3) -> {
+                    progress3.end();
+                    if (error3 != null) {
+                        BulletinFactory.of(this).showForError(error3);
+                        return;
+                    }
+                    returnToWallet();
+                });
+            })
+            .makeRed(AlertDialog.BUTTON_POSITIVE)
+            .show();
+    }
+
+    public static void L(WalletKeysBackupFragment owner, Boolean saveLocally, GramWallet wallet) {
+        owner.showReplaceWalletDialog(saveLocally, wallet);
+    }
+
+    private void showReplaceWalletDialog(Boolean saveLocally, GramWallet wallet) {
+        new AlertDialog.Builder(getContext(), getResourceProvider())
+            .setTitle(LocaleController.getString(R.string.WalletReplaceWalletTitle))
+            .setPositiveButton(LocaleController.getString(R.string.WalletCreateNew), (di2, w2) -> {
+                if (!saveLocally) {
+                    wallet.storage.wipe();
+                }
+                BaseFragment previousFragment = getParentLayout() != null && getParentLayout().getFragmentStack().size() > 1
+                        ? getParentLayout().getFragmentStack().get(getParentLayout().getFragmentStack().size() - 2)
+                        : null;
+                wallet.createNewWallet(error -> onNewWalletCreated(previousFragment, error));
+            })
+            .setNegativeButton(LocaleController.getString(R.string.WalletImportExisting), (di2, w2) -> {
+                di2.dismiss();
+                presentFragment(new WalletImportFragment().setWipe(!saveLocally));
+            })
+            .show();
     }
 
     private void returnToWallet() {

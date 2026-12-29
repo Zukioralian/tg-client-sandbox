@@ -1114,63 +1114,69 @@ public class WallpapersListActivity extends BaseFragment implements Notification
         }
         TL_account.getWallPapers req = new TL_account.getWallPapers();
         req.hash = acc;
-        int reqId = ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
-            if (response instanceof TL_account.TL_wallPapers) {
-                TL_account.TL_wallPapers res = (TL_account.TL_wallPapers) response;
-                patterns.clear();
-                patternsDict.clear();
-                if (currentType != TYPE_COLOR && currentType != TYPE_CHANNEL_PATTERNS) {
-                    wallPapers.clear();
-                    allWallPapersDict.clear();
-                    allWallPapers.clear();
-                    allWallPapers.addAll(res.wallpapers);
-                    wallPapers.addAll(localWallPapers);
+        int reqId = ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> onWallpapersLoaded(response, force)));
+        ConnectionsManager.getInstance(currentAccount).bindRequestToGuid(reqId, classGuid);
+    }
+
+    public static void f(WallpapersListActivity owner, TLObject response, boolean force) {
+        owner.onWallpapersLoaded(response, force);
+    }
+
+    private void onWallpapersLoaded(TLObject response, boolean force) {
+        if (response instanceof TL_account.TL_wallPapers) {
+            TL_account.TL_wallPapers res = (TL_account.TL_wallPapers) response;
+            patterns.clear();
+            patternsDict.clear();
+            if (currentType != TYPE_COLOR && currentType != TYPE_CHANNEL_PATTERNS) {
+                wallPapers.clear();
+                allWallPapersDict.clear();
+                allWallPapers.clear();
+                allWallPapers.addAll(res.wallpapers);
+                wallPapers.addAll(localWallPapers);
+            }
+            for (int a = 0, N = res.wallpapers.size(); a < N; a++) {
+                TLRPC.WallPaper wallPaper = res.wallpapers.get(a);
+                if ("fqv01SQemVIBAAAApND8LDRUhRU".equals(wallPaper.slug)) {
+                    continue;
                 }
-                for (int a = 0, N = res.wallpapers.size(); a < N; a++) {
-                    TLRPC.WallPaper wallPaper = res.wallpapers.get(a);
-                    if ("fqv01SQemVIBAAAApND8LDRUhRU".equals(wallPaper.slug)) {
-                        continue;
+                if (wallPaper instanceof TLRPC.TL_wallPaper && !(wallPaper.document instanceof TLRPC.TL_documentEmpty)) {
+                    allWallPapersDict.put(wallPaper.slug, wallPaper);
+                    if (wallPaper.pattern && wallPaper.document != null && !patternsDict.containsKey(wallPaper.document.id)) {
+                        patterns.add(wallPaper);
+                        patternsDict.put(wallPaper.document.id, wallPaper);
                     }
-                    if (wallPaper instanceof TLRPC.TL_wallPaper && !(wallPaper.document instanceof TLRPC.TL_documentEmpty)) {
-                        allWallPapersDict.put(wallPaper.slug, wallPaper);
-                        if (wallPaper.pattern && wallPaper.document != null && !patternsDict.containsKey(wallPaper.document.id)) {
-                            patterns.add(wallPaper);
-                            patternsDict.put(wallPaper.document.id, wallPaper);
-                        }
-                        if (currentType != TYPE_COLOR && (!wallPaper.pattern || wallPaper.settings != null && wallPaper.settings.background_color != 0) && (currentType != TYPE_CHANNEL_PATTERNS || wallPaper.pattern)) {
-                            if (!Theme.isCurrentThemeDark() && wallPaper.settings != null && wallPaper.settings.intensity < 0) {
-                                continue;
-                            }
-                            wallPapers.add(wallPaper);
-                        }
-                    } else if (wallPaper.settings.background_color != 0) {
+                    if (currentType != TYPE_COLOR && (!wallPaper.pattern || wallPaper.settings != null && wallPaper.settings.background_color != 0) && (currentType != TYPE_CHANNEL_PATTERNS || wallPaper.pattern)) {
                         if (!Theme.isCurrentThemeDark() && wallPaper.settings != null && wallPaper.settings.intensity < 0) {
                             continue;
                         }
-                        ColorWallpaper colorWallpaper;
-                        if (wallPaper.settings.second_background_color != 0 && wallPaper.settings.third_background_color != 0) {
-                            colorWallpaper = new ColorWallpaper(null, wallPaper.settings.background_color, wallPaper.settings.second_background_color, wallPaper.settings.third_background_color, wallPaper.settings.fourth_background_color);
-                        } else {
-                            colorWallpaper = new ColorWallpaper(null, wallPaper.settings.background_color, wallPaper.settings.second_background_color, wallPaper.settings.rotation);
-                        }
-                        colorWallpaper.slug = wallPaper.slug;
-                        colorWallpaper.intensity = wallPaper.settings.intensity / 100.0f;
-                        colorWallpaper.gradientRotation = AndroidUtilities.getWallpaperRotation(wallPaper.settings.rotation, false);
-                        colorWallpaper.parentWallpaper = wallPaper;
-                        wallPapers.add(colorWallpaper);
+                        wallPapers.add(wallPaper);
                     }
+                } else if (wallPaper.settings.background_color != 0) {
+                    if (!Theme.isCurrentThemeDark() && wallPaper.settings != null && wallPaper.settings.intensity < 0) {
+                        continue;
+                    }
+                    ColorWallpaper colorWallpaper;
+                    if (wallPaper.settings.second_background_color != 0 && wallPaper.settings.third_background_color != 0) {
+                        colorWallpaper = new ColorWallpaper(null, wallPaper.settings.background_color, wallPaper.settings.second_background_color, wallPaper.settings.third_background_color, wallPaper.settings.fourth_background_color);
+                    } else {
+                        colorWallpaper = new ColorWallpaper(null, wallPaper.settings.background_color, wallPaper.settings.second_background_color, wallPaper.settings.rotation);
+                    }
+                    colorWallpaper.slug = wallPaper.slug;
+                    colorWallpaper.intensity = wallPaper.settings.intensity / 100.0f;
+                    colorWallpaper.gradientRotation = AndroidUtilities.getWallpaperRotation(wallPaper.settings.rotation, false);
+                    colorWallpaper.parentWallpaper = wallPaper;
+                    wallPapers.add(colorWallpaper);
                 }
-                fillWallpapersWithCustom();
-                getMessagesStorage().putWallpapers(res.wallpapers, 1);
             }
-            if (progressDialog != null) {
-                progressDialog.dismiss();
-                if (!force) {
-                    listView.smoothScrollToPosition(0);
-                }
+            fillWallpapersWithCustom();
+            getMessagesStorage().putWallpapers(res.wallpapers, 1);
+        }
+        if (progressDialog != null) {
+            progressDialog.dismiss();
+            if (!force) {
+                listView.smoothScrollToPosition(0);
             }
-        }));
-        ConnectionsManager.getInstance(currentAccount).bindRequestToGuid(reqId, classGuid);
+        }
     }
 
     private void fillWallpapersWithCustom() {

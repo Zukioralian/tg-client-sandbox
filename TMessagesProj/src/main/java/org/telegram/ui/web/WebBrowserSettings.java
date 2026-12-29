@@ -346,6 +346,16 @@ public class WebBrowserSettings extends UniversalFragment implements Notificatio
         }
     }
 
+    public static void n(int index, View view, AtomicReference<Dialog> dialogRef, View clickedView) {
+        selectSearchEngine(index, view, dialogRef);
+    }
+
+    private static void selectSearchEngine(int index, View view, AtomicReference<Dialog> dialogRef) {
+        SharedConfig.setSearchEngineType(index);
+        ((TextCell) view).setValue(SearchEngine.getCurrent().name, true);
+        dialogRef.get().dismiss();
+    }
+
     @Override
     public void onClick(UItem item, View view, int position, float x, float y) {
         if (item.id == 12) {
@@ -495,11 +505,7 @@ public class WebBrowserSettings extends UniversalFragment implements Notificatio
                 cell.setTextAndValue(items[index], index == SharedConfig.searchEngineType);
                 ThemeBind.selectorBackground(cell, Theme.createSelectorDrawable(Theme.getColor(Theme.key_listSelector), Theme.RIPPLE_MASK_ALL), null, ThemeBind.of(Theme.key_listSelector));
                 linearLayout.addView(cell);
-                cell.setOnClickListener(v -> {
-                    SharedConfig.setSearchEngineType(index);
-                    ((TextCell) view).setValue(SearchEngine.getCurrent().name, true);
-                    dialogRef.get().dismiss();
-                });
+                cell.setOnClickListener(v -> selectSearchEngine(index, view, dialogRef));
             }
 
             Dialog dialog = new AlertDialog.Builder(getParentActivity())

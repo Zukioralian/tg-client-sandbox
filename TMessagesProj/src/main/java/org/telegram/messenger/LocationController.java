@@ -702,40 +702,46 @@ public class LocationController extends BaseController implements NotificationCe
     }
 
     private void saveSharingLocation(final SharingLocationInfo info, final int remove) {
-        getMessagesStorage().getStorageQueue().postRunnable(() -> {
-            try {
-                if (remove == 2) {
-                    getMessagesStorage().getDatabase().executeFast("DELETE FROM sharing_locations WHERE 1").stepThis().dispose();
-                } else if (remove == 1) {
-                    if (info == null) {
-                        return;
-                    }
-                    getMessagesStorage().getDatabase().executeFast("DELETE FROM sharing_locations WHERE uid = " + info.did).stepThis().dispose();
-                } else {
-                    if (info == null) {
-                        return;
-                    }
-                    SQLitePreparedStatement state = getMessagesStorage().getDatabase().executeFast("REPLACE INTO sharing_locations VALUES(?, ?, ?, ?, ?, ?)");
-                    state.requery();
+        getMessagesStorage().getStorageQueue().postRunnable(() -> l(this, remove, info));
+    }
 
-                    NativeByteBuffer data = new NativeByteBuffer(info.messageObject.messageOwner.getObjectSize());
-                    info.messageObject.messageOwner.serializeToStream(data);
+    public static void l(LocationController owner, int remove, SharingLocationInfo info) {
+        owner.persistSharingLocation(info, remove);
+    }
 
-                    state.bindLong(1, info.did);
-                    state.bindInteger(2, info.mid);
-                    state.bindInteger(3, info.stopTime);
-                    state.bindInteger(4, info.period);
-                    state.bindByteBuffer(5, data);
-                    state.bindInteger(6, info.proximityMeters);
-
-                    state.step();
-                    state.dispose();
-                    data.reuse();
+    private void persistSharingLocation(SharingLocationInfo info, int remove) {
+        try {
+            if (remove == 2) {
+                getMessagesStorage().getDatabase().executeFast("DELETE FROM sharing_locations WHERE 1").stepThis().dispose();
+            } else if (remove == 1) {
+                if (info == null) {
+                    return;
                 }
-            } catch (Exception e) {
-                FileLog.e(e);
+                getMessagesStorage().getDatabase().executeFast("DELETE FROM sharing_locations WHERE uid = " + info.did).stepThis().dispose();
+            } else {
+                if (info == null) {
+                    return;
+                }
+                SQLitePreparedStatement state = getMessagesStorage().getDatabase().executeFast("REPLACE INTO sharing_locations VALUES(?, ?, ?, ?, ?, ?)");
+                state.requery();
+
+                NativeByteBuffer data = new NativeByteBuffer(info.messageObject.messageOwner.getObjectSize());
+                info.messageObject.messageOwner.serializeToStream(data);
+
+                state.bindLong(1, info.did);
+                state.bindInteger(2, info.mid);
+                state.bindInteger(3, info.stopTime);
+                state.bindInteger(4, info.period);
+                state.bindByteBuffer(5, data);
+                state.bindInteger(6, info.proximityMeters);
+
+                state.step();
+                state.dispose();
+                data.reuse();
             }
-        });
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
     }
 
     public void removeSharingLocation(final long did) {

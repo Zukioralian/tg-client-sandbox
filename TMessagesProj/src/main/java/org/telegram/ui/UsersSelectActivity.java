@@ -713,107 +713,7 @@ public class UsersSelectActivity extends BaseFragment implements NotificationCen
         listView.setVerticalScrollbarPosition(LocaleController.isRTL ? View.SCROLLBAR_POSITION_LEFT : View.SCROLLBAR_POSITION_RIGHT);
         listView.addItemDecoration(new ItemDecoration());
         frameLayout.addView(listView);
-        listView.setOnItemClickListener((view, position) -> {
-            if (view instanceof GroupCreateUserCell) {
-                GroupCreateUserCell cell = (GroupCreateUserCell) view;
-                Object object = cell.getObject();
-                long id;
-                if (object instanceof String) {
-                    int flag;
-                    if (type == TYPE_PRIVATE) {
-                        if (position == 1) {
-                            flag = BusinessRecipientsHelper.PRIVATE_FLAG_EXISTING_CHATS;
-                            id = Long.MIN_VALUE + 8;
-                        } else if (position == 2 && !doNotNewChats) {
-                            flag = BusinessRecipientsHelper.PRIVATE_FLAG_NEW_CHATS;
-                            id = Long.MIN_VALUE + 9;
-                        } else if (position == 2 + (doNotNewChats ? 0 : 1)) {
-                            flag = BusinessRecipientsHelper.PRIVATE_FLAG_CONTACTS;
-                            id = Long.MIN_VALUE;
-                        } else {
-                            flag = BusinessRecipientsHelper.PRIVATE_FLAG_NON_CONTACTS;
-                            id = Long.MIN_VALUE + 1;
-                        }
-                    } else if (isInclude) {
-                        if (position == 1) {
-                            flag = MessagesController.DIALOG_FILTER_FLAG_CONTACTS;
-                            id = Long.MIN_VALUE;
-                        } else if (position == 2) {
-                            flag = MessagesController.DIALOG_FILTER_FLAG_NON_CONTACTS;
-                            id = Long.MIN_VALUE + 1;
-                        } else if (position == 3) {
-                            flag = MessagesController.DIALOG_FILTER_FLAG_GROUPS;
-                            id = Long.MIN_VALUE + 2;
-                        } else if (position == 4) {
-                            flag = MessagesController.DIALOG_FILTER_FLAG_CHANNELS;
-                            id = Long.MIN_VALUE + 3;
-                        } else {
-                            flag = MessagesController.DIALOG_FILTER_FLAG_BOTS;
-                            id = Long.MIN_VALUE + 4;
-                        }
-                    } else {
-                        if (position == 1) {
-                            flag = MessagesController.DIALOG_FILTER_FLAG_EXCLUDE_MUTED;
-                            id = Long.MIN_VALUE + 5;
-                        } else if (position == 2) {
-                            flag = MessagesController.DIALOG_FILTER_FLAG_EXCLUDE_READ;
-                            id = Long.MIN_VALUE + 6;
-                        } else {
-                            flag = MessagesController.DIALOG_FILTER_FLAG_EXCLUDE_ARCHIVED;
-                            id = Long.MIN_VALUE + 7;
-                        }
-                    }
-                    if (cell.isChecked()) {
-                        filterFlags &=~ flag;
-                    } else {
-                        filterFlags |= flag;
-                    }
-                } else {
-                    if (object instanceof TLRPC.User) {
-                        id = ((TLRPC.User) object).id;
-                    } else if (object instanceof TLRPC.Chat) {
-                        id = -((TLRPC.Chat) object).id;
-                        if (type == TYPE_AUTO_DELETE_EXISTING_CHATS && !ChatObject.canUserDoAdminAction((TLRPC.Chat) object, ChatObject.ACTION_DELETE_MESSAGES)) {
-                            BulletinFactory.of(this).createErrorBulletin(getString(R.string.NeedAdminRightForSetAutoDeleteTimer)).show();
-                            return;
-                        }
-                    } else {
-                        return;
-                    }
-                }
-                boolean exists;
-                if (exists = selectedContacts.indexOfKey(id) >= 0) {
-                    GroupCreateSpan span = selectedContacts.get(id);
-                    spansContainer.removeSpan(span);
-                } else {
-                    if (!(object instanceof String) && (!getUserConfig().isPremium() && selectedCount >= MessagesController.getInstance(currentAccount).config.dialogFiltersChatsLimitDefault.get()) || selectedCount >= MessagesController.getInstance(currentAccount).config.dialogFiltersChatsLimitPremium.get()) {
-                        LimitReachedBottomSheet limitReachedBottomSheet = new LimitReachedBottomSheet(this, context, LimitReachedBottomSheet.TYPE_CHATS_IN_FOLDER, currentAccount, null);
-                        limitReachedBottomSheet.setCurrentValue(selectedCount);
-                        showDialog(limitReachedBottomSheet);
-                        return;
-                    }
-                    if (object instanceof TLRPC.User) {
-                        TLRPC.User user = (TLRPC.User) object;
-                        MessagesController.getInstance(currentAccount).putUser(user, !searching);
-                    } else if (object instanceof TLRPC.Chat) {
-                        TLRPC.Chat chat = (TLRPC.Chat) object;
-                        MessagesController.getInstance(currentAccount).putChat(chat, !searching);
-                    }
-                    GroupCreateSpan span = new GroupCreateSpan(editText.getContext(), object);
-                    spansContainer.addSpan(span, true);
-                    span.setOnClickListener(UsersSelectActivity.this);
-                }
-                updateHint();
-                if (searching || searchWas) {
-                    AndroidUtilities.showKeyboard(editText);
-                } else {
-                    cell.setChecked(!exists, true);
-                }
-                if (editText.length() > 0) {
-                    editText.setText(null);
-                }
-            }
-        });
+        listView.setOnItemClickListener((view, position) -> onListItemClick(context, view, position));
         listView.setOnScrollListener(new RecyclerView.OnScrollListener() {
             @Override
             public void onScrollStateChanged(RecyclerView recyclerView, int newState) {
@@ -903,6 +803,112 @@ public class UsersSelectActivity extends BaseFragment implements NotificationCen
 
         updateHint();
         return fragmentView;
+    }
+
+    public static void f(UsersSelectActivity activity, Context context, View view, int position) {
+        activity.onListItemClick(context, view, position);
+    }
+
+    private void onListItemClick(Context context, View view, int position) {
+        if (view instanceof GroupCreateUserCell) {
+            GroupCreateUserCell cell = (GroupCreateUserCell) view;
+            Object object = cell.getObject();
+            long id;
+            if (object instanceof String) {
+                int flag;
+                if (type == TYPE_PRIVATE) {
+                    if (position == 1) {
+                        flag = BusinessRecipientsHelper.PRIVATE_FLAG_EXISTING_CHATS;
+                        id = Long.MIN_VALUE + 8;
+                    } else if (position == 2 && !doNotNewChats) {
+                        flag = BusinessRecipientsHelper.PRIVATE_FLAG_NEW_CHATS;
+                        id = Long.MIN_VALUE + 9;
+                    } else if (position == 2 + (doNotNewChats ? 0 : 1)) {
+                        flag = BusinessRecipientsHelper.PRIVATE_FLAG_CONTACTS;
+                        id = Long.MIN_VALUE;
+                    } else {
+                        flag = BusinessRecipientsHelper.PRIVATE_FLAG_NON_CONTACTS;
+                        id = Long.MIN_VALUE + 1;
+                    }
+                } else if (isInclude) {
+                    if (position == 1) {
+                        flag = MessagesController.DIALOG_FILTER_FLAG_CONTACTS;
+                        id = Long.MIN_VALUE;
+                    } else if (position == 2) {
+                        flag = MessagesController.DIALOG_FILTER_FLAG_NON_CONTACTS;
+                        id = Long.MIN_VALUE + 1;
+                    } else if (position == 3) {
+                        flag = MessagesController.DIALOG_FILTER_FLAG_GROUPS;
+                        id = Long.MIN_VALUE + 2;
+                    } else if (position == 4) {
+                        flag = MessagesController.DIALOG_FILTER_FLAG_CHANNELS;
+                        id = Long.MIN_VALUE + 3;
+                    } else {
+                        flag = MessagesController.DIALOG_FILTER_FLAG_BOTS;
+                        id = Long.MIN_VALUE + 4;
+                    }
+                } else {
+                    if (position == 1) {
+                        flag = MessagesController.DIALOG_FILTER_FLAG_EXCLUDE_MUTED;
+                        id = Long.MIN_VALUE + 5;
+                    } else if (position == 2) {
+                        flag = MessagesController.DIALOG_FILTER_FLAG_EXCLUDE_READ;
+                        id = Long.MIN_VALUE + 6;
+                    } else {
+                        flag = MessagesController.DIALOG_FILTER_FLAG_EXCLUDE_ARCHIVED;
+                        id = Long.MIN_VALUE + 7;
+                    }
+                }
+                if (cell.isChecked()) {
+                    filterFlags &=~ flag;
+                } else {
+                    filterFlags |= flag;
+                }
+            } else {
+                if (object instanceof TLRPC.User) {
+                    id = ((TLRPC.User) object).id;
+                } else if (object instanceof TLRPC.Chat) {
+                    id = -((TLRPC.Chat) object).id;
+                    if (type == TYPE_AUTO_DELETE_EXISTING_CHATS && !ChatObject.canUserDoAdminAction((TLRPC.Chat) object, ChatObject.ACTION_DELETE_MESSAGES)) {
+                        BulletinFactory.of(this).createErrorBulletin(getString(R.string.NeedAdminRightForSetAutoDeleteTimer)).show();
+                        return;
+                    }
+                } else {
+                    return;
+                }
+            }
+            boolean exists;
+            if (exists = selectedContacts.indexOfKey(id) >= 0) {
+                GroupCreateSpan span = selectedContacts.get(id);
+                spansContainer.removeSpan(span);
+            } else {
+                if (!(object instanceof String) && (!getUserConfig().isPremium() && selectedCount >= MessagesController.getInstance(currentAccount).config.dialogFiltersChatsLimitDefault.get()) || selectedCount >= MessagesController.getInstance(currentAccount).config.dialogFiltersChatsLimitPremium.get()) {
+                    LimitReachedBottomSheet limitReachedBottomSheet = new LimitReachedBottomSheet(this, context, LimitReachedBottomSheet.TYPE_CHATS_IN_FOLDER, currentAccount, null);
+                    limitReachedBottomSheet.setCurrentValue(selectedCount);
+                    showDialog(limitReachedBottomSheet);
+                    return;
+                }
+                if (object instanceof TLRPC.User) {
+                    TLRPC.User user = (TLRPC.User) object;
+                    MessagesController.getInstance(currentAccount).putUser(user, !searching);
+                } else if (object instanceof TLRPC.Chat) {
+                    TLRPC.Chat chat = (TLRPC.Chat) object;
+                    MessagesController.getInstance(currentAccount).putChat(chat, !searching);
+                }
+                GroupCreateSpan span = new GroupCreateSpan(editText.getContext(), object);
+                spansContainer.addSpan(span, true);
+                span.setOnClickListener(UsersSelectActivity.this);
+            }
+            updateHint();
+            if (searching || searchWas) {
+                AndroidUtilities.showKeyboard(editText);
+            } else {
+                cell.setChecked(!exists, true);
+            }
+            if (editText.length() > 0) {
+                editText.setText(null);
+            }
+        }
     }
 
     @Override

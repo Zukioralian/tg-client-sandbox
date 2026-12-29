@@ -771,16 +771,22 @@ public class InviteContactsActivity extends BaseFragment implements Notification
             }
         }
 
+        public static void a(InviteAdapter owner, ArrayList<ContactsController.Contact> users, ArrayList<CharSequence> names) {
+            owner.applySearchResults(users, names);
+        }
+
+        private void applySearchResults(ArrayList<ContactsController.Contact> users, ArrayList<CharSequence> names) {
+            if (!searching) {
+                return;
+            }
+            searchResult = users;
+            searchResultNames = names;
+            notifyDataSetChanged();
+            emptyView.showProgress(false);
+        }
+
         private void updateSearchResults(final ArrayList<ContactsController.Contact> users, final ArrayList<CharSequence> names) {
-            AndroidUtilities.runOnUIThread(() -> {
-                if (!searching) {
-                    return;
-                }
-                searchResult = users;
-                searchResultNames = names;
-                notifyDataSetChanged();
-                emptyView.showProgress(false);
-            });
+            AndroidUtilities.runOnUIThread(() -> applySearchResults(users, names));
         }
 
         @Override

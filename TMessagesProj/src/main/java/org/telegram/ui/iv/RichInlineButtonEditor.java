@@ -132,6 +132,10 @@ public final class RichInlineButtonEditor {
             });
     }
 
+    public static void l(BaseFragment fragment, RichEditorListView.InlineButtonEdit edit, boolean inAttachDialog) {
+        showInlineUserPicker(fragment, edit, inAttachDialog);
+    }
+
     private static void showInlineUserPicker(BaseFragment fragment,
                                              RichEditorListView.InlineButtonEdit edit, boolean inAttachDialog) {
         edit.dismissSelectionUi();

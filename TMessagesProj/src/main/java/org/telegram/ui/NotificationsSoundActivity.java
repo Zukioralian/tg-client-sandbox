@@ -411,63 +411,7 @@ public class NotificationsSoundActivity extends BaseFragment implements ChatAtta
         ((DefaultItemAnimator) listView.getItemAnimator()).setSupportsChangeAnimations(false);
         ((DefaultItemAnimator) listView.getItemAnimator()).setDelayAnimations(false);
         listView.setLayoutManager(new LinearLayoutManager(context));
-        listView.setOnItemClickListener((view, position) -> {
-            if (position == uploadRow) {
-                chatAttachAlert = new ChatAttachAlert(context, NotificationsSoundActivity.this, false, false, true, resourcesProvider);
-                chatAttachAlert.setSoundPicker();
-                chatAttachAlert.init();
-                chatAttachAlert.show();
-            }
-            if (view instanceof ToneCell) {
-                ToneCell cell = (ToneCell) view;
-                if (simpleActionBar.isActionModeShowed() || cell.tone == null) {
-                    checkSelection(cell.tone);
-                    return;
-                }
-                if (lastPlayedRingtone != null) {
-                    lastPlayedRingtone.stop();
-                }
-                try {
-                    if (cell.tone.isSystemDefault) {
-                        Ringtone r = RingtoneManager.getRingtone(context.getApplicationContext(), RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION));
-                        r.setStreamType(tonesStreamType);
-                        lastPlayedRingtone = r;
-                        r.play();
-                    } else if (cell.tone.uri != null && !cell.tone.fromServer) {
-                        Ringtone r = RingtoneManager.getRingtone(context.getApplicationContext(), Uri.parse(cell.tone.uri));
-                        r.setStreamType(tonesStreamType);
-                        lastPlayedRingtone = r;
-                        r.play();
-                    } else if (cell.tone.fromServer) {
-                        File file = null;
-                        if (!TextUtils.isEmpty(cell.tone.uri)) {
-                            File localUriFile = new File(cell.tone.uri);
-                            if (localUriFile.exists()) {
-                                file = localUriFile;
-                            }
-                        }
-                        if (file == null) {
-                            file = getFileLoader().getPathToAttach(cell.tone.document);
-                        }
-                        if (file != null && file.exists()) {
-                            Ringtone r = RingtoneManager.getRingtone(context.getApplicationContext(), Uri.parse(file.toString()));
-                            r.setStreamType(tonesStreamType);
-                            lastPlayedRingtone = r;
-                            r.play();
-                        } else {
-                            getFileLoader().loadFile(cell.tone.document, cell.tone.document, FileLoader.PRIORITY_HIGH, 0);
-                        }
-                    }
-                } catch (Exception e) {
-                    FileLog.e(e);
-                }
-                startSelectedTone = null;
-                selectedTone = cell.tone;
-                selectedToneChanged = true;
-                adapter.notifyItemRangeChanged(0, adapter.getItemCount());
-            }
-
-        });
+        listView.setOnItemClickListener((view, position) -> onListItemClick(context, view, position));
 
         listView.setOnItemLongClickListener((view, position) -> {
             if (view instanceof ToneCell) {
@@ -481,6 +425,67 @@ public class NotificationsSoundActivity extends BaseFragment implements ChatAtta
         loadTones();
         updateRows();
         return fragmentView;
+    }
+
+    public static void e(NotificationsSoundActivity activity, Context context, View view, int position) {
+        activity.onListItemClick(context, view, position);
+    }
+
+    private void onListItemClick(Context context, View view, int position) {
+        if (position == uploadRow) {
+            chatAttachAlert = new ChatAttachAlert(context, NotificationsSoundActivity.this, false, false, true, resourcesProvider);
+            chatAttachAlert.setSoundPicker();
+            chatAttachAlert.init();
+            chatAttachAlert.show();
+        }
+        if (view instanceof ToneCell) {
+            ToneCell cell = (ToneCell) view;
+            if (simpleActionBar.isActionModeShowed() || cell.tone == null) {
+                checkSelection(cell.tone);
+                return;
+            }
+            if (lastPlayedRingtone != null) {
+                lastPlayedRingtone.stop();
+            }
+            try {
+                if (cell.tone.isSystemDefault) {
+                    Ringtone r = RingtoneManager.getRingtone(context.getApplicationContext(), RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION));
+                    r.setStreamType(tonesStreamType);
+                    lastPlayedRingtone = r;
+                    r.play();
+                } else if (cell.tone.uri != null && !cell.tone.fromServer) {
+                    Ringtone r = RingtoneManager.getRingtone(context.getApplicationContext(), Uri.parse(cell.tone.uri));
+                    r.setStreamType(tonesStreamType);
+                    lastPlayedRingtone = r;
+                    r.play();
+                } else if (cell.tone.fromServer) {
+                    File file = null;
+                    if (!TextUtils.isEmpty(cell.tone.uri)) {
+                        File localUriFile = new File(cell.tone.uri);
+                        if (localUriFile.exists()) {
+                            file = localUriFile;
+                        }
+                    }
+                    if (file == null) {
+                        file = getFileLoader().getPathToAttach(cell.tone.document);
+                    }
+                    if (file != null && file.exists()) {
+                        Ringtone r = RingtoneManager.getRingtone(context.getApplicationContext(), Uri.parse(file.toString()));
+                        r.setStreamType(tonesStreamType);
+                        lastPlayedRingtone = r;
+                        r.play();
+                    } else {
+                        getFileLoader().loadFile(cell.tone.document, cell.tone.document, FileLoader.PRIORITY_HIGH, 0);
+                    }
+                }
+            } catch (Exception e) {
+                FileLog.e(e);
+            }
+            startSelectedTone = null;
+            selectedTone = cell.tone;
+            selectedToneChanged = true;
+            adapter.notifyItemRangeChanged(0, adapter.getItemCount());
+        }
     }
 
     private void hideActionMode() {

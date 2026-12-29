@@ -17,18 +17,23 @@ public class FfmpegAudioWaveformLoader {
 
     public FfmpegAudioWaveformLoader(String path, int count, Utilities.Callback2<short[], Integer> onChunkReceived) {
         this.onChunkReceived = onChunkReceived;
-        Utilities.phoneBookQueue.postRunnable(() -> {
-            init(path, count);
-        });
+        Utilities.phoneBookQueue.postRunnable(() -> b(this, path, count));
     }
 
     private Utilities.Callback2<short[], Integer> onChunkReceived;
     @Keep
     private void receiveChunk(short[] data, int len) {
-        AndroidUtilities.runOnUIThread(() -> {
-            onChunkReceived.run(data, len);
-        });
+        AndroidUtilities.runOnUIThread(() -> c(this, data, len));
     }
+
+    public static void b(FfmpegAudioWaveformLoader owner, String path, int count) {
+        owner.init(path, count);
+    }
+
+    public static void c(FfmpegAudioWaveformLoader owner, short[] data, int len) {
+        owner.onChunkReceived.run(data, len);
+    }
+
 
     public void destroy() {
         Utilities.phoneBookQueue.postRunnable(() -> {

@@ -196,6 +196,10 @@ public abstract class sj2 extends mj2 implements List, RandomAccess {
     @Override // java.util.List
     /* renamed from: s, reason: merged with bridge method [inline-methods] */
     public final qj2 listIterator(int i) {
+        return s(i);
+    }
+
+    public final qj2 s(int i) {
         wy8.m(i, size());
         return isEmpty() ? b : new qj2(this, i);
     }

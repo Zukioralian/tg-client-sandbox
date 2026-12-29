@@ -46,31 +46,31 @@ public final /* synthetic */ class tx6 implements Runnable {
         Object obj3 = this.b;
         switch (b) {
             case 0:
-                ((VoIPDebugToSend) obj3).lambda$done$1((File) obj2, (TL_phone.saveCallDebug) obj);
+                VoIPDebugToSend.c((VoIPDebugToSend) obj3, (File) obj2, (TL_phone.saveCallDebug) obj);
                 break;
             case 1:
                 VoIPEglRenderer.f((VoIPEglRenderer) obj3, (EglBase.Context) obj2, (int[]) obj);
                 break;
             case 2:
-                ((VoIPService) obj3).lambda$startConferenceGroupCall$56((TLRPC.TL_error) obj2, (String) obj);
+                VoIPService.z0((VoIPService) obj3, (TLRPC.TL_error) obj2, (String) obj);
                 break;
             case 3:
-                ((VoIPService) obj3).lambda$onBroadcastStateChanged$17((ChatObject.Call) obj2, (NativeInstance) obj);
+                VoIPService.b0((VoIPService) obj3, (ChatObject.Call) obj2, (NativeInstance) obj);
                 break;
             case 4:
                 WalletActivity.l((ky6) obj3, (ItemOptions) obj2, (ItemOptions) obj);
                 break;
             case 5:
-                WalletActivity.lambda$createTransactionSheetContent$69((Utilities.Callback3) obj3, (NewBottomSheet[]) obj2, (TL_wallet.walletTransactionPeerUser) obj);
+                WalletActivity.d1((Utilities.Callback3) obj3, (NewBottomSheet[]) obj2, (TL_wallet.walletTransactionPeerUser) obj);
                 break;
             case 6:
-                WalletActivity.lambda$createTransactionSheetContent$73((NewBottomSheet[]) obj3, (TLRPC.User) obj2, (TL_wallet.walletTransactionPeerUser) obj);
+                WalletActivity.N((NewBottomSheet[]) obj3, (TLRPC.User) obj2, (TL_wallet.walletTransactionPeerUser) obj);
                 break;
             case 7:
-                WalletActivity.lambda$createTransactionSheetContent$74((Utilities.Callback3) obj3, (NewBottomSheet[]) obj2, (TL_wallet.WalletTransactionPeer) obj);
+                WalletActivity.S((Utilities.Callback3) obj3, (NewBottomSheet[]) obj2, (TL_wallet.WalletTransactionPeer) obj);
                 break;
             case 8:
-                ((WalletEngine2) obj3).lambda$previewSignMessage$11((GramWalletTonConnect.Transaction) obj2, (Utilities.Callback) obj);
+                WalletEngine2.o((WalletEngine2) obj3, (GramWalletTonConnect.Transaction) obj2, (Utilities.Callback) obj);
                 break;
             case 9:
                 ((Utilities.Callback2) obj3).run((Long) obj2, (String) obj);
@@ -79,22 +79,22 @@ public final /* synthetic */ class tx6 implements Runnable {
                 ((Utilities.Callback2) obj3).run((String) obj2, (String) obj);
                 break;
             case 11:
-                ((WalletEngine2) obj3).lambda$previewTonConnect$2((GramWalletTonConnect.Transaction) obj2, (Utilities.Callback2) obj);
+                WalletEngine2.N((WalletEngine2) obj3, (GramWalletTonConnect.Transaction) obj2, (Utilities.Callback2) obj);
                 break;
             case 12:
-                ((WalletKeysBackupFragment) obj3).lambda$onClick$18((GramWallet) obj2, (GramWallet.PreparedDisableBackup) obj);
+                WalletKeysBackupFragment.G((WalletKeysBackupFragment) obj3, (GramWallet) obj2, (GramWallet.PreparedDisableBackup) obj);
                 break;
             case 13:
-                ((WalletKeysBackupFragment) obj3).lambda$onClick$27((Boolean) obj2, (GramWallet) obj);
+                WalletKeysBackupFragment.L((WalletKeysBackupFragment) obj3, (Boolean) obj2, (GramWallet) obj);
                 break;
             case 14:
-                WearAuthListenerService.lambda$onMessageReceived$0((String) obj3, (String) obj2, (byte[]) obj);
+                WearAuthListenerService.a((String) obj3, (String) obj2, (byte[]) obj);
                 break;
             case 15:
-                ((WebInstantView) obj3).lambda$loadPhotoInternal$3((WebInstantView.WebPhoto) obj2, (Bitmap) obj);
+                WebInstantView.i((WebInstantView) obj3, (WebInstantView.WebPhoto) obj2, (Bitmap) obj);
                 break;
             default:
-                ((WebProxyTransport) obj3).lambda$installBase64Bridge$5((WebView) obj2, (eo2) obj);
+                WebProxyTransport.g((WebProxyTransport) obj3, (WebView) obj2, (eo2) obj);
                 break;
         }
     }
