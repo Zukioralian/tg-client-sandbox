@@ -1113,4 +1113,3 @@ public class StarGiftPreviewSheet extends BottomSheetWithRecyclerListView {
         public static /* synthetic */ void lambda$new$2(View view) {
     }
 }
-                                                                                                                                         

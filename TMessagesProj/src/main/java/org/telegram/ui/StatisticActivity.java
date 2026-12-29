@@ -3651,4 +3651,3 @@ public class StatisticActivity extends BaseFragment implements NotificationCente
         }
     }
 }
-                                                                                                                  
