@@ -175,7 +175,7 @@ public class PhotoPickerAlbumsCell extends FrameLayout {
         public /* synthetic */ void lambda$new$0(View view) {
         PhotoPickerAlbumsCellDelegate photoPickerAlbumsCellDelegate = this.delegate;
         if (photoPickerAlbumsCellDelegate != null) {
-            ((org.telegram.ui.d) photoPickerAlbumsCellDelegate).a(this.albumEntries[((Integer) view.getTag()).intValue()]);
+            photoPickerAlbumsCellDelegate.didSelectAlbum(this.albumEntries[((Integer) view.getTag()).intValue()]);
         }
     }
 }

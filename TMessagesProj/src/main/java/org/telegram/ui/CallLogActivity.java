@@ -2056,13 +2056,13 @@ public static void z(org.telegram.ui.CallLogActivity p0, java.util.ArrayList p1,
         public static /* synthetic */ void lambda$showCallLinkSheet$28(Context context, String str, String[] strArr, Theme.ResourcesProvider resourcesProvider, final BottomSheet bottomSheet, View view) {
         new ShareAlert(context, null, str, false, strArr[0], false, resourcesProvider) { // from class: org.telegram.ui.CallLogActivity.8
             @Override // org.telegram.ui.Components.ShareAlert
-            public void onSend(m33 m33Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+            public void onSend(LongSparseArray<TLRPC.Dialog> m33Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
                 String formatString;
                 if (z) {
-                    if (m33Var == null || m33Var.m() != 1) {
-                        formatString = LocaleController.formatString(R.string.InvLinkToChats, LocaleController.formatPluralString("Chats", m33Var == null ? 1 : m33Var.m(), new Object[0]));
+                    if (m33Var == null || m33Var.size() != 1) {
+                        formatString = LocaleController.formatString(R.string.InvLinkToChats, LocaleController.formatPluralString("Chats", m33Var == null ? 1 : m33Var.size(), new Object[0]));
                     } else {
-                        long j = ((TLRPC.Dialog) m33Var.n(0)).id;
+                        long j = m33Var.valueAt(0).id;
                         formatString = (j == 0 || j == UserConfig.getInstance(this.currentAccount).getClientUserId()) ? LocaleController.getString(R.string.InvLinkToSavedMessages) : LocaleController.formatString(R.string.InvLinkToUser, MessagesController.getInstance(this.currentAccount).getPeerName(j, true));
                     }
                     Bulletin createSimpleBulletin = BulletinFactory.of(bottomSheet.topBulletinContainer, this.resourcesProvider).createSimpleBulletin(R.raw.forward, AndroidUtilities.replaceTags(formatString));
@@ -2096,7 +2096,7 @@ public static void A(org.telegram.tgnet.TLObject p0, int p1, org.telegram.ui.Act
             TLRPC.GroupCall groupCall = groupcall.call;
             tL_inputGroupCall.id = groupCall.id;
             tL_inputGroupCall.access_hash = groupCall.access_hash;
-            ConnectionsManager.getInstance(i).sendRequest(exportgroupcallinvite, new tj(alertDialog, context, i, exportgroupcallinvite, resourcesProvider, runnable));
+            ConnectionsManager.getInstance(i).sendRequest(exportgroupcallinvite, (response, error) -> lambda$createCallLink$30(response, alertDialog, context, i, exportgroupcallinvite, resourcesProvider, runnable));
             return;
         }
         TLRPC.Updates updates = (TLRPC.Updates) tLObject;

@@ -1905,16 +1905,6 @@ public static void s(org.telegram.ui.Components.ChatAttachAlertGramLayout p0, an
         p0.lambda$updateFeeVisibility$31(p1);
     }
 
-    public static void l(ChatAttachAlertGramLayout owner, DialogInterface dialogInterface) {
-        owner.commentDialog = null;
-        owner.amountEdit.post(() -> {
-            if (!owner.destroyed && owner.layoutShown && owner.isShown()) {
-                owner.requestAmountKeyboard();
-            }
-        });
-    }
-
-
 public static void p(org.telegram.ui.Components.ChatAttachAlertGramLayout p0, org.telegram.ui.Components.EditTextBoldCursor p1, org.telegram.ui.Cells.CheckBoxCell p2, org.telegram.ui.ActionBar.AlertDialog p3, int p4) {
         p0.lambda$showAddCommentAlert$21(p1, p2, p3, p4);
     }

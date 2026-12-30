@@ -1207,6 +1207,49 @@ public static void c(int p0) {
         MediaDataController.getInstance(this.currentAccount).getEmojiSuggestions(strArr, str, true, new cb((Object) this, i, (Object) str, (Object) new HashSet(), (Object) new ArrayList(), (byte) 6), SharedConfig.suggestAnimatedEmoji && UserConfig.getInstance(this.currentAccount).isPremium());
     }
 
+    public static void f(SuggestEmojiView owner, String emoji, int id) {
+        owner.lambda$searchAnimated$6(emoji, id);
+    }
+
+    private void lambda$searchAnimated$6(String emoji, int id) {
+        ArrayList<MediaDataController.KeywordResult> results = new ArrayList<>(1);
+        results.add(new MediaDataController.KeywordResult(emoji, null));
+        MediaDataController.getInstance(this.currentAccount).fillWithAnimatedEmoji(results, 15, false, false, false, new x65(this, id, emoji, results));
+    }
+
+    public void lambda$searchKeywords$3(int id, String query, HashSet seen, ArrayList results, ArrayList suggestions, String ignored) {
+        if (id == this.lastQueryId) {
+            this.lastQueryType = 1;
+            this.lastQuery = query;
+            if (suggestions != null) {
+                for (int i = 0; i < suggestions.size(); i++) {
+                    MediaDataController.KeywordResult result = (MediaDataController.KeywordResult) suggestions.get(i);
+                    if (!seen.contains(result.emoji)) {
+                        seen.add(result.emoji);
+                        results.add(result);
+                    }
+                }
+            }
+            if (results.isEmpty()) {
+                this.keywordResults = null;
+                this.clear = true;
+                forceClose();
+                return;
+            }
+            this.clear = false;
+            this.forceClose = false;
+            createListView();
+            if (this.containerView != null) this.containerView.setVisibility(0);
+            this.lastSpanY = AndroidUtilities.dp(10.0f);
+            this.keywordResults = suggestions;
+            this.arrowToStart = Integer.valueOf(0);
+            this.arrowToEnd = Integer.valueOf(query.length());
+            if (this.containerView != null) this.containerView.invalidate();
+            if (this.adapter != null) this.adapter.notifyDataSetChanged();
+        }
+    }
+
+
 
         public /* synthetic */ void lambda$createListView$1(View view, int i) {
         onClick(((EmojiImageView) view).emoji);

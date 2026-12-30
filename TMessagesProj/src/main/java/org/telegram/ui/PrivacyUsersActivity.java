@@ -646,4 +646,59 @@ public class PrivacyUsersActivity extends BaseFragment implements NotificationCe
 public static void i(org.telegram.ui.PrivacyUsersActivity p0, android.view.View p1, int p2) {
         p0.lambda$createView$3(p1, p2);
     }
+
+    private void lambda$createView$3(View view, int position) {
+        if (position == deleteAllRow) {
+            AlertDialog alert = AlertsCreator.createSimpleAlert(getContext(),
+                    LocaleController.getString(R.string.NotificationsDeleteAllExceptionTitle),
+                    LocaleController.getString(R.string.NotificationsDeleteAllExceptionAlert),
+                    LocaleController.getString(R.string.Delete), () -> {
+                        uidArray.clear();
+                        updateRows();
+                        finishFragment();
+                        if (delegate != null) {
+                            delegate.didUpdateUserList(uidArray, true);
+                        }
+                    }, null).create();
+            alert.show();
+            alert.redPositive();
+        } else if (position == blockUserRow) {
+            if (currentType == TYPE_BLOCKED) {
+                presentFragment(new DialogOrContactPickerActivity());
+            } else {
+                Bundle args = new Bundle();
+                args.putBoolean(isAlwaysShare ? "isAlwaysShare" : "isNeverShare", true);
+                if (isGroup) {
+                    args.putInt("chatAddType", 1);
+                } else if (currentType == TYPE_FILTER) {
+                    args.putInt("chatAddType", 2);
+                }
+                if (isAlwaysShare && rulesType == PrivacyControlActivity.PRIVACY_RULES_TYPE_INVITE) {
+                    args.putBoolean("allowPremium", true);
+                } else if (rulesType == PrivacyControlActivity.PRIVACY_RULES_TYPE_GIFTS) {
+                    args.putBoolean("allowMiniapps", true);
+                }
+                GroupCreateActivity fragment = new GroupCreateActivity(args);
+                fragment.setDelegate((premium, miniapps, ids) -> {
+                    for (Long id : ids) {
+                        if (!uidArray.contains(id)) uidArray.add(id);
+                    }
+                    updateRows();
+                    if (delegate != null) delegate.didUpdateUserList(uidArray, true);
+                });
+                presentFragment(fragment);
+            }
+        } else if (position >= usersStartRow && position < usersEndRow) {
+            Bundle args = new Bundle();
+            if (currentType == TYPE_BLOCKED) {
+                args.putLong("user_id", getMessagesController().blockePeers.keyAt(position - usersStartRow));
+            } else {
+                long uid = uidArray.get(position - usersStartRow);
+                if (DialogObject.isUserDialog(uid)) args.putLong("user_id", uid);
+                else args.putLong("chat_id", -uid);
+            }
+            presentFragment(new ProfileActivity(args));
+        }
+    }
+
 }

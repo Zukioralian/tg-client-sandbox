@@ -2176,6 +2176,14 @@ public class AIEditorAlert extends BottomSheetWithRecyclerListView implements No
             return tab;
         }
 
+        public static void lambda$addTab$0(Utilities.Callback<Integer> callback, int index, View view) {
+            callback.run(Integer.valueOf(index));
+        }
+
+        public static void lambda$addTab$1(Utilities.Callback<Integer> callback, int index, View view) {
+            callback.run(Integer.valueOf(index));
+        }
+
         public Tab addTab(String emoji, CharSequence text, Long documentId, Utilities.Callback<Integer> onClick) {
             final int index = layout.getChildCount();
             final Tab tab = new Tab(getContext(), currentAccount, resourcesProvider);

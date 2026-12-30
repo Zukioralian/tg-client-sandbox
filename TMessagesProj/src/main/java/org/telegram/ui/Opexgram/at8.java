@@ -46,7 +46,7 @@ public final class at8 extends pe7 {
                 str = d08.a(i);
                 break;
         }
-        gc8 gc8Var = new gc8(new Status(i, str, null, null), xm8Var.b);
+        gc8 gc8Var = new gc8(new Status(i, str), xm8Var.b);
         ka8 ka8Var = this.b;
         if (ka8Var != null) {
             ka8Var.a(gc8Var);

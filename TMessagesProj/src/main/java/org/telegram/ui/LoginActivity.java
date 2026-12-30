@@ -6282,16 +6282,6 @@ public static void g(org.telegram.ui.LoginActivity p0, android.os.Bundle p1, org
             }
         }
 
-        public /* synthetic */ void lambda$new$6(android.content.DialogInterface dialogInterface) {
-            if (!imageUpdater.isUploadingImage()) {
-                avatarEditor.setAnimation(cameraDrawable);
-                cameraDrawable.setCustomEndFrame(86);
-                avatarEditor.setOnAnimationEndListener(() -> avatarEditor.setImageDrawable(null));
-                avatarEditor.playAnimation();
-            }
-        }
-
-
         public /* synthetic */ void lambda$new$2(TLRPC.TL_auth_passwordRecovery res, AlertDialog alertDialog, int which) {
             Bundle bundle = new Bundle();
             bundle.putString("email_unconfirmed_pattern", res.email_pattern);
@@ -8939,6 +8929,19 @@ public static void g(org.telegram.ui.LoginActivity p0, android.os.Bundle p1, org
         private boolean nextPressed = false;
 
         private RLottieDrawable cameraDrawable;
+
+        public void lambda$new$6(android.content.DialogInterface dialogInterface) {
+            boolean uploading = imageUpdater.isUploadingImage();
+            avatarEditor.setAnimation(cameraDrawable);
+            if (!uploading) {
+                cameraDrawable.setCustomEndFrame(86);
+                avatarEditor.setOnAnimationEndListener(() -> isCameraWaitAnimationAllowed = true);
+                avatarEditor.playAnimation();
+            } else {
+                cameraDrawable.setCurrentFrame(0, false);
+                isCameraWaitAnimationAllowed = true;
+            }
+        }
         private RLottieDrawable cameraWaitDrawable;
         private boolean isCameraWaitAnimationAllowed = true;
 
@@ -9061,18 +9064,7 @@ public static void g(org.telegram.ui.LoginActivity p0, android.os.Bundle p1, org
                     avatarEditor.setAnimation(cameraDrawable);
                     cameraDrawable.setCurrentFrame(0);
                     isCameraWaitAnimationAllowed = true;
-                }, dialog -> {
-                    if (!imageUpdater.isUploadingImage()) {
-                        avatarEditor.setAnimation(cameraDrawable);
-                        cameraDrawable.setCustomEndFrame(86);
-                        avatarEditor.setOnAnimationEndListener(() -> isCameraWaitAnimationAllowed = true);
-                        avatarEditor.playAnimation();
-                    } else {
-                        avatarEditor.setAnimation(cameraDrawable);
-                        cameraDrawable.setCurrentFrame(0, false);
-                        isCameraWaitAnimationAllowed = true;
-                    }
-                }, 0);
+                }, this::lambda$new$6, 0);
                 isCameraWaitAnimationAllowed = false;
                 avatarEditor.setAnimation(cameraDrawable);
                 cameraDrawable.setCurrentFrame(0);

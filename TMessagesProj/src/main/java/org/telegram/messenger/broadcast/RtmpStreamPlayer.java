@@ -57,6 +57,13 @@ import org.telegram.ui.Opexgram.xr1;
  * Everything except the public methods runs on one thread.
  */
 public final class RtmpStreamPlayer implements BroadcastController.Host {
+    public static org.telegram.ui.Opexgram.xs1[] b() {
+        return lambda$deliver$9();
+    }
+
+    private static org.telegram.ui.Opexgram.xs1[] lambda$deliver$9() {
+        return new org.telegram.ui.Opexgram.xs1[]{new PartExtractor()};
+    }
     public static void a(RtmpStreamPlayer owner, boolean value) {
         owner.controller.setNetworkClass(value ? 0 : 1);
     }

@@ -1416,11 +1416,6 @@ public class ChatAttachAlertPollLayout extends ChatAttachAlert.AttachAlertLayout
         return super.onDismissWithTouchOutside();
     }
 
-    public static void y(ChatAttachAlertPollLayout layout, android.content.DialogInterface dialogInterface) {
-        if (layout.discardPrompt == dialogInterface) {
-            layout.discardPrompt = null;
-        }
-    }
     private boolean checkDiscard() {
         boolean allowDiscard = TextUtils.isEmpty(getFixedString(questionString))
             && TextUtils.isEmpty(getFixedString(descriptionString))

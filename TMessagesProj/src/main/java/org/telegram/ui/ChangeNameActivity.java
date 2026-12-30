@@ -98,7 +98,7 @@ public class ChangeNameActivity extends BaseFragment {
 
         firstNameField = new EditTextBoldCursor(context) {
             @Override
-            protected Theme.ResourcesProvider getResourcesProvider() {
+            public Theme.ResourcesProvider getResourcesProvider() {
                 return resourcesProvider;
             }
         };
@@ -129,7 +129,7 @@ public class ChangeNameActivity extends BaseFragment {
 
         lastNameField = new EditTextBoldCursor(context) {
             @Override
-            protected Theme.ResourcesProvider getResourcesProvider() {
+            public Theme.ResourcesProvider getResourcesProvider() {
                 return resourcesProvider;
             }
         };
@@ -255,7 +255,10 @@ public class ChangeNameActivity extends BaseFragment {
     }
 
 
-public static void h(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL_error p1) {
+public static void lambda$saveName$3(TLObject response, TLRPC.TL_error error) {
+    }
+
+    public static void h(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL_error p1) {
         org.telegram.ui.ChangeNameActivity.lambda$saveName$3(p0, p1);
     }
 }

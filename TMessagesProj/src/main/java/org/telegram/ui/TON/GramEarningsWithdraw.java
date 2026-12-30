@@ -36,6 +36,7 @@ import org.telegram.ui.Opexgram.ax0;
 import org.telegram.ui.Opexgram.d01;
 import org.telegram.ui.Opexgram.g10;
 import org.telegram.ui.Opexgram.ij;
+import org.telegram.ui.Opexgram.j10;
 import org.telegram.ui.Opexgram.mj0;
 import org.telegram.ui.Opexgram.n7;
 import org.telegram.ui.Opexgram.r10;

@@ -8,7 +8,7 @@ public abstract class a81 {
         int i2;
         int i3;
         int i4;
-        if (bArr == 0) {
+        if (bArr == null) {
             return null;
         }
         int length = (((((bArr.length << 3) + 5) / 6) + 3) / 4) << 2;

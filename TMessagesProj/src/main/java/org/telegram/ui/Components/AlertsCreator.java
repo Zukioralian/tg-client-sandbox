@@ -241,6 +241,127 @@ import org.telegram.messenger.R.style;
 import org.telegram.ui.Opexgram.ha;
 
 public class AlertsCreator {
+    public static void E(Context context, String url, long dialogId, boolean tryTelegraph, Browser.Progress progress) {
+        lambda$showOpenUrlAlert$42(context, url, dialogId, tryTelegraph, progress);
+    }
+
+    private static void lambda$showOpenUrlAlert$42(Context context, String url, long dialogId, boolean tryTelegraph, Browser.Progress progress) {
+        Browser.openUrl(context, Uri.parse(url), dialogId == 0, tryTelegraph, progress);
+    }
+
+    public static String u1(int noYear, int year) {
+        return lambda$createBirthdayPickerDialog$149(noYear, year);
+    }
+
+    private static String lambda$createBirthdayPickerDialog$149(int noYear, int year) {
+        return year == noYear ? "—" : String.format("%02d", Integer.valueOf(year));
+    }
+
+    public static String a(int currentYear, int day) {
+        return lambda$createSuggestedMessageDatePickerDialog$250(currentYear, day);
+    }
+
+    private static String lambda$createSuggestedMessageDatePickerDialog$250(int currentYear, int day) {
+        if (day == 0) {
+            return LocaleController.getString(R.string.MessageScheduleToday);
+        }
+        LocalDate date = LocalDate.now().plusDays(day);
+        int year = date.getYear();
+        long millis = date.atStartOfDay().toInstant(ZoneOffset.UTC).toEpochMilli();
+        if (year != currentYear) {
+            return LocaleController.getInstance().getFormatterScheduleYear().format(millis);
+        }
+        return LocaleController.getInstance().getFormatterWeek().format(millis) + ", " + LocaleController.getInstance().getFormatterScheduleDay().format(millis);
+    }
+
+    public static void o0(BaseFragment fragment, TLRPC.User user, boolean video, AlertDialog dialog, int which) {
+        lambda$createCallDialogAlert$87(fragment, user, video, dialog, which);
+    }
+
+    private static void lambda$createCallDialogAlert$87(BaseFragment fragment, TLRPC.User user, boolean video, AlertDialog dialog, int which) {
+        TLRPC.UserFull full = fragment.getMessagesController().getUserFull(user.id);
+        VoIPHelper.startCall(user, video, full != null && full.video_calls_available, fragment.getParentActivity(), full, fragment.getAccountInstance());
+    }
+
+    public static void d3(ThemedCursorEditText field, int maxLength, MessagesStorage.StringCallback callback, AlertDialog dialog, int which) {
+        lambda$createSimpleTextInputAlert$14(field, maxLength, callback, dialog, which);
+    }
+
+    private static void lambda$createSimpleTextInputAlert$14(ThemedCursorEditText field, int maxLength, MessagesStorage.StringCallback callback, AlertDialog dialog, int which) {
+        String text = field.getText().toString().trim();
+        if (text.length() > maxLength || text.isEmpty()) {
+            AndroidUtilities.shakeView(field);
+        } else {
+            callback.run(text);
+            dialog.dismiss();
+        }
+    }
+
+    public static void w2(ArrayList rules) {
+        lambda$createBirthdayPickerDialog$150(rules);
+    }
+
+    private static void lambda$createBirthdayPickerDialog$150(ArrayList rules) {
+        BaseFragment fragment;
+        if (rules == null || (fragment = LaunchActivity.getLastFragment()) == null) {
+            return;
+        }
+        BaseFragment.BottomSheetParams params = new BaseFragment.BottomSheetParams();
+        params.transitionFromLeft = true;
+        params.allowNestedScroll = false;
+        fragment.showAsSheet(new PrivacyControlActivity(11), params);
+    }
+
+    public static void lambda$createPollCloseDatePickerDialog$168(int maxDate, NumberPicker day, NumberPicker hour, NumberPicker minute, TextView deadline, NumberPicker picker, int oldValue, int newValue) {
+        checkScheduleDate(null, null, maxDate, 3, day, hour, minute);
+        checkPollCloseCustomDeadline(deadline, day, hour, minute);
+    }
+
+    public static void f0(NumberPicker year, int noYear, NumberPicker day, NumberPicker month, int currentYear, int currentMonth, int currentDay) {
+        lambda$createBirthdayPickerDialog$145(year, noYear, day, month, currentYear, currentMonth, currentDay);
+    }
+
+    private static void lambda$createBirthdayPickerDialog$145(NumberPicker year, int noYear, NumberPicker day, NumberPicker month, int currentYear, int currentMonth, int currentDay) {
+        if (year.getValue() == noYear) {
+            day.setMinValue(1);
+            try {
+                day.setMaxValue(YearMonth.of(2024, month.getValue() + 1).lengthOfMonth());
+            } catch (Exception e) {
+                FileLog.e(e);
+                day.setMaxValue(31);
+            }
+            month.setMinValue(0);
+            month.setMaxValue(11);
+            return;
+        }
+        if (year.getValue() != currentYear) {
+            day.setMinValue(1);
+            try {
+                day.setMaxValue(YearMonth.of(year.getValue(), month.getValue() + 1).lengthOfMonth());
+            } catch (Exception e) {
+                FileLog.e(e);
+                day.setMaxValue(31);
+            }
+            month.setMinValue(0);
+            month.setMaxValue(11);
+            return;
+        }
+        month.setMinValue(0);
+        month.setMaxValue(currentMonth);
+        if (month.getValue() == currentMonth) {
+            day.setMinValue(1);
+            day.setMaxValue(currentDay);
+            return;
+        }
+        day.setMinValue(1);
+        try {
+            day.setMaxValue(YearMonth.of(year.getValue(), month.getValue() + 1).lengthOfMonth());
+        } catch (Exception e) {
+            FileLog.e(e);
+            day.setMaxValue(31);
+        }
+    }
+
     public static void j0(org.telegram.ui.Opexgram.v8 action, Object[] args) {
         action.run();
     }

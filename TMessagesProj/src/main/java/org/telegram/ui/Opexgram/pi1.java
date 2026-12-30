@@ -89,8 +89,8 @@ public final /* synthetic */ class pi1 implements DictationModels.Progress, Succ
     }
 
     @Override // MessagesController.NewMessageCallback
-    public final void onMessageReceived(TLRPC.Message message) {
-        a(message);
+    public final boolean onMessageReceived(TLRPC.Message message) {
+        return a(message);
     }
 
     @Override // m01

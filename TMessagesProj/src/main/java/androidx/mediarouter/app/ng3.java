@@ -38,7 +38,7 @@ public final class ng3 extends ig3 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public ng3(og3 og3Var, View view) {
-        super(r4, view, (ImageButton) view.findViewById(2131296532), (MediaRouteVolumeSlider) view.findViewById(2131296538));
+        super(og3Var.p, view, (ImageButton) view.findViewById(2131296532), (MediaRouteVolumeSlider) view.findViewById(2131296538));
         this.n = og3Var;
         qg3 qg3Var = og3Var.p;
         this.m = new j4(this, (byte) 5);

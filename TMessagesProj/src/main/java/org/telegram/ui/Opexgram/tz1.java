@@ -442,7 +442,7 @@ public final class tz1 extends FrameLayout implements zk4 {
             int round2 = Math.round(paddingBottom + this.r);
             view.layout(round, round2, measuredWidth + round, measuredHeight + round2);
         }
-        View view2 = this.d;
+        ActionBarPopupWindow.ActionBarPopupWindowLayout view2 = this.d;
         int measuredWidth2 = view2.getMeasuredWidth();
         int measuredHeight2 = view2.getMeasuredHeight();
         PopupSwipeBackLayout swipeBack = view2.getSwipeBack();

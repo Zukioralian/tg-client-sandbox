@@ -2716,6 +2716,28 @@ public class ResaleGiftsFragment extends BaseFragment implements FactorAnimator.
     }
 
     public static class SelectGiftSheet extends BottomSheetWithRecyclerListView {
+        public static Integer lambda$new$23(Integer value) {
+            return Integer.valueOf(0);
+        }
+
+        public static void lambda$new$4(ItemOptions options) {
+            if (options.actionBarPopupWindow != null) {
+                AndroidUtilities.hideKeyboard(options.actionBarPopupWindow.getContentView());
+            }
+        }
+
+        public static void lambda$new$10(ItemOptions options) {
+            if (options.actionBarPopupWindow != null) {
+                AndroidUtilities.hideKeyboard(options.actionBarPopupWindow.getContentView());
+            }
+        }
+
+        public static void lambda$new$16(ItemOptions options) {
+            if (options.actionBarPopupWindow != null) {
+                AndroidUtilities.hideKeyboard(options.actionBarPopupWindow.getContentView());
+            }
+        }
+
         public static void x0(SelectGiftSheet owner, ArrayList<UItem> items, UniversalAdapter adapter) {
             owner.fillItems(items, adapter);
         }

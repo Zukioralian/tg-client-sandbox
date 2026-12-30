@@ -24,7 +24,15 @@ public final class xn8 extends mp8 {
         if (length != bArr2.length) {
             return bArr.length - bArr2.length;
         }
-        return ki8.a.compare(jk8Var2.p(), jk8Var.p());
+        byte[] left = jk8Var2.p();
+        byte[] right = jk8Var.p();
+        for (int i = 0; i < left.length; i++) {
+            int comparison = (left[i] & 255) - (right[i] & 255);
+            if (comparison != 0) {
+                return comparison;
+            }
+        }
+        return left.length - right.length;
     }
 
     public final boolean equals(Object obj) {

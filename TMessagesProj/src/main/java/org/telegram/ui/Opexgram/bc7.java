@@ -27,7 +27,7 @@ public final class bc7 extends mc7 {
         String simpleName = runtimeException.getClass().getSimpleName();
         String localizedMessage = runtimeException.getLocalizedMessage();
         try {
-            this.b.o(new Status(10, x93.k(simpleName, ": ", localizedMessage, new StringBuilder(simpleName.length() + 2 + String.valueOf(localizedMessage).length())), null, null));
+            this.b.o(new Status(10, x93.k(simpleName, ": ", localizedMessage, new StringBuilder(simpleName.length() + 2 + String.valueOf(localizedMessage).length()))));
         } catch (IllegalStateException e) {
             Log.w("ApiCallRunner", "Exception reporting failure", e);
         }

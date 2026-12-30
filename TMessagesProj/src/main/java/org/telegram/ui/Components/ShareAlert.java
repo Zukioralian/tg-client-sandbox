@@ -3402,8 +3402,15 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
             });
         }
 
+        public static void a(ShareSearchAdapter adapter, int searchId, ArrayList<Object> result) {
+            adapter.lambda$updateSearchResults$2(searchId, result);
+        }
+
         private void updateSearchResults(final ArrayList<Object> result, final int searchId) {
-            AndroidUtilities.runOnUIThread(() -> {
+            AndroidUtilities.runOnUIThread(() -> lambda$updateSearchResults$2(searchId, result));
+        }
+
+        private void lambda$updateSearchResults$2(int searchId, ArrayList<Object> result) {
                 if (searchId != lastSearchId) {
                     return;
                 }
@@ -3442,8 +3449,6 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
                 }
                 notifyDataSetChanged();
                 checkCurrentList(true);
-
-            });
         }
 
         public void searchDialogs(final String query) {

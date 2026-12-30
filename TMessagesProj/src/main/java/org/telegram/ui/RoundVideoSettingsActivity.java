@@ -102,6 +102,10 @@ public class RoundVideoSettingsActivity extends BaseFragment {
         return listView;
     }
 
+    public /* synthetic */ void lambda$createView$0(View view, int position) {
+        onRowClicked(position);
+    }
+
     private void onRowClicked(int position) {
         if (position == ROW_OUTPUT_RESOLUTION) {
             showChoice(

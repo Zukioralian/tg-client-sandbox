@@ -115,7 +115,7 @@ public abstract class jm7 {
                         int a2 = sr4Var.a() / 4;
                         if (!z4 || a2 <= 0) {
                             z3 = z4;
-                            iArr = uw5Var;
+                            iArr = null;
                         } else {
                             int[] iArr3 = new int[a2];
                             int i12 = 0;
@@ -148,7 +148,7 @@ public abstract class jm7 {
                     if (z4) {
                     }
                     z3 = z4;
-                    iArr = uw5Var;
+                    iArr = null;
                     if (z3) {
                     }
                 } else if (i8 != 0) {

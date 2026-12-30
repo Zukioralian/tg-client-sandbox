@@ -1722,10 +1722,6 @@ public static void F(org.telegram.ui.iv.ChatAttachAlertRichLayout p0, android.an
         p0.lambda$startListTopAnimator$2(p1);
     }
 
-    public static void B(ChatAttachAlertRichLayout owner, android.content.DialogInterface dialogInterface) {
-        owner.messageSendPreview = null;
-    }
-
 public static void L(org.telegram.ui.iv.ChatAttachAlertRichLayout p0, org.telegram.tgnet.tl.TL_iv.pageBlockMath p1, java.lang.String p2) {
         p0.lambda$onBlockButtonClicked$5(p1, p2);
     }

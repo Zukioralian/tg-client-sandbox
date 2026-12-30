@@ -100,6 +100,13 @@ public abstract /* synthetic */ class rq5 {
         return 0;
     }
 
+    public static int j(View view) {
+        if (view.getAlpha() == 0.0f && view.getVisibility() == View.VISIBLE) {
+            return View.INVISIBLE;
+        }
+        return i(view.getVisibility());
+    }
+
     public static String o(int i, String str) {
         return str + i;
     }

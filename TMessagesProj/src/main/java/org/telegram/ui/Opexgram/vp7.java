@@ -13,7 +13,6 @@ import com.google.android.gms.common.api.Scope;
 import com.google.android.gms.location.LocationRequest;
 import com.google.android.gms.maps.model.LatLng;
 import com.google.android.gms.vision.face.internal.client.FaceParcel;
-import com.google.android.gms.vision.face.internal.client.LandmarkParcel;
 import com.google.android.gms.wallet.wobs.CommonWalletObject;
 import com.google.android.gms.wearable.ConnectionConfiguration;
 import java.util.ArrayList;
@@ -31,7 +30,6 @@ public final class vp7 implements Parcelable.Creator {
     @Override // android.os.Parcelable.Creator
     public final Object createFromParcel(Parcel parcel) {
         JSONObject jSONObject;
-        JSONObject jSONObject2;
         float f = 0.0f;
         double d = 0.0d;
         long j = 0;
@@ -708,62 +706,7 @@ public final class vp7 implements Parcelable.Creator {
                 b09.m(parcel, z29);
                 return new jl3(mediaInfo3, j9, i9, d6, i10, i11, j10, j11, d7, z30, jArr3, i12, i13, str30, i14, arrayList13, z31, q6Var, cv6Var, ce3Var, xe3Var3);
             case Maneuver.TYPE_ON_RAMP_SHARP_LEFT /* 17 */:
-                int z32 = b09.z(parcel);
-                long j12 = 0;
-                int i15 = 0;
-                int i16 = 0;
-                String str31 = null;
-                String str32 = null;
-                String str33 = null;
-                String str34 = null;
-                String str35 = null;
-                ArrayList arrayList14 = null;
-                while (parcel.dataPosition() < z32) {
-                    int readInt18 = parcel.readInt();
-                    switch ((char) readInt18) {
-                        case 2:
-                            j12 = b09.w(parcel, readInt18);
-                            break;
-                        case 3:
-                            i15 = b09.u(parcel, readInt18);
-                            break;
-                        case 4:
-                            str32 = b09.h(parcel, readInt18);
-                            break;
-                        case 5:
-                            str33 = b09.h(parcel, readInt18);
-                            break;
-                        case 6:
-                            str34 = b09.h(parcel, readInt18);
-                            break;
-                        case 7:
-                            str35 = b09.h(parcel, readInt18);
-                            break;
-                        case '\b':
-                            i16 = b09.u(parcel, readInt18);
-                            break;
-                        case '\t':
-                            arrayList14 = b09.j(parcel, readInt18);
-                            break;
-                        case '\n':
-                            str31 = b09.h(parcel, readInt18);
-                            break;
-                        default:
-                            b09.y(parcel, readInt18);
-                            break;
-                    }
-                }
-                b09.m(parcel, z32);
-                Pattern pattern2 = ua0.a;
-                if (str31 != null) {
-                    try {
-                        jSONObject2 = new JSONObject(str31);
-                    } catch (JSONException unused2) {
-                    }
-                    return new MediaTrack(j12, i15, str32, str33, str34, str35, i16, arrayList14, jSONObject2);
-                }
-                jSONObject2 = null;
-                return new MediaTrack(j12, i15, str32, str33, str34, str35, i16, arrayList14, jSONObject2);
+                return MediaTrack.CREATOR.createFromParcel(parcel);
             case Maneuver.TYPE_ON_RAMP_SHARP_RIGHT /* 18 */:
                 int z33 = b09.z(parcel);
                 long j13 = 0;
@@ -850,77 +793,7 @@ public final class vp7 implements Parcelable.Creator {
                 rtVar.l = str3;
                 return rtVar;
             case 21:
-                int z38 = b09.z(parcel);
-                float f3 = Float.MAX_VALUE;
-                float f4 = Float.MAX_VALUE;
-                float f5 = Float.MAX_VALUE;
-                float f6 = 0.0f;
-                float f7 = 0.0f;
-                float f8 = 0.0f;
-                float f9 = 0.0f;
-                float f10 = 0.0f;
-                float f11 = 0.0f;
-                float f12 = 0.0f;
-                float f13 = -1.0f;
-                int i22 = 0;
-                int i23 = 0;
-                LandmarkParcel[] landmarkParcelArr = null;
-                le7[] le7VarArr = null;
-                while (parcel.dataPosition() < z38) {
-                    int readInt22 = parcel.readInt();
-                    switch ((char) readInt22) {
-                        case 1:
-                            i22 = b09.u(parcel, readInt22);
-                            break;
-                        case 2:
-                            i23 = b09.u(parcel, readInt22);
-                            break;
-                        case 3:
-                            f6 = b09.r(parcel, readInt22);
-                            break;
-                        case 4:
-                            f7 = b09.r(parcel, readInt22);
-                            break;
-                        case 5:
-                            f8 = b09.r(parcel, readInt22);
-                            break;
-                        case 6:
-                            f9 = b09.r(parcel, readInt22);
-                            break;
-                        case 7:
-                            f3 = b09.r(parcel, readInt22);
-                            break;
-                        case '\b':
-                            f4 = b09.r(parcel, readInt22);
-                            break;
-                        case '\t':
-                            landmarkParcelArr = (LandmarkParcel[]) b09.k(parcel, readInt22, LandmarkParcel.CREATOR);
-                            break;
-                        case '\n':
-                            f10 = b09.r(parcel, readInt22);
-                            break;
-                        case 11:
-                            f11 = b09.r(parcel, readInt22);
-                            break;
-                        case '\f':
-                            f12 = b09.r(parcel, readInt22);
-                            break;
-                        case '\r':
-                            le7VarArr = (le7[]) b09.k(parcel, readInt22, le7.CREATOR);
-                            break;
-                        case Maneuver.TYPE_ON_RAMP_SLIGHT_RIGHT /* 14 */:
-                            f5 = b09.r(parcel, readInt22);
-                            break;
-                        case Maneuver.TYPE_ON_RAMP_NORMAL_LEFT /* 15 */:
-                            f13 = b09.r(parcel, readInt22);
-                            break;
-                        default:
-                            b09.y(parcel, readInt22);
-                            break;
-                    }
-                }
-                b09.m(parcel, z38);
-                return new FaceParcel(i22, i23, f6, f7, f8, f9, f3, f4, f5, landmarkParcelArr, f10, f11, f12, le7VarArr, f13);
+                return FaceParcel.CREATOR.createFromParcel(parcel);
             case 22:
                 int z39 = b09.z(parcel);
                 String str36 = null;
@@ -941,65 +814,7 @@ public final class vp7 implements Parcelable.Creator {
                 dr2Var.b = str36;
                 return dr2Var;
             case 23:
-                int z40 = b09.z(parcel);
-                int i24 = 0;
-                int i25 = 0;
-                boolean z41 = false;
-                boolean z42 = false;
-                boolean z43 = false;
-                int i26 = 0;
-                String str37 = null;
-                String str38 = null;
-                String str39 = null;
-                String str40 = null;
-                String str41 = null;
-                ArrayList arrayList15 = null;
-                while (parcel.dataPosition() < z40) {
-                    int readInt24 = parcel.readInt();
-                    switch ((char) readInt24) {
-                        case 2:
-                            str37 = b09.h(parcel, readInt24);
-                            break;
-                        case 3:
-                            str38 = b09.h(parcel, readInt24);
-                            break;
-                        case 4:
-                            i24 = b09.u(parcel, readInt24);
-                            break;
-                        case 5:
-                            i25 = b09.u(parcel, readInt24);
-                            break;
-                        case 6:
-                            z41 = b09.n(parcel, readInt24);
-                            break;
-                        case 7:
-                            z42 = b09.n(parcel, readInt24);
-                            break;
-                        case '\b':
-                            str39 = b09.h(parcel, readInt24);
-                            break;
-                        case '\t':
-                            z43 = b09.n(parcel, readInt24);
-                            break;
-                        case '\n':
-                            str40 = b09.h(parcel, readInt24);
-                            break;
-                        case 11:
-                            str41 = b09.h(parcel, readInt24);
-                            break;
-                        case '\f':
-                            i26 = b09.u(parcel, readInt24);
-                            break;
-                        case '\r':
-                            arrayList15 = b09.j(parcel, readInt24);
-                            break;
-                        default:
-                            b09.y(parcel, readInt24);
-                            break;
-                    }
-                }
-                b09.m(parcel, z40);
-                return new ConnectionConfiguration(str37, str38, i24, i25, z41, z42, str39, z43, str40, str41, i26, arrayList15);
+                return ConnectionConfiguration.CREATOR.createFromParcel(parcel);
             case Maneuver.TYPE_OFF_RAMP_NORMAL_RIGHT /* 24 */:
                 int z44 = b09.z(parcel);
                 String str42 = null;
@@ -1041,20 +856,7 @@ public final class vp7 implements Parcelable.Creator {
                 b09.m(parcel, z44);
                 return new sq7(str42, str43, str44, str45, al7Var, str46, bundle2);
             case Maneuver.TYPE_FORK_LEFT /* 25 */:
-                int z45 = b09.z(parcel);
-                while (parcel.dataPosition() < z45) {
-                    int readInt26 = parcel.readInt();
-                    char c12 = (char) readInt26;
-                    if (c12 == 1) {
-                        i = b09.u(parcel, readInt26);
-                    } else if (c12 != 2) {
-                        b09.y(parcel, readInt26);
-                    } else {
-                        str = b09.h(parcel, readInt26);
-                    }
-                }
-                b09.m(parcel, z45);
-                return new Scope(i, str);
+                return Scope.CREATOR.createFromParcel(parcel);
             case Maneuver.TYPE_FORK_RIGHT /* 26 */:
                 int z46 = b09.z(parcel);
                 xt1 xt1Var = null;

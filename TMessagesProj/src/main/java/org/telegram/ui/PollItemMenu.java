@@ -1164,7 +1164,7 @@ public static void o(org.telegram.ui.PollItemMenu p0, boolean p1) {
 
 
     public /* synthetic */ void lambda$dismiss$16(boolean z) {
-        AndroidUtilities.runOnUIThread(new qy4(this, (byte) 2));
+        AndroidUtilities.runOnUIThread(super::dismiss);
         ChatMessageCell chatMessageCell = this.cell;
         if (chatMessageCell != null) {
             chatMessageCell.setVisibility(0);

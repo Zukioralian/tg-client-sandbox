@@ -9,6 +9,8 @@ import android.view.View;
 import android.widget.FrameLayout;
 import androidx.car.app.navigation.model.Maneuver;
 import androidx.credentials.playservices.CredentialProviderPlayServicesImpl;
+import com.android.billingclient.api.BillingResult;
+import com.android.billingclient.api.ProductDetails;
 import com.google.android.gms.tasks.OnFailureListener;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -160,7 +162,7 @@ public final /* synthetic */ class rj implements AlertDialog.OnButtonClickListen
     /* JADX WARN: Type inference failed for: r2v1, types: [android.view.View] */
     public final void b(p84 p84Var, String str) {
         o84 o84Var = (o84) this.b;
-        FrameLayout frameLayout = (FrameLayout) this.c;
+        View frameLayout = (View) this.c;
         View r2 = (View) this.d;
         yb ybVar = (yb) this.e;
         if (frameLayout == null) {
@@ -369,6 +371,14 @@ public final /* synthetic */ class rj implements AlertDialog.OnButtonClickListen
     }
 
     @Override // org.telegram.messenger.BillingController.ProductDetailsResponseListenerLegacy
+    public final void onProductDetailsResponse(BillingResult billingResult, List<ProductDetails> productDetails) {
+        kw legacyBillingResult = new kw();
+        legacyBillingResult.a = billingResult.getResponseCode();
+        legacyBillingResult.b = billingResult.getOnPurchasesUpdatedSubResponseCode();
+        legacyBillingResult.c = billingResult.getDebugMessage();
+        onProductDetailsResponse(legacyBillingResult, productDetails);
+    }
+
     public final void onProductDetailsResponse(kw kwVar, List list) {
         byte b = this.a;
         Object obj = this.e;

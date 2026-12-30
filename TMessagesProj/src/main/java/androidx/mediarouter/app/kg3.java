@@ -19,7 +19,7 @@ public final class kg3 extends ig3 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public kg3(og3 og3Var, View view) {
-        super(r4, view, (ImageButton) view.findViewById(2131296532), (MediaRouteVolumeSlider) view.findViewById(2131296538));
+        super(og3Var.p, view, (ImageButton) view.findViewById(2131296532), (MediaRouteVolumeSlider) view.findViewById(2131296538));
         this.g = og3Var;
         qg3 qg3Var = og3Var.p;
         this.e = (TextView) view.findViewById(2131296564);

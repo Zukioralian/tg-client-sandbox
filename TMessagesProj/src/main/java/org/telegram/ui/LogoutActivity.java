@@ -200,22 +200,7 @@ public class LogoutActivity extends BaseFragment {
     public void showLogOutDialog() {
         final AlertDialog progressDialog = new AlertDialog(getContext(), AlertDialog.ALERT_TYPE_SPINNER);
         progressDialog.showDelayed(500);
-        GramWallet.ensureLocalWalletBalances(currentAccount, () -> {
-            progressDialog.dismiss();
-            long localGramBalance = 0L;
-            if (MessagesController.getInstance(currentAccount).config.walletAvailable.get()) {
-                final GramWallet wallet = GramWallet.getInstance(currentAccount);
-                if (wallet.getBalance() > 0 && !wallet.isBackupEnabled() && !wallet.cantAccessWallet()) {
-                    localGramBalance += wallet.getBalance();
-                }
-                for (GramWallet.PreviousWallet w : wallet.getPreviousWallets()) {
-                    if (!w.outdated && !w.loading && w.balance > 0) {
-                        localGramBalance += w.balance;
-                    }
-                }
-            }
-            showLogOutDialog(localGramBalance);
-        });
+        GramWallet.ensureLocalWalletBalances(currentAccount, () -> onBalancesReady(progressDialog));
     }
 
     public void showLogOutDialog(long grams) {
@@ -394,7 +379,24 @@ public class LogoutActivity extends BaseFragment {
     }
 
 
-public static void e(org.telegram.ui.LogoutActivity p0, org.telegram.ui.ActionBar.AlertDialog p1) {
-        p0.lambda$showLogOutDialog$2(p1);
+    public static void e(LogoutActivity activity, AlertDialog progressDialog) {
+        activity.onBalancesReady(progressDialog);
+    }
+
+    private void onBalancesReady(AlertDialog progressDialog) {
+        progressDialog.dismiss();
+        long localGramBalance = 0L;
+        if (MessagesController.getInstance(currentAccount).config.walletAvailable.get()) {
+            GramWallet wallet = GramWallet.getInstance(currentAccount);
+            if (wallet.getBalance() > 0 && !wallet.isBackupEnabled() && !wallet.cantAccessWallet()) {
+                localGramBalance += wallet.getBalance();
+            }
+            for (GramWallet.PreviousWallet previous : wallet.getPreviousWallets()) {
+                if (!previous.outdated && !previous.loading && previous.balance > 0) {
+                    localGramBalance += previous.balance;
+                }
+            }
+        }
+        showLogOutDialog(localGramBalance);
     }
 }

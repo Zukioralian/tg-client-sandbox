@@ -1203,7 +1203,7 @@ public class MessagesStorage extends BaseController {
     // on, and keeps failing new ones for as long as any statement of that connection is still active, so it must never
     // be called on the connection the rest of the app uses. With two connections the app's own statements cannot be
     // hit, and its reads go on during a build (WAL).
-    private void buildDeferredIndexes() {
+    public void buildDeferredIndexes() {
         deferredIndexRunnable = null;
         if (database == null || cacheFile == null || deferredIndexUnavailable) {
             return;
@@ -2107,75 +2107,81 @@ public class MessagesStorage extends BaseController {
             return;
         }
         final ArrayList<TLRPC.Message> copy = new ArrayList<>(messages);
-        storageQueue.postRunnable(() -> {
-            SQLitePreparedStatement state = null;
-            SQLitePreparedStatement stateMeta = null;
-            boolean inTransaction = false;
-            try {
-                database.beginTransaction();
-                inTransaction = true;
-                database.executeFast("DELETE FROM news_feed_messages WHERE feed_type = " + feedType).stepThis().dispose();
-                state = database.executeFast("REPLACE INTO news_feed_messages VALUES(?, ?, ?, ?, ?, ?)");
-                for (int i = 0; i < copy.size(); i++) {
-                    TLRPC.Message message = copy.get(i);
-                    if (message == null || message.peer_id == null) {
-                        continue;
-                    }
-                    NativeByteBuffer data = new NativeByteBuffer(message.getObjectSize());
-                    try {
-                        message.serializeToStream(data);
-                        state.requery();
-                        state.bindInteger(1, feedType);
-                        state.bindInteger(2, i);
-                        state.bindLong(3, MessageObject.getDialogId(message));
-                        state.bindInteger(4, message.id);
-                        state.bindInteger(5, message.date);
-                        state.bindByteBuffer(6, data);
-                        state.step();
-                    } finally {
-                        data.reuse();
-                    }
+        storageQueue.postRunnable(new r9(this, feedType, copy, offset, readPosition, (byte) 22));
+    }
+
+    public static void c2(MessagesStorage storage, int feedType, ArrayList<TLRPC.Message> messages, TL_feed.FeedPosition offset, TL_feed.FeedPosition readPosition) {
+        storage.lambda$putNewsFeedCache$52(feedType, messages, offset, readPosition);
+    }
+
+    private void lambda$putNewsFeedCache$52(int feedType, ArrayList<TLRPC.Message> messages, TL_feed.FeedPosition offset, TL_feed.FeedPosition readPosition) {
+        SQLitePreparedStatement state = null;
+        SQLitePreparedStatement stateMeta = null;
+        boolean inTransaction = false;
+        try {
+            database.beginTransaction();
+            inTransaction = true;
+            database.executeFast("DELETE FROM news_feed_messages WHERE feed_type = " + feedType).stepThis().dispose();
+            state = database.executeFast("REPLACE INTO news_feed_messages VALUES(?, ?, ?, ?, ?, ?)");
+            for (int i = 0; i < messages.size(); i++) {
+                TLRPC.Message message = messages.get(i);
+                if (message == null || message.peer_id == null) {
+                    continue;
                 }
-                stateMeta = database.executeFast("REPLACE INTO news_feed_state VALUES(?, ?, ?, ?)");
-                stateMeta.requery();
-                stateMeta.bindInteger(1, feedType);
-                NativeByteBuffer offsetBuf = null;
-                NativeByteBuffer readBuf = null;
+                NativeByteBuffer data = new NativeByteBuffer(message.getObjectSize());
                 try {
-                    if (offset != null && offset.peer != null) {
-                        offsetBuf = new NativeByteBuffer(offset.getObjectSize());
-                        offset.serializeToStream(offsetBuf);
-                        stateMeta.bindByteBuffer(2, offsetBuf);
-                    } else {
-                        stateMeta.bindNull(2);
-                    }
-                    if (readPosition != null && readPosition.peer != null) {
-                        readBuf = new NativeByteBuffer(readPosition.getObjectSize());
-                        readPosition.serializeToStream(readBuf);
-                        stateMeta.bindByteBuffer(3, readBuf);
-                    } else {
-                        stateMeta.bindNull(3);
-                    }
-                    stateMeta.bindLong(4, System.currentTimeMillis());
-                    stateMeta.step();
+                    message.serializeToStream(data);
+                    state.requery();
+                    state.bindInteger(1, feedType);
+                    state.bindInteger(2, i);
+                    state.bindLong(3, MessageObject.getDialogId(message));
+                    state.bindInteger(4, message.id);
+                    state.bindInteger(5, message.date);
+                    state.bindByteBuffer(6, data);
+                    state.step();
                 } finally {
-                    if (offsetBuf != null) offsetBuf.reuse();
-                    if (readBuf != null) readBuf.reuse();
-                }
-                database.commitTransaction();
-                inTransaction = false;
-            } catch (Exception e) {
-                checkSQLException(e);
-            } finally {
-                if (state != null) state.dispose();
-                if (stateMeta != null) stateMeta.dispose();
-                if (inTransaction) {
-                    try {
-                        database.commitTransaction();
-                    } catch (Exception ignore) {}
+                    data.reuse();
                 }
             }
-        });
+            stateMeta = database.executeFast("REPLACE INTO news_feed_state VALUES(?, ?, ?, ?)");
+            stateMeta.requery();
+            stateMeta.bindInteger(1, feedType);
+            NativeByteBuffer offsetBuf = null;
+            NativeByteBuffer readBuf = null;
+            try {
+                if (offset != null && offset.peer != null) {
+                    offsetBuf = new NativeByteBuffer(offset.getObjectSize());
+                    offset.serializeToStream(offsetBuf);
+                    stateMeta.bindByteBuffer(2, offsetBuf);
+                } else {
+                    stateMeta.bindNull(2);
+                }
+                if (readPosition != null && readPosition.peer != null) {
+                    readBuf = new NativeByteBuffer(readPosition.getObjectSize());
+                    readPosition.serializeToStream(readBuf);
+                    stateMeta.bindByteBuffer(3, readBuf);
+                } else {
+                    stateMeta.bindNull(3);
+                }
+                stateMeta.bindLong(4, System.currentTimeMillis());
+                stateMeta.step();
+            } finally {
+                if (offsetBuf != null) offsetBuf.reuse();
+                if (readBuf != null) readBuf.reuse();
+            }
+            database.commitTransaction();
+            inTransaction = false;
+        } catch (Exception e) {
+            checkSQLException(e);
+        } finally {
+            if (state != null) state.dispose();
+            if (stateMeta != null) stateMeta.dispose();
+            if (inTransaction) {
+                try {
+                    database.commitTransaction();
+                } catch (Exception ignore) {}
+            }
+        }
     }
 
     public void updateNewsFeedState(int feedType, TL_feed.FeedPosition offset, TL_feed.FeedPosition readPosition) {
@@ -2579,12 +2585,14 @@ public class MessagesStorage extends BaseController {
 
     public void saveTopics(long dialogId, List<TLRPC.TL_forumTopic> topics, boolean replace, boolean useQueue, int date) {
         if (useQueue) {
-            storageQueue.postRunnable(() -> {
-                saveTopicsInternal(dialogId, topics, replace, true, date);
-            });
+            storageQueue.postRunnable(new fj1(this, dialogId, topics, replace, date, (byte) 2));
         } else {
             saveTopicsInternal(dialogId, topics, replace, false, date);
         }
+    }
+
+    public void lambda$saveTopics$64(long dialogId, List<TLRPC.TL_forumTopic> topics, boolean replace, int date) {
+        saveTopicsInternal(dialogId, topics, replace, true, date);
     }
 
     private void saveTopicsInternal(long dialogId, List<TLRPC.TL_forumTopic> topics, boolean replace, boolean inTransaction, int date) {
@@ -11029,40 +11037,46 @@ public class MessagesStorage extends BaseController {
         }
         CountDownLatch countDownLatch = new CountDownLatch(1);
         Object[] result = new Object[2];
-        storageQueue.postRunnable(() -> {
-            try {
-                String id = Utilities.MD5(path);
-                if (id != null) {
-                    SQLiteCursor cursor = database.queryFinalized(String.format(Locale.US, "SELECT data, parent FROM sent_files_v2 WHERE uid = '%s' AND type = %d", id, type));
-                    if (cursor.next()) {
-                        NativeByteBuffer data = cursor.byteBufferValue(0);
-                        if (data != null) {
-                            TLObject file = TLRPC.MessageMedia.TLdeserialize(data, data.readInt32(false), false);
-                            data.reuse();
-                            if (file instanceof TLRPC.TL_messageMediaDocument) {
-                                result[0] = ((TLRPC.TL_messageMediaDocument) file).document;
-                            } else if (file instanceof TLRPC.TL_messageMediaPhoto) {
-                                result[0] = ((TLRPC.TL_messageMediaPhoto) file).photo;
-                            }
-                            if (result[0] != null) {
-                                result[1] = cursor.stringValue(1);
-                            }
-                        }
-                    }
-                    cursor.dispose();
-                }
-            } catch (Exception e) {
-                checkSQLException(e);
-            } finally {
-                countDownLatch.countDown();
-            }
-        });
+        storageQueue.postRunnable(new r9(this, path, type, result, countDownLatch, (byte) 21));
         try {
             countDownLatch.await();
         } catch (Exception e) {
             checkSQLException(e);
         }
         return result[0] != null ? result : null;
+    }
+
+    public static void y(MessagesStorage storage, String path, int type, Object[] result, CountDownLatch countDownLatch) {
+        storage.lambda$getSentFile$185(path, type, result, countDownLatch);
+    }
+
+    private void lambda$getSentFile$185(String path, int type, Object[] result, CountDownLatch countDownLatch) {
+        try {
+            String id = Utilities.MD5(path);
+            if (id != null) {
+                SQLiteCursor cursor = database.queryFinalized("SELECT data, parent FROM sent_files_v2 WHERE uid = '" + id + "' AND type = " + type);
+                if (cursor.next()) {
+                    NativeByteBuffer data = cursor.byteBufferValue(0);
+                    if (data != null) {
+                        TLObject file = TLRPC.MessageMedia.TLdeserialize(data, data.readInt32(false), false);
+                        data.reuse();
+                        if (file instanceof TLRPC.TL_messageMediaDocument) {
+                            result[0] = ((TLRPC.TL_messageMediaDocument) file).document;
+                        } else if (file instanceof TLRPC.TL_messageMediaPhoto) {
+                            result[0] = ((TLRPC.TL_messageMediaPhoto) file).photo;
+                        }
+                        if (result[0] != null) {
+                            result[1] = cursor.stringValue(1);
+                        }
+                    }
+                }
+                cursor.dispose();
+            }
+        } catch (Exception e) {
+            checkSQLException(e);
+        } finally {
+            countDownLatch.countDown();
+        }
     }
 
     private void updateWidgets(long did) {
@@ -11322,43 +11336,49 @@ public class MessagesStorage extends BaseController {
         if (path == null || file == null || parent == null) {
             return;
         }
-        storageQueue.postRunnable(() -> {
-            SQLitePreparedStatement state = null;
-            try {
-                String id = Utilities.MD5(path);
-                if (id != null) {
-                    TLRPC.MessageMedia messageMedia = null;
-                    if (file instanceof TLRPC.Photo) {
-                        messageMedia = new TLRPC.TL_messageMediaPhoto();
-                        messageMedia.photo = (TLRPC.Photo) file;
-                        messageMedia.flags |= 1;
-                    } else if (file instanceof TLRPC.Document) {
-                        messageMedia = new TLRPC.TL_messageMediaDocument();
-                        messageMedia.document = (TLRPC.Document) file;
-                        messageMedia.flags |= 1;
-                    }
-                    if (messageMedia == null) {
-                        return;
-                    }
-                    state = database.executeFast("REPLACE INTO sent_files_v2 VALUES(?, ?, ?, ?)");
-                    state.requery();
-                    NativeByteBuffer data = new NativeByteBuffer(messageMedia.getObjectSize());
-                    messageMedia.serializeToStream(data);
-                    state.bindString(1, id);
-                    state.bindInteger(2, type);
-                    state.bindByteBuffer(3, data);
-                    state.bindString(4, parent);
-                    state.step();
-                    data.reuse();
+        storageQueue.postRunnable(new r9(this, path, file, type, parent, (byte) 23));
+    }
+
+    public static void y4(MessagesStorage storage, String path, TLObject file, int type, String parent) {
+        storage.lambda$putSentFile$191(path, file, type, parent);
+    }
+
+    private void lambda$putSentFile$191(String path, TLObject file, int type, String parent) {
+        SQLitePreparedStatement state = null;
+        try {
+            String id = Utilities.MD5(path);
+            if (id != null) {
+                TLRPC.MessageMedia messageMedia = null;
+                if (file instanceof TLRPC.Photo) {
+                    messageMedia = new TLRPC.TL_messageMediaPhoto();
+                    messageMedia.photo = (TLRPC.Photo) file;
+                    messageMedia.flags |= 1;
+                } else if (file instanceof TLRPC.Document) {
+                    messageMedia = new TLRPC.TL_messageMediaDocument();
+                    messageMedia.document = (TLRPC.Document) file;
+                    messageMedia.flags |= 1;
                 }
-            } catch (Exception e) {
-                checkSQLException(e);
-            } finally {
-                if (state != null) {
-                    state.dispose();
+                if (messageMedia == null) {
+                    return;
                 }
+                state = database.executeFast("REPLACE INTO sent_files_v2 VALUES(?, ?, ?, ?)");
+                state.requery();
+                NativeByteBuffer data = new NativeByteBuffer(messageMedia.getObjectSize());
+                messageMedia.serializeToStream(data);
+                state.bindString(1, id);
+                state.bindInteger(2, type);
+                state.bindByteBuffer(3, data);
+                state.bindString(4, parent);
+                state.step();
+                data.reuse();
             }
-        });
+        } catch (Exception e) {
+            checkSQLException(e);
+        } finally {
+            if (state != null) {
+                state.dispose();
+            }
+        }
     }
 
     public void updateEncryptedChatSeq(TLRPC.EncryptedChat chat, boolean cleanup) {

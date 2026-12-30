@@ -530,7 +530,11 @@ public class RtmpStreamActivity extends Dialog implements NotificationCenter.Not
     }
 
 
-public static int s(java.util.function.IntSupplier p0, org.telegram.ui.ActionBar.Theme.ResourcesProvider p1, boolean p2) {
+public static int lambda$buttonColors$27(java.util.function.IntSupplier color, org.telegram.ui.ActionBar.Theme.ResourcesProvider resourcesProvider, boolean animated) {
+        return color.getAsInt();
+    }
+
+    public static int s(java.util.function.IntSupplier p0, org.telegram.ui.ActionBar.Theme.ResourcesProvider p1, boolean p2) {
         return org.telegram.ui.RtmpStreamActivity.lambda$buttonColors$27(p0, p1, p2);
     }
 

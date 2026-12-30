@@ -1,4 +1,5 @@
 package org.telegram.ui.Opexgram;
+import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.Utilities;
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -39,6 +40,7 @@ import org.telegram.ui.Components.AlertsCreator;
 import org.telegram.ui.Components.BackupImageView;
 import org.telegram.ui.Components.DeleteMessagesBottomSheet;
 import org.telegram.ui.Components.JoinGroupAlert;
+import org.telegram.ui.Components.Premium.GiftPremiumBottomSheet;
 import org.telegram.ui.Components.SlotsDrawable;
 import org.telegram.ui.Gifts.GiftSheet;
 import org.telegram.ui.LaunchActivity;
@@ -98,7 +100,7 @@ public final /* synthetic */ class r9 implements Runnable {
                 ChatActivity.F8(i, (Boolean) obj3, (TLRPC.WebPage) obj2, (TL_account.getWebPagePreview) obj, (ChatActivity) obj4);
                 break;
             case Instance.NET_TYPE_ETHERNET /* 7 */:
-                jz0.a((AlertDialog) obj4, (TextView) obj3, (iz0) obj2, (String) obj, i - 1);
+                updateCountdown((AlertDialog) obj4, (TextView) obj3, (iz0) obj2, (String) obj, i - 1);
                 break;
             case 8:
                 ((DeleteMessagesBottomSheet) obj4).lambda$updateParticipantMessageCounts$6((TLObject) obj3, (TLRPC.InputPeer) obj2, i, (int[]) obj);
@@ -179,13 +181,13 @@ public final /* synthetic */ class r9 implements Runnable {
                         } else {
                             TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption = new TLRPC.TL_premiumGiftCodeOption();
                             tL_premiumGiftCodeOption.users = 1;
-                            tL_premiumGiftCodeOption.months = ed4.a[i4];
+                            tL_premiumGiftCodeOption.months = PREMIUM_GIFT_MONTHS[i4];
                             tL_premiumGiftCodeOption.currency = "XTR";
                             tL_premiumGiftCodeOption.amount = jArr[i4];
                             arrayList.add(tL_premiumGiftCodeOption);
                         }
                     }
-                    ed4.a(dd4Var, z);
+                    finishPremiumGiftOptions(dd4Var, z);
                     break;
                 }
                 break;
@@ -201,6 +203,43 @@ public final /* synthetic */ class r9 implements Runnable {
             default:
                 ((SlotsDrawable) obj4).lambda$setBaseDice$4((TLRPC.TL_messages_stickerSet) obj3, i, (MessageObject) obj2, (ChatMessageCell) obj);
                 break;
+        }
+    }
+
+    private static final int[] PREMIUM_GIFT_MONTHS = {3, 6, 12};
+
+    private static void updateCountdown(AlertDialog dialog, TextView button, iz0 span, String text, int remaining) {
+        if (!dialog.isShowing()) {
+            return;
+        }
+        if (remaining <= 0) {
+            button.setText(text);
+            button.setEnabled(true);
+            return;
+        }
+        span.a.setText(String.valueOf(remaining));
+        AndroidUtilities.runOnUIThread(new r9(dialog, button, span, text, remaining, (byte) 7), 1000L);
+    }
+
+    private static void finishPremiumGiftOptions(dd4 state, boolean valid) {
+        state.a = false;
+        state.b = valid;
+        ArrayList<TLRPC.TL_premiumGiftCodeOption> options = state.d;
+        state.c = options.isEmpty();
+        ArrayList<Utilities.Callback> callbacks = new ArrayList<>(state.e);
+        state.e.clear();
+        for (Utilities.Callback callback : callbacks) {
+            ArrayList<GiftPremiumBottomSheet.GiftTier> tiers = new ArrayList<>();
+            long maxPricePerMonth = 0;
+            for (TLRPC.TL_premiumGiftCodeOption option : options) {
+                GiftPremiumBottomSheet.GiftTier tier = new GiftPremiumBottomSheet.GiftTier(option, option);
+                maxPricePerMonth = Math.max(maxPricePerMonth, tier.getPricePerMonth());
+                tiers.add(tier);
+            }
+            for (GiftPremiumBottomSheet.GiftTier tier : tiers) {
+                tier.setPricePerMonthRegular(maxPricePerMonth);
+            }
+            callback.run(tiers);
         }
     }
 

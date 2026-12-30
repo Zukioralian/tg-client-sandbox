@@ -5142,7 +5142,15 @@ public static void j0(org.telegram.ui.PaymentFormActivity p0, org.telegram.tgnet
     }
 
 
-        public /* synthetic */ void lambda$sendData$65(INavigationLayout iNavigationLayout, Activity activity, TLRPC.Message message) {
+    public static boolean A(PaymentFormActivity owner, INavigationLayout layout, Activity activity, TLRPC.Message message) {
+        if (MessageObject.getPeerId(message.peer_id) != owner.botUser.id || !(message.action instanceof TLRPC.TL_messageActionPaymentSent)) {
+            return false;
+        }
+        AndroidUtilities.runOnUIThread(() -> owner.lambda$sendData$65(layout, activity, message));
+        return true;
+    }
+
+    public /* synthetic */ void lambda$sendData$65(INavigationLayout iNavigationLayout, Activity activity, TLRPC.Message message) {
         boolean z;
         boolean z2;
         String str;

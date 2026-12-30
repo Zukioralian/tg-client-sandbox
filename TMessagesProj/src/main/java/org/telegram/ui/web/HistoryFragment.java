@@ -366,7 +366,7 @@ public class HistoryFragment extends UniversalFragment {
     }
 
 
-public static boolean f(android.view.View p0, android.view.MotionEvent p1) {
-        return org.telegram.ui.web.HistoryFragment.lambda$createView$1(p0, p1);
+    public static boolean f(View view, android.view.MotionEvent event) {
+        return true;
     }
 }

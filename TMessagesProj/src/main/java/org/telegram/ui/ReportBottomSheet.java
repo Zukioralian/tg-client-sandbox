@@ -394,6 +394,22 @@ public class ReportBottomSheet extends BottomSheet {
         });
     }
 
+    static class AnonymousClass4 implements Listener {
+        final ChatActivity fragment; final Context context; final Theme.ResourcesProvider resourcesProvider; final MessageObject message;
+        AnonymousClass4(ChatActivity fragment, Context context, Theme.ResourcesProvider resourcesProvider, MessageObject message) { this.fragment = fragment; this.context = context; this.resourcesProvider = resourcesProvider; this.message = message; }
+        @Override public void onHidden() { AndroidUtilities.runOnUIThread(() -> { BulletinFactory.of(fragment).createAdReportedBulletin(LocaleController.getString(R.string.AdHidden)).show(); fragment.removeFromSponsored(message); fragment.removeMessageWithThanos(message); }, 200L); }
+        @Override public void onPremiumRequired() { fragment.showDialog(new PremiumFeatureBottomSheet(fragment, 3, true)); }
+        @Override public void onReported() { AndroidUtilities.runOnUIThread(() -> { BulletinFactory.of(fragment).createAdReportedBulletin(AndroidUtilities.replaceSingleTag(LocaleController.getString(R.string.AdReported), -1, 2, () -> Browser.openUrl(context, "https://promote.telegram.org/guidelines"), resourcesProvider)).show(); fragment.removeFromSponsored(message); fragment.removeMessageWithThanos(message); }, 200L); }
+    }
+
+    static class AnonymousClass6 implements Listener {
+        final BaseFragment fragment; final Context context; final Theme.ResourcesProvider resourcesProvider; final Runnable remove;
+        AnonymousClass6(BaseFragment fragment, Context context, Theme.ResourcesProvider resourcesProvider, Runnable remove) { this.fragment = fragment; this.context = context; this.resourcesProvider = resourcesProvider; this.remove = remove; }
+        @Override public void onHidden() { AndroidUtilities.runOnUIThread(() -> { BulletinFactory.of(fragment).createAdReportedBulletin(LocaleController.getString(R.string.AdHidden)).show(); AndroidUtilities.runOnUIThread(remove); }, 200L); }
+        @Override public void onPremiumRequired() { fragment.showDialog(new PremiumFeatureBottomSheet(fragment, 3, true)); }
+        @Override public void onReported() { AndroidUtilities.runOnUIThread(() -> { BulletinFactory.of(fragment).createAdReportedBulletin(AndroidUtilities.replaceSingleTag(LocaleController.getString(R.string.AdReported), -1, 2, () -> Browser.openUrl(context, "https://promote.telegram.org/guidelines"), resourcesProvider)).show(); AndroidUtilities.runOnUIThread(remove); }, 200L); }
+    }
+
     private class ContainerView extends FrameLayout {
         private final AnimatedFloat isActionBar = new AnimatedFloat(this, 250, CubicBezierInterpolator.EASE_OUT_QUINT);
         private float top;
@@ -779,11 +795,7 @@ public class ReportBottomSheet extends BottomSheet {
                 btnBack.setImageDrawable(backDrawable = new BackDrawable(false));
                 backDrawable.setColor(0xffffffff);
                 addView(btnBack, LayoutHelper.createFrame(24, 24, Gravity.TOP | (LocaleController.isRTL ? Gravity.RIGHT : Gravity.LEFT), 16, 16, 16, 0));
-                btnBack.setOnClickListener(e -> {
-                    if (onBackClickListener != null) {
-                        onBackClickListener.run();
-                    }
-                });
+                btnBack.setOnClickListener(this::lambda$new$0);
 
                 setCloseImageVisible(true);
                 setMinimumHeight(dp(56));
@@ -800,6 +812,13 @@ public class ReportBottomSheet extends BottomSheet {
             public void setCloseImageVisible(boolean visible) {
                 btnBack.setVisibility(visible ? View.VISIBLE : View.GONE);
                 textView.setLayoutParams(LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, Gravity.TOP | Gravity.FILL_HORIZONTAL, LocaleController.isRTL || !visible ? 22 : 53, 14, LocaleController.isRTL && visible ? 53 : 22, 12));
+            }
+
+            private /* synthetic */ void lambda$new$0(View view) {
+                Runnable runnable = this.onBackClickListener;
+                if (runnable != null) {
+                    runnable.run();
+                }
             }
 
             public void setOnBackClickListener(Runnable onCloseClickListener) {
@@ -1068,7 +1087,7 @@ public class ReportBottomSheet extends BottomSheet {
                                     LocaleController.getString(R.string.AdReported),
                                     -1,
                                     AndroidUtilities.REPLACING_TAG_TYPE_LINKBOLD,
-                                    () -> Browser.openUrl(context, "https://promote.telegram.org/guidelines"),
+                                    new xb0(context, (byte) 13),
                                     resourceProvider
                                 )
                             )
@@ -1094,7 +1113,7 @@ public class ReportBottomSheet extends BottomSheet {
                                 LocaleController.getString(R.string.AdReported),
                                 -1,
                                 AndroidUtilities.REPLACING_TAG_TYPE_LINKBOLD,
-                                () -> Browser.openUrl(context, "https://promote.telegram.org/guidelines"),
+                                new xb0(context, (byte) 12),
                                 resourceProvider
                             )
                         )
@@ -1191,7 +1210,7 @@ public class ReportBottomSheet extends BottomSheet {
                                     LocaleController.getString(R.string.AdReported),
                                     -1,
                                     AndroidUtilities.REPLACING_TAG_TYPE_LINKBOLD,
-                                    () -> Browser.openUrl(context, "https://promote.telegram.org/guidelines"),
+                                    new xb0(context, (byte) 10),
                                     resourceProvider
                                 )
                             )
@@ -1224,7 +1243,7 @@ public class ReportBottomSheet extends BottomSheet {
                                 LocaleController.getString(R.string.AdReported),
                                 -1,
                                 AndroidUtilities.REPLACING_TAG_TYPE_LINKBOLD,
-                                () -> Browser.openUrl(context, "https://promote.telegram.org/guidelines"),
+                                new xb0(context, (byte) 14),
                                 resourceProvider
                             )
                         )
@@ -1300,7 +1319,7 @@ public class ReportBottomSheet extends BottomSheet {
                                     LocaleController.getString(R.string.AdReported),
                                     -1,
                                     AndroidUtilities.REPLACING_TAG_TYPE_LINKBOLD,
-                                    () -> Browser.openUrl(context, "https://promote.telegram.org/guidelines"),
+                                    new xb0(context, (byte) 11),
                                     resourceProvider
                                 )
                             )
@@ -1324,7 +1343,7 @@ public class ReportBottomSheet extends BottomSheet {
                                 LocaleController.getString(R.string.AdReported),
                                 -1,
                                 AndroidUtilities.REPLACING_TAG_TYPE_LINKBOLD,
-                                () -> Browser.openUrl(context, "https://promote.telegram.org/guidelines"),
+                                new xb0(context, (byte) 9),
                                 resourceProvider
                             )
                         )
@@ -1406,12 +1425,6 @@ public class ReportBottomSheet extends BottomSheet {
     }
 
 
-                public /* synthetic */ void lambda$new$0(View view) {
-                Runnable runnable = this.onBackClickListener;
-                if (runnable != null) {
-                    runnable.run();
-                }
-            }
 
 
 public static void M0(java.lang.Runnable p0, org.telegram.ui.Components.BulletinFactory p1, int p2) {
@@ -1455,7 +1468,7 @@ public static void M0(java.lang.Runnable p0, org.telegram.ui.Components.Bulletin
             return;
         }
         if (tLObject instanceof TLRPC.TL_channels_sponsoredMessageReportResultChooseOption) {
-            AndroidUtilities.runOnUIThread(new fz0(tLObject, context, resourcesProvider, j, bArr, chatActivity, messageObject));
+            AndroidUtilities.runOnUIThread(() -> new ReportBottomSheet(context, resourcesProvider, j, bArr).setReportChooseOption((TLRPC.TL_channels_sponsoredMessageReportResultChooseOption) tLObject).setListener(new AnonymousClass4(chatActivity, context, resourcesProvider, messageObject)).show());
             return;
         }
         if (tLObject instanceof TLRPC.TL_channels_sponsoredMessageReportResultReported) {
@@ -1474,7 +1487,12 @@ public static void M0(java.lang.Runnable p0, org.telegram.ui.Components.Bulletin
                 }
             }, 200L);
         } else if (tLObject instanceof TLRPC.TL_channels_sponsoredMessageReportResultAdsHidden) {
-            AndroidUtilities.runOnUIThread(new pf0(chatActivity, i, messageObject), 200L);
+            AndroidUtilities.runOnUIThread(() -> {
+                BulletinFactory.of(chatActivity).createAdReportedBulletin(LocaleController.getString(R.string.AdHidden)).show();
+                MessagesController.getInstance(i).disableAds(false);
+                chatActivity.removeFromSponsored(messageObject);
+                chatActivity.removeMessageWithThanos(messageObject);
+            }, 200L);
         }
     }
 
@@ -1492,6 +1510,30 @@ public static void M0(java.lang.Runnable p0, org.telegram.ui.Components.Bulletin
         chatActivity.removeMessageWithThanos(messageObject);
     }
 
+
+    private static /* synthetic */ void lambda$openSponsored$10(Context context) {
+        Browser.openUrl(context, "https://promote.telegram.org/guidelines");
+    }
+
+    private static /* synthetic */ void lambda$openSponsored$13(Context context) {
+        Browser.openUrl(context, "https://promote.telegram.org/guidelines");
+    }
+
+    private static /* synthetic */ void lambda$openSponsored$17(Context context) {
+        Browser.openUrl(context, "https://promote.telegram.org/guidelines");
+    }
+
+    private static /* synthetic */ void lambda$openSponsored$20(Context context) {
+        Browser.openUrl(context, "https://promote.telegram.org/guidelines");
+    }
+
+    private static /* synthetic */ void lambda$openSponsoredPeer$24(Context context) {
+        Browser.openUrl(context, "https://promote.telegram.org/guidelines");
+    }
+
+    private static /* synthetic */ void lambda$openSponsoredPeer$27(Context context) {
+        Browser.openUrl(context, "https://promote.telegram.org/guidelines");
+    }
 
 public static void I0(android.content.Context p0) {
         org.telegram.ui.ReportBottomSheet.lambda$openSponsored$13(p0);

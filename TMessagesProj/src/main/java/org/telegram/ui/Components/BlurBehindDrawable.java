@@ -396,24 +396,23 @@ public class BlurBehindDrawable {
                     return;
                 }
             }
-            AndroidUtilities.runOnUIThread(() -> {
-                if (canceled) {
-                    return;
-                }
-                Bitmap[] bitmap = renderingBitmap;
-                Canvas[] canvas = renderingBitmapCanvas;
+            AndroidUtilities.runOnUIThread(this::lambda$run$0);
+        }
 
-                renderingBitmap = backgroundBitmap;
-                renderingBitmapCanvas = backgroundBitmapCanvas;
-
-                backgroundBitmap = bitmap;
-                backgroundBitmapCanvas = canvas;
-
-                processingNextFrame = false;
-                if (parentView != null) {
-                    parentView.invalidate();
-                }
-            });
+        public void lambda$run$0() {
+            if (canceled) {
+                return;
+            }
+            Bitmap[] bitmap = renderingBitmap;
+            Canvas[] canvas = renderingBitmapCanvas;
+            renderingBitmap = backgroundBitmap;
+            renderingBitmapCanvas = backgroundBitmapCanvas;
+            backgroundBitmap = bitmap;
+            backgroundBitmapCanvas = canvas;
+            processingNextFrame = false;
+            if (parentView != null) {
+                parentView.invalidate();
+            }
         }
     }
 

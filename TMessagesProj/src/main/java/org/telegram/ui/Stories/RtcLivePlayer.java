@@ -75,7 +75,6 @@ public class RtcLivePlayer extends LivePlayer implements AudioManager.OnAudioFoc
         }
     }
 
-    @Override
     public boolean canContinueEmptyStream() {
         return !(
             destroyed ||
@@ -88,7 +87,6 @@ public class RtcLivePlayer extends LivePlayer implements AudioManager.OnAudioFoc
         );
     }
 
-    @Override
     public void opexContinueStreaming(Boolean granted) {
         if (!granted || destroyed) return;
         outgoing = true;
@@ -102,6 +100,7 @@ public class RtcLivePlayer extends LivePlayer implements AudioManager.OnAudioFoc
         NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.liveStoryUpdated, inputCall.id);
     }
 
+    @Override
     public void continueStreaming() {
         if (outgoing) return;
 
@@ -612,7 +611,7 @@ public static void t(org.telegram.ui.Stories.RtcLivePlayer p0, org.telegram.tgne
             }
             TLRPC.GroupCallParticipant groupCallParticipant = this.participant;
             if (groupCallParticipant == null || (tL_groupCallParticipantVideo = groupCallParticipant.video) == null) {
-                AndroidUtilities.runOnUIThread(new oh5(this, (byte) 2));
+                AndroidUtilities.runOnUIThread(this::updateBroadcastVideoRequests);
             } else {
                 this.instance.addIncomingVideoOutput(2, tL_groupCallParticipantVideo.endpoint, pushSources(createSsrcGroups(tL_groupCallParticipantVideo)), this.instanceSink, DialogObject.getPeerDialogId(this.participant.peer));
                 setWatchedEndpoint(this.participant.video.endpoint);

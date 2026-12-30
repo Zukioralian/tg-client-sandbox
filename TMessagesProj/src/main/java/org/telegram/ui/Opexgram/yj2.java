@@ -9,6 +9,11 @@ public final class yj2 extends mj2 {
         this.b = tj2Var;
     }
 
+    @Override // mj2
+    public final boolean m() {
+        return true;
+    }
+
     @Override // mj2, java.util.AbstractCollection, java.util.Collection, java.util.Set
     public final boolean contains(Object obj) {
         if (obj instanceof Map.Entry) {

@@ -24570,12 +24570,6 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
         switchToEditMode(0);
     }
 
-
-        public /* synthetic */ void lambda$showAlertDialog$108(DialogInterface dialogInterface) {
-        this.visibleDialog = null;
-    }
-
-
         public l77 lambda$setParentActivity$7(View view, l77 l77Var) {
         Rect rect = new Rect(this.insets);
         ml2 defaultWindowInsets = AndroidUtilities.getDefaultWindowInsets(l77Var, false);

@@ -742,8 +742,18 @@ public class ThemeSetUrlActivity extends BaseFragment implements NotificationCen
         if (tLObject instanceof TLRPC.TL_theme) {
             AndroidUtilities.runOnUIThread(new d86(this, (TLRPC.TL_theme) tLObject, (byte) 8));
         } else {
-            AndroidUtilities.runOnUIThread(new h76(this, tL_error, updatetheme, (byte) 9));
+            AndroidUtilities.runOnUIThread(() -> lambda$saveTheme$11(tL_error, updatetheme));
         }
+    }
+
+    private void lambda$saveTheme$11(TLRPC.TL_error error, TL_account.updateTheme request) {
+        try {
+            progressDialog.dismiss();
+            progressDialog = null;
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+        AlertsCreator.processError(currentAccount, error, this, request);
     }
 
 
@@ -758,7 +768,19 @@ public class ThemeSetUrlActivity extends BaseFragment implements NotificationCen
 
 
         public /* synthetic */ void lambda$checkUrl$7(String str, TLObject tLObject, TLRPC.TL_error tL_error) {
-        AndroidUtilities.runOnUIThread(new h76(this, str, tL_error, (byte) 10));
+        AndroidUtilities.runOnUIThread(() -> lambda$checkUrl$6(str, tL_error));
+    }
+
+    private void lambda$checkUrl$6(String slug, TLRPC.TL_error error) {
+        checkReqId = 0;
+        if (lastCheckName == null || !lastCheckName.equals(slug)) return;
+        if (error != null && ("THEME_SLUG_INVALID".equals(error.text) || "THEME_SLUG_OCCUPIED".equals(error.text))) {
+            setCheckText(LocaleController.getString(R.string.SetUrlInUse), Theme.key_text_RedRegular);
+            lastNameAvailable = false;
+        } else {
+            setCheckText(LocaleController.formatString("SetUrlAvailable", R.string.SetUrlAvailable, slug), Theme.key_windowBackgroundWhiteGreenText);
+            lastNameAvailable = true;
+        }
     }
 
 
@@ -771,7 +793,19 @@ public class ThemeSetUrlActivity extends BaseFragment implements NotificationCen
     }
 
 
-public static boolean h(android.view.View p0, android.view.MotionEvent p1) {
-        return org.telegram.ui.ThemeSetUrlActivity.lambda$createView$0(p0, p1);
+    private static boolean lambda$createView$0(View view, MotionEvent motionEvent) {
+        return true;
+    }
+
+    public static boolean h(android.view.View p0, android.view.MotionEvent p1) {
+        return lambda$createView$0(p0, p1);
+    }
+
+    public static void n(ThemeSetUrlActivity activity, TLRPC.TL_error error, TL_account.updateTheme request) {
+        activity.lambda$saveTheme$11(error, request);
+    }
+
+    public static void f(ThemeSetUrlActivity activity, String slug, TLRPC.TL_error error) {
+        activity.lambda$checkUrl$6(slug, error);
     }
 }

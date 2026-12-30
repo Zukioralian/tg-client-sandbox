@@ -742,6 +742,45 @@ public class ChatObject {
             }));
         }
 
+        public static void d(Call self, int guid, TLObject response, OnParticipantsLoad onLoad, ArrayList<Long> participantsToLoad, HashSet<Long> set) {
+            if (!self.loadingGuids.remove(guid)) {
+                return;
+            }
+            if (response != null) {
+                TL_phone.groupParticipants groupParticipants = (TL_phone.groupParticipants) response;
+                self.currentAccount.getMessagesController().putUsers(groupParticipants.users, false);
+                self.currentAccount.getMessagesController().putChats(groupParticipants.chats, false);
+                for (int a = 0, N = groupParticipants.participants.size(); a < N; a++) {
+                    TLRPC.GroupCallParticipant participant = groupParticipants.participants.get(a);
+                    long pid = MessageObject.getPeerId(participant.peer);
+                    TLRPC.GroupCallParticipant oldParticipant = self.participants.get(pid);
+                    if (oldParticipant != null) {
+                        self.sortedParticipants.remove(oldParticipant);
+                        self.processAllSources(oldParticipant, false);
+                    }
+                    self.participants.put(pid, participant);
+                    self.sortedParticipants.add(participant);
+                    self.processAllSources(participant, true);
+                    if (self.invitedUsersMap.contains(pid)) {
+                        Long id = pid;
+                        self.invitedUsersMap.remove(id);
+                        self.invitedUsers.remove(id);
+                    }
+                }
+                if (self.call.participants_count < self.participants.size()) {
+                    self.call.participants_count = self.participants.size();
+                }
+                self.sortParticipants();
+                self.currentAccount.getNotificationCenter().postNotificationName(NotificationCenter.groupCallUpdated, self.chatId, self.call.id, false);
+                if (onLoad != null) {
+                    onLoad.onLoad(participantsToLoad);
+                } else {
+                    self.setParticiapantsVolume();
+                }
+            }
+            set.removeAll(participantsToLoad);
+        }
+
         private void processAllSources(TLRPC.GroupCallParticipant participant, boolean add) {
             if (participant.source != 0) {
                 if (add) {

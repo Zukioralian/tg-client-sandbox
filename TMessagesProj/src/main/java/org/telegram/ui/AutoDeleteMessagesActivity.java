@@ -364,7 +364,12 @@ public class AutoDeleteMessagesActivity extends BaseFragment implements Notifica
 
         public /* synthetic */ void lambda$updateItems$2(View view) {
         if (view == this.customTimeButton) {
-            AlertsCreator.createAutoDeleteDatePickerDialog(getContext(), 1, null, new AnonymousClass3());
+            AlertsCreator.createAutoDeleteDatePickerDialog(getContext(), 1, null, new AlertsCreator.ScheduleDatePickerDelegate() {
+                @Override
+                public void didSelectDate(boolean notify, int scheduleDate, int scheduleRepeatPeriod) {
+                    AndroidUtilities.runOnUIThread(() -> selectDate(scheduleDate, true), 50);
+                }
+            });
             return;
         }
         int i = ((RadioCellInternal) view).time;
@@ -381,7 +386,7 @@ public class AutoDeleteMessagesActivity extends BaseFragment implements Notifica
     }
 
 
-public static void g(org.telegram.ui.ActionBar.AlertDialog p0, int p1) {
-        org.telegram.ui.AutoDeleteMessagesActivity.lambda$updateItems$0(p0, p1);
+    public static void g(org.telegram.ui.ActionBar.AlertDialog p0, int p1) {
+        p0.dismiss();
     }
 }

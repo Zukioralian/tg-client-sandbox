@@ -340,7 +340,7 @@ public class IdenticonActivity extends BaseFragment implements NotificationCente
     }
 
 
-public static boolean e(android.view.View p0, android.view.MotionEvent p1) {
-        return org.telegram.ui.IdenticonActivity.lambda$createView$0(p0, p1);
+    public static boolean e(View view, MotionEvent event) {
+        return true;
     }
 }

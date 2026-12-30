@@ -533,6 +533,21 @@ public final class WidgetMedia {
      * ({@link RichWidgetBlock#onResizedAway}) and is kept, so the bubble shows at its height rather than
      * moving once the widget is up on screen.
      */
+    public static void q(int widthPx, String url, boolean out) {
+        Entry entry = entries.get(url);
+        if (entry == null || entry.message == null) return;
+        if (measuring.contains(entry)) {
+            entry.measureWidthPx = widthPx;
+            entry.message.setWidthPx(widthPx);
+            return;
+        }
+        entry.measureWidthPx = widthPx;
+        entry.measureOut = out;
+        toMeasure.remove(entry);
+        toMeasure.add(entry);
+        measureNext();
+    }
+
     public static void measure(String url, int widthPx, boolean out) {
         AndroidUtilities.runOnUIThread(() -> {
             Entry entry = entries.get(url);

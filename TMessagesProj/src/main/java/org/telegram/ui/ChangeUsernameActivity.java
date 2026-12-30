@@ -623,6 +623,27 @@ public class ChangeUsernameActivity extends BaseFragment {
         }
     }
 
+    private /* synthetic */ void lambda$saveName$7(AlertDialog alertDialog) {
+        try {
+            alertDialog.dismiss();
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+        finishFragment();
+    }
+
+    private /* synthetic */ void lambda$saveName$8(AlertDialog alertDialog) {
+        try {
+            alertDialog.dismiss();
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+        shakeIfOff();
+    }
+
+    private static /* synthetic */ void lambda$sendReorder$2(TLObject response, TLRPC.TL_error error) {
+    }
+
     private void sendReorder() {
         if (!needReorder) {
             return;

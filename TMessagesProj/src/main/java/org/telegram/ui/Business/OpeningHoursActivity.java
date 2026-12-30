@@ -606,6 +606,10 @@ public class OpeningHoursActivity extends BaseFragment implements NotificationCe
         }
     }
 
+    private /* synthetic */ void lambda$onClick$5(UItem item) {
+        adaptPrevDay(item.id);
+    }
+
     private void adaptPrevDay(int id) {
         Period thisDayLastPeriod = value[id].isEmpty() ? null : value[id].get(value[id].size() - 1);
         if (thisDayLastPeriod == null)

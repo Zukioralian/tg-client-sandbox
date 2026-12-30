@@ -4,6 +4,10 @@ import android.os.SystemClock;
 public final class bk7 {
     public final /* synthetic */ byte a;
 
+    public /* synthetic */ bk7(byte b) {
+        this.a = b;
+    }
+
     public final long a() {
         switch (this.a) {
             case 0:

@@ -11378,6 +11378,10 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
             view.setup();
         }
 
+        public void lambda$playAnimation$9(int face, TL_stars.StarGift gift) {
+            setupFinishFace(face, gift);
+        }
+
         private void setupFinishFace(int face, TL_stars.StarGift gift) {
             if (gift != null) {
                 final SelectGiftView giftView = new SelectGiftView(getContext());

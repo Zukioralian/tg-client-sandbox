@@ -922,19 +922,4 @@ public class TONIntroActivity extends GradientHeaderActivity implements Notifica
         }
     }
 
-public static void F(org.telegram.ui.TON.TONIntroActivity p0) {
-        p0.lambda$new$0();
-    }
-
-        public void lambda$new$0() {
-            super.lambda$new$0();
-            HeaderView headerView = this.headerView;
-            if (headerView != null) {
-                headerView.iconView.setPaused(true);
-            }
-        }
-
-        public static /* synthetic */ void lambda$createView$1(Context context) {
-        new ExplainStarsSheet(context).show();
-    }
 }

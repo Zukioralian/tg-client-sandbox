@@ -421,7 +421,6 @@ public static void b(org.telegram.ui.Stories.StoryContainsEmojiButton p0, org.te
 
 
     public /* synthetic */ void lambda$load$1(TLObject tLObject, Object obj, ArrayList arrayList, boolean[] zArr, int i) {
-        byte b;
         if (tLObject instanceof Vector) {
             Vector<TLRPC.StickerSetCovered> vector = (Vector) tLObject;
             this.vector = vector;
@@ -429,7 +428,6 @@ public static void b(org.telegram.ui.Stories.StoryContainsEmojiButton p0, org.te
             lastResponse = vector;
             int i2 = 0;
             while (true) {
-                b = 1;
                 if (i2 >= vector.objects.size()) {
                     break;
                 }
@@ -476,7 +474,10 @@ public static void b(org.telegram.ui.Stories.StoryContainsEmojiButton p0, org.te
             } else {
                 if (arrayList != null && arrayList.size() >= 1) {
                     zArr[0] = false;
-                    MediaDataController.getInstance(i).getStickerSet((TLRPC.InputStickerSet) arrayList.get(0), 0, false, new v76(this, b));
+                    MediaDataController.getInstance(i).getStickerSet((TLRPC.InputStickerSet) arrayList.get(0), 0, false, stickerSet -> {
+                        set(stickerSet);
+                        animateLoad(false);
+                    });
                     return;
                 }
                 set(0);

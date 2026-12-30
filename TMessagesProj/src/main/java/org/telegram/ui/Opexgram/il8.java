@@ -386,7 +386,7 @@ public abstract class il8 {
         int i3 = 0;
         if (!z) {
             while (i3 < list.size()) {
-                byte booleanValue = ((Boolean) list.get(i3)).booleanValue();
+                byte booleanValue = (byte) (((Boolean) list.get(i3)).booleanValue() ? 1 : 0);
                 v58Var.o(i << 3);
                 int i4 = v58Var.d;
                 int i5 = i4 + 1;
@@ -408,7 +408,7 @@ public abstract class il8 {
         }
         v58Var.o(i6);
         while (i3 < list.size()) {
-            byte booleanValue2 = ((Boolean) list.get(i3)).booleanValue();
+            byte booleanValue2 = (byte) (((Boolean) list.get(i3)).booleanValue() ? 1 : 0);
             int i8 = v58Var.d;
             int i9 = i8 + 1;
             try {

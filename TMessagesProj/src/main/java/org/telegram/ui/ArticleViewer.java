@@ -3958,13 +3958,53 @@ public class ArticleViewer extends IArticleViewer implements NotificationCenter.
                 .setMessage(stringBuilder)
                 .setMessageTextViewClickable(false)
                 .setNegativeButton(LocaleController.getString(R.string.Cancel), null)
-                .setPositiveButton(LocaleController.getString(R.string.Open), (di, w) -> {
-                    openWebpageUrlInternal(url, anchor, progress);
-                })
+                .setPositiveButton(LocaleController.getString(R.string.Open), (dialog, which) -> w(this, url, anchor, progress, dialog, which))
                 .show();
             return;
         }
         openWebpageUrlInternal(url, anchor, progress);
+    }
+
+    public static void w(ArticleViewer viewer, String url, String anchor, Browser.Progress progress, AlertDialog dialog, int which) {
+        viewer.openWebpageUrlInternal(url, anchor, progress);
+    }
+
+    public static void I(ArticleViewer viewer, ArrayList<Object> array, HashMap<Object, TL_iv.PageBlock> blocks, String text, int searchIndex) {
+        ArrayList<SearchResult> results = new ArrayList<>();
+        for (int i = 0, size = array.size(); i < size; i++) {
+            Object object = array.get(i);
+            TL_iv.PageBlock block = blocks.get(object);
+            String textToSearchIn = null;
+            if (object instanceof TL_iv.RichText) {
+                TL_iv.RichText richText = (TL_iv.RichText) object;
+                CharSequence innerText = viewer.getText(viewer.pages[0].adapter, null, richText, richText, block, 1000);
+                if (!TextUtils.isEmpty(innerText)) {
+                    textToSearchIn = innerText.toString().toLowerCase();
+                }
+            } else if (object instanceof String) {
+                textToSearchIn = ((String) object).toLowerCase();
+            }
+            if (textToSearchIn == null) continue;
+            int startIndex = 0;
+            int index;
+            while ((index = textToSearchIn.indexOf(text, startIndex)) >= 0) {
+                startIndex = index + text.length();
+                if (index == 0 || AndroidUtilities.isPunctuationCharacter(textToSearchIn.charAt(index - 1))) {
+                    SearchResult result = new SearchResult();
+                    result.index = index;
+                    result.block = block;
+                    result.text = object;
+                    results.add(result);
+                }
+            }
+        }
+        AndroidUtilities.runOnUIThread(() -> viewer.lambda$processSearch$48(searchIndex, results, text));
+    }
+
+    public void lambda$setParentActivity$31(ItemOptions options, float rotation) {
+        actionBar.backButtonDrawable.setRotation(0f, true);
+        options.setOnDismiss(() -> actionBar.backButtonDrawable.setRotation(rotation, true));
+        options.show();
     }
 
     public static void s0(ArticleViewer viewer, int reqId, Browser.Progress progress) {
@@ -4770,13 +4810,7 @@ public class ArticleViewer extends IArticleViewer implements NotificationCenter.
             options.setBackgroundColor(backgroundColor);
             options.updateColors();
             if (options.getItemsCount() <= 0) return false;
-            checkScrollAnimated(() -> {
-                actionBar.backButtonDrawable.setRotation(0f, true);
-                options.setOnDismiss(() -> {
-                    actionBar.backButtonDrawable.setRotation(wasRotation, true);
-                });
-                options.show();
-            });
+            checkScrollAnimated(() -> lambda$setParentActivity$31(options, wasRotation));
 
             return true;
         });
@@ -5198,7 +5232,7 @@ public class ArticleViewer extends IArticleViewer implements NotificationCenter.
     }
 
     private boolean showRestrictedToastOnResume;
-    private void showRestrictedWebsiteToast() {
+    public void showRestrictedWebsiteToast() {
         showRestrictedToastOnResume = false;
         if (!attachedToWindow || LaunchActivity.instance == null || LaunchActivity.instance.isFinishing()) return;
         final FrameLayout container;
@@ -5305,7 +5339,7 @@ public class ArticleViewer extends IArticleViewer implements NotificationCenter.
         }*/
     }
 
-    private void updateSearchButtons() {
+    public void updateSearchButtons() {
         if (searchResults == null && !pages[0].isWeb()) {
             return;
         }
@@ -5350,38 +5384,7 @@ public class ArticleViewer extends IArticleViewer implements NotificationCenter.
         HashMap<Object, TL_iv.PageBlock> copy = new HashMap<>(pages[0].adapter.textToBlocks);
         ArrayList<Object> array = new ArrayList<>(pages[0].adapter.textBlocks);
         searchRunnable = null;
-        Utilities.searchQueue.postRunnable(() -> {
-            ArrayList<SearchResult> results = new ArrayList<>();
-            for (int b = 0, N = array.size(); b < N; b++) {
-                Object object = array.get(b);
-                TL_iv.PageBlock block = copy.get(object);
-                String textToSearchIn = null;
-                if (object instanceof TL_iv.RichText) {
-                    TL_iv.RichText richText = (TL_iv.RichText) object;
-                    CharSequence innerText = getText(pages[0].adapter, null, richText, richText, block, 1000);
-                    if (!TextUtils.isEmpty(innerText)) {
-                        textToSearchIn = innerText.toString().toLowerCase();
-                    }
-                } else if (object instanceof String) {
-                    textToSearchIn = ((String) object).toLowerCase();
-                }
-                if (textToSearchIn != null) {
-                    int startIndex = 0;
-                    int index;
-                    while ((index = textToSearchIn.indexOf(text, startIndex)) >= 0) {
-                        startIndex = index + text.length();
-                        if (index == 0 || AndroidUtilities.isPunctuationCharacter(textToSearchIn.charAt(index - 1))) {
-                            SearchResult result = new SearchResult();
-                            result.index = index;
-                            result.block = block;
-                            result.text = object;
-                            results.add(result);
-                        }
-                    }
-                }
-            }
-            AndroidUtilities.runOnUIThread(() -> lambda$processSearch$48(searchIndex, results, text));
-        });
+        Utilities.searchQueue.postRunnable(() -> I(this, array, copy, text, searchIndex));
     }
 
 
@@ -13388,6 +13391,11 @@ public class ArticleViewer extends IArticleViewer implements NotificationCenter.
     }
 
     public static class BlockChannelCell extends FrameLayout implements TextSelectionHelper.ArticleSelectableView, Theme.Colorable {
+        public static void a(BlockChannelCell cell, IArticleViewer parent, View view) {
+            if (cell.currentState != 0) return;
+            cell.setState(1, true);
+            joinChannel(parent.getCurrentAccount(), cell, parent.loadedChannel);
+        }
 
         private int lastThemeGrayTextColor;
 
@@ -13451,13 +13459,7 @@ public class ArticleViewer extends IArticleViewer implements NotificationCenter.
             textView.setText(LocaleController.getString(R.string.ChannelJoin));
             textView.setGravity(Gravity.CENTER_VERTICAL | Gravity.LEFT);
             addView(textView, LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, 39, Gravity.RIGHT | Gravity.TOP));
-            textView.setOnClickListener(v -> {
-                if (currentState != 0) {
-                    return;
-                }
-                setState(1, true);
-                joinChannel(parent.getCurrentAccount(), BlockChannelCell.this, parent.loadedChannel);
-            });
+            textView.setOnClickListener(v -> a(this, parent, v));
 
             imageView = new ImageView(context);
             imageView.setImageResource(R.drawable.list_check);
@@ -15969,6 +15971,10 @@ public class ArticleViewer extends IArticleViewer implements NotificationCenter.
     }
 
     public class Sheet implements BaseFragment.AttachedSheet, BottomSheetTabsOverlay.Sheet {
+        public void lambda$new$0(Integer keyboardHeight) {
+            keyboardVisible = keyboardHeight - AndroidUtilities.navigationBarHeight > dp(20);
+        }
+
         public static void a(Sheet sheet) {
             sheet.releaseAndDestroy();
         }
@@ -15998,9 +16004,7 @@ public class ArticleViewer extends IArticleViewer implements NotificationCenter.
             this.resourcesProvider = fragment.getResourceProvider();
             this.context = fragment.getContext();
             this.windowView = new WindowView(context);
-            new KeyboardNotifier(windowView, true, keyboardHeight -> {
-                keyboardVisible = keyboardHeight - AndroidUtilities.navigationBarHeight > dp(20);
-            });
+            new KeyboardNotifier(windowView, true, this::lambda$new$0);
         }
 
         public void setContainerView(View containerView) {

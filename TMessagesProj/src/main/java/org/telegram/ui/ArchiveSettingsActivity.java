@@ -327,7 +327,10 @@ public class ArchiveSettingsActivity extends BaseFragment implements Notificatio
     }
 
 
-public static void g(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL_error p1) {
+public static void lambda$onFragmentDestroy$2(TLObject response, TLRPC.TL_error error) {
+    }
+
+    public static void g(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL_error p1) {
         org.telegram.ui.ArchiveSettingsActivity.lambda$onFragmentDestroy$2(p0, p1);
     }
 }

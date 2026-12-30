@@ -189,29 +189,7 @@ public class DialogCacheBottomSheet extends BottomSheetWithRecyclerListView {
                     checkBoxCell.setTextColor(Theme.getColor(Theme.key_dialogTextBlack));
                 }
                 checkBoxCell.setCheckBoxColor(color, Theme.key_windowBackgroundWhiteGrayIcon, Theme.key_checkboxCheck);
-                checkBoxCell.setOnClickListener(v -> {
-                    int enabledCount = 0;
-                    for (int i = 0; i < clearViewData.length; i++) {
-                        if (clearViewData[i] != null && clearViewData[i].clear) {
-                            enabledCount++;
-                        }
-                    }
-                    CheckBoxCell cell = (CheckBoxCell) v;
-                    int num = (Integer) cell.getTag();
-//                    if (enabledCount == 1 && clearViewData[num].clear) {
-//                        BotWebViewVibrationEffect.APP_ERROR.vibrate();
-//                        AndroidUtilities.shakeViewSpring(((CheckBoxCell) v).getCheckBoxView(), -3);
-//                        return;
-//                    }
-
-                    clearViewData[num].setClear(!clearViewData[num].clear);
-                    cell.setChecked(clearViewData[num].clear, true);
-                    cacheModel.allFilesSelcetedByType(num, clearViewData[num].clear);
-                    cachedMediaLayout.update();
-                    long totalSize = circleDiagramView.updateDescription();
-                    button.setSize(true, totalSize);
-                    circleDiagramView.update(true);
-                });
+                checkBoxCell.setOnClickListener(v -> toggleCacheType(this.cacheModel, v));
                 checkBoxes[a] = checkBoxCell;
             } else {
                 clearViewData[a] = null;
@@ -339,26 +317,19 @@ public class DialogCacheBottomSheet extends BottomSheetWithRecyclerListView {
     }
 
 
-        public /* synthetic */ void lambda$new$0(CacheModel cacheModel, View view) {
-        int i = 0;
-        while (true) {
-            StorageDiagramView.ClearViewData[] clearViewDataArr = this.clearViewData;
-            if (i >= clearViewDataArr.length) {
-                CheckBoxCell checkBoxCell = (CheckBoxCell) view;
-                int intValue = ((Integer) checkBoxCell.getTag()).intValue();
-                this.clearViewData[intValue].setClear(!r1.clear);
-                checkBoxCell.setChecked(this.clearViewData[intValue].clear, true);
-                cacheModel.allFilesSelcetedByType(intValue, this.clearViewData[intValue].clear);
-                this.cachedMediaLayout.update();
-                this.button.setSize(true, this.circleDiagramView.updateDescription());
-                this.circleDiagramView.update(true);
-                return;
-            }
-            StorageDiagramView.ClearViewData clearViewData = clearViewDataArr[i];
-            if (clearViewData != null) {
-                boolean z = clearViewData.clear;
-            }
-            i++;
-        }
+    public void lambda$new$0(CacheModel cacheModel, View view) {
+        toggleCacheType(cacheModel, view);
+    }
+
+    private void toggleCacheType(CacheModel cacheModel, View view) {
+        CheckBoxCell cell = (CheckBoxCell) view;
+        int index = (Integer) cell.getTag();
+        StorageDiagramView.ClearViewData data = clearViewData[index];
+        data.setClear(!data.clear);
+        cell.setChecked(data.clear, true);
+        cacheModel.allFilesSelcetedByType(index, data.clear);
+        cachedMediaLayout.update();
+        button.setSize(true, circleDiagramView.updateDescription());
+        circleDiagramView.update(true);
     }
 }

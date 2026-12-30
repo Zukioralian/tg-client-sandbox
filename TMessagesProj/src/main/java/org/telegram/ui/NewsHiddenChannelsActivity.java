@@ -457,6 +457,8 @@ public static void m(org.telegram.ui.NewsHiddenChannelsActivity p0, java.lang.St
     }
 
     public static void l(org.telegram.ui.ActionBar.BaseFragment p0, java.lang.CharSequence p1) {
-        org.telegram.ui.NewsHiddenChannelsActivity.lambda$unhide$6(p0, p1);
+        org.telegram.ui.Components.BulletinFactory.of(p0)
+            .createSimpleBulletin(R.raw.news_thumb_up, p1)
+            .show();
     }
 }

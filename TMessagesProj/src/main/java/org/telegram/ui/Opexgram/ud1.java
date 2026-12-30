@@ -15,6 +15,10 @@ import android.view.animation.AnimationUtils;
 
 public final class ud1 extends vd1 {
     public boolean c;
+    public ud1(nx5 nx5Var, e90 e90Var) {
+        super(nx5Var, e90Var);
+    }
+
     public boolean d;
     public pr1 e;
 

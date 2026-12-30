@@ -2506,4 +2506,16 @@ public static void K(org.telegram.ui.ChannelMonetizationLayout p0, org.telegram.
     public /* synthetic */ void lambda$new$4(TwoStepVerificationActivity twoStepVerificationActivity, TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP) {
         initWithdraw(false, inputCheckPasswordSRP, twoStepVerificationActivity);
     }
+
+    public /* synthetic */ void lambda$initWithdraw$22(AlertDialog alertDialog, int i) {
+        this.fragment.presentFragment(new TwoStepVerificationSetupActivity(6, null));
+    }
+
+    public /* synthetic */ void lambda$initWithdraw$26(TwoStepVerificationActivity twoStepVerificationActivity, Activity activity, boolean z, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new i80((Object) this, (Object) tL_error, (Object) twoStepVerificationActivity, (Object) activity, z, (Object) tLObject, (byte) 1));
+    }
+
+    public /* synthetic */ int lambda$new$20() {
+        return this.transactionsRow;
+    }
 }

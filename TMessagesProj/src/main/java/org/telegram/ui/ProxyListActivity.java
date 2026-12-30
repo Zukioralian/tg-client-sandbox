@@ -1113,4 +1113,84 @@ public class ProxyListActivity extends BaseFragment implements NotificationCente
 public static void e(org.telegram.ui.ProxyListActivity p0, android.view.View p1, int p2) {
         p0.lambda$createView$1(p1, p2);
     }
+
+    private void lambda$createView$1(View view, int position) {
+        if (position == useProxyRow) {
+            if (SharedConfig.currentProxy == null) {
+                if (!proxyList.isEmpty()) {
+                    SharedConfig.currentProxy = proxyList.get(0);
+                    if (!useProxySettings) {
+                        SharedConfig.currentProxy.settings.toSharedPreferences(MessagesController.getGlobalMainSettings().edit());
+                    }
+                } else {
+                    presentFragment(new ProxySettingsActivity());
+                    return;
+                }
+            }
+            useProxySettings = !useProxySettings;
+            updateRows(true);
+            ((TextCheckCell) view).setChecked(useProxySettings);
+            MessagesController.getGlobalMainSettings().edit().putBoolean("proxy_enabled", useProxySettings).commit();
+            ConnectionsManager.setProxySettings(useProxySettings, SharedConfig.currentProxy.settings);
+            NotificationCenter.getGlobalInstance().removeObserver(this, NotificationCenter.proxySettingsChanged);
+            NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.proxySettingsChanged);
+            NotificationCenter.getGlobalInstance().addWeakObserver(this, NotificationCenter.proxySettingsChanged);
+            for (int i = proxyStartRow; i < proxyEndRow; i++) {
+                RecyclerListView.Holder holder = (RecyclerListView.Holder) listView.findViewHolderForAdapterPosition(i);
+                if (holder != null) ((TextDetailProxyCell) holder.itemView).updateStatus();
+            }
+        } else if (position == rotationRow) {
+            SharedConfig.proxyRotationEnabled = !SharedConfig.proxyRotationEnabled;
+            ((TextCheckCell) view).setChecked(SharedConfig.proxyRotationEnabled);
+            SharedConfig.saveConfig();
+            updateRows(true);
+        } else if (position >= proxyStartRow && position < proxyEndRow) {
+            if (!selectedItems.isEmpty()) {
+                listAdapter.toggleSelected(position);
+                return;
+            }
+            SharedConfig.ProxyInfo info = proxyList.get(position - proxyStartRow);
+            useProxySettings = true;
+            SharedPreferences.Editor editor = MessagesController.getGlobalMainSettings().edit();
+            info.settings.toSharedPreferences(editor);
+            editor.putBoolean("proxy_enabled", true);
+            editor.commit();
+            SharedConfig.currentProxy = info;
+            for (int i = proxyStartRow; i < proxyEndRow; i++) {
+                RecyclerListView.Holder holder = (RecyclerListView.Holder) listView.findViewHolderForAdapterPosition(i);
+                if (holder != null) {
+                    TextDetailProxyCell cell = (TextDetailProxyCell) holder.itemView;
+                    cell.setChecked(cell.currentInfo == info);
+                    cell.updateStatus();
+                }
+            }
+            updateRows(false);
+            RecyclerListView.Holder holder = (RecyclerListView.Holder) listView.findViewHolderForAdapterPosition(useProxyRow);
+            if (holder != null) ((TextCheckCell) holder.itemView).setChecked(true);
+            ConnectionsManager.setProxySettings(true, info.settings);
+        } else if (position == proxyAddRow) {
+            presentFragment(new ProxySettingsActivity());
+        } else if (position == deleteAllRow) {
+            AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
+            builder.setMessage(getString(R.string.DeleteAllProxiesConfirm));
+            builder.setNegativeButton(getString(R.string.Cancel), null);
+            builder.setTitle(getString(R.string.DeleteProxyTitle));
+            builder.setPositiveButton(getString(R.string.Delete), (dialog, which) -> {
+                for (SharedConfig.ProxyInfo info : proxyList) SharedConfig.deleteProxy(info);
+                useProxySettings = false;
+                NotificationCenter.getGlobalInstance().removeObserver(this, NotificationCenter.proxySettingsChanged);
+                NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.proxySettingsChanged);
+                NotificationCenter.getGlobalInstance().addWeakObserver(this, NotificationCenter.proxySettingsChanged);
+                updateRows(true);
+                if (listAdapter != null) {
+                    listAdapter.notifyItemChanged(useProxyRow, ListAdapter.PAYLOAD_CHECKED_CHANGED);
+                    listAdapter.clearSelected();
+                }
+            });
+            AlertDialog dialog = builder.create();
+            showDialog(dialog);
+            TextView button = (TextView) dialog.getButton(DialogInterface.BUTTON_POSITIVE);
+            if (button != null) ThemeBind.textColor(button, Theme.key_text_RedBold);
+        }
+    }
 }

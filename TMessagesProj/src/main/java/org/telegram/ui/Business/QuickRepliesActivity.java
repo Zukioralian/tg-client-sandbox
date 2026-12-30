@@ -304,6 +304,10 @@ public class QuickRepliesActivity extends BaseFragment implements NotificationCe
     }
 
     private static AlertDialog currentDialog;
+    private static /* synthetic */ void lambda$openRenameReplyAlert$6(AlertDialog alertDialog, int which) {
+        alertDialog.dismiss();
+    }
+
     public static void openRenameReplyAlert(Context context, int currentAccount, String currentName, QuickRepliesController.QuickReply currentReply, Theme.ResourcesProvider resourcesProvider, boolean forceNotAdaptive, Utilities.Callback<String> whenDone) {
         BaseFragment fragment = LaunchActivity.getLastFragment();
         Activity activity = AndroidUtilities.findActivity(context);

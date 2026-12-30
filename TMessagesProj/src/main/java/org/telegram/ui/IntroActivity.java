@@ -1145,7 +1145,7 @@ public static void g(org.telegram.ui.IntroActivity p0, java.lang.String p1, org.
         RLottieDrawable rLottieDrawable = this.darkThemeDrawable;
         rLottieDrawable.setCustomEndFrame(!isCurrentThemeDark ? rLottieDrawable.getFramesCount() - 1 : 0);
         rLottieImageView.playAnimation();
-        int[] iArr = {(rLottieImageView.getMeasuredWidth() / 2) + r5, (rLottieImageView.getMeasuredHeight() / 2) + r5};
+        int[] iArr = new int[2];
         rLottieImageView.getLocationInWindow(iArr);
         int i = iArr[0];
         int i2 = iArr[1];

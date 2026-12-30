@@ -6078,6 +6078,13 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
         new MediaLoader(context, accountInstance, messageObjects, onSaved).start();
     }
 
+    public static void d(Utilities.Callback<Uri> onSaved, Uri uri) {
+        onSaved.run(uri);
+    }
+
+    public static void x(Utilities.Callback<Uri> onSaved, Uri uri) {
+        onSaved.run(uri);
+    }
     public static void saveFile(String fullPath, Context context, final int type, final String name, final String mime) {
         saveFile(fullPath, context, type, name, mime, null);
     }

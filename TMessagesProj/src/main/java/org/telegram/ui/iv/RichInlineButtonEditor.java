@@ -397,11 +397,15 @@ public static void h(org.telegram.ui.Components.EditTextBoldCursor p0, org.teleg
         if (TextUtils.isEmpty(trim)) {
             return;
         }
-        showUserPicker(baseFragment, z, new a(blockButtonEdit, trim));
+        showUserPicker(baseFragment, z, userId -> {
+            TL_keyboard.TL_inlineButtonTypeUserProfile type = new TL_keyboard.TL_inlineButtonTypeUserProfile();
+            type.user_id = userId;
+            blockButtonEdit.apply(trim, type);
+        });
     }
 
 
 public static void t(org.telegram.ui.ActionBar.BaseFragment p0, android.content.Context p1, org.telegram.ui.ActionBar.Theme.ResourcesProvider p2, org.telegram.ui.iv.RichEditorListView.BlockButtonEdit p3, boolean p4) {
-        org.telegram.ui.iv.RichInlineButtonEditor.lambda$showBlock$5(p0, p1, p2, p3, p4);
+        showBlockProfileDialog(p0, p1, p2, p3, p4);
     }
 }

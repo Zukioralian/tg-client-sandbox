@@ -4,7 +4,6 @@ import android.graphics.Bitmap;
 import android.location.Location;
 import android.os.Parcel;
 import android.os.Parcelable;
-import android.os.WorkSource;
 import androidx.car.app.navigation.model.Maneuver;
 import com.google.android.gms.location.LocationAvailability;
 import com.google.android.gms.location.LocationRequest;
@@ -298,82 +297,7 @@ public final class up9 implements Parcelable.Creator {
                     throw new IllegalArgumentException(e);
                 }
             case 10:
-                int z18 = b09.z(parcel);
-                long j4 = Long.MAX_VALUE;
-                long j5 = Long.MAX_VALUE;
-                WorkSource workSource = new WorkSource();
-                long j6 = 0;
-                int i17 = 102;
-                long j7 = 3600000;
-                int i18 = Integer.MAX_VALUE;
-                boolean z19 = false;
-                int i19 = 0;
-                int i20 = 0;
-                boolean z20 = false;
-                String str6 = null;
-                rw7 rw7Var2 = null;
-                long j8 = 600000;
-                float f = 0.0f;
-                long j9 = -1;
-                while (parcel.dataPosition() < z18) {
-                    int readInt11 = parcel.readInt();
-                    switch ((char) readInt11) {
-                        case 1:
-                            i17 = b09.u(parcel, readInt11);
-                            break;
-                        case 2:
-                            j7 = b09.w(parcel, readInt11);
-                            break;
-                        case 3:
-                            j8 = b09.w(parcel, readInt11);
-                            break;
-                        case 4:
-                        default:
-                            b09.y(parcel, readInt11);
-                            break;
-                        case 5:
-                            j4 = b09.w(parcel, readInt11);
-                            break;
-                        case 6:
-                            i18 = b09.u(parcel, readInt11);
-                            break;
-                        case 7:
-                            f = b09.r(parcel, readInt11);
-                            break;
-                        case '\b':
-                            j6 = b09.w(parcel, readInt11);
-                            break;
-                        case '\t':
-                            z19 = b09.n(parcel, readInt11);
-                            break;
-                        case '\n':
-                            j5 = b09.w(parcel, readInt11);
-                            break;
-                        case 11:
-                            j9 = b09.w(parcel, readInt11);
-                            break;
-                        case '\f':
-                            i19 = b09.u(parcel, readInt11);
-                            break;
-                        case '\r':
-                            i20 = b09.u(parcel, readInt11);
-                            break;
-                        case Maneuver.TYPE_ON_RAMP_SLIGHT_RIGHT /* 14 */:
-                            str6 = b09.h(parcel, readInt11);
-                            break;
-                        case Maneuver.TYPE_ON_RAMP_NORMAL_LEFT /* 15 */:
-                            z20 = b09.n(parcel, readInt11);
-                            break;
-                        case 16:
-                            workSource = (WorkSource) b09.g(parcel, readInt11, WorkSource.CREATOR);
-                            break;
-                        case Maneuver.TYPE_ON_RAMP_SHARP_LEFT /* 17 */:
-                            rw7Var2 = (rw7) b09.g(parcel, readInt11, rw7.CREATOR);
-                            break;
-                    }
-                }
-                b09.m(parcel, z18);
-                return new LocationRequest(i17, j7, j8, j6, j4, j5, i18, f, z19, j9, i19, i20, str6, z20, workSource, rw7Var2);
+                return LocationRequest.CREATOR.createFromParcel(parcel);
             case 11:
                 int z21 = b09.z(parcel);
                 String str7 = null;

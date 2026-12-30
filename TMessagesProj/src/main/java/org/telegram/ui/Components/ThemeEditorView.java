@@ -1233,6 +1233,37 @@ public class ThemeEditorView {
                 return builder;
             }
 
+            public void lambda$searchDialogs$1(String query, int searchId) {
+                try {
+                    String lower = query.trim().toLowerCase();
+                    if (lower.length() == 0) {
+                        lastSearchId = -1;
+                        updateSearchResults(new ArrayList<>(), new ArrayList<>(), lastSearchId);
+                        return;
+                    }
+                    String translit = LocaleController.getInstance().getTranslitString(lower);
+                    if (lower.equals(translit) || translit.length() == 0) translit = null;
+                    String[] terms = new String[translit != null ? 2 : 1];
+                    terms[0] = lower;
+                    if (translit != null) terms[1] = translit;
+                    ArrayList<ArrayList<ThemeDescription>> matches = new ArrayList<>();
+                    ArrayList<CharSequence> names = new ArrayList<>();
+                    for (int i = 0; i < listAdapter.items.size(); i++) {
+                        ArrayList<ThemeDescription> item = listAdapter.items.get(i);
+                        String key = ThemeColors.getStringName(item.get(0).getCurrentKey());
+                        String name = key.toLowerCase();
+                        for (String term : terms) if (name.contains(term)) {
+                            matches.add(item);
+                            names.add(generateSearchName(key, term));
+                            break;
+                        }
+                    }
+                    updateSearchResults(matches, names, searchId);
+                } catch (Exception e) {
+                    FileLog.e(e);
+                }
+            }
+
             private void searchDialogsInternal(final String query, final int searchId) {
                 try {
                     String search1 = query.trim().toLowerCase();
@@ -1269,6 +1300,30 @@ public class ThemeEditorView {
                 } catch (Exception e) {
                     FileLog.e(e);
                 }
+            }
+
+            public static void a(SearchAdapter owner, String query, int id) {
+                owner.lambda$searchDialogs$1(query, id);
+            }
+
+            public void lambda$updateSearchResults$0(int id, ArrayList result, ArrayList names) {
+                if (id != this.lastSearchId) return;
+                if (this.this$1.listView.getAdapter() != this.this$1.searchAdapter) {
+                    this.this$1.topBeforeSwitch = this.this$1.getCurrentTop();
+                    this.this$1.listView.setAdapter(this.this$1.searchAdapter);
+                    this.this$1.searchAdapter.notifyDataSetChanged();
+                }
+                boolean becameEmpty = !this.searchResult.isEmpty() && result.isEmpty();
+                boolean wasEmpty = this.searchResult.isEmpty() && result.isEmpty();
+                if (becameEmpty) this.this$1.topBeforeSwitch = this.this$1.getCurrentTop();
+                this.searchResult = result;
+                this.searchNames = names;
+                notifyDataSetChanged();
+                if (!wasEmpty && !becameEmpty && this.this$1.topBeforeSwitch > 0) {
+                    this.this$1.layoutManager.scrollToPositionWithOffset(0, -this.this$1.topBeforeSwitch);
+                    this.this$1.topBeforeSwitch = -1000;
+                }
+                this.this$1.searchEmptyView.showTextView();
             }
 
             private void updateSearchResults(final ArrayList<ArrayList<ThemeDescription>> result, ArrayList<CharSequence> names, final int searchId) {

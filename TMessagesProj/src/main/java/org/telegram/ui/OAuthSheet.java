@@ -959,7 +959,71 @@ public static void c(android.content.Context p0) {
     }
 
 
-public static void a(org.telegram.ui.ActionBar.BottomSheet[] p0, boolean[] p1) {
+    private static void lambda$handle$9(ButtonWithCounterView login, TLRPC.TL_messages_acceptUrlAuth request, boolean[] processed, BottomSheet sheet, String domain, Theme.ResourcesProvider resourcesProvider, boolean external, int[] selectedAccount, TLRPC.TL_messages_requestUrlAuth originalRequest, String originUrl, TLRPC.TL_urlAuthResultRequest previousResult, BotWebViewContainer webView, TLRPC.UrlAuthResult result, TLRPC.TL_error error) {
+        login.setLoading(false);
+        if (request.tonconnect_session != null) {
+            Arrays.fill(request.tonconnect_session.challenge_answer, (byte) 0);
+        }
+        processed[0] = true;
+        sheet.dismiss();
+        if (error != null) {
+            if ("URL_EXPIRED".equalsIgnoreCase(error.text)) {
+                getBulletinFactory()
+                    .createSimpleBulletin(R.raw.error, getString(R.string.BotAuthLoggedInFailTitle), TextUtils.isEmpty(domain) ? getString(R.string.BotAuthLoggedInFailNoDomain) : replaceSingleLinkBold(formatString(R.string.BotAuthLoggedInFail, domain), Theme.getColor(Theme.key_undo_cancelColor, resourcesProvider)))
+                    .show();
+            } else {
+                getBulletinFactory().showForError(error);
+            }
+        } else {
+            handle(external, selectedAccount[0], originalRequest, result, originUrl, previousResult, null, request.share_phone_number, webView);
+        }
+    }
+
+    private static void lambda$handle$10(boolean[] dismissed, TLRPC.TL_messages_acceptUrlAuth request, int[] selectedAccount, ButtonWithCounterView login, boolean[] processed, BottomSheet sheet, String domain, Theme.ResourcesProvider resourcesProvider, boolean external, TLRPC.TL_messages_requestUrlAuth originalRequest, String originUrl, TLRPC.TL_urlAuthResultRequest previousResult, BotWebViewContainer webView) {
+        if (dismissed[0]) {
+            if (request.tonconnect_session != null) {
+                Arrays.fill(request.tonconnect_session.challenge_answer, (byte) 0);
+            }
+            return;
+        }
+        ConnectionsManager.getInstance(selectedAccount[0]).sendRequestTyped(request, AndroidUtilities::runOnUIThread, (result, error) ->
+            lambda$handle$9(login, request, processed, sheet, domain, resourcesProvider, external, selectedAccount, originalRequest, originUrl, previousResult, webView, result, error)
+        );
+    }
+
+    private static void lambda$handle$11(ButtonWithCounterView login, ButtonWithCounterView cancel, TLRPC.TL_urlAuthResultRequest result, TL_wallet.inputTonConnectOauthSession[] walletGrant, TLRPC.TL_messages_requestUrlAuth request, String[] selectedMatchCode, TextCheckCell allowMessages, boolean[] allowPhoneNumber, boolean[] dismissed, int[] selectedAccount, boolean[] processed, BottomSheet sheet, String domain, Theme.ResourcesProvider resourcesProvider, boolean external, String originUrl, BotWebViewContainer webView) {
+        if (login.isLoading() || cancel.isLoading() || (result.request_wallet && walletGrant[0] == null)) {
+            return;
+        }
+        login.setLoading(true);
+        final TLRPC.TL_messages_acceptUrlAuth acceptRequest = new TLRPC.TL_messages_acceptUrlAuth();
+        if (TLObject.hasFlag(request.flags, 2)) {
+            acceptRequest.flags |= 2;
+            acceptRequest.peer = request.peer;
+            acceptRequest.msg_id = request.msg_id;
+            acceptRequest.button_id = request.button_id;
+        }
+        if (TLObject.hasFlag(request.flags, 4)) {
+            acceptRequest.flags |= 4;
+            acceptRequest.url = request.url;
+        }
+        if (selectedMatchCode[0] != null) {
+            acceptRequest.match_code = selectedMatchCode[0];
+        }
+        acceptRequest.write_allowed = allowMessages != null && allowMessages.isChecked();
+        acceptRequest.share_phone_number = allowPhoneNumber[0];
+        acceptRequest.tonconnect_session = walletGrant[0];
+        walletGrant[0] = null;
+        lambda$handle$10(dismissed, acceptRequest, selectedAccount, login, processed, sheet, domain, resourcesProvider, external, request, originUrl, result, webView);
+    }
+
+    public static void lambda$handle$20(BottomSheet[] bottomSheetArr, boolean[] zArr) {
+        bottomSheetArr[0] = null;
+        showing = null;
+        zArr[0] = true;
+    }
+
+    public static void a(org.telegram.ui.ActionBar.BottomSheet[] p0, boolean[] p1) {
         org.telegram.ui.OAuthSheet.lambda$handle$20(p0, p1);
     }
 }

@@ -121,10 +121,17 @@ public class SuggestClearDatabaseBottomSheet extends BottomSheet {
     }
 
 
-public static void l0(org.telegram.ui.SuggestClearDatabaseBottomSheet p0, org.telegram.ui.ActionBar.BaseFragment p1, org.telegram.ui.ActionBar.AlertDialog p2, int p3) {
+    public static void l0(org.telegram.ui.SuggestClearDatabaseBottomSheet p0, org.telegram.ui.ActionBar.BaseFragment p1, org.telegram.ui.ActionBar.AlertDialog p2, int p3) {
         p0.lambda$new$0(p1, p2, p3);
     }
 
+    public void lambda$new$0(BaseFragment baseFragment, AlertDialog alertDialog, int which) {
+        if (baseFragment.getParentActivity() == null) {
+            return;
+        }
+        MessagesController.getInstance(currentAccount).clearQueryTime();
+        baseFragment.getMessagesStorage().clearLocalDatabase();
+    }
 
     public void lambda$new$0() {
         super.lambda$new$0();

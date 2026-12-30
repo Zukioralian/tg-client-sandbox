@@ -822,6 +822,14 @@ public class CollageLayoutView2 extends FrameLayout implements ItemOptions.Scrim
         return -1;
     }
 
+    public static void a(CollageLayoutView2 owner, Float volume) {
+        owner.longPressedPart.content.videoVolume = volume;
+        Part part = owner.longPressedPart;
+        if (part.videoPlayer != null) {
+            part.videoPlayer.setVolume(part.content.videoVolume);
+        }
+    }
+
     private void onLongPress() {
         if (reorderingTouch || preview) return;
         if (longPressedPart != null && longPressedPart.videoPlayer != null) {
@@ -856,12 +864,7 @@ public class CollageLayoutView2 extends FrameLayout implements ItemOptions.Scrim
                 new SliderView(getContext(), SliderView.TYPE_VOLUME)
                     .setMinMax(0, 1.5f)
                     .setValue(longPressedPart.content.videoVolume)
-                    .setOnValueChange(volume -> {
-                        longPressedPart.content.videoVolume = volume;
-                        if (longPressedPart.videoPlayer != null) {
-                            longPressedPart.videoPlayer.setVolume(longPressedPart.content.videoVolume);
-                        }
-                    });
+                    .setOnValueChange(volume -> a(this, volume));
             volumeSlider.fixWidth = dp(220);
             i.addView(volumeSlider).addSpaceGap();
         }

@@ -202,8 +202,8 @@ public final class k55 implements xs1 {
             ys1Var.k(sr4Var2.H() + 6);
             return i3;
         }
-        if (((m & (-256)) >> 8) != r4) {
-            ys1Var.k(r4);
+        if (((m & (-256)) >> 8) != 1) {
+            ys1Var.k(1);
             return i3;
         }
         int i9 = m & 255;
@@ -260,16 +260,21 @@ public final class k55 implements xs1 {
         qg6 qg6Var2 = j55Var.b;
         if (j55Var.d) {
             cb0Var.n(4);
-            cb0Var.n(r4);
-            cb0Var.n(r4);
-            long f = (cb0Var.f(3) << 30) | (cb0Var.f(15) << 15) | cb0Var.f(15);
-            cb0Var.n(r4);
+            long f = ((long) cb0Var.f(3)) << 30;
+            cb0Var.n(1);
+            f |= cb0Var.f(15) << 15;
+            cb0Var.n(1);
+            f |= cb0Var.f(15);
+            cb0Var.n(1);
             if (!j55Var.f && j55Var.e) {
                 cb0Var.n(4);
-                cb0Var.n(r4);
-                cb0Var.n(r4);
-                cb0Var.n(r4);
-                qg6Var2.b((cb0Var.f(3) << 30) | (cb0Var.f(15) << 15) | cb0Var.f(15));
+                long dts = ((long) cb0Var.f(3)) << 30;
+                cb0Var.n(1);
+                dts |= cb0Var.f(15) << 15;
+                cb0Var.n(1);
+                dts |= cb0Var.f(15);
+                cb0Var.n(1);
+                qg6Var2.b(dts);
                 j55Var.f = r4;
             }
             j2 = qg6Var2.b(f);

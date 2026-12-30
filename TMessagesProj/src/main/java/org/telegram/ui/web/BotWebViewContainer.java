@@ -3619,6 +3619,14 @@ public abstract class BotWebViewContainer extends FrameLayout implements Notific
         return hex;
     }
 
+    public static void E(File file, String caption, String link, String linkName, AlertDialog dialog, BotWebViewContainer container) {
+        container.lambda$onEventReceived$38(dialog, caption, link, linkName, file);
+    }
+
+    private void lambda$onEventReceived$38(AlertDialog dialog, String caption, String link, String linkName, File file) {
+        AndroidUtilities.runOnUIThread(new org.telegram.ui.Opexgram.dw(this, file, dialog, caption, link, linkName, (byte) 2));
+    }
+
     public void onWebViewCreated(MyWebView webView) {
 
     }
@@ -3629,6 +3637,17 @@ public abstract class BotWebViewContainer extends FrameLayout implements Notific
 
     public static class BotWebViewProxy {
         public BotWebViewContainer container;
+
+        public static void a(BotWebViewProxy owner, String eventType, String eventData) {
+            try {
+                BotWebViewContainer container = owner.container;
+                if (container == null) return;
+                container.onEventReceived(owner, container.createRequestContext(), eventType, eventData);
+            } catch (Exception e) {
+                FileLog.e(e);
+            }
+        }
+
         public BotWebViewProxy(BotWebViewContainer container) {
             this.container = container;
         }
@@ -3643,14 +3662,7 @@ public abstract class BotWebViewContainer extends FrameLayout implements Notific
                     FileLog.d("webviewproxy.postEvent: no container");
                     return;
                 }
-                AndroidUtilities.runOnUIThread(() -> {
-                    try {
-                        if (container == null) return;
-                        container.onEventReceived(this, container.createRequestContext(), eventType, eventData);
-                    } catch (Exception e2) {
-                        FileLog.e(e2);
-                    }
-                });
+                AndroidUtilities.runOnUIThread(() -> a(this, eventType, eventData));
             } catch (Exception e) {
                 FileLog.e(e);
             }
@@ -3661,6 +3673,16 @@ public abstract class BotWebViewContainer extends FrameLayout implements Notific
 
         public BotWebViewContainer container;
         public final MyWebView webView;
+
+        public static void a(WebViewProxy owner, Boolean success) {
+            owner.webView.evaluateJS("window.navigator.__share__receive(" + (success.booleanValue() ? "" : "'abort'") + ")");
+        }
+
+        public static void b(WebViewProxy owner, String type, String data) {
+            BotWebViewContainer container = owner.container;
+            if (container == null) return;
+            container.onWebEventReceived(type, data);
+        }
 
         public WebViewProxy(MyWebView webView, BotWebViewContainer container) {
             this.webView = webView;
@@ -3674,10 +3696,7 @@ public abstract class BotWebViewContainer extends FrameLayout implements Notific
         @JavascriptInterface
         public void postEvent(String type, String data) {
             if (container == null) return;
-            AndroidUtilities.runOnUIThread(() -> {
-                if (container == null) return;
-                container.onWebEventReceived(type, data);
-            });
+            AndroidUtilities.runOnUIThread(() -> b(this, type, data));
         }
 
         @Keep
@@ -3761,9 +3780,7 @@ public abstract class BotWebViewContainer extends FrameLayout implements Notific
             } else {
                 intent.setType("text/plain");
             }
-            launchActivity.whenWebviewShareAPIDone(success -> {
-                webView.evaluateJS("window.navigator.__share__receive(" + (success ? "" : "'abort'") + ")");
-            });
+            launchActivity.whenWebviewShareAPIDone(success -> a(this, success));
             launchActivity.startActivityForResult(Intent.createChooser(intent, getString(R.string.ShareFile)), LaunchActivity.WEBVIEW_SHARE_API_REQUEST_CODE);
         }
     }

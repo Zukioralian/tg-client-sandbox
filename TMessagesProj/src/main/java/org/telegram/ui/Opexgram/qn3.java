@@ -138,8 +138,8 @@ public final class qn3 {
         pn3Var.c = viewGroup.getHeight();
         float y = this.e.getY();
         if (this.e.getClipBounds(this.y)) {
-            this.z = r10.top + y;
-            this.A = y + r10.bottom;
+            this.z = this.y.top + y;
+            this.A = y + this.y.bottom;
         } else {
             this.z = y;
             this.A = y + this.e.getHeight();

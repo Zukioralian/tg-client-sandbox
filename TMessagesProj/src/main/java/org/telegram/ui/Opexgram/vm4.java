@@ -182,7 +182,7 @@ public final class vm4 implements pa4 {
             }
             int[] iArr = this.l;
             view.getLocationInWindow(iArr);
-            final int i = 0;
+            int i = 0;
             int i2 = iArr[0];
             int i3 = iArr[1];
             Rect rect = this.k;
@@ -261,7 +261,7 @@ public final class vm4 implements pa4 {
         canvas2.drawRect(0.0f, 0.0f, f3, f4, paint);
         if (this.n != null) {
             RectF rectF = this.g;
-            rectF.set(0.0f, 0.0f, f3, (r10.getHeight() * f3) / this.n.getWidth());
+            rectF.set(0.0f, 0.0f, f3, (this.n.getHeight() * f3) / this.n.getWidth());
             canvas2.drawBitmap(this.n, (Rect) null, rectF, this.d);
         }
         float a = bl4.a(f2 * 3.0f) * this.E;
@@ -316,7 +316,7 @@ public final class vm4 implements pa4 {
     public final /* synthetic */ void j(al4 al4Var, boolean z, ValueAnimator valueAnimator) {
         al4Var.b(((Float) valueAnimator.getAnimatedValue()).floatValue());
         if (z) {
-            this.w = ValueAnimator.getDurationScale() > 0.0f ? Math.round(valueAnimator.getCurrentPlayTime() / r2) : valueAnimator.getDuration();
+            this.w = ValueAnimator.getDurationScale() > 0.0f ? Math.round(valueAnimator.getCurrentPlayTime() / ValueAnimator.getDurationScale()) : valueAnimator.getDuration();
         }
         this.a.invalidate();
     }

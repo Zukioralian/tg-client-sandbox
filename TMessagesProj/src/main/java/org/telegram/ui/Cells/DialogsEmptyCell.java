@@ -275,6 +275,10 @@ public class DialogsEmptyCell extends LinearLayout {
         updateLayout();
     }
 
+    public static /* synthetic */ boolean lambda$new$0(View view, MotionEvent motionEvent) {
+        return true;
+    }
+
     public void updateLayout() {
         int offset = 0;
         if (getParent() instanceof View && (currentType == TYPE_FILTER_NO_CHATS_TO_DISPLAY || currentType == TYPE_FILTER_ADDING_CHATS || currentType == TYPE_FILTER_NO_UNREAD_CHATS)) {

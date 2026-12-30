@@ -40,7 +40,7 @@ public abstract class ig3 extends RecyclerView.ViewHolder {
             color = context.getColor(2131099756);
             color2 = context.getColor(2131099754);
         }
-        mediaRouteVolumeSlider.setColor(color, color2);
+        mediaRouteVolumeSlider.a(color, color2);
     }
 
     public final void a(ch3 ch3Var) {

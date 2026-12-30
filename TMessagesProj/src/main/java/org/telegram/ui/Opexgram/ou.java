@@ -6,9 +6,12 @@ public final class ou extends pu {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public ou(String str, String str2) {
-        super(new mu(str, r3), (Character) '=');
-        char[] charArray = str2.toCharArray();
-        wy8.g(charArray.length == 64);
+        this(new mu(str, str2.toCharArray()));
+    }
+
+    private ou(mu muVar) {
+        super(muVar, Character.valueOf('='));
+        wy8.g(muVar.b.length == 64);
     }
 
     @Override // pu

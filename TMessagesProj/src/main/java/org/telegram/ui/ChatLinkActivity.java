@@ -1248,7 +1248,7 @@ public static void i(org.telegram.ui.ChatLinkActivity p0, org.telegram.ui.Action
         int i = NotificationCenter.chatInfoDidLoad;
         Boolean bool = Boolean.FALSE;
         notificationCenter.lambda$postNotificationNameOnUIThread$1(i, this.info, 0, bool, bool);
-        AndroidUtilities.runOnUIThread(new hq0(this, (byte) 1), 1000L);
+        AndroidUtilities.runOnUIThread(() -> getMessagesController().loadFullChat(currentChatId, 0, true), 1000L);
         if (baseFragment == null) {
             finishFragment();
         } else {
@@ -1297,7 +1297,7 @@ public static void w(org.telegram.ui.ChatLinkActivity p0, org.telegram.tgnet.TLO
         int i = NotificationCenter.chatInfoDidLoad;
         Boolean bool = Boolean.FALSE;
         notificationCenter.lambda$postNotificationNameOnUIThread$1(i, this.info, 0, bool, bool);
-        AndroidUtilities.runOnUIThread(new hq0(this, (byte) 2), 1000L);
+        AndroidUtilities.runOnUIThread(() -> getMessagesController().loadFullChat(currentChatId, 0, true), 1000L);
         if (this.isChannel) {
             return;
         }
