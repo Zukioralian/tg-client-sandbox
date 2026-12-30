@@ -105,7 +105,11 @@ public class RtpSender {
   }
 
   public String id() {
-    return lifecycleLock.call(sender -> RtpSenderJni.get().getId(sender));
+    return lifecycleLock.call(RtpSender::i);
+  }
+
+  public static String i(long sender) {
+    return RtpSenderJni.get().getId(sender);
   }
 
   @Nullable

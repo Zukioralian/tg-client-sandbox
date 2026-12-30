@@ -541,7 +541,11 @@ public class PeerConnectionFactory {
   // Stops recording an AEC dump. If no AEC dump is currently being recorded,
   // this call will have no effect.
   public void stopAecDump() {
-    lifecycleLock.runIfAlive(factory -> PeerConnectionFactoryJni.get().stopAecDump(factory));
+    lifecycleLock.runIfAlive(PeerConnectionFactory::e);
+  }
+
+  public static void e(long factory) {
+    PeerConnectionFactoryJni.get().stopAecDump(factory);
   }
 
   public void dispose() {

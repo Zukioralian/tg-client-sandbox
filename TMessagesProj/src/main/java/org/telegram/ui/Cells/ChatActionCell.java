@@ -4702,7 +4702,7 @@ public class ChatActionCell extends BaseCell implements DownloadController.FileD
     }
 
 
-        public /* synthetic */ void lambda$onTouchEvent$2() {
+        public void resetGiftSpoilers() {
         this.isSpoilerRevealing = false;
         getMessageObject().isSpoilersRevealed = true;
         List<SpoilerEffect> list = this.giftPremiumText.spoilers;

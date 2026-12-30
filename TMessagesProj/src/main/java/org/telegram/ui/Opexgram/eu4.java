@@ -21,7 +21,6 @@ import org.telegram.utils.gallery.GallerySnapshot;
 import org.telegram.utils.gallery.GalleryStore;
 import org.webrtc.NativeLifecycleLock;
 import org.webrtc.PeerConnectionFactory;
-import org.webrtc.RtpParameters;
 import org.webrtc.RtpReceiver;
 import org.webrtc.RtpSender;
 
@@ -30,6 +29,14 @@ public final /* synthetic */ class eu4 implements NativeLifecycleLock.NativePoin
 
     public /* synthetic */ eu4(byte b) {
         this.a = b;
+    }
+
+    public static android.graphics.Bitmap.CompressFormat a() {
+        return android.graphics.Bitmap.CompressFormat.WEBP_LOSSLESS;
+    }
+
+    public static android.graphics.Bitmap.CompressFormat i() {
+        return android.graphics.Bitmap.CompressFormat.WEBP_LOSSY;
     }
 
     public static android.media.metrics.LogSessionId e() {
@@ -54,19 +61,13 @@ public final /* synthetic */ class eu4 implements NativeLifecycleLock.NativePoin
 
     @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
     public final Object call(long j) {
-        RtpParameters lambda$getParameters$0;
-        String lambda$id$1;
-        String lambda$id$6;
         switch (this.a) {
             case 27:
-                lambda$getParameters$0 = RtpReceiver.lambda$getParameters$0(j);
-                return lambda$getParameters$0;
+                return RtpReceiver.d(j);
             case 28:
-                lambda$id$1 = RtpReceiver.lambda$id$1(j);
-                return lambda$id$1;
+                return RtpReceiver.b(j);
             default:
-                lambda$id$6 = RtpSender.lambda$id$6(j);
-                return lambda$id$6;
+                return RtpSender.i(j);
         }
     }
 
@@ -114,7 +115,7 @@ public final /* synthetic */ class eu4 implements NativeLifecycleLock.NativePoin
 
     @Override // org.webrtc.NativeLifecycleLock.NativePointerRunnable
     public final void run(long j) {
-        PeerConnectionFactory.lambda$stopAecDump$11(j);
+        PeerConnectionFactory.e(j);
     }
 
     public final void run(int[] iArr, float[] fArr, boolean[] zArr) {

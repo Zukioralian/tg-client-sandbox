@@ -34,7 +34,7 @@ public final /* synthetic */ class pe0 implements Runnable {
                 chatActionCell.requestLayout();
                 break;
             default:
-                chatActionCell.lambda$onTouchEvent$2();
+                chatActionCell.resetGiftSpoilers();
                 break;
         }
     }

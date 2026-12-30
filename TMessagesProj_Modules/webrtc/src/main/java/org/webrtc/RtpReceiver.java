@@ -46,11 +46,19 @@ public class RtpReceiver {
   }
 
   public RtpParameters getParameters() {
-    return lifecycleLock.call(receiver -> RtpReceiverJni.get().getParameters(receiver));
+    return lifecycleLock.call(RtpReceiver::d);
+  }
+
+  public static RtpParameters d(long receiver) {
+    return RtpReceiverJni.get().getParameters(receiver);
   }
 
   public String id() {
-    return lifecycleLock.call(receiver -> RtpReceiverJni.get().getId(receiver));
+    return lifecycleLock.call(RtpReceiver::b);
+  }
+
+  public static String b(long receiver) {
+    return RtpReceiverJni.get().getId(receiver);
   }
 
   /** Returns a pointer to webrtc::RtpReceiverInterface. */
