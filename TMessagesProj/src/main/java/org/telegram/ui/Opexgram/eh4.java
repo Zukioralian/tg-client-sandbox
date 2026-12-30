@@ -124,7 +124,7 @@ public final class eh4 {
     */
     public final void b(int i, View view) {
         int[] iArr;
-        View view2;
+        ActionBar view2;
         float f;
         float clamp;
         float f2;

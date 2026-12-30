@@ -125,13 +125,7 @@ public class ChatListItemAnimator extends DefaultItemAnimator {
         }
 
         ValueAnimator valueAnimator = ValueAnimator.ofFloat(0, 1f);
-        valueAnimator.addUpdateListener(animation -> {
-            if (activity != null) {
-                activity.onListItemAnimatorTick();
-            } else {
-                recyclerListView.invalidate();
-            }
-        });
+        valueAnimator.addUpdateListener(animation -> i(this, animation));
         valueAnimator.setDuration(getRemoveDuration() + getMoveDuration());
         valueAnimator.start();
     }
@@ -256,7 +250,7 @@ public class ChatListItemAnimator extends DefaultItemAnimator {
             mPendingAdditions.clear();
 
             alphaEnterDelay = 0;
-            Collections.sort(additions, (i1, i2) -> i2.itemView.getTop() - i1.itemView.getTop());
+            Collections.sort(additions, ChatListItemAnimator::h);
             for (RecyclerView.ViewHolder holder : additions) {
                 animateAddImpl(holder);
             }
@@ -1767,29 +1761,17 @@ public class ChatListItemAnimator extends DefaultItemAnimator {
         this.getThanosEffectContainer = getThanosEffectContainer;
     }
 
-
-public static void i(org.telegram.ui.recyclerview.ChatListItemAnimator p0, android.animation.ValueAnimator p1) {
-        p0.lambda$runPendingAnimations$0(p1);
-    }
-
-
-    public /* synthetic */ void lambda$runPendingAnimations$0(ValueAnimator valueAnimator) {
-        ChatActivity chatActivity = this.activity;
+    public static void i(ChatListItemAnimator animator, ValueAnimator animation) {
+        ChatActivity chatActivity = animator.activity;
         if (chatActivity != null) {
             chatActivity.onListItemAnimatorTick();
         } else {
-            this.recyclerListView.invalidate();
+            animator.recyclerListView.invalidate();
         }
     }
 
-
-public static int h(RecyclerView.ViewHolder p0, RecyclerView.ViewHolder p1) {
-        return org.telegram.ui.recyclerview.ChatListItemAnimator.lambda$runAlphaEnterTransition$1(p0, p1);
-    }
-
-
-    public static /* synthetic */ int lambda$runAlphaEnterTransition$1(RecyclerView.ViewHolder qVar, RecyclerView.ViewHolder qVar2) {
-        return qVar2.itemView.getTop() - qVar.itemView.getTop();
+    public static int h(RecyclerView.ViewHolder first, RecyclerView.ViewHolder second) {
+        return second.itemView.getTop() - first.itemView.getTop();
     }
 }
 

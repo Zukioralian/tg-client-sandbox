@@ -70,7 +70,7 @@ public final class eo4 extends UniversalFragment {
         items.add(j(4, R.string.OpexgramSliderGap, 0, 12, uf4.G(uf4.M()), g73.d[style],
                 v -> v + " dp", uf4::A, false));
         items.add(j(5, R.string.OpexgramSliderStop, 0, 8, uf4.L(uf4.M()), g73.e[style],
-                v -> v == 0 ? LocaleController.getString(R.string.Off) : v + " dp", uf4::D, false));
+                new m7((byte) 25), uf4::D, false));
 
         items.add(UItem.asShadow(-1, LocaleController.getString(R.string.OpexgramSlidersInfo)));
 

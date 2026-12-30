@@ -175,7 +175,7 @@ public final class mo0 extends BottomSheetWithRecyclerListView {
             this.recyclerListView.setSections();
             this.recyclerListView.setClipToPadding(false);
             this.recyclerListView.setOnItemClickListener(new b0(this, (byte) 8));
-            View buttonWithCounterView = new ButtonWithCounterView(getContext(), this.resourcesProvider);
+            ButtonWithCounterView buttonWithCounterView = new ButtonWithCounterView(getContext(), this.resourcesProvider);
             buttonWithCounterView.setText(LocaleController.getString(R.string.OpexgramExportStart), false);
             buttonWithCounterView.setOnClickListener(new lo0(this, (byte) 0));
             this.containerView.addView(buttonWithCounterView, LayoutHelper.createFrameMarginPx(-1, 48.0f, 80, AndroidUtilities.dp(f) + this.backgroundPaddingLeft, 0, AndroidUtilities.dp(f) + this.backgroundPaddingLeft, AndroidUtilities.dp(f) + AndroidUtilities.navigationBarHeight));
@@ -192,7 +192,7 @@ public final class mo0 extends BottomSheetWithRecyclerListView {
         this.recyclerListView.setSections();
         this.recyclerListView.setClipToPadding(false);
         this.recyclerListView.setOnItemClickListener(new b0(this, (byte) 8));
-        View buttonWithCounterView2 = new ButtonWithCounterView(getContext(), this.resourcesProvider);
+        ButtonWithCounterView buttonWithCounterView2 = new ButtonWithCounterView(getContext(), this.resourcesProvider);
         buttonWithCounterView2.setText(LocaleController.getString(R.string.OpexgramExportStart), false);
         buttonWithCounterView2.setOnClickListener(new lo0(this, (byte) 0));
         this.containerView.addView(buttonWithCounterView2, LayoutHelper.createFrameMarginPx(-1, 48.0f, 80, AndroidUtilities.dp(f) + this.backgroundPaddingLeft, 0, AndroidUtilities.dp(f) + this.backgroundPaddingLeft, AndroidUtilities.dp(f) + AndroidUtilities.navigationBarHeight));
