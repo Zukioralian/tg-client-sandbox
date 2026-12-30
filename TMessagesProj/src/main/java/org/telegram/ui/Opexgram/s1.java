@@ -16,33 +16,19 @@ public class s1 implements Iterator {
 
     @Override // java.util.Iterator
     public final boolean hasNext() {
-        byte b = this.a;
-        Object obj = this.c;
-        switch (b) {
+        switch (this.a) {
             case 0:
-                if (this.b < ((v1) obj).g()) {
-                    break;
-                }
-                break;
+                return this.b < ((v1) this.c).g();
             case 1:
-                if (this.b < ((Object[]) obj).length) {
-                    break;
-                }
-                break;
+                return this.b < ((Object[]) this.c).length;
             case 2:
-                if (this.b < ((ol) obj).a) {
-                    break;
-                }
-                break;
+                return this.b < ((ol) this.c).a;
             default:
+                c81 data = (c81) this.c;
                 int i = this.b;
-                ((c81) obj).j();
-                if (i < r3.c.size() - 1) {
-                    break;
-                }
-                break;
+                data.j();
+                return i < data.c.size() - 1;
         }
-        return true;
     }
 
     @Override // java.util.Iterator

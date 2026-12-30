@@ -6,34 +6,9 @@ import java.lang.reflect.Field;
 public final class p44 extends o87 implements xh2 {
     public final Object b;
 
-    @Override
-    public boolean b(int code, android.os.Parcel data, android.os.Parcel reply) {
-        throw new AbstractMethodError();
-    }
-
-    @Override
-    public boolean c(int code, android.os.Parcel data, android.os.Parcel reply) {
-        throw new AbstractMethodError();
-    }
-
-    @Override
-    public boolean e(android.os.Parcel data, int flags) {
-        throw new AbstractMethodError();
-    }
-
     public p44(Object obj) {
         super("com.google.android.gms.dynamic.IObjectWrapper", (byte) 6);
         this.b = obj;
-    }
-
-    @Override
-    public void n(com.google.android.gms.common.api.Status status, pk2 callback) {
-        throw new AbstractMethodError();
-    }
-
-    @Override
-    public void f(com.google.android.gms.common.api.Status status, qq1 callback) {
-        throw new AbstractMethodError();
     }
 
     public static xh2 r(IBinder iBinder) {

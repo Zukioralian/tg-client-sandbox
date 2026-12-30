@@ -1,7 +1,7 @@
 package org.telegram.ui.Opexgram;
 import android.os.Parcel;
 
-public abstract class uw8 extends o87 implements z19 {
+public abstract class uw8 extends o87 implements z19, o87.LocationTransactions {
     public uw8() {
         super("com.google.android.gms.location.internal.IFusedLocationProviderCallback", (byte) 8);
     }

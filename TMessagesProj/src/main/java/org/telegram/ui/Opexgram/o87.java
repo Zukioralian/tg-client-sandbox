@@ -59,22 +59,30 @@ public abstract class o87 extends Binder implements IInterface {
         return this;
     }
 
-    public abstract boolean b(int i, Parcel parcel, Parcel parcel2);
+    // R8 merged unrelated Binder hierarchies. Each transaction family has its own callbacks.
+    interface CommonTransactions {
+        boolean b(int i, Parcel parcel, Parcel parcel2);
+    }
 
-    public abstract boolean c(int i, Parcel parcel, Parcel parcel2);
+    interface AuthTransactions {
+        boolean c(int i, Parcel parcel, Parcel parcel2);
+    }
 
     public boolean d(int i, Parcel parcel, Parcel parcel2) {
         return false;
     }
 
-    public abstract boolean e(Parcel parcel, int i);
+    interface LocationTransactions {
+        boolean e(Parcel parcel, int i);
+    }
 
-    public abstract void f(Status status, qq1 qq1Var);
-
-    public abstract void n(Status status, pk2 pk2Var);
+    interface RecaptchaTransactions {
+        void f(Status status, qq1 qq1Var);
+        void n(Status status, pk2 pk2Var);
+    }
 
     @Override // android.os.Binder
-    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
+    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) throws android.os.RemoteException {
         boolean z;
         df createFromParcel;
         boolean z2;
@@ -146,14 +154,14 @@ public abstract class o87 extends Binder implements IInterface {
                 } else if (super.onTransact(i, parcel, parcel2, i2)) {
                     return true;
                 }
-                return b(i, parcel, parcel2);
+                return ((CommonTransactions) this).b(i, parcel, parcel2);
             case 2:
                 if (i <= 16777215) {
                     parcel.enforceInterface(getInterfaceDescriptor());
                 } else if (super.onTransact(i, parcel, parcel2, i2)) {
                     return true;
                 }
-                return c(i, parcel, parcel2);
+                return ((AuthTransactions) this).c(i, parcel, parcel2);
             case 3:
                 if (i <= 16777215) {
                     parcel.enforceInterface(getInterfaceDescriptor());
@@ -351,7 +359,7 @@ public abstract class o87 extends Binder implements IInterface {
                 } else if (super.onTransact(i, parcel, parcel2, i2)) {
                     return true;
                 }
-                return e(parcel, i);
+                return ((LocationTransactions) this).e(parcel, i);
             case 9:
                 if (i <= 16777215) {
                     parcel.enforceInterface(getInterfaceDescriptor());
@@ -418,7 +426,7 @@ public abstract class o87 extends Binder implements IInterface {
                     if (dataAvail5 > 0) {
                         throw new BadParcelableException(rq5.o(dataAvail5, "Parcel data not fully consumed, unread size: "));
                     }
-                    n(status16, pk2Var);
+                    ((RecaptchaTransactions) this).n(status16, pk2Var);
                     return true;
                 }
                 if (i != 2) {
@@ -430,7 +438,7 @@ public abstract class o87 extends Binder implements IInterface {
                 if (dataAvail6 > 0) {
                     throw new BadParcelableException(rq5.o(dataAvail6, "Parcel data not fully consumed, unread size: "));
                 }
-                f(status17, qq1Var);
+                ((RecaptchaTransactions) this).f(status17, qq1Var);
                 return true;
             case Maneuver.TYPE_ON_RAMP_SLIGHT_RIGHT /* 14 */:
                 if (i <= 16777215) {

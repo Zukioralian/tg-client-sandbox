@@ -18,7 +18,7 @@ public final class uc4 implements TextWatcher {
     public final void afterTextChanged(Editable editable) {
         switch (this.a) {
             case 0:
-                this.b.a();
+                ((wc4) this.b).a();
                 break;
         }
     }

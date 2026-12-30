@@ -10,7 +10,6 @@ public abstract class zt8 {
         throw new ArithmeticException(x93.i(j2, ")", yz4.k(j, "overflow: checkedAdd(", ", ")));
     }
 
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
     public static long b(long j, long j2, RoundingMode roundingMode) {
         roundingMode.getClass();
         long j3 = j / j2;
@@ -19,27 +18,27 @@ public abstract class zt8 {
             return j3;
         }
         int i = ((int) ((j ^ j2) >> 63)) | 1;
-        switch (k33.a[roundingMode.ordinal()]) {
-            case 1:
+        switch (roundingMode) {
+            case UNNECESSARY:
                 bv8.b(j4 == 0);
                 return j3;
-            case 2:
+            case DOWN:
                 return j3;
-            case 3:
+            case FLOOR:
                 if (i >= 0) {
                     return j3;
                 }
                 return j3 + i;
-            case 4:
+            case UP:
                 return j3 + i;
-            case 5:
+            case CEILING:
                 if (i <= 0) {
                     return j3;
                 }
                 return j3 + i;
-            case 6:
-            case 7:
-            case 8:
+            case HALF_DOWN:
+            case HALF_UP:
+            case HALF_EVEN:
                 long abs = Math.abs(j4);
                 long abs2 = abs - (Math.abs(j2) - abs);
                 if (abs2 == 0) {

@@ -3,7 +3,7 @@ import android.os.IInterface;
 import android.os.Parcel;
 import com.google.android.gms.common.api.Status;
 
-public abstract class la7 extends o87 implements IInterface {
+public abstract class la7 extends o87 implements IInterface, o87.CommonTransactions {
     public final /* synthetic */ byte b;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */

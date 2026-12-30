@@ -1,9 +1,8 @@
 package org.telegram.ui.Opexgram;
-import android.os.Parcel;
 import com.google.android.gms.common.api.Status;
 import com.google.android.gms.tasks.TaskCompletionSource;
 
-public final class mw8 extends o87 {
+public final class mw8 extends o87 implements o87.RecaptchaTransactions {
     public final /* synthetic */ byte b;
     public final /* synthetic */ TaskCompletionSource c;
 
@@ -40,20 +39,5 @@ public final class mw8 extends o87 {
     }
 
     private final void s(Status status, pk2 pk2Var) {
-    }
-
-    @Override
-    public final boolean b(int i, Parcel parcel, Parcel parcel2) {
-        throw new AbstractMethodError();
-    }
-
-    @Override
-    public final boolean c(int i, Parcel parcel, Parcel parcel2) {
-        throw new AbstractMethodError();
-    }
-
-    @Override
-    public final boolean e(Parcel parcel, int i) {
-        throw new AbstractMethodError();
     }
 }

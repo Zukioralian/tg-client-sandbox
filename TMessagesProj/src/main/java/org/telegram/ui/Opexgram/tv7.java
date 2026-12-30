@@ -1,10 +1,9 @@
 package org.telegram.ui.Opexgram;
-import com.google.android.gms.common.api.Status;
 import android.os.Parcel;
 import com.google.android.gms.location.LocationAvailability;
 import com.google.android.gms.location.LocationResult;
 
-public final class tv7 extends o87 implements xk9 {
+public final class tv7 extends o87 implements xk9, o87.LocationTransactions {
     public static final /* synthetic */ int c = 0;
     public final zk b;
 
@@ -48,25 +47,5 @@ public final class tv7 extends o87 implements xk9 {
                 zkVar.c = kx2Var;
             }
         }
-    }
-
-    @Override
-    public final boolean b(int i, Parcel parcel, Parcel parcel2) {
-        throw new AbstractMethodError();
-    }
-
-    @Override
-    public final boolean c(int i, Parcel parcel, Parcel parcel2) {
-        throw new AbstractMethodError();
-    }
-
-    @Override
-    public final void f(Status status, qq1 qq1Var) {
-        throw new AbstractMethodError();
-    }
-
-    @Override
-    public final void n(Status status, pk2 pk2Var) {
-        throw new AbstractMethodError();
     }
 }

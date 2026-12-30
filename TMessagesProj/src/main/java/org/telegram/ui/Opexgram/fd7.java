@@ -11,33 +11,13 @@ import com.google.android.gms.common.api.internal.BasePendingResult;
 import com.google.android.gms.tasks.TaskCompletionSource;
 import org.json.JSONException;
 
-public final class fd7 extends o87 {
+public final class fd7 extends o87 implements o87.AuthTransactions {
     public final /* synthetic */ byte b = 1;
     public final Object c;
 
     public fd7(RevocationBoundService revocationBoundService) {
         super("com.google.android.gms.auth.api.signin.internal.IRevocationService", (byte) 2);
         this.c = revocationBoundService;
-    }
-
-    @Override
-    public boolean b(int code, Parcel data, Parcel reply) {
-        throw new AbstractMethodError();
-    }
-
-    @Override
-    public boolean e(Parcel data, int code) {
-        throw new AbstractMethodError();
-    }
-
-    @Override
-    public void f(Status status, qq1 value) {
-        throw new AbstractMethodError();
-    }
-
-    @Override
-    public void n(Status status, pk2 value) {
-        throw new AbstractMethodError();
     }
 
     @Override // o87

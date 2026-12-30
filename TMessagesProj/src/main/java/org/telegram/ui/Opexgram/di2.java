@@ -2,7 +2,7 @@ package org.telegram.ui.Opexgram;
 import android.os.Parcel;
 import com.google.android.gms.common.api.Status;
 
-public abstract class di2 extends o87 {
+public abstract class di2 extends o87 implements o87.CommonTransactions {
     public di2() {
         super("com.google.android.gms.common.api.internal.IStatusCallback", (byte) 1);
     }

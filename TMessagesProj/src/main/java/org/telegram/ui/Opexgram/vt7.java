@@ -4,7 +4,7 @@ import android.os.Parcel;
 import com.google.android.gms.common.api.Status;
 import com.google.android.gms.tasks.TaskCompletionSource;
 
-public final class vt7 extends o87 {
+public final class vt7 extends o87 implements o87.LocationTransactions {
     public final /* synthetic */ byte b;
     public final /* synthetic */ TaskCompletionSource c;
 
@@ -42,25 +42,5 @@ public final class vt7 extends o87 {
                 break;
         }
         return true;
-    }
-
-    @Override
-    public final boolean b(int i, Parcel parcel, Parcel parcel2) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean c(int i, Parcel parcel, Parcel parcel2) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final void f(Status status, qq1 qq1Var) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final void n(Status status, pk2 pk2Var) {
-        throw new UnsupportedOperationException();
     }
 }

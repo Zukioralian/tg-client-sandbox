@@ -18,31 +18,6 @@ public final class if7 extends o87 {
         this.c = s80Var;
     }
 
-    @Override
-    public boolean b(int code, Parcel data, Parcel reply) {
-        throw new AbstractMethodError();
-    }
-
-    @Override
-    public boolean c(int code, Parcel data, Parcel reply) {
-        throw new AbstractMethodError();
-    }
-
-    @Override
-    public boolean e(Parcel data, int code) {
-        throw new AbstractMethodError();
-    }
-
-    @Override
-    public void f(com.google.android.gms.common.api.Status status, qq1 result) {
-        throw new AbstractMethodError();
-    }
-
-    @Override
-    public void n(com.google.android.gms.common.api.Status status, pk2 result) {
-        throw new AbstractMethodError();
-    }
-
     /* JADX WARN: Multi-variable type inference failed */
     @Override // o87
     public final boolean d(int i, Parcel parcel, Parcel parcel2) {
