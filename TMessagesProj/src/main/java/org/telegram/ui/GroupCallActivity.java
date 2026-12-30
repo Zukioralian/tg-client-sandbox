@@ -9951,6 +9951,10 @@ public class GroupCallActivity extends BottomSheet implements NotificationCenter
     public static final class CallEncryptionCell extends View {
 
         private final CallEncryptionCellDrawable drawable;
+        public static void a(CallEncryptionCell owner, Context context, View view) {
+            new EncryptionCallDialog(context, owner).show();
+        }
+
         public CallEncryptionCell(Context context, CallEncryptionCellDrawable drawable) {
             super(context);
             this.drawable = drawable;
@@ -9960,7 +9964,7 @@ public class GroupCallActivity extends BottomSheet implements NotificationCenter
             setOnClickListener(v -> {
 //                b[0] = !b[0];
 //                drawable.setEmojis(b[0] ? new String[]{ getRandomEmoji(), getRandomEmoji(), getRandomEmoji(), getRandomEmoji() } : null);
-                new EncryptionCallDialog(context, this).show();
+                a(this, context, v);
             });
         }
 

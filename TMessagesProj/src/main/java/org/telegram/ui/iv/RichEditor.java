@@ -2124,6 +2124,10 @@ public class RichEditor extends BaseFragment implements NotificationCenter.Notif
 
     private MessageSendPreview messageSendPreview;
 
+    public static void m(RichEditor editor, android.content.DialogInterface dialogInterface) {
+        editor.messageSendPreview = null;
+    }
+
     public boolean onSendLongClick(View view) {
         if (chatActivity == null || editingMessageObject != null) return false;
         if (chatActivity.isInScheduleMode()) return false;
@@ -2726,7 +2730,6 @@ public class RichEditor extends BaseFragment implements NotificationCenter.Notif
 public static void Y(org.telegram.ui.iv.RichEditor p0, long p1) {
         p0.lambda$onSendLongClick$52(p1);
     }
-
 
     public /* synthetic */ void lambda$onSendLongClick$52(long j) {
         AlertsCreator.createScheduleDatePickerDialog(getParentActivity(), j, new AlertsCreator.ScheduleDatePickerDelegate() { // from class: org.telegram.ui.iv.RichEditor.14

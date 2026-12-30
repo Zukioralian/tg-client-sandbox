@@ -73,16 +73,18 @@ public class VideoEditTextureView extends TextureView implements TextureView.Sur
         return videoHeight;
     }
 
+    public static void b(VideoEditTextureView owner, SurfaceTexture surfaceTexture) {
+        if (owner.currentVideoPlayer == null) {
+            return;
+        }
+        Surface surface = new Surface(surfaceTexture);
+        owner.currentVideoPlayer.setSurface(surface);
+    }
+
     @Override
     public void onSurfaceTextureAvailable(SurfaceTexture surface, int width, int height) {
         if (eglThread == null && surface != null && currentVideoPlayer != null) {
-            eglThread = new FilterGLThread(surface, surfaceTexture -> {
-                if (currentVideoPlayer == null) {
-                    return;
-                }
-                Surface s = new Surface(surfaceTexture);
-                currentVideoPlayer.setSurface(s);
-            }, hdrInfo, uiBlurManager, width, height);
+            eglThread = new FilterGLThread(surface, surfaceTexture -> b(this, surfaceTexture), hdrInfo, uiBlurManager, width, height);
             eglThread.updateUiBlurGradient(gradientTop, gradientBottom);
             eglThread.updateUiBlurManager(uiBlurManager);
             if (videoWidth != 0 && videoHeight != 0) {

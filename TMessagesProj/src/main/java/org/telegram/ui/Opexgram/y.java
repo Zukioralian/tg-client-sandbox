@@ -40,7 +40,7 @@ public final /* synthetic */ class y implements Utilities.CallbackReturn {
         Object obj4 = this.b;
         switch (b) {
             case 0:
-                lambda$new$8 = ((AIEditorAlert) obj4).lambda$new$8((Theme.ResourcesProvider) obj3, (Context) obj2, (AIEditorAlert.Tabs.Tab) obj);
+                lambda$new$8 = AIEditorAlert.C0((AIEditorAlert) obj4, (Theme.ResourcesProvider) obj3, (Context) obj2, (AIEditorAlert.Tabs.Tab) obj);
                 return lambda$new$8;
             case 1:
                 return ChatActivity.f0((ChatActivity) obj4, (MessageObject) obj3, (ChatMessageCell) obj2, (URLSpan) obj);

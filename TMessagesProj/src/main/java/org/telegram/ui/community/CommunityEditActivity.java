@@ -241,10 +241,7 @@ public class CommunityEditActivity extends BaseFragment implements ImageUpdater.
         doneItem.setGravity(Gravity.CENTER);
         doneItem.setVisibility(View.GONE);
         doneItem.setPadding(dp(12), 0, dp(12), 0);
-        doneItem.setOnClickListener(v -> {
-            processDone();
-            finishFragment();
-        });
+        doneItem.setOnClickListener(v -> p(this, v));
         ScaleStateListAnimator.apply(doneItem);
         actionBar.addView(doneItem, LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, 56, Gravity.BOTTOM | Gravity.RIGHT, 0, 0, 12, 0));
 
@@ -496,6 +493,11 @@ public class CommunityEditActivity extends BaseFragment implements ImageUpdater.
         if (imageUpdater != null) {
             imageUpdater.clear();
         }
+    }
+
+    public static /* synthetic */ void p(CommunityEditActivity communityEditActivity, View view) {
+        communityEditActivity.processDone();
+        communityEditActivity.finishFragment();
     }
 
     private void processDone() {

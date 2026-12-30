@@ -734,6 +734,13 @@ public class PremiumPreviewBottomSheet extends BottomSheetWithRecyclerListView i
     }
 
     @Override
+    public static void o0(PremiumPreviewBottomSheet sheet, android.content.DialogInterface dialogInterface) {
+        if (sheet.iconTextureView != null) {
+            sheet.iconTextureView.setDialogVisible(false);
+        }
+        sheet.starParticlesView.setPaused(false);
+    }
+
     public void show() {
         super.show();
         NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.stopAllHeavyOperations, 4);

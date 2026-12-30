@@ -85,7 +85,7 @@ public abstract class wv8 {
         }
         int i2 = 0;
         if ((intent == null || "com.google.firebase.messaging.RECEIVE_DIRECT_BOOT".equals(intent.getAction())) ? false : a()) {
-            mn6 mn6Var = (mn6) FirebaseMessaging.m.get();
+            mn6 mn6Var = (mn6) kx1.c().b(mn6.class);
             if (mn6Var == null) {
                 Log.e("FirebaseMessaging", "TransportFactory is null. Skip exporting message delivery metrics to Big Query");
                 return;
@@ -126,6 +126,11 @@ public abstract class wv8 {
                     String packageName = c3.a.getPackageName();
                     nu3 nu3Var = !zd7.s(extras) ? nu3.DISPLAY_NOTIFICATION : nu3.DATA_MESSAGE;
                     string2 = extras.getString("google.delivered_priority");
+                    String str4;
+                    String str5;
+                    String str6;
+                    String str7;
+                    String str8;
                     if (string2 == null) {
                         if (!"1".equals(extras.getString("google.priority_reduced"))) {
                             string2 = extras.getString("google.priority");
@@ -141,18 +146,18 @@ public abstract class wv8 {
                         if (string3 == null) {
                             string3 = extras.getString("message_id");
                         }
-                        String str4 = string3 != null ? string3 : "";
+                        str4 = string3 != null ? string3 : "";
                         string4 = extras.getString("from");
                         if (string4 != null || !string4.startsWith("/topics/")) {
                             string4 = null;
                         }
-                        String str5 = string4 != null ? string4 : "";
+                        str5 = string4 != null ? string4 : "";
                         String string5 = extras.getString("collapse_key");
-                        String str6 = string5 != null ? string5 : "";
+                        str6 = string5 != null ? string5 : "";
                         String string6 = extras.getString("google.c.a.m_l");
-                        String str7 = string6 != null ? string6 : "";
+                        str7 = string6 != null ? string6 : "";
                         String string7 = extras.getString("google.c.a.c_l");
-                        String str8 = string7 != null ? string7 : "";
+                        str8 = string7 != null ? string7 : "";
                         if (extras.containsKey("google.c.sender.id")) {
                             try {
                                 parseLong = Long.parseLong(extras.getString("google.c.sender.id"));
@@ -213,12 +218,14 @@ public abstract class wv8 {
                     }
                     if (string3 != null) {
                     }
+                    str4 = string3 != null ? string3 : "";
                     string4 = extras.getString("from");
                     if (string4 != null) {
                     }
                     string4 = null;
                     if (string4 != null) {
                     }
+                    str5 = string4 != null ? string4 : "";
                     String string52 = extras.getString("collapse_key");
                     if (string52 != null) {
                     }
@@ -271,15 +278,18 @@ public abstract class wv8 {
                 if (string4 != null) {
                 }
                 String string522 = extras.getString("collapse_key");
-                if (string522 != null) {
-                }
-                String string622 = extras.getString("google.c.a.m_l");
-                if (string622 != null) {
-                }
-                String string722 = extras.getString("google.c.a.c_l");
-                if (string722 != null) {
-                }
-                if (extras.containsKey("google.c.sender.id")) {
+                    if (string522 != null) {
+                    }
+                    str6 = string522 != null ? string522 : "";
+                    String string622 = extras.getString("google.c.a.m_l");
+                    if (string622 != null) {
+                    }
+                    str7 = string622 != null ? string622 : "";
+                    String string722 = extras.getString("google.c.a.c_l");
+                    if (string722 != null) {
+                    }
+                    str8 = string722 != null ? string722 : "";
+                    if (extras.containsKey("google.c.sender.id")) {
                 }
                 kx1 c422 = kx1.c();
                 vx1 vx1Var22 = c422.c;

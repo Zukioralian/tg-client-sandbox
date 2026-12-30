@@ -363,4 +363,40 @@ public class CacheChatsExceptionsFragment extends BaseFragment {
         updateRows();
         finishFragment();
     }
+
+    public static /* synthetic */ boolean j(CacheChatsExceptionsFragment owner, DialogsActivity activity, DialogsActivity selectedFragment, ArrayList arrayList, CharSequence message, boolean notify, boolean schedule, int date, int repeat, TopicsFragment topicsFragment) {
+        activity.finishFragment();
+        CacheByChatsController.KeepMediaException newException = null;
+        for (int i = 0; i < arrayList.size(); i++) {
+            boolean contains = false;
+            for (int k = 0; k < owner.exceptionsDialogs.size(); k++) {
+                if (owner.exceptionsDialogs.get(k).dialogId == ((MessagesStorage.TopicKey) arrayList.get(i)).dialogId) {
+                    newException = owner.exceptionsDialogs.get(k);
+                    contains = true;
+                    break;
+                }
+            }
+            if (!contains) {
+                int startFrom = CacheByChatsController.KEEP_MEDIA_FOREVER;
+                if (owner.getMessagesController().getCacheByChatsController().getKeepMedia(owner.currentType) == CacheByChatsController.KEEP_MEDIA_FOREVER) {
+                    startFrom = CacheByChatsController.KEEP_MEDIA_ONE_DAY;
+                }
+                owner.exceptionsDialogs.add(newException = new CacheByChatsController.KeepMediaException(((MessagesStorage.TopicKey) arrayList.get(i)).dialogId, startFrom));
+            }
+        }
+        owner.getMessagesController().getCacheByChatsController().saveKeepMediaExceptions(owner.currentType, owner.exceptionsDialogs);
+        owner.updateRows();
+        if (newException != null) {
+            int position = 0;
+            for (int i = 0; i < owner.items.size(); i++) {
+                if (owner.items.get(i).exception != null && owner.items.get(i).exception.dialogId == newException.dialogId) {
+                    position = i;
+                    break;
+                }
+            }
+            owner.recyclerListView.scrollToPosition(position);
+            owner.showPopupFor(newException);
+        }
+        return true;
+    }
 }

@@ -66,17 +66,22 @@ public class VideoTrack extends MediaStreamTrack {
 
   @Override
   public void dispose() {
-    lifecycleLock.dispose(
-        nativeTrack -> {
-          synchronized (sinks) {
-            for (long nativeSink : sinks.values()) {
-              VideoTrackJni.get().removeSink(nativeTrack, nativeSink);
-              VideoTrackJni.get().freeSink(nativeSink);
-            }
-            sinks.clear();
-          }
-          JniCommon.nativeReleaseRef(nativeTrack);
-        });
+    lifecycleLock.dispose(this::disposeNativeTrack);
+  }
+
+  private void disposeNativeTrack(long nativeTrack) {
+    synchronized (sinks) {
+      for (long nativeSink : sinks.values()) {
+        VideoTrackJni.get().removeSink(nativeTrack, nativeSink);
+        VideoTrackJni.get().freeSink(nativeSink);
+      }
+      sinks.clear();
+    }
+    JniCommon.nativeReleaseRef(nativeTrack);
+  }
+
+  public static void h(VideoTrack owner, long nativeTrack) {
+    owner.disposeNativeTrack(nativeTrack);
   }
 
   /** Returns a pointer to webrtc::VideoTrackInterface. */

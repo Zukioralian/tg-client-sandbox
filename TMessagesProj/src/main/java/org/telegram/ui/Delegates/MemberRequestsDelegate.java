@@ -261,6 +261,9 @@ public class MemberRequestsDelegate implements MemberRequestCell.OnClickListener
         }
     }
 
+    public static void e(MemberRequestsDelegate delegate, android.content.DialogInterface dialogInterface) {
+        delegate.previewDialog = null;
+    }
     public void onItemClick(View view, int position) {
         if (view instanceof MemberRequestCell) {
             if (isSearchExpanded) {

@@ -274,24 +274,10 @@ public final class q51 extends l51 {
     }
 
     private static Transport a(String str) throws jn6 {
-        if ("hybrid".equals(str)) {
-            return Transport.HYBRID;
+        try {
+            return Transport.fromString(str);
+        } catch (Transport.UnsupportedTransportException e) {
+            throw new jn6(e.getMessage());
         }
-        if ("internal".equals(str)) {
-            return Transport.INTERNAL;
-        }
-        if ("nfc".equals(str)) {
-            return Transport.NFC;
-        }
-        if ("usb".equals(str)) {
-            return Transport.USB;
-        }
-        if ("ble".equals(str)) {
-            return Transport.BLUETOOTH_LOW_ENERGY;
-        }
-        if ("bt".equals(str)) {
-            return Transport.BLUETOOTH_CLASSIC;
-        }
-        throw new jn6("Transport " + str + " not supported");
     }
 }

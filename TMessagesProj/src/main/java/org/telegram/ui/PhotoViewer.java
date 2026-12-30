@@ -11386,6 +11386,10 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
         }
     }
 
+
+    public /* synthetic */ void lambda$showAlertDialog$108(DialogInterface dialogInterface) {
+        this.visibleDialog = null;
+    }
     private static final int thumbSize = 512;
 
     public void mergeImages(String finalPath, String thumbPath, Bitmap thumb, Bitmap bitmap, float size, boolean reverse) {

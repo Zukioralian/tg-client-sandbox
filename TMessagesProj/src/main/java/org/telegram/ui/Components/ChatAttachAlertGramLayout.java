@@ -671,6 +671,14 @@ public class ChatAttachAlertGramLayout extends ChatAttachAlert.AttachAlertLayout
         }
     }
 
+    public static void l(ChatAttachAlertGramLayout layout, android.content.DialogInterface dialogInterface) {
+        layout.commentDialog = null;
+        layout.amountEdit.post(() -> {
+            if (!layout.destroyed && layout.layoutShown && layout.isShown()) {
+                layout.requestAmountKeyboard();
+            }
+        });
+    }
     private void showAddCommentAlert() {
         final Context context = parentAlert.baseFragment != null
                 && parentAlert.baseFragment.getParentActivity() != null
@@ -1895,6 +1903,15 @@ public class ChatAttachAlertGramLayout extends ChatAttachAlert.AttachAlertLayout
 
 public static void s(org.telegram.ui.Components.ChatAttachAlertGramLayout p0, android.animation.ValueAnimator p1) {
         p0.lambda$updateFeeVisibility$31(p1);
+    }
+
+    public static void l(ChatAttachAlertGramLayout owner, DialogInterface dialogInterface) {
+        owner.commentDialog = null;
+        owner.amountEdit.post(() -> {
+            if (!owner.destroyed && owner.layoutShown && owner.isShown()) {
+                owner.requestAmountKeyboard();
+            }
+        });
     }
 
 

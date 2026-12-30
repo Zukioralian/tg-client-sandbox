@@ -11,6 +11,7 @@ import com.google.android.gms.location.LocationRequest;
 import com.google.android.gms.location.LocationResult;
 import com.google.android.gms.wallet.wobs.CommonWalletObject;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public final class up9 implements Parcelable.Creator {
@@ -445,7 +446,7 @@ public final class up9 implements Parcelable.Creator {
                 return new xt1(str2);
             case Maneuver.TYPE_ON_RAMP_SLIGHT_RIGHT /* 14 */:
                 int z24 = b09.z(parcel);
-                List list = LocationResult.b;
+                List list = Collections.emptyList();
                 while (parcel.dataPosition() < z24) {
                     int readInt15 = parcel.readInt();
                     if (((char) readInt15) != 1) {
@@ -455,7 +456,7 @@ public final class up9 implements Parcelable.Creator {
                     }
                 }
                 b09.m(parcel, z24);
-                return new LocationResult(list);
+                return LocationResult.create(list);
             case Maneuver.TYPE_ON_RAMP_NORMAL_LEFT /* 15 */:
                 int z25 = b09.z(parcel);
                 int i22 = 0;

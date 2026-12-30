@@ -48,8 +48,9 @@ public final /* synthetic */ class y9 implements AlertDialog.OnButtonClickListen
         this.d = tL_messages_stickerSet;
     }
 
-    public final void a(int i) {
-        ((FeedTelemetry.Outbox) this.c).lambda$flush$0(this.b, (ArrayList) this.d, i);
+    @Override
+    public final void done(int i) {
+        FeedTelemetry.Outbox.a((FeedTelemetry.Outbox) this.c, this.b, (ArrayList) this.d, i);
     }
 
     /* JADX WARN: Removed duplicated region for block: B:11:0x002a  */

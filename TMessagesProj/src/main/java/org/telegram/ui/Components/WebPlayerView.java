@@ -427,6 +427,12 @@ public class WebPlayerView extends ViewGroup implements VideoPlayer.VideoPlayerD
         }
     }
 
+    public static void b(WebPlayerView owner, String value) {
+        if (owner.currentTask != null && !owner.currentTask.isCancelled() && owner.currentTask instanceof YoutubeVideoTask) {
+            ((YoutubeVideoTask) owner.currentTask).onInterfaceResult(value);
+        }
+    }
+
     public interface CallJavaResultInterface {
         void jsCallFinished(String value);
     }
@@ -1586,13 +1592,7 @@ public class WebPlayerView extends ViewGroup implements VideoPlayer.VideoPlayerD
                 super.onDetachedFromWindow();
             }
         };
-        webView.addJavascriptInterface(new JavaScriptInterface(value -> {
-            if (currentTask != null && !currentTask.isCancelled()) {
-                if (currentTask instanceof YoutubeVideoTask) {
-                    ((YoutubeVideoTask) currentTask).onInterfaceResult(value);
-                }
-            }
-        }), interfaceName);
+        webView.addJavascriptInterface(new JavaScriptInterface(value -> b(this, value)), interfaceName);
         final WebSettings webSettings = webView.getSettings();
         webSettings.setJavaScriptEnabled(true);
         webSettings.setDefaultTextEncodingName("utf-8");

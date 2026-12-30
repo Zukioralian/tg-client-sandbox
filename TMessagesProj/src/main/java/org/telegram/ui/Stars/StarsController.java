@@ -3430,6 +3430,11 @@ public class StarsController {
                     () -> onCollectionCreated(res, tempCollection, list, created, err)));
         }
 
+        public static void d(Utilities.Callback<TL_stars.TL_starGiftCollection> created, TLObject res, TLRPC.TL_error err,
+                TL_stars.TL_starGiftCollection tempCollection, GiftsCollections owner, GiftsList list) {
+            AndroidUtilities.runOnUIThread(() -> f(created, res, err, tempCollection, owner, list));
+        }
+
         public static void f(Utilities.Callback<TL_stars.TL_starGiftCollection> created, TLObject res, TLRPC.TL_error err,
                 TL_stars.TL_starGiftCollection tempCollection, GiftsCollections owner, GiftsList list) {
             owner.onCollectionCreated(res, tempCollection, list, created, err);
@@ -3963,28 +3968,7 @@ public class StarsController {
             final int[] reqId = new int[1];
             // the own user, the owner of the gifts, may come as it was before an own change on its way meanwhile
             final int selfStateVersion = MessagesController.getInstance(currentAccount).getSelfStateVersion();
-            reqId[0] = currentRequestId = ConnectionsManager.getInstance(currentAccount).sendRequest(request, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
-                if (reqId[0] != currentRequestId) return;
-                loading = false;
-                currentRequestId = -1;
-                if (res instanceof TL_stars.TL_payments_savedStarGifts) {
-                    final TL_stars.TL_payments_savedStarGifts rez = (TL_stars.TL_payments_savedStarGifts) res;
-                    MessagesController.getInstance(currentAccount).putUsers(rez.users, false, selfStateVersion);
-                    MessagesController.getInstance(currentAccount).putChats(rez.chats, false);
-
-                    if (first) {
-                        gifts.clear();
-                    }
-                    gifts.addAll(rez.gifts);
-                    lastOffset = rez.next_offset;
-                    totalCount = rez.count;
-                    chat_notifications_enabled = (rez.flags & 2) != 0 ? rez.chat_notifications_enabled : null;
-                    endReached = gifts.size() > totalCount || lastOffset == null;
-                } else {
-                    endReached = true;
-                }
-                NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.starUserGiftsLoaded, dialogId, GiftsList.this);
-            }));
+            reqId[0] = currentRequestId = ConnectionsManager.getInstance(currentAccount).sendRequest(request, (res, err) -> AndroidUtilities.runOnUIThread(() -> e(this, reqId, res, selfStateVersion, first)));
         }
 
         public void cancel() {
@@ -3995,6 +3979,31 @@ public class StarsController {
             loading = false;
         }
 
+        public static void d(GiftsList owner, TLObject res, TLRPC.TL_error error) {
+            AndroidUtilities.runOnUIThread(() -> b(owner, res));
+        }
+
+        public static void e(GiftsList owner, int[] reqId, TLObject res, int selfStateVersion, boolean first) {
+            if (reqId[0] != owner.currentRequestId) return;
+            owner.loading = false;
+            owner.currentRequestId = -1;
+            if (res instanceof TL_stars.TL_payments_savedStarGifts) {
+                final TL_stars.TL_payments_savedStarGifts result = (TL_stars.TL_payments_savedStarGifts) res;
+                MessagesController.getInstance(owner.currentAccount).putUsers(result.users, false, selfStateVersion);
+                MessagesController.getInstance(owner.currentAccount).putChats(result.chats, false);
+                if (first) {
+                    owner.gifts.clear();
+                }
+                owner.gifts.addAll(result.gifts);
+                owner.lastOffset = result.next_offset;
+                owner.totalCount = result.count;
+                owner.chat_notifications_enabled = (result.flags & 2) != 0 ? result.chat_notifications_enabled : null;
+                owner.endReached = owner.gifts.size() > owner.totalCount || owner.lastOffset == null;
+            } else {
+                owner.endReached = true;
+            }
+            NotificationCenter.getInstance(owner.currentAccount).postNotificationName(NotificationCenter.starUserGiftsLoaded, owner.dialogId, owner);
+        }
         public static void b(GiftsList owner, TLObject res) {
             if (res instanceof TL_stars.TL_payments_savedStarGifts) {
                 final TL_stars.TL_payments_savedStarGifts r = (TL_stars.TL_payments_savedStarGifts) res;

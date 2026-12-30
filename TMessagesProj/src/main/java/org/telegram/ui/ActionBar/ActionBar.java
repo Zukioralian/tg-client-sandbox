@@ -2577,6 +2577,17 @@ public class ActionBar extends FrameLayout implements FactorAnimator.Target, The
      * The visible glass pill of the title (the chat's avatar and name) as last drawn, in this bar's coordinates: what a
      * screen opened from the title grows out of (BotProfileWidgetActivity). False when the bar draws none.
      */
+    public boolean getGlassShape(RectF out) {
+        if (glassMode && !glassOnlyBack && glassDrawable != null) {
+            Rect bounds = glassDrawable.getBounds();
+            glassDrawable.getPadding(glassPadding);
+            out.set(bounds.left + glassPadding.left, bounds.top + glassPadding.top,
+                    bounds.right - glassPadding.right, bounds.bottom - glassPadding.bottom);
+            return out.width() > 0 && out.height() > 0;
+        }
+        return false;
+    }
+
     public boolean getCenterGlassRect(Rect out) {
         if (glassDrawable == null || glassOnlyBack || !drawGlassTitle) {
             return false;

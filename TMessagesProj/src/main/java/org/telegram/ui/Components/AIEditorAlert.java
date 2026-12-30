@@ -142,6 +142,18 @@ public class AIEditorAlert extends BottomSheetWithRecyclerListView implements No
         owner.updateStyles();
     }
 
+    public static /* synthetic */ void A0(AIEditorAlert owner, TL_aicompose.TL_aiComposeTone tone, AlertDialog dialog, int which) {
+        Browser.Progress progress = dialog.makeButtonLoading(BUTTON_POSITIVE);
+        progress.init();
+        TL_aicompose.deleteTone request = new TL_aicompose.deleteTone();
+        request.tone = TL_aicompose.InputAiComposeTone.from(tone);
+        ConnectionsManager.getInstance(owner.currentAccount).sendRequestTyped(request, AndroidUtilities::runOnUIThread, (response, error) -> {
+            progress.end();
+            MessagesController.getInstance(owner.currentAccount).getTonesController().remove(tone);
+            owner.updateStyles();
+        });
+    }
+
     public static class PromptTone extends TL_aicompose.AiComposeTone {}
 
     public static final int TAB_TRANSLATE = 0;
@@ -3067,6 +3079,24 @@ public class AIEditorAlert extends BottomSheetWithRecyclerListView implements No
 
         public static void p0(AiStyleAlert owner, TL_aicompose.AiComposeTone tone, Theme.ResourcesProvider resourcesProvider, View view) {
             owner.saveStyle(tone, resourcesProvider);
+        }
+
+        public static void l0(AiStyleAlert owner, Theme.ResourcesProvider resourcesProvider, TL_aicompose.AiComposeTone tone, TLRPC.Bool response, TLRPC.TL_error error) {
+            owner.button.setLoading(false);
+            if (error != null) {
+                if ("TONES_SAVED_TOO_MANY".equalsIgnoreCase(error.text)) {
+                    showStylesLimitToast(BulletinFactory.of(owner.bulletinContainer, resourcesProvider), owner.currentAccount);
+                } else {
+                    BulletinFactory.of(owner.bulletinContainer, resourcesProvider).showForError(error);
+                }
+                return;
+            }
+            MessagesController.getInstance(owner.currentAccount).getTonesController().add(tone);
+            owner.dismiss();
+            BaseFragment fragment = LaunchActivity.getSafeLastFragment();
+            if (fragment != null) {
+                BulletinFactory.of(fragment).createEmojiBulletin(tone.emoji_id, LocaleController.getString(R.string.AIEditorToneAddedTitle), LocaleController.formatString(R.string.AIEditorToneAddedText, tone.title)).show();
+            }
         }
 
         private void saveStyle(TL_aicompose.AiComposeTone tone, Theme.ResourcesProvider resourcesProvider) {

@@ -17,6 +17,7 @@ public final class ol3 {
     public final String a;
     public final String b;
     public final tj2 c;
+    private static final tj2 k = new tj2(lb5.h, 0);
     public String d;
     public int e;
 
@@ -35,7 +36,7 @@ public final class ol3 {
         lj2Var.a(c);
         Collection entrySet = a.entrySet();
         if (((AbstractCollection) entrySet).isEmpty()) {
-            tj2Var = ap1.h;
+            tj2Var = k;
         } else {
             gx0 gx0Var = (gx0) entrySet;
             gg ggVar = new gg(gx0Var.b.size());
@@ -186,7 +187,7 @@ public final class ol3 {
     }
 
     public static void a(String str, String str2) {
-        ol3 ol3Var = new ol3(str, str2, ap1.h);
+        ol3 ol3Var = new ol3(str, str2, k);
         h.put(ol3Var, ol3Var);
     }
 

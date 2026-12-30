@@ -2,9 +2,9 @@ package org.telegram.ui.Opexgram;
 import android.graphics.Bitmap;
 import android.graphics.RuntimeShader;
 import android.graphics.drawable.Drawable;
+import android.content.Context;
 import android.view.View;
 import androidx.car.app.navigation.model.Maneuver;
-import com.google.firebase.datatransport.TransportRegistrar;
 import org.telegram.messenger.ImageReceiver;
 import org.telegram.messenger.LanguageDetector;
 import org.telegram.tgnet.InputSerializedData;
@@ -69,20 +69,8 @@ public final /* synthetic */ class le6 implements ImageReceiver.ImageReceiverDel
 
     @Override // jy0
     public final Object b(ir5 ir5Var) {
-        mn6 lambda$getComponents$0;
-        mn6 lambda$getComponents$1;
-        mn6 lambda$getComponents$2;
-        switch (this.a) {
-            case 12:
-                lambda$getComponents$0 = TransportRegistrar.lambda$getComponents$0(ir5Var);
-                return lambda$getComponents$0;
-            case 13:
-                lambda$getComponents$1 = TransportRegistrar.lambda$getComponents$1(ir5Var);
-                return lambda$getComponents$1;
-            default:
-                lambda$getComponents$2 = TransportRegistrar.lambda$getComponents$2(ir5Var);
-                return lambda$getComponents$2;
-        }
+        pn6.b((Context) ir5Var.a(Context.class));
+        return pn6.a().c(this.a == 12 || this.a == 13 ? w60.f : w60.e);
     }
 
     public final TLObject deserialize(InputSerializedData inputSerializedData, int i, boolean z) {

@@ -18,7 +18,7 @@ public abstract class q29 {
 
     public static boolean b() {
         if (Build.VERSION.SDK_INT >= 29) {
-            return ul6.a();
+            return Trace.isEnabled();
         }
         try {
             Method method = b;

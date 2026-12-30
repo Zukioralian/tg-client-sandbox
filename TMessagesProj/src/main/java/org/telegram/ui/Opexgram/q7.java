@@ -1,6 +1,5 @@
 package org.telegram.ui.Opexgram;
 import androidx.car.app.navigation.model.Maneuver;
-import com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver;
 import org.telegram.messenger.AppStartReceiver;
 import org.telegram.messenger.ApplicationLoader;
 import org.telegram.messenger.BotGuardHelper;
@@ -28,7 +27,6 @@ public final /* synthetic */ class q7 implements Runnable {
     public final void run() {
         switch (this.a) {
             case 0:
-                int i = AlarmManagerSchedulerBroadcastReceiver.a;
                 break;
             case 1:
                 AlertsCreator.x0();
@@ -103,7 +101,6 @@ public final /* synthetic */ class q7 implements Runnable {
                 ChatActivity.H4();
                 break;
             case Maneuver.TYPE_FORK_LEFT /* 25 */:
-                ChatActivity.ChatActivityAdapter.a();
                 break;
             case Maneuver.TYPE_FORK_RIGHT /* 26 */:
                 ChatActivity.ChatActivityFragmentView.E();

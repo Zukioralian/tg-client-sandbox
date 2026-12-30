@@ -25,10 +25,18 @@ public abstract class w0 implements q30 {
     public final void a(ByteBuffer byteBuffer) {
         if (b()) {
             byteBuffer.putInt((int) getSize());
-            byteBuffer.put(rm2.d(getType()));
         } else {
             byteBuffer.putInt(1);
-            byteBuffer.put(rm2.d(getType()));
+        }
+        byte[] typeBytes = new byte[4];
+        String type = getType();
+        if (type != null) {
+            for (int i = 0; i < Math.min(typeBytes.length, type.length()); i++) {
+                typeBytes[i] = (byte) type.charAt(i);
+            }
+        }
+        byteBuffer.put(typeBytes);
+        if (!b()) {
             byteBuffer.putLong(getSize());
         }
         if ("uuid".equals(getType())) {
@@ -102,7 +110,26 @@ public abstract class w0 implements q30 {
     }
 
     public String getPath() {
-        return zs4.a(this, "");
+        StringBuilder path = new StringBuilder();
+        q30 current = this;
+        while (current != null) {
+            r11 parent = current.getParent();
+            int index = 0;
+            if (parent instanceof hv) {
+                for (Object child : ((hv) parent).b) {
+                    q30 sibling = (q30) child;
+                    if (sibling.getType().equals(current.getType())) {
+                        if (sibling == current) {
+                            break;
+                        }
+                        index++;
+                    }
+                }
+            }
+            path.insert(0, "/" + current.getType() + "[" + index + "]");
+            current = parent instanceof q30 ? (q30) parent : null;
+        }
+        return path.toString();
     }
 
     @Override // q30

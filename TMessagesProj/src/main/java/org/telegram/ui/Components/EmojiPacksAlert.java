@@ -107,6 +107,19 @@ import org.telegram.ui.Components.LinkSpanDrawable;
 import org.telegram.ui.Components.RecyclerListView;
 
 public class EmojiPacksAlert extends BottomSheet implements NotificationCenter.NotificationCenterDelegate {
+
+    public static void k0(EmojiPacksAlert alert, AnimatedEmojiSpan span, View view) {
+        if (alert.popupWindow == null) {
+            return;
+        }
+        alert.popupWindow.dismiss();
+        alert.popupWindow = null;
+        SpannableString text = new SpannableString(MessageObject.findAnimatedEmojiEmoticon(AnimatedEmojiDrawable.findDocument(alert.currentAccount, span.getDocumentId())));
+        text.setSpan(span, 0, text.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        if (AndroidUtilities.addToClipboard(text)) {
+            BulletinFactory.of((FrameLayout) alert.containerView, alert.resourcesProvider).createCopyBulletin(LocaleController.getString(R.string.EmojiCopied)).show();
+        }
+    }
     public static boolean n0(EmojiPacksAlert owner, um0 listener, View view, MotionEvent event) {
         return owner.handlePreviewTouch(listener, event);
     }

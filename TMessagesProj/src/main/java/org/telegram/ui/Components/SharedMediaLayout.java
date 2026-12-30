@@ -255,6 +255,23 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
         cell.startRevealMedia(x, y);
     }
 
+    public static void b0(SharedMediaLayout owner, HashSet<Integer> albumsSet, TL_stories.StoryItem storyItem,
+            ItemOptions options, StoriesController.StoryAlbum album) {
+        final String bulletin;
+        if (albumsSet.contains(album.album_id)) {
+            owner.getStoriesController().addStoryToAlbum(owner.dialog_id, album.album_id, storyItem);
+            bulletin = LocaleController.formatString(R.string.StoryAddedToAlbumX, album.title);
+        } else {
+            owner.getStoriesController().removeStoryFromAlbum(owner.dialog_id, album.album_id, storyItem);
+            bulletin = LocaleController.formatString(R.string.StoryRemovedFromAlbumX, album.title);
+        }
+        BulletinFactory.of(owner.profileActivity).createSimpleBulletin(
+                R.raw.contact_check,
+                AndroidUtilities.replaceTags(bulletin)
+        ).show();
+        options.dismiss();
+    }
+
     public static void p(SharedMediaLayout owner, TL_stories.StoryItem storyItem, StoriesController.StoryAlbum album) {
         owner.addStoryToCreatedAlbum(storyItem, album);
     }
@@ -7644,22 +7661,8 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
             ItemOptions oi = options.makeSwipeback();
             oi.add(R.drawable.ic_ab_back, getString(R.string.Back), options::closeSwipeback);
             oi.addGap();
-            ItemOptions.addAlbumsItemOptions(oi, getStoriesController().getStoryAlbumsList(dialog_id), albumsSet, true, () -> createAlbumForStory(storyItem, options), (b) -> {
-                final boolean add = albumsSet.contains(b.album_id);
-                final String bulletin;
-                if (add) {
-                    getStoriesController().addStoryToAlbum(dialog_id, b.album_id, storyItem);
-                    bulletin = LocaleController.formatString(R.string.StoryAddedToAlbumX, b.title);
-                } else {
-                    getStoriesController().removeStoryFromAlbum(dialog_id, b.album_id, storyItem);
-                    bulletin = LocaleController.formatString(R.string.StoryRemovedFromAlbumX, b.title);
-                }
-                BulletinFactory.of(profileActivity).createSimpleBulletin(
-                        R.raw.contact_check,
-                        AndroidUtilities.replaceTags(bulletin)
-                ).show();
-                options.dismiss();
-            });
+            ItemOptions.addAlbumsItemOptions(oi, getStoriesController().getStoryAlbumsList(dialog_id), albumsSet, true, () -> createAlbumForStory(storyItem, options),
+                    (album) -> b0(this, albumsSet, storyItem, options, album));
 
             options.add(R.drawable.menu_album_add, getString(R.string.StoriesAlbumAddToAlbum), () -> options.openSwipeback(oi));
             options.addGap();

@@ -110,7 +110,7 @@ public final /* synthetic */ class w implements Utilities.Callback2 {
                 PasskeysActivity.n((BottomSheet) obj5, (TL_account.Passkey) obj4, (String) obj3, (TL_account.Passkeys) obj, (TLRPC.TL_error) obj2);
                 break;
             case 18:
-                ((ResaleGiftsFragment.SelectGiftSheet) obj5).lambda$buyGift$25((Browser.Progress) obj4, (TL_stars.TL_starGiftUnique) obj3, (Boolean) obj, (String) obj2);
+                ResaleGiftsFragment.SelectGiftSheet.q0((ResaleGiftsFragment.SelectGiftSheet) obj5, (Browser.Progress) obj4, (TL_stars.TL_starGiftUnique) obj3, (Boolean) obj, (String) obj2);
                 break;
             case 19:
                 ((StarGiftSheet) obj5).lambda$openValueStats$233((HintView2[]) obj4, (FrameLayout) obj3, (View) obj, (CharSequence) obj2);

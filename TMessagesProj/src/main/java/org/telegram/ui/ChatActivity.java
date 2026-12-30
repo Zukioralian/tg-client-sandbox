@@ -15581,6 +15581,18 @@ public class ChatActivity extends BaseFragment implements
 
     private HashMap<String, TLRPC.WebPage> lastLinkPreviewResults;
 
+    public static void S4(ChatActivity owner, TL_account.getWebPagePreview req, Utilities.Callback2<Boolean, TLRPC.WebPage> done, Boolean success, TLRPC.WebPage webpage) {
+        if (success && !(webpage instanceof TLRPC.TL_webPagePending)) {
+            Iterator<String> keys = owner.lastLinkPreviewResults.keySet().iterator();
+            while (keys.hasNext() && owner.lastLinkPreviewResults.size() > 5) {
+                keys.next();
+                keys.remove();
+            }
+            owner.lastLinkPreviewResults.put(req.message, webpage);
+        }
+        done.run(success, webpage);
+    }
+
     private void requestLinkPreviewCached(TL_account.getWebPagePreview req, Utilities.Callback2<Boolean, TLRPC.WebPage> done) {
         if (lastLinkPreviewResults == null) {
             lastLinkPreviewResults = new HashMap<>();

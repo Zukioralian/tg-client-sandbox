@@ -1,7 +1,10 @@
 package org.telegram.ui.Opexgram;
+import android.database.Cursor;
 import android.view.View;
 import android.widget.AdapterView;
+import android.widget.EditText;
 import androidx.appcompat.widget.SearchView;
+import androidx.cursoradapter.widget.CursorAdapter;
 
 public final class ww2 implements AdapterView.OnItemSelectedListener {
     public final /* synthetic */ byte a;
@@ -25,7 +28,21 @@ public final class ww2 implements AdapterView.OnItemSelectedListener {
                 }
                 break;
             default:
-                ((SearchView) obj).n(i);
+                SearchView searchView = (SearchView) obj;
+                EditText input = searchView.findViewById(androidx.appcompat.R.id.search_src_text);
+                CharSequence query = input.getText();
+                CursorAdapter suggestions = searchView.getSuggestionsAdapter();
+                Cursor cursor = suggestions.getCursor();
+                if (cursor != null) {
+                    if (cursor.moveToPosition(i)) {
+                        CharSequence suggestion = suggestions.convertToString(cursor);
+                        if (suggestion != null) {
+                            query = suggestion;
+                        }
+                    }
+                    input.setText(query);
+                    input.setSelection(query.length());
+                }
                 break;
         }
     }

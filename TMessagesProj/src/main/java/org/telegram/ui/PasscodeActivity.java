@@ -97,6 +97,22 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import android.view.KeyEvent;
 
 public class PasscodeActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
+    public static void i(PasscodeActivity owner, NumberPicker picker, int position, AlertDialog dialog, int which) {
+        int value = picker.getValue();
+        if (value == 0) {
+            SharedConfig.autoLockIn = 0;
+        } else if (value == 1) {
+            SharedConfig.autoLockIn = 60;
+        } else if (value == 2) {
+            SharedConfig.autoLockIn = 300;
+        } else if (value == 3) {
+            SharedConfig.autoLockIn = 3600;
+        } else if (value == 4) {
+            SharedConfig.autoLockIn = 18000;
+        }
+        owner.listAdapter.notifyItemChanged(position);
+        UserConfig.getInstance(owner.currentAccount).saveConfig(false);
+    }
     public final static int TYPE_MANAGE_CODE_SETTINGS = 0,
             TYPE_SETUP_CODE = 1,
             TYPE_ENTER_CODE_TO_MANAGE_SETTINGS = 2,

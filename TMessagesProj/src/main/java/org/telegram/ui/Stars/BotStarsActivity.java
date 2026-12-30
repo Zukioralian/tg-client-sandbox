@@ -1349,4 +1349,8 @@ public static void y(org.telegram.ui.Stars.BotStarsActivity p0, android.content.
         tL_payments_getStarsRevenueAdsAccountUrl.peer = MessagesController.getInstance(this.currentAccount).getInputPeer(this.bot_id);
         ConnectionsManager.getInstance(this.currentAccount).sendRequest(tL_payments_getStarsRevenueAdsAccountUrl, new wd(this, context, (byte) 4));
     }
+
+    public static /* synthetic */ void o(TLRPC.InputCheckPasswordSRP password, BotStarsActivity activity, TwoStepVerificationActivity passwordFragment) {
+        activity.initWithdraw(false, 0, password, passwordFragment);
+    }
 }

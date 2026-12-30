@@ -64,7 +64,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import android.app.Activity;
-import android.os.Parcelable;
 import android.view.View;
 import org.telegram.ui.Opexgram.b04;
 import org.telegram.ui.Opexgram.g33;
@@ -92,8 +91,6 @@ import org.telegram.ui.Opexgram.x93;
 import java.io.Serializable;
 import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.CountrySelectActivity;
-import org.telegram.ui.NewsActivity;
-import org.telegram.ui.NewsLinks;
 import org.webrtc.MediaStreamTrack;
 import org.telegram.ui.Opexgram.tz;
 import org.telegram.ui.Opexgram.w70;
@@ -886,7 +883,7 @@ public class NewsLinks {
         if (user != null) {
             intent.putExtra("name", ContactsController.formatName(user.first_name, user.last_name));
         }
-        ArrayList<? extends Parcelable> arrayList = new ArrayList<>();
+        ArrayList<ContentValues> arrayList = new ArrayList<>();
         ContentValues contentValues = new ContentValues();
         contentValues.put("mimetype", "vnd.android.cursor.item/phone_v2");
         contentValues.put("data1", withCountryCode(str));
@@ -1138,11 +1135,7 @@ public static void L(org.telegram.ui.NewsLinks p0, org.telegram.messenger.Messag
 
 
     public boolean lambda$showLinkMenu$0(MessageObject messageObject, CharacterStyle characterStyle) {
-        OpenListener openListener = this.listener;
-        if (openListener == null || !(characterStyle instanceof ClickableSpan)) {
-            return false;
-        }
-        return ((NewsActivity.FeedList) ((d) openListener).b).onLink(messageObject, (ClickableSpan) characterStyle);
+        return hostOpens(messageObject, characterStyle);
     }
 
 
@@ -1187,7 +1180,8 @@ public static void F(org.telegram.ui.NewsLinks p0, org.telegram.ui.Components.Li
         }
         TLRPC.TL_contacts_resolveUsername tL_contacts_resolveUsername = new TLRPC.TL_contacts_resolveUsername();
         tL_contacts_resolveUsername.username = str;
-        progress.onCancel(new wz0(connectionsManager, connectionsManager.sendRequest(tL_contacts_resolveUsername, new vz((Object) this, (Object) callback2, z, (byte) 11)), (byte) 3));
+        int reqId = connectionsManager.sendRequest(tL_contacts_resolveUsername, new vz((Object) this, (Object) callback2, z, (byte) 11));
+        progress.onCancel(() -> connectionsManager.cancelRequest(reqId, true));
         progress.init();
     }
 }

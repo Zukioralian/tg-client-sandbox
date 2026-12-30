@@ -638,4 +638,14 @@ public static void h(org.telegram.ui.Business.BusinessIntroActivity p0, java.lan
             finishFragment();
         }
     }
+
+    public static /* synthetic */ Boolean f(BusinessIntroActivity owner, View view, Object parent, TLRPC.Document document, Boolean value) {
+        owner.stickerRandom = false;
+        AndroidUtilities.cancelRunOnUIThread(owner.updateRandomStickerRunnable);
+        owner.sticker = document;
+        owner.greetingsView.setSticker(document);
+        ((TextCell) view).setValueSticker(document);
+        owner.checkDone(true, false);
+        return Boolean.TRUE;
+    }
 }

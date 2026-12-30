@@ -53,8 +53,10 @@ public abstract class d1 extends w0 {
     }
 
     public final void i(ByteBuffer byteBuffer) {
-        ds8.f(this.a, byteBuffer);
-        ds8.e(this.b, byteBuffer);
+        byteBuffer.put((byte) this.a);
+        byteBuffer.put((byte) (this.b >>> 16));
+        byteBuffer.put((byte) (this.b >>> 8));
+        byteBuffer.put((byte) this.b);
     }
     protected d1(String str) {
         super(str);

@@ -10,9 +10,11 @@ public abstract class v35 {
     public static final Object b = new Object();
     public static su0 c = null;
 
-    public static long a(Context context) {
+    public static long a(Context context) throws PackageManager.NameNotFoundException {
         PackageManager packageManager = context.getApplicationContext().getPackageManager();
-        return Build.VERSION.SDK_INT >= 33 ? t35.a(packageManager, context).lastUpdateTime : packageManager.getPackageInfo(context.getPackageName(), 0).lastUpdateTime;
+        return Build.VERSION.SDK_INT >= 33
+                ? packageManager.getPackageInfo(context.getPackageName(), PackageManager.PackageInfoFlags.of(0)).lastUpdateTime
+                : packageManager.getPackageInfo(context.getPackageName(), 0).lastUpdateTime;
     }
 
     public static su0 b() {

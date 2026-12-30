@@ -180,38 +180,39 @@ public class GramWalletStorage {
         final SecretPhrase secretPhrase = input == null ? null : input.copy();
         final String key = publicKey == null ? "" : hex(publicKey);
         final long epoch = epoch();
-        WORKER.execute(() -> {
-            String error = null;
-            ArrayList<String> created = new ArrayList<>();
-            Map<String, SecretPhrase> verify = new LinkedHashMap<>();
-            try {
-                lastError = null;
-                if (key.isEmpty() || secretPhrase == null || secretPhrase.isEmpty()) throw new StorageException("INVALID_ARGUMENT");
-                Wallet next;
-                synchronized (LOCK) { checkEpoch(epoch); next = load(); }
-                if (!next.records.isEmpty() && next.userId != userId) throw new StorageException("USER_MISMATCH");
-                next.userId = userId;
-                // Migrating the legacy record is part of the same transaction as the new pair.
-                migrate(next, key, verify, created, epoch);
-                next.records.put(key, encrypt(next, key, secretPhrase, created, epoch));
-                verify.put(key, secretPhrase);
-                next.lastUsage = now();
-                synchronized (LOCK) {
-                    checkEpoch(epoch);
-                    persist(next, verify);
-                    cleanup(next);
-                }
-            } catch (Exception e) {
-                failed(e);
-                error = e instanceof StorageException ? e.getMessage() : STORAGE_BROKEN;
-            } finally {
-                if (secretPhrase != null) secretPhrase.close();
-                for (SecretPhrase value : verify.values()) value.close();
-                cleanupUncommitted(created);
+        WORKER.execute(() -> h(this, key, secretPhrase, epoch, userId, whenDone));
+    }
+
+    public static void h(GramWalletStorage storage, String key, SecretPhrase secretPhrase, long epoch, long userId, Utilities.Callback<String> whenDone) {
+        String error = null;
+        ArrayList<String> created = new ArrayList<>();
+        Map<String, SecretPhrase> verify = new LinkedHashMap<>();
+        try {
+            storage.lastError = null;
+            if (key.isEmpty() || secretPhrase == null || secretPhrase.isEmpty()) throw new StorageException("INVALID_ARGUMENT");
+            Wallet next;
+            synchronized (LOCK) { storage.checkEpoch(epoch); next = storage.load(); }
+            if (!next.records.isEmpty() && next.userId != userId) throw new StorageException("USER_MISMATCH");
+            next.userId = userId;
+            // Migrating the legacy record is part of the same transaction as the new pair.
+            storage.migrate(next, key, verify, created, epoch);
+            next.records.put(key, storage.encrypt(next, key, secretPhrase, created, epoch));
+            verify.put(key, secretPhrase);
+            next.lastUsage = storage.now();
+            synchronized (LOCK) {
+                storage.checkEpoch(epoch);
+                storage.persist(next, verify);
+                storage.cleanup(next);
             }
-            final String result = error;
-            deliver(epoch, whenDone, result);
-        });
+        } catch (Exception e) {
+            storage.failed(e);
+            error = e instanceof StorageException ? e.getMessage() : STORAGE_BROKEN;
+        } finally {
+            if (secretPhrase != null) secretPhrase.close();
+            for (SecretPhrase value : verify.values()) value.close();
+            storage.cleanupUncommitted(created);
+        }
+        storage.deliver(epoch, whenDone, error);
     }
 
     /** The callback borrows the phrase; it is wiped as soon as the callback returns. */

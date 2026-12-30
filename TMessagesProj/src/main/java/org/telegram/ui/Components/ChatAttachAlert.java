@@ -9021,6 +9021,12 @@ public class ChatAttachAlert extends AttachSheetDialog implements NotificationCe
     }
 
     @Override
+    public static void j1(ChatAttachAlert chatAttachAlert, DialogInterface dialogInterface) {
+        chatAttachAlert.confirmationAlertShown = false;
+        if (chatAttachAlert.dismissPrompt == dialogInterface) {
+            chatAttachAlert.dismissPrompt = null;
+        }
+    }
     public void dismiss() {
         if (currentAttachLayout.onDismiss() || isDismissed()) {
             return;

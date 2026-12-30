@@ -5,6 +5,7 @@ import static org.telegram.messenger.AndroidUtilities.dp;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Path;
+import android.graphics.RectF;
 import android.graphics.Region;
 import android.view.View;
 import android.view.ViewGroup;
@@ -134,13 +135,7 @@ public class StoriesListPlaceProvider implements StoryViewer.PlaceProvider {
                     holder.alpha = 1;
                     if (cell.isFail && storiesCell.isExpanded()) {
                         final Path path = new Path();
-                        holder.drawClip = (canvas, bounds, alpha, opening) -> {
-                            if (opening) return;
-                            path.rewind();
-                            final float t = (float) Math.pow(alpha, 2);
-                            path.addCircle(bounds.right + dp(7) - dp(14) * t, bounds.bottom + dp(7) - dp(14) * t, dp(11), Path.Direction.CW);
-                            canvas.clipPath(path, Region.Op.DIFFERENCE);
-                        };
+                        holder.drawClip = (canvas, bounds, alpha, opening) -> b(path, canvas, bounds, alpha, opening);
                     } else {
                         holder.drawClip = null;
                     }
@@ -345,5 +340,15 @@ public class StoriesListPlaceProvider implements StoryViewer.PlaceProvider {
 
     public interface LoadNextInterface {
         void loadNext(boolean forward);
+    }
+
+    public static void b(Path path, Canvas canvas, RectF bounds, float alpha, boolean opening) {
+        if (opening) {
+            return;
+        }
+        path.rewind();
+        final float t = (float) Math.pow(alpha, 2);
+        path.addCircle(bounds.right + dp(7) - dp(14) * t, bounds.bottom + dp(7) - dp(14) * t, dp(11), Path.Direction.CW);
+        canvas.clipPath(path, Region.Op.DIFFERENCE);
     }
 }

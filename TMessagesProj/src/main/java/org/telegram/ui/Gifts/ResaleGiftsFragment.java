@@ -3323,6 +3323,16 @@ public class ResaleGiftsFragment extends BaseFragment implements FactorAnimator.
             }
         }
 
+        public static void q0(SelectGiftSheet owner, Browser.Progress progress, TL_stars.TL_starGiftUnique gift, Boolean status, String error) {
+            progress.end();
+            if (status) {
+                if (owner.onSelect != null) {
+                    owner.onSelect.run(gift);
+                }
+                owner.dismiss();
+            }
+        }
+
         private void buyGift(TL_stars.TL_starGiftUnique gift) {
             final AlertDialog progressDialog = new AlertDialog(getContext(), AlertDialog.ALERT_TYPE_SPINNER);
             progressDialog.showDelayed(400);

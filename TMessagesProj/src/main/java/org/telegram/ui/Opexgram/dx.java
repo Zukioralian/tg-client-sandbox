@@ -247,7 +247,19 @@ public class dx extends m12 {
             ay3Var3 = new ay3();
             pxVar3.r = ay3Var3;
         }
-        ay3Var3.d(this, new zd7(this));
+        ay3Var3.d(this, obj -> {
+            CharSequence text = (CharSequence) obj;
+            if (text != null) {
+                if (k()) {
+                    p(text);
+                }
+                px state = this.b;
+                if (state.q == null) {
+                    state.q = new ay3();
+                }
+                px.f(state.q, null);
+            }
+        });
         px pxVar4 = this.b;
         ay3 ay3Var4 = pxVar4.s;
         if (ay3Var4 == null) {

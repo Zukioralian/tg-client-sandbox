@@ -576,7 +576,7 @@ public final class pe3 implements xc {
                     this.G = t02Var;
                     t(2, elapsedRealtime, t02Var, i12);
                 }
-                r9 = t02Var;
+                r9 = null;
                 if (a(this.x)) {
                     gg ggVar = this.x;
                     t02 t02Var2 = (t02) ggVar.c;
@@ -723,7 +723,7 @@ public final class pe3 implements xc {
             }
         }
         b11 = b3;
-        r9 = 0;
+        r9 = null;
         if (a(this.x)) {
         }
         if (a(this.y)) {

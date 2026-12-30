@@ -1407,4 +1407,9 @@ public static void p0(org.telegram.tgnet.TLRPC.Bool p0, org.telegram.tgnet.TLRPC
     public static boolean z0(TLRPC.InputPeer peer, org.telegram.messenger.MessageObject message) {
         return org.telegram.messenger.MessageObject.peersEqual(peer, message.messageOwner.from_id);
     }
+
+    public static void s0(DeleteMessagesBottomSheet sheet, UniversalAdapter adapter, View view) {
+        sheet.restrictUserCollapsed = !sheet.restrictUserCollapsed;
+        adapter.update(true);
+    }
 }

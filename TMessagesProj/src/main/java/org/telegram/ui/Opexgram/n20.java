@@ -115,7 +115,7 @@ public final /* synthetic */ class n20 implements RequestDelegate {
                 StarsController.W((StarsController) obj4, (MessageObject) obj, (TLRPC.TL_inputInvoiceMessage) obj3, (Runnable) obj2, tLObject, tL_error);
                 break;
             case Maneuver.TYPE_ON_RAMP_SHARP_RIGHT /* 18 */:
-                ((StarsController.GiftsCollections) obj4).lambda$createCollection$3((TL_stars.TL_starGiftCollection) obj, (StarsController.GiftsList) obj3, (Utilities.Callback) obj2, tLObject, tL_error);
+                StarsController.GiftsCollections.d((Utilities.Callback) obj2, tLObject, tL_error, (TL_stars.TL_starGiftCollection) obj, (StarsController.GiftsCollections) obj4, (StarsController.GiftsList) obj3);
                 break;
             case Maneuver.TYPE_ON_RAMP_U_TURN_LEFT /* 19 */:
                 ((StickersAlert) obj4).lambda$new$4(this.c, (TLRPC.TL_messages_getAttachedStickers) obj3, (w15) obj2, tLObject, tL_error);

@@ -83,7 +83,7 @@ public final /* synthetic */ class e32 implements View.OnClickListener {
                 GramWalletTonConnect.u((GramWalletTonConnect.Pending) obj2, (NavBottomSheet) obj, view);
                 break;
             case 8:
-                ((GroupCallActivity.CallEncryptionCell) obj).lambda$new$0((Context) obj2, view);
+                GroupCallActivity.CallEncryptionCell.a((GroupCallActivity.CallEncryptionCell) obj, (Context) obj2, view);
                 break;
             case 9:
                 GroupCallRenderersContainer.e((GroupCallRenderersContainer) obj2, (GroupCallActivity) obj, view);

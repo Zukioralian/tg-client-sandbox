@@ -43377,6 +43377,10 @@ public class TLRPC {
     public static class TL_stickerSet extends StickerSet {
         public static final int constructor = 0x2dd14edc;
 
+        public static PhotoSize a(TL_stickerSet owner, InputSerializedData stream, int constructor, boolean exception) {
+            return PhotoSize.TLdeserialize(0, 0, owner.id, stream, constructor, exception);
+        }
+
         public void readParams(InputSerializedData stream, boolean exception) {
             flags = stream.readInt32(exception);
             archived = hasFlag(flags, FLAG_1);
@@ -43445,6 +43449,10 @@ public class TLRPC {
 
     public static class TL_stickerSet_layer143 extends TL_stickerSet {
         public static final int constructor = 0xd7df217a;
+
+        public static PhotoSize b(TL_stickerSet_layer143 owner, InputSerializedData stream, int constructor, boolean exception) {
+            return PhotoSize.TLdeserialize(0, 0, owner.id, stream, constructor, exception);
+        }
 
         public void readParams(InputSerializedData stream, boolean exception) {
             flags = stream.readInt32(exception);

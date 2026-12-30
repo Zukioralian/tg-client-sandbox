@@ -2821,18 +2821,20 @@ public class GramWallet implements GramWalletStreaming.IGramWalletStreamingSubsc
                         onAddressResponse(info, address, done, response, error), MessagesController.getInstance(currentAccount).webFileDatacenterId, 0);
             },
             done -> {
-                resolveWalletPublicKey(address, publicKey -> {
-                    info.publicKey = publicKey;
-                    if (cachedAddressInfos.get(address) == info) {
-                        updatePreviousWallet(info);
-                        notifyUpdate();
-                    }
-                    done.run();
-                });
+                resolveWalletPublicKey(address, publicKey -> q0(this, info, address, done, publicKey));
             }
         );
 
         return null;
+    }
+
+    public static void q0(GramWallet owner, AddressInfo info, String address, Runnable done, byte[] publicKey) {
+        info.publicKey = publicKey;
+        if (owner.cachedAddressInfos.get(address) == info) {
+            owner.updatePreviousWallet(info);
+            owner.notifyUpdate();
+        }
+        done.run();
     }
 
     public static void t(GramWallet owner, String address, AddressInfo info) {

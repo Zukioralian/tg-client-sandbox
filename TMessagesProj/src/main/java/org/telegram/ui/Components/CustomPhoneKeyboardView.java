@@ -31,6 +31,33 @@ import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.ActionBar.ThemeBind;
 
 public class CustomPhoneKeyboardView extends ViewGroup {
+
+    public static void b(CustomPhoneKeyboardView keyboard, String text, View view) {
+        keyboard.checkFindEditText();
+        if (keyboard.editText == null) {
+            return;
+        }
+        try {
+            keyboard.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP, HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
+        } catch (Exception ignore) {
+        }
+        if (keyboard.editText instanceof EditTextBoldCursor) {
+            ((EditTextBoldCursor) keyboard.editText).setTextWatchersSuppressed(true, false);
+        }
+        Editable editable = keyboard.editText.getText();
+        int selectionEnd = keyboard.editText.getSelectionEnd();
+        int newSelection = selectionEnd == keyboard.editText.length() ? -1 : keyboard.editText.getSelectionStart() + text.length();
+        if (keyboard.editText.getSelectionStart() != -1 && selectionEnd != -1) {
+            keyboard.editText.setText(editable.replace(keyboard.editText.getSelectionStart(), selectionEnd, text));
+            keyboard.editText.setSelection(newSelection == -1 ? keyboard.editText.length() : newSelection);
+        } else {
+            keyboard.editText.setText(text);
+            keyboard.editText.setSelection(keyboard.editText.length());
+        }
+        if (keyboard.editText instanceof EditTextBoldCursor) {
+            ((EditTextBoldCursor) keyboard.editText).setTextWatchersSuppressed(false, true);
+        }
+    }
     public final static int KEYBOARD_HEIGHT_DP = 230;
 
     private final static int SIDE_PADDING = 10, BUTTON_PADDING = 6;

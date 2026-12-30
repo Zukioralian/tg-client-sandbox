@@ -2987,7 +2987,7 @@ public class ActionBarMenuItem extends FrameLayout {
 
 
 public static void n(org.telegram.ui.ActionBar.ActionBarMenuItem p0, boolean p1) {
-        p0.lambda$onTouchEvent$0(p1);
+        p0.runShowMenuFromGesture(p1);
     }
 
 
@@ -2996,7 +2996,7 @@ public static void d(org.telegram.ui.ActionBar.ActionBarMenuItem p0, org.telegra
     }
 
 
-    public /* synthetic */ void lambda$onTouchEvent$0(boolean z) {
+    public /* synthetic */ void runShowMenuFromGesture(boolean z) {
         this.showMenuRunnable = null;
         if (getParent() != null) {
             getParent().requestDisallowInterceptTouchEvent(true);

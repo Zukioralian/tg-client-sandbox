@@ -1148,12 +1148,18 @@ public class UsersSelectActivity extends BaseFragment implements NotificationCen
 
             searchAdapterHelper = new SearchAdapterHelper(false);
             searchAdapterHelper.setAllowGlobalResults(false);
-            searchAdapterHelper.setDelegate((searchId) -> {
-                if (searchRunnable == null && !searchAdapterHelper.isSearchInProgress()) {
-                    emptyView.showProgress(false);
-                }
-                notifyDataSetChanged();
-            });
+            searchAdapterHelper.setDelegate(this::onSearchDataSetChanged);
+        }
+
+        private void onSearchDataSetChanged(int searchId) {
+            if (searchRunnable == null && !searchAdapterHelper.isSearchInProgress()) {
+                emptyView.showProgress(false);
+            }
+            notifyDataSetChanged();
+        }
+
+        public static void b(GroupCreateAdapter owner, int searchId) {
+            owner.onSearchDataSetChanged(searchId);
         }
 
         public void setSearching(boolean value) {

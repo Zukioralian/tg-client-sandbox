@@ -3175,6 +3175,9 @@ public class RichMessageLayout {
             AndroidUtilities.runOnUIThread(longPressRunnable, ViewConfiguration.getLongPressTimeout());
         }
 
+        public static void e(Text text) {
+            text.lambda$scheduleLongPress$2();
+        }
         public /* synthetic */ void lambda$scheduleLongPress$2() {
             longPressRunnable = null;
             if (pressedButtonSpan != null) {
@@ -5002,6 +5005,10 @@ public class RichMessageLayout {
                 return unsupportedBlockDrawable.onTouchEvent(view, event);
             }
             return super.onTouchEvent(event);
+        }
+
+        public static void c(RichMessageLayout root) {
+            lambda$new$0(root);
         }
 
         public static /* synthetic */ void lambda$new$0(RichMessageLayout richMessageLayout) {

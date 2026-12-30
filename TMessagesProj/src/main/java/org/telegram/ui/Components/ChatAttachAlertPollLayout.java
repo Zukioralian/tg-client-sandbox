@@ -156,6 +156,12 @@ public class ChatAttachAlertPollLayout extends ChatAttachAlert.AttachAlertLayout
     public static void i(ChatAttachAlertPollLayout owner, DialogInterface dialog) {
         owner.parentAlert.onDismissPromptCancelled();
     }
+
+    public static void y(ChatAttachAlertPollLayout owner, DialogInterface dialog) {
+        if (owner.discardPrompt == dialog) {
+            owner.discardPrompt = null;
+        }
+    }
     public static void s(Utilities.Callback callback, ChatAttachAlert alert, ArrayList audios, CharSequence caption, boolean notify, int scheduleDate, int repeatPeriod, long effectId, boolean invertMedia, long payStars) {
         if (audios != null && !audios.isEmpty()) {
             callback.run(new PollAttachedMediaMusic((MessageObject) audios.get(0)));
@@ -1410,6 +1416,11 @@ public class ChatAttachAlertPollLayout extends ChatAttachAlert.AttachAlertLayout
         return super.onDismissWithTouchOutside();
     }
 
+    public static void y(ChatAttachAlertPollLayout layout, android.content.DialogInterface dialogInterface) {
+        if (layout.discardPrompt == dialogInterface) {
+            layout.discardPrompt = null;
+        }
+    }
     private boolean checkDiscard() {
         boolean allowDiscard = TextUtils.isEmpty(getFixedString(questionString))
             && TextUtils.isEmpty(getFixedString(descriptionString))

@@ -11,7 +11,7 @@ import com.google.android.gms.tasks.Tasks;
 public abstract class uo8 {
     public static x82 a(Context context, GoogleSignInOptions googleSignInOptions) {
         vy8.h(googleSignInOptions);
-        return new x82(context, pp.a, googleSignInOptions, new h82(new b99((byte) 13), Looper.getMainLooper()));
+        return new x82(context, new ve("Auth.GOOGLE_SIGN_IN_API", new bm2((byte) 9), new ue()), googleSignInOptions, new h82(new b99((byte) 13), Looper.getMainLooper()));
     }
 
     public static Task b(Intent intent) {

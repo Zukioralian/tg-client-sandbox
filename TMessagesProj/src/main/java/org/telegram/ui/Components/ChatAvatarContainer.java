@@ -339,7 +339,6 @@ public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.T
             } else {
                 timeItem.setContentDescription(getString(R.string.AccAutoDeleteTimer));
             }
-
             starBgItem = new ImageView(context);
             starBgItem.setImageResource(R.drawable.star_small_outline);
             ThemeBind.colorFilter(starBgItem, Theme.key_actionBarDefault, resourcesProvider, PorterDuff.Mode.SRC_IN);
@@ -1761,7 +1760,6 @@ public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.T
 
     public int getVisualWidth() {
         float width = 0;
-
         if (titleTextView != null) {
             width = Math.max(width, titleTextView.getExactWidthIncludeDrawables());
         }
@@ -1774,5 +1772,13 @@ public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.T
             width += dp(34);
         }
         return (int) width;
+    }
+
+    public static void g(ChatAvatarContainer container, Theme.ResourcesProvider resourcesProvider, View view) {
+        if (container.secretChatTimer) {
+            container.parentFragment.showDialog(AlertsCreator.createTTLAlert(container.getContext(), container.parentFragment.getCurrentEncryptedChat(), resourcesProvider).create());
+        } else {
+            container.openSetTimer();
+        }
     }
 }

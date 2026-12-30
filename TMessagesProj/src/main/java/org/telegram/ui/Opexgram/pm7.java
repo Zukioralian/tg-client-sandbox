@@ -3,13 +3,13 @@ import java.io.Serializable;
 import java.util.Iterator;
 
 public final class pm7 implements Serializable, Iterable {
-    public static final pm7 c = new pm7(ss7.b);
+    public static final pm7 c = new pm7(new byte[0]);
     public static final cm7 d;
     public int a = 0;
     public final byte[] b;
 
     static {
-        d = yj7.a() ? new do9() : new dc9((byte) 25);
+        d = do8.a() ? new do9() : new dc9((byte) 25);
     }
 
     public pm7(byte[] bArr) {

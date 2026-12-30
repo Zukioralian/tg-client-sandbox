@@ -484,6 +484,12 @@ public class LimitReachedBottomSheet extends BottomSheetWithRecyclerListView imp
         dialog.dismiss();
     }
 
+    public static void D0(LimitReachedBottomSheet sheet, android.content.DialogInterface dialogInterface) {
+        sheet.lockInvalidation = false;
+        sheet.limitPreviewView.invalidationEnabled = true;
+        sheet.premiumButtonView.invalidate();
+        sheet.limitPreviewView.invalidate();
+    }
     public void onViewCreated(FrameLayout containerView) {
         super.onViewCreated(containerView);
         Context context = containerView.getContext();

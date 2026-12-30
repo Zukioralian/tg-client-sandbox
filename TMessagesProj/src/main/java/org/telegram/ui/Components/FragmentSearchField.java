@@ -52,6 +52,26 @@ import java.util.HashSet;
 
 @SuppressLint("ViewConstructor")
 public class FragmentSearchField extends FrameLayout implements FactorAnimator.Target, Theme.Colorable {
+
+    public static void b(FragmentSearchField field, ActionBarMenuItem.SearchFilterView searchFilterView, View view) {
+        int index = field.currentSearchFilters.indexOf(searchFilterView.getFilter());
+        if (field.selectedFilterIndex != index) {
+            field.selectedFilterIndex = index;
+            field.onFiltersChanged();
+            return;
+        }
+        if (searchFilterView.getFilter().removable) {
+            if (!searchFilterView.isSelectedForDelete()) {
+                searchFilterView.setSelectedForDelete(true);
+            } else {
+                FiltersView.MediaFilterData filterToRemove = searchFilterView.getFilter();
+                field.removeSearchFilter(filterToRemove);
+                if (field.searchFiltersListener != null) {
+                    field.searchFiltersListener.onSearchFilterCleared(filterToRemove);
+                }
+            }
+        }
+    }
     private static final int ANIMATOR_ID_CLOSE_BUTTON_VISIBLE = 0;
     private static final int ANIMATOR_ID_SEARCH_ICON_VISIBLE = 1;
     private static final int ANIMATOR_ID_SEARCH_FILTERS_WIDTH = 2;

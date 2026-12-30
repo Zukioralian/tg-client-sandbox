@@ -20,6 +20,7 @@ import androidx.webkit.JavaScriptReplyProxy;
 import androidx.webkit.WebMessageCompat;
 import androidx.webkit.WebViewCompat;
 import androidx.webkit.WebViewFeature;
+import androidx.webkit.internal.JavaScriptReplyProxyImpl;
 
 import org.json.JSONObject;
 import org.telegram.messenger.AndroidUtilities;
@@ -27,6 +28,8 @@ import org.telegram.messenger.ApplicationLoader;
 import org.telegram.messenger.FileLog;
 import org.telegram.ui.Components.ForegroundDetector;
 import org.telegram.ui.Opexgram.eo2;
+import org.telegram.ui.Opexgram.fo2;
+import org.telegram.ui.Opexgram.j47;
 
 import java.io.ByteArrayInputStream;
 import java.io.InputStream;
@@ -577,6 +580,30 @@ public final class WebProxyTransport implements ForegroundDetector.Listener {
                 && bridgePath.equals(value.getPath());
     }
 
+    private static final class BridgeReplyProxy extends JavaScriptReplyProxyImpl {
+        final fo2 source;
+
+        BridgeReplyProxy(fo2 source) {
+            super(source.a);
+            this.source = source;
+        }
+    }
+
+    public static void a(WebProxyTransport owner, WebView view, j47 message, Uri origin, boolean isMainFrame, fo2 proxy) {
+        owner.onWebMessage(view, message, origin, isMainFrame, proxy);
+    }
+
+    private void onWebMessage(WebView view, j47 message, Uri origin, boolean isMainFrame, eo2 proxy) {
+        // Keep the accepted frame's identity even if another frame sends a message.
+        JavaScriptReplyProxy source;
+        synchronized (lock) {
+            source = replyProxy instanceof BridgeReplyProxy && ((BridgeReplyProxy) replyProxy).source == proxy
+                    ? replyProxy : new BridgeReplyProxy((fo2) proxy);
+        }
+        WebMessageCompat payload = message.c ? new WebMessageCompat(message.b) : new WebMessageCompat(message.a);
+        onWebMessage(view, payload, origin, isMainFrame, source);
+    }
+
     private void onWebMessage(
             WebView sourceView,
             WebMessageCompat message,
@@ -661,10 +688,11 @@ public final class WebProxyTransport implements ForegroundDetector.Listener {
         owner.onBase64BridgeTimeout(sourceView, sourceReplyProxy);
     }
 
-    // The DEX and AndroidX proxy types are distinct; the timeout checks identity only.
     private void onBase64BridgeTimeout(WebView sourceView, Object sourceReplyProxy) {
         synchronized (lock) {
-            if (stopped || webView != sourceView || replyProxy != sourceReplyProxy || bridgeReady) {
+            boolean sameProxy = replyProxy == sourceReplyProxy || (replyProxy instanceof BridgeReplyProxy
+                    && ((BridgeReplyProxy) replyProxy).source == sourceReplyProxy);
+            if (stopped || webView != sourceView || !sameProxy || bridgeReady) {
                 return;
             }
         }

@@ -602,6 +602,10 @@ public final class FeedTelemetry {
      * than an hour (a timed one by its end) is dropped before every send.
      */
     public static final class Outbox {
+        public static void a(Outbox outbox, int sent, ArrayList<Event> batch, int result) {
+            outbox.done(sent, batch, result);
+        }
+
         public static void c(Outbox outbox, int generation, Runnable callback, ArrayList batch) {
             if (generation == outbox.generation && outbox.sending && callback != null) {
                 callback.run();

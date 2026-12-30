@@ -111,7 +111,6 @@ import org.telegram.ui.Opexgram.g73;
 import org.telegram.ui.Opexgram.gt1;
 import org.telegram.ui.Opexgram.ht1;
 import org.telegram.ui.Opexgram.l77;
-import org.telegram.ui.Opexgram.m33;
 import org.telegram.ui.Opexgram.ml2;
 import org.telegram.ui.Opexgram.nv1;
 import org.telegram.ui.Opexgram.of4;
@@ -776,13 +775,7 @@ public class ContactsActivity extends BaseFragment implements FactorAnimator.Tar
         if (!createSecretChat && !returnAsResult) {
             floatingButton = new FragmentFloatingButton(context, resourceProvider);
             contentView.addView(floatingButton, FragmentFloatingButton.createDefaultLayoutParams());
-            floatingButton.setOnClickListener(v -> {
-                if (MessagesController.getInstance(currentAccount).isFrozen()) {
-                    AccountFrozenAlert.show(currentAccount);
-                    return;
-                }
-                new NewContactBottomSheet(ContactsActivity.this, getContext()).show();
-            });
+            floatingButton.setOnClickListener(v -> i(this, v));
 
             floatingButton.setAnimation(R.raw.write_contacts_fab_icon, 44);
             floatingButton.imageView.getAnimatedDrawable().setCurrentFrame(floatingButton.imageView.getAnimatedDrawable().getFramesCount() - 1);
@@ -1535,7 +1528,7 @@ public static void h(org.telegram.ui.ContactsActivity p0, int p1, android.view.V
                 }
             }
             Object item = searchAdapter.getItem(i2);
-            if (!this.selectedContacts.i() && (view instanceof ProfileSearchCell)) {
+            if (!this.selectedContacts.isEmpty() && (view instanceof ProfileSearchCell)) {
                 ProfileSearchCell profileSearchCell = (ProfileSearchCell) view;
                 if (profileSearchCell.getUser() == null || !profileSearchCell.getUser().contact) {
                     return;
@@ -1573,8 +1566,7 @@ public static void h(org.telegram.ui.ContactsActivity p0, int p1, android.view.V
                 MessagesStorage.getInstance(this.currentAccount).putUsersAndChats(arrayList, null, false, true);
             }
             if (this.returnAsResult) {
-                m33 m33Var = this.ignoreUsers;
-                if (m33Var == null || m33Var.h(user.id) < 0) {
+                if (this.ignoreUsers == null || this.ignoreUsers.indexOfKey(user.id) < 0) {
                     didSelectResult(user, true, null);
                     return;
                 }
@@ -1617,7 +1609,7 @@ public static void h(org.telegram.ui.ContactsActivity p0, int p1, android.view.V
             }
             return;
         }
-        if (!this.selectedContacts.i() && (view instanceof UserCell)) {
+        if (!this.selectedContacts.isEmpty() && (view instanceof UserCell)) {
             showOrUpdateActionMode((UserCell) view);
             return;
         }
@@ -1642,8 +1634,7 @@ public static void h(org.telegram.ui.ContactsActivity p0, int p1, android.view.V
             }
             TLRPC.User user2 = (TLRPC.User) item2;
             if (this.returnAsResult) {
-                m33 m33Var2 = this.ignoreUsers;
-                if (m33Var2 == null || m33Var2.h(user2.id) < 0) {
+                if (this.ignoreUsers == null || this.ignoreUsers.indexOfKey(user2.id) < 0) {
                     didSelectResult(user2, true, null);
                     return;
                 }
@@ -1724,6 +1715,15 @@ public static void l(org.telegram.ui.ContactsActivity p0, org.telegram.tgnet.TLR
 
 public static void m(org.telegram.ui.ContactsActivity p0, org.telegram.tgnet.TLRPC.User p1, java.lang.String p2, org.telegram.ui.ActionBar.AlertDialog p3, int p4) {
         p0.lambda$didSelectResult$8(p1, p2, p3, p4);
+    }
+
+
+public static void i(org.telegram.ui.ContactsActivity p0, android.view.View p1) {
+        if (MessagesController.getInstance(p0.currentAccount).isFrozen()) {
+            AccountFrozenAlert.show(p0.currentAccount);
+            return;
+        }
+        new NewContactBottomSheet(p0, p0.getContext()).show();
     }
 
 

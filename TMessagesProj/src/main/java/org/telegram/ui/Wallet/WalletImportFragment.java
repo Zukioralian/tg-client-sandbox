@@ -333,32 +333,28 @@ public class WalletImportFragment extends BaseFragment {
             final BaseFragment previousFragment = getParentLayout() != null && getParentLayout().getFragmentStack().size() > 1
                     ? getParentLayout().getFragmentStack().get(getParentLayout().getFragmentStack().size() - 2)
                     : null;
-            wallet.importWallet(phrase, error -> {
-                importButton.setLoading(false);
-                if ("WRONG_CONTRACT".equalsIgnoreCase(error) || "INVALID_PHRASE".equalsIgnoreCase(error)) {
-                    new AlertDialog.Builder(getContext(), getResourceProvider())
-                            .setTitle(LocaleController.getString(R.string.WalletInvalidRecoveryPhrase))
-                            .setMessage(LocaleController.getString(R.string.WalletInvalidRecoveryPhraseInfo))
-                            .setPositiveButton(LocaleController.getString(R.string.WalletOK), null)
-                            .show();
-                    return;
-                } else if (error != null) {
-                    BulletinFactory.of(this).showForError(error);
-                    return;
-                }
-                if (wipe && !TextUtils.isEmpty(pastAddress) && !TextUtils.equals(pastAddress, wallet.getAddress())) {
-                    new GramWalletStorage(getContext(), currentAccount, pastAddress).wipe();
-                }
-                AndroidUtilities.runOnUIThread(() -> {
-                    if (previousFragment instanceof WalletActivity && BulletinFactory.canShowBulletin(previousFragment)) {
-                        BulletinFactory.of(previousFragment)
-                                .createSimpleBulletin(R.raw.contact_check, LocaleController.getString(R.string.WalletImported), LocaleController.getString(R.string.WalletImportedInfo))
-                                .show();
-                    }
-                    finishFragment();
-                }, 300);
-            });
+            wallet.importWallet(phrase, error -> e(this, pastAddress, wallet, previousFragment, error));
         }
+    }
+
+    public static void e(WalletImportFragment owner, String pastAddress, GramWallet wallet, BaseFragment previousFragment, String error) {
+        owner.importButton.setLoading(false);
+        if ("WRONG_CONTRACT".equalsIgnoreCase(error) || "INVALID_PHRASE".equalsIgnoreCase(error)) {
+            new AlertDialog.Builder(owner.getContext(), owner.getResourceProvider())
+                    .setTitle(LocaleController.getString(R.string.WalletInvalidRecoveryPhrase))
+                    .setMessage(LocaleController.getString(R.string.WalletInvalidRecoveryPhraseInfo))
+                    .setPositiveButton(LocaleController.getString(R.string.WalletOK), null)
+                    .show();
+            return;
+        }
+        if (error != null) {
+            BulletinFactory.of(owner).showForError(error);
+            return;
+        }
+        if (owner.wipe && !TextUtils.isEmpty(pastAddress) && !TextUtils.equals(pastAddress, wallet.getAddress())) {
+            new GramWalletStorage(owner.getContext(), owner.currentAccount, pastAddress).wipe();
+        }
+        AndroidUtilities.runOnUIThread(() -> owner.lambda$onImportPressed$8(previousFragment), 300);
     }
 
     public static CharSequence formatAddressTwoLines(String address) {

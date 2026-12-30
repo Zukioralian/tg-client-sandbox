@@ -123,6 +123,50 @@ public class ChatAttachAlertLocationLayout extends ChatAttachAlert.AttachAlertLa
         owner.parentAlert.dismiss(true);
     }
 
+    public static void r(ChatAttachAlertLocationLayout owner, ChatActivity chatActivity,
+            TLRPC.TL_messageMediaVenue venue, Theme.ResourcesProvider resourcesProvider, Long payStars) {
+        if (chatActivity != null && chatActivity.isInScheduleMode()) {
+            AlertsCreator.createScheduleDatePickerDialog(owner.getParentActivity(), chatActivity.getDialogId(),
+                    (notify, scheduleDate, scheduleRepeatPeriod) -> {
+                        owner.delegate.didSelectLocation(venue, owner.locationType, notify, scheduleDate, 0L);
+                        owner.parentAlert.dismiss(true);
+                    }, resourcesProvider);
+        } else {
+            owner.delegate.didSelectLocation(venue, owner.locationType, true, 0, 0L);
+            owner.parentAlert.dismiss(true);
+        }
+    }
+
+    public static void s(ChatAttachAlertLocationLayout owner, ChatActivity chatActivity,
+            TLRPC.TL_messageMediaGeo location, Theme.ResourcesProvider resourcesProvider, Long payStars) {
+        if (chatActivity != null && chatActivity.isInScheduleMode()) {
+            AlertsCreator.createScheduleDatePickerDialog(owner.getParentActivity(), chatActivity.getDialogId(),
+                    (notify, scheduleDate, scheduleRepeatPeriod) -> {
+                        owner.delegate.didSelectLocation(location, owner.locationType, notify, scheduleDate, payStars);
+                        owner.parentAlert.dismiss(true);
+                    }, resourcesProvider);
+        } else {
+            owner.delegate.didSelectLocation(location, owner.locationType, true, 0, payStars);
+            owner.parentAlert.dismiss(true);
+        }
+    }
+
+    public static void v(ChatAttachAlertLocationLayout owner, Theme.ResourcesProvider resourcesProvider, View view) {
+        Activity activity = owner.getParentActivity();
+        if (activity != null && Build.VERSION.SDK_INT >= 23
+                && activity.checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+            AlertsCreator.createLocationRequiredDialog(owner.getParentActivity(), true).show();
+            return;
+        }
+        if (owner.myLocation != null && owner.map != null) {
+            ThemeBind.colorFilter(owner.locationButton, Theme.key_location_actionActiveIcon, resourcesProvider, PorterDuff.Mode.MULTIPLY);
+            owner.locationButton.setTag(Theme.key_location_actionActiveIcon);
+            owner.adapter.setCustomLocation(null);
+            owner.userLocationMoved = false;
+            owner.animateMapCamera(ApplicationLoader.getMapsProvider().newCameraUpdateLatLng(
+                    new IMapsProvider.LatLng(owner.myLocation.getLatitude(), owner.myLocation.getLongitude())));
+        }
+    }
     private ImageView locationButton;
     private ActionBarMenuItem mapTypeButton;
     private LinearLayout emptyView;

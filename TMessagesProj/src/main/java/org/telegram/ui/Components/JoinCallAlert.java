@@ -811,6 +811,16 @@ public class JoinCallAlert extends BottomSheet {
     }
 
 
+    public /* synthetic */ void lambda$new$7(JoinCallAlertDelegate joinCallAlertDelegate, View view) {
+        TLRPC.InputPeer peer = MessagesController.getInstance(currentAccount).getInputPeer(MessageObject.getPeerId(selectedPeer));
+        if (currentType != TYPE_DISPLAY) {
+            selectAfterDismiss = peer;
+        } else if (selectedPeer != currentPeer) {
+            joinCallAlertDelegate.didSelectChat(peer, chats.size() > 1, false, false);
+        }
+        dismiss();
+    }
+
         public /* synthetic */ void lambda$new$8(View view) {
         this.selectAfterDismiss = MessagesController.getInstance(this.currentAccount).getInputPeer(MessageObject.getPeerId(this.selectedPeer));
         this.schedule = true;

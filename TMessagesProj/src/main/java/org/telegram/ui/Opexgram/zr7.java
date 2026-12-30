@@ -108,6 +108,14 @@ public final class zr7 extends yv {
         }, new ad5(this, k01Var, l01Var, false, (byte) 6));
     }
 
+    final void H(zd7 callback, g0 result) {
+        super.c(callback, result);
+    }
+
+    final void G(k01 callback, l01 result) {
+        super.a(callback, result);
+    }
+
     @Override // yv, xv
     public final kw b(Activity activity, jw jwVar) {
         int i = 0;

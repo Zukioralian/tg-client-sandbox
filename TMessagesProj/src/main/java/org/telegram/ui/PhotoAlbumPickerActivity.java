@@ -650,6 +650,38 @@ public class PhotoAlbumPickerActivity extends BaseFragment implements Notificati
         picker.loading = false;
     }
 
+    public static /* synthetic */ boolean lambda$createView$1(View view, MotionEvent event) {
+        return true;
+    }
+
+    public static /* synthetic */ boolean lambda$createView$2(View view, MotionEvent event) {
+        return true;
+    }
+
+    public /* synthetic */ void lambda$createView$3(boolean notify, int scheduleDate, int scheduleRepeatPeriod) {
+        sendSelectedPhotos(selectedPhotos, selectedPhotosOrder, notify, scheduleDate);
+        finishFragment();
+    }
+
+    public /* synthetic */ void lambda$createView$5(KeyEvent event) {
+        if (event.getKeyCode() == KeyEvent.KEYCODE_BACK && event.getRepeatCount() == 0 && sendPopupWindow != null && sendPopupWindow.isShowing()) {
+            sendPopupWindow.dismiss();
+        }
+    }
+
+    public /* synthetic */ void lambda$createView$6(boolean notify, int scheduleDate, int scheduleRepeatPeriod) {
+        sendSelectedPhotos(selectedPhotos, selectedPhotosOrder, notify, scheduleDate);
+        finishFragment();
+    }
+
+    public /* synthetic */ boolean lambda$onFragmentCreate$0(MediaController.PhotoEntry photoEntry) {
+        return selectedPhotos.containsValue(photoEntry);
+    }
+
+    public static /* synthetic */ boolean lambda$onGalleryUpdate$9(PhotoAlbumPickerActivity picker, MediaController.PhotoEntry photoEntry) {
+        return picker.selectedPhotos.containsValue(photoEntry);
+    }
+
     @Override
     public boolean onBackPressed(boolean invoked) {
         if (commentTextView != null && commentTextView.isPopupShowing()) {

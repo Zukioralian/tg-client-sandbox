@@ -2127,6 +2127,9 @@ public class StickersAlert extends BottomSheet implements NotificationCenter.Not
         containerView.invalidate();
     }
 
+    public static void h1(StickersAlert alert, android.content.DialogInterface dialogInterface) {
+        alert.masterDismissListener.run();
+    }
     private void hidePreview() {
         AnimatorSet animatorSet = new AnimatorSet();
         animatorSet.playTogether(ObjectAnimator.ofFloat(stickerPreviewLayout, View.ALPHA, 0.0f));

@@ -309,25 +309,27 @@ public class DialogCacheBottomSheet extends BottomSheetWithRecyclerListView {
 
     private void createButton() {
         button = new CacheControlActivity.ClearCacheButton(getContext());
-        button.button.setOnClickListener(v -> {
-            AlertDialog.Builder builder = new AlertDialog.Builder(getContext());
-            builder.setTitle(LocaleController.getString(R.string.ClearCache));
-            builder.setMessage(LocaleController.getString(R.string.ClearCacheForChat));
-            builder.setNegativeButton(LocaleController.getString(R.string.Cancel), (di, which) -> {
-                dismiss();
-            });
-            builder.setPositiveButton(LocaleController.getString(R.string.Clear), (di, which) -> {
-                dismiss();
-                cacheDelegate.cleanupDialogFiles(entities, clearViewData, cacheModel);
-            });
-            AlertDialog alertDialog = builder.create();
-            alertDialog.show();
-            alertDialog.redPositive();
-        });
+        button.button.setOnClickListener(v -> o0(this, v));
         if (circleDiagramView != null) {
             long totalSize = circleDiagramView.calculateSize();
             button.setSize(true, totalSize);
         }
+    }
+
+    public static /* synthetic */ void o0(DialogCacheBottomSheet dialogCacheBottomSheet, View view) {
+        AlertDialog.Builder builder = new AlertDialog.Builder(dialogCacheBottomSheet.getContext());
+        builder.setTitle(LocaleController.getString(R.string.ClearCache));
+        builder.setMessage(LocaleController.getString(R.string.ClearCacheForChat));
+        builder.setNegativeButton(LocaleController.getString(R.string.Cancel), (di, which) -> {
+            dialogCacheBottomSheet.dismiss();
+        });
+        builder.setPositiveButton(LocaleController.getString(R.string.Clear), (di, which) -> {
+            dialogCacheBottomSheet.dismiss();
+            dialogCacheBottomSheet.cacheDelegate.cleanupDialogFiles(dialogCacheBottomSheet.entities, dialogCacheBottomSheet.clearViewData, dialogCacheBottomSheet.cacheModel);
+        });
+        AlertDialog alertDialog = builder.create();
+        alertDialog.show();
+        alertDialog.redPositive();
     }
 
     public interface Delegate {

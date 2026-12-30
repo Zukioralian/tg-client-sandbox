@@ -468,58 +468,54 @@ public class DialogsBotsAdapter extends UniversalAdapter {
 
         private void loadCache(Runnable whenDone) {
             final MessagesStorage storage = MessagesStorage.getInstance(currentAccount);
-            storage.getStorageQueue().postRunnable(() -> {
-                long time = 0;
-                String offset = null;
-                final ArrayList<TLRPC.User> users = new ArrayList<>();
-                final ArrayList<Long> userIds = new ArrayList<>();
+            storage.getStorageQueue().postRunnable(() -> g(this, storage, whenDone));
+        }
 
-                final SQLiteDatabase db = storage.getDatabase();
-                SQLiteCursor cursor = null;
-                try {
-                    cursor = db.queryFinalized("SELECT uid, time, offset FROM popular_bots ORDER BY pos");
-                    while (cursor.next()) {
-                        userIds.add(cursor.longValue(0));
-                        time = Math.max(time, cursor.longValue(1));
-                        offset = cursor.stringValue(2);
-                    }
-                    cursor.dispose();
-                    ArrayList<TLRPC.User> usersByIds = storage.getUsers(userIds);
-                    if (usersByIds != null) {
-                        for (long userId : userIds) {
-                            TLRPC.User user = null;
-                            for (TLRPC.User u : usersByIds) {
-                                if (u != null && u.id == userId) {
-                                    user = u;
-                                    break;
-                                }
-                            }
-                            if (user != null) {
+        public static void g(PopularBots owner, MessagesStorage storage, Runnable whenDone) {
+            long time = 0;
+            String offset = null;
+            final ArrayList<TLRPC.User> users = new ArrayList<>();
+            final ArrayList<Long> userIds = new ArrayList<>();
+
+            final SQLiteDatabase db = storage.getDatabase();
+            SQLiteCursor cursor = null;
+            try {
+                cursor = db.queryFinalized("SELECT uid, time, offset FROM popular_bots ORDER BY pos");
+                while (cursor.next()) {
+                    userIds.add(cursor.longValue(0));
+                    time = Math.max(time, cursor.longValue(1));
+                    offset = cursor.stringValue(2);
+                }
+                cursor.dispose();
+                ArrayList<TLRPC.User> usersByIds = storage.getUsers(userIds);
+                if (usersByIds != null) {
+                    for (long userId : userIds) {
+                        for (TLRPC.User user : usersByIds) {
+                            if (user != null && user.id == userId) {
                                 users.add(user);
+                                break;
                             }
                         }
                     }
-                } catch (Exception e) {
-                    FileLog.e(e);
-                } finally {
-                    if (cursor != null) {
-                        cursor.dispose();
-                    }
                 }
+            } catch (Exception e) {
+                FileLog.e(e);
+            } finally {
+                if (cursor != null) {
+                    cursor.dispose();
+                }
+            }
 
-                final long finalTime = time;
-                final String finalOffset = offset;
-                AndroidUtilities.runOnUIThread(() -> {
-                    MessagesController.getInstance(currentAccount).putUsers(users, true);
-
-                    bots.addAll(users);
-                    this.cacheTime = finalTime;
-                    this.lastOffset = finalOffset;
-                    this.endReached = TextUtils.isEmpty(finalOffset);
-                    this.cacheLoaded = true;
-
-                    whenDone.run();
-                });
+            final long finalTime = time;
+            final String finalOffset = offset;
+            AndroidUtilities.runOnUIThread(() -> {
+                MessagesController.getInstance(owner.currentAccount).putUsers(users, true);
+                owner.bots.addAll(users);
+                owner.cacheTime = finalTime;
+                owner.lastOffset = finalOffset;
+                owner.endReached = TextUtils.isEmpty(finalOffset);
+                owner.cacheLoaded = true;
+                whenDone.run();
             });
         }
 

@@ -143,19 +143,21 @@ public final /* synthetic */ class g33 implements Runnable {
                     int i4 = 0;
                     while (i4 < arrayList2.size()) {
                         hx2 hx2Var = (hx2) arrayList2.get(i4);
-                        if (hx2Var != null) {
-                            try {
-                                bitmap = (Bitmap) lo8.a(hx2Var);
+                bitmap = null;
+                if (hx2Var != null) {
+                    try {
+                        bitmap = (Bitmap) lo8.a(hx2Var);
                             } catch (CancellationException | ExecutionException e2) {
                                 synchronized (ak7.a) {
                                     Log.d("MediaSessionLegacyStub", ak7.a("Failed to get bitmap", e2));
                                 }
                             }
-                            zd3 zd3Var = (zd3) arrayList.get(i4);
+                        }
+                        zd3 zd3Var = (zd3) arrayList.get(i4);
                             int i5 = yt2.a;
-                            String str = !zd3Var.a.equals("") ? null : zd3Var.a;
+                            String str = zd3Var.a.isEmpty() ? null : zd3Var.a;
                             he3 he3Var = zd3Var.d;
-                            Bitmap bitmap3 = bitmap == null ? bitmap : bitmap2;
+                            Bitmap bitmap3 = bitmap;
                             bundle = he3Var.K;
                             CharSequence charSequence3 = he3Var.a;
                             CharSequence charSequence4 = he3Var.g;
@@ -327,53 +329,10 @@ public final /* synthetic */ class g33 implements Runnable {
                                 charSequence4 = charSequenceArr[2];
                                 bundle5 = bundle4;
                             }
-                            arrayList3.add(new li3(new hd3(str, charSequence, charSequence5, charSequence4, bitmap3, he3Var.n, bundle5, zd3Var.f.a), i4 != -1 ? -1L : i4));
+                            arrayList3.add(new li3(new hd3(str, charSequence, charSequence5, charSequence4, bitmap3, he3Var.n, bundle5, zd3Var.f.a), i4 == -1 ? -1L : i4));
                             i4++;
                             i3 = i6;
                             bitmap2 = null;
-                        }
-                        bitmap = bitmap2;
-                        zd3 zd3Var2 = (zd3) arrayList.get(i4);
-                        int i52 = yt2.a;
-                        if (!zd3Var2.a.equals("")) {
-                        }
-                        he3 he3Var2 = zd3Var2.d;
-                        if (bitmap == null) {
-                        }
-                        bundle = he3Var2.K;
-                        CharSequence charSequence32 = he3Var2.a;
-                        CharSequence charSequence42 = he3Var2.g;
-                        CharSequence charSequence52 = he3Var2.f;
-                        sj2Var = he3Var2.L;
-                        Integer num22 = he3Var2.J;
-                        Integer num32 = he3Var2.q;
-                        int i62 = i3;
-                        if (bundle != null) {
-                        }
-                        bundle2 = bundle;
-                        if (num32 != null) {
-                        }
-                        if (num22 == null) {
-                        }
-                        if (i == 0) {
-                        }
-                        if (bundle2 == null) {
-                        }
-                        Bundle bundle62 = bundle2;
-                        if (i == 0) {
-                        }
-                        if (i2 != 0) {
-                        }
-                        bundle3 = bundle62;
-                        if (!sj2Var.isEmpty()) {
-                        }
-                        charSequence = he3Var2.e;
-                        if (charSequence == null) {
-                        }
-                        arrayList3.add(new li3(new hd3(str, charSequence, charSequence52, charSequence42, bitmap3, he3Var2.n, bundle5, zd3Var2.f.a), i4 != -1 ? -1L : i4));
-                        i4++;
-                        i3 = i62;
-                        bitmap2 = null;
                     }
                     ((pj3) nj3Var.e).o.J(arrayList3);
                     return;

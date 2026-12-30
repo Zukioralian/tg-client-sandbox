@@ -76,6 +76,18 @@ public abstract class rj4 {
         return sharedPreferences;
     }
 
+    public static void d(int style) {
+        if (style != 0 && style != 1 && style != 2) {
+            style = 1;
+        }
+        c();
+        if (g != style) {
+            g = style;
+            b().putInt("menu_style", style);
+            a();
+        }
+    }
+
     public static void e() {
         c();
         e = true;

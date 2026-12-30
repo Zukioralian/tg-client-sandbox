@@ -8838,35 +8838,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
                 if (res instanceof TLRPC.Updates) {
                     MessagesController.getInstance(currentAccount).processUpdates((TLRPC.Updates) res, false);
                 }
-                AndroidUtilities.runOnUIThread(() -> {
-                    if (done != null) {
-                        done.run(err);
-                    }
-                    BaseFragment lastFragment = LaunchActivity.getSafeLastFragment();
-                    if (lastFragment != null) {
-                        if (res instanceof TLRPC.Updates) {
-                            if (dialogId >= 0 && fromDialogId >= 0) {
-                                ChatActivity chat = ChatActivity.of(dialogId);
-                                chat.whenFullyVisible(() -> {
-                                    BulletinFactory.of(chat)
-                                        .createSimpleBulletin(R.raw.forward, getString(R.string.Gift2TransferredTitle), AndroidUtilities.replaceTags(formatString(R.string.Gift2TransferredText, getGiftName(), DialogObject.getShortName(dialogId))))
-                                        .ignoreDetach()
-                                        .show();
-                                });
-                                lastFragment.presentFragment(chat);
-                            } else {
-                                BulletinFactory.of(lastFragment)
-                                    .createSimpleBulletin(R.raw.forward, getString(R.string.Gift2TransferredTitle), AndroidUtilities.replaceTags(formatString(R.string.Gift2TransferredText, getGiftName(), DialogObject.getShortName(dialogId))))
-                                    .ignoreDetach()
-                                    .show();
-                            }
-                        } else {
-                            BulletinFactory.of(lastFragment).showForError(err);
-                        }
-                    }
-                    StarsController.getInstance(currentAccount).invalidateProfileGifts(dialogId);
-                    StarsController.getInstance(currentAccount).invalidateProfileGifts(fromDialogId);
-                });
+                AndroidUtilities.runOnUIThread(() -> r3(dialogId, fromDialogId, done, res, err, this));
             });
         } else {
 
@@ -13422,6 +13394,34 @@ public static void L4(org.telegram.ui.StatisticActivity p0, long p1) {
         }
     }
 
+
+    public static void r3(long dialogId, long fromDialogId, Utilities.Callback<TLRPC.TL_error> done, TLObject response, TLRPC.TL_error error, StarGiftSheet owner) {
+        if (done != null) {
+            done.run(error);
+        }
+        BaseFragment lastFragment = LaunchActivity.getSafeLastFragment();
+        if (lastFragment != null) {
+            if (response instanceof TLRPC.Updates) {
+                if (dialogId >= 0 && fromDialogId >= 0) {
+                    ChatActivity chat = ChatActivity.of(dialogId);
+                    chat.whenFullyVisible(() -> BulletinFactory.of(chat)
+                        .createSimpleBulletin(R.raw.forward, getString(R.string.Gift2TransferredTitle), AndroidUtilities.replaceTags(formatString(R.string.Gift2TransferredText, owner.getGiftName(), DialogObject.getShortName(dialogId))))
+                        .ignoreDetach()
+                        .show());
+                    lastFragment.presentFragment(chat);
+                } else {
+                    BulletinFactory.of(lastFragment)
+                        .createSimpleBulletin(R.raw.forward, getString(R.string.Gift2TransferredTitle), AndroidUtilities.replaceTags(formatString(R.string.Gift2TransferredText, owner.getGiftName(), DialogObject.getShortName(dialogId))))
+                        .ignoreDetach()
+                        .show();
+                }
+            } else {
+                BulletinFactory.of(lastFragment).showForError(error);
+            }
+        }
+        StarsController.getInstance(owner.currentAccount).invalidateProfileGifts(dialogId);
+        StarsController.getInstance(owner.currentAccount).invalidateProfileGifts(fromDialogId);
+    }
 
     public /* synthetic */ void lambda$doTransfer$208(Utilities.Callback callback, long j, long j2, TLObject tLObject, TLRPC.TL_error tL_error) {
         if (tLObject instanceof TLRPC.Updates) {

@@ -206,10 +206,10 @@ public final class ad5 implements Runnable {
                 a();
                 return;
             case 5:
-                super/*yv*/.c((zd7) this.c, (g0) this.d);
+                ((zr7) this.b).H((zd7) this.c, (g0) this.d);
                 return;
             case 6:
-                super/*yv*/.a((k01) this.c, (l01) this.d);
+                ((zr7) this.b).G((k01) this.c, (l01) this.d);
                 return;
             case 7:
                 b();

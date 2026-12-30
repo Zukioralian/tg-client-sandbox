@@ -1147,11 +1147,13 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
         }
     }
 
-    AudioManager.OnAudioFocusChangeListener audioRecordFocusChangedListener = focusChange -> {
+    AudioManager.OnAudioFocusChangeListener audioRecordFocusChangedListener = this::onAudioRecordFocusChange;
+
+    public void onAudioRecordFocusChange(int focusChange) {
         if (focusChange != AudioManager.AUDIOFOCUS_GAIN) {
             hasRecordAudioFocus = false;
         }
-    };
+    }
 
     public final static int VIDEO_BITRATE_1080 = 6800_000;
     public final static int VIDEO_BITRATE_720 = 2621_440;

@@ -70,7 +70,6 @@ public final /* synthetic */ class v implements AlertDialog.OnButtonClickListene
     public final void mo71call() {
         IStartCarApp iStartCarApp = (IStartCarApp) this.b;
         Intent intent = (Intent) this.c;
-        int i = CarAppNotificationBroadcastReceiver.a;
         iStartCarApp.startCarApp(intent);
     }
 
@@ -99,7 +98,6 @@ public final /* synthetic */ class v implements AlertDialog.OnButtonClickListene
     public final void e(Object obj) {
         CarAppPermissionActivity carAppPermissionActivity = (CarAppPermissionActivity) this.b;
         IOnRequestPermissionsListener iOnRequestPermissionsListener = (IOnRequestPermissionsListener) this.c;
-        int i = CarAppPermissionActivity.a;
         ArrayList arrayList = new ArrayList();
         ArrayList arrayList2 = new ArrayList();
         for (Map.Entry entry : ((Map<?, ?>) ((Map) obj)).entrySet()) {

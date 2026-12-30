@@ -54,6 +54,34 @@ import java.util.regex.Pattern;
 import android.view.KeyEvent;
 
 public class ColorPickerBottomSheet extends BottomSheet {
+
+    public static void l0(ColorPickerBottomSheet sheet, Context context, View view) {
+        if (sheet.pipetteDelegate.isPipetteVisible()) {
+            return;
+        }
+        Bitmap drawingBitmap = AndroidUtilities.snapshotView(sheet.pipetteDelegate.getSnapshotDrawingView());
+        Bitmap bitmap = Bitmap.createBitmap(drawingBitmap.getWidth(), drawingBitmap.getHeight(), Bitmap.Config.ARGB_8888);
+        Canvas canvas = new Canvas(bitmap);
+        canvas.drawColor(Color.BLACK);
+        sheet.pipetteDelegate.onDrawImageOverCanvas(bitmap, canvas);
+        canvas.drawBitmap(drawingBitmap, 0, 0, null);
+        drawingBitmap.recycle();
+        PipettePickerView pipette = new PipettePickerView(context, bitmap) {
+            @Override
+            protected void onStartPipette() {
+                sheet.pipetteDelegate.onStartColorPipette();
+            }
+
+            @Override
+            protected void onStopPipette() {
+                sheet.pipetteDelegate.onStopColorPipette();
+            }
+        };
+        sheet.pipetteDelegate.getContainerView().addView(pipette, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT));
+        pipette.setColorListener(sheet.pipetteDelegate::onColorSelected);
+        pipette.animateShow();
+        sheet.dismiss();
+    }
     private final static int FROM_PICKER = 0,
             FROM_ALPHA = 1,
             FROM_INIT = 2,

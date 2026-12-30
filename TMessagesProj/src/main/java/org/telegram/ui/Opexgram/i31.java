@@ -93,7 +93,7 @@ public final /* synthetic */ class i31 implements Runnable {
                 }
                 break;
             case 10:
-                ((se1) obj).i.h();
+                ((rv6) ((se1) obj).i).h();
                 break;
             case 11:
                 DialogStoriesCell.StoryCell.c((DialogStoriesCell.StoryCell) obj);

@@ -453,4 +453,16 @@ public class BookmarksFragment extends UniversalFragment {
             FileLog.e(e);
         }
     }
+
+    public static /* synthetic */ void h(BookmarksFragment owner, HashSet ids, AlertDialog dialog, int which) {
+        long selfId = UserConfig.getInstance(owner.currentAccount).getClientUserId();
+        MessagesController.getInstance(owner.currentAccount).deleteMessages(new ArrayList(ids), null, null, selfId, 0, true, 0);
+        owner.list.delete(new ArrayList(ids));
+        if (owner.searchList != null) {
+            owner.searchList.delete(new ArrayList(ids));
+        }
+        owner.selected.clear();
+        owner.actionBar.hideActionMode();
+        owner.listView.adapter.update(true);
+    }
 }

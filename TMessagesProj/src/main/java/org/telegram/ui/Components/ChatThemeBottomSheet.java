@@ -1916,4 +1916,14 @@ public class ChatThemeBottomSheet extends BottomSheet implements NotificationCen
             }
         }
     }
+
+    public static void q0(ChatThemeBottomSheet sheet, ChatActivity chatActivity, View view) {
+        if (sheet.currentWallpaper != null) {
+            sheet.currentWallpaper = null;
+            sheet.dismiss();
+            ChatThemeController.getInstance(sheet.currentAccount).clearWallpaper(chatActivity.getDialogId(), true);
+        } else {
+            sheet.dismiss();
+        }
+    }
 }

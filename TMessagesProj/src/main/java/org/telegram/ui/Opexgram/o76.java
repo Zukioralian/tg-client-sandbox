@@ -4,13 +4,17 @@ import android.database.sqlite.SQLiteDatabase;
 import android.graphics.Canvas;
 import android.graphics.Path;
 import android.graphics.RectF;
+import android.graphics.SurfaceTexture;
 import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.view.View;
+import android.view.Window;
 import android.webkit.WebView;
+import androidx.collection.LongSparseArray;
 import androidx.recyclerview.widget.RecyclerView;
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
+import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.HashMap;
 import org.telegram.messenger.ImageReceiver;
@@ -33,6 +37,7 @@ import org.telegram.ui.Components.SlideChooseView;
 import org.telegram.ui.Components.TranslateAlert3;
 import org.telegram.ui.Components.UItem;
 import org.telegram.ui.Components.UniversalAdapter;
+import org.telegram.ui.Components.VideoEditTextureView;
 import org.telegram.ui.Components.VideoPlayerCaptions;
 import org.telegram.ui.Components.VideoSeekPreviewImage;
 import org.telegram.ui.Components.WebPlayerView;
@@ -64,8 +69,9 @@ public final /* synthetic */ class o76 implements StoryViewer.HolderClip, cx6, S
         this.b = obj;
     }
 
+    @Override
     public final void a(WebView webView, j47 j47Var, Uri uri, boolean z, fo2 fo2Var) {
-        ((WebProxyTransport) this.b).onWebMessage(webView, j47Var, uri, z, fo2Var);
+        WebProxyTransport.a((WebProxyTransport) this.b, webView, j47Var, uri, z, fo2Var);
     }
 
     public final void accept(Object obj) {
@@ -92,6 +98,21 @@ public final /* synthetic */ class o76 implements StoryViewer.HolderClip, cx6, S
         ((WidgetConformanceActivity) this.b).lambda$start$3(str);
     }
 
+    @Override
+    public final void onLine(String line) {
+        c(line);
+    }
+
+    @Override
+    public final void jsCallFinished(String value) {
+        WebPlayerView.b((WebPlayerView) this.b, value);
+    }
+
+    @Override
+    public final void onVisibilityChanged(boolean isVisible) {
+        WindowVisibilityManager.a((WeakReference<Window>) this.b, isVisible);
+    }
+
     public final boolean canApplySearchResults(int i) {
         return true;
     }
@@ -106,14 +127,10 @@ public final /* synthetic */ class o76 implements StoryViewer.HolderClip, cx6, S
     }
 
     public final TLObject deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 6:
-                return TLRPC.TL_stickerSet.a((TLRPC.TL_stickerSet) obj, inputSerializedData, i, z);
-            default:
-                return TLRPC.TL_stickerSet_layer143.b((TLRPC.TL_stickerSet_layer143) obj, inputSerializedData, i, z);
+        if (this.a == 6) {
+            return TLRPC.TL_stickerSet.a((TLRPC.TL_stickerSet) this.b, inputSerializedData, i, z);
         }
+        return TLRPC.TL_stickerSet_layer143.b((TLRPC.TL_stickerSet_layer143) this.b, inputSerializedData, i, z);
     }
 
     public final void didSetImage(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
@@ -125,7 +142,7 @@ public final /* synthetic */ class o76 implements StoryViewer.HolderClip, cx6, S
 
     @Override // org.webrtc.NativeLifecycleLock.NativeDisposer
     public final void dispose(long j) {
-        ((VideoTrack) this.b).lambda$dispose$2(j);
+        VideoTrack.h((VideoTrack) this.b, j);
     }
 
     @Override // org.telegram.ui.Stories.recorder.StoryCaptions.Position
@@ -133,11 +150,13 @@ public final /* synthetic */ class o76 implements StoryViewer.HolderClip, cx6, S
         return ((VideoPlayerCaptions.Host) this.b).getVideoPosition();
     }
 
-    public final m33 getExcludeCallParticipants() {
+    @Override
+    public final LongSparseArray<TLRPC.GroupCallParticipant> getExcludeCallParticipants() {
         return null;
     }
 
-    public final m33 getExcludeUsers() {
+    @Override
+    public final LongSparseArray<TLRPC.User> getExcludeUsers() {
         return null;
     }
 
@@ -196,13 +215,18 @@ public final /* synthetic */ class o76 implements StoryViewer.HolderClip, cx6, S
     public final void onSetHashtags(ArrayList arrayList, HashMap hashMap) {
     }
 
+    @Override // org.telegram.ui.Components.FilterGLThread.FilterGLThreadVideoDelegate
+    public final void onVideoSurfaceCreated(SurfaceTexture surfaceTexture) {
+        VideoEditTextureView.b((VideoEditTextureView) this.b, surfaceTexture);
+    }
+
     public final void onSizeChanged() {
         TodoItemMenu.q((TodoItemMenu) this.b);
     }
 
     @Override // org.telegram.ui.Components.spoilers.SpoilersClickDetector.OnSpoilerClickedListener
     public final void onSpoilerClicked(SpoilerEffect spoilerEffect, float f, float f2) {
-        ((StoryCaptionView.StoryCaptionTextView.TextState) this.b).lambda$new$2(spoilerEffect, f, f2);
+        StoryCaptionView.StoryCaptionTextView.TextState.a((StoryCaptionView.StoryCaptionTextView.TextState) this.b, spoilerEffect, f, f2);
     }
 
     public final void onTouchEnd() {

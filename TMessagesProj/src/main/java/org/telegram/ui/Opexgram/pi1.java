@@ -88,6 +88,11 @@ public final /* synthetic */ class pi1 implements DictationModels.Progress, Succ
         return PaymentFormActivity.A((PaymentFormActivity) this.b, (INavigationLayout) this.c, (Activity) this.d, message);
     }
 
+    @Override // MessagesController.NewMessageCallback
+    public final void onMessageReceived(TLRPC.Message message) {
+        a(message);
+    }
+
     @Override // m01
     public final void accept(Object obj) {
         gg ggVar = (gg) this.b;
@@ -354,11 +359,13 @@ public final /* synthetic */ class pi1 implements DictationModels.Progress, Succ
             return;
         }
         if (eh4Var != null) {
-            ChatActivity safeLastFragment = LaunchActivity.getSafeLastFragment();
-            if (safeLastFragment instanceof ChatActivity) {
-                chatActivity = safeLastFragment;
+            org.telegram.ui.ActionBar.BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
+            if (safeLastFragment instanceof ChatActivity
+                    && ((ChatActivity) safeLastFragment).getDialogId() == messageObject.getDialogId()) {
+                chatActivity = (ChatActivity) safeLastFragment;
+            } else {
+                chatActivity = null;
             }
-            chatActivity = null;
             eh4Var.b(0, chatActivity != null ? chatActivity.findCell(messageObject.getId(), true) : null);
         }
         TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();

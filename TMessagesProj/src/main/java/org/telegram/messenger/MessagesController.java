@@ -23490,6 +23490,17 @@ public static void Y1(org.telegram.messenger.MessagesController p0, org.telegram
 
     public static class SavedMusicList {
 
+        public static void b(SavedMusicList owner, TLObject response, TLRPC.TL_error error) {
+            final ArrayList<MessageObject> messageObjects = new ArrayList<>();
+            if (response instanceof TLRPC.TL_savedMusic) {
+                final TLRPC.TL_savedMusic savedMusic = (TLRPC.TL_savedMusic) response;
+                for (final TLRPC.Document document : savedMusic.documents) {
+                    messageObjects.add(owner.toMessageObject(document));
+                }
+            }
+            AndroidUtilities.runOnUIThread(() -> owner.onSavedMusicLoaded(response, messageObjects));
+        }
+
         public void onSavedMusicLoaded(TLObject res, ArrayList<MessageObject> messageObjects) {
             if (res instanceof TLRPC.TL_savedMusic) {
                 final TLRPC.TL_savedMusic r = (TLRPC.TL_savedMusic) res;
@@ -23549,16 +23560,7 @@ public static void Y1(org.telegram.messenger.MessagesController p0, org.telegram
             req.id = MessagesController.getInstance(currentAccount).getInputUser(dialogId);
             req.offset = this.list.size();
             req.limit = 30;
-            ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> {
-                final ArrayList<MessageObject> messageObjects = new ArrayList<>();
-                if (res instanceof TLRPC.TL_savedMusic) {
-                    final TLRPC.TL_savedMusic r = (TLRPC.TL_savedMusic) res;
-                    for (final TLRPC.Document document : r.documents) {
-                        messageObjects.add(this.toMessageObject(document));
-                    }
-                }
-                AndroidUtilities.runOnUIThread(() -> onSavedMusicLoaded(res, messageObjects));
-            });
+            ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> b(this, res, err));
         }
 
         public TLRPC.Document getFirstDocument() {
@@ -23667,16 +23669,18 @@ public static void Y1(org.telegram.messenger.MessagesController p0, org.telegram
             loading = true;
             final TL_account.getSavedMusicIds req = new TL_account.getSavedMusicIds();
             req.hash = 0;
-            ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
-                loading = false;
-                loaded = true;
+            ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> b(this, res, err));
+        }
 
-                if (res instanceof TL_account.TL_savedMusicIds){
-                    ids.addAll(((TL_account.TL_savedMusicIds) res).ids);
+        public static void b(SavedMusicIds owner, TLObject response, TLRPC.TL_error error) {
+            AndroidUtilities.runOnUIThread(() -> {
+                owner.loading = false;
+                owner.loaded = true;
+                if (response instanceof TL_account.TL_savedMusicIds) {
+                    owner.ids.addAll(((TL_account.TL_savedMusicIds) response).ids);
                 }
-
-                NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.musicIdsLoaded);
-            }));
+                NotificationCenter.getInstance(owner.currentAccount).postNotificationName(NotificationCenter.musicIdsLoaded);
+            });
         }
 
         public void update(long doc_id, boolean saved) {

@@ -6282,6 +6282,15 @@ public static void g(org.telegram.ui.LoginActivity p0, android.os.Bundle p1, org
             }
         }
 
+        public /* synthetic */ void lambda$new$6(android.content.DialogInterface dialogInterface) {
+            if (!imageUpdater.isUploadingImage()) {
+                avatarEditor.setAnimation(cameraDrawable);
+                cameraDrawable.setCustomEndFrame(86);
+                avatarEditor.setOnAnimationEndListener(() -> avatarEditor.setImageDrawable(null));
+                avatarEditor.playAnimation();
+            }
+        }
+
 
         public /* synthetic */ void lambda$new$2(TLRPC.TL_auth_passwordRecovery res, AlertDialog alertDialog, int which) {
             Bundle bundle = new Bundle();

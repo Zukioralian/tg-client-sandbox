@@ -1095,4 +1095,18 @@ public static void lambda$showCustomPlaceABid$12(org.telegram.ui.ActionBar.Alert
 
     public static /* synthetic */ void lambda$new$4(View view) {
     }
+
+    public static /* synthetic */ void C0(AuctionBidSheet owner, EditTextCaption editText, AlertDialog dialog, int which) {
+        String text = editText.getText().toString().trim();
+        try {
+            int amount = Integer.parseInt(text);
+            owner.sendBid(amount);
+            owner.slider.setValue(amount);
+        } catch (Throwable throwable) {
+            AndroidUtilities.shakeView(editText);
+            FileLog.e(throwable);
+            return;
+        }
+        dialog.dismiss();
+    }
 }

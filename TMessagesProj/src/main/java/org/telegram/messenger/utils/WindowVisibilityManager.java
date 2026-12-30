@@ -13,12 +13,14 @@ public class WindowVisibilityManager {
 
     public WindowVisibilityManager(Window window) {
         final WeakReference<Window> ref = new WeakReference<>(window);
-        this.listener = isVisible -> {
-            final Window w = ref.get();
-            if (w != null) {
-                w.getDecorView().setVisibility(isVisible ? View.VISIBLE : View.GONE);
-            }
-        };
+        this.listener = isVisible -> a(ref, isVisible);
+    }
+
+    public static void a(WeakReference<Window> ref, boolean isVisible) {
+        final Window w = ref.get();
+        if (w != null) {
+            w.getDecorView().setVisibility(isVisible ? View.VISIBLE : View.GONE);
+        }
     }
 
     public WindowVisibilityManager(OnVisibilityChangedListener listener) {

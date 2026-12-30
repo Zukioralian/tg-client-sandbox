@@ -16821,41 +16821,8 @@ public static void c(org.telegram.ui.Components.ChatActivityEnterView.ControlsVi
                     if (bot == null) {
                         return false;
                     }
-                    CreateBotAlert.show(getContext(), currentAccount, bot, (TLRPC.TL_requestPeerTypeCreateBot) buttonTypeRequestPeer.peer_type, false, newBot -> {
-                        if (newBot != null) {
-                            final TLRPC.TL_messages_sendBotRequestedPeer req = new TLRPC.TL_messages_sendBotRequestedPeer();
-                            req.peer = MessagesController.getInstance(currentAccount).getInputPeer(messageObject.messageOwner.peer_id);
-                            req.flags |= TLObject.FLAG_0;
-                            req.msg_id = messageObject.getId();
-                            req.button_id = buttonTypeRequestPeer.button_id;
-                            req.requested_peers.add(MessagesController.getInputPeer(newBot));
-                            ConnectionsManager.getInstance(currentAccount).sendRequest(req, null);
-
-                            final long managerId = bot.id;
-                            final Bundle args = new Bundle();
-                            args.putLong("user_id", newBot.id);
-                            final ChatActivity chatActivity = new ChatActivity(args) {
-                                private boolean shownToast;
-                                @Override
-                                public void onBecomeFullyVisible() {
-                                    super.onBecomeFullyVisible();
-                                    if (!shownToast) {
-                                        shownToast = true;
-                                        BulletinFactory.of(this).createSimpleBulletin(
-                                                R.raw.contact_check,
-                                                formatString(R.string.CreateManagedBotCreatedTitle, UserObject.getUserName(newBot)),
-                                                AndroidUtilities.replaceSingleTag(
-                                                    formatString(R.string.CreateManagedBotCreatedText, UserObject.getUserName(bot)),
-                                                    () -> presentFragment(ChatActivity.of(managerId))
-                                                )
-                                        ).show();
-                                    }
-                                }
-                            };
-                            if (parentFragment != null)
-                                parentFragment.presentFragment(chatActivity);
-                        }
-                    }, resourcesProvider, null, false);
+                    CreateBotAlert.show(getContext(), currentAccount, bot, (TLRPC.TL_requestPeerTypeCreateBot) buttonTypeRequestPeer.peer_type, false,
+                            newBot -> U(this, messageObject, buttonTypeRequestPeer, bot, newBot), resourcesProvider, null, false);
                     return false;
                 }
                 if (buttonTypeRequestPeer.peer_type instanceof TLRPC.TL_requestPeerTypeUser && buttonTypeRequestPeer.max_quantity > 1) {
@@ -16916,6 +16883,60 @@ public static void c(org.telegram.ui.Components.ChatActivityEnterView.ControlsVi
             }
         }
         return true;
+    }
+
+    public static void U(ChatActivityEnterView owner, MessageObject messageObject, TL_keyboard.TL_buttonTypeRequestPeer button,
+            TLRPC.User manager, TLRPC.User newBot) {
+        if (newBot == null) {
+            return;
+        }
+        final TLRPC.TL_messages_sendBotRequestedPeer req = new TLRPC.TL_messages_sendBotRequestedPeer();
+        req.peer = MessagesController.getInstance(owner.currentAccount).getInputPeer(messageObject.messageOwner.peer_id);
+        req.flags |= TLObject.FLAG_0;
+        req.msg_id = messageObject.getId();
+        req.button_id = button.button_id;
+        req.requested_peers.add(MessagesController.getInputPeer(newBot));
+        ConnectionsManager.getInstance(owner.currentAccount).sendRequest(req, null);
+
+        final long managerId = manager.id;
+        final Bundle args = new Bundle();
+        args.putLong("user_id", newBot.id);
+        final ChatActivity chatActivity = new ChatActivity(args) {
+            private boolean shownToast;
+            @Override
+            public void onBecomeFullyVisible() {
+                super.onBecomeFullyVisible();
+                if (!shownToast) {
+                    shownToast = true;
+                    BulletinFactory.of(this).createSimpleBulletin(
+                            R.raw.contact_check,
+                            formatString(R.string.CreateManagedBotCreatedTitle, UserObject.getUserName(newBot)),
+                            AndroidUtilities.replaceSingleTag(
+                                    formatString(R.string.CreateManagedBotCreatedText, UserObject.getUserName(manager)),
+                                    () -> presentFragment(ChatActivity.of(managerId))
+                            )
+                    ).show();
+                }
+            }
+        };
+        if (owner.parentFragment != null) {
+            owner.parentFragment.presentFragment(chatActivity);
+        }
+    }
+
+    public static void z(ChatActivityEnterView owner, Theme.ResourcesProvider resourcesProvider, View view) {
+        new AlertDialog.Builder(owner.getContext(), resourcesProvider)
+                .setTitle(getString(R.string.ArticleDeleteDraftTitle))
+                .setMessage(getString(R.string.ArticleDeleteDraftMessage))
+                .setNegativeButton(getString(R.string.Cancel), null)
+                .setPositiveButton(getString(R.string.Delete), (dialog, which) -> {
+                    owner.clearRichDraft();
+                    if (owner.messageEditText != null) {
+                        owner.messageEditText.setText("");
+                    }
+                })
+                .makeRed(AlertDialog.BUTTON_POSITIVE)
+                .show();
     }
 
     public boolean isPopupView(View view) {
@@ -22086,4 +22107,5 @@ public static void D0(org.telegram.ui.Components.ChatActivityEnterView p0, java.
         messageSendPreview.dismiss(true);
         this.captionAbove = false;
     }
+
 }

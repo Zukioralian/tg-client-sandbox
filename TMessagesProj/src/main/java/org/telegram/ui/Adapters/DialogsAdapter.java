@@ -750,12 +750,7 @@ public class DialogsAdapter extends RecyclerListView.SelectionAdapter implements
                 textView.setText(getString(R.string.RecentlyViewedHide));
                 textView.setGravity((LocaleController.isRTL ? Gravity.LEFT : Gravity.RIGHT) | Gravity.CENTER_VERTICAL);
                 headerCell.addView(textView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT, (LocaleController.isRTL ? Gravity.LEFT : Gravity.RIGHT) | Gravity.TOP, 17, 15, 17, 0));
-                textView.setOnClickListener(view1 -> {
-                    MessagesController.getInstance(currentAccount).hintDialogs.clear();
-                    SharedPreferences preferences = MessagesController.getGlobalMainSettings();
-                    preferences.edit().remove("installReferer").commit();
-                    notifyDataSetChanged();
-                });
+                textView.setOnClickListener(view1 -> d(this, view1));
 
                 view = headerCell;
                 break;
@@ -1900,6 +1895,13 @@ public class DialogsAdapter extends RecyclerListView.SelectionAdapter implements
             }
         }
         return 0;
+    }
+
+    public static /* synthetic */ void d(DialogsAdapter dialogsAdapter, View view) {
+        MessagesController.getInstance(dialogsAdapter.currentAccount).hintDialogs.clear();
+        SharedPreferences preferences = MessagesController.getGlobalMainSettings();
+        preferences.edit().remove("installReferer").commit();
+        dialogsAdapter.notifyDataSetChanged();
     }
 
     protected boolean showOpenBotButton() {

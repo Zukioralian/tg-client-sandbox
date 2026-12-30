@@ -6506,6 +6506,20 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
         }
     }
 
+    public static void e2(DialogsActivity owner, ChannelCreateActivity channelCreateActivity, AlertDialog progress, BaseFragment fragment, Long chatId) {
+        progress.dismiss();
+        owner.getMessagesController().loadChannelParticipants(chatId);
+        DialogsActivityDelegate delegate = owner.delegate;
+        owner.removeSelfFromStack();
+        channelCreateActivity.removeSelfFromStack();
+        fragment.finishFragment();
+        if (delegate != null) {
+            ArrayList<MessagesStorage.TopicKey> keys = new ArrayList<>();
+            keys.add(MessagesStorage.TopicKey.of(-chatId.longValue(), 0L));
+            delegate.didSelectDialogs(owner, keys, null, false, owner.notify, owner.scheduleDate, owner.scheduleRepeatPeriod, null);
+        }
+    }
+
     private void createGroupForThis() {
         AlertDialog progress = new AlertDialog(getContext(), AlertDialog.ALERT_TYPE_SPINNER);
         if (requestPeerType instanceof TLRPC.TL_requestPeerTypeBroadcast) {

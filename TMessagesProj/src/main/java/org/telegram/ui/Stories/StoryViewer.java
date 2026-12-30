@@ -1819,6 +1819,13 @@ public class StoryViewer implements NotificationCenter.NotificationCenterDelegat
         }
     }
 
+    public static void k(StoryViewer viewer, android.content.DialogInterface dialogInterface) {
+        if (viewer.currentDialog == dialogInterface) {
+            viewer.currentDialog = null;
+            viewer.updatePlayingMode();
+        }
+    }
+
     private void showKeyboard() {
         PeerStoriesView currentPeerView = storiesViewPager.getCurrentPeerView();
         if (currentPeerView != null) {

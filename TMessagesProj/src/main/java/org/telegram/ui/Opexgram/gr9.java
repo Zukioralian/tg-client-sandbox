@@ -33,7 +33,6 @@ public abstract class gr9 {
             unsafe = null;
         }
         a = unsafe;
-        int i = mn9.a;
         Class<?> memoryClass;
         try {
             memoryClass = Class.forName("libcore.io.Memory", false, gr9.class.getClassLoader());
@@ -160,7 +159,6 @@ public abstract class gr9 {
     public static Field b() {
         Field field;
         Field field2;
-        int i = mn9.a;
         try {
             field = Buffer.class.getDeclaredField("effectiveDirectAddress");
         } catch (Throwable unused) {
@@ -225,7 +223,6 @@ public abstract class gr9 {
 
     /* JADX WARN: Multi-variable type inference failed */
     public static boolean l(Class cls) {
-        int i = mn9.a;
         try {
             Class cls2 = b;
             Class cls3 = Boolean.TYPE;

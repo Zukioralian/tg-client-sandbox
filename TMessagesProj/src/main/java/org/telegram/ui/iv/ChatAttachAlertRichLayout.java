@@ -1108,6 +1108,9 @@ public class ChatAttachAlertRichLayout extends ChatAttachAlert.AttachAlertLayout
 
     private MessageSendPreview messageSendPreview;
 
+    public static void B(ChatAttachAlertRichLayout layout, android.content.DialogInterface dialogInterface) {
+        layout.messageSendPreview = null;
+    }
     private boolean showSendPreview(View view) {
         if (!UserConfig.getInstance(currentAccount).isPremium()) {
             new PremiumFeatureBottomSheet(parentAlert.baseFragment, getContext(), currentAccount, PremiumPreviewFragment.PREMIUM_FEATURE_RICH_EDITOR, true).show();
@@ -1717,6 +1720,10 @@ public class ChatAttachAlertRichLayout extends ChatAttachAlert.AttachAlertLayout
 
 public static void F(org.telegram.ui.iv.ChatAttachAlertRichLayout p0, android.animation.ValueAnimator p1) {
         p0.lambda$startListTopAnimator$2(p1);
+    }
+
+    public static void B(ChatAttachAlertRichLayout owner, android.content.DialogInterface dialogInterface) {
+        owner.messageSendPreview = null;
     }
 
 public static void L(org.telegram.ui.iv.ChatAttachAlertRichLayout p0, org.telegram.tgnet.tl.TL_iv.pageBlockMath p1, java.lang.String p2) {

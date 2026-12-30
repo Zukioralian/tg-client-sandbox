@@ -17740,4 +17740,80 @@ public static void a(ArticleViewer articleViewer, int i) {
 public void lambda$setParentActivity$29(int p0) {
         this.goBack(p0);
     }
+
+    public static /* synthetic */ void r(ArticleViewer owner, PageLayout page, View view, int position, float x, float y) {
+        if (owner.sheet != null) {
+            position--;
+            if (position < 0) return;
+        }
+        if (owner.textSelectionHelper != null) {
+            if (owner.textSelectionHelper.isInSelectionMode()) {
+                owner.textSelectionHelper.clear();
+                return;
+            }
+            owner.textSelectionHelper.clear();
+        }
+        final WebpageAdapter adapter = page.getAdapter();
+        if (view instanceof ReportCell && adapter.currentPage != null) {
+            ReportCell cell = (ReportCell) view;
+            if (owner.previewsReqId != 0 || cell.hasViews && x < view.getMeasuredWidth() / 2 || cell.web) {
+                return;
+            }
+            TLObject object = MessagesController.getInstance(owner.currentAccount).getUserOrChat("previews");
+            if (object instanceof TLRPC.TL_user) {
+                owner.openPreviewsChat((TLRPC.User) object, adapter.currentPage.id);
+            } else {
+                final int currentAccount = UserConfig.selectedAccount;
+                final long pageId = adapter.currentPage.id;
+                owner.showProgressView(true, true);
+                TLRPC.TL_contacts_resolveUsername request = new TLRPC.TL_contacts_resolveUsername();
+                request.username = "previews";
+                owner.previewsReqId = ConnectionsManager.getInstance(currentAccount).sendRequest(request, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
+                    if (owner.previewsReqId == 0) return;
+                    owner.previewsReqId = 0;
+                    owner.showProgressView(true, false);
+                    if (response != null) {
+                        TLRPC.TL_contacts_resolvedPeer result = (TLRPC.TL_contacts_resolvedPeer) response;
+                        MessagesController.getInstance(currentAccount).putUsers(result.users, false);
+                        MessagesStorage.getInstance(currentAccount).putUsersAndChats(result.users, result.chats, false, true);
+                        if (!result.users.isEmpty()) owner.openPreviewsChat(result.users.get(0), pageId);
+                    }
+                }));
+            }
+        } else if (position >= 0 && position < adapter.localBlocks.size()) {
+            TL_iv.PageBlock pageBlock = adapter.localBlocks.get(position);
+            TL_iv.PageBlock originalBlock = pageBlock;
+            pageBlock = owner.getLastNonListPageBlock(pageBlock);
+            if (pageBlock instanceof TL_pageBlockDetailsChild) {
+                pageBlock = ((TL_pageBlockDetailsChild) pageBlock).block;
+            }
+            if (pageBlock instanceof TL_iv.pageBlockChannel) {
+                TL_iv.pageBlockChannel channel = (TL_iv.pageBlockChannel) pageBlock;
+                MessagesController.getInstance(owner.currentAccount).openByUserName(ChatObject.getPublicUsername(channel.channel), owner.parentFragment, 2);
+                owner.close(false, true);
+            } else if (pageBlock instanceof TL_pageBlockRelatedArticlesChild) {
+                TL_pageBlockRelatedArticlesChild related = (TL_pageBlockRelatedArticlesChild) pageBlock;
+                owner.openWebpageUrl(related.parent.articles.get(related.num).url, null, null);
+            } else if (pageBlock instanceof TL_iv.pageBlockDetails) {
+                view = owner.getLastNonListCell(view);
+                if (!(view instanceof BlockDetailsCell)) return;
+                owner.pressedLinkOwnerLayout = null;
+                owner.pressedLinkOwnerView = null;
+                int index = adapter.blocks.indexOf(originalBlock);
+                if (index < 0) return;
+                TL_iv.pageBlockDetails details = (TL_iv.pageBlockDetails) pageBlock;
+                details.open = !details.open;
+                int oldCount = adapter.getItemCount();
+                adapter.updateRows();
+                int changeCount = Math.abs(adapter.getItemCount() - oldCount);
+                BlockDetailsCell detailsCell = (BlockDetailsCell) view;
+                detailsCell.arrow.setAnimationProgressAnimated(details.open ? 0.0f : 1.0f);
+                detailsCell.invalidate();
+                if (changeCount != 0) {
+                    if (details.open) adapter.notifyItemRangeInserted(position + 1, changeCount);
+                    else adapter.notifyItemRangeRemoved(position + 1, changeCount);
+                }
+            }
+        }
+    }
 }

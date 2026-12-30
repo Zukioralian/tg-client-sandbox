@@ -9,7 +9,7 @@ import org.telegram.ui.Wallet.GramWalletStorage;
 
 /* loaded from: classes4.dex */
 public final /* synthetic */ class ma2 implements Runnable {
-    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ byte a;
     public final /* synthetic */ Utilities.Callback b;
     public final /* synthetic */ long c;
     public final /* synthetic */ long d;
@@ -18,6 +18,7 @@ public final /* synthetic */ class ma2 implements Runnable {
     public final /* synthetic */ Object h;
 
     public /* synthetic */ ma2(long j, long j2, Utilities.Callback callback, TLObject tLObject, TLRPC.TL_error tL_error, StarGiftSheet starGiftSheet) {
+        this.a = 1;
         this.e = starGiftSheet;
         this.b = callback;
         this.f = tL_error;
@@ -34,17 +35,18 @@ public final /* synthetic */ class ma2 implements Runnable {
         Object obj3 = this.e;
         switch (b) {
             case 0:
-                ((GramWalletStorage) obj3).lambda$init$2((String) obj2, (GramWallet.SecretPhrase) obj, this.c, this.d, this.b);
+                GramWalletStorage.h((GramWalletStorage) obj3, (String) obj2, (GramWallet.SecretPhrase) obj, this.c, this.d, this.b);
                 break;
             default:
                 long j = this.c;
                 long j2 = this.d;
-                ((StarGiftSheet) obj3).lambda$doTransfer$207(this.b, (TLRPC.TL_error) obj2, (TLObject) obj, j, j2);
+                StarGiftSheet.r3(j, j2, this.b, (TLObject) obj, (TLRPC.TL_error) obj2, (StarGiftSheet) obj3);
                 break;
         }
     }
 
     public /* synthetic */ ma2(GramWalletStorage gramWalletStorage, String str, GramWallet.SecretPhrase secretPhrase, long j, long j2, Utilities.Callback callback) {
+        this.a = 0;
         this.e = gramWalletStorage;
         this.f = str;
         this.h = secretPhrase;

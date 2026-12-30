@@ -3,12 +3,17 @@ import android.content.ContentResolver;
 import android.content.Context;
 import android.content.Intent;
 import android.media.AudioDeviceInfo;
+import android.media.AudioDescriptor;
+import android.media.AudioProfile;
 import android.media.AudioManager;
 import android.os.Build;
 import android.provider.Settings;
 import android.util.Pair;
 import android.util.SparseArray;
 import java.util.Objects;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.TreeSet;
 import java.util.HashSet;
 import java.util.List;
 
@@ -39,6 +44,90 @@ public final class im {
         ggVar.u(8, 8);
         ggVar.u(14, 8);
         h = ggVar.c(true);
+    }
+
+    private static final int[][] SADB_MASKS = {
+            {0xC, 0x20, 0x10, 0xC0, 0x400, 0x300, 0, 0xC000000},
+            {0x14000, 0x2000, 0x8000, 0x1800, 0x2000000, 0x40000, 0x1800, 0x300000},
+            {0xA0000, 0x800000, 0x1400000}
+    };
+
+    private static sj2 a(AudioDeviceInfo device) {
+        TreeSet<Integer> masks = new TreeSet<>(Comparator.comparingInt(Integer::bitCount).reversed());
+        for (AudioProfile profile : device.getAudioProfiles()) {
+            if (profile.getEncapsulationType() == 1 || !et6.N(profile.getFormat())) {
+                continue;
+            }
+            for (int mask : profile.getChannelMasks()) {
+                masks.add(mask);
+            }
+        }
+        return sj2.q(masks);
+    }
+
+    private static sj2 b(AudioDeviceInfo device) {
+        int type = device.getType();
+        if (gj8.a(type)) {
+            return e;
+        }
+        if (type == 1) {
+            return sj2.u(4);
+        }
+        if (type == 2) {
+            if (Build.VERSION.SDK_INT >= 36) {
+                int speakerMask = device.getSpeakerLayoutChannelMask();
+                if (speakerMask != 0 && speakerMask != 1) {
+                    return sj2.u(speakerMask);
+                }
+            }
+            ak7.f("SpeakerLayoutUtil", "Built-in speaker's getSpeakerLayoutChannelMask not usable, defaulting to stereo.");
+            return e;
+        }
+
+        int sdk = Build.VERSION.SDK_INT;
+        if (sdk >= 31 && (type == 10 || type == 29 || type == 11 || type == 12 || type == 22)) {
+            sj2 profileMasks = a(device);
+            if (!profileMasks.isEmpty()) {
+                return profileMasks;
+            }
+            if (type == 11 || type == 12 || type == 22) {
+                return e;
+            }
+            List<AudioDescriptor> descriptors = device.getAudioDescriptors();
+            if (type == 29 && sdk >= 34 && descriptors != null) {
+                ArrayList<Integer> masks = new ArrayList<>();
+                for (AudioDescriptor descriptor : descriptors) {
+                    if (descriptor.getStandard() != 2) {
+                        continue;
+                    }
+                    byte[] sadb = descriptor.getDescriptor();
+                    if (sadb.length != 3) {
+                        ak7.f("AudioDescriptorUtil", "Invalid SADB length: " + sadb.length);
+                        continue;
+                    }
+                    int mask = 0;
+                    for (int i = 0; i < sadb.length; i++) {
+                        int[] bits = SADB_MASKS[i];
+                        for (int bit = 0; bit < bits.length; bit++) {
+                            if ((sadb[i] & (1 << bit)) != 0) {
+                                mask |= bits[bit];
+                            }
+                        }
+                    }
+                    masks.add(mask);
+                }
+                if (!masks.isEmpty()) {
+                    masks.sort(new mm((byte) 0));
+                    return sj2.q(masks);
+                }
+            }
+            sj2 descriptorMasks = om.c(descriptors);
+            if (!descriptorMasks.isEmpty()) {
+                return descriptorMasks;
+            }
+            return e;
+        }
+        return e;
     }
 
     public im(gb5 gb5Var, sj2 sj2Var, List list) {
@@ -78,7 +167,7 @@ public final class im {
         if (audioDeviceInfo == null) {
             audioDeviceInfo = Build.VERSION.SDK_INT >= 33 ? l3.c(c, fmVar) : null;
         }
-        sj2 b = audioDeviceInfo != null ? mx5.b(audioDeviceInfo) : e;
+        sj2 b = audioDeviceInfo != null ? b(audioDeviceInfo) : e;
         if (Build.VERSION.SDK_INT >= 33 && (et6.Q(context) || context.getPackageManager().hasSystemFeature("android.hardware.type.automotive"))) {
             return l3.b(c, fmVar, b, list);
         }

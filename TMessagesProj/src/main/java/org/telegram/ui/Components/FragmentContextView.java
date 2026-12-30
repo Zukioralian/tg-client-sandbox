@@ -2065,6 +2065,9 @@ public class FragmentContextView extends FrameLayout implements NotificationCent
         }
     }
 
+    public static void c(FragmentContextView contextView, android.content.DialogInterface dialogInterface) {
+        contextView.checkImport(false);
+    }
     public void checkImport(boolean create) {
         if (chatActivity == null || visible && (currentStyle == STYLE_CONNECTING_GROUP_CALL || currentStyle == STYLE_ACTIVE_GROUP_CALL)) {
             return;
@@ -2993,4 +2996,5 @@ public static void d(org.telegram.messenger.LocationController.SharingLocationIn
         }
         playbackSpeedChanged(false, f, MediaController.getInstance().getPlaybackSpeed(this.isMusic));
     }
+
 }

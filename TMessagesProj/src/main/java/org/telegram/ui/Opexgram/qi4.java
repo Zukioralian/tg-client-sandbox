@@ -161,21 +161,7 @@ public final class qi4 extends View {
         canvas.drawPath(this.d, paint2);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:143:0x0b27  */
-    /* JADX WARN: Removed duplicated region for block: B:145:0x0b2c  */
-    /* JADX WARN: Removed duplicated region for block: B:148:0x0b3f  */
-    /* JADX WARN: Removed duplicated region for block: B:151:0x0bc3  */
-    /* JADX WARN: Removed duplicated region for block: B:162:0x0c59  */
-    /* JADX WARN: Removed duplicated region for block: B:176:0x0cbc  */
-    /* JADX WARN: Removed duplicated region for block: B:188:0x0ba2  */
-    /* JADX WARN: Removed duplicated region for block: B:189:0x0b31  */
-    /* JADX WARN: Removed duplicated region for block: B:190:0x0b29  */
-    /* JADX WARN: Removed duplicated region for block: B:36:0x0345  */
-    /* JADX WARN: Removed duplicated region for block: B:39:0x0348  */
     @Override // android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
     public final void onDraw(Canvas canvas) {
         char c;
         int i;
@@ -198,23 +184,7 @@ public final class qi4 extends View {
         Canvas canvas2;
         int i4;
         float f7;
-        qi4 qi4Var;
-        Paint paint2;
-        ri4 ri4Var3;
-        RectF rectF3;
-        float f8;
-        float f9;
-        float f10;
-        qi4 qi4Var2;
-        boolean z;
-        float f11;
-        float f12;
-        float f13;
-        Canvas canvas3;
-        Paint paint3;
-        float f14;
-        RectF rectF4;
-        int i5;
+
         float f15;
         Canvas canvas4;
         int i6;
@@ -613,10 +583,8 @@ public final class qi4 extends View {
         }
         if (f58 > 0.0f) {
             float lerp24 = AndroidUtilities.lerp(AndroidUtilities.dp(6.0f), 0, f58);
-            ri4 ri4Var4 = ri4Var2;
-            int i23 = ri4Var4.l;
+            int i23 = ri4Var2.l;
             if ((((i23 & 65280) >> 8) == 0 ? qi4Var6.w : (i23 & 65280) >> 8) != 1) {
-                ri4Var3 = ri4Var4;
                 float dp19 = AndroidUtilities.dp(36.0f);
                 float dp20 = AndroidUtilities.dp(36.0f);
                 float dp21 = AndroidUtilities.dp(8.0f);
@@ -646,190 +614,116 @@ public final class qi4 extends View {
                 float f70 = f67 + dp21;
                 paint15.setColor(Theme.multAlpha(qi4Var6.H, f58));
                 qi4Var6.a(canvas, paint15, f70, centerY5, f70 + dp20, centerY5 + dp20, AndroidUtilities.dp(12.0f));
-                qi4Var = qi4Var6;
-                paint2 = paint15;
-                paint6.setColor(Theme.multAlpha(qi4Var.G, f58));
+                paint6.setColor(Theme.multAlpha(qi4Var6.G, f58));
                 paint6.setStrokeWidth(AndroidUtilities.dpf2(2.0f));
                 float f71 = (dp20 / 2.0f) + f70;
                 canvas.drawLine(f71 - AndroidUtilities.dp(6.0f), f66, f71 + AndroidUtilities.dp(6.0f), f66, paint6);
                 canvas.drawLine(f71, f66 - AndroidUtilities.dp(6.0f), f71, f66 + AndroidUtilities.dp(6.0f), paint6);
-                rectF3 = rectFArr[i4];
-                f8 = fArr3[i4];
-                float dp25 = AndroidUtilities.dp(5.0f);
-                float dp26 = AndroidUtilities.dp(16.0f);
-                float c2 = c(f8) + rectF3.top;
-                float f72 = rectF3.top + dp25;
-                float f73 = f72 + dp26;
-                float dp27 = (AndroidUtilities.dp(14.0f) * f8) + f73;
-                float lerp25 = AndroidUtilities.lerp(AndroidUtilities.dp(5.0f), AndroidUtilities.dp(12.0f), f8);
-                boolean z4 = (ri4Var3.l & ConnectionsManager.RequestFlagFailOnServerErrorsExceptFloodWait) == 0;
-                f9 = !z4 ? 1.0f - f8 : 1.0f;
-                float f74 = (dp25 * f8) + f73;
-                float f75 = dp27 - dp25;
-                if (f9 <= 0.0f) {
-                    paint2.setColor(Theme.multAlpha(qi4Var.O, f9));
-                    z = z4;
-                    Paint paint16 = paint2;
-                    f14 = lerp25;
-                    f10 = dp27;
-                    qi4Var.a(canvas, paint16, rectF3.left, rectF3.top + AndroidUtilities.dpf2(1.5f), rectF3.right, AndroidUtilities.dpf2(1.5f) + f74, f14);
-                    qi4Var2 = this;
-                    qi4Var2.a(canvas, paint16, rectF3.left, AndroidUtilities.dpf2(1.5f) + f75, rectF3.right, AndroidUtilities.dpf2(1.5f) + c2, f14);
-                    paint16.setColor(Theme.multAlpha(qi4Var2.N, f9));
-                    canvas3 = canvas;
-                    qi4Var2.a(canvas3, paint16, rectF3.left, rectF3.top, rectF3.right, f74, f14);
-                    f12 = f74;
-                    f11 = c2;
-                    f13 = f75;
-                    qi4Var2.a(canvas3, paint16, rectF3.left, f13, rectF3.right, f11, f14);
-                    paint3 = paint16;
-                } else {
-                    f10 = dp27;
-                    qi4Var2 = qi4Var;
-                    z = z4;
-                    f11 = c2;
-                    f12 = f74;
-                    f13 = f75;
-                    canvas3 = canvas;
-                    paint3 = paint2;
-                    f14 = lerp25;
-                }
-                paint7.setStrokeWidth(Math.max(1.0f, AndroidUtilities.dpf2(f7)));
-                if (f8 < 1.0f) {
-                    paint7.setColor(Theme.multAlpha(qi4Var2.M, (1.0f - f8) * 0.7f));
-                    rectF14.set(rectF3.left, rectF3.top, rectF3.right, f11);
-                    canvas3.drawRoundRect(rectF14, f14, f14, paint7);
-                }
-                if (!z && f8 > 0.0f) {
-                    nv1.q(f8, 0.7f, qi4Var2.M, paint7);
-                    rectF14.set(rectF3.left, rectF3.top, rectF3.right, f12);
-                    canvas3.drawRoundRect(rectF14, f14, f14, paint7);
-                    rectF14.set(rectF3.left, f13, rectF3.right, f11);
-                    canvas3.drawRoundRect(rectF14, f14, f14, paint7);
-                }
-                if (z || f8 <= 0.0f) {
-                    rectF4 = rectF3;
-                } else {
-                    float lerp26 = AndroidUtilities.lerp(AndroidUtilities.dp(5.0f), AndroidUtilities.dp(10.0f), f8);
-                    float dp28 = AndroidUtilities.dp(f4);
-                    float dpf2 = AndroidUtilities.dpf2(2.0f);
-                    float dpf22 = AndroidUtilities.dpf2(1.0f);
-                    qi4Var2.f(canvas3, rectF3, f72 - dpf2, f73 + dpf2, lerp26, lerp26, f8);
-                    float f76 = f10 + dp26;
-                    canvas3 = canvas;
-                    f(canvas3, rectF3, f10 - dpf2, f76 - dpf22, lerp26, dp28, f8);
-                    qi4Var2 = this;
-                    qi4Var2.f(canvas3, rectF3, f76 + dpf22, xu0.B(dp26, 2.0f, f10, dpf2), dp28, lerp26, f8);
-                    rectF4 = rectF3;
-                }
-                i5 = 0;
-                while (i5 < 3) {
-                    float f77 = (dp26 / 2.0f) + (i5 == 0 ? f72 : ((i5 - 1) * dp26) + f10);
-                    float dp29 = rectF4.left + AndroidUtilities.dp(10.0f);
-                    paint3.setColor(qi4Var2.F);
-                    canvas3.drawCircle(dp29, f77, AndroidUtilities.dp(f4), paint3);
-                    float dp30 = dp29 + AndroidUtilities.dp(8.0f);
-                    paint3.setColor(qi4Var2.J);
-                    Paint paint17 = paint3;
-                    qi4Var2.d(canvas3, dp30, f77 - AndroidUtilities.dpf2(2.25f), (((rectF4.right - AndroidUtilities.dp(10.0f)) - dp30) * (i5 == 1 ? 0.55f : 0.72f)) + dp30, AndroidUtilities.dpf2(2.25f) + f77, paint17);
-                    i5++;
-                    paint3 = paint17;
-                }
-                Paint paint18 = paint3;
-                if (qi4Var2.x >= 0) {
-                    float elapsedRealtime = (SystemClock.elapsedRealtime() - qi4Var2.y) / 560.0f;
-                    if (elapsedRealtime >= 1.0f) {
-                        qi4Var2.x = -1;
+            } else {
+                paint13.setColor(Theme.multAlpha(qi4Var6.I, f58));
+                qi4Var6.a(canvas, paint13, rectF13.left, rectF13.top + lerp24, rectF13.right, rectF13.bottom + lerp24, AndroidUtilities.dp(12.0f));
+                float width3 = rectF13.width() / 4.0f;
+                float centerY6 = (rectF13.centerY() - AndroidUtilities.dp(4.0f)) + lerp24;
+                for (int i26 = 0; i26 < i4; i26++) {
+                    float z5 = rq5.z(i26, 0.5f, width3, rectF13.left);
+                    if (i26 == 0) {
+                        paint13.setColor(Theme.multAlpha(qi4Var6.H, f58));
+                        Paint paint19 = paint13;
+                        f15 = z5;
+                        canvas4 = canvas;
+                        qi4Var6.d(canvas4, z5 - AndroidUtilities.dp(14.0f), centerY6 - AndroidUtilities.dp(7.0f), AndroidUtilities.dp(14.0f) + z5, AndroidUtilities.dp(7.0f) + centerY6, paint19);
+                        paint13 = paint19;
+                        i6 = qi4Var6.G;
                     } else {
-                        int i25 = qi4Var2.x;
-                        RectF rectF15 = rectFArr[i25];
-                        float c3 = i25 == 4 ? c(fArr3[4]) + rectF15.top : rectF15.bottom;
-                        float interpolation = CubicBezierInterpolator.EASE_OUT.getInterpolation(elapsedRealtime) * AndroidUtilities.dp(4.0f);
-                        rectF14.set(rectF15.left - interpolation, rectF15.top - interpolation, rectF15.right + interpolation, c3 + interpolation);
-                        float dp31 = AndroidUtilities.dp(12.0f) + interpolation;
-                        float f78 = 1.0f - elapsedRealtime;
-                        nv1.q(f78, 0.22f, qi4Var2.G, paint18);
-                        canvas3.drawRoundRect(rectF14, dp31, dp31, paint18);
-                        paint7.setColor(Theme.multAlpha(qi4Var2.G, f78 * 0.8f));
-                        paint7.setStrokeWidth(AndroidUtilities.dpf2(1.5f));
-                        canvas3.drawRoundRect(rectF14, dp31, dp31, paint7);
-                        qi4Var2.invalidate();
+                        f15 = z5;
+                        canvas4 = canvas;
+                        i6 = qi4Var6.F;
                     }
+                    paint13.setColor(Theme.multAlpha(i6, f58));
+                    canvas4.drawCircle(f15, centerY6, AndroidUtilities.dp(4.0f), paint13);
+                    Paint paint20 = paint13;
+                    qi4Var6.d(canvas4, f15 - AndroidUtilities.dp(8.0f), AndroidUtilities.dp(12.0f) + centerY6, AndroidUtilities.dp(8.0f) + f15, AndroidUtilities.dp(15.0f) + centerY6, paint20);
+                    paint13 = paint20;
                 }
-                canvas3.restore();
-                paint7.setColor(qi4Var2.M);
-                paint7.setStrokeWidth(Math.max(2.0f, AndroidUtilities.dpf2(1.0f)));
-                canvas3.drawRoundRect(rectF10, f41, f41, paint7);
-            }
-            paint13.setColor(Theme.multAlpha(qi4Var6.I, f58));
-            ri4Var2 = ri4Var4;
-            qi4Var6.a(canvas, paint13, rectF13.left, rectF13.top + lerp24, rectF13.right, rectF13.bottom + lerp24, AndroidUtilities.dp(12.0f));
-            float width3 = rectF13.width() / 4.0f;
-            float centerY6 = (rectF13.centerY() - AndroidUtilities.dp(4.0f)) + lerp24;
-            for (int i26 = 0; i26 < i4; i26++) {
-                float z5 = rq5.z(i26, 0.5f, width3, rectF13.left);
-                if (i26 == 0) {
-                    paint13.setColor(Theme.multAlpha(qi4Var6.H, f58));
-                    Paint paint19 = paint13;
-                    f15 = z5;
-                    canvas4 = canvas;
-                    qi4Var6.d(canvas4, z5 - AndroidUtilities.dp(14.0f), centerY6 - AndroidUtilities.dp(7.0f), AndroidUtilities.dp(14.0f) + z5, AndroidUtilities.dp(7.0f) + centerY6, paint19);
-                    paint13 = paint19;
-                    i6 = qi4Var6.G;
-                } else {
-                    f15 = z5;
-                    canvas4 = canvas;
-                    i6 = qi4Var6.F;
-                }
-                paint13.setColor(Theme.multAlpha(i6, f58));
-                canvas4.drawCircle(f15, centerY6, AndroidUtilities.dp(4.0f), paint13);
-                Paint paint20 = paint13;
-                qi4Var6.d(canvas4, f15 - AndroidUtilities.dp(8.0f), AndroidUtilities.dp(12.0f) + centerY6, AndroidUtilities.dp(8.0f) + f15, AndroidUtilities.dp(15.0f) + centerY6, paint20);
-                paint13 = paint20;
             }
         }
-        qi4Var = qi4Var6;
-        paint2 = paint13;
-        ri4Var3 = ri4Var2;
-        rectF3 = rectFArr[i4];
-        f8 = fArr3[i4];
-        float dp252 = AndroidUtilities.dp(5.0f);
-        float dp262 = AndroidUtilities.dp(16.0f);
-        float c22 = c(f8) + rectF3.top;
-        float f722 = rectF3.top + dp252;
-        float f732 = f722 + dp262;
-        float dp272 = (AndroidUtilities.dp(14.0f) * f8) + f732;
-        float lerp252 = AndroidUtilities.lerp(AndroidUtilities.dp(5.0f), AndroidUtilities.dp(12.0f), f8);
-        if ((ri4Var3.l & ConnectionsManager.RequestFlagFailOnServerErrorsExceptFloodWait) == 0) {
-        }
-        if (!z4) {
-        }
-        float f742 = (dp252 * f8) + f732;
-        float f752 = dp272 - dp252;
-        if (f9 <= 0.0f) {
+        RectF rectF3 = rectFArr[i4];
+        float f8 = fArr3[i4];
+        float dp25 = AndroidUtilities.dp(5.0f);
+        float dp26 = AndroidUtilities.dp(16.0f);
+        float c2 = c(f8) + rectF3.top;
+        float f72 = rectF3.top + dp25;
+        float f73 = f72 + dp26;
+        float dp27 = (AndroidUtilities.dp(14.0f) * f8) + f73;
+        float lerp25 = AndroidUtilities.lerp(AndroidUtilities.dp(5.0f), AndroidUtilities.dp(12.0f), f8);
+        boolean z4 = (ri4Var2.l & ConnectionsManager.RequestFlagFailOnServerErrorsExceptFloodWait) != 0;
+        float f9 = z4 ? 1.0f - f8 : 1.0f;
+        float f74 = (dp25 * f8) + f73;
+        float f75 = dp27 - dp25;
+        if (f9 > 0.0f) {
+            paint13.setColor(Theme.multAlpha(this.O, f9));
+            float shadow = AndroidUtilities.dpf2(1.5f);
+            a(canvas, paint13, rectF3.left, rectF3.top + shadow, rectF3.right, f74 + shadow, lerp25);
+            a(canvas, paint13, rectF3.left, f75 + shadow, rectF3.right, c2 + shadow, lerp25);
+            paint13.setColor(Theme.multAlpha(this.N, f9));
+            a(canvas, paint13, rectF3.left, rectF3.top, rectF3.right, f74, lerp25);
+            a(canvas, paint13, rectF3.left, f75, rectF3.right, c2, lerp25);
         }
         paint7.setStrokeWidth(Math.max(1.0f, AndroidUtilities.dpf2(f7)));
         if (f8 < 1.0f) {
+            paint7.setColor(Theme.multAlpha(this.M, (1.0f - f8) * 0.7f));
+            rectF14.set(rectF3.left, rectF3.top, rectF3.right, c2);
+            canvas.drawRoundRect(rectF14, lerp25, lerp25, paint7);
         }
-        if (!z) {
-            nv1.q(f8, 0.7f, qi4Var2.M, paint7);
-            rectF14.set(rectF3.left, rectF3.top, rectF3.right, f12);
-            canvas3.drawRoundRect(rectF14, f14, f14, paint7);
-            rectF14.set(rectF3.left, f13, rectF3.right, f11);
-            canvas3.drawRoundRect(rectF14, f14, f14, paint7);
+        if (!z4 && f8 > 0.0f) {
+            nv1.q(f8, 0.7f, this.M, paint7);
+            rectF14.set(rectF3.left, rectF3.top, rectF3.right, f74);
+            canvas.drawRoundRect(rectF14, lerp25, lerp25, paint7);
+            rectF14.set(rectF3.left, f75, rectF3.right, c2);
+            canvas.drawRoundRect(rectF14, lerp25, lerp25, paint7);
         }
-        if (z) {
+        if (z4 && f8 > 0.0f) {
+            float lerp26 = AndroidUtilities.lerp(AndroidUtilities.dp(5.0f), AndroidUtilities.dp(10.0f), f8);
+            float dp28 = AndroidUtilities.dp(f4);
+            float dpf2 = AndroidUtilities.dpf2(2.0f);
+            float dpf22 = AndroidUtilities.dpf2(1.0f);
+            f(canvas, rectF3, f72 - dpf2, f73 + dpf2, lerp26, lerp26, f8);
+            float f76 = dp27 + dp26;
+            f(canvas, rectF3, dp27 - dpf2, f76 - dpf22, lerp26, dp28, f8);
+            f(canvas, rectF3, f76 + dpf22, xu0.B(dp26, 2.0f, dp27, dpf2), dp28, lerp26, f8);
         }
-        rectF4 = rectF3;
-        i5 = 0;
-        while (i5 < 3) {
+        for (int i5 = 0; i5 < 3; i5++) {
+            float f77 = (dp26 / 2.0f) + (i5 == 0 ? f72 : ((i5 - 1) * dp26) + dp27);
+            float dp29 = rectF3.left + AndroidUtilities.dp(10.0f);
+            paint13.setColor(this.F);
+            canvas.drawCircle(dp29, f77, AndroidUtilities.dp(f4), paint13);
+            float dp30 = dp29 + AndroidUtilities.dp(8.0f);
+            paint13.setColor(this.J);
+            d(canvas, dp30, f77 - AndroidUtilities.dpf2(2.25f), (((rectF3.right - AndroidUtilities.dp(10.0f)) - dp30) * (i5 == 1 ? 0.55f : 0.72f)) + dp30, AndroidUtilities.dpf2(2.25f) + f77, paint13);
         }
-        Paint paint182 = paint3;
-        if (qi4Var2.x >= 0) {
+        if (this.x >= 0) {
+            float elapsedRealtime = (SystemClock.elapsedRealtime() - this.y) / 560.0f;
+            if (elapsedRealtime >= 1.0f) {
+                this.x = -1;
+            } else {
+                int i25 = this.x;
+                RectF rectF15 = rectFArr[i25];
+                float c3 = i25 == 4 ? c(fArr3[4]) + rectF15.top : rectF15.bottom;
+                float interpolation = CubicBezierInterpolator.EASE_OUT.getInterpolation(elapsedRealtime) * AndroidUtilities.dp(4.0f);
+                rectF14.set(rectF15.left - interpolation, rectF15.top - interpolation, rectF15.right + interpolation, c3 + interpolation);
+                float dp31 = AndroidUtilities.dp(12.0f) + interpolation;
+                float f78 = 1.0f - elapsedRealtime;
+                nv1.q(f78, 0.22f, this.G, paint13);
+                canvas.drawRoundRect(rectF14, dp31, dp31, paint13);
+                paint7.setColor(Theme.multAlpha(this.G, f78 * 0.8f));
+                paint7.setStrokeWidth(AndroidUtilities.dpf2(1.5f));
+                canvas.drawRoundRect(rectF14, dp31, dp31, paint7);
+                this.invalidate();
+            }
         }
-        canvas3.restore();
-        paint7.setColor(qi4Var2.M);
+        canvas.restore();
+        paint7.setColor(this.M);
         paint7.setStrokeWidth(Math.max(2.0f, AndroidUtilities.dpf2(1.0f)));
-        canvas3.drawRoundRect(rectF10, f41, f41, paint7);
+        canvas.drawRoundRect(rectF10, f41, f41, paint7);
     }
 }

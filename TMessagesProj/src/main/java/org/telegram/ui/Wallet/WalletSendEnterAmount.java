@@ -538,6 +538,9 @@ public class WalletSendEnterAmount extends UniversalFragment implements Notifica
             return spring;
         }
 
+        public static void d(AmountInputView owner, im1 ignored, float value, float velocity) {
+            owner.diamondView.setConversionWobble(value);
+        }
         private SpringAnimation wobbleDiamond(float angle) {
             if (diamondView.getAlpha() < .01f) diamondView.setConversionWobble(angle);
             SpringAnimation spring = new SpringAnimation(new FloatValueHolder(diamondView.getConversionWobble()));

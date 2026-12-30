@@ -3683,92 +3683,88 @@ public abstract class BotWebViewContainer extends FrameLayout implements Notific
         @Keep
         @JavascriptInterface
         public void resolveShare(String json, byte[] file, String fileName, String fileMimeType) {
-            AndroidUtilities.runOnUIThread(() -> {
-                if (container == null) return;
-                if (System.currentTimeMillis() - container.lastClickMs > 10_000) {
-                    webView.evaluateJS("window.navigator.__share__receive(\"security\")");
-                    return;
+            AndroidUtilities.runOnUIThread(() -> resolveShareOnUIThread(json, file, fileName, fileMimeType));
+        }
+
+        public static /* synthetic */ void c(WebViewProxy owner, String json, byte[] file, String fileName, String fileMimeType) {
+            owner.resolveShareOnUIThread(json, file, fileName, fileMimeType);
+        }
+
+        private void resolveShareOnUIThread(String json, byte[] file, String fileName, String fileMimeType) {
+            if (container == null) return;
+            if (System.currentTimeMillis() - container.lastClickMs > 10_000) {
+                webView.evaluateJS("window.navigator.__share__receive(\"security\")");
+                return;
+            }
+            container.lastClickMs = 0;
+            final Context context = webView.getContext();
+            Activity activity = AndroidUtilities.findActivity(context);
+            if (activity == null && LaunchActivity.instance != null) {
+                activity = LaunchActivity.instance;
+            }
+            if (context == null || activity == null || !(activity instanceof LaunchActivity) || activity.isFinishing() || !webView.isAttachedToWindow()) {
+                webView.evaluateJS("window.navigator.__share__receive(\"security\")");
+                return;
+            }
+            final LaunchActivity launchActivity = (LaunchActivity) activity;
+            String url = null, title = null, text = null;
+            try {
+                JSONObject object = new JSONObject(json);
+                url = object.optString("url", null);
+                text = object.optString("text", null);
+                title = object.optString("title", null);
+            } catch (Exception e) {
+                FileLog.e(e);
+            }
+            StringBuilder totalText = new StringBuilder();
+            if (title != null) totalText.append(title);
+            if (text != null) {
+                if (totalText.length() > 0) totalText.append("\n");
+                totalText.append(text);
+            }
+            if (url != null) {
+                if (totalText.length() > 0) totalText.append("\n");
+                totalText.append(url);
+            }
+            Intent intent = new Intent(Intent.ACTION_SEND);
+            intent.putExtra(Intent.EXTRA_TEXT, totalText.toString());
+            if (file != null) {
+                File finalFile = null;
+                int i = 0;
+                while (finalFile == null || finalFile.exists()) {
+                    finalFile = new File(FileLoader.getDirectory(FileLoader.MEDIA_DIR_CACHE), FileLoader.fixFileName(fileName == null ? "file" : fileName) + (i > 0 ? " (" + i + ")" : ""));
+                    i++;
                 }
-                container.lastClickMs = 0;
-                final Context context = webView.getContext();
-                Activity activity = AndroidUtilities.findActivity(context);
-                if (activity == null && LaunchActivity.instance != null) {
-                    activity = LaunchActivity.instance;
-                }
-                if (context == null || activity == null || !(activity instanceof LaunchActivity) || activity.isFinishing() || !webView.isAttachedToWindow()) {
-                    webView.evaluateJS("window.navigator.__share__receive(\"security\")");
-                    return;
-                }
-                final LaunchActivity launchActivity = (LaunchActivity) activity;
-                String url = null, title = null, text = null;
                 try {
-                    JSONObject object = new JSONObject(json);
-                    url = object.optString("url", null);
-                    text = object.optString("text", null);
-                    title = object.optString("title", null);
+                    FileOutputStream fos = new FileOutputStream(finalFile);
+                    fos.write(file);
+                    fos.close();
                 } catch (Exception e) {
                     FileLog.e(e);
                 }
-                StringBuilder totalText = new StringBuilder();
-                if (title != null) {
-                    totalText.append(title);
-                }
-                if (text != null) {
-                    if (totalText.length() > 0)
-                        totalText.append("\n");
-                    totalText.append(text);
-                }
-                if (url != null) {
-                    if (totalText.length() > 0)
-                        totalText.append("\n");
-                    totalText.append(url);
-                }
-                Intent intent = new Intent(Intent.ACTION_SEND);
-                intent.putExtra(Intent.EXTRA_TEXT, totalText.toString());
-                if (file != null) {
-                    File finalFile = null;
-                    int i = 0;
-                    while (finalFile == null || finalFile.exists()) {
-                        finalFile = new File(FileLoader.getDirectory(FileLoader.MEDIA_DIR_CACHE), FileLoader.fixFileName(fileName == null ? "file" : fileName) + (i > 0 ? " (" + i + ")" : ""));
-                        i++;
-                    }
-                    try {
-                        FileOutputStream fos = new FileOutputStream(finalFile);
-                        fos.write(file);
-                        fos.close();
-                    } catch (Exception e) {
-                        FileLog.e(e);
-                    }
-                    try {
-                        if (fileMimeType == null) {
-                            intent.setType("text/plain");
-                        } else {
-                            intent.setType(fileMimeType);
-                        }
-                        if (fileName != null) {
-                            intent.putExtra(Intent.EXTRA_TITLE, fileName);
-                        }
-                        if (Build.VERSION.SDK_INT >= 24) {
-                            try {
-                                intent.putExtra(Intent.EXTRA_STREAM, FileProvider.getUriForFile(launchActivity, ApplicationLoader.getApplicationId() + ".provider", finalFile));
-                                intent.setFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-                            } catch (Exception ignore) {
-                                intent.putExtra(Intent.EXTRA_STREAM, Uri.fromFile(finalFile));
-                            }
-                        } else {
+                try {
+                    intent.setType(fileMimeType == null ? "text/plain" : fileMimeType);
+                    if (fileName != null) intent.putExtra(Intent.EXTRA_TITLE, fileName);
+                    if (Build.VERSION.SDK_INT >= 24) {
+                        try {
+                            intent.putExtra(Intent.EXTRA_STREAM, FileProvider.getUriForFile(launchActivity, ApplicationLoader.getApplicationId() + ".provider", finalFile));
+                            intent.setFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                        } catch (Exception ignore) {
                             intent.putExtra(Intent.EXTRA_STREAM, Uri.fromFile(finalFile));
                         }
-                    } catch (Exception e) {
-                        FileLog.e(e);
+                    } else {
+                        intent.putExtra(Intent.EXTRA_STREAM, Uri.fromFile(finalFile));
                     }
-                } else {
-                    intent.setType("text/plain");
+                } catch (Exception e) {
+                    FileLog.e(e);
                 }
-                launchActivity.whenWebviewShareAPIDone(success -> {
-                    webView.evaluateJS("window.navigator.__share__receive("+(success?"":"'abort'")+")");
-                });
-                launchActivity.startActivityForResult(Intent.createChooser(intent, getString(R.string.ShareFile)), LaunchActivity.WEBVIEW_SHARE_API_REQUEST_CODE);
+            } else {
+                intent.setType("text/plain");
+            }
+            launchActivity.whenWebviewShareAPIDone(success -> {
+                webView.evaluateJS("window.navigator.__share__receive(" + (success ? "" : "'abort'") + ")");
             });
+            launchActivity.startActivityForResult(Intent.createChooser(intent, getString(R.string.ShareFile)), LaunchActivity.WEBVIEW_SHARE_API_REQUEST_CODE);
         }
     }
 
@@ -5732,6 +5728,12 @@ public static void J(org.telegram.ui.web.BotWebViewContainer p0, java.lang.Runna
     }
 
 
+    public static void k(Runnable[] callbacks, android.content.DialogInterface dialogInterface) {
+        if (callbacks[0] != null) {
+            callbacks[0].run();
+            callbacks[0] = null;
+        }
+    }
     public /* synthetic */ void lambda$onEventReceived$13(TLRPC.TL_error tL_error, String str, TLRPC.TL_inputInvoiceSlug tL_inputInvoiceSlug, TLObject tLObject) {
         if (tL_error != null) {
             onInvoiceStatusUpdate(str, "failed");
@@ -5818,5 +5820,11 @@ public static void u(org.telegram.ui.Opexgram.n01 p0, org.telegram.ui.web.BotWeb
 
     public /* synthetic */ void lambda$runWithPermissions$0(n01 n01Var, String[] strArr) {
         n01Var.accept(Boolean.valueOf(checkPermissions(strArr)));
+    }
+
+    public static /* synthetic */ void W(BotWebViewContainer owner, String[] permissions, AlertDialog dialog, int which) {
+        TL_bots.allowSendMessage request = new TL_bots.allowSendMessage();
+        request.bot = MessagesController.getInstance(owner.currentAccount).getInputUser(owner.botUser);
+        ConnectionsManager.getInstance(owner.currentAccount).sendRequest(request, new j20(owner, permissions, dialog, (byte) 2));
     }
 }

@@ -466,6 +466,25 @@ public class PasskeysActivity extends BaseFragment {
     }
 
 
+    public static void n(BottomSheet sheet, TL_account.Passkey passkey, String error, TL_account.Passkeys result, TLRPC.TL_error requestError) {
+        if (result != null) {
+            sheet.dismiss();
+            for (int i = 0; i < result.passkeys.size(); ++i) {
+                if (TextUtils.equals(result.passkeys.get(i).id, passkey.id)) {
+                    result.passkeys.remove(i--);
+                }
+            }
+            BaseFragment fragment = LaunchActivity.getSafeLastFragment();
+            if (fragment != null) {
+                PasskeysActivity activity = new PasskeysActivity(result.passkeys);
+                fragment.presentFragment(activity);
+                AndroidUtilities.runOnUIThread(() -> activity.added(passkey), 150);
+            }
+        } else if (requestError != null) {
+            BulletinFactory.of(sheet.topBulletinContainer, sheet.getResourcesProvider()).showForError(error);
+        }
+    }
+
     public /* synthetic */ void lambda$fillItems$0() {
         showLearnSheet(getContext(), this.currentAccount, this.resourceProvider, this.passkeys.size() + 1 <= getMessagesController().config.passkeysAccountPasskeysMax.get());
     }

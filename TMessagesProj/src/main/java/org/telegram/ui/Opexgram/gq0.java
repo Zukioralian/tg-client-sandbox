@@ -45,16 +45,16 @@ public final /* synthetic */ class gq0 implements View.OnClickListener {
         Object obj = this.b;
         switch (b) {
             case 0:
-                ((ChatGreetingsView) obj).lambda$setPremiumLock$0(view);
+                ChatGreetingsView.b((ChatGreetingsView) obj, view);
                 break;
             case 1:
-                ((ColorPickerBottomSheet) obj).lambda$new$1(view);
+                ((ColorPickerBottomSheet) obj).dismiss();
                 break;
             case 2:
                 CommunityEditActivity.p((CommunityEditActivity) obj, view);
                 break;
             case 3:
-                CommunityInviteOnlySheet.m0((CommunityInviteOnlySheet) obj, view);
+                ((CommunityInviteOnlySheet) obj).lambda$new$0(view);
                 break;
             case 4:
                 ContactsActivity.i((ContactsActivity) obj, view);
@@ -66,10 +66,11 @@ public final /* synthetic */ class gq0 implements View.OnClickListener {
                 ((CustomEmojiReactionsWindow) obj).lambda$new$0(view);
                 break;
             case Instance.NET_TYPE_ETHERNET /* 7 */:
-                DataAutoDownloadActivity.f((TextCheckCell[]) obj, view);
+                TextCheckCell textCheckCell = ((TextCheckCell[]) obj)[0];
+                textCheckCell.setChecked(!textCheckCell.isChecked());
                 break;
             case 8:
-                DataAutoDownloadActivity.i((BottomSheet.Builder) obj, view);
+                ((BottomSheet.Builder) obj).getDismissRunnable().run();
                 break;
             case Instance.NET_TYPE_OTHER_LOW_SPEED /* 9 */:
                 ((DeleteMessagesBottomSheet) obj).lambda$new$1(view);
@@ -78,10 +79,15 @@ public final /* synthetic */ class gq0 implements View.OnClickListener {
                 DialogCacheBottomSheet.o0((DialogCacheBottomSheet) obj, view);
                 break;
             case 11:
-                DialogsActivity.I2((ActionBarPopupWindow.ActionBarPopupWindowLayout[]) obj, view);
+                ActionBarPopupWindow.ActionBarPopupWindowLayout popupLayout = ((ActionBarPopupWindow.ActionBarPopupWindowLayout[]) obj)[0];
+                if (popupLayout != null) {
+                    popupLayout.getSwipeBack().closeForeground();
+                }
                 break;
             case VoIPService.STATE_EXCHANGING_KEYS /* 12 */:
-                DialogsActivity.m1(view, (String) obj);
+                if (org.telegram.messenger.ApplicationLoader.applicationLoaderInstance != null) {
+                    org.telegram.messenger.ApplicationLoader.applicationLoaderInstance.onSuggestionClick((String) obj);
+                }
                 break;
             case VoIPService.STATE_WAITING /* 13 */:
                 DialogsAdapter.d((DialogsAdapter) obj, view);
@@ -93,19 +99,19 @@ public final /* synthetic */ class gq0 implements View.OnClickListener {
                 DownloadButton.c((DownloadButton) obj, view);
                 break;
             case 16:
-                ((EmojiPacksAlert) obj).lambda$new$4(view);
+                ((EmojiPacksAlert) obj).showPremiumAlert();
                 break;
             case VoIPService.STATE_BUSY /* 17 */:
                 ((EmojiTabsStrip) obj).lambda$updateClickListeners$3(view);
                 break;
             case 18:
-                ExplainStarsSheet.m0((ExplainStarsSheet) obj, view);
+                ((ExplainStarsSheet) obj).dismiss();
                 break;
             case 19:
-                FeaturedStickerSetCell2.a((FeaturedStickerSetCell2) obj, view);
+                ((FeaturedStickerSetCell2) obj).onPremiumButtonClick();
                 break;
             case 20:
-                FilesMigrationService.FilesMigrationBottomSheet.k0((FilesMigrationService.FilesMigrationBottomSheet) obj, view);
+                ((FilesMigrationService.FilesMigrationBottomSheet) obj).migrateOldFolder();
                 break;
             case 21:
                 FilterCreateActivity.FilterInvitesBottomSheet.m0((FilterCreateActivity.FilterInvitesBottomSheet) obj, view);

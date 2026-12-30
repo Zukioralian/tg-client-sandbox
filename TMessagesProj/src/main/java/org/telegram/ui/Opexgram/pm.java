@@ -53,7 +53,7 @@ public final /* synthetic */ class pm implements AudioManager.OnAudioFocusChange
                 }
                 break;
             default:
-                ((MediaController) obj).lambda$new$0(i);
+                ((MediaController) obj).onAudioRecordFocusChange(i);
                 break;
         }
     }

@@ -929,19 +929,23 @@ public class StoryCaptionView extends NestedScrollView implements ItemOptions.Sc
                 return height - lineHeight * (i + 1) - replyOffset;
             }
 
+            public static void a(TextState owner, SpoilerEffect effect, float x, float y) {
+                owner.onSpoilerClicked(effect, x, y);
+            }
+
+            private void onSpoilerClicked(SpoilerEffect effect, float x, float y) {
+                if (isSpoilersRevealed) return;
+                effect.setOnRippleEndCallback(() -> post(() -> {
+                    isSpoilersRevealed = true;
+                }));
+                float rad = (float) Math.sqrt(Math.pow(getWidth(), 2) + Math.pow(getHeight(), 2));
+                for (SpoilerEffect spoiler : spoilers) {
+                    spoiler.startRipple(x, y, rad);
+                }
+            }
+
             public TextState() {
-                clickDetector = new SpoilersClickDetector(StoryCaptionTextView.this, spoilers, (eff, x, y) -> {
-                    if (isSpoilersRevealed) return;
-
-                    eff.setOnRippleEndCallback(() -> post(() -> {
-                        isSpoilersRevealed = true;
-                        // invalidateSpoilers();
-                    }));
-
-                    float rad = (float) Math.sqrt(Math.pow(getWidth(), 2) + Math.pow(getHeight(), 2));
-                    for (SpoilerEffect ef : spoilers)
-                        ef.startRipple(x, y, rad);
-                });
+                clickDetector = new SpoilersClickDetector(StoryCaptionTextView.this, spoilers, this::onSpoilerClicked);
 
                 loadingDrawable = new LoadingDrawable();
                 loadingDrawable.usePath(loadingPath);

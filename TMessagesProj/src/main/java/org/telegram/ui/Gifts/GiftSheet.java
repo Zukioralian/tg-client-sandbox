@@ -1227,6 +1227,11 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
         return adapter;
     }
 
+    public static void y0(GiftSheet giftSheet, android.content.DialogInterface dialogInterface) {
+        if (giftSheet.adapter != null) {
+            giftSheet.adapter.update(true);
+        }
+    }
     public void fillItems(ArrayList<UItem> items, UniversalAdapter adapter) {
         tabsShown = false;
         premiumShown = false;

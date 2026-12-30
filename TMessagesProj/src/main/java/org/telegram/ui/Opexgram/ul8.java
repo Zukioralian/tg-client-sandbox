@@ -7,7 +7,7 @@ public final class ul8 extends wu {
     public final f38 q;
 
     public ul8(f38 f38Var, kb7 kb7Var) {
-        super(du0.j, kb7Var);
+        super(new ve("ClearcutLogger.API", new bm2((byte) 10), new ue()), kb7Var);
         this.q = f38Var;
     }
 
