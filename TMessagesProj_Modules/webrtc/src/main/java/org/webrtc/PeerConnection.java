@@ -883,7 +883,11 @@ public class PeerConnection {
   }
 
   public DataChannel createDataChannel(String label, DataChannel.Init init) {
-    return callWithNative(() -> PeerConnectionJni.get().createDataChannel(this, label, init), null);
+    return callWithNative(() -> W(this, label, init), null);
+  }
+
+  public static DataChannel W(PeerConnection pc, String label, DataChannel.Init init) {
+    return PeerConnectionJni.get().createDataChannel(pc, label, init);
   }
 
   public void createOffer(SdpObserver observer, MediaConstraints constraints) {
@@ -948,9 +952,12 @@ public class PeerConnection {
   }
 
   public void addIceCandidate(IceCandidate candidate, AddIceObserver observer) {
-    runWithNative(() -> PeerConnectionJni.get()
-        .addIceCandidateWithObserver(
-            this, candidate.sdpMid, candidate.sdpMLineIndex, candidate.sdp, observer));
+    runWithNative(() -> z(this, candidate, observer));
+  }
+
+  public static void z(PeerConnection pc, IceCandidate candidate, AddIceObserver observer) {
+    PeerConnectionJni.get().addIceCandidateWithObserver(
+        pc, candidate.sdpMid, candidate.sdpMLineIndex, candidate.sdp, observer);
   }
 
   public boolean removeIceCandidates(final IceCandidate[] candidates) {
@@ -1026,15 +1033,15 @@ public class PeerConnection {
    * @return A new RtpSender object if successful, or null otherwise.
    */
   public RtpSender createSender(String kind, String stream_id) {
-    return callWithNative(
-        () -> {
-          RtpSender newSender = PeerConnectionJni.get().createSender(this, kind, stream_id);
-          if (newSender != null) {
-            senders.add(newSender);
-          }
-          return newSender;
-        },
-        null);
+    return callWithNative(() -> k(this, kind, stream_id), null);
+  }
+
+  public static RtpSender k(PeerConnection pc, String kind, String stream_id) {
+    RtpSender newSender = PeerConnectionJni.get().createSender(pc, kind, stream_id);
+    if (newSender != null) {
+      pc.senders.add(newSender);
+    }
+    return newSender;
   }
 
   /**
@@ -1104,18 +1111,20 @@ public class PeerConnection {
     if (track == null || streamIds == null) {
       throw new NullPointerException("No MediaStreamTrack specified in addTrack.");
     }
-    return lifecycleLock.call(
-        () ->
-            track.lifecycleLock.call(
-                nativeTrack -> {
-                  RtpSender newSender =
-                      PeerConnectionJni.get().addTrack(this, nativeTrack, streamIds);
-                  if (newSender == null) {
-                    throw new IllegalStateException("C++ addTrack failed.");
-                  }
-                  senders.add(newSender);
-                  return newSender;
-                }));
+    return lifecycleLock.call(() -> x(this, track, streamIds));
+  }
+
+  public static RtpSender x(PeerConnection pc, MediaStreamTrack track, List<String> streamIds) {
+    return track.lifecycleLock.call(
+        nativeTrack -> {
+          RtpSender newSender =
+              PeerConnectionJni.get().addTrack(pc, nativeTrack, streamIds);
+          if (newSender == null) {
+            throw new IllegalStateException("C++ addTrack failed.");
+          }
+          pc.senders.add(newSender);
+          return newSender;
+        });
   }
 
   /**
@@ -1170,18 +1179,21 @@ public class PeerConnection {
     }
     RtpTransceiver.RtpTransceiverInit initCopy =
         (init == null) ? new RtpTransceiver.RtpTransceiverInit() : init;
-    return lifecycleLock.call(
-        () ->
-            track.lifecycleLock.call(
-                nativeTrack -> {
-                  RtpTransceiver newTransceiver =
-                      PeerConnectionJni.get().addTransceiverWithTrack(this, nativeTrack, initCopy);
-                  if (newTransceiver == null) {
-                    throw new IllegalStateException("C++ addTransceiver failed.");
-                  }
-                  transceivers.add(newTransceiver);
-                  return newTransceiver;
-                }));
+    return lifecycleLock.call(() -> u(this, track, initCopy));
+  }
+
+  public static RtpTransceiver u(
+      PeerConnection pc, MediaStreamTrack track, RtpTransceiver.RtpTransceiverInit initCopy) {
+    return track.lifecycleLock.call(
+        nativeTrack -> {
+          RtpTransceiver newTransceiver =
+              PeerConnectionJni.get().addTransceiverWithTrack(pc, nativeTrack, initCopy);
+          if (newTransceiver == null) {
+            throw new IllegalStateException("C++ addTransceiver failed.");
+          }
+          pc.transceivers.add(newTransceiver);
+          return newTransceiver;
+        });
   }
 
   public RtpTransceiver addTransceiver(MediaStreamTrack.MediaType mediaType) {
@@ -1195,30 +1207,32 @@ public class PeerConnection {
     }
     RtpTransceiver.RtpTransceiverInit initCopy =
         (init == null) ? new RtpTransceiver.RtpTransceiverInit() : init;
-    return lifecycleLock.call(
-        () -> {
-          RtpTransceiver newTransceiver =
-              PeerConnectionJni.get().addTransceiverOfType(this, mediaType, initCopy);
-          if (newTransceiver == null) {
-            throw new IllegalStateException("C++ addTransceiver failed.");
-          }
-          transceivers.add(newTransceiver);
-          return newTransceiver;
-        });
+    return lifecycleLock.call(() -> d(this, mediaType, initCopy));
+  }
+
+  public static RtpTransceiver d(
+      PeerConnection pc, MediaStreamTrack.MediaType mediaType, RtpTransceiver.RtpTransceiverInit initCopy) {
+    RtpTransceiver newTransceiver =
+        PeerConnectionJni.get().addTransceiverOfType(pc, mediaType, initCopy);
+    if (newTransceiver == null) {
+      throw new IllegalStateException("C++ addTransceiver failed.");
+    }
+    pc.transceivers.add(newTransceiver);
+    return newTransceiver;
   }
 
   // Older, non-standard implementation of getStats.
   @Deprecated
   public boolean getStats(StatsObserver observer, @Nullable MediaStreamTrack track) {
-    return callWithNative(
-        () -> {
-          if (track == null) {
-            return PeerConnectionJni.get().oldGetStats(this, observer, 0);
-          }
-          return track.lifecycleLock.callOrDefault(
-              nativeTrack -> PeerConnectionJni.get().oldGetStats(this, observer, nativeTrack),
-              false);
-        },
+    return callWithNative(() -> P(this, track, observer), false);
+  }
+
+  public static Boolean P(PeerConnection pc, MediaStreamTrack track, StatsObserver observer) {
+    if (track == null) {
+      return PeerConnectionJni.get().oldGetStats(pc, observer, 0);
+    }
+    return track.lifecycleLock.callOrDefault(
+        nativeTrack -> PeerConnectionJni.get().oldGetStats(pc, observer, nativeTrack),
         false);
   }
 
@@ -1235,11 +1249,13 @@ public class PeerConnection {
    * stats collection API when the new API has matured enough.
    */
   public void getStats(RtpSender sender, RTCStatsCollectorCallback callback) {
-    runWithNative(
-        () ->
-            sender.lifecycleLock.runIfAlive(
-                nativeSender ->
-                    PeerConnectionJni.get().newGetStatsSender(this, nativeSender, callback)));
+    runWithNative(() -> i(this, sender, callback));
+  }
+
+  public static void i(PeerConnection pc, RtpSender sender, RTCStatsCollectorCallback callback) {
+    sender.lifecycleLock.runIfAlive(
+        nativeSender ->
+            PeerConnectionJni.get().newGetStatsSender(pc, nativeSender, callback));
   }
 
   /**
@@ -1247,11 +1263,13 @@ public class PeerConnection {
    * stats collection API when the new API has matured enough.
    */
   public void getStats(RtpReceiver receiver, RTCStatsCollectorCallback callback) {
-    runWithNative(
-        () ->
-            receiver.lifecycleLock.runIfAlive(
-                nativeReceiver ->
-                    PeerConnectionJni.get().newGetStatsReceiver(this, nativeReceiver, callback)));
+    runWithNative(() -> B(this, receiver, callback));
+  }
+
+  public static void B(PeerConnection pc, RtpReceiver receiver, RTCStatsCollectorCallback callback) {
+    receiver.lifecycleLock.runIfAlive(
+        nativeReceiver ->
+            PeerConnectionJni.get().newGetStatsReceiver(pc, nativeReceiver, callback));
   }
 
   /**

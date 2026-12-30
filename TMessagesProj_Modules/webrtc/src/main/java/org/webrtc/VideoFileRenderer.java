@@ -22,6 +22,42 @@ import java.util.concurrent.CountDownLatch;
  * Can be used to save the video frames to file.
  */
 public class VideoFileRenderer implements VideoSink {
+  public static void d(VideoFileRenderer target, VideoFrame.I420Buffer i420, VideoFrame frame) {
+    target.writeFrameOnFileThread(i420, frame);
+  }
+
+  private void writeFrameOnFileThread(VideoFrame.I420Buffer i420, VideoFrame frame) {
+    YuvHelper.I420Rotate(i420.getDataY(), i420.getStrideY(), i420.getDataU(), i420.getStrideU(),
+        i420.getDataV(), i420.getStrideV(), outputFrameBuffer, i420.getWidth(), i420.getHeight(),
+        frame.getRotation());
+    i420.release();
+
+    try {
+      videoOutFile.write("FRAME\n".getBytes(Charset.forName("US-ASCII")));
+      videoOutFile.write(
+          outputFrameBuffer.array(), outputFrameBuffer.arrayOffset(), outputFrameSize);
+    } catch (IOException e) {
+      throw new RuntimeException("Error writing video to disk", e);
+    }
+    frameCount++;
+  }
+
+  public static void b(VideoFileRenderer target) {
+    target.releaseOnFileThread();
+  }
+
+  private void releaseOnFileThread() {
+    try {
+      videoOutFile.close();
+      Logging.d(TAG,
+          "Video written to disk as " + outputFileName + ". The number of frames is " + frameCount
+              + " and the dimensions of the frames are " + outputFileWidth + "x"
+              + outputFileHeight + ".");
+    } catch (IOException e) {
+      throw new RuntimeException("Error closing output file", e);
+    }
+    fileThread.quit();
+  }
   private static final String TAG = "VideoFileRenderer";
 
   private final HandlerThread renderThread;
@@ -115,21 +151,7 @@ public class VideoFileRenderer implements VideoSink {
     final VideoFrame.I420Buffer i420 = scaledBuffer.toI420();
     scaledBuffer.release();
 
-    fileThreadHandler.post(() -> {
-      YuvHelper.I420Rotate(i420.getDataY(), i420.getStrideY(), i420.getDataU(), i420.getStrideU(),
-          i420.getDataV(), i420.getStrideV(), outputFrameBuffer, i420.getWidth(), i420.getHeight(),
-          frame.getRotation());
-      i420.release();
-
-      try {
-        videoOutFile.write("FRAME\n".getBytes(Charset.forName("US-ASCII")));
-        videoOutFile.write(
-            outputFrameBuffer.array(), outputFrameBuffer.arrayOffset(), outputFrameSize);
-      } catch (IOException e) {
-        throw new RuntimeException("Error writing video to disk", e);
-      }
-      frameCount++;
-    });
+    fileThreadHandler.post(() -> writeFrameOnFileThread(i420, frame));
   }
 
   public static void c(VideoFileRenderer renderer, CountDownLatch cleanupBarrier) {
@@ -150,18 +172,7 @@ public class VideoFileRenderer implements VideoSink {
     final CountDownLatch cleanupBarrier = new CountDownLatch(1);
     renderThreadHandler.post(() -> releaseOnRenderThread(cleanupBarrier));
     ThreadUtils.awaitUninterruptibly(cleanupBarrier);
-    fileThreadHandler.post(() -> {
-      try {
-        videoOutFile.close();
-        Logging.d(TAG,
-            "Video written to disk as " + outputFileName + ". The number of frames is " + frameCount
-                + " and the dimensions of the frames are " + outputFileWidth + "x"
-                + outputFileHeight + ".");
-      } catch (IOException e) {
-        throw new RuntimeException("Error closing output file", e);
-      }
-      fileThread.quit();
-    });
+    fileThreadHandler.post(this::releaseOnFileThread);
     try {
       fileThread.join();
     } catch (InterruptedException e) {

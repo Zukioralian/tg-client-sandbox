@@ -50,16 +50,20 @@ public class TimestampAligner {
    * the translated timestamp.
    */
   public long translateTimestamp(long cameraTimeNs) {
-    return lifecycleLock.call(
-        nativeTimestampAligner ->
-            TimestampAlignerJni.get().translateTimestamp(nativeTimestampAligner, cameraTimeNs));
+    return lifecycleLock.call(nativeTimestampAligner -> b(cameraTimeNs, nativeTimestampAligner));
+  }
+
+  public static Long b(long cameraTimeNs, long nativeTimestampAligner) {
+    return TimestampAlignerJni.get().translateTimestamp(nativeTimestampAligner, cameraTimeNs);
   }
 
   /** Dispose native timestamp aligner. */
   public void dispose() {
-    lifecycleLock.dispose(
-        nativeTimestampAligner ->
-            TimestampAlignerJni.get().releaseTimestampAligner(nativeTimestampAligner));
+    lifecycleLock.dispose(TimestampAligner::a);
+  }
+
+  public static void a(long nativeTimestampAligner) {
+    TimestampAlignerJni.get().releaseTimestampAligner(nativeTimestampAligner);
   }
 
   @NativeMethods

@@ -22,8 +22,11 @@ public class TurnCustomizer {
   }
 
   public void dispose() {
-    lifecycleLock.dispose(
-        nativeTurnCustomizer -> TurnCustomizerJni.get().freeTurnCustomizer(nativeTurnCustomizer));
+    lifecycleLock.dispose(TurnCustomizer::a);
+  }
+
+  public static void a(long nativeTurnCustomizer) {
+    TurnCustomizerJni.get().freeTurnCustomizer(nativeTurnCustomizer);
   }
 
   /** Return a pointer to webrtc::TurnCustomizer. */

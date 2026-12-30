@@ -22,6 +22,16 @@ import android.view.SurfaceView;
  * Display the video stream on a SurfaceView.
  */
 public class SurfaceViewRenderer extends SurfaceView
+  public static void a(SurfaceViewRenderer target, int rotatedWidth, int rotatedHeight) {
+    target.applyFrameResolution(rotatedWidth, rotatedHeight);
+  }
+
+  private void applyFrameResolution(int rotatedWidth, int rotatedHeight) {
+    rotatedFrameWidth = rotatedWidth;
+    rotatedFrameHeight = rotatedHeight;
+    updateSurfaceSize();
+    requestLayout();
+  }
     implements SurfaceHolder.Callback, VideoSink, RendererCommon.RendererEvents {
   private static final String TAG = "SurfaceViewRenderer";
 
@@ -278,12 +288,7 @@ public class SurfaceViewRenderer extends SurfaceView
     int rotatedWidth = rotation == 0 || rotation == 180 ? videoWidth : videoHeight;
     int rotatedHeight = rotation == 0 || rotation == 180 ? videoHeight : videoWidth;
     // run immediately if possible for ui thread tests
-    postOrRun(() -> {
-      rotatedFrameWidth = rotatedWidth;
-      rotatedFrameHeight = rotatedHeight;
-      updateSurfaceSize();
-      requestLayout();
-    });
+    postOrRun(() -> applyFrameResolution(rotatedWidth, rotatedHeight));
   }
 
   private void postOrRun(Runnable r) {

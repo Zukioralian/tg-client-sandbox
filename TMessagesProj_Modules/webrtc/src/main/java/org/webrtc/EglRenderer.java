@@ -31,6 +31,73 @@ import java.util.concurrent.TimeUnit;
  * be used as a helper class for rendering on SurfaceViews and TextureViews.
  */
 public class EglRenderer implements VideoSink {
+  public static void d(EglRenderer target, CountDownLatch eglCleanupBarrier) {
+    target.releaseOnRenderThread(eglCleanupBarrier);
+  }
+
+  private void releaseOnRenderThread(CountDownLatch eglCleanupBarrier) {
+    // Detach current shader program.
+    synchronized (EglBase.lock) {
+      GLES20.glUseProgram(/* program= */ 0);
+    }
+    if (drawer != null) {
+      drawer.release();
+      drawer = null;
+    }
+    frameDrawer.release();
+    bitmapTextureFramebuffer.release();
+
+    if (eglBase != null) {
+      logD("eglBase detach and release.");
+      eglBase.detachCurrent();
+      eglBase.release();
+      eglBase = null;
+    }
+
+    renderListeners.clear();
+    frameListeners.clear();
+    eglCleanupBarrier.countDown();
+  }
+
+  public static void f(EglRenderer target, CountDownLatch latch, FrameListener listener) {
+    target.removeFrameListenerOnRenderThread(latch, listener);
+  }
+
+  private void removeFrameListenerOnRenderThread(CountDownLatch latch, FrameListener listener) {
+    latch.countDown();
+    final Iterator<FrameListenerAndParams> iter = frameListeners.iterator();
+    while (iter.hasNext()) {
+      if (iter.next().listener == listener) {
+        iter.remove();
+      }
+    }
+  }
+
+  public static void b(EglRenderer target, CountDownLatch latch, RenderListener listener) {
+    target.removeRenderListenerOnRenderThread(latch, listener);
+  }
+
+  private void removeRenderListenerOnRenderThread(CountDownLatch latch, RenderListener listener) {
+    latch.countDown();
+    final Iterator<RenderListener> iter = renderListeners.iterator();
+    while (iter.hasNext()) {
+      if (iter.next() == listener) {
+        iter.remove();
+      }
+    }
+  }
+
+  public static void a(EglRenderer target, Runnable completionCallback) {
+    target.releaseSurfaceOnRenderThread(completionCallback);
+  }
+
+  private void releaseSurfaceOnRenderThread(Runnable completionCallback) {
+    if (eglBase != null) {
+      eglBase.detachCurrent();
+      eglBase.releaseSurface();
+    }
+    completionCallback.run();
+  }
   private static final String TAG = "EglRenderer";
   private static final UUID EMPTY_UUID = new UUID(0L, 0L); // All zeros
   private static final long LOG_INTERVAL_SEC = 4;
@@ -294,29 +361,7 @@ public class EglRenderer implements VideoSink {
       eglThread.removeExceptionCallback(eglExceptionCallback);
 
       // Release EGL and GL resources on render thread.
-      eglThread.getHandler().postAtFrontOfQueue(() -> {
-        // Detach current shader program.
-        synchronized (EglBase.lock) {
-          GLES20.glUseProgram(/* program= */ 0);
-        }
-        if (drawer != null) {
-          drawer.release();
-          drawer = null;
-        }
-        frameDrawer.release();
-        bitmapTextureFramebuffer.release();
-
-        if (eglBase != null) {
-          logD("eglBase detach and release.");
-          eglBase.detachCurrent();
-          eglBase.release();
-          eglBase = null;
-        }
-
-        renderListeners.clear();
-        frameListeners.clear();
-        eglCleanupBarrier.countDown();
-      });
+      eglThread.getHandler().postAtFrontOfQueue(() -> releaseOnRenderThread(eglCleanupBarrier));
 
       // Don't accept any more frames or messages to the render thread.
       eglThread.release();
@@ -493,15 +538,7 @@ public class EglRenderer implements VideoSink {
       if (Thread.currentThread() == eglThread.getHandler().getLooper().getThread()) {
         throw new RuntimeException("removeFrameListener must not be called on the render thread.");
       }
-      postToRenderThread(() -> {
-        latch.countDown();
-        final Iterator<FrameListenerAndParams> iter = frameListeners.iterator();
-        while (iter.hasNext()) {
-          if (iter.next().listener == listener) {
-            iter.remove();
-          }
-        }
-      });
+      postToRenderThread(() -> removeFrameListenerOnRenderThread(latch, listener));
     }
     ThreadUtils.awaitUninterruptibly(latch);
   }
@@ -522,16 +559,7 @@ public class EglRenderer implements VideoSink {
       if (Thread.currentThread() == eglThread.getHandler().getLooper().getThread()) {
         throw new RuntimeException("removeRenderListener must not be called on the render thread.");
       }
-      postToRenderThread(
-          () -> {
-            latch.countDown();
-            final Iterator<RenderListener> iter = renderListeners.iterator();
-            while (iter.hasNext()) {
-              if (iter.next() == listener) {
-                iter.remove();
-              }
-            }
-          });
+      postToRenderThread(() -> removeRenderListenerOnRenderThread(latch, listener));
     }
     ThreadUtils.awaitUninterruptibly(latch);
   }
@@ -580,13 +608,7 @@ public class EglRenderer implements VideoSink {
     synchronized (threadLock) {
       if (eglThread != null) {
         eglThread.getHandler().removeCallbacks(eglSurfaceCreationRunnable);
-        eglThread.getHandler().postAtFrontOfQueue(() -> {
-          if (eglBase != null) {
-            eglBase.detachCurrent();
-            eglBase.releaseSurface();
-          }
-          completionCallback.run();
-        });
+        eglThread.getHandler().postAtFrontOfQueue(() -> releaseSurfaceOnRenderThread(completionCallback));
         return;
       }
     }
@@ -672,6 +694,10 @@ public class EglRenderer implements VideoSink {
   /**
    * Renders and releases `pendingFrame`.
    */
+  public static void h(EglRenderer renderer) {
+    renderer.renderFrameOnRenderThread();
+  }
+
   private void renderFrameOnRenderThread() {
     // Fetch and render `pendingFrame`.
     final VideoFrame frame;

@@ -31,6 +31,15 @@ import org.webrtc.VideoFrame.TextureBuffer;
  * resources once the texture frame is released.
  */
 public class SurfaceTextureHelper {
+  public static void e(SurfaceTextureHelper target, int textureWidth, int textureHeight) {
+    target.setTextureSizeOnHandler(textureWidth, textureHeight);
+  }
+
+  private void setTextureSizeOnHandler(int textureWidth, int textureHeight) {
+    this.textureWidth = textureWidth;
+    this.textureHeight = textureHeight;
+    tryDeliverTextureFrame();
+  }
   /**
    * Interface for monitoring texture buffers created from this SurfaceTexture. Since only one
    * texture buffer can exist at a time, this can be used to monitor for stuck frames.
@@ -246,11 +255,7 @@ public class SurfaceTextureHelper {
           "Texture height must be positive, but was " + textureHeight);
     }
     surfaceTexture.setDefaultBufferSize(textureWidth, textureHeight);
-    handler.post(() -> {
-      this.textureWidth = textureWidth;
-      this.textureHeight = textureHeight;
-      tryDeliverTextureFrame();
-    });
+    handler.post(() -> setTextureSizeOnHandler(textureWidth, textureHeight));
   }
 
   /**

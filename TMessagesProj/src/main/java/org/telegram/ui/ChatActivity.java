@@ -9246,19 +9246,7 @@ public class ChatActivity extends BaseFragment implements
                             final boolean addToNews = isNewsChannel();
                             showBottomOverlayProgress(true, true);
                             getMessagesController().addUserToChat(currentChat.id, getUserConfig().getCurrentUser(), 0, null, ChatActivity.this,
-                                    false, () -> {
-                                        currentChat = getMessagesController().getChat(currentChat.id);
-                                        if (isNewsChannel() && (currentChat.in_news || !ChatObject.isNotInChat(currentChat))) {
-                                            channelRemovedFromNews = false;
-                                            if (addToNews && !currentChat.in_news) {
-                                                changeChannelNews(true, false, true);
-                                                return;
-                                            }
-                                            showChannelMembershipBulletin(currentChat.in_news ? R.string.ChannelAddedToNewsToast : R.string.ChannelAddedToChatsToast);
-                                            if (addToNews && currentChat.in_news) startAddToChatsOffer(); // [NEWS-ADD-CHATS]
-                                        }
-                                        updateBottomOverlay(addToChatsOffer);
-                                    }, null, null, addToNews);
+                                    false, () -> dispatchChannelJoinCompleted(addToNews), null, null, addToNews);
                             NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.closeSearchByActiveAction);
 
                             if (hasReportSpam() && reportSpamButton.getTag(R.id.object_tag) != null) {
@@ -18086,34 +18074,6 @@ public class ChatActivity extends BaseFragment implements
         }
     }
 
-    /** A channel with the News membership button and menu; without News for this user (news_feed app config) it's the plain Join / Mute button. */
-    public void dispatchVisiblePartUpdated(boolean inLayout) {
-        updatePinnedMessageView(inLayout, 0);
-    }
-
-    public void dispatchChannelJoinCompleted(boolean addToNews) {
-        currentChat = getMessagesController().getChat(currentChat.id);
-        if (isNewsChannel() && (currentChat.in_news || !ChatObject.isNotInChat(currentChat))) {
-            showChannelMembershipBulletin(currentChat.in_news ? R.string.ChannelAddedToNewsToast : R.string.ChannelAddedToChatsToast);
-        }
-        updateBottomOverlay();
-    }
-
-    public void dispatchPremiumFloodWaitSelected(boolean isUpload) {
-        presentFragment(new PremiumPreviewFragment(isUpload ? "upload_speed" : "download_speed"));
-    }
-
-    public void dispatchMembershipNotificationsSelected(boolean notify) {
-        getNotificationsController().muteDialog(dialog_id, 0, !notify);
-        updateBottomOverlay();
-        showChannelMembershipBulletin(notify ? R.string.ChannelNotifyBulletin : R.string.ChannelDoNotNotifyBulletin);
-    }
-
-    public void dispatchMembershipArchiveSelected(boolean archive) {
-        getMessagesController().addDialogToFolder(dialog_id, archive ? 0 : 1, 0, 0);
-        showChannelMembershipBulletin(archive ? R.string.ChannelUnarchivedBulletin : R.string.ChannelArchivedBulletin);
-    }
-
     public void dispatchVisiblePartUpdated(boolean inLayout) {
         updatePinnedMessageView(inLayout, 0);
     }
@@ -18127,7 +18087,11 @@ public class ChatActivity extends BaseFragment implements
                 return;
             }
             showChannelMembershipBulletin(currentChat.in_news ? R.string.ChannelAddedToNewsToast : R.string.ChannelAddedToChatsToast);
+            if (addToNews && currentChat.in_news) {
+                startAddToChatsOffer();
+            }
         }
+        updateBottomOverlay(addToChatsOffer);
     }
 
     public void dispatchPremiumFloodWaitSelected(boolean isUpload) {
@@ -18145,6 +18109,7 @@ public class ChatActivity extends BaseFragment implements
         showChannelMembershipBulletin(archive ? R.string.ChannelUnarchivedBulletin : R.string.ChannelArchivedBulletin);
     }
 
+    /** A channel with the News membership button and menu; without News for this user (news_feed app config) it's the plain Join / Mute button. */
     private boolean isNewsChannel() {
         return ChatObject.isChannelAndNotMegaGroup(currentChat) && !isThreadChat() && chatMode == MODE_DEFAULT && getMessagesController().newsFeedAllowed();
     }
@@ -18293,11 +18258,8 @@ public class ChatActivity extends BaseFragment implements
         }
         org.telegram.ui.Components.ChannelMembershipMenu options = channelMembershipMenu.clear();
         if (!inNews) options.add(muted ? R.drawable.msg_notifications : R.drawable.input_notify_off,
-                LocaleController.getString(muted ? R.string.ChannelNotify : R.string.ChannelDoNotNotify), () -> {
-                    getNotificationsController().muteDialog(dialog_id, 0, !muted);
-                    updateBottomOverlay();
-                    showChannelMembershipBulletin(muted ? R.string.ChannelNotifyBulletin : R.string.ChannelDoNotNotifyBulletin);
-                });
+                LocaleController.getString(muted ? R.string.ChannelNotify : R.string.ChannelDoNotNotify),
+                () -> dispatchMembershipNotificationsSelected(muted));
         if (inNews) {
             options.add(R.drawable.msg2_chats_add, LocaleController.getString(R.string.ChannelAddToChats),
                     () -> changeChannelNews(false, false));
@@ -18305,10 +18267,8 @@ public class ChatActivity extends BaseFragment implements
                     () -> changeChannelNews(false, true));
         } else {
             options.add(archived ? R.drawable.msg_unarchive : R.drawable.msg_archive,
-                    LocaleController.getString(archived ? R.string.Unarchive : R.string.Archive), () -> {
-                        getMessagesController().addDialogToFolder(dialog_id, archived ? 0 : 1, 0, 0);
-                        showChannelMembershipBulletin(archived ? R.string.ChannelUnarchivedBulletin : R.string.ChannelArchivedBulletin);
-                    });
+                    LocaleController.getString(archived ? R.string.Unarchive : R.string.Archive),
+                    () -> dispatchMembershipArchiveSelected(archived));
             options.add(R.drawable.msg_chats_remove, LocaleController.getString(R.string.ChannelRemoveFromChats), true,
                     () -> changeChannelNews(true, false));
         }
@@ -46933,9 +46893,8 @@ public static void c(org.telegram.ui.ChatActivity.ThemeDelegate p0, org.telegram
         BulletinFactory.of(this).createSimpleBulletin(
             R.raw.speed_limit,
             LocaleController.getString(isUpload ? R.string.UploadSpeedLimited : R.string.DownloadSpeedLimited),
-            AndroidUtilities.replaceCharSequence("%d", AndroidUtilities.premiumText(LocaleController.getString(isUpload ? R.string.UploadSpeedLimitedMessage : R.string.DownloadSpeedLimitedMessage), () -> {
-                presentFragment(new PremiumPreviewFragment(isUpload ? "upload_speed" : "download_speed"));
-            }), boldN)
+            AndroidUtilities.replaceCharSequence("%d", AndroidUtilities.premiumText(LocaleController.getString(isUpload ? R.string.UploadSpeedLimitedMessage : R.string.DownloadSpeedLimitedMessage),
+                () -> dispatchPremiumFloodWaitSelected(isUpload)), boldN)
         ).setDuration(8000).show(true);
     }
 

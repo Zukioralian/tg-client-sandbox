@@ -611,10 +611,9 @@ public class BlurringShader {
     }
 
     public static class ThumbBlurer {
-        public static void a(ThumbBlurer blurer, String key, Bitmap bitmap, boolean flag, Bitmap result) {
-            blurer.lambda$getBitmap$0(key, bitmap, flag, result);
+        public static void a(ThumbBlurer blurer, String key, Bitmap result, boolean recycleAfter, Bitmap source) {
+            blurer.applyBlurredThumb(key, result, recycleAfter, source);
         }
-
 
         private String thumbKey;
         private Bitmap thumbBitmap;
@@ -650,6 +649,24 @@ public class BlurringShader {
                 thumbBitmap.recycle();
             }
             thumbBitmap = null;
+        }
+
+        private void applyBlurredThumb(String key, Bitmap result, boolean recycleAfter, Bitmap source) {
+            if (TextUtils.equals(thumbKey, key)) {
+                generate = null;
+                if (thumbBitmap != null) {
+                    thumbBitmap.recycle();
+                }
+                thumbBitmap = result;
+                if (invalidate != null) {
+                    invalidate.run();
+                }
+            } else {
+                result.recycle();
+            }
+            if (recycleAfter) {
+                source.recycle();
+            }
         }
 
         public Bitmap getBitmap(Bitmap bitmap, String key, int orientation, int invert, boolean recycleAfter) {
@@ -707,24 +724,7 @@ public class BlurringShader {
                     canvas.drawRect(padding + width, padding, padding + width + padding, padding + height, clearPaint);
                     canvas.drawRect(0, padding + height, padding + width + padding, padding + height + padding, clearPaint);
                 }
-                AndroidUtilities.runOnUIThread(() -> {
-                    if (TextUtils.equals(thumbKey, key)) {
-                        generate = null;
-                        if (thumbBitmap != null) {
-                            thumbBitmap.recycle();
-                        }
-                        thumbBitmap = resultBitmap;
-                        if (invalidate != null) {
-                            invalidate.run();
-                        }
-                    } else {
-                        resultBitmap.recycle();
-                    }
-
-                    if (recycleAfter) {
-                        bitmap.recycle();
-                    }
-                });
+                AndroidUtilities.runOnUIThread(() -> applyBlurredThumb(key, resultBitmap, recycleAfter, bitmap));
             });
             return thumbBitmap;
         }

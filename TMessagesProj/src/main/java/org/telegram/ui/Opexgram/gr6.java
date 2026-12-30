@@ -60,7 +60,7 @@ public final /* synthetic */ class gr6 implements Runnable {
                 VideoEditTextureView.a((VideoEditTextureView) obj);
                 break;
             case 4:
-                ((VideoFileRenderer) obj).lambda$release$3();
+                VideoFileRenderer.b((VideoFileRenderer) obj);
                 break;
             case 5:
                 ((zu6) obj).c();

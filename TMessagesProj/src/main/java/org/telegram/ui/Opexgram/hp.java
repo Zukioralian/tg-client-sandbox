@@ -23,7 +23,6 @@ public final /* synthetic */ class hp implements lx2, m01, NativeLifecycleLock.N
         Boolean lambda$removeTrack$8;
         Boolean lambda$removeTrack$6;
         Boolean lambda$setTrack$0;
-        Long lambda$translateTimestamp$0;
         switch (this.a) {
             case 2:
                 lambda$removeMediaStreamTrack$12 = MediaStream.lambda$removeMediaStreamTrack$12(this.b, j);
@@ -38,8 +37,7 @@ public final /* synthetic */ class hp implements lx2, m01, NativeLifecycleLock.N
                 lambda$setTrack$0 = RtpSender.lambda$setTrack$0(this.b, j);
                 return lambda$setTrack$0;
             default:
-                lambda$translateTimestamp$0 = TimestampAligner.lambda$translateTimestamp$0(this.b, j);
-                return lambda$translateTimestamp$0;
+                return TimestampAligner.b(this.b, j);
         }
     }
 
