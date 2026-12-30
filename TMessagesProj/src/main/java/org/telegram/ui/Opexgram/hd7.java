@@ -13,8 +13,8 @@ public final class hd7 extends i82 {
         this.l = jd7.a();
     }
 
-    public static av5 f(Intent intent) {
-        Status status = Status.h;
+    public static av5 f(Intent intent) throws we {
+        Status status = Status.RESULT_INTERNAL_ERROR;
         if (intent == null) {
             throw new we(status);
         }
@@ -22,9 +22,9 @@ public final class hd7 extends i82 {
         byte[] byteArrayExtra = intent.getByteArrayExtra("status");
         Status status2 = (Status) (byteArrayExtra == null ? null : g09.a(byteArrayExtra, creator));
         if (status2 == null) {
-            throw new we(Status.n);
+            throw new we(Status.RESULT_CANCELED);
         }
-        if (!status2.b()) {
+        if (!status2.isSuccess()) {
             throw new we(status2);
         }
         Parcelable.Creator<av5> creator2 = av5.CREATOR;

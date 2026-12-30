@@ -18,7 +18,7 @@ public abstract class uo8 {
         z82 z82Var;
         GoogleSignInAccount googleSignInAccount;
         w03 w03Var = yd7.a;
-        Status status = Status.h;
+        Status status = Status.RESULT_INTERNAL_ERROR;
         if (intent == null) {
             z82Var = new z82(null, status);
         } else {
@@ -30,10 +30,10 @@ public abstract class uo8 {
                 }
                 z82Var = new z82(null, status);
             } else {
-                z82Var = new z82(googleSignInAccount2, Status.e);
+                z82Var = new z82(googleSignInAccount2, Status.RESULT_SUCCESS);
             }
         }
         Status status3 = z82Var.a;
-        return (!status3.b() || (googleSignInAccount = z82Var.b) == null) ? Tasks.forException(vu7.a(status3)) : Tasks.forResult(googleSignInAccount);
+        return (!status3.isSuccess() || (googleSignInAccount = z82Var.b) == null) ? Tasks.forException(vu7.a(status3)) : Tasks.forResult(googleSignInAccount);
     }
 }

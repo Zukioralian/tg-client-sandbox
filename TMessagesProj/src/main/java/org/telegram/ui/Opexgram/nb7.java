@@ -1,6 +1,6 @@
 package org.telegram.ui.Opexgram;
 import android.os.SystemClock;
-import androidx.car.app.hardware.info.EnergyProfile;
+import com.google.android.gms.common.ConnectionResult;
 import com.google.android.gms.common.api.Status;
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
@@ -61,7 +61,6 @@ public final class nb7 implements OnCompleteListener {
         int i;
         int i2;
         int i3;
-        int i4;
         int i5;
         long j;
         long j2;
@@ -108,17 +107,13 @@ public final class nb7 implements OnCompleteListener {
                             Exception exception = task.getException();
                             if (exception instanceof we) {
                                 Status status = ((we) exception).getStatus();
-                                i4 = status.a;
-                                sz0 sz0Var = status.d;
-                                if (sz0Var != null) {
-                                    i5 = i4;
-                                    i6 = sz0Var.b;
-                                }
+                                i5 = status.getStatusCode();
+                                ConnectionResult result = status.getConnectionResult();
+                                i6 = result == null ? -1 : result.getErrorCode();
                             } else {
-                                i4 = EnergyProfile.EVCONNECTOR_TYPE_OTHER;
+                                i5 = 101;
+                                i6 = -1;
                             }
-                            i5 = i4;
-                            i6 = -1;
                         }
                         if (z) {
                             long j4 = this.e;

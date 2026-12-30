@@ -18,7 +18,7 @@ public final class ma7 extends x2 implements oe5 {
 
     @Override // oe5
     public final Status g() {
-        return this.b == 0 ? Status.e : Status.n;
+        return this.b == 0 ? Status.RESULT_SUCCESS : Status.RESULT_CANCELED;
     }
 
     @Override // android.os.Parcelable

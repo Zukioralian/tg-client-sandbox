@@ -27,7 +27,7 @@ public final class cf7 extends o87 {
         switch (this.b) {
             case 0:
                 int i = zq.b;
-                boolean b = status.b();
+                boolean b = status.isSuccess();
                 TaskCompletionSource taskCompletionSource = this.c;
                 if (!b) {
                     taskCompletionSource.setException(vu7.a(status));
@@ -43,7 +43,7 @@ public final class cf7 extends o87 {
     public final void q(int i, boolean z) {
         switch (this.b) {
             case 1:
-                d29.a(new Status(i, null, null, null), Boolean.valueOf(z), this.c);
+                d29.a(new Status(i), Boolean.valueOf(z), this.c);
                 break;
         }
     }

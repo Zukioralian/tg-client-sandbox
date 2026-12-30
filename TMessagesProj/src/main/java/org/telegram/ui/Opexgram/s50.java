@@ -220,7 +220,7 @@ public abstract class s50 {
                     if (bundle2 == null) {
                         throw new r50("IconCompat bundle is null", q50Var2);
                     }
-                    obj = IconCompat.a(bundle2);
+                    obj = IconCompat.createFromBundle(bundle2);
                     if (obj == null) {
                         throw new r50("Failed to create IconCompat from bundle", q50Var2);
                     }
@@ -478,7 +478,7 @@ public abstract class s50 {
             }
             bundle = new Bundle(2);
             bundle.putInt("tag_class_type", 6);
-            bundle.putBundle("tag_value", ((IconCompat) obj).l());
+            bundle.putBundle("tag_value", ((IconCompat) obj).toBundle());
             q50Var2.close();
             return bundle;
         } catch (Throwable th) {

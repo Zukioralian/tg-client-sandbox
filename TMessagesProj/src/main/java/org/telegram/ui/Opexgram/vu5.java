@@ -3,12 +3,10 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.IntentSender;
 import android.content.pm.ActivityInfo;
-import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
 import android.content.pm.ShortcutInfo;
 import android.content.pm.ShortcutManager;
-import android.content.res.Resources;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.drawable.Icon;
@@ -18,7 +16,6 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.ext.SdkExtensions;
 import android.text.TextUtils;
-import android.util.Log;
 import android.view.Surface;
 import android.view.View;
 import android.view.Window;
@@ -73,17 +70,16 @@ public abstract class vu5 {
         if (iconCompat == null) {
             return false;
         }
-        int i = iconCompat.a;
+        int i = iconCompat.mType;
         if (i != 6 && i != 4) {
             return true;
         }
-        InputStream k = iconCompat.k(context);
+        InputStream k = iconCompat.getUriInputStream(context);
         if (k == null || (decodeStream = BitmapFactory.decodeStream(k)) == null) {
             return false;
         }
         if (i == 6) {
-            c = new IconCompat(5);
-            c.b = decodeStream;
+            c = IconCompat.createWithAdaptiveBitmap(decodeStream);
         } else {
             c = IconCompat.createWithBitmap(decodeStream);
         }
@@ -359,10 +355,7 @@ public abstract class vu5 {
     }
 
     public static void r(Context context, qu5 qu5Var, IntentSender intentSender) {
-        boolean z;
-        Bitmap bitmap;
-        Object obj;
-        Resources resources;
+        boolean z = false;
         int i = Build.VERSION.SDK_INT;
         if (i >= 26) {
             ((ShortcutManager) context.getSystemService(ShortcutManager.class)).requestPinShortcut(qu5Var.c(), intentSender);
@@ -381,7 +374,6 @@ public abstract class vu5 {
                     }
                 }
             }
-            z = false;
         }
         if (z) {
             Intent intent = new Intent("com.android.launcher.action.INSTALL_SHORTCUT");
@@ -389,57 +381,7 @@ public abstract class vu5 {
             intent.putExtra("android.intent.extra.shortcut.INTENT", intentArr[intentArr.length - 1]).putExtra("android.intent.extra.shortcut.NAME", qu5Var.e.toString());
             IconCompat iconCompat = qu5Var.h;
             if (iconCompat != null) {
-                Context context2 = qu5Var.a;
-                if (iconCompat.a == 2 && (obj = iconCompat.b) != null) {
-                    String str2 = (String) obj;
-                    if (str2.contains(":")) {
-                        String str3 = str2.split(":", -1)[1];
-                        String str4 = str3.split("/", -1)[0];
-                        String str5 = str3.split("/", -1)[1];
-                        String str6 = str2.split(":", -1)[0];
-                        if ("0_resource_name_obfuscated".equals(str5)) {
-                            Log.i("IconCompat", "Found obfuscated resource, not trying to update resource id for it");
-                        } else {
-                            String h = iconCompat.h();
-                            if ("android".equals(h)) {
-                                resources = Resources.getSystem();
-                            } else {
-                                PackageManager packageManager = context2.getPackageManager();
-                                try {
-                                    ApplicationInfo applicationInfo = packageManager.getApplicationInfo(h, 8192);
-                                    if (applicationInfo != null) {
-                                        resources = packageManager.getResourcesForApplication(applicationInfo);
-                                    }
-                                } catch (PackageManager.NameNotFoundException e) {
-                                    Log.e("IconCompat", "Unable to find pkg=" + h + " for icon", e);
-                                }
-                                resources = null;
-                            }
-                            int identifier = resources.getIdentifier(str5, str4, str6);
-                            if (iconCompat.e != identifier) {
-                                Log.i("IconCompat", "Id has changed for " + h + " " + str2);
-                                iconCompat.e = identifier;
-                            }
-                        }
-                    }
-                }
-                int i2 = iconCompat.a;
-                if (i2 == 1) {
-                    bitmap = (Bitmap) iconCompat.b;
-                } else if (i2 == 2) {
-                    try {
-                        intent.putExtra("android.intent.extra.shortcut.ICON_RESOURCE", Intent.ShortcutIconResource.fromContext(context2.createPackageContext(iconCompat.h(), 0), iconCompat.e));
-                    } catch (PackageManager.NameNotFoundException e2) {
-                        throw new IllegalArgumentException("Can't find package " + iconCompat.b, e2);
-                    }
-                } else {
-                    if (i2 != 5) {
-                        bq2.j("Icon type not supported for intent shortcuts");
-                        return;
-                    }
-                    bitmap = IconCompat.b((Bitmap) iconCompat.b, true);
-                }
-                intent.putExtra("android.intent.extra.shortcut.ICON", bitmap);
+                iconCompat.addToShortcutIntent(intent, null, qu5Var.a);
             }
             if (intentSender == null) {
                 context.sendBroadcast(intent);
@@ -508,8 +450,8 @@ public abstract class vu5 {
             bundle2.putBoolean("enabled", true);
             bundle2.putBoolean("canDisconnect", false);
             if (Build.VERSION.SDK_INT >= 34) {
-                bundle2.putStringArrayList("deduplicationIds", new ArrayList<>(dh3.b(mediaRoute2Info)));
-                int c = dh3.c(mediaRoute2Info);
+                bundle2.putStringArrayList("deduplicationIds", new ArrayList<>(mediaRoute2Info.getDeduplicationIds()));
+                int c = mediaRoute2Info.getType();
                 i = 2;
                 if (c == 2) {
                     i = 12;

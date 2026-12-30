@@ -29,9 +29,9 @@ public final class jc7 extends pb7 {
                 a = vu7.a(status);
                 break;
             default:
-                int i = status.a;
-                int i2 = status.a;
-                String str = status.b;
+                int i = status.getStatusCode();
+                int i2 = status.getStatusCode();
+                String str = status.getStatusMessage();
                 if (i != 8) {
                     if (str == null) {
                         str = d08.a(i2);

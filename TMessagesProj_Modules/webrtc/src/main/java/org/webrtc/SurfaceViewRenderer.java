@@ -22,6 +22,7 @@ import android.view.SurfaceView;
  * Display the video stream on a SurfaceView.
  */
 public class SurfaceViewRenderer extends SurfaceView
+    implements SurfaceHolder.Callback, VideoSink, RendererCommon.RendererEvents {
   public static void a(SurfaceViewRenderer target, int rotatedWidth, int rotatedHeight) {
     target.applyFrameResolution(rotatedWidth, rotatedHeight);
   }
@@ -32,7 +33,7 @@ public class SurfaceViewRenderer extends SurfaceView
     updateSurfaceSize();
     requestLayout();
   }
-    implements SurfaceHolder.Callback, VideoSink, RendererCommon.RendererEvents {
+
   private static final String TAG = "SurfaceViewRenderer";
 
   // Cached resource name.

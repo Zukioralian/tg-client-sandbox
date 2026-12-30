@@ -16,7 +16,7 @@ public final class ic7 extends x2 implements oe5 {
 
     @Override // oe5
     public final Status g() {
-        return this.b != null ? Status.e : Status.n;
+        return this.b != null ? Status.RESULT_SUCCESS : Status.RESULT_CANCELED;
     }
 
     @Override // android.os.Parcelable

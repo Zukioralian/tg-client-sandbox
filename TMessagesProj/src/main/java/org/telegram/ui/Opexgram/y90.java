@@ -114,7 +114,7 @@ public final class y90 implements pm1 {
         if (i >= 0) {
             if (i < this.b.length) {
                 if (b(i)) {
-                    return r0[i] - 256;
+                    return this.b[i] - 256;
                 }
                 bq2.j(nv1.j(i, "value at ", " is not an ECI but a character"));
                 return 0;
@@ -170,10 +170,10 @@ public final class y90 implements pm1 {
             le6.f("Custom icon does not have a backing IconCompat");
             return;
         }
-        int i = icon.i();
+        int i = icon.getType();
         for (int i2 : this.b) {
             if (i == i2) {
-                if (i != 4 || "content".equalsIgnoreCase(icon.j().getScheme())) {
+                if (i != 4 || "content".equalsIgnoreCase(icon.getUri().getScheme())) {
                     return;
                 }
                 h12.m(icon, "Unsupported URI scheme for: ");

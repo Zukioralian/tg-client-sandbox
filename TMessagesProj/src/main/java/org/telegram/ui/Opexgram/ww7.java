@@ -39,7 +39,7 @@ public final class ww7 extends Fragment {
         Exception exception = task.getException();
         if (exception instanceof yd5) {
             try {
-                ((yd5) exception).getStatus().c(activity, i2);
+                ((yd5) exception).getStatus().startResolutionForResult(activity, i2);
                 return;
             } catch (IntentSender.SendIntentException e) {
                 if (Log.isLoggable("AutoResolveHelper", 6)) {
