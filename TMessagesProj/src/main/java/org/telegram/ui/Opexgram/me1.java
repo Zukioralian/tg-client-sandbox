@@ -5,7 +5,6 @@ import androidx.car.app.navigation.model.Maneuver;
 import java.util.Comparator;
 import org.telegram.messenger.ContactsController;
 import org.telegram.messenger.Emoji;
-import org.telegram.messenger.FeedTelemetry;
 import org.telegram.messenger.FileLoadOperation;
 import org.telegram.messenger.MediaController;
 import org.telegram.messenger.MediaDataController;
@@ -16,7 +15,6 @@ import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.ActionBar.FloatingToolbar;
 import org.telegram.ui.Adapters.DialogsSearchAdapter;
 import org.telegram.ui.Adapters.MentionsAdapter;
-import org.telegram.ui.Components.MarkdownParser;
 import org.telegram.ui.DialogsActivity;
 import org.telegram.ui.InviteContactsActivity;
 import org.telegram.ui.MainTabsActivity;
@@ -38,9 +36,7 @@ public final /* synthetic */ class me1 implements Comparator {
         cq4 cq4Var;
         cq4 a;
         int lambda$sortEmoji$3;
-        int lambda$union$0;
         int lambda$removePart$2;
-        int lambda$finish$0;
         int lambda$sortPlaylist$12;
         int lambda$increaseInlineRating$150;
         int lambda$increaseWebappRating$151;
@@ -84,8 +80,7 @@ public final /* synthetic */ class me1 implements Comparator {
                 lambda$sortEmoji$3 = Emoji.lambda$sortEmoji$3((String) obj, (String) obj2);
                 return lambda$sortEmoji$3;
             case 5:
-                lambda$union$0 = FeedTelemetry.Reads.lambda$union$0((float[]) obj, (float[]) obj2);
-                return lambda$union$0;
+                return Float.compare(((float[]) obj)[0], ((float[]) obj2)[0]);
             case 6:
                 lambda$removePart$2 = FileLoadOperation.lambda$removePart$2((FileLoadOperation.Range) obj, (FileLoadOperation.Range) obj2);
                 return lambda$removePart$2;
@@ -124,8 +119,10 @@ public final /* synthetic */ class me1 implements Comparator {
             case Maneuver.TYPE_ON_RAMP_SHARP_LEFT /* 17 */:
                 return MainTabsActivity.m((Integer) obj, (Integer) obj2);
             case Maneuver.TYPE_ON_RAMP_SHARP_RIGHT /* 18 */:
-                lambda$finish$0 = MarkdownParser.BlockVisitor.lambda$finish$0((vg2) obj, (vg2) obj2);
-                return lambda$finish$0;
+                zg2 first = (zg2) obj;
+                zg2 second = (zg2) obj2;
+                int order = Integer.compare(first.b, second.b);
+                return order != 0 ? order : Integer.compare(second.d, first.d);
             case Maneuver.TYPE_ON_RAMP_U_TURN_LEFT /* 19 */:
                 lambda$sortPlaylist$12 = MediaController.lambda$sortPlaylist$12((MessageObject) obj, (MessageObject) obj2);
                 return lambda$sortPlaylist$12;

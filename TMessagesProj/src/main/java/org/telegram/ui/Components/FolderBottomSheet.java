@@ -1774,7 +1774,7 @@ public static void q0(org.telegram.messenger.Utilities.Callback p0, org.telegram
 
     public static /* synthetic */ void lambda$onJoinButtonClicked$14(DialogsActivity dialogsActivity, Integer num, Utilities.Callback callback, BaseFragment baseFragment) {
         dialogsActivity.scrollToFolder(num.intValue());
-        AndroidUtilities.runOnUIThread(new b02(callback, baseFragment), 200L);
+        AndroidUtilities.runOnUIThread(() -> callback.run(baseFragment), 200L);
     }
 
 

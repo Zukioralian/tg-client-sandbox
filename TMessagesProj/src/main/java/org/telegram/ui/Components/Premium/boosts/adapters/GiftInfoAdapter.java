@@ -15,6 +15,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.LocaleController;
+import org.telegram.messenger.MessagesStorage;
 import org.telegram.messenger.R;
 import org.telegram.messenger.SendMessagesHelper;
 import org.telegram.tgnet.TLObject;
@@ -31,19 +32,10 @@ import org.telegram.ui.Components.Premium.boosts.cells.TableCell;
 import org.telegram.ui.Components.Premium.boosts.cells.TextInfoCell;
 import org.telegram.ui.Components.RecyclerListView;
 import org.telegram.ui.DialogsActivity;
-
-import java.util.Date;
-import org.telegram.ui.Opexgram.e32;
-import org.telegram.ui.Opexgram.gq0;
-import org.telegram.ui.Opexgram.nv1;
-import org.telegram.ui.Opexgram.o52;
-import org.telegram.ui.Opexgram.x01;
-import org.telegram.ui.Opexgram.x93;
-import java.util.ArrayList;
-import org.telegram.messenger.MessagesStorage;
-import org.telegram.messenger.Utilities;
-import org.telegram.ui.Components.Premium.boosts.adapters.GiftInfoAdapter;
 import org.telegram.ui.TopicsFragment;
+
+import java.util.ArrayList;
+import java.util.Date;
 
 public abstract class GiftInfoAdapter extends RecyclerListView.SelectionAdapter {
 
@@ -215,27 +207,10 @@ public abstract class GiftInfoAdapter extends RecyclerListView.SelectionAdapter 
             case HOLDER_TYPE_BUTTON: {
                 ActionBtnCell cell = (ActionBtnCell) holder.itemView;
                 cell.setOkStyle(isUnused);
-                cell.setOnClickListener(v -> {
-                    if (isUnused) {
-                        if (cell.isLoading()) {
-                            return;
-                        }
-                        cell.updateLoading(true);
-                        BoostRepository.applyGiftCode(slug, result -> {
-                            cell.updateLoading(false);
-                            afterCodeApplied();
-                            dismiss();
-                        }, error -> {
-                            cell.updateLoading(false);
-                            BoostDialogs.processApplyGiftCodeError(error, container, resourcesProvider, this::share);
-                        });
-                    } else {
-                        dismiss();
-                    }
-                });
+                cell.setOnClickListener(v -> onActionClick(cell));
                 if (giftCode.boost != null || giftCode.flags == -1) {
                     cell.setCloseStyle();
-                    cell.setOnClickListener(v -> dismiss());
+                    cell.setOnClickListener(this::lambda$onBindViewHolder$3);
                 }
                 break;
             }
@@ -251,16 +226,8 @@ public abstract class GiftInfoAdapter extends RecyclerListView.SelectionAdapter 
         args.putBoolean("onlySelect", true);
         args.putInt("dialogsType", DialogsActivity.DIALOGS_TYPE_FORWARD);
         DialogsActivity dialogFragment = new DialogsActivity(args);
-        dialogFragment.setDelegate((fragment1, dids, message, param, notify, scheduleDate, scheduleRepeatPeriod, topicsFragment) -> {
-            long did = 0;
-            for (int a = 0; a < dids.size(); a++) {
-                did = dids.get(a).dialogId;
-                baseFragment.getSendMessagesHelper().sendMessage(SendMessagesHelper.SendMessageParams.of(slugLink, did, null, null, null, true, null, null, null, true, 0, 0, null, false));
-            }
-            fragment1.finishFragment();
-            BoostDialogs.showGiftLinkForwardedBulletin(did);
-            return true;
-        });
+        dialogFragment.setDelegate((fragment, dids, message, param, notify, scheduleDate, scheduleRepeatPeriod, topicsFragment) ->
+                forwardGiftLink(slugLink, fragment, dids));
         baseFragment.presentFragment(dialogFragment);
         dismiss();
     }
@@ -270,18 +237,45 @@ public abstract class GiftInfoAdapter extends RecyclerListView.SelectionAdapter 
         return 5;
     }
 
-
-        public /* synthetic */ void lambda$onBindViewHolder$3(View view) {
+    public void lambda$onBindViewHolder$3(View view) {
         dismiss();
     }
 
-
-public static void e(org.telegram.ui.Components.Premium.boosts.adapters.GiftInfoAdapter p0, org.telegram.ui.Components.Premium.boosts.cells.ActionBtnCell p1, android.view.View p2) {
-        p0.lambda$onBindViewHolder$2(p1, p2);
+    private void onActionClick(ActionBtnCell cell) {
+        if (isUnused) {
+            if (cell.isLoading()) {
+                return;
+            }
+            cell.updateLoading(true);
+            BoostRepository.applyGiftCode(slug, result -> {
+                cell.updateLoading(false);
+                afterCodeApplied();
+                dismiss();
+            }, error -> {
+                cell.updateLoading(false);
+                BoostDialogs.processApplyGiftCodeError(error, container, resourcesProvider, this::share);
+            });
+        } else {
+            dismiss();
+        }
     }
 
+    private boolean forwardGiftLink(String slugLink, DialogsActivity fragment, ArrayList<MessagesStorage.TopicKey> dids) {
+        long did = 0;
+        for (int i = 0; i < dids.size(); i++) {
+            did = dids.get(i).dialogId;
+            baseFragment.getSendMessagesHelper().sendMessage(SendMessagesHelper.SendMessageParams.of(slugLink, did, null, null, null, true, null, null, null, true, 0, 0, null, false));
+        }
+        fragment.finishFragment();
+        BoostDialogs.showGiftLinkForwardedBulletin(did);
+        return true;
+    }
 
-public static boolean f(org.telegram.ui.Components.Premium.boosts.adapters.GiftInfoAdapter p0, java.lang.String p1, org.telegram.ui.DialogsActivity p2, java.util.ArrayList p3, java.lang.CharSequence p4, boolean p5, boolean p6, int p7, int p8, org.telegram.ui.TopicsFragment p9) {
-        return p0.lambda$share$4(p1, p2, p3, p4, p5, p6, p7, p8, p9);
+    public static void e(GiftInfoAdapter adapter, ActionBtnCell cell, View view) {
+        adapter.onActionClick(cell);
+    }
+
+    public static boolean f(GiftInfoAdapter adapter, String slugLink, DialogsActivity fragment, ArrayList<MessagesStorage.TopicKey> dids, CharSequence message, boolean param, boolean notify, int scheduleDate, int scheduleRepeatPeriod, TopicsFragment topicsFragment) {
+        return adapter.forwardGiftLink(slugLink, fragment, dids);
     }
 }

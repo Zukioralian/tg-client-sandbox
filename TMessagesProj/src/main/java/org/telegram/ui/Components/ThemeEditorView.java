@@ -1308,22 +1308,22 @@ public class ThemeEditorView {
 
             public void lambda$updateSearchResults$0(int id, ArrayList result, ArrayList names) {
                 if (id != this.lastSearchId) return;
-                if (this.this$1.listView.getAdapter() != this.this$1.searchAdapter) {
-                    this.this$1.topBeforeSwitch = this.this$1.getCurrentTop();
-                    this.this$1.listView.setAdapter(this.this$1.searchAdapter);
-                    this.this$1.searchAdapter.notifyDataSetChanged();
+                if (ThemeEditorView.EditorAlert.this.listView.getAdapter() != ThemeEditorView.EditorAlert.this.searchAdapter) {
+                    ThemeEditorView.EditorAlert.this.topBeforeSwitch = ThemeEditorView.EditorAlert.this.getCurrentTop();
+                    ThemeEditorView.EditorAlert.this.listView.setAdapter(ThemeEditorView.EditorAlert.this.searchAdapter);
+                    ThemeEditorView.EditorAlert.this.searchAdapter.notifyDataSetChanged();
                 }
                 boolean becameEmpty = !this.searchResult.isEmpty() && result.isEmpty();
                 boolean wasEmpty = this.searchResult.isEmpty() && result.isEmpty();
-                if (becameEmpty) this.this$1.topBeforeSwitch = this.this$1.getCurrentTop();
+                if (becameEmpty) ThemeEditorView.EditorAlert.this.topBeforeSwitch = ThemeEditorView.EditorAlert.this.getCurrentTop();
                 this.searchResult = result;
                 this.searchNames = names;
                 notifyDataSetChanged();
-                if (!wasEmpty && !becameEmpty && this.this$1.topBeforeSwitch > 0) {
-                    this.this$1.layoutManager.scrollToPositionWithOffset(0, -this.this$1.topBeforeSwitch);
-                    this.this$1.topBeforeSwitch = -1000;
+                if (!wasEmpty && !becameEmpty && ThemeEditorView.EditorAlert.this.topBeforeSwitch > 0) {
+                    ThemeEditorView.EditorAlert.this.layoutManager.scrollToPositionWithOffset(0, -ThemeEditorView.EditorAlert.this.topBeforeSwitch);
+                    ThemeEditorView.EditorAlert.this.topBeforeSwitch = -1000;
                 }
-                this.this$1.searchEmptyView.showTextView();
+                ThemeEditorView.EditorAlert.this.searchEmptyView.showTextView();
             }
 
             private void updateSearchResults(final ArrayList<ArrayList<ThemeDescription>> result, ArrayList<CharSequence> names, final int searchId) {
@@ -1431,9 +1431,6 @@ public class ThemeEditorView {
             }
 
 
-public static int a(java.lang.Integer p0, java.lang.Integer p1) {
-        return org.telegram.ui.Components.ThemeEditorView.lambda$collectEditorDescriptions$0(p0, p1);
-    }
 }
 
         private class ListAdapter extends RecyclerListView.SelectionAdapter {

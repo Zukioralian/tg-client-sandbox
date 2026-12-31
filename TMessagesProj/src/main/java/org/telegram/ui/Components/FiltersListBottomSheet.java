@@ -509,7 +509,7 @@ public static void k0(android.view.View p0) {
 
 
         public /* synthetic */ void lambda$new$0(View view, int i) {
-        ((org.telegram.ui.d) this.delegate).b(this.adapter.getItem(i), view instanceof BottomSheet.BottomSheetCell ? ((BottomSheet.BottomSheetCell) view).isChecked() : false);
-        lambda$new$0();
+        this.delegate.didSelectFilter(this.adapter.getItem(i), view instanceof BottomSheet.BottomSheetCell && ((BottomSheet.BottomSheetCell) view).isChecked());
+        dismiss();
     }
 }

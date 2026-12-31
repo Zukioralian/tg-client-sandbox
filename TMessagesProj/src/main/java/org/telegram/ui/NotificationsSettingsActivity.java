@@ -885,6 +885,10 @@ public class NotificationsSettingsActivity extends BaseFragment implements Notif
         }
     }
 
+    public static void n(NotificationsSettingsActivity owner, ArrayList exceptions, ArrayList autoExceptions, AlertDialog dialog, int which) {
+        owner.presentFragment(new NotificationsCustomSettingsActivity(-1, exceptions, autoExceptions));
+    }
+
     private void showExceptionsAlert(int position, Runnable whenDone) {
         ArrayList<NotificationException> exceptions;
         final ArrayList<NotificationException> autoExceptions;

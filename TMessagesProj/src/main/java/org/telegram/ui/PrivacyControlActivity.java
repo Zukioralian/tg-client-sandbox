@@ -651,267 +651,7 @@ public class PrivacyControlActivity extends BaseFragment implements Notification
             });
         }
         listView.setAdapter(listAdapter);
-        listView.setOnItemClickListener((view, position) -> {
-            if (position == currentPhotoForRestRow) {
-                AlertDialog alertDialog = AlertsCreator.createSimpleAlert(getContext(),
-                        LocaleController.getString(R.string.RemovePublicPhoto),
-                        LocaleController.getString(R.string.RemovePhotoForRestDescription),
-                        LocaleController.getString(R.string.Remove),
-                        () -> {
-                            avatarForRest = null;
-                            avatarForRestPhoto = null;
-                            TLRPC.UserFull userFull = getMessagesController().getUserFull(getUserConfig().clientUserId);
-                            if (userFull == null || userFull.fallback_photo == null) {
-                                return;
-                            }
-                            TLRPC.Photo photo = userFull.fallback_photo;
-                            userFull.flags &= ~4194304;
-                            userFull.fallback_photo = null;
-                            getMessagesStorage().updateUserInfo(userFull, true);
-                            updateAvatarForRestInfo();
-                            updateRows(true);
-
-                            TLRPC.TL_inputPhoto inputPhoto = new TLRPC.TL_inputPhoto();
-                            inputPhoto.id = photo.id;
-                            inputPhoto.access_hash = photo.access_hash;
-                            inputPhoto.file_reference = photo.file_reference;
-                            if (inputPhoto.file_reference == null) {
-                                inputPhoto.file_reference = new byte[0];
-                            }
-
-                            MessagesController.getInstance(currentAccount).deleteUserPhoto(inputPhoto);
-                            NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.reloadDialogPhotos);
-                        }, null).create();
-                alertDialog.show();
-                alertDialog.redPositive();
-
-            } else if (position == photoForRestRow) {
-                if (imageUpdater != null) {
-                    imageUpdater.openMenu(false, () -> {
-
-                    }, dialogInterface -> {
-                        if (!imageUpdater.isUploadingImage()) {
-                            cameraDrawable.setCustomEndFrame(86);
-                            setAvatarCell.imageView.playAnimation();
-                        } else {
-                            cameraDrawable.setCurrentFrame(0, false);
-                        }
-                    }, 0);
-                    cameraDrawable.setCurrentFrame(0);
-                    cameraDrawable.setCustomEndFrame(43);
-                    setAvatarCell.imageView.playAnimation();
-                }
-            } else if (rulesType == PRIVACY_RULES_TYPE_MESSAGES && (position == myContactsRow && !getMessagesController().config.newNoncontactPeersRequirePremiumWithoutOwnpremium.get()) && !getUserConfig().isPremium()) {
-                BulletinFactory.of(this).createSimpleBulletin(
-                    R.raw.star_premium_2,
-                    LocaleController.getString(R.string.OptionPremiumRequiredTitle),
-                    AndroidUtilities.replaceTags(LocaleController.getString(R.string.OptionPremiumRequiredMessage)),
-                    LocaleController.getString(R.string.OptionPremiumRequiredButton),
-                    () -> {
-                        presentFragment(new PremiumPreviewFragment("noncontacts"));
-                    }
-                ).show();
-                BotWebViewVibrationEffect.APP_ERROR.vibrate();
-                AndroidUtilities.shakeViewSpring(view, shakeDp = -shakeDp);
-            } else if (rulesType == PRIVACY_RULES_TYPE_VOICE_MESSAGES && (position == myContactsRow || position == nobodyRow) && !getUserConfig().isPremium()) {
-                BulletinFactory.of(this).createSimpleBulletin(
-                        R.raw.star_premium_2,
-                        LocaleController.getString(R.string.OptionPremiumRequiredTitle),
-                        AndroidUtilities.replaceTags(LocaleController.getString(R.string.OptionPremiumRequiredMessage)),
-                        LocaleController.getString(R.string.OptionPremiumRequiredButton),
-                        () -> {
-                            presentFragment(new PremiumPreviewFragment("settings"));
-                        }
-                ).show();
-                BotWebViewVibrationEffect.APP_ERROR.vibrate();
-                AndroidUtilities.shakeViewSpring(view, shakeDp = -shakeDp);
-            } else if (position == nobodyRow || position == everybodyRow || position == myContactsRow || position == payRow) {
-                if (rulesType == PRIVACY_RULES_TYPE_GIFTS && areAllStarGiftsDisabled()) {
-                    AndroidUtilities.shakeViewSpring(view, shakeDp = -shakeDp);
-                    return;
-                }
-                int newType;
-                if (position == nobodyRow) {
-                    newType = TYPE_NOBODY;
-                } else if (position == everybodyRow) {
-                    newType = TYPE_EVERYBODY;
-                } else if (position == payRow) {
-                    newType = TYPE_PAY;
-                } else {
-                    newType = TYPE_CONTACTS;
-                }
-                if (newType == currentType) {
-                    return;
-                }
-                currentType = newType;
-                Bulletin.hideVisible();
-                updateDoneButton();
-                updateRows(true);
-            } else if (position == phoneContactsRow || position == phoneEverybodyRow) {
-                int newType;
-                if (position == phoneEverybodyRow) {
-                    newType = 0;
-                } else {
-                    newType = 1;
-                }
-                if (newType == currentSubType) {
-                    return;
-                }
-                currentSubType = newType;
-                updateDoneButton();
-                updateRows(true);
-            } else if (position == neverShareRow || position == alwaysShareRow) {
-                if (rulesType == PRIVACY_RULES_TYPE_GIFTS && areAllStarGiftsDisabled()) {
-                    AndroidUtilities.shakeViewSpring(view, shakeDp = -shakeDp);
-                    return;
-                }
-                ArrayList<Long> createFromArray;
-                if (position == neverShareRow) {
-                    createFromArray = currentMinus;
-                } else {
-                    createFromArray = currentPlus;
-                }
-                Bundle args = new Bundle();
-                args.putBoolean(position == neverShareRow ? "isNeverShare" : "isAlwaysShare", true);
-                args.putInt("chatAddType", rulesType != PRIVACY_RULES_TYPE_LASTSEEN ? 1 : 0);
-                if (position == alwaysShareRow && rulesType == PRIVACY_RULES_TYPE_INVITE) {
-                    args.putBoolean("allowPremium", true);
-                }
-                final boolean allowMiniapps;
-                if (rulesType == PRIVACY_RULES_TYPE_GIFTS) {
-                    if (currentType == TYPE_NOBODY) {
-                        allowMiniapps = (position == alwaysShareRow);
-                    } else if (currentType == TYPE_CONTACTS) {
-                        allowMiniapps = (position == alwaysShareRow);
-                    } else if (currentType == TYPE_EVERYBODY) {
-                        allowMiniapps = (position == neverShareRow);
-                    } else allowMiniapps = false;
-                } else allowMiniapps = false;
-                args.putBoolean("allowMiniapps", allowMiniapps);
-                GroupCreateActivity fragment = new GroupCreateActivity(args);
-                if (rulesType == PRIVACY_RULES_TYPE_MESSAGES) {
-                    fragment.setTitle(getString(R.string.RemoveMessageFeeTitle));
-                }
-                fragment.select(createFromArray, position == alwaysShareRow && currentPlusPremium[currentType == TYPE_CONTACTS ? 0 : 1], allowMiniapps && currentPlusMiniapps[currentType]);
-                fragment.setDelegate((premium, miniapps, ids) -> {
-                    if (position == neverShareRow) {
-                        currentMinus = ids;
-                        currentPlusMiniapps[currentType] = allowMiniapps && miniapps;
-                        for (int a = 0; a < currentMinus.size(); a++) {
-                            currentPlus.remove(currentMinus.get(a));
-                        }
-                    } else {
-                        currentPlusPremium[currentType == TYPE_CONTACTS ? 0 : 1] = premium;
-                        currentPlusMiniapps[currentType] = allowMiniapps && miniapps;
-                        currentPlus = ids;
-                        for (int a = 0; a < currentPlus.size(); a++) {
-                            currentMinus.remove(currentPlus.get(a));
-                        }
-                    }
-                    updateDoneButton();
-                    listAdapter.notifyDataSetChanged();
-                });
-                fragment.setShowDiscardConfirm(true);
-                presentFragment(fragment);
-            } else if (position == p2pRow) {
-                presentFragment(new PrivacyControlActivity(ContactsController.PRIVACY_RULES_TYPE_P2P));
-            } else if (position == readRow) {
-                selectedReadValue = !selectedReadValue;
-                updateDoneButton();
-                ((TextCheckCell) view).setChecked(selectedReadValue);
-            } else if (position == readPremiumRow) {
-                presentFragment(new PremiumPreviewFragment("lastseen"));
-            } else if (position == showGiftIconRow) {
-                selectedGiftIconValue = !selectedGiftIconValue;
-                updateDoneButton();
-                ((TextCheckCell) view).setChecked(selectedGiftIconValue);
-            } else if (position == giftTypeLimitedRow) {
-                if (selectedGiftLimitedValue && !getUserConfig().isPremium()) {
-                    AndroidUtilities.shakeViewSpring(view, shakeDp = -shakeDp);
-                    showPremiumBulletin();
-                    return;
-                }
-                final boolean wereDisabled = areAllStarGiftsDisabled();
-                selectedGiftLimitedValue = !selectedGiftLimitedValue;
-                updateDoneButton();
-                ((TextCheckCell) view).setChecked(selectedGiftLimitedValue);
-                if (selectedGiftLimitedValue && !getUserConfig().isPremium()) {
-                    ((TextCheckCell) view).setCheckBoxIcon(R.drawable.permission_locked);
-                }
-                if (wereDisabled != areAllStarGiftsDisabled()) {
-                    updateRows(true);
-                    AndroidUtilities.updateVisibleRows(listView);
-                }
-            } else if (position == giftTypeUnlimitedRow) {
-                if (selectedGiftUnlimitedValue && !getUserConfig().isPremium()) {
-                    AndroidUtilities.shakeViewSpring(view, shakeDp = -shakeDp);
-                    showPremiumBulletin();
-                    return;
-                }
-                final boolean wereDisabled = areAllStarGiftsDisabled();
-                selectedGiftUnlimitedValue = !selectedGiftUnlimitedValue;
-                updateDoneButton();
-                ((TextCheckCell) view).setChecked(selectedGiftUnlimitedValue);
-                if (selectedGiftUnlimitedValue && !getUserConfig().isPremium()) {
-                    ((TextCheckCell) view).setCheckBoxIcon(R.drawable.permission_locked);
-                }
-                if (wereDisabled != areAllStarGiftsDisabled()) {
-                    updateRows(true);
-                    AndroidUtilities.updateVisibleRows(listView);
-                }
-            } else if (position == giftTypeUniqueRow) {
-                if (selectedGiftUniqueValue && !getUserConfig().isPremium()) {
-                    AndroidUtilities.shakeViewSpring(view, shakeDp = -shakeDp);
-                    showPremiumBulletin();
-                    return;
-                }
-                final boolean wereDisabled = areAllStarGiftsDisabled();
-                selectedGiftUniqueValue = !selectedGiftUniqueValue;
-                updateDoneButton();
-                ((TextCheckCell) view).setChecked(selectedGiftUniqueValue);
-                if (selectedGiftUniqueValue && !getUserConfig().isPremium()) {
-                    ((TextCheckCell) view).setCheckBoxIcon(R.drawable.permission_locked);
-                }
-                if (wereDisabled != areAllStarGiftsDisabled()) {
-                    updateRows(true);
-                    AndroidUtilities.updateVisibleRows(listView);
-                }
-            } else if (position == giftTypeChannelsRow) {
-                if (selectedGiftChannelsValue && !getUserConfig().isPremium()) {
-                    AndroidUtilities.shakeViewSpring(view, shakeDp = -shakeDp);
-                    showPremiumBulletin();
-                    return;
-                }
-                final boolean wereDisabled = areAllStarGiftsDisabled();
-                selectedGiftChannelsValue = !selectedGiftChannelsValue;
-                updateDoneButton();
-                ((TextCheckCell) view).setChecked(selectedGiftChannelsValue);
-                if (selectedGiftChannelsValue && !getUserConfig().isPremium()) {
-                    ((TextCheckCell) view).setCheckBoxIcon(R.drawable.permission_locked);
-                }
-                if (wereDisabled != areAllStarGiftsDisabled()) {
-                    updateRows(true);
-                    AndroidUtilities.updateVisibleRows(listView);
-                }
-            } else if (position == giftTypePremiumRow) {
-                if (selectedGiftPremiumValue && !getUserConfig().isPremium()) {
-                    AndroidUtilities.shakeViewSpring(view, shakeDp = -shakeDp);
-                    showPremiumBulletin();
-                    return;
-                }
-                final boolean wereDisabled = areAllStarGiftsDisabled();
-                selectedGiftPremiumValue = !selectedGiftPremiumValue;
-                updateDoneButton();
-                ((TextCheckCell) view).setChecked(selectedGiftPremiumValue);
-                if (selectedGiftPremiumValue && !getUserConfig().isPremium()) {
-                    ((TextCheckCell) view).setCheckBoxIcon(R.drawable.permission_locked);
-                }
-                if (wereDisabled != areAllStarGiftsDisabled()) {
-                    updateRows(true);
-                    AndroidUtilities.updateVisibleRows(listView);
-                }
-            }
-        });
+        listView.setOnItemClickListener(this::onListItemClick);
         DefaultItemAnimator itemAnimator = new DefaultItemAnimator() {
             @Override
             protected void onMoveAnimationUpdate(RecyclerView.ViewHolder holder) {
@@ -927,6 +667,268 @@ public class PrivacyControlActivity extends BaseFragment implements Notification
         setMessageText();
 
         return fragmentView;
+    }
+
+    private void onListItemClick(View view, int position) {
+        if (position == currentPhotoForRestRow) {
+            AlertDialog alertDialog = AlertsCreator.createSimpleAlert(getContext(),
+                    LocaleController.getString(R.string.RemovePublicPhoto),
+                    LocaleController.getString(R.string.RemovePhotoForRestDescription),
+                    LocaleController.getString(R.string.Remove),
+                    () -> {
+                        avatarForRest = null;
+                        avatarForRestPhoto = null;
+                        TLRPC.UserFull userFull = getMessagesController().getUserFull(getUserConfig().clientUserId);
+                        if (userFull == null || userFull.fallback_photo == null) {
+                            return;
+                        }
+                        TLRPC.Photo photo = userFull.fallback_photo;
+                        userFull.flags &= ~4194304;
+                        userFull.fallback_photo = null;
+                        getMessagesStorage().updateUserInfo(userFull, true);
+                        updateAvatarForRestInfo();
+                        updateRows(true);
+
+                        TLRPC.TL_inputPhoto inputPhoto = new TLRPC.TL_inputPhoto();
+                        inputPhoto.id = photo.id;
+                        inputPhoto.access_hash = photo.access_hash;
+                        inputPhoto.file_reference = photo.file_reference;
+                        if (inputPhoto.file_reference == null) {
+                            inputPhoto.file_reference = new byte[0];
+                        }
+
+                        MessagesController.getInstance(currentAccount).deleteUserPhoto(inputPhoto);
+                        NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.reloadDialogPhotos);
+                    }, null).create();
+            alertDialog.show();
+            alertDialog.redPositive();
+
+        } else if (position == photoForRestRow) {
+            if (imageUpdater != null) {
+                imageUpdater.openMenu(false, () -> {
+
+                }, dialogInterface -> {
+                    if (!imageUpdater.isUploadingImage()) {
+                        cameraDrawable.setCustomEndFrame(86);
+                        setAvatarCell.imageView.playAnimation();
+                    } else {
+                        cameraDrawable.setCurrentFrame(0, false);
+                    }
+                }, 0);
+                cameraDrawable.setCurrentFrame(0);
+                cameraDrawable.setCustomEndFrame(43);
+                setAvatarCell.imageView.playAnimation();
+            }
+        } else if (rulesType == PRIVACY_RULES_TYPE_MESSAGES && (position == myContactsRow && !getMessagesController().config.newNoncontactPeersRequirePremiumWithoutOwnpremium.get()) && !getUserConfig().isPremium()) {
+            BulletinFactory.of(this).createSimpleBulletin(
+                R.raw.star_premium_2,
+                LocaleController.getString(R.string.OptionPremiumRequiredTitle),
+                AndroidUtilities.replaceTags(LocaleController.getString(R.string.OptionPremiumRequiredMessage)),
+                LocaleController.getString(R.string.OptionPremiumRequiredButton),
+                () -> {
+                    presentFragment(new PremiumPreviewFragment("noncontacts"));
+                }
+            ).show();
+            BotWebViewVibrationEffect.APP_ERROR.vibrate();
+            AndroidUtilities.shakeViewSpring(view, shakeDp = -shakeDp);
+        } else if (rulesType == PRIVACY_RULES_TYPE_VOICE_MESSAGES && (position == myContactsRow || position == nobodyRow) && !getUserConfig().isPremium()) {
+            BulletinFactory.of(this).createSimpleBulletin(
+                    R.raw.star_premium_2,
+                    LocaleController.getString(R.string.OptionPremiumRequiredTitle),
+                    AndroidUtilities.replaceTags(LocaleController.getString(R.string.OptionPremiumRequiredMessage)),
+                    LocaleController.getString(R.string.OptionPremiumRequiredButton),
+                    () -> {
+                        presentFragment(new PremiumPreviewFragment("settings"));
+                    }
+            ).show();
+            BotWebViewVibrationEffect.APP_ERROR.vibrate();
+            AndroidUtilities.shakeViewSpring(view, shakeDp = -shakeDp);
+        } else if (position == nobodyRow || position == everybodyRow || position == myContactsRow || position == payRow) {
+            if (rulesType == PRIVACY_RULES_TYPE_GIFTS && areAllStarGiftsDisabled()) {
+                AndroidUtilities.shakeViewSpring(view, shakeDp = -shakeDp);
+                return;
+            }
+            int newType;
+            if (position == nobodyRow) {
+                newType = TYPE_NOBODY;
+            } else if (position == everybodyRow) {
+                newType = TYPE_EVERYBODY;
+            } else if (position == payRow) {
+                newType = TYPE_PAY;
+            } else {
+                newType = TYPE_CONTACTS;
+            }
+            if (newType == currentType) {
+                return;
+            }
+            currentType = newType;
+            Bulletin.hideVisible();
+            updateDoneButton();
+            updateRows(true);
+        } else if (position == phoneContactsRow || position == phoneEverybodyRow) {
+            int newType;
+            if (position == phoneEverybodyRow) {
+                newType = 0;
+            } else {
+                newType = 1;
+            }
+            if (newType == currentSubType) {
+                return;
+            }
+            currentSubType = newType;
+            updateDoneButton();
+            updateRows(true);
+        } else if (position == neverShareRow || position == alwaysShareRow) {
+            if (rulesType == PRIVACY_RULES_TYPE_GIFTS && areAllStarGiftsDisabled()) {
+                AndroidUtilities.shakeViewSpring(view, shakeDp = -shakeDp);
+                return;
+            }
+            ArrayList<Long> createFromArray;
+            if (position == neverShareRow) {
+                createFromArray = currentMinus;
+            } else {
+                createFromArray = currentPlus;
+            }
+            Bundle args = new Bundle();
+            args.putBoolean(position == neverShareRow ? "isNeverShare" : "isAlwaysShare", true);
+            args.putInt("chatAddType", rulesType != PRIVACY_RULES_TYPE_LASTSEEN ? 1 : 0);
+            if (position == alwaysShareRow && rulesType == PRIVACY_RULES_TYPE_INVITE) {
+                args.putBoolean("allowPremium", true);
+            }
+            final boolean allowMiniapps;
+            if (rulesType == PRIVACY_RULES_TYPE_GIFTS) {
+                if (currentType == TYPE_NOBODY) {
+                    allowMiniapps = (position == alwaysShareRow);
+                } else if (currentType == TYPE_CONTACTS) {
+                    allowMiniapps = (position == alwaysShareRow);
+                } else if (currentType == TYPE_EVERYBODY) {
+                    allowMiniapps = (position == neverShareRow);
+                } else allowMiniapps = false;
+            } else allowMiniapps = false;
+            args.putBoolean("allowMiniapps", allowMiniapps);
+            GroupCreateActivity fragment = new GroupCreateActivity(args);
+            if (rulesType == PRIVACY_RULES_TYPE_MESSAGES) {
+                fragment.setTitle(getString(R.string.RemoveMessageFeeTitle));
+            }
+            fragment.select(createFromArray, position == alwaysShareRow && currentPlusPremium[currentType == TYPE_CONTACTS ? 0 : 1], allowMiniapps && currentPlusMiniapps[currentType]);
+            fragment.setDelegate((premium, miniapps, ids) -> {
+                if (position == neverShareRow) {
+                    currentMinus = ids;
+                    currentPlusMiniapps[currentType] = allowMiniapps && miniapps;
+                    for (int a = 0; a < currentMinus.size(); a++) {
+                        currentPlus.remove(currentMinus.get(a));
+                    }
+                } else {
+                    currentPlusPremium[currentType == TYPE_CONTACTS ? 0 : 1] = premium;
+                    currentPlusMiniapps[currentType] = allowMiniapps && miniapps;
+                    currentPlus = ids;
+                    for (int a = 0; a < currentPlus.size(); a++) {
+                        currentMinus.remove(currentPlus.get(a));
+                    }
+                }
+                updateDoneButton();
+                listAdapter.notifyDataSetChanged();
+            });
+            fragment.setShowDiscardConfirm(true);
+            presentFragment(fragment);
+        } else if (position == p2pRow) {
+            presentFragment(new PrivacyControlActivity(ContactsController.PRIVACY_RULES_TYPE_P2P));
+        } else if (position == readRow) {
+            selectedReadValue = !selectedReadValue;
+            updateDoneButton();
+            ((TextCheckCell) view).setChecked(selectedReadValue);
+        } else if (position == readPremiumRow) {
+            presentFragment(new PremiumPreviewFragment("lastseen"));
+        } else if (position == showGiftIconRow) {
+            selectedGiftIconValue = !selectedGiftIconValue;
+            updateDoneButton();
+            ((TextCheckCell) view).setChecked(selectedGiftIconValue);
+        } else if (position == giftTypeLimitedRow) {
+            if (selectedGiftLimitedValue && !getUserConfig().isPremium()) {
+                AndroidUtilities.shakeViewSpring(view, shakeDp = -shakeDp);
+                showPremiumBulletin();
+                return;
+            }
+            final boolean wereDisabled = areAllStarGiftsDisabled();
+            selectedGiftLimitedValue = !selectedGiftLimitedValue;
+            updateDoneButton();
+            ((TextCheckCell) view).setChecked(selectedGiftLimitedValue);
+            if (selectedGiftLimitedValue && !getUserConfig().isPremium()) {
+                ((TextCheckCell) view).setCheckBoxIcon(R.drawable.permission_locked);
+            }
+            if (wereDisabled != areAllStarGiftsDisabled()) {
+                updateRows(true);
+                AndroidUtilities.updateVisibleRows(listView);
+            }
+        } else if (position == giftTypeUnlimitedRow) {
+            if (selectedGiftUnlimitedValue && !getUserConfig().isPremium()) {
+                AndroidUtilities.shakeViewSpring(view, shakeDp = -shakeDp);
+                showPremiumBulletin();
+                return;
+            }
+            final boolean wereDisabled = areAllStarGiftsDisabled();
+            selectedGiftUnlimitedValue = !selectedGiftUnlimitedValue;
+            updateDoneButton();
+            ((TextCheckCell) view).setChecked(selectedGiftUnlimitedValue);
+            if (selectedGiftUnlimitedValue && !getUserConfig().isPremium()) {
+                ((TextCheckCell) view).setCheckBoxIcon(R.drawable.permission_locked);
+            }
+            if (wereDisabled != areAllStarGiftsDisabled()) {
+                updateRows(true);
+                AndroidUtilities.updateVisibleRows(listView);
+            }
+        } else if (position == giftTypeUniqueRow) {
+            if (selectedGiftUniqueValue && !getUserConfig().isPremium()) {
+                AndroidUtilities.shakeViewSpring(view, shakeDp = -shakeDp);
+                showPremiumBulletin();
+                return;
+            }
+            final boolean wereDisabled = areAllStarGiftsDisabled();
+            selectedGiftUniqueValue = !selectedGiftUniqueValue;
+            updateDoneButton();
+            ((TextCheckCell) view).setChecked(selectedGiftUniqueValue);
+            if (selectedGiftUniqueValue && !getUserConfig().isPremium()) {
+                ((TextCheckCell) view).setCheckBoxIcon(R.drawable.permission_locked);
+            }
+            if (wereDisabled != areAllStarGiftsDisabled()) {
+                updateRows(true);
+                AndroidUtilities.updateVisibleRows(listView);
+            }
+        } else if (position == giftTypeChannelsRow) {
+            if (selectedGiftChannelsValue && !getUserConfig().isPremium()) {
+                AndroidUtilities.shakeViewSpring(view, shakeDp = -shakeDp);
+                showPremiumBulletin();
+                return;
+            }
+            final boolean wereDisabled = areAllStarGiftsDisabled();
+            selectedGiftChannelsValue = !selectedGiftChannelsValue;
+            updateDoneButton();
+            ((TextCheckCell) view).setChecked(selectedGiftChannelsValue);
+            if (selectedGiftChannelsValue && !getUserConfig().isPremium()) {
+                ((TextCheckCell) view).setCheckBoxIcon(R.drawable.permission_locked);
+            }
+            if (wereDisabled != areAllStarGiftsDisabled()) {
+                updateRows(true);
+                AndroidUtilities.updateVisibleRows(listView);
+            }
+        } else if (position == giftTypePremiumRow) {
+            if (selectedGiftPremiumValue && !getUserConfig().isPremium()) {
+                AndroidUtilities.shakeViewSpring(view, shakeDp = -shakeDp);
+                showPremiumBulletin();
+                return;
+            }
+            final boolean wereDisabled = areAllStarGiftsDisabled();
+            selectedGiftPremiumValue = !selectedGiftPremiumValue;
+            updateDoneButton();
+            ((TextCheckCell) view).setChecked(selectedGiftPremiumValue);
+            if (selectedGiftPremiumValue && !getUserConfig().isPremium()) {
+                ((TextCheckCell) view).setCheckBoxIcon(R.drawable.permission_locked);
+            }
+            if (wereDisabled != areAllStarGiftsDisabled()) {
+                updateRows(true);
+                AndroidUtilities.updateVisibleRows(listView);
+            }
+        }
     }
 
     @Nullable
@@ -974,9 +976,7 @@ public class PrivacyControlActivity extends BaseFragment implements Notification
                         new AlertDialog.Builder(getContext(), resourceProvider)
                             .setTitle(getString(type == PRIVACY_RULES_TYPE_INVITE ? R.string.CheckPrivacyInviteTitle : R.string.CheckPrivacyCallsTitle))
                             .setMessage(getString(type == PRIVACY_RULES_TYPE_INVITE ? R.string.CheckPrivacyInviteText : R.string.CheckPrivacyCallsText))
-                            .setPositiveButton(LocaleController.getString(R.string.CheckPrivacyReview), (di, w) -> {
-                                presentFragment(new PrivacyControlActivity(type), true);
-                            })
+                            .setPositiveButton(LocaleController.getString(R.string.CheckPrivacyReview), (di, w) -> reviewPrivacySettings(type))
                             .setNegativeButton(LocaleController.getString(R.string.Cancel), (di, w) -> finishFragment())
                             .show();
                         return;
@@ -2632,9 +2632,12 @@ public static void F() {
         }
     }
 
+    private void reviewPrivacySettings(int type) {
+        presentFragment(new PrivacyControlActivity(type), true);
+    }
 
-public static void A(org.telegram.ui.PrivacyControlActivity p0, int p1, org.telegram.ui.ActionBar.AlertDialog p2, int p3) {
-        p0.lambda$finished$11(p1, p2, p3);
+    public static void A(PrivacyControlActivity activity, int type, AlertDialog dialog, int which) {
+        activity.reviewPrivacySettings(type);
     }
 
 
@@ -2652,8 +2655,7 @@ public static void w(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL
         AndroidUtilities.runOnUIThread(new oh4((Object) this, (Object) tL_error, (Object) tLObject, (Object) zArr, (byte) 11));
     }
 
-
-public static void r(org.telegram.ui.PrivacyControlActivity p0, android.view.View p1, int p2) {
-        p0.lambda$createView$9(p1, p2);
+    public static void r(PrivacyControlActivity activity, View view, int position) {
+        activity.onListItemClick(view, position);
     }
 }

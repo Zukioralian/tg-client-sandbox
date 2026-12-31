@@ -249,16 +249,18 @@ public class NewsTranslator {
         try {
             LanguageDetector.detectLanguage(m.message,
                 result -> AndroidUtilities.runOnUIThread(() -> done.run(result)),
-                error -> AndroidUtilities.runOnUIThread(() -> done.run("")));
+                error -> AndroidUtilities.runOnUIThread(() -> onDetectionFailed(done)));
         } catch (Exception e) {
-            done.run("");
+            onDetectionFailed(done);
         }
-
     }
 
+    private static void onDetectionFailed(Utilities.Callback<String> callback) {
+        callback.run("");
+    }
 
-public static void b(org.telegram.messenger.Utilities.Callback p0) {
-        org.telegram.ui.NewsTranslator.lambda$detect$7(p0);
+    public static void b(Utilities.Callback<String> callback) {
+        onDetectionFailed(callback);
     }
 
     private static String scriptLanguage(String text) {

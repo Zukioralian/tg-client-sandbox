@@ -14,6 +14,7 @@ import android.animation.ValueAnimator;
 import android.content.Context;
 import android.util.TypedValue;
 import android.view.Gravity;
+import android.view.MotionEvent;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -275,7 +276,7 @@ public class DialogsEmptyCell extends LinearLayout {
         updateLayout();
     }
 
-    public static /* synthetic */ boolean lambda$new$0(View view, MotionEvent motionEvent) {
+    private static /* synthetic */ boolean lambda$new$0(View view, MotionEvent motionEvent) {
         return true;
     }
 

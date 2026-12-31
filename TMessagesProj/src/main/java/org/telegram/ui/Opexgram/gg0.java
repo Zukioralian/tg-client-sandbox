@@ -57,7 +57,7 @@ public final /* synthetic */ class gg0 implements Runnable {
                 ((ConnectionsManager) obj5).lambda$sendRequestInternal$8((RequestDelegate) obj4, (TLObject) obj, (TLRPC.TL_error) obj3, (RequestDelegateTimestamp) obj2, this.b);
                 break;
             case 2:
-                FilterCreateActivity.FilterInvitesBottomSheet.lambda$show$0((BaseFragment) obj5, (TLObject) obj4, (MessagesController.DialogFilter) obj, (TLRPC.TL_error) obj3, (Runnable) obj2, this.b);
+                FilterCreateActivity.FilterInvitesBottomSheet.n0((BaseFragment) obj5, (MessagesController.DialogFilter) obj, (Runnable) obj2, this.b, (TLObject) obj4, (TLRPC.TL_error) obj3);
                 break;
             case 3:
                 ((NewsLinks) obj5).lambda$showDateMenu$23((ItemOptions) obj4, this.b, (TLRPC.TL_messageEntityFormattedDate) obj, (ArrayList) obj3, (ScrimOptions) obj2);

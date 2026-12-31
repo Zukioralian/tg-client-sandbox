@@ -298,6 +298,21 @@ public class StoriesListPlaceProvider implements StoryViewer.PlaceProvider {
         return false;
     }
 
+    public static void a(SharedPhotoVideoCell2 cell, RecyclerListView.FastScroll fastScroll, int[] location, Canvas canvas, RectF bounds, float alpha, boolean opening) {
+        cell.drawDuration(canvas, bounds, alpha);
+        cell.drawViews(canvas, bounds, alpha);
+        if (cell.isSearchingHashtag) {
+            cell.drawAuthor(canvas, bounds, alpha);
+        } else {
+            cell.drawPrivacy(canvas, bounds, alpha);
+        }
+        if (fastScroll != null && fastScroll.isVisible && fastScroll.getVisibility() == View.VISIBLE) {
+            canvas.saveLayerAlpha(0, 0, canvas.getWidth(), canvas.getHeight(), (int) (0xFF * alpha), Canvas.ALL_SAVE_FLAG);
+            canvas.translate(location[0], location[1]);
+            fastScroll.draw(canvas);
+            canvas.restore();
+        }
+    }
     private void updateClip(StoryViewer.TransitionViewHolder holder) {
         if (holder.clipParent == null) {
             return;

@@ -447,6 +447,6 @@ public class GroupCallPipAlertView extends LinearLayout implements VoIPService.S
 
 
 public static void e(android.content.Context p0) {
-        org.telegram.ui.Components.GroupCallPipAlertView.lambda$new$3(p0);
+        GroupCallPip.updateVisibility(p0);
     }
 }

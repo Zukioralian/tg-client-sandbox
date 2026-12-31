@@ -18,7 +18,7 @@ public abstract class g12 implements fm6 {
     }
 
     @Override // fm6
-    public int sampleData(j81 j81Var, int i, boolean z) {
+    public int sampleData(j81 j81Var, int i, boolean z) throws java.io.IOException {
         return this.trackOutput.sampleData(j81Var, i, z);
     }
 
@@ -33,7 +33,7 @@ public abstract class g12 implements fm6 {
     }
 
     @Override // fm6
-    public int sampleData(j81 j81Var, int i, boolean z, int i2) {
+    public int sampleData(j81 j81Var, int i, boolean z, int i2) throws java.io.IOException {
         return this.trackOutput.sampleData(j81Var, i, z, i2);
     }
 

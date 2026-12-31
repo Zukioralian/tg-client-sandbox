@@ -68,6 +68,7 @@ import org.telegram.ui.Opexgram.rz;
 import org.telegram.ui.Opexgram.tz;
 import org.telegram.ui.Opexgram.pz;
 import org.telegram.ui.Opexgram.vz;
+import org.telegram.ui.Opexgram.wz;
 import org.telegram.messenger.R.string;
 
 public class BoostRepository {
@@ -937,6 +938,96 @@ public class BoostRepository {
 
     public static /* synthetic */ void lambda$loadChatParticipants$41(MessagesController messagesController, Utilities.Callback callback, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new o(tLObject, messagesController, callback, (byte) 11));
+    }
+
+    public static void p(TLRPC.Chat chat, int account, Utilities.Callback callback, TLObject response, TLRPC.TL_error error) {
+        lambda$loadGiftOptions$34(chat, account, callback, response, error);
+    }
+
+    public static /* synthetic */ void lambda$loadGiftOptions$32(TLRPC.Chat chat, int account, List options, Utilities.Callback callback) {
+        if (chat == null) {
+            saveGiftOptionsToCache(account, options);
+        }
+        callback.run(options);
+    }
+
+    private static void lambda$loadGiftOptions$34(TLRPC.Chat chat, int account, Utilities.Callback callback, TLObject response, TLRPC.TL_error error) {
+        if (!(response instanceof Vector)) {
+            return;
+        }
+        List<TLRPC.TL_premiumGiftCodeOption> result = new ArrayList<>();
+        List<QueryProductDetailsParams.Product> products = new ArrayList<>();
+        Vector<TLRPC.TL_premiumGiftCodeOption> vector = (Vector<TLRPC.TL_premiumGiftCodeOption>) response;
+        for (TLRPC.TL_premiumGiftCodeOption option : vector.objects) {
+            result.add(option);
+            if (option.store_product != null) {
+                products.add(QueryProductDetailsParams.Product.newBuilder()
+                        .setProductType(BillingClient.ProductType.INAPP)
+                        .setProductId(option.store_product)
+                        .build());
+            }
+        }
+        if (!products.isEmpty() && isGoogleBillingAvailable()) {
+            BillingController.getInstance().queryProductDetails(products, (billingResult, details) -> {
+                for (ProductDetails detailsItem : details) {
+                    ProductDetails.OneTimePurchaseOfferDetails offer = detailsItem.getOneTimePurchaseOfferDetails();
+                    for (TLRPC.TL_premiumGiftCodeOption option : result) {
+                        if (option.store_product != null && option.store_product.equals(detailsItem.getProductId())) {
+                            option.amount = (long) ((offer.getPriceAmountMicros() / Math.pow(10, 6)) * Math.pow(10, BillingController.getInstance().getCurrencyExp(option.currency)));
+                            option.currency = offer.getPriceCurrencyCode();
+                            break;
+                        }
+                    }
+                }
+                AndroidUtilities.runOnUIThread(() -> lambda$loadGiftOptions$32(chat, account, result, callback));
+            });
+        } else {
+            AndroidUtilities.runOnUIThread(() -> lambda$loadGiftOptions$32(chat, account, result, callback));
+        }
+    }
+
+    public static void lambda$payGiftCodeByGoogle$6(kw billingResult, Utilities.Callback callback, kw ignored) {
+        if (billingResult.a == 0) {
+            AndroidUtilities.runOnUIThread(new dz(callback, (byte) 1));
+        }
+    }
+
+    public static void lambda$payGiveAwayByGoogle$19(kw billingResult, Utilities.Callback callback, kw ignored) {
+        if (billingResult.a == 0) {
+            AndroidUtilities.runOnUIThread(new dz(callback, (byte) 3));
+        }
+    }
+
+    private static /* synthetic */ void lambda$payGiveAwayByGoogle$21(Utilities.Callback callback) {
+        AndroidUtilities.runOnUIThread(new dz(callback, (byte) 0));
+    }
+
+    private static /* synthetic */ void lambda$payGiftCodeByGoogle$8(Utilities.Callback callback) {
+        AndroidUtilities.runOnUIThread(new dz(callback, (byte) 2));
+    }
+
+    private static /* synthetic */ void lambda$searchContacts$35(Utilities.Callback callback) {
+        callback.run(Collections.emptyList());
+    }
+
+    private static /* synthetic */ void lambda$launchPreparedGiveaway$13(Utilities.Callback callback) {
+        callback.run(null);
+    }
+
+    private static /* synthetic */ void lambda$payGiveAwayByGoogle$18(Utilities.Callback callback) {
+        callback.run(null);
+    }
+
+    private static /* synthetic */ void lambda$payGiftCodeByGoogle$7(Utilities.Callback callback) {
+        callback.run(null);
+    }
+
+    private static /* synthetic */ void lambda$payGiftCodeByGoogle$5(Utilities.Callback callback) {
+        callback.run(null);
+    }
+
+    private static /* synthetic */ void lambda$payGiveAwayByGoogle$20(Utilities.Callback callback) {
+        callback.run(null);
     }
 
         public static /* synthetic */ void lambda$getGiveawayInfo$46(TLRPC.TL_error tL_error, Utilities.Callback callback, TLObject tLObject, Utilities.Callback callback2) {

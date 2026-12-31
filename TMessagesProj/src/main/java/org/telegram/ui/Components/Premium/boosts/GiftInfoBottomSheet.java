@@ -37,34 +37,7 @@ public class GiftInfoBottomSheet extends BottomSheetWithRecyclerListView {
             progress.init();
             progress.onCancel(() -> isCanceled.set(true));
         }
-        BoostRepository.checkGiftCode(slug, giftCode -> {
-            if (isCanceled.get()) {
-                return;
-            }
-            if (fragment.getParentActivity() == null) {
-                return;
-            }
-
-            if (giftCode.from_id == null) {
-                TLRPC.TL_premiumGiftOption giftOption = new TLRPC.TL_premiumGiftOption();
-                giftOption.months = giftCode.months;
-                TLRPC.User user = null;
-                if (fragment instanceof ChatActivity) {
-                    user = ((ChatActivity) fragment).getCurrentUser();
-                }
-                if (user == null || user.self) {
-                    user = new TLRPC.TL_user();
-                }
-                boolean isUsed = giftCode.used_date != 0;
-                PremiumPreviewGiftLinkBottomSheet.show(slug, giftOption, user, isUsed);
-            } else {
-                fragment.showDialog(new GiftInfoBottomSheet(fragment, false, true, giftCode, slug));
-            }
-
-            if (progress != null) {
-                progress.end();
-            }
-        }, error -> {
+        BoostRepository.checkGiftCode(slug, giftCode -> showCheckedGiftCode(isCanceled, fragment, slug, progress, giftCode), error -> {
             if (isCanceled.get()) {
                 return;
             }
@@ -192,8 +165,32 @@ public class GiftInfoBottomSheet extends BottomSheetWithRecyclerListView {
         };
     }
 
+    private static void showCheckedGiftCode(AtomicBoolean isCanceled, BaseFragment fragment, String slug, Browser.Progress progress, TLRPC.TL_payments_checkedGiftCode giftCode) {
+        if (isCanceled.get() || fragment.getParentActivity() == null) {
+            return;
+        }
 
-public static void m0(java.util.concurrent.atomic.AtomicBoolean p0, org.telegram.ui.ActionBar.BaseFragment p1, java.lang.String p2, org.telegram.messenger.browser.Browser.Progress p3, org.telegram.tgnet.TLRPC.TL_payments_checkedGiftCode p4) {
-        org.telegram.ui.Components.Premium.boosts.GiftInfoBottomSheet.lambda$show$1(p0, p1, p2, p3, p4);
+        if (giftCode.from_id == null) {
+            TLRPC.TL_premiumGiftOption giftOption = new TLRPC.TL_premiumGiftOption();
+            giftOption.months = giftCode.months;
+            TLRPC.User user = null;
+            if (fragment instanceof ChatActivity) {
+                user = ((ChatActivity) fragment).getCurrentUser();
+            }
+            if (user == null || user.self) {
+                user = new TLRPC.TL_user();
+            }
+            PremiumPreviewGiftLinkBottomSheet.show(slug, giftOption, user, giftCode.used_date != 0);
+        } else {
+            fragment.showDialog(new GiftInfoBottomSheet(fragment, false, true, giftCode, slug));
+        }
+
+        if (progress != null) {
+            progress.end();
+        }
+    }
+
+    public static void m0(AtomicBoolean isCanceled, BaseFragment fragment, String slug, Browser.Progress progress, TLRPC.TL_payments_checkedGiftCode giftCode) {
+        showCheckedGiftCode(isCanceled, fragment, slug, progress, giftCode);
     }
 }

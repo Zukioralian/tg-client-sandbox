@@ -179,9 +179,7 @@ public class StickersDialogs {
                     callback.run();
                     TLRPC.TL_stickers_deleteStickerSet req = new TLRPC.TL_stickers_deleteStickerSet();
                     req.stickerset = MediaDataController.getInputStickerSet(set);
-                    ConnectionsManager.getInstance(UserConfig.selectedAccount).sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
-
-                    }));
+                    ConnectionsManager.getInstance(UserConfig.selectedAccount).sendRequest(req, StickersDialogs::lambda$showDeleteForEveryOneDialog$6);
                 })
                 .setNegativeButton(LocaleController.getString(R.string.Cancel), null)
                 .create();
@@ -200,55 +198,30 @@ public class StickersDialogs {
         final int currentAccount = UserConfig.selectedAccount;
         Context context = fragment.getContext();
         EmojiBottomSheet sheet = new EmojiBottomSheet(context, true, resourcesProvider, false);
-        sheet.whenDocumentSelected((parentObject, document, a) -> {
-//            if (stickerSet != null) {
-//                boolean found = false;
-//                for (int i = 0; i < stickerSet.documents.size(); ++i) {
-//                    if (stickerSet.documents.get(i).id == document.id) {
-//                        found = true;
-//                        break;
-//                    }
-//                }
-//                if (found) {
-//                    BulletinFactory.of(sheet.getContainer(), resourcesProvider).createSimpleBulletin(R.raw.error, LocaleController.formatString(R.string.StickersStickerAlreadyThere, stickerSet.set.title)).show(true);
-//                    return false;
-//                }
-//            }
-            String emoji = MessageObject.findAnimatedEmojiEmoticon(document, "\uD83D\uDE00", currentAccount);
-            if (TextUtils.isEmpty(emoji)) {
-                emoji = "\uD83D\uDE00";
-            }
-            AlertDialog progressDialog = new AlertDialog(context, AlertDialog.ALERT_TYPE_SPINNER);
-            TLRPC.TL_stickers_addStickerToSet req = new TLRPC.TL_stickers_addStickerToSet();
-            req.stickerset = MediaDataController.getInputStickerSet(stickerSet.set);
-            req.sticker = MediaDataController.getInputStickerSetItem(document, emoji);
-            ConnectionsManager.getInstance(UserConfig.selectedAccount).sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
-                progressDialog.dismiss();
-                if (response instanceof TLRPC.TL_messages_stickerSet) {
-                    TLRPC.TL_messages_stickerSet set = (TLRPC.TL_messages_stickerSet) response;
-                    MediaDataController.getInstance(currentAccount).putStickerSet(set);
-                    if (!MediaDataController.getInstance(currentAccount).isStickerPackInstalled(set.set.id)) {
-                        MediaDataController.getInstance(currentAccount).toggleStickerSet(null, response, 2, null, false, false);
-                    }
-                    AndroidUtilities.runOnUIThread(() -> m(set, document), 250);
-                } else if (error != null) {
-                    if (FileRefController.isFileRefError(error.text)) {
-                        FileRefController.getInstance(currentAccount).requestReference(parentObject, req);
-                    } else {
-                        BulletinFactory.showError(error);
-                    }
-                }
-            }));
-            try {
-                progressDialog.showDelayed(350);
-            } catch (Exception e) {}
-            return true;
-        });
+        sheet.whenDocumentSelected((parentObject, document, flag) -> k(currentAccount, context, stickerSet, parentObject, document, flag));
         if (fragment.visibleDialog != null) {
             sheet.show();
         } else {
             fragment.showDialog(sheet);
         }
+    }
+
+    public static Boolean k(int currentAccount, Context context, TLRPC.TL_messages_stickerSet stickerSet,
+                            Object parentObject, TLRPC.Document document, Boolean ignored) {
+        String emoji = MessageObject.findAnimatedEmojiEmoticon(document, "\uD83D\uDE00", currentAccount);
+        if (TextUtils.isEmpty(emoji)) {
+            emoji = "\uD83D\uDE00";
+        }
+        AlertDialog progressDialog = new AlertDialog(context, AlertDialog.ALERT_TYPE_SPINNER);
+        TLRPC.TL_stickers_addStickerToSet req = new TLRPC.TL_stickers_addStickerToSet();
+        req.stickerset = MediaDataController.getInputStickerSet(stickerSet.set);
+        req.sticker = MediaDataController.getInputStickerSetItem(document, emoji);
+        ConnectionsManager.getInstance(UserConfig.selectedAccount).sendRequest(req, (response, error) ->
+                AndroidUtilities.runOnUIThread(() -> d(progressDialog, currentAccount, document, parentObject, req, response, error)));
+        try {
+            progressDialog.showDelayed(350);
+        } catch (Exception e) {}
+        return Boolean.TRUE;
     }
 
     public static void showAddStickerDialog(TLRPC.TL_messages_stickerSet stickerSet, View view, BaseFragment fragment, Theme.ResourcesProvider resourcesProvider) {
@@ -397,6 +370,7 @@ public static void f(java.lang.Runnable p0, org.telegram.tgnet.TLRPC.StickerSet 
 
     /* JADX INFO: Access modifiers changed from: private */
     public static /* synthetic */ void lambda$showDeleteForEveryOneDialog$6(TLObject tLObject, TLRPC.TL_error tL_error) {
-        AndroidUtilities.runOnUIThread(new nc5((byte) 19));
+        // The original delete response posts to the UI thread without consuming the result.
+        AndroidUtilities.runOnUIThread(() -> {});
     }
 }

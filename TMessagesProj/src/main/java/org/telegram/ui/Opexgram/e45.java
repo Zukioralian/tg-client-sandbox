@@ -18,7 +18,7 @@ public final class e45 extends g12 {
     }
 
     @Override // g12, fm6
-    public final int sampleData(j81 j81Var, int i, boolean z) {
+    public final int sampleData(j81 j81Var, int i, boolean z) throws java.io.IOException {
         return a().sampleData(j81Var, i, z);
     }
 
@@ -28,7 +28,7 @@ public final class e45 extends g12 {
     }
 
     @Override // g12, fm6
-    public final int sampleData(j81 j81Var, int i, boolean z, int i2) {
+    public final int sampleData(j81 j81Var, int i, boolean z, int i2) throws java.io.IOException {
         return a().sampleData(j81Var, i, z, i2);
     }
 

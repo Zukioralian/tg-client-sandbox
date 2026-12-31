@@ -1451,11 +1451,21 @@ public static void x0(org.telegram.ui.community.CommunitySheet p0, org.telegram.
     }
 
 
+    public void lambda$checkPendingRequestClick$7(CommunityPendingRequestCell.Data data) {
+        parentFragment.presentFragment(ChatActivity.of(data.requestFromUser.id));
+    }
 public static void r0(org.telegram.ui.community.CommunitySheet p0, org.telegram.ui.community.cells.CommunityPendingRequestCell.Data p1) {
         p0.lambda$checkPendingRequestClick$7(p1);
     }
 
 
+    public void lambda$onLongClickCommunity$5(long dialogId) {
+        MessagesController.getInstance(currentAccount).unlinkCommunity(dialogId, communityId, (result, error) -> {
+            if (error != null) {
+                BulletinFactory.of((FrameLayout) containerView, resourcesProvider).showForError(error);
+            }
+        });
+    }
 public static void u0(org.telegram.ui.community.CommunitySheet p0, long p1) {
         p0.lambda$onLongClickCommunity$5(p1);
     }

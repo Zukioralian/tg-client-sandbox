@@ -1,6 +1,5 @@
 package org.telegram.ui.Opexgram;
 import android.os.CancellationSignal;
-import androidx.credentials.playservices.CredentialProviderPlayServicesImpl;
 import java.util.concurrent.Executor;
 
 public final class x51 implements v32 {
@@ -15,6 +14,9 @@ public final class x51 implements v32 {
     }
 
     public final Object invoke(Object obj) {
-        return CredentialProviderPlayServicesImpl.$r8$lambda$McATJhcckTZ1GXTTotrMY9ugoKk(this.a, this.b, this.c, (Void) obj);
+        if (!y51.a(this.a)) {
+            this.b.execute(() -> this.c.onResult(null));
+        }
+        return kr6.a;
     }
 }

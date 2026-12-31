@@ -1074,6 +1074,16 @@ public static void E(org.telegram.tgnet.tl.TL_stars.TL_starGiftUnique p0, java.l
         }
     }
 
+    public static void lambda$showGlobalBulletin$36(TL_stars.StarGift gift, CharSequence text) {
+        BaseFragment fragment = LaunchActivity.getSafeLastFragment();
+        BulletinFactory factory = fragment != null ? BulletinFactory.of(fragment) : BulletinFactory.global();
+        TLRPC.Document document = gift.getDocument();
+        if (document != null) {
+            factory.createEmojiBulletin(document, text).show();
+        } else {
+            factory.createSimpleBulletin(R.raw.contact_check, text).show();
+        }
+    }
     public static void z(org.telegram.tgnet.tl.TL_stars.StarGift p0, java.lang.CharSequence p1) {
         org.telegram.ui.Gifts.OnchainGiftSale.lambda$showGlobalBulletin$36(p0, p1);
     }

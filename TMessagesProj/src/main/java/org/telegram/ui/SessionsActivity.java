@@ -297,325 +297,7 @@ public class SessionsActivity extends BaseFragment implements NotificationCenter
         itemAnimator.setInterpolator(CubicBezierInterpolator.EASE_OUT_QUINT);
         itemAnimator.setDelayAnimations(false);
         listView.setItemAnimator(itemAnimator);
-        listView.setOnItemClickListener((view, position) -> {
-            if (position == ttlRow) {
-                if (getParentActivity() == null) {
-                    return;
-                }
-                int selected;
-                if (ttlDays <= 7) {
-                    selected = 0;
-                } else if (ttlDays <= 93) {
-                    selected = 1;
-                } else if (ttlDays <= 183) {
-                    selected = 2;
-                } else {
-                    selected = 3;
-                }
-                AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
-                builder.setTitle(getString(R.string.SessionsSelfDestruct));
-                String[] items = new String[]{
-                        LocaleController.formatPluralString("Weeks", 1),
-                        LocaleController.formatPluralString("Months", 3),
-                        LocaleController.formatPluralString("Months", 6),
-                        LocaleController.formatPluralString("Years", 1)
-                };
-                final LinearLayout linearLayout = new LinearLayout(getParentActivity());
-                linearLayout.setOrientation(LinearLayout.VERTICAL);
-                builder.setView(linearLayout);
-
-                for (int a = 0; a < items.length; a++) {
-                    RadioColorCell cell = new RadioColorCell(getParentActivity());
-                    cell.setPadding(AndroidUtilities.dp(4), 0, AndroidUtilities.dp(4), 0);
-                    cell.setTag(a);
-                    cell.setCheckColor(Theme.getColor(Theme.key_radioBackground), Theme.getColor(Theme.key_dialogRadioBackgroundChecked));
-                    cell.setTextAndValue(items[a], selected == a);
-                    linearLayout.addView(cell);
-                    cell.setBackground(Theme.createSelectorDrawable(Theme.getColor(Theme.key_listSelector), Theme.RIPPLE_MASK_ALL));
-                    cell.setOnClickListener(v -> {
-                        builder.getDismissRunnable().run();
-                        Integer which = (Integer) v.getTag();
-
-                        int value = 0;
-                        if (which == 0) {
-                            value = 7;
-                        } else if (which == 1) {
-                            value = 90;
-                        } else if (which == 2) {
-                            value = 183;
-                        } else if (which == 3) {
-                            value = 365;
-                        }
-
-                        final TL_account.setAuthorizationTTL req = new TL_account.setAuthorizationTTL();
-                        req.authorization_ttl_days = value;
-                        ttlDays = value;
-                        if (listAdapter != null) {
-                            listAdapter.notifyDataSetChanged();
-                        }
-                        getConnectionsManager().sendRequest(req, (response, error) -> {
-
-                        });
-                    });
-                }
-                builder.setNegativeButton(getString(R.string.Cancel), null);
-                showDialog(builder.create());
-            } else if (position == terminateAllSessionsRow) {
-                if (getParentActivity() == null) {
-                    return;
-                }
-                if (bots != null && !bots.isEmpty()) {
-                    SpannableStringBuilder chatbots = new SpannableStringBuilder();
-                    for (final TL_account.TL_connectedBot bot : bots) {
-                        final TLRPC.User botUser = MessagesController.getInstance(currentAccount).getUser(bot.bot_id);
-                        if (botUser == null) continue;
-                        final String username = UserObject.getPublicUsername(botUser);
-                        if (!TextUtils.isEmpty(username)) {
-                            if (chatbots.length() > 0) chatbots.append(", ");
-                            SpannableStringBuilder link = new SpannableStringBuilder("@").append(username);
-                            link.setSpan(new URLSpanNoUnderline("https://t.me/" + username), 0, link.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-                            chatbots.append(link);
-                        } else {
-                            chatbots.append(UserObject.getUserName(botUser));
-                        }
-                    }
-
-                    AlertsCreator.showAlertWithCheckbox(
-                        getContext(),
-                        getString(R.string.AreYouSureSessionsTitle),
-                        getString(R.string.AreYouSureSessions),
-                        formatSpannable(R.string.AlsoTerminateChatbot, chatbots),
-                        getString(R.string.Terminate),
-                        alsoTerminate -> {
-                            if (alsoTerminate != null && alsoTerminate && bots != null && !bots.isEmpty()) {
-                                final TL_account.updateConnectedBot req = new TL_account.updateConnectedBot();
-                                req.bot = MessagesController.getInstance(currentAccount).getInputUser(bots.get(0).bot_id);
-                                req.deleted = true;
-                                req.recipients = new TL_account.TL_inputBusinessBotRecipients();
-                                ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> {
-                                    AndroidUtilities.runOnUIThread(() -> {
-                                        BusinessChatbotController.getInstance(currentAccount).invalidate(true);
-                                    });
-                                });
-                            }
-                            ConnectionsManager.getInstance(currentAccount).sendRequest(new TLRPC.TL_auth_resetAuthorizations(), (response, error) -> {
-                                AndroidUtilities.runOnUIThread(() -> {
-                                    if (getParentActivity() == null) {
-                                        return;
-                                    }
-                                    if (error == null && response instanceof TLRPC.TL_boolTrue) {
-                                        BulletinFactory.of(SessionsActivity.this).createSimpleBulletin(R.raw.contact_check, getString(R.string.AllSessionsTerminated)).show();
-                                        loadSessions(false);
-                                    }
-                                });
-
-                                for (int a = 0; a < UserConfig.MAX_ACCOUNT_COUNT; a++) {
-                                    UserConfig userConfig = UserConfig.getInstance(a);
-                                    if (!userConfig.isClientActivated()) {
-                                        continue;
-                                    }
-                                    userConfig.registeredForPush = false;
-                                    userConfig.saveConfig(false);
-                                    MessagesController.getInstance(a).registerForPush(SharedConfig.pushType, SharedConfig.pushString);
-                                    ConnectionsManager.getInstance(a).setUserId(userConfig.getClientUserId());
-                                }
-                            });
-                        },
-                        resourceProvider
-                    );
-                    return;
-                }
-                AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
-                String buttonText;
-                if (currentType == 0) {
-                    builder.setMessage(getString(R.string.AreYouSureSessions));
-                    builder.setTitle(getString(R.string.AreYouSureSessionsTitle));
-                    buttonText = getString(R.string.Terminate);
-                } else {
-                    builder.setMessage(getString(R.string.AreYouSureWebSessions));
-                    builder.setTitle(getString(R.string.TerminateWebSessionsTitle));
-                    buttonText = getString(R.string.Disconnect);
-                }
-                builder.setPositiveButton(buttonText, (dialogInterface, i) -> {
-                    if (currentType == 0) {
-                        ConnectionsManager.getInstance(currentAccount).sendRequest(new TLRPC.TL_auth_resetAuthorizations(), (response, error) -> {
-                            AndroidUtilities.runOnUIThread(() -> {
-                                if (getParentActivity() == null) {
-                                    return;
-                                }
-                                if (error == null && response instanceof TLRPC.TL_boolTrue) {
-                                    BulletinFactory.of(SessionsActivity.this).createSimpleBulletin(R.raw.contact_check, getString(R.string.AllSessionsTerminated)).show();
-                                    loadSessions(false);
-                                }
-                            });
-
-                            for (int a = 0; a < UserConfig.MAX_ACCOUNT_COUNT; a++) {
-                                UserConfig userConfig = UserConfig.getInstance(a);
-                                if (!userConfig.isClientActivated()) {
-                                    continue;
-                                }
-                                userConfig.registeredForPush = false;
-                                userConfig.saveConfig(false);
-                                MessagesController.getInstance(a).registerForPush(SharedConfig.pushType, SharedConfig.pushString);
-                                ConnectionsManager.getInstance(a).setUserId(userConfig.getClientUserId());
-                            }
-                        });
-                    } else {
-                        TL_account.resetWebAuthorizations req = new TL_account.resetWebAuthorizations();
-                        ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
-                            if (getParentActivity() == null) {
-                                return;
-                            }
-                            if (error == null && response instanceof TLRPC.TL_boolTrue) {
-                                BulletinFactory.of(SessionsActivity.this).createSimpleBulletin(R.raw.contact_check, getString(R.string.AllWebSessionsTerminated)).show();
-                            } else {
-                                BulletinFactory.of(SessionsActivity.this).createSimpleBulletin(R.raw.error, getString(R.string.UnknownError)).show();
-                            }
-                            loadSessions(false);
-                        }));
-                    }
-                });
-                builder.setNegativeButton(getString(R.string.Cancel), null);
-                AlertDialog alertDialog = builder.create();
-                showDialog(alertDialog);
-                TextView button = (TextView) alertDialog.getButton(DialogInterface.BUTTON_POSITIVE);
-                if (button != null) {
-                    ThemeBind.textColor(button, Theme.key_text_RedBold);
-                }
-            } else if (position >= botSessionsStartRow && position < botSessionsEndRow) {
-                if (getParentActivity() == null) return;
-                if (bots == null || bots.isEmpty()) return;
-                final int index = position - botSessionsStartRow;
-                final TL_account.TL_connectedBot bot = bots.get(index);
-                new ChatbotSheet(getContext(), bot, () -> {
-                    bots.remove(index);
-                    updateRows();
-                    if (listAdapter != null) {
-                        listAdapter.notifyDataSetChanged();
-                    }
-                }, resourceProvider).show();
-            } else if (position >= otherSessionsStartRow && position < otherSessionsEndRow || position >= passwordSessionsStartRow && position < passwordSessionsEndRow || position == currentSessionRow) {
-                if (getParentActivity() == null) {
-                    return;
-                }
-                if (currentType == 0) {
-                    final TLRPC.TL_authorization authorization;
-                    boolean isCurrentSession = false;
-                    if (position == currentSessionRow) {
-                        authorization = currentSession;
-                        isCurrentSession = true;
-                    } else if (position >= otherSessionsStartRow && position < otherSessionsEndRow) {
-                        authorization = (TLRPC.TL_authorization) sessions.get(position - otherSessionsStartRow);
-                    } else {
-                        authorization = (TLRPC.TL_authorization) passwordSessions.get(position - passwordSessionsStartRow);
-                    }
-                    showSessionBottomSheet(authorization, isCurrentSession);
-                    return;
-                }
-                AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
-                final boolean[] param = new boolean[1];
-                String buttonText;
-                if (currentType == 0) {
-                    builder.setMessage(getString(R.string.TerminateSessionText));
-                    builder.setTitle(getString(R.string.AreYouSureSessionTitle));
-                    buttonText = getString(R.string.Terminate);
-                } else {
-                    final TLRPC.TL_webAuthorization authorization = (TLRPC.TL_webAuthorization) sessions.get(position - otherSessionsStartRow);
-
-                    builder.setMessage(LocaleController.formatString("TerminateWebSessionText", R.string.TerminateWebSessionText, authorization.domain));
-                    builder.setTitle(getString(R.string.TerminateWebSessionTitle));
-                    buttonText = getString(R.string.Disconnect);
-
-                    FrameLayout frameLayout1 = new FrameLayout(getParentActivity());
-
-                    TLRPC.User user = MessagesController.getInstance(currentAccount).getUser(authorization.bot_id);
-                    String name;
-                    if (user != null) {
-                        name = UserObject.getFirstName(user);
-                    } else {
-                        name = "";
-                    }
-
-                    CheckBoxCell cell = new CheckBoxCell(getParentActivity(), 1);
-                    cell.setBackgroundDrawable(Theme.getSelectorDrawable(false));
-                    cell.setText(LocaleController.formatString("TerminateWebSessionStop", R.string.TerminateWebSessionStop, name), "", false, false);
-                    cell.setPadding(LocaleController.isRTL ? AndroidUtilities.dp(16) : AndroidUtilities.dp(8), 0, LocaleController.isRTL ? AndroidUtilities.dp(8) : AndroidUtilities.dp(16), 0);
-                    frameLayout1.addView(cell, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 48, Gravity.TOP | Gravity.LEFT, 0, 0, 0, 0));
-                    cell.setOnClickListener(v -> {
-                        if (!v.isEnabled()) {
-                            return;
-                        }
-                        CheckBoxCell cell1 = (CheckBoxCell) v;
-                        param[0] = !param[0];
-                        cell1.setChecked(param[0], true);
-                    });
-                    builder.setCustomViewOffset(16);
-                    builder.setView(frameLayout1);
-                }
-                builder.setPositiveButton(buttonText, (dialogInterface, option) -> {
-                    if (getParentActivity() == null) {
-                        return;
-                    }
-                    final AlertDialog progressDialog = new AlertDialog(getParentActivity(), AlertDialog.ALERT_TYPE_SPINNER);
-                    progressDialog.setCanCancel(false);
-                    progressDialog.show();
-
-                    if (currentType == 0) {
-                        final TLRPC.TL_authorization authorization;
-                        if (position >= otherSessionsStartRow && position < otherSessionsEndRow) {
-                            authorization = (TLRPC.TL_authorization) sessions.get(position - otherSessionsStartRow);
-                        } else {
-                            authorization = (TLRPC.TL_authorization) passwordSessions.get(position - passwordSessionsStartRow);
-                        }
-                        TL_account.resetAuthorization req = new TL_account.resetAuthorization();
-                        req.hash = authorization.hash;
-                        ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
-                            try {
-                                progressDialog.dismiss();
-                            } catch (Exception e) {
-                                FileLog.e(e);
-                            }
-                            if (error == null) {
-                                sessions.remove(authorization);
-                                passwordSessions.remove(authorization);
-                                updateRows();
-                                if (listAdapter != null) {
-                                    listAdapter.notifyDataSetChanged();
-                                }
-                            }
-                        }));
-                    } else {
-                        final TLRPC.TL_webAuthorization authorization = (TLRPC.TL_webAuthorization) sessions.get(position - otherSessionsStartRow);
-                        TL_account.resetWebAuthorization req = new TL_account.resetWebAuthorization();
-                        req.hash = authorization.hash;
-                        ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
-                            try {
-                                progressDialog.dismiss();
-                            } catch (Exception e) {
-                                FileLog.e(e);
-                            }
-                            if (error == null) {
-                                sessions.remove(authorization);
-                                updateRows();
-                                if (listAdapter != null) {
-                                    listAdapter.notifyDataSetChanged();
-                                }
-                            }
-                        }));
-                        if (param[0]) {
-                            MessagesController.getInstance(currentAccount).blockPeer(authorization.bot_id);
-                        }
-                    }
-                });
-                builder.setNegativeButton(getString(R.string.Cancel), null);
-                AlertDialog alertDialog = builder.create();
-                showDialog(alertDialog);
-                TextView button = (TextView) alertDialog.getButton(DialogInterface.BUTTON_POSITIVE);
-                if (button != null) {
-                    ThemeBind.textColor(button, Theme.key_text_RedBold);
-                }
-            }
-        });
+        listView.setOnItemClickListener(this::onListItemClick);
 
         if (currentType == 0) {
             undoView = new UndoView(context) {
@@ -646,6 +328,328 @@ public class SessionsActivity extends BaseFragment implements NotificationCenter
         updateRows();
 
         return fragmentView;
+    }
+
+    private void onListItemClick(View view, int position) {
+        if (position == ttlRow) {
+            if (getParentActivity() == null) {
+                return;
+            }
+            int selected;
+            if (ttlDays <= 7) {
+                selected = 0;
+            } else if (ttlDays <= 93) {
+                selected = 1;
+            } else if (ttlDays <= 183) {
+                selected = 2;
+            } else {
+                selected = 3;
+            }
+            AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
+            builder.setTitle(getString(R.string.SessionsSelfDestruct));
+            String[] items = new String[]{
+                    LocaleController.formatPluralString("Weeks", 1),
+                    LocaleController.formatPluralString("Months", 3),
+                    LocaleController.formatPluralString("Months", 6),
+                    LocaleController.formatPluralString("Years", 1)
+            };
+            final LinearLayout linearLayout = new LinearLayout(getParentActivity());
+            linearLayout.setOrientation(LinearLayout.VERTICAL);
+            builder.setView(linearLayout);
+
+            for (int a = 0; a < items.length; a++) {
+                RadioColorCell cell = new RadioColorCell(getParentActivity());
+                cell.setPadding(AndroidUtilities.dp(4), 0, AndroidUtilities.dp(4), 0);
+                cell.setTag(a);
+                cell.setCheckColor(Theme.getColor(Theme.key_radioBackground), Theme.getColor(Theme.key_dialogRadioBackgroundChecked));
+                cell.setTextAndValue(items[a], selected == a);
+                linearLayout.addView(cell);
+                cell.setBackground(Theme.createSelectorDrawable(Theme.getColor(Theme.key_listSelector), Theme.RIPPLE_MASK_ALL));
+                cell.setOnClickListener(v -> {
+                    builder.getDismissRunnable().run();
+                    Integer which = (Integer) v.getTag();
+
+                    int value = 0;
+                    if (which == 0) {
+                        value = 7;
+                    } else if (which == 1) {
+                        value = 90;
+                    } else if (which == 2) {
+                        value = 183;
+                    } else if (which == 3) {
+                        value = 365;
+                    }
+
+                    final TL_account.setAuthorizationTTL req = new TL_account.setAuthorizationTTL();
+                    req.authorization_ttl_days = value;
+                    ttlDays = value;
+                    if (listAdapter != null) {
+                        listAdapter.notifyDataSetChanged();
+                    }
+                    getConnectionsManager().sendRequest(req, (response, error) -> {
+
+                    });
+                });
+            }
+            builder.setNegativeButton(getString(R.string.Cancel), null);
+            showDialog(builder.create());
+        } else if (position == terminateAllSessionsRow) {
+            if (getParentActivity() == null) {
+                return;
+            }
+            if (bots != null && !bots.isEmpty()) {
+                SpannableStringBuilder chatbots = new SpannableStringBuilder();
+                for (final TL_account.TL_connectedBot bot : bots) {
+                    final TLRPC.User botUser = MessagesController.getInstance(currentAccount).getUser(bot.bot_id);
+                    if (botUser == null) continue;
+                    final String username = UserObject.getPublicUsername(botUser);
+                    if (!TextUtils.isEmpty(username)) {
+                        if (chatbots.length() > 0) chatbots.append(", ");
+                        SpannableStringBuilder link = new SpannableStringBuilder("@").append(username);
+                        link.setSpan(new URLSpanNoUnderline("https://t.me/" + username), 0, link.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                        chatbots.append(link);
+                    } else {
+                        chatbots.append(UserObject.getUserName(botUser));
+                    }
+                }
+
+                AlertsCreator.showAlertWithCheckbox(
+                    getContext(),
+                    getString(R.string.AreYouSureSessionsTitle),
+                    getString(R.string.AreYouSureSessions),
+                    formatSpannable(R.string.AlsoTerminateChatbot, chatbots),
+                    getString(R.string.Terminate),
+                    alsoTerminate -> {
+                        if (alsoTerminate != null && alsoTerminate && bots != null && !bots.isEmpty()) {
+                            final TL_account.updateConnectedBot req = new TL_account.updateConnectedBot();
+                            req.bot = MessagesController.getInstance(currentAccount).getInputUser(bots.get(0).bot_id);
+                            req.deleted = true;
+                            req.recipients = new TL_account.TL_inputBusinessBotRecipients();
+                            ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> {
+                                AndroidUtilities.runOnUIThread(() -> {
+                                    BusinessChatbotController.getInstance(currentAccount).invalidate(true);
+                                });
+                            });
+                        }
+                        ConnectionsManager.getInstance(currentAccount).sendRequest(new TLRPC.TL_auth_resetAuthorizations(), (response, error) -> {
+                            AndroidUtilities.runOnUIThread(() -> {
+                                if (getParentActivity() == null) {
+                                    return;
+                                }
+                                if (error == null && response instanceof TLRPC.TL_boolTrue) {
+                                    BulletinFactory.of(SessionsActivity.this).createSimpleBulletin(R.raw.contact_check, getString(R.string.AllSessionsTerminated)).show();
+                                    loadSessions(false);
+                                }
+                            });
+
+                            for (int a = 0; a < UserConfig.MAX_ACCOUNT_COUNT; a++) {
+                                UserConfig userConfig = UserConfig.getInstance(a);
+                                if (!userConfig.isClientActivated()) {
+                                    continue;
+                                }
+                                userConfig.registeredForPush = false;
+                                userConfig.saveConfig(false);
+                                MessagesController.getInstance(a).registerForPush(SharedConfig.pushType, SharedConfig.pushString);
+                                ConnectionsManager.getInstance(a).setUserId(userConfig.getClientUserId());
+                            }
+                        });
+                    },
+                    resourceProvider
+                );
+                return;
+            }
+            AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
+            String buttonText;
+            if (currentType == 0) {
+                builder.setMessage(getString(R.string.AreYouSureSessions));
+                builder.setTitle(getString(R.string.AreYouSureSessionsTitle));
+                buttonText = getString(R.string.Terminate);
+            } else {
+                builder.setMessage(getString(R.string.AreYouSureWebSessions));
+                builder.setTitle(getString(R.string.TerminateWebSessionsTitle));
+                buttonText = getString(R.string.Disconnect);
+            }
+            builder.setPositiveButton(buttonText, (dialogInterface, i) -> {
+                if (currentType == 0) {
+                    ConnectionsManager.getInstance(currentAccount).sendRequest(new TLRPC.TL_auth_resetAuthorizations(), (response, error) -> {
+                        AndroidUtilities.runOnUIThread(() -> {
+                            if (getParentActivity() == null) {
+                                return;
+                            }
+                            if (error == null && response instanceof TLRPC.TL_boolTrue) {
+                                BulletinFactory.of(SessionsActivity.this).createSimpleBulletin(R.raw.contact_check, getString(R.string.AllSessionsTerminated)).show();
+                                loadSessions(false);
+                            }
+                        });
+
+                        for (int a = 0; a < UserConfig.MAX_ACCOUNT_COUNT; a++) {
+                            UserConfig userConfig = UserConfig.getInstance(a);
+                            if (!userConfig.isClientActivated()) {
+                                continue;
+                            }
+                            userConfig.registeredForPush = false;
+                            userConfig.saveConfig(false);
+                            MessagesController.getInstance(a).registerForPush(SharedConfig.pushType, SharedConfig.pushString);
+                            ConnectionsManager.getInstance(a).setUserId(userConfig.getClientUserId());
+                        }
+                    });
+                } else {
+                    TL_account.resetWebAuthorizations req = new TL_account.resetWebAuthorizations();
+                    ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
+                        if (getParentActivity() == null) {
+                            return;
+                        }
+                        if (error == null && response instanceof TLRPC.TL_boolTrue) {
+                            BulletinFactory.of(SessionsActivity.this).createSimpleBulletin(R.raw.contact_check, getString(R.string.AllWebSessionsTerminated)).show();
+                        } else {
+                            BulletinFactory.of(SessionsActivity.this).createSimpleBulletin(R.raw.error, getString(R.string.UnknownError)).show();
+                        }
+                        loadSessions(false);
+                    }));
+                }
+            });
+            builder.setNegativeButton(getString(R.string.Cancel), null);
+            AlertDialog alertDialog = builder.create();
+            showDialog(alertDialog);
+            TextView button = (TextView) alertDialog.getButton(DialogInterface.BUTTON_POSITIVE);
+            if (button != null) {
+                ThemeBind.textColor(button, Theme.key_text_RedBold);
+            }
+        } else if (position >= botSessionsStartRow && position < botSessionsEndRow) {
+            if (getParentActivity() == null) return;
+            if (bots == null || bots.isEmpty()) return;
+            final int index = position - botSessionsStartRow;
+            final TL_account.TL_connectedBot bot = bots.get(index);
+            new ChatbotSheet(getContext(), bot, () -> {
+                bots.remove(index);
+                updateRows();
+                if (listAdapter != null) {
+                    listAdapter.notifyDataSetChanged();
+                }
+            }, resourceProvider).show();
+        } else if (position >= otherSessionsStartRow && position < otherSessionsEndRow || position >= passwordSessionsStartRow && position < passwordSessionsEndRow || position == currentSessionRow) {
+            if (getParentActivity() == null) {
+                return;
+            }
+            if (currentType == 0) {
+                final TLRPC.TL_authorization authorization;
+                boolean isCurrentSession = false;
+                if (position == currentSessionRow) {
+                    authorization = currentSession;
+                    isCurrentSession = true;
+                } else if (position >= otherSessionsStartRow && position < otherSessionsEndRow) {
+                    authorization = (TLRPC.TL_authorization) sessions.get(position - otherSessionsStartRow);
+                } else {
+                    authorization = (TLRPC.TL_authorization) passwordSessions.get(position - passwordSessionsStartRow);
+                }
+                showSessionBottomSheet(authorization, isCurrentSession);
+                return;
+            }
+            AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
+            final boolean[] param = new boolean[1];
+            String buttonText;
+            if (currentType == 0) {
+                builder.setMessage(getString(R.string.TerminateSessionText));
+                builder.setTitle(getString(R.string.AreYouSureSessionTitle));
+                buttonText = getString(R.string.Terminate);
+            } else {
+                final TLRPC.TL_webAuthorization authorization = (TLRPC.TL_webAuthorization) sessions.get(position - otherSessionsStartRow);
+
+                builder.setMessage(LocaleController.formatString("TerminateWebSessionText", R.string.TerminateWebSessionText, authorization.domain));
+                builder.setTitle(getString(R.string.TerminateWebSessionTitle));
+                buttonText = getString(R.string.Disconnect);
+
+                FrameLayout frameLayout1 = new FrameLayout(getParentActivity());
+
+                TLRPC.User user = MessagesController.getInstance(currentAccount).getUser(authorization.bot_id);
+                String name;
+                if (user != null) {
+                    name = UserObject.getFirstName(user);
+                } else {
+                    name = "";
+                }
+
+                CheckBoxCell cell = new CheckBoxCell(getParentActivity(), 1);
+                cell.setBackgroundDrawable(Theme.getSelectorDrawable(false));
+                cell.setText(LocaleController.formatString("TerminateWebSessionStop", R.string.TerminateWebSessionStop, name), "", false, false);
+                cell.setPadding(LocaleController.isRTL ? AndroidUtilities.dp(16) : AndroidUtilities.dp(8), 0, LocaleController.isRTL ? AndroidUtilities.dp(8) : AndroidUtilities.dp(16), 0);
+                frameLayout1.addView(cell, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 48, Gravity.TOP | Gravity.LEFT, 0, 0, 0, 0));
+                cell.setOnClickListener(v -> {
+                    if (!v.isEnabled()) {
+                        return;
+                    }
+                    CheckBoxCell cell1 = (CheckBoxCell) v;
+                    param[0] = !param[0];
+                    cell1.setChecked(param[0], true);
+                });
+                builder.setCustomViewOffset(16);
+                builder.setView(frameLayout1);
+            }
+            builder.setPositiveButton(buttonText, (dialogInterface, option) -> terminateSession(position, param));
+            builder.setNegativeButton(getString(R.string.Cancel), null);
+            AlertDialog alertDialog = builder.create();
+            showDialog(alertDialog);
+            TextView button = (TextView) alertDialog.getButton(DialogInterface.BUTTON_POSITIVE);
+            if (button != null) {
+                ThemeBind.textColor(button, Theme.key_text_RedBold);
+            }
+        }
+    }
+
+    private void terminateSession(int position, boolean[] blockBot) {
+        if (getParentActivity() == null) {
+            return;
+        }
+        final AlertDialog progressDialog = new AlertDialog(getParentActivity(), AlertDialog.ALERT_TYPE_SPINNER);
+        progressDialog.setCanCancel(false);
+        progressDialog.show();
+
+        if (currentType == 0) {
+            final TLRPC.TL_authorization authorization;
+            if (position >= otherSessionsStartRow && position < otherSessionsEndRow) {
+                authorization = (TLRPC.TL_authorization) sessions.get(position - otherSessionsStartRow);
+            } else {
+                authorization = (TLRPC.TL_authorization) passwordSessions.get(position - passwordSessionsStartRow);
+            }
+            TL_account.resetAuthorization req = new TL_account.resetAuthorization();
+            req.hash = authorization.hash;
+            ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
+                try {
+                    progressDialog.dismiss();
+                } catch (Exception e) {
+                    FileLog.e(e);
+                }
+                if (error == null) {
+                    sessions.remove(authorization);
+                    passwordSessions.remove(authorization);
+                    updateRows();
+                    if (listAdapter != null) {
+                        listAdapter.notifyDataSetChanged();
+                    }
+                }
+            }));
+        } else {
+            final TLRPC.TL_webAuthorization authorization = (TLRPC.TL_webAuthorization) sessions.get(position - otherSessionsStartRow);
+            TL_account.resetWebAuthorization req = new TL_account.resetWebAuthorization();
+            req.hash = authorization.hash;
+            ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
+                try {
+                    progressDialog.dismiss();
+                } catch (Exception e) {
+                    FileLog.e(e);
+                }
+                if (error == null) {
+                    sessions.remove(authorization);
+                    updateRows();
+                    if (listAdapter != null) {
+                        listAdapter.notifyDataSetChanged();
+                    }
+                }
+            }));
+            if (blockBot[0]) {
+                MessagesController.getInstance(currentAccount).blockPeer(authorization.bot_id);
+            }
+        }
     }
 
     @Override
@@ -1532,8 +1536,11 @@ public class SessionsActivity extends BaseFragment implements NotificationCenter
     public static /* synthetic */ void lambda$createView$1(TLObject tLObject, TLRPC.TL_error tL_error) {
     }
 
+    public static void v(SessionsActivity activity, View view, int position) {
+        activity.onListItemClick(view, position);
+    }
 
-public static void v(org.telegram.ui.SessionsActivity p0, android.view.View p1, int p2) {
-        p0.lambda$createView$20(p1, p2);
+    public static void A(SessionsActivity activity, int position, boolean[] blockBot, AlertDialog dialog, int which) {
+        activity.terminateSession(position, blockBot);
     }
 }

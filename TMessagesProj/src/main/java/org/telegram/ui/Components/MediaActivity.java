@@ -428,12 +428,14 @@ public class MediaActivity extends BaseFragment implements SharedMediaLayout.Sha
         } else {
             bulletin = BulletinFactory.of(this).createSimpleBulletin(R.raw.chats_archived, LocaleController.formatPluralString("StoryArchived", count), LocaleController.getString(R.string.Undo), Bulletin.DURATION_PROLONG, undo).show();
         }
-        bulletin.setOnHideListener(() -> {
-            if (!undone[0] && applyBulletin != null) {
-                applyBulletin.run();
-            }
-            applyBulletin = null;
-        });
+        bulletin.setOnHideListener(() -> onStoryBulletinHidden(undone));
+    }
+
+    private void onStoryBulletinHidden(boolean[] undone) {
+        if (!undone[0] && applyBulletin != null) {
+            applyBulletin.run();
+        }
+        applyBulletin = null;
     }
 
     private void applyInsets() {
@@ -851,7 +853,7 @@ public static void p(org.telegram.ui.Components.MediaActivity p0, boolean[] p1, 
     }
 
 
-public static void m(org.telegram.ui.Components.MediaActivity p0, boolean[] p1) {
-        p0.lambda$onStoriesButtonClick$10(p1);
+    public static void m(MediaActivity activity, boolean[] undone) {
+        activity.onStoryBulletinHidden(undone);
     }
 }

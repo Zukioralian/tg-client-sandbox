@@ -818,18 +818,16 @@ public class NewsActivity extends BaseFragment implements MainTabsActivity.TabFr
     }
 
 
-public static void u(org.telegram.ui.NewsActivity p0, org.telegram.ui.Components.UniversalRecyclerView p1) {
-        p0.lambda$applySourcesToAdded$25(p1);
+    public static void u(NewsActivity activity, UniversalRecyclerView list) {
+        activity.finishApplyingSources(list);
     }
 
-
-public static void q(org.telegram.ui.NewsActivity p0, org.telegram.tgnet.TLObject p1) {
-        p0.lambda$loadCategories$18(p1);
+    public static void q(NewsActivity activity, TLObject response) {
+        activity.onCategoriesLoaded(response);
     }
 
-
-public static void a0(org.telegram.ui.NewsActivity p0, org.telegram.ui.Stories.recorder.HintView2 p1) {
-        p0.lambda$showSettingsSavedHint$36(p1);
+    public static void a0(NewsActivity activity, HintView2 hint) {
+        activity.onSettingsHintHidden(hint);
     }
 
     private View createEmptySearchView(Context context) {
@@ -1420,29 +1418,32 @@ public static void a0(org.telegram.ui.NewsActivity p0, org.telegram.ui.Stories.r
         if (categoriesLoading || destroyed) return;
         categoriesLoading = true;
         categoriesError = false;
-        int id = getConnectionsManager().sendRequest(new TL_feed.TL_feed_getInterestCategories(), (response, error) -> AndroidUtilities.runOnUIThread(() -> {
-            if (destroyed) return;
-            categoriesLoading = false;
-            if (!(response instanceof TL_feed.TL_interestCategories)) {
-                categoriesError = true;
-                update(feeds[0]);
-                return;
-            }
-            TL_feed.TL_interestCategories result = (TL_feed.TL_interestCategories) response;
-            NewsSettings.setInterests(currentAccount, result);
-            categories.clear();
-            categories.addAll(result.categories);
-            // A refresh must not overwrite unsaved edits or an in-flight save.
-            if (!savingCategories && selectedCategories.equals(savedCategories)) {
-                selectedCategories.clear();
-                selectedCategories.addAll(result.selected);
-                savedCategories.clear();
-                savedCategories.addAll(result.selected);
-            }
-            updateInterestsButton(false);
-            update(feeds[0]);
-        }));
+        int id = getConnectionsManager().sendRequest(new TL_feed.TL_feed_getInterestCategories(),
+            (response, error) -> AndroidUtilities.runOnUIThread(() -> onCategoriesLoaded(response)));
         getConnectionsManager().bindRequestToGuid(id, classGuid);
+    }
+
+    private void onCategoriesLoaded(TLObject response) {
+        if (destroyed) return;
+        categoriesLoading = false;
+        if (!(response instanceof TL_feed.TL_interestCategories)) {
+            categoriesError = true;
+            update(feeds[0]);
+            return;
+        }
+        TL_feed.TL_interestCategories result = (TL_feed.TL_interestCategories) response;
+        NewsSettings.setInterests(currentAccount, result);
+        categories.clear();
+        categories.addAll(result.categories);
+        // A refresh must not overwrite unsaved edits or an in-flight save.
+        if (!savingCategories && selectedCategories.equals(savedCategories)) {
+            selectedCategories.clear();
+            selectedCategories.addAll(result.selected);
+            savedCategories.clear();
+            savedCategories.addAll(result.selected);
+        }
+        updateInterestsButton(false);
+        update(feeds[0]);
     }
 
     private void toggleCategory(int id) {
@@ -1630,15 +1631,18 @@ public static void a0(org.telegram.ui.NewsActivity p0, org.telegram.ui.Stories.r
             return;
         }
         list.animate().cancel();
-        list.animate().alpha(0f).setDuration(160).setInterpolator(CubicBezierInterpolator.EASE_OUT).withEndAction(() -> {
-            sourcesFrozenOut = null;
-            if (feeds[1].list != list) return;
-            list.adapter.update(false);
-            list.scrollToPosition(0);
-            list.setTranslationY(dp(12));
-            list.animate().alpha(1f).translationY(0).setDuration(320).setInterpolator(CubicBezierInterpolator.EASE_OUT_QUINT).withEndAction(null).start();
-            glassEngine.invalidate();
-        }).start();
+        list.animate().alpha(0f).setDuration(160).setInterpolator(CubicBezierInterpolator.EASE_OUT)
+            .withEndAction(() -> finishApplyingSources(list)).start();
+    }
+
+    private void finishApplyingSources(UniversalRecyclerView list) {
+        sourcesFrozenOut = null;
+        if (feeds[1].list != list) return;
+        list.adapter.update(false);
+        list.scrollToPosition(0);
+        list.setTranslationY(dp(12));
+        list.animate().alpha(1f).translationY(0).setDuration(320).setInterpolator(CubicBezierInterpolator.EASE_OUT_QUINT).withEndAction(null).start();
+        glassEngine.invalidate();
     }
 
     private ArrayList<MessagesController.DialogFilter> sourcesFolders() {
@@ -1981,10 +1985,7 @@ public static void a0(org.telegram.ui.NewsActivity p0, org.telegram.ui.Stories.r
         text.setSpan(new org.telegram.ui.Components.TypefaceSpan(AndroidUtilities.bold()), 0, text.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         text.append('\n').append(getString(R.string.NewsSettingsSavedText));
         hint.setText(text);
-        hint.setOnHiddenListener(() -> {
-            AndroidUtilities.removeFromParent(hint);
-            if (settingsHint == hint) settingsHint = null;
-        });
+        hint.setOnHiddenListener(() -> onSettingsHintHidden(hint));
         ((FrameLayout) fragmentView).addView(hint, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 150, Gravity.TOP | Gravity.FILL_HORIZONTAL));
         final int[] gearLoc = new int[2], rootLoc = new int[2];
         gear.getLocationInWindow(gearLoc);
@@ -1995,6 +1996,11 @@ public static void a0(org.telegram.ui.NewsActivity p0, org.telegram.ui.Stories.r
         // the glass circle is drawn ~1.67dp inside the button's box
         hint.setTranslationY(gearBottom - AndroidUtilities.dpf2(1.67f) + dp(4));
         hint.show();
+    }
+
+    private void onSettingsHintHidden(HintView2 hint) {
+        AndroidUtilities.removeFromParent(hint);
+        if (settingsHint == hint) settingsHint = null;
     }
 
     private void saveCategories() {

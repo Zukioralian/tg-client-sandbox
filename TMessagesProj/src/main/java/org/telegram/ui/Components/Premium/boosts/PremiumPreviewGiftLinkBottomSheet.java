@@ -28,18 +28,6 @@ import org.telegram.ui.Components.Premium.boosts.cells.ActionBtnCell;
 import org.telegram.ui.Components.Premium.boosts.cells.LinkCell;
 import org.telegram.ui.DialogsActivity;
 import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.Opexgram.d44;
-import org.telegram.ui.Opexgram.e94;
-import org.telegram.ui.Opexgram.nv1;
-import java.util.ArrayList;
-import org.telegram.messenger.LocaleController;
-import org.telegram.messenger.MessagesStorage;
-import org.telegram.messenger.R.string;
-import org.telegram.messenger.Utilities;
-import org.telegram.ui.Components.Premium.GiftPremiumBottomSheet.GiftTier;
-import org.telegram.ui.Components.Premium.boosts.PremiumPreviewGiftLinkBottomSheet;
-import org.telegram.ui.Components.RecyclerListView;
-import org.telegram.ui.TopicsFragment;
 
 public class PremiumPreviewGiftLinkBottomSheet extends PremiumPreviewBottomSheet {
     private static final int BOTTOM_HEIGHT_DP = 68;
@@ -147,26 +135,7 @@ public class PremiumPreviewGiftLinkBottomSheet extends PremiumPreviewBottomSheet
         if (!isUsed) {
             recyclerListView.setPadding(backgroundPaddingLeft, 0, backgroundPaddingLeft, dp(BOTTOM_HEIGHT_DP));
             actionBtn = new ActionBtnCell(getContext(), resourcesProvider);
-            actionBtn.setOnClickListener(v -> {
-                if (actionBtn.isLoading()) {
-                    return;
-                }
-                actionBtn.updateLoading(true);
-                BoostRepository.applyGiftCode(slug, result -> {
-                    actionBtn.updateLoading(false);
-                    dismiss();
-                    AndroidUtilities.runOnUIThread(() -> {
-                        PremiumPreviewBottomSheet previewBottomSheet = new PremiumPreviewBottomSheet(getBaseFragment(), UserConfig.selectedAccount, null, null, null, resourcesProvider)
-                                .setAnimateConfetti(true)
-                                .setAnimateConfettiWithStars(true)
-                                .setOutboundGift(true);
-                        getBaseFragment().showDialog(previewBottomSheet);
-                    }, 200);
-                }, error -> {
-                    actionBtn.updateLoading(false);
-                    BoostDialogs.processApplyGiftCodeError(error, (FrameLayout) containerView, resourcesProvider, this::share);
-                });
-            });
+            actionBtn.setOnClickListener(v -> applyGiftCode());
             actionBtn.setActivateForFreeStyle();
             containerView.addView(actionBtn, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, BOTTOM_HEIGHT_DP, Gravity.BOTTOM, 0, 0, 0, 0));
         }
@@ -179,72 +148,28 @@ public class PremiumPreviewGiftLinkBottomSheet extends PremiumPreviewBottomSheet
         instance = null;
     }
 
-
-public static void z0(org.telegram.ui.Components.Premium.boosts.PremiumPreviewGiftLinkBottomSheet p0, android.view.View p1) {
-        p0.lambda$init$4(p1);
+    public static void z0(PremiumPreviewGiftLinkBottomSheet sheet, View view) {
+        sheet.applyGiftCode();
     }
 
-
-    public /* synthetic */ void lambda$init$4(View view) {
-        if (this.actionBtn.isLoading()) {
+    private void applyGiftCode() {
+        if (actionBtn.isLoading()) {
             return;
         }
-        this.actionBtn.updateLoading(true);
-        final byte b = 0;
-        final byte b2 = 1;
-        BoostRepository.applyGiftCode(this.slug, new Utilities.Callback(this) { // from class: j05
-            public final /* synthetic */ PremiumPreviewGiftLinkBottomSheet b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // org.telegram.messenger.Utilities.Callback
-            public final void run(Object obj) {
-                byte b3 = b;
-                PremiumPreviewGiftLinkBottomSheet premiumPreviewGiftLinkBottomSheet = this.b;
-                switch (b3) {
-                    case 0:
-                        premiumPreviewGiftLinkBottomSheet.lambda$init$2((Void) obj);
-                        break;
-                    default:
-                        premiumPreviewGiftLinkBottomSheet.lambda$init$3((TLRPC.TL_error) obj);
-                        break;
-                }
-            }
-        }, new Utilities.Callback(this) { // from class: j05
-            public final /* synthetic */ PremiumPreviewGiftLinkBottomSheet b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // org.telegram.messenger.Utilities.Callback
-            public final void run(Object obj) {
-                byte b3 = b2;
-                PremiumPreviewGiftLinkBottomSheet premiumPreviewGiftLinkBottomSheet = this.b;
-                switch (b3) {
-                    case 0:
-                        premiumPreviewGiftLinkBottomSheet.lambda$init$2((Void) obj);
-                        break;
-                    default:
-                        premiumPreviewGiftLinkBottomSheet.lambda$init$3((TLRPC.TL_error) obj);
-                        break;
-                }
-            }
+        actionBtn.updateLoading(true);
+        BoostRepository.applyGiftCode(slug, result -> {
+            actionBtn.updateLoading(false);
+            dismiss();
+            AndroidUtilities.runOnUIThread(() -> {
+                PremiumPreviewBottomSheet previewBottomSheet = new PremiumPreviewBottomSheet(getBaseFragment(), UserConfig.selectedAccount, null, null, null, resourcesProvider)
+                        .setAnimateConfetti(true)
+                        .setAnimateConfettiWithStars(true)
+                        .setOutboundGift(true);
+                getBaseFragment().showDialog(previewBottomSheet);
+            }, 200);
+        }, error -> {
+            actionBtn.updateLoading(false);
+            BoostDialogs.processApplyGiftCodeError(error, (FrameLayout) containerView, resourcesProvider, this::share);
         });
-    }
-
-
-    public /* synthetic */ void lambda$init$3(TLRPC.TL_error tL_error) {
-        this.actionBtn.updateLoading(false);
-        BoostDialogs.processApplyGiftCodeError(tL_error, (FrameLayout) this.containerView, this.resourcesProvider, new i05(this, (byte) 0));
-    }
-
-
-    public /* synthetic */ void lambda$init$2(Void r3) {
-        this.actionBtn.updateLoading(false);
-        lambda$new$0();
-        AndroidUtilities.runOnUIThread(new i05(this, (byte) 1), 200L);
     }
 }

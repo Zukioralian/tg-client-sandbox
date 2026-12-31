@@ -733,6 +733,15 @@ public class MentionsAdapter extends RecyclerListView.SelectionAdapter implement
         return foundContextBot != null ? foundContextBot.username : "";
     }
 
+    public static void f(MentionsAdapter owner, boolean[] accepted, TLRPC.User user, AlertDialog dialog, int which) {
+        accepted[0] = true;
+        if (user != null) {
+            SharedPreferences preferences = MessagesController.getNotificationsSettings(owner.currentAccount);
+            preferences.edit().putBoolean("inlinegeo_" + user.id, true).commit();
+            owner.checkLocationPermissionsOrStart();
+        }
+    }
+
     private void processFoundUser(TLRPC.User user) {
         contextUsernameReqid = 0;
         locationProvider.stop();

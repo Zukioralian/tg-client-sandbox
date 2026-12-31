@@ -1031,6 +1031,14 @@ public class LimitReachedBottomSheet extends BottomSheetWithRecyclerListView imp
         }
     }
 
+    public static void x0(LimitReachedBottomSheet owner, ArrayList<TLRPC.Chat> chats, TLRPC.User user, AlertDialog dialog, int which) {
+        owner.dismiss();
+        for (TLRPC.Chat chat : chats) {
+            MessagesController.getInstance(owner.currentAccount).putChat(chat, false);
+            MessagesController.getInstance(owner.currentAccount).deleteParticipantFromChat(chat.id, user);
+        }
+    }
+
     private void leaveFromSelectedGroups() {
         TLRPC.User currentUser = MessagesController.getInstance(currentAccount).getUser(UserConfig.getInstance(currentAccount).getClientUserId());
         ArrayList<TLRPC.Chat> chats = new ArrayList<>();

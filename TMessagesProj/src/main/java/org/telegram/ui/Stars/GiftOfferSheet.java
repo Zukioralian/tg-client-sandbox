@@ -591,6 +591,11 @@ public class GiftOfferSheet extends BottomSheet {
         }, 50);
     }
 
+    public void lambda$show$5() {
+        starsCountEditField.requestFocus();
+        AndroidUtilities.showKeyboard(starsCountEditField);
+    }
+
     /* * */
 
     private void openConfirmAlert() {
@@ -851,11 +856,35 @@ public class GiftOfferSheet extends BottomSheet {
     }
 
 
+    public void lambda$show$5() {
+        starsCountEditField.requestFocus();
+        AndroidUtilities.showKeyboard(starsCountEditField);
+    }
+
 public static void s0(org.telegram.ui.Stars.GiftOfferSheet p0) {
         p0.lambda$show$5();
     }
 
 
+    public void lambda$openConfirmAlert$6(Browser.Progress progress, AlertDialog alertDialog, TLRPC.Updates updates, TLRPC.TL_error error) {
+        if (closeParentSheet != null) {
+            closeParentSheet.run();
+        }
+        progress.end();
+        alertDialog.dismiss();
+        dismiss();
+        BaseFragment fragment = LaunchActivity.getSafeLastFragment();
+        if (fragment != null) {
+            if (updates != null) {
+                BulletinFactory.of(fragment)
+                        .createSimpleBulletin(R.raw.forward, getString(R.string.GiftOfferSentTitle), AndroidUtilities.replaceTags(formatString(R.string.GiftOfferSentText, giftName, DialogObject.getShortName(dialogId))))
+                        .ignoreDetach()
+                        .show();
+            } else {
+                BulletinFactory.of(fragment).showForError(error);
+            }
+        }
+    }
 public static void l0(org.telegram.ui.Stars.GiftOfferSheet p0, org.telegram.messenger.browser.Browser.Progress p1, org.telegram.ui.ActionBar.AlertDialog p2, org.telegram.tgnet.TLRPC.Updates p3, org.telegram.tgnet.TLRPC.TL_error p4) {
         p0.lambda$openConfirmAlert$6(p1, p2, p3, p4);
     }

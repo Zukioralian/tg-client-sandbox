@@ -1064,381 +1064,362 @@ public class LocationController extends BaseController implements NotificationCe
             englishLocale = Locale.US;
         }
         final Locale finalLocale = locale;
-        Utilities.globalQueue.postRunnable(fetchLocationRunnable = () -> {
-            String name, displayName, city, street, countryCode = null, locality = null, feature = null, engFeature = null;
-            String engState = null, engCity = null;
-            StringBuilder engStreet = new StringBuilder();
-            boolean onlyCountry = true;
-            TLRPC.TL_messageMediaVenue cityLocation = null;
-            TL_stories.TL_geoPointAddress cityAddress = new TL_stories.TL_geoPointAddress();
-            TLRPC.TL_messageMediaVenue streetLocation = null;
-            TL_stories.TL_geoPointAddress streetAddress = new TL_stories.TL_geoPointAddress();
-            try {
-                Geocoder gcd = new Geocoder(ApplicationLoader.applicationContext, finalLocale);
-                List<Address> addresses = gcd.getFromLocation(location.getLatitude(), location.getLongitude(), 1);
-                List<Address> engAddresses = null;
-                if (type == TYPE_STORY) {
-                    if (englishLocale == finalLocale) {
-                        engAddresses = addresses;
-                    } else {
-                        Geocoder gcd2 = new Geocoder(ApplicationLoader.applicationContext, englishLocale);
-                        engAddresses = gcd2.getFromLocation(location.getLatitude(), location.getLongitude(), 1);
-                    }
+        Utilities.globalQueue.postRunnable(fetchLocationRunnable = () -> D(finalLocale, location, type, englishLocale, callback), 300);
+        callbacks.put(callback, fetchLocationRunnable);
+    }
+
+    public static void D(Locale finalLocale, Location location, int type, Locale englishLocale, LocationFetchCallback callback) {
+        String name, displayName, city, street, countryCode = null, locality = null, feature = null, engFeature = null;
+        String engState = null, engCity = null;
+        StringBuilder engStreet = new StringBuilder();
+        boolean onlyCountry = true;
+        TLRPC.TL_messageMediaVenue cityLocation = null;
+        TL_stories.TL_geoPointAddress cityAddress = new TL_stories.TL_geoPointAddress();
+        TLRPC.TL_messageMediaVenue streetLocation = null;
+        TL_stories.TL_geoPointAddress streetAddress = new TL_stories.TL_geoPointAddress();
+        try {
+            Geocoder gcd = new Geocoder(ApplicationLoader.applicationContext, finalLocale);
+            List<Address> addresses = gcd.getFromLocation(location.getLatitude(), location.getLongitude(), 1);
+            List<Address> engAddresses = null;
+            if (type == TYPE_STORY) {
+                if (englishLocale == finalLocale) {
+                    engAddresses = addresses;
+                } else {
+                    Geocoder gcd2 = new Geocoder(ApplicationLoader.applicationContext, englishLocale);
+                    engAddresses = gcd2.getFromLocation(location.getLatitude(), location.getLongitude(), 1);
                 }
-                if (addresses.size() > 0) {
-                    Address address = addresses.get(0);
-                    Address engAddress = engAddresses != null && engAddresses.size() >= 1 ? engAddresses.get(0) : null;
-                    if (type == TYPE_BIZ) {
-                        ArrayList<String> parts = new ArrayList<>();
+            }
+            if (addresses.size() > 0) {
+                Address address = addresses.get(0);
+                Address engAddress = engAddresses != null && engAddresses.size() >= 1 ? engAddresses.get(0) : null;
+                if (type == TYPE_BIZ) {
+                    ArrayList<String> parts = new ArrayList<>();
 
-                        String arg = null;
+                    String arg = null;
+                    try {
+                        arg = address.getAddressLine(0);
+                    } catch (Exception ignore) {}
+                    if (TextUtils.isEmpty(arg)) {
                         try {
-                            arg = address.getAddressLine(0);
+                            parts.add(address.getSubThoroughfare());
                         } catch (Exception ignore) {}
-                        if (TextUtils.isEmpty(arg)) {
-                            try {
-                                parts.add(address.getSubThoroughfare());
-                            } catch (Exception ignore) {}
-                            try {
-                                parts.add(address.getThoroughfare());
-                            } catch (Exception ignore) {}
-                            try {
-                                parts.add(address.getAdminArea());
-                            } catch (Exception ignore) {}
-                            try {
-                                parts.add(address.getCountryName());
-                            } catch (Exception ignore) {}
-                        } else {
-                            parts.add(arg);
-                        }
+                        try {
+                            parts.add(address.getThoroughfare());
+                        } catch (Exception ignore) {}
+                        try {
+                            parts.add(address.getAdminArea());
+                        } catch (Exception ignore) {}
+                        try {
+                            parts.add(address.getCountryName());
+                        } catch (Exception ignore) {}
+                    } else {
+                        parts.add(arg);
+                    }
 
-                        for (int i = 0; i < parts.size(); ++i) {
-                            if (parts.get(i) != null) {
-                                String[] partsInside = parts.get(i).split(", ");
-                                if (partsInside.length > 1) {
-                                    parts.remove(i);
-                                    for (int j = 0; j < partsInside.length; ++j) {
-                                        parts.add(i, partsInside[j]);
-                                        i++;
-                                    }
+                    for (int i = 0; i < parts.size(); ++i) {
+                        if (parts.get(i) != null) {
+                            String[] partsInside = parts.get(i).split(", ");
+                            if (partsInside.length > 1) {
+                                parts.remove(i);
+                                for (int j = 0; j < partsInside.length; ++j) {
+                                    parts.add(i, partsInside[j]);
+                                    i++;
                                 }
                             }
                         }
-                        for (int i = 0; i < parts.size(); ++i) {
-                            if (TextUtils.isEmpty(parts.get(i)) || parts.indexOf(parts.get(i)) != i || parts.get(i).matches("^\\s*\\d{4,}\\s*$")) {
-                                parts.remove(i);
-                                i--;
-                            }
+                    }
+                    for (int i = 0; i < parts.size(); ++i) {
+                        if (TextUtils.isEmpty(parts.get(i)) || parts.indexOf(parts.get(i)) != i || parts.get(i).matches("^\\s*\\d{4,}\\s*$")) {
+                            parts.remove(i);
+                            i--;
+                        }
+                    }
+
+                    name = displayName = parts.isEmpty() ? null : TextUtils.join(", ", parts);
+                    city = null;
+                    street = null;
+                    countryCode = null;
+                } else {
+
+                    boolean hasAny = false;
+                    String arg;
+
+                    StringBuilder nameBuilder = new StringBuilder();
+                    StringBuilder displayNameBuilder = new StringBuilder();
+                    StringBuilder cityBuilder = new StringBuilder();
+                    StringBuilder streetBuilder = new StringBuilder();
+
+                    if (TextUtils.isEmpty(locality)) {
+                        locality = address.getLocality();
+                    }
+                    if (TextUtils.isEmpty(locality)) {
+                        locality = address.getAdminArea();
+                    }
+                    if (TextUtils.isEmpty(locality)) {
+                        locality = address.getSubAdminArea();
+                    }
+                    if (engAddress != null) {
+                        if (TextUtils.isEmpty(engCity)) {
+                            engCity = engAddress.getLocality();
+                        }
+                        if (TextUtils.isEmpty(engCity)) {
+                            engCity = engAddress.getAdminArea();
+                        }
+                        if (TextUtils.isEmpty(engCity)) {
+                            engCity = engAddress.getSubAdminArea();
                         }
 
-                        name = displayName = parts.isEmpty() ? null : TextUtils.join(", ", parts);
-                        city = null;
-                        street = null;
-                        countryCode = null;
+                        engState = engAddress.getAdminArea();
+                    }
+
+                    if (TextUtils.isEmpty(feature) && !TextUtils.equals(address.getThoroughfare(), locality) && !TextUtils.equals(address.getThoroughfare(), address.getCountryName())) {
+                        feature = address.getThoroughfare();
+                    }
+                    if (TextUtils.isEmpty(feature) && !TextUtils.equals(address.getSubLocality(), locality) && !TextUtils.equals(address.getSubLocality(), address.getCountryName())) {
+                        feature = address.getSubLocality();
+                    }
+                    if (TextUtils.isEmpty(feature) && !TextUtils.equals(address.getLocality(), locality) && !TextUtils.equals(address.getLocality(), address.getCountryName())) {
+                        feature = address.getLocality();
+                    }
+                    if (!TextUtils.isEmpty(feature) && !TextUtils.equals(feature, locality) && !TextUtils.equals(feature, address.getCountryName())) {
+                        if (streetBuilder.length() > 0) {
+                            streetBuilder.append(", ");
+                        }
+                        streetBuilder.append(feature);
                     } else {
+                        streetBuilder = null;
+                    }
 
-                        boolean hasAny = false;
-                        String arg;
-
-                        StringBuilder nameBuilder = new StringBuilder();
-                        StringBuilder displayNameBuilder = new StringBuilder();
-                        StringBuilder cityBuilder = new StringBuilder();
-                        StringBuilder streetBuilder = new StringBuilder();
-
-//                    String addressLine = null;
-//                    try {
-//                        addressLine = address.getAddressLine(0);
-//                    } catch (Exception ignore) {}
-//                    if (addressLine != null) {
-//                        String postalCode = address.getPostalCode();
-//                        if (postalCode != null) {
-//                            addressLine = addressLine.replace(" " + postalCode, "");
-//                            addressLine = addressLine.replace(postalCode, "");
-//                        }
-//                        String[] parts = addressLine.split(", ");
-//                        if (parts.length > 2) {
-//                            String _country = parts[parts.length - 1].replace(",", "").trim();
-//                            String _city = parts[parts.length - 2].replace(",", "").trim();
-////                            if (_city.length() > 3) {
-////                                locality = _city;
-////                            }
-////                            feature = parts[0].replace(",", "").trim();
-//                        }
-//                    }
-
-                        if (TextUtils.isEmpty(locality)) {
-                            locality = address.getLocality();
+                    if (engAddress != null) {
+                        if (TextUtils.isEmpty(engFeature) && !TextUtils.equals(engAddress.getThoroughfare(), locality) && !TextUtils.equals(engAddress.getThoroughfare(), engAddress.getCountryName())) {
+                            engFeature = engAddress.getThoroughfare();
                         }
-                        if (TextUtils.isEmpty(locality)) {
-                            locality = address.getAdminArea();
+                        if (TextUtils.isEmpty(engFeature) && !TextUtils.equals(engAddress.getSubLocality(), locality) && !TextUtils.equals(engAddress.getSubLocality(), engAddress.getCountryName())) {
+                            engFeature = engAddress.getSubLocality();
                         }
-                        if (TextUtils.isEmpty(locality)) {
-                            locality = address.getSubAdminArea();
+                        if (TextUtils.isEmpty(engFeature) && !TextUtils.equals(engAddress.getLocality(), locality) && !TextUtils.equals(engAddress.getLocality(), engAddress.getCountryName())) {
+                            engFeature = engAddress.getLocality();
                         }
-                        if (engAddress != null) {
-                            if (TextUtils.isEmpty(engCity)) {
-                                engCity = engAddress.getLocality();
+                        if (!TextUtils.isEmpty(engFeature) && !TextUtils.equals(engFeature, engState) && !TextUtils.equals(engFeature, engAddress.getCountryName())) {
+                            if (engStreet.length() > 0) {
+                                engStreet.append(", ");
                             }
-                            if (TextUtils.isEmpty(engCity)) {
-                                engCity = engAddress.getAdminArea();
-                            }
-                            if (TextUtils.isEmpty(engCity)) {
-                                engCity = engAddress.getSubAdminArea();
-                            }
-
-                            engState = engAddress.getAdminArea();
+                            engStreet.append(engFeature);
+                        } else {
+                            engStreet = null;
                         }
 
-                        if (TextUtils.isEmpty(feature) && !TextUtils.equals(address.getThoroughfare(), locality) && !TextUtils.equals(address.getThoroughfare(), address.getCountryName())) {
-                            feature = address.getThoroughfare();
+                        if (!TextUtils.isEmpty(engStreet)) {
+                            boolean isUnnamed = false;
+                            for (int i = 0; i < unnamedRoads.length; ++i) {
+                                if (unnamedRoads[i].equalsIgnoreCase(engStreet.toString())) {
+                                    isUnnamed = true;
+                                    break;
+                                }
+                            }
+                            if (isUnnamed) {
+                                engStreet = null;
+                                streetBuilder = null;
+                            }
                         }
-                        if (TextUtils.isEmpty(feature) && !TextUtils.equals(address.getSubLocality(), locality) && !TextUtils.equals(address.getSubLocality(), address.getCountryName())) {
-                            feature = address.getSubLocality();
+                    }
+
+                    if (!TextUtils.isEmpty(locality)) {
+                        if (cityBuilder.length() > 0) {
+                            cityBuilder.append(", ");
                         }
-                        if (TextUtils.isEmpty(feature) && !TextUtils.equals(address.getLocality(), locality) && !TextUtils.equals(address.getLocality(), address.getCountryName())) {
-                            feature = address.getLocality();
-                        }
-                        if (!TextUtils.isEmpty(feature) && !TextUtils.equals(feature, locality) && !TextUtils.equals(feature, address.getCountryName())) {
+                        cityBuilder.append(locality);
+                        onlyCountry = false;
+                        if (streetBuilder != null) {
                             if (streetBuilder.length() > 0) {
                                 streetBuilder.append(", ");
                             }
-                            streetBuilder.append(feature);
-                        } else {
-                            streetBuilder = null;
+                            streetBuilder.append(locality);
                         }
+                    }
 
-                        if (engAddress != null) {
-                            if (TextUtils.isEmpty(engFeature) && !TextUtils.equals(engAddress.getThoroughfare(), locality) && !TextUtils.equals(engAddress.getThoroughfare(), engAddress.getCountryName())) {
-                                engFeature = engAddress.getThoroughfare();
-                            }
-                            if (TextUtils.isEmpty(engFeature) && !TextUtils.equals(engAddress.getSubLocality(), locality) && !TextUtils.equals(engAddress.getSubLocality(), engAddress.getCountryName())) {
-                                engFeature = engAddress.getSubLocality();
-                            }
-                            if (TextUtils.isEmpty(engFeature) && !TextUtils.equals(engAddress.getLocality(), locality) && !TextUtils.equals(engAddress.getLocality(), engAddress.getCountryName())) {
-                                engFeature = engAddress.getLocality();
-                            }
-                            if (!TextUtils.isEmpty(engFeature) && !TextUtils.equals(engFeature, engState) && !TextUtils.equals(engFeature, engAddress.getCountryName())) {
-                                if (engStreet.length() > 0) {
-                                    engStreet.append(", ");
-                                }
-                                engStreet.append(engFeature);
-                            } else {
-                                engStreet = null;
-                            }
-
-                            if (!TextUtils.isEmpty(engStreet)) {
-                                boolean isUnnamed = false;
-                                for (int i = 0; i < unnamedRoads.length; ++i) {
-                                    if (unnamedRoads[i].equalsIgnoreCase(engStreet.toString())) {
-                                        isUnnamed = true;
-                                        break;
-                                    }
-                                }
-                                if (isUnnamed) {
-                                    engStreet = null;
-                                    streetBuilder = null;
-                                }
-                            }
+                    arg = address.getSubThoroughfare();
+                    if (!TextUtils.isEmpty(arg)) {
+                        nameBuilder.append(arg);
+                        hasAny = true;
+                    }
+                    arg = address.getThoroughfare();
+                    if (!TextUtils.isEmpty(arg)) {
+                        if (nameBuilder.length() > 0) {
+                            nameBuilder.append(" ");
                         }
-
-                        if (!TextUtils.isEmpty(locality)) {
-                            if (cityBuilder.length() > 0) {
-                                cityBuilder.append(", ");
-                            }
-                            cityBuilder.append(locality);
-                            onlyCountry = false;
-                            if (streetBuilder != null) {
-                                if (streetBuilder.length() > 0) {
-                                    streetBuilder.append(", ");
-                                }
-                                streetBuilder.append(locality);
-                            }
-                        }
-
-                        arg = address.getSubThoroughfare();
-                        if (!TextUtils.isEmpty(arg)) {
-                            nameBuilder.append(arg);
-                            hasAny = true;
-                        }
-                        arg = address.getThoroughfare();
-                        if (!TextUtils.isEmpty(arg)) {
-                            if (nameBuilder.length() > 0) {
-                                nameBuilder.append(" ");
-                            }
-                            nameBuilder.append(arg);
-                            hasAny = true;
-                        }
-                        if (!hasAny) {
-                            arg = address.getAdminArea();
-                            if (!TextUtils.isEmpty(arg)) {
-                                if (nameBuilder.length() > 0) {
-                                    nameBuilder.append(", ");
-                                }
-                                nameBuilder.append(arg);
-                            }
-                            arg = address.getSubAdminArea();
-                            if (!TextUtils.isEmpty(arg)) {
-                                if (nameBuilder.length() > 0) {
-                                    nameBuilder.append(", ");
-                                }
-                                nameBuilder.append(arg);
-                            }
-                        }
-                        arg = address.getLocality();
+                        nameBuilder.append(arg);
+                        hasAny = true;
+                    }
+                    if (!hasAny) {
+                        arg = address.getAdminArea();
                         if (!TextUtils.isEmpty(arg)) {
                             if (nameBuilder.length() > 0) {
                                 nameBuilder.append(", ");
                             }
                             nameBuilder.append(arg);
                         }
-                        countryCode = address.getCountryCode();
-                        arg = address.getCountryName();
+                        arg = address.getSubAdminArea();
                         if (!TextUtils.isEmpty(arg)) {
                             if (nameBuilder.length() > 0) {
                                 nameBuilder.append(", ");
                             }
                             nameBuilder.append(arg);
-                            String shortCountry = arg;
-                            final String lng = finalLocale.getLanguage();
-                            if (("US".equals(address.getCountryCode()) || "AE".equals(address.getCountryCode())) && ("en".equals(lng) || "uk".equals(lng) || "ru".equals(lng)) || "GB".equals(address.getCountryCode()) && "en".equals(lng)) {
-                                shortCountry = "";
-                                String[] words = arg.split(" ");
-                                for (String word : words) {
-                                    if (word.length() > 0)
-                                        shortCountry += word.charAt(0);
-                                }
-                            } else if ("US".equals(address.getCountryCode())) {
-                                shortCountry = "USA";
-                            }
-                            if (cityBuilder.length() > 0) {
-                                cityBuilder.append(", ");
-                            }
-                            cityBuilder.append(shortCountry);
                         }
+                    }
+                    arg = address.getLocality();
+                    if (!TextUtils.isEmpty(arg)) {
+                        if (nameBuilder.length() > 0) {
+                            nameBuilder.append(", ");
+                        }
+                        nameBuilder.append(arg);
+                    }
+                    countryCode = address.getCountryCode();
+                    arg = address.getCountryName();
+                    if (!TextUtils.isEmpty(arg)) {
+                        if (nameBuilder.length() > 0) {
+                            nameBuilder.append(", ");
+                        }
+                        nameBuilder.append(arg);
+                        String shortCountry = arg;
+                        final String lng = finalLocale.getLanguage();
+                        if (("US".equals(address.getCountryCode()) || "AE".equals(address.getCountryCode())) && ("en".equals(lng) || "uk".equals(lng) || "ru".equals(lng)) || "GB".equals(address.getCountryCode()) && "en".equals(lng)) {
+                            shortCountry = "";
+                            String[] words = arg.split(" ");
+                            for (String word : words) {
+                                if (word.length() > 0)
+                                    shortCountry += word.charAt(0);
+                            }
+                        } else if ("US".equals(address.getCountryCode())) {
+                            shortCountry = "USA";
+                        }
+                        if (cityBuilder.length() > 0) {
+                            cityBuilder.append(", ");
+                        }
+                        cityBuilder.append(shortCountry);
+                    }
 
-                        arg = address.getCountryName();
+                    arg = address.getCountryName();
+                    if (!TextUtils.isEmpty(arg)) {
+                        if (displayNameBuilder.length() > 0) {
+                            displayNameBuilder.append(", ");
+                        }
+                        displayNameBuilder.append(arg);
+                    }
+                    arg = address.getLocality();
+                    if (!TextUtils.isEmpty(arg)) {
+                        if (displayNameBuilder.length() > 0) {
+                            displayNameBuilder.append(", ");
+                        }
+                        displayNameBuilder.append(arg);
+                    }
+                    if (!hasAny) {
+                        arg = address.getAdminArea();
                         if (!TextUtils.isEmpty(arg)) {
                             if (displayNameBuilder.length() > 0) {
                                 displayNameBuilder.append(", ");
                             }
                             displayNameBuilder.append(arg);
                         }
-                        arg = address.getLocality();
+                        arg = address.getSubAdminArea();
                         if (!TextUtils.isEmpty(arg)) {
                             if (displayNameBuilder.length() > 0) {
                                 displayNameBuilder.append(", ");
                             }
                             displayNameBuilder.append(arg);
                         }
-                        if (!hasAny) {
-                            arg = address.getAdminArea();
-                            if (!TextUtils.isEmpty(arg)) {
-                                if (displayNameBuilder.length() > 0) {
-                                    displayNameBuilder.append(", ");
-                                }
-                                displayNameBuilder.append(arg);
-                            }
-                            arg = address.getSubAdminArea();
-                            if (!TextUtils.isEmpty(arg)) {
-                                if (displayNameBuilder.length() > 0) {
-                                    displayNameBuilder.append(", ");
-                                }
-                                displayNameBuilder.append(arg);
-                            }
-                        }
+                    }
 
-                        name = nameBuilder.toString();
-                        displayName = displayNameBuilder.toString();
-                        city = cityBuilder.toString();
-                        street = streetBuilder == null ? null : streetBuilder.toString();
-                    }
-                } else {
-                    if (type == TYPE_BIZ) {
-                        name = displayName = null;
-                    } else {
-                        name = displayName = String.format(Locale.US, "Unknown address (%f,%f)", location.getLatitude(), location.getLongitude());
-                    }
-                    city = null;
-                    street = null;
+                    name = nameBuilder.toString();
+                    displayName = displayNameBuilder.toString();
+                    city = cityBuilder.toString();
+                    street = streetBuilder == null ? null : streetBuilder.toString();
                 }
-                if (!TextUtils.isEmpty(city)) {
+            } else {
+                if (type == TYPE_BIZ) {
+                    name = displayName = null;
+                } else {
+                    name = displayName = String.format(Locale.US, "Unknown address (%f,%f)", location.getLatitude(), location.getLongitude());
+                }
+                city = null;
+                street = null;
+            }
+            if (!TextUtils.isEmpty(city)) {
+                cityLocation = new TLRPC.TL_messageMediaVenue();
+                cityLocation.geo = new TLRPC.TL_geoPoint();
+                cityLocation.geo.lat = location.getLatitude();
+                cityLocation.geo._long = location.getLongitude();
+                cityLocation.query_id = -1;
+                cityLocation.title = city;
+                cityLocation.icon = onlyCountry ? "country" : "city";
+                cityLocation.emoji = countryCodeToEmoji(countryCode);
+                cityLocation.address = onlyCountry ? LocaleController.getString(R.string.Country) : LocaleController.getString(R.string.PassportCity);
+
+                cityLocation.geoAddress = cityAddress;
+                cityAddress.country_iso2 = countryCode;
+                if (!onlyCountry) {
+                    if (!TextUtils.isEmpty(engState)) {
+                        cityAddress.flags |= 1;
+                        cityAddress.state = engState;
+                    }
+                    if (!TextUtils.isEmpty(engCity)) {
+                        cityAddress.flags |= 2;
+                        cityAddress.city = engCity;
+                    }
+                }
+            }
+            if (!TextUtils.isEmpty(street)) {
+                streetLocation = new TLRPC.TL_messageMediaVenue();
+                streetLocation.geo = new TLRPC.TL_geoPoint();
+                streetLocation.geo.lat = location.getLatitude();
+                streetLocation.geo._long = location.getLongitude();
+                streetLocation.query_id = -1;
+                streetLocation.title = street;
+                streetLocation.icon = "pin";
+                streetLocation.address = LocaleController.getString(R.string.PassportStreet1);
+
+                streetLocation.geoAddress = streetAddress;
+                streetAddress.country_iso2 = countryCode;
+                if (!TextUtils.isEmpty(engState)) {
+                    streetAddress.flags |= 1;
+                    streetAddress.state = engState;
+                }
+                if (!TextUtils.isEmpty(engCity)) {
+                    streetAddress.flags |= 2;
+                    streetAddress.city = engCity;
+                }
+                if (!TextUtils.isEmpty(engStreet)) {
+                    streetAddress.flags |= 4;
+                    streetAddress.street = engStreet.toString();
+                }
+            }
+            if (cityLocation == null && streetLocation == null && location != null) {
+                String ocean = detectOcean(location.getLongitude(), location.getLatitude());
+                if (ocean != null) {
                     cityLocation = new TLRPC.TL_messageMediaVenue();
                     cityLocation.geo = new TLRPC.TL_geoPoint();
                     cityLocation.geo.lat = location.getLatitude();
                     cityLocation.geo._long = location.getLongitude();
                     cityLocation.query_id = -1;
-                    cityLocation.title = city;
-                    cityLocation.icon = onlyCountry ? "country" : "city";
-                    cityLocation.emoji = countryCodeToEmoji(countryCode);
-                    cityLocation.address = onlyCountry ? LocaleController.getString(R.string.Country) : LocaleController.getString(R.string.PassportCity);
-
-                    cityLocation.geoAddress = cityAddress;
-                    cityAddress.country_iso2 = countryCode;
-                    if (!onlyCountry) {
-                        if (!TextUtils.isEmpty(engState)) {
-                            cityAddress.flags |= 1;
-                            cityAddress.state = engState;
-                        }
-                        if (!TextUtils.isEmpty(engCity)) {
-                            cityAddress.flags |= 2;
-                            cityAddress.city = engCity;
-                        }
-                    }
+                    cityLocation.title = ocean;
+                    cityLocation.icon = "pin";
+                    cityLocation.emoji = "🌊";
+                    cityLocation.address = "Ocean";
                 }
-                if (!TextUtils.isEmpty(street)) {
-                    streetLocation = new TLRPC.TL_messageMediaVenue();
-                    streetLocation.geo = new TLRPC.TL_geoPoint();
-                    streetLocation.geo.lat = location.getLatitude();
-                    streetLocation.geo._long = location.getLongitude();
-                    streetLocation.query_id = -1;
-                    streetLocation.title = street;
-                    streetLocation.icon = "pin";
-                    streetLocation.address = LocaleController.getString(R.string.PassportStreet1);
-
-                    streetLocation.geoAddress = streetAddress;
-                    streetAddress.country_iso2 = countryCode;
-                    if (!TextUtils.isEmpty(engState)) {
-                        streetAddress.flags |= 1;
-                        streetAddress.state = engState;
-                    }
-                    if (!TextUtils.isEmpty(engCity)) {
-                        streetAddress.flags |= 2;
-                        streetAddress.city = engCity;
-                    }
-                    if (!TextUtils.isEmpty(engStreet)) {
-                        streetAddress.flags |= 4;
-                        streetAddress.street = engStreet.toString();
-                    }
-                }
-                if (cityLocation == null && streetLocation == null && location != null) {
-                    String ocean = detectOcean(location.getLongitude(), location.getLatitude());
-                    if (ocean != null) {
-                        cityLocation = new TLRPC.TL_messageMediaVenue();
-                        cityLocation.geo = new TLRPC.TL_geoPoint();
-                        cityLocation.geo.lat = location.getLatitude();
-                        cityLocation.geo._long = location.getLongitude();
-                        cityLocation.query_id = -1;
-                        cityLocation.title = ocean;
-                        cityLocation.icon = "pin";
-                        cityLocation.emoji = "🌊";
-                        cityLocation.address = "Ocean";
-                    }
-                }
-            } catch (Exception ignore) {
-                name = displayName = String.format(Locale.US, "Unknown address (%f,%f)", location.getLatitude(), location.getLongitude());
-                city = null;
-                street = null;
             }
-            final String nameFinal = name;
-            final String displayNameFinal = displayName;
-            final TLRPC.TL_messageMediaVenue finalCityLocation = cityLocation;
-            final TLRPC.TL_messageMediaVenue finalStreetLocation = streetLocation;
-            AndroidUtilities.runOnUIThread(() -> {
-                callbacks.remove(callback);
-                callback.onLocationAddressAvailable(nameFinal, displayNameFinal, finalCityLocation, finalStreetLocation, location);
-            });
-        }, 300);
-        callbacks.put(callback, fetchLocationRunnable);
+        } catch (Exception ignore) {
+            name = displayName = String.format(Locale.US, "Unknown address (%f,%f)", location.getLatitude(), location.getLongitude());
+            city = null;
+            street = null;
+        }
+        final String nameFinal = name;
+        final String displayNameFinal = displayName;
+        final TLRPC.TL_messageMediaVenue finalCityLocation = cityLocation;
+        final TLRPC.TL_messageMediaVenue finalStreetLocation = streetLocation;
+        AndroidUtilities.runOnUIThread(() -> {
+            callbacks.remove(callback);
+            callback.onLocationAddressAvailable(nameFinal, displayNameFinal, finalCityLocation, finalStreetLocation, location);
+        });
     }
 
     public static String countryCodeToEmoji(String code) {

@@ -153,6 +153,24 @@ public class ReassignBoostBottomSheet extends BottomSheetWithRecyclerListView {
         sheet.applySelectedBoosts(currentChat);
     }
 
+    private void finishReassignment(TL_stories.TL_premium_myBoosts result, List<Integer> slots, HashSet<Long> uniqueChannelIds, TL_stories.TL_premium_boostsStatus status) {
+        dismiss();
+        NotificationCenter.getInstance(UserConfig.selectedAccount).postNotificationName(NotificationCenter.boostedChannelByUser, result, slots.size(), uniqueChannelIds.size(), status);
+    }
+
+    private void onBoostsApplied(TLRPC.Chat chat, List<Integer> slots, HashSet<Long> uniqueChannelIds, TL_stories.TL_premium_myBoosts result) {
+        MessagesController.getInstance(currentAccount).getBoostsController().getBoostsStats(-chat.id,
+                status -> finishReassignment(result, slots, uniqueChannelIds, status));
+    }
+
+    public static void n0(ReassignBoostBottomSheet sheet, TL_stories.TL_premium_myBoosts result, List<Integer> slots, HashSet<Long> uniqueChannelIds, TL_stories.TL_premium_boostsStatus status) {
+        sheet.finishReassignment(result, slots, uniqueChannelIds, status);
+    }
+
+    public static void o0(ReassignBoostBottomSheet sheet, TLRPC.Chat chat, ArrayList<Integer> slots, HashSet<Long> uniqueChannelIds, TL_stories.TL_premium_myBoosts result) {
+        sheet.onBoostsApplied(chat, slots, uniqueChannelIds, result);
+    }
+
     private void applySelectedBoosts(TLRPC.Chat currentChat) {
         if (selectedBoosts.isEmpty()) {
             return;
@@ -167,12 +185,8 @@ public class ReassignBoostBottomSheet extends BottomSheetWithRecyclerListView {
             slots.add(selectedBoost.slot);
             uniqueChannelIds.add(DialogObject.getPeerDialogId(selectedBoost.peer));
         }
-        BoostRepository.applyBoost(currentChat.id, slots, result -> {
-            MessagesController.getInstance(currentAccount).getBoostsController().getBoostsStats(-currentChat.id, tlPremiumBoostsStatus -> {
-                dismiss();
-                NotificationCenter.getInstance(UserConfig.selectedAccount).postNotificationName(NotificationCenter.boostedChannelByUser, result, slots.size(), uniqueChannelIds.size(), tlPremiumBoostsStatus);
-            });
-        }, this::opexBoostFailed);
+        BoostRepository.applyBoost(currentChat.id, slots,
+                result -> onBoostsApplied(currentChat, slots, uniqueChannelIds, result), this::opexBoostFailed);
     }
 
     @Override
@@ -608,15 +622,5 @@ public class ReassignBoostBottomSheet extends BottomSheetWithRecyclerListView {
             updateActionButton(true);
             this.topCell.showBoosts(this.selectedBoosts, chat);
         }
-    }
-
-
-public static void n0(org.telegram.ui.Components.Premium.boosts.ReassignBoostBottomSheet p0, org.telegram.tgnet.tl.TL_stories.TL_premium_myBoosts p1, java.util.List p2, java.util.HashSet p3, org.telegram.tgnet.tl.TL_stories.TL_premium_boostsStatus p4) {
-        p0.lambda$new$0(p1, p2, p3, p4);
-    }
-
-
-public static void o0(org.telegram.ui.Components.Premium.boosts.ReassignBoostBottomSheet p0, org.telegram.tgnet.TLRPC.Chat p1, java.util.ArrayList p2, java.util.HashSet p3, org.telegram.tgnet.tl.TL_stories.TL_premium_myBoosts p4) {
-        p0.lambda$new$1(p1, p2, p3, p4);
     }
 }

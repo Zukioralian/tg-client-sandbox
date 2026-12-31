@@ -19,7 +19,7 @@ public final class rh2 implements th2 {
             obtain.writeInterfaceToken("android.support.v4.media.session.IMediaSession");
             this.a.transact(28, obtain, obtain2, 0);
             obtain2.readException();
-            return (PlaybackStateCompat) zp8.a(obtain2, PlaybackStateCompat.CREATOR);
+            return (PlaybackStateCompat) (obtain2.readInt() != 0 ? PlaybackStateCompat.CREATOR.createFromParcel(obtain2) : null);
         } finally {
             obtain2.recycle();
             obtain.recycle();

@@ -2714,6 +2714,21 @@ public class ActionBarMenuItem extends FrameLayout {
             return item;
         }
 
+        public static void b(Item item, ActionBarMenuItem parent, View view) {
+            if (parent.isSubMenuShowing() && item.dismiss) {
+                if (parent.processedPopupClick) {
+                    return;
+                }
+                parent.processedPopupClick = true;
+                parent.dismissSubMenuOnClick();
+            }
+            if (parent.parentMenu != null) {
+                parent.parentMenu.onItemClick((Integer) view.getTag());
+            } else if (parent.delegate != null) {
+                parent.delegate.onItemClick((Integer) view.getTag());
+            }
+        }
+
         private View add(ActionBarMenuItem parent) {
             parent.createPopupLayout();
             if (view != null) {
@@ -2731,22 +2746,7 @@ public class ActionBarMenuItem extends FrameLayout {
                 layoutParams.width = LayoutHelper.MATCH_PARENT;
                 layoutParams.height = AndroidUtilities.dp(48);
                 cell.setLayoutParams(layoutParams);
-                cell.setOnClickListener(view -> {
-                    if (parent.isSubMenuShowing()) {
-                        if (dismiss) {
-                            if (parent.processedPopupClick) {
-                                return;
-                            }
-                            parent.processedPopupClick = true;
-                            parent.dismissSubMenuOnClick();
-                        }
-                    }
-                    if (parent.parentMenu != null) {
-                        parent.parentMenu.onItemClick((Integer) view.getTag());
-                    } else if (parent.delegate != null) {
-                        parent.delegate.onItemClick((Integer) view.getTag());
-                    }
-                });
+                cell.setOnClickListener(view -> b(this, parent, view));
                 if (textColor != null && iconColor != null) {
                     cell.setColors(textColor, iconColor);
                 }

@@ -275,9 +275,8 @@ public final class au6 extends rt6 {
             if (i5 < 28 || i5 > 31) {
                 Resources resources2 = d.getResources();
                 int resourceId = d.getResourceId(1, 0);
-                ThreadLocal threadLocal = aw0.a;
                 try {
-                    colorStateList = aw0.a(resources2, resources2.getXml(resourceId), theme);
+                    colorStateList = androidx.core.content.res.ColorStateListInflaterCompat.createFromXml(resources2, resources2.getXml(resourceId), theme);
                 } catch (Exception e) {
                     Log.e("CSLCompat", "Failed to inflate ColorStateList.", e);
                 }

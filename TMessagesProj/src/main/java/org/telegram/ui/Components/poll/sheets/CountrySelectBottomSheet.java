@@ -541,8 +541,8 @@ public class CountrySelectBottomSheet extends BottomSheetWithRecyclerListView im
     }
 
 
-public static void u0(org.telegram.ui.Components.poll.sheets.CountrySelectBottomSheet p0) {
-        p0.lambda$new$2();
+    public static void u0(CountrySelectBottomSheet sheet) {
+        sheet.adapter.update(true);
     }
 
 
@@ -554,7 +554,7 @@ public static void o0(org.telegram.ui.Components.poll.sheets.CountrySelectBottom
     public /* synthetic */ void lambda$loadCountries$6(Pair pair) {
         this.countriesMap.putAll((Map) pair.first);
         this.countriesLetters.addAll((Collection) pair.second);
-        Map.EL.forEach(this.countriesMap, new l31(this, (byte) 0));
+        this.countriesMap.forEach((letter, countries) -> this.countriesList.addAll(countries));
         Set<String> set = this.countriesToSelect;
         if (set != null) {
             Iterator<String> it = set.iterator();
@@ -562,7 +562,7 @@ public static void o0(org.telegram.ui.Components.poll.sheets.CountrySelectBottom
                 TLRPC.TL_help_country findCountry = findCountry(it.next());
                 if (findCountry != null) {
                     GroupCreateSpan groupCreateSpan = new GroupCreateSpan(getContext(), findCountry);
-                    groupCreateSpan.setOnClickListener(new j31(this, (byte) 3));
+                    groupCreateSpan.setOnClickListener(this::onSpanClick);
                     this.spansContainer.addSpan(groupCreateSpan);
                     this.selectedCountries.put(findCountry.iso2, groupCreateSpan);
                 }

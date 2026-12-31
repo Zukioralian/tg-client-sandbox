@@ -5194,6 +5194,14 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
         checkCurrentTabValid();
     }
 
+    public static void G(SharedMediaLayout owner, StoriesController.BotPreviewsList list, ArrayList medias, AlertDialog dialog, int which) {
+        list.delete(medias);
+        BulletinFactory.of(owner.profileActivity)
+                .createSimpleBulletin(R.raw.ic_delete, LocaleController.formatPluralString("BotPreviewsDeleted", medias.size()))
+                .show();
+        owner.closeActionMode(false);
+    }
+
     public void onActionBarItemClick(View v, int id) {
         if (id == delete) {
             if (isAnyStoryPageType(getSelectedTab()) || getSelectedTab() == TAB_BOT_PREVIEWS) {

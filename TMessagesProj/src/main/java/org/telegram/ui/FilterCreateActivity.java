@@ -2468,24 +2468,30 @@ public class FilterCreateActivity extends BaseFragment {
             TL_chatlists.TL_chatlists_getExportedInvites req = new TL_chatlists.TL_chatlists_getExportedInvites();
             req.chatlist = new TL_chatlists.TL_inputChatlistDialogFilter();
             req.chatlist.filter_id = filter.id;
-            fragment.getConnectionsManager().sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
-                if (fragment == null || fragment.getContext() == null) {
-                    return;
-                }
-                if (res instanceof TL_chatlists.TL_chatlists_exportedInvites) {
-                    TL_chatlists.TL_chatlists_exportedInvites invs = (TL_chatlists.TL_chatlists_exportedInvites) res;
-                    fragment.getMessagesController().putChats(invs.chats, false);
-                    fragment.getMessagesController().putUsers(invs.users, false);
-                    new FilterCreateActivity.FilterInvitesBottomSheet(fragment, filter, ((TL_chatlists.TL_chatlists_exportedInvites) res).invites).show();
-                } else if (err != null && "FILTER_ID_INVALID".equals(err.text) && !filter.isDefault()) {
-                    new FilterCreateActivity.FilterInvitesBottomSheet(fragment, filter, null).show();
-                } else {
-                    BulletinFactory.of(fragment).createErrorBulletin(LocaleController.getString(R.string.UnknownError)).show();
-                }
-                if (onLoaded != null) {
-                    AndroidUtilities.runOnUIThread(onLoaded, Math.max(0, 200 - (System.currentTimeMillis() - start)));
-                }
-            }));
+            fragment.getConnectionsManager().sendRequest(req, (res, err) -> q0(fragment, filter, onLoaded, start, res, err));
+        }
+
+        public static void q0(BaseFragment fragment, MessagesController.DialogFilter filter, Runnable onLoaded, long start, TLObject res, TLRPC.TL_error err) {
+            AndroidUtilities.runOnUIThread(() -> n0(fragment, filter, onLoaded, start, res, err));
+        }
+
+        public static void n0(BaseFragment fragment, MessagesController.DialogFilter filter, Runnable onLoaded, long start, TLObject res, TLRPC.TL_error err) {
+            if (fragment == null || fragment.getContext() == null) {
+                return;
+            }
+            if (res instanceof TL_chatlists.TL_chatlists_exportedInvites) {
+                TL_chatlists.TL_chatlists_exportedInvites invs = (TL_chatlists.TL_chatlists_exportedInvites) res;
+                fragment.getMessagesController().putChats(invs.chats, false);
+                fragment.getMessagesController().putUsers(invs.users, false);
+                new FilterCreateActivity.FilterInvitesBottomSheet(fragment, filter, invs.invites).show();
+            } else if (err != null && "FILTER_ID_INVALID".equals(err.text) && !filter.isDefault()) {
+                new FilterCreateActivity.FilterInvitesBottomSheet(fragment, filter, null).show();
+            } else {
+                BulletinFactory.of(fragment).createErrorBulletin(LocaleController.getString(R.string.UnknownError)).show();
+            }
+            if (onLoaded != null) {
+                AndroidUtilities.runOnUIThread(onLoaded, Math.max(0, 200 - (System.currentTimeMillis() - start)));
+            }
         }
 
         private MessagesController.DialogFilter filter;

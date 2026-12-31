@@ -1114,7 +1114,7 @@ public class ChatCustomReactionsEditActivity extends BaseFragment implements Not
 
 
 public static void j() {
-        org.telegram.ui.Components.Reactions.ChatCustomReactionsEditActivity.lambda$onTransitionAnimationEnd$12();
+        NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.startAllHeavyOperations, 512);
     }
 
 

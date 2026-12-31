@@ -19,6 +19,7 @@ import org.telegram.messenger.BotWebViewVibrationEffect;
 import org.telegram.messenger.LocaleController;
 import org.telegram.messenger.NotificationCenter;
 import org.telegram.messenger.R;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.ActionBar.ActionBar;
@@ -327,7 +328,7 @@ public class ArchiveSettingsActivity extends BaseFragment implements Notificatio
     }
 
 
-public static void lambda$onFragmentDestroy$2(TLObject response, TLRPC.TL_error error) {
+private static void lambda$onFragmentDestroy$2(TLObject response, TLRPC.TL_error error) {
     }
 
     public static void g(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL_error p1) {

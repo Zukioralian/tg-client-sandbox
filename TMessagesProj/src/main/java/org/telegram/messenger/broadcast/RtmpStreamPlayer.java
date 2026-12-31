@@ -47,8 +47,17 @@ import org.telegram.tgnet.tl.TL_phone;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Arrays;
+import org.telegram.ui.Opexgram.a12;
+import org.telegram.ui.Opexgram.fm6;
+import org.telegram.ui.Opexgram.fx3;
+import org.telegram.ui.Opexgram.g12;
 import org.telegram.ui.Opexgram.jr1;
+import org.telegram.ui.Opexgram.s02;
+import org.telegram.ui.Opexgram.t02;
+import org.telegram.ui.Opexgram.ua6;
 import org.telegram.ui.Opexgram.xr1;
+import org.telegram.ui.Opexgram.z02;
+import org.telegram.ui.Opexgram.zs1;
 
 /**
  * Plays an RTMP stream (unified broadcast parts) without the tgcalls engine:
@@ -405,8 +414,37 @@ public final class RtmpStreamPlayer implements BroadcastController.Host {
      * list is in ms, so it can end a few samples before its audio does, which the
      * player would take for encoder padding and cut at each boundary.
      */
-    private static final class PartExtractor extends ForwardingExtractor {
+    private static final class PartExtractor extends z02 {
         PartExtractor() {
+            super(new fx3(ua6.B, 16));
+        }
+
+        @Override
+        public void init(zs1 output) {
+            super.init(new a12(output) {
+                @Override
+                public fm6 track(int id, int type) {
+                    final fm6 track = super.track(id, type);
+                    if (type != C.TRACK_TYPE_AUDIO) {
+                        return track;
+                    }
+                    return new g12(track) {
+                        @Override
+                        public void format(t02 format) {
+                            s02 builder = format.a();
+                            builder.Q = 0;
+                            builder.R = 0;
+                            builder.t = AUDIO_MAX_INPUT_SIZE;
+                            super.format(new t02(builder));
+                        }
+                    };
+                }
+            });
+        }
+    }
+
+    private static final class Media3PartExtractor extends ForwardingExtractor {
+        Media3PartExtractor() {
             super(new Mp4Extractor());
         }
 
@@ -484,7 +522,7 @@ public final class RtmpStreamPlayer implements BroadcastController.Host {
             return;
         }
         final byte[] slice = Arrays.copyOfRange(segment.data, header.sliceOffset, header.sliceOffset + header.sliceLength);
-        final MediaSource source = new ProgressiveMediaSource.Factory(() -> new ByteArrayDataSource(slice), () -> new Extractor[]{new PartExtractor()})
+        final MediaSource source = new ProgressiveMediaSource.Factory(() -> new ByteArrayDataSource(slice), () -> new Extractor[]{new Media3PartExtractor()})
             .createMediaSource(MediaItem.fromUri(Uri.parse("tgstream://part/" + segment.timestampMs)));
         if (segment.quality != lastDeliveredQuality) {
             log("quality " + lastDeliveredQuality + " -> " + segment.quality + " at " + segment.timestampMs);

@@ -1049,93 +1049,83 @@ public class DialogsSearchAdapter extends RecyclerListView.SelectionAdapter {
 
 
     private void updateSearchResults(final ArrayList<Object> result, final ArrayList<CharSequence> names, final ArrayList<TLRPC.User> encUsers,  final ArrayList<ContactsController.Contact> contacts, final int searchId) {
-        AndroidUtilities.runOnUIThread(() -> {
-            waitingResponseCount--;
-            if (searchId != lastSearchId) {
-                return;
-            }
-            lastLocalSearchId = searchId;
-            if (lastGlobalSearchId != searchId) {
-                searchAdapterHelper.clear();
-            }
-            if (lastMessagesSearchId != searchId) {
-                searchResultMessages.clear();
-            }
-            searchWas = true;
-            for (int i = 0; i < result.size(); ++i) {
-                if (!filter(result.get(i))) {
-                    result.remove(i);
-                    i--;
-                }
-            }
-            final int recentCount = filtered2RecentSearchObjects.size();
-            for (int a = 0; a < result.size(); a++) {
-                Object obj = result.get(a);
-                long dialogId = 0;
-                if (obj instanceof TLRPC.User) {
-                    TLRPC.User user = (TLRPC.User) obj;
-                    MessagesController.getInstance(currentAccount).putUser(user, true);
-                    dialogId = user.id;
-                } else if (obj instanceof TLRPC.Chat) {
-                    TLRPC.Chat chat = (TLRPC.Chat) obj;
-                    MessagesController.getInstance(currentAccount).putChat(chat, true);
-                    dialogId = -chat.id;
-                } else if (obj instanceof TLRPC.EncryptedChat) {
-                    TLRPC.EncryptedChat chat = (TLRPC.EncryptedChat) obj;
-                    MessagesController.getInstance(currentAccount).putEncryptedChat(chat, true);
-                }
+        AndroidUtilities.runOnUIThread(() -> h(this, searchId, result, names, encUsers));
+    }
 
-                if (dialogId != 0) {
-                    TLRPC.Dialog dialog = MessagesController.getInstance(currentAccount).dialogs_dict.get(dialogId);
-                    if (dialog == null) {
-                        long finalDialogId = dialogId;
-                        MessagesStorage.getInstance(currentAccount).getDialogFolderId(dialogId, param -> {
-                            if (param != -1) {
-                                TLRPC.Dialog newDialog = new TLRPC.TL_dialog();
-                                newDialog.id = finalDialogId;
-                                if (param != 0) {
-                                    newDialog.folder_id = param;
-                                }
-                                if (obj instanceof TLRPC.Chat) {
-                                    newDialog.flags = ChatObject.isChannel((TLRPC.Chat) obj) ? 1 : 0;
-                                }
-                                MessagesController.getInstance(currentAccount).dialogs_dict.put(finalDialogId, newDialog);
-                                MessagesController.getInstance(currentAccount).getAllDialogs().add(newDialog);
-                                MessagesController.getInstance(currentAccount).sortDialogs(null);
-                            }
-                        });
+    public static void h(DialogsSearchAdapter owner, int searchId, ArrayList<Object> result, ArrayList<CharSequence> names, ArrayList<TLRPC.User> encUsers) {
+        owner.waitingResponseCount--;
+        if (searchId != owner.lastSearchId) {
+            return;
+        }
+        owner.lastLocalSearchId = searchId;
+        if (owner.lastGlobalSearchId != searchId) {
+            owner.searchAdapterHelper.clear();
+        }
+        if (owner.lastMessagesSearchId != searchId) {
+            owner.searchResultMessages.clear();
+        }
+        owner.searchWas = true;
+        for (int i = 0; i < result.size(); i++) {
+            if (!owner.filter(result.get(i))) {
+                result.remove(i--);
+            }
+        }
+        int recentCount = owner.filtered2RecentSearchObjects.size();
+        for (int a = 0; a < result.size(); a++) {
+            Object obj = result.get(a);
+            long dialogId = 0;
+            if (obj instanceof TLRPC.User) {
+                TLRPC.User user = (TLRPC.User) obj;
+                MessagesController.getInstance(owner.currentAccount).putUser(user, true);
+                dialogId = user.id;
+            } else if (obj instanceof TLRPC.Chat) {
+                TLRPC.Chat chat = (TLRPC.Chat) obj;
+                MessagesController.getInstance(owner.currentAccount).putChat(chat, true);
+                dialogId = -chat.id;
+            } else if (obj instanceof TLRPC.EncryptedChat) {
+                MessagesController.getInstance(owner.currentAccount).putEncryptedChat((TLRPC.EncryptedChat) obj, true);
+            }
+            if (dialogId != 0 && MessagesController.getInstance(owner.currentAccount).dialogs_dict.get(dialogId) == null) {
+                final long finalDialogId = dialogId;
+                MessagesStorage.getInstance(owner.currentAccount).getDialogFolderId(dialogId, param -> {
+                    if (param != -1) {
+                        TLRPC.Dialog newDialog = new TLRPC.TL_dialog();
+                        newDialog.id = finalDialogId;
+                        if (param != 0) {
+                            newDialog.folder_id = param;
+                        }
+                        if (obj instanceof TLRPC.Chat) {
+                            newDialog.flags = ChatObject.isChannel((TLRPC.Chat) obj) ? 1 : 0;
+                        }
+                        MessagesController.getInstance(owner.currentAccount).dialogs_dict.put(finalDialogId, newDialog);
+                        MessagesController.getInstance(owner.currentAccount).getAllDialogs().add(newDialog);
+                        MessagesController.getInstance(owner.currentAccount).sortDialogs(null);
                     }
-                }
-
-                if (recentSearchAvailable() && !(obj instanceof TLRPC.EncryptedChat)) {
-                    boolean foundInRecent = false;
-                    if (delegate != null && delegate.getSearchForumDialogId() == dialogId) {
+                });
+            }
+            if (owner.recentSearchAvailable() && !(obj instanceof TLRPC.EncryptedChat)) {
+                boolean foundInRecent = owner.delegate != null && owner.delegate.getSearchForumDialogId() == dialogId;
+                for (int j = 0; !foundInRecent && j < recentCount; j++) {
+                    RecentSearchObject recent = owner.filtered2RecentSearchObjects.get(j);
+                    if (recent != null && recent.did == dialogId) {
                         foundInRecent = true;
                     }
-                    for (int j = 0; !foundInRecent && j < recentCount; ++j) {
-                        RecentSearchObject o = filtered2RecentSearchObjects.get(j);
-                        if (o != null && o.did == dialogId) {
-                            foundInRecent = true;
-                        }
-                    }
-                    if (foundInRecent) {
-                        result.remove(a);
-                        names.remove(a);
-                        a--;
-                    }
+                }
+                if (foundInRecent) {
+                    result.remove(a);
+                    names.remove(a--);
                 }
             }
-            MessagesController.getInstance(currentAccount).putUsers(encUsers, true);
-            searchResult = result;
-            searchResultNames = names;
-         //   searchContacts = contacts;
-            searchAdapterHelper.mergeResults(searchResult, filtered2RecentSearchObjects);
-            notifyDataSetChanged();
-            if (delegate != null) {
-                delegate.searchStateChanged(waitingResponseCount > 0, true);
-                delegate.runResultsEnterAnimation();
-            }
-        });
+        }
+        MessagesController.getInstance(owner.currentAccount).putUsers(encUsers, true);
+        owner.searchResult = result;
+        owner.searchResultNames = names;
+        owner.searchAdapterHelper.mergeResults(owner.searchResult, owner.filtered2RecentSearchObjects);
+        owner.notifyDataSetChanged();
+        if (owner.delegate != null) {
+            owner.delegate.searchStateChanged(owner.waitingResponseCount > 0, true);
+            owner.delegate.runResultsEnterAnimation();
+        }
     }
 
     public boolean isHashtagSearch() {

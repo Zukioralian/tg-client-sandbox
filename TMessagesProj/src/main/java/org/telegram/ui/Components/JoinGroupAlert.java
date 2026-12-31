@@ -550,11 +550,11 @@ public static void l0(org.telegram.ui.Components.JoinGroupAlert p0, org.telegram
         }
         if (tL_error != null) {
             if ("INVITE_REQUEST_SENT".equals(tL_error.text)) {
-                setOnDismissListener(new zo2(this, z, (byte) 1));
+                setOnDismissListener(di -> showBulletin(getContext(), fragment, bulletinFactory, z));
             } else {
                 AlertsCreator.processError(this.currentAccount, tL_error, this.fragment, tL_messages_importChatInvite, new Object[0]);
             }
         }
-        lambda$new$0();
+        dismiss();
     }
 }

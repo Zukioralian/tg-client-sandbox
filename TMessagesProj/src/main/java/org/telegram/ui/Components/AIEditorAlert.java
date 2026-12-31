@@ -266,78 +266,7 @@ public class AIEditorAlert extends BottomSheetWithRecyclerListView implements No
         styleTabs.setDivider(true);
         styleTabs.setPadding(dp(8), dp(8), dp(8), dp(8));
         styleTabs.setRoundRadius(12);
-        styleTabs.setOnItemLongClick(tab -> {
-            if (tab.tone instanceof TL_aicompose.TL_aiComposeTone) {
-                final TL_aicompose.TL_aiComposeTone tone = (TL_aicompose.TL_aiComposeTone) tab.tone;
-                ItemOptions.makeOptions(container, resourcesProvider, tab)
-                    .setScrimViewBackground(Theme.createRoundRectDrawable(dp(12), Theme.getColor(Theme.key_windowBackgroundWhite, resourcesProvider)))
-                    .addIf(tone.creator, R.drawable.msg_edit, getString(R.string.AIEditorEditStyle), () -> {
-                        new CreateAiStyleAlert(getContext(), resourcesProvider)
-                            .setEditing(tone)
-                            .setOnToneEdited(newTone -> {
-                                if (newTone instanceof TL_aicompose.TL_aiComposeTone) {
-                                    tonesController.edit((TL_aicompose.TL_aiComposeTone) newTone);
-                                }
-                                updateStyles();
-                            })
-                            .show();
-                    })
-                    .add(R.drawable.msg_share, getString(R.string.AIEditorShareStyle), () -> {
-                        final String link = "https://t.me/addstyle/" + tone.slug;
-                        new ShareAlert(context, null, link, false, link, false, resourcesProvider) {
-                            @Override
-                            protected void onSend(LongSparseArray<TLRPC.Dialog> dids, int count, TLRPC.TL_forumTopic topic, boolean showToast) {
-                                if (!showToast) return;
-                                final BulletinFactory bulletinFactory = BulletinFactory.of(bulletinContainer, resourcesProvider);
-                                if (bulletinFactory != null) {
-                                    if (dids.size() == 1) {
-                                        long did = dids.keyAt(0);
-                                        if (did == UserConfig.getInstance(currentAccount).clientUserId) {
-                                            bulletinFactory.createSimpleBulletin(R.raw.saved_messages, AndroidUtilities.replaceTags(LocaleController.formatString(R.string.AIEditorStyleSharedToSavedMessages)), Bulletin.DURATION_PROLONG).hideAfterBottomSheet(false).show();
-                                        } else if (did < 0) {
-                                            final TLRPC.Chat chat = MessagesController.getInstance(currentAccount).getChat(-did);
-                                            bulletinFactory.createSimpleBulletin(R.raw.forward, AndroidUtilities.replaceTags(LocaleController.formatString(R.string.AIEditorStyleSharedTo, topic != null ? topic.title : chat.title)), Bulletin.DURATION_PROLONG).hideAfterBottomSheet(false).show();
-                                        } else {
-                                            final TLRPC.User user = MessagesController.getInstance(currentAccount).getUser(did);
-                                            bulletinFactory.createSimpleBulletin(R.raw.forward, AndroidUtilities.replaceTags(LocaleController.formatString(R.string.AIEditorStyleSharedTo, user.first_name)), Bulletin.DURATION_PROLONG).hideAfterBottomSheet(false).show();
-                                        }
-                                    } else {
-                                        bulletinFactory.createSimpleBulletin(R.raw.forward, AndroidUtilities.replaceTags(LocaleController.formatPluralString("AIEditorStyleSharedToManyChats", dids.size(), dids.size()))).hideAfterBottomSheet(false).show();
-                                    }
-                                    try {
-                                        bulletinContainer.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
-                                    } catch (Exception ignored) {}
-                                }
-                            }
-                        }.show();
-                    })
-                    .addIf(!tone.creator, R.drawable.msg_delete, getString(R.string.AIEditorRemoveStyle), true, new org.telegram.ui.Opexgram.m(this, tone, (byte) 0))
-                    .addIf(tone.creator, R.drawable.msg_delete, getString(R.string.AIEditorDeleteStyle), true, () -> {
-                        new AlertDialog.Builder(getContext(), resourcesProvider)
-                            .setTitle(getString(R.string.AIEditorDeleteStyle))
-                            .setMessage(getString(R.string.AIEditorDeleteStyleText))
-                            .setNegativeButton(getString(R.string.Cancel), null)
-                            .setPositiveButton(getString(R.string.Delete), (di, w) -> {
-                                final Browser.Progress progress = di.makeButtonLoading(BUTTON_POSITIVE);
-
-                                progress.init();
-                                final TL_aicompose.deleteTone req = new TL_aicompose.deleteTone();
-                                req.tone = TL_aicompose.InputAiComposeTone.from(tone);
-                                ConnectionsManager.getInstance(currentAccount).sendRequestTyped(req, AndroidUtilities::runOnUIThread, (bool, err) -> {
-                                    progress.end();
-
-                                    MessagesController.getInstance(currentAccount).getTonesController().remove(tone);
-                                    updateStyles();
-                                });
-                            })
-                            .makeRed(AlertDialog.BUTTON_POSITIVE)
-                            .show();
-                    })
-                    .show();
-                return true;
-            }
-            return false;
-        });
+        styleTabs.setOnItemLongClick(tab -> C0(this, resourcesProvider, context, tab));
         updateStyles();
         styleTabs.selectTab(-1);
 
@@ -471,6 +400,79 @@ public class AIEditorAlert extends BottomSheetWithRecyclerListView implements No
         if (id == NotificationCenter.loadedAiComposeTones) {
             updateStyles();
         }
+    }
+
+    public static Boolean C0(AIEditorAlert owner, Theme.ResourcesProvider resourcesProvider, Context context, Tabs.Tab tab) {
+        if (tab.tone instanceof TL_aicompose.TL_aiComposeTone) {
+            final TL_aicompose.TL_aiComposeTone tone = (TL_aicompose.TL_aiComposeTone) tab.tone;
+            ItemOptions.makeOptions(owner.container, resourcesProvider, tab)
+                .setScrimViewBackground(Theme.createRoundRectDrawable(dp(12), Theme.getColor(Theme.key_windowBackgroundWhite, resourcesProvider)))
+                .addIf(tone.creator, R.drawable.msg_edit, getString(R.string.AIEditorEditStyle), () -> {
+                    new CreateAiStyleAlert(owner.getContext(), resourcesProvider)
+                        .setEditing(tone)
+                        .setOnToneEdited(newTone -> {
+                            if (newTone instanceof TL_aicompose.TL_aiComposeTone) {
+                                owner.tonesController.edit((TL_aicompose.TL_aiComposeTone) newTone);
+                            }
+                            owner.updateStyles();
+                        })
+                        .show();
+                })
+                .add(R.drawable.msg_share, getString(R.string.AIEditorShareStyle), () -> {
+                    final String link = "https://t.me/addstyle/" + tone.slug;
+                    new ShareAlert(context, null, link, false, link, false, resourcesProvider) {
+                        @Override
+                        protected void onSend(LongSparseArray<TLRPC.Dialog> dids, int count, TLRPC.TL_forumTopic topic, boolean showToast) {
+                            if (!showToast) return;
+                            final BulletinFactory bulletinFactory = BulletinFactory.of(owner.bulletinContainer, resourcesProvider);
+                            if (bulletinFactory != null) {
+                                if (dids.size() == 1) {
+                                    long did = dids.keyAt(0);
+                                    if (did == UserConfig.getInstance(owner.currentAccount).clientUserId) {
+                                        bulletinFactory.createSimpleBulletin(R.raw.saved_messages, AndroidUtilities.replaceTags(LocaleController.formatString(R.string.AIEditorStyleSharedToSavedMessages)), Bulletin.DURATION_PROLONG).hideAfterBottomSheet(false).show();
+                                    } else if (did < 0) {
+                                        final TLRPC.Chat chat = MessagesController.getInstance(owner.currentAccount).getChat(-did);
+                                        bulletinFactory.createSimpleBulletin(R.raw.forward, AndroidUtilities.replaceTags(LocaleController.formatString(R.string.AIEditorStyleSharedTo, topic != null ? topic.title : chat.title)), Bulletin.DURATION_PROLONG).hideAfterBottomSheet(false).show();
+                                    } else {
+                                        final TLRPC.User user = MessagesController.getInstance(owner.currentAccount).getUser(did);
+                                        bulletinFactory.createSimpleBulletin(R.raw.forward, AndroidUtilities.replaceTags(LocaleController.formatString(R.string.AIEditorStyleSharedTo, user.first_name)), Bulletin.DURATION_PROLONG).hideAfterBottomSheet(false).show();
+                                    }
+                                } else {
+                                    bulletinFactory.createSimpleBulletin(R.raw.forward, AndroidUtilities.replaceTags(LocaleController.formatPluralString("AIEditorStyleSharedToManyChats", dids.size(), dids.size()))).hideAfterBottomSheet(false).show();
+                                }
+                                try {
+                                    owner.bulletinContainer.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
+                                } catch (Exception ignored) {}
+                            }
+                        }
+                    }.show();
+                })
+                .addIf(!tone.creator, R.drawable.msg_delete, getString(R.string.AIEditorRemoveStyle), true, new org.telegram.ui.Opexgram.m(owner, tone, (byte) 0))
+                .addIf(tone.creator, R.drawable.msg_delete, getString(R.string.AIEditorDeleteStyle), true, () -> {
+                    new AlertDialog.Builder(owner.getContext(), resourcesProvider)
+                        .setTitle(getString(R.string.AIEditorDeleteStyle))
+                        .setMessage(getString(R.string.AIEditorDeleteStyleText))
+                        .setNegativeButton(getString(R.string.Cancel), null)
+                        .setPositiveButton(getString(R.string.Delete), (di, w) -> {
+                            final Browser.Progress progress = di.makeButtonLoading(AlertDialog.BUTTON_POSITIVE);
+
+                            progress.init();
+                            final TL_aicompose.deleteTone req = new TL_aicompose.deleteTone();
+                            req.tone = TL_aicompose.InputAiComposeTone.from(tone);
+                            ConnectionsManager.getInstance(owner.currentAccount).sendRequestTyped(req, AndroidUtilities::runOnUIThread, (bool, err) -> {
+                                progress.end();
+
+                                MessagesController.getInstance(owner.currentAccount).getTonesController().remove(tone);
+                                owner.updateStyles();
+                            });
+                        })
+                        .makeRed(AlertDialog.BUTTON_POSITIVE)
+                        .show();
+                })
+                .show();
+            return true;
+        }
+        return false;
     }
 
     private void updateStyles() {

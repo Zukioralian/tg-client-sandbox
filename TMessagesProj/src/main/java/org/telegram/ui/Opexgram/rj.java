@@ -22,6 +22,7 @@ import java.util.concurrent.Executor;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import org.telegram.messenger.AccountInstance;
 import org.telegram.messenger.BillingController;
 import org.telegram.messenger.MediaDataController;
@@ -68,6 +69,8 @@ public final /* synthetic */ class rj implements AlertDialog.OnButtonClickListen
     public final /* synthetic */ Object c;
     public final /* synthetic */ Object d;
     public final /* synthetic */ Object e;
+    private static final Pattern PROMPT_IDS_PATTERN = Pattern.compile("(?im)(?:^|(?<=\\s))ids\\s*:\\s*(-|\\d+(?:\\s*,\\s*\\d+)*)\\.?\\s*$");
+    private static final Pattern PROMPT_ID_PATTERN = Pattern.compile("\\d+");
 
     public /* synthetic */ rj(LaunchActivity launchActivity, BaseFragment baseFragment, String str, String str2) {
         this.a = (byte) 9;
@@ -205,7 +208,7 @@ public final /* synthetic */ class rj implements AlertDialog.OnButtonClickListen
         int size = arrayList2.size();
         String trim = str.replace("**", "").trim();
         ArrayList arrayList3 = new ArrayList();
-        Matcher matcher = q84.b.matcher(trim);
+        Matcher matcher = PROMPT_IDS_PATTERN.matcher(trim);
         String str3 = null;
         String str4 = null;
         while (matcher.find()) {
@@ -217,7 +220,7 @@ public final /* synthetic */ class rj implements AlertDialog.OnButtonClickListen
         }
         if (!TextUtils.isEmpty(str4)) {
             LinkedHashSet linkedHashSet = new LinkedHashSet();
-            Matcher matcher2 = q84.c.matcher(str4);
+            Matcher matcher2 = PROMPT_ID_PATTERN.matcher(str4);
             while (matcher2.find() && linkedHashSet.size() < 5) {
                 try {
                     linkedHashSet.add(Integer.valueOf(Integer.parseInt(matcher2.group())));
@@ -321,42 +324,28 @@ public final /* synthetic */ class rj implements AlertDialog.OnButtonClickListen
                 final Executor executor = (Executor) obj2;
                 final a51 a51Var = (a51) obj;
                 exc.getClass();
-                t32 t32Var = new t32(m41Var, exc, executor, a51Var) { // from class: j41
-                    public final /* synthetic */ Exception a;
-                    public final /* synthetic */ Executor b;
-                    public final /* synthetic */ a51 c;
-
-                    {
-                        this.a = exc;
-                        this.b = executor;
-                        this.c = a51Var;
-                    }
-
-                    @Override // t32
-                    public final Object invoke() {
-                        Object t31Var;
-                        Exception exc2 = this.a;
-                        if (exc2 instanceof we) {
-                            int statusCode = ((we) exc2).getStatusCode();
-                            if (statusCode == 16) {
-                                t31Var = new s31(exc2.getMessage());
-                            } else if (statusCode == 17) {
-                                t31Var = new t31("API is not supported: " + exc2.getMessage(), (byte) 3);
-                            } else if (statusCode == 8) {
-                                t31Var = new x31(exc2.getMessage());
-                            } else if (l51.b.contains(Integer.valueOf(statusCode))) {
-                                t31Var = new w31(exc2.getMessage());
-                            } else {
-                                t31Var = new t31("Conditional create failed, failure: " + exc2.getMessage(), (byte) 2);
-                            }
-                        } else if (exc2 instanceof gs6) {
-                            t31Var = new t31("API is unsupported", (byte) 3);
+t32 t32Var = () -> {
+                    Object t31Var;
+                    if (exc instanceof we) {
+                        int statusCode = ((we) exc).getStatusCode();
+                        if (statusCode == 16) {
+                            t31Var = new s31(exc.getMessage());
+                        } else if (statusCode == 17) {
+                            t31Var = new t31("API is not supported: " + exc.getMessage(), (byte) 3);
+                        } else if (statusCode == 8) {
+                            t31Var = new x31(exc.getMessage());
+                        } else if (l51.b.contains(Integer.valueOf(statusCode))) {
+                            t31Var = new w31(exc.getMessage());
                         } else {
-                            t31Var = new t31("Conditional create failed, failure: " + exc2, (byte) 2);
+                            t31Var = new t31("Conditional create failed, failure: " + exc.getMessage(), (byte) 2);
                         }
-                        this.b.execute(new js0(this.c, t31Var, (byte) 25));
-                        return kr6.a;
+                    } else if (exc instanceof gs6) {
+                        t31Var = new t31("API is unsupported", (byte) 3);
+                    } else {
+                        t31Var = new t31("Conditional create failed, failure: " + exc, (byte) 2);
                     }
+                    executor.execute(new js0(a51Var, t31Var, (byte) 25));
+                    return kr6.a;
                 };
                 CredentialProviderPlayServicesImpl.Companion.getClass();
                 if (!y51.a((CancellationSignal) obj4)) {
@@ -388,7 +377,7 @@ public final /* synthetic */ class rj implements AlertDialog.OnButtonClickListen
         switch (b) {
             case 21:
                 Activity activity = (Activity) obj;
-                StarsController.o0(kwVar, activity, list, (Utilities.Callback2) obj3, (TLRPC.TL_inputStorePaymentStarsGiveaway) obj2, (StarsController) obj4);
+                StarsController.D0(kwVar, activity, list, (Utilities.Callback2) obj3, (TLRPC.TL_inputStorePaymentStarsGiveaway) obj2, (StarsController) obj4);
                 break;
             default:
                 StarsController.E1((Utilities.Callback2) obj4, (TLRPC.TL_inputStorePaymentStarsTopup) obj3, (TL_stars.TL_starsTopupOption) obj2, (Activity) obj, kwVar, list);
@@ -426,7 +415,7 @@ public final /* synthetic */ class rj implements AlertDialog.OnButtonClickListen
     }
 
     public final Object call() {
-        return PeerConnection.a((PeerConnection) this.b, (Integer) this.c, (Integer) this.d, (Integer) this.e);
+        return Boolean.valueOf(((PeerConnection) this.b).setBitrate((Integer) this.c, (Integer) this.d, (Integer) this.e));
     }
 
     @Override // org.telegram.messenger.MessagesStorage.LongCallback

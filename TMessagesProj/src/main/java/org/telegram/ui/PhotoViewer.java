@@ -8164,6 +8164,35 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
         viewer.captureVideoCover(coverPath, entry, time);
     }
 
+    public static void X1(long time, Bitmap bitmap, String coverPath, MediaController.PhotoEntry entry, PhotoViewer viewer) {
+        viewer.applyVideoCover(entry, time, coverPath, bitmap);
+    }
+
+    private void applyVideoCover(MediaController.PhotoEntry entry, long time, String coverPath, Bitmap bitmap) {
+        if (entry.coverPath != null) {
+            try {
+                new File(entry.coverPath).delete();
+            } catch (Exception e) {
+                FileLog.e(e);
+            }
+        }
+        entry.coverSavedPosition = time;
+        entry.coverPath = coverPath;
+        entry.coverPhoto = null;
+        entry.coverPhotoParentObject = null;
+        coverEditor.button.setLoading(false);
+        if (placeProvider != null) {
+            placeProvider.updatePhotoAtIndex(currentIndex);
+        }
+        if (editCoverButton != null) {
+            editCoverButton.setImage(bitmap);
+        }
+        switchToEditMode(EDIT_MODE_NONE);
+        if (!checkImageView.isChecked()) {
+            checkImageView.callOnClick();
+        }
+    }
+
     private void captureVideoCover(String coverPath, MediaController.PhotoEntry entry, long time) {
         final Utilities.Callback<Bitmap> onFrame = frame -> {
             if (frame == null) {
@@ -8193,30 +8222,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
             final float scale = Math.max((float) bitmap.getWidth() / frame.getWidth(), (float) bitmap.getHeight() / frame.getHeight());
             canvas.scale(scale, scale);
             canvas.drawBitmap(frame, -frame.getWidth() / 2.0f, -frame.getHeight() / 2.0f, paint);
-            AndroidUtilities.runOnUIThread(() -> {
-                if (entry.coverPath != null) {
-                    try {
-                        new File(entry.coverPath).delete();
-                    } catch (Exception e) {
-                        FileLog.e(e);
-                    }
-                }
-                entry.coverSavedPosition = time;
-                entry.coverPath = coverPath;
-                entry.coverPhoto = null;
-                entry.coverPhotoParentObject = null;
-                coverEditor.button.setLoading(false);
-                if (placeProvider != null) {
-                    placeProvider.updatePhotoAtIndex(currentIndex);
-                }
-                if (editCoverButton != null) {
-                    editCoverButton.setImage(bitmap);
-                }
-                switchToEditMode(EDIT_MODE_NONE);
-                if (!checkImageView.isChecked()) {
-                    checkImageView.callOnClick();
-                }
-            });
+            AndroidUtilities.runOnUIThread(() -> X1(time, bitmap, coverPath, entry, this));
         };
 
         if (usedSurfaceView) {

@@ -15,6 +15,8 @@ import android.view.View;
 import androidx.car.app.FailureResponse;
 import androidx.car.app.IOnDoneCallback;
 import androidx.car.app.navigation.model.Maneuver;
+import androidx.car.app.serialization.Bundleable;
+import androidx.car.app.serialization.BundlerException;
 import com.google.android.gms.tasks.SuccessContinuation;
 import com.google.android.gms.tasks.Task;
 import com.google.android.gms.tasks.Tasks;
@@ -540,7 +542,7 @@ public final /* synthetic */ class pi1 implements DictationModels.Progress, Succ
     @Override // xb5
     /* renamed from: call, reason: collision with other method in class */
     public final void mo71call() {
-        e50 e50Var;
+        Bundleable e50Var;
         byte b = this.a;
         Object obj = this.b;
         Object obj2 = this.d;
@@ -552,8 +554,8 @@ public final /* synthetic */ class pi1 implements DictationModels.Progress, Succ
                     e50Var = null;
                 } else {
                     try {
-                        e50Var = new e50(obj2);
-                    } catch (r50 e) {
+                        e50Var = Bundleable.create(obj2);
+                    } catch (BundlerException e) {
                         new pi1(iOnDoneCallback, e, str, (byte) 21).mo71call();
                         return;
                     }
@@ -563,9 +565,9 @@ public final /* synthetic */ class pi1 implements DictationModels.Progress, Succ
             default:
                 String str2 = (String) obj;
                 try {
-                    iOnDoneCallback.onFailure(new e50(new FailureResponse((Exception) obj2)));
+iOnDoneCallback.onFailure(Bundleable.create(new FailureResponse((Exception) obj2)));
                     break;
-                } catch (r50 e2) {
+                } catch (BundlerException e2) {
                     Log.e("CarApp.Dispatch", "Serialization failure in ".concat(str2), e2);
                 }
         }
@@ -587,7 +589,6 @@ public final /* synthetic */ class pi1 implements DictationModels.Progress, Succ
         };
     }
 
-    @Override // vk
     public final hx2 applyHx2(Object obj) {
         byte b = this.a;
         byte b2 = 20;

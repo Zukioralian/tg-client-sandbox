@@ -9,7 +9,6 @@ import com.google.android.gms.tasks.Tasks;
 import java.util.concurrent.ExecutionException;
 import org.telegram.messenger.FeedTelemetry;
 import org.telegram.messenger.Utilities;
-import org.telegram.ui.Cells.SlideIntChooseView;
 import org.telegram.ui.Components.Paint.Views.PhotoView;
 import org.telegram.ui.Stories.recorder.StoryEntry;
 import org.webrtc.NativeLifecycleLock;
@@ -34,7 +33,12 @@ public final /* synthetic */ class tt1 implements FeedTelemetry.Timed.Sink, Cont
 
     @Override // org.telegram.messenger.Utilities.Callback2Return
     public final Object run(Object obj, Object obj2) {
-        return SlideIntChooseView.Options.b(this.b, (Integer) obj, (Integer) obj2);
+        Integer first = (Integer) obj;
+        Integer second = (Integer) obj2;
+        if (first.intValue() == 0) {
+            return org.telegram.messenger.LocaleController.formatPluralString(this.b, second.intValue(), new Object[0]);
+        }
+        return String.valueOf(second);
     }
 
     @Override // com.google.android.gms.tasks.Continuation

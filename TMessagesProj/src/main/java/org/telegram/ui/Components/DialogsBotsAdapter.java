@@ -508,15 +508,17 @@ public class DialogsBotsAdapter extends UniversalAdapter {
 
             final long finalTime = time;
             final String finalOffset = offset;
-            AndroidUtilities.runOnUIThread(() -> {
-                MessagesController.getInstance(owner.currentAccount).putUsers(users, true);
-                owner.bots.addAll(users);
-                owner.cacheTime = finalTime;
-                owner.lastOffset = finalOffset;
-                owner.endReached = TextUtils.isEmpty(finalOffset);
-                owner.cacheLoaded = true;
-                whenDone.run();
-            });
+            AndroidUtilities.runOnUIThread(() -> d(owner, users, finalTime, finalOffset, whenDone));
+        }
+
+        public static void d(PopularBots owner, ArrayList<TLRPC.User> users, long cacheTime, String lastOffset, Runnable whenDone) {
+            MessagesController.getInstance(owner.currentAccount).putUsers(users, true);
+            owner.bots.addAll(users);
+            owner.cacheTime = cacheTime;
+            owner.lastOffset = lastOffset;
+            owner.endReached = TextUtils.isEmpty(lastOffset);
+            owner.cacheLoaded = true;
+            whenDone.run();
         }
 
         private boolean savingCache = false;
@@ -532,31 +534,33 @@ public class DialogsBotsAdapter extends UniversalAdapter {
             }
 
             final MessagesStorage storage = MessagesStorage.getInstance(currentAccount);
-            storage.getStorageQueue().postRunnable(() -> {
-                final SQLiteDatabase db = storage.getDatabase();
-                SQLitePreparedStatement state = null;
-                try {
-                    db.executeFast("DELETE FROM popular_bots").stepThis().dispose();
-                    state = db.executeFast("REPLACE INTO popular_bots VALUES(?, ?, ?, ?)");
-                    for (int i = 0; i < ids.size(); i++) {
-                        state.requery();
-                        state.bindLong(1, ids.get(i));
-                        state.bindLong(2, time);
-                        state.bindString(3, offset);
-                        state.bindInteger(4, i);
-                        state.step();
-                    }
-                } catch (Exception e) {
-                    FileLog.e(e);
-                } finally {
-                    if (state != null) {
-                        state.dispose();
-                    }
-                }
+            storage.getStorageQueue().postRunnable(() -> f(this, storage, ids, time, offset));
+        }
 
-                AndroidUtilities.runOnUIThread(() -> {
-                    savingCache = false;
-                });
+        public static void f(PopularBots owner, MessagesStorage storage, ArrayList<Long> ids, long time, String offset) {
+            final SQLiteDatabase db = storage.getDatabase();
+            SQLitePreparedStatement state = null;
+            try {
+                db.executeFast("DELETE FROM popular_bots").stepThis().dispose();
+                state = db.executeFast("REPLACE INTO popular_bots VALUES(?, ?, ?, ?)");
+                for (int i = 0; i < ids.size(); i++) {
+                    state.requery();
+                    state.bindLong(1, ids.get(i));
+                    state.bindLong(2, time);
+                    state.bindString(3, offset);
+                    state.bindInteger(4, i);
+                    state.step();
+                }
+            } catch (Exception e) {
+                FileLog.e(e);
+            } finally {
+                if (state != null) {
+                    state.dispose();
+                }
+            }
+
+            AndroidUtilities.runOnUIThread(() -> {
+                owner.savingCache = false;
             });
         }
 

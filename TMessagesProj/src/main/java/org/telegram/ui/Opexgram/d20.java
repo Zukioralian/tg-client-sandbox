@@ -46,7 +46,7 @@ public final /* synthetic */ class d20 implements RequestDelegate {
                 ((BotStarsController) obj3).lambda$getConnectedBot$11((AlertDialog) obj2, this.b, (Utilities.Callback) obj, tLObject, tL_error);
                 break;
             case 1:
-                FilterCreateActivity.FilterInvitesBottomSheet.lambda$show$1((BaseFragment) obj3, (MessagesController.DialogFilter) obj2, (Runnable) obj, this.b, tLObject, tL_error);
+                FilterCreateActivity.FilterInvitesBottomSheet.q0((BaseFragment) obj3, (MessagesController.DialogFilter) obj2, (Runnable) obj, this.b, tLObject, tL_error);
                 break;
             case 2:
                 JoinCallAlert.lambda$checkFewUsers$1((AlertDialog) obj2, this.b, (AccountInstance) obj3, (MessagesStorage.BooleanCallback) obj, tLObject, tL_error);

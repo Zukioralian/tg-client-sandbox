@@ -207,7 +207,11 @@ public class MessagePrivateSeenView extends FrameLayout {
         TLRPC.TL_messages_getOutboxReadDate req = new TLRPC.TL_messages_getOutboxReadDate();
         req.peer = MessagesController.getInstance(currentAccount).getInputPeer(dialogId);
         req.msg_id = messageId;
-        ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> onReadDateResponse(err, res)));
+        ConnectionsManager.getInstance(currentAccount).sendRequest(req, this::dispatchReadDateResponse);
+    }
+
+    private void dispatchReadDateResponse(TLObject response, TLRPC.TL_error error) {
+        AndroidUtilities.runOnUIThread(() -> onReadDateResponse(error, response));
     }
 
     public boolean isPremiumLocked = false;
@@ -293,20 +297,8 @@ public class MessagePrivateSeenView extends FrameLayout {
                     req.settings = new TLRPC.TL_globalPrivacySettings();
                 }
                 req.settings.hide_read_marks = false;
-                ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
-                    if (err != null) {
-                        BulletinFactory.of(Bulletin.BulletinWindow.make(context), resourcesProvider).showForError(err);
-                        return;
-                    }
-
-                    button1.setLoading(false);
-                    sheet.dismiss();
-
-                    BulletinFactory.of(Bulletin.BulletinWindow.make(context), resourcesProvider).createSimpleBulletin(R.raw.chats_infotip, LocaleController.getString(R.string.PremiumReadSet)).show();
-                    if (updated != null) {
-                        updated.run();
-                    }
-                }));
+                ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(
+                    () -> onReadPrivacyUpdated(err, context, resourcesProvider, button1, sheet, updated)));
             }
         });
 
@@ -424,8 +416,8 @@ public class MessagePrivateSeenView extends FrameLayout {
     }
 
 
-public static void d(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL_error p1, org.telegram.ui.Components.MessagePrivateSeenView p2) {
-        p2.lambda$request$2(p0, p1);
+    public static void d(TLObject response, TLRPC.TL_error error, MessagePrivateSeenView view) {
+        view.dispatchReadDateResponse(response, error);
     }
 
 
@@ -453,7 +445,19 @@ public static void g(org.telegram.tgnet.TLRPC.TL_error p0, org.telegram.ui.Stori
     }
 
 
-public static void i(org.telegram.tgnet.TLRPC.TL_error p0, android.content.Context p1, org.telegram.ui.ActionBar.Theme.ResourcesProvider p2, org.telegram.ui.Stories.recorder.ButtonWithCounterView p3, org.telegram.ui.ActionBar.BottomSheet p4, java.lang.Runnable p5) {
-        org.telegram.ui.Components.MessagePrivateSeenView.lambda$showSheet$5(p0, p1, p2, p3, p4, p5);
+    private static void onReadPrivacyUpdated(TLRPC.TL_error error, Context context, Theme.ResourcesProvider resourcesProvider, ButtonWithCounterView button, BottomSheet sheet, Runnable updated) {
+        if (error != null) {
+            BulletinFactory.of(Bulletin.BulletinWindow.make(context), resourcesProvider).showForError(error);
+            return;
+        }
+        button.setLoading(false);
+        sheet.dismiss();
+        BulletinFactory.of(Bulletin.BulletinWindow.make(context), resourcesProvider)
+            .createSimpleBulletin(R.raw.chats_infotip, LocaleController.getString(R.string.PremiumReadSet)).show();
+        if (updated != null) updated.run();
+    }
+
+    public static void i(TLRPC.TL_error error, Context context, Theme.ResourcesProvider resourcesProvider, ButtonWithCounterView button, BottomSheet sheet, Runnable updated) {
+        onReadPrivacyUpdated(error, context, resourcesProvider, button, sheet, updated);
     }
 }

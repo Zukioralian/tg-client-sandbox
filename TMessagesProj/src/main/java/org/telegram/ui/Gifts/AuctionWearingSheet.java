@@ -608,6 +608,8 @@ public static void u0(org.telegram.ui.Gifts.AuctionWearingSheet p0, android.view
     }
 
 
+    public static void lambda$new$0(View view) {
+    }
 public static void v0(android.view.View p0) {
         org.telegram.ui.Gifts.AuctionWearingSheet.lambda$new$0(p0);
     }

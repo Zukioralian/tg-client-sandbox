@@ -272,28 +272,7 @@ public class MultiContactsSelectorBottomSheet extends BottomSheetWithRecyclerLis
                 }
             }
         });
-        recyclerListView.setOnItemClickListener((view, position, x, y) -> {
-            if (view instanceof SelectorUserCell) {
-                TLRPC.User user = ((SelectorUserCell) view).getUser();
-                long id = user.id;
-                if (selectedIds.contains(id)) {
-                    selectedIds.remove(id);
-                } else {
-                    selectedIds.add(id);
-                    allSelectedObjects.put(id, user);
-                }
-                if (selectedIds.size() == maxCount + 1) {
-                    selectedIds.remove(id);
-                    showMaximumUsersToast();
-                    return;
-                }
-                searchField.updateSpans(true, selectedIds, () -> {
-                    updateList(true, false);
-                }, null);
-                updateList(true, false);
-                clearSearchAfterSelect();
-            }
-        });
+        recyclerListView.setOnItemClickListener((view, position, x, y) -> onContactClick(view, maxCount));
         DefaultItemAnimator itemAnimator = new DefaultItemAnimator();
         itemAnimator.setDurations(350);
         itemAnimator.setInterpolator(CubicBezierInterpolator.EASE_OUT_QUINT);
@@ -595,8 +574,30 @@ public class MultiContactsSelectorBottomSheet extends BottomSheetWithRecyclerLis
         super.dismiss();
     }
 
+    private void onContactClick(View view, int maxCount) {
+        if (view instanceof SelectorUserCell) {
+            TLRPC.User user = ((SelectorUserCell) view).getUser();
+            long id = user.id;
+            if (selectedIds.contains(id)) {
+                selectedIds.remove(id);
+            } else {
+                selectedIds.add(id);
+                allSelectedObjects.put(id, user);
+            }
+            if (selectedIds.size() == maxCount + 1) {
+                selectedIds.remove(id);
+                showMaximumUsersToast();
+                return;
+            }
+            searchField.updateSpans(true, selectedIds, () -> {
+                updateList(true, false);
+            }, null);
+            updateList(true, false);
+            clearSearchAfterSelect();
+        }
+    }
 
-public static void n0(org.telegram.ui.MultiContactsSelectorBottomSheet p0, int p1, android.view.View p2, int p3, float p4, float p5) {
-        p0.lambda$new$4(p1, p2, p3, p4, p5);
+    public static void n0(MultiContactsSelectorBottomSheet sheet, int maxCount, View view, int position, float x, float y) {
+        sheet.onContactClick(view, maxCount);
     }
 }

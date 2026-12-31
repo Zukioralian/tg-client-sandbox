@@ -137,7 +137,11 @@ public class GalleryEmptyView extends LinearLayout {
     }
 
     public void doOnEmojiButton(Utilities.Callback<Long> listener) {
-        useAnEmojiButton.setOnClickListener(v -> listener.run(emojiDocumentId));
+        useAnEmojiButton.setOnClickListener(v -> notifyEmojiSelected(listener));
+    }
+
+    private void notifyEmojiSelected(Utilities.Callback<Long> listener) {
+        listener.run(emojiDocumentId);
     }
 
     public void setColors() {
@@ -147,7 +151,7 @@ public class GalleryEmptyView extends LinearLayout {
     }
 
 
-public static void b(org.telegram.ui.Components.GalleryEmptyView p0, org.telegram.messenger.Utilities.Callback p1, android.view.View p2) {
-        p0.lambda$doOnEmojiButton$2(p1, p2);
+    public static void b(GalleryEmptyView gallery, Utilities.Callback<Long> listener, View view) {
+        gallery.notifyEmojiSelected(listener);
     }
 }

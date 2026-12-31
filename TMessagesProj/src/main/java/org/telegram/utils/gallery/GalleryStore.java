@@ -287,59 +287,56 @@ public final class GalleryStore {
         running = true;
         final GallerySnapshot previous = snapshot;
         final Listener[] targets = listeners.toArray(new Listener[0]);
-        queue.postRunnable(() -> {
-            final long start = SystemClock.elapsedRealtime();
-            final long cpuStart = SystemClock.currentThreadTimeMillis();
-            GalleryUpdater.Result result = null;
-            try {
-                updater.setNames(names());
-                result = updater.update(mode);
-                incrementalUpdates = updater.isIncremental();
-            } catch (Throwable e) {
-                // a failed or partial query is not the gallery: the previous snapshot stays
-                FileLog.e(e);
-            }
-            final GallerySnapshot updated = result != null ? result.snapshot : updater.snapshot();
-            // a failed first load still answers the screens waiting for it, with an empty gallery that is not kept:
-            // they stop loading, and the next load scans again
-            final GallerySnapshot current = updated != null ? updated : previous == null ? GallerySnapshot.EMPTY : null;
-            if (BuildVars.LOGS_ENABLED) {
-                FileLog.d("gallery: mode " + mode + (result == null ? " no change" : (result.full ? " full" : " incremental") + ", " + result.rowsRead + " rows read, " + current.size() + " items")
+        queue.postRunnable(() -> b(this, mode, previous, targets, guids));
+    }
+
+    public static void b(GalleryStore owner, int mode, GallerySnapshot previous, Listener[] targets, int[] guids) {
+        final long start = SystemClock.elapsedRealtime();
+        final long cpuStart = SystemClock.currentThreadTimeMillis();
+        GalleryUpdater.Result result = null;
+        try {
+            owner.updater.setNames(names());
+            result = owner.updater.update(mode);
+            owner.incrementalUpdates = owner.updater.isIncremental();
+        } catch (Throwable e) {
+            FileLog.e(e);
+        }
+        final GallerySnapshot updated = result != null ? result.snapshot : owner.updater.snapshot();
+        final GallerySnapshot current = updated != null ? updated : previous == null ? GallerySnapshot.EMPTY : null;
+        if (BuildVars.LOGS_ENABLED) {
+            FileLog.d("gallery: mode " + mode + (result == null ? " no change" : (result.full ? " full" : " incremental") + ", " + result.rowsRead + " rows read, " + current.size() + " items")
                     + " in " + (SystemClock.elapsedRealtime() - start) + " ms, cpu " + (SystemClock.currentThreadTimeMillis() - cpuStart) + " ms");
+        }
+        final boolean changed = current != null && current != previous;
+        final Object[] prepared = new Object[targets.length];
+        if (current != null && (changed || guids.length > 0)) {
+            for (int i = 0; i < targets.length; i++) {
+                try {
+                    prepared[i] = targets[i].onPrepare(previous, current);
+                } catch (Throwable e) {
+                    FileLog.e(e);
+                }
             }
-            final boolean changed = current != null && current != previous;
-            final Object[] prepared = new Object[targets.length];
+        }
+        AndroidUtilities.runOnUIThread(() -> {
+            owner.running = false;
             if (current != null && (changed || guids.length > 0)) {
+                if (updated != null) {
+                    owner.snapshot = current;
+                }
                 for (int i = 0; i < targets.length; i++) {
-                    try {
-                        prepared[i] = targets[i].onPrepare(previous, current);
-                    } catch (Throwable e) {
-                        FileLog.e(e);
+                    if (owner.listeners.contains(targets[i])) {
+                        targets[i].onGalleryUpdate(previous, current, prepared[i], guids);
+                    }
+                }
+                Listener[] now = owner.listeners.toArray(new Listener[0]);
+                for (Listener listener : now) {
+                    if (indexOf(targets, listener) < 0 && owner.listeners.contains(listener)) {
+                        listener.onGalleryUpdate(previous, current, null, guids);
                     }
                 }
             }
-            AndroidUtilities.runOnUIThread(() -> {
-                running = false;
-                if (current != null && (changed || guids.length > 0)) {
-                    if (updated != null) {
-                        snapshot = current;
-                    }
-                    for (int i = 0; i < targets.length; i++) {
-                        // a listener removed meanwhile (its screen closed) is not called
-                        if (listeners.contains(targets[i])) {
-                            targets[i].onGalleryUpdate(previous, current, prepared[i], guids);
-                        }
-                    }
-                    // listeners added while the update ran see the snapshot without a prepare step
-                    final Listener[] now = listeners.toArray(new Listener[0]);
-                    for (Listener listener : now) {
-                        if (indexOf(targets, listener) < 0 && listeners.contains(listener)) {
-                            listener.onGalleryUpdate(previous, current, null, guids);
-                        }
-                    }
-                }
-                runPending();
-            });
+            owner.runPending();
         });
     }
 

@@ -5,10 +5,12 @@ import org.telegram.SQLite.SQLiteDatabase;
 import org.telegram.messenger.MessageObject;
 import org.telegram.messenger.MessagesController;
 import org.telegram.messenger.MessagesStorage;
+import org.telegram.messenger.NotificationCenter;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
 import org.telegram.tgnet.tl.TL_update;
 
 /* loaded from: classes.dex */
@@ -105,7 +107,13 @@ public final /* synthetic */ class to3 implements Runnable {
                 ((MessagesController) obj2).lambda$addToViewsQueue$244((MessageObject) obj);
                 break;
             case Maneuver.TYPE_FORK_LEFT /* 25 */:
-                ((MessagesController.SavedMusicIds) obj2).lambda$load$0((TLObject) obj);
+                MessagesController.SavedMusicIds savedMusicIds = (MessagesController.SavedMusicIds) obj2;
+                savedMusicIds.loading = false;
+                savedMusicIds.loaded = true;
+                if (obj instanceof TL_account.TL_savedMusicIds) {
+                    savedMusicIds.ids.addAll(((TL_account.TL_savedMusicIds) obj).ids);
+                }
+                NotificationCenter.getInstance(savedMusicIds.currentAccount).postNotificationName(NotificationCenter.musicIdsLoaded);
                 break;
             case Maneuver.TYPE_FORK_RIGHT /* 26 */:
                 ((MessagesStorage) obj2).lambda$buildDeferredIndexes$6((SQLiteDatabase) obj);

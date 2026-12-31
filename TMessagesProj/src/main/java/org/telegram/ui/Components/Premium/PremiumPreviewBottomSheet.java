@@ -733,7 +733,6 @@ public class PremiumPreviewBottomSheet extends BottomSheetWithRecyclerListView i
         totalGradientHeight = yOffset;
     }
 
-    @Override
     public static void o0(PremiumPreviewBottomSheet sheet, android.content.DialogInterface dialogInterface) {
         if (sheet.iconTextureView != null) {
             sheet.iconTextureView.setDialogVisible(false);
@@ -741,6 +740,7 @@ public class PremiumPreviewBottomSheet extends BottomSheetWithRecyclerListView i
         sheet.starParticlesView.setPaused(false);
     }
 
+    @Override
     public void show() {
         super.show();
         NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.stopAllHeavyOperations, 4);

@@ -1863,14 +1863,14 @@ public static void i(java.util.Calendar p0, org.telegram.tgnet.TLObject p1, org.
             TLRPC.TL_messages_searchResultsCalendar tL_messages_searchResultsCalendar = (TLRPC.TL_messages_searchResultsCalendar) tLObject;
             int r3 = 0;
             for (int i2 = 0; i2 < tL_messages_searchResultsCalendar.periods.size(); i2++) {
-                calendar.setTimeInMillis(tL_messages_searchResultsCalendar.periods.get(i2).date * 1000);
+                calendar.setTimeInMillis(tL_messages_searchResultsCalendar.periods.get(i2).date * 1000L);
                 int i3 = calendar.get(2) + (calendar.get(1) * 100);
                 SparseArray<PeriodDay> sparseArray = this.messagesByYearMounth.get(i3);
                 if (sparseArray == null) {
                     sparseArray = new SparseArray<>();
                     this.messagesByYearMounth.put(i3, sparseArray);
                 }
-                PeriodDay periodDay = new PeriodDay(this, r3);
+                PeriodDay periodDay = new PeriodDay();
                 periodDay.messageObject = new MessageObject(this.currentAccount, tL_messages_searchResultsCalendar.messages.get(i2), false, false);
                 periodDay.date = (int) (calendar.getTimeInMillis() / 1000);
                 int i4 = this.startOffset + tL_messages_searchResultsCalendar.periods.get(i2).count;
@@ -1889,7 +1889,7 @@ public static void i(java.util.Calendar p0, org.telegram.tgnet.TLObject p1, org.
             int i7 = tL_messages_searchResultsCalendar.min_date;
             this.minDate = i7;
             while (true) {
-                calendar.setTimeInMillis(i7 * 1000);
+                calendar.setTimeInMillis(i7 * 1000L);
                 calendar.set(11, r3);
                 calendar.set(12, r3);
                 calendar.set(13, r3);
@@ -1905,8 +1905,8 @@ public static void i(java.util.Calendar p0, org.telegram.tgnet.TLObject p1, org.
                 }
                 int i9 = calendar.get(5) - 1;
                 if (sparseArray2.get(i9, null) == null) {
-                    PeriodDay periodDay2 = new PeriodDay(this, r3);
-                    periodDay2.hasImage = r3;
+                    PeriodDay periodDay2 = new PeriodDay();
+                    periodDay2.hasImage = false;
                     i = currentTimeMillis;
                     periodDay2.date = (int) (calendar.getTimeInMillis() / 1000);
                     sparseArray2.put(i9, periodDay2);
@@ -1917,12 +1917,12 @@ public static void i(java.util.Calendar p0, org.telegram.tgnet.TLObject p1, org.
                 currentTimeMillis = i;
                 r3 = 0;
             }
-            this.loading = r3;
+            this.loading = false;
             if (tL_messages_searchResultsCalendar.messages.isEmpty()) {
                 this.endReached = true;
             } else {
                 this.lastId = ((TLRPC.Message) w80.i(1, tL_messages_searchResultsCalendar.messages)).id;
-                this.endReached = r3;
+                this.endReached = false;
                 checkLoadNext();
             }
             if (this.isOpened) {

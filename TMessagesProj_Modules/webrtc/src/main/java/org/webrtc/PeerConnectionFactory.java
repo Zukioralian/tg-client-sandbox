@@ -457,6 +457,10 @@ public class PeerConnectionFactory {
         dependencies.getObserver(), dependencies.getSSLCertificateVerifier());
   }
 
+  public static MediaStream a(long factory, String label) {
+    return new MediaStream(PeerConnectionFactoryJni.get().createLocalMediaStream(factory, label));
+  }
+
   public MediaStream createLocalMediaStream(String label) {
     return lifecycleLock.call(
         factory -> new MediaStream(

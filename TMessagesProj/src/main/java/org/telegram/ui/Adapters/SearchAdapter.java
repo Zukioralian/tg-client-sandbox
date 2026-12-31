@@ -246,17 +246,19 @@ public class SearchAdapter extends RecyclerListView.SelectionAdapter {
     }
 
     private void updateSearchResults(int searchReqIdFinal, final ArrayList<Object> users, final ArrayList<CharSequence> names, ArrayList<ContactsController.Contact> unregistredContacts) {
-        AndroidUtilities.runOnUIThread(() -> {
-            if (searchReqIdFinal == searchReqId) {
-                searchResult = users;
-                searchResultNames = names;
-                this.unregistredContacts = unregistredContacts;
-                searchAdapterHelper.mergeResults(users);
-                searchInProgress = false;
-                notifyDataSetChanged();
-                onSearchProgressChanged();
-            }
-        });
+        AndroidUtilities.runOnUIThread(() -> a(this, searchReqIdFinal, users, names, unregistredContacts));
+    }
+
+    public static void a(SearchAdapter owner, int searchReqIdFinal, ArrayList<Object> users, ArrayList<CharSequence> names, ArrayList<ContactsController.Contact> unregistredContacts) {
+        if (searchReqIdFinal == owner.searchReqId) {
+            owner.searchResult = users;
+            owner.searchResultNames = names;
+            owner.unregistredContacts = unregistredContacts;
+            owner.searchAdapterHelper.mergeResults(users);
+            owner.searchInProgress = false;
+            owner.notifyDataSetChanged();
+            owner.onSearchProgressChanged();
+        }
     }
 
     protected void onSearchProgressChanged() {

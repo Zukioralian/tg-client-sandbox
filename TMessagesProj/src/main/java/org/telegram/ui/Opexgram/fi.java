@@ -172,7 +172,7 @@ public abstract class fi {
         int i3 = typedValue.type;
         if (i3 < 28 || i3 > 31) {
             try {
-                colorStateList = aw0.a(resources, resources.getXml(i), theme);
+                colorStateList = androidx.core.content.res.ColorStateListInflaterCompat.createFromXml(resources, resources.getXml(i), theme);
             } catch (Exception e) {
                 Log.w("ResourcesCompat", "Failed to inflate ColorStateList, leaving it to the framework", e);
             }

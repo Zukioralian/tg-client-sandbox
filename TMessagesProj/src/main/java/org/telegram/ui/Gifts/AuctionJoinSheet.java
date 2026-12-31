@@ -804,7 +804,7 @@ public static void D0(org.telegram.ui.Gifts.AuctionJoinSheet p0, java.util.Array
                 ButtonSpan[] buttonSpanArr = (ButtonSpan[]) spanned.getSpans(0, text.length(), ButtonSpan.class);
                 if (buttonSpanArr.length > 0 && (buttonSpan = buttonSpanArr[0]) != null) {
                     x += layout.getPrimaryHorizontal(spanned.getSpanStart(buttonSpan)) + (buttonSpanArr[0].getSize() / 2);
-                    y += layout.getLineTop(layout.getLineForOffset(r4));
+                    y += layout.getLineTop(layout.getLineForOffset(spanned.getSpanStart(buttonSpan)));
                 }
             }
         }
@@ -878,6 +878,9 @@ public static void v0(android.view.View p0) {
     }
 
 
+    public static void lambda$openAuctionTransferAlert$18(Runnable onConfirmed, AlertDialog dialog, int which) {
+        onConfirmed.run();
+    }
 public static void o0(java.lang.Runnable p0, org.telegram.ui.ActionBar.AlertDialog p1, int p2) {
         org.telegram.ui.Gifts.AuctionJoinSheet.lambda$openAuctionTransferAlert$18(p0, p1, p2);
     }

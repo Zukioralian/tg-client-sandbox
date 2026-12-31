@@ -804,64 +804,61 @@ public class BoostDialogs {
         if (messageObject == null || messageObject.messageOwner == null) {
             return;
         }
-        BoostRepository.getGiveawayInfo(messageObject, result -> {
-            final TLRPC.TL_messageMediaGiveaway giveaway;
-            if (messageObject.messageOwner.media instanceof TLRPC.TL_messageMediaGiveawayResults) {
-                TLRPC.TL_messageMediaGiveawayResults giveawayResults = (TLRPC.TL_messageMediaGiveawayResults) messageObject.messageOwner.media;
-                giveaway = new TLRPC.TL_messageMediaGiveaway();
-                giveaway.prize_description = giveawayResults.prize_description;
-                giveaway.months = giveawayResults.months;
-                giveaway.quantity = giveawayResults.winners_count + giveawayResults.unclaimed_count;
-                giveaway.only_new_subscribers = giveawayResults.only_new_subscribers;
-                giveaway.until_date = giveawayResults.until_date;
-                if ((giveawayResults.flags & 32) != 0) {
-                    giveaway.flags |= 32;
-                    giveaway.stars = giveawayResults.stars;
-                }
+        BoostRepository.getGiveawayInfo(messageObject, result -> showGiveawayBulletin(messageObject, result), BoostDialogs::m);
+    }
+
+    private static void showGiveawayBulletin(MessageObject messageObject, TLRPC.payments_GiveawayInfo result) {
+        final TLRPC.TL_messageMediaGiveaway giveaway;
+        if (messageObject.messageOwner.media instanceof TLRPC.TL_messageMediaGiveawayResults) {
+            TLRPC.TL_messageMediaGiveawayResults giveawayResults = (TLRPC.TL_messageMediaGiveawayResults) messageObject.messageOwner.media;
+            giveaway = new TLRPC.TL_messageMediaGiveaway();
+            giveaway.prize_description = giveawayResults.prize_description;
+            giveaway.months = giveawayResults.months;
+            giveaway.quantity = giveawayResults.winners_count + giveawayResults.unclaimed_count;
+            giveaway.only_new_subscribers = giveawayResults.only_new_subscribers;
+            giveaway.until_date = giveawayResults.until_date;
+            if ((giveawayResults.flags & 32) != 0) {
+                giveaway.flags |= 32;
+                giveaway.stars = giveawayResults.stars;
+            }
+        } else {
+            giveaway = (TLRPC.TL_messageMediaGiveaway) messageObject.messageOwner.media;
+        }
+        final long msgDate = messageObject.messageOwner.date * 1000L;
+        BaseFragment fragment = LaunchActivity.getLastFragment();
+        if (fragment == null) {
+            return;
+        }
+        final String fromName = getGiveawayCreatorName(messageObject);
+        final boolean isChannel = isChannel(messageObject);
+        final Bulletin.LottieLayout layout = new Bulletin.LottieLayout(fragment.getParentActivity(), fragment.getResourceProvider());
+
+        if (result instanceof TLRPC.TL_payments_giveawayInfoResults) {
+            layout.setAnimation(R.raw.chats_infotip, 30, 30);
+            layout.textView.setText(LocaleController.getString(R.string.BoostingGiveawayShortStatusEnded));
+        } else if (result instanceof TLRPC.TL_payments_giveawayInfo) {
+            TLRPC.TL_payments_giveawayInfo giveawayInfo = (TLRPC.TL_payments_giveawayInfo) result;
+            if (giveawayInfo.participating) {
+                layout.setAnimation(R.raw.forward, 30, 30);
+                layout.textView.setText(LocaleController.getString(R.string.BoostingGiveawayShortStatusParticipating));
             } else {
-                giveaway = (TLRPC.TL_messageMediaGiveaway) messageObject.messageOwner.media;
-            }
-            final long msgDate = messageObject.messageOwner.date * 1000L;
-            BaseFragment fragment = LaunchActivity.getLastFragment();
-            if (fragment == null) {
-                return;
-            }
-            final String fromName = getGiveawayCreatorName(messageObject);
-            final boolean isChannel = isChannel(messageObject);
-            final Bulletin.LottieLayout layout = new Bulletin.LottieLayout(fragment.getParentActivity(), fragment.getResourceProvider());
-
-            if (result instanceof TLRPC.TL_payments_giveawayInfoResults) {
                 layout.setAnimation(R.raw.chats_infotip, 30, 30);
-                layout.textView.setText(LocaleController.getString(R.string.BoostingGiveawayShortStatusEnded));
-            } else if (result instanceof TLRPC.TL_payments_giveawayInfo) {
-                TLRPC.TL_payments_giveawayInfo giveawayInfo = (TLRPC.TL_payments_giveawayInfo) result;
-                if (giveawayInfo.participating) {
-                    layout.setAnimation(R.raw.forward, 30, 30);
-                    layout.textView.setText(LocaleController.getString(R.string.BoostingGiveawayShortStatusParticipating));
-                } else {
-                    layout.setAnimation(R.raw.chats_infotip, 30, 30);
-                    layout.textView.setText(LocaleController.getString(R.string.BoostingGiveawayShortStatusNotParticipating));
-                }
+                layout.textView.setText(LocaleController.getString(R.string.BoostingGiveawayShortStatusNotParticipating));
             }
+        }
 
-            layout.textView.setSingleLine(false);
-            layout.textView.setMaxLines(2);
-
-            layout.setButton(new Bulletin.UndoButton(fragment.getParentActivity(), true, fragment.getResourceProvider())
-                    .setText(LocaleController.getString(R.string.LearnMore))
-                    .setUndoAction(() -> {
-                        if (result instanceof TLRPC.TL_payments_giveawayInfo) {
-                            TLRPC.TL_payments_giveawayInfo giveawayInfo = (TLRPC.TL_payments_giveawayInfo) result;
-                            showAbout(isChannel, fromName, msgDate, giveawayInfo, giveaway, fragment.getParentActivity(), fragment.getResourceProvider());
-                        } else if (result instanceof TLRPC.TL_payments_giveawayInfoResults) {
-                            TLRPC.TL_payments_giveawayInfoResults giveawayInfoResults = (TLRPC.TL_payments_giveawayInfoResults) result;
-                            showAboutEnd(isChannel, fromName, msgDate, giveawayInfoResults, giveaway, fragment.getParentActivity(), fragment.getResourceProvider());
-                        }
-                    }));
-            Bulletin.make(fragment, layout, Bulletin.DURATION_LONG).show();
-        }, error -> {
-
-        });
+        layout.textView.setSingleLine(false);
+        layout.textView.setMaxLines(2);
+        layout.setButton(new Bulletin.UndoButton(fragment.getParentActivity(), true, fragment.getResourceProvider())
+                .setText(LocaleController.getString(R.string.LearnMore))
+                .setUndoAction(() -> {
+                    if (result instanceof TLRPC.TL_payments_giveawayInfo) {
+                        showAbout(isChannel, fromName, msgDate, (TLRPC.TL_payments_giveawayInfo) result, giveaway, fragment.getParentActivity(), fragment.getResourceProvider());
+                    } else if (result instanceof TLRPC.TL_payments_giveawayInfoResults) {
+                        showAboutEnd(isChannel, fromName, msgDate, (TLRPC.TL_payments_giveawayInfoResults) result, giveaway, fragment.getParentActivity(), fragment.getResourceProvider());
+                    }
+                }));
+        Bulletin.make(fragment, layout, Bulletin.DURATION_LONG).show();
     }
 
     public static void showMoreBoostsNeeded(long dialogId, BottomSheet bottomSheet) {
@@ -942,8 +939,8 @@ public static void m(org.telegram.tgnet.TLRPC.TL_error p0) {
     }
 
 
-public static void y(org.telegram.messenger.MessageObject p0, org.telegram.tgnet.TLRPC.payments_GiveawayInfo p1) {
-        org.telegram.ui.Components.Premium.boosts.BoostDialogs.lambda$showBulletinAbout$26(p0, p1);
+    public static void y(MessageObject messageObject, TLRPC.payments_GiveawayInfo result) {
+        showGiveawayBulletin(messageObject, result);
     }
 
 
@@ -953,52 +950,6 @@ public static void y(org.telegram.messenger.MessageObject p0, org.telegram.tgnet
             bottomSheetParams.transitionFromLeft = true;
             LaunchActivity.getLastFragment().showAsSheet(new BoostsActivity(-chat.id), bottomSheetParams);
         }
-    }
-
-
-    public static /* synthetic */ void lambda$showBulletinAbout$26(MessageObject messageObject, TLRPC.payments_GiveawayInfo payments_giveawayinfo) {
-        TLRPC.TL_messageMediaGiveaway tL_messageMediaGiveaway;
-        TLRPC.MessageMedia messageMedia = messageObject.messageOwner.media;
-        if (messageMedia instanceof TLRPC.TL_messageMediaGiveawayResults) {
-            TLRPC.TL_messageMediaGiveawayResults tL_messageMediaGiveawayResults = (TLRPC.TL_messageMediaGiveawayResults) messageMedia;
-            tL_messageMediaGiveaway = new TLRPC.TL_messageMediaGiveaway();
-            tL_messageMediaGiveaway.prize_description = tL_messageMediaGiveawayResults.prize_description;
-            tL_messageMediaGiveaway.months = tL_messageMediaGiveawayResults.months;
-            tL_messageMediaGiveaway.quantity = tL_messageMediaGiveawayResults.winners_count + tL_messageMediaGiveawayResults.unclaimed_count;
-            tL_messageMediaGiveaway.only_new_subscribers = tL_messageMediaGiveawayResults.only_new_subscribers;
-            tL_messageMediaGiveaway.until_date = tL_messageMediaGiveawayResults.until_date;
-            if ((tL_messageMediaGiveawayResults.flags & 32) != 0) {
-                tL_messageMediaGiveaway.flags |= 32;
-                tL_messageMediaGiveaway.stars = tL_messageMediaGiveawayResults.stars;
-            }
-        } else {
-            tL_messageMediaGiveaway = (TLRPC.TL_messageMediaGiveaway) messageMedia;
-        }
-        TLRPC.TL_messageMediaGiveaway tL_messageMediaGiveaway2 = tL_messageMediaGiveaway;
-        long j = messageObject.messageOwner.date * 1000;
-        BaseFragment lastFragment = LaunchActivity.getLastFragment();
-        if (lastFragment == null) {
-            return;
-        }
-        String giveawayCreatorName = getGiveawayCreatorName(messageObject);
-        boolean isChannel = isChannel(messageObject);
-        Bulletin.LottieLayout lottieLayout = new Bulletin.LottieLayout(lastFragment.getParentActivity(), lastFragment.getResourceProvider());
-        if (payments_giveawayinfo instanceof TLRPC.TL_payments_giveawayInfoResults) {
-            lottieLayout.setAnimation(R.raw.chats_infotip, 30, 30, new String[0]);
-            lottieLayout.textView.setText(LocaleController.getString(R.string.BoostingGiveawayShortStatusEnded));
-        } else if (payments_giveawayinfo instanceof TLRPC.TL_payments_giveawayInfo) {
-            if (((TLRPC.TL_payments_giveawayInfo) payments_giveawayinfo).participating) {
-                lottieLayout.setAnimation(R.raw.forward, 30, 30, new String[0]);
-                lottieLayout.textView.setText(LocaleController.getString(R.string.BoostingGiveawayShortStatusParticipating));
-            } else {
-                lottieLayout.setAnimation(R.raw.chats_infotip, 30, 30, new String[0]);
-                lottieLayout.textView.setText(LocaleController.getString(R.string.BoostingGiveawayShortStatusNotParticipating));
-            }
-        }
-        lottieLayout.textView.setSingleLine(false);
-        lottieLayout.textView.setMaxLines(2);
-        lottieLayout.setButton(new Bulletin.UndoButton(lastFragment.getParentActivity(), true, lastFragment.getResourceProvider()).setText(LocaleController.getString(R.string.LearnMore)).setUndoAction(new az(payments_giveawayinfo, isChannel, giveawayCreatorName, j, tL_messageMediaGiveaway2, lastFragment)));
-        Bulletin.make(lastFragment, lottieLayout, 2750).show();
     }
 
 

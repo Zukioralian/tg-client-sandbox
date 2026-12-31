@@ -2272,36 +2272,42 @@ public class StarsController {
 
             invalidateBalance();
 
-            connectionsManager.sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
-                if (response != null) {
-                    Utilities.stageQueue.postRunnable(() -> {
-                        messagesController.processUpdates((TLRPC.Updates) response, false);
-                    });
-                } else if (error != null) {
-                    messageObject.addPaidReactions((int) -amount, wasChosen, getPeerId());
-                    NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.didUpdateReactions, messageObject.getDialogId(), messageObject.getId(), messageObject.messageOwner.reactions);
+            connectionsManager.sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> b(totalStars, messagesController, response, error, this)));
+        }
 
-                    if ("BALANCE_TOO_LOW".equals(error.text)) {
-                        String name;
-                        if (message.did >= 0) {
-                            TLRPC.User user = chatActivity.getMessagesController().getUser(message.did);
-                            name = UserObject.getForcedFirstName(user);
-                        } else {
-                            TLRPC.Chat chat = chatActivity.getMessagesController().getChat(-message.did);
-                            name = chat == null ? "" : chat.title;
-                        }
-                        Context context = chatActivity.getContext();
-                        if (context == null) context = LaunchActivity.instance;
-                        if (context == null) context = ApplicationLoader.applicationContext;
-                        new StarsIntroActivity.StarsNeededSheet(context, chatActivity.getResourceProvider(), totalStars, StarsIntroActivity.StarsNeededSheet.TYPE_REACTIONS, name, () -> {
-                            sendPaidReaction(messageObject, chatActivity, totalStars, true, true, peer);
-                        }, 0).show();
+        public static void b(long totalStars, MessagesController messagesController, TLObject response, TLRPC.TL_error error, PendingPaidReactions pending) {
+            pending.onCommitResult(response, messagesController, error, totalStars);
+        }
+
+        private void onCommitResult(TLObject response, MessagesController messagesController, TLRPC.TL_error error, long totalStars) {
+            if (response != null) {
+                Utilities.stageQueue.postRunnable(() -> {
+                    messagesController.processUpdates((TLRPC.Updates) response, false);
+                });
+            } else if (error != null) {
+                messageObject.addPaidReactions((int) -amount, wasChosen, getPeerId());
+                NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.didUpdateReactions, messageObject.getDialogId(), messageObject.getId(), messageObject.messageOwner.reactions);
+
+                if ("BALANCE_TOO_LOW".equals(error.text)) {
+                    String name;
+                    if (message.did >= 0) {
+                        TLRPC.User user = chatActivity.getMessagesController().getUser(message.did);
+                        name = UserObject.getForcedFirstName(user);
+                    } else {
+                        TLRPC.Chat chat = chatActivity.getMessagesController().getChat(-message.did);
+                        name = chat == null ? "" : chat.title;
                     }
-
-                    invalidateTransactions(false);
-                    invalidateBalance();
+                    Context context = chatActivity.getContext();
+                    if (context == null) context = LaunchActivity.instance;
+                    if (context == null) context = ApplicationLoader.applicationContext;
+                    new StarsIntroActivity.StarsNeededSheet(context, chatActivity.getResourceProvider(), totalStars, StarsIntroActivity.StarsNeededSheet.TYPE_REACTIONS, name, () -> {
+                        sendPaidReaction(messageObject, chatActivity, totalStars, true, true, peer);
+                    }, 0).show();
                 }
-            }));
+
+                invalidateTransactions(false);
+                invalidateBalance();
+            }
         }
     }
 

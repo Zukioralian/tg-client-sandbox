@@ -677,14 +677,8 @@ public class ManageLinksActivity extends BaseFragment implements NotificationCen
                     req.admin_id = getMessagesController().getInputUser(adminId);
                 }
                 deletingRevokedLinks = true;
-                getConnectionsManager().sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
-                    deletingRevokedLinks = false;
-                    if (error == null) {
-                        DiffCallback callback = saveListState();
-                        revokedInvites.clear();
-                        updateRecyclerViewAnimated(callback);
-                    }
-                }));
+                getConnectionsManager().sendRequest(req, (response, error) ->
+                        AndroidUtilities.runOnUIThread(() -> onRevokedLinksDeleted(error)));
             });
             builder.setNegativeButton(getString(R.string.Cancel), null);
             showDialog(builder.create());
@@ -1850,8 +1844,16 @@ public class ManageLinksActivity extends BaseFragment implements NotificationCen
         }
     }
 
+    private void onRevokedLinksDeleted(TLRPC.TL_error error) {
+        deletingRevokedLinks = false;
+        if (error == null) {
+            DiffCallback callback = saveListState();
+            revokedInvites.clear();
+            updateRecyclerViewAnimated(callback);
+        }
+    }
 
-public static void h(org.telegram.ui.ManageLinksActivity p0, org.telegram.tgnet.TLRPC.TL_error p1) {
-        p0.lambda$createView$6(p1);
+    public static void h(ManageLinksActivity activity, TLRPC.TL_error error) {
+        activity.onRevokedLinksDeleted(error);
     }
 }

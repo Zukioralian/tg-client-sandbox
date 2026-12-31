@@ -3111,6 +3111,49 @@ public class ThemeActivity extends BaseFragment implements NotificationCenter.No
         }
     }
 
+    private void lambda$createView$3(int type, AtomicReference dialogRef, View view) {
+        SharedConfig.setDistanceSystemType(type);
+        this.updateDistance = true;
+        RecyclerListView.Holder holder = (RecyclerListView.Holder) this.listView.findViewHolderForAdapterPosition(this.distanceRow);
+        if (holder != null) {
+            this.listAdapter.onBindViewHolder(holder, this.distanceRow);
+        }
+        ((android.app.Dialog) dialogRef.get()).dismiss();
+    }
+
+    private void lambda$createView$4(int type, AtomicReference dialogRef, View view) {
+        SharedConfig.setSearchEngineType(type);
+        this.updateSearchEngine = true;
+        RecyclerListView.Holder holder = (RecyclerListView.Holder) this.listView.findViewHolderForAdapterPosition(this.searchEngineRow);
+        if (holder != null) {
+            this.listAdapter.onBindViewHolder(holder, this.searchEngineRow);
+        }
+        ((android.app.Dialog) dialogRef.get()).dismiss();
+    }
+
+    private void lambda$createView$5(AtomicReference dialogRef, View view) {
+        SharedConfig.recordViaSco = false;
+        SharedConfig.saveConfig();
+        this.updateRecordViaSco = true;
+        ((android.app.Dialog) dialogRef.get()).dismiss();
+        RecyclerListView.Holder holder = (RecyclerListView.Holder) this.listView.findViewHolderForAdapterPosition(this.bluetoothScoRow);
+        if (holder != null) {
+            this.listAdapter.onBindViewHolder(holder, this.bluetoothScoRow);
+        }
+    }
+
+    private void lambda$createView$7(AtomicReference dialogRef, View view) {
+        PermissionRequest.ensurePermission(R.raw.permission_request_microphone, R.string.PermissionNoBluetoothWithHint, "android.permission.BLUETOOTH_CONNECT", new bf5(this, dialogRef, (byte) 19));
+        SharedConfig.recordViaSco = true;
+        SharedConfig.saveConfig();
+        this.updateRecordViaSco = true;
+        ((android.app.Dialog) dialogRef.get()).dismiss();
+        RecyclerListView.Holder holder = (RecyclerListView.Holder) this.listView.findViewHolderForAdapterPosition(this.bluetoothScoRow);
+        if (holder != null) {
+            this.listAdapter.onBindViewHolder(holder, this.bluetoothScoRow);
+        }
+    }
+
 
 public static void j(org.telegram.ui.ThemeActivity p0, org.telegram.ui.Opexgram.d86 p1, org.telegram.ui.ActionBar.AlertDialog p2, int p3) {
         p0.lambda$createView$10(p1, p2, p3);
@@ -3229,11 +3272,11 @@ public static void i(org.telegram.ui.ThemeActivity p0, android.content.Context p
                     int i6 = Theme.key_listSelector;
                     ThemeBind.selectorBackground(radioColorCell, Theme.createSelectorDrawable(Theme.getColor(i6), 2), null, ThemeBind.of(i6));
                     m.addView(radioColorCell);
-                    radioColorCell.setOnClickListener(new View.OnClickListener(this) { // from class: ue6
-                        public final /* synthetic */ ThemeActivity b;
-
-                        {
-                            this.b = this;
+                    final int selectedDistanceType = i5;
+                    radioColorCell.setOnClickListener(new View.OnClickListener() {
+                        @Override
+                        public void onClick(View view2) {
+                            ThemeActivity.this.lambda$createView$3(selectedDistanceType, atomicReference, view2);
                         }
 
                         @Override // android.view.View.OnClickListener
@@ -3278,11 +3321,11 @@ public static void i(org.telegram.ui.ThemeActivity p0, android.content.Context p
                     int i8 = Theme.key_listSelector;
                     ThemeBind.selectorBackground(radioColorCell2, Theme.createSelectorDrawable(Theme.getColor(i8), 2), null, ThemeBind.of(i8));
                     m2.addView(radioColorCell2);
-                    radioColorCell2.setOnClickListener(new View.OnClickListener(this) { // from class: ue6
-                        public final /* synthetic */ ThemeActivity b;
-
-                        {
-                            this.b = this;
+                    final int selectedSearchEngine = i7;
+                    radioColorCell2.setOnClickListener(new View.OnClickListener() {
+                        @Override
+                        public void onClick(View view2) {
+                            ThemeActivity.this.lambda$createView$4(selectedSearchEngine, atomicReference2, view2);
                         }
 
                         @Override // android.view.View.OnClickListener
@@ -3324,11 +3367,10 @@ public static void i(org.telegram.ui.ThemeActivity p0, android.content.Context p
                 int i11 = Theme.key_listSelector;
                 ThemeBind.selectorBackground(radioColorCell3, Theme.createSelectorDrawable(Theme.getColor(i11), 2), null, ThemeBind.of(i11));
                 m3.addView(radioColorCell3);
-                radioColorCell3.setOnClickListener(new View.OnClickListener(this) { // from class: ve6
-                    public final /* synthetic */ ThemeActivity b;
-
-                    {
-                        this.b = this;
+                radioColorCell3.setOnClickListener(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View view2) {
+                        ThemeActivity.this.lambda$createView$5(atomicReference3, view2);
                     }
 
                     @Override // android.view.View.OnClickListener
@@ -3352,11 +3394,10 @@ public static void i(org.telegram.ui.ThemeActivity p0, android.content.Context p
                 radioColorCell4.setTextAndText2AndValue(LocaleController.getString(R.string.MicrophoneForVoiceMessagesScoIfConnected), LocaleController.getString(R.string.MicrophoneForVoiceMessagesScoHint), SharedConfig.recordViaSco);
                 ThemeBind.selectorBackground(radioColorCell4, Theme.createSelectorDrawable(Theme.getColor(i11), 2), null, ThemeBind.of(i11));
                 m3.addView(radioColorCell4);
-                radioColorCell4.setOnClickListener(new View.OnClickListener(this) { // from class: ve6
-                    public final /* synthetic */ ThemeActivity b;
-
-                    {
-                        this.b = this;
+                radioColorCell4.setOnClickListener(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View view2) {
+                        ThemeActivity.this.lambda$createView$7(atomicReference3, view2);
                     }
 
                     @Override // android.view.View.OnClickListener
@@ -3406,7 +3447,13 @@ public static void i(org.telegram.ui.ThemeActivity p0, android.content.Context p
                 if (getParentActivity() != null) {
                     AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
                     builder.setTitle(LocaleController.getString("SortBy", R.string.SortBy));
-                    builder.setItems(new CharSequence[]{LocaleController.getString("Default", R.string.Default), LocaleController.getString("SortFirstName", R.string.SortFirstName), LocaleController.getString("SortLastName", R.string.SortLastName)}, new t34(b, i, this));
+                    builder.setItems(new CharSequence[]{LocaleController.getString("Default", R.string.Default), LocaleController.getString("SortFirstName", R.string.SortFirstName), LocaleController.getString("SortLastName", R.string.SortLastName)}, (dialog, which) -> {
+                        SharedPreferences settings = MessagesController.getGlobalMainSettings();
+                        settings.edit().putInt("sortContactsBy", which).commit();
+                        if (listAdapter != null) {
+                            listAdapter.notifyItemChanged(i);
+                        }
+                    });
                     builder.setNegativeButton(LocaleController.getString("Cancel", R.string.Cancel), null);
                     showDialog(builder.create());
                     return;
