@@ -33,7 +33,7 @@ public final class qj4 extends FrameLayout implements Theme.Colorable {
         super(context);
         this.a = resourcesProvider;
         setWillNotDraw(false);
-        View checkBox2 = new CheckBox2(context, 21, resourcesProvider);
+        CheckBox2 checkBox2 = new CheckBox2(context, 21, resourcesProvider);
         this.b = checkBox2;
         checkBox2.setDrawUnchecked(true);
         checkBox2.setDrawBackgroundAsArc(10);
@@ -117,7 +117,7 @@ public final class qj4 extends FrameLayout implements Theme.Colorable {
         b();
         ImageView imageView = this.c;
         if (imageView.getBackground() instanceof SettingsActivity.SettingCell.Background) {
-            imageView.getBackground().updateColors();
+            ((SettingsActivity.SettingCell.Background) imageView.getBackground()).updateColors();
         }
         int i = Theme.key_windowBackgroundWhiteBlackText;
         Theme.ResourcesProvider resourcesProvider = this.a;

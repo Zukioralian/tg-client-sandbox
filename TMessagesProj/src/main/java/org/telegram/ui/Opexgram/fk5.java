@@ -26,7 +26,7 @@ public final class fk5 extends FrameLayout {
     public fk5(Context context, Theme.ResourcesProvider resourcesProvider) {
         super(context);
         this.a = resourcesProvider;
-        View backupImageView = new BackupImageView(context);
+        BackupImageView backupImageView = new BackupImageView(context);
         this.b = backupImageView;
         addView(backupImageView, LayoutHelper.createFrame(44, 44.0f, 19, 15.0f, 0.0f, 0.0f, 0.0f));
         LinearLayout linearLayout = new LinearLayout(context);

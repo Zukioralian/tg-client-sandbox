@@ -154,12 +154,25 @@ public class MediaStream {
     return lifecycleLock.getNativePointer();
   }
 
+  public static Boolean lambda$removeMediaStreamTrack$12(long nativeTrack, long ptr) {
+    return ptr == nativeTrack;
+  }
+
+  public static Boolean lambda$removeTrack$8(long nativeStream, long nativeTrack) {
+    return MediaStreamJni.get().removeVideoTrack(nativeStream, nativeTrack);
+  }
+
+  public static Boolean lambda$removeTrack$6(long nativeStream, long nativeTrack) {
+    return MediaStreamJni.get().removeAudioTrack(nativeStream, nativeTrack);
+  }
+
   private static void removeMediaStreamTrack(
       List<? extends MediaStreamTrack> tracks, long nativeTrack) {
     final Iterator<? extends MediaStreamTrack> it = tracks.iterator();
     while (it.hasNext()) {
       MediaStreamTrack track = it.next();
-      if (track.lifecycleLock.callOrDefault(ptr -> ptr == nativeTrack, false)) {
+      if (track.lifecycleLock.callOrDefault(
+          ptr -> lambda$removeMediaStreamTrack$12(nativeTrack, ptr), false)) {
         track.dispose();
         it.remove();
         return;

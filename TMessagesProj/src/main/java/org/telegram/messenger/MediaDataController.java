@@ -11831,12 +11831,12 @@ public class MediaDataController extends BaseController {
         markSetUninstalling(stickerSet.id, false);
     }
 
-    public /* synthetic */ void lambda$verifyAnimatedStickerMessageInternal$70(String name, TLObject response, TLRPC.TL_error error) {
+    public static void U2(MediaDataController owner, String name, TLObject response, TLRPC.TL_error error) {
         AndroidUtilities.runOnUIThread(() -> {
-            ArrayList<TLRPC.Message> messages = verifyingMessages.get(name);
+            ArrayList<TLRPC.Message> messages = owner.verifyingMessages.get(name);
             if (response != null) {
                 TLRPC.TL_messages_stickerSet set = (TLRPC.TL_messages_stickerSet) response;
-                storeTempStickerSet(set);
+                owner.storeTempStickerSet(set);
                 for (TLRPC.Message message : messages) {
                     TLRPC.Document document = MessageObject.getDocument(message);
                     for (TLRPC.Document sticker : set.documents) {
@@ -11854,14 +11854,14 @@ public class MediaDataController extends BaseController {
                     message.stickerVerified = 2;
                 }
             }
-            getNotificationCenter().postNotificationName(NotificationCenter.didVerifyMessagesStickers, messages);
-            getMessagesStorage().updateMessageVerifyFlags(messages);
+            owner.getNotificationCenter().postNotificationName(NotificationCenter.didVerifyMessagesStickers, messages);
+            owner.getMessagesStorage().updateMessageVerifyFlags(messages);
         });
     }
 
-    public /* synthetic */ void lambda$fetchStickerSetInternal$42(String key, TLObject response, TLRPC.TL_error error) {
+    public static void T(MediaDataController owner, String key, TLObject response, TLRPC.TL_error error) {
         AndroidUtilities.runOnUIThread(() -> {
-            ArrayList<Utilities.Callback2<Boolean, TLRPC.TL_messages_stickerSet>> callbacks = loadingStickerSets.get(key);
+            ArrayList<Utilities.Callback2<Boolean, TLRPC.TL_messages_stickerSet>> callbacks = owner.loadingStickerSets.get(key);
             if (callbacks != null) {
                 for (Utilities.Callback2<Boolean, TLRPC.TL_messages_stickerSet> callback : callbacks) {
                     if (response != null) {
@@ -11871,30 +11871,30 @@ public class MediaDataController extends BaseController {
                     }
                 }
             }
-            loadingStickerSets.remove(key);
+            owner.loadingStickerSets.remove(key);
         });
     }
 
-    public /* synthetic */ void lambda$loadGroupStickerSet$45(TLRPC.TL_messages_stickerSet set) {
-        groupStickerSets.put(set.set.id, set);
-        getNotificationCenter().postNotificationName(NotificationCenter.groupStickersDidLoad, set.set.id, set);
+    public static void M0(MediaDataController owner, TLRPC.TL_messages_stickerSet set) {
+        owner.groupStickerSets.put(set.set.id, set);
+        owner.getNotificationCenter().postNotificationName(NotificationCenter.groupStickersDidLoad, set.set.id, set);
     }
 
-    public /* synthetic */ void lambda$loadGroupStickerSet$43(TLRPC.TL_messages_stickerSet set) {
-        groupStickerSets.put(set.set.id, set);
-        getNotificationCenter().postNotificationName(NotificationCenter.groupStickersDidLoad, set.set.id, set);
+    public static void P(MediaDataController owner, TLRPC.TL_messages_stickerSet set) {
+        owner.groupStickerSets.put(set.set.id, set);
+        owner.getNotificationCenter().postNotificationName(NotificationCenter.groupStickersDidLoad, set.set.id, set);
     }
 
-    public /* synthetic */ void lambda$replaceStickerSet$28(TLRPC.TL_messages_stickerSet set) {
-        LongSparseArray<TLRPC.Document> stickersById = getStickerByIds(TYPE_EMOJI);
+    public static void U1(MediaDataController owner, TLRPC.TL_messages_stickerSet set) {
+        LongSparseArray<TLRPC.Document> stickersById = owner.getStickerByIds(TYPE_EMOJI);
         for (TLRPC.Document document : set.documents) {
             stickersById.put(document.id, document);
         }
     }
 
-    public /* synthetic */ void lambda$putSetToCache$47(TLRPC.TL_messages_stickerSet set) {
+    public static void Q2(MediaDataController owner, TLRPC.TL_messages_stickerSet set) {
         try {
-            SQLiteDatabase database = getMessagesStorage().getDatabase();
+            SQLiteDatabase database = owner.getMessagesStorage().getDatabase();
             SQLitePreparedStatement state = database.executeFast("REPLACE INTO web_recent_v3 VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
             state.requery();
             state.bindString(1, "s_" + set.set.id);
@@ -11917,9 +11917,9 @@ public class MediaDataController extends BaseController {
         }
     }
 
-    public /* synthetic */ void lambda$saveStickerSetIntoCache$40(TLRPC.TL_messages_stickerSet set) {
+    public static void n2(MediaDataController owner, TLRPC.TL_messages_stickerSet set) {
         try {
-            SQLitePreparedStatement state = getMessagesStorage().getDatabase().executeFast("REPLACE INTO stickersets2 VALUES(?, ?, ?, ?, ?)");
+            SQLitePreparedStatement state = owner.getMessagesStorage().getDatabase().executeFast("REPLACE INTO stickersets2 VALUES(?, ?, ?, ?, ?)");
             state.requery();
             NativeByteBuffer data = new NativeByteBuffer(set.getObjectSize());
             set.serializeToStream(data);
@@ -11934,6 +11934,18 @@ public class MediaDataController extends BaseController {
         } catch (Exception e) {
             FileLog.e(e);
         }
+    }
+
+    public static void L1(MediaDataController owner, long dialogId, long topicId, int[] counts) {
+        owner.getNotificationCenter().postNotificationName(NotificationCenter.mediaCountsDidLoad, dialogId, topicId, counts);
+    }
+
+    public static void M3(MediaDataController owner, long dialogId, long topicId, int[] counts) {
+        owner.getNotificationCenter().postNotificationName(NotificationCenter.mediaCountsDidLoad, dialogId, topicId, counts);
+    }
+
+    public static void b1(MediaDataController owner, long dialogId, long topicId, int[] counts) {
+        owner.getNotificationCenter().postNotificationName(NotificationCenter.mediaCountsDidLoad, dialogId, topicId, counts);
     }
 
     public /* synthetic */ void lambda$loadBotKeyboard$197(TLRPC.Message message, MessagesStorage.TopicKey topicKey) {

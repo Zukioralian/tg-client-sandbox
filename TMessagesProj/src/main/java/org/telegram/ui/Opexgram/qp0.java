@@ -2,6 +2,7 @@ package org.telegram.ui.Opexgram;
 import org.telegram.messenger.FileLoader;
 import org.telegram.messenger.FileLog;
 import org.telegram.messenger.ImageLocation;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
 public final /* synthetic */ class qp0 implements Runnable {
@@ -33,15 +34,15 @@ public final /* synthetic */ class qp0 implements Runnable {
                 rp0 rp0Var = this.c;
                 if (!sp0Var.z) {
                     try {
-                        TLRPC.PhotoSize photoSize = rp0Var.b;
+                        TLObject media = rp0Var.b;
                         byte b = 1;
                         byte b2 = 0;
-                        if (photoSize instanceof TLRPC.Document) {
+                        if (media instanceof TLRPC.Document) {
                             FileLoader.getInstance(sp0Var.a).loadFile((TLRPC.Document) rp0Var.b, rp0Var.d, 0, 1);
-                        } else if (!(photoSize instanceof TLRPC.PhotoSize) || (photo = rp0Var.c) == null) {
+                        } else if (!(media instanceof TLRPC.PhotoSize) || (photo = rp0Var.c) == null) {
                             sp0Var.h(new qp0(sp0Var, rp0Var, b));
                         } else {
-                            ImageLocation forPhoto = ImageLocation.getForPhoto(photoSize, photo);
+                            ImageLocation forPhoto = ImageLocation.getForPhoto((TLRPC.PhotoSize) media, photo);
                             if (forPhoto == null) {
                                 sp0Var.h(new qp0(sp0Var, rp0Var, b2));
                             } else {

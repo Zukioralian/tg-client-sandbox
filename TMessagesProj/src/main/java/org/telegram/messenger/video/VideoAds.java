@@ -204,6 +204,10 @@ public static VideoAds make(
 
     private int requestId;
     private boolean loading, loaded;
+    public static void a(VideoAds ads, TLObject response, TLRPC.TL_error error) {
+        AndroidUtilities.runOnUIThread(new os6(ads, response, (byte) 5));
+    }
+
     private void load() {
         if (loading || loaded) return;
 

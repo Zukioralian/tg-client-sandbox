@@ -553,6 +553,10 @@ public class ChatThemeController extends BaseController {
         clearWallpaper(dialogId, notify, false);
     }
 
+    public static void i(TLObject response, TLRPC.TL_error error) {
+        // Clearing a wallpaper is fire-and-forget.
+    }
+
     public void clearWallpaper(long dialogId, boolean notify, boolean onlyRevert) {
         TLRPC.TL_messages_setChatWallPaper req = new TLRPC.TL_messages_setChatWallPaper();
         if (dialogId >= 0) {

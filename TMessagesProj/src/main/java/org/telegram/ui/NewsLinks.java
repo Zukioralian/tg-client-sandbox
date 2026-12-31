@@ -114,6 +114,22 @@ public class NewsLinks {
         links.fragment.presentFragment(ChatActivity.of(user.id));
     }
 
+    public static void B(NewsLinks owner, TLRPC.TL_bankCardOpenUrl url) {
+        owner.lambda$showCardMenu$32(url);
+    }
+
+    public static void c0(NewsLinks owner, boolean isMail, String text, boolean isHashtag) {
+        owner.lambda$showLinkMenu$6(isMail, text, isHashtag);
+    }
+
+    public static void K(NewsLinks owner, ItemOptions options, long dialogId, TLRPC.TL_messageEntityFormattedDate date, ArrayList<MessageObject> messages, ScrimOptions dialog) {
+        owner.lambda$showDateMenu$23(options, dialogId, date, messages, dialog);
+    }
+
+    public static void m(NewsLinks owner, ArrayList<MessageObject> messages, long dialogId, ScrimOptions dialog, boolean notify, int scheduleDate, int repeatPeriod) {
+        owner.lambda$showDateMenu$22(messages, dialogId, dialog, notify, scheduleDate, repeatPeriod);
+    }
+
     public static void addToExistingContact(Utilities.Callback<Boolean> callback) {
         callback.run(false);
     }
@@ -233,6 +249,17 @@ public class NewsLinks {
         }
         span.copyToClipboard();
         BulletinFactory.of(fragment).createCopyBulletin(getString(R.string.TextCopied)).show();
+    }
+
+    private /* synthetic */ void lambda$showLinkMenu$6(boolean isMail, String text, boolean isHashtag) {
+        AndroidUtilities.addToClipboard(isMail ? text.substring(7) : text);
+        if (text.startsWith("@")) {
+            of4.w(BulletinFactory.of(fragment), R.string.UsernameCopied);
+        } else if (isHashtag) {
+            of4.w(BulletinFactory.of(fragment), R.string.HashtagCopied);
+        } else {
+            BulletinFactory.of(fragment).createCopyLinkBulletin().show();
+        }
     }
 
     /** The link shimmers while what it opens loads, as in a chat. */
@@ -364,16 +391,8 @@ public class NewsLinks {
             });
         }
 
-        options.add(R.drawable.msg_copy, getString(isHashtag ? R.string.CopyHashtag : isMail ? R.string.CopyMail : R.string.CopyLink), () -> {
-            AndroidUtilities.addToClipboard(isMail ? str.substring("mailto:".length()) : str);
-            if (str.startsWith("@")) {
-                BulletinFactory.of(fragment).createCopyBulletin(getString(R.string.UsernameCopied)).show();
-            } else if (isHashtag) {
-                BulletinFactory.of(fragment).createCopyBulletin(getString(R.string.HashtagCopied)).show();
-            } else {
-                BulletinFactory.of(fragment).createCopyLinkBulletin().show();
-            }
-        });
+        options.add(R.drawable.msg_copy, getString(isHashtag ? R.string.CopyHashtag : isMail ? R.string.CopyMail : R.string.CopyLink),
+                new k80(this, isMail, str, isHashtag));
 
         if (inAppBrowser && !isHashtag && !isMail && !str.startsWith("tg:") && fragment.getFragmentView() instanceof android.widget.FrameLayout) {
             options.add(R.drawable.outline_saved_24, getString(R.string.WebBookmarkAdd), () -> {
@@ -478,6 +497,26 @@ public class NewsLinks {
         progress.init();
     }
 
+    private /* synthetic */ void lambda$showDateMenu$21(long dialogId) {
+        BulletinFactory.createForwardedBulletin(fragment.getContext(), fragment, null, 1, dialogId, 1,
+                Theme.getColor(Theme.key_undo_background, resourcesProvider), Theme.getColor(Theme.key_undo_infoColor, resourcesProvider),
+                Bulletin.DURATION_PROLONG, true, null, null).allowBlur().show(true);
+    }
+
+    private /* synthetic */ void lambda$showDateMenu$22(ArrayList<MessageObject> messages, long dialogId, ScrimOptions dialog, boolean notify, int scheduleDate, int repeatPeriod) {
+        if (notify) {
+            SendMessagesHelper.getInstance(currentAccount()).sendMessage(messages, dialogId, false, false, true, scheduleDate, 0, null, -1, 0L, 0L, null);
+            AndroidUtilities.runOnUIThread(() -> lambda$showDateMenu$21(dialogId), 400L);
+            dialog.dismiss();
+        }
+    }
+
+    private /* synthetic */ void lambda$showDateMenu$23(ItemOptions options, long dialogId, TLRPC.TL_messageEntityFormattedDate date, ArrayList<MessageObject> messages, ScrimOptions dialog) {
+        options.dontDismiss();
+        AlertsCreator.createScheduleDatePickerDialog(fragment.getContext(), null, dialogId, date.date, true,
+                new tb(this, messages, dialogId, dialog, (byte) 6), dialog::dismiss);
+    }
+
     /** As ChatActivity.didLongPressFormattedDate; the reminder forwards the post (its album) to Saved Messages. */
     private void showDateMenu(LinkSpanDrawable.LinksTextView view, MessageObject message, ArrayList<MessageObject> album, CharacterStyle span, TLRPC.TL_messageEntityFormattedDate entity) {
         if (entity == null || message == null) return;
@@ -506,21 +545,8 @@ public class NewsLinks {
             AndroidUtilities.createCalendarEvent(fragment.getParentActivity(), entity.date * 1000L, title, description, !entity.long_time && !entity.short_time);
             dialog.dismiss();
         });
-        options.add(R.drawable.msg_notifications, getString(R.string.RelativeDateMenuSetAReminder), () -> {
-            options.dontDismiss();
-            AlertsCreator.createScheduleDatePickerDialog(fragment.getContext(), null, selfDialogId, entity.date, true, (notify, scheduleDate, scheduleRepeatPeriod) -> {
-                if (notify) {
-                    SendMessagesHelper.getInstance(currentAccount()).sendMessage(messages, selfDialogId, false, false, true, scheduleDate, 0, null, -1, 0, 0, null);
-                    AndroidUtilities.runOnUIThread(() -> {
-                        final Bulletin bulletin = BulletinFactory.createForwardedBulletin(fragment.getContext(), fragment, null, 1, selfDialogId, 1,
-                            Theme.getColor(Theme.key_undo_background, resourcesProvider), Theme.getColor(Theme.key_undo_infoColor, resourcesProvider),
-                            Bulletin.DURATION_PROLONG, true, null, null);
-                        bulletin.allowBlur().show(true);
-                    }, 400);
-                    dialog.dismiss();
-                }
-            }, dialog::dismiss);
-        });
+        options.add(R.drawable.msg_notifications, getString(R.string.RelativeDateMenuSetAReminder),
+                new gg0(this, options, selfDialogId, entity, messages, dialog, (byte) 3));
 
         SpannableString s = new SpannableString(formattedDate);
         s.setSpan(span, 0, s.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
@@ -583,6 +609,10 @@ public class NewsLinks {
         if (progress != null) progress.end();
         user[0] = w != null && w.user_id != 0 ? controller().getUser(w.user_id) : null;
         show.run();
+    }
+
+    private /* synthetic */ void lambda$showCardMenu$32(TLRPC.TL_bankCardOpenUrl url) {
+        Browser.openUrl(fragment.getContext(), url.url, true, false);
     }
 
     /** As ChatActivity.didLongPressCard. */

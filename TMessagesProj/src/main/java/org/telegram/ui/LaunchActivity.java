@@ -3177,14 +3177,8 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
                             boolean finalIsNew = isNew;
                             long finalPush_chat_id = push_chat_id;
                             long finalPush_topic_id = push_topic_id;
-                            MessagesController.getInstance(currentAccount).getTopicsController().loadTopic(push_chat_id, push_topic_id, () -> {
-                                TLRPC.TL_forumTopic loadedTopic = MessagesController.getInstance(currentAccount).getTopicsController().findTopic(finalPush_chat_id, finalPush_topic_id);
-                                FileLog.d("LaunchActivity openForum after load " + finalPush_chat_id + " " + finalPush_topic_id + " TL_forumTopic " + loadedTopic);
-                                if (actionBarLayout != null) {
-                                    ForumUtilities.applyTopic(fragment, MessagesStorage.TopicKey.of(-finalPush_chat_id, finalPush_topic_id));
-                                    getActionBarLayout().presentFragment(fragment);
-                                }
-                            });
+                            MessagesController.getInstance(currentAccount).getTopicsController().loadTopic(push_chat_id, push_topic_id,
+                                    () -> lambda$handleIntent$15(finalPush_chat_id, finalPush_topic_id, fragment));
                             return true;
                         }
                     }
@@ -3349,10 +3343,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
                 final ContactsActivity contactsFragment = new ContactsActivity(args);
                 contactsFragment.setInitialSearchString(callSearchQuery);
                 final boolean videoCall = videoCallUser;
-                contactsFragment.setDelegate((user, param, activity) -> {
-                    final TLRPC.UserFull userFull = MessagesController.getInstance(currentAccount).getUserFull(user.id);
-                    VoIPHelper.startCall(user, videoCall, userFull != null && userFull.video_calls_available, LaunchActivity.this, userFull, AccountInstance.getInstance(intentAccount[0]));
-                });
+                contactsFragment.setDelegate((user, param, activity) -> lambda$handleIntent$22(videoCall, intentAccount, user, param, activity));
                 getActionBarLayout().presentFragment(new INavigationLayout.NavigationParams(contactsFragment).setRemoveLast(actionBarLayout.getLastFragment() instanceof ContactsActivity));
                 if (AndroidUtilities.isTablet()) {
                     actionBarLayout.rebuildFragments(INavigationLayout.REBUILD_FLAG_REBUILD_LAST);
@@ -3415,16 +3406,8 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
                     final AlertDialog newContactAlertDialog = new AlertDialog.Builder(lastFragment.getParentActivity())
                             .setTitle(LocaleController.getString(R.string.NewContactAlertTitle))
                             .setMessage(AndroidUtilities.replaceTags(LocaleController.formatString("NewContactAlertMessage", R.string.NewContactAlertMessage, PhoneFormat.getInstance().format(finalNewContactPhone))))
-                            .setPositiveButton(LocaleController.getString(R.string.NewContactAlertButton), (d, i) -> {
-                                final NewContactBottomSheet fragment = new NewContactBottomSheet(lastFragment, this);
-                                fragment.setInitialPhoneNumber(finalNewContactPhone, false);
-                                if (finalNewContactName != null) {
-                                    final String[] names = finalNewContactName.split(" ", 2);
-                                    fragment.setInitialName(names[0], names.length > 1 ? names[1] : null);
-                                }
-                                fragment.show();
-                                //lastFragment.presentFragment(fragment);
-                            })
+                            .setPositiveButton(LocaleController.getString(R.string.NewContactAlertButton), (d, i) ->
+                                    lambda$handleIntent$27(lastFragment, finalNewContactPhone, finalNewContactName, d, i))
                             .setNegativeButton(LocaleController.getString(R.string.Cancel), null)
                             .create();
                     lastFragment.showDialog(newContactAlertDialog);
@@ -3888,89 +3871,8 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
         if (content == null) return;
         final TLRPC.TL_messages_checkHistoryImport req = new TLRPC.TL_messages_checkHistoryImport();
         req.import_head = content;
-        requestId[0] = ConnectionsManager.getInstance(intentAccount).sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
-            if (!LaunchActivity.this.isFinishing()) {
-                if (response != null && actionBarLayout != null) {
-                    final TLRPC.TL_messages_historyImportParsed res = (TLRPC.TL_messages_historyImportParsed) response;
-                    Bundle args = new Bundle();
-                    args.putBoolean("onlySelect", true);
-                    args.putString("importTitle", res.title);
-
-                    args.putBoolean("allowSwitchAccount", true);
-                    if (res.pm) {
-                        args.putInt("dialogsType", DialogsActivity.DIALOGS_TYPE_IMPORT_HISTORY_USERS);
-                    } else if (res.group) {
-                        args.putInt("dialogsType", DialogsActivity.DIALOGS_TYPE_IMPORT_HISTORY_GROUPS);
-                    } else {
-                        String uri = importUri.toString();
-                        Set<String> uris = MessagesController.getInstance(intentAccount).config.exportPrivateUri.get();
-                        boolean ok = false;
-                        for (String u : uris) {
-                            if (uri.contains(u)) {
-                                args.putInt("dialogsType", DialogsActivity.DIALOGS_TYPE_IMPORT_HISTORY_USERS);
-                                ok = true;
-                                break;
-                            }
-                        }
-                        if (!ok) {
-                            uris = MessagesController.getInstance(intentAccount).config.exportGroupUri.get();
-                            for (String u : uris) {
-                                if (uri.contains(u)) {
-                                    args.putInt("dialogsType", DialogsActivity.DIALOGS_TYPE_IMPORT_HISTORY_GROUPS);
-                                    ok = true;
-                                    break;
-                                }
-                            }
-                            if (!ok) {
-                                args.putInt("dialogsType", DialogsActivity.DIALOGS_TYPE_IMPORT_HISTORY);
-                            }
-                        }
-                    }
-
-                    if (SecretMediaViewer.hasInstance() && SecretMediaViewer.getInstance().isVisible()) {
-                        SecretMediaViewer.getInstance().closePhoto(false, false);
-                    } else if (PhotoViewer.hasInstance() && PhotoViewer.getInstance().isVisible()) {
-                        PhotoViewer.getInstance().closePhoto(false, true);
-                    } else if (ArticleViewer.hasInstance() && ArticleViewer.getInstance().isVisible()) {
-                        ArticleViewer.getInstance().close(false, true);
-                    }
-                    StoryRecorder.destroyInstance();
-                    if (GroupCallActivity.groupCallInstance != null) {
-                        GroupCallActivity.groupCallInstance.dismiss();
-                    }
-                    if (RtmpStreamActivity.instance != null) {
-                        RtmpStreamActivity.instance.dismiss();
-                    }
-
-                    if (AndroidUtilities.isTablet()) {
-                        actionBarLayout.rebuildFragments(INavigationLayout.REBUILD_FLAG_REBUILD_LAST);
-                        rightActionBarLayout.rebuildFragments(INavigationLayout.REBUILD_FLAG_REBUILD_LAST);
-                    }
-
-                    DialogsActivity fragment = new DialogsActivity(args);
-                    fragment.setDelegate(this);
-                    final boolean removeLast;
-                    if (AndroidUtilities.isTablet()) {
-                        removeLast = !layersActionBarLayout.getFragmentStack().isEmpty() && layersActionBarLayout.getFragmentStack().get(layersActionBarLayout.getFragmentStack().size() - 1) instanceof MainTabsActivity;
-                    } else {
-                        removeLast = actionBarLayout.getFragmentStack().size() > 1 && actionBarLayout.getFragmentStack().get(actionBarLayout.getFragmentStack().size() - 1) instanceof MainTabsActivity;
-                    }
-                    getActionBarLayout().presentFragment(fragment, removeLast, false, true, false);
-                } else {
-                    if (documentsUrisArray == null) {
-                        documentsUrisArray = new ArrayList<>();
-                    }
-                    documentsUrisArray.add(0, exportingChatUri);
-                    exportingChatUri = null;
-                    openDialogsToSend(true);
-                }
-                try {
-                    progressDialog.dismiss();
-                } catch (Exception e) {
-                    FileLog.e(e);
-                }
-            }
-        }, ConnectionsManager.RequestFlagFailOnServerErrors));
+        requestId[0] = ConnectionsManager.getInstance(intentAccount).sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(
+                () -> lambda$runImportRequest$34(response, importUri, intentAccount, progressDialog), ConnectionsManager.RequestFlagFailOnServerErrors));
         final Runnable cancelRunnableFinal = cancelRunnable;
         progressDialog.setOnCancelListener(dialog -> {
             ConnectionsManager.getInstance(intentAccount).cancelRequest(requestId[0], true);
@@ -4344,41 +4246,8 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
         } else if (folderSlug != null) {
             TL_chatlists.TL_chatlists_checkChatlistInvite req = new TL_chatlists.TL_chatlists_checkChatlistInvite();
             req.slug = folderSlug;
-            requestId[0] = ConnectionsManager.getInstance(intentAccount).sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
-                BaseFragment fragment = mainFragmentsStack.get(mainFragmentsStack.size() - 1);
-                if (response instanceof TL_chatlists.chatlist_ChatlistInvite) {
-                    TL_chatlists.chatlist_ChatlistInvite inv = (TL_chatlists.chatlist_ChatlistInvite) response;
-                    ArrayList<TLRPC.Chat> chats = null;
-                    ArrayList<TLRPC.User> users = null;
-                    if (inv instanceof TL_chatlists.TL_chatlists_chatlistInvite) {
-                        chats = ((TL_chatlists.TL_chatlists_chatlistInvite) inv).chats;
-                        users = ((TL_chatlists.TL_chatlists_chatlistInvite) inv).users;
-                    } else if (inv instanceof TL_chatlists.TL_chatlists_chatlistInviteAlready) {
-                        chats = ((TL_chatlists.TL_chatlists_chatlistInviteAlready) inv).chats;
-                        users = ((TL_chatlists.TL_chatlists_chatlistInviteAlready) inv).users;
-                    }
-                    MessagesController.getInstance(intentAccount).putChats(chats, false);
-                    MessagesController.getInstance(intentAccount).putUsers(users, false);
-                    if (!(inv instanceof TL_chatlists.TL_chatlists_chatlistInvite && ((TL_chatlists.TL_chatlists_chatlistInvite) inv).peers.isEmpty())) {
-                        final FolderBottomSheet sheet = new FolderBottomSheet(fragment, folderSlug, inv);
-                        if (fragment != null) {
-                            fragment.showDialog(sheet);
-                        } else {
-                            sheet.show();
-                        }
-                    } else {
-                        BulletinFactory.of(fragment).createErrorBulletin(LocaleController.getString(R.string.NoFolderFound)).show();
-                    }
-                } else {
-                    BulletinFactory.of(fragment).createErrorBulletin(LocaleController.getString(R.string.NoFolderFound)).show();
-                }
-
-                try {
-                    dismissLoading.run();
-                } catch (Exception e) {
-                    FileLog.e(e);
-                }
-            }));
+            requestId[0] = ConnectionsManager.getInstance(intentAccount).sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(
+                    () -> lambda$runLinkRequest$54(response, intentAccount, folderSlug, dismissLoading)));
         } else if (stargiftPreviewSlug != null) {
             requestId[0] = GiftAuctionController.getInstance(currentAccount).requestGiftAuctionBySlug(stargiftPreviewSlug, (res, err) -> {
                 if (err != null) {
@@ -5306,45 +5175,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
                     } else {
                         updates = null;
                     }
-                    AndroidUtilities.runOnUIThread(() -> {
-                        if (!LaunchActivity.this.isFinishing()) {
-                            try {
-                                dismissLoading.run();
-                            } catch (Exception e) {
-                                FileLog.e(e);
-                            }
-                            if (error == null) {
-                                if (actionBarLayout != null) {
-                                    if (updates != null && !updates.chats.isEmpty()) {
-                                        TLRPC.Chat chat = updates.chats.get(0);
-                                        chat.left = false;
-                                        chat.kicked = false;
-                                        MessagesController.getInstance(intentAccount).putUsers(updates.users, false);
-                                        MessagesController.getInstance(intentAccount).putChats(updates.chats, false);
-                                        Bundle args = new Bundle();
-                                        args.putLong("chat_id", chat.id);
-                                        if (mainFragmentsStack.isEmpty() || MessagesController.getInstance(intentAccount).checkCanOpenChat(args, mainFragmentsStack.get(mainFragmentsStack.size() - 1))) {
-                                            ChatActivity fragment = new ChatActivity(args);
-                                            NotificationCenter.getInstance(intentAccount).postNotificationName(NotificationCenter.closeChats);
-                                            getActionBarLayout().presentFragment(fragment, false, true, true, false);
-                                        }
-                                    }
-                                }
-                            } else {
-                                AlertDialog.Builder builder = new AlertDialog.Builder(LaunchActivity.this);
-                                builder.setTitle(LocaleController.getString(R.string.AppName));
-                                if (error.text.startsWith("FLOOD_WAIT")) {
-                                    builder.setMessage(LocaleController.getString(R.string.FloodWait));
-                                } else if (error.text.equals("USERS_TOO_MUCH")) {
-                                    builder.setMessage(LocaleController.getString(R.string.JoinToGroupErrorFull));
-                                } else {
-                                    builder.setMessage(LocaleController.getString(R.string.JoinToGroupErrorNotExist));
-                                }
-                                builder.setPositiveButton(LocaleController.getString(R.string.OK), null);
-                                showAlertDialog(builder);
-                            }
-                        }
-                    });
+                    AndroidUtilities.runOnUIThread(() -> lambda$runLinkRequest$94(dismissLoading, error, updates, intentAccount));
                 }, ConnectionsManager.RequestFlagFailOnServerErrors);
             }
         } else if (sticker != null) {
@@ -5895,9 +5726,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
                 }
             }
         }
-        Utilities.Callback<TLRPC.User> open = user -> {
-            MessagesController.getInstance(currentAccount).openApp(user, 0);
-        };
+        Utilities.Callback<TLRPC.User> open = this::lambda$processAttachedMenuBotFromShortcut$126;
         TLRPC.User bot = MessagesController.getInstance(currentAccount).getUser(botId);
         if (bot != null) {
             open.run(bot);
@@ -5972,132 +5801,8 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
     private void processAttachMenuBot(int intentAccount, long peerId, String attachMenuBotChoose, TLRPC.User user,  String setAsAttachBot, String startAppParam) {
         TLRPC.TL_messages_getAttachMenuBot getAttachMenuBot = new TLRPC.TL_messages_getAttachMenuBot();
         getAttachMenuBot.bot = MessagesController.getInstance(intentAccount).getInputUser(peerId);
-        ConnectionsManager.getInstance(intentAccount).sendRequest(getAttachMenuBot, (response1, error1) -> AndroidUtilities.runOnUIThread(() -> {
-            if (response1 instanceof TLRPC.TL_attachMenuBotsBot) {
-                TLRPC.TL_attachMenuBotsBot attachMenuBotsBot = (TLRPC.TL_attachMenuBotsBot) response1;
-                MessagesController.getInstance(intentAccount).putUsers(attachMenuBotsBot.users, false);
-                TLRPC.TL_attachMenuBot attachMenuBot = attachMenuBotsBot.bot;
-                if (startAppParam != null) {
-                    showAttachMenuBot(this, currentAccount, attachMenuBot, startAppParam, false);
-                    return;
-                }
-                BaseFragment lastFragment_ = mainFragmentsStack.get(mainFragmentsStack.size() - 1);
-                if (AndroidUtilities.isTablet() && !(lastFragment_ instanceof ChatActivity) && !rightFragmentsStack.isEmpty()) {
-                    lastFragment_ = rightFragmentsStack.get(rightFragmentsStack.size() - 1);
-                }
-                final BaseFragment lastFragment = lastFragment_;
-
-                List<String> chooserTargets = new ArrayList<>();
-                if (!TextUtils.isEmpty(attachMenuBotChoose)) {
-                    for (String target : attachMenuBotChoose.split(" ")) {
-                        if (MediaDataController.canShowAttachMenuBotForTarget(attachMenuBot, target)) {
-                            chooserTargets.add(target);
-                        }
-                    }
-                }
-                DialogsActivity dialogsActivity;
-
-                if (!chooserTargets.isEmpty()) {
-                    Bundle args = new Bundle();
-                    args.putInt("dialogsType", DialogsActivity.DIALOGS_TYPE_START_ATTACH_BOT);
-                    args.putBoolean("onlySelect", true);
-
-                    args.putBoolean("allowGroups", chooserTargets.contains("groups"));
-                    args.putBoolean("allowMegagroups", chooserTargets.contains("groups"));
-                    args.putBoolean("allowLegacyGroups", chooserTargets.contains("groups"));
-                    args.putBoolean("allowUsers", chooserTargets.contains("users"));
-                    args.putBoolean("allowChannels", chooserTargets.contains("channels"));
-                    args.putBoolean("allowBots", chooserTargets.contains("bots"));
-
-                    dialogsActivity = new DialogsActivity(args);
-                    dialogsActivity.setDelegate((fragment, dids, message1, param, notify, scheduleDate, scheduleRepeatPeriod, topicsFragment) -> {
-                        long did = dids.get(0).dialogId;
-
-                        Bundle args1 = new Bundle();
-                        args1.putBoolean("scrollToTopOnResume", true);
-                        if (DialogObject.isEncryptedDialog(did)) {
-                            args1.putInt("enc_id", DialogObject.getEncryptedChatId(did));
-                        } else if (DialogObject.isUserDialog(did)) {
-                            args1.putLong("user_id", did);
-                        } else {
-                            args1.putLong("chat_id", -did);
-                        }
-                        args1.putString("attach_bot", UserObject.getPublicUsername(user));
-                        if (setAsAttachBot != null) {
-                            args1.putString("attach_bot_start_command", setAsAttachBot);
-                        }
-                        if (MessagesController.getInstance(intentAccount).checkCanOpenChat(args1, fragment)) {
-                            NotificationCenter.getInstance(intentAccount).postNotificationName(NotificationCenter.closeChats);
-                            getActionBarLayout().presentFragment(new ChatActivity(args1), true, false, true, false);
-                        }
-                        return true;
-                    });
-                } else {
-                    dialogsActivity = null;
-                }
-
-                if (!attachMenuBot.inactive) {
-                    if (dialogsActivity != null) {
-                        if (lastFragment != null) {
-                            lastFragment.dismissCurrentDialog();
-                        }
-                        for (int i = 0; i < visibleDialogs.size(); ++i) {
-                            Dialog dialog = visibleDialogs.get(i);
-                            if (dialog.isShowing()) {
-                                visibleDialogs.get(i).dismiss();
-                            }
-                        }
-                        visibleDialogs.clear();
-                        presentFragment(dialogsActivity);
-                    } else if (lastFragment instanceof ChatActivity) {
-                        ChatActivity chatActivity = (ChatActivity) lastFragment;
-                        if (!MediaDataController.canShowAttachMenuBot(attachMenuBot, chatActivity.getCurrentUser() != null ? chatActivity.getCurrentUser() : chatActivity.getCurrentChat())) {
-                            BulletinFactory.of(lastFragment).createErrorBulletin(LocaleController.getString(R.string.BotAlreadyAddedToAttachMenu)).show();
-                            return;
-                        }
-                        chatActivity.openAttachBotLayout(user.id, setAsAttachBot, false);
-                    } else {
-                        BulletinFactory.of(lastFragment).createErrorBulletin(LocaleController.getString(R.string.BotAlreadyAddedToAttachMenu)).show();
-                    }
-                } else {
-                    AttachBotIntroTopView introTopView = new AttachBotIntroTopView(LaunchActivity.this);
-                    introTopView.setColor(Theme.getColor(Theme.key_chat_attachIcon));
-                    ThemeBind.backgroundColor(introTopView, Theme.key_dialogTopBackground);
-                    introTopView.setAttachBot(attachMenuBot);
-
-                    WebAppDisclaimerAlert.show(this, (allowSendMessage) -> {
-                        TLRPC.TL_messages_toggleBotInAttachMenu botRequest = new TLRPC.TL_messages_toggleBotInAttachMenu();
-                        botRequest.bot = MessagesController.getInstance(intentAccount).getInputUser(peerId);
-                        botRequest.enabled = true;
-                        botRequest.write_allowed = true;
-
-                        ConnectionsManager.getInstance(intentAccount).sendRequest(botRequest, (response2, error2) -> AndroidUtilities.runOnUIThread(() -> {
-                            if (response2 instanceof TLRPC.TL_boolTrue) {
-                                MediaDataController.getInstance(intentAccount).loadAttachMenuBots(false, true, () -> {
-                                    if (dialogsActivity != null) {
-                                        if (lastFragment != null) {
-                                            lastFragment.dismissCurrentDialog();
-                                        }
-                                        for (int i = 0; i < visibleDialogs.size(); ++i) {
-                                            Dialog dialog = visibleDialogs.get(i);
-                                            if (dialog.isShowing()) {
-                                                visibleDialogs.get(i).dismiss();
-                                            }
-                                        }
-                                        visibleDialogs.clear();
-                                        presentFragment(dialogsActivity);
-                                    } else if (lastFragment instanceof ChatActivity) {
-                                        ((ChatActivity) lastFragment).openAttachBotLayout(user.id, setAsAttachBot, true);
-                                    }
-                                });
-                            }
-                        }), ConnectionsManager.RequestFlagInvokeAfter | ConnectionsManager.RequestFlagFailOnServerErrors);
-                    }, attachMenuBot.request_write_access ? user : null, null);
-                }
-            } else {
-                BulletinFactory.of(mainFragmentsStack.get(mainFragmentsStack.size() - 1)).createErrorBulletin(LocaleController.getString(R.string.BotCantAddToAttachMenu)).show();
-            }
-        }));
+        ConnectionsManager.getInstance(intentAccount).sendRequest(getAttachMenuBot, (response1, error1) -> AndroidUtilities.runOnUIThread(
+                () -> lambda$processAttachMenuBot$136(response1, intentAccount, startAppParam, attachMenuBotChoose, user, setAsAttachBot, peerId)));
     }
 
     private void openForumFromLink(long dialogId, Integer messageId, String quote, Integer taskId, byte[] pollOptionId, Runnable onOpened, int fromMessageId, int quoteOffset) {
@@ -6278,48 +5983,8 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
             req.source = "";
         }
         final int accountNum = currentAccount;
-        int reqId = ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> {
-            SharedConfig.lastUpdateCheckTime = System.currentTimeMillis();
-            SharedConfig.saveConfig();
-            if (response instanceof TLRPC.TL_help_appUpdate) {
-                final TLRPC.TL_help_appUpdate res = (TLRPC.TL_help_appUpdate) response;
-                AndroidUtilities.runOnUIThread(() -> {
-                    if (SharedConfig.pendingAppUpdate != null && SharedConfig.pendingAppUpdate.version.equals(res.version)) {
-                        return;
-                    }
-                    final boolean newVersionAvailable = SharedConfig.setNewAppVersionAvailable(res);
-                    if (newVersionAvailable) {
-                        if (res.can_not_skip) {
-                            showUpdateActivity(accountNum, res, false);
-                        } else if (ApplicationLoader.isStandaloneBuild() || BuildVars.DEBUG_VERSION) {
-                            ApplicationLoader.applicationLoaderInstance.showUpdateAppPopup(LaunchActivity.this, res, accountNum);
-                        }
-                        NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.appUpdateAvailable);
-                    }
-                    if (progress != null) {
-                        progress.end();
-                        if (!newVersionAvailable) {
-                            BaseFragment fragment = getLastFragment();
-                            if (fragment != null) {
-                                BulletinFactory.of(fragment).createSimpleBulletin(R.raw.chats_infotip, LocaleController.getString(R.string.YourVersionIsLatest)).show();
-                            }
-                        }
-                    }
-                });
-            } else if (response instanceof TLRPC.TL_help_noAppUpdate) {
-                AndroidUtilities.runOnUIThread(() -> {
-                    if (progress != null) {
-                        progress.end();
-                        BaseFragment fragment = getLastFragment();
-                        if (fragment != null) {
-                            BulletinFactory.of(fragment).createSimpleBulletin(R.raw.chats_infotip, LocaleController.getString(R.string.YourVersionIsLatest)).show();
-                        }
-                    }
-                });
-            } else if (error != null) {
-                AndroidUtilities.runOnUIThread(() -> C(progress, error));
-            }
-        });
+        int reqId = ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) ->
+                lambda$checkAppUpdate$144(accountNum, progress, response, error));
         if (progress != null) {
             progress.init();
             progress.onCancel(() -> ConnectionsManager.getInstance(currentAccount).cancelRequest(reqId, true));
@@ -6849,7 +6514,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
 
     private Utilities.Callback<Boolean> onPowerSaverCallback;
 
-    private void onPowerSaver(boolean applied) {
+    public void onPowerSaver(boolean applied) {
         if (actionBarLayout == null || !applied || LiteMode.getPowerSaverLevel() >= 100) {
             return;
         }
@@ -7645,23 +7310,8 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
             AlertDialog.Builder builder = new AlertDialog.Builder(this);
             builder.setTitle(LocaleController.getString(R.string.AppName));
             builder.setPositiveButton(LocaleController.getString(R.string.OK), null);
-            builder.setNegativeButton(LocaleController.getString(R.string.ShareYouLocationUnableManually), (dialogInterface, i) -> {
-                if (mainFragmentsStack.isEmpty()) {
-                    return;
-                }
-                BaseFragment lastFragment = mainFragmentsStack.get(mainFragmentsStack.size() - 1);
-                if (!AndroidUtilities.isMapsInstalled(lastFragment)) {
-                    return;
-                }
-                LocationActivity fragment = new LocationActivity(0);
-                fragment.setDelegate((location, live, notify, scheduleDate, payStars) -> {
-                    for (HashMap.Entry<String, MessageObject> entry : waitingForLocation.entrySet()) {
-                        MessageObject messageObject = entry.getValue();
-                        SendMessagesHelper.getInstance(account).sendMessage(SendMessagesHelper.SendMessageParams.of(location, messageObject.getDialogId(), messageObject, null, null, null, notify, scheduleDate, 0));
-                    }
-                });
-                presentFragment(fragment);
-            });
+            builder.setNegativeButton(LocaleController.getString(R.string.ShareYouLocationUnableManually), (dialog, which) ->
+                    lambda$didReceivedNotification$157(waitingForLocation, account, dialog, which));
             builder.setMessage(LocaleController.getString(R.string.ShareYouLocationUnable));
             if (!mainFragmentsStack.isEmpty()) {
                 mainFragmentsStack.get(mainFragmentsStack.size() - 1).showDialog(builder.create());
@@ -9331,40 +8981,8 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
         TL_stories.TL_stories_getStoriesByID req = new TL_stories.TL_stories_getStoriesByID();
         req.peer = MessagesController.getInstance(currentAccount).getInputPeer(dialogId);
         req.id.add(storyId);
-        ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
-            if (res instanceof TL_stories.TL_stories_stories) {
-                TL_stories.TL_stories_stories response = (TL_stories.TL_stories_stories) res;
-                TL_stories.StoryItem storyItem1 = null;
-                for (int i = 0; i < response.stories.size(); ++i) {
-                    if (response.stories.get(i).id == storyId) {
-                        storyItem1 = response.stories.get(i);
-                        break;
-                    }
-                }
-                if (storyItem1 != null) {
-                    storyItem1.dialogId = dialogId;
-                    BaseFragment lastFragment = getLastFragment(); //IncludeMainTabs();
-                    if (lastFragment == null) {
-                        return;
-                    }
-                    StoryViewer.PlaceProvider placeProvider = null;
-                    if (lastFragment instanceof DialogsActivity) {
-                        try {
-                            placeProvider = StoriesListPlaceProvider.of(((DialogsActivity) lastFragment).dialogStoriesCell.recyclerListView);
-                        } catch (Exception ignore) {}
-                    }
-                    lastFragment.getOrCreateStoryViewer().instantClose();
-                    ArrayList<Long> dialogIds = new ArrayList<>();
-                    dialogIds.add(dialogId);
-                    if (openViews) {
-                        lastFragment.getOrCreateStoryViewer().showViewsAfterOpening();
-                    }
-                    lastFragment.getOrCreateStoryViewer().open(this, storyItem1, dialogIds, 0, null, null, placeProvider, false);
-                    return;
-                }
-            }
-            BulletinFactory.global().createSimpleBulletin(R.raw.error, LocaleController.getString(R.string.StoryNotFound)).show(false);
-        }));
+        ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(
+                () -> lambda$openStory$185(res, storyId, dialogId, openViews)));
     }
 
     private void openStories(long[] dialogIds, boolean requestWhenNeeded) {
@@ -9645,6 +9263,422 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
         }
     }
 
+    public static void m1(LaunchActivity owner, long chatId, long topicId, ChatActivity fragment) {
+        owner.lambda$handleIntent$15(chatId, topicId, fragment);
+    }
+
+    private void lambda$handleIntent$15(long chatId, long topicId, ChatActivity fragment) {
+        TLRPC.TL_forumTopic loadedTopic = MessagesController.getInstance(currentAccount).getTopicsController().findTopic(chatId, topicId);
+        FileLog.d("LaunchActivity openForum after load " + chatId + " " + topicId + " TL_forumTopic " + loadedTopic);
+        if (actionBarLayout != null) {
+            ForumUtilities.applyTopic(fragment, MessagesStorage.TopicKey.of(-chatId, topicId));
+            getActionBarLayout().presentFragment(fragment);
+        }
+    }
+
+    public static void I1(LaunchActivity owner, boolean videoCall, int[] intentAccount, TLRPC.User user, String param, ContactsActivity activity) {
+        owner.lambda$handleIntent$22(videoCall, intentAccount, user, param, activity);
+    }
+
+    private void lambda$handleIntent$22(boolean videoCall, int[] intentAccount, TLRPC.User user, String param, ContactsActivity activity) {
+        final TLRPC.UserFull userFull = MessagesController.getInstance(currentAccount).getUserFull(user.id);
+        VoIPHelper.startCall(user, videoCall, userFull != null && userFull.video_calls_available, this, userFull, AccountInstance.getInstance(intentAccount[0]));
+    }
+
+    public static void W0(LaunchActivity owner, BaseFragment lastFragment, String phone, String name, AlertDialog dialog, int which) {
+        owner.lambda$handleIntent$27(lastFragment, phone, name, dialog, which);
+    }
+
+    private void lambda$handleIntent$27(BaseFragment lastFragment, String phone, String name, AlertDialog dialog, int which) {
+        final NewContactBottomSheet fragment = new NewContactBottomSheet(lastFragment, this);
+        fragment.setInitialPhoneNumber(phone, false);
+        if (name != null) {
+            final String[] names = name.split(" ", 2);
+            fragment.setInitialName(names[0], names.length > 1 ? names[1] : null);
+        }
+        fragment.show();
+    }
+
+    public static void P1(LaunchActivity owner, TLObject response, Uri importUri, int intentAccount, AlertDialog progressDialog) {
+        owner.lambda$runImportRequest$34(response, importUri, intentAccount, progressDialog);
+    }
+
+    private void lambda$runImportRequest$34(TLObject response, Uri importUri, int intentAccount, AlertDialog progressDialog) {
+        if (!isFinishing()) {
+            if (response != null && actionBarLayout != null) {
+                final TLRPC.TL_messages_historyImportParsed res = (TLRPC.TL_messages_historyImportParsed) response;
+                Bundle args = new Bundle();
+                args.putBoolean("onlySelect", true);
+                args.putString("importTitle", res.title);
+
+                args.putBoolean("allowSwitchAccount", true);
+                if (res.pm) {
+                    args.putInt("dialogsType", DialogsActivity.DIALOGS_TYPE_IMPORT_HISTORY_USERS);
+                } else if (res.group) {
+                    args.putInt("dialogsType", DialogsActivity.DIALOGS_TYPE_IMPORT_HISTORY_GROUPS);
+                } else {
+                    String uri = importUri.toString();
+                    Set<String> uris = MessagesController.getInstance(intentAccount).config.exportPrivateUri.get();
+                    boolean ok = false;
+                    for (String u : uris) {
+                        if (uri.contains(u)) {
+                            args.putInt("dialogsType", DialogsActivity.DIALOGS_TYPE_IMPORT_HISTORY_USERS);
+                            ok = true;
+                            break;
+                        }
+                    }
+                    if (!ok) {
+                        uris = MessagesController.getInstance(intentAccount).config.exportGroupUri.get();
+                        for (String u : uris) {
+                            if (uri.contains(u)) {
+                                args.putInt("dialogsType", DialogsActivity.DIALOGS_TYPE_IMPORT_HISTORY_GROUPS);
+                                ok = true;
+                                break;
+                            }
+                        }
+                        if (!ok) {
+                            args.putInt("dialogsType", DialogsActivity.DIALOGS_TYPE_IMPORT_HISTORY);
+                        }
+                    }
+                }
+
+                if (SecretMediaViewer.hasInstance() && SecretMediaViewer.getInstance().isVisible()) {
+                    SecretMediaViewer.getInstance().closePhoto(false, false);
+                } else if (PhotoViewer.hasInstance() && PhotoViewer.getInstance().isVisible()) {
+                    PhotoViewer.getInstance().closePhoto(false, true);
+                } else if (ArticleViewer.hasInstance() && ArticleViewer.getInstance().isVisible()) {
+                    ArticleViewer.getInstance().close(false, true);
+                }
+                StoryRecorder.destroyInstance();
+                if (GroupCallActivity.groupCallInstance != null) {
+                    GroupCallActivity.groupCallInstance.dismiss();
+                }
+                if (RtmpStreamActivity.instance != null) {
+                    RtmpStreamActivity.instance.dismiss();
+                }
+
+                if (AndroidUtilities.isTablet()) {
+                    actionBarLayout.rebuildFragments(INavigationLayout.REBUILD_FLAG_REBUILD_LAST);
+                    rightActionBarLayout.rebuildFragments(INavigationLayout.REBUILD_FLAG_REBUILD_LAST);
+                }
+
+                DialogsActivity fragment = new DialogsActivity(args);
+                fragment.setDelegate(this);
+                final boolean removeLast;
+                if (AndroidUtilities.isTablet()) {
+                    removeLast = !layersActionBarLayout.getFragmentStack().isEmpty() && layersActionBarLayout.getFragmentStack().get(layersActionBarLayout.getFragmentStack().size() - 1) instanceof MainTabsActivity;
+                } else {
+                    removeLast = actionBarLayout.getFragmentStack().size() > 1 && actionBarLayout.getFragmentStack().get(actionBarLayout.getFragmentStack().size() - 1) instanceof MainTabsActivity;
+                }
+                getActionBarLayout().presentFragment(fragment, removeLast, false, true, false);
+            } else {
+                if (documentsUrisArray == null) {
+                    documentsUrisArray = new ArrayList<>();
+                }
+                documentsUrisArray.add(0, exportingChatUri);
+                exportingChatUri = null;
+                openDialogsToSend(true);
+            }
+            try {
+                progressDialog.dismiss();
+            } catch (Exception e) {
+                FileLog.e(e);
+            }
+        }
+    }
+
+    public static void w(LaunchActivity owner, TLObject response, int intentAccount, String folderSlug, Runnable dismissLoading) {
+        owner.lambda$runLinkRequest$54(response, intentAccount, folderSlug, dismissLoading);
+    }
+
+    private void lambda$runLinkRequest$54(TLObject response, int intentAccount, String folderSlug, Runnable dismissLoading) {
+        BaseFragment fragment = mainFragmentsStack.get(mainFragmentsStack.size() - 1);
+        if (response instanceof TL_chatlists.chatlist_ChatlistInvite) {
+            TL_chatlists.chatlist_ChatlistInvite inv = (TL_chatlists.chatlist_ChatlistInvite) response;
+            ArrayList<TLRPC.Chat> chats = null;
+            ArrayList<TLRPC.User> users = null;
+            if (inv instanceof TL_chatlists.TL_chatlists_chatlistInvite) {
+                chats = ((TL_chatlists.TL_chatlists_chatlistInvite) inv).chats;
+                users = ((TL_chatlists.TL_chatlists_chatlistInvite) inv).users;
+            } else if (inv instanceof TL_chatlists.TL_chatlists_chatlistInviteAlready) {
+                chats = ((TL_chatlists.TL_chatlists_chatlistInviteAlready) inv).chats;
+                users = ((TL_chatlists.TL_chatlists_chatlistInviteAlready) inv).users;
+            }
+            MessagesController.getInstance(intentAccount).putChats(chats, false);
+            MessagesController.getInstance(intentAccount).putUsers(users, false);
+            if (!(inv instanceof TL_chatlists.TL_chatlists_chatlistInvite && ((TL_chatlists.TL_chatlists_chatlistInvite) inv).peers.isEmpty())) {
+                final FolderBottomSheet sheet = new FolderBottomSheet(fragment, folderSlug, inv);
+                if (fragment != null) {
+                    fragment.showDialog(sheet);
+                } else {
+                    sheet.show();
+                }
+            } else {
+                BulletinFactory.of(fragment).createErrorBulletin(LocaleController.getString(R.string.NoFolderFound)).show();
+            }
+        } else {
+            BulletinFactory.of(fragment).createErrorBulletin(LocaleController.getString(R.string.NoFolderFound)).show();
+        }
+
+        try {
+            dismissLoading.run();
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+    }
+
+    public static void w1(LaunchActivity owner, Runnable dismissLoading, TLRPC.TL_error error, TLRPC.Updates updates, int intentAccount) {
+        owner.lambda$runLinkRequest$94(dismissLoading, error, updates, intentAccount);
+    }
+
+    private void lambda$runLinkRequest$94(Runnable dismissLoading, TLRPC.TL_error error, TLRPC.Updates updates, int intentAccount) {
+        if (!this.isFinishing()) {
+            try {
+                dismissLoading.run();
+            } catch (Exception e) {
+                FileLog.e(e);
+            }
+            if (error == null) {
+                if (actionBarLayout != null) {
+                    if (updates != null && !updates.chats.isEmpty()) {
+                        TLRPC.Chat chat = updates.chats.get(0);
+                        chat.left = false;
+                        chat.kicked = false;
+                        MessagesController.getInstance(intentAccount).putUsers(updates.users, false);
+                        MessagesController.getInstance(intentAccount).putChats(updates.chats, false);
+                        Bundle args = new Bundle();
+                        args.putLong("chat_id", chat.id);
+                        if (mainFragmentsStack.isEmpty() || MessagesController.getInstance(intentAccount).checkCanOpenChat(args, mainFragmentsStack.get(mainFragmentsStack.size() - 1))) {
+                            ChatActivity fragment = new ChatActivity(args);
+                            NotificationCenter.getInstance(intentAccount).postNotificationName(NotificationCenter.closeChats);
+                            getActionBarLayout().presentFragment(fragment, false, true, true, false);
+                        }
+                    }
+                }
+            } else {
+                AlertDialog.Builder builder = new AlertDialog.Builder(this);
+                builder.setTitle(LocaleController.getString(R.string.AppName));
+                if (error.text.startsWith("FLOOD_WAIT")) {
+                    builder.setMessage(LocaleController.getString(R.string.FloodWait));
+                } else if (error.text.equals("USERS_TOO_MUCH")) {
+                    builder.setMessage(LocaleController.getString(R.string.JoinToGroupErrorFull));
+                } else {
+                    builder.setMessage(LocaleController.getString(R.string.JoinToGroupErrorNotExist));
+                }
+                builder.setPositiveButton(LocaleController.getString(R.string.OK), null);
+                showAlertDialog(builder);
+            }
+        }
+    }
+
+    public void lambda$processAttachedMenuBotFromShortcut$126(TLRPC.User user) {
+        MessagesController.getInstance(currentAccount).openApp(user, 0);
+    }
+
+    public void lambda$processAttachMenuBot$136(TLObject response1, int intentAccount, String startAppParam, String attachMenuBotChoose, TLRPC.User user, String setAsAttachBot, long peerId) {
+        if (response1 instanceof TLRPC.TL_attachMenuBotsBot) {
+            TLRPC.TL_attachMenuBotsBot attachMenuBotsBot = (TLRPC.TL_attachMenuBotsBot) response1;
+            MessagesController.getInstance(intentAccount).putUsers(attachMenuBotsBot.users, false);
+            TLRPC.TL_attachMenuBot attachMenuBot = attachMenuBotsBot.bot;
+            if (startAppParam != null) {
+                showAttachMenuBot(this, currentAccount, attachMenuBot, startAppParam, false);
+                return;
+            }
+            BaseFragment lastFragment_ = mainFragmentsStack.get(mainFragmentsStack.size() - 1);
+            if (AndroidUtilities.isTablet() && !(lastFragment_ instanceof ChatActivity) && !rightFragmentsStack.isEmpty()) {
+                lastFragment_ = rightFragmentsStack.get(rightFragmentsStack.size() - 1);
+            }
+            final BaseFragment lastFragment = lastFragment_;
+
+            List<String> chooserTargets = new ArrayList<>();
+            if (!TextUtils.isEmpty(attachMenuBotChoose)) {
+                for (String target : attachMenuBotChoose.split(" ")) {
+                    if (MediaDataController.canShowAttachMenuBotForTarget(attachMenuBot, target)) {
+                        chooserTargets.add(target);
+                    }
+                }
+            }
+            DialogsActivity dialogsActivity;
+
+            if (!chooserTargets.isEmpty()) {
+                Bundle args = new Bundle();
+                args.putInt("dialogsType", DialogsActivity.DIALOGS_TYPE_START_ATTACH_BOT);
+                args.putBoolean("onlySelect", true);
+
+                args.putBoolean("allowGroups", chooserTargets.contains("groups"));
+                args.putBoolean("allowMegagroups", chooserTargets.contains("groups"));
+                args.putBoolean("allowLegacyGroups", chooserTargets.contains("groups"));
+                args.putBoolean("allowUsers", chooserTargets.contains("users"));
+                args.putBoolean("allowChannels", chooserTargets.contains("channels"));
+                args.putBoolean("allowBots", chooserTargets.contains("bots"));
+
+                dialogsActivity = new DialogsActivity(args);
+                dialogsActivity.setDelegate((fragment, dids, message1, param, notify, scheduleDate, scheduleRepeatPeriod, topicsFragment) -> {
+                    long did = dids.get(0).dialogId;
+
+                    Bundle args1 = new Bundle();
+                    args1.putBoolean("scrollToTopOnResume", true);
+                    if (DialogObject.isEncryptedDialog(did)) {
+                        args1.putInt("enc_id", DialogObject.getEncryptedChatId(did));
+                    } else if (DialogObject.isUserDialog(did)) {
+                        args1.putLong("user_id", did);
+                    } else {
+                        args1.putLong("chat_id", -did);
+                    }
+                    args1.putString("attach_bot", UserObject.getPublicUsername(user));
+                    if (setAsAttachBot != null) {
+                        args1.putString("attach_bot_start_command", setAsAttachBot);
+                    }
+                    if (MessagesController.getInstance(intentAccount).checkCanOpenChat(args1, fragment)) {
+                        NotificationCenter.getInstance(intentAccount).postNotificationName(NotificationCenter.closeChats);
+                        getActionBarLayout().presentFragment(new ChatActivity(args1), true, false, true, false);
+                    }
+                    return true;
+                });
+            } else {
+                dialogsActivity = null;
+            }
+
+            if (!attachMenuBot.inactive) {
+                if (dialogsActivity != null) {
+                    if (lastFragment != null) {
+                        lastFragment.dismissCurrentDialog();
+                    }
+                    for (int i = 0; i < visibleDialogs.size(); ++i) {
+                        Dialog dialog = visibleDialogs.get(i);
+                        if (dialog.isShowing()) {
+                            visibleDialogs.get(i).dismiss();
+                        }
+                    }
+                    visibleDialogs.clear();
+                    presentFragment(dialogsActivity);
+                } else if (lastFragment instanceof ChatActivity) {
+                    ChatActivity chatActivity = (ChatActivity) lastFragment;
+                    if (!MediaDataController.canShowAttachMenuBot(attachMenuBot, chatActivity.getCurrentUser() != null ? chatActivity.getCurrentUser() : chatActivity.getCurrentChat())) {
+                        BulletinFactory.of(lastFragment).createErrorBulletin(LocaleController.getString(R.string.BotAlreadyAddedToAttachMenu)).show();
+                        return;
+                    }
+                    chatActivity.openAttachBotLayout(user.id, setAsAttachBot, false);
+                } else {
+                    BulletinFactory.of(lastFragment).createErrorBulletin(LocaleController.getString(R.string.BotAlreadyAddedToAttachMenu)).show();
+                }
+            } else {
+                AttachBotIntroTopView introTopView = new AttachBotIntroTopView(LaunchActivity.this);
+                introTopView.setColor(Theme.getColor(Theme.key_chat_attachIcon));
+                ThemeBind.backgroundColor(introTopView, Theme.key_dialogTopBackground);
+                introTopView.setAttachBot(attachMenuBot);
+
+                WebAppDisclaimerAlert.show(this, (allowSendMessage) -> {
+                    TLRPC.TL_messages_toggleBotInAttachMenu botRequest = new TLRPC.TL_messages_toggleBotInAttachMenu();
+                    botRequest.bot = MessagesController.getInstance(intentAccount).getInputUser(peerId);
+                    botRequest.enabled = true;
+                    botRequest.write_allowed = true;
+
+                    ConnectionsManager.getInstance(intentAccount).sendRequest(botRequest, (response2, error2) -> AndroidUtilities.runOnUIThread(() -> {
+                        if (response2 instanceof TLRPC.TL_boolTrue) {
+                            MediaDataController.getInstance(intentAccount).loadAttachMenuBots(false, true, () -> {
+                                if (dialogsActivity != null) {
+                                    if (lastFragment != null) {
+                                        lastFragment.dismissCurrentDialog();
+                                    }
+                                    for (int i = 0; i < visibleDialogs.size(); ++i) {
+                                        Dialog dialog = visibleDialogs.get(i);
+                                        if (dialog.isShowing()) {
+                                            visibleDialogs.get(i).dismiss();
+                                        }
+                                    }
+                                    visibleDialogs.clear();
+                                    presentFragment(dialogsActivity);
+                                } else if (lastFragment instanceof ChatActivity) {
+                                    ((ChatActivity) lastFragment).openAttachBotLayout(user.id, setAsAttachBot, true);
+                                }
+                            });
+                        }
+                    }), ConnectionsManager.RequestFlagInvokeAfter | ConnectionsManager.RequestFlagFailOnServerErrors);
+                }, attachMenuBot.request_write_access ? user : null, null);
+            }
+        } else {
+            BulletinFactory.of(mainFragmentsStack.get(mainFragmentsStack.size() - 1)).createErrorBulletin(LocaleController.getString(R.string.BotCantAddToAttachMenu)).show();
+        }
+    }
+
+    public static void O1(LaunchActivity owner, int accountNum, Browser.Progress progress, TLObject response, TLRPC.TL_error error) {
+        owner.lambda$checkAppUpdate$144(accountNum, progress, response, error);
+    }
+
+    private void lambda$checkAppUpdate$144(int accountNum, Browser.Progress progress, TLObject response, TLRPC.TL_error error) {
+        SharedConfig.lastUpdateCheckTime = System.currentTimeMillis();
+        SharedConfig.saveConfig();
+        if (response instanceof TLRPC.TL_help_appUpdate) {
+            final TLRPC.TL_help_appUpdate res = (TLRPC.TL_help_appUpdate) response;
+            AndroidUtilities.runOnUIThread(() -> lambda$checkAppUpdate$141(res, accountNum, progress));
+        } else if (response instanceof TLRPC.TL_help_noAppUpdate) {
+            AndroidUtilities.runOnUIThread(() -> {
+                if (progress != null) {
+                    progress.end();
+                    BaseFragment fragment = getLastFragment();
+                    if (fragment != null) {
+                        BulletinFactory.of(fragment).createSimpleBulletin(R.raw.chats_infotip, LocaleController.getString(R.string.YourVersionIsLatest)).show();
+                    }
+                }
+            });
+        } else if (error != null) {
+            AndroidUtilities.runOnUIThread(() -> C(progress, error));
+        }
+    }
+
+    public static void U0(LaunchActivity owner, HashMap<String, MessageObject> waitingForLocation, int account, AlertDialog dialog, int which) {
+        owner.lambda$didReceivedNotification$157(HashMap<String, waitingForLocation, account, dialog, which);
+    }
+
+    private void lambda$didReceivedNotification$157(HashMap<String, MessageObject> waitingForLocation, int account, AlertDialog dialog, int which) {
+        if (mainFragmentsStack.isEmpty()) {
+            return;
+        }
+        BaseFragment lastFragment = mainFragmentsStack.get(mainFragmentsStack.size() - 1);
+        if (!AndroidUtilities.isMapsInstalled(lastFragment)) {
+            return;
+        }
+        LocationActivity fragment = new LocationActivity(0);
+        fragment.setDelegate((location, live, notify, scheduleDate, payStars) ->
+                lambda$didReceivedNotification$156(waitingForLocation, account, location, live, notify, scheduleDate, payStars));
+        presentFragment(fragment);
+    }
+
+    public void lambda$openStory$185(TLObject res, int storyId, long dialogId, boolean openViews) {
+        if (res instanceof TL_stories.TL_stories_stories) {
+            TL_stories.TL_stories_stories response = (TL_stories.TL_stories_stories) res;
+            TL_stories.StoryItem storyItem1 = null;
+            for (int i = 0; i < response.stories.size(); ++i) {
+                if (response.stories.get(i).id == storyId) {
+                    storyItem1 = response.stories.get(i);
+                    break;
+                }
+            }
+            if (storyItem1 != null) {
+                storyItem1.dialogId = dialogId;
+                BaseFragment lastFragment = getLastFragment(); //IncludeMainTabs();
+                if (lastFragment == null) {
+                    return;
+                }
+                StoryViewer.PlaceProvider placeProvider = null;
+                if (lastFragment instanceof DialogsActivity) {
+                    try {
+                        placeProvider = StoriesListPlaceProvider.of(((DialogsActivity) lastFragment).dialogStoriesCell.recyclerListView);
+                    } catch (Exception ignore) {}
+                }
+                lastFragment.getOrCreateStoryViewer().instantClose();
+                ArrayList<Long> dialogIds = new ArrayList<>();
+                dialogIds.add(dialogId);
+                if (openViews) {
+                    lastFragment.getOrCreateStoryViewer().showViewsAfterOpening();
+                }
+                lastFragment.getOrCreateStoryViewer().open(this, storyItem1, dialogIds, 0, null, null, placeProvider, false);
+                return;
+            }
+        }
+        BulletinFactory.global().createSimpleBulletin(R.raw.error, LocaleController.getString(R.string.StoryNotFound)).show(false);
+    }
 public static void d2() {
         org.telegram.ui.LaunchActivity.lambda$onResume$152();
     }

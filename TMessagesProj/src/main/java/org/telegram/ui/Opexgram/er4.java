@@ -22,7 +22,7 @@ public final /* synthetic */ class er4 implements Runnable {
         Painting painting = this.b;
         switch (b) {
             case 0:
-                painting.lambda$restoreSlice$13(slice);
+                Painting.h(painting, slice);
                 break;
             default:
                 painting.lambda$registerUndo$11(slice);

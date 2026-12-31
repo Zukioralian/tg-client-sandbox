@@ -24,10 +24,10 @@ public final /* synthetic */ class jb3 implements RequestDelegate {
         MediaDataController mediaDataController = this.b;
         switch (b) {
             case 0:
-                mediaDataController.lambda$verifyAnimatedStickerMessageInternal$70(str, tLObject, tL_error);
+                MediaDataController.U2(mediaDataController, str, tLObject, tL_error);
                 break;
             default:
-                mediaDataController.lambda$fetchStickerSetInternal$42(str, tLObject, tL_error);
+                MediaDataController.T(mediaDataController, str, tLObject, tL_error);
                 break;
         }
     }

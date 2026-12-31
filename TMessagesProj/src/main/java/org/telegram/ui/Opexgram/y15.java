@@ -87,10 +87,10 @@ public final /* synthetic */ class y15 implements Runnable {
                 break;
             case PushListenerController.PUSH_TYPE_HUAWEI /* 13 */:
                 n35 n35Var = (n35) obj2;
-                TLRPC.TL_savedMusic tL_savedMusic = (TLObject) obj;
+                TLObject tL_savedMusic = (TLObject) obj;
                 ArrayList arrayList = n35Var.f;
                 if (tL_savedMusic instanceof TLRPC.TL_savedMusic) {
-                    TLRPC.TL_savedMusic tL_savedMusic2 = tL_savedMusic;
+                    TLRPC.TL_savedMusic tL_savedMusic2 = (TLRPC.TL_savedMusic) tL_savedMusic;
                     for (int i = 0; i < ((TLRPC.SavedMusic) tL_savedMusic2).documents.size(); i++) {
                         TLRPC.Document document = (TLRPC.Document) ((TLRPC.SavedMusic) tL_savedMusic2).documents.get(i);
                         if (document != null && !n35Var.g.contains(Long.valueOf(document.id))) {

@@ -18,10 +18,10 @@ public final /* synthetic */ class z57 implements Runnable {
         WidgetConformanceActivity widgetConformanceActivity = this.b;
         switch (b) {
             case 0:
-                widgetConformanceActivity.lambda$start$4();
+                WidgetConformanceActivity.e(widgetConformanceActivity);
                 break;
             default:
-                widgetConformanceActivity.lambda$start$2();
+                WidgetConformanceActivity.d(widgetConformanceActivity);
                 break;
         }
     }

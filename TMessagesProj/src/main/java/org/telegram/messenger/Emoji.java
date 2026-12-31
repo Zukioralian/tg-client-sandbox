@@ -34,6 +34,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.AnimatedEmojiDrawable;
 import org.telegram.ui.Components.AnimatedEmojiSpan;
 import org.telegram.ui.Components.ColoredImageSpan;
+import org.telegram.ui.Opexgram.ln1;
 
 import java.io.InputStream;
 import java.nio.ByteBuffer;
@@ -652,6 +653,9 @@ public class Emoji {
         return s;
     }
 
+    public static void b(Runnable update, TLRPC.TL_messages_stickerSet ignored) {
+        update.run();
+    }
     public static CharSequence replaceWithRestrictedEmoji(CharSequence cs, TextView textView, Runnable update) {
         return replaceWithRestrictedEmoji(cs, textView.getPaint().getFontMetricsInt(), update);
     }
@@ -668,7 +672,7 @@ public class Emoji {
         final int currentAccount = UserConfig.selectedAccount;
         TLRPC.InputStickerSet inputStickerSet = new TLRPC.TL_inputStickerSetShortName();
         inputStickerSet.short_name = "RestrictedEmoji";
-        TLRPC.TL_messages_stickerSet set = MediaDataController.getInstance(currentAccount).getStickerSet(inputStickerSet, 0, false, true, update == null ? null : s -> update.run());
+        TLRPC.TL_messages_stickerSet set = MediaDataController.getInstance(currentAccount).getStickerSet(inputStickerSet, 0, false, true, update == null ? null : new ln1(update, (byte) 0));
 
         Spannable s;
         if (cs instanceof Spannable) {

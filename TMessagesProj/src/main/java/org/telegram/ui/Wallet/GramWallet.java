@@ -277,45 +277,47 @@ public class GramWallet implements GramWalletStreaming.IGramWalletStreamingSubsc
             whenDone.run();
             return;
         }
-        AndroidUtilities.runOnUIThread(() -> {
-            final GramWallet wallet = getInstance(currentAccount);
-            final NotificationCenter notifications = NotificationCenter.getInstance(currentAccount);
-            class WaitForBalances implements Runnable, NotificationCenter.NotificationCenterDelegate {
-                private boolean finished;
+        AndroidUtilities.runOnUIThread(new v92(currentAccount, whenDone, (byte) 0));
+    }
 
-                @Override
-                public void run() {
-                    if (finished) return;
-                    finished = true;
-                    AndroidUtilities.cancelRunOnUIThread(this);
-                    notifications.removeObserver(this, NotificationCenter.walletUpdate);
-                    whenDone.run();
+    public static void k(int currentAccount, Runnable whenDone) {
+        final GramWallet wallet = getInstance(currentAccount);
+        final NotificationCenter notifications = NotificationCenter.getInstance(currentAccount);
+        class WaitForBalances implements Runnable, NotificationCenter.NotificationCenterDelegate {
+            private boolean finished;
+
+            @Override
+            public void run() {
+                if (finished) return;
+                finished = true;
+                AndroidUtilities.cancelRunOnUIThread(this);
+                notifications.removeObserver(this, NotificationCenter.walletUpdate);
+                whenDone.run();
+            }
+
+            private void check() {
+                if (finished || wallet.state == null) return;
+                for (PreviousWallet previous : wallet.previousWallets) {
+                    if (previous.loading) return;
                 }
+                run();
+            }
 
-                private void check() {
-                    if (finished || wallet.state == null) return;
-                    for (PreviousWallet previous : wallet.previousWallets) {
-                        if (previous.loading) return;
-                    }
-                    run();
-                }
-
-                @Override
-                public void didReceivedNotification(int id, int account, Object... args) {
-                    if (id == NotificationCenter.walletUpdate) {
-                        check();
-                    }
+            @Override
+            public void didReceivedNotification(int id, int account, Object... args) {
+                if (id == NotificationCenter.walletUpdate) {
+                    check();
                 }
             }
-            final WaitForBalances waiter = new WaitForBalances();
-            notifications.addObserver(waiter, NotificationCenter.walletUpdate);
-            AndroidUtilities.runOnUIThread(waiter, 10_000);
-            if (wallet.state == null && wallet.requestingStateId < 0) {
-                wallet.requestState();
-            }
-            wallet.refreshPreviousWallets();
-            waiter.check();
-        });
+        }
+        final WaitForBalances waiter = new WaitForBalances();
+        notifications.addObserver(waiter, NotificationCenter.walletUpdate);
+        AndroidUtilities.runOnUIThread(waiter, 10_000);
+        if (wallet.state == null && wallet.requestingStateId < 0) {
+            wallet.requestState();
+        }
+        wallet.refreshPreviousWallets();
+        waiter.check();
     }
 
     private void log(String s) {

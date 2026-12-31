@@ -22,7 +22,7 @@ public final /* synthetic */ class ay6 implements DialogInterface.OnDismissListe
         Object obj = this.b;
         switch (b) {
             case 0:
-                ((VoIPFragment) obj).lambda$showErrorDialog$42(dialogInterface);
+                VoIPFragment.L((VoIPFragment) obj, dialogInterface);
                 break;
             case 1:
                 WalletActivity.lambda$createTransactionSheetContent$70((TLRPC.User) obj, dialogInterface);

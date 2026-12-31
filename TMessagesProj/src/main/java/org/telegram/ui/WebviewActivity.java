@@ -43,7 +43,10 @@ import org.telegram.messenger.Utilities;
 import org.telegram.messenger.browser.Browser;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Opexgram.pz6;
+import org.telegram.ui.Opexgram.w66;
 import org.telegram.ui.ActionBar.ActionBar;
 import org.telegram.ui.ActionBar.ActionBarMenu;
 import org.telegram.ui.ActionBar.ActionBarMenuItem;
@@ -362,13 +365,19 @@ public class WebviewActivity extends BaseFragment {
         req.peer = MessagesController.getInstance(currentAccount).getInputPeer(currentDialogId);
         req.params = params != null ? params : "";
         req.dark = Theme.getCurrentTheme().isDark();
-        ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
-            loadStats = false;
-            if (response != null) {
-                TLRPC.TL_statsURL url = (TLRPC.TL_statsURL) response;
-                webView.loadUrl(currentUrl = url.url);
-            }
-        }));
+        ConnectionsManager.getInstance(currentAccount).sendRequest(req, new w66(this, (byte) 17));
+    }
+
+    public static void f(WebviewActivity owner, TLObject response, TLRPC.TL_error error) {
+        AndroidUtilities.runOnUIThread(new pz6(owner, response, (byte) 26));
+    }
+
+    public static void e(WebviewActivity owner, TLObject response) {
+        owner.loadStats = false;
+        if (response != null) {
+            TLRPC.TL_statsURL url = (TLRPC.TL_statsURL) response;
+            owner.webView.loadUrl(owner.currentUrl = url.url);
+        }
     }
 
     public static void openGameInBrowser(String urlStr, MessageObject messageObject, Activity parentActivity, String short_name, String username) {

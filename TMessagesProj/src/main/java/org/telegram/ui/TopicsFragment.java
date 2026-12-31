@@ -4334,6 +4334,13 @@ public class TopicsFragment extends BaseFragment implements NotificationCenter.N
     }
 
 
+public static void C(org.telegram.ui.TopicsFragment p0, java.util.ArrayList p1, java.lang.Runnable p2) {
+        p0.lambda$deleteTopics$13(p1, p2);
+    }
+
+public static void n(TopicsFragment p0, HashSet<Integer> p1, ArrayList<Integer> p2, Runnable p3, AlertDialog p4, int p5) {
+        p0.lambda$deleteTopics$14(p1, p2, p3, p4, p5);
+    }
 public static void v(org.telegram.ui.ActionBar.AlertDialog p0, int p1) {
         org.telegram.ui.TopicsFragment.lambda$deleteTopics$15(p0, p1);
     }

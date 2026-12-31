@@ -1582,6 +1582,10 @@ public class StoryEntry {
         });
     }
 
+    public static void d(StoryEntry entry, TLObject response, TLRPC.TL_error error) {
+        AndroidUtilities.runOnUIThread(new c16(entry, response, (byte) 27));
+    }
+
     public void checkStickers(TL_stories.StoryItem storyItem) {
         if (storyItem == null || storyItem.media == null) {
             return;

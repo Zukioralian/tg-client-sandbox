@@ -228,9 +228,12 @@ public final class ee1 extends le1 implements Comparable {
         return (this.v || ((str = t02Var2.t) != null && TextUtils.equals(str, t02Var.t))) && (i = t02Var2.P) != -1 && i == t02Var.P && this.I == ee1Var.I && this.J == ee1Var.J;
     }
 
-    @Override // java.lang.Comparable
-    /* renamed from: c, reason: merged with bridge method [inline-methods] */
-    public final int compareTo(ee1 ee1Var) {
+    @Override
+    public final int compareTo(Object other) {
+        return c((ee1) other);
+    }
+
+    public final int c(ee1 ee1Var) {
         cq4 cq4Var;
         cq4 a;
         boolean z = this.n;

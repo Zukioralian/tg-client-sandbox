@@ -623,6 +623,152 @@ public class CreateBotAlert {
         }
         return s;
     }
+    private static /* synthetic */ boolean lambda$show$0(EditTextCell editTextCell, TextView textView, int actionId, KeyEvent event) {
+        if (actionId != EditorInfo.IME_ACTION_NEXT) {
+            return false;
+        }
+        editTextCell.editText.requestFocus();
+        editTextCell.editText.setSelection(editTextCell.editText.length());
+        return true;
+    }
+
+    private static /* synthetic */ void lambda$show$4(EditTextCell editTextCell, Set<String> allowedSuffixes) {
+        final String input = editTextCell.getText().toString();
+        final String suffix = getSuffixToAdd(input, allowedSuffixes);
+        editTextCell.editText.setRightText(suffix);
+        final int horizontalPadding = dp(TextUtils.isEmpty(suffix) ? 21 : 63);
+        editTextCell.editText.setPadding(0, dp(15), horizontalPadding, dp(15));
+    }
+
+    private static /* synthetic */ void lambda$show$9(BottomSheet sheet, Context context) {
+        sheet.dismiss();
+        Browser.openUrl(context, "https://t.me/BotFather?start=deletebot");
+    }
+
+    private static /* synthetic */ boolean lambda$show$12(Runnable runnable, TextView textView, int actionId, KeyEvent event) {
+        if (actionId != EditorInfo.IME_ACTION_DONE) {
+            return false;
+        }
+        runnable.run();
+        return true;
+    }
+
+    private static /* synthetic */ void lambda$show$11(boolean[] dismissed, int[] creatingRequestId,
+            EditTextCell usernameEdit, Set<String> allowedSuffixes, String[] checkedUsername,
+            org.telegram.ui.Opexgram.q31 checkUsername, EditTextCell nameEdit, int[] shake,
+            org.telegram.ui.Opexgram.n4 cancelUsernameCheck, ButtonWithCounterView create,
+            boolean viaDeeplink, int currentAccount, TLRPC.User bot, boolean[] sent,
+            Utilities.Callback<TLRPC.User> onCreated, BottomSheet sheet,
+            org.telegram.ui.Opexgram.v8 openPremium, Theme.ResourcesProvider resourcesProvider,
+            TextInfoPrivacyCell usernameEditInfo, Context context) {
+        if (dismissed[0] || creatingRequestId[0] >= 0) {
+            return;
+        }
+        final String usernameInput = usernameEdit.getText().toString();
+        final String username = usernameInput + getSuffixToAdd(usernameInput, allowedSuffixes);
+        if (!TextUtils.equals(checkedUsername[0], username)) {
+            checkUsername.run();
+            return;
+        }
+        final String name = nameEdit.editText.getText().toString().trim();
+        if (TextUtils.isEmpty(name)) {
+            AndroidUtilities.shakeViewSpring(nameEdit, shake[0] = -shake[0]);
+            return;
+        }
+
+        cancelUsernameCheck.run();
+        create.setLoading(true);
+        create.setEnabled(false);
+        nameEdit.editText.setEnabled(false);
+        usernameEdit.editText.setEnabled(false);
+        final TL_bots.createBot request = new TL_bots.createBot();
+        request.via_deeplink = viaDeeplink;
+        request.username = checkedUsername[0];
+        request.name = name;
+        request.manager_id = MessagesController.getInstance(currentAccount).getInputUser(bot);
+        creatingRequestId[0] = ConnectionsManager.getInstance(currentAccount).sendRequestTyped(request,
+                AndroidUtilities::runOnUIThread, (newBot, error) -> {
+                    if (dismissed[0]) {
+                        return;
+                    }
+                    creatingRequestId[0] = -1;
+                    create.setLoading(false);
+                    create.setEnabled(true);
+                    nameEdit.editText.setEnabled(true);
+                    usernameEdit.editText.setEnabled(true);
+                    if (newBot != null) {
+                        sent[0] = true;
+                        MessagesController.getInstance(currentAccount).putUser(newBot, false);
+                        final ArrayList<TLRPC.User> users = new ArrayList<>();
+                        users.add(newBot);
+                        MessagesStorage.getInstance(currentAccount).putUsersAndChats(users, null, false, false);
+                        if (onCreated != null) {
+                            onCreated.run(newBot);
+                        }
+                        sheet.dismiss();
+                        return;
+                    }
+                    if (error == null) {
+                        return;
+                    }
+                    final CharSequence usernameError = getUsernameError(currentAccount, request.username,
+                            allowedSuffixes, error.text, openPremium, resourcesProvider);
+                    if (usernameError != null) {
+                        checkedUsername[0] = null;
+                        create.setEnabled(false);
+                        usernameEditInfo.setText(usernameError);
+                        ThemeBind.textColor(usernameEditInfo.getTextView(), Theme.key_text_RedBold, resourcesProvider);
+                        AndroidUtilities.shakeViewSpring(usernameEditInfo, shake[0] = -shake[0]);
+                    } else if ("BOT_CREATE_LIMIT_EXCEEDED".equalsIgnoreCase(error.text)) {
+                        final MessagesController messages = MessagesController.getInstance(currentAccount);
+                        final boolean premium = UserConfig.getInstance(currentAccount).isPremium();
+                        BulletinFactory.of(sheet.topBulletinContainer, resourcesProvider)
+                                .createSimpleBulletin(
+                                        R.raw.error,
+                                        getString(R.string.CreateManagedBotLimitTitle),
+                                        highlightBotFather(context,
+                                                replaceSingleLink(
+                                                        premium
+                                                                ? formatString(R.string.CreateManagedBotLimitText, messages.config.botsCreateLimitPremium.get())
+                                                                : formatString(R.string.CreateManagedBotLimitTextPremium,
+                                                                        messages.config.botsCreateLimitPremium.get(),
+                                                                        messages.config.botsCreateLimitDefault.get()),
+                                                        Theme.getColor(Theme.key_undo_cancelColor, resourcesProvider),
+                                                        () -> {
+                                                            sheet.dismiss();
+                                                            final BaseFragment lastFragment = LaunchActivity.getSafeLastFragment();
+                                                            if (lastFragment != null) {
+                                                                lastFragment.presentFragment(new PremiumPreviewFragment("create_bot"));
+                                                            }
+                                                        }),
+                                                () -> {
+                                                    sheet.dismiss();
+                                                    Browser.openUrl(context, "https://t.me/BotFather?start=deletebot");
+                                                }, resourcesProvider))
+                                .setDuration(8000)
+                                .show();
+                    } else if (error.text != null && error.text.startsWith("FLOOD_WAIT_")) {
+                        final int seconds = Integer.parseInt(error.text.substring("FLOOD_WAIT_".length()));
+                        BulletinFactory.of(sheet.topBulletinContainer, resourcesProvider)
+                                .createSimpleBulletin(R.raw.error, getString(R.string.CreateManagedBotLimitTitle),
+                                        formatString(R.string.CreateManagedBotLimitTextTime,
+                                                LocaleController.formatDuration(seconds)))
+                                .show();
+                    } else if ("MANAGER_PERMISSION_MISSING".equalsIgnoreCase(error.text)) {
+                        final String botName = !TextUtils.isEmpty(UserObject.getPublicUsername(bot))
+                                ? "@" + UserObject.getPublicUsername(bot) : UserObject.getUserName(bot);
+                        BulletinFactory.of(sheet.topBulletinContainer, resourcesProvider)
+                                .createSimpleBulletin(R.raw.error,
+                                        replaceSingleLinkBold(formatString(R.string.CreateManagedBotUnsupported, botName),
+                                                Theme.getColor(Theme.key_undo_cancelColor, resourcesProvider)))
+                                .show();
+                    } else {
+                        BulletinFactory.of(sheet.topBulletinContainer, resourcesProvider).showForError(error);
+                    }
+                    AndroidUtilities.hideKeyboard(sheet.getCurrentFocus());
+                }, ConnectionsManager.RequestFlagDoNotWaitFloodWait);
+    }
+
 
 
 public static boolean c(org.telegram.ui.Opexgram.r31 p0, android.widget.TextView p1, int p2, android.view.KeyEvent p3) {

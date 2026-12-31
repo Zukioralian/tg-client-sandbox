@@ -28,9 +28,9 @@ public final class lm9 extends x79 implements ScheduledFuture, hx2, Future {
         return cancel;
     }
 
-    @Override // java.lang.Comparable
-    public final /* bridge */ /* synthetic */ int compareTo(Delayed delayed) {
-        return this.c.compareTo(delayed);
+    @Override
+    public final int compareTo(Object other) {
+        return this.c.compareTo((Delayed) other);
     }
 
     @Override // java.util.concurrent.Future

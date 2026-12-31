@@ -52518,6 +52518,227 @@ public static void m1(org.telegram.ui.ChatActivity p0, org.telegram.messenger.br
         p0.lambda$didLongPressUsername$485(p1, p2, p3, p4);
     }
 
+    public /* synthetic */ void lambda$didLongPressUsername$486(Browser.Progress progress, Utilities.Callback2 callback, boolean selling, TLObject response, TLRPC.TL_error error) {
+        AndroidUtilities.runOnUIThread(new my(this, progress, response, callback, selling, (byte) 4));
+    }
+
+    public /* synthetic */ void lambda$openAttachBotLayout$243(TLRPC.TL_attachMenuBot bot, TLRPC.TL_error error, TLRPC.User user) {
+        bot.side_menu_disclaimer_needed = false;
+        bot.inactive = false;
+        if (error == null) {
+            MediaDataController.getInstance(currentAccount).loadAttachMenuBots(false, true);
+            openAttachBotLayout(user.id, attachMenuBotStartCommand, false);
+        }
+    }
+
+    public /* synthetic */ void lambda$openAttachBotLayout$246(TLRPC.TL_error error, TLRPC.TL_attachMenuBot bot, TLRPC.User user) {
+        if (error == null) {
+            bot.side_menu_disclaimer_needed = false;
+            bot.inactive = false;
+            MediaDataController.getInstance(currentAccount).loadAttachMenuBots(false, true);
+            openAttachBotLayout(user.id, attachMenuBotStartCommand, false);
+        }
+    }
+
+    public /* synthetic */ void lambda$new$1(DialogInterface dialog) {
+        postponedScrollIsCanceled = true;
+        postponedScrollMessageId = 0;
+        nextScrollToMessageId = 0;
+        forceNextPinnedMessageId = 0;
+        invalidateMessagesVisiblePart();
+        showPinnedProgress(false);
+    }
+
+    private void lambda$shareMyContact$150(int type, MessageObject messageObject, AlertDialog dialog, int which) {
+        if (type == 1) {
+            TLRPC.TL_contacts_acceptContact request = new TLRPC.TL_contacts_acceptContact();
+            request.id = getMessagesController().getInputUser(currentUser);
+            getConnectionsManager().sendRequest(request, (response, error) -> {
+                if (error == null) {
+                    getMessagesController().processUpdates((TLRPC.Updates) response, false);
+                }
+            });
+            return;
+        }
+        SendMessagesHelper.SendMessageParams params = SendMessagesHelper.SendMessageParams.of(getUserConfig().getCurrentUser(), dialog_id, messageObject, getThreadMessage(), null, null, true, 0, 0);
+        params.sendMessageChatArguments = getMessageChatSendParams();
+        SendMessagesHelper.getInstance(currentAccount).sendMessage(params);
+        if (chatMode == 0) {
+            moveScrollToLastMessage(false);
+        }
+        hideFieldPanel(false);
+    }
+
+    private void lambda$searchLinks$160(int id, Boolean success, TLRPC.WebPage webPage, TL_account.getWebPagePreview request) {
+        if (waitingForWebpageId != id) {
+            return;
+        }
+        if (!success) {
+            foundWebPage = null;
+            fallbackFieldPanel();
+            return;
+        }
+        foundWebPage = webPage;
+        webPage.display_url = request.message;
+        if (!(webPage instanceof TLRPC.TL_webPage) && !(webPage instanceof TLRPC.TL_webPagePending)) {
+            foundWebPage = null;
+            if (messagePreviewParams != null) {
+                messagePreviewParams.updateLink(currentAccount, null, chatActivityEnterView.getFieldText(), replyingMessageObject == threadMessageObject ? null : replyingMessageObject, replyingQuote, editingMessageObject);
+            }
+            fallbackFieldPanel();
+            return;
+        }
+        if (webPage instanceof TLRPC.TL_webPagePending) {
+            pendingLinkSearchString = request.message;
+        }
+        if (currentEncryptedChat != null && webPage instanceof TLRPC.TL_webPagePending) {
+            webPage.url = request.message;
+        }
+        if (messagePreviewParams != null) {
+            messagePreviewParams.updateLink(currentAccount, null, chatActivityEnterView.getFieldText(), replyingMessageObject == threadMessageObject ? null : replyingMessageObject, replyingQuote, editingMessageObject);
+        }
+        showFieldPanelForWebPage(true, foundWebPage, false);
+    }
+
+    private void lambda$createView$41(TLRPC.TL_document document, String query, Object parent, boolean notify, int scheduleDate, int scheduleRepeatPeriod) {
+        SendMessagesHelper.getInstance(currentAccount).sendSticker(document, query, dialog_id, replyingMessageObject, getThreadMessage(), null, replyingQuote, null, notify, scheduleDate, 0, false, parent, getMessageChatSendParams(), 0, getSendMonoForumPeerId(), getSendMessageSuggestionParams());
+    }
+
+    public static void F8(int id, Boolean success, TLRPC.WebPage webPage, TL_account.getWebPagePreview request, ChatActivity owner) {
+        owner.lambda$searchLinks$160(id, success, webPage, request);
+    }
+
+    public static void R5(ChatActivity owner, int type, MessageObject messageObject, AlertDialog dialog, int which) {
+        owner.lambda$shareMyContact$150(type, messageObject, dialog, which);
+    }
+
+    public static void l(ChatActivity owner, ArrayList<MessageObject> messages, long dialogId, ScrimOptions options, boolean notify, int scheduleDate, int scheduleRepeatPeriod) {
+        owner.lambda$didLongPressFormattedDate$466(messages, dialogId, options, notify, scheduleDate, scheduleRepeatPeriod);
+    }
+
+    public /* synthetic */ void lambda$didLongPressFormattedDate$467(ItemOptions options, long dialogId, TLRPC.TL_messageEntityFormattedDate entity, ArrayList<MessageObject> messages, ScrimOptions dialog) {
+        options.dontDismiss();
+        AlertsCreator.createScheduleDatePickerDialog(getContext(), null, dialogId, entity.date, true,
+                new tb(this, messages, dialogId, dialog, (byte) 1), new xf0(Objects.requireNonNull(dialog), (byte) 1));
+    }
+
+    private void lambda$didLongPressFormattedDate$466(ArrayList<MessageObject> messages, long dialogId, ScrimOptions options, boolean notify, int scheduleDate, int scheduleRepeatPeriod) {
+        if (!notify) {
+            return;
+        }
+        SendMessagesHelper.getInstance(currentAccount).sendMessage(messages, dialogId, false, false, true, scheduleDate, 0, null, -1, 0, 0, null);
+        AndroidUtilities.runOnUIThread(() -> {
+            Bulletin bulletin = BulletinFactory.createForwardedBulletin(getContext(), this, null, 1, dialogId, 1,
+                    getThemedColor(Theme.key_undo_background), getThemedColor(Theme.key_undo_infoColor),
+                    Bulletin.DURATION_PROLONG, true, null, null);
+            bulletin.allowBlur().show(true);
+        }, 400);
+        options.dismiss();
+    }
+
+    public static void y4(ChatActivity owner, int messageId, boolean[] checks, AlertDialog dialog, int which) {
+        owner.lambda$processSelectedOption$374(messageId, checks, dialog, which);
+    }
+
+    private void lambda$processSelectedOption$374(int messageId, boolean[] checks, AlertDialog dialog, int which) {
+        getMessagesController().pinMessage(currentChat, currentUser, messageId, false, !checks[1], checks[0]);
+        Bulletin bulletin = BulletinFactory.createPinMessageBulletin(this, themeDelegate);
+        bulletin.show();
+        View view = bulletin.getLayout();
+        view.postDelayed(() -> {
+            try {
+                view.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP, HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
+            } catch (Exception ignored) {
+            }
+        }, 550);
+    }
+
+    public static void v5(ChatActivity owner, TLRPC.TL_document document, String query, Object parent, boolean notify, int scheduleDate, int scheduleRepeatPeriod) {
+        owner.lambda$createView$41(document, query, parent, notify, scheduleDate, scheduleRepeatPeriod);
+    }
+
+    public /* synthetic */ boolean lambda$applyChatLinkMessageMaybe$281(TLRPC.MessageEntity entity) {
+        if (!(entity instanceof TLRPC.TL_messageEntityCustomEmoji)) {
+            return true;
+        }
+        TLRPC.TL_messageEntityCustomEmoji emojiEntity = (TLRPC.TL_messageEntityCustomEmoji) entity;
+        long documentId = emojiEntity.document_id;
+        TLRPC.Document emoji = emojiEntity.document;
+        if (emoji == null) {
+            emoji = AnimatedEmojiDrawable.findDocument(currentAccount, documentId);
+        }
+        if (emoji == null) {
+            ArrayList<TLRPC.TL_messages_stickerSet> sets = MediaDataController.getInstance(currentAccount).getStickerSets(MediaDataController.TYPE_EMOJIPACKS);
+            for (int i = 0, count = sets.size(); i < count; i++) {
+                TLRPC.TL_messages_stickerSet set = sets.get(i);
+                if (set != null && set.documents != null && !set.documents.isEmpty()) {
+                    ArrayList<TLRPC.Document> documents = set.documents;
+                    for (int j = 0, size = documents.size(); j < size; j++) {
+                        TLRPC.Document document = documents.get(j);
+                        if (document.id == documentId) {
+                            emoji = document;
+                            break;
+                        }
+                    }
+                }
+                if (emoji != null) break;
+            }
+        }
+        if (emoji == null) {
+            ArrayList<TLRPC.StickerSetCovered> sets = MediaDataController.getInstance(currentAccount).getFeaturedEmojiSets();
+            for (int i = 0, count = sets.size(); i < count; i++) {
+                TLRPC.StickerSetCovered set = sets.get(i);
+                if (set != null && set.covers != null && !set.covers.isEmpty()) {
+                    ArrayList<TLRPC.Document> covers = set.covers;
+                    for (int j = 0, size = covers.size(); j < size; j++) {
+                        TLRPC.Document document = covers.get(j);
+                        if (document.id == documentId) {
+                            emoji = document;
+                            break;
+                        }
+                    }
+                }
+                if (emoji != null) break;
+                ArrayList<TLRPC.Document> documents = null;
+                if (set instanceof TLRPC.TL_stickerSetFullCovered) {
+                    documents = ((TLRPC.TL_stickerSetFullCovered) set).documents;
+                } else if (set instanceof TLRPC.TL_stickerSetNoCovered && set.set != null) {
+                    TLRPC.TL_inputStickerSetID input = new TLRPC.TL_inputStickerSetID();
+                    input.id = set.set.id;
+                    TLRPC.TL_messages_stickerSet fullSet = MediaDataController.getInstance(currentAccount).getStickerSet(input, true);
+                    if (fullSet != null && fullSet.documents != null) {
+                        documents = fullSet.documents;
+                    }
+                }
+                if (documents != null && !documents.isEmpty()) {
+                    for (int j = 0, size = documents.size(); j < size; j++) {
+                        TLRPC.Document document = documents.get(j);
+                        if (document.id == documentId) {
+                            emoji = document;
+                            break;
+                        }
+                    }
+                }
+                if (emoji != null) break;
+            }
+        }
+        if (emoji != null) {
+            TLRPC.ChatFull chatFull = MessagesController.getInstance(currentAccount).getChatFull(-dialog_id);
+            if (chatFull != null && chatFull.emojiset != null) {
+                TLRPC.TL_messages_stickerSet stickerSet = MediaDataController.getInstance(currentAccount).getGroupStickerSetById(chatFull.emojiset);
+                if (stickerSet != null) {
+                    ArrayList<TLRPC.Document> documents = stickerSet.documents;
+                    for (int i = 0, count = documents.size(); i < count; i++) {
+                        if (documents.get(i).id == documentId) {
+                            return true;
+                        }
+                    }
+                }
+            }
+        }
+        return emoji != null && MessageObject.isFreeEmoji(emoji);
+    }
+
 
     public /* synthetic */ void lambda$didPressTonAddress$469(ScrimOptions scrimOptions, String str) {
         scrimOptions.dismiss();

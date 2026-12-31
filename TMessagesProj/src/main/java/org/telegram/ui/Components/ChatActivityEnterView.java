@@ -292,6 +292,7 @@ import org.telegram.ui.Opexgram.of4;
 import org.telegram.ui.Opexgram.l;
 import org.telegram.ui.Opexgram.pj0;
 import org.telegram.ui.Opexgram.q43;
+import org.telegram.ui.Opexgram.r4;
 import org.telegram.ui.Opexgram.r43;
 import org.telegram.ui.Opexgram.rq5;
 import org.telegram.ui.Opexgram.s43;
@@ -7682,6 +7683,19 @@ public static void c(org.telegram.ui.Components.ChatActivityEnterView.ControlsVi
         AndroidUtilities.removeFromParent(sendSuggestHintView);
     }
 
+    public static void f0(ChatActivityEnterView enterView, boolean containsSendMessage, View view) {
+        enterView.sentFromPreview = System.currentTimeMillis();
+        final boolean shownDialog = enterView.sendMessage();
+        if (!containsSendMessage && enterView.messageSendPreview != null) {
+            enterView.messageSendPreview.dismiss(!shownDialog);
+            enterView.messageSendPreview = null;
+        } else {
+            enterView.dismissSendPreviewSent = !shownDialog;
+            AndroidUtilities.cancelRunOnUIThread(enterView.dismissSendPreview);
+            AndroidUtilities.runOnUIThread(enterView.dismissSendPreview, 500);
+        }
+    }
+
     private ActionBarMenuSubItem actionScheduleButton;
     private boolean onSendLongClick(View view) {
         if (isInScheduleMode() || parentFragment != null && parentFragment.getChatMode() == ChatActivity.MODE_QUICK_REPLIES || animatorEphemeralMessageVisibility.getValue()) {
@@ -7952,18 +7966,7 @@ public static void c(org.telegram.ui.Components.ChatActivityEnterView.ControlsVi
         if (containsSendMessage && audioToSend == null) {
             messageSendPreview.setEditText(messageEditText, this::drawMessageEditText, canvas -> drawBackground(canvas, false));
         }
-        final SendButton previewSend = messageSendPreview.setSendButton(sendButton, true, v -> {
-            sentFromPreview = System.currentTimeMillis();
-            final boolean shownDialog = sendMessage();
-            if (!containsSendMessage && messageSendPreview != null) {
-                messageSendPreview.dismiss(!shownDialog);
-                messageSendPreview = null;
-            } else {
-                dismissSendPreviewSent = !shownDialog;
-                AndroidUtilities.cancelRunOnUIThread(dismissSendPreview);
-                AndroidUtilities.runOnUIThread(dismissSendPreview, 500);
-            }
-        });
+        final SendButton previewSend = messageSendPreview.setSendButton(sendButton, true, new r4((byte) 1, this, containsSendMessage));
         // [AI-SEND-PREVIEW] auto-enhance on in this chat: the preview's send button sparkles like the composer's
         if (previewSend != null && aiFx != null && containsSendMessage && audioToSend == null
             && AiAlways.get(currentAccount, aiDialogId()) != null) {
@@ -9162,7 +9165,7 @@ public static void c(org.telegram.ui.Components.ChatActivityEnterView.ControlsVi
                 setHintGlass(aiHint);
                 aiHint.setJointPx(0f, aiButton.getWidth() / 2f + dp(4));
                 addView(aiHint, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 200, Gravity.TOP, 0, -200 + 4, 0, 0));
-                aiHint.setOnHiddenListener(() -> removeView(thisHint));
+                aiHint.setOnHiddenListener(new lj0(this, thisHint, (byte) 1));
                 aiHint.setDuration(4000L);
                 aiHint.show();
                 MessagesController.getGlobalMainSettings().edit().putInt("aihintshown",
@@ -9175,6 +9178,10 @@ public static void c(org.telegram.ui.Components.ChatActivityEnterView.ControlsVi
                 aiHint = null;
             }
         }
+    }
+
+    public void lambda$showAiButton$71(HintView2 hint) {
+        removeView(hint);
     }
 
     private boolean shownRichButton;
@@ -9494,12 +9501,16 @@ public static void c(org.telegram.ui.Components.ChatActivityEnterView.ControlsVi
             }
         };
         getViewTreeObserver().addOnPreDrawListener(follow);
-        hint.setOnHiddenListener(() -> {
-            AndroidUtilities.removeFromParent(hint);
-            if (autoRewriteHint == hint) autoRewriteHint = null;
-        });
+        hint.setOnHiddenListener(new lj0(this, hint, (byte) 0));
         hint.setDuration(3500);
         hint.show();
+    }
+
+    public void lambda$showAutoRewriteHint$73(HintView2 hint) {
+        AndroidUtilities.removeFromParent(hint);
+        if (autoRewriteHint == hint) {
+            autoRewriteHint = null;
+        }
     }
 
     private final int[] hintMe = new int[2], hintBtn = new int[2];
@@ -10703,18 +10714,22 @@ public static void c(org.telegram.ui.Components.ChatActivityEnterView.ControlsVi
     private android.animation.ValueAnimator dictTrashAnimator;
     private boolean dictTrashLeaving;
 
+    public static void R(ChatActivityEnterView enterView, float baseAlpha, ValueAnimator animator) {
+        final float t = (float) animator.getAnimatedValue();
+        if (enterView.messageEditText != null) {
+            enterView.messageEditText.setAlpha(1f - t);
+        }
+        enterView.EMOJI_BUTTON_SCALE.set(enterView.emojiButton, lerp(1f, .6f, t));
+        enterView.EMOJI_BUTTON_ALPHA.set(enterView.emojiButton, baseAlpha * (1f - t));
+    }
+
     /** the bin tapped: the text fades out as the bin shrinks away, then the field clears and the smiley grows back */
     private void dictTrashTap() {
         if (dictTrashAnimator != null) return;
         dictTrashLeaving = true;
         final float baseAlpha = emojiButtonRestricted ? 0.5f : 1f;
         dictTrashAnimator = android.animation.ValueAnimator.ofFloat(0f, 1f);
-        dictTrashAnimator.addUpdateListener(a -> {
-            final float t = (float) a.getAnimatedValue();
-            if (messageEditText != null) messageEditText.setAlpha(1f - t);
-            EMOJI_BUTTON_SCALE.set(emojiButton, lerp(1f, .6f, t));
-            EMOJI_BUTTON_ALPHA.set(emojiButton, baseAlpha * (1f - t));
-        });
+        dictTrashAnimator.addUpdateListener(new kg0(this, baseAlpha, (byte) 1));
         dictTrashAnimator.addListener(new AnimatorListenerAdapter() {
             @Override
             public void onAnimationEnd(Animator animation) {
@@ -17724,6 +17739,10 @@ public static void c(org.telegram.ui.Components.ChatActivityEnterView.ControlsVi
         checkChannelRights();
     }
 
+    public void lambda$onStickerSelected$137(TLRPC.Document sticker, String query, Object parent, MessageObject.SendAnimationData sendAnimationData, boolean clearsInputField, boolean notify, int scheduleDate, int scheduleRepeatPeriod) {
+        onStickerSelected(sticker, query, parent, sendAnimationData, clearsInputField, notify, scheduleDate, scheduleRepeatPeriod);
+    }
+
     @Override
     public void onStickerSelected(TLRPC.Document sticker, String query, Object parent, MessageObject.SendAnimationData sendAnimationData, boolean clearsInputField, boolean notify, int scheduleDate, int scheduleRepeatPeriod) {
         if (isLiveComment) return;
@@ -17732,7 +17751,7 @@ public static void c(org.telegram.ui.Components.ChatActivityEnterView.ControlsVi
             return;
         }
         if (isInScheduleMode() && scheduleDate == 0) {
-            AlertsCreator.createScheduleDatePickerDialog(parentActivity, parentFragment.getDialogId(), (n, s, r) -> onStickerSelected(sticker, query, parent, sendAnimationData, clearsInputField, n, s, r), resourcesProvider);
+            AlertsCreator.createScheduleDatePickerDialog(parentActivity, parentFragment.getDialogId(), new zj0(this, sticker, query, parent, sendAnimationData, clearsInputField), resourcesProvider);
         } else {
             AlertsCreator.ensurePaidMessageConfirmation(currentAccount, dialog_id, 1, stars -> {
                 final Runnable runnable = () -> {

@@ -18,31 +18,31 @@ public final /* synthetic */ class pz2 implements Runnable {
         LocationActivity locationActivity = this.b;
         switch (b) {
             case 0:
-                locationActivity.lambda$createView$7();
+                LocationActivity.I(locationActivity);
                 break;
             case 1:
-                locationActivity.lambda$getRecentLocations$42();
+                LocationActivity.w(locationActivity);
                 break;
             case 2:
-                locationActivity.lambda$createView$18();
+                LocationActivity.H(locationActivity);
                 break;
             case 3:
-                locationActivity.lambda$setupGlass$25();
+                LocationActivity.u(locationActivity);
                 break;
             case 4:
-                locationActivity.lambda$createView$3();
+                LocationActivity.M(locationActivity);
                 break;
             case 5:
-                locationActivity.lambda$openProximityAlert$30();
+                LocationActivity.A(locationActivity);
                 break;
             case 6:
-                locationActivity.lambda$onMapInit$36();
+                LocationActivity.N(locationActivity);
                 break;
             case 7:
-                locationActivity.lambda$onMapInit$36();
+                LocationActivity.z(locationActivity);
                 break;
             default:
-                locationActivity.lambda$createView$19();
+                LocationActivity.B(locationActivity);
                 break;
         }
     }

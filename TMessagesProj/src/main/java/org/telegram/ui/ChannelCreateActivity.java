@@ -328,7 +328,38 @@ public class ChannelCreateActivity extends BaseFragment implements NotificationC
         dialog.dismiss();
     }
 
-    private Runnable enableDoneLoading = () -> updateDoneProgress(true);
+    private Runnable enableDoneLoading = new wc0(this, (byte) 0);
+
+    public static void i(ChannelCreateActivity owner) {
+        owner.updateDoneProgress(true);
+    }
+
+    public static void q(ChannelCreateActivity owner) {
+        owner.canCreatePublic = true;
+        owner.updatePrivatePublic();
+    }
+
+    public static void u(ChannelCreateActivity owner) {
+        owner.canCreatePublic = true;
+        if (owner.descriptionTextView.length() > 0) {
+            owner.checkUserName(owner.descriptionTextView.getText().toString());
+        }
+        owner.updatePrivatePublic();
+    }
+
+    public static void x(ChannelCreateActivity owner) {
+        owner.avatar = null;
+        owner.avatarBig = null;
+        owner.inputPhoto = null;
+        owner.inputVideo = null;
+        owner.inputVideoPath = null;
+        owner.inputEmojiMarkup = null;
+        owner.videoTimestamp = 0;
+        owner.showAvatarProgress(false, true);
+        owner.avatarImage.setImage(null, null, owner.avatarDrawable, null);
+        owner.avatarEditor.setAnimation(owner.cameraDrawable);
+        owner.cameraDrawable.setCurrentFrame(0);
+    }
     private ValueAnimator doneButtonDrawableAnimator;
     private void updateDoneProgress(boolean loading) {
         if (!loading) {
@@ -618,19 +649,7 @@ public class ChannelCreateActivity extends BaseFragment implements NotificationC
             avatarOverlay.setContentDescription(LocaleController.getString(R.string.ChatSetPhotoOrVideo));
             frameLayout.addView(avatarOverlay, LayoutHelper.createFrame(64, 64, Gravity.TOP | (LocaleController.isRTL ? Gravity.RIGHT : Gravity.LEFT), LocaleController.isRTL ? 0 : 16, 12, LocaleController.isRTL ? 16 : 0, 12));
             avatarOverlay.setOnClickListener(view -> {
-                imageUpdater.openMenu(avatar != null, () -> {
-                    avatar = null;
-                    avatarBig = null;
-                    inputPhoto = null;
-                    inputVideo = null;
-                    inputVideoPath = null;
-                    inputEmojiMarkup = null;
-                    videoTimestamp = 0;
-                    showAvatarProgress(false, true);
-                    avatarImage.setImage(null, null, avatarDrawable, null);
-                    avatarEditor.setAnimation(cameraDrawable);
-                    cameraDrawable.setCurrentFrame(0);
-                }, dialog -> {
+                imageUpdater.openMenu(avatar != null, new wc0(this, (byte) 2), dialog -> {
                     if (!imageUpdater.isUploadingImage()) {
                         cameraDrawable.setCustomEndFrame(86);
                         avatarEditor.playAnimation();
@@ -1245,13 +1264,7 @@ public class ChannelCreateActivity extends BaseFragment implements NotificationC
         req1.username = "";
         ConnectionsManager.getInstance(currentAccount).sendRequest(req1, (response1, error1) -> {
             if (response1 instanceof TLRPC.TL_boolTrue) {
-                AndroidUtilities.runOnUIThread(() -> {
-                    canCreatePublic = true;
-                    if (descriptionTextView.length() > 0) {
-                        checkUserName(descriptionTextView.getText().toString());
-                    }
-                    updatePrivatePublic();
-                });
+                AndroidUtilities.runOnUIThread(new wc0(this, (byte) 3));
             }
         }, ConnectionsManager.RequestFlagInvokeAfter);
     }
@@ -1421,10 +1434,7 @@ public class ChannelCreateActivity extends BaseFragment implements NotificationC
         }
         LimitReachedBottomSheet limitReachedBottomSheet = new LimitReachedBottomSheet(this, getParentActivity(), LimitReachedBottomSheet.TYPE_PUBLIC_LINKS, currentAccount, null);
         limitReachedBottomSheet.parentIsChannel = true;
-        limitReachedBottomSheet.onSuccessRunnable = () -> {
-            canCreatePublic = true;
-            updatePrivatePublic();
-        };
+        limitReachedBottomSheet.onSuccessRunnable = new wc0(this, (byte) 1);
         showDialog(limitReachedBottomSheet);
     }
 

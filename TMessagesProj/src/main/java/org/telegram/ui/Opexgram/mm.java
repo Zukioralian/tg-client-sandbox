@@ -110,7 +110,7 @@ public final /* synthetic */ class mm implements Comparator {
                 byte b2 = 29;
                 return lx0.f(ne1.c((ne1) Collections.max(list, new mm(b2)), (ne1) Collections.max(list2, new mm(b2)))).a(list.size(), list2.size()).b((ne1) Collections.max(list, new me1(b)), (ne1) Collections.max(list2, new me1(b)), new me1(b)).e();
             case Maneuver.TYPE_MERGE_LEFT /* 27 */:
-                return ((ee1) Collections.max((List) obj)).compareTo((ee1) Collections.max((List) obj2));
+                return ((ee1) Collections.max((List) obj)).c((ee1) Collections.max((List) obj2));
             case Maneuver.TYPE_MERGE_RIGHT /* 28 */:
                 return ((je1) ((List) obj).get(0)).compareTo((je1) ((List) obj2).get(0));
             default:

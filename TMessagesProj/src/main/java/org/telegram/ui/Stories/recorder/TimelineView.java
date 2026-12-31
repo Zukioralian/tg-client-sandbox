@@ -352,22 +352,13 @@ public class TimelineView extends View {
                     new SliderView(getContext(), SliderView.TYPE_VOLUME)
                         .setMinMax(0, 1.5f)
                         .setValue(audioVolume)
-                        .setOnValueChange(volume -> {
-                            audioVolume = volume;
-                            if (delegate != null) {
-                                delegate.onAudioVolumeChange(volume);
-                            }
-                        });
+                        .setOnValueChange(this::lambda$new$0);
                 final long videoScrollDuration = Math.min(getBaseDuration(), getMaxScrollDuration());
                 final float uiRight = Math.min(w - px - ph, px + ph + (audioOffset - scroll + lerp(audioRight, 1, audioSelectedT.get()) * audioDuration) / (float) videoScrollDuration * sw);
                 ItemOptions itemOptions = ItemOptions.makeOptions(container, resourcesProvider, this)
                     .addView(slider)
                     .addSpaceGap()
-                    .add(R.drawable.msg_delete, LocaleController.getString(R.string.StoryAudioRemove), () -> {
-                        if (delegate != null) {
-                            delegate.onAudioRemove();
-                        }
-                    })
+                    .add(R.drawable.msg_delete, LocaleController.getString(R.string.StoryAudioRemove), new lg6(this, (byte) 1))
                     .setGravity(Gravity.RIGHT)
                     .forceTop(true)
                     .translate(-(w - uiRight) + dp(18), audioBounds.top)
@@ -382,22 +373,13 @@ public class TimelineView extends View {
                     new SliderView(getContext(), SliderView.TYPE_VOLUME)
                         .setMinMax(0, 1.5f)
                         .setValue(roundVolume)
-                        .setOnValueChange(volume -> {
-                            roundVolume = volume;
-                            if (delegate != null) {
-                                delegate.onRoundVolumeChange(volume);
-                            }
-                        });
+                        .setOnValueChange(this::lambda$new$2);
                 final long videoScrollDuration = Math.min(getBaseDuration(), getMaxScrollDuration());
                 final float uiRight = Math.min(w - px - ph, px + ph + (roundOffset - scroll + lerp(roundRight, 1, roundSelectedT.get()) * roundDuration) / (float) videoScrollDuration * sw);
                 ItemOptions itemOptions = ItemOptions.makeOptions(container, resourcesProvider, this)
                     .addView(slider)
                     .addSpaceGap()
-                    .add(R.drawable.msg_delete, LocaleController.getString(R.string.StoryRoundRemove), () -> {
-                        if (delegate != null) {
-                            delegate.onRoundRemove();
-                        }
-                    })
+                    .add(R.drawable.msg_delete, LocaleController.getString(R.string.StoryRoundRemove), new lg6(this, (byte) 2))
                     .setGravity(Gravity.RIGHT)
                     .forceTop(true)
                     .translate(-(w - uiRight) + dp(18), roundBounds.top)
@@ -412,12 +394,7 @@ public class TimelineView extends View {
                     new SliderView(getContext(), SliderView.TYPE_VOLUME)
                         .setMinMax(0, 1.5f)
                         .setValue(videoTrack.volume)
-                        .setOnValueChange(volume -> {
-                            videoTrack.volume = volume;
-                            if (delegate != null) {
-                                delegate.onVideoVolumeChange(volume);
-                            }
-                        });
+                        .setOnValueChange(this::lambda$new$4);
                 ItemOptions itemOptions = ItemOptions.makeOptions(container, resourcesProvider, this)
                     .addView(slider)
                     .setGravity(Gravity.RIGHT)
@@ -610,11 +587,7 @@ public class TimelineView extends View {
         if (getMeasuredWidth() <= 0 || this.roundThumbs != null || videoTrack != null && videoTrack.duration < 1) {
             return;
         }
-        this.roundThumbs = new VideoThumbsLoader(false, roundPath, w - px - px, dp(38), roundDuration > 2 ? roundDuration : null, videoTrack != null ? videoTrack.duration : getMaxScrollDuration(), -1, -1, () -> {
-            if (this.roundThumbs != null && this.roundThumbs.getDuration() > 0) {
-                roundDuration = this.roundThumbs.getDuration();
-            }
-        });
+        this.roundThumbs = new VideoThumbsLoader(false, roundPath, w - px - px, dp(38), roundDuration > 2 ? roundDuration : null, videoTrack != null ? videoTrack.duration : getMaxScrollDuration(), -1, -1, new lg6(this, (byte) 0));
     }
 
     private final AnimatedFloat loopProgress = new AnimatedFloat(0, this, 0, 340, CubicBezierInterpolator.EASE_OUT_QUINT);
@@ -3329,6 +3302,38 @@ public class TimelineView extends View {
         }
     }
 
+
+    private /* synthetic */ void lambda$new$1() {
+        TimelineDelegate timelineDelegate = this.delegate;
+        if (timelineDelegate != null) {
+            timelineDelegate.onAudioRemove();
+        }
+    }
+
+    private /* synthetic */ void lambda$new$3() {
+        TimelineDelegate timelineDelegate = this.delegate;
+        if (timelineDelegate != null) {
+            timelineDelegate.onRoundRemove();
+        }
+    }
+
+    private /* synthetic */ void lambda$setupRoundThumbs$8() {
+        if (this.roundThumbs != null && this.roundThumbs.getDuration() > 0) {
+            roundDuration = this.roundThumbs.getDuration();
+        }
+    }
+
+    public static /* synthetic */ void f(TimelineView timelineView) {
+        timelineView.lambda$setupRoundThumbs$8();
+    }
+
+    public static /* synthetic */ void g(TimelineView timelineView) {
+        timelineView.lambda$new$3();
+    }
+
+    public static /* synthetic */ void j(TimelineView timelineView) {
+        timelineView.lambda$new$1();
+    }
 
     public /* synthetic */ void lambda$new$4(Float f) {
         this.videoTrack.volume = f.floatValue();

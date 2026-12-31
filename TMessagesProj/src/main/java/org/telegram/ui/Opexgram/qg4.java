@@ -35,7 +35,7 @@ public final class qg4 extends FrameLayout implements Theme.Colorable {
         textView.setGravity((LocaleController.isRTL ? 5 : 3) | 16);
         boolean z = LocaleController.isRTL;
         addView(textView, LayoutHelper.createFrame(-1, -1.0f, (z ? 5 : 3) | 48, z ? 65.0f : 23.0f, 0.0f, z ? 23.0f : 65.0f, 0.0f));
-        View radioButton = new RadioButton(context);
+        RadioButton radioButton = new RadioButton(context);
         this.c = radioButton;
         radioButton.setSize(AndroidUtilities.dp(20.0f));
         addView(radioButton, LayoutHelper.createFrame(22, 22.0f, (LocaleController.isRTL ? 3 : 5) | 16, 20.0f, 0.0f, 20.0f, 0.0f));

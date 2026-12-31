@@ -18,13 +18,13 @@ public final /* synthetic */ class lg6 implements Runnable {
         TimelineView timelineView = this.b;
         switch (b) {
             case 0:
-                timelineView.lambda$setupRoundThumbs$8();
+                TimelineView.f(timelineView);
                 break;
             case 1:
-                timelineView.lambda$new$1();
+                TimelineView.j(timelineView);
                 break;
             default:
-                timelineView.lambda$new$3();
+                TimelineView.g(timelineView);
                 break;
         }
     }

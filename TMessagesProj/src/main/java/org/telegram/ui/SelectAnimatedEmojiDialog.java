@@ -2020,48 +2020,14 @@ public class SelectAnimatedEmojiDialog extends FrameLayout implements Notificati
                         search = next -> {
                             MediaDataController.getInstance(currentAccount).getEmojiSuggestions(
                                     lastSearchKeyboardLanguage, query, false,
-                                    (result, alias) -> {
-                                        TLRPC.messages_AvailableEffects effects = MessagesController.getInstance(currentAccount).getAvailableEffects();
-                                        HashSet<Long> effectIds = new HashSet<>();
-                                        if (effects != null) {
-                                            try {
-                                                for (int i = 0; i < result.size(); ++i) {
-                                                    if (result.get(i).emoji.startsWith("animated_")) {
-                                                        continue;
-                                                    }
-                                                    String emoji = Emoji.fixEmoji(result.get(i).emoji);
-                                                    for (int j = 0; j < effects.effects.size(); ++j) {
-                                                        TLRPC.TL_availableEffect effect = effects.effects.get(j);
-                                                        if (!effectIds.contains(effect.id) && (effect.emoticon.contains(emoji) || emoji.contains(effect.emoticon))) {
-                                                            final boolean sticker = effect.effect_animation_id == 0;
-                                                            (sticker ? reactionsStickers : reactions).add(ReactionsLayoutInBubble.VisibleReaction.fromTL(effect));
-                                                            effectIds.add(effect.id);
-                                                        }
-                                                    }
-                                                }
-                                            } catch (Exception ignore) {
-                                            }
-                                        }
-                                        next.run();
-                                    },
+                                    new rj(this, reactionsStickers, reactions, next, (byte) 17),
                                     null, false, false, false, 0
                             );
                         };
                     }
                     Utilities.doCallbacks(search, applySearch);
                 } else {
-                    final Utilities.Callback<Runnable> searchCategories = next -> {
-                        if (queryFullyConsistsOfEmojis) {
-                            StickerCategoriesListView.search.fetch(UserConfig.selectedAccount, query, list -> {
-                                if (list != null) {
-                                    documentIds.addAll(list.document_id);
-                                }
-                                next.run();
-                            });
-                        } else {
-                            next.run();
-                        }
-                    };
+                    final Utilities.Callback<Runnable> searchCategories = new u92(queryFullyConsistsOfEmojis, query, documentIds, (byte) 4);
                     final Utilities.Callback<Runnable> searchByKeywords = next -> {
                         MediaDataController.getInstance(currentAccount).getAnimatedEmojiByKeywords(query, _documentIds -> {
                             if (_documentIds != null) {
@@ -2118,20 +2084,8 @@ public class SelectAnimatedEmojiDialog extends FrameLayout implements Notificati
                             }
                         }
                         if (allStickers != null && !allStickers.isEmpty() && query.length() > 1) {
-                            MediaDataController.getInstance(currentAccount).getEmojiSuggestions(lastSearchKeyboardLanguage, query, false, (param, alias) -> {
-                                boolean added = false;
-                                for (int a = 0, size = param.size(); a < size; a++) {
-                                    String emoji = param.get(a).emoji;
-                                    ArrayList<TLRPC.Document> newStickers = allStickers != null ? allStickers.get(emoji) : null;
-                                    if (newStickers != null && !newStickers.isEmpty()) {
-                                        if (!emojiStickers.containsKey(newStickers)) {
-                                            emojiStickers.put(newStickers, emoji);
-                                            emojiArrays.add(newStickers);
-                                        }
-                                    }
-                                }
-                                next.run();
-                            }, false);
+                            MediaDataController.getInstance(currentAccount).getEmojiSuggestions(lastSearchKeyboardLanguage, query, false,
+                                    new rj(allStickers, emojiStickers, emojiArrays, next, (byte) 18), false);
                         }
                     };
                     final Utilities.Callback<Runnable> searchFromSets = next -> {
@@ -6918,6 +6872,75 @@ public static void h(java.util.LinkedHashSet p0, java.lang.Runnable p1, java.uti
         } catch (Exception unused) {
         }
         return true;
+    }
+
+    public static /* synthetic */ void lambda$search$20(LinkedHashSet<Long> documentIds, Runnable done, TLRPC.TL_emojiList emojiList) {
+        if (emojiList != null) {
+            documentIds.addAll(emojiList.document_id);
+        }
+        done.run();
+    }
+
+    public static /* synthetic */ void lambda$search$21(boolean queryFullyConsistsOfEmojis, String query, LinkedHashSet<Long> documentIds, Runnable done) {
+        if (queryFullyConsistsOfEmojis) {
+            StickerCategoriesListView.search.fetch(UserConfig.selectedAccount, query, new in5(documentIds, done, (byte) 1));
+        } else {
+            done.run();
+        }
+    }
+
+    public static void x(SelectAnimatedEmojiDialog owner, ArrayList<ReactionsLayoutInBubble.VisibleReaction> stickerReactions,
+                         ArrayList<ReactionsLayoutInBubble.VisibleReaction> reactions, Runnable done,
+                         ArrayList<MediaDataController.KeywordResult> results, String alias) {
+        owner.lambda$search$18(stickerReactions, reactions, done, results, alias);
+    }
+
+    private void lambda$search$18(ArrayList<ReactionsLayoutInBubble.VisibleReaction> stickerReactions,
+                                  ArrayList<ReactionsLayoutInBubble.VisibleReaction> reactions, Runnable done,
+                                  ArrayList<MediaDataController.KeywordResult> results, String alias) {
+        TLRPC.messages_AvailableEffects effects = MessagesController.getInstance(currentAccount).getAvailableEffects();
+        HashSet<Long> effectIds = new HashSet<>();
+        if (effects != null) {
+            try {
+                for (int i = 0; i < results.size(); ++i) {
+                    if (results.get(i).emoji.startsWith("animated_")) {
+                        continue;
+                    }
+                    String emoji = Emoji.fixEmoji(results.get(i).emoji);
+                    for (int j = 0; j < effects.effects.size(); ++j) {
+                        TLRPC.TL_availableEffect effect = effects.effects.get(j);
+                        if (!effectIds.contains(effect.id) && (effect.emoticon.contains(emoji) || emoji.contains(effect.emoticon))) {
+                            (effect.effect_animation_id == 0 ? stickerReactions : reactions).add(ReactionsLayoutInBubble.VisibleReaction.fromTL(effect));
+                            effectIds.add(effect.id);
+                        }
+                    }
+                }
+            } catch (Exception ignore) {
+            }
+        }
+        done.run();
+    }
+
+    public static void w(HashMap<String, ArrayList<TLRPC.Document>> stickersByEmoji,
+                         HashMap<ArrayList<TLRPC.Document>, String> emojiByStickers,
+                         ArrayList<ArrayList<TLRPC.Document>> stickerArrays, Runnable done,
+                         ArrayList<MediaDataController.KeywordResult> results, String alias) {
+        lambda$search$28(stickersByEmoji, emojiByStickers, stickerArrays, done, results, alias);
+    }
+
+    private static void lambda$search$28(HashMap<String, ArrayList<TLRPC.Document>> stickersByEmoji,
+                                         HashMap<ArrayList<TLRPC.Document>, String> emojiByStickers,
+                                         ArrayList<ArrayList<TLRPC.Document>> stickerArrays, Runnable done,
+                                         ArrayList<MediaDataController.KeywordResult> results, String alias) {
+        for (int i = 0, size = results.size(); i < size; ++i) {
+            String emoji = results.get(i).emoji;
+            ArrayList<TLRPC.Document> stickers = stickersByEmoji != null ? stickersByEmoji.get(emoji) : null;
+            if (stickers != null && !stickers.isEmpty() && !emojiByStickers.containsKey(stickers)) {
+                emojiByStickers.put(stickers, emoji);
+                stickerArrays.add(stickers);
+            }
+        }
+        done.run();
     }
 
     public static void j(java.util.LinkedHashSet results, java.lang.Runnable done, java.util.ArrayList items) {

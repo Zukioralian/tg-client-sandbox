@@ -1047,6 +1047,11 @@ public class EmojiPacksAlert extends BottomSheet implements NotificationCenter.N
         updateButton();
     }
 
+    public static void l0(Runnable onStickersLoaded, ArrayList<TLRPC.TL_messages_stickerSet> ignored) {
+        if (onStickersLoaded != null) {
+            onStickersLoaded.run();
+        }
+    }
     public static void installSet(BaseFragment fragment, TLObject set, boolean showBulletIn) {
         installSet(fragment, set, showBulletIn, null, null);
     }
@@ -1103,11 +1108,7 @@ public class EmojiPacksAlert extends BottomSheet implements NotificationCenter.N
             } catch (Exception e) {
                 FileLog.e(e);
             }
-            MediaDataController.getInstance(currentAccount).loadStickers(type, false, true, false, p -> {
-                if (onStickersLoaded != null) {
-                    onStickersLoaded.run();
-                }
-            });
+            MediaDataController.getInstance(currentAccount).loadStickers(type, false, true, false, new ln1(onStickersLoaded, (byte) 1));
         }));
     }
 

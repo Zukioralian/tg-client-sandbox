@@ -4536,6 +4536,10 @@ public static void m(org.telegram.ui.ChatUsersActivity p0, long p1, org.telegram
     }
 
 
+    public static void h(Utilities.Callback callback, AlertDialog alertDialog, int button) {
+        lambda$createMenuForParticipant$12(callback, alertDialog, button);
+    }
+
     public static void j(TLObject response, TLRPC.TL_error error) {
         // The price is applied locally in processDone; the original completion only posts to the UI thread.
         AndroidUtilities.runOnUIThread(() -> {});

@@ -48,7 +48,7 @@ public final /* synthetic */ class w66 implements RequestDelegate {
                 ((StoriesController.StoriesCollections) obj).lambda$load$3(tLObject, tL_error);
                 break;
             case 3:
-                ((StoryEntry) obj).lambda$checkStickers$15(tLObject, tL_error);
+                StoryEntry.d((StoryEntry) obj, tLObject, tL_error);
                 break;
             case 4:
                 AndroidUtilities.runOnUIThread(new c16((StoryLinkSheet) obj, tLObject, (byte) 28));
@@ -78,7 +78,7 @@ public final /* synthetic */ class w66 implements RequestDelegate {
                 AndroidUtilities.runOnUIThread(new os6((UserSelectorBottomSheet) obj, tLObject, (byte) 2));
                 break;
             case 13:
-                ((VideoAds) obj).lambda$load$1(tLObject, tL_error);
+                VideoAds.a((VideoAds) obj, tLObject, tL_error);
                 break;
             case 14:
                 VoIPService.lambda$updateServerConfig$104((SharedPreferences) obj, tLObject, tL_error);
@@ -90,7 +90,7 @@ public final /* synthetic */ class w66 implements RequestDelegate {
                 ((WebInstantView.Loader) obj).lambda$start$3(tLObject, tL_error);
                 break;
             default:
-                ((WebviewActivity) obj).lambda$reloadStats$1(tLObject, tL_error);
+                WebviewActivity.f((WebviewActivity) obj, tLObject, tL_error);
                 break;
         }
     }

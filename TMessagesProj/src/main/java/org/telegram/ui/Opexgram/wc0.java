@@ -18,16 +18,16 @@ public final /* synthetic */ class wc0 implements Runnable {
         ChannelCreateActivity channelCreateActivity = this.b;
         switch (b) {
             case 0:
-                channelCreateActivity.lambda$new$3();
+                ChannelCreateActivity.i(channelCreateActivity);
                 break;
             case 1:
-                channelCreateActivity.lambda$showPremiumIncreaseLimitDialog$25();
+                ChannelCreateActivity.q(channelCreateActivity);
                 break;
             case 2:
-                channelCreateActivity.lambda$createView$6();
+                ChannelCreateActivity.x(channelCreateActivity);
                 break;
             default:
-                channelCreateActivity.lambda$loadAdminedChannels$16();
+                ChannelCreateActivity.u(channelCreateActivity);
                 break;
         }
     }

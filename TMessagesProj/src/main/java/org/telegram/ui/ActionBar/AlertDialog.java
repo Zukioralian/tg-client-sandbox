@@ -1682,12 +1682,7 @@ public class AlertDialog extends Dialog implements Drawable.Callback, Notificati
         builder.setTitle(LocaleController.getString(R.string.StopLoadingTitle));
         builder.setMessage(LocaleController.getString(R.string.StopLoading));
         builder.setPositiveButton(LocaleController.getString(R.string.WaitMore), null);
-        builder.setNegativeButton(LocaleController.getString(R.string.Stop), (dialogInterface, i) -> {
-            if (onCancelListener != null) {
-                onCancelListener.onCancel(AlertDialog.this);
-            }
-            dismiss();
-        });
+        builder.setNegativeButton(LocaleController.getString(R.string.Stop), new org.telegram.ui.Opexgram.a8(this));
         builder.setOnDismissListener(dialog -> cancelDialog = null);
         try {
             cancelDialog = builder.show();
@@ -2582,6 +2577,17 @@ public class AlertDialog extends Dialog implements Drawable.Callback, Notificati
 
 public static void o(org.telegram.ui.ActionBar.AlertDialog p0, android.view.View p1, boolean p2) {
         p0.lambda$makeButtonLoading$11(p1, p2);
+    }
+
+    public static /* synthetic */ int c(AlertDialog alertDialog, Theme.ResourcesProvider resourcesProvider, boolean isDark) {
+        return alertDialog.getBlurTint();
+    }
+
+    public static void e(AlertDialog owner, AlertDialog dialog, int which) {
+        if (owner.onCancelListener != null) {
+            owner.onCancelListener.onCancel(owner);
+        }
+        owner.dismiss();
     }
 
 

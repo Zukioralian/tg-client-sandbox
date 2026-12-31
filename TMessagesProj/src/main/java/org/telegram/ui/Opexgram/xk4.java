@@ -27,8 +27,8 @@ public abstract class xk4 {
         if (!uf4.i("poll_results_preview", true) || messageObject.scheduled) {
             return false;
         }
-        TLRPC.TL_messageMediaPoll media = MessageObject.getMedia(messageObject.messageOwner);
-        TLRPC.TL_messageMediaPoll tL_messageMediaPoll = media instanceof TLRPC.TL_messageMediaPoll ? media : null;
+        TLRPC.MessageMedia media = MessageObject.getMedia(messageObject.messageOwner);
+        TLRPC.TL_messageMediaPoll tL_messageMediaPoll = media instanceof TLRPC.TL_messageMediaPoll ? (TLRPC.TL_messageMediaPoll) media : null;
         if (tL_messageMediaPoll == null || (poll = tL_messageMediaPoll.poll) == null || tL_messageMediaPoll.results == null || poll.closed || poll.quiz || poll.creator || poll.hide_results_until_close || (arrayList = poll.answers) == null || arrayList.isEmpty() || tL_messageMediaPoll.results.total_voters <= 0 || MessageObject.isVoteResultsIsNotEmpty(tL_messageMediaPoll)) {
             return false;
         }
@@ -60,8 +60,9 @@ public abstract class xk4 {
         NotificationCenter notificationCenter = NotificationCenter.getInstance(i);
         int i2 = NotificationCenter.didUpdatePollResults;
         Long valueOf = Long.valueOf(messageObject.getPollId());
-        TLRPC.TL_messageMediaPoll media = MessageObject.getMedia(messageObject.messageOwner);
-        notificationCenter.postNotificationName(i2, new Object[]{valueOf, null, (media instanceof TLRPC.TL_messageMediaPoll ? media : null).results});
+        TLRPC.MessageMedia media = MessageObject.getMedia(messageObject.messageOwner);
+        TLRPC.TL_messageMediaPoll pollMedia = media instanceof TLRPC.TL_messageMediaPoll ? (TLRPC.TL_messageMediaPoll) media : null;
+        notificationCenter.postNotificationName(i2, new Object[]{valueOf, null, pollMedia.results});
     }
 
     public static ArrayList d(TLRPC.TL_messageMediaPoll tL_messageMediaPoll, byte[] bArr) {

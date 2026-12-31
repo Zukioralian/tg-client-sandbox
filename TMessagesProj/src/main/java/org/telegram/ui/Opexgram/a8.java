@@ -14,13 +14,11 @@ public final /* synthetic */ class a8 implements AlertDialog.OnButtonClickListen
 
     @Override // org.telegram.ui.Components.blur3.drawable.color.BlurredBackgroundProviderBuilder.ColorProvider
     public final int getColor(Theme.ResourcesProvider resourcesProvider, boolean z) {
-        int lambda$prepareBlurSnapshot$8;
-        lambda$prepareBlurSnapshot$8 = this.a.lambda$prepareBlurSnapshot$8(resourcesProvider, z);
-        return lambda$prepareBlurSnapshot$8;
+        return AlertDialog.c(this.a, resourcesProvider, z);
     }
 
     @Override // org.telegram.ui.ActionBar.AlertDialog.OnButtonClickListener
     public final void onClick(AlertDialog alertDialog, int i) {
-        this.a.lambda$showCancelAlert$12(alertDialog, i);
+        AlertDialog.e(this.a, alertDialog, i);
     }
 }

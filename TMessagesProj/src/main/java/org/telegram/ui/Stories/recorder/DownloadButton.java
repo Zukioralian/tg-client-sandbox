@@ -46,6 +46,7 @@ import org.telegram.ui.Components.ButtonBounce;
 import org.telegram.ui.Components.CircularProgressDrawable;
 import org.telegram.ui.Components.CubicBezierInterpolator;
 import org.telegram.ui.Components.RLottieDrawable;
+import org.telegram.ui.Opexgram.gq0;
 
 import java.io.File;
 
@@ -77,7 +78,7 @@ public class DownloadButton extends ImageView {
         setVisibility(View.GONE);
         setAlpha(0f);
 
-        setOnClickListener(e -> onClick());
+        setOnClickListener(new gq0(this, (byte) 15));
 
         progressDrawable = new CircularProgressDrawable(dp(18), dp(2), 0xffffffff);
 
@@ -104,6 +105,14 @@ public class DownloadButton extends ImageView {
             updateImage();
             return;
         }
+    }
+
+    public static /* synthetic */ void c(DownloadButton button, View view) {
+        button.lambda$new$0(view);
+    }
+
+    private /* synthetic */ void lambda$new$0(View view) {
+        onClick();
     }
 
     private void onClick() {

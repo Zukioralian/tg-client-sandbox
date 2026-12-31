@@ -601,10 +601,13 @@ public class FactCheckController {
                     }
                 }
             }
-            progressDialog.dismiss();
-        }));
-    }
+        progressDialog.dismiss();
+    }));
+}
 
+    public /* synthetic */ void lambda$applyFactCheck$16(TLRPC.TL_textWithEntities text, boolean created, AlertDialog progressDialog, TLObject response, TLRPC.TL_error error) {
+        AndroidUtilities.runOnUIThread(() -> lambda$applyFactCheck$15(response, text, created, progressDialog));
+    }
 
 
         public /* synthetic */ void lambda$applyFactCheck$15(TLObject tLObject, TLRPC.TL_textWithEntities tL_textWithEntities, boolean z, AlertDialog alertDialog) {

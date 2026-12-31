@@ -18,10 +18,10 @@ public final /* synthetic */ class bz4 implements Runnable {
         PostsSearchContainer postsSearchContainer = this.b;
         switch (b) {
             case 0:
-                postsSearchContainer.lambda$load$1();
+                PostsSearchContainer.h(postsSearchContainer);
                 break;
             default:
-                postsSearchContainer.updateEmptyView();
+                PostsSearchContainer.b(postsSearchContainer);
                 break;
         }
     }

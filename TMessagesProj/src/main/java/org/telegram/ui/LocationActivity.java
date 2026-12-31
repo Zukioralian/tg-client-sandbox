@@ -3446,61 +3446,61 @@ public static void O(org.telegram.ui.LocationActivity p0, boolean p1) {
         activity.lambda$openProximityAlert$28(user, radius, dialog, which);
     }
 
-    private /* synthetic */ void lambda$createView$10(AlertDialog[] dialogs, TLRPC.TL_messageMediaVenue venue) {
+    public static void L(LocationActivity owner, AlertDialog[] dialogs, TLRPC.TL_messageMediaVenue venue) {
         try {
             dialogs[0].dismiss();
         } catch (Throwable ignored) {
         }
         dialogs[0] = null;
-        delegate.didSelectLocation(venue, 4, true, 0, 0L);
-        finishFragment();
+        owner.delegate.didSelectLocation(venue, 4, true, 0, 0L);
+        owner.finishFragment();
     }
 
-    private /* synthetic */ void lambda$createView$18() {
-        if (moveToBounds != null) {
-            map.moveCamera(moveToBounds);
-            moveToBounds = null;
+    public static void H(LocationActivity owner) {
+        if (owner.moveToBounds != null) {
+            owner.map.moveCamera(owner.moveToBounds);
+            owner.moveToBounds = null;
         }
     }
 
-    private /* synthetic */ void lambda$createView$19() {
-        AndroidUtilities.runOnUIThread(new pz2(this, (byte) 2));
+    public static void B(LocationActivity owner) {
+        AndroidUtilities.runOnUIThread(new pz2(owner, (byte) 2));
     }
 
-    private /* synthetic */ void lambda$createView$3() {
-        getLocationController().setProximityLocation(dialogId, 0, false, true);
-        canUndo = false;
+    public static void M(LocationActivity owner) {
+        owner.getLocationController().setProximityLocation(owner.dialogId, 0, true);
+        owner.canUndo = false;
     }
 
-    private /* synthetic */ void lambda$createView$7() {
-        updateClipView(false);
+    public static void I(LocationActivity owner) {
+        owner.updateClipView(false);
     }
 
-    private /* synthetic */ void lambda$getRecentLocations$42() {
-        getLocationController().markLiveLoactionsAsRead(dialogId);
-        if (!isPaused && markAsReadRunnable != null) {
-            AndroidUtilities.runOnUIThread(markAsReadRunnable, 5000L);
+    public static void w(LocationActivity owner) {
+        owner.getLocationController().markLiveLoactionsAsRead(owner.dialogId);
+        if (!owner.isPaused && owner.markAsReadRunnable != null) {
+            AndroidUtilities.runOnUIThread(owner.markAsReadRunnable, 5000L);
         }
     }
 
-    private /* synthetic */ void lambda$getRecentLocations$44(long dialogId, TLObject response, TLRPC.TL_error error) {
+    public /* synthetic */ void lambda$getRecentLocations$44(long dialogId, TLObject response, TLRPC.TL_error error) {
         if (response != null) {
             AndroidUtilities.runOnUIThread(new nd(this, response, dialogId, (byte) 14));
         }
     }
 
-    private /* synthetic */ void lambda$onCheckGlScreenshot$45(ViewGroup parent, GLSurfaceView surface) {
+    public static void K(LocationActivity owner, ViewGroup parent, GLSurfaceView surface) {
         try {
             parent.removeView(surface);
         } catch (Exception e) {
             FileLog.e(e);
         }
-        hasScreenshot = true;
-        finishFragment();
+        owner.hasScreenshot = true;
+        owner.finishFragment();
     }
 
-    private /* synthetic */ void lambda$onCheckGlScreenshot$46(Bitmap bitmap, GLSurfaceView surface) {
-        ImageView image = new ImageView(getContext());
+    public static void G(LocationActivity owner, Bitmap bitmap, GLSurfaceView surface) {
+        ImageView image = new ImageView(owner.getContext());
         image.setImageBitmap(bitmap);
         ViewGroup parent = (ViewGroup) surface.getParent();
         try {
@@ -3508,36 +3508,40 @@ public static void O(org.telegram.ui.LocationActivity p0, boolean p1) {
         } catch (Exception e) {
             FileLog.e(e);
         }
-        AndroidUtilities.runOnUIThread(new wr2(this, parent, surface, (byte) 11), 100L);
+        AndroidUtilities.runOnUIThread(new wr2(owner, parent, surface, (byte) 11), 100L);
     }
 
-    private /* synthetic */ void lambda$onMapInit$36() {
-        pokeMapSnapshot();
+    public static void z(LocationActivity owner) {
+        owner.pokeMapSnapshot();
     }
 
     private /* synthetic */ void lambda$openProximityAlert$28(TLRPC.User user, int radius, AlertDialog dialog, int which) {
         shareLiveLocation(user, 900, radius);
     }
 
-    private /* synthetic */ void lambda$openProximityAlert$30() {
-        if (map != null) {
-            map.setPadding(dp(70), 0, dp(70), getMapBottomPadding());
+    public static void A(LocationActivity owner) {
+        if (owner.map != null) {
+            owner.map.setPadding(dp(70), 0, dp(70), owner.getMapBottomPadding());
         }
-        if (!proximitySheet.getRadiusSet()) {
-            if (previousRadius > 0) {
-                proximityCircle.setRadius(previousRadius);
-            } else if (proximityCircle != null) {
-                proximityCircle.remove();
-                proximityCircle = null;
+        if (!owner.proximitySheet.getRadiusSet()) {
+            if (owner.previousRadius > 0) {
+                owner.proximityCircle.setRadius(owner.previousRadius);
+            } else if (owner.proximityCircle != null) {
+                owner.proximityCircle.remove();
+                owner.proximityCircle = null;
             }
         }
-        proximitySheet = null;
+        owner.proximitySheet = null;
     }
 
-    private /* synthetic */ void lambda$setupGlass$25() {
-        glassEngine.invalidate();
-        if (fragmentView != null) {
-            fragmentView.invalidate();
+    public static void u(LocationActivity owner) {
+        owner.glassEngine.invalidate();
+        if (owner.fragmentView != null) {
+            owner.fragmentView.invalidate();
         }
+    }
+
+    public static void N(LocationActivity owner) {
+        owner.pokeMapSnapshot();
     }
 }

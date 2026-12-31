@@ -25126,4 +25126,133 @@ public static void s0(org.telegram.ui.PhotoViewer p0, boolean p1) {
     public static void O1(android.view.View view) {
         view.setVisibility(android.view.View.GONE);
     }
+
+    public static void i2(int position, View view, PhotoViewer photoViewer) {
+        if (!photoViewer.imagesArrLocals.isEmpty() && photoViewer.currentIndex >= 0 && photoViewer.currentIndex < photoViewer.imagesArrLocals.size()) {
+            Object entry = photoViewer.imagesArrLocals.get(photoViewer.currentIndex);
+            if (entry instanceof MediaController.MediaEditState) {
+                ((MediaController.MediaEditState) entry).editedInfo = photoViewer.getCurrentVideoEditedInfo();
+            }
+        }
+        photoViewer.ignoreDidSetImage = true;
+        int index = photoViewer.imagesArrLocals.indexOf(view.getTag());
+        if (index >= 0) {
+            photoViewer.currentIndex = -1;
+            photoViewer.setImageIndex(index);
+        }
+        photoViewer.ignoreDidSetImage = false;
+    }
+
+    public static void n1(PhotoViewer photoViewer, float diff, float previousRotation, ValueAnimator animator) {
+        CropAreaView areaView = photoViewer.photoCropView.cropView.areaView;
+        float progress = ((Float) animator.getAnimatedValue()).floatValue();
+        areaView.setRotationScaleTranslation(progress * diff, ((photoViewer.animateToScale - photoViewer.scale) * photoViewer.animationValue) + photoViewer.scale, 0.0f, 0.0f);
+        photoViewer.photoCropView.wheelView.setRotation(AndroidUtilities.lerp(previousRotation, 0.0f, progress), false);
+    }
+
+    public static void e(PhotoViewer photoViewer, View view, ViewOutlineProvider outlineProvider, float textureY, float viewY, AnimatorSet animatorSet) {
+        view.setOutlineProvider(outlineProvider);
+        view.setClipToOutline(true);
+        photoViewer.textureImageView.setOutlineProvider(outlineProvider);
+        photoViewer.textureImageView.setClipToOutline(true);
+        if (photoViewer.firstFrameView != null) {
+            photoViewer.firstFrameView.setOutlineProvider(outlineProvider);
+            photoViewer.firstFrameView.setClipToOutline(true);
+        }
+        photoViewer.textureImageView.setTranslationY(textureY);
+        view.setTranslationY(viewY);
+        if (photoViewer.firstFrameView != null) {
+            photoViewer.firstFrameView.setTranslationY(viewY);
+        }
+        photoViewer.translationY = 0.0f;
+        photoViewer.containerView.invalidate();
+        animatorSet.start();
+    }
+
+    public static void lambda$completeEmbedPipExpand$173(SurfaceTexture surfaceTexture) {
+    }
+
+    public void lambda$setParentActivity$56(boolean hasFilters, MediaController.MediaEditState editState, StickerMakerView.SegmentedObject segmentedObject) {
+        if (!this.stickerMakerView.hasSegmentedBitmap()) {
+            this.cutOutBtn.setCutOutState(true);
+            showEditStickerMode(false, true);
+        } else {
+            ThanosEffect thanosEffect = this.stickerMakerView.getThanosEffect();
+            this.stickerMakerView.setSegmentedState(true, segmentedObject);
+            Bitmap segmentedImage = this.stickerMakerView.getSegmentedImage(this.centerImage.getBitmap(), hasFilters, this.centerImage.getOrientation());
+            MediaController.PhotoEntry photoEntry = (MediaController.PhotoEntry) this.imagesArrLocals.get(this.currentIndex);
+            if (thanosEffect == null) {
+                Utilities.themeQueue.postRunnable(new vv4(this, segmentedImage, (byte) 0));
+                this.stickerMakerView.disableClippingMode();
+                this.containerView.invalidate();
+                return;
+            }
+            Bitmap thanosImage = this.stickerMakerView.getThanosImage(photoEntry, this.centerImage.getOrientation());
+            if (thanosImage == null) {
+                Utilities.themeQueue.postRunnable(new vv4(this, segmentedImage, (byte) 1));
+                this.stickerMakerView.disableClippingMode();
+                this.containerView.invalidate();
+                return;
+            }
+            if (editState.cropState != null) {
+                thanosImage = createCroppedBitmap(thanosImage, editState.cropState, new int[]{this.centerImage.getOrientation(), this.centerImage.getInvert()}, true);
+            }
+            if (thanosImage == null) {
+                Utilities.themeQueue.postRunnable(new vv4(this, segmentedImage, (byte) 2));
+                this.stickerMakerView.disableClippingMode();
+                this.containerView.invalidate();
+                return;
+            }
+
+            Matrix matrix = new Matrix();
+            int bitmapWidth = thanosImage.getWidth();
+            int bitmapHeight = thanosImage.getHeight();
+            if (!photoEntry.isCropped && (this.centerImage.getOrientation() / 90) % 2 != 0) {
+                bitmapWidth = thanosImage.getHeight();
+                bitmapHeight = thanosImage.getWidth();
+            }
+            float width = bitmapWidth;
+            float height = bitmapHeight;
+            float fitScale = Math.min(getContainerViewWidth() / width, getContainerViewHeight() / height);
+            float scaledWidth = width * fitScale;
+            float scaledHeight = height * fitScale;
+            float offsetX;
+            float offsetY;
+            float matrixWidth;
+            float matrixHeight;
+            if ((this.centerImage.getOrientation() == 0 || photoEntry.isCropped) && this.rotate == 0.0f) {
+                offsetX = 0.0f;
+                offsetY = 0.0f;
+                matrixWidth = scaledWidth;
+                matrixHeight = scaledHeight;
+            } else {
+                float sourceWidth = thanosImage.getWidth();
+                float sourceHeight = thanosImage.getHeight();
+                float radius = (float) Math.sqrt((sourceWidth / 2.0f) * (sourceWidth / 2.0f) + (sourceHeight / 2.0f) * (sourceHeight / 2.0f));
+                float diameter = radius * 2.0f;
+                Bitmap rotatedBitmap = Bitmap.createBitmap((int) diameter, (int) diameter, Bitmap.Config.ARGB_8888);
+                Canvas canvas = new Canvas(rotatedBitmap);
+                canvas.save();
+                canvas.rotate((photoEntry.isCropped ? 0 : this.centerImage.getOrientation()) + this.rotate, radius, radius);
+                canvas.drawBitmap(thanosImage, (diameter - sourceWidth) / 2.0f, (diameter - sourceHeight) / 2.0f, null);
+                thanosImage.recycle();
+                float scaledRadius = (float) Math.sqrt((scaledWidth / 2.0f) * (scaledWidth / 2.0f) + (scaledHeight / 2.0f) * (scaledHeight / 2.0f)) * 2.0f;
+                offsetX = -(scaledRadius - scaledWidth) / 2.0f;
+                offsetY = -(scaledRadius - scaledHeight) / 2.0f;
+                thanosImage = rotatedBitmap;
+                matrixWidth = scaledRadius;
+                matrixHeight = scaledRadius;
+            }
+            matrix.postScale(matrixWidth, matrixHeight);
+            matrix.postScale(this.scale, this.scale, matrixWidth / 2.0f, matrixHeight / 2.0f);
+            matrix.postTranslate(this.translationX + offsetX + Math.max(0, (int) ((getContainerViewWidth() - scaledWidth) / 2.0f)), this.translationY + offsetY + Math.max(0, (int) ((getContainerViewHeight() - scaledHeight) / 2.0f)));
+            this.stickerMakerView.isThanosInProgress = true;
+            Utilities.themeQueue.postRunnable(new vv4(this, segmentedImage, (byte) 3));
+            Runnable turnOff = new lv4(this, (byte) 15);
+            thanosEffect.animate(matrix, thanosImage, new b04((Object) this, (Object) segmentedImage, (Object) turnOff, (byte) 29), new tf4((byte) 21));
+            AndroidUtilities.runOnUIThread(turnOff, 1200L);
+        }
+        this.stickerMakerView.disableClippingMode();
+        this.containerView.invalidate();
+    }
 }

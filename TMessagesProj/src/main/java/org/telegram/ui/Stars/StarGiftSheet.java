@@ -2463,6 +2463,10 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
 
     public static class TopView extends FrameLayout {
 
+        public static void f(View view, Runnable runnable) {
+            runnable.run();
+        }
+
         private final Theme.ResourcesProvider resourcesProvider;
         public final FrameLayout imageLayout;
         private final StickersRollView imagesRollView;
@@ -13451,5 +13455,110 @@ public static void W4(org.telegram.ui.ActionBar.AlertDialog p0, int p1) {
 
     public static void q2(org.telegram.ui.Stars.StarGiftSheet owner, org.telegram.ui.TwoStepVerificationActivity fragment, boolean toWallet, TLRPC.InputCheckPasswordSRP password) {
         owner.requestTmpPasswordAndTransfer(password, fragment, toWallet);
+    }
+
+    private void lambda$addAttributeRow$46(TL_stars.StarGift starGift, TL_stars.StarGiftAttribute attribute, ButtonSpan.TextViewButtons[] buttons, boolean[] loading, ArrayList<TL_stars.StarGiftAttribute> attributes) {
+        if (attributes != null) {
+            new StarGiftPreviewSheet(getContext(), resourcesProvider, currentAccount, starGift.title, attributes, false).show();
+        } else {
+            showHint(LocaleController.formatString(R.string.Gift2RarityHint, percents(attribute.getRarityPermille())), buttons[0], false);
+        }
+        loading[0] = false;
+    }
+
+    private void lambda$doTransfer$214(long stars, long dialogId, Utilities.Callback<TLRPC.TL_error> callback) {
+        final boolean[] purchased = new boolean[1];
+        StarsIntroActivity.StarsNeededSheet sheet = new StarsIntroActivity.StarsNeededSheet(getContext(), resourcesProvider,
+                stars, StarsIntroActivity.StarsNeededSheet.TYPE_STAR_GIFT_TRANSFER, null,
+                () -> C3(this, purchased, dialogId, callback), 0);
+        sheet.setOnDismissListener(d -> button.setLoading(false));
+        sheet.show();
+    }
+
+    private boolean lambda$openSetAsTheme$19(TL_stars.TL_starGiftUnique gift, DialogsActivity source, DialogsActivity fragment, ArrayList<MessagesStorage.TopicKey> dids, CharSequence message, boolean param, boolean notify, int scheduleDate, int scheduleRepeatPeriod, TopicsFragment topicsFragment) {
+        if (dids.isEmpty()) return false;
+        final long userId = dids.get(0).dialogId;
+        final long busyBy = ChatThemeController.getInstance(currentAccount).getGiftThemeUser(gift.slug);
+        if (busyBy != 0 && busyBy != userId) {
+            AlertsCreator.showGiftThemeApplyConfirm(getContext(), resourcesProvider, currentAccount, gift, busyBy, () -> j2(this, userId, gift, fragment));
+            return true;
+        }
+        j2(this, userId, gift, fragment);
+        return true;
+    }
+
+    public static void M2(Utilities.Callback<Browser.Progress> callback, AlertDialog dialog, int which) {
+        callback.run(dialog.makeButtonLoading(which));
+    }
+
+    public static void M4(StarGiftSheet owner, long stars, long dialogId, Utilities.Callback<TLRPC.TL_error> callback) {
+        owner.lambda$doTransfer$214(stars, dialogId, callback);
+    }
+
+    public static void O2(StarGiftSheet owner, int messageId, TLObject response, TLRPC.TL_error error) {
+        owner.lambda$repollMessage$109(messageId, response, error);
+    }
+
+    public static boolean g1(StarGiftSheet owner, TL_stars.TL_starGiftUnique gift, DialogsActivity source, DialogsActivity fragment, ArrayList<MessagesStorage.TopicKey> dids, CharSequence message, boolean param, boolean notify, int scheduleDate, int scheduleRepeatPeriod, TopicsFragment topicsFragment) {
+        return owner.lambda$openSetAsTheme$19(gift, source, fragment, dids, message, param, notify, scheduleDate, scheduleRepeatPeriod, topicsFragment);
+    }
+
+    public static void o2(StarGiftSheet owner, TL_stars.StarGift gift, TL_stars.StarGiftAttribute attribute, ButtonSpan.TextViewButtons[] buttons, boolean[] loading, ArrayList<TL_stars.StarGiftAttribute> attributes) {
+        owner.lambda$addAttributeRow$46(gift, attribute, buttons, loading, attributes);
+    }
+
+    public static void i4(Utilities.Callback2<View, CharSequence> callback, ButtonSpan.TextViewButtons[] buttons, TL_stars.UniqueStarGiftValueInfo info, String collectionTitle) {
+        callback.run(buttons[0], LocaleController.formatString(R.string.GiftValueMinPriceInfo,
+                BillingController.getInstance().formatCurrency(info.floor_price, info.currency), collectionTitle));
+    }
+
+    public static void k4(Utilities.Callback2<View, CharSequence> callback, ButtonSpan.TextViewButtons[] buttons, TL_stars.UniqueStarGiftValueInfo info, String collectionTitle) {
+        callback.run(buttons[0], LocaleController.formatString(R.string.GiftValueAveragePriceInfo,
+                BillingController.getInstance().formatCurrency(info.average_price, info.currency), collectionTitle));
+    }
+
+    public void lambda$openTransfer$157(TLRPC.TL_error error) {
+        getBulletinFactory().showForError(error);
+    }
+
+    public void lambda$toggleShow$124(boolean saved, TLRPC.Document document, boolean unsave, TL_stars.saveStarGift request, TLObject response, TLRPC.TL_error error) {
+        AndroidUtilities.runOnUIThread(() -> lambda$toggleShow$123(response, saved, document, unsave, error, request));
+    }
+
+    public static void t4(TLObject response, TLRPC.Document document, TLRPC.TL_error error, TL_stars.saveStarGift request, StarGiftSheet owner, boolean saved, boolean unsave) {
+        owner.lambda$toggleShow$123(response, saved, document, unsave, error, request);
+    }
+
+    public static void lambda$openWalletTransferAlert$179(Runnable timeout, Utilities.Callback<Long> callback, TL_wallet.walletTransaction transaction, String error) {
+        AndroidUtilities.cancelRunOnUIThread(timeout);
+        final long fee = transaction != null && transaction.fee > 0 ? transaction.fee : 0;
+        callback.run(fee);
+    }
+
+    private void lambda$toggleShow$123(TLObject response, boolean saved, TLRPC.Document document, boolean unsave, TLRPC.TL_error error, TL_stars.saveStarGift request) {
+        final BaseFragment lastFragment = LaunchActivity.getSafeLastFragment();
+        if (lastFragment == null) return;
+        if (!(response instanceof TLRPC.TL_boolTrue)) {
+            if (error == null) return;
+            if (saved && savedStarGift != null) {
+                final StarsController.GiftsCollections collections = StarsController.getInstance(currentAccount).getProfileGiftCollectionsList(dialogId, false);
+                if (collections != null) collections.updateGiftsUnsaved(savedStarGift, !request.unsave);
+            }
+            getBulletinFactory().createErrorBulletin(BulletinFactory.errorText(error.text)).show(false);
+            return;
+        }
+        lambda$new$0();
+        final long did = getDialogId();
+        if (!saved) StarsController.getInstance(currentAccount).invalidateProfileGifts(did);
+        if (did >= 0) {
+            BulletinFactory.of(lastFragment).createEmojiBulletin(document,
+                    LocaleController.getString(unsave ? R.string.Gift2MadePrivateTitle : R.string.Gift2MadePublicTitle),
+                    AndroidUtilities.replaceSingleTag(LocaleController.getString(unsave ? R.string.Gift2MadePrivate : R.string.Gift2MadePublic),
+                            lastFragment instanceof ProfileActivity ? null : () -> openProfile(did))).show(true);
+        } else {
+            BulletinFactory.of(lastFragment).createEmojiBulletin(document,
+                    LocaleController.getString(unsave ? R.string.Gift2ChannelMadePrivateTitle : R.string.Gift2ChannelMadePublicTitle),
+                    LocaleController.getString(unsave ? R.string.Gift2ChannelMadePrivate : R.string.Gift2ChannelMadePublic)).show();
+        }
     }
 }

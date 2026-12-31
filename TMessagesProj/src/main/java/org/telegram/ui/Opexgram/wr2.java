@@ -80,13 +80,13 @@ public final /* synthetic */ class wr2 implements Runnable {
                 LocaleController.onRemoteLanguagePartLoaded((int[]) obj3, (int[]) obj2, (Runnable) obj);
                 break;
             case 10:
-                ((LocationActivity) obj3).lambda$onCheckGlScreenshot$46((Bitmap) obj, (GLSurfaceView) obj2);
+                LocationActivity.G((LocationActivity) obj3, (Bitmap) obj, (GLSurfaceView) obj2);
                 break;
             case 11:
-                ((LocationActivity) obj3).lambda$onCheckGlScreenshot$45((ViewGroup) obj, (GLSurfaceView) obj2);
+                LocationActivity.K((LocationActivity) obj3, (ViewGroup) obj, (GLSurfaceView) obj2);
                 break;
             case 12:
-                ((LocationActivity) obj3).lambda$createView$10((AlertDialog[]) obj, (TLRPC.TL_messageMediaVenue) obj2);
+                LocationActivity.L((LocationActivity) obj3, (AlertDialog[]) obj, (TLRPC.TL_messageMediaVenue) obj2);
                 break;
             case 13:
                 ((LocationController) obj3).lambda$addSharingLocation$11((LocationController.SharingLocationInfo) obj, (LocationController.SharingLocationInfo) obj2);

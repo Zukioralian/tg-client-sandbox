@@ -3066,6 +3066,10 @@ public class VoIPFragment implements
         deviceIsLocked = ((KeyguardManager) activity.getSystemService(Context.KEYGUARD_SERVICE)).inKeyguardRestrictedInputMode();
     }
 
+    public static void L(VoIPFragment fragment, DialogInterface dialog) {
+        fragment.windowView.finish();
+    }
+
     private void showErrorDialog(CharSequence message) {
         if (activity.isFinishing()) {
             return;

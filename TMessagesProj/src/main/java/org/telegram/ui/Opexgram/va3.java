@@ -22,13 +22,13 @@ public final /* synthetic */ class va3 implements Runnable {
     public final void run() {
         switch (this.a) {
             case 0:
-                this.b.lambda$getMediaCounts$127(this.c, this.d, this.e);
+                MediaDataController.L1(this.b, this.c, this.d, this.e);
                 break;
             case 1:
-                this.b.lambda$getMediaCounts$130(this.c, this.d, this.e);
+                MediaDataController.b1(this.b, this.c, this.d, this.e);
                 break;
             default:
-                this.b.lambda$getMediaCounts$128(this.c, this.d, this.e);
+                MediaDataController.M3(this.b, this.c, this.d, this.e);
                 break;
         }
     }

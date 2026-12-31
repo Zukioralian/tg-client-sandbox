@@ -1190,6 +1190,10 @@ public static void f(java.lang.String p0, org.telegram.ui.web.AddressBarList p1,
         p1.lambda$setInput$5(p0, p2);
     }
 
+public static void h(java.lang.String p0, org.telegram.ui.web.AddressBarList p1, boolean p2) {
+        p1.lambda$setInput$6(p2, p0);
+    }
+
 
     public /* synthetic */ void lambda$setInput$5(String str, boolean z) {
         this.suggestions.clear();

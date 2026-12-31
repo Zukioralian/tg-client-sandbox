@@ -60,7 +60,7 @@ public final /* synthetic */ class gg0 implements Runnable {
                 FilterCreateActivity.FilterInvitesBottomSheet.n0((BaseFragment) obj5, (MessagesController.DialogFilter) obj, (Runnable) obj2, this.b, (TLObject) obj4, (TLRPC.TL_error) obj3);
                 break;
             case 3:
-                ((NewsLinks) obj5).lambda$showDateMenu$23((ItemOptions) obj4, this.b, (TLRPC.TL_messageEntityFormattedDate) obj, (ArrayList) obj3, (ScrimOptions) obj2);
+                NewsLinks.K((NewsLinks) obj5, (ItemOptions) obj4, this.b, (TLRPC.TL_messageEntityFormattedDate) obj, (ArrayList) obj3, (ScrimOptions) obj2);
                 break;
             case 4:
                 ((StarGiftSheet) obj5).lambda$doUpgrade$151((TLObject) obj4, (String) obj, (TL_stars.InputSavedStarGift) obj3, (TLRPC.TL_error) obj2, this.b);

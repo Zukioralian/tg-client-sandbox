@@ -26306,4 +26306,77 @@ public static void b8(org.telegram.tgnet.TLRPC.Bool p0, org.telegram.tgnet.TLRPC
 
     public static /* synthetic */ void lambda$deleteEphemeralMessage$138(TLRPC.Bool bool, TLRPC.TL_error tL_error) {
     }
+
+    public void lambda$didReceivedNotification$52(TLObject response, Theme.ThemeInfo themeInfo, Theme.ThemeAccent accent) {
+        if (response instanceof TLRPC.TL_theme) {
+            TLRPC.TL_theme theme = (TLRPC.TL_theme) response;
+            Theme.setThemeUploadInfo(themeInfo, accent, theme, currentAccount, false);
+            installTheme(themeInfo, accent, themeInfo == Theme.getCurrentNightTheme());
+            getNotificationCenter().postNotificationName(NotificationCenter.themeUploadedToServer, themeInfo, accent);
+        } else {
+            getNotificationCenter().postNotificationName(NotificationCenter.themeUploadError, themeInfo, accent);
+        }
+    }
+
+    public void lambda$didReceivedNotification$54(TLObject response, Theme.ThemeInfo themeInfo, Theme.ThemeAccent accent) {
+        if (response instanceof TLRPC.TL_theme) {
+            Theme.setThemeUploadInfo(themeInfo, accent, (TLRPC.TL_theme) response, currentAccount, false);
+            getNotificationCenter().postNotificationName(NotificationCenter.themeUploadedToServer, themeInfo, accent);
+        } else {
+            getNotificationCenter().postNotificationName(NotificationCenter.themeUploadError, themeInfo, accent);
+        }
+    }
+
+    public static int[] U5(String value) {
+        return Arrays.stream(value.split(",")).mapToInt(Integer::parseInt).toArray();
+    }
+
+    public static String p5(int[] values) {
+        return Arrays.stream(values).mapToObj(String::valueOf).collect(Collectors.joining(","));
+    }
+
+    public static void R1(MessagesController controller, long chatId, Runnable onSuccess, TLRPC.Chat chat,
+                          TLRPC.User user, ErrorDelegate onError, BaseFragment parentFragment,
+                          TLRPC.TL_channels_editAdmin request, boolean isChannel, boolean isCommunity,
+                          TLObject response, TLRPC.TL_error error) {
+        if (error == null) {
+            controller.processUpdates((TLRPC.Updates) response, false);
+            AndroidUtilities.runOnUIThread(() -> {
+                controller.loadFullChat(chatId, 0, true);
+                if (onSuccess != null) {
+                    onSuccess.run();
+                }
+            }, 1000L);
+            return;
+        }
+        if ("USER_PRIVACY_RESTRICTED".equals(error.text)
+                && !ChatObject.isCommunity(chat)
+                && ChatObject.canUserDoAdminAction(chat, ChatObject.ACTION_INVITE)) {
+            AndroidUtilities.runOnUIThread(() -> controller.lambda$setUserAdminRole$111(user, chat, onError, error));
+            return;
+        }
+        AndroidUtilities.runOnUIThread(() -> AlertsCreator.processError(controller.currentAccount, error, parentFragment, request, isChannel, isCommunity));
+        if (onError != null) {
+            AndroidUtilities.runOnUIThread(() -> onError.run(error));
+        }
+    }
+
+    public static void lambda$createCommunity$269(Utilities.Callback2<TLRPC.Bool, TLRPC.TL_error> callback,
+                                                   TLRPC.Updates updates, TLRPC.TL_error error) {
+        callback.run(error == null ? new TLRPC.TL_boolTrue() : null, error);
+    }
+
+    public static void G0(MessagesController controller,
+                          EphemeralMessagesHelper.EphemeralUpdates.StructBuilder builder,
+                          ConcurrentHashMap<Long, TLRPC.User> users,
+                          ConcurrentHashMap<Long, TLRPC.Chat> chats, int editDate) {
+        builder.build(controller.currentAccount, users, chats, editDate);
+        AndroidUtilities.runOnUIThread(() -> {
+            for (int i = 0, n = builder.objectsByDialog.size(); i < n; i++) {
+                controller.getNotificationCenter().postNotificationName(
+                        NotificationCenter.replaceMessagesObjects,
+                        builder.objectsByDialog.keyAt(i), builder.objectsByDialog.valueAt(i), false);
+            }
+        });
+    }
 }

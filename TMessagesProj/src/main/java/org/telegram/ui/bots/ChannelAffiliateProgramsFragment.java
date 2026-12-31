@@ -1292,8 +1292,8 @@ public static void H(org.telegram.ui.bots.ChannelAffiliateProgramsFragment p0, a
     }
 
 
-public static void x(org.telegram.ui.Opexgram.l p0, android.view.View p1) {
-        org.telegram.ui.bots.ChannelAffiliateProgramsFragment.lambda$showShareAffiliateAlert$20(p0, p1);
+    public static void x(org.telegram.ui.Opexgram.l action, View view) {
+        action.run();
     }
 
 

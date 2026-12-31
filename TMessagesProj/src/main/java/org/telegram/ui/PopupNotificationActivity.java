@@ -1615,7 +1615,7 @@ public class PopupNotificationActivity extends Activity implements NotificationC
     }
 
 
-public static boolean f(android.view.View p0, android.view.MotionEvent p1) {
-        return org.telegram.ui.PopupNotificationActivity.lambda$getButtonsViewForMessage$4(p0, p1);
+    public static boolean f(View view, MotionEvent event) {
+        return true;
     }
 }

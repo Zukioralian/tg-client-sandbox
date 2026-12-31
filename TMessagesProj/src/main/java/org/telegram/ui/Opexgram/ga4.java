@@ -21,18 +21,13 @@ public abstract class ga4 {
         h = new int[5];
         i = 1L;
         int i2 = 0;
-        while (true) {
-            int[] iArr = h;
-            if (i2 >= iArr.length) {
-                return;
-            }
-            iArr[i2] = 1;
+        while (i2 < h.length) {
+            h[i2] = 1;
             i2++;
         }
     }
 
     public static void a() {
-        Exception e = null;
         if (e) {
             return;
         }
@@ -60,7 +55,7 @@ public abstract class ga4 {
                     edit.putInt(strArr[i2], h3);
                     i2++;
                 }
-                e = true;
+                ga4.e = true;
                 edit.putInt("version", 3).putBoolean("enabled", f).putBoolean("everywhere", g).apply();
             } catch (Throwable unused) {
             }

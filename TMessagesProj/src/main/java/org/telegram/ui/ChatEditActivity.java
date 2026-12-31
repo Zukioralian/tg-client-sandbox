@@ -2833,6 +2833,18 @@ public static void g0(org.telegram.ui.ChatEditActivity p0, org.telegram.tgnet.tl
     }
 
 
+    public /* synthetic */ void lambda$loadLinksCount$1(TLObject response, TLRPC.TL_error error) {
+        AndroidUtilities.runOnUIThread(new wb0(this, error, response, (byte) 21));
+    }
+
+    public /* synthetic */ void lambda$didUploadPhoto$58(TLObject response, TLRPC.TL_error error) {
+        AndroidUtilities.runOnUIThread(new wn0(this, (byte) 1));
+    }
+
+    public /* synthetic */ void lambda$openSetPhotoAlert$54(TLObject response, TLRPC.TL_error error) {
+        AndroidUtilities.runOnUIThread(new wn0(this, (byte) 4));
+    }
+
     public /* synthetic */ void lambda$createView$47(TLRPC.Bool bool, TLRPC.TL_error tL_error) {
         if (tL_error != null) {
             BulletinFactory.of(this).showForError(tL_error);

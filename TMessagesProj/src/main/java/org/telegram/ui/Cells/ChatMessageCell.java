@@ -23459,6 +23459,16 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
         return TAG;
     }
 
+    public void opexgramShowPollResults() {
+        if (currentMessageObject != null) {
+            currentMessageObject.forceShowPollResults = true;
+            pollVoteInProgress = true;
+            if (delegate != null) {
+                delegate.didTogglePollPreview(this);
+            }
+        }
+    }
+
     public MessageObject getMessageObject() {
         return messageObjectToSet != null ? messageObjectToSet : currentMessageObject;
     }

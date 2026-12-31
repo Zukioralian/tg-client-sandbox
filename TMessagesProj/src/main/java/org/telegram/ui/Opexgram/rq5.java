@@ -107,6 +107,11 @@ public abstract /* synthetic */ class rq5 {
         return i(view.getVisibility());
     }
 
+    public static TextView n(LinearLayout layout, TextView view, LinearLayout.LayoutParams params, Context context) {
+        layout.addView(view, params);
+        return new TextView(context);
+    }
+
     public static String o(int i, String str) {
         return str + i;
     }

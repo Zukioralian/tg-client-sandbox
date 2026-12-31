@@ -374,8 +374,16 @@ public class PostsSearchContainer extends FrameLayout {
         listView.adapter.update(true);
     }
 
+    public static void b(PostsSearchContainer owner) {
+        owner.updateEmptyView();
+    }
+
     public static void g(PostsSearchContainer owner, boolean news, ArrayList<?> messages) {
         owner.loadMoreIfNeeded(news, messages);
+    }
+
+    public static void h(PostsSearchContainer owner) {
+        owner.load(true);
     }
 
     private void loadMoreIfNeeded(boolean news, ArrayList<?> messages) {

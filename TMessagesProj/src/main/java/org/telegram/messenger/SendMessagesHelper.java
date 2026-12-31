@@ -134,6 +134,7 @@ import java.util.zip.ZipInputStream;
 import androidx.car.app.hardware.info.EnergyProfile;
 import org.telegram.ui.Opexgram.a01;
 import org.telegram.ui.Opexgram.a25;
+import org.telegram.ui.Opexgram.bq5;
 import org.telegram.ui.Opexgram.dw;
 import org.telegram.ui.Opexgram.fl5;
 import org.telegram.ui.Opexgram.i80;
@@ -2946,6 +2947,21 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
         return sendResult;
     }
 
+    public static void Y0(SendMessagesHelper helper, TLRPC.TL_messages_forwardMessages request,
+                          ArrayList<MessageObject> messages, bq5 send, int scheduleDate) {
+        if (BotForumHelper.getInstance(helper.currentAccount).beforeSendingFinalRequest(request, messages, send)
+                && lo4.d(helper.currentAccount).b(request, messages, scheduleDate != 0, send)) {
+            send.run();
+        }
+    }
+
+    public void lambda$sendMessage$18(TLRPC.Message message, int scheduleDate) {
+        message.send_state = MessageObject.MESSAGE_SEND_STATE_SEND_ERROR;
+        getNotificationCenter().postNotificationName(NotificationCenter.messageSendError, message.id);
+        processSentMessage(message.id);
+        removeFromSendingMessages(message.id, scheduleDate != 0);
+    }
+
     private interface ForwardMessageLookup {
         TLRPC.Message get(long randomId);
     }
@@ -3122,12 +3138,7 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
                     newMsgObj1.errorNewPriceStars = Long.parseLong(error.text.substring("ALLOW_PAYMENT_REQUIRED_".length())) / req.id.size();
                     getMessagesStorage().updateMessageCustomParams(MessageObject.getDialogId(newMsgObj1), newMsgObj1);
                 }
-                AndroidUtilities.runOnUIThread(() -> {
-                    newMsgObj1.send_state = MessageObject.MESSAGE_SEND_STATE_SEND_ERROR;
-                    getNotificationCenter().postNotificationName(NotificationCenter.messageSendError, newMsgObj1.id);
-                    processSentMessage(newMsgObj1.id);
-                    removeFromSendingMessages(newMsgObj1.id, scheduleDate != 0);
-                });
+                AndroidUtilities.runOnUIThread(() -> lambda$sendMessage$18(newMsgObj1, scheduleDate));
             }
             if (error != null && error.text != null && error.text.startsWith("ALLOW_PAYMENT_REQUIRED_")) {
                 AndroidUtilities.runOnUIThread(() -> showPriceChangedToast(newMsgArr));
@@ -3772,8 +3783,12 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
         if (error == null) {
             getMessagesController().processUpdates((TLRPC.Updates) response, false);
         } else {
-            AndroidUtilities.runOnUIThread(() -> AlertsCreator.processError(currentAccount, error, fragment, req));
+            AndroidUtilities.runOnUIThread(() -> lambda$editMessage$23(error, fragment, req));
         }
+    }
+
+    public void lambda$editMessage$23(TLRPC.TL_error error, BaseFragment fragment, TLRPC.TL_messages_editMessage request) {
+        AlertsCreator.processError(currentAccount, error, fragment, request);
     }
 
     public int editRichMessage(MessageObject messageObject, TL_iv.RichMessage rich, ArrayList<TLRPC.InputUser> users, final BaseFragment fragment, boolean onlyCheckbox) {
@@ -3844,7 +3859,7 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
             } else {
                 AndroidUtilities.runOnUIThread(() -> onRichEditFinished(messageObject, true));
                 if (fragment != null) {
-                    AndroidUtilities.runOnUIThread(() -> AlertsCreator.processError(currentAccount, error, fragment, req));
+                    AndroidUtilities.runOnUIThread(() -> lambda$sendEditRichMessageRequest$28(error, fragment, req));
                 }
             }
         });
@@ -3852,6 +3867,10 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
             messageObject.messageOwner.reqId = reqId;
         }
         return reqId;
+    }
+
+    public void lambda$sendEditRichMessageRequest$28(TLRPC.TL_error error, BaseFragment fragment, TLRPC.TL_messages_editMessage request) {
+        AlertsCreator.processError(currentAccount, error, fragment, request);
     }
 
     private boolean requestRichMessageFileReference(MessageObject messageObject, TLRPC.TL_messages_editMessage req, String errorText, Runnable retry) {
@@ -4227,6 +4246,15 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
         }), ConnectionsManager.RequestFlagFailOnServerErrors);
     }
 
+    public static void lambda$sendCallback$42(String status) {
+        // The payment form's completion callback handles cleanup, regardless of status.
+    }
+
+    public void lambda$sendCallback$43(boolean cache, MessageObject messageObject, TL_keyboard.KeyboardButtonProto button,
+                                       TwoStepVerificationActivity passwordFragment, ChatActivity parentFragment, TLRPC.InputCheckPasswordSRP srp) {
+        sendCallback(cache, messageObject, button, srp, passwordFragment, parentFragment);
+    }
+
     public void sendCallback(final boolean cache, final MessageObject messageObject, final TL_keyboard.KeyboardButtonProto button, final ChatActivity parentFragment) {
         sendCallback(cache, messageObject, button, null, null, parentFragment);
     }
@@ -4309,7 +4337,7 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
                         StarsController.getInstance(currentAccount).openPaymentForm(messageObject, inputInvoice, (TLRPC.TL_payments_paymentFormStars) response, () -> {
                             waitingForCallback.remove(key);
                             finalKeys.remove(key);
-                        }, status -> {});
+                        }, SendMessagesHelper::lambda$sendCallback$42);
                     } else if (response instanceof TLRPC.PaymentForm) {
                         final TLRPC.PaymentForm form = (TLRPC.PaymentForm) response;
                         getMessagesController().putUsers(form.users, false);
@@ -4367,7 +4395,7 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
                         builder.setMessage(AndroidUtilities.replaceTags(LocaleController.formatString("BotOwnershipTransferReadyAlertText", R.string.BotOwnershipTransferReadyAlertText)));
                         builder.setPositiveButton(LocaleController.getString(R.string.BotOwnershipTransferChangeOwner), (dialogInterface, i) -> {
                             TwoStepVerificationActivity fragment = new TwoStepVerificationActivity();
-                            fragment.setDelegate(0, password -> sendCallback(cache, messageObject, button, password, fragment, parentFragment));
+                            fragment.setDelegate(0, password -> lambda$sendCallback$43(cache, messageObject, button, fragment, parentFragment, password));
                             parentFragment.presentFragment(fragment);
                         });
                         builder.setNegativeButton(LocaleController.getString(R.string.Cancel), null);
@@ -6973,42 +7001,7 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
                         req.media = media;
                         final boolean spoiler = media.spoiler;
                         final int ttlSeconds = media.ttl_seconds;
-                        getConnectionsManager().sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
-                            if (res instanceof TLRPC.TL_messageMediaDocument) {
-                                final TLRPC.TL_messageMediaDocument mediaDocument = (TLRPC.TL_messageMediaDocument) res;
-
-                                final TLRPC.TL_inputMediaUploadedPhoto newMedia = new TLRPC.TL_inputMediaUploadedPhoto();
-                                newMedia.live_photo = true;
-                                newMedia.file = message.coverFile;
-                                newMedia.spoiler = spoiler;
-                                if (ttlSeconds != 0) {
-                                    newMedia.ttl_seconds = ttlSeconds;
-                                    newMedia.flags |= 2;
-                                }
-                                newMedia.video = new TLRPC.TL_inputDocument();
-                                newMedia.video.id = mediaDocument.document.id;
-                                newMedia.video.access_hash = mediaDocument.document.access_hash;
-                                newMedia.video.file_reference = mediaDocument.document.file_reference;
-
-                                if (message.sendRequest instanceof TLRPC.TL_messages_sendMedia) {
-                                    final TLRPC.TL_messages_sendMedia request = (TLRPC.TL_messages_sendMedia) message.sendRequest;
-                                    request.media = newMedia;
-                                } else if (message.sendRequest instanceof TL_ephemeral.TL_sendMessage) {
-                                    final TL_ephemeral.TL_sendMessage request = (TL_ephemeral.TL_sendMessage) message.sendRequest;
-                                    request.media = newMedia;
-                                } else if (message.sendRequest instanceof TLRPC.TL_messages_addPollAnswer) {
-                                    final TLRPC.TL_messages_addPollAnswer request = (TLRPC.TL_messages_addPollAnswer) message.sendRequest;
-                                    request.answer.input_media = newMedia;
-                                } else {
-                                    final TLRPC.TL_messages_editMessage request = (TLRPC.TL_messages_editMessage) message.sendRequest;
-                                    request.media = newMedia;
-                                }
-
-                                performSendMessageRequest(message.sendRequest, message.obj, message.originalPath, message, message.parentObject, null, message.scheduled);
-                            } else {
-                                message.markAsError();
-                            }
-                        }));
+                        getConnectionsManager().sendRequest(req, (res, err) -> lambda$performSendDelayedMessage$53(message, spoiler, ttlSeconds, res, err));
                     } else if (media.video_cover == null && message.coverFile != null && message.performCoverUpload) {
                         final TLRPC.TL_messages_uploadMedia req = new TLRPC.TL_messages_uploadMedia();
                         req.peer = peer;
@@ -7994,220 +7987,223 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
                     return;
                 }
             }
-            AndroidUtilities.runOnUIThread(() -> {
-                boolean isSentError = false;
-                if (error == null) {
-                    SparseArray<TLRPC.Message> newMessages = new SparseArray<>();
-                    LongSparseArray<Integer> newIds = new LongSparseArray<>();
-                    final TLRPC.Updates updates = (TLRPC.Updates) response;
-                    ArrayList<TLRPC.Update> updatesArr = ((TLRPC.Updates) response).updates;
-                    LongSparseArray<SparseArray<TLRPC.MessageReplies>> channelReplies = null;
-                    final ArrayList<TL_ephemeral.EphemeralMessage> ephemeralMessages = new ArrayList<>();
-                    boolean currentSchedule = scheduled;
-                    for (int a = 0; a < updatesArr.size(); a++) {
-                        TLRPC.Update update = updatesArr.get(a);
-                        if (update instanceof TL_update.TL_updateMessageID) {
-                            TL_update.TL_updateMessageID updateMessageID = (TL_update.TL_updateMessageID) update;
-                            newIds.put(updateMessageID.random_id, updateMessageID.id);
-                            updatesArr.remove(a);
-                            a--;
-                        } else if (update instanceof TL_update.TL_updateNewMessage) {
-                            currentSchedule = false;
-                            final TL_update.TL_updateNewMessage newMessage = (TL_update.TL_updateNewMessage) update;
-                            newMessages.put(newMessage.message.id, newMessage.message);
-                            Utilities.stageQueue.postRunnable(() -> getMessagesController().processNewDifferenceParams(-1, newMessage.pts, -1, newMessage.pts_count));
-                            updatesArr.remove(a);
-                            a--;
-                        } else if (update instanceof TL_update.TL_updateNewEphemeralMessage) {
-                            final TL_update.TL_updateNewEphemeralMessage updateNewEphemeralMessage = (TL_update.TL_updateNewEphemeralMessage) update;
-                            final TLRPC.TL_message convertedMessage = EphemeralMessagesHelper.convertEphemeralToFakeDefault(updateNewEphemeralMessage.message);
-                            newMessages.put(convertedMessage.id, convertedMessage);
-                            ephemeralMessages.add(updateNewEphemeralMessage.message);
-                            updatesArr.remove(a);
-                            a--;
-                        } else if (update instanceof TL_update.TL_updateNewChannelMessage) {
-                            final TL_update.TL_updateNewChannelMessage newMessage = (TL_update.TL_updateNewChannelMessage) update;
-                            long channelId = MessagesController.getUpdateChannelId(newMessage);
-                            TLRPC.Chat chat = getMessagesController().getChat(channelId);
-                            if ((chat == null || chat.megagroup) && newMessage.message.reply_to != null && (newMessage.message.reply_to.reply_to_top_id != 0 || newMessage.message.reply_to.reply_to_msg_id != 0)) {
-                                if (channelReplies == null) {
-                                    channelReplies = new LongSparseArray<>();
-                                }
-                                long did = MessageObject.getDialogId(newMessage.message);
-                                SparseArray<TLRPC.MessageReplies> replies = channelReplies.get(did);
-                                if (replies == null) {
-                                    replies = new SparseArray<>();
-                                    channelReplies.put(did, replies);
-                                }
-                                int id = newMessage.message.reply_to.reply_to_top_id != 0 ? newMessage.message.reply_to.reply_to_top_id : newMessage.message.reply_to.reply_to_msg_id;
-                                TLRPC.MessageReplies messageReplies = replies.get(id);
-                                if (messageReplies == null) {
-                                    messageReplies = new TLRPC.TL_messageReplies();
-                                    replies.put(id, messageReplies);
-                                }
-                                if (newMessage.message.from_id != null) {
-                                    messageReplies.recent_repliers.add(0, newMessage.message.from_id);
-                                }
-                                messageReplies.replies++;
-                            }
-
-                            newMessages.put(newMessage.message.id, newMessage.message);
-                            Utilities.stageQueue.postRunnable(() -> getMessagesController().processNewChannelDifferenceParams(newMessage.pts, newMessage.pts_count, newMessage.message.peer_id.channel_id));
-                            updatesArr.remove(a);
-                            a--;
-                            if (newMessage.message.pinned) {
-                                Utilities.stageQueue.postRunnable(() -> {
-                                    ArrayList<Integer> mids = new ArrayList<>();
-                                    mids.add(newMessage.message.id);
-                                    getMessagesStorage().updatePinnedMessages(-channelId, mids, true, -1, 0, false, null);
-                                });
-                            }
-                        } else if (update instanceof TL_update.TL_updateNewScheduledMessage) {
-                            currentSchedule = true;
-                            final TL_update.TL_updateNewScheduledMessage newMessage = (TL_update.TL_updateNewScheduledMessage) update;
-                            newMessages.put(newMessage.message.id, newMessage.message);
-                            updatesArr.remove(a);
-                            a--;
-                        } else if (update instanceof TL_update.TL_updateQuickReplyMessage) {
-                            currentSchedule = false;
-                            QuickRepliesController.getInstance(currentAccount).processUpdate(update, msgObjs.isEmpty() ? null : msgObjs.get(0).getQuickReplyName(), msgObjs.isEmpty() ? null : msgObjs.get(0).getQuickReplyId());
-                            final TL_update.TL_updateQuickReplyMessage newMessage = (TL_update.TL_updateQuickReplyMessage) update;
-                            newMessages.put(newMessage.message.id, newMessage.message);
-                            updatesArr.remove(a);
-                            a--;
-                        }
-                    }
-                    if (!ephemeralMessages.isEmpty()) {
-                        getMessagesStorage().putEphemeralMessages(ephemeralMessages, true);
-                    }
-                    if (channelReplies != null) {
-                        getMessagesStorage().putChannelViews(null, null, channelReplies, true);
-                        getNotificationCenter().postNotificationName(NotificationCenter.didUpdateMessagesViews, null, null, channelReplies, true);
-                    }
-
-                    final int[] totalSent = new int[1];
-                    final int[] done = new int[1];
-                    totalSent[0] = 0;
-                    done[0] = 0;
-                    final ArrayList<Integer> oldIds = new ArrayList<>();
-                    for (int i = 0; i < msgObjs.size(); i++) {
-                        final MessageObject msgObj = msgObjs.get(i);
-                        final String originalPath = originalPaths.get(i);
-                        final TLRPC.Message newMsgObj = msgObj.messageOwner;
-                        final int oldId = newMsgObj.id;
-                        final ArrayList<TLRPC.Message> sentMessages = new ArrayList<>();
-                        final String attachPath = newMsgObj.attachPath;
-                        final long grouped_id;
-                        final int existFlags;
-
-                        Integer id = newIds.get(newMsgObj.random_id);
-                        if (id != null) {
-                            TLRPC.Message message = newMessages.get(id);
-                            if (message != null) {
-                                MessageObject.getDialogId(message);
-                                sentMessages.add(message);
-                                if ((message.flags & 33554432) != 0) {
-                                    msgObj.messageOwner.ttl_period = message.ttl_period;
-                                    msgObj.messageOwner.flags |= 33554432;
-                                }
-                                if (request instanceof TLRPC.TL_messages_sendMedia) { // paid media
-                                    updateMediaPaths(msgObjs.get(0), message, message.id, originalPaths, false, -1, message.params);
-                                } else {
-                                    updateMediaPaths(msgObj, message, message.id, originalPath, false, message.params);
-                                }
-                                existFlags = msgObj.getMediaExistanceFlags();
-                                newMsgObj.id = message.id;
-                                newMsgObj.quick_reply_shortcut_id = message.quick_reply_shortcut_id;
-                                if (newMsgObj.quick_reply_shortcut_id != 0) {
-                                    newMsgObj.flags |= 1073741824;
-                                }
-                                grouped_id = message.grouped_id;
-
-                                if (!scheduled) {
-                                    Integer value = getMessagesController().dialogs_read_outbox_max.get(message.dialog_id);
-                                    if (value == null) {
-                                        value = getMessagesStorage().getDialogReadMax(message.out, message.dialog_id);
-                                        getMessagesController().dialogs_read_outbox_max.put(message.dialog_id, value);
-                                    }
-                                    message.unread = value < message.id;
-                                }
-                            } else {
-                                isSentError = true;
-                                break;
-                            }
-                        } else {
-                            isSentError = true;
-                            break;
-                        }
-
-                        final boolean finalCurrentSchedule = currentSchedule;
-                        if (!isSentError) {
-                            totalSent[0]++;
-                            oldIds.add(oldId);
-                            getStatsController().incrementSentItemsCount(ApplicationLoader.getCurrentNetworkType(), StatsController.TYPE_MESSAGES, 1);
-                            newMsgObj.send_state = MessageObject.MESSAGE_SEND_STATE_SENT;
-                            newMsgObj.errorAllowedPriceStars = 0;
-                            newMsgObj.errorNewPriceStars = 0;
-                            getNotificationCenter().postNotificationName(NotificationCenter.messageReceivedByServer, oldId, newMsgObj.id, newMsgObj, newMsgObj.dialog_id, grouped_id, existFlags, currentSchedule);
-                            getNotificationCenter().postNotificationName(NotificationCenter.messageReceivedByServer2, oldId, newMsgObj.id, newMsgObj, newMsgObj.dialog_id, grouped_id, existFlags, currentSchedule);
-                            getMessagesStorage().getStorageQueue().postRunnable(() -> {
-                                int mode = finalCurrentSchedule ? ChatActivity.MODE_SCHEDULED : 0;
-                                if (MessageObject.isWelcomeMessage(newMsgObj)) {
-                                    mode = ChatActivity.MODE_WELCOME_MESSAGES;
-                                } else if (newMsgObj.quick_reply_shortcut_id != 0 || newMsgObj.quick_reply_shortcut != null) {
-                                    mode = ChatActivity.MODE_QUICK_REPLIES;
-                                }
-                                getMessagesStorage().updateMessageStateAndId(newMsgObj.random_id, MessageObject.getPeerId(newMsgObj.peer_id), oldId, newMsgObj.id, 0, false, mode, newMsgObj.quick_reply_shortcut_id);
-                                getMessagesStorage().putMessages(sentMessages, true, false, false, 0, mode, newMsgObj.quick_reply_shortcut_id);
-                                if (MessageObject.isEphemeralAndNotWelcome(newMsgObj)) {
-                                    final long dialogId = MessageObject.getPeerId(newMsgObj.peer_id);
-                                    final ArrayList<Integer> messagesToDelete = new ArrayList<>(1);
-                                    messagesToDelete.add(newMsgObj.id);
-                                    getMessagesStorage().markMessagesAsDeleted(dialogId, messagesToDelete, false, false, mode, (int) MessageObject.getTopicId(currentAccount, newMsgObj, 0));
-                                    getMessagesStorage().updateDialogsWithDeletedMessages(dialogId, -dialogId, messagesToDelete, null);
-                                    AndroidUtilities.runOnUIThread(() -> getMessagesController().markDialogMessageAsDeleted(dialogId, messagesToDelete));
-                                }
-
-                                AndroidUtilities.runOnUIThread(() -> {
-                                    done[0]++;
-                                    if (done[0] == totalSent[0] && scheduled != finalCurrentSchedule) {
-                                        long dialogId = msgObj.getDialogId();
-                                        final int scheduledMessageId = finalCurrentSchedule && newMessages.size() > 1 ? newMessages.keyAt(0) : 0;
-                                        getMessagesController().deleteMessages(oldIds, null, null, dialogId, false, scheduled ? ChatActivity.MODE_SCHEDULED : 0, false, 0, null, 0, finalCurrentSchedule && !scheduled, scheduledMessageId);
-                                    }
-                                    getMediaDataController().increasePeerRaiting(newMsgObj.dialog_id);
-                                    getNotificationCenter().postNotificationName(NotificationCenter.messageReceivedByServer, oldId, newMsgObj.id, newMsgObj, newMsgObj.dialog_id, grouped_id, existFlags, finalCurrentSchedule);
-                                    getNotificationCenter().postNotificationName(NotificationCenter.messageReceivedByServer2, oldId, newMsgObj.id, newMsgObj, newMsgObj.dialog_id, grouped_id, existFlags, finalCurrentSchedule);
-                                    processSentMessage(oldId);
-                                    removeFromSendingMessages(oldId, scheduled);
-                                });
-                            });
-                        }
-                    }
-                    Utilities.stageQueue.postRunnable(() -> getMessagesController().processUpdates(updates, false));
-                } else {
-                    AlertsCreator.processError(currentAccount, error, null, request);
-                    isSentError = true;
-                }
-                if (isSentError) {
-                    for (int i = 0; i < msgObjs.size(); i++) {
-                        MessageObject msgObj = msgObjs.get(i);
-                        TLRPC.Message newMsgObj = msgObj.messageOwner;
-                        getMessagesStorage().markMessageAsSendError(newMsgObj, scheduled ? 1 : 0);
-                        newMsgObj.send_state = MessageObject.MESSAGE_SEND_STATE_SEND_ERROR;
-                        if (!scheduled && error != null && error.text != null && error.text.startsWith("ALLOW_PAYMENT_REQUIRED_")) {
-                            newMsgObj.errorAllowedPriceStars = StarsController.getInstance(currentAccount).getAllowedPaidStars(request);
-                            newMsgObj.errorNewPriceStars = Long.parseLong(error.text.substring("ALLOW_PAYMENT_REQUIRED_".length()));
-                            StarsController.getInstance(currentAccount).showPriceChangedToast(Arrays.asList(msgObj));
-                            getMessagesStorage().updateMessageCustomParams(MessageObject.getDialogId(newMsgObj), newMsgObj);
-                        }
-                        getNotificationCenter().postNotificationName(NotificationCenter.messageSendError, newMsgObj.id);
-                        processSentMessage(newMsgObj.id);
-                        removeFromSendingMessages(newMsgObj.id, scheduled);
-                    }
-                }
-            });
+            AndroidUtilities.runOnUIThread(() -> lambda$performSendMessageRequestMulti$77(error, response, scheduled, msgObjs, originalPaths, request));
         }, null, ConnectionsManager.RequestFlagCanCompress | ConnectionsManager.RequestFlagInvokeAfter);
+    }
+
+    public void lambda$performSendMessageRequestMulti$77(TLRPC.TL_error error, TLObject response, boolean scheduled,
+                                                        ArrayList<MessageObject> msgObjs, ArrayList<String> originalPaths, TLObject request) {
+        boolean isSentError = false;
+        if (error == null) {
+            SparseArray<TLRPC.Message> newMessages = new SparseArray<>();
+            LongSparseArray<Integer> newIds = new LongSparseArray<>();
+            final TLRPC.Updates updates = (TLRPC.Updates) response;
+            ArrayList<TLRPC.Update> updatesArr = ((TLRPC.Updates) response).updates;
+            LongSparseArray<SparseArray<TLRPC.MessageReplies>> channelReplies = null;
+            final ArrayList<TL_ephemeral.EphemeralMessage> ephemeralMessages = new ArrayList<>();
+            boolean currentSchedule = scheduled;
+            for (int a = 0; a < updatesArr.size(); a++) {
+                TLRPC.Update update = updatesArr.get(a);
+                if (update instanceof TL_update.TL_updateMessageID) {
+                    TL_update.TL_updateMessageID updateMessageID = (TL_update.TL_updateMessageID) update;
+                    newIds.put(updateMessageID.random_id, updateMessageID.id);
+                    updatesArr.remove(a);
+                    a--;
+                } else if (update instanceof TL_update.TL_updateNewMessage) {
+                    currentSchedule = false;
+                    final TL_update.TL_updateNewMessage newMessage = (TL_update.TL_updateNewMessage) update;
+                    newMessages.put(newMessage.message.id, newMessage.message);
+                    Utilities.stageQueue.postRunnable(() -> getMessagesController().processNewDifferenceParams(-1, newMessage.pts, -1, newMessage.pts_count));
+                    updatesArr.remove(a);
+                    a--;
+                } else if (update instanceof TL_update.TL_updateNewEphemeralMessage) {
+                    final TL_update.TL_updateNewEphemeralMessage updateNewEphemeralMessage = (TL_update.TL_updateNewEphemeralMessage) update;
+                    final TLRPC.TL_message convertedMessage = EphemeralMessagesHelper.convertEphemeralToFakeDefault(updateNewEphemeralMessage.message);
+                    newMessages.put(convertedMessage.id, convertedMessage);
+                    ephemeralMessages.add(updateNewEphemeralMessage.message);
+                    updatesArr.remove(a);
+                    a--;
+                } else if (update instanceof TL_update.TL_updateNewChannelMessage) {
+                    final TL_update.TL_updateNewChannelMessage newMessage = (TL_update.TL_updateNewChannelMessage) update;
+                    long channelId = MessagesController.getUpdateChannelId(newMessage);
+                    TLRPC.Chat chat = getMessagesController().getChat(channelId);
+                    if ((chat == null || chat.megagroup) && newMessage.message.reply_to != null && (newMessage.message.reply_to.reply_to_top_id != 0 || newMessage.message.reply_to.reply_to_msg_id != 0)) {
+                        if (channelReplies == null) {
+                            channelReplies = new LongSparseArray<>();
+                        }
+                        long did = MessageObject.getDialogId(newMessage.message);
+                        SparseArray<TLRPC.MessageReplies> replies = channelReplies.get(did);
+                        if (replies == null) {
+                            replies = new SparseArray<>();
+                            channelReplies.put(did, replies);
+                        }
+                        int id = newMessage.message.reply_to.reply_to_top_id != 0 ? newMessage.message.reply_to.reply_to_top_id : newMessage.message.reply_to.reply_to_msg_id;
+                        TLRPC.MessageReplies messageReplies = replies.get(id);
+                        if (messageReplies == null) {
+                            messageReplies = new TLRPC.TL_messageReplies();
+                            replies.put(id, messageReplies);
+                        }
+                        if (newMessage.message.from_id != null) {
+                            messageReplies.recent_repliers.add(0, newMessage.message.from_id);
+                        }
+                        messageReplies.replies++;
+                    }
+
+                    newMessages.put(newMessage.message.id, newMessage.message);
+                    Utilities.stageQueue.postRunnable(() -> getMessagesController().processNewChannelDifferenceParams(newMessage.pts, newMessage.pts_count, newMessage.message.peer_id.channel_id));
+                    updatesArr.remove(a);
+                    a--;
+                    if (newMessage.message.pinned) {
+                        Utilities.stageQueue.postRunnable(() -> {
+                            ArrayList<Integer> mids = new ArrayList<>();
+                            mids.add(newMessage.message.id);
+                            getMessagesStorage().updatePinnedMessages(-channelId, mids, true, -1, 0, false, null);
+                        });
+                    }
+                } else if (update instanceof TL_update.TL_updateNewScheduledMessage) {
+                    currentSchedule = true;
+                    final TL_update.TL_updateNewScheduledMessage newMessage = (TL_update.TL_updateNewScheduledMessage) update;
+                    newMessages.put(newMessage.message.id, newMessage.message);
+                    updatesArr.remove(a);
+                    a--;
+                } else if (update instanceof TL_update.TL_updateQuickReplyMessage) {
+                    currentSchedule = false;
+                    QuickRepliesController.getInstance(currentAccount).processUpdate(update, msgObjs.isEmpty() ? null : msgObjs.get(0).getQuickReplyName(), msgObjs.isEmpty() ? null : msgObjs.get(0).getQuickReplyId());
+                    final TL_update.TL_updateQuickReplyMessage newMessage = (TL_update.TL_updateQuickReplyMessage) update;
+                    newMessages.put(newMessage.message.id, newMessage.message);
+                    updatesArr.remove(a);
+                    a--;
+                }
+            }
+            if (!ephemeralMessages.isEmpty()) {
+                getMessagesStorage().putEphemeralMessages(ephemeralMessages, true);
+            }
+            if (channelReplies != null) {
+                getMessagesStorage().putChannelViews(null, null, channelReplies, true);
+                getNotificationCenter().postNotificationName(NotificationCenter.didUpdateMessagesViews, null, null, channelReplies, true);
+            }
+
+            final int[] totalSent = new int[1];
+            final int[] done = new int[1];
+            totalSent[0] = 0;
+            done[0] = 0;
+            final ArrayList<Integer> oldIds = new ArrayList<>();
+            for (int i = 0; i < msgObjs.size(); i++) {
+                final MessageObject msgObj = msgObjs.get(i);
+                final String originalPath = originalPaths.get(i);
+                final TLRPC.Message newMsgObj = msgObj.messageOwner;
+                final int oldId = newMsgObj.id;
+                final ArrayList<TLRPC.Message> sentMessages = new ArrayList<>();
+                final String attachPath = newMsgObj.attachPath;
+                final long grouped_id;
+                final int existFlags;
+
+                Integer id = newIds.get(newMsgObj.random_id);
+                if (id != null) {
+                    TLRPC.Message message = newMessages.get(id);
+                    if (message != null) {
+                        MessageObject.getDialogId(message);
+                        sentMessages.add(message);
+                        if ((message.flags & 33554432) != 0) {
+                            msgObj.messageOwner.ttl_period = message.ttl_period;
+                            msgObj.messageOwner.flags |= 33554432;
+                        }
+                        if (request instanceof TLRPC.TL_messages_sendMedia) { // paid media
+                            updateMediaPaths(msgObjs.get(0), message, message.id, originalPaths, false, -1, message.params);
+                        } else {
+                            updateMediaPaths(msgObj, message, message.id, originalPath, false, message.params);
+                        }
+                        existFlags = msgObj.getMediaExistanceFlags();
+                        newMsgObj.id = message.id;
+                        newMsgObj.quick_reply_shortcut_id = message.quick_reply_shortcut_id;
+                        if (newMsgObj.quick_reply_shortcut_id != 0) {
+                            newMsgObj.flags |= 1073741824;
+                        }
+                        grouped_id = message.grouped_id;
+
+                        if (!scheduled) {
+                            Integer value = getMessagesController().dialogs_read_outbox_max.get(message.dialog_id);
+                            if (value == null) {
+                                value = getMessagesStorage().getDialogReadMax(message.out, message.dialog_id);
+                                getMessagesController().dialogs_read_outbox_max.put(message.dialog_id, value);
+                            }
+                            message.unread = value < message.id;
+                        }
+                    } else {
+                        isSentError = true;
+                        break;
+                    }
+                } else {
+                    isSentError = true;
+                    break;
+                }
+
+                final boolean finalCurrentSchedule = currentSchedule;
+                if (!isSentError) {
+                    totalSent[0]++;
+                    oldIds.add(oldId);
+                    getStatsController().incrementSentItemsCount(ApplicationLoader.getCurrentNetworkType(), StatsController.TYPE_MESSAGES, 1);
+                    newMsgObj.send_state = MessageObject.MESSAGE_SEND_STATE_SENT;
+                    newMsgObj.errorAllowedPriceStars = 0;
+                    newMsgObj.errorNewPriceStars = 0;
+                    getNotificationCenter().postNotificationName(NotificationCenter.messageReceivedByServer, oldId, newMsgObj.id, newMsgObj, newMsgObj.dialog_id, grouped_id, existFlags, currentSchedule);
+                    getNotificationCenter().postNotificationName(NotificationCenter.messageReceivedByServer2, oldId, newMsgObj.id, newMsgObj, newMsgObj.dialog_id, grouped_id, existFlags, currentSchedule);
+                    getMessagesStorage().getStorageQueue().postRunnable(() -> {
+                        int mode = finalCurrentSchedule ? ChatActivity.MODE_SCHEDULED : 0;
+                        if (MessageObject.isWelcomeMessage(newMsgObj)) {
+                            mode = ChatActivity.MODE_WELCOME_MESSAGES;
+                        } else if (newMsgObj.quick_reply_shortcut_id != 0 || newMsgObj.quick_reply_shortcut != null) {
+                            mode = ChatActivity.MODE_QUICK_REPLIES;
+                        }
+                        getMessagesStorage().updateMessageStateAndId(newMsgObj.random_id, MessageObject.getPeerId(newMsgObj.peer_id), oldId, newMsgObj.id, 0, false, mode, newMsgObj.quick_reply_shortcut_id);
+                        getMessagesStorage().putMessages(sentMessages, true, false, false, 0, mode, newMsgObj.quick_reply_shortcut_id);
+                        if (MessageObject.isEphemeralAndNotWelcome(newMsgObj)) {
+                            final long dialogId = MessageObject.getPeerId(newMsgObj.peer_id);
+                            final ArrayList<Integer> messagesToDelete = new ArrayList<>(1);
+                            messagesToDelete.add(newMsgObj.id);
+                            getMessagesStorage().markMessagesAsDeleted(dialogId, messagesToDelete, false, false, mode, (int) MessageObject.getTopicId(currentAccount, newMsgObj, 0));
+                            getMessagesStorage().updateDialogsWithDeletedMessages(dialogId, -dialogId, messagesToDelete, null);
+                            AndroidUtilities.runOnUIThread(() -> getMessagesController().markDialogMessageAsDeleted(dialogId, messagesToDelete));
+                        }
+
+                        AndroidUtilities.runOnUIThread(() -> {
+                            done[0]++;
+                            if (done[0] == totalSent[0] && scheduled != finalCurrentSchedule) {
+                                long dialogId = msgObj.getDialogId();
+                                final int scheduledMessageId = finalCurrentSchedule && newMessages.size() > 1 ? newMessages.keyAt(0) : 0;
+                                getMessagesController().deleteMessages(oldIds, null, null, dialogId, false, scheduled ? ChatActivity.MODE_SCHEDULED : 0, false, 0, null, 0, finalCurrentSchedule && !scheduled, scheduledMessageId);
+                            }
+                            getMediaDataController().increasePeerRaiting(newMsgObj.dialog_id);
+                            getNotificationCenter().postNotificationName(NotificationCenter.messageReceivedByServer, oldId, newMsgObj.id, newMsgObj, newMsgObj.dialog_id, grouped_id, existFlags, finalCurrentSchedule);
+                            getNotificationCenter().postNotificationName(NotificationCenter.messageReceivedByServer2, oldId, newMsgObj.id, newMsgObj, newMsgObj.dialog_id, grouped_id, existFlags, finalCurrentSchedule);
+                            processSentMessage(oldId);
+                            removeFromSendingMessages(oldId, scheduled);
+                        });
+                    });
+                }
+            }
+            Utilities.stageQueue.postRunnable(() -> getMessagesController().processUpdates(updates, false));
+        } else {
+            AlertsCreator.processError(currentAccount, error, null, request);
+            isSentError = true;
+        }
+        if (isSentError) {
+            for (int i = 0; i < msgObjs.size(); i++) {
+                MessageObject msgObj = msgObjs.get(i);
+                TLRPC.Message newMsgObj = msgObj.messageOwner;
+                getMessagesStorage().markMessageAsSendError(newMsgObj, scheduled ? 1 : 0);
+                newMsgObj.send_state = MessageObject.MESSAGE_SEND_STATE_SEND_ERROR;
+                if (!scheduled && error != null && error.text != null && error.text.startsWith("ALLOW_PAYMENT_REQUIRED_")) {
+                    newMsgObj.errorAllowedPriceStars = StarsController.getInstance(currentAccount).getAllowedPaidStars(request);
+                    newMsgObj.errorNewPriceStars = Long.parseLong(error.text.substring("ALLOW_PAYMENT_REQUIRED_".length()));
+                    StarsController.getInstance(currentAccount).showPriceChangedToast(Arrays.asList(msgObj));
+                    getMessagesStorage().updateMessageCustomParams(MessageObject.getDialogId(newMsgObj), newMsgObj);
+                }
+                getNotificationCenter().postNotificationName(NotificationCenter.messageSendError, newMsgObj.id);
+                processSentMessage(newMsgObj.id);
+                removeFromSendingMessages(newMsgObj.id, scheduled);
+            }
+        }
     }
 
     public void applyShortSentMessage(TLRPC.TL_updateShortSentMessage res) {
@@ -8751,10 +8747,7 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
             }
         }, () -> {
             final int msg_id = newMsgObj.id;
-            AndroidUtilities.runOnUIThread(() -> {
-                newMsgObj.send_state = MessageObject.MESSAGE_SEND_STATE_SENT;
-                getNotificationCenter().postNotificationName(NotificationCenter.messageReceivedByAck, msg_id);
-            });
+            AndroidUtilities.runOnUIThread(() -> lambda$performSendMessageRequest$107(newMsgObj, msg_id));
         }, ConnectionsManager.RequestFlagCanCompress | ConnectionsManager.RequestFlagInvokeAfter | (req instanceof TLRPC.TL_messages_sendMessage ? ConnectionsManager.RequestFlagNeedQuickAck : 0));
         if (parentMessage != null) {
             parentMessage.sendDelayedRequests();
@@ -12781,6 +12774,10 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
     }
 
 
+    public void lambda$performSendDelayedMessage$53(DelayedMessage message, boolean spoiler, int ttlSeconds, TLObject response, TLRPC.TL_error error) {
+        AndroidUtilities.runOnUIThread(new rh1(this, response, message, spoiler, ttlSeconds));
+    }
+
     public /* synthetic */ void lambda$performSendDelayedMessage$52(TLObject tLObject, DelayedMessage delayedMessage, boolean z, int i) {
         if (!(tLObject instanceof TLRPC.TL_messageMediaDocument)) {
             delayedMessage.markAsError();
@@ -12871,6 +12868,11 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
         chatActivity.presentFragment(twoStepVerificationActivity);
     }
 
+
+    public void lambda$performSendMessageRequest$107(TLRPC.Message message, int messageId) {
+        message.send_state = MessageObject.MESSAGE_SEND_STATE_SENT;
+        getNotificationCenter().postNotificationName(NotificationCenter.messageReceivedByAck, messageId);
+    }
 
         public /* synthetic */ void lambda$performSendMessageRequest$108(TLRPC.Message message) {
         AndroidUtilities.runOnUIThread(new jp5(this, message, message.id, (byte) 1));

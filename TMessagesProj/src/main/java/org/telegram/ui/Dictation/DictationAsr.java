@@ -1137,16 +1137,7 @@ public final class DictationAsr {
         if (entry == null && !f.exists()) FileLog.d("Dictation: tinyasr: " + file + " isn't on the server");
         final long[] lastNotify = {0};
         try {
-            return DictationModels.download(entry, f, update, (read, total) -> {
-                missingProgress(file, read, total);
-                if (total <= 0) return;
-                if (m != null) m.progress = Math.min(1f, read / (float) total);
-                final long now = SystemClock.elapsedRealtime();
-                if (now - lastNotify[0] > 100) {
-                    lastNotify[0] = now;
-                    changed();
-                }
-            });
+            return DictationModels.download(entry, f, update, new pi1(file, m, lastNotify, (byte) 0));
         } finally {
             missingEnd(file);
         }
@@ -1156,13 +1147,7 @@ public final class DictationAsr {
      *  it; a new one replaces the copies loaded with the old. {@code update}: a newer file replaces it on any network. */
     private static void downloadPara(boolean update) {
         if (!isParagraphs()) return;
-        vadDownloader.execute(() -> {
-            if (!isParagraphs()) return;
-            final TLRPC.TL_transcriptionModel entry = DictationModels.find(DictationModels.list(), DictationModels.PAR);
-            if (entry == null) return; // not on the server (an older tinyasr's list): no paragraphs
-            dir().mkdirs();
-            if (DictationModels.download(entry, new File(dir(), PAR_FILE), update, null) > 0) dropParagraphs();
-        });
+        vadDownloader.execute(new ti1((byte) 0, update));
     }
 
     /** The copies with tinypar go (freed once no transcription runs on them): paragraphs turned off, or a new tinypar. */
@@ -1741,67 +1726,7 @@ public final class DictationAsr {
     public static Runnable transcribeFile(String path, Route route, FileListener listener) {
         final boolean[] cancelled = {false};
         DictationLid.ensureForFile(ApplicationLoader.applicationContext);
-        new Thread(() -> {
-            final float[] pcm = decodeSafely(path);
-            if (pcm == null) {
-                FileLog.d("Dictation: tinyasr: can't decode " + path);
-                AndroidUtilities.runOnUIThread(() -> {
-                    if (!cancelled[0]) listener.onText(null, null, true);
-                });
-                return;
-            }
-            final Route r = !cancelled[0] ? detectRoute(pcm, route) : route;
-            AndroidUtilities.runOnUIThread(() -> {
-                if (cancelled[0]) return;
-                if (r == null) {
-                    listener.onUnknownLanguage();
-                    return;
-                }
-                // the model tinylid picked may not be here yet: its download shows (else nothing would for minutes)
-                final Runnable[] progress = {null};
-                if (!isLoaded(r.model) && !isDownloaded(r.model) && !needsManualDownload(r.model)) {
-                    final String language = DictationController.languageName(r.first());
-                    final long[] bytes = new long[2];
-                    progress[0] = () -> {
-                        if (progress[0] == null) return;
-                        if (cancelled[0] || !isDownloading(r.model)) {
-                            if (cancelled[0] || isDownloaded(r.model)) { // loading it now (a moment), or not wanted
-                                removeListener(progress[0]);
-                                progress[0] = null;
-                                listener.onDownload(language, false, 0, 0);
-                            }
-                            return;
-                        }
-                        missingProgress(bytes);
-                        listener.onDownload(language, true, bytes[0], bytes[1]);
-                    };
-                    addListener(progress[0]);
-                }
-                whenReady(r.model, ok -> {
-                    if (progress[0] != null) {
-                        removeListener(progress[0]);
-                        progress[0] = null;
-                        listener.onDownload(null, false, 0, 0);
-                    }
-                    if (cancelled[0]) return;
-                    if (!ok) {
-                        if (needsManualDownload(r.model)) listener.onModelMissing(r.first()); // tinylid may have picked a model that isn't here
-                        else listener.onText(null, null, true);
-                        return;
-                    }
-                    new Thread(() -> {
-                        try {
-                            transcribe(pcm, r, listener, cancelled, true);
-                        } catch (Throwable e) {
-                            FileLog.e("Dictation: tinyasr: transcription failed", e);
-                            AndroidUtilities.runOnUIThread(() -> {
-                                if (!cancelled[0]) listener.onText(null, null, true);
-                            });
-                        }
-                    }, "DictationAsrFile").start();
-                });
-            });
-        }, "DictationAsrFile").start();
+        new Thread(new ui1(path, cancelled, listener, route, (byte) 0), "DictationAsrFile").start();
         return () -> cancelled[0] = true;
     }
 
@@ -1831,16 +1756,7 @@ public final class DictationAsr {
                 listener.onText(null, null, true);
                 return;
             }
-            new Thread(() -> {
-                try {
-                    transcribe(pcm, route, listener, cancelled, false); // captions: the plain model, no paragraphs
-                } catch (Throwable e) {
-                    FileLog.e("Dictation: tinyasr: transcription failed", e);
-                    AndroidUtilities.runOnUIThread(() -> {
-                        if (!cancelled[0]) listener.onText(null, null, true);
-                    });
-                }
-            }, "DictationAsrFile").start();
+            new Thread(new mi1(pcm, route, listener, cancelled, (byte) 2), "DictationAsrFile").start();
         });
         return () -> cancelled[0] = true;
     }
@@ -1886,9 +1802,7 @@ public final class DictationAsr {
         if (f == 0) {
             if (m != 0) release(model);
             FileLog.d("Dictation: tinyasr: can't transcribe");
-            AndroidUtilities.runOnUIThread(() -> {
-                if (!cancelled[0]) listener.onText(null, null, true);
-            });
+            AndroidUtilities.runOnUIThread(new li1(cancelled, listener, (byte) 3));
             return;
         }
         final StringBuilder text = new StringBuilder();
@@ -1952,6 +1866,89 @@ public final class DictationAsr {
         } catch (Throwable ignore) {}
     }
 
+    public static /* synthetic */ void l(boolean update) {
+        if (!isParagraphs()) return;
+        final TLRPC.TL_transcriptionModel entry = DictationModels.find(DictationModels.list(), DictationModels.PAR);
+        if (entry == null) return;
+        dir().mkdirs();
+        if (DictationModels.download(entry, new File(dir(), PAR_FILE), update, null) > 0) dropParagraphs();
+    }
+
+    public static /* synthetic */ void j(String file, Model model, long[] lastNotify, long read, long total) {
+        missingProgress(file, read, total);
+        if (total > 0) {
+            if (model != null) model.progress = Math.min(1f, read / (float) total);
+            final long now = SystemClock.elapsedRealtime();
+            if (now - lastNotify[0] > 100) {
+                lastNotify[0] = now;
+                changed();
+            }
+        }
+    }
+
+    public static /* synthetic */ void lambda$transcribeFile$9(boolean[] cancelled, FileListener listener) {
+        if (!cancelled[0]) listener.onText(null, null, true);
+    }
+
+    public static /* synthetic */ void lambda$transcribeFile$11(boolean[] cancelled, FileListener listener) {
+        if (!cancelled[0]) listener.onText(null, null, true);
+    }
+
+    public static /* synthetic */ void lambda$transcribe$17(boolean[] cancelled, FileListener listener) {
+        if (!cancelled[0]) listener.onText(null, null, true);
+    }
+
+    public static /* synthetic */ void lambda$transcribe$21(boolean[] cancelled, FileListener listener) {
+        if (!cancelled[0]) listener.onText(null, null, true);
+    }
+
+    public static /* synthetic */ void lambda$transcribe$18(float[] pcm, Route route, FileListener listener, boolean[] cancelled) {
+        try {
+            transcribe(pcm, route, listener, cancelled, false);
+        } catch (Throwable e) {
+            FileLog.e("Dictation: tinyasr: transcription failed", e);
+            AndroidUtilities.runOnUIThread(new li1(cancelled, listener, (byte) 2));
+        }
+    }
+
+    public static /* synthetic */ void lambda$transcribeFile$12(float[] pcm, Route route, FileListener listener, boolean[] cancelled) {
+        try {
+            transcribe(pcm, route, listener, cancelled, true);
+        } catch (Throwable e) {
+            FileLog.e("Dictation: tinyasr: transcription failed", e);
+            AndroidUtilities.runOnUIThread(new li1(cancelled, listener, (byte) 1));
+        }
+    }
+
+    public static /* synthetic */ void lambda$transcribeFile$14(boolean[] cancelled, Route route, FileListener listener, float[] pcm) {
+        if (cancelled[0]) return;
+        if (route == null) {
+            listener.onUnknownLanguage();
+            return;
+        }
+        // Show progress while the model selected by tinylid downloads.
+        final Runnable[] progress = {null};
+        if (!isLoaded(route.model) && !isDownloaded(route.model) && !needsManualDownload(route.model)) {
+            final String language = DictationController.languageName(route.first());
+            progress[0] = new dw(progress, cancelled, route, listener, language, new long[2], (byte) 6);
+            addListener(progress[0]);
+        }
+        whenReady(route.model, ok -> {
+            if (progress[0] != null) {
+                removeListener(progress[0]);
+                progress[0] = null;
+                listener.onDownload(null, false, 0, 0);
+            }
+            if (cancelled[0]) return;
+            if (!ok) {
+                if (needsManualDownload(route.model)) listener.onModelMissing(route.first());
+                else listener.onText(null, null, true);
+                return;
+            }
+            new Thread(new mi1(pcm, route, listener, cancelled, (byte) 1), "DictationAsrFile").start();
+        });
+    }
+
     private static native void nativePinFast();
     /** {@code paraPath}: tinypar's file, or null (no paragraphs). */
     private static native long nativeLoad(String asrPath, String vadPath, String paraPath);
@@ -2003,20 +2000,15 @@ public static void h(java.lang.String p0, boolean[] p1, org.telegram.ui.Dictatio
     }
 
 
-public static void f(java.lang.Runnable[] p0, boolean[] p1, org.telegram.ui.Dictation.DictationAsr.Route p2, org.telegram.ui.Dictation.DictationAsr.FileListener p3, java.lang.String p4, long[] p5) {
-        Runnable listener = p0[0];
-        if (listener != null) {
-            if (!p1[0] && isDownloading(p2.model)) {
-                missingProgress(p5);
-                p3.onDownload(p4, true, p5[0], p5[1]);
-                return;
-            }
-            if (!p1[0] && !isDownloaded(p2.model)) {
-                return;
-            }
+    public static void f(Runnable[] progress, boolean[] cancelled, Route route, FileListener listener, String language, long[] bytes) {
+        if (progress[0] == null) return;
+        if (!cancelled[0] && isDownloading(route.model)) {
+            missingProgress(bytes);
+            listener.onDownload(language, true, bytes[0], bytes[1]);
+        } else if (cancelled[0] || isDownloaded(route.model)) {
+            removeListener(progress[0]);
+            progress[0] = null;
+            listener.onDownload(language, false, 0, 0);
         }
-        removeListener(listener);
-        p0[0] = null;
-        p3.onDownload(p4, false, 0, 0);
     }
 }

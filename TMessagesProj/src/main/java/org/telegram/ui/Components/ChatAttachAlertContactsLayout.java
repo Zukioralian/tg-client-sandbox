@@ -1328,6 +1328,20 @@ public static void a(org.telegram.ui.Components.ChatAttachAlertContactsLayout.Sh
         return false;
     }
 
+    public /* synthetic */ void lambda$new$0(TLRPC.User user, boolean notify, int scheduleDate, long effectId, boolean invertMedia, long payStars) {
+        parentAlert.dismiss(true);
+        delegate.didSelectContact(user, notify, scheduleDate, effectId, invertMedia, payStars);
+    }
+
+    public /* synthetic */ boolean lambda$new$2(View view, int position) {
+        androidx.recyclerview.widget.i adapter = listView.getAdapter();
+        Object item = adapter == searchAdapter ? searchAdapter.getItem(position) : listAdapter.getItem(position);
+        if (item == null) {
+            return false;
+        }
+        addOrRemoveSelectedContact((UserCell) view, item);
+        return true;
+    }
 
         public /* synthetic */ void lambda$new$1(Theme.ResourcesProvider resourcesProvider, View view, int i) {
         Object item;

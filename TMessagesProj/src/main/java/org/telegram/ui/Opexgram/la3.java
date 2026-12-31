@@ -22,19 +22,19 @@ public final /* synthetic */ class la3 implements Runnable {
         MediaDataController mediaDataController = this.b;
         switch (b) {
             case 0:
-                mediaDataController.lambda$loadGroupStickerSet$45(tL_messages_stickerSet);
+                MediaDataController.M0(mediaDataController, tL_messages_stickerSet);
                 break;
             case 1:
-                mediaDataController.lambda$loadGroupStickerSet$43(tL_messages_stickerSet);
+                MediaDataController.P(mediaDataController, tL_messages_stickerSet);
                 break;
             case 2:
-                mediaDataController.lambda$replaceStickerSet$28(tL_messages_stickerSet);
+                MediaDataController.U1(mediaDataController, tL_messages_stickerSet);
                 break;
             case 3:
-                mediaDataController.lambda$putSetToCache$47(tL_messages_stickerSet);
+                MediaDataController.Q2(mediaDataController, tL_messages_stickerSet);
                 break;
             default:
-                mediaDataController.lambda$saveStickerSetIntoCache$40(tL_messages_stickerSet);
+                MediaDataController.n2(mediaDataController, tL_messages_stickerSet);
                 break;
         }
     }

@@ -721,6 +721,10 @@ public class Painting {
         });
     }
 
+    public static void h(Painting painting, Slice slice) {
+        painting.restoreSliceInternal(slice, true);
+    }
+
     private void restoreSliceInternal(final Slice slice, boolean forget) {
         if (slice == null) {
             return;

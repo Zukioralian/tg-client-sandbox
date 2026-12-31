@@ -3,7 +3,6 @@ import androidx.car.app.navigation.model.Maneuver;
 import org.telegram.messenger.ChatThemeController;
 import org.telegram.messenger.ContactsController;
 import org.telegram.messenger.DownloadController;
-import org.telegram.messenger.FeedReports;
 import org.telegram.messenger.FileLog;
 import org.telegram.messenger.FileRefController;
 import org.telegram.messenger.MediaDataController;
@@ -62,7 +61,7 @@ public final /* synthetic */ class ab implements RequestDelegate {
                 DualCameraView.g0(tLObject, tL_error);
                 break;
             case 11:
-                FeedReports.Reads.lambda$flush$0(tLObject, tL_error);
+                // Feed read report completion is intentionally ignored.
                 break;
             case 12:
                 FileRefController.lambda$onUpdateObjectReference$41(tLObject, tL_error);
