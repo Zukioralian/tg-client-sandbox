@@ -19,20 +19,14 @@ public final /* synthetic */ class hp implements lx2, m01, NativeLifecycleLock.N
 
     @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
     public final Object call(long j) {
-        Boolean lambda$removeMediaStreamTrack$12;
-        Boolean lambda$removeTrack$8;
-        Boolean lambda$removeTrack$6;
         Boolean lambda$setTrack$0;
         switch (this.a) {
             case 2:
-                lambda$removeMediaStreamTrack$12 = MediaStream.lambda$removeMediaStreamTrack$12(this.b, j);
-                return lambda$removeMediaStreamTrack$12;
+                return MediaStream.m(this.b, j);
             case 3:
-                lambda$removeTrack$8 = MediaStream.lambda$removeTrack$8(this.b, j);
-                return lambda$removeTrack$8;
+                return MediaStream.f(this.b, j);
             case 4:
-                lambda$removeTrack$6 = MediaStream.lambda$removeTrack$6(this.b, j);
-                return lambda$removeTrack$6;
+                return MediaStream.k(this.b, j);
             case 5:
                 lambda$setTrack$0 = RtpSender.lambda$setTrack$0(this.b, j);
                 return lambda$setTrack$0;

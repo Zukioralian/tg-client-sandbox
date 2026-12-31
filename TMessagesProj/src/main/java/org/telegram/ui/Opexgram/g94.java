@@ -19,7 +19,10 @@ import org.telegram.ui.Cells.TextCheckCell;
 import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.Components.LayoutHelper;
 import org.telegram.ui.Components.UItem;
+import org.telegram.ui.Components.UniversalAdapter;
 import org.telegram.ui.Components.UniversalFragment;
+
+import java.util.ArrayList;
 
 public final class g94 extends UniversalFragment {
 
@@ -58,6 +61,32 @@ public final class g94 extends UniversalFragment {
         return LocaleController.getString(R.string.OpexgramAiSummarySettings);
     }
 
+    @Override
+    protected void fillItems(ArrayList<UItem> items, UniversalAdapter adapter) {
+        boolean enabled = p74.k();
+        x93.s(R.string.OpexgramAiFeatures, items);
+        String title = LocaleController.getString(R.string.OpexgramAiUnreadSummary);
+        boolean checked = p74.K();
+        items.add(UItem.asButtonCheck(1, title, LocaleController.getString(R.string.OpexgramAiUnreadSummaryInfo))
+                .wrapSubtext().setChecked(checked).onBind(view -> f(view, enabled)));
+        title = LocaleController.getString(R.string.OpexgramAiSelectionSummary);
+        checked = p74.t();
+        items.add(UItem.asButtonCheck(2, title, LocaleController.getString(R.string.OpexgramAiSelectionSummaryInfo))
+                .wrapSubtext().setChecked(checked).onBind(view -> f(view, enabled)));
+        title = LocaleController.getString(R.string.OpexgramAiTldr);
+        checked = p74.h("tldr");
+        items.add(UItem.asButtonCheck(6, title, LocaleController.getString(R.string.OpexgramAiTldrInfo))
+                .wrapSubtext().setChecked(checked).onBind(view -> f(view, enabled)));
+        items.add(UItem.asShadow(-1, null));
+        title = LocaleController.getString(R.string.OpexgramAiPrompt);
+        int label = TextUtils.isEmpty(p74.x("summary_prompt", ""))
+                ? R.string.OpexgramAiPromptDefault : R.string.OpexgramAiPromptCustom;
+        items.add(UItem.asButton(4, R.drawable.msg_edit, title, LocaleController.getString(label)));
+        if (!TextUtils.isEmpty(p74.x("summary_prompt", ""))) {
+            items.add(UItem.asButton(5, R.drawable.msg_reset, LocaleController.getString(R.string.OpexgramAiPromptReset)).red());
+        }
+        x93.r(R.string.OpexgramAiPromptInfo, -3, items);
+    }
     @Override
     public void onClick(UItem item, View view, int position, float x, float y) {
         int id = item.id;

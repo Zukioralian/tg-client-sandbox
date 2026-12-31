@@ -444,7 +444,7 @@ public final class jf2 implements re3, bg2 {
                         }
                         fg2Var.c = -1;
                     }
-                    r29[i7] = 0;
+                    r29[i7] = null;
                 }
                 is1VarArr3 = is1VarArr2;
                 r72 = i7 + 1;
@@ -482,7 +482,7 @@ public final class jf2 implements re3, bg2 {
                             gf2Var2.s = is1Var4;
                             is1Var3 = is1Var4;
                         }
-                        if (r29[i18] == 0) {
+                        if (r29[i18] == null) {
                             jg2Var3.Q++;
                             fg2 fg2Var2 = new fg2(jg2Var3, b);
                             r29[i18] = fg2Var2;
@@ -587,7 +587,7 @@ public final class jf2 implements re3, bg2 {
                             i4 = i;
                             int i22 = 0;
                             while (i22 < i4) {
-                                if (r29[i22] != 0) {
+                                if (r29[i22] != null) {
                                     zArr2[i22] = z11;
                                 }
                                 i22++;
@@ -604,7 +604,7 @@ public final class jf2 implements re3, bg2 {
                 arrayList2.clear();
                 for (i5 = 0; i5 < i4; i5++) {
                     ij5 r8 = r29[i5];
-                    if (r8 != 0) {
+                    if (r8 != null) {
                         arrayList2.add((fg2) r8);
                     }
                 }
@@ -623,7 +623,7 @@ public final class jf2 implements re3, bg2 {
                     } else {
                         r10 = ij5VarArr3;
                         if (iArr[i6] == i23) {
-                            wy8.p(r82 == 0);
+                            wy8.p(r82 == null);
                         }
                     }
                     i6++;

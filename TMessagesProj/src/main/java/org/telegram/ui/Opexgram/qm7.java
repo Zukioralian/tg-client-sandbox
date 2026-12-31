@@ -33,7 +33,7 @@ public abstract class qm7 {
         if (obj == null) {
             obj = b(t21Var);
         }
-        if (obj == 0) {
+        if (obj == Integer.valueOf(0)) {
             return a;
         }
         if (obj instanceof Integer) {

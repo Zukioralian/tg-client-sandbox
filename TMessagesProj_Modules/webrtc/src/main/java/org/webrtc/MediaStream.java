@@ -78,7 +78,7 @@ public class MediaStream {
         nativeStream -> {
           audioTracks.remove(track);
           return track.lifecycleLock.callOrDefault(
-              nativeTrack -> MediaStreamJni.get().removeAudioTrack(nativeStream, nativeTrack),
+              nativeTrack -> k(nativeStream, nativeTrack),
               false);
         },
         false);
@@ -90,7 +90,7 @@ public class MediaStream {
           videoTracks.remove(track);
           preservedVideoTracks.remove(track);
           return track.lifecycleLock.callOrDefault(
-              nativeTrack -> MediaStreamJni.get().removeVideoTrack(nativeStream, nativeTrack),
+              nativeTrack -> f(nativeStream, nativeTrack),
               false);
         },
         false);
@@ -154,15 +154,15 @@ public class MediaStream {
     return lifecycleLock.getNativePointer();
   }
 
-  public static Boolean lambda$removeMediaStreamTrack$12(long nativeTrack, long ptr) {
+  public static Boolean m(long nativeTrack, long ptr) {
     return ptr == nativeTrack;
   }
 
-  public static Boolean lambda$removeTrack$8(long nativeStream, long nativeTrack) {
+  public static Boolean f(long nativeStream, long nativeTrack) {
     return MediaStreamJni.get().removeVideoTrack(nativeStream, nativeTrack);
   }
 
-  public static Boolean lambda$removeTrack$6(long nativeStream, long nativeTrack) {
+  public static Boolean k(long nativeStream, long nativeTrack) {
     return MediaStreamJni.get().removeAudioTrack(nativeStream, nativeTrack);
   }
 
@@ -172,7 +172,7 @@ public class MediaStream {
     while (it.hasNext()) {
       MediaStreamTrack track = it.next();
       if (track.lifecycleLock.callOrDefault(
-          ptr -> lambda$removeMediaStreamTrack$12(nativeTrack, ptr), false)) {
+          ptr -> m(nativeTrack, ptr), false)) {
         track.dispose();
         it.remove();
         return;
