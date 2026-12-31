@@ -856,11 +856,6 @@ public class GiftOfferSheet extends BottomSheet {
     }
 
 
-    public void lambda$show$5() {
-        starsCountEditField.requestFocus();
-        AndroidUtilities.showKeyboard(starsCountEditField);
-    }
-
 public static void s0(org.telegram.ui.Stars.GiftOfferSheet p0) {
         p0.lambda$show$5();
     }

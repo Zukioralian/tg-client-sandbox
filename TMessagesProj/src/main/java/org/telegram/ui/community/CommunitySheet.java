@@ -1469,9 +1469,4 @@ public static void r0(org.telegram.ui.community.CommunitySheet p0, org.telegram.
 public static void u0(org.telegram.ui.community.CommunitySheet p0, long p1) {
         p0.lambda$onLongClickCommunity$5(p1);
     }
-
-
-    public /* synthetic */ void lambda$onLongClickCommunity$5(long j) {
-        MessagesController.getInstance(this.currentAccount).unlinkCommunity(j, this.communityId, new vw0(this, (byte) 1));
-    }
 }

@@ -848,9 +848,7 @@ public class ChatRightsEditActivity extends BaseFragment implements Notification
                                             listViewAdapter.notifyItemChanged(untilDateRow);
                                         }, 0, 0, true);
                                         dialog13.setButton(DialogInterface.BUTTON_POSITIVE, LocaleController.getString(R.string.Set), dialog13);
-                                        dialog13.setButton(DialogInterface.BUTTON_NEGATIVE, LocaleController.getString(R.string.Cancel), (dialog131, which) -> {
-
-                                        });
+                                        dialog13.setButton(DialogInterface.BUTTON_NEGATIVE, LocaleController.getString(R.string.Cancel), new kr0((byte) 1));
                                         showDialog(dialog13);
                                     } catch (Exception e) {
                                         FileLog.e(e);
@@ -875,19 +873,9 @@ public class ChatRightsEditActivity extends BaseFragment implements Notification
                                 datePicker.setMaxDate(date.getTimeInMillis());
 
                                 dialog.setButton(DialogInterface.BUTTON_POSITIVE, LocaleController.getString(R.string.Set), dialog);
-                                dialog.setButton(DialogInterface.BUTTON_NEGATIVE, LocaleController.getString(R.string.Cancel), (dialog1, which) -> {
-
-                                });
+                                dialog.setButton(DialogInterface.BUTTON_NEGATIVE, LocaleController.getString(R.string.Cancel), new kr0((byte) 0));
                                 if (Build.VERSION.SDK_INT >= 21) {
-                                    dialog.setOnShowListener(dialog12 -> {
-                                        int count = datePicker.getChildCount();
-                                        for (int b = 0; b < count; b++) {
-                                            View child = datePicker.getChildAt(b);
-                                            ViewGroup.LayoutParams layoutParams = child.getLayoutParams();
-                                            layoutParams.width = LayoutHelper.MATCH_PARENT;
-                                            child.setLayoutParams(layoutParams);
-                                        }
-                                    });
+                                    dialog.setOnShowListener(dialog12 -> K(datePicker, dialog12));
                                 }
                                 showDialog(dialog);
                             } catch (Exception e) {
@@ -1185,11 +1173,7 @@ public class ChatRightsEditActivity extends BaseFragment implements Notification
                             builder.setTitle(LocaleController.getString(R.string.EditAdminGroupTransfer));
                         }
                         builder.setMessage(AndroidUtilities.replaceTags(formatString(R.string.EditAdminTransferReadyAlertText, currentChat.title, UserObject.getFirstName(currentUser))));
-                        builder.setPositiveButton(LocaleController.getString(R.string.EditAdminTransferChangeOwner), (dialogInterface, i) -> {
-                            TwoStepVerificationActivity fragment = new TwoStepVerificationActivity();
-                            fragment.setDelegate(0, password -> initTransfer(password, fragment));
-                            presentFragment(fragment);
-                        });
+                        builder.setPositiveButton(LocaleController.getString(R.string.EditAdminTransferChangeOwner), (dialogInterface, i) -> H(this, dialogInterface, i));
                         builder.setNegativeButton(LocaleController.getString(R.string.Cancel), null);
                         showDialog(builder.create());
                     }
@@ -1261,7 +1245,7 @@ public class ChatRightsEditActivity extends BaseFragment implements Notification
                     }
 
                     if ("PASSWORD_MISSING".equals(error.text)) {
-                        builder.setPositiveButton(LocaleController.getString(R.string.EditAdminTransferSetPassword), (dialogInterface, i) -> presentFragment(new TwoStepVerificationSetupActivity(TwoStepVerificationSetupActivity.TYPE_INTRO, null)));
+                        builder.setPositiveButton(LocaleController.getString(R.string.EditAdminTransferSetPassword), (dialogInterface, i) -> i(this, dialogInterface, i));
                         builder.setNegativeButton(LocaleController.getString(R.string.Cancel), null);
                     } else {
                         messageTextView = new TextView(getParentActivity());
@@ -1557,6 +1541,103 @@ public class ChatRightsEditActivity extends BaseFragment implements Notification
         }
     }
 
+    public static void K(DatePicker datePicker, DialogInterface dialog) {
+        int count = datePicker.getChildCount();
+        for (int b = 0; b < count; b++) {
+            View child = datePicker.getChildAt(b);
+            ViewGroup.LayoutParams layoutParams = child.getLayoutParams();
+            layoutParams.width = LayoutHelper.MATCH_PARENT;
+            child.setLayoutParams(layoutParams);
+        }
+    }
+
+    public static void H(ChatRightsEditActivity owner, AlertDialog dialog, int which) {
+        TwoStepVerificationActivity fragment = new TwoStepVerificationActivity();
+        fragment.setDelegate(0, password -> owner.initTransfer(password, fragment));
+        owner.presentFragment(fragment);
+    }
+
+    public static void z(ChatRightsEditActivity owner, long param) {
+        if (param != 0) {
+            owner.chatId = param;
+            owner.currentChat = MessagesController.getInstance(owner.currentAccount).getChat(param);
+            owner.onDonePressed();
+        }
+    }
+
+    public static boolean f(ChatRightsEditActivity owner, TLRPC.TL_error err) {
+        owner.setLoading(false);
+        if (err != null && "USER_PRIVACY_RESTRICTED".equals(err.text)) {
+            if (!ChatObject.isChannel(owner.currentChat)) {
+                LimitReachedBottomSheet restrictedUsersBottomSheet = new LimitReachedBottomSheet(owner, owner.getParentActivity(), LimitReachedBottomSheet.TYPE_ADD_MEMBERS_RESTRICTED, owner.currentAccount, owner.getResourceProvider());
+                ArrayList<TLRPC.User> arrayList = new ArrayList<>();
+                arrayList.add(owner.currentUser);
+                restrictedUsersBottomSheet.setRestrictedUsers(owner.currentChat, arrayList, null, null, null);
+                restrictedUsersBottomSheet.show();
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public static void i(ChatRightsEditActivity owner, AlertDialog dialog, int which) {
+        owner.presentFragment(new TwoStepVerificationSetupActivity(TwoStepVerificationSetupActivity.TYPE_INTRO, null));
+    }
+
+    public static void n(ChatRightsEditActivity owner, AlertDialog dialog, int which) {
+        owner.finishFragment();
+    }
+
+    public static void l(ChatRightsEditActivity owner, AlertDialog dialog, int which) {
+        owner.onDonePressed();
+    }
+
+    public static boolean j(ChatRightsEditActivity owner, TLRPC.TL_error error) {
+        owner.setLoading(false);
+        return true;
+    }
+
+    public static boolean h(ChatRightsEditActivity owner, TLRPC.TL_error error) {
+        owner.setLoading(false);
+        return true;
+    }
+
+    public static void o(ChatRightsEditActivity owner, AlertDialog dialog, int which) {
+        owner.addBot();
+    }
+
+    private void addBot() {
+        setLoading(true);
+        Runnable onFinish = () -> {
+            if (delegate != null) {
+                delegate.didSetRights(0, asAdmin ? adminRights : null, null, currentRank);
+            }
+            closingKeyboardAfterFinish = true;
+
+            Bundle args1 = new Bundle();
+            args1.putBoolean("scrollToTopOnResume", true);
+            args1.putLong("chat_id", currentChat.id);
+            if (!getMessagesController().checkCanOpenChat(args1, this)) {
+                setLoading(false);
+                return;
+            }
+            ChatActivity chatActivity = new ChatActivity(args1);
+            presentFragment(chatActivity, true);
+            if (BulletinFactory.canShowBulletin(chatActivity)) {
+                if (isAddingNew && asAdmin) {
+                    BulletinFactory.createAddedAsAdminBulletin(chatActivity, currentUser.first_name).show();
+                } else if (!isAddingNew && !initialAsAdmin && asAdmin) {
+                    BulletinFactory.createPromoteToAdminBulletin(chatActivity, currentUser.first_name).show();
+                }
+            }
+        };
+        if (asAdmin || initialAsAdmin) {
+            getMessagesController().setUserAdminRole(currentChat.id, currentUser, asAdmin ? adminRights : emptyAdminRights(false), currentRank, false, this, isAddingNew, asAdmin, botHash, onFinish, err -> j(this, err));
+        } else {
+            getMessagesController().addUserToChat(currentChat.id, currentUser, 0, botHash, this, true, onFinish, err -> h(this, err));
+        }
+    }
+
     private void onDonePressed() {
         onDonePressed(true);
     }
@@ -1566,13 +1647,7 @@ public class ChatRightsEditActivity extends BaseFragment implements Notification
             return;
         }
         if (!ChatObject.isChannel(currentChat) && (currentType == TYPE_BANNED || currentType == TYPE_ADMIN && (!isDefaultAdminRights() || rankRow != -1 && currentRank.codePointCount(0, currentRank.length()) <= MAX_RANK_LENGTH) || currentType == TYPE_ADD_BOT && (currentRank != null || !isDefaultAdminRights()))) {
-            MessagesController.getInstance(currentAccount).convertToMegaGroup(getParentActivity(), chatId, this, param -> {
-                if (param != 0) {
-                    chatId = param;
-                    currentChat = MessagesController.getInstance(currentAccount).getChat(param);
-                    onDonePressed();
-                }
-            });
+            MessagesController.getInstance(currentAccount).convertToMegaGroup(getParentActivity(), chatId, this, param -> z(this, param));
             return;
         }
 
@@ -1631,20 +1706,7 @@ public class ChatRightsEditActivity extends BaseFragment implements Notification
                                     adminRights.other ? 1 : 0, adminRights, bannedRights, currentRank);
                     finishFragment();
                 }
-            }, err -> {
-                setLoading(false);
-                if (err != null && "USER_PRIVACY_RESTRICTED".equals(err.text)) {
-                    if (!ChatObject.isChannel(currentChat)) {
-                        LimitReachedBottomSheet restrictedUsersBottomSheet = new LimitReachedBottomSheet(ChatRightsEditActivity.this, getParentActivity(), LimitReachedBottomSheet.TYPE_ADD_MEMBERS_RESTRICTED, currentAccount, getResourceProvider());
-                        ArrayList<TLRPC.User> arrayList = new ArrayList<>();
-                        arrayList.add(currentUser);
-                        restrictedUsersBottomSheet.setRestrictedUsers(currentChat, arrayList, null, null, null);
-                        restrictedUsersBottomSheet.show();
-                    }
-                    return false;
-                }
-                return true;
-            });
+            }, err -> f(this, err));
         } else if (currentType == TYPE_BANNED) {
             if (rankRow >= 0) {
                 final TLRPC.TL_messages_editChatParticipantRank req = new TLRPC.TL_messages_editChatParticipantRank();
@@ -1681,43 +1743,7 @@ public class ChatRightsEditActivity extends BaseFragment implements Notification
                     ) : formatString(R.string.AddMembersAlertNamesText, UserObject.getUserName(currentUser), chatName)
             ));
             builder.setNegativeButton(LocaleController.getString(R.string.Cancel), null);
-            builder.setPositiveButton(asAdmin ? LocaleController.getString(R.string.AddAsAdmin) : LocaleController.getString(R.string.AddBot), (di, i) -> {
-                setLoading(true);
-                Runnable onFinish = () -> {
-                    if (delegate != null) {
-                        delegate.didSetRights(0, asAdmin ? adminRights : null, null, currentRank);
-                    }
-                    closingKeyboardAfterFinish = true;
-
-                    Bundle args1 = new Bundle();
-                    args1.putBoolean("scrollToTopOnResume", true);
-                    args1.putLong("chat_id", currentChat.id);
-                    if (!getMessagesController().checkCanOpenChat(args1, this)) {
-                        setLoading(false);
-                        return;
-                    }
-                    ChatActivity chatActivity = new ChatActivity(args1);
-                    presentFragment(chatActivity, true);
-                    if (BulletinFactory.canShowBulletin(chatActivity)) {
-                        if (isAddingNew && asAdmin) {
-                            BulletinFactory.createAddedAsAdminBulletin(chatActivity, currentUser.first_name).show();
-                        } else if (!isAddingNew && !initialAsAdmin && asAdmin) {
-                            BulletinFactory.createPromoteToAdminBulletin(chatActivity, currentUser.first_name).show();
-                        }
-                    }
-                };
-                if (asAdmin || initialAsAdmin) {
-                    getMessagesController().setUserAdminRole(currentChat.id, currentUser, asAdmin ? adminRights : emptyAdminRights(false), currentRank, false, this, isAddingNew, asAdmin, botHash, onFinish, err -> {
-                        setLoading(false);
-                        return true;
-                    });
-                } else {
-                    getMessagesController().addUserToChat(currentChat.id, currentUser, 0, botHash, this, true, onFinish, err -> {
-                        setLoading(false);
-                        return true;
-                    });
-                }
-            });
+            builder.setPositiveButton(asAdmin ? LocaleController.getString(R.string.AddAsAdmin) : LocaleController.getString(R.string.AddBot), (di, i) -> o(this, di, i));
             showDialog(builder.create());
             finishFragment = false;
         }
@@ -1755,8 +1781,8 @@ public class ChatRightsEditActivity extends BaseFragment implements Notification
                 builder.setTitle(LocaleController.getString(R.string.UserRestrictionsApplyChanges));
                 final TLRPC.Chat chat = MessagesController.getInstance(currentAccount).getChat(chatId);
                 builder.setMessage(AndroidUtilities.replaceTags(formatString("UserRestrictionsApplyChangesText", R.string.UserRestrictionsApplyChangesText, chat.title)));
-                builder.setPositiveButton(LocaleController.getString(R.string.ApplyTheme), (dialogInterface, i) -> onDonePressed());
-                builder.setNegativeButton(LocaleController.getString(R.string.PassportDiscard), (dialog, which) -> finishFragment());
+                builder.setPositiveButton(LocaleController.getString(R.string.ApplyTheme), (dialogInterface, i) -> l(this, dialogInterface, i));
+                builder.setNegativeButton(LocaleController.getString(R.string.PassportDiscard), (dialog, which) -> n(this, dialog, which));
                 showDialog(builder.create());
             }
             return false;

@@ -18,13 +18,13 @@ public final /* synthetic */ class tv2 implements Runnable {
         LinkEditActivity linkEditActivity = this.b;
         switch (b) {
             case 0:
-                linkEditActivity.lambda$createView$8();
+                LinkEditActivity.i(linkEditActivity);
                 break;
             case 1:
-                linkEditActivity.lambda$createView$5();
+                LinkEditActivity.s(linkEditActivity);
                 break;
             default:
-                linkEditActivity.lambda$createView$6();
+                LinkEditActivity.k(linkEditActivity);
                 break;
         }
     }

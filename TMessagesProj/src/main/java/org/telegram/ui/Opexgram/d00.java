@@ -28,7 +28,7 @@ public final /* synthetic */ class d00 implements DialogInterface.OnShowListener
                 BoostViaGiftsBottomSheet.K0((BoostViaGiftsBottomSheet) callback, dialogInterface);
                 break;
             default:
-                ChatRightsEditActivity.lambda$createView$4((DatePicker) callback, dialogInterface);
+                ChatRightsEditActivity.K((DatePicker) callback, dialogInterface);
                 break;
         }
     }

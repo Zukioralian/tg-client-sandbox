@@ -176,28 +176,10 @@ public class LinkActionView extends LinearLayout {
         avatarsContainer = new AvatarsContainer(context);
         avatarsContainer.avatarsImageView.setAvatarsTextSize(AndroidUtilities.dp(18));
         addView(avatarsContainer, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 28 + 16, 0, 12, 0, 0));
-        copyView.setOnClickListener(view -> {
-            try {
-                if (link == null) {
-                    return;
-                }
-                android.content.ClipboardManager clipboard = (android.content.ClipboardManager) ApplicationLoader.applicationContext.getSystemService(Context.CLIPBOARD_SERVICE);
-                android.content.ClipData clip = android.content.ClipData.newPlainText("label", link);
-                clipboard.setPrimaryClip(clip);
-                if (bottomSheet != null && bottomSheet.getContainer() != null) {
-                    BulletinFactory.createCopyLinkBulletin(bottomSheet.getContainer()).show();
-                } else {
-                    BulletinFactory.createCopyLinkBulletin(fragment).show();
-                }
-            } catch (Exception e) {
-                FileLog.e(e);
-            }
-        });
+        copyView.setOnClickListener(new gb2(this, bottomSheet, fragment, (byte) 3));
 
         if (permanent) {
-            avatarsContainer.setOnClickListener(view -> {
-                delegate.showUsersForPermanentLink();
-            });
+            avatarsContainer.setOnClickListener(new nv2(this, (byte) 0));
         }
 
         shareView.setOnClickListener(view -> {
@@ -232,139 +214,12 @@ public class LinkActionView extends LinearLayout {
             AlertDialog.Builder builder = new AlertDialog.Builder(fragment.getParentActivity());
             builder.setTitle(LocaleController.getString(R.string.DeleteLink));
             builder.setMessage(LocaleController.getString(R.string.DeleteLinkHelp));
-            builder.setPositiveButton(LocaleController.getString(R.string.Delete), (dialogInterface2, i2) -> {
-                if (delegate != null) {
-                    delegate.removeLink();
-                }
-            });
+            builder.setPositiveButton(LocaleController.getString(R.string.Delete), new mv2(this, (byte) 0));
             builder.setNegativeButton(LocaleController.getString(R.string.Cancel), null);
             fragment.showDialog(builder.create());
         });
 
-        optionsView.setOnClickListener(view -> {
-            if (actionBarPopupWindow != null) {
-                return;
-            }
-            ActionBarPopupWindow.ActionBarPopupWindowLayout layout = new ActionBarPopupWindow.ActionBarPopupWindowLayout(context);
-
-            ActionBarMenuSubItem subItem;
-            if (!this.permanent && canEdit) {
-                subItem = new ActionBarMenuSubItem(context, true, false);
-                subItem.setTextAndIcon(LocaleController.getString(R.string.Edit), R.drawable.msg_edit);
-                layout.addView(subItem, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 48));
-                subItem.setOnClickListener(view12 -> {
-                    if (actionBarPopupWindow != null) {
-                        actionBarPopupWindow.dismiss();
-                    }
-                    delegate.editLink();
-                });
-            }
-
-            subItem = new ActionBarMenuSubItem(context, true, false);
-            subItem.setTextAndIcon(LocaleController.getString(R.string.GetQRCode), R.drawable.msg_qrcode);
-            layout.addView(subItem, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 48));
-            subItem.setOnClickListener(view12 -> {
-                showQrCode();
-            });
-
-            if (!hideRevokeOption) {
-                subItem = new ActionBarMenuSubItem(context, false, true);
-                subItem.setTextAndIcon(LocaleController.getString(R.string.RevokeLink), R.drawable.msg_delete);
-                subItem.setColors(Theme.getColor(Theme.key_text_RedRegular), Theme.getColor(Theme.key_text_RedRegular));
-                subItem.setOnClickListener(view1 -> {
-                    if (actionBarPopupWindow != null) {
-                        actionBarPopupWindow.dismiss();
-                    }
-                    revokeLink();
-                });
-                layout.addView(subItem, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 48));
-            }
-
-            FrameLayout container;
-            if (bottomSheet == null) {
-                container = (FrameLayout) fragment.getParentLayout().getOverlayContainerView();
-            } else {
-                container = bottomSheet.getContainer();
-            }
-
-
-            if (container != null) {
-                float x = 0;
-                float y;
-                getPointOnScreen(frameLayout, container, point);
-                y = point[1];
-
-                final FrameLayout finalContainer = container;
-                View dimView = new View(context) {
-
-                    @Override
-                    protected void onDraw(Canvas canvas) {
-                        canvas.drawColor(0x33000000);
-                        getPointOnScreen(frameLayout, finalContainer, point);
-                        canvas.save();
-                        float clipTop = ((View) frameLayout.getParent()).getY() + frameLayout.getY();
-                        if (clipTop < 1) {
-                            canvas.clipRect(0, point[1] - clipTop + 1, getMeasuredWidth(), getMeasuredHeight());
-                        }
-                        canvas.translate(point[0], point[1]);
-
-                        frameLayout.draw(canvas);
-                        canvas.restore();
-                    }
-                };
-
-                ViewTreeObserver.OnPreDrawListener preDrawListener = new ViewTreeObserver.OnPreDrawListener() {
-                    @Override
-                    public boolean onPreDraw() {
-                        dimView.invalidate();
-                        return true;
-                    }
-                };
-                finalContainer.getViewTreeObserver().addOnPreDrawListener(preDrawListener);
-                container.addView(dimView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT));
-                dimView.setAlpha(0);
-                dimView.animate().alpha(1f).setDuration(150);
-                layout.measure(MeasureSpec.makeMeasureSpec(container.getMeasuredWidth(), MeasureSpec.UNSPECIFIED), MeasureSpec.makeMeasureSpec(container.getMeasuredHeight(), MeasureSpec.UNSPECIFIED));
-
-
-                actionBarPopupWindow = new ActionBarPopupWindow(layout, LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT);
-                actionBarPopupWindow.setOnDismissListener(new PopupWindow.OnDismissListener() {
-                    @Override
-                    public void onDismiss() {
-                        actionBarPopupWindow = null;
-                        dimView.animate().cancel();
-                        dimView.animate().alpha(0).setDuration(150).setListener(new AnimatorListenerAdapter() {
-                            @Override
-                            public void onAnimationEnd(Animator animation) {
-                                if (dimView.getParent() != null) {
-                                    finalContainer.removeView(dimView);
-                                }
-                                finalContainer.getViewTreeObserver().removeOnPreDrawListener(preDrawListener);
-                            }
-                        });
-                    }
-                });
-                actionBarPopupWindow.setOutsideTouchable(true);
-                actionBarPopupWindow.setFocusable(true);
-                actionBarPopupWindow.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
-                actionBarPopupWindow.setAnimationStyle(R.style.PopupContextAnimation);
-                actionBarPopupWindow.setInputMethodMode(ActionBarPopupWindow.INPUT_METHOD_NOT_NEEDED);
-                actionBarPopupWindow.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_UNSPECIFIED);
-
-                layout.setDispatchKeyEventListener(keyEvent -> {
-                    if (keyEvent.getKeyCode() == KeyEvent.KEYCODE_BACK && keyEvent.getRepeatCount() == 0 && actionBarPopupWindow.isShowing()) {
-                        actionBarPopupWindow.dismiss(true);
-                    }
-                });
-
-                if (AndroidUtilities.isTablet()) {
-                    y += container.getPaddingTop();
-                    x -= container.getPaddingLeft();
-                }
-                actionBarPopupWindow.showAtLocation(container, 0, (int) (container.getMeasuredWidth() - layout.getMeasuredWidth() - AndroidUtilities.dp(16) + container.getX() + x), (int) (y + frameLayout.getMeasuredHeight() + container.getY()));
-            }
-
-        });
+        optionsView.setOnClickListener(view -> lambda$new$9(context, bottomSheet, fragment, view));
 
         frameLayout.setOnClickListener(new OnClickListener() {
             @Override
@@ -373,6 +228,61 @@ public class LinkActionView extends LinearLayout {
             }
         });
         updateColors();
+    }
+
+    public static /* synthetic */ void i(LinkActionView linkActionView, BottomSheet bottomSheet, BaseFragment fragment, View view) {
+        linkActionView.lambda$new$0(bottomSheet, fragment, view);
+    }
+
+    private /* synthetic */ void lambda$new$0(BottomSheet bottomSheet, BaseFragment fragment, View view) {
+        try {
+            if (link == null) {
+                return;
+            }
+            ClipboardManager clipboard = (ClipboardManager) ApplicationLoader.applicationContext.getSystemService(Context.CLIPBOARD_SERVICE);
+            clipboard.setPrimaryClip(ClipData.newPlainText("label", link));
+            if (bottomSheet != null && bottomSheet.getContainer() != null) {
+                BulletinFactory.createCopyLinkBulletin(bottomSheet.getContainer()).show();
+            } else {
+                BulletinFactory.createCopyLinkBulletin(fragment).show();
+            }
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+    }
+
+    public /* synthetic */ void lambda$new$1(View view) {
+        delegate.showUsersForPermanentLink();
+    }
+
+    public /* synthetic */ void lambda$new$3(AlertDialog dialog, int which) {
+        if (delegate != null) {
+            delegate.removeLink();
+        }
+    }
+
+    public /* synthetic */ void lambda$new$5(View view) {
+        if (actionBarPopupWindow != null) {
+            actionBarPopupWindow.dismiss();
+        }
+        delegate.editLink();
+    }
+
+    public /* synthetic */ void lambda$new$6(View view) {
+        showQrCode();
+    }
+
+    public /* synthetic */ void lambda$new$7(View view) {
+        if (actionBarPopupWindow != null) {
+            actionBarPopupWindow.dismiss();
+        }
+        revokeLink();
+    }
+
+    public /* synthetic */ void lambda$new$8(KeyEvent keyEvent) {
+        if (keyEvent.getKeyCode() == KeyEvent.KEYCODE_BACK && keyEvent.getRepeatCount() == 0 && actionBarPopupWindow.isShowing()) {
+            actionBarPopupWindow.dismiss(true);
+        }
     }
 
     public void showBulletin(int resId, CharSequence str) {
@@ -550,11 +460,7 @@ public class LinkActionView extends LinearLayout {
         AlertDialog.Builder builder = new AlertDialog.Builder(fragment.getParentActivity());
         builder.setTitle(LocaleController.getString(R.string.RevokeLink));
         builder.setMessage(LocaleController.getString(R.string.RevokeAlert));
-        builder.setPositiveButton(LocaleController.getString(R.string.RevokeButton), (dialogInterface, i) -> {
-            if (delegate != null) {
-                delegate.revokeLink();
-            }
-        });
+        builder.setPositiveButton(LocaleController.getString(R.string.RevokeButton), new mv2(this, (byte) 1));
         builder.setNegativeButton(LocaleController.getString(R.string.Cancel), null);
         AlertDialog dialog = builder.create();
         TextView button = (TextView) dialog.getButton(DialogInterface.BUTTON_POSITIVE);
@@ -562,6 +468,12 @@ public class LinkActionView extends LinearLayout {
             ThemeBind.textColor(button, Theme.key_text_RedBold);
         }
         builder.show();
+    }
+
+    public /* synthetic */ void lambda$revokeLink$10(AlertDialog dialog, int which) {
+        if (delegate != null) {
+            delegate.revokeLink();
+        }
     }
 
     public void setDelegate(Delegate delegate) {
@@ -781,7 +693,7 @@ public static void c(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL
                     f += overlayContainerView.getPaddingTop();
                     f2 = 0.0f - overlayContainerView.getPaddingLeft();
                 }
-                this.actionBarPopupWindow.showAtLocation(overlayContainerView, 0, (int) (overlayContainerView.getX() + ((overlayContainerView.getMeasuredWidth() - actionBarPopupWindowLayout.getMeasuredWidth()) - AndroidUtilities.dp(16.0f)) + f2), (int) (overlayContainerView.getY() + f + this.frameLayout.getMeasuredHeight()));
+                this.actionBarPopupWindow.showAtLocation(overlayContainerView, 0, (int) (overlayContainerView.getMeasuredWidth() - actionBarPopupWindowLayout.getMeasuredWidth() - AndroidUtilities.dp(16.0f) + overlayContainerView.getX() + f2), (int) (f + this.frameLayout.getMeasuredHeight() + overlayContainerView.getY()));
             }
         }
     }

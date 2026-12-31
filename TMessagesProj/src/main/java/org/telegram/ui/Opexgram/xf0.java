@@ -24,16 +24,16 @@ public final /* synthetic */ class xf0 implements Runnable {
                 scrimOptions.dismiss();
                 break;
             case 2:
-                scrimOptions.lambda$dismissFast$4();
+                ScrimOptions.i(scrimOptions);
                 break;
             case 3:
-                scrimOptions.lambda$dismiss$2();
+                ScrimOptions.g(scrimOptions);
                 break;
             case 4:
-                scrimOptions.lambda$dismissFast$3();
+                ScrimOptions.b(scrimOptions);
                 break;
             default:
-                scrimOptions.lambda$dismiss$1();
+                ScrimOptions.a(scrimOptions);
                 break;
         }
     }

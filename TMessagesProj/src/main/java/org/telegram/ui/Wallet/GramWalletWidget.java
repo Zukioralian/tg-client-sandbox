@@ -213,59 +213,14 @@ public final class GramWalletWidget {
         Window window = new Window(sheet, delegate);
         // 0: previewing, 1: ready to send, 2: not enough Gram (the button tops the wallet up), 3: the preview failed.
         int[] state = {0};
-        Runnable updateButtons = () -> {
-            boolean guard = window.guarded();
-            confirm.setText(LocaleController.getString(state[0] == 2 ? R.string.WalletTopUp : R.string.WalletConfirm));
-            confirm.setEnabled(!guard && !window.busy && (state[0] == 1 || state[0] == 2));
-            decline.setEnabled(!guard && !window.busy);
-        };
-        Runnable[] preview = new Runnable[1];
-        preview[0] = () -> {
-            if (window.closed || window.busy) return;
-            state[0] = 0;
-            SpannableStringBuilder loading = new SpannableStringBuilder(" ");
-            loading.setSpan(new LoadingSpan(status, dp(80)), 0, loading.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-            status.setText(LocaleController.formatSpannable(R.string.WalletFeeAmount, loading));
-            updateButtons.run();
-            WalletEngine2 engine = wallet.tonConnectEngine();
-            if (engine == null) {
-                state[0] = 3;
-                status.setText(LocaleController.getString(R.string.WalletTransactionSimulationFailed));
-                updateButtons.run();
-                return;
-            }
-            engine.previewTonConnect(transaction, (result, failure) -> {
-                if (window.closed || window.busy) return;
-                if (result != null && result.traceSucceeded && !result.traceIncomplete) {
-                    state[0] = 1;
-                    CharSequence amount = GramWallet.formatGramCapital(result.fee, true);
-                    CharSequence currency = wallet.formatCurrency(result.fee, true);
-                    status.setText(TextUtils.isEmpty(currency)
-                            ? LocaleController.formatSpannable(R.string.WalletFeeAmount, amount)
-                            : LocaleController.formatSpannable(R.string.WalletFeeAmountWithCurrency, amount, currency));
-                } else if (wallet.getBalance() < transaction.total) {
-                    // An empty or short wallet: top it up over the chat, then the preview runs again with the new balance.
-                    state[0] = 2;
-                    status.setText(LocaleController.getString(R.string.WalletNotEnoughGram));
-                } else {
-                    state[0] = 3;
-                    status.setText(LocaleController.getString(R.string.WalletTransactionSimulationFailed));
-                    if (failure != null) GramWalletTonConnect.log("widget preview", failure);
-                }
-                updateButtons.run();
-            });
-        };
-        NotificationCenter.NotificationCenterDelegate balance = (id, a, args) -> {
-            if (state[0] == 2 && wallet.getBalance() >= transaction.total) preview[0].run();
-        };
+        Runnable updateButtons = new w(window, confirm, state, decline);
+        Runnable[] preview = {new g(window, state, status, updateButtons, wallet, transaction, (byte) 3)};
+        NotificationCenter.NotificationCenterDelegate balance = new org.telegram.ui.Opexgram.pb2(state, wallet, transaction, preview);
         NotificationCenter.getInstance(account).addObserver(balance, NotificationCenter.walletUpdate);
         window.onClose = () -> NotificationCenter.getInstance(account).removeObserver(balance, NotificationCenter.walletUpdate);
         window.onGuardPassed = updateButtons;
 
-        decline.setOnClickListener(v -> {
-            if (window.guarded() || window.busy) return;
-            window.finish(Delegate::rejected);
-        });
+        decline.setOnClickListener(new u(window, (byte) 1));
         confirm.setOnClickListener(v -> {
             if (window.guarded() || window.busy) return;
             if (state[0] == 2) {
@@ -323,6 +278,61 @@ public final class GramWalletWidget {
 
         showGuarded(sheet, window);
         preview[0].run();
+    }
+
+    // The Wallet adapters call the lambda bodies directly rather than through the DEX accessors.
+    static void lambda$showTransaction$2(Window window, ButtonWithCounterView confirm, int[] state, ButtonWithCounterView decline) {
+        boolean guard = window.guarded();
+        confirm.setText(LocaleController.getString(state[0] == 2 ? R.string.WalletTopUp : R.string.WalletConfirm));
+        confirm.setEnabled(!guard && !window.busy && (state[0] == 1 || state[0] == 2));
+        decline.setEnabled(!guard && !window.busy);
+    }
+
+    static void lambda$showTransaction$4(Window window, int[] state, TextView status, Runnable updateButtons,
+            GramWallet wallet, GramWalletTonConnect.Transaction transaction) {
+        if (window.closed || window.busy) return;
+        state[0] = 0;
+        SpannableStringBuilder loading = new SpannableStringBuilder(" ");
+        loading.setSpan(new LoadingSpan(status, dp(80)), 0, loading.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        status.setText(LocaleController.formatSpannable(R.string.WalletFeeAmount, loading));
+        updateButtons.run();
+        WalletEngine2 engine = wallet.tonConnectEngine();
+        if (engine == null) {
+            state[0] = 3;
+            status.setText(LocaleController.getString(R.string.WalletTransactionSimulationFailed));
+            updateButtons.run();
+            return;
+        }
+        engine.previewTonConnect(transaction, (result, failure) -> {
+            if (window.closed || window.busy) return;
+            if (result != null && result.traceSucceeded && !result.traceIncomplete) {
+                state[0] = 1;
+                CharSequence amount = GramWallet.formatGramCapital(result.fee, true);
+                CharSequence currency = wallet.formatCurrency(result.fee, true);
+                status.setText(TextUtils.isEmpty(currency)
+                        ? LocaleController.formatSpannable(R.string.WalletFeeAmount, amount)
+                        : LocaleController.formatSpannable(R.string.WalletFeeAmountWithCurrency, amount, currency));
+            } else if (wallet.getBalance() < transaction.total) {
+                // An empty or short wallet: top it up over the chat, then the preview runs again with the new balance.
+                state[0] = 2;
+                status.setText(LocaleController.getString(R.string.WalletNotEnoughGram));
+            } else {
+                state[0] = 3;
+                status.setText(LocaleController.getString(R.string.WalletTransactionSimulationFailed));
+                if (failure != null) GramWalletTonConnect.log("widget preview", failure);
+            }
+            updateButtons.run();
+        });
+    }
+
+    public static void i(int[] state, GramWallet wallet, GramWalletTonConnect.Transaction transaction,
+            Runnable[] preview, int id, int account, Object[] args) {
+        if (state[0] == 2 && wallet.getBalance() >= transaction.total) preview[0].run();
+    }
+
+    static void lambda$showTransaction$7(Window window, View view) {
+        if (window.guarded() || window.busy) return;
+        window.finish(Delegate::rejected);
     }
 
     /** The prepared transfer goes out the wallet's usual way; its message hash goes to the bot. */
@@ -421,16 +431,9 @@ public final class GramWalletWidget {
         sheet.setFixedFooter(footer);
 
         Window window = new Window(sheet, delegate);
-        Runnable updateButtons = () -> {
-            boolean guard = window.guarded();
-            sign.setEnabled(!guard && !window.busy);
-            decline.setEnabled(!guard && !window.busy);
-        };
+        Runnable updateButtons = new j0(window, sign, decline, (byte) 0);
         window.onGuardPassed = updateButtons;
-        decline.setOnClickListener(v -> {
-            if (window.guarded() || window.busy) return;
-            window.finish(Delegate::rejected);
-        });
+        decline.setOnClickListener(new u(window, (byte) 0));
         sign.setOnClickListener(v -> {
             if (window.guarded() || window.busy) return;
             window.busy = true;
@@ -465,26 +468,36 @@ public final class GramWalletWidget {
                     } finally {
                         phrase.close();
                     }
-                    JSONObject result = signed;
-                    byte[] resultStateInit = stateInit;
-                    String error = failure;
-                    AndroidUtilities.runOnUIThread(() -> {
-                        if (result == null) {
-                            BulletinFactory.showError(error);
-                            window.finish(Delegate::badRequest);
-                            return;
-                        }
-                        TLRPC.TL_widgetQueryTypeSignData outcome = new TLRPC.TL_widgetQueryTypeSignData();
-                        outcome.wallet = userWallet(wallet, address, publicKey, resultStateInit);
-                        outcome.sign_data = new TLRPC.TL_dataJSON();
-                        outcome.sign_data.data = result.toString();
-                        window.finish(d -> d.sendOutcome(outcome));
-                    });
+                    AndroidUtilities.runOnUIThread(new r(signed, failure, window, wallet, address, publicKey, stateInit));
                 });
             });
         });
         showGuarded(sheet, window);
         updateButtons.run();
+    }
+
+    static void lambda$showSignData$17(Window window, ButtonWithCounterView sign, ButtonWithCounterView decline) {
+        boolean guard = window.guarded();
+        sign.setEnabled(!guard && !window.busy);
+        decline.setEnabled(!guard && !window.busy);
+    }
+
+    static void lambda$showSignData$18(Window window, View view) {
+        lambda$showTransaction$7(window, view);
+    }
+
+    static void lambda$showSignData$20(JSONObject result, String error, Window window, GramWallet wallet,
+            String address, byte[] publicKey, byte[] stateInit) {
+        if (result == null) {
+            BulletinFactory.showError(error);
+            window.finish(Delegate::badRequest);
+            return;
+        }
+        TLRPC.TL_widgetQueryTypeSignData outcome = new TLRPC.TL_widgetQueryTypeSignData();
+        outcome.wallet = userWallet(wallet, address, publicKey, stateInit);
+        outcome.sign_data = new TLRPC.TL_dataJSON();
+        outcome.sign_data.data = result.toString();
+        window.finish(d -> d.sendOutcome(outcome));
     }
 
     /**
@@ -577,11 +590,13 @@ public final class GramWalletWidget {
         });
         sheet.setOnDismissListener(dialog -> window.close());
         sheet.show();
-        AndroidUtilities.runOnUIThread(() -> {
-            if (window.closed) return;
-            sheet.setCanDismissWithTouchOutside(true);
-            if (window.onGuardPassed != null) window.onGuardPassed.run();
-        }, TAP_GUARD_MS);
+        AndroidUtilities.runOnUIThread(new b0(window, sheet, (byte) 0), TAP_GUARD_MS);
+    }
+
+    static void lambda$showGuarded$25(Window window, BottomSheet sheet) {
+        if (window.closed) return;
+        sheet.setCanDismissWithTouchOutside(true);
+        if (window.onGuardPassed != null) window.onGuardPassed.run();
     }
 
     /** One window: settles its delegate once; closing it without a decision declines. */

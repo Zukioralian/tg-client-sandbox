@@ -3437,4 +3437,107 @@ public static void O(org.telegram.ui.LocationActivity p0, boolean p1) {
     public static void o(org.telegram.ui.LocationActivity p0, org.telegram.tgnet.TLRPC.TL_messageMediaGeo p1, boolean p2, int p3, int p4) {
         p0.sendScheduledLocation(p1, p2, p3);
     }
+
+    public static /* synthetic */ void U(LocationActivity activity, long dialogId, TLObject response, TLRPC.TL_error error) {
+        activity.lambda$getRecentLocations$44(dialogId, response, error);
+    }
+
+    public static /* synthetic */ void g(LocationActivity activity, TLRPC.User user, int radius, AlertDialog dialog, int which) {
+        activity.lambda$openProximityAlert$28(user, radius, dialog, which);
+    }
+
+    private /* synthetic */ void lambda$createView$10(AlertDialog[] dialogs, TLRPC.TL_messageMediaVenue venue) {
+        try {
+            dialogs[0].dismiss();
+        } catch (Throwable ignored) {
+        }
+        dialogs[0] = null;
+        delegate.didSelectLocation(venue, 4, true, 0, 0L);
+        finishFragment();
+    }
+
+    private /* synthetic */ void lambda$createView$18() {
+        if (moveToBounds != null) {
+            map.moveCamera(moveToBounds);
+            moveToBounds = null;
+        }
+    }
+
+    private /* synthetic */ void lambda$createView$19() {
+        AndroidUtilities.runOnUIThread(new pz2(this, (byte) 2));
+    }
+
+    private /* synthetic */ void lambda$createView$3() {
+        getLocationController().setProximityLocation(dialogId, 0, false, true);
+        canUndo = false;
+    }
+
+    private /* synthetic */ void lambda$createView$7() {
+        updateClipView(false);
+    }
+
+    private /* synthetic */ void lambda$getRecentLocations$42() {
+        getLocationController().markLiveLoactionsAsRead(dialogId);
+        if (!isPaused && markAsReadRunnable != null) {
+            AndroidUtilities.runOnUIThread(markAsReadRunnable, 5000L);
+        }
+    }
+
+    private /* synthetic */ void lambda$getRecentLocations$44(long dialogId, TLObject response, TLRPC.TL_error error) {
+        if (response != null) {
+            AndroidUtilities.runOnUIThread(new nd(this, response, dialogId, (byte) 14));
+        }
+    }
+
+    private /* synthetic */ void lambda$onCheckGlScreenshot$45(ViewGroup parent, GLSurfaceView surface) {
+        try {
+            parent.removeView(surface);
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+        hasScreenshot = true;
+        finishFragment();
+    }
+
+    private /* synthetic */ void lambda$onCheckGlScreenshot$46(Bitmap bitmap, GLSurfaceView surface) {
+        ImageView image = new ImageView(getContext());
+        image.setImageBitmap(bitmap);
+        ViewGroup parent = (ViewGroup) surface.getParent();
+        try {
+            parent.addView(image, parent.indexOfChild(surface));
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+        AndroidUtilities.runOnUIThread(new wr2(this, parent, surface, (byte) 11), 100L);
+    }
+
+    private /* synthetic */ void lambda$onMapInit$36() {
+        pokeMapSnapshot();
+    }
+
+    private /* synthetic */ void lambda$openProximityAlert$28(TLRPC.User user, int radius, AlertDialog dialog, int which) {
+        shareLiveLocation(user, 900, radius);
+    }
+
+    private /* synthetic */ void lambda$openProximityAlert$30() {
+        if (map != null) {
+            map.setPadding(dp(70), 0, dp(70), getMapBottomPadding());
+        }
+        if (!proximitySheet.getRadiusSet()) {
+            if (previousRadius > 0) {
+                proximityCircle.setRadius(previousRadius);
+            } else if (proximityCircle != null) {
+                proximityCircle.remove();
+                proximityCircle = null;
+            }
+        }
+        proximitySheet = null;
+    }
+
+    private /* synthetic */ void lambda$setupGlass$25() {
+        glassEngine.invalidate();
+        if (fragmentView != null) {
+            fragmentView.invalidate();
+        }
+    }
 }

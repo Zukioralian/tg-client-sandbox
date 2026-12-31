@@ -3263,8 +3263,7 @@ public static void i(org.telegram.ui.ThemeActivity p0, android.content.Context p
                 final AtomicReference atomicReference = new AtomicReference();
                 LinearLayout m = of4.m(context, 1);
                 CharSequence[] charSequenceArr = {LocaleController.getString("DistanceUnitsAutomatic", R.string.DistanceUnitsAutomatic), LocaleController.getString("DistanceUnitsKilometers", R.string.DistanceUnitsKilometers), LocaleController.getString("DistanceUnitsMiles", R.string.DistanceUnitsMiles)};
-                final int i5 = 0;
-                while (i5 < 3) {
+                for (int i5 = 0; i5 < 3; i5++) {
                     RadioColorCell radioColorCell = new RadioColorCell(getParentActivity());
                     radioColorCell.setPadding(AndroidUtilities.dp(4.0f), 0, AndroidUtilities.dp(4.0f), 0);
                     radioColorCell.setCheckColor(Theme.getColor(Theme.key_radioBackground), Theme.getColor(Theme.key_dialogRadioBackgroundChecked));
@@ -3278,24 +3277,7 @@ public static void i(org.telegram.ui.ThemeActivity p0, android.content.Context p
                         public void onClick(View view2) {
                             ThemeActivity.this.lambda$createView$3(selectedDistanceType, atomicReference, view2);
                         }
-
-                        @Override // android.view.View.OnClickListener
-                        public final void onClick(View view2) {
-                            byte b3 = b2;
-                            AtomicReference atomicReference2 = atomicReference;
-                            int i7 = i5;
-                            ThemeActivity themeActivity = this.b;
-                            switch (b3) {
-                                case 0:
-                                    themeActivity.lambda$createView$3(i7, atomicReference2, view2);
-                                    break;
-                                default:
-                                    themeActivity.lambda$createView$4(i7, atomicReference2, view2);
-                                    break;
-                            }
-                        }
                     });
-                    i5++;
                 }
                 AlertDialog create = new AlertDialog.Builder(getParentActivity()).setTitle(LocaleController.getString("DistanceUnitsTitle", R.string.DistanceUnitsTitle)).setView(m).setNegativeButton(LocaleController.getString("Cancel", R.string.Cancel), null).create();
                 atomicReference.set(create);
@@ -3311,8 +3293,7 @@ public static void i(org.telegram.ui.ThemeActivity p0, android.content.Context p
                 ArrayList<SearchEngine> searchEngines = SearchEngine.getSearchEngines();
                 int size = searchEngines.size();
                 CharSequence[] charSequenceArr2 = new CharSequence[size];
-                final int i7 = 0;
-                while (i7 < size) {
+                for (int i7 = 0; i7 < size; i7++) {
                     charSequenceArr2[i7] = searchEngines.get(i7).name;
                     RadioColorCell radioColorCell2 = new RadioColorCell(getParentActivity());
                     radioColorCell2.setPadding(AndroidUtilities.dp(4.0f), 0, AndroidUtilities.dp(4.0f), 0);
@@ -3327,24 +3308,7 @@ public static void i(org.telegram.ui.ThemeActivity p0, android.content.Context p
                         public void onClick(View view2) {
                             ThemeActivity.this.lambda$createView$4(selectedSearchEngine, atomicReference2, view2);
                         }
-
-                        @Override // android.view.View.OnClickListener
-                        public final void onClick(View view2) {
-                            byte b3 = b;
-                            AtomicReference atomicReference22 = atomicReference2;
-                            int i72 = i7;
-                            ThemeActivity themeActivity = this.b;
-                            switch (b3) {
-                                case 0:
-                                    themeActivity.lambda$createView$3(i72, atomicReference22, view2);
-                                    break;
-                                default:
-                                    themeActivity.lambda$createView$4(i72, atomicReference22, view2);
-                                    break;
-                            }
-                        }
                     });
-                    i7++;
                 }
                 AlertDialog create2 = new AlertDialog.Builder(getParentActivity()).setTitle(LocaleController.getString(R.string.SearchEngine)).setView(m2).setNegativeButton(LocaleController.getString("Cancel", R.string.Cancel), null).create();
                 atomicReference2.set(create2);
@@ -3372,21 +3336,6 @@ public static void i(org.telegram.ui.ThemeActivity p0, android.content.Context p
                     public void onClick(View view2) {
                         ThemeActivity.this.lambda$createView$5(atomicReference3, view2);
                     }
-
-                    @Override // android.view.View.OnClickListener
-                    public final void onClick(View view2) {
-                        byte b3 = b2;
-                        AtomicReference atomicReference4 = atomicReference3;
-                        ThemeActivity themeActivity = this.b;
-                        switch (b3) {
-                            case 0:
-                                themeActivity.lambda$createView$5(atomicReference4, view2);
-                                break;
-                            default:
-                                themeActivity.lambda$createView$7(atomicReference4, view2);
-                                break;
-                        }
-                    }
                 });
                 RadioColorCell radioColorCell4 = new RadioColorCell(getParentActivity());
                 radioColorCell4.setPadding(AndroidUtilities.dp(4.0f), 0, AndroidUtilities.dp(4.0f), 0);
@@ -3398,21 +3347,6 @@ public static void i(org.telegram.ui.ThemeActivity p0, android.content.Context p
                     @Override
                     public void onClick(View view2) {
                         ThemeActivity.this.lambda$createView$7(atomicReference3, view2);
-                    }
-
-                    @Override // android.view.View.OnClickListener
-                    public final void onClick(View view2) {
-                        byte b3 = b;
-                        AtomicReference atomicReference4 = atomicReference3;
-                        ThemeActivity themeActivity = this.b;
-                        switch (b3) {
-                            case 0:
-                                themeActivity.lambda$createView$5(atomicReference4, view2);
-                                break;
-                            default:
-                                themeActivity.lambda$createView$7(atomicReference4, view2);
-                                break;
-                        }
                     }
                 });
                 AlertDialog create3 = new AlertDialog.Builder(getParentActivity()).setTitle(LocaleController.getString(R.string.MicrophoneForVoiceMessages)).setView(m3).setNegativeButton(LocaleController.getString("Cancel", R.string.Cancel), null).create();

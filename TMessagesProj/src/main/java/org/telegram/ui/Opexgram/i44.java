@@ -30,7 +30,8 @@ public final class i44 {
 
     public final int c(Object obj) {
         int b = yo8.b(obj);
-        int i = this.d[(r1.length - 1) & b];
+        int[] buckets = this.d;
+        int i = buckets[(buckets.length - 1) & b];
         while (i != -1) {
             long j = this.e[i];
             if (((int) (j >>> 32)) == b && nx8.a(obj, this.a[i])) {

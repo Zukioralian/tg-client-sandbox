@@ -46,10 +46,12 @@ public abstract class MonetAccentHelper {
         if (i == 0 || i2 == 0 || i == i2) {
             return j;
         }
-        Color.colorToHSV(i2, new float[3]);
-        Color.colorToHSV(i, new float[3]);
+        float[] baseHsv = new float[3];
+        float[] accentHsv = new float[3];
+        Color.colorToHSV(i2, baseHsv);
+        Color.colorToHSV(i, accentHsv);
         int i3 = (int) j;
-        return Theme.changeColorAccent(r2, r1, i3, themeInfo.isDark(), i3);
+        return Theme.changeColorAccent(baseHsv, accentHsv, i3, themeInfo.isDark(), i3);
     }
 
     public static int countLeadingMonetAccents(ArrayList<Theme.ThemeAccent> arrayList) {

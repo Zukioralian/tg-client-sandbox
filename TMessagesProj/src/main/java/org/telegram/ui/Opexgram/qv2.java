@@ -23,12 +23,12 @@ public final /* synthetic */ class qv2 implements AlertsCreator.ScheduleDatePick
 
     @Override // org.telegram.ui.Components.AlertsCreator.ScheduleDatePickerDelegate
     public final void didSelectDate(boolean z, int i, int i2) {
-        this.b.lambda$createView$0(z, i, i2);
+        LinkEditActivity.r(this.b, z, i, i2);
     }
 
     @Override // org.telegram.ui.ActionBar.AlertDialog.OnButtonClickListener
     public final void onClick(AlertDialog alertDialog, int i) {
-        this.b.lambda$createView$9(alertDialog, i);
+        LinkEditActivity.t(this.b, alertDialog, i);
     }
 
     @Override // org.telegram.ui.Components.SlideChooseView.Callback
@@ -37,10 +37,10 @@ public final /* synthetic */ class qv2 implements AlertsCreator.ScheduleDatePick
         LinkEditActivity linkEditActivity = this.b;
         switch (b) {
             case 2:
-                linkEditActivity.lambda$createView$2(i);
+                LinkEditActivity.h(linkEditActivity, i);
                 break;
             default:
-                linkEditActivity.lambda$createView$3(i);
+                LinkEditActivity.q(linkEditActivity, i);
                 break;
         }
     }

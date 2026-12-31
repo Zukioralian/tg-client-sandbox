@@ -11823,6 +11823,141 @@ public class MediaDataController extends BaseController {
     }
 
 
+    public /* synthetic */ void lambda$toggleStickerSetInternal$112(TLRPC.StickerSet stickerSet, ArrayList arrayList) {
+        markSetInstalling(stickerSet.id, false);
+    }
+
+    public /* synthetic */ void lambda$toggleStickerSetInternal$115(TLRPC.StickerSet stickerSet, ArrayList arrayList) {
+        markSetUninstalling(stickerSet.id, false);
+    }
+
+    public /* synthetic */ void lambda$verifyAnimatedStickerMessageInternal$70(String name, TLObject response, TLRPC.TL_error error) {
+        AndroidUtilities.runOnUIThread(() -> {
+            ArrayList<TLRPC.Message> messages = verifyingMessages.get(name);
+            if (response != null) {
+                TLRPC.TL_messages_stickerSet set = (TLRPC.TL_messages_stickerSet) response;
+                storeTempStickerSet(set);
+                for (TLRPC.Message message : messages) {
+                    TLRPC.Document document = MessageObject.getDocument(message);
+                    for (TLRPC.Document sticker : set.documents) {
+                        if (sticker.id == document.id && sticker.dc_id == document.dc_id) {
+                            message.stickerVerified = 1;
+                            break;
+                        }
+                    }
+                    if (message.stickerVerified == 0) {
+                        message.stickerVerified = 2;
+                    }
+                }
+            } else {
+                for (TLRPC.Message message : messages) {
+                    message.stickerVerified = 2;
+                }
+            }
+            getNotificationCenter().postNotificationName(NotificationCenter.didVerifyMessagesStickers, messages);
+            getMessagesStorage().updateMessageVerifyFlags(messages);
+        });
+    }
+
+    public /* synthetic */ void lambda$fetchStickerSetInternal$42(String key, TLObject response, TLRPC.TL_error error) {
+        AndroidUtilities.runOnUIThread(() -> {
+            ArrayList<Utilities.Callback2<Boolean, TLRPC.TL_messages_stickerSet>> callbacks = loadingStickerSets.get(key);
+            if (callbacks != null) {
+                for (Utilities.Callback2<Boolean, TLRPC.TL_messages_stickerSet> callback : callbacks) {
+                    if (response != null) {
+                        callback.run(true, (TLRPC.TL_messages_stickerSet) response);
+                    } else {
+                        callback.run(false, null);
+                    }
+                }
+            }
+            loadingStickerSets.remove(key);
+        });
+    }
+
+    public /* synthetic */ void lambda$loadGroupStickerSet$45(TLRPC.TL_messages_stickerSet set) {
+        groupStickerSets.put(set.set.id, set);
+        getNotificationCenter().postNotificationName(NotificationCenter.groupStickersDidLoad, set.set.id, set);
+    }
+
+    public /* synthetic */ void lambda$loadGroupStickerSet$43(TLRPC.TL_messages_stickerSet set) {
+        groupStickerSets.put(set.set.id, set);
+        getNotificationCenter().postNotificationName(NotificationCenter.groupStickersDidLoad, set.set.id, set);
+    }
+
+    public /* synthetic */ void lambda$replaceStickerSet$28(TLRPC.TL_messages_stickerSet set) {
+        LongSparseArray<TLRPC.Document> stickersById = getStickerByIds(TYPE_EMOJI);
+        for (TLRPC.Document document : set.documents) {
+            stickersById.put(document.id, document);
+        }
+    }
+
+    public /* synthetic */ void lambda$putSetToCache$47(TLRPC.TL_messages_stickerSet set) {
+        try {
+            SQLiteDatabase database = getMessagesStorage().getDatabase();
+            SQLitePreparedStatement state = database.executeFast("REPLACE INTO web_recent_v3 VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
+            state.requery();
+            state.bindString(1, "s_" + set.set.id);
+            state.bindInteger(2, 6);
+            state.bindString(3, "");
+            state.bindString(4, "");
+            state.bindString(5, "");
+            state.bindInteger(6, 0);
+            state.bindInteger(7, 0);
+            state.bindInteger(8, 0);
+            state.bindInteger(9, 0);
+            NativeByteBuffer data = new NativeByteBuffer(set.getObjectSize());
+            set.serializeToStream(data);
+            state.bindByteBuffer(10, data);
+            state.step();
+            data.reuse();
+            state.dispose();
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+    }
+
+    public /* synthetic */ void lambda$saveStickerSetIntoCache$40(TLRPC.TL_messages_stickerSet set) {
+        try {
+            SQLitePreparedStatement state = getMessagesStorage().getDatabase().executeFast("REPLACE INTO stickersets2 VALUES(?, ?, ?, ?, ?)");
+            state.requery();
+            NativeByteBuffer data = new NativeByteBuffer(set.getObjectSize());
+            set.serializeToStream(data);
+            state.bindLong(1, set.set.id);
+            state.bindByteBuffer(2, data);
+            state.bindInteger(3, set.set.hash);
+            state.bindLong(4, System.currentTimeMillis());
+            state.bindString(5, set.set.short_name == null ? "" : set.set.short_name.toLowerCase());
+            state.step();
+            data.reuse();
+            state.dispose();
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+    }
+
+    public /* synthetic */ void lambda$loadBotKeyboard$197(TLRPC.Message message, MessagesStorage.TopicKey topicKey) {
+        getNotificationCenter().postNotificationName(NotificationCenter.botKeyboardDidLoad, message, topicKey);
+    }
+
+    public /* synthetic */ void lambda$putBotKeyboard$202(MessagesStorage.TopicKey topicKey, TLRPC.Message message) {
+        TLRPC.Message old = botKeyboards.get(topicKey);
+        botKeyboards.put(topicKey, message);
+        ArrayList<TLRPC.Message> messages = botDialogKeyboards.get(topicKey.dialogId);
+        if (messages == null) {
+            messages = new ArrayList<>();
+        }
+        messages.add(message);
+        botDialogKeyboards.put(topicKey.dialogId, messages);
+        if (MessageObject.getChannelId(message) == 0) {
+            if (old != null) {
+                botKeyboardsByMids.delete(old.id);
+            }
+            botKeyboardsByMids.put(message.id, topicKey);
+        }
+        getNotificationCenter().postNotificationName(NotificationCenter.botKeyboardDidLoad, message, topicKey);
+    }
+
 public static void d3(org.telegram.messenger.MediaDataController p0, java.util.ArrayList p1, java.util.ArrayList p2, java.util.ArrayList p3, java.util.ArrayList p4, java.util.ArrayList p5, java.util.ArrayList p6) {
         p0.lambda$loadHints$144(p1, p2, p3, p4, p5, p6);
     }

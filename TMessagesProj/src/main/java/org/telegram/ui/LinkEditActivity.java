@@ -244,16 +244,9 @@ public class LinkEditActivity extends BaseFragment {
         timeEditText.setGravity(Gravity.CENTER_VERTICAL);
         timeEditText.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 16);
         timeEditText.setHint(getString(R.string.TimeLimitHint));
-        timeEditText.setOnClickListener(view -> AlertsCreator.createDatePickerDialog(context, getString(R.string.ExpireAfter), getString(R.string.SetTimeLimit), -1, (notify, scheduleDate, scheduleRepeatPeriod) -> chooseDate(scheduleDate)));
+        timeEditText.setOnClickListener(view -> AlertsCreator.createDatePickerDialog(context, getString(R.string.ExpireAfter), getString(R.string.SetTimeLimit), -1, (notify, scheduleDate, scheduleRepeatPeriod) -> r(this, notify, scheduleDate, scheduleRepeatPeriod)));
 
-        timeChooseView.setCallback(index -> {
-            if (index < dispalyedDates.size()) {
-                long date = dispalyedDates.get(index) + getConnectionsManager().getCurrentTime();
-                timeEditText.setText(LocaleController.formatDateAudio(date, false));
-            } else {
-                timeEditText.setText("");
-            }
-        });
+        timeChooseView.setCallback(index -> h(this, index));
         resetDates();
         linearLayout.addView(timeEditText, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 50));
 
@@ -265,16 +258,7 @@ public class LinkEditActivity extends BaseFragment {
         usesHeaderCell.setText(getString(R.string.LimitNumberOfUses));
         linearLayout.addView(usesHeaderCell);
         usesChooseView = new SlideChooseView(context);
-        usesChooseView.setCallback(index -> {
-            usesEditText.clearFocus();
-            ignoreSet = true;
-            if (index < dispalyedUses.size()) {
-                usesEditText.setText(dispalyedUses.get(index).toString());
-            } else {
-                usesEditText.setText("");
-            }
-            ignoreSet = false;
-        });
+        usesChooseView.setCallback(index -> q(this, index));
         resetUses();
         linearLayout.addView(usesChooseView);
 
@@ -413,17 +397,11 @@ public class LinkEditActivity extends BaseFragment {
                         approveCell.setChecked(false);
                         approveCell.setCheckBoxIcon(R.drawable.permission_locked);
                         approveHintCell.setText(getString(R.string.ApproveNewMembersDescriptionFrozen));
-                        AndroidUtilities.runOnUIThread(keyboardUpdate[0] = () -> {
-                            subEditPriceCell.editText.requestFocus();
-                            AndroidUtilities.showKeyboard(subEditPriceCell.editText);
-                        }, 60);
+                        AndroidUtilities.runOnUIThread(keyboardUpdate[0] = () -> s(this), 60);
                     } else {
                         approveCell.setCheckBoxIcon(0);
                         approveHintCell.setText(getString(R.string.ApproveNewMembersDescription2));
-                        AndroidUtilities.runOnUIThread(keyboardUpdate[0] = () -> {
-                            subEditPriceCell.editText.clearFocus();
-                            AndroidUtilities.hideKeyboard(subEditPriceCell.editText);
-                        });
+                        AndroidUtilities.runOnUIThread(keyboardUpdate[0] = () -> k(this));
                     }
                 });
                 linearLayout.addView(subCell, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 48));
@@ -476,9 +454,7 @@ public class LinkEditActivity extends BaseFragment {
                 if (inviteToEdit != null) {
                     subInfoCell.setText(getString(R.string.RequireMonthlyFeeInfoFrozen));
                 } else {
-                    subInfoCell.setText(AndroidUtilities.withLearnMore(getString(R.string.RequireMonthlyFeeInfo), () -> {
-                        Browser.openUrl(getContext(), getString(R.string.RequireMonthlyFeeInfoLink));
-                    }));
+                    subInfoCell.setText(AndroidUtilities.withLearnMore(getString(R.string.RequireMonthlyFeeInfo), () -> i(this)));
                 }
                 linearLayout.addView(subInfoCell, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT));
             }
@@ -527,10 +503,7 @@ public class LinkEditActivity extends BaseFragment {
                 AlertDialog.Builder builder2 = new AlertDialog.Builder(getParentActivity());
                 builder2.setMessage(getString(R.string.RevokeAlert));
                 builder2.setTitle(getString(R.string.RevokeLink));
-                builder2.setPositiveButton(getString(R.string.RevokeButton), (dialogInterface2, i2) -> {
-                    callback.revokeLink(inviteToEdit);
-                    finishFragment();
-                });
+                builder2.setPositiveButton(getString(R.string.RevokeButton), (dialog, which) -> t(this, dialog, which));
                 builder2.setNegativeButton(getString(R.string.Cancel), null);
                 showDialog(builder2.create());
 
@@ -774,6 +747,49 @@ public class LinkEditActivity extends BaseFragment {
             }
         }
         usesChooseView.setOptions(position, options);
+    }
+
+    public static void r(LinkEditActivity owner, boolean notify, int scheduleDate, int scheduleRepeatPeriod) {
+        owner.chooseDate(scheduleDate);
+    }
+
+    public static void h(LinkEditActivity owner, int index) {
+        if (index < owner.dispalyedDates.size()) {
+            long date = owner.dispalyedDates.get(index) + owner.getConnectionsManager().getCurrentTime();
+            owner.timeEditText.setText(LocaleController.formatDateAudio(date, false));
+        } else {
+            owner.timeEditText.setText("");
+        }
+    }
+
+    public static void q(LinkEditActivity owner, int index) {
+        owner.usesEditText.clearFocus();
+        owner.ignoreSet = true;
+        if (index < owner.dispalyedUses.size()) {
+            owner.usesEditText.setText(owner.dispalyedUses.get(index).toString());
+        } else {
+            owner.usesEditText.setText("");
+        }
+        owner.ignoreSet = false;
+    }
+
+    public static void s(LinkEditActivity owner) {
+        owner.subEditPriceCell.editText.requestFocus();
+        AndroidUtilities.showKeyboard(owner.subEditPriceCell.editText);
+    }
+
+    public static void k(LinkEditActivity owner) {
+        owner.subEditPriceCell.editText.clearFocus();
+        AndroidUtilities.hideKeyboard(owner.subEditPriceCell.editText);
+    }
+
+    public static void i(LinkEditActivity owner) {
+        Browser.openUrl(owner.getContext(), getString(R.string.RequireMonthlyFeeInfoLink));
+    }
+
+    public static void t(LinkEditActivity owner, AlertDialog dialog, int which) {
+        owner.callback.revokeLink(owner.inviteToEdit);
+        owner.finishFragment();
     }
 
     private void chooseDate(int selectedDate) {

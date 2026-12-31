@@ -22134,6 +22134,146 @@ public class MessagesStorage extends BaseController {
     }
 
 
+    public /* synthetic */ void lambda$cleanup$11() {
+        getMessagesController().getDifference();
+    }
+
+    public /* synthetic */ void lambda$deleteDialog$106() {
+        getNotificationCenter().postNotificationName(NotificationCenter.needReloadRecentDialogsSearch);
+    }
+
+    public /* synthetic */ void lambda$updateChatParticipants$141(TLRPC.ChatFull chatFull) {
+        getNotificationCenter().postNotificationName(NotificationCenter.chatInfoDidLoad, chatFull, 0, false, false);
+    }
+
+    public /* synthetic */ void lambda$updateChatInfo$160(TLRPC.ChatFull chatFull) {
+        getNotificationCenter().postNotificationName(NotificationCenter.chatInfoDidLoad, chatFull, 0, false, false);
+    }
+
+    public /* synthetic */ void lambda$putWebPages$209(m33 webPages) {
+        SQLiteCursor cursor = null;
+        SQLitePreparedStatement state = null;
+        SQLitePreparedStatement state2 = null;
+        try {
+            ArrayList<TLRPC.Message> messages = new ArrayList<>();
+            for (int a = 0, count = webPages.m(); a < count; a++) {
+                cursor = database.queryFinalized("SELECT mid, uid FROM webpage_pending_v2 WHERE id = " + webPages.j(a));
+                m33 dialogs = new m33();
+                while (cursor.next()) {
+                    long dialogId = cursor.longValue(1);
+                    ArrayList<Integer> mids = (ArrayList<Integer>) dialogs.f(dialogId);
+                    if (mids == null) {
+                        mids = new ArrayList<>();
+                        dialogs.k(dialogId, mids);
+                    }
+                    mids.add(cursor.intValue(0));
+                }
+                cursor.dispose();
+                cursor = null;
+
+                if (dialogs.i()) {
+                    continue;
+                }
+                for (int b = 0, dialogCount = dialogs.m(); b < dialogCount; b++) {
+                    long dialogId = dialogs.j(b);
+                    ArrayList<?> mids = (ArrayList<?>) dialogs.n(b);
+                    cursor = database.queryFinalized("SELECT mid, data FROM messages_v2 WHERE mid IN (" + TextUtils.join(",", mids) + ") AND uid = " + dialogId);
+                    while (cursor.next()) {
+                        int mid = cursor.intValue(0);
+                        NativeByteBuffer data = cursor.byteBufferValue(1);
+                        if (data != null) {
+                            TLRPC.Message message = TLRPC.Message.TLdeserialize(data, data.readInt32(false), false);
+                            message.readAttachPath(data, getUserConfig().clientUserId);
+                            data.reuse();
+                            if (message.media instanceof TLRPC.TL_messageMediaWebPage) {
+                                message.id = mid;
+                                message.media.webpage = (TLRPC.WebPage) webPages.n(a);
+                                messages.add(message);
+                            }
+                        }
+                    }
+                    cursor.dispose();
+                    cursor = null;
+                }
+            }
+
+            if (messages.isEmpty()) {
+                return;
+            }
+
+            database.beginTransaction();
+            state = database.executeFast("UPDATE messages_v2 SET data = ? WHERE mid = ? AND uid = ?");
+            state2 = database.executeFast("UPDATE media_v4 SET data = ? WHERE mid = ? AND uid = ?");
+            for (int a = 0; a < messages.size(); a++) {
+                TLRPC.Message message = messages.get(a);
+                MessageObject.normalizeFlags(message);
+                NativeByteBuffer data = new NativeByteBuffer(message.getObjectSize());
+                message.serializeToStream(data);
+
+                state.requery();
+                state.bindByteBuffer(1, data);
+                state.bindInteger(2, message.id);
+                state.bindLong(3, MessageObject.getDialogId(message));
+                state.step();
+
+                state2.requery();
+                state2.bindByteBuffer(1, data);
+                state2.bindInteger(2, message.id);
+                state2.bindLong(3, MessageObject.getDialogId(message));
+                state2.step();
+                data.reuse();
+            }
+            state.dispose();
+            state = null;
+            state2.dispose();
+            state2 = null;
+            database.commitTransaction();
+
+            AndroidUtilities.runOnUIThread(() -> getNotificationCenter().postNotificationName(NotificationCenter.didReceivedWebpages, messages));
+        } catch (Exception e) {
+            checkSQLException(e);
+        } finally {
+            if (cursor != null) {
+                cursor.dispose();
+            }
+            if (state != null) {
+                state.dispose();
+            }
+            if (state2 != null) {
+                state2.dispose();
+            }
+            if (database != null) {
+                database.commitTransaction();
+            }
+        }
+    }
+
+    public /* synthetic */ void lambda$deleteEphemeralMessages$226(m33 replacements) {
+        for (int i = 0, count = replacements.m(); i < count; i++) {
+            getNotificationCenter().postNotificationName(NotificationCenter.replaceMessagesObjects, replacements.j(i), replacements.n(i));
+        }
+    }
+
+    public /* synthetic */ void lambda$markMessagesAsDeletedInternal$246(m33 deleted) {
+        SavedMessagesController controller = getMessagesController().getSavedMessagesController();
+        int count = deleted.m();
+        LongSparseArray<ArrayList<Integer>> messageIds = new LongSparseArray<>(count);
+        for (int i = 0; i < count; i++) {
+            messageIds.append(deleted.j(i), (ArrayList<Integer>) deleted.n(i));
+        }
+        controller.updateDeleted(messageIds);
+    }
+
+    public /* synthetic */ void lambda$getDialogs$260(m33 draftFolders) {
+        MediaDataController controller = getMediaDataController();
+        controller.clearDraftsFolderIds();
+        if (draftFolders != null) {
+            for (int i = 0, count = draftFolders.m(); i < count; i++) {
+                controller.setDraftFolderId(draftFolders.j(i), (Integer) draftFolders.n(i));
+            }
+        }
+    }
+
     public /* synthetic */ void lambda$cleanup$12(boolean z) {
         cleanupInternal(true);
         openDatabase(1);

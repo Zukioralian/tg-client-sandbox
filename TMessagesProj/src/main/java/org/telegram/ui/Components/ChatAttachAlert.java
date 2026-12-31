@@ -4926,6 +4926,10 @@ public class ChatAttachAlert extends AttachSheetDialog implements NotificationCe
         onCurrentLayoutAnimatorChanged();
     }
 
+    public void onCurrentLayoutAnimatorChanged(kc5 animator) {
+        onCurrentLayoutAnimatorChanged();
+    }
+
     private void onCurrentLayoutAnimatorChanged() {
         if (shadowDrawable == null || containerView == null) {
             return;
@@ -9445,7 +9449,7 @@ public class ChatAttachAlert extends AttachSheetDialog implements NotificationCe
         }
     }
 
-    private void invalidateBlurCaptures(int flags) {
+    public void invalidateBlurCaptures(int flags) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S || glassCaptureSourceCanvas == null || !GlassEngine.getCurrentGlassSettings().isBlurEnabled) {
             return;
         }
@@ -9982,5 +9986,130 @@ public static java.lang.Long Y0(org.telegram.ui.Components.ChatAttachAlert p0) {
         if (alert.container != null && (left != oldLeft || top != oldTop || right != oldRight || bottom != oldBottom)) {
             alert.container.requestLayout();
         }
+    }
+
+    public /* synthetic */ int lambda$new$0() {
+        return getThemedColor(Theme.key_windowBackgroundWhite);
+    }
+
+    public /* synthetic */ void lambda$new$1(int id) {
+        actionBar.getActionBarMenuOnItemClick().onItemClick(id);
+    }
+
+    public /* synthetic */ void lambda$new$5(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
+        ((ChatActivity) baseFragment).didSelectLocation(messageMedia, i, z, i2, j);
+    }
+
+    public /* synthetic */ void lambda$new$6(TLRPC.MessageMedia messageMedia, CharSequence charSequence, PollAttachedMediaPack pollAttachedMediaPack, ArrayList arrayList, boolean z, int i, long j) {
+        ((ChatActivity) baseFragment).sendTodo((TLRPC.TL_messageMediaToDo) messageMedia, z, i, j);
+    }
+
+    public /* synthetic */ boolean lambda$new$11(View view, int i) {
+        if (!(view instanceof AttachBotButton)) {
+            return false;
+        }
+        AttachBotButton attachBotButton = (AttachBotButton) view;
+        if (destroyed || attachBotButton.currentUser == null) {
+            return false;
+        }
+        onLongClickBotButton(attachBotButton.attachMenuBot, attachBotButton.currentUser);
+        return true;
+    }
+
+    public /* synthetic */ void lambda$new$26(boolean z, int i, int i2) {
+        MessageSendPreview preview = messageSendPreview;
+        long selectedEffect = preview != null ? preview.getSelectedEffect() : 0L;
+        effectId = selectedEffect;
+        writeButton.setEffect(selectedEffect);
+        AttachAlertLayout layout = currentAttachLayout;
+        boolean sent;
+        if (layout != photoLayout && layout != photoPreviewLayout) {
+            sent = layout.sendSelectedItems(z, i, i2, selectedEffect, isCaptionAbove());
+            if (!sent) {
+                dismiss();
+            }
+        } else {
+            sent = sendPressed(z, i, i2, selectedEffect, isCaptionAbove());
+        }
+        if (messageSendPreview != null) {
+            messageSendPreview.dismiss(!sent);
+            messageSendPreview = null;
+        }
+    }
+
+    public /* synthetic */ int lambda$new$35(Theme.ResourcesProvider resourcesProvider, boolean z) {
+        float alpha = LiteMode.isEnabled(0x40000) ? 0.85f : 0.76f;
+        int background = Theme.getColor(z ? Theme.key_windowBackgroundGray : Theme.key_dialogBackgroundGray, resourcesProvider);
+        int foreground = Theme.getColor(Theme.key_windowBackgroundWhite, resourcesProvider);
+        return hasOverridenWebviewBackgroundColor
+                ? cw0.f(0.75f, foreground, overridenWebviewBackgroundColor)
+                : BlurredBackgroundProviderImpl.solveSrcColor(background, foreground, alpha);
+    }
+
+    public /* synthetic */ int lambda$new$36(Theme.ResourcesProvider resourcesProvider, boolean z) {
+        if (hasOverridenWebviewBackgroundColor) {
+            return 0;
+        }
+        return z ? 0x28ffffff : -1;
+    }
+
+    public /* synthetic */ int lambda$new$37(Theme.ResourcesProvider resourcesProvider, boolean z) {
+        if (hasOverridenWebviewBackgroundColor) {
+            return 0;
+        }
+        return z ? 0x14ffffff : -1;
+    }
+
+    public /* synthetic */ int lambda$new$38(Theme.ResourcesProvider resourcesProvider, boolean z) {
+        if (hasOverridenWebviewBackgroundColor) {
+            return AndroidUtilities.computePerceivedBrightness(overridenWebviewBackgroundColor) > 0.72f
+                    ? 0x20000000 : 0x40ffffff;
+        }
+        return z ? 0 : 0x20000000;
+    }
+
+    public /* synthetic */ void lambda$onWriteButtonPressed$39(boolean z, int i, int i2) {
+        AttachAlertLayout layout = currentAttachLayout;
+        if (layout == photoLayout || layout == photoPreviewLayout) {
+            sendPressed(z, i, 0, effectId, isCaptionAbove());
+        } else if (!layout.sendSelectedItems(z, i, i2, 0L, isCaptionAbove())) {
+            allowPassConfirmationAlert = true;
+            dismiss();
+        }
+    }
+
+    public /* synthetic */ void lambda$openAttachLayoutForType$46(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
+        ((ChatActivity) baseFragment).didSelectLocation(messageMedia, i, z, i2, j);
+    }
+
+    public /* synthetic */ void lambda$showPollLayout$47(TLRPC.MessageMedia messageMedia, CharSequence charSequence, PollAttachedMediaPack pollAttachedMediaPack, ArrayList arrayList, boolean z, int i, long j) {
+        ((ChatActivity) baseFragment).sendPoll((TLRPC.TL_messageMediaPoll) messageMedia, charSequence, pollAttachedMediaPack, arrayList, z, i, j);
+    }
+
+    public /* synthetic */ void lambda$openAudioLayout$54(ArrayList arrayList, CharSequence charSequence, boolean z, int i, int i2, long j, boolean z2, long j2) {
+        if (audioSelectDelegate != null) {
+            audioSelectDelegate.didSelectAudio(arrayList, charSequence, z, i, i2, j, z2, j2);
+        } else if (baseFragment instanceof ChatActivity) {
+            ((ChatActivity) baseFragment).sendAudio(arrayList, charSequence, z, i, i2, j, z2, j2);
+        } else if (delegate != null) {
+            delegate.sendAudio(arrayList, charSequence, z, i, i2, j, z2, j2);
+        }
+    }
+
+    public /* synthetic */ void lambda$init$68(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
+        ((ChatActivity) baseFragment).didSelectLocation(messageMedia, i, z, i2, 0L);
+    }
+
+    public /* synthetic */ void lambda$dismiss$73(AlertDialog alertDialog, int i) {
+        allowPassConfirmationAlert = true;
+        dismiss();
+    }
+
+    public /* synthetic */ void lambda$dismiss$74(AlertDialog alertDialog, int i) {
+        onDismissPromptCancelled();
+    }
+
+    public /* synthetic */ void lambda$dismiss$77(int i) {
+        containerView.invalidate();
     }
 }

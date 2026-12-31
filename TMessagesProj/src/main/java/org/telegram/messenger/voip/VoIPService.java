@@ -6728,4 +6728,151 @@ public static void c0(org.telegram.messenger.voip.VoipAudioManager p0) {
     /* JADX INFO: Access modifiers changed from: private */
     public static /* synthetic */ void lambda$createGroupInstance$71(TLObject tLObject, TLRPC.TL_error tL_error) {
     }
+
+	public static void E0(int ssrc, String json, VoIPService service, TLObject response, TLRPC.TL_error error) {
+		service.lambda$startConferenceGroupCall$37(ssrc, json, response, error);
+	}
+
+	private void lambda$startConferenceGroupCall$37(int ssrc, String json, TLObject response, TLRPC.TL_error error) {
+		AndroidUtilities.runOnUIThread(() -> {
+			if (response instanceof TL_phone.groupCall) {
+				TL_phone.groupCall result = (TL_phone.groupCall) response;
+				MessagesController.getInstance(currentAccount).putUsers(result.users, false);
+				MessagesController.getInstance(currentAccount).putChats(result.chats, false);
+				groupCall.setCall(AccountInstance.getInstance(currentAccount), 0L, result);
+				conference.groupCall = result.call;
+				conference.inputGroupCall = joinConference;
+				startConferenceGroupCall(false, ssrc, json, false);
+			} else if (error != null) {
+				NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.needShowAlert, 6, error.text);
+				hangUp(0);
+			}
+		});
+	}
+
+	public static void lambda$startConferenceGroupCall$43(TLObject response, ArrayList<TLRPC.User> users, ArrayList<Long> premiumBlockedUsers, Runnable showLimitSheet) {
+		if (response instanceof Vector) {
+			Vector<?> result = (Vector<?>) response;
+			for (int i = 0; i < Math.min(users.size(), result.objects.size()); ++i) {
+				if (result.objects.get(i) instanceof TL_account.requirementToContactPremium) {
+					premiumBlockedUsers.add(users.get(i).id);
+				}
+			}
+		}
+		showLimitSheet.run();
+	}
+
+	public static void lambda$startConferenceGroupCall$51(TLObject response, ArrayList<TLRPC.User> users, ArrayList<Long> premiumBlockedUsers, Runnable showLimitSheet) {
+		if (response instanceof Vector) {
+			Vector<?> result = (Vector<?>) response;
+			for (int i = 0; i < Math.min(users.size(), result.objects.size()); ++i) {
+				if (result.objects.get(i) instanceof TL_account.requirementToContactPremium) {
+					premiumBlockedUsers.add(users.get(i).id);
+				}
+			}
+		}
+		showLimitSheet.run();
+	}
+
+	public void lambda$startConferenceGroupCall$57(int ssrc, boolean create, String json, TLObject response, TLRPC.TL_error error) {
+		if (response == null) {
+			AndroidUtilities.runOnUIThread(new tx6(this, error, json, (byte) 2));
+			return;
+		}
+		AndroidUtilities.runOnUIThread(new ny6(this, ssrc, (byte) 3));
+		TLRPC.Updates updates = (TLRPC.Updates) response;
+		long selfId = getSelfId();
+		ArrayList<TL_update.TL_updateGroupCallChainBlocks> blockUpdates = findUpdatesAndRemove(updates, TL_update.TL_updateGroupCallChainBlocks.class);
+		ArrayList<TL_update.TL_updateGroupCall> callUpdates = findUpdates(updates, TL_update.TL_updateGroupCall.class);
+		for (int i = 0, count = callUpdates.size(); i < count; ++i) {
+			TLRPC.GroupCall updatedCall = callUpdates.get(i).call;
+			ChatObject.Call call = groupCall;
+			if (call != null) {
+				call.setCall(AccountInstance.getInstance(currentAccount), 0L, updatedCall);
+			}
+			ConferenceCall conferenceCall = conference;
+			if (conferenceCall != null) {
+				conferenceCall.groupCall = TlUtils.applyGroupCallUpdate(conferenceCall.groupCall, updatedCall);
+			}
+		}
+		ArrayList<TL_update.TL_updateGroupCallParticipants> participantUpdates = findUpdates(updates, TL_update.TL_updateGroupCallParticipants.class);
+		for (int i = 0, count = participantUpdates.size(); i < count; ++i) {
+			TL_update.TL_updateGroupCallParticipants update = participantUpdates.get(i);
+			for (int j = 0, size = update.participants.size(); j < size; ++j) {
+				TLRPC.GroupCallParticipant participant = update.participants.get(j);
+				if (MessageObject.getPeerId(participant.peer) == selfId) {
+					AndroidUtilities.runOnUIThread(new oy6(this, participant, (byte) 1));
+					if (BuildVars.LOGS_ENABLED) {
+						w80.p(participant.source, new StringBuilder("join source = "));
+					}
+					break;
+				}
+			}
+		}
+		ArrayList<TL_update.TL_updateGroupCallConnection> connectionUpdates = findUpdates(updates, TL_update.TL_updateGroupCallConnection.class);
+		for (int i = 0, count = connectionUpdates.size(); i < count; ++i) {
+			TL_update.TL_updateGroupCallConnection update = connectionUpdates.get(i);
+			if (!update.presentation) {
+				myParams = update.params;
+			}
+		}
+		MessagesController.getInstance(currentAccount).processUpdates(updates, false);
+		AndroidUtilities.runOnUIThread(new js4(this, blockUpdates, create, (byte) 15));
+	}
+
+	public static void G(VoIPService service, int ssrc, TLObject response, TLRPC.TL_error error) {
+		service.lambda$startScreenCapture$63(ssrc, response, error);
+	}
+
+	private void lambda$startScreenCapture$63(int ssrc, TLObject response, TLRPC.TL_error error) {
+		if (response == null) {
+			AndroidUtilities.runOnUIThread(new py6(this, error, (byte) 1));
+			return;
+		}
+		AndroidUtilities.runOnUIThread(new ny6(this, ssrc, (byte) 4));
+		TLRPC.Updates updates = (TLRPC.Updates) response;
+		AndroidUtilities.runOnUIThread(new os6(this, updates, (byte) 27));
+		MessagesController.getInstance(currentAccount).processUpdates(updates, false);
+		startGroupCheckShortpoll();
+	}
+
+	public static void w1(VoIPService service, int type, boolean[] first, int ssrc, String json) {
+		service.lambda$createGroupInstance$70(type, first, ssrc, json);
+	}
+
+	private void lambda$createGroupInstance$70(int type, boolean[] first, int ssrc, String json) {
+		if (type == CAPTURE_DEVICE_CAMERA) {
+			if (conference != null) {
+				startConferenceGroupCall(false, ssrc, json, !first[0]);
+			} else {
+				startGroupCall(ssrc, json, true);
+			}
+			first[0] = false;
+		} else {
+			startScreenCapture(ssrc, json);
+		}
+	}
+
+	public static void U(VoIPService service, int account, Runnable onComplete, TLObject response, TLRPC.TL_error error) {
+		service.lambda$editCallMember$87(account, onComplete, response, error);
+	}
+
+	private void lambda$editCallMember$87(int account, Runnable onComplete, TLObject response, TLRPC.TL_error error) {
+		if (response != null) {
+			AccountInstance.getInstance(account).getMessagesController().processUpdates((TLRPC.Updates) response, false);
+		} else if (error != null && "GROUPCALL_VIDEO_TOO_MUCH".equals(error.text)) {
+			groupCall.reloadGroupCall();
+		}
+		if (onComplete != null) {
+			AndroidUtilities.runOnUIThread(onComplete);
+		}
+	}
+
+	public static void lambda$updateServerConfig$104(SharedPreferences preferences, TLObject response, TLRPC.TL_error error) {
+		if (error == null) {
+			String data = ((TLRPC.TL_dataJSON) response).data;
+			Instance.setGlobalServerConfig(data);
+			preferences.edit().putString("voip_server_config", data).commit();
+		}
+	}
 }

@@ -22,47 +22,39 @@ public final /* synthetic */ class gr0 implements AlertDialog.OnButtonClickListe
         ChatRightsEditActivity chatRightsEditActivity = this.b;
         switch (b) {
             case 0:
-                chatRightsEditActivity.lambda$checkDiscard$29(alertDialog, i);
+                ChatRightsEditActivity.l(chatRightsEditActivity, alertDialog, i);
                 break;
             case 1:
-                chatRightsEditActivity.lambda$onDonePressed$28(alertDialog, i);
+                ChatRightsEditActivity.o(chatRightsEditActivity, alertDialog, i);
                 break;
             case 2:
             case 3:
             default:
-                chatRightsEditActivity.lambda$initTransfer$16(alertDialog, i);
+                ChatRightsEditActivity.i(chatRightsEditActivity, alertDialog, i);
                 break;
             case 4:
-                chatRightsEditActivity.lambda$checkDiscard$30(alertDialog, i);
+                ChatRightsEditActivity.n(chatRightsEditActivity, alertDialog, i);
                 break;
             case 5:
-                chatRightsEditActivity.lambda$initTransfer$15(alertDialog, i);
+                ChatRightsEditActivity.H(chatRightsEditActivity, alertDialog, i);
                 break;
         }
     }
 
     @Override // org.telegram.messenger.MessagesController.ErrorDelegate
     public final boolean run(TLRPC.TL_error tL_error) {
-        boolean lambda$onDonePressed$26;
-        boolean lambda$onDonePressed$27;
-        boolean lambda$onDonePressed$24;
-        byte b = this.a;
-        ChatRightsEditActivity chatRightsEditActivity = this.b;
-        switch (b) {
+        switch (this.a) {
             case 2:
-                lambda$onDonePressed$26 = chatRightsEditActivity.lambda$onDonePressed$26(tL_error);
-                return lambda$onDonePressed$26;
+                return ChatRightsEditActivity.j(this.b, tL_error);
             case 3:
-                lambda$onDonePressed$27 = chatRightsEditActivity.lambda$onDonePressed$27(tL_error);
-                return lambda$onDonePressed$27;
+                return ChatRightsEditActivity.h(this.b, tL_error);
             default:
-                lambda$onDonePressed$24 = chatRightsEditActivity.lambda$onDonePressed$24(tL_error);
-                return lambda$onDonePressed$24;
+                return ChatRightsEditActivity.f(this.b, tL_error);
         }
     }
 
     @Override // org.telegram.messenger.MessagesStorage.LongCallback
     public final void run(long j) {
-        this.b.lambda$onDonePressed$21(j);
+        ChatRightsEditActivity.z(this.b, j);
     }
 }

@@ -242,6 +242,26 @@ public class ScrimOptions extends Dialog {
 
     private boolean dismissing = false;
 
+    private void dismissAfterAnimation() {
+        super.dismiss();
+    }
+
+    public static void a(ScrimOptions owner) {
+        owner.dismissAfterAnimation();
+    }
+
+    public static void b(ScrimOptions owner) {
+        owner.dismissAfterAnimation();
+    }
+
+    public static void g(ScrimOptions owner) {
+        AndroidUtilities.runOnUIThread(() -> a(owner));
+    }
+
+    public static void i(ScrimOptions owner) {
+        AndroidUtilities.runOnUIThread(() -> b(owner));
+    }
+
     @Override
     public void show() {
         if (!AndroidUtilities.isSafeToShow(getContext())) return;
@@ -254,18 +274,14 @@ public class ScrimOptions extends Dialog {
     public void dismiss() {
         if (dismissing) return;
         dismissing = true;
-        animateOpenTo(false, () -> {
-            AndroidUtilities.runOnUIThread(super::dismiss);
-        });
+        animateOpenTo(false, () -> g(this));
         windowView.invalidate();
     }
 
     public void dismissFast() {
         if (dismissing) return;
         dismissing = true;
-        animateOpenTo(false, 2f, () -> {
-            AndroidUtilities.runOnUIThread(super::dismiss);
-        });
+        animateOpenTo(false, 2f, () -> i(this));
         windowView.invalidate();
     }
 

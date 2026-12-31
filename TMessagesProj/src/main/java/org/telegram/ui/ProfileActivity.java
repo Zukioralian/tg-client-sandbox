@@ -19519,4 +19519,92 @@ public static void W1(org.telegram.ui.ProfileActivity p0, org.telegram.ui.Cells.
     public /* synthetic */ void lambda$onBlockContactClicked$57() {
         getSendMessagesHelper().sendMessage(SendMessagesHelper.SendMessageParams.of("/start", this.userId, null, null, null, false, null, null, null, true, 0, 0, null, false));
     }
+
+    public static /* synthetic */ void lambda$checkCanSendStoryForPosting$53(Boolean result) {
+        // The posting eligibility preflight intentionally ignores the result.
+    }
+
+    public /* synthetic */ void lambda$processOnClickOrPress$89(String[] fromLanguage, boolean[] withTranslate, String toLanguage, boolean translateButtonEnabled, Runnable showMenu, String detectedLanguage) {
+        fromLanguage[0] = detectedLanguage;
+        withTranslate[0] = detectedLanguage != null
+                && (!detectedLanguage.equals(toLanguage) || detectedLanguage.equals("und"))
+                && (translateButtonEnabled && !RestrictedLanguagesSelectActivity.getRestrictedLanguages().contains(detectedLanguage)
+                || currentChat != null && (currentChat.has_link || ChatObject.isPublic(currentChat))
+                && ("uk".equals(detectedLanguage) || "ru".equals(detectedLanguage)));
+        showMenu.run();
+    }
+
+    public /* synthetic */ void lambda$processOnClickOrPress$91(AtomicReference<ActionBarPopupWindow> popupWindowRef, String text, int position, View view) {
+        popupWindowRef.get().dismiss();
+        try {
+            AndroidUtilities.addToClipboard(text);
+            if (position == bizHoursRow) {
+                BulletinFactory.of(this).createCopyBulletin(LocaleController.getString(R.string.BusinessHoursCopied)).show();
+            } else {
+                BulletinFactory.of(this).createCopyBulletin(LocaleController.getString(R.string.BusinessLocationCopied)).show();
+            }
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+    }
+
+    private void lambda$createView$33(View view, int position) {
+        if (position < 0) return;
+        Object result = numberRow;
+        boolean addRecent = true;
+        if (searchAdapter.searchWas) {
+            if (position < searchAdapter.searchResults.size()) {
+                result = searchAdapter.searchResults.get(position);
+            } else {
+                position -= searchAdapter.searchResults.size() + 1;
+                if (position >= 0 && position < searchAdapter.faqSearchResults.size()) {
+                    result = searchAdapter.faqSearchResults.get(position);
+                }
+            }
+        } else {
+            if (!searchAdapter.recentSearches.isEmpty()) position--;
+            if (position >= 0 && position < searchAdapter.recentSearches.size()) {
+                result = searchAdapter.recentSearches.get(position);
+            } else {
+                position -= searchAdapter.recentSearches.size() + 1;
+                if (position >= 0 && position < searchAdapter.faqSearchArray.size()) {
+                    result = searchAdapter.faqSearchArray.get(position);
+                    addRecent = false;
+                }
+            }
+        }
+        if (result instanceof SearchAdapter.SearchResult) {
+            ((SearchAdapter.SearchResult) result).open(getParentLayout());
+        } else if (result instanceof MessagesController.FaqSearchResult) {
+            MessagesController.FaqSearchResult faq = (MessagesController.FaqSearchResult) result;
+            NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.openArticle, searchAdapter.faqWebPage, faq.url);
+        }
+        if (addRecent && result != null) searchAdapter.addRecent(result);
+    }
+
+    private void lambda$editNotes$136(int position) {
+        new AlertDialog.Builder(getContext(), resourcesProvider)
+                .setTitle(getString(R.string.ProfileNotesRemoveTitle))
+                .setMessage(getString(R.string.ProfileNotesRemoveText))
+                .setPositiveButton(getString(R.string.Delete), (dialog, which) -> lambda$editNotes$135(position, dialog, which))
+                .setNegativeButton(getString(R.string.Cancel), null)
+                .makeRed(AlertDialog.BUTTON_POSITIVE)
+                .show();
+    }
+
+    private static void lambda$onMemberClick$69(Utilities.Callback callback, AlertDialog dialog, int which) {
+        callback.run(1);
+    }
+
+    public static /* synthetic */ void p2(Utilities.Callback callback, AlertDialog dialog, int which) {
+        lambda$onMemberClick$69(callback, dialog, which);
+    }
+
+    public static /* synthetic */ void q2(int position, View view, ProfileActivity profile) {
+        profile.lambda$createView$33(view, position);
+    }
+
+    public static /* synthetic */ void u0(ProfileActivity profile, int position) {
+        profile.lambda$editNotes$136(position);
+    }
 }

@@ -290,6 +290,33 @@ public class LocationController extends BaseController implements NotificationCe
         }
     }
 
+    public void lambda$onConnected$4(Integer status) {
+        switch (status) {
+            case ILocationServiceProvider.STATUS_SUCCESS:
+                startFusedLocationRequest(true);
+                return;
+            case ILocationServiceProvider.STATUS_RESOLUTION_REQUIRED:
+                Utilities.stageQueue.postRunnable(() -> {
+                    if (!sharingLocations.isEmpty()) {
+                        AndroidUtilities.runOnUIThread(() -> getNotificationCenter().postNotificationName(NotificationCenter.needShowPlayServicesAlert, status));
+                    }
+                });
+                return;
+            case ILocationServiceProvider.STATUS_SETTINGS_CHANGE_UNAVAILABLE:
+                Utilities.stageQueue.postRunnable(() -> {
+                    servicesAvailable = false;
+                    try {
+                        apiClient.disconnect();
+                        start();
+                    } catch (Throwable ignore) {
+                    }
+                });
+                return;
+            default:
+                return;
+        }
+    }
+
     @Override
     public void onConnected(Bundle bundle) {
         wasConnectedToPlayServices = true;
@@ -549,12 +576,12 @@ public class LocationController extends BaseController implements NotificationCe
         });
     }
 
-    private void setLastKnownLocation(Location location) {
-        if (location != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN_MR1 && (SystemClock.elapsedRealtimeNanos() - location.getElapsedRealtimeNanos()) / 1000000000 > 60 * 5) {
+    public void setLastKnownLocation(Location location) {
+        if (location != null && (SystemClock.elapsedRealtimeNanos() - location.getElapsedRealtimeNanos()) / 1_000_000_000L > 300) {
             return;
         }
         lastKnownLocation = location;
-        if (lastKnownLocation != null) {
+        if (location != null) {
             AndroidUtilities.runOnUIThread(() -> NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.newLocationAvailable));
         }
     }
@@ -1459,7 +1486,45 @@ public class LocationController extends BaseController implements NotificationCe
         NotificationCenter.getGlobalInstance().lambda$postNotificationNameOnUIThread$1(NotificationCenter.newLocationAvailable, new Object[0]);
     }
 
+    public void lambda$loadSharingLocations$14(ArrayList<SharingLocationInfo> result) {
+        sharingLocationsUI.addAll(result);
+        for (int i = 0; i < result.size(); i++) {
+            SharingLocationInfo info = result.get(i);
+            sharingLocationsMapUI.put(info.did, info);
+        }
+        startService();
+        NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.liveLocationsChanged);
+    }
 
+    public void lambda$loadSharingLocations$15(ArrayList<SharingLocationInfo> result) {
+        sharingLocations.addAll(result);
+        for (int i = 0; i < sharingLocations.size(); i++) {
+            SharingLocationInfo info = sharingLocations.get(i);
+            sharingLocationsMap.put(info.did, info);
+        }
+        AndroidUtilities.runOnUIThread(new c03(this, result, (byte) 1));
+    }
+
+    public void lambda$removeSharingLocation$19(TLObject response, TLRPC.TL_error error) {
+        if (error != null) {
+            return;
+        }
+        getMessagesController().processUpdates((TLRPC.Updates) response, false);
+    }
+
+    public void lambda$removeAllLocationSharings$22(TLObject response, TLRPC.TL_error error) {
+        if (error != null) {
+            return;
+        }
+        getMessagesController().processUpdates((TLRPC.Updates) response, false);
+    }
+
+    public void lambda$markLiveLoactionsAsRead$27(TLObject response, TLRPC.TL_error error) {
+        if (response instanceof TLRPC.TL_messages_affectedMessages) {
+            TLRPC.TL_messages_affectedMessages result = (TLRPC.TL_messages_affectedMessages) response;
+            getMessagesController().processNewDifferenceParams(-1, result.pts, -1, result.pts_count);
+        }
+    }
 
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void lambda$broadcastLastKnownLocation$6(SharingLocationInfo sharingLocationInfo) {

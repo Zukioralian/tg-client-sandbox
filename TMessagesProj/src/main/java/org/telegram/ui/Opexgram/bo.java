@@ -13,6 +13,19 @@ public final class bo implements qo9 {
         return new co(this);
     }
 
+    public static String b(long timestamp, String token, String appVersion) {
+        try {
+            return new org.json.JSONObject()
+                    .put("token", token)
+                    .put("appVersion", appVersion)
+                    .put("timestamp", timestamp)
+                    .toString();
+        } catch (org.json.JSONException e) {
+            android.util.Log.w("FirebaseMessaging", "Failed to encode token: " + e);
+            return null;
+        }
+    }
+
     @Override
     public zk zza() {
         pw8 owner = (pw8) this.b;

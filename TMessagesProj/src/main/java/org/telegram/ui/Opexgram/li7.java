@@ -10,12 +10,12 @@ public abstract class li7 {
         int i = (int) (((j >>> 32) ^ j2) ^ ((a3 >>> 16) & (-65536)));
         long a4 = nz8.a(a3);
         String[] strArr = a;
-        long charAt = a4 ^ (strArr[i / 8191].charAt(i % 8191) << 32);
+        long charAt = a4 ^ ((long) strArr[i / 8191].charAt(i % 8191) << 32);
         int i2 = (int) ((charAt >>> 32) & 65535);
         char[] cArr = new char[i2];
         for (int i3 = 0; i3 < i2; i3++) {
             int i4 = i + i3 + 1;
-            charAt = nz8.a(charAt) ^ (strArr[i4 / 8191].charAt(i4 % 8191) << 32);
+            charAt = nz8.a(charAt) ^ ((long) strArr[i4 / 8191].charAt(i4 % 8191) << 32);
             cArr[i3] = (char) ((charAt >>> 32) & 65535);
         }
         return new String(cArr);
