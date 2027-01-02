@@ -70,6 +70,9 @@ android {
         jniLibs {
             useLegacyPackaging = true
         }
+        resources {
+            pickFirsts += ['org/commonmark/internal/util/entities.properties']
+        }
     }
 
     buildTypes {
