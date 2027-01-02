@@ -59,7 +59,7 @@ public final class dm8 extends i53 {
                 this.d = false;
             } catch (pv3 e) {
                 f(e.a == 14 ? r29.MODEL_NOT_DOWNLOADED : r29.UNKNOWN_ERROR, kl2Var, elapsedRealtime);
-                throw e;
+                throw OpexgramThrow.sneaky(e);
             }
         }
         return a;

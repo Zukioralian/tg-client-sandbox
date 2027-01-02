@@ -3,28 +3,28 @@ import java.util.Objects;
 import org.telegram.tgnet.ConnectionsManager;
 
 public final class ne1 extends le1 {
-    public final boolean E;
+    public boolean E;
     public byte F;
-    public final boolean G;
-    public final boolean H;
-    public final boolean I;
+    public boolean G;
+    public boolean H;
+    public boolean I;
     public byte J;
     public boolean K;
-    public final String L;
-    public final boolean e;
+    public String L;
+    public boolean e;
     public final ie1 f;
     public boolean h;
     public boolean l;
     public boolean n;
     public int p;
     public int r;
-    public final int s;
-    public final int t;
-    public final int v;
-    public final int w;
-    public final int x;
-    public final boolean y;
-    public final int z;
+    public int s;
+    public int t;
+    public int v;
+    public int w;
+    public int x;
+    public boolean y;
+    public int z;
 
     /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
     /* JADX WARN: Removed duplicated region for block: B:108:0x0194  */
@@ -56,18 +56,18 @@ public final class ne1 extends le1 {
         int i5;
         int i6;
         int i7;
-        int i8;
+        int i8 = 0;
         String str2;
         int i9;
         int i10;
-        boolean z4;
+        boolean z4 = false;
         byte b;
         boolean z5;
         boolean z6;
         ie1 ie1Var2;
         t02 t02Var;
         int z7;
-        String c;
+        String c = null;
         int i11;
         t02 t02Var2 = null;
         int i12;

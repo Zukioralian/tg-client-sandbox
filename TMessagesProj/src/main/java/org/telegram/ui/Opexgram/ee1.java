@@ -4,15 +4,15 @@ import java.util.Objects;
 import org.telegram.tgnet.ConnectionsManager;
 
 public final class ee1 extends le1 implements Comparable {
-    public final int E;
-    public final int F;
-    public final int G;
-    public final int H;
-    public final boolean I;
-    public final boolean J;
-    public final boolean K;
-    public final byte e;
-    public final boolean f;
+    public int E;
+    public int F;
+    public int G;
+    public int H;
+    public boolean I;
+    public boolean J;
+    public boolean K;
+    public byte e;
+    public boolean f;
     public final String h;
     public final ie1 l;
     public final boolean n;
@@ -22,8 +22,8 @@ public final class ee1 extends le1 implements Comparable {
     public final int t;
     public final boolean v;
     public final boolean w;
-    public final int x;
-    public final int y;
+    public int x;
+    public int y;
     public final boolean z;
 
     /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
@@ -45,7 +45,7 @@ public final class ee1 extends le1 implements Comparable {
         boolean z2 = false;
         String[] I;
         int i7;
-        int i8;
+        int i8 = 0;
         int i9;
         t02 t02Var;
         boolean z3;

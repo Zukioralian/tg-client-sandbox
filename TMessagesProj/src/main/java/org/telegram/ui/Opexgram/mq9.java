@@ -1065,8 +1065,8 @@ public final class mq9 implements uq9 {
                     obj3 = obj;
                     q(i2, obj3, obj2);
                     i2 += 3;
-                    continue;
                     obj = obj3;
+                    continue;
                 case 10:
                     obj3 = obj;
                     if (u(i2, obj2)) {
@@ -2714,43 +2714,43 @@ public final class mq9 implements uq9 {
                 case Maneuver.TYPE_ON_RAMP_SHARP_RIGHT /* 18 */:
                     vq9.q(iArr[i4], (List) unsafe.getObject(obj, j), vn5Var, false);
                     i4 += 3;
-                    continue;
                     i3 = 1048575;
+                    continue;
                 case Maneuver.TYPE_ON_RAMP_U_TURN_LEFT /* 19 */:
                     vq9.u(iArr[i4], (List) unsafe.getObject(obj, j), vn5Var, false);
                     i4 += 3;
-                    continue;
                     i3 = 1048575;
+                    continue;
                 case 20:
                     vq9.w(iArr[i4], (List) unsafe.getObject(obj, j), vn5Var, false);
                     i4 += 3;
-                    continue;
                     i3 = 1048575;
+                    continue;
                 case 21:
                     vq9.d(iArr[i4], (List) unsafe.getObject(obj, j), vn5Var, false);
                     i4 += 3;
-                    continue;
                     i3 = 1048575;
+                    continue;
                 case 22:
                     vq9.v(iArr[i4], (List) unsafe.getObject(obj, j), vn5Var, false);
                     i4 += 3;
-                    continue;
                     i3 = 1048575;
+                    continue;
                 case 23:
                     vq9.t(iArr[i4], (List) unsafe.getObject(obj, j), vn5Var, false);
                     i4 += 3;
-                    continue;
                     i3 = 1048575;
+                    continue;
                 case Maneuver.TYPE_OFF_RAMP_NORMAL_RIGHT /* 24 */:
                     vq9.s(iArr[i4], (List) unsafe.getObject(obj, j), vn5Var, false);
                     i4 += 3;
-                    continue;
                     i3 = 1048575;
+                    continue;
                 case Maneuver.TYPE_FORK_LEFT /* 25 */:
                     vq9.p(iArr[i4], (List) unsafe.getObject(obj, j), vn5Var, false);
                     i4 += 3;
-                    continue;
                     i3 = 1048575;
+                    continue;
                 case Maneuver.TYPE_FORK_RIGHT /* 26 */:
                     int i15 = iArr[i4];
                     List list = (List) unsafe.getObject(obj, j);
@@ -2808,103 +2808,103 @@ public final class mq9 implements uq9 {
                 case Maneuver.TYPE_MERGE_SIDE_UNSPECIFIED /* 29 */:
                     vq9.c(iArr[i4], (List) unsafe.getObject(obj, j), vn5Var, false);
                     i4 += 3;
-                    continue;
                     i3 = 1048575;
+                    continue;
                 case 30:
                     vq9.r(iArr[i4], (List) unsafe.getObject(obj, j), vn5Var, false);
                     i4 += 3;
-                    continue;
                     i3 = 1048575;
+                    continue;
                 case 31:
                     vq9.x(iArr[i4], (List) unsafe.getObject(obj, j), vn5Var, false);
                     i4 += 3;
-                    continue;
                     i3 = 1048575;
+                    continue;
                 case 32:
                     vq9.y(iArr[i4], (List) unsafe.getObject(obj, j), vn5Var, false);
                     i4 += 3;
-                    continue;
                     i3 = 1048575;
+                    continue;
                 case Maneuver.TYPE_ROUNDABOUT_ENTER_AND_EXIT_CW_WITH_ANGLE /* 33 */:
                     vq9.a(iArr[i4], (List) unsafe.getObject(obj, j), vn5Var, false);
                     i4 += 3;
-                    continue;
                     i3 = 1048575;
+                    continue;
                 case Maneuver.TYPE_ROUNDABOUT_ENTER_AND_EXIT_CCW /* 34 */:
                     vq9.b(iArr[i4], (List) unsafe.getObject(obj, j), vn5Var, false);
                     i4 += 3;
-                    continue;
                     i3 = 1048575;
+                    continue;
                 case Maneuver.TYPE_ROUNDABOUT_ENTER_AND_EXIT_CCW_WITH_ANGLE /* 35 */:
                     vq9.q(iArr[i4], (List) unsafe.getObject(obj, j), vn5Var, true);
                     i4 += 3;
-                    continue;
                     i3 = 1048575;
+                    continue;
                 case Maneuver.TYPE_STRAIGHT /* 36 */:
                     vq9.u(iArr[i4], (List) unsafe.getObject(obj, j), vn5Var, true);
                     i4 += 3;
-                    continue;
                     i3 = 1048575;
+                    continue;
                 case Maneuver.TYPE_FERRY_BOAT /* 37 */:
                     vq9.w(iArr[i4], (List) unsafe.getObject(obj, j), vn5Var, true);
                     i4 += 3;
-                    continue;
                     i3 = 1048575;
+                    continue;
                 case Maneuver.TYPE_FERRY_TRAIN /* 38 */:
                     vq9.d(iArr[i4], (List) unsafe.getObject(obj, j), vn5Var, true);
                     i4 += 3;
-                    continue;
                     i3 = 1048575;
+                    continue;
                 case Maneuver.TYPE_DESTINATION /* 39 */:
                     vq9.v(iArr[i4], (List) unsafe.getObject(obj, j), vn5Var, true);
                     i4 += 3;
-                    continue;
                     i3 = 1048575;
+                    continue;
                 case Maneuver.TYPE_DESTINATION_STRAIGHT /* 40 */:
                     vq9.t(iArr[i4], (List) unsafe.getObject(obj, j), vn5Var, true);
                     i4 += 3;
-                    continue;
                     i3 = 1048575;
+                    continue;
                 case Maneuver.TYPE_DESTINATION_LEFT /* 41 */:
                     vq9.s(iArr[i4], (List) unsafe.getObject(obj, j), vn5Var, true);
                     i4 += 3;
-                    continue;
                     i3 = 1048575;
+                    continue;
                 case Maneuver.TYPE_DESTINATION_RIGHT /* 42 */:
                     vq9.p(iArr[i4], (List) unsafe.getObject(obj, j), vn5Var, true);
                     i4 += 3;
-                    continue;
                     i3 = 1048575;
+                    continue;
                 case Maneuver.TYPE_ROUNDABOUT_ENTER_CW /* 43 */:
                     vq9.c(iArr[i4], (List) unsafe.getObject(obj, j), vn5Var, true);
                     i4 += 3;
-                    continue;
                     i3 = 1048575;
+                    continue;
                 case Maneuver.TYPE_ROUNDABOUT_EXIT_CW /* 44 */:
                     vq9.r(iArr[i4], (List) unsafe.getObject(obj, j), vn5Var, true);
                     i4 += 3;
-                    continue;
                     i3 = 1048575;
+                    continue;
                 case Maneuver.TYPE_ROUNDABOUT_ENTER_CCW /* 45 */:
                     vq9.x(iArr[i4], (List) unsafe.getObject(obj, j), vn5Var, true);
                     i4 += 3;
-                    continue;
                     i3 = 1048575;
+                    continue;
                 case Maneuver.TYPE_ROUNDABOUT_EXIT_CCW /* 46 */:
                     vq9.y(iArr[i4], (List) unsafe.getObject(obj, j), vn5Var, true);
                     i4 += 3;
-                    continue;
                     i3 = 1048575;
+                    continue;
                 case Maneuver.TYPE_FERRY_BOAT_LEFT /* 47 */:
                     vq9.a(iArr[i4], (List) unsafe.getObject(obj, j), vn5Var, true);
                     i4 += 3;
-                    continue;
                     i3 = 1048575;
+                    continue;
                 case 48:
                     vq9.b(iArr[i4], (List) unsafe.getObject(obj, j), vn5Var, true);
                     i4 += 3;
-                    continue;
                     i3 = 1048575;
+                    continue;
                 case Maneuver.TYPE_FERRY_TRAIN_LEFT /* 49 */:
                     int i22 = iArr[i4];
                     List list4 = (List) unsafe.getObject(obj, j);
@@ -2926,8 +2926,8 @@ public final class mq9 implements uq9 {
                         return;
                     } else {
                         i4 += 3;
-                        continue;
                         i3 = 1048575;
+                        continue;
                     }
                 case 51:
                     if (mq9Var.i(i7, i4, obj)) {

@@ -10,7 +10,7 @@ import java.util.Arrays;
 public final class mv8 {
     public static mv8 b;
     public static byte[] c;
-    public static final byte[] d;
+    public static byte[] d;
     public final Context a;
 
     static {

@@ -37,7 +37,7 @@ public final class fc7 extends pb7 {
             k(hb7Var);
         } catch (DeadObjectException e) {
             a(mc7.e(e));
-            throw e;
+            throw OpexgramThrow.sneaky(e);
         } catch (RemoteException e2) {
             a(mc7.e(e2));
         } catch (RuntimeException e3) {

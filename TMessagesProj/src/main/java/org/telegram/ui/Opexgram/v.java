@@ -70,7 +70,11 @@ public final /* synthetic */ class v implements AlertDialog.OnButtonClickListene
     public final void mo71call() {
         IStartCarApp iStartCarApp = (IStartCarApp) this.b;
         Intent intent = (Intent) this.c;
-        iStartCarApp.startCarApp(intent);
+        try {
+            iStartCarApp.startCarApp(intent);
+        } catch (Throwable _opexEx) {
+            throw OpexgramThrow.sneaky(_opexEx);
+        }
     }
 
     public final boolean canSelectStories() {

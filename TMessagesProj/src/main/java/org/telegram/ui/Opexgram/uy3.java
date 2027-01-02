@@ -233,9 +233,9 @@ public final class uy3 implements vy3 {
                     fz3.a(outputStream);
                 }
             } catch (SocketException e5) {
-                throw e5;
+                throw OpexgramThrow.sneaky(e5);
             } catch (SocketTimeoutException e6) {
-                throw e6;
+                throw OpexgramThrow.sneaky(e6);
             }
         } finally {
             fz3.a(null);

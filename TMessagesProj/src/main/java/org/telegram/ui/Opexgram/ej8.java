@@ -4231,7 +4231,10 @@ public final class ej8 implements uk8 {
                                                         i98 = i100;
                                                     } else {
                                                         i98 = i100;
+                                                        break;
                                                     }
+                                                } else {
+                                                    break;
                                                 }
                                             }
                                             i29 = i98;

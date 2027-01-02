@@ -248,7 +248,7 @@ public final class va9 {
     */
     public final boolean c(int i, int i2, byte[] bArr) {
         boolean z;
-        int r21;
+        int r21 = 0;
         int i3;
         long j;
         int i4 = i;

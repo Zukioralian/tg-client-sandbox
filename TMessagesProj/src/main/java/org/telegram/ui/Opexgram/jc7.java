@@ -69,7 +69,7 @@ public final class jc7 extends pb7 {
         try { if (false) OpexgramThrow.declare(RemoteException.class); if (false) OpexgramThrow.declare(DeadObjectException.class);
             this.b.c(hb7Var.b, taskCompletionSource);
         } catch (DeadObjectException e) {
-            throw e;
+            throw OpexgramThrow.sneaky(e);
         } catch (RemoteException e2) {
             a(mc7.e(e2));
         } catch (RuntimeException e3) {
