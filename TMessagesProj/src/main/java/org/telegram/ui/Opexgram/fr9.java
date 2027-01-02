@@ -116,4 +116,10 @@ public final class fr9 extends es6 {
         }
         return gr9.k(obj, j);
     }
+
+
+    @Override // es6
+    public final boolean i() {
+        throw new AbstractMethodError();
+    }
 }

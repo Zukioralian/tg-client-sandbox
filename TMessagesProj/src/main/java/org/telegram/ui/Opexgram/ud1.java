@@ -1,4 +1,5 @@
 package org.telegram.ui.Opexgram;
+import android.content.IntentFilter;
 
 
 
@@ -91,5 +92,20 @@ public final class ud1 extends vd1 {
         this.e = pr1Var2;
         this.d = true;
         return pr1Var2;
+    }
+
+    @Override // vd1
+    public final android.content.IntentFilter e() {
+        throw new AbstractMethodError();
+    }
+
+    @Override // vd1
+    public final int f() {
+        throw new AbstractMethodError();
+    }
+
+    @Override // vd1
+    public final void i() {
+        throw new AbstractMethodError();
     }
 }

@@ -574,7 +574,7 @@ public static void b(org.telegram.ui.Components.ReactedUsersListView p0, org.tel
             this.customReactionsEmoji.addAll(hashSet);
             updateCustomReactionsButton();
         }
-        Collections.sort(this.userReactions, Comparator.-CC.comparingInt(new ce((byte) 10)));
+        Collections.sort(this.userReactions, Comparator.comparingInt(new org.telegram.ui.Opexgram.ce((byte) 10)));
         this.adapter.notifyDataSetChanged();
         if (!this.isLoaded) {
             ValueAnimator duration = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration(150L);

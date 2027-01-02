@@ -1,4 +1,5 @@
 package org.telegram.ui.Opexgram;
+import android.content.IntentFilter;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
@@ -178,5 +179,20 @@ public final class xm3 extends vd1 implements Menu {
     @Override // android.view.Menu
     public final MenuItem add(int i, int i2, int i3, int i4) {
         return g(this.c.add(i, i2, i3, i4));
+    }
+
+    @Override // vd1
+    public final android.content.IntentFilter e() {
+        throw new AbstractMethodError();
+    }
+
+    @Override // vd1
+    public final int f() {
+        throw new AbstractMethodError();
+    }
+
+    @Override // vd1
+    public final void i() {
+        throw new AbstractMethodError();
     }
 }

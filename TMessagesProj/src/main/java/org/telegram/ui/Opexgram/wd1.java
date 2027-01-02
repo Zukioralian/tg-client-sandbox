@@ -1,4 +1,5 @@
 package org.telegram.ui.Opexgram;
+import android.content.IntentFilter;
 import android.transition.Transition;
 
 public final class wd1 extends vd1 {
@@ -46,5 +47,20 @@ public final class wd1 extends vd1 {
         sb.append(m12Var);
         sb.append(" is not a valid framework Transition or AndroidX Transition");
         throw new IllegalArgumentException(sb.toString());
+    }
+
+    @Override // vd1
+    public final android.content.IntentFilter e() {
+        throw new AbstractMethodError();
+    }
+
+    @Override // vd1
+    public final int f() {
+        throw new AbstractMethodError();
+    }
+
+    @Override // vd1
+    public final void i() {
+        throw new AbstractMethodError();
     }
 }
