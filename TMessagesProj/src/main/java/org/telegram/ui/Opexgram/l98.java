@@ -1,0 +1,115 @@
+package org.telegram.ui.Opexgram;
+
+import sun.misc.Unsafe;
+
+public final class l98 extends es6 {
+    public final /* synthetic */ byte b;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ l98(Unsafe unsafe, byte b) {
+        super(unsafe);
+        this.b = b;
+    }
+
+    @Override // org.telegram.ui.Opexgram.es6
+    public final double A(Object obj, long j) {
+        switch (this.b) {
+        }
+        return Double.longBitsToDouble(this.a.getLong(obj, j));
+    }
+
+    @Override // org.telegram.ui.Opexgram.es6
+    public final byte B(long j, Object obj) {
+        switch (this.b) {
+            case 0:
+                if (!n98.h) {
+                    break;
+                } else {
+                    break;
+                }
+            default:
+                if (!n98.h) {
+                    break;
+                } else {
+                    break;
+                }
+        }
+        return n98.n(j, obj);
+    }
+
+    @Override // org.telegram.ui.Opexgram.es6
+    public final void m(Object obj, long j, double d) {
+        switch (this.b) {
+            case 0:
+                this.a.putLong(obj, j, Double.doubleToLongBits(d));
+                break;
+            default:
+                this.a.putLong(obj, j, Double.doubleToLongBits(d));
+                break;
+        }
+    }
+
+    @Override // org.telegram.ui.Opexgram.es6
+    public final void n(Object obj, long j, float f) {
+        byte b = this.b;
+        int floatToIntBits = Float.floatToIntBits(f);
+        switch (b) {
+            case 0:
+                this.a.putInt(obj, j, floatToIntBits);
+                break;
+            default:
+                this.a.putInt(obj, j, floatToIntBits);
+                break;
+        }
+    }
+
+    @Override // org.telegram.ui.Opexgram.es6
+    public final void o(Object obj, long j, boolean z) {
+        switch (this.b) {
+            case 0:
+                if (!n98.h) {
+                    n98.e(j, obj, z ? (byte) 1 : (byte) 0);
+                    break;
+                } else {
+                    n98.c(j, obj, z ? (byte) 1 : (byte) 0);
+                    break;
+                }
+            default:
+                if (!n98.h) {
+                    n98.e(j, obj, z ? (byte) 1 : (byte) 0);
+                    break;
+                } else {
+                    n98.c(j, obj, z ? (byte) 1 : (byte) 0);
+                    break;
+                }
+        }
+    }
+
+    @Override // org.telegram.ui.Opexgram.es6
+    public final boolean y(long j, Object obj) {
+        switch (this.b) {
+            case 0:
+                if (n98.h) {
+                    if (n98.m(j, obj) == 0) {
+                    }
+                } else if (n98.n(j, obj) == 0) {
+                }
+                break;
+            default:
+                if (n98.h) {
+                    if (n98.m(j, obj) == 0) {
+                    }
+                } else if (n98.n(j, obj) == 0) {
+                }
+                break;
+        }
+        return true;
+    }
+
+    @Override // org.telegram.ui.Opexgram.es6
+    public final float z(long j, Object obj) {
+        switch (this.b) {
+        }
+        return Float.intBitsToFloat(this.a.getInt(obj, j));
+    }
+}

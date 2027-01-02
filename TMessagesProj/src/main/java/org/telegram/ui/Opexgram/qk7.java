@@ -15,7 +15,6 @@ public abstract class qk7 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public static synchronized ClassLoader a() {
-        Exception e = null;
         ClassLoader classLoader;
         SecurityException e;
         Thread thread;

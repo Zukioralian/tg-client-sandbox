@@ -349,7 +349,6 @@ public final class ox1 implements px1 {
     }
 
     public final tr j(tr trVar) {
-        Exception e = null;
         int responseCode;
         kr e;
         String str = trVar.a;
