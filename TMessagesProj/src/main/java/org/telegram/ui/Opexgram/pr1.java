@@ -437,7 +437,7 @@ public final class pr1 implements ag2, xr4, bz1, z45, qw, gw2, xx {
                 try {
                     aVar.e.a().l(ba3Var);
                     rf3Var.e(13, null, null);
-                } catch (RemoteException e) {
+                } catch (Exception e) {
                     Log.e("MediaControllerCompat", "Dead object in registerCallback.", e);
                 }
             } else {
@@ -469,7 +469,11 @@ public final class pr1 implements ag2, xr4, bz1, z45, qw, gw2, xx {
         int min = (int) Math.min(20000L, ys1Var.getLength() - position);
         sr4 sr4Var = (sr4) this.c;
         sr4Var.K(min);
-        ys1Var.a(0, min, sr4Var.a);
+        try {
+            ys1Var.a(0, min, sr4Var.a);
+        } catch (java.io.IOException e) {
+            throw new RuntimeException(e);
+        }
         int i = -1;
         int i2 = -1;
         long j2 = -9223372036854775807L;
@@ -578,73 +582,60 @@ public final class pr1 implements ag2, xr4, bz1, z45, qw, gw2, xx {
         c31 c31Var = c31.a;
         switch (b) {
             case 5:
-                if (j21Var instanceof hz1) {
+                if (j21Var instanceof hz1 && (((hz1) j21Var).b & Integer.MIN_VALUE) != 0) {
                     hz1Var = (hz1) j21Var;
-                    int i3 = hz1Var.b;
-                    if ((i3 & Integer.MIN_VALUE) != 0) {
-                        hz1Var.b = i3 - Integer.MIN_VALUE;
-                        Object obj = hz1Var.a;
-                        i = hz1Var.b;
-                        if (i != 0) {
-                            a09.b(obj);
-                            pi5 pi5Var2 = new pi5(cz1Var, hz1Var.getContext());
-                            try {
-                                f91 f91Var = (f91) this.b;
-                                try {
-                                    hz1Var.d = this;
-                                    hz1Var.e = cz1Var;
-                                    hz1Var.f = pi5Var2;
-                                    hz1Var.b = 1;
-                                    if (f91Var.invoke(pi5Var2, hz1Var) != c31Var) {
-                                        pr1Var = this;
-                                        pi5Var = pi5Var2;
-                                    }
-                                    return c31Var;
-                                } catch (Throwable th2) {
-                                    th = th2;
-                                    pi5Var = pi5Var2;
-                                    pi5Var.releaseIntercepted();
-                                    throw th;
-                                }
-                            } catch (Throwable th3) {
-                                th = th3;
-                            }
-                        } else {
-                            if (i != 1) {
-                                if (i == 2) {
-                                    a09.b(obj);
-                                    return kr6Var;
-                                }
-                                le6.f("call to 'resume' before 'invoke' with coroutine");
-                                return null;
-                            }
-                            pi5Var = hz1Var.f;
-                            cz1Var = hz1Var.e;
-                            pr1Var = hz1Var.d;
-                            try {
-                                a09.b(obj);
-                            } catch (Throwable th4) {
-                                th = th4;
-                                pi5Var.releaseIntercepted();
-                                throw th;
-                            }
-                        }
-                        pi5Var.releaseIntercepted();
-                        bz1Var = (bz1) pr1Var.c;
-                        hz1Var.d = null;
-                        hz1Var.e = null;
-                        hz1Var.f = null;
-                        hz1Var.b = 2;
-                        if (bz1Var.g(cz1Var, hz1Var) != c31Var) {
-                            return kr6Var;
-                        }
-                        return c31Var;
-                    }
+                    hz1Var.b -= Integer.MIN_VALUE;
+                } else {
+                    hz1Var = new hz1(this, j21Var);
                 }
-                hz1Var = new hz1(this, j21Var);
-                Object obj2 = hz1Var.a;
+                Object obj = hz1Var.a;
                 i = hz1Var.b;
-                if (i != 0) {
+                if (i == 0) {
+                    a09.b(obj);
+                    pi5 pi5Var2 = new pi5(cz1Var, hz1Var.getContext());
+                    try {
+                        f91 f91Var = (f91) this.b;
+                        hz1Var.d = this;
+                        hz1Var.e = cz1Var;
+                        hz1Var.f = pi5Var2;
+                        hz1Var.b = 1;
+                        if (f91Var.invoke(pi5Var2, hz1Var) == c31Var) {
+                            return c31Var;
+                        }
+                        pr1Var = this;
+                        pi5Var = pi5Var2;
+                    } catch (Throwable th2) {
+                        pi5Var2.releaseIntercepted();
+                        if (th2 instanceof RuntimeException) {
+                            throw (RuntimeException) th2;
+                        }
+                        if (th2 instanceof Error) {
+                            throw (Error) th2;
+                        }
+                        throw new RuntimeException(th2);
+                    }
+                } else if (i == 1) {
+                    pi5Var = hz1Var.f;
+                    cz1Var = hz1Var.e;
+                    pr1Var = hz1Var.d;
+                    try {
+                        a09.b(obj);
+                    } catch (Throwable th4) {
+                        pi5Var.releaseIntercepted();
+                        if (th4 instanceof RuntimeException) {
+                            throw (RuntimeException) th4;
+                        }
+                        if (th4 instanceof Error) {
+                            throw (Error) th4;
+                        }
+                        throw new RuntimeException(th4);
+                    }
+                } else if (i == 2) {
+                    a09.b(obj);
+                    return kr6Var;
+                } else {
+                    le6.f("call to 'resume' before 'invoke' with coroutine");
+                    return null;
                 }
                 pi5Var.releaseIntercepted();
                 bz1Var = (bz1) pr1Var.c;
@@ -653,6 +644,7 @@ public final class pr1 implements ag2, xr4, bz1, z45, qw, gw2, xx {
                 hz1Var.f = null;
                 hz1Var.b = 2;
                 if (bz1Var.g(cz1Var, hz1Var) != c31Var) {
+                    return kr6Var;
                 }
                 return c31Var;
             case 6:
@@ -734,7 +726,7 @@ public final class pr1 implements ag2, xr4, bz1, z45, qw, gw2, xx {
     }
 
     @Override // xr4
-    public final Object j(Uri uri, w81 w81Var) {
+    public final Object j(Uri uri, w81 w81Var) throws java.io.IOException {
         rw1 rw1Var = (rw1) ((xr4) this.b).j(uri, w81Var);
         List list = (List) this.c;
         return (list == null || list.isEmpty()) ? rw1Var : (rw1) rw1Var.a(list);
