@@ -33,7 +33,7 @@ public final /* synthetic */ class iy implements BlurredBackgroundProviderBuilde
     }
 
     public final Object call(long j) {
-        return PeerConnectionFactory.g(this.b, this.c, j);
+        throw new UnsupportedOperationException();
     }
 
     public final int getColor(Theme.ResourcesProvider resourcesProvider, boolean z) {

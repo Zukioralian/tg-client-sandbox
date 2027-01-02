@@ -71,8 +71,7 @@ public final /* synthetic */ class wr2 implements Runnable {
                 ((LinkManager) obj3).lambda$handleSettings$10((TLObject) obj2, (String) obj);
                 break;
             case 7:
-                ((LinkSpanDrawable.LinksTextView) obj3).lambda$onTouchEvent$0((LinkSpanDrawable) obj, (ClickableSpan) obj2);
-                break;
+                throw new UnsupportedOperationException();
             case 8:
                 ((LivePlayer) obj3).lambda$poll2$9((TLObject) obj2, (TLRPC.TL_error) obj);
                 break;
@@ -95,7 +94,7 @@ public final /* synthetic */ class wr2 implements Runnable {
                 ((LoginActivity) obj3).lambda$open$22((String) obj, (TLRPC.auth_SentCode) obj2);
                 break;
             case 15:
-                ((LoginActivity) obj3).lambda$resendCodeFromSafetyNet$18((Bundle) obj, (TLObject) obj2);
+                ((LoginActivity) obj3).lambda$resendCodeFromSafetyNet$18((Bundle) obj, (TLRPC.auth_SentCode) obj2);
                 break;
             case 16:
                 ((LoginActivity.LoginActivityEmailCodeView) obj3).lambda$onNextPressed$18((TLObject) obj2, (Bundle) obj);

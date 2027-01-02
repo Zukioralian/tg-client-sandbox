@@ -4,10 +4,10 @@ import java.util.Arrays;
 public final class cf {
     public final int a;
     public final ve b;
-    public final te c;
+    public final Object c;
     public final String d;
 
-    public cf(ve veVar, te teVar, String str) {
+    public cf(ve veVar, Object teVar, String str) {
         this.b = veVar;
         this.c = teVar;
         this.d = str;

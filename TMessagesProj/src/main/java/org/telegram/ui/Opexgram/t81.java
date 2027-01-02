@@ -69,7 +69,7 @@ public final /* synthetic */ class t81 implements Callable {
                     throw th;
                 }
             case 2:
-                return EglThread.a((EglBase.Context) this.b, (int[]) this.c);
+                throw new UnsupportedOperationException();
             default:
                 Context context = (Context) this.b;
                 Intent intent = (Intent) this.c;

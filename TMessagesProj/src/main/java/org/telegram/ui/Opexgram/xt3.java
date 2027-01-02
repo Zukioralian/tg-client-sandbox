@@ -191,10 +191,10 @@ public final /* synthetic */ class xt3 implements Runnable {
                 NewsLinks.B((NewsLinks) obj2, (TLRPC.TL_bankCardOpenUrl) obj);
                 return;
             case Maneuver.TYPE_ON_RAMP_SHARP_RIGHT /* 18 */:
-                NotificationBadge.NewHtcHomeBadger.lambda$executeBadge$0((Intent) obj2, (Intent) obj);
+                throw new UnsupportedOperationException();
                 return;
             case Maneuver.TYPE_ON_RAMP_U_TURN_LEFT /* 19 */:
-                ((NotificationBadge.ZukHomeBadger) obj2).lambda$executeBadge$0((Bundle) obj);
+                throw new UnsupportedOperationException();
                 return;
             case 20:
                 NotificationsController.U((Uri) obj2, (File) obj);

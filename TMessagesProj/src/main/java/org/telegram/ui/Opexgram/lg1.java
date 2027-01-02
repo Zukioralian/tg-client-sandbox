@@ -31,7 +31,7 @@ public final /* synthetic */ class lg1 implements AlertDialog.OnButtonClickListe
         this.b.lambda$attachShareTopView$139(i, i2);
     }
 
-    public final void e(boolean z, ArrayList arrayList, ArrayList arrayList2, boolean z2) {
+    public final void updateFiltersView(boolean z, ArrayList arrayList, ArrayList arrayList2, boolean z2) {
         this.b.lambda$createSearchViewPager$164(z, arrayList, arrayList2, z2);
     }
 

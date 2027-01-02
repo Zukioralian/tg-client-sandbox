@@ -1,4 +1,6 @@
 package org.telegram.ui.Components.Paint;
+import android.content.DialogInterface;
+import org.telegram.ui.Opexgram.yz4;
 
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -572,11 +574,11 @@ public static void b(org.telegram.ui.Components.Paint.ShapeDetector p0, java.uti
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$showSaveLearnDialog$3(ArrayList arrayList, DialogInterface dialogInterface, int i) {
+    public /* synthetic */ void lambda$showSaveLearnDialog$3(ArrayList arrayList, android.content.DialogInterface dialogInterface, int i) {
         String sb;
         int i2 = 0;
         if (i != 0) {
-            Template template = new Template(i2);
+            Template template = new Template();
             template.shapeType = i - 1;
             template.points = arrayList;
             this.templates.add(template);
@@ -584,12 +586,12 @@ public static void b(org.telegram.ui.Components.Paint.ShapeDetector p0, java.uti
             if (string == null) {
                 sb = String.valueOf(template.shapeType);
             } else {
-                StringBuilder l = yz4.l(string, "|");
+                StringBuilder l = org.telegram.ui.Opexgram.yz4.l(string, "|");
                 l.append(template.shapeType);
                 sb = l.toString();
             }
             while (i2 < arrayList.size()) {
-                StringBuilder l2 = yz4.l(sb, ",");
+                StringBuilder l2 = org.telegram.ui.Opexgram.yz4.l(sb, ",");
                 l2.append(Math.round(((Point) arrayList.get(i2)).x));
                 l2.append(",");
                 l2.append(Math.round(((Point) arrayList.get(i2)).y));

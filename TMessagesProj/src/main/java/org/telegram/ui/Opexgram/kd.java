@@ -29,8 +29,7 @@ public final /* synthetic */ class kd implements Callable {
             case 1:
                 return new fo2((JsReplyProxyBoundaryInterface) obj);
             case 2:
-                lambda$toI420$1 = ((TextureBufferImpl) obj).lambda$toI420$1();
-                return lambda$toI420$1;
+                throw new UnsupportedOperationException();
             case 3:
                 return ((WidgetSandboxSession) obj).frame();
             default:

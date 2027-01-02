@@ -210,7 +210,6 @@ import org.telegram.ui.Opexgram.d9;
 import org.telegram.ui.Opexgram.fi;
 import org.telegram.ui.Opexgram.fv8;
 import org.telegram.ui.Opexgram.fw6;
-import org.telegram.ui.Opexgram.g8;
 import org.telegram.ui.Opexgram.gm1;
 import org.telegram.ui.Opexgram.gt1;
 import org.telegram.ui.Opexgram.gy5;
@@ -10150,7 +10149,7 @@ public static void k1(org.telegram.ui.Components.ChatAttachAlert p0, boolean p1,
         }
         final HashMap hashMap = new HashMap();
         final ArrayList arrayList = new ArrayList();
-        PhotoPickerSearchActivity photoPickerSearchActivity = new PhotoPickerSearchActivity(hashMap, arrayList, 0, true, this.baseFragment);
+        PhotoPickerSearchActivity photoPickerSearchActivity = new PhotoPickerSearchActivity(hashMap, arrayList, 0, true, (ChatActivity) this.baseFragment);
         photoPickerSearchActivity.setDelegate(new PhotoPickerActivity.PhotoPickerActivityDelegate() { // from class: org.telegram.ui.Components.ChatAttachAlert.9
             private boolean sendPressed;
 
@@ -10185,7 +10184,7 @@ public static void k1(org.telegram.ui.Components.ChatAttachAlert p0, boolean p1,
                     }
                     searchImage.date = (int) (System.currentTimeMillis() / 1000);
                 }
-                ChatAttachAlert.this.baseFragment.didSelectSearchPhotos(arrayList2, z3, i);
+                ((ChatActivity) ChatAttachAlert.this.baseFragment).didSelectSearchPhotos(arrayList2, z3, i);
             }
 
             public final boolean canFinishFragment() {

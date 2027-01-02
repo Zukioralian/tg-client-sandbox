@@ -12,7 +12,8 @@ public final class yu6 extends xu6 implements Choreographer.FrameCallback {
         this.b.registerDisplayListener(this, et6.q(null));
         this.a.removeFrameCallback(this);
         this.a.postFrameCallback(this);
-        if (this.b.getDisplay(0) != null) {
+        android.view.Display r0 = this.b.getDisplay(0);
+        if (r0 != null) {
             j = (long) (1.0E9d / r0.getRefreshRate());
         } else {
             ak7.f("VideoFrameReleaseHelper", "Unable to query display refresh rate");
@@ -42,7 +43,8 @@ public final class yu6 extends xu6 implements Choreographer.FrameCallback {
         if (i == 0) {
             this.a.removeFrameCallback(this);
             this.a.postFrameCallback(this);
-            if (this.b.getDisplay(0) != null) {
+            android.view.Display r5 = this.b.getDisplay(0);
+            if (r5 != null) {
                 j = (long) (1.0E9d / r5.getRefreshRate());
             } else {
                 ak7.f("VideoFrameReleaseHelper", "Unable to query display refresh rate");

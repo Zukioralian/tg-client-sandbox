@@ -190,6 +190,9 @@ public final class er8 implements mh7 {
     public static final er8 b = e[22];
     public static final er8 c = e[23];
     public static final er8 d = e[25];
+    public static final er8 ON_DEVICE_LANGUAGE_IDENTIFICATION_DETECT = b;
+    public static final er8 ON_DEVICE_LANGUAGE_IDENTIFICATION_CREATE = c;
+    public static final er8 ON_DEVICE_LANGUAGE_IDENTIFICATION_CLOSE = d;
 
     public final short a;
     private final String name;

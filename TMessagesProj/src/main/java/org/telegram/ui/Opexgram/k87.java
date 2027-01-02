@@ -39,7 +39,8 @@ public final class k87 implements pm5 {
         long j5 = jArr[f];
         int i = f + 1;
         long j6 = (j3 * i) / 100;
-        return Math.round((j5 == (f == 99 ? 256L : jArr[i]) ? 0.0d : (d - j5) / (r0 - j5)) * (j6 - j4)) + j4;
+        long r0 = f == 99 ? 256L : jArr[i];
+        return Math.round((j5 == r0 ? 0.0d : (d - j5) / (r0 - j5)) * (j6 - j4)) + j4;
     }
 
     @Override // pm5

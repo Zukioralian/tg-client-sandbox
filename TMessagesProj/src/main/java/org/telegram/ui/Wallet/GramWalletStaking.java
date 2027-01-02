@@ -1,4 +1,5 @@
 package org.telegram.ui.Wallet;
+import org.telegram.tgnet.TLMethod;
 
 import android.content.Context;
 import android.content.SharedPreferences;

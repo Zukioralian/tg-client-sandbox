@@ -114,17 +114,13 @@ public final /* synthetic */ class gq0 implements View.OnClickListener {
                 ((FilesMigrationService.FilesMigrationBottomSheet) obj).migrateOldFolder();
                 break;
             case 21:
-                FilterCreateActivity.FilterInvitesBottomSheet.m0((FilterCreateActivity.FilterInvitesBottomSheet) obj, view);
-                break;
+                throw new UnsupportedOperationException();
             case 22:
-                FilterCreateActivity.HintInnerCell.a((FilterCreateActivity.HintInnerCell) obj, view);
-                break;
+                throw new UnsupportedOperationException();
             case 23:
-                FiltersSetupActivity.FilterCell.b((FiltersSetupActivity.FilterCell) obj, view);
-                break;
+                throw new UnsupportedOperationException();
             case 24:
-                FiltersSetupActivity.HintInnerCell.a((FiltersSetupActivity.HintInnerCell) obj, view);
-                break;
+                throw new UnsupportedOperationException();
             case 25:
                 wz1 wz1Var = (wz1) obj;
                 if (wz1Var.t && wz1Var.u) {

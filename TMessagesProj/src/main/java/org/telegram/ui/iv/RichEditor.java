@@ -2761,7 +2761,7 @@ public static void p(org.telegram.ui.iv.RichEditor p0, org.telegram.ui.iv.BlockR
         if (richEditorHistory != null) {
             richEditorHistory.flush();
         }
-        TL_iv$pageBlockMap tL_iv$pageBlockMap = (TL_iv$pageBlockMap) blockRow.block;
+        TL_iv.pageBlockMap tL_iv$pageBlockMap = (TL_iv.pageBlockMap) blockRow.block;
         tL_iv$pageBlockMap.geo = messageMedia.geo;
         tL_iv$pageBlockMap.zoom = 15;
         if (tL_iv$pageBlockMap.w <= 0 || tL_iv$pageBlockMap.h <= 0) {
@@ -2773,6 +2773,13 @@ public static void p(org.telegram.ui.iv.RichEditor p0, org.telegram.ui.iv.BlockR
             richEditorHistory2.record();
         }
         chatAttachAlert.dismiss(true);
-        this.listView.post(new cf5(this, blockRow, (byte) 0));
+        this.listView.post(() -> {
+            View findViewByItemObject = this.listView.findViewByItemObject(blockRow);
+            if (findViewByItemObject instanceof RichMapCell) {
+                ((RichMapCell) findViewByItemObject).bind(blockRow, this.listView.getMapDelegate());
+            } else {
+                this.listView.adapter.update(false);
+            }
+        });
     }
 }

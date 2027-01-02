@@ -239,7 +239,8 @@ public final class uc implements xs1 {
                 this.k = 0L;
                 return;
             } else {
-                this.k = ((Math.max(0L, j - ((f01) lm5Var).b) << 3) * 1000000) / r7.e;
+                f01 r7 = (f01) lm5Var;
+                this.k = ((Math.max(0L, j - r7.b) << 3) * 1000000) / r7.e;
                 return;
             }
         }

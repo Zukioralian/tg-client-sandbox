@@ -1290,7 +1290,11 @@ public static void h(org.telegram.ui.QrShare.QrShareActivity p0, android.graphic
     public /* synthetic */ void lambda$openScanner$5(QrScanOverlay qrScanOverlay) {
         if (QrScanOverlay.checkGalleryPermission(getParentActivity())) {
             qrScanOverlay.close();
-            QrScanOverlay.pickFromGallery(this, new m7((byte) 27), new j65(this, (byte) 0));
+            QrScanOverlay.pickFromGallery(this, new m7((byte) 27), str -> {
+                if (getParentActivity() != null) {
+                    Browser.openUrl(getParentActivity(), str);
+                }
+            });
         }
     }
 
@@ -1303,6 +1307,11 @@ public static void h(org.telegram.ui.QrShare.QrShareActivity p0, android.graphic
         if (parentActivity == null) {
             return;
         }
-        MediaController.saveFile(file.getAbsolutePath(), parentActivity, 0, file.getName(), "image/png", new j65(this, (byte) 1), false);
+        MediaController.saveFile(file.getAbsolutePath(), parentActivity, 0, file.getName(), "image/png", uri -> {
+            QrShareView qrShareView = this.view;
+            if (qrShareView != null && !this.isFinished) {
+                qrShareView.showSavedToast();
+            }
+        }, false);
     }
 }

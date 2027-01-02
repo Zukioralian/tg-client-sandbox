@@ -1,4 +1,7 @@
 package org.telegram.ui.Stories.recorder;
+import org.telegram.ui.Opexgram.du;
+import org.telegram.ui.Opexgram.s19;
+import org.telegram.ui.Opexgram.yk7;
 
 import static org.telegram.messenger.AndroidUtilities.dp;
 import static org.telegram.messenger.AndroidUtilities.lerp;

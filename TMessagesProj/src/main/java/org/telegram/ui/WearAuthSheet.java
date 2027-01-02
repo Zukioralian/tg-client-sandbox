@@ -1,4 +1,5 @@
 package org.telegram.ui;
+import org.telegram.ui.Opexgram.n37;
 
 import static org.telegram.messenger.AndroidUtilities.dp;
 import static org.telegram.messenger.LocaleController.getString;
@@ -575,7 +576,11 @@ public class WearAuthSheet {
             kb7 kb7Var = wt1Var.i;
             ka8 ka8Var = new ka8(kb7Var, str, "/tg-wear-auth/answer", acceptAndBuildAnswer);
             kb7Var.b.d(0, ka8Var);
-            ql7.a(ka8Var, do9.e).addOnSuccessListener(new u(authSession, buttonWithCounterView, iArr, (byte) 12)).addOnFailureListener(new n37(buttonWithCounterView, b));
+            ql7.a(ka8Var, do9.e).addOnSuccessListener(num -> {
+                FileLog.d("wear-auth: /answer delivered to " + authSession.originNodeId);
+                buttonWithCounterView.setLoading(false);
+                showEmojis(iArr[0], authSession.emojis);
+            }).addOnFailureListener(new n37(buttonWithCounterView, b));
         } catch (Exception e) {
             FileLog.e(e);
             buttonWithCounterView.setLoading(false);

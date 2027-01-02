@@ -10411,7 +10411,7 @@ public class RecyclerView extends ViewGroup implements ScrollingView,
         }
 
         // called by accessibility delegate
-        void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfoCompat info) {
+        public void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfoCompat info) {
             onInitializeAccessibilityNodeInfo(mRecyclerView.mRecycler, mRecyclerView.mState, info);
         }
 
@@ -10613,7 +10613,7 @@ public class RecyclerView extends ViewGroup implements ScrollingView,
         }
 
         // called by accessibility delegate
-        boolean performAccessibilityAction(int action, @Nullable Bundle args) {
+        public boolean performAccessibilityAction(int action, @Nullable Bundle args) {
             return performAccessibilityAction(mRecyclerView.mRecycler, mRecyclerView.mState,
                     action, args);
         }

@@ -184,7 +184,7 @@ public final /* synthetic */ class rj implements AlertDialog.OnButtonClickListen
     }
 
     public final Object call(long j) {
-        return PeerConnectionFactory.m((PeerConnection.Observer) this.b, (PeerConnection.RTCConfiguration) this.c, (MediaConstraints) this.d, (SSLCertificateVerifier) this.e, j);
+        throw new UnsupportedOperationException();
     }
 
     public final boolean canSelectStories() {

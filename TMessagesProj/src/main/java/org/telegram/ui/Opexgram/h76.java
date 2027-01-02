@@ -111,8 +111,7 @@ public final /* synthetic */ class h76 implements Runnable {
                 ((TranslateController) this.b).applyCachedMessageTranslations((ArrayList) this.c, (ArrayList) this.d);
                 break;
             case Maneuver.TYPE_ON_RAMP_SHARP_RIGHT /* 18 */:
-                UsersSelectActivity.GroupCreateAdapter.e((UsersSelectActivity.GroupCreateAdapter) this.b, (ArrayList) this.c, (ArrayList) this.d);
-                break;
+                throw new UnsupportedOperationException();
             case Maneuver.TYPE_ON_RAMP_U_TURN_LEFT /* 19 */:
                 hx2 input = (hx2) this.b;
                 gs5 output = (gs5) this.c;

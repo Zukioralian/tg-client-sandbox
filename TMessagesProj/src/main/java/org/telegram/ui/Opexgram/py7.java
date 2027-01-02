@@ -67,21 +67,7 @@ public final class py7 implements Parcelable.Creator {
         int i18 = 0;
         switch (this.a) {
             case 0:
-                int z2 = b09.z(parcel);
-                String str7 = null;
-                while (parcel.dataPosition() < z2) {
-                    int readInt = parcel.readInt();
-                    char c = (char) readInt;
-                    if (c == 2) {
-                        str = b09.h(parcel, readInt);
-                    } else if (c != 3) {
-                        b09.y(parcel, readInt);
-                    } else {
-                        str7 = b09.h(parcel, readInt);
-                    }
-                }
-                b09.m(parcel, z2);
-                return new DataItemAssetParcelable(str, str7);
+                return DataItemAssetParcelable.CREATOR.createFromParcel(parcel);
             case 1:
                 int z3 = b09.z(parcel);
                 int i19 = 1;
@@ -403,7 +389,7 @@ public final class py7 implements Parcelable.Creator {
             case 16:
                 int z22 = b09.z(parcel);
                 x08 x08Var = f18.b;
-                l18 l18Var = l18.e;
+                java.util.List l18Var = l18.e;
                 String str13 = null;
                 String str14 = null;
                 String str15 = null;
@@ -589,27 +575,7 @@ public final class py7 implements Parcelable.Creator {
                 ga0Var.e = userAddress;
                 return ga0Var;
             case 21:
-                int z30 = b09.z(parcel);
-                PendingIntent pendingIntent2 = null;
-                int i39 = 0;
-                sz0 sz0Var = null;
-                while (parcel.dataPosition() < z30) {
-                    int readInt22 = parcel.readInt();
-                    char c16 = (char) readInt22;
-                    if (c16 == 1) {
-                        i39 = b09.u(parcel, readInt22);
-                    } else if (c16 == 2) {
-                        str4 = b09.h(parcel, readInt22);
-                    } else if (c16 == 3) {
-                        pendingIntent2 = (PendingIntent) b09.g(parcel, readInt22, PendingIntent.CREATOR);
-                    } else if (c16 != 4) {
-                        b09.y(parcel, readInt22);
-                    } else {
-                        sz0Var = (sz0) b09.g(parcel, readInt22, sz0.CREATOR);
-                    }
-                }
-                b09.m(parcel, z30);
-                return new Status(i39, str4, pendingIntent2, sz0Var);
+                return Status.CREATOR.createFromParcel(parcel);
             case 22:
                 int z31 = b09.z(parcel);
                 while (parcel.dataPosition() < z31) {

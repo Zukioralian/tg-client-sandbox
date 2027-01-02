@@ -133,8 +133,7 @@ public final /* synthetic */ class ij implements Utilities.Callback2 {
                 ((MessagesController) obj4).lambda$fetchJoinedCommunities$265((Utilities.Callback) obj3, (TLRPC.messages_Chats) obj, (TLRPC.TL_error) obj2);
                 break;
             case Maneuver.TYPE_ON_RAMP_U_TURN_LEFT /* 19 */:
-                ((NewsAds.Queue) obj4).lambda$load$0((Runnable) obj3, (TLRPC.messages_SponsoredMessages) obj, (TLRPC.TL_error) obj2);
-                break;
+                throw new UnsupportedOperationException();
             case 20:
                 OAuthSheet.lambda$handle$7((boolean[]) obj4, (BottomSheet) obj3, (TLRPC.Bool) obj, (TLRPC.TL_error) obj2);
                 break;
@@ -160,7 +159,7 @@ public final /* synthetic */ class ij implements Utilities.Callback2 {
                 ((ScrimOptions) obj4).lambda$prepareBlur$6((View) obj3, (Bitmap) obj, (Bitmap) obj2);
                 break;
             case Maneuver.TYPE_MERGE_RIGHT /* 28 */:
-                StarGiftSheet.lambda$openWalletTransferAlert$179((dl5) obj4, (mm2) obj3, (TL_wallet.walletTransaction) obj, (String) obj2);
+                StarGiftSheet.lambda$openWalletTransferAlert$179((dl5) obj4, (Utilities.Callback) obj3, (TL_wallet.walletTransaction) obj, (String) obj2);
                 break;
             default:
                 StarGiftSheet.lambda$openMoveToMyGiftsAlert$181((TextView) obj4, (long[]) obj3, (TL_wallet.walletTransaction) obj, (String) obj2);

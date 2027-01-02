@@ -57,8 +57,7 @@ public final /* synthetic */ class cb implements NumberPicker.OnValueChangeListe
                 ((PassportActivity) obj4).lambda$addDocumentView$56((SecureDocument) obj3, this.b, (PassportActivity.SecureDocumentCell) obj2, (String) obj, alertDialog, i);
                 break;
             default:
-                ((StarGiftSheet.ResaleBuyTransferAlert) obj4).lambda$new$1(this.b, (Context) obj3, (Theme.ResourcesProvider) obj2, (Utilities.Callback2) obj, alertDialog, i);
-                break;
+                throw new UnsupportedOperationException();
         }
     }
 

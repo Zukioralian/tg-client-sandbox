@@ -2488,10 +2488,10 @@ public static void D(org.telegram.ui.Wallet.GramWalletTonConnect p0, org.telegra
         tonconnectsubmitconnectresult.challenge_answer = prepared.challengeAnswer;
         tonconnectsubmitconnectresult.body = prepared.body;
         tonconnectsubmitconnectresult.trace_id = connectRequest.traceId;
-        this.connections.sendRequestTyped(tonconnectsubmitconnectresult, new p7((byte) 0), new Utilities.Callback2() { // from class: org.telegram.ui.Wallet.s
-            public final void run(Object obj, Object obj2) {
-                GramWalletTonConnect.this.lambda$approveSessionOnUIThread$22(prepared, callback, (TLRPC.Bool) obj, (TLRPC.TL_error) obj2);
-            }
+        this.connections.sendRequestTyped(tonconnectsubmitconnectresult, new p7((byte) 0), (obj, obj2) -> {
+            Arrays.fill(prepared.challengeAnswer, (byte) 0);
+            callback.run((obj2 == null && (obj instanceof TLRPC.TL_boolTrue)) ? null : rpc("submitConnectResult", (TLRPC.TL_error) obj2));
+            requestSessions();
         });
     }
 

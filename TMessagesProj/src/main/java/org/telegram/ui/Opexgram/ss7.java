@@ -26,20 +26,4 @@ public abstract class ss7 {
         }
     }
 
-    public static js7 a(Object obj, Object obj2) {
-        js7 js7Var = (js7) ((vi7) obj);
-        hs7 hs7Var = (hs7) js7Var.a(5);
-        hs7Var.a(js7Var);
-        vi7 vi7Var = (vi7) obj2;
-        if (hs7Var.a.getClass().isInstance(vi7Var)) {
-            hs7Var.a((js7) vi7Var);
-            return hs7Var.c();
-        }
-        bq2.j("mergeFrom(MessageLite) can only merge messages of the same type.");
-        return null;
-    }
-
-    public static int b(long j) {
-        return (int) (j ^ (j >>> 32));
-    }
 }

@@ -1,5 +1,7 @@
 package org.telegram.ui;
 
+import org.telegram.ui.Components.SharedMediaLayout;
+
 import static org.telegram.messenger.AndroidUtilities.dp;
 import static org.telegram.messenger.LocaleController.getCurrencyExpDivider;
 import static org.telegram.messenger.LocaleController.getString;
@@ -2882,10 +2884,5 @@ public static void h(org.telegram.ui.PremiumPreviewFragment p0, android.view.Vie
         } catch (Exception unused) {
         }
         ((LaunchActivity) baseFragment.getParentActivity()).getFireworksOverlay().start();
-    }
-
-
-public static void B(org.telegram.tgnet.TLObject p0, org.telegram.ui.ActionBar.BaseFragment p1, org.telegram.tgnet.TLRPC.TL_inputStorePaymentPremiumSubscription p2, org.telegram.ui.PremiumPreviewFragment.SubscriptionTier p3, org.telegram.ui.Opexgram.iw p4, int p5, org.telegram.tgnet.TLRPC.TL_error p6, org.telegram.tgnet.TLRPC.TL_payments_canPurchaseStore p7) {
-        org.telegram.ui.PremiumPreviewFragment.lambda$buyPremium$13(p0, p1, p2, p3, p4, p5, p6, p7);
     }
 }

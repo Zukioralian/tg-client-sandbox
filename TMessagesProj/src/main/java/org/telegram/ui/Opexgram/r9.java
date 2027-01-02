@@ -133,8 +133,7 @@ public final /* synthetic */ class r9 implements Runnable {
                 LocationController.D((Locale) obj4, (Location) obj3, i, (Locale) obj2, (LocationController.LocationFetchCallback) obj);
                 break;
             case 18:
-                LoginActivity.LoginPayView.s((LoginActivity.LoginPayView) obj4, (String) obj3, (String) obj2, (String) obj, i);
-                break;
+                throw new UnsupportedOperationException();
             case 19:
                 Pair pair = (Pair) obj3;
                 ((fl3) obj4).b.i.F(((Integer) pair.first).intValue(), (uk3) pair.second, (my2) obj2, (de3) obj, this.b);

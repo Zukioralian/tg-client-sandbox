@@ -34,11 +34,7 @@ public final class ie7 extends o87 {
                         ze7Var = queryLocalInterface instanceof ze7 ? (ze7) queryLocalInterface : new rr9(readStrongBinder, "com.google.android.gms.maps.model.internal.IMarkerDelegate", (byte) 6);
                     }
                     fq7.a(parcel);
-                    x01 x01Var = (x01) obj;
-                    lambda$setOnMarkerClickListener$1 = ((GoogleMapsProvider.GoogleMapImpl) x01Var.b).lambda$setOnMarkerClickListener$1((IMapsProvider.OnMarkerClickListener) x01Var.c, new m63(ze7Var));
-                    parcel2.writeNoException();
-                    parcel2.writeInt(lambda$setOnMarkerClickListener$1 ? 1 : 0);
-                    break;
+                    throw new UnsupportedOperationException();
                 }
                 break;
             case 1:
@@ -58,10 +54,7 @@ public final class ie7 extends o87 {
                         uf8Var = queryLocalInterface2 instanceof uf8 ? (uf8) queryLocalInterface2 : new uf8(readStrongBinder2, "com.google.android.gms.maps.internal.IGoogleMapDelegate", (byte) 6);
                     }
                     fq7.a(parcel);
-                    u82 u82Var = (u82) ((s54) obj);
-                    u82Var.a.lambda$getMapAsync$0(u82Var.b, new t82(uf8Var));
-                    parcel2.writeNoException();
-                    break;
+                    throw new UnsupportedOperationException();
                 }
                 break;
             case 3:
@@ -84,9 +77,7 @@ public final class ie7 extends o87 {
                 if (i == 1) {
                     int readInt = parcel.readInt();
                     fq7.a(parcel);
-                    GoogleMapsProvider.GoogleMapImpl.lambda$setOnCameraMoveStartedListener$0((IMapsProvider.OnCameraMoveStartedListener) ((rr1) obj).b, readInt);
-                    parcel2.writeNoException();
-                    break;
+                    throw new UnsupportedOperationException();
                 }
                 break;
             case 6:

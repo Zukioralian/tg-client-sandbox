@@ -149,8 +149,7 @@ public final /* synthetic */ class gb2 implements View.OnClickListener {
                 PhotoViewerCoverEditor.a((PhotoViewerCoverEditor) obj3, (Context) obj2, (Theme.ResourcesProvider) obj, view);
                 break;
             case PushListenerController.PUSH_TYPE_HUAWEI /* 13 */:
-                ProfileGiftsContainer.Page.o((ProfileGiftsContainer.Page) obj3, (ItemOptions) obj2, (TL_stars.SavedStarGift) obj, view);
-                break;
+                throw new UnsupportedOperationException();
             case 14:
                 RichCommandSuggestions.a((RichCommandSuggestions) obj3, (RichTextCell) obj2, (RichCommand) obj, view);
                 break;

@@ -379,7 +379,7 @@ public final class vk2 implements sk2 {
                                         }
                                         if (i16 < mf1Var.c()) {
                                             this.f = i15;
-                                            uk2Var = ce6Var3;
+                                            uk2Var = null;
                                         } else {
                                             String substring4 = i15 == 0 ? "\n" : this.e.substring(i15 - 1, i15);
                                             char g3 = g();
@@ -399,7 +399,7 @@ public final class vk2 implements sk2 {
                                                     z2 = i19 != 0;
                                                 } else {
                                                     z3 = true;
-                                                    z2 = i19;
+                                                    z2 = i19 != 0;
                                                 }
                                             } else {
                                                 int i20 = (i17 == 0 || g != mf1Var.e()) ? i4 : 1;
@@ -410,7 +410,7 @@ public final class vk2 implements sk2 {
                                             this.f = i15;
                                             uk2Var = new uk2(i16, z2, z3);
                                         }
-                                        if (uk2Var != 0) {
+                                        if (uk2Var != null) {
                                             int i22 = uk2Var.a;
                                             int i23 = i15 + i22;
                                             this.f = i23;
@@ -497,10 +497,10 @@ public final class vk2 implements sk2 {
                                     if (d6 != null) {
                                         tg2 tg2Var = new tg2();
                                         tg2Var.f = d6;
-                                        ce6Var2 = tg2Var;
-                                        n14Var2 = ce6Var2;
+                                        n14Var2 = tg2Var;
+                                    } else {
+                                        n14Var2 = null;
                                     }
-                                    n14Var2 = null;
                                 }
                             }
                         }

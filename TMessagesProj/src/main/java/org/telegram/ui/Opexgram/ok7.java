@@ -167,10 +167,17 @@ public abstract class ok7 {
         i4 = i6;
         int e22 = j33Var.e(8);
         int i92 = 0;
-        while (i10 < i) {
+        for (int i10 = 0; i10 < i; i10++) {
+            if (j33Var.d()) {
+                i92 += 88;
+            }
+            if (j33Var.d()) {
+                i92 += 8;
+            }
         }
         j33Var.k(i92);
         if (i > 0) {
+            j33Var.k((8 - i) << 1);
         }
         return new iy3(i2, i3, z2, iArr, i4, e22);
     }
@@ -849,7 +856,7 @@ public abstract class ok7 {
             int i34 = 0;
             if (d9) {
                 while (i34 < i27) {
-                    iArr14[i33][i34] = (iArr15[i33] & ((1 << iArr[r31]) - 1)) >> iArr[i34];
+                    iArr14[i33][i34] = (iArr15[i33] & ((1 << iArr[i34 + 1]) - 1)) >> iArr[i34];
                     i34++;
                 }
             } else {

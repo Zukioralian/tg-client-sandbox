@@ -350,7 +350,7 @@ public static void i(org.telegram.messenger.simbinding.SimBindController p0, int
                 diagEvent.background_seconds = Math.min(31536000, i);
                 diagEvent.flags |= 4;
             }
-            if (((BaseController) this).currentAccount == UserConfig.selectedAccount) {
+            if (this.currentAccount == UserConfig.selectedAccount) {
                 diagEvent.ui_event = "main_shown";
             }
             this.diagnostics.add(diagEvent);

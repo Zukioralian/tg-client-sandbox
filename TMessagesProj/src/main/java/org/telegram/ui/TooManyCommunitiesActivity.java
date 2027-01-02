@@ -1,4 +1,6 @@
 package org.telegram.ui;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Opexgram.h76;
 
 import org.telegram.messenger.FileLog;
 import android.animation.Animator;

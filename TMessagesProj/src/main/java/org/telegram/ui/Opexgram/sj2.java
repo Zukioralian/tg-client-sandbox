@@ -174,7 +174,7 @@ public abstract class sj2 extends mj2 implements List, RandomAccess {
     }
 
     @Override // java.util.Collection, java.lang.Iterable, java.util.List
-    public final Iterator iterator() {
+    public Iterator iterator() {
         return n();
     }
 
@@ -195,7 +195,7 @@ public abstract class sj2 extends mj2 implements List, RandomAccess {
 
     @Override // java.util.List
     /* renamed from: s, reason: merged with bridge method [inline-methods] */
-    public final qj2 listIterator(int i) {
+    public qj2 listIterator(int i) {
         return s(i);
     }
 

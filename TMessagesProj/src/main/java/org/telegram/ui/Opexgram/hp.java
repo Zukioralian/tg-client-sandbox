@@ -28,8 +28,7 @@ public final /* synthetic */ class hp implements lx2, m01, NativeLifecycleLock.N
             case 4:
                 return MediaStream.k(this.b, j);
             case 5:
-                lambda$setTrack$0 = RtpSender.lambda$setTrack$0(this.b, j);
-                return lambda$setTrack$0;
+                throw new UnsupportedOperationException();
             default:
                 return TimestampAligner.b(this.b, j);
         }

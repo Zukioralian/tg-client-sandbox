@@ -31,8 +31,7 @@ public final /* synthetic */ class u40 implements gm1 {
                 ((Bulletin) obj).lambda$show$1(im1Var, z, f, f2);
                 break;
             case 1:
-                Bulletin.Layout.SpringTransition.lambda$animateExit$2((Runnable) obj, im1Var, z, f, f2);
-                break;
+                throw new UnsupportedOperationException();
             case 2:
                 CameraScanActivity.o((CameraScanActivity) obj, im1Var, z, f, f2);
                 break;
@@ -66,8 +65,7 @@ public final /* synthetic */ class u40 implements gm1 {
                 }
                 break;
             case Instance.NET_TYPE_OTHER_LOW_SPEED /* 9 */:
-                PhotoViewer.CaptionScrollView.j((PhotoViewer.CaptionScrollView) obj, im1Var, z, f, f2);
-                break;
+                throw new UnsupportedOperationException();
             case 10:
                 ((SenderSelectPopup) obj).lambda$startDismissAnimation$9(im1Var, z, f, f2);
                 break;

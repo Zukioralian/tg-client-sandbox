@@ -5631,7 +5631,7 @@ public static void C(org.telegram.ui.Stories.StoriesController p0, long p1) {
         if (tL_premium_boostsStatus == null) {
             callback.run(Boolean.FALSE);
         } else {
-            messagesController.getBoostsController().userCanBoostChannel(j, tL_premium_boostsStatus, new yn0((Object) this, (Object) callback, j, (Object) tL_premium_boostsStatus, (byte) 8));
+            messagesController.getBoostsController().userCanBoostChannel(j, tL_premium_boostsStatus, canApplyBoost -> lambda$canSendStoryFor$31(callback, j, tL_premium_boostsStatus, canApplyBoost));
             callback.run(Boolean.FALSE);
         }
     }

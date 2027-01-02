@@ -18,7 +18,7 @@ import java.io.IOException;
 import java.util.Collections;
 import java.util.TreeMap;
 
-public final class wv3 implements qy2, WindowInsetsProvider, jl1, g44, pu0, uw6, zs1, com.google.android.gms.tasks.Continuation {
+public final class wv3 implements qy2, WindowInsetsProvider, jl1, g44, pu0, uw6, zs1, com.google.android.gms.tasks.Continuation, OnFailureListener, wm6 {
     public static final wv3 b = new wv3((byte) 1);
     public static final wv3 c = new wv3((byte) 2);
     public static final wv3 d = new wv3((byte) 3);
@@ -32,6 +32,21 @@ public final class wv3 implements qy2, WindowInsetsProvider, jl1, g44, pu0, uw6,
     public static final wv3 s = new wv3((byte) 11);
     public static final wv3 t = new wv3((byte) 12);
     public static final wv3 w = new wv3((byte) 25);
+
+    @Override
+    public final Object apply(Object obj) {
+        return (byte[]) obj;
+    }
+
+    @Override
+    public final void onFailure(Exception exc) {
+        d4 d4Var = tv3.e;
+        if (Log.isLoggable(d4Var.b, 6)) {
+            String str = d4Var.c;
+            String msg = str != null ? str.concat("Error preloading model resource") : "Error preloading model resource";
+            Log.e("MobileVisionBase", msg, exc);
+        }
+    }
 
     @Override
     public Object then(com.google.android.gms.tasks.Task task) throws java.io.IOException {

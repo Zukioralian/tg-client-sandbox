@@ -80,7 +80,6 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.INavigationLayout;
 import org.telegram.ui.GroupCreateFinalActivity;
 import org.telegram.ui.Opexgram.n20;
-import org.telegram.ui.Opexgram.v9;
 
 public class ChatLinkActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
     public static void p(ChatLinkActivity owner, android.view.View view, int position) {

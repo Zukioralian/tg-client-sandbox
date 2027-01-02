@@ -5401,9 +5401,6 @@ public static void r0(org.telegram.ui.Wallet.WalletActivity p0, android.content.
     }
 
 
-public static void b1(android.widget.LinearLayout p0, android.widget.TextView p1, android.widget.TextView p2, org.telegram.ui.Wallet.NewBottomSheet[] p3, org.telegram.ui.ActionBar.Theme.ResourcesProvider p4, int p5, org.telegram.ui.Components.TableView p6, org.telegram.messenger.Utilities.Callback3 p7, android.content.Context p8, android.widget.TextView[] p9, android.text.SpannableString[] p10, org.telegram.tgnet.tl.TL_wallet.walletTransaction p11) {
-        org.telegram.ui.Wallet.WalletActivity.lambda$createTransactionSheetContent$87(p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11);
-    }
 
 
 
@@ -5411,7 +5408,7 @@ public static void b1(android.widget.LinearLayout p0, android.widget.TextView p1
     /* JADX INFO: Access modifiers changed from: private */
     /* JADX WARN: Multi-variable type inference failed */
     public /* synthetic */ void lambda$createView$16(Context context, SimpleActionBarMenuItem simpleActionBarMenuItem, View view) {
-        GramWallet gramWallet = GramWallet.getInstance(((BaseFragment) this).currentAccount);
+        GramWallet gramWallet = GramWallet.getInstance(this.currentAccount);
         final byte b = 1;
         final ItemOptions makeOptions = ItemOptions.makeOptions(this, view, true);
         makeOptions.translate(0.0f, -AndroidUtilities.dp(48.0f));
@@ -5430,7 +5427,7 @@ public static void b1(android.widget.LinearLayout p0, android.widget.TextView p1
         ActionBarMenuSubItem last = makeOptions.add(R.drawable.wallet_globe, LocaleController.getString(R.string.WalletCurrency), new tx6(ky6Var, makeOptions, makeSwipeback, (byte) 4)).getLast();
         String currencyTitle = gramWallet.currencies.getCurrencyTitle();
         boolean isEmpty = TextUtils.isEmpty(currencyTitle);
-        String str = currencyTitle;
+        CharSequence str = currencyTitle;
         if (isEmpty) {
             last.setSubtext("USD");
             SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(LocaleController.getString(R.string.Loading));
@@ -5544,8 +5541,8 @@ public static void b1(android.widget.LinearLayout p0, android.widget.TextView p1
         if (simpleMenuOverlay != null) {
             simpleMenuOverlay.setOutlineProvider(null);
             simpleMenuOverlay.setTranslationZ(AndroidUtilities.dp(20.0f));
-            if ((makeOptions.getLayout() instanceof ActionBarPopupWindow.ActionBarPopupWindowLayout) && ((BaseFragment) this).simpleActionBar.openMenu(simpleActionBarMenuItem, makeOptions.getLayout())) {
-                makeOptions.setOnDismiss(new k30(simpleMenuOverlay, (byte) 3));
+            if ((makeOptions.getLayout() instanceof ActionBarPopupWindow.ActionBarPopupWindowLayout) && this.simpleActionBar.openMenu(simpleActionBarMenuItem, (ActionBarPopupWindow.ActionBarPopupWindowLayout) makeOptions.getLayout())) {
+                makeOptions.setOnDismiss(() -> simpleMenuOverlay.close(true));
                 simpleMenuOverlay.setOnClosed(new Runnable() { // from class: v07
                     public final /* synthetic */ WalletActivity _self = WalletActivity.this;
 
@@ -5591,9 +5588,6 @@ public static void b1(android.widget.LinearLayout p0, android.widget.TextView p1
     }
 
 
-public static void B0(java.lang.Runnable[] p0, android.widget.TextView[] p1, int p2, org.telegram.ui.ActionBar.Theme.ResourcesProvider p3, org.telegram.tgnet.tl.TL_wallet.walletTransaction p4, java.lang.String[] p5, boolean[] p6, byte[] p7) {
-        org.telegram.ui.Wallet.WalletActivity.lambda$createTransactionSheetContent$65(p0, p1, p2, p3, p4, p5, p6, p7);
-    }
 
 
 

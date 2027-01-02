@@ -1,4 +1,5 @@
 package org.telegram.ui.Stars;
+import org.telegram.ui.Opexgram.o16;
 
 import org.telegram.ui.Opexgram.s16;
 
@@ -5422,9 +5423,6 @@ public static void d(org.telegram.ui.Stars.StarsController p0, boolean p1, java.
     }
 
 
-public static void W1(org.telegram.ui.Stars.StarsController p0, boolean[] p1, org.telegram.messenger.MessageObject p2, org.telegram.tgnet.TLRPC.InputInvoice p3, org.telegram.tgnet.TLRPC.TL_payments_paymentFormStars p4, boolean[] p5, int p6, org.telegram.messenger.Utilities.Callback p7, org.telegram.messenger.Utilities.Callback p8) {
-        p0.lambda$openPaymentForm$68(p1, p2, p3, p4, p5, p6, p7, p8);
-    }
 
 
 

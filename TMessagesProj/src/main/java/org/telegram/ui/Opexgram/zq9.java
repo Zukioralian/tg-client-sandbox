@@ -67,7 +67,7 @@ public final class zq9 extends f82 {
             xuVar = (xu) this.W.remove(Long.valueOf(j));
         }
         if (xuVar != null) {
-            xuVar.a(new Status(i, null, null, null));
+            xuVar.a(new Status(i));
         }
     }
 
@@ -79,10 +79,10 @@ public final class zq9 extends f82 {
     public final void E() {
         CastDevice castDevice = this.G;
         vy8.i(castDevice, "device should not be null");
-        if (castDevice.c(ConnectionsManager.RequestFlagListenAfterCancel) || !castDevice.c(4) || castDevice.c(1)) {
+        if (castDevice.hasCapability(ConnectionsManager.RequestFlagListenAfterCancel) || !castDevice.hasCapability(4) || castDevice.hasCapability(1)) {
             return;
         }
-        "Chromecast Audio".equals(castDevice.e);
+        "Chromecast Audio".equals(castDevice.getModelName());
     }
 
     @Override // uu

@@ -99,7 +99,7 @@ public final class h16 extends View implements Theme.Colorable {
         textPaint3.setTypeface(AndroidUtilities.bold());
         paint.setStyle(Paint.Style.STROKE);
         paint.setStrokeWidth(AndroidUtilities.dpf2(1.5f));
-        this.p = context.getDrawable(R.drawable.star_small_inner).mutate();
+        this.p = context.getDrawable(org.telegram.messenger.R.drawable.star_small_inner).mutate();
         updateColors();
     }
 
@@ -328,7 +328,7 @@ public final class h16 extends View implements Theme.Colorable {
                                 f16 = f21;
                             } else {
                                 Paint paint6 = paint5;
-                                y = rq5.y(j, this.t[i15], max2, f20);
+                                y = rq5.y((float) j, (float) this.t[i15], max2, f20);
                                 paint6.setColor(this.x[i13]);
                                 int i16 = this.K;
                                 paint6.setAlpha((int) (((i16 < 0 || i16 == i13) ? f19 : 0.18f * f19) * 255.0f));

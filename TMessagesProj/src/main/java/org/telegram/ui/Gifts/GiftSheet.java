@@ -1,4 +1,5 @@
 package org.telegram.ui.Gifts;
+import org.telegram.ui.ActionBar.BottomSheet;
 
 import static android.view.View.IMPORTANT_FOR_ACCESSIBILITY_NO;
 import static org.telegram.messenger.AndroidUtilities.dp;
@@ -3965,7 +3966,12 @@ public static void K0(org.telegram.ui.Gifts.GiftSheet p0, org.telegram.messenger
         TLRPC.DisallowedGiftsSettings disallowedGiftsSettings;
         TLRPC.DisallowedGiftsSettings disallowedGiftsSettings2;
         long j = this.dialogId;
-        e72 e72Var = new e72(this, callback, (byte) 2);
+        Runnable e72Var = () -> {
+            if (callback != null) {
+                callback.run(Boolean.FALSE);
+            }
+            dismiss();
+        };
         boolean z2 = starGift.limited;
         boolean z3 = z2 && (disallowedGiftsSettings2 = this.userSettings) != null && disallowedGiftsSettings2.disallow_limited_stargifts;
         if (z2 && (disallowedGiftsSettings = this.userSettings) != null && disallowedGiftsSettings.disallow_unique_stargifts) {
@@ -3985,7 +3991,7 @@ public static void K0(org.telegram.ui.Gifts.GiftSheet p0, org.telegram.messenger
             @Override // org.telegram.ui.Gifts.SendGiftSheet
             public BulletinFactory getParentBulletinFactory() {
                 GiftSheet giftSheet2 = GiftSheet.this;
-                return BulletinFactory.of(((BottomSheet) giftSheet2).container, ((BottomSheet) giftSheet2).resourcesProvider);
+                return BulletinFactory.of(giftSheet2.container, giftSheet2.resourcesProvider);
             }
         }.show();
     }

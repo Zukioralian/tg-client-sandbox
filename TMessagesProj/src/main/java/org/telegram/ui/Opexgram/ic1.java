@@ -27,7 +27,7 @@ public final class ic1 implements bg2 {
             kc1Var.getClass();
             eg2 eg2Var = kc1Var.a;
             int size = eg2Var.b.size();
-            tr6 it = ek2.q(eg2Var.b.values()).iterator();
+            java.util.Iterator it = ek2.q(eg2Var.b.values()).iterator();
             int i = 0;
             while (it.hasNext()) {
                 if (lc1Var.g((Uri) it.next(), elapsedRealtime)) {

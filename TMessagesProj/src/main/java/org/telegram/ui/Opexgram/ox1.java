@@ -77,6 +77,7 @@ public final class ox1 implements px1 {
     }
 
     public final synchronized void b(tr trVar, tr trVar2) {
+        boolean r2 = false;
         boolean z = trVar2.b == 4;
         String str = trVar2.a;
         if (z && !TextUtils.isEmpty(str)) {
@@ -90,11 +91,11 @@ public final class ox1 implements px1 {
             Iterator it = this.j.iterator();
             while (it.hasNext()) {
                 FirebaseMessaging firebaseMessaging = ((sx1) it.next()).a;
-                if (firebaseMessaging.d() != null) {
+                if (firebaseMessaging != null) {
                     if (Log.isLoggable("FirebaseMessaging", 3)) {
                         Log.d("FirebaseMessaging", "FID Change detected! Triggering re-sync");
                     }
-                    firebaseMessaging.h();
+                    firebaseMessaging.getToken();
                 }
             }
         }

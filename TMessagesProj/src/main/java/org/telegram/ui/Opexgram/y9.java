@@ -36,6 +36,11 @@ import org.telegram.ui.SessionsActivity;
 import org.telegram.ui.StickersActivity;
 
 public final /* synthetic */ class y9 implements AlertDialog.OnButtonClickListener, DictationAsr.Session.Listener, FeedTelemetry.Outbox.Done, m01, AlertsCreator.DatePickerDelegate, MultiLayoutTypingAnimator.Renderer, Utilities.Callback3Return, xb6, NativeInstance.PayloadCallback {
+    @Override // org.telegram.ui.Components.AlertsCreator.DatePickerDelegate
+    public final void didSelectDate(int year, int month, int dayOfMonth) {
+        throw new AbstractMethodError();
+    }
+
     public final /* synthetic */ byte a;
     public final /* synthetic */ int b;
     public final /* synthetic */ Object c;

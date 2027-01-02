@@ -1,4 +1,5 @@
 package org.telegram.ui;
+import org.telegram.ui.ActionBar.BottomSheet;
 
 import static org.telegram.messenger.AndroidUtilities.dp;
 import static org.telegram.messenger.LocaleController.formatString;

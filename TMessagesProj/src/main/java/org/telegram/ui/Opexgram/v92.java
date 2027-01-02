@@ -72,11 +72,9 @@ public final /* synthetic */ class v92 implements Runnable {
                 LPhotoPaintView.A0((LPhotoPaintView) obj, i);
                 break;
             case 7:
-                LoginActivity.LoginActivityEmailCodeView.n((LoginActivity.LoginActivityEmailCodeView) obj, i);
-                break;
+                throw new UnsupportedOperationException();
             case 8:
-                LoginActivity.LoginActivitySmsView.D((LoginActivity.LoginActivitySmsView) obj, i);
-                break;
+                throw new UnsupportedOperationException();
             case 9:
                 MediaController.lambda$saveFile$46((AlertDialog) obj, i);
                 break;

@@ -749,7 +749,30 @@ public static void h(android.view.View p0) {
 
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void lambda$handleIntent$7(AlertDialog alertDialog, int i, TL_account.authorizationForm authorizationform, TL_account.getAuthorizationForm getauthorizationform, String str, String str2, TLObject tLObject, TLRPC.TL_error tL_error) {
-        AndroidUtilities.runOnUIThread(new yx(this, alertDialog, tLObject, i, authorizationform, getauthorizationform, str, str2));
+        AndroidUtilities.runOnUIThread(() -> {
+            try {
+                alertDialog.dismiss();
+            } catch (Exception e) {
+                FileLog.e(e);
+            }
+            if (tLObject != null) {
+                MessagesController.getInstance(i).putUsers(authorizationform.users, false);
+                PassportActivity passportActivity = new PassportActivity(5, getauthorizationform.bot_id, getauthorizationform.scope, getauthorizationform.public_key, str, str2, (String) null, authorizationform, (TL_account.Password) tLObject);
+                passportActivity.setNeedActivityResult(true);
+                if (AndroidUtilities.isTablet()) {
+                    this.layersActionBarLayout.addFragmentToStack(passportActivity);
+                } else {
+                    this.actionBarLayout.addFragmentToStack(passportActivity);
+                }
+                if (!AndroidUtilities.isTablet()) {
+                    this.backgroundTablet.setVisibility(8);
+                }
+                this.actionBarLayout.showLastFragment();
+                if (AndroidUtilities.isTablet()) {
+                    this.layersActionBarLayout.showLastFragment();
+                }
+            }
+        });
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -760,10 +783,5 @@ public static void h(android.view.View p0) {
         } else {
             iArr[0] = ConnectionsManager.getInstance(i).sendRequest(new TL_account.getPassword(), new v70(this, alertDialog, i, authorizationform, getauthorizationform, str, str2, (byte) 2));
         }
-    }
-
-
-public static void j(org.telegram.ui.ExternalActionActivity p0, org.telegram.ui.ActionBar.AlertDialog p1, org.telegram.tgnet.TLObject p2, int p3, org.telegram.tgnet.tl.TL_account.authorizationForm p4, org.telegram.tgnet.tl.TL_account.getAuthorizationForm p5, java.lang.String p6, java.lang.String p7) {
-        p0.lambda$handleIntent$6(p1, p2, p3, p4, p5, p6, p7);
     }
 }

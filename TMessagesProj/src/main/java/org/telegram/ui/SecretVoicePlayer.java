@@ -921,7 +921,4 @@ public class SecretVoicePlayer extends Dialog {
     }
 
 
-public static void b(org.telegram.ui.SecretVoicePlayer p0, android.animation.ValueAnimator p1) {
-        p0.lambda$animateOpenTo$10(p1);
-    }
 }

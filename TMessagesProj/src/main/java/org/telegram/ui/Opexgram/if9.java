@@ -60,6 +60,7 @@ public final class if9 implements hr7 {
     };
 
     public static final if9 b = h[0];
+    public static final if9 NO_ERROR = b;
     public static final if9 c = h[27];
     public static final if9 d = h[28];
     public static final if9 e = h[29];

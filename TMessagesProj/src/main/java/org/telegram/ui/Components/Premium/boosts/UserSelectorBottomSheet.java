@@ -1,4 +1,5 @@
 package org.telegram.ui.Components.Premium.boosts;
+import org.telegram.ui.ActionBar.BottomSheet;
 
 import static org.telegram.messenger.AndroidUtilities.dp;
 import static org.telegram.messenger.LocaleController.formatPluralString;
@@ -1330,80 +1331,70 @@ public static void n0(org.telegram.ui.Components.Premium.boosts.UserSelectorBott
             } else {
                 j = -chat.id;
             }
-            long j2 = j;
-            if (i == 1) {
-                SelectorSearchCell selectorSearchCell = this.searchField;
-                if (selectorSearchCell != null) {
-                    AndroidUtilities.hideKeyboard(selectorSearchCell.getEditText());
+            long id = j;
+            if (i == TYPE_STARS) {
+                if (this.searchField != null) {
+                    AndroidUtilities.hideKeyboard(this.searchField.getEditText());
                 }
-                StarsIntroActivity.GiftStarsSheet giftStarsSheet = new StarsIntroActivity.GiftStarsSheet(getContext(), resourcesProvider, user, new ss6(this, (byte) 12));
+                StarsIntroActivity.GiftStarsSheet sheet = new StarsIntroActivity.GiftStarsSheet(getContext(), resourcesProvider, user, this::dismiss);
                 if (!AndroidUtilities.isTablet()) {
-                    giftStarsSheet.makeAttached(((BottomSheet) this).attachedFragment);
+                    sheet.makeAttached(this.attachedFragment);
                 }
-                giftStarsSheet.show();
+                sheet.show();
                 return;
             }
-            if (i != 0) {
-                byte b = 2;
-                if (i != 2) {
-                    if (i == 4) {
-                        boolean isEmpty = this.selectedIds.isEmpty();
-                        HashSet<Long> hashSet = this.selectedIds;
-                        if (isEmpty) {
-                            hashSet.add(Long.valueOf(j2));
-                            Utilities.Callback2<Boolean, HashSet<Long>> callback2 = this.onUsersSelectedListener;
-                            if (callback2 != null) {
-                                CheckBox2 checkBox2 = this.videoCheckbox;
-                                callback2.run(Boolean.valueOf(checkBox2 != null && checkBox2.isChecked()), this.selectedIds);
-                                this.onUsersSelectedListener = null;
-                            }
-                            dismiss();
-                            return;
-                        }
-                        if (hashSet.isEmpty()) {
-                            z = false;
-                            contains = this.selectedIds.contains(Long.valueOf(j2));
-                            HashSet<Long> hashSet2 = this.selectedIds;
-                            if (contains) {
-                                hashSet2.add(Long.valueOf(j2));
-                                this.allSelectedObjects.put(Long.valueOf(j2), user);
-                            } else {
-                                hashSet2.remove(Long.valueOf(j2));
-                            }
-                            if (this.selectedIds.size() != getLimit() + 1) {
-                                this.selectedIds.remove(Long.valueOf(j2));
-                                showMaximumUsersToast();
-                                return;
-                            }
-                            boolean z2 = (i == 4 && this.selectedIds.isEmpty()) ? false : true;
-                            if (z != z2) {
-                                this.buttonContainer.setVisibility(0);
-                                this.buttonContainer.animate().alpha(z2 ? 1.0f : 0.0f).translationY(z2 ? 0.0f : AndroidUtilities.dp(12.0f)).setInterpolator(CubicBezierInterpolator.EASE_OUT_QUINT).setDuration(320L).withEndAction(!z2 ? new ss6(this, r2 ? (byte) 1 : (byte) 0) : null).start();
-                                this.selectorAdapter.setCallButtonsVisible(!z2);
-                            }
-                            checkEditTextHint();
-                            this.searchField.updateSpans(true, this.selectedIds, new ss6(this, b), null);
-                            updateList(true, true);
-                            clearSearchAfterSelect();
-                            return;
-                        }
-                    }
-                    z = true;
-                    contains = this.selectedIds.contains(Long.valueOf(j2));
-                    HashSet<Long> hashSet22 = this.selectedIds;
-                    if (contains) {
-                    }
-                    if (this.selectedIds.size() != getLimit() + 1) {
-                    }
+            if (i == TYPE_PREMIUM || i == TYPE_STAR_GIFT) {
+                if (UserObject.areGiftsDisabled(id)) {
+                    BulletinFactory.of(this.container, resourcesProvider).createSimpleBulletin(R.raw.error, AndroidUtilities.replaceTags(LocaleController.formatString(R.string.UserDisallowedGifts, DialogObject.getShortName(id)))).show();
+                    return;
                 }
-            }
-            if (UserObject.areGiftsDisabled(j2)) {
-                BulletinFactory.of(((BottomSheet) this).container, resourcesProvider).createSimpleBulletin(R.raw.error, AndroidUtilities.replaceTags(LocaleController.formatString(R.string.UserDisallowedGifts, new Object[]{DialogObject.getShortName(j2)}))).show();
+                List<TLRPC.TL_premiumGiftCodeOption> options = BoostRepository.filterGiftOptions(this.paymentOptions, 1);
+                options = BoostRepository.filterGiftOptionsByBilling(options);
+                new GiftSheet(getContext(), i2, id, options, this::dismiss)
+                        .setBirthday(this.birthdays != null && this.birthdays.contains(id))
+                        .show();
                 return;
             }
-            GiftSheet giftSheet = new GiftSheet(getContext(), i2, j2, BoostRepository.filterGiftOptionsByBilling(BoostRepository.filterGiftOptions(this.paymentOptions, 1)), new ts6(this, r2 ? (byte) 1 : (byte) 0));
-            BirthdayController.BirthdayState birthdayState = this.birthdays;
-            giftSheet.setBirthday(birthdayState != null && birthdayState.contains(j2)).show();
+            if (i == TYPE_CALL && this.selectedIds.isEmpty()) {
+                this.selectedIds.add(id);
+                if (this.onUsersSelectedListener != null) {
+                    this.onUsersSelectedListener.run(this.videoCheckbox != null && this.videoCheckbox.isChecked(), this.selectedIds);
+                    this.onUsersSelectedListener = null;
+                }
+                dismiss();
+                return;
+            }
+            final boolean wasButtonVisible = i != TYPE_CALL || !this.selectedIds.isEmpty();
+            if (this.selectedIds.contains(id)) {
+                this.selectedIds.remove(id);
+            } else {
+                this.selectedIds.add(id);
+                this.allSelectedObjects.put(id, user);
+            }
+            if (this.selectedIds.size() == getLimit() + 1) {
+                this.selectedIds.remove(id);
+                showMaximumUsersToast();
+                return;
+            }
+            final boolean isButtonVisible = i != TYPE_CALL || !this.selectedIds.isEmpty();
+            if (wasButtonVisible != isButtonVisible) {
+                this.buttonContainer.setVisibility(View.VISIBLE);
+                this.buttonContainer.animate()
+                        .alpha(isButtonVisible ? 1.0f : 0.0f)
+                        .translationY(isButtonVisible ? 0 : dp(12))
+                        .setInterpolator(CubicBezierInterpolator.EASE_OUT_QUINT)
+                        .setDuration(320)
+                        .withEndAction(!isButtonVisible ? () -> this.buttonContainer.setVisibility(View.GONE) : null)
+                        .start();
+                this.selectorAdapter.setCallButtonsVisible(!isButtonVisible);
+            }
+            checkEditTextHint();
+            this.searchField.updateSpans(true, this.selectedIds, () -> {
+                checkEditTextHint();
+                updateList(true, false);
+            }, null);
+            updateList(true, true);
+            clearSearchAfterSelect();
         }
     }
 }

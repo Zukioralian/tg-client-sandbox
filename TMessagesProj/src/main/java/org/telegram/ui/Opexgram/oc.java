@@ -82,8 +82,7 @@ public final /* synthetic */ class oc implements View.OnClickListener {
                 ((LoginActivity.LoginPayView) obj5).lambda$setParams$25((n15) obj4, (TLRPC.TL_inputStorePaymentAuthCode) obj3, (String) obj2, (TLRPC.TL_payments_canPurchaseStore) obj, view);
                 break;
             case 8:
-                OAuthSheet.lambda$handle$6((BottomSheet) obj5, (FrameLayout) obj4, (ArrayList) obj3, (int[]) obj2, (e44) obj, view);
-                break;
+                throw new UnsupportedOperationException();
             case 9:
                 ((PeerStoriesView) obj5).lambda$new$8((Theme.ResourcesProvider) obj4, (StoryViewer) obj3, (Context) obj2, (PeerStoriesView.SharedResources) obj, view);
                 break;

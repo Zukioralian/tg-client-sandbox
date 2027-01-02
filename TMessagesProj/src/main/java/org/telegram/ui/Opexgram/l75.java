@@ -7,7 +7,7 @@ public final class l75 extends GridLayoutManagerFixed {
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public l75(r75 r75Var) {
-        super(r75Var, 1000, 1, true);
+        super(r75Var.getContext(), 1000, 1, true);
         this.a = r75Var;
     }
 

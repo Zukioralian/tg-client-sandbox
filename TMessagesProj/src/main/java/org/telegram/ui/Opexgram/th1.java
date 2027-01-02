@@ -44,8 +44,7 @@ public final /* synthetic */ class th1 implements RequestDelegate {
                 ((SendMessagesHelper) obj2).lambda$performSendDelayedMessage$53((SendMessagesHelper.DelayedMessage) obj, this.d, this.b, tLObject, tL_error);
                 break;
             case 3:
-                ((StarsController.GiftsList) obj2).lambda$load$1((int[]) obj, this.b, this.d, tLObject, tL_error);
-                break;
+                throw new UnsupportedOperationException();
             default:
                 ((VoIPService) obj2).lambda$startConferenceGroupCall$57(this.b, this.d, (String) obj, tLObject, tL_error);
                 break;

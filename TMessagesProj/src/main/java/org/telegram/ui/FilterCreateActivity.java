@@ -132,7 +132,6 @@ import org.telegram.ui.FilterCreateActivity;
 import org.telegram.ui.PeerColorActivity;
 import org.telegram.ui.Opexgram.iw1;
 import org.telegram.ui.Opexgram.nb;
-import org.telegram.ui.Opexgram.v9;
 
 public class FilterCreateActivity extends BaseFragment {
     public static void w(FilterCreateActivity owner, android.view.View view, int position) {

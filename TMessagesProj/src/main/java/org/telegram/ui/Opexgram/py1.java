@@ -139,7 +139,6 @@ public final /* synthetic */ class py1 implements Runnable {
                 InviteMembersBottomSheet.q0((InviteMembersBottomSheet) obj2, (EditTextBoldCursor) obj);
                 break;
             case 22:
-                int i = JobInfoSchedulerService.a;
                 ((JobInfoSchedulerService) obj2).jobFinished((JobParameters) obj, false);
                 break;
             case 23:

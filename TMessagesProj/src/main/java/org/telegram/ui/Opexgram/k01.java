@@ -7,6 +7,9 @@ import java.util.HashMap;
 public final class k01 implements wh7 {
     public String a;
 
+    public k01() {
+    }
+
     public k01(String str) {
         this.a = str;
     }

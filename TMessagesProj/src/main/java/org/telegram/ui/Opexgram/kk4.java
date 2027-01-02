@@ -36,9 +36,8 @@ public final class kk4 extends Dialog {
         AndroidUtilities.enableEdgeToEdge(getWindow());
         FrameLayout frameLayout = new FrameLayout(launchActivity);
         this.a = frameLayout;
-        be4 be4Var = new be4((byte) 3);
         WeakHashMap weakHashMap = mw6.a;
-        ew6.j(frameLayout, be4Var);
+        ew6.j(frameLayout, (v, insets) -> l77.b);
         di4 di4Var = new di4(this, launchActivity, str, (byte) 1);
         this.b = di4Var;
         di4Var.setDelegate(new xx3(this, (byte) 19));

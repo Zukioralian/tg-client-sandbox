@@ -4321,7 +4321,13 @@ public static void T(org.telegram.ui.Components.Paint.Views.LPhotoPaintView p0, 
                 public void onStopColorPipette() {
                     this.hasPipette = false;
                 }
-            }).setColorListener(new sq2(this, (byte) 1)).show();
+            }).setColorListener(num -> {
+                this.palette.selectColor(num.intValue());
+                this.palette.saveColors();
+                setNewColor(num.intValue());
+                this.colorsListView.setSelectedColorIndex(this.palette.getCurrentColorPosition());
+                this.colorsListView.getAdapter().notifyDataSetChanged();
+            }).show();
             return;
         }
         Runnable runnable = this.onDoneButtonClickedListener;

@@ -1688,8 +1688,15 @@ public class TopicsController extends BaseController {
         TLRPC.TL_messages_forumTopics tLRPC$TL_messages_forumTopics2 = (TLRPC.TL_messages_forumTopics) tLObject;
         getMessagesController().putUsers(tLRPC$TL_messages_forumTopics2.users, false);
         getMessagesController().putChats(tLRPC$TL_messages_forumTopics2.chats, false);
-        processTopics(j, tLRPC$TL_messages_forumTopics.topics, m33Var, false, 2, -1);
-        getMessagesStorage().saveTopics(-j, (List) this.topicsByChatId.f(j), true, true, getConnectionsManager().getCurrentTime());
+        LongSparseArray<TLRPC.Message> messagesMap = null;
+        if (m33Var != null) {
+            messagesMap = new LongSparseArray<>(m33Var.m());
+            for (int idx = 0; idx < m33Var.m(); idx++) {
+                messagesMap.put(m33Var.j(idx), (TLRPC.Message) m33Var.n(idx));
+            }
+        }
+        processTopics(j, tLRPC$TL_messages_forumTopics.topics, messagesMap, false, 2, -1);
+        getMessagesStorage().saveTopics(-j, this.topicsByChatId.get(j), true, true, getConnectionsManager().getCurrentTime());
         getMessagesStorage().putMessages(tLRPC$TL_messages_forumTopics.messages, false, true, false, 0, false, 0, 0L);
         if (runnable != null) {
             runnable.run();

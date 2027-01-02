@@ -773,7 +773,4 @@ public static void q(org.telegram.messenger.FactCheckController p0, org.telegram
     }
 
 
-public static void i(org.telegram.messenger.FactCheckController p0, long p1, java.util.ArrayList p2, java.util.HashMap p3, java.util.ArrayList p4) {
-        p0.lambda$loadMissing$3(p1, p2, p3, p4);
-    }
 }

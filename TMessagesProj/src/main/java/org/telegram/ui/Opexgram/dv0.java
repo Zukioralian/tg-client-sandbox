@@ -1989,7 +1989,8 @@ public abstract class dv0 {
     public static boolean e(t02 t02Var) {
         int i;
         if (Objects.equals(t02Var.t, "application/x-itut-t35")) {
-            for (byte[] bArr : t02Var.w) {
+            for (Object objB : t02Var.w) {
+                byte[] bArr = (byte[]) objB;
                 int length = bArr.length;
                 byte[] bArr2 = d;
                 if (length >= bArr2.length) {

@@ -498,7 +498,4 @@ public class StarReactionsOverlay extends View {
     }
 
 
-public static void d(org.telegram.ui.Stars.StarReactionsOverlay p0, android.animation.ValueAnimator p1) {
-        p0.lambda$focusTo$3(p1);
-    }
 }

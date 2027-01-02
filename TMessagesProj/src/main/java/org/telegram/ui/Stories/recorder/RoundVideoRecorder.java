@@ -322,7 +322,4 @@ public class RoundVideoRecorder extends FrameLayout {
     }
 
 
-public static void a(org.telegram.ui.Stories.recorder.RoundVideoRecorder p0, android.animation.ValueAnimator p1) {
-        p0.lambda$destroy$6(p1);
-    }
 }

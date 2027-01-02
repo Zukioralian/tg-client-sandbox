@@ -37,7 +37,7 @@ public final class rw extends jh6 {
         StringBuilder sb = new StringBuilder("<");
         sb.append(this.c);
         sb.append("::");
-        sb.append((r1 + this.d) - 1);
+        sb.append((this.c + this.d) - 1);
         sb.append('>');
         return sb.toString();
     }

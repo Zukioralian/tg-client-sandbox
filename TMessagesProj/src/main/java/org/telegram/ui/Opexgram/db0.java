@@ -395,7 +395,8 @@ public final class db0 extends gb0 {
                                     case 139:
                                         for (int i11 = 1; i11 <= 8; i11++) {
                                             if (cb0Var3.e()) {
-                                                bb0VarArr[8 - i11].d = !r1.d;
+                                                bb0 r1 = bb0VarArr[8 - i11];
+                                                r1.d = !r1.d;
                                             }
                                         }
                                         z = true;
@@ -652,16 +653,19 @@ public final class db0 extends gb0 {
                         int i42 = bb0Var2.h;
                         int i52 = bb0Var2.g;
                         if (z) {
+                            f = i42 / 209.0f;
+                            f2 = i52 / 74.0f;
+                        } else {
+                            f = i42 / 99.0f;
+                            f2 = i52 / 99.0f;
                         }
                         float f32 = (f * 0.9f) + 0.05f;
                         float f42 = (f2 * 0.9f) + 0.05f;
                         int i62 = bb0Var2.i;
                         int i72 = i62 / 3;
-                        if (i72 != 0) {
-                        }
+                        int i8 = i72 != 0 ? 0 : i72 == 1 ? 1 : 2;
                         int i92 = i62 % 3;
-                        if (i92 != 0) {
-                        }
+                        int i10 = i92 != 0 ? 0 : i92 == 1 ? 1 : 2;
                         int i112 = bb0Var2.n;
                         ab0Var = new ab0(spannableStringBuilder, alignment22, f42, i8, f32, i10, i112 == bb0.w, i112, bb0Var2.e);
                     }

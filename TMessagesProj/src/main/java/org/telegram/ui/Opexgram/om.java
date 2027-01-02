@@ -86,7 +86,7 @@ public abstract class om {
             qj2 qj2Var = sj2.b;
             return gb5.e;
         }
-        TreeSet treeSet = new TreeSet(Comparator.comparing(new nm((byte) 0).reversed()));
+        TreeSet treeSet = new TreeSet(Comparator.comparing(new nm((byte) 0)).reversed());
         Iterator it = list.iterator();
         while (it.hasNext()) {
             AudioDescriptor a = sl.a(it.next());

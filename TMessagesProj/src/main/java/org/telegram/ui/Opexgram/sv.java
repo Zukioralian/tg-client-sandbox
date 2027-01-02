@@ -16,15 +16,11 @@ public abstract class sv {
     }
 
     public static IntStream b(CharSequence charSequence) {
-        IntStream convert;
-        convert = IntStream.VivifiedWrapper.convert(charSequence.chars());
-        return convert;
+        return charSequence.chars();
     }
 
     public static IntStream c(CharSequence charSequence) {
-        IntStream convert;
-        convert = IntStream.VivifiedWrapper.convert(charSequence.codePoints());
-        return convert;
+        return charSequence.codePoints();
     }
 
     public static Context d(Context context) {

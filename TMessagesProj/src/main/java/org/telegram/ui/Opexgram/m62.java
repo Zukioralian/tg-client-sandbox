@@ -9,17 +9,17 @@ public final class m62 extends d51 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public m62(String str) {
-        super("androidx.credentials.TYPE_PUBLIC_KEY_CREDENTIAL", r2, r3, true, fp1.a);
+    private static Bundle makeOptionBundle(String str) {
         str.getClass();
         Bundle bundle = new Bundle();
         bundle.putString("androidx.credentials.BUNDLE_KEY_SUBTYPE", "androidx.credentials.BUNDLE_VALUE_SUBTYPE_GET_PUBLIC_KEY_CREDENTIAL_OPTION");
         bundle.putString("androidx.credentials.BUNDLE_KEY_REQUEST_JSON", str);
         bundle.putByteArray("androidx.credentials.BUNDLE_KEY_CLIENT_DATA_HASH", null);
-        Bundle bundle2 = new Bundle();
-        bundle2.putString("androidx.credentials.BUNDLE_KEY_SUBTYPE", "androidx.credentials.BUNDLE_VALUE_SUBTYPE_GET_PUBLIC_KEY_CREDENTIAL_OPTION");
-        bundle2.putString("androidx.credentials.BUNDLE_KEY_REQUEST_JSON", str);
-        bundle2.putByteArray("androidx.credentials.BUNDLE_KEY_CLIENT_DATA_HASH", null);
+        return bundle;
+    }
+
+    public m62(String str) {
+        super("androidx.credentials.TYPE_PUBLIC_KEY_CREDENTIAL", makeOptionBundle(str), makeOptionBundle(str), true, fp1.a);
         this.e = str;
         if (str.length() != 0) {
             try {

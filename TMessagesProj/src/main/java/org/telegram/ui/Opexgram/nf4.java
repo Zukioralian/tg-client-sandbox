@@ -13,7 +13,7 @@ public abstract class nf4 {
         View fragmentView = universalFragment.getFragmentView();
         ColorPickerBottomSheet colorPickerBottomSheet = new ColorPickerBottomSheet(context, universalFragment.getResourceProvider());
         colorPickerBottomSheet.setColor(i);
-        colorPickerBottomSheet.setColorListener(new yj(n01Var, (byte) 11));
+        colorPickerBottomSheet.setColorListener(c -> n01Var.accept(c));
         colorPickerBottomSheet.setPipetteDelegate(new mf4(fragmentView, n01Var));
         colorPickerBottomSheet.show();
     }

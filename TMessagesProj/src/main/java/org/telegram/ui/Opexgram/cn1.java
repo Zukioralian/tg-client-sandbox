@@ -50,25 +50,7 @@ public final /* synthetic */ class cn1 implements EglThread.ReleaseMonitor, s42,
 
     @Override // jy0
     public final Object b(ir5 ir5Var) {
-        px1 lambda$getComponents$0;
-        wx1 components$lambda$0;
-        switch (this.a) {
-            case 8:
-                return (ScheduledExecutorService) ExecutorsRegistrar.a.get();
-            case 9:
-                return (ScheduledExecutorService) ExecutorsRegistrar.c.get();
-            case 10:
-                return (ScheduledExecutorService) ExecutorsRegistrar.b.get();
-            case 11:
-                ut2 ut2Var = ExecutorsRegistrar.a;
-                return uq6.a;
-            case Maneuver.TYPE_FORK_LEFT /* 25 */:
-                lambda$getComponents$0 = FirebaseInstallationsRegistrar.lambda$getComponents$0(ir5Var);
-                return lambda$getComponents$0;
-            default:
-                components$lambda$0 = FirebasePhoneNumberVerificationRegistrar.getComponents$lambda$0(ir5Var);
-                return components$lambda$0;
-        }
+        throw new UnsupportedOperationException();
     }
 
     public final Bulletin c(BulletinFactory bulletinFactory) {
@@ -101,7 +83,7 @@ public final /* synthetic */ class cn1 implements EglThread.ReleaseMonitor, s42,
     }
 
     public final boolean onRelease(EglThread eglThread) {
-        return EglThread.b(eglThread);
+        throw new UnsupportedOperationException();
     }
 
     @Override // org.telegram.messenger.GenericProvider

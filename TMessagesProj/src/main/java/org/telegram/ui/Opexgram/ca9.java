@@ -56,6 +56,7 @@ public abstract class ca9 {
         }
         c = es6Var2;
         Class<?> cls7 = Byte.TYPE;
+        Throwable th = null;
         if (unsafe == null) {
             cls = cls5;
         } else {
@@ -65,8 +66,8 @@ public abstract class ca9 {
                 try {
                     cls3.getMethod("objectFieldOffset", Field.class);
                     cls3.getMethod("getLong", Object.class, cls);
-                } catch (Throwable th) {
-                    th = th;
+                } catch (Throwable th1) {
+                    th = th1;
                     Logger logger = Logger.getLogger(ca9.class.getName());
                     Level level = Level.WARNING;
                     String valueOf = String.valueOf(th);

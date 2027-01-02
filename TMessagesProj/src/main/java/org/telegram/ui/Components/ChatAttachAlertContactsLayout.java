@@ -1334,7 +1334,7 @@ public static void a(org.telegram.ui.Components.ChatAttachAlertContactsLayout.Sh
     }
 
     public /* synthetic */ boolean lambda$new$2(View view, int position) {
-        androidx.recyclerview.widget.i adapter = listView.getAdapter();
+        androidx.recyclerview.widget.RecyclerView.Adapter adapter = listView.getAdapter();
         Object item = adapter == searchAdapter ? searchAdapter.getItem(position) : listAdapter.getItem(position);
         if (item == null) {
             return false;

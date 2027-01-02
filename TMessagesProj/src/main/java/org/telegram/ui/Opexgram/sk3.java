@@ -42,8 +42,7 @@ public final /* synthetic */ class sk3 implements Runnable {
                 StarGiftSheet.lambda$depositWalletGift$188(j);
                 break;
             default:
-                StarsIntroActivity.GiftStarsSheet.lambda$onItemClick$3(j);
-                break;
+                throw new UnsupportedOperationException();
         }
     }
 }

@@ -43,7 +43,6 @@ import android.graphics.RectF;
 import android.util.Property;
 import org.telegram.ui.Opexgram.of4;
 import org.telegram.ui.Opexgram.uh4;
-import org.telegram.ui.Opexgram.v9;
 import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 

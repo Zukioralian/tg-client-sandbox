@@ -4,6 +4,7 @@
 // (Premium). The downloaded models (with the VAD and tinylid) can be deleted; betas can also delete the transcriptions
 // made on this device.
 package org.telegram.ui.Dictation;
+import org.telegram.ui.Components.BulletinFactory;
 
 import static org.telegram.messenger.AndroidUtilities.dp;
 import static org.telegram.messenger.AndroidUtilities.dpf2;

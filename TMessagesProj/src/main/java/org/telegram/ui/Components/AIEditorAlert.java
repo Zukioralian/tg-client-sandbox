@@ -708,7 +708,7 @@ public class AIEditorAlert extends BottomSheetWithRecyclerListView implements No
         ).show();
     }
 
-    private void selectStyle(TL_aicompose.AiComposeTone tone) {
+    public void selectStyle(TL_aicompose.AiComposeTone tone) {
         if (styleHint != null) {
             styleHint.hide();
         }

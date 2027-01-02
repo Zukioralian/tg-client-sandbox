@@ -107,8 +107,7 @@ public final /* synthetic */ class w70 implements RequestDelegate {
                 ((StickersAlert) obj5).lambda$showNameEnterAlert$42((EditTextBoldCursor) obj4, (TextView) obj3, (TextView) obj2, (int[]) obj, tLObject, tL_error);
                 break;
             default:
-                Weather.lambda$fetch$7((int[]) obj5, (MessagesController) obj4, (TLRPC.User[]) obj3, (v37) obj2, (Utilities.Callback) obj, tLObject, tL_error);
-                break;
+                throw new UnsupportedOperationException();
         }
     }
 

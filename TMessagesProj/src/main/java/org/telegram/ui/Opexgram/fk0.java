@@ -27,6 +27,11 @@ public final /* synthetic */ class fk0 implements AlertDialog.OnButtonClickListe
         this.b = chatAttachAlert;
     }
 
+    @Override // org.telegram.utils.glass.GlassEngine.CaptureSignatureWriter
+    public final void write(GlassEngine.GlassCaptureSignature out) {
+        throw new AbstractMethodError();
+    }
+
     public final void a(int i) {
         this.b.lambda$dismiss$77(i);
     }

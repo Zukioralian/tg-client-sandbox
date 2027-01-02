@@ -69,8 +69,7 @@ public final /* synthetic */ class gg0 implements Runnable {
                 ((StarsController) obj5).lambda$buyPremiumGift$116((boolean[]) obj4, this.b, this.e, (TLRPC.TL_textWithEntities) obj3, (Utilities.Callback2) obj2);
                 break;
             case 6:
-                ((StoriesUtilities.UserStoriesLoadOperation) obj5).lambda$load$2((TLObject) obj4, this.b, (View) obj, (StoriesUtilities.AvatarStoryParams) obj3, (MessagesController) obj2);
-                break;
+                throw new UnsupportedOperationException();
             default:
                 ((TopicsController) obj5).lambda$reloadTopics$14((TLObject) obj4, this.b, (TLRPC.TL_messages_forumTopics) obj, (m33) obj3, (Runnable) obj2);
                 break;

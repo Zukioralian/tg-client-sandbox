@@ -9628,7 +9628,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
     }
 
     public static void U0(LaunchActivity owner, HashMap<String, MessageObject> waitingForLocation, int account, AlertDialog dialog, int which) {
-        owner.lambda$didReceivedNotification$157(HashMap<String, waitingForLocation, account, dialog, which);
+        owner.lambda$didReceivedNotification$157(waitingForLocation, account, dialog, which);
     }
 
     private void lambda$didReceivedNotification$157(HashMap<String, MessageObject> waitingForLocation, int account, AlertDialog dialog, int which) {

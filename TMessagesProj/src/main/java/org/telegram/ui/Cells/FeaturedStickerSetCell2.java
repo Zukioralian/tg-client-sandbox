@@ -145,7 +145,7 @@ public class FeaturedStickerSetCell2 extends FrameLayout implements Notification
         return textView;
     }
 
-    protected void onPremiumButtonClick() {
+    public void onPremiumButtonClick() {
 
     }
 

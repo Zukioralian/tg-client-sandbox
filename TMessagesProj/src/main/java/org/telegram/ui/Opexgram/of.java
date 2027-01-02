@@ -62,7 +62,7 @@ public final class of extends p39 {
                     WeakHashMap weakHashMap = mw6.a;
                     cw6.c(view);
                 }
-                xfVar3.v.e();
+                xfVar3.v.killMode();
                 xfVar3.y.d(null);
                 xfVar3.y = null;
                 ViewGroup viewGroup = xfVar3.F;

@@ -762,10 +762,8 @@ public final class ww3 implements xs1 {
                             if (i5 != 1231971951) {
                             }
                             m = sr4Var.m();
-                            if ((m & 1) == 0) {
-                            }
-                            if ((m & 2) == 0) {
-                            }
+                            int E = (m & 1) == 0 ? sr4Var.E() : -1;
+                            long C = (m & 2) == 0 ? sr4Var.C() : -1L;
                             if ((m & 4) != 4) {
                             }
                             long j112 = C;
@@ -803,10 +801,8 @@ public final class ww3 implements xs1 {
                     if (i5 != 1231971951) {
                     }
                     m = sr4Var.m();
-                    if ((m & 1) == 0) {
-                    }
-                    if ((m & 2) == 0) {
-                    }
+                    int E = (m & 1) == 0 ? sr4Var.E() : -1;
+                    long C = (m & 2) == 0 ? sr4Var.C() : -1L;
                     if ((m & 4) != 4) {
                     }
                     long j1122 = C;
@@ -852,10 +848,8 @@ public final class ww3 implements xs1 {
             if (i5 != 1231971951) {
             }
             m = sr4Var.m();
-            if ((m & 1) == 0) {
-            }
-            if ((m & 2) == 0) {
-            }
+            int E = (m & 1) == 0 ? sr4Var.E() : -1;
+            long C = (m & 2) == 0 ? sr4Var.C() : -1L;
             if ((m & 4) != 4) {
             }
             long j11222 = C;

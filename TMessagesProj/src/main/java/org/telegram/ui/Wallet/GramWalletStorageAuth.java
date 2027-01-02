@@ -218,7 +218,7 @@ public final class GramWalletStorageAuth {
             }
             active = request;
             LaunchActivity launchActivity = LaunchActivity.instance;
-            if (launchActivity == null || launchActivity.isFinishing() || launchActivity.isDestroyed() || launchActivity.getSupportFragmentManager().K()) {
+            if (launchActivity == null || launchActivity.isFinishing() || launchActivity.isDestroyed() || launchActivity.getSupportFragmentManager().isStateSaved()) {
                 request.finish("AUTH_UNAVAILABLE");
             } else {
                 request.activity = launchActivity;

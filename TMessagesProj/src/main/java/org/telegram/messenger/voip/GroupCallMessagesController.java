@@ -380,4 +380,28 @@ public static void a(org.telegram.messenger.voip.GroupCallMessagesController p0,
 public static void d(org.telegram.messenger.voip.GroupCallMessagesController p0, long p1, long p2, byte[] p3) {
         p0.lambda$processUpdate$3(p1, p2, p3);
     }
+
+    private void lambda$processUpdate$3(long callId, long fromId, byte[] encrypted) {
+        TLRPC.TL_groupCallMessage result = null;
+        try {
+            final byte[] decrypted = groupCallMessageDecrypt(callId, fromId, encrypted);
+            if (decrypted != null && decrypted.length <= 8192) {
+                final String jsonString = new String(decrypted);
+                final JSONObject jsonObject = new JSONObject(jsonString);
+                result = TLRPC.TL_groupCallMessage.TLJsonDeserialize(new TLJsonParser(jsonObject));
+            }
+        } catch (Exception | StackOverflowError e) {
+            FileLog.e(e);
+        }
+        if (result != null) {
+            final GroupCallMessage message = new GroupCallMessage(currentAccount, fromId, result.random_id, result.message);
+            AndroidUtilities.runOnUIThread(() -> pushMessageToList(callId, message));
+        } else {
+            result = new TLRPC.TL_groupCallMessage();
+            result.message = new TLRPC.TL_textWithEntities();
+            result.message.text = LocaleController.getString(R.string.GroupCalMessageDecryptionError);
+            final GroupCallMessage message = new GroupCallMessage(currentAccount, fromId, 0, result.message);
+            AndroidUtilities.runOnUIThread(() -> pushMessageToList(callId, message));
+        }
+    }
 }

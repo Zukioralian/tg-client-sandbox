@@ -155,18 +155,7 @@ public final class ge7 implements Callable {
             bundle.putString("playBillingLibraryVersion", str2);
             try {
                 synchronized (yvVar.a) {
-                    try {
-                        uh7Var = yvVar.i;
-                    } finally {
-                        th = th;
-                        i = 43;
-                        while (true) {
-                            try {
-                            } catch (Throwable th) {
-                                th = th;
-                            }
-                        }
-                    }
+                    uh7Var = yvVar.i;
                 }
                 if (uh7Var == null) {
                     break;
@@ -431,7 +420,7 @@ public final class ge7 implements Callable {
                         kq7.g("BillingClient", "Sku is owned: ".concat(String.valueOf(stringArrayList4.get(i4))));
                         try {
                             Purchase purchase = new Purchase(str3, str4);
-                            if (TextUtils.isEmpty(purchase.b())) {
+                            if (TextUtils.isEmpty(purchase.getPurchaseToken())) {
                                 kq7.h("BillingClient", "BUG: empty/null token!");
                                 z2 = true;
                             }

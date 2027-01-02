@@ -96,7 +96,7 @@ public final /* synthetic */ class os4 implements Runnable {
                 ((PhotoViewer) obj2).lambda$showShareAlert$93((ShareAlert) obj);
                 break;
             case 14:
-                ((yn0) obj2).run((Bitmap) obj);
+                ((org.telegram.messenger.Utilities.Callback) obj2).run((Bitmap) obj);
                 break;
             case 15:
                 ((PhotoViewer) obj2).lambda$closePhoto$149((MaskPaintView) obj);

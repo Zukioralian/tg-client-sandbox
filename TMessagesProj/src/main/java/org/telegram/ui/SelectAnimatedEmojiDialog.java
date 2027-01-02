@@ -5541,9 +5541,6 @@ public class SelectAnimatedEmojiDialog extends FrameLayout implements Notificati
         }
 
 
-public static void f(org.telegram.ui.SelectAnimatedEmojiDialog p0) {
-        p0.lambda$new$3();
-    }
 }
 
     protected void onInputFocus() {

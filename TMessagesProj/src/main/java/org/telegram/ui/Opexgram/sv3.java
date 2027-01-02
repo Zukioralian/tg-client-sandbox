@@ -20,7 +20,8 @@ public final class sv3 implements pm5 {
         if (i == jArr.length) {
             return Pair.create(Long.valueOf(j2), Long.valueOf(j3));
         }
-        return Pair.create(Long.valueOf(j), Long.valueOf(((long) ((jArr[i] == j2 ? 0.0d : (j - j2) / (r6 - j2)) * (jArr2[i] - j3))) + j3));
+        long r6 = jArr[i];
+        return Pair.create(Long.valueOf(j), Long.valueOf(((long) ((r6 == j2 ? 0.0d : (j - j2) / (r6 - j2)) * (jArr2[i] - j3))) + j3));
     }
 
     @Override // pm5

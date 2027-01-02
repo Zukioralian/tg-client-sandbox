@@ -2,7 +2,7 @@ package org.telegram.ui.Opexgram;
 
 import org.telegram.messenger.ChatThemeController;
 import org.telegram.messenger.MessagesStorage;
-import org.telegram.messenger.Utilities$Callback;
+import org.telegram.messenger.Utilities;
 import org.telegram.ui.CacheControlActivity;
 import org.telegram.ui.Components.AlertsCreator;
 import org.telegram.ui.StakedDiceSheet;
@@ -10,10 +10,10 @@ import org.telegram.ui.StakedDiceSheet;
 /* loaded from: /home/loth/projects/opexgram-foss/work/scratch/dex/classes2.dex */
 public final /* synthetic */ class q9 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Utilities$Callback b;
+    public final /* synthetic */ Utilities.Callback b;
     public final /* synthetic */ long c;
 
-    public /* synthetic */ q9(long j, Utilities$Callback utilities$Callback) {
+    public /* synthetic */ q9(long j, Utilities.Callback utilities$Callback) {
         this.a = (byte) 2;
         this.c = j;
         this.b = utilities$Callback;
@@ -40,7 +40,7 @@ public final /* synthetic */ class q9 implements Runnable {
         }
     }
 
-    public /* synthetic */ q9(Utilities$Callback utilities$Callback, long j, byte b) {
+    public /* synthetic */ q9(Utilities.Callback utilities$Callback, long j, byte b) {
         this.a = b;
         this.b = utilities$Callback;
         this.c = j;

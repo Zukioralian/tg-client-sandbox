@@ -31,6 +31,11 @@ public final class pr7 extends kp7 {
         return k().g(objArr);
     }
 
+    @Override // zn7
+    public final boolean l() {
+        throw new AbstractMethodError();
+    }
+
     @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
     public final /* synthetic */ Iterator iterator() {
         return k().listIterator(0);

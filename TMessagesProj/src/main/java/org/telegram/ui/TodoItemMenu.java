@@ -1,4 +1,5 @@
 package org.telegram.ui;
+import java.util.HashMap;
 
 import static org.telegram.messenger.AndroidUtilities.dp;
 import static org.telegram.messenger.AndroidUtilities.lerp;
@@ -1108,7 +1109,7 @@ public static void d(org.telegram.ui.TodoItemMenu p0, boolean p1) {
 
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void lambda$dismiss$15(boolean z) {
-        AndroidUtilities.runOnUIThread(new vg6(this, (byte) 1));
+        AndroidUtilities.runOnUIThread(() -> super.dismiss());
         ChatMessageCell chatMessageCell = this.cell;
         if (chatMessageCell != null) {
             chatMessageCell.setVisibility(0);
@@ -1152,7 +1153,7 @@ public static void d(org.telegram.ui.TodoItemMenu p0, boolean p1) {
             i3++;
         }
         this.messageObject.messageOwner.media = tL_messageMediaToDo;
-        chatActivity.getSendMessagesHelper().editMessage(this.messageObject, (TLRPC.TL_photo) null, (VideoEditedInfo) null, (TLRPC.TL_document) null, (String) null, (TLRPC.PhotoSize) null, (HashMap) null, false, false, (Object) null);
+        chatActivity.getSendMessagesHelper().editMessage(this.messageObject, (TLRPC.TL_photo) null, (org.telegram.messenger.VideoEditedInfo) null, (TLRPC.TL_document) null, (String) null, (TLRPC.PhotoSize) null, (java.util.HashMap) null, false, false, (Object) null);
         chatActivity.updateVisibleRows();
         dismiss(false);
     }

@@ -55,7 +55,6 @@ import org.telegram.ui.ActionBar.BottomSheet;
 import org.telegram.ui.Components.RecyclerListView;
 import org.telegram.messenger.R.drawable;
 import org.telegram.messenger.R.string;
-import org.telegram.ui.Opexgram.gs0;
 
 public class GroupVoipInviteAlert extends UsersAlertBase {
 
@@ -1056,7 +1055,31 @@ public static void s0(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.T
             }
             try {
                 if (this.info.participants_count <= 200) {
-                    Collections.sort(arrayList, new gs0(this, ConnectionsManager.getInstance(this.currentAccount).getCurrentTime(), b));
+                    final int currentTime = ConnectionsManager.getInstance(this.currentAccount).getCurrentTime();
+                    Collections.sort(arrayList, (lhs, rhs) -> {
+                        TLRPC.ChannelParticipant p1 = (TLRPC.ChannelParticipant) lhs;
+                        TLRPC.ChannelParticipant p2 = (TLRPC.ChannelParticipant) rhs;
+                        TLRPC.User user1 = MessagesController.getInstance(this.currentAccount).getUser(MessageObject.getPeerId(p1.peer));
+                        TLRPC.User user2 = MessagesController.getInstance(this.currentAccount).getUser(MessageObject.getPeerId(p2.peer));
+                        int status1 = 0;
+                        int status2 = 0;
+                        if (user1 != null && user1.status != null) {
+                            status1 = user1.self ? currentTime + 50000 : user1.status.expires;
+                        }
+                        if (user2 != null && user2.status != null) {
+                            status2 = user2.self ? currentTime + 50000 : user2.status.expires;
+                        }
+                        if (status1 > 0 && status2 > 0) {
+                            return Integer.compare(status1, status2);
+                        } else if (status1 < 0 && status2 < 0) {
+                            return Integer.compare(status1, status2);
+                        } else if (status1 < 0 && status2 > 0 || status1 == 0 && status2 != 0) {
+                            return -1;
+                        } else if (status2 < 0 && status1 > 0 || status2 == 0 && status1 != 0) {
+                            return 1;
+                        }
+                        return 0;
+                    });
                 }
             } catch (Exception e) {
                 FileLog.e(e);

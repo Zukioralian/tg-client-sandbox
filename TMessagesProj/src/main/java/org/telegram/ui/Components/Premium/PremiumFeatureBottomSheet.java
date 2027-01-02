@@ -1,4 +1,5 @@
 package org.telegram.ui.Components.Premium;
+import org.telegram.ui.Components.ChatAttachAlert;
 
 import static org.telegram.messenger.AndroidUtilities.dp;
 import static org.telegram.messenger.LocaleController.getString;

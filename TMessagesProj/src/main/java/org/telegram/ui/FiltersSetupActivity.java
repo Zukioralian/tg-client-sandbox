@@ -1511,6 +1511,6 @@ public static void h(org.telegram.ui.FiltersSetupActivity p0, org.telegram.tgnet
         }
         this.loadingFiltersForColors = true;
         this.loadedColors = true;
-        saveFiltersOrder(new ww1(this, (byte) 3));
+        saveFiltersOrder(() -> getMessagesController().loadRemoteFilters(true));
     }
 }

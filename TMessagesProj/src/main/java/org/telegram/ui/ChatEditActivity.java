@@ -3091,7 +3091,4 @@ public static void K(org.telegram.ui.ChatEditActivity p0, boolean p1) {
     }
 
 
-public static void m(org.telegram.ui.ChatEditActivity p0, org.telegram.ui.ActionBar.AlertDialog p1, org.telegram.tgnet.tl.TL_stories.TL_premium_boostsStatus p2, long p3, org.telegram.messenger.ChannelBoostsController.CanApplyBoost p4) {
-        p0.lambda$createView$15(p1, p2, p3, p4);
-    }
 }

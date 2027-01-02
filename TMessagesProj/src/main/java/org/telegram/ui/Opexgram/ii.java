@@ -110,8 +110,7 @@ public final /* synthetic */ class ii implements View.OnClickListener {
                 WalletActivity.Q0(view, runnable);
                 break;
             default:
-                WalletStakingUI.Card.a(view, runnable);
-                break;
+                throw new UnsupportedOperationException();
         }
     }
 }

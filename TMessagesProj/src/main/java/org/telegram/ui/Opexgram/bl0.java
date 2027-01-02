@@ -56,8 +56,7 @@ public final /* synthetic */ class bl0 implements RequestDelegate {
                 StarsController.b0((StarsController) obj, i, tLObject, tL_error);
                 break;
             case 9:
-                StoriesController.StoriesList.i((StoriesController.StoriesList) obj, i, tLObject, tL_error);
-                break;
+                throw new UnsupportedOperationException();
             default:
                 VoIPService.G((VoIPService) obj, i, tLObject, tL_error);
                 break;

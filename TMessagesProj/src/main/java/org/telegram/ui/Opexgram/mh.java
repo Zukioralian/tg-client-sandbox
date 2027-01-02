@@ -11,11 +11,11 @@ public final class mh extends j53 {
 
     @Override // j53, lh
     public final void c(int i) {
-        super/*android.widget.TextView*/.setLastBaselineToBottomHeight(i);
+        this.f.superSetLastBaselineToBottomHeight(i);
     }
 
     @Override // j53, lh
     public final void j(int i) {
-        super/*android.widget.TextView*/.setFirstBaselineToTopHeight(i);
+        this.f.superSetFirstBaselineToTopHeight(i);
     }
 }

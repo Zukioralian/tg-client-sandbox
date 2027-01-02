@@ -9,7 +9,7 @@ public final class n41 extends u31 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public n41(o0 o0Var, String str) {
-        super(str, r2);
+        super(str, "androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/".concat(o0Var.a));
         String concat = "androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/".concat(o0Var.a);
         if (concat.length() > 0) {
             return;

@@ -27,8 +27,7 @@ public final class wg implements AdapterView.OnItemClickListener {
                 ygVar.dismiss();
                 break;
             default:
-                ((SearchView) obj).m(i);
-                break;
+                throw new UnsupportedOperationException();
         }
     }
 }

@@ -39,7 +39,7 @@ public final /* synthetic */ class nr1 implements lx2, GenericProvider, m01, Nat
     }
 
     public final Object call(long j) {
-        return MediaStreamTrack.e(j, this.b);
+        throw new UnsupportedOperationException();
     }
 
     public final void invoke(Object obj) {

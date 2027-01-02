@@ -184,8 +184,9 @@ public final class fv0 extends hv0 {
                 throw im2.e();
             }
             this.f = i2 + 1;
-            j |= (r3 & Byte.MAX_VALUE) << i;
-            if ((this.c[i2] & 128) == 0) {
+            byte r3 = this.c[i2];
+            j |= ((long) (r3 & Byte.MAX_VALUE)) << i;
+            if ((r3 & 128) == 0) {
                 return j;
             }
         }

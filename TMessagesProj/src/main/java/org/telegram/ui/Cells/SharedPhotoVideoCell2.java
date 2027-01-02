@@ -1325,7 +1325,4 @@ public static void c(SharedPhotoVideoCell2 cell, ImageReceiver imageReceiver, bo
     }
 
 
-public static void b(org.telegram.ui.Cells.SharedPhotoVideoCell2 p0, android.animation.ValueAnimator p1) {
-        p0.lambda$startRevealMedia$3(p1);
-    }
 }

@@ -67,7 +67,8 @@ public final class oe implements Choreographer.FrameCallback {
                     }
                     float max = Math.max(f, gy5Var.h);
                     gy5Var.b = max;
-                    gy5Var.b = Math.min(max, gy5Var.g);
+                    float r7 = Math.min(max, gy5Var.g);
+                    gy5Var.b = r7;
                     float f4 = gy5Var.a;
                     hy5 hy5Var3 = gy5Var.u;
                     if (Math.abs(f4) >= hy5Var3.e || Math.abs(r7 - ((float) hy5Var3.i)) >= hy5Var3.d) {

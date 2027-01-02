@@ -130,8 +130,7 @@ public final /* synthetic */ class os2 implements AlertDialog.OnButtonClickListe
                 }
                 break;
             case 22:
-                str2 = FirebaseCommonRegistrar.a(context);
-                break;
+                throw new UnsupportedOperationException();
             case 23:
                 if (!context.getPackageManager().hasSystemFeature("android.hardware.type.television")) {
                     if (!context.getPackageManager().hasSystemFeature("android.hardware.type.watch")) {
@@ -156,7 +155,7 @@ public final /* synthetic */ class os2 implements AlertDialog.OnButtonClickListe
             default:
                 String installerPackageName = context.getPackageManager().getInstallerPackageName(context.getPackageName());
                 if (installerPackageName != null) {
-                    str2 = FirebaseCommonRegistrar.b(installerPackageName);
+                    str2 = installerPackageName.replace(' ', '_').replace('/', '_');
                     break;
                 }
                 break;
@@ -179,7 +178,7 @@ public final /* synthetic */ class os2 implements AlertDialog.OnButtonClickListe
     }
 
     public final void didSelectLocation(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
-        org.telegram.ui.Business.LocationActivity.h((org.telegram.ui.Business.LocationActivity) this.b, (LocationActivity) this.c, messageMedia, i, z, i2, j);
+        throw new UnsupportedOperationException();
     }
 
     public final void didSetImage(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {

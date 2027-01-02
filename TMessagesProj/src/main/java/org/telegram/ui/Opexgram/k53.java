@@ -34,13 +34,13 @@ public abstract class k53 {
             }
             if (((dd) obj) == null) {
                 le6.f("Module with the Main dispatcher is missing. Add dependency providing the Main dispatcher, e.g. 'kotlinx-coroutines-android' and ensure it has the same version as 'kotlinx-coroutines-core'");
-                return;
-            }
-            Looper mainLooper = Looper.getMainLooper();
-            if (mainLooper != null) {
-                a = new td2(ud2.a(mainLooper), false);
             } else {
-                le6.f("The main looper is not available");
+                Looper mainLooper = Looper.getMainLooper();
+                if (mainLooper != null) {
+                    a = new td2(ud2.a(mainLooper), false);
+                } else {
+                    le6.f("The main looper is not available");
+                }
             }
         } catch (Throwable th) {
             throw new ServiceConfigurationError(th.getMessage(), th);

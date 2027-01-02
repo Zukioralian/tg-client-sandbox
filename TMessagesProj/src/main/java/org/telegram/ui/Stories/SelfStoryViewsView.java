@@ -524,7 +524,4 @@ public class SelfStoryViewsView extends FrameLayout {
 
 
 
-public static void a(org.telegram.ui.Stories.SelfStoryViewsView p0, android.animation.ValueAnimator p1) {
-        p0.lambda$setKeyboardHeight$0(p1);
-    }
 }

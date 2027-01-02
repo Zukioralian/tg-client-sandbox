@@ -41,7 +41,6 @@ import org.telegram.ui.Opexgram.mj0;
 import org.telegram.ui.Opexgram.n7;
 import org.telegram.ui.Opexgram.r10;
 import org.telegram.ui.Opexgram.tb;
-import org.telegram.ui.Opexgram.v9;
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -632,6 +631,57 @@ public class GramEarningsWithdraw {
         throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.TON.GramEarningsWithdraw.lambda$showAvailable$0(org.telegram.ui.Stories.recorder.ButtonWithCounterView, org.telegram.ui.ActionBar.BaseFragment, org.telegram.tgnet.TLRPC$TL_starsRevenueStatus, org.telegram.tgnet.TLRPC$TL_error):void");
     }
 
+
+    public static /* synthetic */ void lambda$doWithdraw$17(int currentAccount, TLRPC.TL_error error, Utilities.Callback2 fallbackToFragment, TLRPC.InputCheckPasswordSRP password, TwoStepVerificationActivity passwordFragment, Runnable onWithdrawn, BaseFragment fragment, long amount) {
+        withdrawing[currentAccount] = false;
+        final boolean featureDisabled = error != null && ("API_WITHDRAWAL_FEATURE_DISABLED".equals(error.text) || "FEATURE_DISABLED".equals(error.text));
+        if (featureDisabled && fallbackToFragment != null) {
+            fallbackToFragment.run(password, passwordFragment);
+            return;
+        }
+        passwordFragment.needHideProgress();
+        if (showTooFresh(error, passwordFragment)) return;
+        passwordFragment.finishFragment();
+        if (error != null) {
+            final int textRes;
+            if (error.text != null && error.text.startsWith("FLOOD_WAIT")) {
+                BulletinFactory.global().createSimpleBulletin(R.raw.error, getString(R.string.FloodWait)).show();
+                return;
+            }
+            if (error.text != null && error.text.startsWith("TMP_PASSWORD")) {
+                BulletinFactory.global().createSimpleBulletin(R.raw.error, getString(R.string.GramEarningsWithdrawTryAgain)).show();
+                return;
+            }
+            switch (error.text != null ? error.text : "") {
+                case "WALLET_CREATING":        textRes = R.string.GiftOnchainErrorWalletCreating; break;
+                case "WALLET_UNAVAILABLE":     textRes = R.string.GiftOnchainErrorWalletUnavailableFixed; break;
+                case "STARS_REVENUE_ONLY_TON": textRes = R.string.GramEarningsWithdrawOnlyTon; break;
+                case "AVAILABLE_BALANCE_TOO_SMALL":
+                case "AMOUNT_TOO_SMALL":       textRes = R.string.GramEarningsWithdrawNothing; break;
+                case "API_WITHDRAWAL_FEATURE_DISABLED":
+                case "FEATURE_DISABLED":       textRes = R.string.GramEarningsWithdrawUnavailable; break;
+                default:                       textRes = 0;
+            }
+            if (textRes != 0) {
+                (onWithdrawn != null ? BulletinFactory.global() : BulletinFactory.of(fragment)).createSimpleBulletin(R.raw.error, getString(textRes)).show();
+            } else {
+                BulletinFactory.showError(error);
+            }
+            return;
+        }
+        if (onWithdrawn != null) {
+            onWithdrawn.run();
+        } else {
+            track(fragment, amount);
+            if (fallbackToFragment != null) {
+                StarsController.getTonInstance(currentAccount).invalidateTransactions(true);
+            }
+        }
+        StarsController.getTonInstance(currentAccount).invalidateBalance();
+        BotStarsController.getInstance(currentAccount).invalidateTransactions(UserConfig.getInstance(currentAccount).getClientUserId(), true);
+        BotStarsController.getInstance(currentAccount).getTONRevenueStats(UserConfig.getInstance(currentAccount).getClientUserId(), true);
+        GramWallet.getInstance(currentAccount).invalidateState();
+    }
 
     public static /* synthetic */ void lambda$doWithdraw$18(int i, Utilities.Callback2 callback2, TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP, TwoStepVerificationActivity twoStepVerificationActivity, Runnable runnable, BaseFragment baseFragment, long j, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new j10(i, tL_error, callback2, inputCheckPasswordSRP, twoStepVerificationActivity, runnable, baseFragment, j));

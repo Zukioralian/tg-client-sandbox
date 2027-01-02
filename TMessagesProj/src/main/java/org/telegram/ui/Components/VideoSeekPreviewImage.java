@@ -1,4 +1,5 @@
 package org.telegram.ui.Components;
+import org.telegram.ui.Opexgram.x93;
 
 import static org.telegram.messenger.AndroidUtilities.dp;
 
@@ -773,7 +774,7 @@ public static void h(org.telegram.ui.Components.VideoSeekPreviewImage p0, androi
                 StringBuilder sb = new StringBuilder();
                 sb.append(tL_document.dc_id);
                 sb.append("_");
-                absolutePath = new File(directory, x93.i(tL_document.id, ".temp", sb)).getAbsolutePath();
+                absolutePath = new File(directory, org.telegram.ui.Opexgram.x93.i(tL_document.id, ".temp", sb)).getAbsolutePath();
             } else {
                 absolutePath = FileLoader.getInstance(intValue).getPathToAttach(tL_document, false).getAbsolutePath();
             }
@@ -790,7 +791,14 @@ public static void h(org.telegram.ui.Components.VideoSeekPreviewImage p0, androi
             setProgress(messageObject, f, this.pixelWidth);
             this.pendingProgress = 0.0f;
         }
-        AndroidUtilities.runOnUIThread(new pv6(this, (byte) 1));
+        AndroidUtilities.runOnUIThread(() -> {
+            this.open = true;
+            this.loadRunnable = null;
+            if (this.fileDrawable != null) {
+                this.ready = true;
+                this.delegate.onReady();
+            }
+        });
     }
 
 
@@ -825,7 +833,7 @@ public static void h(org.telegram.ui.Components.VideoSeekPreviewImage p0, androi
                 StringBuilder sb = new StringBuilder();
                 sb.append(document.dc_id);
                 sb.append("_");
-                absolutePath = new File(directory, x93.i(document.id, ".temp", sb)).getAbsolutePath();
+                absolutePath = new File(directory, org.telegram.ui.Opexgram.x93.i(document.id, ".temp", sb)).getAbsolutePath();
             } else {
                 absolutePath = FileLoader.getInstance(i2).getPathToAttach(document, false).getAbsolutePath();
             }
@@ -839,6 +847,13 @@ public static void h(org.telegram.ui.Components.VideoSeekPreviewImage p0, androi
             setProgress(messageObject, f, this.pixelWidth);
             this.pendingProgress = 0.0f;
         }
-        AndroidUtilities.runOnUIThread(new pv6(this, (byte) 2));
+        AndroidUtilities.runOnUIThread(() -> {
+            this.open = true;
+            this.loadRunnable = null;
+            if (this.fileDrawable != null) {
+                this.ready = true;
+                this.delegate.onReady();
+            }
+        });
     }
 }

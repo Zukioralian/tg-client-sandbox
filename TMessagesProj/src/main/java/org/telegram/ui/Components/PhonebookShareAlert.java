@@ -7,6 +7,8 @@
  */
 
 package org.telegram.ui.Components;
+import android.content.ClipData;
+import android.content.ClipboardManager;
 
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;

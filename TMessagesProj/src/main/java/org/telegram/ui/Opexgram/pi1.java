@@ -490,46 +490,7 @@ public final /* synthetic */ class pi1 implements DictationModels.Progress, Succ
 
     @Override // com.google.android.gms.tasks.SuccessContinuation
     public final Task then(Object obj) {
-        FirebaseMessaging firebaseMessaging = (FirebaseMessaging) this.c;
-        String str = (String) this.b;
-        bo boVar = (bo) this.d;
-        String str2 = (String) obj;
-        a76 c = FirebaseMessaging.c(firebaseMessaging.b);
-        kx1 kx1Var = firebaseMessaging.a;
-        kx1Var.a();
-        String d = "[DEFAULT]".equals(kx1Var.b) ? "" : kx1Var.d();
-        String a = firebaseMessaging.i.a();
-        synchronized (c) {
-            String b = bo.b(System.currentTimeMillis(), str2, a);
-            if (b != null) {
-                SharedPreferences.Editor edit = ((SharedPreferences) c.b).edit();
-                edit.putString(d + "|T|" + str + "|*", b);
-                edit.commit();
-            }
-        }
-        if (firebaseMessaging.d.g() || boVar == null || !str2.equals((String) boVar.b)) {
-            kx1 kx1Var2 = firebaseMessaging.a;
-            kx1Var2.a();
-            String str3 = kx1Var2.b;
-            if ("[DEFAULT]".equals(str3)) {
-                if (Log.isLoggable("FirebaseMessaging", 3)) {
-                    StringBuilder sb = new StringBuilder("Invoking onNewToken for app: ");
-                    kx1Var2.a();
-                    sb.append(str3);
-                    Log.d("FirebaseMessaging", sb.toString());
-                }
-                boolean g = firebaseMessaging.d.g();
-                Intent intent = new Intent();
-                intent.putExtra("token", str2);
-                if (g) {
-                    intent.setAction("com.google.firebase.messaging.FCM_REGISTERED");
-                } else {
-                    intent.setAction("com.google.firebase.messaging.NEW_TOKEN");
-                }
-                new ni3(firebaseMessaging.b, (byte) 2).B(intent);
-            }
-        }
-        return Tasks.forResult(str2);
+        throw new UnsupportedOperationException();
     }
 
     public /* synthetic */ pi1(IOnDoneCallback iOnDoneCallback, Object obj, String str, byte b) {

@@ -213,7 +213,7 @@ public final class GramWalletWidget {
         Window window = new Window(sheet, delegate);
         // 0: previewing, 1: ready to send, 2: not enough Gram (the button tops the wallet up), 3: the preview failed.
         int[] state = {0};
-        Runnable updateButtons = new w(window, confirm, state, decline);
+        Runnable updateButtons = () -> GramWalletWidget.lambda$showTransaction$2(window, confirm, state, decline);
         Runnable[] preview = {new g(window, state, status, updateButtons, wallet, transaction, (byte) 3)};
         NotificationCenter.NotificationCenterDelegate balance = new org.telegram.ui.Opexgram.pb2(state, wallet, transaction, preview);
         NotificationCenter.getInstance(account).addObserver(balance, NotificationCenter.walletUpdate);
@@ -431,7 +431,7 @@ public final class GramWalletWidget {
         sheet.setFixedFooter(footer);
 
         Window window = new Window(sheet, delegate);
-        Runnable updateButtons = new j0(window, sign, decline, (byte) 0);
+        Runnable updateButtons = () -> GramWalletWidget.lambda$showSignData$17(window, sign, decline);
         window.onGuardPassed = updateButtons;
         decline.setOnClickListener(new u(window, (byte) 0));
         sign.setOnClickListener(v -> {
@@ -590,7 +590,7 @@ public final class GramWalletWidget {
         });
         sheet.setOnDismissListener(dialog -> window.close());
         sheet.show();
-        AndroidUtilities.runOnUIThread(new b0(window, sheet, (byte) 0), TAP_GUARD_MS);
+        AndroidUtilities.runOnUIThread(() -> GramWalletWidget.lambda$showGuarded$25(window, sheet), TAP_GUARD_MS);
     }
 
     static void lambda$showGuarded$25(Window window, BottomSheet sheet) {

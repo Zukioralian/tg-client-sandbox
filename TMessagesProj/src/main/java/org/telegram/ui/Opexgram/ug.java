@@ -93,7 +93,7 @@ public final class ug implements ah, DialogInterface.OnClickListener {
         v7Var.l = true;
         j8 d = i8Var.d();
         this.a = d;
-        ListView listView = d.getListView();
+        ListView listView = d.e.e;
         sg.d(listView, i);
         sg.c(listView, i2);
         this.a.show();

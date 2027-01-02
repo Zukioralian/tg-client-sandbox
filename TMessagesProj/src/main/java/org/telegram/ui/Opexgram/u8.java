@@ -12,6 +12,11 @@ public final /* synthetic */ class u8 implements NumberPicker.Formatter, lx2, Fe
         this.b = i;
     }
 
+    @Override // org.telegram.messenger.FeedTelemetry.ListViews.Sink
+    public final void add(long dialogId, int msgId, long start, long end) {
+        throw new AbstractMethodError();
+    }
+
     @Override // m01
     public final void accept(Object obj) {
         byte b = this.a;

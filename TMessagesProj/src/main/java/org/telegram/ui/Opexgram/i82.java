@@ -12,7 +12,7 @@ public abstract class i82 {
     public final String b;
     public final pl c;
     public final ve d;
-    public final te e;
+    public final Object e;
     public final cf f;
     public final Looper g;
     public final int h;
@@ -20,7 +20,7 @@ public abstract class i82 {
     public final b99 j;
     public final o82 k;
 
-    public i82(Context context, ve veVar, te teVar, h82 h82Var) {
+    public i82(Context context, ve veVar, Object teVar, h82 h82Var) {
         vy8.i(context, "Null context is not permitted.");
         vy8.i(veVar, "Api must not be null.");
         vy8.i(h82Var, "Settings must not be null; use Settings.DEFAULT_SETTINGS instead.");

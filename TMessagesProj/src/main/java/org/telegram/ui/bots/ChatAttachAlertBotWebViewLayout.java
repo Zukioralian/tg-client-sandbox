@@ -88,7 +88,6 @@ import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.SimpleActionBarMenuItem;
 import org.telegram.ui.bots.ChatAttachAlertBotWebViewLayout;
-import org.telegram.ui.Opexgram.v9;
 
 public class ChatAttachAlertBotWebViewLayout extends ChatAttachAlert.AttachAlertLayout implements NotificationCenter.NotificationCenterDelegate {
     public static void d(ChatAttachAlertBotWebViewLayout owner, int index, TLObject response, TLRPC.TL_error error) {

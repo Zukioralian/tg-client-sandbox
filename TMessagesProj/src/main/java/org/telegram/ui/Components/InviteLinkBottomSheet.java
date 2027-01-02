@@ -85,7 +85,6 @@ import org.telegram.ui.Opexgram.of4;
 import org.telegram.ui.Opexgram.py1;
 import org.telegram.ui.Opexgram.q95;
 import org.telegram.ui.Opexgram.rq5;
-import org.telegram.ui.Opexgram.v9;
 import org.telegram.ui.Opexgram.x93;
 import org.telegram.ui.Opexgram.xb0;
 import java.util.HashSet;
@@ -1541,6 +1540,9 @@ public static void s0(android.content.Context p0) {
 
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void lambda$new$1(AlertDialog alertDialog, Context context, long j, TLRPC.TL_chatInviteExported tL_chatInviteExported, TLRPC.TL_chatInviteImporter tL_chatInviteImporter, TLRPC.ChannelParticipant channelParticipant) {
-        AndroidUtilities.runOnUIThread(new fz0(this, alertDialog, context, j, tL_chatInviteExported, tL_chatInviteImporter, channelParticipant));
+        AndroidUtilities.runOnUIThread(() -> {
+            alertDialog.dismissUnless(400L);
+            showSubscriptionSheet(context, this.currentAccount, -j, tL_chatInviteExported.subscription_pricing, tL_chatInviteImporter, channelParticipant, this.resourcesProvider);
+        });
     }
 }

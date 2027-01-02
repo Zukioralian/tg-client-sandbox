@@ -478,7 +478,7 @@ public static boolean d(org.telegram.ui.DialogsActivity p0, int p1, long p2, org
             return false;
         }
         long j2 = ((MessagesStorage.TopicKey) arrayList.get(0)).dialogId;
-        openSheet(dialogsActivity.getContext(), i, j, j2, botVerifierSettings, new g20(topicsFragment, dialogsActivity, j2, i));
+        openSheet(dialogsActivity.getContext(), i, j, j2, botVerifierSettings, bool -> lambda$openVerify$0(topicsFragment, dialogsActivity, j2, i, bool));
         return true;
     }
 
@@ -487,7 +487,7 @@ public static boolean d(org.telegram.ui.DialogsActivity p0, int p1, long p2, org
 
     /* JADX INFO: Access modifiers changed from: private */
     public static /* synthetic */ void lambda$openVerify$0(TopicsFragment topicsFragment, DialogsActivity dialogsActivity, long j, int i, Boolean bool) {
-        TLRPC.User chat;
+        TLObject chat;
         String str;
         if (topicsFragment != null) {
             topicsFragment.finishFragment();
@@ -501,7 +501,7 @@ public static boolean d(org.telegram.ui.DialogsActivity p0, int p1, long p2, org
         }
         if (j >= 0) {
             chat = MessagesController.getInstance(i).getUser(Long.valueOf(j));
-            str = UserObject.getForcedFirstName(chat);
+            str = UserObject.getForcedFirstName((TLRPC.User) chat);
         } else {
             chat = MessagesController.getInstance(i).getChat(Long.valueOf(-j));
             str = chat == null ? "" : ((TLRPC.Chat) chat).title;

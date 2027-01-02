@@ -15,7 +15,7 @@ public final class x82 extends i82 {
         if (h == 0) {
             throw null;
         }
-        te teVar = this.e;
+        Object teVar = this.e;
         Context context = this.a;
         if (i == 2) {
             yd7.a.a("getFallbackSignInIntent()", new Object[0]);
@@ -71,7 +71,7 @@ public final class x82 extends i82 {
         }
         return b;
     }
-    public x82(android.content.Context context, ve veVar, te teVar, h82 h82Var) {
+    public x82(android.content.Context context, ve veVar, Object teVar, h82 h82Var) {
         super(context, veVar, teVar, h82Var);
     }
 

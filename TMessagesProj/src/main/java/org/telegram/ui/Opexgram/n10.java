@@ -50,8 +50,7 @@ public final /* synthetic */ class n10 implements DialogInterface.OnCancelListen
                 ((ChatLinkActivity) obj).lambda$showLinkAlert$7(dialogInterface);
                 break;
             case 7:
-                CommunityUtils.PendingRequests.a((CommunityUtils.PendingRequests) obj, dialogInterface);
-                break;
+                throw new UnsupportedOperationException();
             case 8:
                 CropView.b((CropView) obj, dialogInterface);
                 break;

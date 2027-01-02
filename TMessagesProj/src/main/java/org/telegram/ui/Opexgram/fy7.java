@@ -27,15 +27,15 @@ public final class fy7 extends x71 {
         switch (b) {
             case 0:
                 byte b2 = 1;
-                if (dataHolder.getInt("event_type", i3, i2) == 1) {
+                if (dataHolder.getInteger("event_type", i3, i2) == 1) {
                     str = "changed";
                 } else {
-                    str = dataHolder.getInt("event_type", i3, i2) == 2 ? "deleted" : "unknown";
+                    str = dataHolder.getInteger("event_type", i3, i2) == 2 ? "deleted" : "unknown";
                 }
                 return w80.l("DataEventRef{ type=", str, ", dataitem=", new fy7(dataHolder, i3, i, b2).toString(), " }");
             default:
                 boolean isLoggable = Log.isLoggable("DataItem", 3);
-                byte[] blob = dataHolder.getBlob("data", i3, i2);
+                byte[] blob = dataHolder.getByteArray("data", i3, i2);
                 HashMap hashMap = new HashMap(i);
                 for (int i4 = 0; i4 < i; i4++) {
                     uy7 uy7Var = new uy7(dataHolder, i3 + i4);

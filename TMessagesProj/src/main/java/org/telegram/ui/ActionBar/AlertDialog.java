@@ -104,7 +104,6 @@ import org.telegram.ui.Opexgram.b8;
 import org.telegram.ui.Opexgram.c8;
 import org.telegram.ui.Opexgram.cw0;
 import org.telegram.ui.Opexgram.d7;
-import org.telegram.ui.Opexgram.g8;
 import org.telegram.ui.Opexgram.nv1;
 import org.telegram.ui.Opexgram.yz4;
 import org.telegram.ui.Opexgram.z4;

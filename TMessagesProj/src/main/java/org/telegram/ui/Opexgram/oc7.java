@@ -14,6 +14,11 @@ public final class oc7 extends la7 {
     }
 
     @Override // la7
+    public final void s(rc7 rc7Var) {
+        throw new AbstractMethodError();
+    }
+
+    @Override // la7
     public final void r(Status status, aw3 aw3Var) {
         switch (this.c) {
             case 0:

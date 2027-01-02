@@ -208,14 +208,7 @@ public final /* synthetic */ class uk1 implements Runnable {
                 FiltersSetupActivity.h((FiltersSetupActivity) this.b, (TLRPC.TL_messages_toggleDialogFilterTags) this.c);
                 break;
             default:
-                FirebaseMessaging firebaseMessaging = (FirebaseMessaging) this.b;
-                TaskCompletionSource taskCompletionSource = (TaskCompletionSource) this.c;
-                try {
-                    taskCompletionSource.setResult(firebaseMessaging.a());
-                    break;
-                } catch (Exception e) {
-                    taskCompletionSource.setException(e);
-                }
+                throw new UnsupportedOperationException();
         }
     }
 }

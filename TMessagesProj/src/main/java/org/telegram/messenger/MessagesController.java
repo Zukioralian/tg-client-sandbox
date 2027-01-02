@@ -26381,17 +26381,8 @@ public static void b8(org.telegram.tgnet.TLRPC.Bool p0, org.telegram.tgnet.TLRPC
     }
 
 
-public static void R4(org.telegram.messenger.MessagesController p0, org.telegram.tgnet.TLRPC.messages_Dialogs p1, java.util.ArrayList p2, org.telegram.tgnet.TLRPC.messages_Dialogs p3, int p4, java.util.ArrayList p5, java.util.ArrayList p6, java.util.ArrayList p7, java.lang.Runnable p8) {
-        p0.lambda$processLoadedDialogFilters$28(p1, p2, p3, p4, p5, p6, p7, p8);
-    }
 
 
-public static void o6(org.telegram.messenger.MessagesController p0, long p1, boolean[] p2, java.lang.Runnable p3, java.lang.Boolean p4) {
-        p0.lambda$checkSensitive$472(p1, p2, p3, p4);
-    }
 
 
-public static void A7(org.telegram.messenger.MessagesController p0, org.telegram.ui.ActionBar.AlertDialog p1, org.telegram.ui.ActionBar.BaseFragment p2, java.lang.Runnable p3, long p4, java.lang.Runnable p5, org.telegram.tgnet.tl.TL_account.contentSettings p6) {
-        p0.lambda$checkSensitive$474(p1, p2, p3, p4, p5, p6);
-    }
 }

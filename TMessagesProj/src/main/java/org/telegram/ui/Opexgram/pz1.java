@@ -161,7 +161,8 @@ public final class pz1 implements xs1 {
                                 int i5 = i4 + 1;
                                 a.b = i5;
                                 int i6 = ((bArr[i4] & 255) << 24) >> 8;
-                                a.b = i4 + 2;
+                                int r8 = i4 + 2;
+                                a.b = r8;
                                 int i7 = i6 | ((bArr[i5] & 255) << 8);
                                 a.b = i4 + 3;
                                 long j3 = ((i7 | (bArr[r8] & 255)) * 1000) + j2;

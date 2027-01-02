@@ -318,7 +318,55 @@ public static void b(org.telegram.ui.ChatActivity p0, org.telegram.tgnet.TLRPC.F
             tL_photos_uploadProfilePhoto.video_emoji_markup = videoSize;
             tL_photos_uploadProfilePhoto.flags |= 16;
         }
-        chatActivity.getConnectionsManager().sendRequest(tL_photos_uploadProfilePhoto, new dz0(chatActivity, fileLocationArr, str, fileLocationArr2, j));
+        chatActivity.getConnectionsManager().sendRequest(tL_photos_uploadProfilePhoto, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
+            if (error == null) {
+                TLRPC.User user = chatActivity.getMessagesController().getUser(chatActivity.getUserConfig().getClientUserId());
+                TLRPC.TL_photos_photo photos_photo = (TLRPC.TL_photos_photo) response;
+                ArrayList<TLRPC.PhotoSize> sizes = photos_photo.photo.sizes;
+                TLRPC.PhotoSize small = FileLoader.getClosestPhotoSizeWithSize(sizes, 150);
+                TLRPC.PhotoSize big = FileLoader.getClosestPhotoSizeWithSize(sizes, 800);
+                TLRPC.VideoSize videoSizeOut = photos_photo.photo.video_sizes.isEmpty() ? null : FileLoader.getClosestVideoSizeWithSize(photos_photo.photo.video_sizes, 1000);
+                user.photo = new TLRPC.TL_userProfilePhoto();
+                user.photo.photo_id = photos_photo.photo.id;
+                if (small != null) {
+                    user.photo.photo_small = small.location;
+                }
+                if (big != null) {
+                    user.photo.photo_big = big.location;
+                }
+                if (small != null && fileLocationArr[0] != null) {
+                    File destFile = FileLoader.getInstance(chatActivity.getCurrentAccount()).getPathToAttach(small, true);
+                    File src = FileLoader.getInstance(chatActivity.getCurrentAccount()).getPathToAttach(fileLocationArr[0], true);
+                    src.renameTo(destFile);
+                    String oldKey = fileLocationArr[0].volume_id + "_" + fileLocationArr[0].local_id + "@50_50";
+                    String newKey = small.location.volume_id + "_" + small.location.local_id + "@50_50";
+                    ImageLoader.getInstance().replaceImageInCache(oldKey, newKey, ImageLocation.getForUserOrChat(chatActivity.getCurrentAccount(), user, ImageLocation.TYPE_SMALL), false);
+                }
+                if (videoSizeOut != null && str != null) {
+                    File destFile = FileLoader.getInstance(chatActivity.getCurrentAccount()).getPathToAttach(videoSizeOut, "mp4", true);
+                    File src = new File(str);
+                    src.renameTo(destFile);
+                } else if (big != null && fileLocationArr2[0] != null) {
+                    File destFile = FileLoader.getInstance(chatActivity.getCurrentAccount()).getPathToAttach(big, true);
+                    File src = FileLoader.getInstance(chatActivity.getCurrentAccount()).getPathToAttach(fileLocationArr2[0], true);
+                    src.renameTo(destFile);
+                }
+                chatActivity.getMessagesController().getDialogPhotos(user.id).addPhotoAtStart(photos_photo.photo);
+                ArrayList<TLRPC.User> users = new ArrayList<>();
+                users.add(user);
+                chatActivity.getMessagesStorage().putUsersAndChats(users, null, false, true);
+                TLRPC.UserFull userFull = chatActivity.getMessagesController().getUserFull(j);
+                userFull.profile_photo = photos_photo.photo;
+                chatActivity.getMessagesStorage().updateUserInfo(userFull, false);
+                CharSequence title = AndroidUtilities.replaceTags(LocaleController.getString(R.string.ApplyAvatarHintTitle));
+                CharSequence subtitle = AndroidUtilities.replaceSingleTag(LocaleController.getString(R.string.ApplyAvatarHint), () -> {
+                    Bundle args = new Bundle();
+                    args.putLong("user_id", j);
+                    chatActivity.presentFragment(new ProfileActivity(args));
+                });
+                BulletinFactory.of(chatActivity).createUsersBulletin(Collections.singletonList(user), title, subtitle, null).show();
+            }
+        }));
     }
 
 

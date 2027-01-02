@@ -80,7 +80,6 @@ import java.io.File;
 import java.util.ArrayList;
 import java.util.HashSet;
 import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.Opexgram.v9;
 import android.util.Property;
 import android.view.KeyEvent;
 import org.telegram.ui.Opexgram.fa;
@@ -1114,7 +1113,7 @@ public class ContactAddActivity extends BaseFragment implements NotificationCent
         TLRPC.TL_users_suggestBirthday tL_users_suggestBirthday = new TLRPC.TL_users_suggestBirthday();
         tL_users_suggestBirthday.id = getMessagesController().getInputUser(this.user_id);
         tL_users_suggestBirthday.birthday = tL_birthday;
-        ConnectionsManager.getInstance(this.currentAccount).sendRequest(tL_users_suggestBirthday, new v9(this, (byte) 13));
+        ConnectionsManager.getInstance(this.currentAccount).sendRequest(tL_users_suggestBirthday, (tLObject, tL_error) -> ContactAddActivity.p(this, tLObject, tL_error));
     }
 
 

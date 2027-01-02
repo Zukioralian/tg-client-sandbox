@@ -7,6 +7,7 @@
  */
 
 package org.telegram.ui;
+import org.telegram.ui.Opexgram.vv4;
 
 import static org.telegram.messenger.AndroidUtilities.dp;
 import static org.telegram.messenger.AndroidUtilities.dpf2;
@@ -25308,7 +25309,7 @@ public static void s0(org.telegram.ui.PhotoViewer p0, boolean p1) {
         PhotoViewer photoViewer2;
         Bitmap bitmap5;
         Bitmap bitmap6;
-        MediaController$MediaEditState mediaController$MediaEditState = (MediaController$MediaEditState) this.imagesArrLocals.get(this.currentIndex);
+        MediaController.MediaEditState mediaController$MediaEditState = (MediaController.MediaEditState) this.imagesArrLocals.get(this.currentIndex);
         int[] iArr = {this.centerImage.getOrientation(), this.centerImage.getInvert()};
         MediaController.CropState cropState2 = mediaController$MediaEditState.cropState;
         if (cropState2 != null) {

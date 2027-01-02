@@ -19,11 +19,7 @@ public final class m5 extends c12 {
         View view = this.r;
         switch (b) {
             case 0:
-                n5 n5Var = ((ActionMenuItemView) view).t;
-                if (n5Var == null || (o5Var = ((p5) n5Var).a.F) == null) {
-                    return null;
-                }
-                return o5Var.a();
+                throw new UnsupportedOperationException();
             default:
                 o5 o5Var2 = ((q5) view).d.E;
                 if (o5Var2 != null) {
@@ -40,11 +36,7 @@ public final class m5 extends c12 {
         View view = this.r;
         switch (b2) {
             case 0:
-                ActionMenuItemView actionMenuItemView = (ActionMenuItemView) view;
-                yl3 yl3Var = actionMenuItemView.r;
-                if (yl3Var == null || !yl3Var.a(actionMenuItemView.l) || (b = b()) == null || !b.a()) {
-                }
-                break;
+                throw new UnsupportedOperationException();
             default:
                 ((q5) view).d.l();
                 break;

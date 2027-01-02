@@ -132,10 +132,10 @@ public final /* synthetic */ class pz6 implements Runnable {
                 WebBrowserSettings.h((WebBrowserSettings) this.b, (String) this.c);
                 return;
             case 22:
-                WebInstantView.Loader.e((WebInstantView.Loader) this.b, (TLObject) this.c);
+                throw new UnsupportedOperationException();
                 return;
             case 23:
-                WebInstantView.Loader.b((WebInstantView.Loader) this.b, (Runnable) this.c);
+                throw new UnsupportedOperationException();
                 return;
             case 24:
                 ((WebProxyTransport) this.b).lambda$onWebMessage$3((String) this.c);

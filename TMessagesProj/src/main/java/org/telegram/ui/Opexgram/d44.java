@@ -153,8 +153,7 @@ public final /* synthetic */ class d44 implements View.OnClickListener {
                 ((PhotoPickerAlbumsCell) obj).lambda$new$0(view);
                 break;
             case 19:
-                PhotoViewer.CaptionTextView.lambda$new$2((PhotoViewer.CaptionScrollView) obj, view);
-                break;
+                throw new UnsupportedOperationException();
             case 20:
                 PillMenu.a((PillMenu) obj, view);
                 break;

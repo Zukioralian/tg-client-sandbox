@@ -4375,7 +4375,10 @@ public static void lambda$deleteTopics$15(org.telegram.ui.ActionBar.AlertDialog 
         this.excludeTopics = hashSet2;
         hashSet2.addAll(hashSet);
         updateTopicsList(true, false);
-        BulletinFactory.of(this).createUndoBulletin(LocaleController.getPluralString("TopicsDeleted", hashSet.size()), new y02(this, (byte) 4), new h76(this, arrayList, runnable, (byte) 15)).show();
+        BulletinFactory.of(this).createUndoBulletin(LocaleController.getPluralString("TopicsDeleted", hashSet.size()), () -> {
+            this.excludeTopics = null;
+            updateTopicsList(true, false);
+        }, new h76(this, arrayList, runnable, (byte) 15)).show();
         clearSelectedTopics();
         alertDialog.dismiss();
     }

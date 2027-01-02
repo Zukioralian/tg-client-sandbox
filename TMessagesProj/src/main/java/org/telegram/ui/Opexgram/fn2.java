@@ -72,9 +72,7 @@ public final class fn2 implements Runnable {
                 ((ay0) this.d).a(this.b, 0, new Intent().setAction("androidx.activity.result.contract.action.INTENT_SENDER_REQUEST").putExtra("androidx.activity.result.contract.extra.SEND_INTENT_EXCEPTION", (IntentSender.SendIntentException) this.c));
                 return;
             case 4:
-                visionClearcutLogger = ((DynamiteClearcutLogger) this.d).zzc;
-                visionClearcutLogger.zza(this.b, (rb8) this.c);
-                return;
+                throw new UnsupportedOperationException();
             default:
                 bm7 bm7Var = (bm7) this.c;
                 wg3 wg3Var = (wg3) this.d;

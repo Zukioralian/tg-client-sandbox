@@ -115,8 +115,7 @@ public final /* synthetic */ class x65 implements Runnable {
                 ((StickerMakerView) obj3).lambda$segment$8((Bitmap) obj2, i, (Utilities.Callback) obj);
                 return;
             case VoIPService.STATE_EXCHANGING_KEYS /* 12 */:
-                StoriesController.StoriesList.l((StoriesController.StoriesList) obj3, (ArrayList) obj2, (TL_stories.TL_stories_stories) obj, i);
-                return;
+                throw new UnsupportedOperationException();
             case VoIPService.STATE_WAITING /* 13 */:
                 ((SuggestEmojiView) obj3).lambda$searchKeywords$4((String[]) obj2, (String) obj, i);
                 return;

@@ -123,7 +123,7 @@ public final class jf4 extends UniversalFragment {
         if (getContext() == null || listView == null) {
             return;
         }
-        ItemOptions options = ItemOptions.makeOptions(this, listView, view);
+        ItemOptions options = kh5.b(this, listView, view);
         options.addChecked(current == 0, LocaleController.getString(R.string.OpexgramChatsHeaderModeNever), () -> callback.run(0));
         options.addChecked(current == 1, LocaleController.getString(R.string.OpexgramChatsHeaderModeHolidays), () -> callback.run(1));
         options.addChecked(current == 2, LocaleController.getString(R.string.OpexgramChatsHeaderModeAlways), () -> callback.run(2));
@@ -165,7 +165,12 @@ public final class jf4 extends UniversalFragment {
             builder.setNegativeButton(LocaleController.getString(R.string.Cancel), null);
             builder.setPositiveButton(LocaleController.getString(R.string.Save), (dialog, which) -> {
                 String text = editText.getText() == null ? "" : editText.getText().toString().trim();
-                ff4.c(text);
+                ff4.b();
+                ff4.c = text;
+                try {
+                    ff4.c().edit().putString("title", text).apply();
+                } catch (Throwable unused) {
+                }
                 if (listView != null) {
                     listView.adapter.update(true);
                 }
@@ -177,7 +182,12 @@ public final class jf4 extends UniversalFragment {
         } else if (id == 2) {
             ff4.b();
             boolean newVal = !ff4.d;
-            ff4.d(newVal);
+            ff4.b();
+            ff4.d = newVal;
+            try {
+                ff4.c().edit().putBoolean("centered", newVal).apply();
+            } catch (Throwable unused) {
+            }
             item.setChecked(newVal);
             if (listView != null) {
                 listView.adapter.update(true);
@@ -186,7 +196,9 @@ public final class jf4 extends UniversalFragment {
         } else if (id == 3) {
             ff4.b();
             h(view, ff4.e, val -> {
-                ff4.e(val);
+                if (ff4.d(val, "snow")) {
+                    ff4.e = val;
+                }
                 if (listView != null) {
                     listView.adapter.update(true);
                 }
@@ -195,7 +207,9 @@ public final class jf4 extends UniversalFragment {
         } else if (id == 4) {
             ff4.b();
             h(view, ff4.f, val -> {
-                ff4.f(val);
+                if (ff4.d(val, "hat")) {
+                    ff4.f = val;
+                }
                 if (listView != null) {
                     listView.adapter.update(true);
                 }
@@ -203,7 +217,8 @@ public final class jf4 extends UniversalFragment {
             });
         } else if (id == 5) {
             boolean newVal = !uf4.i("pinned_downloads", false);
-            uf4.o("pinned_downloads", newVal);
+            uf4.y("pinned_downloads", newVal);
+            uf4.e();
             item.setChecked(newVal);
             if (listView != null) {
                 listView.adapter.update(true);
@@ -212,7 +227,12 @@ public final class jf4 extends UniversalFragment {
         } else if (id == 6) {
             ff4.b();
             boolean newVal = !ff4.g;
-            ff4.g(newVal);
+            ff4.b();
+            ff4.g = newVal;
+            try {
+                ff4.c().edit().putBoolean("search_in_header", newVal).apply();
+            } catch (Throwable unused) {
+            }
             item.setChecked(newVal);
             if (listView != null) {
                 listView.adapter.update(true);

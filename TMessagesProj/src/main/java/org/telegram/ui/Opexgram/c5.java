@@ -18,10 +18,7 @@ public final class c5 extends AnimatorListenerAdapter {
     public final void onAnimationCancel(Animator animator) {
         switch (this.a) {
             case 0:
-                ActionBarOverlayLayout actionBarOverlayLayout = (ActionBarOverlayLayout) this.b;
-                actionBarOverlayLayout.I = null;
-                actionBarOverlayLayout.r = false;
-                break;
+                throw new UnsupportedOperationException();
             default:
                 super.onAnimationCancel(animator);
                 break;
@@ -34,10 +31,7 @@ public final class c5 extends AnimatorListenerAdapter {
         Object obj = this.b;
         switch (b) {
             case 0:
-                ActionBarOverlayLayout actionBarOverlayLayout = (ActionBarOverlayLayout) obj;
-                actionBarOverlayLayout.I = null;
-                actionBarOverlayLayout.r = false;
-                break;
+                throw new UnsupportedOperationException();
             case 1:
                 qn3 qn3Var = (qn3) obj;
                 qn3Var.q = null;

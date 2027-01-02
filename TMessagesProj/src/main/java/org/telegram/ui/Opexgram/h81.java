@@ -89,7 +89,7 @@ public final class h81 extends qb6 implements v32 {
                 if (linkedHashSet != null) {
                     linkedHashSet.clear();
                 }
-                if (kr6Var == c31Var) {
+                if ((Object) kr6Var == c31Var) {
                     return c31Var;
                 }
                 return kr6Var;

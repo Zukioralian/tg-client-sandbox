@@ -55,6 +55,8 @@ public final class wq8 implements mh7 {
 
     public static final wq8 b = d[0];
     public static final wq8 c = d[47];
+    public static final wq8 NO_ERROR = b;
+    public static final wq8 UNKNOWN_ERROR = c;
 
     public final short a;
     private final String name;

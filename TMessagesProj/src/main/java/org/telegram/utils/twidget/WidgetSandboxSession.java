@@ -630,7 +630,7 @@ public final class WidgetSandboxSession {
      * The last published frame, of the current width or, while one at a new width is recorded, of the
      * one before (the player scales it): the widget is never blank through a width change.
      */
-    Frame frame() {
+    public Frame frame() {
         return current;
     }
 

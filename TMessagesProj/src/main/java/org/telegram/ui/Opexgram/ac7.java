@@ -9,8 +9,8 @@ public abstract class ac7 {
         ue ueVar = new ue();
         bm2 bm2Var = new bm2((byte) 2);
         a = bm2Var;
-        new Scope(1, "profile");
-        new Scope(1, "email");
+        new Scope("profile");
+        new Scope("email");
         b = new ve("SignIn.API", bm2Var, ueVar);
     }
 }

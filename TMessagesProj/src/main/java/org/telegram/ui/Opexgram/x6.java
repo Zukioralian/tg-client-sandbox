@@ -258,6 +258,7 @@ public final class x6 extends ev {
         w6 w6Var2 = (w6) sj2Var.get(i);
         long j2 = w6Var.a;
         float f = (b - j2) / (w6Var2.a - j2);
-        return w6Var.b + ((long) (f * (w6Var2.b - r0)));
+        long r0 = w6Var.b;
+        return r0 + ((long) (f * (w6Var2.b - r0)));
     }
 }

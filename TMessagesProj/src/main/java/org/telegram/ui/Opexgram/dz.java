@@ -107,8 +107,7 @@ public final /* synthetic */ class dz implements Runnable {
                 callback.run((Object) null);
                 break;
             case Maneuver.TYPE_FORK_RIGHT /* 26 */:
-                ResaleGiftsFragment.BalancePill.a(callback);
-                break;
+                throw new UnsupportedOperationException();
             case Maneuver.TYPE_MERGE_LEFT /* 27 */:
                 ShortcutResultReceiver.lambda$onReceive$0(callback);
                 break;

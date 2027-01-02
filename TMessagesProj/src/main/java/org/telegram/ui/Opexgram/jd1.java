@@ -30,6 +30,6 @@ public final class jd1 implements lm5 {
 
     @Override // lm5
     public final long h() {
-        return (this.a.f * 1000000) / r5.d.i;
+        return (this.a.f * 1000000) / this.a.d.i;
     }
 }

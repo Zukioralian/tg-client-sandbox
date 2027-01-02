@@ -1,4 +1,6 @@
 package org.telegram.ui.Stories.recorder;
+import android.os.SystemClock;
+import org.telegram.ui.Opexgram.c16;
 
 import android.media.MediaCodec;
 import android.media.MediaExtractor;
@@ -936,109 +938,35 @@ public static void f(org.telegram.ui.Stories.recorder.StoryCaptions p0, long p1,
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$new$1(long j, long j2, Source source) {
-        StoryCaptions storyCaptions;
-        String str;
-        long j3;
-        long j4;
-        StoryCaptions storyCaptions2;
-        String str2;
-        int i = 1;
-        DictationAsr.Route route = null;
+    public /* synthetic */ void lambda$new$1(long startMs, long endMs, Source file) {
+        DictationAsr.Route r = null;
         try {
-            int i2 = 0;
-            long[] jArr = {j};
-            long[] jArr2 = DETECT_MS;
-            int length = jArr2.length;
-            DictationAsr.Route route2 = null;
-            int i3 = 0;
-            while (true) {
-                if (i3 >= length) {
-                    storyCaptions = this;
-                    break;
-                }
-                try {
-                    long j5 = jArr2[i3];
-                    int i4 = (j2 <= j || j2 > (j + j5) + 500) ? i2 : i;
-                    long elapsedRealtime = SystemClock.elapsedRealtime();
-                    if (i4 != 0) {
-                        j3 = j2;
-                        storyCaptions2 = this;
-                        j4 = j;
-                    } else {
-                        j3 = j + j5;
-                        j4 = j;
-                        storyCaptions2 = this;
-                    }
-                    try {
-                        float[] decode = storyCaptions2.decode(source, j4, j3, jArr);
-                        storyCaptions = storyCaptions2;
-                        float f = 0.0f;
-                        int i5 = i2;
-                        while (decode != null) {
-                            try {
-                                if (i5 >= decode.length) {
-                                    break;
-                                }
-                                f = Math.max(f, Math.abs(decode[i5]));
-                                i5 += 7;
-                            } catch (Throwable th) {
-                                th = th;
-                                route = route2;
-                                FileLog.e("Dictation: captions: can't hear the video", th);
-                                AndroidUtilities.runOnUIThread(new c16(storyCaptions, route, (byte) 26));
-                            }
-                        }
-                        StringBuilder sb = new StringBuilder();
-                        sb.append("Dictation: captions: ");
-                        if (decode == null) {
-                            str2 = "no audio";
-                        } else {
-                            str2 = (decode.length / 16) + " ms of audio (peak " + Math.round(f * 100.0f) + "%)";
-                        }
-                        sb.append(str2);
-                        sb.append(" from ");
-                        sb.append(j4);
-                        sb.append(" ms, decoded in ");
-                        sb.append(SystemClock.elapsedRealtime() - elapsedRealtime);
-                        sb.append(" ms");
-                        FileLog.d(sb.toString());
-                        if (decode == null || storyCaptions.destroyed || (route2 = DictationAsr.detectRoute(decode)) != null || i4 != 0 || decode.length / 16 < j5 - 2000) {
-                            break;
-                        }
-                        i3++;
-                        i = 1;
-                        i2 = 0;
-                    } catch (Throwable th2) {
-                        th = th2;
-                        storyCaptions = storyCaptions2;
-                    }
-                } catch (Throwable th3) {
-                    th = th3;
-                    storyCaptions = this;
-                }
+            final long[] offset = {startMs};
+            for (long window : DETECT_MS) {
+                final boolean whole = endMs > startMs && endMs <= startMs + window + RANGE_SLACK_MS;
+                final long t0 = android.os.SystemClock.elapsedRealtime();
+                final float[] samples = decode(file, startMs, whole ? endMs : startMs + window, offset);
+                float peak = 0;
+                for (int i = 0; samples != null && i < samples.length; i += 7) peak = Math.max(peak, Math.abs(samples[i]));
+                FileLog.d("Dictation: captions: " + (samples == null ? "no audio" : samples.length / 16 + " ms of audio (peak " + Math.round(peak * 100) + "%)") + " from " + startMs + " ms, decoded in " + (android.os.SystemClock.elapsedRealtime() - t0) + " ms");
+                if (samples == null || destroyed) break;
+                r = DictationAsr.detectRoute(samples);
+                if (r != null || whole || samples.length / 16 < window - 2000) break;
             }
-            route = route2;
-        } catch (Throwable th4) {
-            th = th4;
-            storyCaptions = this;
+            FileLog.d("Dictation: captions: " + (r != null ? "can be made, " + r : "can't be made (no speech in a language with a model)"));
+        } catch (Throwable e) {
+            FileLog.e("Dictation: captions: can't hear the video", e);
         }
-        try {
-            StringBuilder sb2 = new StringBuilder();
-            sb2.append("Dictation: captions: ");
-            if (route != null) {
-                str = "can be made, " + route;
-            } else {
-                str = "can't be made (no speech in a language with a model)";
+        final DictationAsr.Route finalRoute = r;
+        AndroidUtilities.runOnUIThread(() -> {
+            if (finalRoute != null) {
+                cacheKey = key;
+                cacheRoute = finalRoute;
             }
-            sb2.append(str);
-            FileLog.d(sb2.toString());
-        } catch (Throwable th5) {
-            th = th5;
-            FileLog.e("Dictation: captions: can't hear the video", th);
-            AndroidUtilities.runOnUIThread(new c16(storyCaptions, route, (byte) 26));
-        }
-        AndroidUtilities.runOnUIThread(new c16(storyCaptions, route, (byte) 26));
+            if (destroyed) return;
+            route = finalRoute;
+            if (finalRoute != null && this.onAvailable != null) this.onAvailable.run();
+        });
     }
 
 

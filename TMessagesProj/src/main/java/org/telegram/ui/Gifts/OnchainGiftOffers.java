@@ -811,7 +811,4 @@ public static void i(long p0, org.telegram.ui.Opexgram.b04 p1) {
     }
 
 
-public static void b(java.lang.String p0, long p1, int p2, org.telegram.tgnet.TLRPC.TL_messageActionStarGiftOnchainOffer p3, java.lang.Boolean p4) {
-        org.telegram.ui.Gifts.OnchainGiftOffers.lambda$showSaleConfirm$19(p0, p1, p2, p3, p4);
-    }
 }

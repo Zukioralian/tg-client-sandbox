@@ -2456,7 +2456,31 @@ public static void a(org.telegram.ui.Components.TopicsTabsView p0, long p1, bool
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$showTopicOptions$10(ActionBarMenuSubItem actionBarMenuSubItem, ItemOptions itemOptions, long j, TLRPC.User user, TLRPC.Chat chat, TLRPC.ChannelParticipant channelParticipant) {
-        AndroidUtilities.runOnUIThread(new fz0((Object) this, (Object) channelParticipant, (Object) actionBarMenuSubItem, (Object) itemOptions, j, (Object) user, (Object) chat, (byte) 6));
+    public /* synthetic */ void lambda$showTopicOptions$10(ActionBarMenuSubItem subitem, ItemOptions options, long chatId, TLRPC.User user, TLRPC.Chat channel, TLRPC.ChannelParticipant participant) {
+        AndroidUtilities.runOnUIThread(() -> {
+            final boolean banned = participant instanceof TLRPC.TL_channelParticipantBanned && participant.banned_rights != null && participant.banned_rights.view_messages;
+            subitem.setVisibility(View.VISIBLE);
+            subitem.setText(getString(banned ? R.string.UnbanUserMonoforum : R.string.BanUserMonoforum));
+            subitem.setOnClickListener(v -> {
+                options.dismiss();
+                if (!banned) {
+                    MessagesController.getInstance(currentAccount).deleteParticipantFromChat(chatId, user, null, false, false);
+                } else {
+                    TLRPC.TL_channels_editBanned req = new TLRPC.TL_channels_editBanned();
+                    req.participant = MessagesController.getInputPeer(user);
+                    req.channel = MessagesController.getInputChannel(channel);
+                    req.banned_rights = new TLRPC.TL_chatBannedRights();
+                    ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> {
+                        if (response != null) {
+                            final TLRPC.Updates updates = (TLRPC.Updates) response;
+                            MessagesController.getInstance(currentAccount).processUpdates(updates, false);
+                            if (!updates.chats.isEmpty()) {
+                                AndroidUtilities.runOnUIThread(() -> q(this, updates), 1000);
+                            }
+                        }
+                    });
+                }
+            });
+        });
     }
 }

@@ -927,32 +927,22 @@ public static void f(org.telegram.messenger.Utilities.Callback p0, int p1, long 
         if (!z || bitmapSafe == null) {
             return;
         }
-        if (drawableSafe != null) {
-            WallpaperGiftBitmapDrawable wallpaperGiftBitmapDrawable = drawableSafe.drawable;
-            if (wallpaperGiftBitmapDrawable instanceof WallpaperGiftBitmapDrawable) {
-                list = wallpaperGiftBitmapDrawable.patternPositions;
-                bitmap = bitmapSafe.bitmap;
-                if (bitmap == null) {
-                    Drawable drawable = bitmapSafe.drawable;
-                    if (drawable instanceof BitmapDrawable) {
-                        bitmap = ((BitmapDrawable) drawable).getBitmap();
-                    }
-                }
-                WallpaperBitmapHolder wallpaperBitmapHolder = new WallpaperBitmapHolder(bitmap, 0, list);
-                if (callback != null) {
-                    callback.run(wallpaperBitmapHolder);
-                }
-                ChatThemeController.getInstance(i).saveWallpaperBitmap(wallpaperBitmapHolder, j);
-            }
-        }
         list = null;
+        if (drawableSafe != null && drawableSafe.drawable instanceof WallpaperGiftBitmapDrawable) {
+            list = ((WallpaperGiftBitmapDrawable) drawableSafe.drawable).patternPositions;
+        }
         bitmap = bitmapSafe.bitmap;
         if (bitmap == null) {
+            Drawable drawable = bitmapSafe.drawable;
+            if (drawable instanceof BitmapDrawable) {
+                bitmap = ((BitmapDrawable) drawable).getBitmap();
+            }
         }
-        WallpaperBitmapHolder wallpaperBitmapHolder2 = new WallpaperBitmapHolder(bitmap, 0, list);
+        WallpaperBitmapHolder wallpaperBitmapHolder = new WallpaperBitmapHolder(bitmap, 0, list);
         if (callback != null) {
+            callback.run(wallpaperBitmapHolder);
         }
-        ChatThemeController.getInstance(i).saveWallpaperBitmap(wallpaperBitmapHolder2, j);
+        ChatThemeController.getInstance(i).saveWallpaperBitmap(wallpaperBitmapHolder, j);
     }
 
 

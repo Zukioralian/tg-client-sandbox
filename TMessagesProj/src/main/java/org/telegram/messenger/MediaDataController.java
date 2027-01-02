@@ -7,6 +7,7 @@
  */
 
 package org.telegram.messenger;
+import org.telegram.ui.Opexgram.pb3;
 
 import org.telegram.messenger.R;
 

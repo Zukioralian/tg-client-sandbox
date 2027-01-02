@@ -13706,7 +13706,7 @@ public static void I0(org.telegram.ui.Components.SharedMediaLayout p0, android.v
         if (i4 - i2 == i8 - i6 || this.lastVisibleHeight == 0) {
             return;
         }
-        view.post(new ht5(this, (byte) 2));
+        view.post(() -> setVisibleHeight(this.lastVisibleHeight));
     }
 
 

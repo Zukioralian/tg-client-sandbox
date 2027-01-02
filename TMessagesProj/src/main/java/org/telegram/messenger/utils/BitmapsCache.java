@@ -734,7 +734,7 @@ public static void b() {
                     bitmap.compress(compressFormat, this.compressQuality, immutableByteArrayOutputStream);
                     int i2 = immutableByteArrayOutputStream.count;
                     synchronized (this.mutex) {
-                        FrameOffset frameOffset = new FrameOffset(this, i, 0);
+                        FrameOffset frameOffset = new FrameOffset(i);
                         frameOffset.frameOffset = (int) randomAccessFile.length();
                         arrayList.add(frameOffset);
                         randomAccessFile.write(immutableByteArrayOutputStream.buf, 0, i2);

@@ -49,8 +49,7 @@ public final /* synthetic */ class h05 implements Runnable {
                 ProfileActivity.H1((ProfileActivity) obj, z);
                 break;
             case 2:
-                RichMessageLayout.RichBlock.a((RichMessageLayout.RichBlock) obj, z);
-                break;
+                throw new UnsupportedOperationException();
             case 3:
                 ((RichWidgetBlock) obj).lambda$run$0(z);
                 break;
@@ -98,8 +97,7 @@ public final /* synthetic */ class h05 implements Runnable {
                 ((VideoCapturerDevice) obj).lambda$new$0(z);
                 break;
             case PeerConnectionFactory.Options.ADAPTER_TYPE_LOOPBACK /* 16 */:
-                ((VideoSource) obj).lambda$setIsScreencast$1(z);
-                break;
+                throw new UnsupportedOperationException();
             case 17:
                 VoIPService.o((VoIPService) obj, z);
                 break;

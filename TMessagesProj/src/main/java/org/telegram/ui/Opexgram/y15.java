@@ -83,8 +83,7 @@ public final /* synthetic */ class y15 implements Runnable {
                 ProfileGiftsContainer.j((ProfileGiftsContainer) obj2, (TL_stars.TL_starGiftCollection) obj);
                 break;
             case 12:
-                ProfileGiftsContainer.Page.i((ProfileGiftsContainer.Page) obj2, (String) obj);
-                break;
+                throw new UnsupportedOperationException();
             case PushListenerController.PUSH_TYPE_HUAWEI /* 13 */:
                 n35 n35Var = (n35) obj2;
                 TLObject tL_savedMusic = (TLObject) obj;

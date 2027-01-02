@@ -95,7 +95,7 @@ public abstract class nu7 {
         XmlResourceParser xmlResourceParser2;
         ValueAnimator valueAnimator;
         int depth = xmlResourceParser.getDepth();
-        ValueAnimator valueAnimator2 = null;
+        Animator valueAnimator2 = null;
         ArrayList arrayList = null;
         while (true) {
             int next = xmlResourceParser.next();

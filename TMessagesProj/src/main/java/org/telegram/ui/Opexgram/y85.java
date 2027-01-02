@@ -43,7 +43,7 @@ public final class y85 implements nu2 {
                         i++;
                         String str2 = str;
                         try {
-                            Class<? extends U> asSubclass = Class.forName(str2, false, y85.class.getClassLoader()).asSubclass(uj5.class);
+                            Class<? extends uj5> asSubclass = Class.forName(str2, false, y85.class.getClassLoader()).asSubclass(uj5.class);
                             asSubclass.getClass();
                             try {
                                 Constructor declaredConstructor = asSubclass.getDeclaredConstructor(null);

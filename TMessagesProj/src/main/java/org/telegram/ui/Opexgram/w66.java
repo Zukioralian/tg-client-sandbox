@@ -42,8 +42,7 @@ public final /* synthetic */ class w66 implements RequestDelegate {
                 AndroidUtilities.runOnUIThread(new fl5((StickersAlert) obj, tL_error, tLObject, (byte) 27));
                 break;
             case 1:
-                ((StoriesController.SearchStoriesList) obj).lambda$load$2(tLObject, tL_error);
-                break;
+                throw new UnsupportedOperationException();
             case 2:
                 ((StoriesController.StoriesCollections) obj).lambda$load$3(tLObject, tL_error);
                 break;
@@ -87,8 +86,7 @@ public final /* synthetic */ class w66 implements RequestDelegate {
                 AndroidUtilities.runOnUIThread(new gr6((WallpapersListActivity) obj, (byte) 25));
                 break;
             case 16:
-                ((WebInstantView.Loader) obj).lambda$start$3(tLObject, tL_error);
-                break;
+                throw new UnsupportedOperationException();
             default:
                 WebviewActivity.f((WebviewActivity) obj, tLObject, tL_error);
                 break;

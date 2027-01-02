@@ -13589,9 +13589,6 @@ public static void W4(org.telegram.ui.ActionBar.AlertDialog p0, int p1) {
     }
 
 
-public static void e5(org.telegram.ui.Stars.StarGiftSheet p0, android.animation.ValueAnimator p1) {
-        p0.lambda$switchPage$45(p1);
-    }
 
 
 
@@ -13612,7 +13609,4 @@ public static void e5(org.telegram.ui.Stars.StarGiftSheet p0, android.animation.
     }
 
 
-public static void x4(org.telegram.ui.Stars.StarGiftSheet p0, boolean[] p1, org.telegram.ui.ActionBar.AlertDialog p2, org.telegram.ui.Gifts.GiftRecipientSheet p3, long p4, org.telegram.tgnet.tl.TL_stars.starGiftDepositPayload p5, java.lang.Long p6) {
-        p0.lambda$openWalletTransferAlert$177(p1, p2, p3, p4, p5, p6);
-    }
 }

@@ -33,13 +33,11 @@ public final /* synthetic */ class ec implements AlertDialog.OnButtonClickListen
     }
 
     public final Object a() {
-        Object lambda$onCarHardwareResult$0;
-        lambda$onCarHardwareResult$0 = ((CarResultStub) this.c).lambda$onCarHardwareResult$0(this.b, (e50) this.d);
-        return lambda$onCarHardwareResult$0;
+        throw new UnsupportedOperationException();
     }
 
     public final Object call(long j) {
-        return RtpSender.b((RtpSender) this.c, (MediaStreamTrack) this.d, this.b, j);
+        throw new UnsupportedOperationException();
     }
 
     public final void didEnterPassword(TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP) {

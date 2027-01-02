@@ -42,16 +42,9 @@ public final class fd7 extends o87 implements o87.AuthTransactions {
                     r();
                     x66 a = x66.a(revocationBoundService);
                     GoogleSignInAccount b2 = a.b();
-                    GoogleSignInOptions googleSignInOptions = GoogleSignInOptions.r;
+                    GoogleSignInOptions googleSignInOptions = GoogleSignInOptions.DEFAULT_SIGN_IN;
                     if (b2 != null) {
-                        String e2 = a.e("defaultGoogleSignInAccount");
-                        if (!TextUtils.isEmpty(e2) && (e = a.e(x66.f("googleSignInOptions", e2))) != null) {
-                            try {
-                                googleSignInOptions = GoogleSignInOptions.b(e);
-                            } catch (JSONException unused) {
-                            }
-                        }
-                        googleSignInOptions = null;
+                        googleSignInOptions = GoogleSignInOptions.DEFAULT_SIGN_IN;
                     }
                     x82 a2 = uo8.a(revocationBoundService, googleSignInOptions);
                     if (b2 != null) {

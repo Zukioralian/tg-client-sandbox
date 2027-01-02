@@ -192,7 +192,8 @@ public final class qa5 implements ap6 {
                                 }
                                 la5 la5Var2 = new la5(str, field, method2, zo6Var);
                                 if (z2) {
-                                    for (String str3 : r14) {
+                                    for (Object objS : r14) {
+                                        String str3 = (String) objS;
                                         la5 la5Var3 = (la5) linkedHashMap.put(str3, la5Var2);
                                         if (la5Var3 != null) {
                                             a(cls, str3, la5Var3.b, field);

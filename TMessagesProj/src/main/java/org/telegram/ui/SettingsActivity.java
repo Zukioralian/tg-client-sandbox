@@ -1861,7 +1861,4 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
     }
 
 
-public static void j(org.telegram.ui.SettingsActivity p0, android.animation.ValueAnimator p1) {
-        p0.lambda$updateActionBarVisible$5(p1);
-    }
 }

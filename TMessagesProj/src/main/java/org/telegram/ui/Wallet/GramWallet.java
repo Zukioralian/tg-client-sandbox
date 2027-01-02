@@ -303,7 +303,7 @@ public class GramWallet implements GramWalletStreaming.IGramWalletStreamingSubsc
             disablebackup.proof = walletownershipproof;
             walletownershipproof.signature = importedWalletProof.signature;
             walletownershipproof.timestamp = importedWalletProof.timestamp;
-            GramWallet.this.getConnectionsManager().sendRequestTyped(disablebackup, new p7((byte) 0), new d(this, (byte) 1));
+            GramWallet.this.getConnectionsManager().sendRequestTyped(disablebackup, new p7((byte) 0), (res, err) -> this.lambda$disableBackup$1((TL_wallet.WalletState) res, (TLRPC.TL_error) err));
         }
 }
 

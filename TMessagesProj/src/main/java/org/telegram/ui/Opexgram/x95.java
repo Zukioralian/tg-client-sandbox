@@ -14,7 +14,7 @@ public final class x95 extends j3 {
 
     public final boolean a() {
         RecyclerView recyclerView = this.a;
-        return recyclerView.hasPendingAdapterUpdates() || recyclerView.mState.g;
+        return recyclerView.hasPendingAdapterUpdates() || recyclerView.mState.isPreLayout();
     }
 
     @Override // j3
@@ -37,7 +37,7 @@ public final class x95 extends j3 {
         }
         RecyclerView recyclerView = this.a;
         if (recyclerView.getLayoutManager() != null) {
-            recyclerView.getLayoutManager().onInitializeAccessibilityNodeInfo(n3Var);
+            recyclerView.getLayoutManager().onInitializeAccessibilityNodeInfo(androidx.core.view.accessibility.AccessibilityNodeInfoCompat.wrap(n3Var.a));
         }
     }
 

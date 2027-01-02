@@ -45,7 +45,8 @@ public final /* synthetic */ class or6 implements RecyclerListView.OnItemLongCli
             default:
                 Iterator it = ((HashMap) obj).entrySet().iterator();
                 while (it.hasNext()) {
-                    ((ni5) bp0Var.i).e(((Integer) r2.getValue()).intValue(), r03.INVALID_PAYLOD, (String) ((Map.Entry) it.next()).getKey());
+                    Map.Entry r2 = (Map.Entry) it.next();
+                    ((ni5) bp0Var.i).e(((Integer) r2.getValue()).intValue(), r03.INVALID_PAYLOD, (String) r2.getKey());
                 }
                 break;
         }

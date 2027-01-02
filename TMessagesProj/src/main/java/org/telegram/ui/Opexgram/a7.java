@@ -62,8 +62,7 @@ public final /* synthetic */ class a7 implements Utilities.Callback {
                 StarsController.d((StarsController) obj2, z, (HashSet) obj);
                 break;
             case 8:
-                ViewPagerFixed.TabsView.d((ViewPagerFixed.TabsView) obj2, z, (View) obj);
-                break;
+                throw new UnsupportedOperationException();
             default:
                 ((WebBrowserSettings) obj2).lambda$onClick$10(z, (String) obj);
                 break;

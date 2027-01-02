@@ -51,8 +51,7 @@ public final /* synthetic */ class ck5 implements Utilities.Callback {
         Object obj4 = this.c;
         switch (b) {
             case 0:
-                ScannedLinkPreview.ResolvedLink.lambda$resolve$0((Utilities.Callback) obj4, (MessagesController) obj3, (String) obj2, (Long) obj);
-                break;
+                throw new UnsupportedOperationException();
             case 1:
                 ((SelectAnimatedEmojiDialog) obj4).lambda$search$30((String) obj2, (ArrayList) obj3, (Runnable) obj);
                 break;
@@ -75,8 +74,7 @@ public final /* synthetic */ class ck5 implements Utilities.Callback {
                 ((StoryEntry) obj4).lambda$setupGradient$7((Bitmap) obj3, (Runnable) obj2, (int[]) obj);
                 break;
             case 8:
-                StoryPrivacyBottomSheet.ChoosePeerSheet.lambda$new$0((AlertDialog) obj3, (Utilities.Callback) obj4, (TLRPC.InputPeer) obj2, (Boolean) obj);
-                break;
+                throw new UnsupportedOperationException();
             case 9:
                 WalletActivity.lambda$createTransactionSheetContent$89((TL_wallet.walletTransaction) obj4, (a17) obj3, (TL_wallet.walletTransaction[]) obj2, (TL_wallet.walletTransaction) obj);
                 break;

@@ -388,6 +388,18 @@ public class nh extends TextView implements tg6 {
         super.setFilters(((pl8) getEmojiTextViewHelper().b.b).a(inputFilterArr));
     }
 
+    void superSetFirstBaselineToTopHeight(int i) {
+        if (Build.VERSION.SDK_INT >= 28) {
+            super.setFirstBaselineToTopHeight(i);
+        }
+    }
+
+    void superSetLastBaselineToBottomHeight(int i) {
+        if (Build.VERSION.SDK_INT >= 28) {
+            super.setLastBaselineToBottomHeight(i);
+        }
+    }
+
     @Override // android.widget.TextView
     public void setFirstBaselineToTopHeight(int i) {
         if (Build.VERSION.SDK_INT >= 28) {

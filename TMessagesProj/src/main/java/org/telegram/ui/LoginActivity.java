@@ -7,6 +7,10 @@
  */
 
 package org.telegram.ui;
+import org.telegram.ui.Opexgram.g13;
+import org.telegram.ui.Opexgram.l23;
+import org.telegram.ui.Opexgram.p13;
+import org.telegram.ui.Opexgram.x41;
 
 import org.telegram.messenger.simbinding.SimBindController;
 import static org.telegram.messenger.AndroidUtilities.dp;
@@ -316,7 +320,6 @@ import org.telegram.ui.Opexgram.h30;
 import org.telegram.ui.Opexgram.j20;
 import org.telegram.ui.Opexgram.oc;
 import org.telegram.ui.Opexgram.v70;
-import org.telegram.ui.Opexgram.v9;
 import org.telegram.ui.Opexgram.xh0;
 import org.telegram.ui.Opexgram.z03;
 import org.telegram.ui.Opexgram.n20;
@@ -4015,7 +4018,7 @@ p0.currentDoneType = previousDoneType;
             if (LoginActivity.this.getParentActivity() == null) {
                 return;
             }
-            LoginActivity.this.testBackend = !r0.testBackend;
+            LoginActivity.this.testBackend = !LoginActivity.this.testBackend;
             ((CheckBoxCell) view).setChecked(LoginActivity.this.testBackend, true);
             if ((z && LoginActivity.this.getConnectionsManager().isTestBackend()) != LoginActivity.this.testBackend) {
                 LoginActivity.this.getConnectionsManager().switchBackend(false);
@@ -6209,7 +6212,7 @@ public static void D(org.telegram.ui.LoginActivity.LoginActivityRegisterView p0)
                 for (int length = codeNumberFieldArr.length - 1; length >= 0; length--) {
                     if (length == 0 || this.codeFieldContainer.codeField[length].length() != 0) {
                         this.codeFieldContainer.codeField[length].requestFocus();
-                        TextView textView = this.codeFieldContainer.codeField[length];
+                        CodeNumberField textView = this.codeFieldContainer.codeField[length];
                         textView.setSelection(textView.length());
                         LoginActivity.this.showKeyboard(this.codeFieldContainer.codeField[length]);
                         break;
@@ -8508,7 +8511,7 @@ public static void n(org.telegram.ui.Components.OutlineTextContainerView p0, org
                 return;
             }
             if (!str.contains("PHONE_CODE_EXPIRED")) {
-                AlertsCreator.processError(((BaseFragment) LoginActivity.this).currentAccount, tL_error, LoginActivity.this, tL_auth_resetLoginEmail, new Object[0]);
+                AlertsCreator.processError(LoginActivity.this.currentAccount, tL_error, LoginActivity.this, tL_auth_resetLoginEmail, new Object[0]);
                 return;
             }
             onBackPressed(true);
@@ -8536,7 +8539,7 @@ public static void n(org.telegram.ui.Components.OutlineTextContainerView p0, org
                     return;
                 }
                 if (!tL_error.text.contains("PHONE_CODE_EXPIRED")) {
-                    AlertsCreator.processError(((BaseFragment) LoginActivity.this).currentAccount, tL_error, LoginActivity.this, tL_auth_resetLoginEmail, new Object[0]);
+                    AlertsCreator.processError(LoginActivity.this.currentAccount, tL_error, LoginActivity.this, tL_auth_resetLoginEmail, new Object[0]);
                     return;
                 }
                 onBackPressed(true);
@@ -12392,7 +12395,7 @@ public static void s(org.telegram.ui.LoginActivity p0, android.animation.ValueAn
 
         /* JADX INFO: Access modifiers changed from: private */
         public /* synthetic */ void lambda$setParams$27(k15 k15Var, int i, n15 n15Var, TLRPC.TL_inputStorePaymentAuthCode tL_inputStorePaymentAuthCode, String str, TLRPC.TL_payments_canPurchaseStore tL_payments_canPurchaseStore, TLObject tLObject, TLRPC.TL_error tL_error) {
-            AndroidUtilities.runOnUIThread(new yr2(i, k15Var, n15Var, str, tLObject, tL_error, tL_inputStorePaymentAuthCode, tL_payments_canPurchaseStore, this));
+            AndroidUtilities.runOnUIThread(() -> lambda$setParams$26(tLObject, tL_error, k15Var, i, n15Var, tL_inputStorePaymentAuthCode, str, tL_payments_canPurchaseStore));
         }
 
 
@@ -12753,7 +12756,7 @@ public static void i(org.telegram.ui.LoginActivity p0, java.lang.String p1, java
 
     /* JADX INFO: Access modifiers changed from: private */
     public void lambda$fillNextCodeParams$29(String str, TLRPC.auth_SentCode auth_sentcode, Bundle bundle, boolean z, bj5 bj5Var) {
-        je7 je7Var = ((oe5) ((x41) bj5Var).a).b;
+        je7 je7Var = ((org.telegram.ui.Opexgram.eh9) ((org.telegram.ui.Opexgram.oe5) ((org.telegram.ui.Opexgram.x41) bj5Var).a)).b;
         String str2 = je7Var == null ? null : je7Var.a;
         if (str2 == null) {
             FileLog.d("{SAFETYNET_NULL_JWS} Resend firebase sms because JWS = null");
@@ -12803,7 +12806,9 @@ public static void i(org.telegram.ui.LoginActivity p0, java.lang.String p1, java
                 resendCodeFromSafetyNet(bundle, auth_sentcode, "SAFETYNET_JSON_EXCEPTION");
             }
         } catch (JSONException e2) {
-            e = e2;
+            FileLog.e(e2);
+            FileLog.d("{SAFETYNET_JSON_EXCEPTION} Resend firebase sms because of exception");
+            resendCodeFromSafetyNet(bundle, auth_sentcode, "SAFETYNET_JSON_EXCEPTION");
         }
     }
 
@@ -12917,7 +12922,7 @@ public static org.telegram.ui.MainTabsActivity k(boolean p0, java.lang.Void p1) 
             needHideProgress(false);
             this.isRequestingFirebaseSms = false;
             auth_sentcode.type.verifiedFirebase = true;
-            AndroidUtilities.runOnUIThread(new h13((byte) 1, bundle, auth_sentcode, this, z));
+            AndroidUtilities.runOnUIThread(() -> fillNextCodeParams(bundle, auth_sentcode, z));
         }
     }
 
@@ -12933,7 +12938,7 @@ public static org.telegram.ui.MainTabsActivity k(boolean p0, java.lang.Void p1) 
             needHideProgress(false);
             this.isRequestingFirebaseSms = false;
             auth_sentcode.type.verifiedFirebase = true;
-            AndroidUtilities.runOnUIThread(new h13((byte) 0, bundle, auth_sentcode, this, z));
+            AndroidUtilities.runOnUIThread(() -> lambda$fillNextCodeParams$27(bundle, auth_sentcode, z));
         }
     }
 }

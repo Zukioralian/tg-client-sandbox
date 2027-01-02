@@ -273,8 +273,9 @@ public final class gv0 extends hv0 {
             }
             int i2 = this.g;
             this.g = i2 + 1;
-            j |= (r3 & Byte.MAX_VALUE) << i;
-            if ((this.d[i2] & 128) == 0) {
+            byte r3 = this.d[i2];
+            j |= ((long) (r3 & Byte.MAX_VALUE)) << i;
+            if ((r3 & 128) == 0) {
                 return j;
             }
         }

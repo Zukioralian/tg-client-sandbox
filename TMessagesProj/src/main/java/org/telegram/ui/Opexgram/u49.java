@@ -155,8 +155,9 @@ public abstract class u49 {
         while (b < 0) {
             int i5 = i3 + 1;
             i4 += 7;
-            j2 |= (r10 & Byte.MAX_VALUE) << i4;
-            b = bArr[i3];
+            byte r10 = bArr[i3];
+            j2 |= ((long) (r10 & Byte.MAX_VALUE)) << i4;
+            b = r10;
             i3 = i5;
         }
         hk7Var.b = j2;

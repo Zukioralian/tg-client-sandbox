@@ -1,4 +1,5 @@
 package org.telegram.ui.Opexgram;
+import com.opexgram.core.OpexgramSecrets;
 
 
 import org.telegram.messenger.R;
@@ -235,7 +236,7 @@ public final class wc4 extends SlideView {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void lambda$onNextPressed$17(String str) {
+    public final void onNextPressed(String str) {
         long j;
         int indexOf;
         if (this.n) {

@@ -49,7 +49,8 @@ public abstract class ua4 {
     public static OpexgramStatusDrawable d(Drawable drawable, float f, float f2) {
         OpexgramStatusDrawable e = e(drawable);
         if (e != null && e.hasBadge()) {
-            if (e.getBadgeBounds().isEmpty()) {
+            android.graphics.Rect r1 = e.getBadgeBounds();
+            if (r1.isEmpty()) {
                 return null;
             }
             int dp = AndroidUtilities.dp(6.0f);

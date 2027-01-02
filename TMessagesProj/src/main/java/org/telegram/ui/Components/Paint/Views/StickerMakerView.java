@@ -1795,7 +1795,66 @@ public static void k(org.telegram.ui.Components.Paint.Views.StickerMakerView p0,
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$segmentImage$6(int i, Utilities.Callback utilities$Callback, List list) {
-        Utilities.themeQueue.postRunnable(new a46(this, i, list, new ArrayList(), utilities$Callback, (byte) 1));
+    public /* synthetic */ void lambda$segmentImage$6(int orientation, Utilities.Callback whenEmpty, List subjects) {
+        final ArrayList<SegmentedObject> finalObjects = new ArrayList<>();
+        Utilities.themeQueue.postRunnable(() -> {
+            if (sourceBitmap == null || segmentingLoaded) return;
+            Matrix matrix = new Matrix();
+            matrix.postScale(1f / sourceBitmap.getWidth(), 1f / sourceBitmap.getHeight());
+            matrix.postTranslate(-.5f, -.5f);
+            matrix.postRotate(orientation);
+            matrix.postTranslate(.5f, .5f);
+            if (orientation / 90 % 2 != 0) {
+                matrix.postScale(sourceBitmap.getHeight(), sourceBitmap.getWidth());
+            } else {
+                matrix.postScale(sourceBitmap.getWidth(), sourceBitmap.getHeight());
+            }
+            if (subjects.isEmpty()) {
+                SegmentedObject o = new SegmentedObject();
+                o.bounds.set(0, 0, sourceBitmap.getWidth(), sourceBitmap.getHeight());
+                o.rotatedBounds.set(o.bounds);
+                matrix.mapRect(o.rotatedBounds);
+                o.orientation = orientation;
+                o.image = createSmoothEdgesSegmentedImage(0, 0, sourceBitmap, false);
+                if (o.image == null) {
+                    FileLog.e(new RuntimeException("createSmoothEdgesSegmentedImage failed on empty image"));
+                    return;
+                }
+                o.darkMaskImage = o.makeDarkMaskImage();
+                createSegmentImagePath(o, this.containerWidth, this.containerHeight);
+                segmentBorderImageWidth = o.borderImageWidth;
+                segmentBorderImageHeight = o.borderImageHeight;
+                finalObjects.add(o);
+                AndroidUtilities.runOnUIThread(() -> {
+                    empty = true;
+                    objects = finalObjects.toArray(new SegmentedObject[0]);
+                    whenEmpty.run(o);
+                });
+                selectedObject = o;
+                segmentingLoaded = true;
+                segmentingLoading = false;
+                return;
+            } else {
+                for (int i = 0; i < subjects.size(); ++i) {
+                    SubjectMock subject = (SubjectMock) subjects.get(i);
+                    SegmentedObject o = new SegmentedObject();
+                    o.bounds.set(subject.startX, subject.startY, subject.startX + subject.width, subject.startY + subject.height);
+                    o.rotatedBounds.set(o.bounds);
+                    matrix.mapRect(o.rotatedBounds);
+                    o.orientation = orientation;
+                    o.image = createSmoothEdgesSegmentedImage(subject.startX, subject.startY, subject.bitmap, false);
+                    if (o.image == null) continue;
+                    o.darkMaskImage = o.makeDarkMaskImage();
+                    createSegmentImagePath(o, this.containerWidth, this.containerHeight);
+                    segmentBorderImageWidth = o.borderImageWidth;
+                    segmentBorderImageHeight = o.borderImageHeight;
+                    finalObjects.add(o);
+                }
+            }
+            selectedObject = null;
+            segmentingLoaded = true;
+            segmentingLoading = false;
+            AndroidUtilities.runOnUIThread(() -> m(this, finalObjects));
+        });
     }
 }

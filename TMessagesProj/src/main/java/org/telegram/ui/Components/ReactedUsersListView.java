@@ -579,7 +579,11 @@ public static void b(org.telegram.ui.Components.ReactedUsersListView p0, org.tel
         if (!this.isLoaded) {
             ValueAnimator duration = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration(150L);
             duration.setInterpolator(CubicBezierInterpolator.DEFAULT);
-            duration.addUpdateListener(new n85(this, b));
+            duration.addUpdateListener(valueAnimator -> {
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                this.listView.setAlpha(floatValue);
+                this.loadingView.setAlpha(1.0f - floatValue);
+            });
             duration.addListener(new AnimatorListenerAdapter() { // from class: org.telegram.ui.Components.ReactedUsersListView.5
                 @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
                 public void onAnimationEnd(Animator animator) {

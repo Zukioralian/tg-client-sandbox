@@ -9,24 +9,26 @@ public final class ea6 extends IllegalStateException {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public ea6(int i, int i2) {
-        super(r0);
-        String j;
+    private static String formatMsg(int i, int i2) {
         if (i == 0) {
-            j = nv1.j(i2, "Player stuck buffering and not loading for ", " ms");
+            return nv1.j(i2, "Player stuck buffering and not loading for ", " ms");
         } else if (i == 1) {
-            j = nv1.j(i2, "Player stuck buffering with no progress for ", " ms");
+            return nv1.j(i2, "Player stuck buffering with no progress for ", " ms");
         } else if (i == 2) {
-            j = nv1.j(i2, "Player stuck playing with no progress for ", " ms");
+            return nv1.j(i2, "Player stuck playing with no progress for ", " ms");
         } else if (i == 3) {
-            j = nv1.j(i2, "Player stuck playing without ending for ", " ms");
+            return nv1.j(i2, "Player stuck playing without ending for ", " ms");
         } else {
             if (i != 4) {
                 le6.d();
                 throw null;
             }
-            j = nv1.j(i2, "Player stuck suppressed for ", " ms");
+            return nv1.j(i2, "Player stuck suppressed for ", " ms");
         }
+    }
+
+    public ea6(int i, int i2) {
+        super(formatMsg(i, i2));
         this.a = (byte) (i);
         this.b = i2;
     }

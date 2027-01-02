@@ -651,7 +651,7 @@ public final class z68 implements Parcelable.Creator {
                 utVar.v = str25;
                 return utVar;
             case Maneuver.TYPE_MERGE_LEFT /* 27 */:
-                return new BinderWrapper(parcel);
+                return com.google.android.gms.common.internal.BinderWrapper.CREATOR.createFromParcel(parcel);
             case Maneuver.TYPE_MERGE_RIGHT /* 28 */:
                 int z33 = b09.z(parcel);
                 int i18 = 0;

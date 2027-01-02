@@ -68,7 +68,7 @@ public final class ve7 extends o87 {
                     DataHolder dataHolder = (DataHolder) oq7.a(parcel, DataHolder.CREATOR);
                     oq7.b(parcel);
                     try {
-                        if (!r(new gv7((Object) this, (Object) dataHolder, z, (byte) 21), "onDataItemChanged", String.valueOf(dataHolder) + ", rows=" + dataHolder.l)) {
+                        if (!r(new gv7((Object) this, (Object) dataHolder, z, (byte) 21), "onDataItemChanged", String.valueOf(dataHolder) + ", rows=" + dataHolder.getCount())) {
                             break;
                         }
                     } finally {
