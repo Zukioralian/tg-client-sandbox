@@ -166,7 +166,7 @@ final class WalletGiftStickers extends View {
     private HintView2 hintView, dragTipView;
     private final ViewTreeObserver.OnScrollChangedListener hintScroll = this::wakeHint;
     private final ViewTreeObserver.OnPreDrawListener rotationSync = this::syncRotation;
-    private boolean syncRotation() {
+    public boolean syncRotation() {
         float x = card.getCardRotationX(), y = card.getCardRotationY();
         if (x != rotX || y != rotY) {
             rotX = x;
@@ -1360,7 +1360,7 @@ final class WalletGiftStickers extends View {
         AndroidUtilities.runOnUIThread(sendCard, 1500);
     }
 
-    private void sendCard() {
+    public void sendCard() {
         if (!dirty) return;
         if (syncRequestId != 0) return; // resent from the response
         if (!disposed && (ownsTouch || !geometry())) {

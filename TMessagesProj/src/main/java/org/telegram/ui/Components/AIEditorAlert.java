@@ -678,7 +678,7 @@ public class AIEditorAlert extends BottomSheetWithRecyclerListView implements No
         }
     }
 
-    private void selectTab(int tab) {
+    public void selectTab(int tab) {
         if (tabs.getSelectedTab() == tab) return;
         if (styleHint != null) {
             styleHint.hide();
@@ -3215,7 +3215,7 @@ public class AIEditorAlert extends BottomSheetWithRecyclerListView implements No
         private int exampleIndex = 0;
         private TL_aicompose.aiComposeToneExample[] examples;
 
-        private void onAnotherExample(View button) {
+        public void onAnotherExample(View button) {
             if (!(tone instanceof TL_aicompose.TL_aiComposeTone)) return;
 
             exampleIndex++;

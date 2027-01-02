@@ -240,7 +240,7 @@ public class WalletRecipientView extends FrameLayout {
         }
     }
 
-    private class AddressView extends View {
+    public class AddressView extends View {
         private static final int COLUMN_DELAY = 18;
         private static final int SYMBOL_CHANGE_INTERVAL = 50;
         private static final int LAND_DURATION = 560;

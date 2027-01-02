@@ -2220,7 +2220,7 @@ public class ChatActionCell extends BaseCell implements DownloadController.FileD
         return textY + textHeight + dp(11);
     }
 
-    private void openGramTransaction() {
+    public void openGramTransaction() {
         if (!hasWalletActionLayout()) return;
         final MessageObject msg = currentMessageObject;
         if (msg == null || msg.messageOwner == null) return;

@@ -154,7 +154,7 @@ public class BotProfileWidgetPage extends FrameLayout implements WidgetSandboxPl
         return message == null || message.hasLoadedFrame() || message.failure() != null;
     }
 
-    private void startIfReady() {
+    public void startIfReady() {
         if (shown || message == null || !attached || !active || getWidth() <= 0 || getHeight() <= 0) return;
         shown = true;
         message.setWidthPx(getWidth());

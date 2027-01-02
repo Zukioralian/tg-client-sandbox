@@ -96,7 +96,7 @@ final class WalletQrDiamond extends FrameLayout {
         return (float) ((SystemClock.uptimeMillis() / 1000.0 * IDLE_SPEED) % (Math.PI * 2)) + spinOffset;
     }
 
-    private void updatePose() {
+    public void updatePose() {
         final boolean dragging = pointer != MotionEvent.INVALID_POINTER_ID;
         if (!dragging && !returning) {
             yaw = restingYaw();

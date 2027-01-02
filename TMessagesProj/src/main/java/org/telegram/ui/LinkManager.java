@@ -1870,7 +1870,7 @@ public class LinkManager {
         inited = true;
     }
 
-    private void cancel() {
+    public void cancel() {
         tonConnectCancelled = true;
         if (tonConnectRetry != null) AndroidUtilities.cancelRunOnUIThread(tonConnectRetry);
         if (currentRequestId >= 0) {

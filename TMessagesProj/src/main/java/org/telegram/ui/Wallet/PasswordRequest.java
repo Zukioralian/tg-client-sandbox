@@ -119,7 +119,7 @@ public class PasswordRequest {
         }
     }
 
-    private static <Result extends TLObject> void init(
+    public static <Result extends TLObject> void init(
         int currentAccount,
         Utilities.CallbackReturn<TLRPC.InputCheckPasswordSRP, TLMethod<Result>> makeRequestReturn,
         Utilities.Callback2<TLRPC.InputCheckPasswordSRP, Utilities.Callback<TLMethod<Result>>> makeRequestCallback,

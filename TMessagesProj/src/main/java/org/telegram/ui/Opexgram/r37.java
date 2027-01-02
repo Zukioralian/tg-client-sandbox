@@ -11,12 +11,12 @@ import java.util.List;
 
 public abstract class r37 extends Service implements hc0 {
     public ComponentName zza;
-    private pc9 zzb;
+    public pc9 zzb;
     private IBinder zzc;
     public Intent zzd;
     private Looper zze;
-    private boolean zzg;
-    private final Object zzf = new Object();
+    public boolean zzg;
+    public final Object zzf = new Object();
     public ol7 zzh = new ol7(new vn5((Object) this, (byte) 16));
 
     public Looper getLooper() {

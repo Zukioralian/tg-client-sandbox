@@ -256,7 +256,7 @@ public class BotDownloads {
         }
 
         private final Runnable updateProgressRunnable = this::updateProgress;
-        private void updateProgress() {
+        public void updateProgress() {
             if (done || cancelled)
                 return;
             AndroidUtilities.cancelRunOnUIThread(updateProgressRunnable);

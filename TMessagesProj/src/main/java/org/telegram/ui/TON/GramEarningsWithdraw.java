@@ -248,7 +248,7 @@ public class GramEarningsWithdraw {
     private static final boolean[] withdrawing = new boolean[UserConfig.MAX_ACCOUNT_COUNT];
 
     /** @param onWithdrawn instead of the history animation and the toast: a purchase waits for the Grams */
-    private static void withdraw(BaseFragment fragment, long amount, TLRPC.InputCheckPasswordSRP password, TwoStepVerificationActivity passwordFragment,
+    public static void withdraw(BaseFragment fragment, long amount, TLRPC.InputCheckPasswordSRP password, TwoStepVerificationActivity passwordFragment,
                                  Utilities.Callback2<TLRPC.InputCheckPasswordSRP, TwoStepVerificationActivity> fallbackToFragment, Runnable onWithdrawn) {
         final int currentAccount = fragment.getCurrentAccount();
         if (withdrawing[currentAccount]) return;

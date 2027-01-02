@@ -3508,7 +3508,7 @@ public class PaymentFormActivity extends BaseFragment implements NotificationCen
         AndroidUtilities.runOnUIThread(new my(email, response, error, this, clear));
     }
 
-    private void goToNextStep() {
+    public void goToNextStep() {
         switch (currentStep) {
             case STEP_SHIPPING_INFORMATION:
                 if (delegate != null) {

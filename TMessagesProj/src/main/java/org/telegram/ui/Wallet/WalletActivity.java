@@ -1590,7 +1590,7 @@ public class WalletActivity extends UniversalFragment implements NotificationCen
         }
     }
 
-    private void loadMoreNfts() {
+    public void loadMoreNfts() {
         final UniversalRecyclerView page = historyLists[TAB_COLLECTIBLES];
         if (tab == TAB_COLLECTIBLES && page != null && page.isAttachedToWindow()
                 && nftsList != null && !nftsList.isLoading() && !nftsList.isEndReached()
@@ -1622,7 +1622,7 @@ public class WalletActivity extends UniversalFragment implements NotificationCen
         super.onBeginSlide();
     }
 
-    private class WalletHeaderSnapHelper extends SnapHelper {
+    public class WalletHeaderSnapHelper extends SnapHelper {
         private UniversalRecyclerView recyclerView;
         private boolean userSnapPending;
         private boolean touchInProgress;
@@ -4504,7 +4504,7 @@ public class WalletActivity extends UniversalFragment implements NotificationCen
     }
 
     /** The wallet QR, assembled with the QR share screen's intro (where that plays) when first drawn. */
-    private static class WalletQrCodeView extends View {
+    public static class WalletQrCodeView extends View {
         private static final long INTRO_DELAY_MS = 200; // lets the sheet come up a bit first
 
         private final QrCodeLayer layer = new QrCodeLayer();
@@ -4543,7 +4543,7 @@ public class WalletActivity extends UniversalFragment implements NotificationCen
         }
     }
 
-    private static class WalletQrView extends FrameLayout {
+    public static class WalletQrView extends FrameLayout {
 
         private final TextView copyButton;
         private final TextView showQrButton;
@@ -4770,7 +4770,7 @@ public class WalletActivity extends UniversalFragment implements NotificationCen
         }
     }
 
-    private static class AddressRingView extends View {
+    public static class AddressRingView extends View {
 
         private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final Path path = new Path();
@@ -5107,7 +5107,7 @@ public class WalletActivity extends UniversalFragment implements NotificationCen
             return super.drawChild(canvas, child, drawingTime);
         }
 
-        private void stepAnimation() {
+        public void stepAnimation() {
             final float selected = animatedSelected.set(this.selected);
             for (int i = 0; i < tabs.length; ++i) {
                 final float tabSelected = Utilities.clamp01(1 - Math.abs(selected - i));

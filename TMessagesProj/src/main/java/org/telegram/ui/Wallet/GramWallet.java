@@ -210,7 +210,7 @@ public class GramWallet implements GramWalletStreaming.IGramWalletStreamingSubsc
     private final HashMap<TL_wallet.walletTransaction, Runnable> broadcastCallbacks = new HashMap<>();
     private ArrayList<PendingDisableBackup> pendingDisableBackups = new ArrayList<>();
 
-    private class PendingDisableBackup {
+    public class PendingDisableBackup {
         public String msg_hash;
         public SecretPhrase secretPhrase;
         public byte[] publicKey;

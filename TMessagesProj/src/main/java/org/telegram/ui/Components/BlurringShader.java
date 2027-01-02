@@ -587,7 +587,7 @@ public class BlurringShader {
             return blurBitmap == null ? fallbackBitmap : blurBitmap;
         }
 
-        private void invalidateFallbackBlur() {
+        public void invalidateFallbackBlur() {
             fallbackBitmap = thumbBlurer.thumbBitmap;
             invalidate();
         }

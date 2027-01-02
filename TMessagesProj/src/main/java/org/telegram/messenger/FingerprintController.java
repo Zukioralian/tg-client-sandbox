@@ -55,7 +55,7 @@ public class FingerprintController {
         return null;
     }
 
-    private static void generateNewKey(boolean notifyCheckFingerprint) {
+    public static void generateNewKey(boolean notifyCheckFingerprint) {
         KeyPairGenerator generator = getKeyPairGenerator();
         if (generator != null) {
             try {

@@ -1334,7 +1334,7 @@ public class WalletEngine2 implements AutoCloseable {
     }
 
     @Keep
-    private static class SendCallbacks {
+    public static class SendCallbacks {
         final Utilities.Callback3<SendPhase, String, String> callback;
         SendPhase phase = SendPhase.IDLE;
         String error;
@@ -1402,7 +1402,7 @@ public class WalletEngine2 implements AutoCloseable {
     }
 
     @Keep
-    private static class RotationCallbacks extends SendCallbacks {
+    public static class RotationCallbacks extends SendCallbacks {
         private final Utilities.Callback2<SecretPhrase, byte[]> onReplacement;
 
         RotationCallbacks(Utilities.Callback2<SendPhase, String> onState,
@@ -1490,7 +1490,7 @@ public class WalletEngine2 implements AutoCloseable {
     }
 
     @Keep
-    private static class PreparedRotation {
+    public static class PreparedRotation {
         final TL_wallet.sendTransfer transfer;
         final SecretPhrase newSecretPhrase;
         final byte[] newPublicKey;
@@ -1606,7 +1606,7 @@ public class WalletEngine2 implements AutoCloseable {
         private final HashMap<Long, Pending> pending = new HashMap<>();
         private boolean closed;
 
-        private static class Pending {
+        public static class Pending {
             final CountDownLatch done = new CountDownLatch(1);
             int token;
             byte[] body;
