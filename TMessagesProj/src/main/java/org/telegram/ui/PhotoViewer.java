@@ -25255,4 +25255,181 @@ public static void s0(org.telegram.ui.PhotoViewer p0, boolean p1) {
         this.stickerMakerView.disableClippingMode();
         this.containerView.invalidate();
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$setParentActivity$50(Bitmap bitmap) {
+        this.centerImage.setImageBitmap(bitmap);
+        this.cutOutBtn.setUndoCutState(true);
+        showStickerMode(true, true);
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$setParentActivity$46(Bitmap bitmap) {
+        this.centerImage.setImageBitmap(bitmap);
+        this.cutOutBtn.setUndoCutState(true);
+        showStickerMode(true, true);
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$setParentActivity$48(Bitmap bitmap) {
+        this.centerImage.setImageBitmap(bitmap);
+        this.cutOutBtn.setUndoCutState(true);
+        showStickerMode(true, true);
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    /* JADX WARN: Removed duplicated region for block: B:22:0x0072  */
+    /* JADX WARN: Removed duplicated region for block: B:29:0x0127  */
+    /* renamed from: applyCurrentEditMode, reason: merged with bridge method [inline-methods] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public void lambda$setParentActivity$52(Bitmap bitmap) {
+        Bitmap bitmap2;
+        boolean z;
+        Bitmap createBitmap;
+        int i;
+        MediaController.CropState cropState;
+        Bitmap bitmap3;
+        Bitmap bitmap4;
+        PhotoViewer photoViewer;
+        PhotoViewer photoViewer2;
+        Bitmap bitmap5;
+        Bitmap bitmap6;
+        MediaController$MediaEditState mediaController$MediaEditState = (MediaController$MediaEditState) this.imagesArrLocals.get(this.currentIndex);
+        int[] iArr = {this.centerImage.getOrientation(), this.centerImage.getInvert()};
+        MediaController.CropState cropState2 = mediaController$MediaEditState.cropState;
+        if (cropState2 != null) {
+            createBitmap = createCroppedBitmap(bitmap, cropState2, iArr, true);
+        } else if (iArr[0] != 0) {
+            Matrix matrix = new Matrix();
+            matrix.postRotate(iArr[0]);
+            int i2 = iArr[1];
+            if (i2 == 1) {
+                matrix.postScale(-1.0f, 1.0f);
+            } else if (i2 == 2) {
+                matrix.postScale(1.0f, -1.0f);
+            }
+            createBitmap = Bitmap.createBitmap(bitmap, 0, 0, bitmap.getWidth(), bitmap.getHeight(), matrix, true);
+        } else {
+            bitmap2 = bitmap;
+            z = false;
+            i = this.currentEditMode;
+            if ((i != 0 || i == 4) && this.sendPhotoType == 11 && !this.isCurrentVideo) {
+                cropState = mediaController$MediaEditState.cropState;
+                String str = mediaController$MediaEditState.paintPath;
+                if (cropState == null) {
+                    if (str != null) {
+                        Bitmap createCroppedBitmap = createCroppedBitmap(BitmapFactory.decodeFile(mediaController$MediaEditState.fullPaintPath), mediaController$MediaEditState.cropState, null, false);
+                        if (hasAnimatedMediaEntities()) {
+                            String file = FileLoader.getInstance(this.currentAccount).getPathToAttach(ImageLoader.scaleAndSaveImage(bitmap2, getCompressFormat(), AndroidUtilities.getPhotoSize(), AndroidUtilities.getPhotoSize(), 87, false, 101, 101), true).toString();
+                            this.currentImagePath = file;
+                            mediaController$MediaEditState.imagePath = file;
+                            bitmap6 = bitmap2;
+                            photoViewer2 = this;
+                            bitmap5 = createCroppedBitmap;
+                        } else {
+                            String tempFileAbsolutePath = getTempFileAbsolutePath();
+                            mediaController$MediaEditState.imagePath = tempFileAbsolutePath;
+                            Bitmap bitmap7 = bitmap2;
+                            photoViewer2 = this;
+                            photoViewer2.mergeImages(tempFileAbsolutePath, null, createCroppedBitmap, bitmap7, AndroidUtilities.getPhotoSize(), true);
+                            bitmap5 = createCroppedBitmap;
+                            bitmap6 = bitmap7;
+                        }
+                        String tempFileAbsolutePath2 = getTempFileAbsolutePath();
+                        mediaController$MediaEditState.thumbPath = tempFileAbsolutePath2;
+                        Bitmap bitmap8 = bitmap6;
+                        photoViewer2.mergeImages(tempFileAbsolutePath2, null, bitmap5, bitmap8, 512.0f, true);
+                        bitmap2 = bitmap8;
+                    } else {
+                        String file2 = FileLoader.getInstance(this.currentAccount).getPathToAttach(ImageLoader.scaleAndSaveImage(bitmap2, getCompressFormat(), AndroidUtilities.getPhotoSize(), AndroidUtilities.getPhotoSize(), 87, false, 101, 101), true).toString();
+                        this.currentImagePath = file2;
+                        mediaController$MediaEditState.imagePath = file2;
+                        mediaController$MediaEditState.thumbPath = FileLoader.getInstance(this.currentAccount).getPathToAttach(ImageLoader.scaleAndSaveImage(bitmap2, 512.0f, 512.0f, 70, false, 101, 101), true).toString();
+                    }
+                } else if (str != null) {
+                    Bitmap decodeFile = BitmapFactory.decodeFile(mediaController$MediaEditState.fullPaintPath);
+                    if (hasAnimatedMediaEntities()) {
+                        String file3 = FileLoader.getInstance(this.currentAccount).getPathToAttach(ImageLoader.scaleAndSaveImage(bitmap2, getCompressFormat(), AndroidUtilities.getPhotoSize(), AndroidUtilities.getPhotoSize(), 87, false, 101, 101), true).toString();
+                        this.currentImagePath = file3;
+                        mediaController$MediaEditState.imagePath = file3;
+                        bitmap3 = decodeFile;
+                        bitmap4 = bitmap2;
+                        photoViewer = this;
+                    } else {
+                        String tempFileAbsolutePath3 = getTempFileAbsolutePath();
+                        mediaController$MediaEditState.imagePath = tempFileAbsolutePath3;
+                        bitmap3 = decodeFile;
+                        bitmap4 = bitmap2;
+                        photoViewer = this;
+                        photoViewer.mergeImages(tempFileAbsolutePath3, null, bitmap4, bitmap3, AndroidUtilities.getPhotoSize(), false);
+                    }
+                    String tempFileAbsolutePath4 = getTempFileAbsolutePath();
+                    mediaController$MediaEditState.thumbPath = tempFileAbsolutePath4;
+                    photoViewer.mergeImages(tempFileAbsolutePath4, null, bitmap4, bitmap3, 512.0f, false);
+                    bitmap2 = bitmap4;
+                } else {
+                    String file4 = FileLoader.getInstance(this.currentAccount).getPathToAttach(ImageLoader.scaleAndSaveImage(bitmap2, getCompressFormat(), AndroidUtilities.getPhotoSize(), AndroidUtilities.getPhotoSize(), 87, false, 101, 101), true).toString();
+                    this.currentImagePath = file4;
+                    mediaController$MediaEditState.imagePath = file4;
+                    mediaController$MediaEditState.thumbPath = FileLoader.getInstance(this.currentAccount).getPathToAttach(ImageLoader.scaleAndSaveImage(bitmap2, 512.0f, 512.0f, 70, false, 101, 101), true).toString();
+                }
+            }
+            if (z || bitmap2 == null) {
+            }
+            bitmap2.recycle();
+            return;
+        }
+        bitmap2 = createBitmap;
+        z = true;
+        i = this.currentEditMode;
+        if (i != 0) {
+        }
+        cropState = mediaController$MediaEditState.cropState;
+        String str2 = mediaController$MediaEditState.paintPath;
+        if (cropState == null) {
+        }
+        if (z) {
+        }
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$setParentActivity$51(Bitmap bitmap) {
+        lambda$setParentActivity$52(bitmap);
+        AndroidUtilities.runOnUIThread(new vv4(this, bitmap, (byte) 6));
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$setParentActivity$49(Bitmap bitmap) {
+        lambda$setParentActivity$52(bitmap);
+        AndroidUtilities.runOnUIThread(new vv4(this, bitmap, (byte) 4));
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$setParentActivity$47(Bitmap bitmap) {
+        lambda$setParentActivity$52(bitmap);
+        AndroidUtilities.runOnUIThread(new vv4(this, bitmap, (byte) 5));
+    }
 }

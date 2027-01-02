@@ -605,4 +605,14 @@ public static void b(org.telegram.ui.Components.ReactedUsersListView p0, org.tel
     public /* synthetic */ void lambda$load$6(TLObject tLObject) {
         NotificationCenter.getInstance(this.currentAccount).doOnIdle(new o85(this, tLObject, (byte) 1));
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$load$4(ValueAnimator valueAnimator) {
+        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+        this.listView.setAlpha(floatValue);
+        this.loadingView.setAlpha(1.0f - floatValue);
+    }
 }

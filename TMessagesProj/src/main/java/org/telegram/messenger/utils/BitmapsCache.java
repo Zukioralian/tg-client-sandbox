@@ -716,4 +716,36 @@ public static void b() {
             sharedTools = null;
         }
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$createCache$1(AtomicBoolean atomicBoolean, Bitmap bitmap, ImmutableByteArrayOutputStream immutableByteArrayOutputStream, int i, RandomAccessFile randomAccessFile, ArrayList arrayList, CountDownLatch countDownLatch) {
+        try {
+            if (!this.cancelled.get() && !atomicBoolean.get()) {
+                if (bitmap.isRecycled()) {
+                    atomicBoolean.set(true);
+                } else {
+                    Bitmap.CompressFormat compressFormat = Bitmap.CompressFormat.WEBP;
+                    if (Build.VERSION.SDK_INT <= 28) {
+                        compressFormat = Bitmap.CompressFormat.PNG;
+                    }
+                    bitmap.compress(compressFormat, this.compressQuality, immutableByteArrayOutputStream);
+                    int i2 = immutableByteArrayOutputStream.count;
+                    synchronized (this.mutex) {
+                        FrameOffset frameOffset = new FrameOffset(this, i, 0);
+                        frameOffset.frameOffset = (int) randomAccessFile.length();
+                        arrayList.add(frameOffset);
+                        randomAccessFile.write(immutableByteArrayOutputStream.buf, 0, i2);
+                        frameOffset.frameSize = i2;
+                    }
+                }
+            }
+        } finally {
+            try {
+            } finally {
+            }
+        }
+    }
 }

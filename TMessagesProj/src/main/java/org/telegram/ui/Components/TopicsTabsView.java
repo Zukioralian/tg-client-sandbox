@@ -2451,4 +2451,12 @@ public static void a(org.telegram.ui.Components.TopicsTabsView p0, long p1, bool
             AndroidUtilities.runOnUIThread(new d86(this, updates, (byte) 17), 1000L);
         }
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$showTopicOptions$10(ActionBarMenuSubItem actionBarMenuSubItem, ItemOptions itemOptions, long j, TLRPC.User user, TLRPC.Chat chat, TLRPC.ChannelParticipant channelParticipant) {
+        AndroidUtilities.runOnUIThread(new fz0((Object) this, (Object) channelParticipant, (Object) actionBarMenuSubItem, (Object) itemOptions, j, (Object) user, (Object) chat, (byte) 6));
+    }
 }

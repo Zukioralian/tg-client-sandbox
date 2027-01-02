@@ -5609,4 +5609,30 @@ public static void C(org.telegram.ui.Stories.StoriesController p0, long p1) {
             lastFragment.showAsSheet(create, bottomSheetParams);
         }
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$canSendStoryFor$31(Utilities.Callback callback, long j, TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus, ChannelBoostsController.CanApplyBoost canApplyBoost) {
+        if (canApplyBoost == null) {
+            callback.run(Boolean.FALSE);
+        } else {
+            LimitReachedBottomSheet.openBoostsForPostingStories(LaunchActivity.getLastFragment(), j, canApplyBoost, tL_premium_boostsStatus, canPostStories(j) ? new kj(this, j, (byte) 27) : null);
+            callback.run(Boolean.FALSE);
+        }
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$canSendStoryFor$32(Utilities.Callback callback, MessagesController messagesController, long j, TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus) {
+        if (tL_premium_boostsStatus == null) {
+            callback.run(Boolean.FALSE);
+        } else {
+            messagesController.getBoostsController().userCanBoostChannel(j, tL_premium_boostsStatus, new yn0((Object) this, (Object) callback, j, (Object) tL_premium_boostsStatus, (byte) 8));
+            callback.run(Boolean.FALSE);
+        }
+    }
 }

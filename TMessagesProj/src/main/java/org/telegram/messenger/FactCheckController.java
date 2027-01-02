@@ -771,4 +771,9 @@ public static void q(org.telegram.messenger.FactCheckController p0, org.telegram
     public /* synthetic */ void lambda$loadMissing$2(TLRPC.TL_getFactCheck tL_getFactCheck, ArrayList arrayList, HashMap hashMap, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new o20(this, tLObject, tL_getFactCheck, arrayList, hashMap));
     }
+
+
+public static void i(org.telegram.messenger.FactCheckController p0, long p1, java.util.ArrayList p2, java.util.HashMap p3, java.util.ArrayList p4) {
+        p0.lambda$loadMissing$3(p1, p2, p3, p4);
+    }
 }

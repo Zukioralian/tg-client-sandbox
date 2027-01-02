@@ -2358,7 +2358,18 @@ public class ReactionsContainerLayout extends FrameLayout implements Notificatio
                 }
             }
         }
-    }
+
+
+
+
+        /* JADX INFO: Access modifiers changed from: private */
+        public /* synthetic */ void lambda$play$0(ValueAnimator valueAnimator) {
+            float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+            this.enterScale = floatValue;
+            this.loopImageView.setScaleY(floatValue * (this.selected ? 0.76f : 1.0f));
+            this.loopImageView.setScaleX(this.enterScale * (this.selected ? 0.76f : 1.0f));
+        }
+}
 
     private void cancelPressed() {
         if (pressedReaction != null) {
@@ -2764,5 +2775,18 @@ public static void d(org.telegram.ui.Components.ReactionsContainerLayout p0, boo
             return;
         }
         ((ReactionHolderView) view).updateSelected(this.items.get(childAdapterPosition).reaction, z);
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$animatePullingBack$2(ValueAnimator valueAnimator) {
+        this.pullingLeftOffset = ((Float) this.pullingDownBackAnimator.getAnimatedValue()).floatValue();
+        FrameLayout frameLayout = this.customReactionsContainer;
+        if (frameLayout != null) {
+            frameLayout.invalidate();
+        }
+        invalidate();
     }
 }

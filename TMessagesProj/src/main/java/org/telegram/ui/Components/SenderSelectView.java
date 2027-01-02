@@ -274,4 +274,13 @@ public class SenderSelectView extends View implements Theme.Colorable {
             im1Var.c();
         }
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$setProgress$4(ValueAnimator valueAnimator) {
+        this.menuProgress = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+        invalidate();
+    }
 }

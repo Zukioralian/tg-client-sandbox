@@ -761,4 +761,9 @@ public static void h(android.view.View p0) {
             iArr[0] = ConnectionsManager.getInstance(i).sendRequest(new TL_account.getPassword(), new v70(this, alertDialog, i, authorizationform, getauthorizationform, str, str2, (byte) 2));
         }
     }
+
+
+public static void j(org.telegram.ui.ExternalActionActivity p0, org.telegram.ui.ActionBar.AlertDialog p1, org.telegram.tgnet.TLObject p2, int p3, org.telegram.tgnet.tl.TL_account.authorizationForm p4, org.telegram.tgnet.tl.TL_account.getAuthorizationForm p5, java.lang.String p6, java.lang.String p7) {
+        p0.lambda$handleIntent$6(p1, p2, p3, p4, p5, p6, p7);
+    }
 }

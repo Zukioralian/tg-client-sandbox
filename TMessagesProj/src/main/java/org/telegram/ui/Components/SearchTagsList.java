@@ -995,4 +995,15 @@ public static void b(org.telegram.ui.Components.EditTextBoldCursor p0, int p1, o
             alertDialog.dismiss();
         }
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$show$13(ValueAnimator valueAnimator) {
+        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+        this.actionBarTagsT = floatValue;
+        setShown(floatValue);
+        onShownUpdate(false);
+    }
 }

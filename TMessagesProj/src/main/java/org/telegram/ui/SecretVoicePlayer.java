@@ -919,4 +919,9 @@ public class SecretVoicePlayer extends Dialog {
         open2Animator.setInterpolator(CubicBezierInterpolator.EASE_OUT_QUINT);
         open2Animator.start();
     }
+
+
+public static void b(org.telegram.ui.SecretVoicePlayer p0, android.animation.ValueAnimator p1) {
+        p0.lambda$animateOpenTo$10(p1);
+    }
 }

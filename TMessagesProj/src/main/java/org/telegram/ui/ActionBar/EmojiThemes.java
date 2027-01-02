@@ -954,4 +954,24 @@ public static void f(org.telegram.messenger.Utilities.Callback p0, int p1, long 
         }
         ChatThemeController.getInstance(i).saveWallpaperBitmap(wallpaperBitmapHolder2, j);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ void lambda$loadWallpaperImage$3(Utilities.Callback callback, TLRPC.WallPaper wallPaper, int i, long j, WallpaperBitmapHolder wallpaperBitmapHolder) {
+        if (wallpaperBitmapHolder != null && callback != null) {
+            callback.run(wallpaperBitmapHolder);
+            return;
+        }
+        ImageLocation forDocument = ImageLocation.getForDocument(wallPaper.document);
+        ImageReceiver imageReceiver = new ImageReceiver();
+        imageReceiver.setAllowLoadingOnAttachedOnly(false);
+        Point point = AndroidUtilities.displaySize;
+        int min = Math.min(point.x, point.y);
+        Point point2 = AndroidUtilities.displaySize;
+        imageReceiver.setImage(forDocument, (min / AndroidUtilities.density) + "_" + (Math.max(point2.x, point2.y) / AndroidUtilities.density) + "_f", null, ".jpg", wallPaper, 1);
+        imageReceiver.setDelegate(new ja(callback, i, j, (byte) 3));
+        ImageLoader.getInstance().loadImageForImageReceiver(imageReceiver);
+    }
 }

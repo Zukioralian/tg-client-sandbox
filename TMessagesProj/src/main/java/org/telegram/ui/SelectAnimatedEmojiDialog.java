@@ -1049,7 +1049,7 @@ public class SelectAnimatedEmojiDialog extends FrameLayout implements Notificati
         emojiSearchGridView.setVisibility(View.GONE);
         gridViewContainer.addView(emojiSearchGridView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT, Gravity.FILL, 0, 0, 0, 0));
         contentView.addView(gridViewContainer, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT, Gravity.TOP, 0, type == TYPE_EXPANDABLE_REACTIONS || type == TYPE_STICKER_SET_EMOJI || type == TYPE_EFFECTS ? 0 : 36 + (1 / AndroidUtilities.density), 0, 0));
-        
+
         scrollHelper = new RecyclerAnimationScrollHelper(emojiGridView, layoutManager);
         scrollHelper.setAnimationCallback(new RecyclerAnimationScrollHelper.AnimationCallback() {
             @Override
@@ -5539,7 +5539,12 @@ public class SelectAnimatedEmojiDialog extends FrameLayout implements Notificati
         public void addColorKeys(HashSet<Integer> colors) {
             colors.add(Theme.key_actionBarDefaultSubmenuItem);
         }
+
+
+public static void f(org.telegram.ui.SelectAnimatedEmojiDialog p0) {
+        p0.lambda$new$3();
     }
+}
 
     protected void onInputFocus() {
 

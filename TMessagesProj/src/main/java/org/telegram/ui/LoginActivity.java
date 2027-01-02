@@ -6080,6 +6080,151 @@ public static void D(org.telegram.ui.LoginActivity.LoginActivityRegisterView p0)
         public /* synthetic */ void lambda$onNextPressed$25(TLObject tLObject, TLRPC.TL_error tL_error) {
             AndroidUtilities.runOnUIThread(new wr2(this, tL_error, tLObject, (byte) 19));
         }
+
+
+
+
+        /* JADX INFO: Access modifiers changed from: private */
+        public /* synthetic */ void lambda$tryHideProgress$16() {
+            this.blueImageView.setAutoRepeat(false);
+            this.blueImageView.setAnimation(this.hintDrawable);
+        }
+
+
+
+
+        /* JADX INFO: Access modifiers changed from: private */
+        /* JADX WARN: Multi-variable type inference failed */
+        public /* synthetic */ void lambda$shakeWrongCode$40() {
+            CodeFieldContainer codeFieldContainer = this.codeFieldContainer;
+            int i = 0;
+            codeFieldContainer.isFocusSuppressed = false;
+            codeFieldContainer.codeField[0].requestFocus();
+            while (true) {
+                CodeNumberField[] codeNumberFieldArr = this.codeFieldContainer.codeField;
+                if (i >= codeNumberFieldArr.length) {
+                    return;
+                }
+                codeNumberFieldArr[i].animateErrorProgress(0.0f);
+                i++;
+            }
+        }
+
+
+
+
+        /* JADX INFO: Access modifiers changed from: private */
+        public /* synthetic */ void lambda$tryHideProgress$17() {
+            AndroidUtilities.runOnUIThread(new l23(this, (byte) 10));
+        }
+
+
+
+
+        /* JADX INFO: Access modifiers changed from: private */
+        public /* synthetic */ void lambda$shakeWrongCode$41() {
+            postDelayed(new l23(this, (byte) 9), 150L);
+        }
+
+
+
+
+        /* JADX INFO: Access modifiers changed from: private */
+        public /* synthetic */ void lambda$tryHideProgress$18() {
+            this.dotsToStarsDrawable.setOnAnimationEndListener(new l23(this, (byte) 8));
+            this.blueImageView.setAutoRepeat(false);
+            this.dotsToStarsDrawable.setCurrentFrame(0, false);
+            this.blueImageView.setAnimation(this.dotsToStarsDrawable);
+            this.blueImageView.playAnimation();
+        }
+
+
+
+
+        /* JADX INFO: Access modifiers changed from: private */
+        public /* synthetic */ void lambda$onNextPressed$23() {
+            try {
+                LoginActivity.this.fragmentView.performHapticFeedback(3, 2);
+            } catch (Exception unused) {
+            }
+            new AlertDialog.Builder(getContext()).setTitle(LocaleController.getString(R.string.YourPasswordSuccess)).setMessage(LocaleController.formatString(R.string.ChangePhoneNumberSuccessWithPhone, new Object[]{PhoneFormat.getInstance().format("+" + this.requestPhone)})).setPositiveButton(LocaleController.getString(R.string.OK), null).setOnDismissListener(new u23(this, (byte) 1)).show();
+        }
+
+
+
+
+        /* JADX INFO: Access modifiers changed from: private */
+        public /* synthetic */ void lambda$tryShowProgress$14() {
+            this.blueImageView.setAutoRepeat(true);
+            this.dotsDrawable.setCurrentFrame(0, false);
+            this.dotsDrawable.setAutoRepeat(1);
+            this.blueImageView.setAnimation(this.dotsDrawable);
+            this.blueImageView.playAnimation();
+        }
+
+
+
+
+        /* JADX INFO: Access modifiers changed from: private */
+        public /* synthetic */ void lambda$tryShowProgress$15() {
+            AndroidUtilities.runOnUIThread(new l23(this, (byte) 4));
+        }
+
+
+
+
+        /* JADX INFO: Access modifiers changed from: private */
+        public /* synthetic */ void lambda$new$0() {
+            int i = 0;
+            this.postedErrorColorTimeout = false;
+            while (true) {
+                CodeNumberField[] codeNumberFieldArr = this.codeFieldContainer.codeField;
+                if (i >= codeNumberFieldArr.length) {
+                    break;
+                }
+                codeNumberFieldArr[i].animateErrorProgress(0.0f);
+                i++;
+            }
+            if (this.errorViewSwitcher.getCurrentView() != (this.currentType == 15 ? this.openFragmentButton : this.problemFrame)) {
+                this.errorViewSwitcher.showNext();
+            }
+        }
+
+
+
+
+        /* JADX INFO: Access modifiers changed from: private */
+        public /* synthetic */ void lambda$tryHideProgress$19() {
+            AndroidUtilities.runOnUIThread(new l23(this, (byte) 6));
+        }
+
+
+
+
+        /* JADX INFO: Access modifiers changed from: private */
+        /* JADX WARN: Multi-variable type inference failed */
+        public /* synthetic */ void lambda$onShow$44() {
+            CodeNumberField[] codeNumberFieldArr;
+            if (this.currentType != 3 && (codeNumberFieldArr = this.codeFieldContainer.codeField) != null) {
+                for (int length = codeNumberFieldArr.length - 1; length >= 0; length--) {
+                    if (length == 0 || this.codeFieldContainer.codeField[length].length() != 0) {
+                        this.codeFieldContainer.codeField[length].requestFocus();
+                        TextView textView = this.codeFieldContainer.codeField[length];
+                        textView.setSelection(textView.length());
+                        LoginActivity.this.showKeyboard(this.codeFieldContainer.codeField[length]);
+                        break;
+                    }
+                }
+            }
+            RLottieDrawable rLottieDrawable = this.hintDrawable;
+            if (rLottieDrawable != null) {
+                rLottieDrawable.start();
+            }
+            if (this.currentType == 15) {
+                this.openFragmentImageView.getAnimatedDrawable().setCurrentFrame(0, false);
+                this.openFragmentImageView.getAnimatedDrawable().start();
+            }
+        }
 }
 
     public class LoadingTextView extends TextView implements Theme.Colorable {
@@ -8341,6 +8486,63 @@ public static void n(org.telegram.ui.Components.OutlineTextContainerView p0, org
         /* JADX INFO: Access modifiers changed from: private */
         public /* synthetic */ void lambda$requestEmailReset$13(Bundle bundle, TLRPC.TL_auth_resetLoginEmail tL_auth_resetLoginEmail, TLObject tLObject, TLRPC.TL_error tL_error) {
             AndroidUtilities.runOnUIThread(new p13(this, tLObject, bundle, tL_error, tL_auth_resetLoginEmail, (byte) 0));
+        }
+
+
+
+
+        /* JADX INFO: Access modifiers changed from: private */
+        public /* synthetic */ void lambda$new$4(TLObject tLObject, Bundle bundle, TLRPC.TL_error tL_error, TLRPC.TL_auth_resetLoginEmail tL_auth_resetLoginEmail) {
+            String str;
+            if (tLObject instanceof TLRPC.TL_auth_sentCode) {
+                TLRPC.TL_auth_sentCode tL_auth_sentCode = (TLRPC.TL_auth_sentCode) tLObject;
+                TLRPC.auth_SentCodeType auth_sentcodetype = ((TLRPC.auth_SentCode) tL_auth_sentCode).type;
+                if (auth_sentcodetype instanceof TLRPC.TL_auth_sentCodeTypeEmailCode) {
+                    auth_sentcodetype.email_pattern = this.currentParams.getString("emailPattern");
+                    this.resetRequestPending = true;
+                }
+                LoginActivity.this.lambda$resendCodeFromSafetyNet$18(bundle, (TLRPC.auth_SentCode) tL_auth_sentCode);
+                return;
+            }
+            if (tL_error == null || (str = tL_error.text) == null) {
+                return;
+            }
+            if (!str.contains("PHONE_CODE_EXPIRED")) {
+                AlertsCreator.processError(((BaseFragment) LoginActivity.this).currentAccount, tL_error, LoginActivity.this, tL_auth_resetLoginEmail, new Object[0]);
+                return;
+            }
+            onBackPressed(true);
+            LoginActivity.this.setPage(0, true, null, true);
+            LoginActivity.this.needShowAlert(LocaleController.getString(R.string.RestorePasswordNoEmailTitle), LocaleController.getString("CodeExpired", R.string.CodeExpired));
+        }
+
+
+
+
+        /* JADX INFO: Access modifiers changed from: private */
+        public /* synthetic */ void lambda$requestEmailReset$12(TLObject tLObject, Bundle bundle, TLRPC.TL_error tL_error, TLRPC.TL_auth_resetLoginEmail tL_auth_resetLoginEmail) {
+            String str;
+            if (LoginActivity.this.getParentActivity() != null) {
+                this.requestingEmailReset = false;
+                if (tLObject instanceof TLRPC.TL_auth_sentCode) {
+                    LoginActivity.this.lambda$resendCodeFromSafetyNet$18(bundle, (TLRPC.auth_SentCode) tLObject);
+                    return;
+                }
+                if (tL_error == null || (str = tL_error.text) == null) {
+                    return;
+                }
+                if (str.contains("TASK_ALREADY_EXISTS")) {
+                    w80.s(R.string.OK, new AlertDialog.Builder(getContext()).setTitle(LocaleController.getString(R.string.LoginEmailResetPremiumRequiredTitle)).setMessage(AndroidUtilities.replaceTags(LocaleController.formatString(R.string.LoginEmailResetPremiumRequiredMessage, new Object[]{LocaleController.addNbsp(PhoneFormat.getInstance().format("+" + this.requestPhone))}))), (AlertDialog.OnButtonClickListener) null);
+                    return;
+                }
+                if (!tL_error.text.contains("PHONE_CODE_EXPIRED")) {
+                    AlertsCreator.processError(((BaseFragment) LoginActivity.this).currentAccount, tL_error, LoginActivity.this, tL_auth_resetLoginEmail, new Object[0]);
+                    return;
+                }
+                onBackPressed(true);
+                LoginActivity.this.setPage(0, true, null, true);
+                LoginActivity.this.needShowAlert(LocaleController.getString(R.string.RestorePasswordNoEmailTitle), LocaleController.getString("CodeExpired", R.string.CodeExpired));
+            }
         }
 }
 
@@ -12208,6 +12410,28 @@ public static void s(org.telegram.ui.LoginActivity p0, android.animation.ValueAn
         public /* synthetic */ void lambda$setParams$29(String str, String str2, String str3, int i, kw kwVar, List list) {
             AndroidUtilities.runOnUIThread(new uj(i, kwVar, str, str2, str3, list, this));
         }
+
+
+
+
+        /* JADX INFO: Access modifiers changed from: private */
+        public void lambda$setParams$26(TLObject tLObject, TLRPC.TL_error tL_error, k15 k15Var, int i, n15 n15Var, TLRPC.TL_inputStorePaymentAuthCode tL_inputStorePaymentAuthCode, String str, TLRPC.TL_payments_canPurchaseStore tL_payments_canPurchaseStore) {
+            FileLog.d("LoginBilling canPurchaseStore returned " + tLObject + " " + tL_error);
+            if (tLObject instanceof TLRPC.TL_boolTrue) {
+                this.button.setText(LocaleController.formatString(R.string.SMSFeePurchaseTitle, new Object[]{k15Var.a}), false);
+                this.button.setSubText(i == 7 ? LocaleController.getString(R.string.SMSFeePurchaseText) : LocaleController.formatPluralStringComma("SMSFeePurchaseTextDays", i), false);
+                this.button.setLoading(false);
+                this.button.setOnClickListener(new oc(this, n15Var, tL_inputStorePaymentAuthCode, str, tL_payments_canPurchaseStore, (byte) 7));
+                return;
+            }
+            if (tLObject instanceof TLRPC.TL_boolFalse) {
+                this.lastError = "RESPONSE_FALSE";
+                BulletinFactory.of(LoginActivity.this.slideViewsContainer, (Theme.ResourcesProvider) null).createSimpleBulletin(org.telegram.messenger.R.raw.error, LocaleController.formatString(R.string.UnknownErrorCode, new Object[]{"RESPONSE_FALSE"}));
+            } else if (tL_error != null) {
+                this.lastError = tL_error.text;
+                BulletinFactory.of(LoginActivity.this.slideViewsContainer, (Theme.ResourcesProvider) null).showForError(tL_error);
+            }
+        }
 }
 
     @Override
@@ -12679,5 +12903,37 @@ public static org.telegram.ui.MainTabsActivity k(boolean p0, java.lang.Void p1) 
     /* JADX INFO: Access modifiers changed from: private */
     public static /* synthetic */ void lambda$onRequestPermissionsResultFragment$8(LoginActivityRegisterView loginActivityRegisterView) {
         loginActivityRegisterView.imageUpdater.openGallery();
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$fillNextCodeParams$24(TLRPC.auth_SentCode auth_sentcode, Bundle bundle, boolean z, TLObject tLObject, TLRPC.TL_error tL_error) {
+        if (!(tLObject instanceof TLRPC.TL_boolTrue)) {
+            FileLog.d("{PLAYINTEGRITY_REQUESTFIREBASESMS_FALSE} Resend firebase sms because auth.requestFirebaseSms = false");
+            resendCodeFromSafetyNet(bundle, auth_sentcode, "PLAYINTEGRITY_REQUESTFIREBASESMS_FALSE");
+        } else {
+            needHideProgress(false);
+            this.isRequestingFirebaseSms = false;
+            auth_sentcode.type.verifiedFirebase = true;
+            AndroidUtilities.runOnUIThread(new h13((byte) 1, bundle, auth_sentcode, this, z));
+        }
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$fillNextCodeParams$28(TLRPC.auth_SentCode auth_sentcode, Bundle bundle, boolean z, TLObject tLObject, TLRPC.TL_error tL_error) {
+        if (!(tLObject instanceof TLRPC.TL_boolTrue)) {
+            FileLog.d("{SAFETYNET_REQUESTFIREBASESMS_FALSE} Resend firebase sms because auth.requestFirebaseSms = false");
+            resendCodeFromSafetyNet(bundle, auth_sentcode, "SAFETYNET_REQUESTFIREBASESMS_FALSE");
+        } else {
+            needHideProgress(false);
+            this.isRequestingFirebaseSms = false;
+            auth_sentcode.type.verifiedFirebase = true;
+            AndroidUtilities.runOnUIThread(new h13((byte) 0, bundle, auth_sentcode, this, z));
+        }
     }
 }

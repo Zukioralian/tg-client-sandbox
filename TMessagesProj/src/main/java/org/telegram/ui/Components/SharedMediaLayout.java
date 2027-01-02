@@ -13708,4 +13708,20 @@ public static void I0(org.telegram.ui.Components.SharedMediaLayout p0, android.v
         }
         view.post(new ht5(this, (byte) 2));
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ void lambda$changeMediaFilterType$32(MediaPage mediaPage, ValueAnimator valueAnimator) {
+        mediaPage.listView.invalidate();
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$stopScroll$47(ValueAnimator valueAnimator) {
+        onTabProgress(getTabProgress());
+    }
 }

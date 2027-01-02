@@ -785,5 +785,13 @@ public class StarParticlesView extends View implements Theme.Colorable {
             invalidate();
         }
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$flingParticles$1(ValueAnimator valueAnimator) {
+        this.drawable.speedScale = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+    }
 }
 

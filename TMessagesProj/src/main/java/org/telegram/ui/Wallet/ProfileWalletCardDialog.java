@@ -559,4 +559,28 @@ public static void f(org.telegram.ui.Wallet.ProfileWalletCardDialog p0, android.
         this.buttonBlur.setBitmap(bitmap2);
         this.root.post(new x35(this, (byte) 0));
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$show$10() {
+        if (this.closed || this.dismissing) {
+            return;
+        }
+        animateTo(1.0f);
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$show$11() {
+        if (this.closed || this.dismissing) {
+            return;
+        }
+        Blur3Utils.checkBitmapSourceMatrixScale(this.buttonBlur, this.root);
+        this.buttonBlurFactory.invalidateAllLinkedViews();
+        this.card.whenMaterialReady(new x35(this, (byte) 1));
+    }
 }

@@ -581,4 +581,22 @@ public class WearAuthSheet {
             buttonWithCounterView.setLoading(false);
         }
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ void lambda$showEmojis$7(ButtonWithCounterView buttonWithCounterView, Exception exc) {
+        FileLog.e("wear-auth: /token send failed: " + exc.getMessage());
+        buttonWithCounterView.setLoading(false);
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ void lambda$show$4(ButtonWithCounterView buttonWithCounterView, Exception exc) {
+        FileLog.e("wear-auth: /answer send failed: " + exc.getMessage());
+        buttonWithCounterView.setLoading(false);
+    }
 }

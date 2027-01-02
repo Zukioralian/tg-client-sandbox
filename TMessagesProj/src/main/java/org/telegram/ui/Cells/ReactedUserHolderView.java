@@ -452,4 +452,9 @@ public class ReactedUserHolderView extends FrameLayout implements Theme.Colorabl
     public Theme.ResourcesProvider getResourcesProvider() {
         return resourcesProvider;
     }
+
+
+public static void a(org.telegram.ui.Cells.ReactedUserHolderView p0, android.animation.ValueAnimator p1) {
+        p0.lambda$animateAlpha$0(p1);
+    }
 }

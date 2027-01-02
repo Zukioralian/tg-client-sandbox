@@ -414,4 +414,9 @@ public class SlideIntChooseView extends FrameLayout implements Theme.Colorable {
             return getMax() - getMin();
         }
     }
+
+
+public static void a(org.telegram.ui.Cells.SlideIntChooseView p0, android.animation.ValueAnimator p1) {
+        p0.lambda$setMaxTextEmojiSaturation$0(p1);
+    }
 }

@@ -1535,4 +1535,12 @@ public static void s0(android.content.Context p0) {
     public static /* synthetic */ void lambda$showSubscriptionSheet$8(Context context) {
         Browser.openUrl(context, LocaleController.getString(R.string.StarsTOSLink));
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$new$1(AlertDialog alertDialog, Context context, long j, TLRPC.TL_chatInviteExported tL_chatInviteExported, TLRPC.TL_chatInviteImporter tL_chatInviteImporter, TLRPC.ChannelParticipant channelParticipant) {
+        AndroidUtilities.runOnUIThread(new fz0(this, alertDialog, context, j, tL_chatInviteExported, tL_chatInviteImporter, channelParticipant));
+    }
 }

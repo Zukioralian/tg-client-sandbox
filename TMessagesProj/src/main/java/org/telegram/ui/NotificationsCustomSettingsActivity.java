@@ -2428,12 +2428,9 @@ public static void v(org.telegram.ui.NotificationsCustomSettingsActivity p0, and
             final NotificationsSettingsActivity.NotificationException notificationException5 = itemInner.exception;
             if (notificationException5 != null) {
                 final byte b3 = 3;
-                ItemOptions addIf = ItemOptions.makeOptions(this, view).setGravity(3).addIf(notificationException5.notify <= 0 || notificationException5.auto, R.drawable.msg_mute, LocaleController.getString(R.string.NotificationsStoryMute), false, new Runnable(this) { // from class: m34
-                    public final /* synthetic */ NotificationsCustomSettingsActivity b;
+                ItemOptions addIf = ItemOptions.makeOptions(this, view).setGravity(3).addIf(notificationException5.notify <= 0 || notificationException5.auto, R.drawable.msg_mute, LocaleController.getString(R.string.NotificationsStoryMute), false, new Runnable() { // from class: m34
+                    public final /* synthetic */ NotificationsCustomSettingsActivity _self = NotificationsCustomSettingsActivity.this;
 
-                    {
-                        this.b = this;
-                    }
 
                     @Override // java.lang.Runnable
                     public final void run() {
@@ -2441,7 +2438,7 @@ public static void v(org.telegram.ui.NotificationsCustomSettingsActivity p0, and
                         int i4 = i;
                         View view2 = view;
                         NotificationsSettingsActivity.NotificationException notificationException6 = notificationException5;
-                        NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this.b;
+                        NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this._self;
                         switch (b4) {
                             case 0:
                                 notificationsCustomSettingsActivity.lambda$createView$2(notificationException6, view2, i4);
@@ -2460,12 +2457,9 @@ public static void v(org.telegram.ui.NotificationsCustomSettingsActivity p0, and
                 });
                 final byte b4 = 0;
                 final byte b5 = 1;
-                addIf.addIf(notificationException5.notify > 0 || notificationException5.auto, R.drawable.msg_unmute, LocaleController.getString(R.string.NotificationsStoryUnmute), false, new Runnable(this) { // from class: m34
-                    public final /* synthetic */ NotificationsCustomSettingsActivity b;
+                addIf.addIf(notificationException5.notify > 0 || notificationException5.auto, R.drawable.msg_unmute, LocaleController.getString(R.string.NotificationsStoryUnmute), false, new Runnable() { // from class: m34
+                    public final /* synthetic */ NotificationsCustomSettingsActivity _self = NotificationsCustomSettingsActivity.this;
 
-                    {
-                        this.b = this;
-                    }
 
                     @Override // java.lang.Runnable
                     public final void run() {
@@ -2473,7 +2467,7 @@ public static void v(org.telegram.ui.NotificationsCustomSettingsActivity p0, and
                         int i4 = i;
                         View view2 = view;
                         NotificationsSettingsActivity.NotificationException notificationException6 = notificationException5;
-                        NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this.b;
+                        NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this._self;
                         switch (b42) {
                             case 0:
                                 notificationsCustomSettingsActivity.lambda$createView$2(notificationException6, view2, i4);
@@ -2489,12 +2483,9 @@ public static void v(org.telegram.ui.NotificationsCustomSettingsActivity p0, and
                                 break;
                         }
                     }
-                }).addIf(!notificationException5.auto, R.drawable.msg_delete, LocaleController.getString("DeleteException", R.string.DeleteException), true, new Runnable(this) { // from class: m34
-                    public final /* synthetic */ NotificationsCustomSettingsActivity b;
+                }).addIf(!notificationException5.auto, R.drawable.msg_delete, LocaleController.getString("DeleteException", R.string.DeleteException), true, new Runnable() { // from class: m34
+                    public final /* synthetic */ NotificationsCustomSettingsActivity _self = NotificationsCustomSettingsActivity.this;
 
-                    {
-                        this.b = this;
-                    }
 
                     @Override // java.lang.Runnable
                     public final void run() {
@@ -2502,7 +2493,7 @@ public static void v(org.telegram.ui.NotificationsCustomSettingsActivity p0, and
                         int i4 = i;
                         View view2 = view;
                         NotificationsSettingsActivity.NotificationException notificationException6 = notificationException5;
-                        NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this.b;
+                        NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this._self;
                         switch (b42) {
                             case 0:
                                 notificationsCustomSettingsActivity.lambda$createView$2(notificationException6, view2, i4);
@@ -2545,12 +2536,9 @@ public static void v(org.telegram.ui.NotificationsCustomSettingsActivity p0, and
                         notificationException3 = notificationException6;
                         if (notificationException3 == null) {
                             final byte b6 = 0;
-                            ItemOptions addIf2 = ItemOptions.makeOptions(this, view).setGravity(3).addIf(notificationException3.notify <= 0 || notificationException3.auto, R.drawable.msg_mute, LocaleController.getString(R.string.NotificationsStoryMute), false, new Runnable(this) { // from class: n34
-                                public final /* synthetic */ NotificationsCustomSettingsActivity b;
+                            ItemOptions addIf2 = ItemOptions.makeOptions(this, view).setGravity(3).addIf(notificationException3.notify <= 0 || notificationException3.auto, R.drawable.msg_mute, LocaleController.getString(R.string.NotificationsStoryMute), false, new Runnable() { // from class: n34
+                                public final /* synthetic */ NotificationsCustomSettingsActivity _self = NotificationsCustomSettingsActivity.this;
 
-                                {
-                                    this.b = this;
-                                }
 
                                 @Override // java.lang.Runnable
                                 public final void run() {
@@ -2558,7 +2546,7 @@ public static void v(org.telegram.ui.NotificationsCustomSettingsActivity p0, and
                                     boolean z6 = z2;
                                     View view2 = view;
                                     NotificationsSettingsActivity.NotificationException notificationException7 = notificationException3;
-                                    NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this.b;
+                                    NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this._self;
                                     switch (b7) {
                                         case 0:
                                             notificationsCustomSettingsActivity.lambda$createView$4(notificationException7, view2, z6);
@@ -2570,12 +2558,9 @@ public static void v(org.telegram.ui.NotificationsCustomSettingsActivity p0, and
                                 }
                             });
                             final byte b7 = 1;
-                            ItemOptions addIf3 = addIf2.addIf(notificationException3.notify > 0 || notificationException3.auto, R.drawable.msg_unmute, LocaleController.getString(R.string.NotificationsStoryUnmute), false, new Runnable(this) { // from class: n34
-                                public final /* synthetic */ NotificationsCustomSettingsActivity b;
+                            ItemOptions addIf3 = addIf2.addIf(notificationException3.notify > 0 || notificationException3.auto, R.drawable.msg_unmute, LocaleController.getString(R.string.NotificationsStoryUnmute), false, new Runnable() { // from class: n34
+                                public final /* synthetic */ NotificationsCustomSettingsActivity _self = NotificationsCustomSettingsActivity.this;
 
-                                {
-                                    this.b = this;
-                                }
 
                                 @Override // java.lang.Runnable
                                 public final void run() {
@@ -2583,7 +2568,7 @@ public static void v(org.telegram.ui.NotificationsCustomSettingsActivity p0, and
                                     boolean z6 = z2;
                                     View view2 = view;
                                     NotificationsSettingsActivity.NotificationException notificationException7 = notificationException3;
-                                    NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this.b;
+                                    NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this._self;
                                     switch (b72) {
                                         case 0:
                                             notificationsCustomSettingsActivity.lambda$createView$4(notificationException7, view2, z6);
@@ -2595,12 +2580,9 @@ public static void v(org.telegram.ui.NotificationsCustomSettingsActivity p0, and
                                 }
                             });
                             final byte b8 = 2;
-                            addIf3.addIf((z2 || notificationException3.auto) ? false : true, R.drawable.msg_delete, LocaleController.getString("DeleteException", R.string.DeleteException), true, new Runnable(this) { // from class: m34
-                                public final /* synthetic */ NotificationsCustomSettingsActivity b;
+                            addIf3.addIf((z2 || notificationException3.auto) ? false : true, R.drawable.msg_delete, LocaleController.getString("DeleteException", R.string.DeleteException), true, new Runnable() { // from class: m34
+                                public final /* synthetic */ NotificationsCustomSettingsActivity _self = NotificationsCustomSettingsActivity.this;
 
-                                {
-                                    this.b = this;
-                                }
 
                                 @Override // java.lang.Runnable
                                 public final void run() {
@@ -2608,7 +2590,7 @@ public static void v(org.telegram.ui.NotificationsCustomSettingsActivity p0, and
                                     int i4 = i;
                                     View view2 = view;
                                     NotificationsSettingsActivity.NotificationException notificationException62 = notificationException3;
-                                    NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this.b;
+                                    NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this._self;
                                     switch (b42) {
                                         case 0:
                                             notificationsCustomSettingsActivity.lambda$createView$2(notificationException62, view2, i4);
@@ -2726,19 +2708,16 @@ public static void v(org.telegram.ui.NotificationsCustomSettingsActivity p0, and
                 }
                 if (((AdapterWithDiffUtils.Item) itemInner).viewType == 3) {
                     if (view.isEnabled()) {
-                        showDialog(AlertsCreator.createColorSelectDialog(getParentActivity(), 0L, 0, this.currentType, new Runnable(this) { // from class: p34
-                            public final /* synthetic */ NotificationsCustomSettingsActivity b;
+                        showDialog(AlertsCreator.createColorSelectDialog(getParentActivity(), 0L, 0, this.currentType, new Runnable() { // from class: p34
+                            public final /* synthetic */ NotificationsCustomSettingsActivity _self = NotificationsCustomSettingsActivity.this;
 
-                            {
-                                this.b = this;
-                            }
 
                             @Override // java.lang.Runnable
                             public final void run() {
                                 byte b10 = b2;
                                 int i7 = i;
                                 View view2 = view;
-                                NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this.b;
+                                NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this._self;
                                 switch (b10) {
                                     case 0:
                                         notificationsCustomSettingsActivity.lambda$createView$11(view2, i7);
@@ -2761,19 +2740,16 @@ public static void v(org.telegram.ui.NotificationsCustomSettingsActivity p0, and
                         Activity parentActivity = getParentActivity();
                         int i7 = this.currentType;
                         final byte b10 = z3 ? (byte) 1 : (byte) 0;
-                        showDialog(AlertsCreator.createPopupSelectDialog(parentActivity, i7, new Runnable(this) { // from class: p34
-                            public final /* synthetic */ NotificationsCustomSettingsActivity b;
+                        showDialog(AlertsCreator.createPopupSelectDialog(parentActivity, i7, new Runnable() { // from class: p34
+                            public final /* synthetic */ NotificationsCustomSettingsActivity _self = NotificationsCustomSettingsActivity.this;
 
-                            {
-                                this.b = this;
-                            }
 
                             @Override // java.lang.Runnable
                             public final void run() {
                                 byte b102 = b10;
                                 int i72 = i;
                                 View view2 = view;
-                                NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this.b;
+                                NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this._self;
                                 switch (b102) {
                                     case 0:
                                         notificationsCustomSettingsActivity.lambda$createView$11(view2, i72);
@@ -2802,19 +2778,16 @@ public static void v(org.telegram.ui.NotificationsCustomSettingsActivity p0, and
                 }
                 if (i4 == 4) {
                     if (view.isEnabled()) {
-                        showDialog(AlertsCreator.createPrioritySelectDialog(getParentActivity(), 0L, 0, this.currentType, new Runnable(this) { // from class: p34
-                            public final /* synthetic */ NotificationsCustomSettingsActivity b;
+                        showDialog(AlertsCreator.createPrioritySelectDialog(getParentActivity(), 0L, 0, this.currentType, new Runnable() { // from class: p34
+                            public final /* synthetic */ NotificationsCustomSettingsActivity _self = NotificationsCustomSettingsActivity.this;
 
-                            {
-                                this.b = this;
-                            }
 
                             @Override // java.lang.Runnable
                             public final void run() {
                                 byte b102 = b9;
                                 int i72 = i;
                                 View view2 = view;
-                                NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this.b;
+                                NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this._self;
                                 switch (b102) {
                                     case 0:
                                         notificationsCustomSettingsActivity.lambda$createView$11(view2, i72);
@@ -3110,5 +3083,120 @@ public static void v(org.telegram.ui.NotificationsCustomSettingsActivity p0, and
         edit.apply();
         updateRows(true);
         getNotificationsController().updateServerNotificationsSettings(this.currentType);
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$createView$14(View view, int i) {
+        if (!(view instanceof TextSettingsCell)) {
+            updateRows(true);
+            return;
+        }
+        if (i >= 0 && i < this.items.size()) {
+            this.items.get(i).text2 = getPriorityOption();
+        }
+        TextSettingsCell textSettingsCell = (TextSettingsCell) view;
+        textSettingsCell.setTextAndValue(LocaleController.getString("NotificationsImportance", R.string.NotificationsImportance), getPriorityOption(), true, textSettingsCell.needDivider);
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$createView$12(View view, int i) {
+        if (!(view instanceof TextSettingsCell)) {
+            updateRows(true);
+            return;
+        }
+        if (i >= 0 && i < this.items.size()) {
+            this.items.get(i).text2 = getPopupOption();
+        }
+        TextSettingsCell textSettingsCell = (TextSettingsCell) view;
+        textSettingsCell.setTextAndValue(LocaleController.getString("PopupNotification", R.string.PopupNotification), getPopupOption(), true, textSettingsCell.needDivider);
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$createView$11(View view, int i) {
+        if (!(view instanceof TextColorCell)) {
+            updateRows(true);
+            return;
+        }
+        if (i >= 0 && i < this.items.size()) {
+            this.items.get(i).color = getLedColor();
+        }
+        ((TextColorCell) view).setTextAndColor(LocaleController.getString("LedColor", R.string.LedColor), getLedColor(), true);
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$createView$5(NotificationsSettingsActivity.NotificationException notificationException, View view, boolean z) {
+        this.simpleActionBar.closeSearchField();
+        updateMute(notificationException, view, -1, z, false);
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$createView$4(NotificationsSettingsActivity.NotificationException notificationException, View view, boolean z) {
+        this.simpleActionBar.closeSearchField();
+        updateMute(notificationException, view, -1, z, true);
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$createView$1(NotificationsSettingsActivity.NotificationException notificationException, View view, int i) {
+        updateMute(notificationException, view, i, false, true);
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    /* renamed from: deleteException, reason: merged with bridge method [inline-methods] and merged with bridge method [inline-methods] */
+    public void lambda$createView$6(NotificationsSettingsActivity.NotificationException notificationException, View view, int i) {
+        String sharedPrefKey = NotificationsController.getSharedPrefKey(notificationException.did, 0L);
+        getNotificationsSettings().edit().remove("stories_" + sharedPrefKey).commit();
+        ArrayList<NotificationsSettingsActivity.NotificationException> arrayList = this.autoExceptions;
+        if (arrayList != null) {
+            arrayList.remove(notificationException);
+        }
+        ArrayList<NotificationsSettingsActivity.NotificationException> arrayList2 = this.exceptions;
+        if (arrayList2 != null) {
+            arrayList2.remove(notificationException);
+        }
+        if (isTop5Peer(this.currentAccount, notificationException.did)) {
+            notificationException.auto = true;
+            notificationException.notify = 0;
+            this.autoExceptions.add(notificationException);
+        }
+        if (view instanceof UserCell) {
+            UserCell userCell = (UserCell) view;
+            userCell.setException(notificationException, null, userCell.needDivider);
+        }
+        getNotificationsController().updateServerNotificationsSettings(notificationException.did, 0L, false);
+        updateRows(true);
+    }
+
+
+public void lambda$createView$3(org.telegram.ui.NotificationsSettingsActivity.NotificationException p0, android.view.View p1, int p2) {
+        this.deleteException(p0, p1, p2);
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$createView$2(NotificationsSettingsActivity.NotificationException notificationException, View view, int i) {
+        updateMute(notificationException, view, i, false, false);
     }
 }

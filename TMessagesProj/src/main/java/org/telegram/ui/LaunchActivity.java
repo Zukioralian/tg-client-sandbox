@@ -10799,4 +10799,42 @@ public static void y2(java.lang.Runnable p0, java.lang.String p1) {
         }
         runnable.run();
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$runLinkRequest$97(Runnable runnable, TLObject tLObject, int i, TL_account.authorizationForm authorizationform, TL_account.getAuthorizationForm getauthorizationform, String str, String str2, String str3) {
+        try {
+            runnable.run();
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+        if (tLObject != null) {
+            MessagesController.getInstance(i).putUsers(authorizationform.users, false);
+            lambda$runLinkRequest$105(new PassportActivity(5, getauthorizationform.bot_id, getauthorizationform.scope, getauthorizationform.public_key, str, str2, str3, authorizationform, (TL_account.Password) tLObject));
+        }
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ void lambda$runLinkRequest$111(TLObject tLObject, int[] iArr, int i, Runnable runnable, Integer num, Integer num2, Long l, Integer num3) {
+        if (tLObject instanceof TLRPC.TL_messages_chats) {
+            TLRPC.TL_messages_chats tL_messages_chats = (TLRPC.TL_messages_chats) tLObject;
+            if (!((TLRPC.messages_Chats) tL_messages_chats).chats.isEmpty()) {
+                MessagesController.getInstance(this.currentAccount).putChats(((TLRPC.messages_Chats) tL_messages_chats).chats, false);
+                iArr[0] = runCommentRequest(i, runnable, num, num2, l, num3, (TLRPC.Chat) ((TLRPC.messages_Chats) tL_messages_chats).chats.get(0));
+                return;
+            }
+        }
+        try {
+            runnable.run();
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+        showAlertDialog(AlertsCreator.createNoAccessAlert(this, LocaleController.getString(R.string.DialogNotAvailable), LocaleController.getString(R.string.LinkNotFound), (Theme.ResourcesProvider) null));
+    }
 }

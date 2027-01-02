@@ -2421,4 +2421,20 @@ public static void j(org.telegram.ui.Gifts.ProfileGiftsContainer p0, org.telegra
             }
         }
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$new$5() {
+        setReorderingCollections(true);
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$new$12() {
+        this.collections.sendOrder();
+    }
 }

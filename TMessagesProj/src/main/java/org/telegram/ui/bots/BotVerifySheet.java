@@ -481,4 +481,31 @@ public static boolean d(org.telegram.ui.DialogsActivity p0, int p1, long p2, org
         openSheet(dialogsActivity.getContext(), i, j, j2, botVerifierSettings, new g20(topicsFragment, dialogsActivity, j2, i));
         return true;
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ void lambda$openVerify$0(TopicsFragment topicsFragment, DialogsActivity dialogsActivity, long j, int i, Boolean bool) {
+        TLRPC.User chat;
+        String str;
+        if (topicsFragment != null) {
+            topicsFragment.finishFragment();
+            dialogsActivity.removeSelfFromStack();
+        } else {
+            dialogsActivity.finishFragment();
+        }
+        BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
+        if (safeLastFragment == null) {
+            return;
+        }
+        if (j >= 0) {
+            chat = MessagesController.getInstance(i).getUser(Long.valueOf(j));
+            str = UserObject.getForcedFirstName(chat);
+        } else {
+            chat = MessagesController.getInstance(i).getChat(Long.valueOf(-j));
+            str = chat == null ? "" : ((TLRPC.Chat) chat).title;
+        }
+        BulletinFactory.of(safeLastFragment).createUsersBulletin(chat, AndroidUtilities.replaceTags(LocaleController.formatString(bool.booleanValue() ? R.string.BotSentRevokeVerifyRequest : R.string.BotSentVerifyRequest, new Object[]{str}))).show(false);
+    }
 }

@@ -13587,4 +13587,32 @@ public static void W4(org.telegram.ui.ActionBar.AlertDialog p0, int p1) {
             AndroidUtilities.runOnUIThread(new fl5(this, tLObject, messageObject, (byte) 12));
         }
     }
+
+
+public static void e5(org.telegram.ui.Stars.StarGiftSheet p0, android.animation.ValueAnimator p1) {
+        p0.lambda$switchPage$45(p1);
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ void lambda$toggleWear$24(TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus, long j, MessagesController messagesController, ChannelBoostsController.CanApplyBoost canApplyBoost) {
+        this.button.setLoading(false);
+        LimitReachedBottomSheet limitReachedBottomSheet = new LimitReachedBottomSheet(getDummyFragment(), getContext(), 26, ((BottomSheet) this).currentAccount, ((BottomSheet) this).resourcesProvider);
+        limitReachedBottomSheet.setCanApplyBoost(canApplyBoost);
+        limitReachedBottomSheet.setBoostsStats(tL_premium_boostsStatus, true);
+        limitReachedBottomSheet.setDialogId(j);
+        TLRPC.Chat chat = messagesController.getChat(Long.valueOf(-j));
+        if (chat != null) {
+            limitReachedBottomSheet.showStatisticButtonInLink(new dl5(this, chat, (byte) 22));
+        }
+        limitReachedBottomSheet.show();
+    }
+
+
+public static void x4(org.telegram.ui.Stars.StarGiftSheet p0, boolean[] p1, org.telegram.ui.ActionBar.AlertDialog p2, org.telegram.ui.Gifts.GiftRecipientSheet p3, long p4, org.telegram.tgnet.tl.TL_stars.starGiftDepositPayload p5, java.lang.Long p6) {
+        p0.lambda$openWalletTransferAlert$177(p1, p2, p3, p4, p5, p6);
+    }
 }

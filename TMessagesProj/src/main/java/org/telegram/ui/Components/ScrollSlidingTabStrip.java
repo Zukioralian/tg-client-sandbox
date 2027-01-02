@@ -1100,4 +1100,13 @@ public class ScrollSlidingTabStrip extends HorizontalScrollView {
     public void setImageReceiversLayerNum(int playingImages) {
         imageReceiversPlayingNum = playingImages;
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$checkLongPress$6(ValueAnimator valueAnimator) {
+        this.draggingViewOutProgress = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+        invalidateOverlays();
+    }
 }

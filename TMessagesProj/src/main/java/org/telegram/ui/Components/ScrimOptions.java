@@ -957,4 +957,18 @@ public class ScrimOptions extends Dialog {
         this.iBlur3SourceBitmap.setBitmap(bitmap2);
         checkBitmapMatrix();
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$animateOpenTo$5(ValueAnimator valueAnimator) {
+        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+        this.openProgress = floatValue;
+        this.optionsView.setScaleX(AndroidUtilities.lerp(0.8f, 1.0f, floatValue));
+        this.optionsView.setScaleY(AndroidUtilities.lerp(0.8f, 1.0f, this.openProgress));
+        this.optionsView.setAlpha(this.openProgress);
+        this.windowView.invalidate();
+        this.containerView.invalidate();
+    }
 }

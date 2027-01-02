@@ -1859,4 +1859,9 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
         public /* synthetic */ void lambda$createView$3(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
         updateAvatarHide();
     }
+
+
+public static void j(org.telegram.ui.SettingsActivity p0, android.animation.ValueAnimator p1) {
+        p0.lambda$updateActionBarVisible$5(p1);
+    }
 }

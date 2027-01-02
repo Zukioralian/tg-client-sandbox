@@ -5443,18 +5443,15 @@ public static void b1(android.widget.LinearLayout p0, android.widget.TextView p1
         ky6Var.run();
         final byte b3 = 2;
         final byte b4 = 3;
-        makeOptions.add(R.drawable.wallet_lock, LocaleController.getString(R.string.Passcode), new Runnable(this) { // from class: w07
-            public final /* synthetic */ WalletActivity b;
+        makeOptions.add(R.drawable.wallet_lock, LocaleController.getString(R.string.Passcode), new Runnable() { // from class: w07
+            public final /* synthetic */ WalletActivity _self = WalletActivity.this;
 
-            {
-                this.b = this;
-            }
 
             @Override // java.lang.Runnable
             public final void run() {
                 byte b5 = b2;
                 ItemOptions itemOptions = makeOptions;
-                WalletActivity walletActivity = this.b;
+                WalletActivity walletActivity = this._self;
                 switch (b5) {
                     case 0:
                         walletActivity.lambda$createView$9(itemOptions);
@@ -5470,18 +5467,15 @@ public static void b1(android.widget.LinearLayout p0, android.widget.TextView p1
                         break;
                 }
             }
-        }).add(R.drawable.wallet_key, LocaleController.getString(R.string.WalletKeysAndBackup), new Runnable(this) { // from class: w07
-            public final /* synthetic */ WalletActivity b;
+        }).add(R.drawable.wallet_key, LocaleController.getString(R.string.WalletKeysAndBackup), new Runnable() { // from class: w07
+            public final /* synthetic */ WalletActivity _self = WalletActivity.this;
 
-            {
-                this.b = this;
-            }
 
             @Override // java.lang.Runnable
             public final void run() {
                 byte b5 = b;
                 ItemOptions itemOptions = makeOptions;
-                WalletActivity walletActivity = this.b;
+                WalletActivity walletActivity = this._self;
                 switch (b5) {
                     case 0:
                         walletActivity.lambda$createView$9(itemOptions);
@@ -5497,18 +5491,15 @@ public static void b1(android.widget.LinearLayout p0, android.widget.TextView p1
                         break;
                 }
             }
-        }).addIf(!gramWallet.tonConnect.sessions.isEmpty(), R.drawable.wallet_apps, LocaleController.getString(R.string.WalletConnectedApps), new Runnable(this) { // from class: w07
-            public final /* synthetic */ WalletActivity b;
+        }).addIf(!gramWallet.tonConnect.sessions.isEmpty(), R.drawable.wallet_apps, LocaleController.getString(R.string.WalletConnectedApps), new Runnable() { // from class: w07
+            public final /* synthetic */ WalletActivity _self = WalletActivity.this;
 
-            {
-                this.b = this;
-            }
 
             @Override // java.lang.Runnable
             public final void run() {
                 byte b5 = b3;
                 ItemOptions itemOptions = makeOptions;
-                WalletActivity walletActivity = this.b;
+                WalletActivity walletActivity = this._self;
                 switch (b5) {
                     case 0:
                         walletActivity.lambda$createView$9(itemOptions);
@@ -5524,18 +5515,15 @@ public static void b1(android.widget.LinearLayout p0, android.widget.TextView p1
                         break;
                 }
             }
-        }).addGap().add(R.drawable.wallet_help, LocaleController.getString(R.string.WalletWhatIsWallet), new Runnable(this) { // from class: w07
-            public final /* synthetic */ WalletActivity b;
+        }).addGap().add(R.drawable.wallet_help, LocaleController.getString(R.string.WalletWhatIsWallet), new Runnable() { // from class: w07
+            public final /* synthetic */ WalletActivity _self = WalletActivity.this;
 
-            {
-                this.b = this;
-            }
 
             @Override // java.lang.Runnable
             public final void run() {
                 byte b5 = b4;
                 ItemOptions itemOptions = makeOptions;
-                WalletActivity walletActivity = this.b;
+                WalletActivity walletActivity = this._self;
                 switch (b5) {
                     case 0:
                         walletActivity.lambda$createView$9(itemOptions);
@@ -5558,18 +5546,15 @@ public static void b1(android.widget.LinearLayout p0, android.widget.TextView p1
             simpleMenuOverlay.setTranslationZ(AndroidUtilities.dp(20.0f));
             if ((makeOptions.getLayout() instanceof ActionBarPopupWindow.ActionBarPopupWindowLayout) && ((BaseFragment) this).simpleActionBar.openMenu(simpleActionBarMenuItem, makeOptions.getLayout())) {
                 makeOptions.setOnDismiss(new k30(simpleMenuOverlay, (byte) 3));
-                simpleMenuOverlay.setOnClosed(new Runnable(this) { // from class: v07
-                    public final /* synthetic */ WalletActivity b;
+                simpleMenuOverlay.setOnClosed(new Runnable() { // from class: v07
+                    public final /* synthetic */ WalletActivity _self = WalletActivity.this;
 
-                    {
-                        this.b = this;
-                    }
 
                     @Override // java.lang.Runnable
                     public final void run() {
                         byte b5 = b;
                         ky6 ky6Var3 = ky6Var2;
-                        WalletActivity walletActivity = this.b;
+                        WalletActivity walletActivity = this._self;
                         switch (b5) {
                             case 0:
                                 walletActivity.lambda$createView$15(ky6Var3);
@@ -5583,18 +5568,15 @@ public static void b1(android.widget.LinearLayout p0, android.widget.TextView p1
                 return;
             }
         }
-        makeOptions.setOnDismiss(new Runnable(this) { // from class: v07
-            public final /* synthetic */ WalletActivity b;
+        makeOptions.setOnDismiss(new Runnable() { // from class: v07
+            public final /* synthetic */ WalletActivity _self = WalletActivity.this;
 
-            {
-                this.b = this;
-            }
 
             @Override // java.lang.Runnable
             public final void run() {
                 byte b5 = b2;
                 ky6 ky6Var3 = ky6Var2;
-                WalletActivity walletActivity = this.b;
+                WalletActivity walletActivity = this._self;
                 switch (b5) {
                     case 0:
                         walletActivity.lambda$createView$15(ky6Var3);
@@ -5606,5 +5588,62 @@ public static void b1(android.widget.LinearLayout p0, android.widget.TextView p1
             }
         });
         makeOptions.show();
+    }
+
+
+public static void B0(java.lang.Runnable[] p0, android.widget.TextView[] p1, int p2, org.telegram.ui.ActionBar.Theme.ResourcesProvider p3, org.telegram.tgnet.tl.TL_wallet.walletTransaction p4, java.lang.String[] p5, boolean[] p6, byte[] p7) {
+        org.telegram.ui.Wallet.WalletActivity.lambda$createTransactionSheetContent$65(p0, p1, p2, p3, p4, p5, p6, p7);
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$createView$14(Runnable runnable) {
+        this.updateRunnables.remove(runnable);
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$createView$15(Runnable runnable) {
+        this.updateRunnables.remove(runnable);
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$createView$12(ItemOptions itemOptions) {
+        itemOptions.dismiss();
+        openWalletHowItWorksAlert(getContext(), getResourceProvider());
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$createView$11(ItemOptions itemOptions) {
+        itemOptions.dismiss();
+        presentFragment(new WalletTonConnectSessionsFragment());
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$createView$10(ItemOptions itemOptions) {
+        itemOptions.dismiss();
+        presentFragment(new WalletKeysBackupFragment());
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$createView$9(ItemOptions itemOptions) {
+        itemOptions.dismiss();
+        presentFragment(PasscodeActivity.determineOpenFragment());
     }
 }

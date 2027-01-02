@@ -3989,4 +3989,13 @@ public static void K0(org.telegram.ui.Gifts.GiftSheet p0, org.telegram.messenger
             }
         }.show();
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$new$10(StarGiftSheet starGiftSheet, long j, Utilities.Callback callback, Browser.Progress progress) {
+        progress.init();
+        starGiftSheet.doTransfer(j, new sc0(this, progress, callback, starGiftSheet, (byte) 8));
+    }
 }

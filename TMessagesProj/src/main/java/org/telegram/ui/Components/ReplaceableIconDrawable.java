@@ -229,4 +229,13 @@ public class ReplaceableIconDrawable extends Drawable implements Animator.Animat
     public void removeView(View view) {
         parentViews.remove(view);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$setIcon$0(ValueAnimator valueAnimator) {
+        this.progress = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+        invalidateSelf();
+    }
 }

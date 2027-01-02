@@ -1048,18 +1048,15 @@ public static void i(org.telegram.ui.Wallet.WalletKeysBackupFragment p0, org.tel
             final Browser.Progress makeButtonLoading = alertDialog.makeButtonLoading(i);
             makeButtonLoading.init();
             if (!isChecked) {
-                gramWallet.getSecretPhrase(new Utilities.Callback2(this) { // from class: d27
-                    public final /* synthetic */ WalletKeysBackupFragment b;
+                gramWallet.getSecretPhrase(new Utilities.Callback2() { // from class: d27
+                    public final /* synthetic */ WalletKeysBackupFragment _self = WalletKeysBackupFragment.this;
 
-                    {
-                        this.b = this;
-                    }
 
                     public final void run(Object obj, Object obj2) {
                         byte b2 = b;
                         GramWallet gramWallet2 = gramWallet;
                         Browser.Progress progress = makeButtonLoading;
-                        WalletKeysBackupFragment walletKeysBackupFragment = this.b;
+                        WalletKeysBackupFragment walletKeysBackupFragment = this._self;
                         switch (b2) {
                             case 0:
                                 walletKeysBackupFragment.lambda$onClick$13(progress, gramWallet2, (GramWallet.SecretPhrase) obj, (String) obj2);
@@ -1076,18 +1073,15 @@ public static void i(org.telegram.ui.Wallet.WalletKeysBackupFragment p0, org.tel
             if (gramWallet.getBalance() < l.longValue()) {
                 new AlertDialog.Builder(getContext(), getResourceProvider()).setTitle(LocaleController.getString(R.string.WalletNotEnoughGram)).setMessage(LocaleController.formatSpannable(R.string.WalletUpdateSecretPhraseInsufficientFunds, new Object[]{GramWallet.formatGramCapital(l.longValue()), gramWallet.formatCurrency(l.longValue(), true)})).setNegativeButton(LocaleController.getString(R.string.WalletNotNow), new le6((byte) 26)).setPositiveButton(LocaleController.getString(R.string.WalletTopUp), new o76(this, (byte) 24)).show();
             } else {
-                gramWallet.prepareDisableBackup(new Utilities.Callback2(this) { // from class: d27
-                    public final /* synthetic */ WalletKeysBackupFragment b;
+                gramWallet.prepareDisableBackup(new Utilities.Callback2() { // from class: d27
+                    public final /* synthetic */ WalletKeysBackupFragment _self = WalletKeysBackupFragment.this;
 
-                    {
-                        this.b = this;
-                    }
 
                     public final void run(Object obj, Object obj2) {
                         byte b22 = b2;
                         GramWallet gramWallet2 = gramWallet;
                         Browser.Progress progress = makeButtonLoading;
-                        WalletKeysBackupFragment walletKeysBackupFragment = this.b;
+                        WalletKeysBackupFragment walletKeysBackupFragment = this._self;
                         switch (b22) {
                             case 0:
                                 walletKeysBackupFragment.lambda$onClick$13(progress, gramWallet2, (GramWallet.SecretPhrase) obj, (String) obj2);
@@ -1100,5 +1094,44 @@ public static void i(org.telegram.ui.Wallet.WalletKeysBackupFragment p0, org.tel
                 });
             }
         }
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$onClick$19(Browser.Progress progress, GramWallet gramWallet, GramWallet.PreparedDisableBackup preparedDisableBackup, String str) {
+        progress.end();
+        if (preparedDisableBackup == null) {
+            BulletinFactory of = BulletinFactory.of(this);
+            if (str == null) {
+                str = "NULL_ERROR";
+            }
+            of.showForError(str);
+            return;
+        }
+        if (this.destroyed) {
+            preparedDisableBackup.close();
+        } else {
+            this.preparedBackups.add(preparedDisableBackup);
+            presentFragment(new WalletSecretPhraseFragment().setPhrase(preparedDisableBackup.newSecretPhrase).onTested(new tx6(this, gramWallet, preparedDisableBackup, (byte) 12)));
+        }
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$onClick$13(Browser.Progress progress, GramWallet gramWallet, GramWallet.SecretPhrase secretPhrase, String str) {
+        progress.end();
+        if (secretPhrase != null) {
+            presentFragment(new WalletSecretPhraseFragment().setCurrent().setPhrase(secretPhrase).onTested(new pz6(this, gramWallet, (byte) 15)));
+            return;
+        }
+        BulletinFactory of = BulletinFactory.of(this);
+        if (str == null) {
+            str = "NULL_ERROR";
+        }
+        of.showForError(str);
     }
 }

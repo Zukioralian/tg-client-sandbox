@@ -11993,4 +11993,39 @@ public static void d3(org.telegram.messenger.MediaDataController p0, java.util.A
             loadHints(false);
         }
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$processLoadedMedia$135(ArrayList arrayList, Runnable runnable) {
+        for (int i = 0; i < arrayList.size(); i++) {
+            MessageObject messageObject = (MessageObject) arrayList.get(i);
+            TLRPC.Message messageWithCustomParamsOnlyInternal = getMessagesStorage().getMessageWithCustomParamsOnlyInternal(messageObject.getId(), messageObject.getDialogId());
+            TLRPC.Message message = messageObject.messageOwner;
+            message.translatedToLanguage = messageWithCustomParamsOnlyInternal.translatedToLanguage;
+            message.translatedText = messageWithCustomParamsOnlyInternal.translatedText;
+            messageObject.updateTranslation();
+        }
+        runnable.run();
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$processLoadedMedia$133(TLRPC.messages_Messages messages_messages, int i, long j, ArrayList arrayList, int i2, int i3, boolean z, int i4, int i5) {
+        int i6 = messages_messages.count;
+        getMessagesController().putUsers(messages_messages.users, i != 0);
+        getMessagesController().putChats(messages_messages.chats, i != 0);
+        getNotificationCenter().postNotificationName(NotificationCenter.mediaDidLoad, new Object[]{Long.valueOf(j), Integer.valueOf(i6), arrayList, Integer.valueOf(i2), Integer.valueOf(i3), Boolean.valueOf(z), Boolean.valueOf(i4 != 0), Integer.valueOf(i5)});
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$processLoadedMedia$134(TLRPC.messages_Messages messages_messages, int i, long j, ArrayList arrayList, int i2, int i3, boolean z, int i4, int i5) {
+        AndroidUtilities.runOnUIThread(new pb3(this, messages_messages, i, j, arrayList, i2, i3, z, i4, i5, (byte) 1));
+    }
 }

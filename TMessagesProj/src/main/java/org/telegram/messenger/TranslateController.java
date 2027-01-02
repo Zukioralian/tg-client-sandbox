@@ -2605,4 +2605,9 @@ public static void c(org.telegram.messenger.TranslateController p0) {
     public /* synthetic */ void notifyTranslationInvalidated(MessageObject messageObject, long j) {
         NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.messageTranslated, messageObject, Boolean.FALSE, Boolean.valueOf(isTranslatingDialog(j)));
     }
+
+
+public static void L(org.telegram.messenger.TranslateController p0, org.telegram.messenger.MessageObject p1, java.lang.String p2, long p3, org.telegram.tgnet.TLRPC.TL_textWithEntities p4) {
+        p0.lambda$checkTranslation$6(p1, p2, p3, p4);
+    }
 }

@@ -1003,4 +1003,9 @@ public class RichMediaCell extends RichBlockCell
             return false;
         }
     }
+
+
+public static void b(org.telegram.ui.iv.RichMediaCell p0, android.animation.ValueAnimator p1) {
+        p0.lambda$settle$5(p1);
+    }
 }

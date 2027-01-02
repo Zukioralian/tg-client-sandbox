@@ -5420,4 +5420,33 @@ public static void d(org.telegram.ui.Stars.StarsController p0, boolean p1, java.
     public static /* synthetic */ void lambda$buy$36(Utilities.Callback2 callback2, TLRPC.TL_inputStorePaymentStarsTopup tLRPC$TL_inputStorePaymentStarsTopup, TL_stars.TL_starsTopupOption tL_stars$TL_starsTopupOption, Activity activity, kw kwVar, List list) {
         AndroidUtilities.runOnUIThread(new v65(list, callback2, tLRPC$TL_inputStorePaymentStarsTopup, tL_stars$TL_starsTopupOption, activity, (byte) 11));
     }
+
+
+public static void W1(org.telegram.ui.Stars.StarsController p0, boolean[] p1, org.telegram.messenger.MessageObject p2, org.telegram.tgnet.TLRPC.InputInvoice p3, org.telegram.tgnet.TLRPC.TL_payments_paymentFormStars p4, boolean[] p5, int p6, org.telegram.messenger.Utilities.Callback p7, org.telegram.messenger.Utilities.Callback p8) {
+        p0.lambda$openPaymentForm$68(p1, p2, p3, p4, p5, p6, p7, p8);
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ void lambda$buyGiveaway$55(Utilities.Callback2 callback2, boolean z, String str) {
+        callback2.run(Boolean.valueOf(z), str);
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ void lambda$buyGift$42(Utilities.Callback2 callback2, boolean z, String str) {
+        callback2.run(Boolean.valueOf(z), str);
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ void lambda$buy$31(Utilities.Callback2 callback2, boolean z, String str) {
+        callback2.run(Boolean.valueOf(z), str);
+    }
 }

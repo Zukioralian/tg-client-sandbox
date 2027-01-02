@@ -2429,4 +2429,15 @@ public static void j(org.telegram.ui.Stories.DialogStoriesCell p0, long p1) {
     public /* synthetic */ void lambda$openStoryForCell$3(long j) {
         this.storiesController.setLoading(j, false);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$openStoryRecorder$14(AlertDialog alertDialog, long j, StoryCell storyCell, Boolean bool) {
+        alertDialog.dismiss();
+        if (bool.booleanValue()) {
+            StoryRecorder.getInstance(this.fragment.getParentActivity(), this.currentAccount).selectedPeerId(j).canChangePeer(false).open(StoryRecorder.SourceView.fromStoryCell(storyCell));
+        }
+    }
 }

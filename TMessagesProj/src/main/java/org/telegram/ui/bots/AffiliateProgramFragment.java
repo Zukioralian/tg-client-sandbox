@@ -887,4 +887,53 @@ public static void C(org.telegram.ui.bots.AffiliateProgramFragment p0, android.c
     public /* synthetic */ void lambda$end$9(AlertDialog alertDialog, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new l7(this, alertDialog, tLObject, tL_error, (byte) 1));
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$end$8(AlertDialog alertDialog, TLObject tLObject, TLRPC.TL_error tL_error) {
+        alertDialog.dismiss();
+        if (!(tLObject instanceof TL_payments.starRefProgram)) {
+            if (tL_error != null) {
+                BulletinFactory.showError(tL_error);
+                return;
+            }
+            return;
+        }
+        TL_payments.starRefProgram starrefprogram = (TL_payments.starRefProgram) tLObject;
+        TLRPC.UserFull userFull = getMessagesController().getUserFull(this.bot_id);
+        if (userFull != null) {
+            TL_payments.starRefProgram starrefprogram2 = this.program;
+            starrefprogram2.flags |= 2;
+            starrefprogram2.end_date = getConnectionsManager().getCurrentTime() + (getConnectionsManager().isTestBackend() ? 300 : 86400);
+            userFull.starref_program = starrefprogram;
+            getMessagesStorage().updateUserInfo(userFull, false);
+            NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.userInfoDidLoad, Long.valueOf(this.bot_id), userFull);
+        }
+        closeToProfile(true);
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$createView$0(AlertDialog alertDialog, TLObject tLObject, TLRPC.TL_error tL_error) {
+        alertDialog.dismiss();
+        if (!(tLObject instanceof TL_payments.starRefProgram)) {
+            if (tL_error != null) {
+                BulletinFactory.showError(tL_error);
+                return;
+            }
+            return;
+        }
+        TL_payments.starRefProgram starrefprogram = (TL_payments.starRefProgram) tLObject;
+        TLRPC.UserFull userFull = getMessagesController().getUserFull(this.bot_id);
+        if (userFull != null) {
+            userFull.starref_program = starrefprogram;
+            getMessagesStorage().updateUserInfo(userFull, false);
+            NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.userInfoDidLoad, Long.valueOf(this.bot_id), userFull);
+        }
+        closeToProfile(false);
+    }
 }
