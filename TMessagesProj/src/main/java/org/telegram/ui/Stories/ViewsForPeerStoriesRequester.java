@@ -5,7 +5,7 @@ import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.MessagesController;
 import org.telegram.messenger.NotificationCenter;
 import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.tlgen.*;
 
 import java.util.ArrayList;
 
@@ -42,7 +42,7 @@ public class ViewsForPeerStoriesRequester {
     }
 
     protected void getStoryIds(ArrayList<Integer> ids) {
-        TL_stories.PeerStories stories = storiesController.getStories(dialogId);
+        TLGen_PeerStories stories = storiesController.getStories(dialogId);
         if (stories != null && stories.stories != null) {
             for (int i = 0; i < stories.stories.size(); i++) {
                 ids.add(stories.stories.get(i).id);
@@ -50,11 +50,11 @@ public class ViewsForPeerStoriesRequester {
         }
     }
 
-    protected boolean updateStories(ArrayList<Integer> reqIds, TL_stories.TL_stories_storyViews storyViews) {
+    protected boolean updateStories(ArrayList<Integer> reqIds, TLGen_stories_StoryViews storyViews) {
         if (storyViews == null || storyViews.views == null) {
             return false;
         }
-        TL_stories.PeerStories currentStories = storiesController.getStories(dialogId);
+        TLGen_PeerStories currentStories = storiesController.getStories(dialogId);
         if (currentStories == null || currentStories.stories.isEmpty()) {
             return false;
         }
@@ -92,7 +92,7 @@ public class ViewsForPeerStoriesRequester {
         if (currentReqId != 0) {
             return false;
         }
-        TL_stories.TL_stories_getStoriesViews req = new TL_stories.TL_stories_getStoriesViews();
+        TLMethod_stories_getStoriesViews req = new TLMethod_stories_getStoriesViews();
         getStoryIds(req.id);
         if (req.id.isEmpty()) {
             return false;
@@ -103,7 +103,7 @@ public class ViewsForPeerStoriesRequester {
             lastRequestTime = System.currentTimeMillis();
 
             if (response != null) {
-                TL_stories.TL_stories_storyViews storyViews = (TL_stories.TL_stories_storyViews) response;
+                TLGen_stories_StoryViews storyViews = (TLGen_stories_StoryViews) response;
                 MessagesController.getInstance(currentAccount).putUsers(storyViews.users, false);
 
                 if (!updateStories(req.id, storyViews)) {

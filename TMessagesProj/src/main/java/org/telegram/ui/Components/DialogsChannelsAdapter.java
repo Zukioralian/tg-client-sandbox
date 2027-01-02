@@ -23,6 +23,7 @@ import org.telegram.messenger.R;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.Adapters.DialogsSearchAdapter;
 import org.telegram.ui.Cells.GraySectionCell;
@@ -51,13 +52,13 @@ public class DialogsChannelsAdapter extends UniversalAdapter {
     private final Theme.ResourcesProvider resourcesProvider;
 
     public final ArrayList<MessageObject> messages = new ArrayList<>();
-    public final ArrayList<TLRPC.Chat> searchMyChannels = new ArrayList<>();
-    public final ArrayList<TLRPC.Chat> searchRecommendedChannels = new ArrayList<>();
-    public final ArrayList<TLRPC.Chat> searchChannels = new ArrayList<>();
+    public final ArrayList<TLGen_Chat> searchMyChannels = new ArrayList<>();
+    public final ArrayList<TLGen_Chat> searchRecommendedChannels = new ArrayList<>();
+    public final ArrayList<TLGen_Chat> searchChannels = new ArrayList<>();
     public boolean expandedSearchChannels;
 
     public boolean expandedMyChannels;
-    public final ArrayList<TLRPC.Chat> myChannels = new ArrayList<>();
+    public final ArrayList<TLGen_Chat> myChannels = new ArrayList<>();
 
     public DialogsChannelsAdapter(RecyclerListView listView, Context context, int currentAccount, int folderId, Theme.ResourcesProvider resourcesProvider) {
         super(listView, context, currentAccount, 0, null, resourcesProvider);
@@ -70,10 +71,10 @@ public class DialogsChannelsAdapter extends UniversalAdapter {
     }
 
     public void updateMyChannels() {
-        ArrayList<TLRPC.Chat> channels = new ArrayList<>();
-        ArrayList<TLRPC.Dialog> dialogs = MessagesController.getInstance(currentAccount).getAllDialogs();
-        for (TLRPC.Dialog d : dialogs) {
-            TLRPC.Chat chat = MessagesController.getInstance(currentAccount).getChat(-d.id);
+        ArrayList<TLGen_Chat> channels = new ArrayList<>();
+        ArrayList<TLGen_Dialog> dialogs = MessagesController.getInstance(currentAccount).getAllDialogs();
+        for (TLGen_Dialog d : dialogs) {
+            TLGen_Chat chat = MessagesController.getInstance(currentAccount).getChat(-d.id);
             if (chat == null || !ChatObject.isChannelAndNotMegaGroup(chat) || !ChatObject.isPublic(chat) || ChatObject.isNotInChat(chat)) continue;
             channels.add(chat);
             if (channels.size() >= 100)
@@ -100,11 +101,11 @@ public class DialogsChannelsAdapter extends UniversalAdapter {
             }
             MessagesController.ChannelRecommendations recommendations = MessagesController.getInstance(currentAccount).getCachedChannelRecommendations(0);
             if (recommendations != null) {
-                ArrayList<TLRPC.Chat> chats = new ArrayList<>();
+                ArrayList<TLGen_Chat> chats = new ArrayList<>();
                 for (TLObject obj : recommendations.chats) {
-                    if (obj instanceof TLRPC.Chat) {
-                        final TLRPC.Chat chat = (TLRPC.Chat) obj;
-                        TLRPC.Chat localChat = MessagesController.getInstance(currentAccount).getChat(chat.id);
+                    if (obj instanceof TLGen_Chat) {
+                        final TLGen_Chat chat = (TLGen_Chat) obj;
+                        TLGen_Chat localChat = MessagesController.getInstance(currentAccount).getChat(chat.id);
                         if (ChatObject.isNotInChat(chat) && (localChat == null || ChatObject.isNotInChat(localChat)))
                             chats.add(chat);
                     }
@@ -112,7 +113,7 @@ public class DialogsChannelsAdapter extends UniversalAdapter {
                 if (!chats.isEmpty()) {
                     items.add(UItem.asGraySection(getString(R.string.SearchRecommendedChannels)));
                 }
-                for (TLRPC.Chat chat : chats) {
+                for (TLGen_Chat chat : chats) {
                     items.add(UItem.asProfileCell(chat));
                 }
             } else {
@@ -123,19 +124,19 @@ public class DialogsChannelsAdapter extends UniversalAdapter {
                 items.add(UItem.asFlicker(FlickerLoadingView.PROFILE_SEARCH_CELL));
             }
         } else {
-            ArrayList<TLRPC.Chat> foundChannels = new ArrayList<>();
-            for (TLRPC.Chat chat : searchMyChannels) {
-                TLRPC.Chat localChat = MessagesController.getInstance(currentAccount).getChat(chat.id);
+            ArrayList<TLGen_Chat> foundChannels = new ArrayList<>();
+            for (TLGen_Chat chat : searchMyChannels) {
+                TLGen_Chat localChat = MessagesController.getInstance(currentAccount).getChat(chat.id);
                 if (ChatObject.isNotInChat(chat) && (localChat == null || ChatObject.isNotInChat(localChat)))
                     foundChannels.add(chat);
             }
-            for (TLRPC.Chat chat : searchRecommendedChannels) {
-                TLRPC.Chat localChat = MessagesController.getInstance(currentAccount).getChat(chat.id);
+            for (TLGen_Chat chat : searchRecommendedChannels) {
+                TLGen_Chat localChat = MessagesController.getInstance(currentAccount).getChat(chat.id);
                 if (ChatObject.isNotInChat(chat) && (localChat == null || ChatObject.isNotInChat(localChat)))
                     foundChannels.add(chat);
             }
-            for (TLRPC.Chat chat : searchChannels) {
-                TLRPC.Chat localChat = MessagesController.getInstance(currentAccount).getChat(chat.id);
+            for (TLGen_Chat chat : searchChannels) {
+                TLGen_Chat localChat = MessagesController.getInstance(currentAccount).getChat(chat.id);
                 if (ChatObject.isNotInChat(chat) && (localChat == null || ChatObject.isNotInChat(localChat)))
                     foundChannels.add(chat);
             }
@@ -184,9 +185,9 @@ public class DialogsChannelsAdapter extends UniversalAdapter {
 
     }
 
-    public TLRPC.Chat getChat(int position) {
+    public TLGen_Chat getChat(int position) {
         UItem item = getItem(position);
-        return item != null && item.object instanceof TLRPC.Chat ? (TLRPC.Chat) item.object : null;
+        return item != null && item.object instanceof TLGen_Chat ? (TLGen_Chat) item.object : null;
     }
 
     public Object getObject(int position) {
@@ -205,7 +206,7 @@ public class DialogsChannelsAdapter extends UniversalAdapter {
     private void searchMessages(boolean next) {
         loadingMessages = true;
         final int searchId = ++searchChannelsId;
-        TLRPC.TL_messages_searchGlobal req = new TLRPC.TL_messages_searchGlobal();
+        TLMethod_messages_searchGlobal req = new TLMethod_messages_searchGlobal();
         req.broadcasts_only = true;
         if (folderId != 0) {
             req.flags |= 1;
@@ -213,20 +214,20 @@ public class DialogsChannelsAdapter extends UniversalAdapter {
         }
         req.q = this.query;
         req.limit = 25;
-        req.filter = new TLRPC.TL_inputMessagesFilterEmpty();
+        req.filter = new TLGen_MessagesFilter_inputMessagesFilterEmpty();
         if (next && !messages.isEmpty()) {
             MessageObject lastMessage = messages.get(messages.size() - 1);
             req.offset_rate = nextRate;
             req.offset_id = lastMessage.getId();
             if (lastMessage.messageOwner.peer_id == null) {
-                req.offset_peer = new TLRPC.TL_inputPeerEmpty();
+                req.offset_peer = new TLGen_InputPeer_inputPeerEmpty();
             } else {
                 req.offset_peer = MessagesController.getInstance(currentAccount).getInputPeer(lastMessage.messageOwner.peer_id);
             }
         } else {
             req.offset_rate = 0;
             req.offset_id = 0;
-            req.offset_peer = new TLRPC.TL_inputPeerEmpty();
+            req.offset_peer = new TLGen_InputPeer_inputPeerEmpty();
         }
         AndroidUtilities.runOnUIThread(() -> {
             if (searchId != searchChannelsId || !TextUtils.equals(req.q, this.query)) return;
@@ -236,8 +237,8 @@ public class DialogsChannelsAdapter extends UniversalAdapter {
                 if (!next) {
                     messages.clear();
                 }
-                if (res instanceof TLRPC.messages_Messages) {
-                    TLRPC.messages_Messages response = (TLRPC.messages_Messages) res;
+                if (res instanceof TLGen_messages_Messages) {
+                    TLGen_messages_Messages response = (TLGen_messages_Messages) res;
                     MessagesStorage.getInstance(currentAccount).putUsersAndChats(response.users, response.chats, true, true);
                     MessagesController.getInstance(currentAccount).putUsers(response.users, false);
                     MessagesController.getInstance(currentAccount).putChats(response.chats, false);
@@ -248,7 +249,7 @@ public class DialogsChannelsAdapter extends UniversalAdapter {
                         messages.add(messageObject);
                     }
 
-                    hasMore = response instanceof TLRPC.TL_messages_messagesSlice;
+                    hasMore = response instanceof TLGen_messages_Messages_messagesSlice;
                     allCount = Math.max(messages.size(), response.count);
                     nextRate = response.next_rate;
                 }
@@ -258,7 +259,7 @@ public class DialogsChannelsAdapter extends UniversalAdapter {
 
         if (!next) {
             loadingChannels = true;
-            TLRPC.TL_contacts_search req2 = new TLRPC.TL_contacts_search();
+            TLMethod_contacts_search req2 = new TLMethod_contacts_search();
             req2.limit = 20;
             req2.broadcasts = true;
             req2.q = this.query;
@@ -266,9 +267,9 @@ public class DialogsChannelsAdapter extends UniversalAdapter {
                 if (!TextUtils.equals(req2.q, this.query) || TextUtils.isEmpty(this.query)) return;
 
                 loadingChannels = false;
-                TLRPC.TL_contacts_found response = null;
-                if (res instanceof TLRPC.TL_contacts_found) {
-                    response = (TLRPC.TL_contacts_found) res;
+                TLGen_contacts_Found response = null;
+                if (res instanceof TLGen_contacts_Found) {
+                    response = (TLGen_contacts_Found) res;
                     MessagesStorage.getInstance(currentAccount).putUsersAndChats(response.users, response.chats, true, true);
                     MessagesController.getInstance(currentAccount).putUsers(response.users, false);
                     MessagesController.getInstance(currentAccount).putChats(response.chats, false);
@@ -278,9 +279,9 @@ public class DialogsChannelsAdapter extends UniversalAdapter {
 
                 searchMyChannels.clear();
                 if (response != null) {
-                    for (TLRPC.Peer peer : response.my_results) {
-                        if (!(peer instanceof TLRPC.TL_peerChannel)) continue;
-                        TLRPC.Chat channel = MessagesController.getInstance(currentAccount).getChat(peer.channel_id);
+                    for (TLGen_Peer peer : response.my_results) {
+                        if (!(peer instanceof TLGen_Peer_peerChannel)) continue;
+                        TLGen_Chat channel = MessagesController.getInstance(currentAccount).getChat(peer.channel_id);
                         if (channel == null) continue;
                         if (!ChatObject.isChannelAndNotMegaGroup(channel))
                             continue;
@@ -296,11 +297,11 @@ public class DialogsChannelsAdapter extends UniversalAdapter {
                 MessagesController.ChannelRecommendations recommendations = MessagesController.getInstance(currentAccount).getCachedChannelRecommendations(0);
                 if (recommendations != null && !recommendations.chats.isEmpty()) {
                     for (TLObject obj : recommendations.chats) {
-                        if (obj instanceof TLRPC.Chat) {
-                            final TLRPC.Chat chat = (TLRPC.Chat) obj;
+                        if (obj instanceof TLGen_Chat) {
+                            final TLGen_Chat chat = (TLGen_Chat) obj;
                             if (!ChatObject.isChannelAndNotMegaGroup(chat))
                                 continue;
-                            TLRPC.Chat localChat = MessagesController.getInstance(currentAccount).getChat(chat.id);
+                            TLGen_Chat localChat = MessagesController.getInstance(currentAccount).getChat(chat.id);
                             if (!(ChatObject.isNotInChat(chat) && (localChat == null || ChatObject.isNotInChat(localChat))))
                                 continue;
                             String t = chat.title.toLowerCase(), tT = AndroidUtilities.translitSafe(t);
@@ -319,9 +320,9 @@ public class DialogsChannelsAdapter extends UniversalAdapter {
 
                 searchChannels.clear();
                 if (response != null) {
-                    for (TLRPC.Peer peer : response.results) {
-                        if (!(peer instanceof TLRPC.TL_peerChannel)) continue;
-                        TLRPC.Chat channel = MessagesController.getInstance(currentAccount).getChat(peer.channel_id);
+                    for (TLGen_Peer peer : response.results) {
+                        if (!(peer instanceof TLGen_Peer_peerChannel)) continue;
+                        TLGen_Chat channel = MessagesController.getInstance(currentAccount).getChat(peer.channel_id);
                         if (channel == null) continue;
                         if (!ChatObject.isChannelAndNotMegaGroup(channel))
                             continue;
@@ -383,10 +384,10 @@ public class DialogsChannelsAdapter extends UniversalAdapter {
         searchMessages(true);
     }
 
-    public ArrayList<TLRPC.Chat> getNextChannels(int position) {
-        ArrayList<TLRPC.Chat> channels = new ArrayList<>();
+    public ArrayList<TLGen_Chat> getNextChannels(int position) {
+        ArrayList<TLGen_Chat> channels = new ArrayList<>();
         for (int pos = position + 1; pos < getItemCount(); ++pos) {
-            TLRPC.Chat chat = getChat(pos);
+            TLGen_Chat chat = getChat(pos);
             if (chat == null) continue;
             channels.add(chat);
         }
