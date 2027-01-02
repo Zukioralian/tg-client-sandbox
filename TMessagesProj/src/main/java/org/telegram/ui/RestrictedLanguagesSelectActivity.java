@@ -669,8 +669,8 @@ public static void g(org.telegram.ui.RestrictedLanguagesSelectActivity p0, andro
 
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void lambda$createView$1(View view, int i) {
-        TranslateController$Language translateController$Language;
-        ArrayList<TranslateController$Language> arrayList;
+        TranslateController.Language translateController$Language;
+        ArrayList<TranslateController.Language> arrayList;
         if (getParentActivity() == null || this.parentLayout == null || !(view instanceof TextCheckbox2Cell)) {
             return;
         }

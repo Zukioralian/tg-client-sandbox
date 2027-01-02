@@ -872,7 +872,7 @@ public static void p0(int[] p0, org.telegram.messenger.Utilities.Callback p1, or
         if (botInlineMessage instanceof TLRPC.TL_botInlineMessageMediaWebPage) {
             TLRPC.TL_botInlineMessageMediaWebPage tL_botInlineMessageMediaWebPage = (TLRPC.TL_botInlineMessageMediaWebPage) botInlineMessage;
             if (!TextUtils.isEmpty(tL_botInlineMessageMediaWebPage.url)) {
-                alertDialog.setOnCancelListener(new l10(loadWebPagePreview(i, tL_botInlineMessageMediaWebPage.url, new Utilities$Callback() { // from class: k10
+                alertDialog.setOnCancelListener(new l10(loadWebPagePreview(i, tL_botInlineMessageMediaWebPage.url, new Utilities.Callback() { // from class: k10
                     @Override // org.telegram.messenger.Utilities$Callback
                     public final void run(Object obj) {
                         BotShareSheet.lambda$share$0(alertDialog, context, i, j, tL_messages_preparedInlineMessage, resourcesProvider, runnable, callback2, (TLRPC.WebPage) obj);
@@ -896,7 +896,7 @@ public static void p0(int[] p0, org.telegram.messenger.Utilities.Callback p1, or
                     m10Var.run();
                     return;
                 }
-                HttpGetFileTask httpGetFileTask = new HttpGetFileTask(new k0(fileArr, m10Var, (byte) 5), (Utilities$Callback) null);
+                HttpGetFileTask httpGetFileTask = new HttpGetFileTask(new k0(fileArr, m10Var, (byte) 5), (Utilities.Callback) null);
                 httpGetFileTask.setDestFile(file);
                 httpGetFileTask.setMaxSize(8388608L);
                 httpGetFileTask.execute(str);

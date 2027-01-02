@@ -1781,7 +1781,7 @@ public static void k(org.telegram.ui.Components.Paint.Views.StickerMakerView p0,
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$segment$9(Bitmap bitmap, int i, Utilities$Callback utilities$Callback, Utilities$Callback utilities$Callback2, Exception exc) {
+    public /* synthetic */ void lambda$segment$9(Bitmap bitmap, int i, Utilities.Callback utilities$Callback, Utilities.Callback utilities$Callback2, Exception exc) {
         this.segmentingLoading = false;
         FileLog.e(exc);
         if (isWaitingMlKitError(exc) && isAttachedToWindow()) {
@@ -1795,7 +1795,7 @@ public static void k(org.telegram.ui.Components.Paint.Views.StickerMakerView p0,
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$segmentImage$6(int i, Utilities$Callback utilities$Callback, List list) {
+    public /* synthetic */ void lambda$segmentImage$6(int i, Utilities.Callback utilities$Callback, List list) {
         Utilities.themeQueue.postRunnable(new a46(this, i, list, new ArrayList(), utilities$Callback, (byte) 1));
     }
 }

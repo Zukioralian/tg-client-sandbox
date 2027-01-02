@@ -4077,7 +4077,7 @@ public static void k(int p0, org.telegram.messenger.ContactsController p1, org.t
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ int lambda$processLoadedContacts$31(m33 m33Var, Collator collator, TLRPC$TL_contact tLRPC$TL_contact, TLRPC$TL_contact tLRPC$TL_contact2) {
+    public static /* synthetic */ int lambda$processLoadedContacts$31(m33 m33Var, Collator collator, TLRPC.TL_contact tLRPC$TL_contact, TLRPC.TL_contact tLRPC$TL_contact2) {
         return collator.compare(UserObject.getFirstName((TLRPC.User) m33Var.f(tLRPC$TL_contact.user_id)), UserObject.getFirstName((TLRPC.User) m33Var.f(tLRPC$TL_contact2.user_id)));
     }
 
@@ -4085,7 +4085,7 @@ public static void k(int p0, org.telegram.messenger.ContactsController p1, org.t
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ int lambda$buildContactsSectionsArrays$44(Collator collator, TLRPC$TL_contact tLRPC$TL_contact, TLRPC$TL_contact tLRPC$TL_contact2) {
+    public /* synthetic */ int lambda$buildContactsSectionsArrays$44(Collator collator, TLRPC.TL_contact tLRPC$TL_contact, TLRPC.TL_contact tLRPC$TL_contact2) {
         return collator.compare(UserObject.getFirstName(getMessagesController().getUser(Long.valueOf(tLRPC$TL_contact.user_id))), UserObject.getFirstName(getMessagesController().getUser(Long.valueOf(tLRPC$TL_contact2.user_id))));
     }
 }

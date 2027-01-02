@@ -267,7 +267,7 @@ public class GramWallet implements GramWalletStreaming.IGramWalletStreamingSubsc
 
 
         /* JADX INFO: Access modifiers changed from: private */
-        public /* synthetic */ void lambda$disableBackup$1(TL_wallet.WalletState walletState, TLRPC$TL_error tLRPC$TL_error) {
+        public /* synthetic */ void lambda$disableBackup$1(TL_wallet.WalletState walletState, TLRPC.TL_error tLRPC$TL_error) {
             GramWallet gramWallet = GramWallet.this;
             if (walletState != null) {
                 gramWallet.updateState(walletState);

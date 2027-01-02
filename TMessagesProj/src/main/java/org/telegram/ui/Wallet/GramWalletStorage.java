@@ -612,7 +612,7 @@ public class GramWalletStorage {
 
     private void authenticate(boolean credentialOnly, long epoch) throws Exception {
         synchronized (LOCK) { checkEpoch(epoch); }
-        String error = GramWalletStorageAuth.authenticate(file.getAbsolutePath(), credentialOnly, () -> epoch == epoch());
+        String error = GramWalletStorageAuth.authenticate(file.getAbsolutePath(), credentialOnly, new j(this, epoch));
         synchronized (LOCK) { checkEpoch(epoch); }
         if (error != null) throw new StorageException(error);
     }

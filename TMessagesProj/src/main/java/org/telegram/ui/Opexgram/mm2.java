@@ -3,7 +3,7 @@ package org.telegram.ui.Opexgram;
 import android.content.Context;
 import android.view.KeyEvent;
 import org.telegram.messenger.MessagesController;
-import org.telegram.messenger.Utilities$Callback;
+import org.telegram.messenger.Utilities.Callback;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
@@ -18,7 +18,7 @@ import org.telegram.ui.Gifts.GiftRecipientSheet;
 import org.telegram.ui.Stars.StarGiftSheet;
 
 /* loaded from: /home/loth/projects/opexgram-foss/work/scratch/dex/classes2.dex */
-public final /* synthetic */ class mm2 implements Utilities$Callback {
+public final /* synthetic */ class mm2 implements Utilities.Callback {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
     public final /* synthetic */ long c;

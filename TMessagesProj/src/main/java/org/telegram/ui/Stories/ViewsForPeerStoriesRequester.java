@@ -149,10 +149,10 @@ public static void a(org.telegram.ui.Stories.ViewsForPeerStoriesRequester p0, or
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$requestInternal$1(TLObject tLObject, TL_stories$TL_stories_getStoriesViews tL_stories$TL_stories_getStoriesViews) {
+    public /* synthetic */ void lambda$requestInternal$1(TLObject tLObject, TL_stories.TL_stories_getStoriesViews tL_stories$TL_stories_getStoriesViews) {
         lastRequestTime = System.currentTimeMillis();
         if (tLObject != null) {
-            TL_stories$TL_stories_storyViews tL_stories$TL_stories_storyViews = (TL_stories$TL_stories_storyViews) tLObject;
+            TL_stories.TL_stories_storyViews tL_stories$TL_stories_storyViews = (TL_stories.TL_stories_storyViews) tLObject;
             MessagesController.getInstance(this.currentAccount).putUsers(tL_stories$TL_stories_storyViews.users, false);
             if (!updateStories(tL_stories$TL_stories_getStoriesViews.id, tL_stories$TL_stories_storyViews)) {
                 this.currentReqId = 0;

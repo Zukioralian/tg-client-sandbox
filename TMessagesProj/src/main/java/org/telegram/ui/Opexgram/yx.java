@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.atomic.AtomicBoolean;
 import org.telegram.messenger.MediaController;
-import org.telegram.messenger.Utilities$Callback;
+import org.telegram.messenger.Utilities.Callback;
 import org.telegram.messenger.utils.BitmapsCache;
 import org.telegram.messenger.utils.ImmutableByteArrayOutputStream;
 import org.telegram.tgnet.TLObject;
@@ -34,7 +34,7 @@ public final /* synthetic */ class yx implements Runnable {
     public final /* synthetic */ Object l;
     public final /* synthetic */ Object n;
 
-    public /* synthetic */ yx(int i, File file, String str, AlertDialog alertDialog, boolean[] zArr, String str2, Utilities$Callback utilities$Callback, boolean[] zArr2) {
+    public /* synthetic */ yx(int i, File file, String str, AlertDialog alertDialog, boolean[] zArr, String str2, Utilities.Callback utilities$Callback, boolean[] zArr2) {
         this.b = i;
         this.c = file;
         this.d = str;
@@ -63,7 +63,7 @@ public final /* synthetic */ class yx implements Runnable {
                 ExternalActionActivity.j((ExternalActionActivity) obj7, (AlertDialog) obj6, (TLObject) obj5, this.b, (TL_account.authorizationForm) obj4, (TL_account.getAuthorizationForm) obj3, (String) obj2, (String) obj);
                 break;
             case 2:
-                MediaController.N(this.b, (File) obj7, (String) obj6, (AlertDialog) obj5, (boolean[]) obj4, (String) obj3, (Utilities$Callback) obj2, (boolean[]) obj);
+                MediaController.N(this.b, (File) obj7, (String) obj6, (AlertDialog) obj5, (boolean[]) obj4, (String) obj3, (Utilities.Callback) obj2, (boolean[]) obj);
                 break;
             case 3:
                 PremiumPreviewFragment.B((TLObject) obj7, (BaseFragment) obj6, (TLRPC.TL_inputStorePaymentPremiumSubscription) obj5, (PremiumPreviewFragment.SubscriptionTier) obj4, (iw) obj3, this.b, (TLRPC.TL_error) obj2, (TLRPC.TL_payments_canPurchaseStore) obj);

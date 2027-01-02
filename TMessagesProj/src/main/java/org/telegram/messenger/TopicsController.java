@@ -1684,8 +1684,8 @@ public class TopicsController extends BaseController {
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$reloadTopics$14(TLObject tLObject, long j, TLRPC$TL_messages_forumTopics tLRPC$TL_messages_forumTopics, m33 m33Var, Runnable runnable) {
-        TLRPC$TL_messages_forumTopics tLRPC$TL_messages_forumTopics2 = (TLRPC$TL_messages_forumTopics) tLObject;
+    public /* synthetic */ void lambda$reloadTopics$14(TLObject tLObject, long j, TLRPC.TL_messages_forumTopics tLRPC$TL_messages_forumTopics, m33 m33Var, Runnable runnable) {
+        TLRPC.TL_messages_forumTopics tLRPC$TL_messages_forumTopics2 = (TLRPC.TL_messages_forumTopics) tLObject;
         getMessagesController().putUsers(tLRPC$TL_messages_forumTopics2.users, false);
         getMessagesController().putChats(tLRPC$TL_messages_forumTopics2.chats, false);
         processTopics(j, tLRPC$TL_messages_forumTopics.topics, m33Var, false, 2, -1);

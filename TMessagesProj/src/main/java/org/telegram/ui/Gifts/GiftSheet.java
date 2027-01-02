@@ -3939,7 +3939,7 @@ public static void K0(org.telegram.ui.Gifts.GiftSheet p0, org.telegram.messenger
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$new$9(Browser.Progress progress, Utilities.Callback callback, StarGiftSheet starGiftSheet, TLRPC$TL_error tLRPC$TL_error) {
+    public /* synthetic */ void lambda$new$9(Browser.Progress progress, Utilities.Callback callback, StarGiftSheet starGiftSheet, TLRPC.TL_error tLRPC$TL_error) {
         progress.end();
         if (callback != null) {
             callback.run(Boolean.FALSE);

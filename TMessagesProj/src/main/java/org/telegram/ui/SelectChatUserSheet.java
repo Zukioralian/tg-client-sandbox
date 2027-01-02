@@ -958,41 +958,14 @@ public class SelectChatUserSheet extends BottomSheetWithRecyclerListView {
             TL_account.Password password = (TL_account.Password) tLObject;
             twoStepVerificationActivity.setCurrentPasswordInfo(null, password);
             TwoStepVerificationActivity.initPasswordNewAlgo(password);
-            lambda$initTransfer$4(user, twoStepVerificationActivity.getNewSrpPassword(), twoStepVerificationActivity);
+            lambda$initTransfer$4(user, twoStepVerificationActivity, twoStepVerificationActivity.getNewSrpPassword());
         }
     }
 
 
-    public void lambda$initTransfer$4(TLRPC.User user, TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP, TwoStepVerificationActivity twoStepVerificationActivity) {
-        if (getContext() != null) {
-            this.context = getContext();
-        }
-        if (this.context != null) {
-            if (inputCheckPasswordSRP != null && !ChatObject.isChannel(this.chat)) {
-                BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
-                if (safeLastFragment == null) {
-                    return;
-                }
-                MessagesController.getInstance(this.currentAccount).convertToMegaGroup(this.context, this.chat.id, safeLastFragment, new rj((Object) this, (Object) user, (Object) inputCheckPasswordSRP, (Object) twoStepVerificationActivity, (byte) 19));
-                return;
-            }
-            TLRPC.TL_channels_editCreator tL_channels_editCreator = new TLRPC.TL_channels_editCreator();
-            if (ChatObject.isChannel(this.chat)) {
-                TLRPC.TL_inputChannel tL_inputChannel = new TLRPC.TL_inputChannel();
-                tL_channels_editCreator.channel = tL_inputChannel;
-                TLRPC.Chat chat = this.chat;
-                tL_inputChannel.channel_id = chat.id;
-                tL_inputChannel.access_hash = chat.access_hash;
-            } else {
-                tL_channels_editCreator.channel = new TLRPC.TL_inputChannelEmpty();
-            }
-            tL_channels_editCreator.password = inputCheckPasswordSRP != null ? inputCheckPasswordSRP : new TLRPC.TL_inputCheckPasswordEmpty();
-            tL_channels_editCreator.user_id = MessagesController.getInstance(this.currentAccount).getInputUser(user);
-            ConnectionsManager.getInstance(this.currentAccount).sendRequest(tL_channels_editCreator, new w70(this, inputCheckPasswordSRP, user, twoStepVerificationActivity, tL_channels_editCreator, (byte) 10));
-        }
+    public void lambda$initTransfer$4(TLRPC.User user, TwoStepVerificationActivity twoStepVerificationActivity, TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP) {
+        initTransfer(user, inputCheckPasswordSRP, twoStepVerificationActivity);
     }
-
-
 
 public static void o0(org.telegram.ui.SelectChatUserSheet p0, org.telegram.tgnet.TLRPC.User p1, org.telegram.ui.ActionBar.AlertDialog p2, int p3) {
         p0.lambda$initTransfer$5(p1, p2, p3);
@@ -1050,7 +1023,7 @@ public static void r0(org.telegram.ui.SelectChatUserSheet p0, org.telegram.tgnet
     public /* synthetic */ void lambda$initTransfer$3(TLRPC.User user, TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP, TwoStepVerificationActivity twoStepVerificationActivity, long j) {
         if (j != 0) {
             this.chat = MessagesController.getInstance(((BottomSheet) this).currentAccount).getChat(Long.valueOf(j));
-            lambda$initTransfer$4(user, inputCheckPasswordSRP, twoStepVerificationActivity);
+            lambda$initTransfer$4(user, twoStepVerificationActivity, inputCheckPasswordSRP);
         }
     }
 }

@@ -1202,7 +1202,7 @@ public static void h(org.telegram.ui.Delegates.MemberRequestsDelegate p0, boolea
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$hideChatJoinRequest$6(TLRPC$TL_error tLRPC$TL_error, TLObject tLObject, TLRPC.TL_chatInviteImporter tL_chatInviteImporter, boolean z, TLRPC.User user, TLRPC$TL_messages_hideChatJoinRequest tLRPC$TL_messages_hideChatJoinRequest) {
+    public /* synthetic */ void lambda$hideChatJoinRequest$6(TLRPC.TL_error tLRPC$TL_error, TLObject tLObject, TLRPC.TL_chatInviteImporter tL_chatInviteImporter, boolean z, TLRPC.User user, TLRPC.TL_messages_hideChatJoinRequest tLRPC$TL_messages_hideChatJoinRequest) {
         BaseFragment baseFragment = this.fragment;
         if (baseFragment == null || baseFragment.getParentActivity() == null) {
             return;
@@ -1254,7 +1254,7 @@ public static void h(org.telegram.ui.Delegates.MemberRequestsDelegate p0, boolea
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$loadMembers$4(boolean z, Runnable runnable, String str, boolean z2, TLObject tLObject, TLRPC$TL_error tLRPC$TL_error) {
+    public /* synthetic */ void lambda$loadMembers$4(boolean z, Runnable runnable, String str, boolean z2, TLObject tLObject, TLRPC.TL_error tLRPC$TL_error) {
         AndroidUtilities.runOnUIThread(new ic3(this, z, runnable, str, tLRPC$TL_error, tLObject, z2));
     }
 
@@ -1262,7 +1262,7 @@ public static void h(org.telegram.ui.Delegates.MemberRequestsDelegate p0, boolea
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$loadMembers$3(boolean z, Runnable runnable, String str, TLRPC$TL_error tLRPC$TL_error, TLObject tLObject, boolean z2) {
+    public /* synthetic */ void lambda$loadMembers$3(boolean z, Runnable runnable, String str, TLRPC.TL_error tLRPC$TL_error, TLObject tLObject, boolean z2) {
         this.isLoading = false;
         this.isDataLoaded = true;
         if (z) {

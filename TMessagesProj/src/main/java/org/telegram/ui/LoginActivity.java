@@ -5951,13 +5951,13 @@ public static void g(org.telegram.ui.LoginActivity p0, android.os.Bundle p1, org
                 TLRPC.User user = (TLRPC.User) tLObject;
                 destroyTimer();
                 destroyCodeTimer();
-                UserConfig.getInstance(((BaseFragment) LoginActivity.this).currentAccount).setCurrentUser(user);
-                UserConfig.getInstance(((BaseFragment) LoginActivity.this).currentAccount).saveConfig(true);
+                UserConfig.getInstance(LoginActivity.this.currentAccount).setCurrentUser(user);
+                UserConfig.getInstance(LoginActivity.this.currentAccount).saveConfig(true);
                 ArrayList arrayList = new ArrayList();
                 arrayList.add(user);
-                MessagesStorage.getInstance(((BaseFragment) LoginActivity.this).currentAccount).putUsersAndChats(arrayList, (List) null, true, true);
-                MessagesController.getInstance(((BaseFragment) LoginActivity.this).currentAccount).putUser(user, false);
-                NotificationCenter.getInstance(((BaseFragment) LoginActivity.this).currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.mainUserInfoChanged, new Object[0]);
+                MessagesStorage.getInstance(LoginActivity.this.currentAccount).putUsersAndChats(arrayList, (List) null, true, true);
+                MessagesController.getInstance(LoginActivity.this.currentAccount).putUser(user, false);
+                NotificationCenter.getInstance(LoginActivity.this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.mainUserInfoChanged, new Object[0]);
                 LoginActivity.this.getMessagesController().removeSuggestion(0L, "VALIDATE_PHONE_NUMBER");
                 if (this.currentType == 3) {
                     AndroidUtilities.endIncomingCall();
@@ -6058,7 +6058,7 @@ public static void g(org.telegram.ui.LoginActivity p0, android.os.Bundle p1, org
             }
             this.waitingForEvent = true;
             if (this.currentType != 3) {
-                AlertsCreator.processError(((BaseFragment) LoginActivity.this).currentAccount, tL_error, LoginActivity.this, confirmphone, new Object[0]);
+                AlertsCreator.processError(LoginActivity.this.currentAccount, tL_error, LoginActivity.this, confirmphone, new Object[0]);
             }
             if (tL_error.text.contains("PHONE_CODE_EMPTY") || tL_error.text.contains("PHONE_CODE_INVALID")) {
                 shakeWrongCode();

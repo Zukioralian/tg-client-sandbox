@@ -3159,7 +3159,7 @@ public static void q0(org.telegram.ui.ActionBar.BaseFragment p0, org.telegram.tg
     public static /* synthetic */ void lambda$editSticker$0(File file, ArrayList arrayList, BaseFragment baseFragment, ChatActivity chatActivity, TLRPC.Document document, boolean z, TLRPC.TL_messages_stickerSet tL_messages_stickerSet) {
         arrayList.add(new MediaController.PhotoEntry(0, 0, 0L, file.getAbsolutePath(), 0, false, 0, 0, 0L));
         PhotoViewer.getInstance().setParentActivity(baseFragment.getParentActivity(), baseFragment.getResourceProvider());
-        PhotoViewer.getInstance().openPhotoForSelect(arrayList, 0, 11, false, new PhotoViewer$EmptyPhotoViewerProvider() { // from class: org.telegram.ui.Components.StickersAlert.2
+        PhotoViewer.getInstance().openPhotoForSelect(arrayList, 0, 11, false, new PhotoViewer.EmptyPhotoViewerProvider() { // from class: org.telegram.ui.Components.StickersAlert.2
             @Override // org.telegram.ui.PhotoViewer$EmptyPhotoViewerProvider
             public boolean allowCaption() {
                 return false;

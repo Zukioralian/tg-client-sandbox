@@ -322,15 +322,15 @@ public class GramWalletStaking {
     }
 
     interface Check {
-        String run(TL_wallet.walletStakingPrepared prepared);
+        String check(TL_wallet.walletStakingPrepared prepared);
     }
 
     interface ActionOf {
-        TL_wallet.WalletStakingAction run(TL_wallet.walletStakingPrepared prepared);
+        TL_wallet.WalletStakingAction action(TL_wallet.walletStakingPrepared prepared);
     }
 
     interface AmountOf {
-        long run(TL_wallet.walletStakingPrepared prepared);
+        long amount(TL_wallet.walletStakingPrepared prepared);
     }
 
     private void prepare(org.telegram.tgnet.TLMethod<TL_wallet.walletStakingPrepared> req, boolean retry, Check check, ActionOf action, AmountOf amount, Utilities.Callback<String> sent) {
@@ -353,7 +353,7 @@ public class GramWalletStaking {
                 whenSent.run(error);
                 return;
             }
-            final String mismatch = check.run(prepared);
+            final String mismatch = check.check(prepared);
             if (mismatch != null) {
                 FileLog.e("wallet staking: prepared value " + prepared.value + " refused");
                 whenSent.run(mismatch);
@@ -371,7 +371,7 @@ public class GramWalletStaking {
                 return;
             }
             final GramWallet.PreparedMessage message = new GramWallet.PreparedMessage(prepared.destination, prepared.value, prepared.body, null, GramWallet.PreparedMessage.MODE_DEFAULT)
-                .withPendingStaking(action.run(prepared), amount.run(prepared));
+                .withPendingStaking(action.action(prepared), amount.amount(prepared));
             final TL_wallet.walletStakingInfo base = info;
             wallet.sendPreparedMessage(message, whenSent, success -> onPreparedStakeCompleted(base, wallet, success), () -> pollAfterSend(base));
         });

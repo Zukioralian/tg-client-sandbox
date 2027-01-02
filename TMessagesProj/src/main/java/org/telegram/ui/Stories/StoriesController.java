@@ -5377,7 +5377,7 @@ public static void b(org.telegram.ui.Stories.StoriesController.UploadingStory p0
 
 
         /* JADX INFO: Access modifiers changed from: private */
-        public /* synthetic */ void lambda$load$3(TLObject tLObject, TLRPC$TL_error tLRPC$TL_error) {
+        public /* synthetic */ void lambda$load$3(TLObject tLObject, TLRPC.TL_error tLRPC$TL_error) {
             AndroidUtilities.runOnUIThread(new c16(this, tLObject, (byte) 13));
         }
 }

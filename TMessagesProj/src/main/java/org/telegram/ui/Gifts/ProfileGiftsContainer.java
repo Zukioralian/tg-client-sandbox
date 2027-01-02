@@ -2324,7 +2324,7 @@ public static void c(org.telegram.ui.Gifts.ProfileGiftsContainer p0, int p1, org
 
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ Boolean lambda$new$7(int i, BaseFragment baseFragment, Context context, Theme.ResourcesProvider resourcesProvider, Integer num, View view) {
-        TL_stars$TL_starGiftCollection tL_stars$TL_starGiftCollection;
+        TL_stars.TL_starGiftCollection tL_stars$TL_starGiftCollection;
         int i2 = -1;
         if (num.intValue() == -1 || num.intValue() == -2 || num.intValue() == 0 || this.reorderingCollections) {
             return Boolean.FALSE;
@@ -2392,7 +2392,7 @@ public static void j(org.telegram.ui.Gifts.ProfileGiftsContainer p0, org.telegra
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$new$4(TL_stars$TL_starGiftCollection tL_stars$TL_starGiftCollection) {
+    public /* synthetic */ void lambda$new$4(TL_stars.TL_starGiftCollection tL_stars$TL_starGiftCollection) {
         openEnterNameAlert(tL_stars$TL_starGiftCollection.title, new k72(this, tL_stars$TL_starGiftCollection, (byte) 27));
     }
 
@@ -2405,7 +2405,7 @@ public static void j(org.telegram.ui.Gifts.ProfileGiftsContainer p0, org.telegra
         page.update(true);
         fillTabs(true);
         updateTabsShown(true);
-        TL_stars$TL_starGiftCollection findById = this.collections.findById(i);
+        TL_stars.TL_starGiftCollection findById = this.collections.findById(i);
         if (findById != null) {
             if (arrayList.size() > 1) {
                 Bulletin createSimpleMultiBulletin = BulletinFactory.of(this.fragment).createSimpleMultiBulletin(((TL_stars.SavedStarGift) arrayList.get(0)).gift.getDocument(), AndroidUtilities.replaceTags(LocaleController.formatPluralStringComma("Gift2AddedToCollectionMany", arrayList.size(), new Object[]{findById.title})));

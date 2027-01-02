@@ -2490,7 +2490,7 @@ public static void D(org.telegram.ui.Wallet.GramWalletTonConnect p0, org.telegra
         tonconnectsubmitconnectresult.trace_id = connectRequest.traceId;
         this.connections.sendRequestTyped(tonconnectsubmitconnectresult, new p7((byte) 0), new Utilities.Callback2() { // from class: org.telegram.ui.Wallet.s
             public final void run(Object obj, Object obj2) {
-                GramWalletTonConnect.this.lambda$approveSessionOnUIThread$22(prepared, callback, (TLRPC.Bool) obj, (TLRPC$TL_error) obj2);
+                GramWalletTonConnect.this.lambda$approveSessionOnUIThread$22(prepared, callback, (TLRPC.Bool) obj, (TLRPC.TL_error) obj2);
             }
         });
     }

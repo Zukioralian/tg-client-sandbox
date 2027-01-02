@@ -27,7 +27,7 @@ public final class GramWalletStorageAuth {
     private static final int CREDENTIAL_FIRST = 0x5740, CREDENTIAL_LAST = 0x577f;
     private static int nextCredentialCode = CREDENTIAL_FIRST;
     private static Request active; // Main thread only.
-    interface Current { boolean get(); }
+    interface Current { }
 
     /** Called on the storage worker, never the main thread. All UI state lives on the main thread. */
     static String authenticate(String walletId, boolean credentialOnly, Current isCurrent) throws InterruptedException {
@@ -36,7 +36,8 @@ public final class GramWalletStorageAuth {
         AndroidUtilities.runOnUIThread(() -> {
             if (request.expired) return;
             try {
-                if (!isCurrent.get()) { request.finish("STORAGE_CANCELED"); return; }
+                j jVar = (j) isCurrent;
+                if (!jVar.a.lambda$authenticate$7(jVar.b)) { request.finish("STORAGE_CANCELED"); return; }
                 active = request;
                 LaunchActivity activity = LaunchActivity.instance;
                 if (Build.VERSION.SDK_INT < 23 || activity == null || activity.isFinishing()

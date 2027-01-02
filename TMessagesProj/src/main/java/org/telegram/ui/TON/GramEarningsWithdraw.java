@@ -645,7 +645,7 @@ public class GramEarningsWithdraw {
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$doWithdraw$14(TLRPC$TL_error tLRPC$TL_error, TLObject tLObject, TwoStepVerificationActivity twoStepVerificationActivity, BaseFragment baseFragment, long j, Utilities.Callback2 callback2, Runnable runnable, int i) {
+    public static /* synthetic */ void lambda$doWithdraw$14(TLRPC.TL_error tLRPC$TL_error, TLObject tLObject, TwoStepVerificationActivity twoStepVerificationActivity, BaseFragment baseFragment, long j, Utilities.Callback2 callback2, Runnable runnable, int i) {
         if (tLRPC$TL_error != null) {
             withdrawing[i] = false;
             twoStepVerificationActivity.needHideProgress();
@@ -662,8 +662,8 @@ public class GramEarningsWithdraw {
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$loadBalance$2(Utilities.Callback2 callback2, TLRPC$TL_starsRevenueStatus tLRPC$TL_starsRevenueStatus, TLRPC$TL_error tLRPC$TL_error) {
-        TL_stars$StarsAmount tL_stars$StarsAmount;
+    public static /* synthetic */ void lambda$loadBalance$2(Utilities.Callback2 callback2, TLRPC.TL_starsRevenueStatus tLRPC$TL_starsRevenueStatus, TLRPC.TL_error tLRPC$TL_error) {
+        TL_stars.StarsAmount tL_stars$StarsAmount;
         callback2.run(Long.valueOf(Math.max(0L, (tLRPC$TL_starsRevenueStatus == null || (tL_stars$StarsAmount = tLRPC$TL_starsRevenueStatus.current_balance) == null || !tLRPC$TL_starsRevenueStatus.withdrawal_enabled) ? 0L : tL_stars$StarsAmount.amount)), tLRPC$TL_error);
     }
 
@@ -671,8 +671,8 @@ public class GramEarningsWithdraw {
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$loadAvailable$1(Utilities.Callback2 callback2, TLRPC$TL_starsRevenueStatus tLRPC$TL_starsRevenueStatus, TLRPC$TL_error tLRPC$TL_error) {
-        TL_stars$StarsAmount tL_stars$StarsAmount;
+    public static /* synthetic */ void lambda$loadAvailable$1(Utilities.Callback2 callback2, TLRPC.TL_starsRevenueStatus tLRPC$TL_starsRevenueStatus, TLRPC.TL_error tLRPC$TL_error) {
+        TL_stars.StarsAmount tL_stars$StarsAmount;
         callback2.run(Long.valueOf(Math.max(0L, (tLRPC$TL_starsRevenueStatus == null || (tL_stars$StarsAmount = tLRPC$TL_starsRevenueStatus.available_balance) == null || !tLRPC$TL_starsRevenueStatus.withdrawal_enabled) ? 0L : tL_stars$StarsAmount.amount)), tLRPC$TL_error);
     }
 }

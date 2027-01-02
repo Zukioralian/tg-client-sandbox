@@ -36,50 +36,8 @@ public final class rk6 implements View.OnLongClickListener, View.OnHoverListener
     /* JADX WARN: Type inference failed for: r0v0, types: [qk6] */
     /* JADX WARN: Type inference failed for: r0v1, types: [qk6] */
     public rk6(View view, CharSequence charSequence) {
-        final byte b = 0;
-        this.d = new Runnable(this) { // from class: qk6
-            public final /* synthetic */ rk6 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // java.lang.Runnable
-            public final void run() {
-                byte b2 = b;
-                rk6 rk6Var = this.b;
-                switch (b2) {
-                    case 0:
-                        rk6Var.c(false);
-                        break;
-                    default:
-                        rk6Var.a();
-                        break;
-                }
-            }
-        };
-        final byte b2 = 1;
-        this.e = new Runnable(this) { // from class: qk6
-            public final /* synthetic */ rk6 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // java.lang.Runnable
-            public final void run() {
-                byte b22 = b2;
-                rk6 rk6Var = this.b;
-                switch (b22) {
-                    case 0:
-                        rk6Var.c(false);
-                        break;
-                    default:
-                        rk6Var.a();
-                        break;
-                }
-            }
-        };
+        this.d = new qk6(this, (byte) 0);
+        this.e = new qk6(this, (byte) 1);
         this.a = view;
         this.b = charSequence;
         ViewConfiguration viewConfiguration = ViewConfiguration.get(view.getContext());

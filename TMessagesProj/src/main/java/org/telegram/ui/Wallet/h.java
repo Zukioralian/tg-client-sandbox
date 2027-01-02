@@ -11,7 +11,7 @@ public final /* synthetic */ class h implements GramWalletStaking.Check, GramWal
     }
 
     @Override // org.telegram.ui.Wallet.GramWalletStaking.AmountOf
-    public final long run(TL_wallet.walletStakingPrepared walletstakingprepared) {
+    public final long amount(TL_wallet.walletStakingPrepared walletstakingprepared) {
         long lambda$unstake$6;
         long lambda$stake$3;
         switch (this.a) {
@@ -26,7 +26,7 @@ public final /* synthetic */ class h implements GramWalletStaking.Check, GramWal
 
     @Override // org.telegram.ui.Wallet.GramWalletStaking.Check
     /* renamed from: run, reason: collision with other method in class */
-    public final String mo27run(TL_wallet.walletStakingPrepared walletstakingprepared) {
+    public final String check(TL_wallet.walletStakingPrepared walletstakingprepared) {
         String lambda$unstake$4;
         lambda$unstake$4 = GramWalletStaking.lambda$unstake$4(walletstakingprepared);
         return lambda$unstake$4;
@@ -34,7 +34,7 @@ public final /* synthetic */ class h implements GramWalletStaking.Check, GramWal
 
     @Override // org.telegram.ui.Wallet.GramWalletStaking.ActionOf
     /* renamed from: run, reason: collision with other method in class */
-    public final TL_wallet.WalletStakingAction mo28run(TL_wallet.walletStakingPrepared walletstakingprepared) {
+    public final TL_wallet.WalletStakingAction action(TL_wallet.walletStakingPrepared walletstakingprepared) {
         TL_wallet.WalletStakingAction lambda$unstake$5;
         TL_wallet.WalletStakingAction lambda$stake$2;
         switch (this.a) {
