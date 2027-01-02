@@ -32,13 +32,13 @@ public final /* synthetic */ class g30 implements Runnable {
                 BotWebViewSheet.f(i);
                 break;
             case 1:
-                ConnectionsManager.lambda$onUpdate$14(i);
+                ConnectionsManager.opex_lambda$onUpdate$14(i);
                 break;
             case 2:
-                ConnectionsManager.lambda$onSessionCreated$15(i);
+                ConnectionsManager.opex_lambda$onSessionCreated$15(i);
                 break;
             case 3:
-                ConnectionsManager.lambda$onLogout$17(i);
+                ConnectionsManager.opex_lambda$onLogout$17(i);
                 break;
             case 4:
                 DialogsSearchAdapter.a(i);
@@ -47,13 +47,13 @@ public final /* synthetic */ class g30 implements Runnable {
                 LaunchActivity.T0(i);
                 break;
             case 6:
-                MediaController.lambda$loadGalleryPhotosAlbums$55(i);
+                MediaController.opex_lambda$loadGalleryPhotosAlbums$55(i);
                 break;
             case 7:
                 NewsHints.a(i);
                 break;
             case 8:
-                NotificationRepeat.lambda$onHandleIntent$0(i);
+                NotificationRepeat.opex_lambda$onHandleIntent$0(i);
                 break;
             case 9:
                 NotificationCenter.getInstance(i).postNotificationName(NotificationCenter.botEventsUpdated, new Object[0]);

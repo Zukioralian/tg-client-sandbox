@@ -25,10 +25,10 @@ public final /* synthetic */ class xd implements Runnable {
         AnimatedEmojiDrawable.EmojiDocumentFetcher emojiDocumentFetcher = this.b;
         switch (b) {
             case 0:
-                emojiDocumentFetcher.lambda$loadFromServer$5(arrayList, tLObject);
+                emojiDocumentFetcher.opex_lambda$loadFromServer$5(arrayList, tLObject);
                 break;
             default:
-                emojiDocumentFetcher.lambda$loadFromServer$4(arrayList, tLObject);
+                emojiDocumentFetcher.opex_lambda$loadFromServer$4(arrayList, tLObject);
                 break;
         }
     }

@@ -22,7 +22,7 @@ public final /* synthetic */ class zz2 implements n01 {
                 locationController.setLastKnownLocation((Location) obj);
                 break;
             default:
-                locationController.lambda$onConnected$4((Integer) obj);
+                locationController.opex_lambda$onConnected$4((Integer) obj);
                 break;
         }
     }

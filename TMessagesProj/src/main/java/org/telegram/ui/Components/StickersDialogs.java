@@ -179,7 +179,7 @@ public class StickersDialogs {
                     callback.run();
                     TLRPC.TL_stickers_deleteStickerSet req = new TLRPC.TL_stickers_deleteStickerSet();
                     req.stickerset = MediaDataController.getInputStickerSet(set);
-                    ConnectionsManager.getInstance(UserConfig.selectedAccount).sendRequest(req, StickersDialogs::lambda$showDeleteForEveryOneDialog$6);
+                    ConnectionsManager.getInstance(UserConfig.selectedAccount).sendRequest(req, StickersDialogs::opex_lambda$showDeleteForEveryOneDialog$6);
                 })
                 .setNegativeButton(LocaleController.getString(R.string.Cancel), null)
                 .create();
@@ -279,11 +279,11 @@ public class StickersDialogs {
 
 
 public static void b(org.telegram.ui.Components.EditTextBoldCursor p0, org.telegram.messenger.Utilities.Callback2 p1, android.content.Context p2, boolean p3, org.telegram.ui.ActionBar.AlertDialog p4, int p5) {
-        org.telegram.ui.Components.StickersDialogs.lambda$showNameEditorDialog$2(p0, p1, p2, p3, p4, p5);
+        org.telegram.ui.Components.StickersDialogs.opex_lambda$showNameEditorDialog$2(p0, p1, p2, p3, p4, p5);
     }
 
 
-    public static /* synthetic */ void lambda$showNameEditorDialog$2(EditTextBoldCursor editTextBoldCursor, Utilities.Callback2 callback2, Context context, boolean z, AlertDialog alertDialog, int i) {
+    public static /* synthetic */ void opex_lambda$showNameEditorDialog$2(EditTextBoldCursor editTextBoldCursor, Utilities.Callback2 callback2, Context context, boolean z, AlertDialog alertDialog, int i) {
         String trim = editTextBoldCursor.getText().toString().trim();
         if (TextUtils.isEmpty(trim) || TextUtils.isEmpty(AndroidUtilities.translitSafe(trim.toString()))) {
             editTextBoldCursor.setErrorText(".");
@@ -302,7 +302,7 @@ public static void b(org.telegram.ui.Components.EditTextBoldCursor p0, org.teleg
     }
 
 
-        public static /* synthetic */ void lambda$showNameEditorDialog$1(AlertDialog alertDialog, AlertDialog alertDialog2, EditTextBoldCursor editTextBoldCursor, Boolean bool) {
+        public static /* synthetic */ void opex_lambda$showNameEditorDialog$1(AlertDialog alertDialog, AlertDialog alertDialog2, EditTextBoldCursor editTextBoldCursor, Boolean bool) {
         alertDialog.dismiss();
         if (bool.booleanValue()) {
             alertDialog2.dismiss();
@@ -315,7 +315,7 @@ public static void b(org.telegram.ui.Components.EditTextBoldCursor p0, org.teleg
     }
 
 
-        public static /* synthetic */ void lambda$showAddStickerDialog$12(ActionBarPopupWindow actionBarPopupWindow, ArrayList arrayList, TLRPC.TL_messages_stickerSet tL_messages_stickerSet, BaseFragment baseFragment, Theme.ResourcesProvider resourcesProvider, View view) {
+        public static /* synthetic */ void opex_lambda$showAddStickerDialog$12(ActionBarPopupWindow actionBarPopupWindow, ArrayList arrayList, TLRPC.TL_messages_stickerSet tL_messages_stickerSet, BaseFragment baseFragment, Theme.ResourcesProvider resourcesProvider, View view) {
         int intValue = ((Integer) view.getTag()).intValue();
         actionBarPopupWindow.dismiss();
         if (((Integer) arrayList.get(intValue)).intValue() == 1) {
@@ -328,16 +328,16 @@ public static void b(org.telegram.ui.Components.EditTextBoldCursor p0, org.teleg
 
 
 public static void d(org.telegram.ui.ActionBar.AlertDialog p0, int p1, org.telegram.tgnet.TLRPC.Document p2, java.lang.Object p3, org.telegram.tgnet.TLRPC.TL_stickers_addStickerToSet p4, org.telegram.tgnet.TLObject p5, org.telegram.tgnet.TLRPC.TL_error p6) {
-        org.telegram.ui.Components.StickersDialogs.lambda$openStickerPickerDialog$9(p0, p5, p1, p2, p6, p3, p4);
+        org.telegram.ui.Components.StickersDialogs.opex_lambda$openStickerPickerDialog$9(p0, p5, p1, p2, p6, p3, p4);
     }
 
 
 public static void f(java.lang.Runnable p0, org.telegram.tgnet.TLRPC.StickerSet p1, org.telegram.ui.ActionBar.AlertDialog p2, int p3) {
-        org.telegram.ui.Components.StickersDialogs.lambda$showDeleteForEveryOneDialog$7(p0, p1, p2, p3);
+        org.telegram.ui.Components.StickersDialogs.opex_lambda$showDeleteForEveryOneDialog$7(p0, p1, p2, p3);
     }
 
 
-    public static /* synthetic */ void lambda$openStickerPickerDialog$9(AlertDialog alertDialog, TLObject tLObject, int i, TLRPC.Document document, TLRPC.TL_error tL_error, Object obj, TLRPC.TL_stickers_addStickerToSet tL_stickers_addStickerToSet) {
+    public static /* synthetic */ void opex_lambda$openStickerPickerDialog$9(AlertDialog alertDialog, TLObject tLObject, int i, TLRPC.Document document, TLRPC.TL_error tL_error, Object obj, TLRPC.TL_stickers_addStickerToSet tL_stickers_addStickerToSet) {
         alertDialog.dismiss();
         if (tLObject instanceof TLRPC.TL_messages_stickerSet) {
             TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) tLObject;
@@ -358,7 +358,7 @@ public static void f(java.lang.Runnable p0, org.telegram.tgnet.TLRPC.StickerSet 
     }
 
 
-    public static /* synthetic */ void lambda$showDeleteForEveryOneDialog$7(Runnable runnable, TLRPC.StickerSet stickerSet, AlertDialog alertDialog, int i) {
+    public static /* synthetic */ void opex_lambda$showDeleteForEveryOneDialog$7(Runnable runnable, TLRPC.StickerSet stickerSet, AlertDialog alertDialog, int i) {
         runnable.run();
         TLRPC.TL_stickers_deleteStickerSet tL_stickers_deleteStickerSet = new TLRPC.TL_stickers_deleteStickerSet();
         tL_stickers_deleteStickerSet.stickerset = MediaDataController.getInputStickerSet(stickerSet);
@@ -369,7 +369,7 @@ public static void f(java.lang.Runnable p0, org.telegram.tgnet.TLRPC.StickerSet 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$showDeleteForEveryOneDialog$6(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public static /* synthetic */ void opex_lambda$showDeleteForEveryOneDialog$6(TLObject tLObject, TLRPC.TL_error tL_error) {
         // The original delete response posts to the UI thread without consuming the result.
         AndroidUtilities.runOnUIThread(() -> {});
     }

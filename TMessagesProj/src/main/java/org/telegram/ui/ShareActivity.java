@@ -107,7 +107,7 @@ public class ShareActivity extends Activity {
     }
 
 
-        public /* synthetic */ void lambda$onCreate$0(DialogInterface dialogInterface) {
+        public /* synthetic */ void opex_lambda$onCreate$0(DialogInterface dialogInterface) {
         if (!isFinishing()) {
             finish();
         }

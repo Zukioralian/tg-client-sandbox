@@ -14,11 +14,14 @@ public final class o03 {
     public final /* synthetic */ AtomicReferenceArray d;
 
     static {
+        try {
         Unsafe unsafe = ak.a;
         f = unsafe.objectFieldOffset(o03.class.getDeclaredField("_next$volatile"));
         g = unsafe.objectFieldOffset(o03.class.getDeclaredField("_state$volatile"));
         e = new j01("REMOVE_FROZEN", (byte) 1);
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public o03(int i, boolean z) {
         this.a = i;
@@ -149,7 +152,7 @@ public final class o03 {
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:37:0x0043, code lost:
-    
+
         return null;
      */
     /*
@@ -212,5 +215,7 @@ public final class o03 {
                 return e;
             }
         }
-    }
+
+        return null;
+}
 }

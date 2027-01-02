@@ -10,7 +10,7 @@ public abstract class zn8 {
     public static final Object a(bz1 bz1Var, k21 k21Var) {
         nz1 nz1Var;
         int i;
-        ca5 ca5Var;
+        ca5 ca5Var = null;
         p0 e;
         k91 k91Var;
         if (k21Var instanceof nz1) {

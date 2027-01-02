@@ -46,10 +46,10 @@ public final /* synthetic */ class xz implements RequestDelegate {
                 DialogsSearchAdapter.i((DialogsSearchAdapter) obj2, i, (String) obj, tLObject, tL_error);
                 break;
             case 2:
-                FeedReports.lambda$sendAs$5(i, (int[]) obj2, (RequestDelegate) obj, tLObject, tL_error);
+                FeedReports.opex_lambda$sendAs$5(i, (int[]) obj2, (RequestDelegate) obj, tLObject, tL_error);
                 break;
             case 3:
-                ((FileLoadOperation) obj2).lambda$startDownloadRequest$29(i, (FileLoadOperation.RequestInfo) obj, tLObject, tL_error);
+                ((FileLoadOperation) obj2).opex_lambda$startDownloadRequest$29(i, (FileLoadOperation.RequestInfo) obj, tLObject, tL_error);
                 break;
             case 4:
                 FolderBottomSheet.p0((BaseFragment) obj2, i, (Utilities.Callback) obj, tLObject, tL_error);
@@ -67,7 +67,7 @@ public final /* synthetic */ class xz implements RequestDelegate {
                 MediaDataController.c1((MediaDataController) obj2, (TLRPC.StickerSet) obj, i, tLObject, tL_error);
                 break;
             case 9:
-                ((MessagesController) obj2).lambda$registerForPush$342(i, (String) obj, tLObject, tL_error);
+                ((MessagesController) obj2).opex_lambda$registerForPush$342(i, (String) obj, tLObject, tL_error);
                 break;
             case 10:
                 NewsSettingsActivity.r(i, (TL_feed.TL_feed_setInterestCategories) obj2, (g14) obj, tLObject, tL_error);

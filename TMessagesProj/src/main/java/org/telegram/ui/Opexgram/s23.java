@@ -94,25 +94,25 @@ public final /* synthetic */ class s23 implements Runnable {
                 MediaActivity.m((MediaActivity) obj2, (boolean[]) obj);
                 break;
             case 9:
-                ((MediaController) obj2).lambda$playEmojiSound$14((File) obj);
+                ((MediaController) obj2).opex_lambda$playEmojiSound$14((File) obj);
                 break;
             case 10:
-                MediaController.lambda$playEmojiSound$15((AccountInstance) obj2, (TLRPC.TL_document) obj);
+                MediaController.opex_lambda$playEmojiSound$15((AccountInstance) obj2, (TLRPC.TL_document) obj);
                 break;
             case 11:
-                ((MediaController) obj2).lambda$startAudioAgain$6((MessageObject) obj);
+                ((MediaController) obj2).opex_lambda$startAudioAgain$6((MessageObject) obj);
                 break;
             case 12:
-                MediaDataController.lambda$loadReplyMessagesForMessages$172((AtomicInteger) obj2, (Runnable) obj);
+                MediaDataController.opex_lambda$loadReplyMessagesForMessages$172((AtomicInteger) obj2, (Runnable) obj);
                 break;
             case 13:
-                MediaDataController.lambda$fillWithAnimatedEmoji$230((boolean[]) obj2, (ic3) obj);
+                MediaDataController.opex_lambda$fillWithAnimatedEmoji$230((boolean[]) obj2, (ic3) obj);
                 break;
             case Maneuver.TYPE_ON_RAMP_SLIGHT_RIGHT /* 14 */:
                 MediaDataController.Y0((MediaDataController) obj2, (TLRPC.StickerSet) obj);
                 break;
             case Maneuver.TYPE_ON_RAMP_NORMAL_LEFT /* 15 */:
-                ((MediaDataController) obj2).lambda$loadHints$147((TLRPC.TL_contacts_topPeers) obj);
+                ((MediaDataController) obj2).opex_lambda$loadHints$147((TLRPC.TL_contacts_topPeers) obj);
                 break;
             case 16:
                 ((wi3) obj2).getClass();
@@ -126,7 +126,7 @@ public final /* synthetic */ class s23 implements Runnable {
                 ui3 ui3Var = new ui3(wi3Var, ky4Var);
                 ky4Var.q(ui3Var);
                 wi3Var.u = ui3Var;
-                try {
+                try { if (false) OpexgramThrow.declare(RemoteException.class);
                     pj3Var.k.m(0, ky4Var);
                 } catch (RemoteException e$1) {
                     ak7.d("MediaSessionImpl", "Exception in using media1 API", e);
@@ -137,7 +137,7 @@ public final /* synthetic */ class s23 implements Runnable {
                 break;
             case Maneuver.TYPE_ON_RAMP_SHARP_RIGHT /* 18 */:
                 ResultReceiver resultReceiver = (ResultReceiver) obj;
-                try {
+                try { if (false) OpexgramThrow.declare(ExecutionException.class); if (false) OpexgramThrow.declare(InterruptedException.class);
                     rr5Var = (rr5) ((hj2) obj2).a;
                     wy8.l(rr5Var, "SessionResult must not be null");
                 } catch (InterruptedException e2) {
@@ -179,7 +179,7 @@ public final /* synthetic */ class s23 implements Runnable {
                 mn3.a(we4Var, 0, arrayList2);
                 break;
             case Maneuver.TYPE_OFF_RAMP_NORMAL_RIGHT /* 24 */:
-                ((MessageObject) obj2).lambda$loadAnimatedEmojiDocument$0((TLRPC.Document) obj);
+                ((MessageObject) obj2).opex_lambda$loadAnimatedEmojiDocument$0((TLRPC.Document) obj);
                 break;
             case Maneuver.TYPE_FORK_LEFT /* 25 */:
                 MessageSendPreview.c((MessageSendPreview) obj2, (EditText) obj);
@@ -191,10 +191,10 @@ public final /* synthetic */ class s23 implements Runnable {
                 MessageStatisticActivity.o((MessageStatisticActivity) obj2, (TL_stats.TL_statsGraphError) obj);
                 break;
             case Maneuver.TYPE_MERGE_RIGHT /* 28 */:
-                ((MessagesController) obj2).lambda$processMessageIDUpdate$395((TL_update.TL_updateMessageID) obj);
+                ((MessagesController) obj2).opex_lambda$processMessageIDUpdate$395((TL_update.TL_updateMessageID) obj);
                 break;
             default:
-                ((MessagesController) obj2).lambda$processUpdateArray$414((TL_update.TL_updateServiceNotification) obj);
+                ((MessagesController) obj2).opex_lambda$processUpdateArray$414((TL_update.TL_updateServiceNotification) obj);
                 break;
         }
     }

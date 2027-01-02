@@ -36,7 +36,7 @@ public final class ou0 extends f87 {
         long j2;
         long j3;
         int size;
-        int i;
+        int i = 0;
         jg6 jg6Var = this.m;
         kg6Var.n(0, jg6Var);
         long j4 = jg6Var.o;
@@ -81,7 +81,7 @@ public final class ou0 extends f87 {
                 j5 = j10 - j4;
             }
         }
-        try {
+        try { if (false) OpexgramThrow.declare(nu0.class);
             mu0 mu0Var = new mu0(kg6Var, j, j5, od3Var.h);
             this.o = mu0Var;
             p(mu0Var);
@@ -101,12 +101,15 @@ public final class ou0 extends f87 {
 
     @Override // ry0, wk3
     public final void c() {
+        try {
         nu0 nu0Var = this.p;
         if (nu0Var != null) {
             throw nu0Var;
         }
         super.c();
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // wk3
     public final re3 g(uk3 uk3Var, di diVar, long j) {

@@ -2086,7 +2086,7 @@ public class ChatAttachAlertLocationLayout extends ChatAttachAlert.AttachAlertLa
 
 
 
-        public /* synthetic */ boolean lambda$new$28() {
+        public /* synthetic */ boolean opex_lambda$new$28() {
         float headerAlpha = this.parentAlert.getHeaderAlpha();
         if (headerAlpha == this.headerAlpha) {
             return true;
@@ -2097,43 +2097,43 @@ public class ChatAttachAlertLocationLayout extends ChatAttachAlert.AttachAlertLa
     }
 
 
-        public static /* synthetic */ boolean lambda$new$3(View view, MotionEvent motionEvent) {
+        public static /* synthetic */ boolean opex_lambda$new$3(View view, MotionEvent motionEvent) {
         return true;
     }
 
 
 public static void n(org.telegram.ui.Components.ChatAttachAlertLocationLayout p0, org.telegram.tgnet.TLRPC.TL_messageMediaGeo p1, java.lang.Long p2, boolean p3, int p4, int p5) {
-        p0.lambda$new$4(p1, p2, p3, p4, p5);
+        p0.opex_lambda$new$4(p1, p2, p3, p4, p5);
     }
 
 
-    public /* synthetic */ void lambda$new$4(TLRPC.TL_messageMediaGeo tL_messageMediaGeo, Long l, boolean z, int i, int i2) {
+    public /* synthetic */ void opex_lambda$new$4(TLRPC.TL_messageMediaGeo tL_messageMediaGeo, Long l, boolean z, int i, int i2) {
         this.delegate.didSelectLocation(tL_messageMediaGeo, this.locationType, z, i, l.longValue());
         this.parentAlert.dismiss(true);
     }
 
 
 public static void o(org.telegram.ui.Components.ChatAttachAlertLocationLayout p0, float[] p1) {
-        p0.lambda$positionMarker$31(p1);
+        p0.opex_lambda$positionMarker$31(p1);
     }
 
 
 public static void w(org.telegram.ui.Components.ChatAttachAlertLocationLayout p0, android.view.View p1) {
-        p0.lambda$new$0(p1);
+        p0.opex_lambda$new$0(p1);
     }
 
 
-    public /* synthetic */ void lambda$positionMarker$31(float[] fArr) {
-        lambda$positionMarker$30(fArr[0], fArr[1]);
+    public /* synthetic */ void opex_lambda$positionMarker$31(float[] fArr) {
+        opex_lambda$positionMarker$30(fArr[0], fArr[1]);
     }
 
 
-    public /* synthetic */ void lambda$new$0(View view) {
+    public /* synthetic */ void opex_lambda$new$0(View view) {
         this.mapTypeButton.toggleSubMenu();
     }
 
 
-    public void lambda$positionMarker$30(double d, double d2) {
+    public void opex_lambda$positionMarker$30(double d, double d2) {
         if (this.map != null) {
             if (d == 0.0d || d2 == 0.0d) {
                 Location location = new Location("");

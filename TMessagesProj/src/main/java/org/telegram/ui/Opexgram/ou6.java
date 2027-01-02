@@ -31,7 +31,7 @@ public final /* synthetic */ class ou6 implements Runnable {
                 VideoCapturerDevice.f((VideoCapturerDevice) obj2, j, (Point) obj);
                 break;
             case 2:
-                ((VideoFramesRewinder) obj2).lambda$new$1((ArrayList) obj, j);
+                ((VideoFramesRewinder) obj2).opex_lambda$new$1((ArrayList) obj, j);
                 break;
             default:
                 sr1 sr1Var = (sr1) ((nv6) obj2).b;

@@ -1902,20 +1902,20 @@ public class ChatAttachAlertGramLayout extends ChatAttachAlert.AttachAlertLayout
 
 
 public static void s(org.telegram.ui.Components.ChatAttachAlertGramLayout p0, android.animation.ValueAnimator p1) {
-        p0.lambda$updateFeeVisibility$31(p1);
+        p0.opex_lambda$updateFeeVisibility$31(p1);
     }
 
 public static void p(org.telegram.ui.Components.ChatAttachAlertGramLayout p0, org.telegram.ui.Components.EditTextBoldCursor p1, org.telegram.ui.Cells.CheckBoxCell p2, org.telegram.ui.ActionBar.AlertDialog p3, int p4) {
-        p0.lambda$showAddCommentAlert$21(p1, p2, p3, p4);
+        p0.opex_lambda$showAddCommentAlert$21(p1, p2, p3, p4);
     }
 
 
-    public /* synthetic */ void lambda$updateFeeVisibility$31(ValueAnimator valueAnimator) {
+    public /* synthetic */ void opex_lambda$updateFeeVisibility$31(ValueAnimator valueAnimator) {
         setFeeVisibilityProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
     }
 
 
-    public /* synthetic */ void lambda$showAddCommentAlert$21(EditTextBoldCursor editTextBoldCursor, CheckBoxCell checkBoxCell, AlertDialog alertDialog, int i) {
+    public /* synthetic */ void opex_lambda$showAddCommentAlert$21(EditTextBoldCursor editTextBoldCursor, CheckBoxCell checkBoxCell, AlertDialog alertDialog, int i) {
         if (editTextBoldCursor.getText().toString().getBytes(StandardCharsets.UTF_8).length > 960) {
             int i2 = -this.shakeDp;
             this.shakeDp = i2;
@@ -1943,16 +1943,16 @@ public static void p(org.telegram.ui.Components.ChatAttachAlertGramLayout p0, or
 
 
 public static boolean j(org.telegram.ui.Components.ChatAttachAlertGramLayout p0, android.widget.TextView p1, int p2, android.view.KeyEvent p3) {
-        return p0.lambda$new$9(p1, p2, p3);
+        return p0.opex_lambda$new$9(p1, p2, p3);
     }
 
 
 public static void v(org.telegram.ui.Components.ChatAttachAlertGramLayout p0, org.telegram.ui.Opexgram.im1 p1, float p2, float p3) {
-        p0.lambda$startIntroAnimation$32(p1, p2, p3);
+        p0.opex_lambda$startIntroAnimation$32(p1, p2, p3);
     }
 
 
-    public /* synthetic */ boolean lambda$new$9(TextView textView, int i, KeyEvent keyEvent) {
+    public /* synthetic */ boolean opex_lambda$new$9(TextView textView, int i, KeyEvent keyEvent) {
         if (i != 6 || !this.sendButton.isEnabled()) {
             return false;
         }
@@ -1961,39 +1961,39 @@ public static void v(org.telegram.ui.Components.ChatAttachAlertGramLayout p0, or
     }
 
 
-    public /* synthetic */ void lambda$startIntroAnimation$32(im1 im1Var, float f, float f2) {
+    public /* synthetic */ void opex_lambda$startIntroAnimation$32(im1 im1Var, float f, float f2) {
         this.introProgress = f;
         updateIntroGeometry();
     }
 
 
 public static void A(org.telegram.ui.Components.ChatAttachAlertGramLayout p0, org.telegram.tgnet.TLRPC.User p1) {
-        p0.lambda$new$2(p1);
+        p0.opex_lambda$new$2(p1);
     }
 
 
 public static void h(org.telegram.ui.Components.ChatAttachAlertGramLayout p0, org.telegram.ui.ActionBar.Theme.ResourcesProvider p1) {
-        p0.lambda$new$3(p1);
+        p0.opex_lambda$new$3(p1);
     }
 
 
-    public /* synthetic */ void lambda$new$2(TLRPC.User user) {
+    public /* synthetic */ void opex_lambda$new$2(TLRPC.User user) {
         this.parentAlert.dismiss();
         this.parentAlert.getBaseFragment().presentFragment(ChatActivity.of(user.id));
     }
 
 
-    public /* synthetic */ void lambda$new$3(Theme.ResourcesProvider resourcesProvider) {
+    public /* synthetic */ void opex_lambda$new$3(Theme.ResourcesProvider resourcesProvider) {
         x93.t(R.string.WalletAddressCopiedBulletin, BulletinFactory.of(this, resourcesProvider), R.raw.copy);
     }
 
 
 public static void n(org.telegram.ui.Components.ChatAttachAlertGramLayout p0, long p1) {
-        p0.lambda$openAddCommentAlert$18(p1);
+        p0.opex_lambda$openAddCommentAlert$18(p1);
     }
 
 
-    public /* synthetic */ void lambda$openAddCommentAlert$18(long j) {
+    public /* synthetic */ void opex_lambda$openAddCommentAlert$18(long j) {
         if (this.destroyed || !this.layoutShown || !isShown()) {
             this.pendingCommentAlert = null;
             return;
@@ -2008,14 +2008,14 @@ public static void n(org.telegram.ui.Components.ChatAttachAlertGramLayout p0, lo
 
 
 public static void w(org.telegram.ui.Components.ChatAttachAlertGramLayout p0, org.telegram.ui.Opexgram.im1 p1, boolean p2, float p3, float p4) {
-        p0.lambda$startIntroAnimation$33(p1, p2, p3, p4);
+        p0.opex_lambda$startIntroAnimation$33(p1, p2, p3, p4);
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$startIntroAnimation$33(im1 im1Var, boolean z, float f, float f2) {
+    public /* synthetic */ void opex_lambda$startIntroAnimation$33(im1 im1Var, boolean z, float f, float f2) {
         this.introAnimator = null;
         this.introProgress = 1.0f;
         updateIntroGeometry();

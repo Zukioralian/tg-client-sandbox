@@ -317,7 +317,7 @@ public class DialogCacheBottomSheet extends BottomSheetWithRecyclerListView {
     }
 
 
-    public void lambda$new$0(CacheModel cacheModel, View view) {
+    public void opex_lambda$new$0(CacheModel cacheModel, View view) {
         toggleCacheType(cacheModel, view);
     }
 

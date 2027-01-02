@@ -548,7 +548,7 @@ public class TableModel {
         return dst;
     }
 
-    public /* synthetic */ int lambda$mergeCells$0(TL_iv.pageTableCell pagetablecell, TL_iv.pageTableCell pagetablecell2) {
+    public /* synthetic */ int opex_lambda$mergeCells$0(TL_iv.pageTableCell pagetablecell, TL_iv.pageTableCell pagetablecell2) {
         int anchorRowOf = anchorRowOf(pagetablecell);
         int anchorRowOf2 = anchorRowOf(pagetablecell2);
         return anchorRowOf != anchorRowOf2 ? Integer.compare(anchorRowOf, anchorRowOf2) : Integer.compare(anchorColOf(pagetablecell), anchorColOf(pagetablecell2));

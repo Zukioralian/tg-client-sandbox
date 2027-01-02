@@ -31,13 +31,16 @@ public final class yp2 extends cq2 {
 
     @Override // cq2, java.io.Closeable, java.lang.AutoCloseable
     public final void close() {
+        try {
         ArrayList arrayList = this.w;
         if (arrayList.isEmpty()) {
             arrayList.add(E);
         } else {
             cn1.f("Incomplete document");
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // cq2
     public final void e() {

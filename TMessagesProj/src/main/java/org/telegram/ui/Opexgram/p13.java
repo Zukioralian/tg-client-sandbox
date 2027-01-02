@@ -33,10 +33,10 @@ public final /* synthetic */ class p13 implements Runnable {
         LoginActivity.LoginActivityEmailCodeView loginActivityEmailCodeView = this.b;
         switch (b) {
             case 0:
-                loginActivityEmailCodeView.lambda$requestEmailReset$12(tLObject, bundle, tL_error, tL_auth_resetLoginEmail);
+                loginActivityEmailCodeView.opex_lambda$requestEmailReset$12(tLObject, bundle, tL_error, tL_auth_resetLoginEmail);
                 break;
             default:
-                loginActivityEmailCodeView.lambda$new$4(tLObject, bundle, tL_error, tL_auth_resetLoginEmail);
+                loginActivityEmailCodeView.opex_lambda$new$4(tLObject, bundle, tL_error, tL_auth_resetLoginEmail);
                 break;
         }
     }

@@ -36,6 +36,7 @@ public final class j51 extends l51 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final i62 d(av5 av5Var) {
+        try {
         x61 x61Var;
         cq bqVar;
         xp xpVar;
@@ -208,7 +209,9 @@ public final class j51 extends l51 {
             return new i62(x61Var);
         }
         throw new e62("When attempting to convert get response, null credential found", (byte) 2);
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public final a51 e() {
         a51 a51Var = this.f;
@@ -229,6 +232,7 @@ public final class j51 extends l51 {
     }
 
     public final void g(h62 h62Var, CancellationSignal cancellationSignal, Executor executor, a51 a51Var) {
+        try {
         h62Var.getClass();
         a51Var.getClass();
         executor.getClass();
@@ -286,5 +290,7 @@ public final class j51 extends l51 {
                 z = true;
             }
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 }

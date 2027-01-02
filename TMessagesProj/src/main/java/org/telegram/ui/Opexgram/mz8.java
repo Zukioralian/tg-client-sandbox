@@ -6,6 +6,7 @@ import org.json.JSONObject;
 
 public abstract class mz8 {
     public static byte[] a(JSONObject jSONObject) {
+        try {
         LinkedHashMap linkedHashMap = n55.a;
         String optString = jSONObject.optString("challenge", "");
         optString.getClass();
@@ -15,5 +16,7 @@ public abstract class mz8 {
         byte[] decode = Base64.decode(optString, 11);
         decode.getClass();
         return decode;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 }

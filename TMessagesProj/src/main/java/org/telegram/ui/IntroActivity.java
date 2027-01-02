@@ -1113,11 +1113,11 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
 
 
 public static void g(org.telegram.ui.IntroActivity p0, java.lang.String p1, org.telegram.tgnet.TLObject p2, org.telegram.tgnet.TLRPC.TL_error p3) {
-        p0.lambda$checkContinueText$4(p1, p2, p3);
+        p0.opex_lambda$checkContinueText$4(p1, p2, p3);
     }
 
 
-    public /* synthetic */ void lambda$checkContinueText$4(String str, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$checkContinueText$4(String str, TLObject tLObject, TLRPC.TL_error tL_error) {
         if (tLObject instanceof Vector) {
             Vector vector = (Vector) tLObject;
             if (vector.objects.isEmpty()) {
@@ -1131,7 +1131,7 @@ public static void g(org.telegram.ui.IntroActivity p0, java.lang.String p1, org.
     }
 
 
-        public /* synthetic */ void lambda$createView$0(RLottieImageView rLottieImageView, View view) {
+        public /* synthetic */ void opex_lambda$createView$0(RLottieImageView rLottieImageView, View view) {
         if (DialogsActivity.switchingTheme) {
             return;
         }
@@ -1149,12 +1149,12 @@ public static void g(org.telegram.ui.IntroActivity p0, java.lang.String p1, org.
         rLottieImageView.getLocationInWindow(iArr);
         int i = iArr[0];
         int i2 = iArr[1];
-        NotificationCenter.getGlobalInstance().lambda$postNotificationNameOnUIThread$1(NotificationCenter.needSetDayNightTheme, theme, Boolean.FALSE, iArr, -1, Boolean.valueOf(z), rLottieImageView);
+        NotificationCenter.getGlobalInstance().opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.needSetDayNightTheme, theme, Boolean.FALSE, iArr, -1, Boolean.valueOf(z), rLottieImageView);
         rLottieImageView.setContentDescription(LocaleController.getString(!isCurrentThemeDark ? R.string.AccDescrSwitchToDayTheme : R.string.AccDescrSwitchToNightTheme));
     }
 
 
-        public /* synthetic */ void lambda$checkContinueText$3(TLRPC.LangPackString langPackString, String str) {
+        public /* synthetic */ void opex_lambda$checkContinueText$3(TLRPC.LangPackString langPackString, String str) {
         if (this.destroyed) {
             return;
         }
@@ -1164,14 +1164,14 @@ public static void g(org.telegram.ui.IntroActivity p0, java.lang.String p1, org.
 
 
 public static void e(org.telegram.ui.IntroActivity.EGLThread p0, int p1) {
-        org.telegram.ui.IntroActivity.lambda$reloadGlTextures$7(p0, p1);
+        org.telegram.ui.IntroActivity.opex_lambda$reloadGlTextures$7(p0, p1);
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$reloadGlTextures$7(EGLThread eGLThread, int i) {
+    public static /* synthetic */ void opex_lambda$reloadGlTextures$7(EGLThread eGLThread, int i) {
         eGLThread.loadTexture(R.drawable.intro_powerful_mask, 17, i, true);
         eGLThread.updatePowerfulTextures();
         eGLThread.loadTexture(eGLThread.telegramMaskProvider, 23, true);

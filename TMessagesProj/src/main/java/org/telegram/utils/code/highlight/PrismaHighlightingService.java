@@ -310,7 +310,7 @@ public final class PrismaHighlightingService implements AutoCloseable {
     }
 
 
-        public static /* synthetic */ Thread lambda$new$0(Runnable runnable) {
+        public static /* synthetic */ Thread opex_lambda$new$0(Runnable runnable) {
         Thread thread = new Thread(runnable, "PrismaHighlight");
         thread.setDaemon(true);
         return thread;

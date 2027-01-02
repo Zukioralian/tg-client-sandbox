@@ -3252,7 +3252,7 @@ public class VoIPFragment implements
         }
     }
 
-    public /* synthetic */ void lambda$setSpeakerPhoneAction$38(int i, VoIpSwitchLayout voIpSwitchLayout, VoIPService voIPService, View view) {
+    public /* synthetic */ void opex_lambda$setSpeakerPhoneAction$38(int i, VoIpSwitchLayout voIpSwitchLayout, VoIPService voIPService, View view) {
         if (VoIPService.getSharedInstance() != null) {
             AndroidUtilities.cancelRunOnUIThread(this.hideUIRunnable);
             this.hideUiRunnableWaiting = false;
@@ -3263,11 +3263,11 @@ public class VoIPFragment implements
 
 
 public static void M(org.telegram.ui.VoIPFragment p0, boolean[] p1, android.content.DialogInterface p2) {
-        p0.lambda$updateViewState$30(p1, p2);
+        p0.opex_lambda$updateViewState$30(p1, p2);
     }
 
 
-    public /* synthetic */ void lambda$updateViewState$30(boolean[] zArr, DialogInterface dialogInterface) {
+    public /* synthetic */ void opex_lambda$updateViewState$30(boolean[] zArr, DialogInterface dialogInterface) {
         if (zArr[0]) {
             return;
         }
@@ -3275,7 +3275,7 @@ public static void M(org.telegram.ui.VoIPFragment p0, boolean[] p1, android.cont
     }
 
 
-    public /* synthetic */ void lambda$setFrontalCameraAction$39(VoIPService voIPService, VoIpSwitchLayout voIpSwitchLayout, View view) {
+    public /* synthetic */ void opex_lambda$setFrontalCameraAction$39(VoIPService voIPService, VoIpSwitchLayout voIpSwitchLayout, View view) {
         VoIPService sharedInstance = VoIPService.getSharedInstance();
         if (sharedInstance != null) {
             AndroidUtilities.cancelRunOnUIThread(this.hideUIRunnable);
@@ -3290,11 +3290,11 @@ public static void M(org.telegram.ui.VoIPFragment p0, boolean[] p1, android.cont
 
 
 public static void r(java.lang.Boolean p0, java.util.HashSet p1) {
-        org.telegram.ui.VoIPFragment.lambda$createView$12(p0, p1);
+        org.telegram.ui.VoIPFragment.opex_lambda$createView$12(p0, p1);
     }
 
 
-    public static /* synthetic */ void lambda$createView$12(Boolean bool, HashSet hashSet) {
+    public static /* synthetic */ void opex_lambda$createView$12(Boolean bool, HashSet hashSet) {
         VoIPService sharedInstance = VoIPService.getSharedInstance();
         if (sharedInstance != null) {
             sharedInstance.convertToConferenceCall(bool.booleanValue(), hashSet);
@@ -3303,14 +3303,14 @@ public static void r(java.lang.Boolean p0, java.util.HashSet p1) {
 
 
 public static void q(org.telegram.ui.VoIPFragment p0, boolean[] p1, org.telegram.ui.ActionBar.AlertDialog p2, int p3) {
-        p0.lambda$updateViewState$29(p1, p2, p3);
+        p0.opex_lambda$updateViewState$29(p1, p2, p3);
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$updateViewState$29(boolean[] zArr, AlertDialog alertDialog, int i) {
+    public /* synthetic */ void opex_lambda$updateViewState$29(boolean[] zArr, AlertDialog alertDialog, int i) {
         zArr[0] = true;
         this.currentState = 17;
         Intent intent = new Intent(this.activity, (Class<?>) VoIPService.class);

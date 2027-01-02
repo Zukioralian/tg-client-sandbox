@@ -28,25 +28,25 @@ public final /* synthetic */ class u65 implements RequestDelegate {
     public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         switch (this.a) {
             case 0:
-                QuickRepliesController.lambda$reorder$9(tLObject, tL_error);
+                QuickRepliesController.opex_lambda$reorder$9(tLObject, tL_error);
                 break;
             case 1:
-                QuickRepliesController.lambda$deleteReplies$13(tLObject, tL_error);
+                QuickRepliesController.opex_lambda$deleteReplies$13(tLObject, tL_error);
                 break;
             case 2:
-                QuickRepliesController.lambda$renameReply$11(tLObject, tL_error);
+                QuickRepliesController.opex_lambda$renameReply$11(tLObject, tL_error);
                 break;
             case 3:
-                SessionBottomSheet.lambda$uploadSessionSettings$0(tLObject, tL_error);
+                SessionBottomSheet.opex_lambda$uploadSessionSettings$0(tLObject, tL_error);
                 break;
             case 4:
-                SessionsActivity.lambda$createView$1(tLObject, tL_error);
+                SessionsActivity.opex_lambda$createView$1(tLObject, tL_error);
                 break;
             case 6:
-                StealthModeAlert.lambda$new$2(tLObject, tL_error);
+                StealthModeAlert.opex_lambda$new$2(tLObject, tL_error);
                 break;
             case 7:
-                StickersDialogs.lambda$showDeleteForEveryOneDialog$6(tLObject, tL_error);
+                StickersDialogs.opex_lambda$showDeleteForEveryOneDialog$6(tLObject, tL_error);
                 break;
             case 5:
             case 8:
@@ -62,22 +62,22 @@ public final /* synthetic */ class u65 implements RequestDelegate {
                 AndroidUtilities.runOnUIThread(new nc5((byte) 21));
                 break;
             case 13:
-                TermsOfServiceView.lambda$accept$7(tLObject, tL_error);
+                TermsOfServiceView.opex_lambda$accept$7(tLObject, tL_error);
                 break;
             case 14:
-                TopicsNotifySettingsFragments.lambda$removeException$0(tLObject, tL_error);
+                TopicsNotifySettingsFragments.opex_lambda$removeException$0(tLObject, tL_error);
                 break;
             case 15:
-                TwoStepVerificationActivity.lambda$checkSecretValues$28(tLObject, tL_error);
+                TwoStepVerificationActivity.opex_lambda$checkSecretValues$28(tLObject, tL_error);
                 break;
             case 16:
-                TwoStepVerificationSetupActivity.lambda$createView$19(tLObject, tL_error);
+                TwoStepVerificationSetupActivity.opex_lambda$createView$19(tLObject, tL_error);
                 break;
             case Maneuver.TYPE_ON_RAMP_SHARP_RIGHT /* 18 */:
-                VoIPService.lambda$createGroupInstance$71(tLObject, tL_error);
+                VoIPService.opex_lambda$createGroupInstance$71(tLObject, tL_error);
                 break;
             default:
-                VoIPService.lambda$callFailed$111(tLObject, tL_error);
+                VoIPService.opex_lambda$callFailed$111(tLObject, tL_error);
                 break;
         }
     }

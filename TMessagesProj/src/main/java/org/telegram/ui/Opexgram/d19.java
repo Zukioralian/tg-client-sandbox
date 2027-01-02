@@ -9,7 +9,7 @@ public final class d19 extends t09 {
     /* JADX WARN: Multi-variable type inference failed */
     @Override // t09
     public final void a(hx8 hx8Var, hx8 hx8Var2, long j) {
-        List arrayList;
+        List arrayList = null;
         List list = (List) ca9.l(hx8Var2, j);
         int size = list.size();
         List list2 = (List) ca9.l(hx8Var, j);

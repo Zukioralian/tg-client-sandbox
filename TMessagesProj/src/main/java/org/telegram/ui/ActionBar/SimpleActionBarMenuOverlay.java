@@ -957,7 +957,7 @@ public class SimpleActionBarMenuOverlay extends FrameLayout {
     }
 
 
-        public /* synthetic */ void lambda$prepareContent$0(PopupSwipeBackLayout popupSwipeBackLayout, float f, float f2) {
+        public /* synthetic */ void opex_lambda$prepareContent$0(PopupSwipeBackLayout popupSwipeBackLayout, float f, float f2) {
         invalidate();
     }
 }

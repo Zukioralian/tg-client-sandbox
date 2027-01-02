@@ -178,7 +178,7 @@ public final /* synthetic */ class tk0 implements Runnable {
                 ChatMessageCell.y((ChatMessageCell) this.b, (ChatMessageCell) this.c);
                 break;
             case Maneuver.TYPE_FORK_RIGHT /* 26 */:
-                ((ChatMessagesMetadataController) this.b).lambda$loadStoriesForMessages$0((ArrayList) this.c);
+                ((ChatMessagesMetadataController) this.b).opex_lambda$loadStoriesForMessages$0((ArrayList) this.c);
                 break;
             case Maneuver.TYPE_MERGE_LEFT /* 27 */:
                 ChatThemeController.g((ChatThemeController) this.b, (ResultCallback) this.c);

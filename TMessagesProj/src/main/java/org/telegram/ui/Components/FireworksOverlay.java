@@ -349,11 +349,11 @@ public class FireworksOverlay extends View {
 
 
 public static void a(org.telegram.ui.Components.FireworksOverlay p0) {
-        p0.lambda$onDraw$0();
+        p0.opex_lambda$onDraw$0();
     }
 
 
-    public /* synthetic */ void lambda$onDraw$0() {
+    public /* synthetic */ void opex_lambda$onDraw$0() {
         if (this.started) {
             return;
         }

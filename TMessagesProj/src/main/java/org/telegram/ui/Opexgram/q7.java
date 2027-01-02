@@ -38,25 +38,25 @@ public final /* synthetic */ class q7 implements Runnable {
                 AnimatedEmojiDrawable.c();
                 break;
             case 4:
-                AppStartReceiver.lambda$onReceive$0();
+                AppStartReceiver.opex_lambda$onReceive$0();
                 break;
             case 5:
-                ApplicationLoader.lambda$postInitApplication$1();
+                ApplicationLoader.opex_lambda$postInitApplication$1();
                 break;
             case 6:
-                ApplicationLoader.lambda$new$3();
+                ApplicationLoader.opex_lambda$new$3();
                 break;
             case 7:
                 ApplicationLoader.startPushService();
                 break;
             case 8:
-                ApplicationLoader.lambda$postInitApplication$0();
+                ApplicationLoader.opex_lambda$postInitApplication$0();
                 break;
             case 9:
                 NotificationCenter.sanitize();
                 break;
             case 10:
-                ApplicationLoader.lambda$initPushServices$4();
+                ApplicationLoader.opex_lambda$initPushServices$4();
                 break;
             case 11:
                 jk.j();
@@ -71,7 +71,7 @@ public final /* synthetic */ class q7 implements Runnable {
                 BitmapsCache.b();
                 break;
             case Maneuver.TYPE_ON_RAMP_NORMAL_LEFT /* 15 */:
-                BotGuardHelper.lambda$openGuardBotWebApp$1();
+                BotGuardHelper.opex_lambda$openGuardBotWebApp$1();
                 break;
             case 16:
                 BotWebViewSheet.R();

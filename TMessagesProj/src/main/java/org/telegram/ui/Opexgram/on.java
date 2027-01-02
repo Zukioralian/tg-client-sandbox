@@ -19,13 +19,13 @@ public final /* synthetic */ class on implements Utilities.Callback {
         AudioPlayerAlert audioPlayerAlert = this.b;
         switch (b) {
             case 0:
-                audioPlayerAlert.lambda$onSubItemClick$23((MessageObject) obj);
+                audioPlayerAlert.opex_lambda$onSubItemClick$23((MessageObject) obj);
                 break;
             case 1:
-                audioPlayerAlert.lambda$saveToMusic$57((Uri) obj);
+                audioPlayerAlert.opex_lambda$saveToMusic$57((Uri) obj);
                 break;
             default:
-                audioPlayerAlert.lambda$toggleLyrics$16((Long) obj);
+                audioPlayerAlert.opex_lambda$toggleLyrics$16((Long) obj);
                 break;
         }
     }

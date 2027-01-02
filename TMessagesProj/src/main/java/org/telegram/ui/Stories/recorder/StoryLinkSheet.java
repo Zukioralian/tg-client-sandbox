@@ -356,7 +356,7 @@ public class StoryLinkSheet extends BottomSheetWithRecyclerListView implements N
         reqId = ConnectionsManager.getInstance(currentAccount).sendRequest(req, new w66(this, (byte) 4));
     };
 
-    public void lambda$new$5(TLObject res) {
+    public void opex_lambda$new$5(TLObject res) {
         TLRPC.TL_messageMediaWebPage media = null;
         if (res instanceof TL_account.webPagePreview) {
             final TL_account.webPagePreview preview = (TL_account.webPagePreview) res;
@@ -596,7 +596,7 @@ public class StoryLinkSheet extends BottomSheetWithRecyclerListView implements N
 
 
 
-        public /* synthetic */ void lambda$new$0(String str, TextView textView) {
+        public /* synthetic */ void opex_lambda$new$0(String str, TextView textView) {
         ClipboardManager clipboardManager = (ClipboardManager) getContext().getSystemService("clipboard");
         boolean z = (TextUtils.isEmpty(this.urlEditText.editText.getText()) || TextUtils.equals(this.urlEditText.editText.getText(), str) || TextUtils.isEmpty(this.urlEditText.editText.getText().toString())) && clipboardManager != null && clipboardManager.hasPrimaryClip();
         x93.y(textView.animate().alpha(z ? 1.0f : 0.0f).scaleX(z ? 1.0f : 0.7f).scaleY(z ? 1.0f : 0.7f), CubicBezierInterpolator.EASE_OUT_QUINT, 300L);

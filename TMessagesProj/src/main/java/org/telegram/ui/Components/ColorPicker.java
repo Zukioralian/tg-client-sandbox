@@ -1160,6 +1160,6 @@ public class ColorPicker extends FrameLayout implements Theme.Colorable {
     }
 
 
-    public static /* synthetic */ void lambda$new$4(View view) {
+    public static /* synthetic */ void opex_lambda$new$4(View view) {
     }
 }

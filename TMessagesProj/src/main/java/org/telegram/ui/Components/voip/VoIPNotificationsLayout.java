@@ -296,11 +296,11 @@ public class VoIPNotificationsLayout extends LinearLayout {
 
 
 public static void a(org.telegram.ui.Components.voip.VoIPNotificationsLayout p0) {
-        p0.lambda$lock$0();
+        p0.opex_lambda$lock$0();
     }
 
 
-    public /* synthetic */ void lambda$lock$0() {
+    public /* synthetic */ void opex_lambda$lock$0() {
         this.lockAnimation = false;
         runDelayed();
     }

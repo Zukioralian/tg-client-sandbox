@@ -3171,14 +3171,14 @@ public class RichMessageLayout {
 
         private void scheduleLongPress() {
             cancelLongPress();
-            longPressRunnable = this::lambda$scheduleLongPress$2;
+            longPressRunnable = this::opex_lambda$scheduleLongPress$2;
             AndroidUtilities.runOnUIThread(longPressRunnable, ViewConfiguration.getLongPressTimeout());
         }
 
         public static void e(Text text) {
-            text.lambda$scheduleLongPress$2();
+            text.opex_lambda$scheduleLongPress$2();
         }
-        public /* synthetic */ void lambda$scheduleLongPress$2() {
+        public /* synthetic */ void opex_lambda$scheduleLongPress$2() {
             longPressRunnable = null;
             if (pressedButtonSpan != null) {
                 longPressFired = true;
@@ -3382,7 +3382,7 @@ public class RichMessageLayout {
         }
 
 
-            public /* synthetic */ void lambda$drawFade$1(View view, int i, Canvas canvas) {
+            public /* synthetic */ void opex_lambda$drawFade$1(View view, int i, Canvas canvas) {
             SpoilerEffect.renderWithRipple(view, false, i, 0, this.spoilersPatchedTextLayout, 0, this.layout, this.spoilers, canvas, false);
             SquigglyLinesSpan.drawOnText(canvas, this.layout);
             AnimatedEmojiSpan.drawAnimatedEmojis(canvas, this.layout, this.animatedEmojiStack, 0.0f, this.spoilers, 0.0f, 0.0f, 0.0f, 1.0f);
@@ -5008,10 +5008,10 @@ public class RichMessageLayout {
         }
 
         public static void c(RichMessageLayout root) {
-            lambda$new$0(root);
+            opex_lambda$new$0(root);
         }
 
-        public static /* synthetic */ void lambda$new$0(RichMessageLayout richMessageLayout) {
+        public static /* synthetic */ void opex_lambda$new$0(RichMessageLayout richMessageLayout) {
             if (richMessageLayout.delegate != null) {
                 richMessageLayout.delegate.didPressAppUpdateButton();
             }
@@ -6726,7 +6726,7 @@ public class RichMessageLayout {
             }
         }
 
-        public /* synthetic */ void lambda$onDrawFaded$0(View view, Canvas canvas) {
+        public /* synthetic */ void opex_lambda$onDrawFaded$0(View view, Canvas canvas) {
             Text text = this.text;
             SpoilerEffect.renderWithRipple(view, false, -1, 0, text.spoilersPatchedTextLayout, 0, text.layout, text.spoilers, canvas, false);
             Text text2 = this.text;
@@ -6747,7 +6747,7 @@ public class RichMessageLayout {
             root.textPaint.setColor(0xFFFFFFFF);
             root.textPaint.linkColor = root.getThemedColor(root.isOut() ? Theme.key_chat_messageLinkOut : Theme.key_chat_messageLinkIn);
             final View v = view;
-            MultiLayoutTypingAnimator.drawLayoutWithLastLineFade(canvas, text.layout, lineIndex, xPosition, c -> lambda$onDrawFaded$0(v, c));
+            MultiLayoutTypingAnimator.drawLayoutWithLastLineFade(canvas, text.layout, lineIndex, xPosition, c -> opex_lambda$onDrawFaded$0(v, c));
             canvas.restore();
             root.textPaint.setColor(wasColor);
 
@@ -10410,7 +10410,7 @@ public class RichMessageLayout {
         }
 
 
-            public /* synthetic */ void lambda$onTouchEvent$0() {
+            public /* synthetic */ void opex_lambda$onTouchEvent$0() {
             RichMessageLayout richMessageLayout = this.layout;
             if (richMessageLayout == null || !richMessageLayout.isPressingLink()) {
                 this.textSelectionHelper.trySelect(this);
@@ -10419,7 +10419,7 @@ public class RichMessageLayout {
 }
 
 
-        public static /* synthetic */ int lambda$quotesFor$0(QuoteBackground quoteBackground, QuoteBackground quoteBackground2) {
+        public static /* synthetic */ int opex_lambda$quotesFor$0(QuoteBackground quoteBackground, QuoteBackground quoteBackground2) {
         return quoteBackground.level - quoteBackground2.level;
     }
 }

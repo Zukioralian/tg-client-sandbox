@@ -12,6 +12,7 @@ public final class i37 implements h37 {
     public long h;
 
     public i37(zs1 zs1Var, fm6 fm6Var, k37 k37Var, String str, int i) {
+        try {
         this.a = zs1Var;
         this.b = fm6Var;
         this.c = k37Var;
@@ -38,7 +39,9 @@ public final class i37 implements h37 {
         s02Var.O = i3;
         s02Var.P = i;
         this.d = new t02(s02Var);
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // h37
     public final void a(long j) {
@@ -49,6 +52,7 @@ public final class i37 implements h37 {
 
     @Override // h37
     public final boolean b(ys1 ys1Var, long j) {
+        try {
         int i;
         int i2;
         long j2 = j;
@@ -77,7 +81,9 @@ public final class i37 implements h37 {
             this.g = i6;
         }
         return j2 <= 0;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // h37
     public final void c(int i, long j) {

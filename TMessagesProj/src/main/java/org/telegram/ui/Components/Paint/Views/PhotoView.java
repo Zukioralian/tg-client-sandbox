@@ -688,7 +688,7 @@ public class PhotoView extends EntityView {
     }
 
 
-        public /* synthetic */ void lambda$segmentImage$3(Bitmap bitmap, Exception exc) {
+        public /* synthetic */ void opex_lambda$segmentImage$3(Bitmap bitmap, Exception exc) {
         this.segmentingLoading = false;
         FileLog.e(exc);
         if (isWaitingMlKitError(exc) && isAttachedToWindow()) {
@@ -698,7 +698,7 @@ public class PhotoView extends EntityView {
         }
     }
 
-        public void lambda$segmentImage$2(Bitmap bitmap) {
+        public void opex_lambda$segmentImage$2(Bitmap bitmap) {
         if (this.segmentingLoaded || this.segmentingLoading || bitmap == null) {
             return;
         }
@@ -714,11 +714,11 @@ public class PhotoView extends EntityView {
 
 
 public static android.graphics.Bitmap P(java.lang.String p0, android.graphics.BitmapFactory.Options p1) {
-        return org.telegram.ui.Components.Paint.Views.PhotoView.lambda$new$0(p0, p1);
+        return org.telegram.ui.Components.Paint.Views.PhotoView.opex_lambda$new$0(p0, p1);
     }
 
 
-public static android.graphics.Bitmap lambda$new$0(java.lang.String p0, android.graphics.BitmapFactory.Options p1) {
+public static android.graphics.Bitmap opex_lambda$new$0(java.lang.String p0, android.graphics.BitmapFactory.Options p1) {
         return android.graphics.BitmapFactory.decodeFile(p0, p1);
     }
 }

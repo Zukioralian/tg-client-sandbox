@@ -88,6 +88,7 @@ public final class uy3 implements vy3 {
     }
 
     public final void a(BufferedReader bufferedReader, HashMap hashMap, HashMap hashMap2, HashMap hashMap3) {
+        try {
         String decodePercent;
         Logger logger;
         try {
@@ -132,7 +133,9 @@ public final class uy3 implements vy3 {
         } catch (IOException e) {
             throw new bz3("SERVER INTERNAL ERROR: IOException: " + e.getMessage(), e);
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public final void c() {
         HashMap hashMap = this.i;
@@ -142,7 +145,7 @@ public final class uy3 implements vy3 {
         BufferedInputStream bufferedInputStream = this.c;
         OutputStream outputStream = this.b;
         try {
-            try {
+            try { if (false) OpexgramThrow.declare(SocketTimeoutException.class); if (false) OpexgramThrow.declare(SocketException.class);
                 try {
                     try {
                         try {

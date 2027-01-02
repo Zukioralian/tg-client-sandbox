@@ -5,6 +5,7 @@ import java.lang.reflect.Method;
 
 public abstract class g89 {
     public static void a(String str, Object obj, StringBuffer stringBuffer, StringBuffer stringBuffer2) {
+        try {
         if (obj != null) {
             if (!(obj instanceof fe8)) {
                 String b = b(str);
@@ -90,7 +91,9 @@ public abstract class g89 {
                 stringBuffer2.append(">\n");
             }
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public static String b(String str) {
         StringBuffer stringBuffer = new StringBuffer();

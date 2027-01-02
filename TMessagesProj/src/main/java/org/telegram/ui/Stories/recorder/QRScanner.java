@@ -359,14 +359,14 @@ public class QRScanner {
 
 
 public static void c(org.telegram.ui.Stories.recorder.QRScanner p0, android.content.Context p1) {
-        p0.lambda$new$0(p1);
+        p0.opex_lambda$new$0(p1);
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public void lambda$new$0(Context context) {
+    public void opex_lambda$new$0(Context context) {
         this.detector.set(new BarcodeDetector.Builder(context).setBarcodeFormats(Barcode.QR_CODE).build());
         attach(this.cameraView);
     }

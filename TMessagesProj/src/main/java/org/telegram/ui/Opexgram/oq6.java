@@ -63,9 +63,12 @@ public class oq6 extends mq6 {
     }
 
     public static Method k(Class cls) {
+        try {
         Class<?> cls2 = Integer.TYPE;
         return cls.getMethod("addFontFromAssetManager", AssetManager.class, String.class, cls2, Boolean.TYPE, cls2, cls2, cls2, FontVariationAxis[].class);
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // mq6, c39
     public final Typeface a(Context context, n02 n02Var, Resources resources, int i) {
@@ -116,6 +119,7 @@ public class oq6 extends mq6 {
 
     @Override // mq6, c39
     public final Typeface b(Context context, r02[] r02VarArr, int i) {
+        try {
         Object obj;
         Typeface i2;
         boolean z;
@@ -123,7 +127,7 @@ public class oq6 extends mq6 {
             if (this.h == null) {
                 Log.w("TypefaceCompatApi26Impl", "Unable to collect necessary private methods. Fallback to legacy implementation.");
                 r02 e = c39.e(r02VarArr, i);
-                try {
+                try { if (false) OpexgramThrow.declare(InvocationTargetException.class); if (false) OpexgramThrow.declare(IllegalAccessException.class);
                     ParcelFileDescriptor openFileDescriptor = context.getContentResolver().openFileDescriptor(e.a, "r", null);
                     if (openFileDescriptor != null) {
                         try {
@@ -187,7 +191,9 @@ public class oq6 extends mq6 {
             }
         }
         return null;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // c39
     public final Typeface d(Context context, Resources resources, int i, String str, int i2) {
@@ -241,9 +247,12 @@ public class oq6 extends mq6 {
     }
 
     public Method l(Class cls) {
+        try {
         Class cls2 = Integer.TYPE;
         Method declaredMethod = Typeface.class.getDeclaredMethod("createFromFamiliesWithDefault", Array.newInstance((Class<?>) cls, 1).getClass(), cls2, cls2);
         declaredMethod.setAccessible(true);
         return declaredMethod;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 }

@@ -25,16 +25,16 @@ public final /* synthetic */ class fg0 implements Runnable {
         ChatActivity chatActivity = this.b;
         switch (b) {
             case 0:
-                chatActivity.lambda$didLongPressFormattedDate$463(scrimOptions, str);
+                chatActivity.opex_lambda$didLongPressFormattedDate$463(scrimOptions, str);
                 break;
             case 1:
-                chatActivity.lambda$didPressTonAddress$469(scrimOptions, str);
+                chatActivity.opex_lambda$didPressTonAddress$469(scrimOptions, str);
                 break;
             case 2:
-                chatActivity.lambda$didLongPressCard$475(scrimOptions, str);
+                chatActivity.opex_lambda$didLongPressCard$475(scrimOptions, str);
                 break;
             default:
-                chatActivity.lambda$didLongPressUsername$481(scrimOptions, str);
+                chatActivity.opex_lambda$didLongPressUsername$481(scrimOptions, str);
                 break;
         }
     }

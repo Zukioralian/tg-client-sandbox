@@ -3620,10 +3620,10 @@ public abstract class BotWebViewContainer extends FrameLayout implements Notific
     }
 
     public static void E(File file, String caption, String link, String linkName, AlertDialog dialog, BotWebViewContainer container) {
-        container.lambda$onEventReceived$38(dialog, caption, link, linkName, file);
+        container.opex_lambda$onEventReceived$38(dialog, caption, link, linkName, file);
     }
 
-    private void lambda$onEventReceived$38(AlertDialog dialog, String caption, String link, String linkName, File file) {
+    private void opex_lambda$onEventReceived$38(AlertDialog dialog, String caption, String link, String linkName, File file) {
         AndroidUtilities.runOnUIThread(new org.telegram.ui.Opexgram.dw(this, file, dialog, caption, link, linkName, (byte) 2));
     }
 
@@ -5669,7 +5669,7 @@ public abstract class BotWebViewContainer extends FrameLayout implements Notific
 
 
 
-        public /* synthetic */ void lambda$onEventReceived$35(int[] iArr, File file, AlertDialog alertDialog, String str, String str2, String str3) {
+        public /* synthetic */ void opex_lambda$onEventReceived$35(int[] iArr, File file, AlertDialog alertDialog, String str, String str2, String str3) {
         StoryRecorder.SourceView sourceView;
         StoryEntry fromPhotoShoot;
         BotWebViewContainer botWebViewContainer;
@@ -5736,12 +5736,12 @@ public abstract class BotWebViewContainer extends FrameLayout implements Notific
 
 
 public static void S(java.lang.String p0, org.telegram.tgnet.TLObject p1, org.telegram.tgnet.TLRPC.TL_error p2, org.telegram.tgnet.TLRPC.TL_inputInvoiceSlug p3, org.telegram.ui.web.BotWebViewContainer p4) {
-        p4.lambda$onEventReceived$13(p2, p0, p3, p1);
+        p4.opex_lambda$onEventReceived$13(p2, p0, p3, p1);
     }
 
 
 public static void J(org.telegram.ui.web.BotWebViewContainer p0, java.lang.Runnable p1, android.content.DialogInterface p2) {
-        p0.lambda$showDialog$62(p1, p2);
+        p0.opex_lambda$showDialog$62(p1, p2);
     }
 
 
@@ -5751,7 +5751,7 @@ public static void J(org.telegram.ui.web.BotWebViewContainer p0, java.lang.Runna
             callbacks[0] = null;
         }
     }
-    public /* synthetic */ void lambda$onEventReceived$13(TLRPC.TL_error tL_error, String str, TLRPC.TL_inputInvoiceSlug tL_inputInvoiceSlug, TLObject tLObject) {
+    public /* synthetic */ void opex_lambda$onEventReceived$13(TLRPC.TL_error tL_error, String str, TLRPC.TL_inputInvoiceSlug tL_inputInvoiceSlug, TLObject tLObject) {
         if (tL_error != null) {
             onInvoiceStatusUpdate(str, "failed");
         } else {
@@ -5760,12 +5760,12 @@ public static void J(org.telegram.ui.web.BotWebViewContainer p0, java.lang.Runna
     }
 
 
-    public /* synthetic */ void lambda$onEventReceived$14(String str, TLRPC.TL_inputInvoiceSlug tL_inputInvoiceSlug, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$onEventReceived$14(String str, TLRPC.TL_inputInvoiceSlug tL_inputInvoiceSlug, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new o20((Object) this, (Object) tL_error, (Object) str, (Object) tL_inputInvoiceSlug, (Object) tLObject, (byte) 0));
     }
 
 
-    public /* synthetic */ void lambda$showDialog$62(Runnable runnable, DialogInterface dialogInterface) {
+    public /* synthetic */ void opex_lambda$showDialog$62(Runnable runnable, DialogInterface dialogInterface) {
         if (runnable != null) {
             runnable.run();
         }
@@ -5773,26 +5773,26 @@ public static void J(org.telegram.ui.web.BotWebViewContainer p0, java.lang.Runna
     }
 
 
-    public /* synthetic */ void lambda$onEventReceived$16(String[] strArr, AlertDialog alertDialog, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$onEventReceived$16(String[] strArr, AlertDialog alertDialog, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new o20(tLObject, tL_error, alertDialog, this, strArr));
     }
 
 
-    public /* synthetic */ void lambda$onWebEventReceived$6(TLRPC.TL_messages_requestUrlAuth tL_messages_requestUrlAuth, String str, String str2, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$onWebEventReceived$6(TLRPC.TL_messages_requestUrlAuth tL_messages_requestUrlAuth, String str, String str2, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new dw(this, tLObject, tL_messages_requestUrlAuth, str, tL_error, str2, (byte) 1));
     }
 
 
 public static void h0(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL_error p1, org.telegram.ui.ActionBar.AlertDialog p2, org.telegram.ui.web.BotWebViewContainer p3, java.lang.String[] p4) {
-        p3.lambda$onEventReceived$15(p0, p4, p1, p2);
+        p3.opex_lambda$onEventReceived$15(p0, p4, p1, p2);
     }
 
 
-    public /* synthetic */ void lambda$onEventReceived$15(TLObject tLObject, String[] strArr, TLRPC.TL_error tL_error, AlertDialog alertDialog) {
+    public /* synthetic */ void opex_lambda$onEventReceived$15(TLObject tLObject, String[] strArr, TLRPC.TL_error tL_error, AlertDialog alertDialog) {
         if (tLObject != null) {
             strArr[0] = "allowed";
             if (tLObject instanceof TLRPC.Updates) {
-                MessagesController.getInstance(this.currentAccount).lambda$processUpdates$396((TLRPC.Updates) tLObject, false);
+                MessagesController.getInstance(this.currentAccount).opex_lambda$processUpdates$396((TLRPC.Updates) tLObject, false);
             }
         }
         if (tL_error != null) {
@@ -5803,11 +5803,11 @@ public static void h0(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.T
 
 
 public static void j(org.telegram.ui.web.BotWebViewContainer p0, boolean p1, java.lang.String p2) {
-        p0.lambda$evaluateJs$3(p1, p2);
+        p0.opex_lambda$evaluateJs$3(p1, p2);
     }
 
 
-    public /* synthetic */ void lambda$evaluateJs$3(boolean z, String str) {
+    public /* synthetic */ void opex_lambda$evaluateJs$3(boolean z, String str) {
         if (z) {
             checkCreateWebView();
         }
@@ -5820,22 +5820,22 @@ public static void j(org.telegram.ui.web.BotWebViewContainer p0, boolean p1, jav
 
 
 public static void c(java.io.File p0, int[] p1, org.telegram.ui.Opexgram.p20 p2) {
-        org.telegram.ui.web.BotWebViewContainer.lambda$onEventReceived$36(p0, p1, p2);
+        org.telegram.ui.web.BotWebViewContainer.opex_lambda$onEventReceived$36(p0, p1, p2);
     }
 
 
 public static void u(org.telegram.ui.Opexgram.n01 p0, org.telegram.ui.web.BotWebViewContainer p1, java.lang.String[] p2) {
-        p1.lambda$runWithPermissions$0(p0, p2);
+        p1.opex_lambda$runWithPermissions$0(p0, p2);
     }
 
 
-    public static /* synthetic */ void lambda$onEventReceived$36(File file, int[] iArr, Runnable runnable) {
+    public static /* synthetic */ void opex_lambda$onEventReceived$36(File file, int[] iArr, Runnable runnable) {
         AnimatedFileNative.getVideoInfo(file.getAbsolutePath(), iArr, 0L);
         AndroidUtilities.runOnUIThread(runnable);
     }
 
 
-    public /* synthetic */ void lambda$runWithPermissions$0(n01 n01Var, String[] strArr) {
+    public /* synthetic */ void opex_lambda$runWithPermissions$0(n01 n01Var, String[] strArr) {
         n01Var.accept(Boolean.valueOf(checkPermissions(strArr)));
     }
 

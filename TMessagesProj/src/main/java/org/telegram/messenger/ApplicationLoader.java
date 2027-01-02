@@ -881,13 +881,13 @@ public class ApplicationLoader extends Application {
     }
 
 
-        public static /* synthetic */ void lambda$postInitApplication$0() {
+        public static /* synthetic */ void opex_lambda$postInitApplication$0() {
         WidgetSandboxSession.prewarmEngine(applicationContext);
         DictationLid.ensureOnStartup(applicationContext);
     }
 
 
-        public static /* synthetic */ void lambda$initPushServices$4() {
+        public static /* synthetic */ void opex_lambda$initPushServices$4() {
         if (getPushProvider().hasServices()) {
             getPushProvider().onRequestPushToken();
             return;
@@ -900,12 +900,12 @@ public class ApplicationLoader extends Application {
     }
 
 
-        public static /* synthetic */ void lambda$postInitApplication$1() {
+        public static /* synthetic */ void opex_lambda$postInitApplication$1() {
         Utilities.globalQueue.postRunnable(new q7((byte) 8));
     }
 
 
-        public static /* synthetic */ void lambda$new$3() {
+        public static /* synthetic */ void opex_lambda$new$3() {
         AndroidUtilities.runOnUIThread(new q7((byte) 9));
     }
 }

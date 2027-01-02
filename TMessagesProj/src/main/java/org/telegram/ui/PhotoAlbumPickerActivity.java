@@ -650,35 +650,35 @@ public class PhotoAlbumPickerActivity extends BaseFragment implements Notificati
         picker.loading = false;
     }
 
-    public static /* synthetic */ boolean lambda$createView$1(View view, MotionEvent event) {
+    public static /* synthetic */ boolean opex_lambda$createView$1(View view, MotionEvent event) {
         return true;
     }
 
-    public static /* synthetic */ boolean lambda$createView$2(View view, MotionEvent event) {
+    public static /* synthetic */ boolean opex_lambda$createView$2(View view, MotionEvent event) {
         return true;
     }
 
-    public /* synthetic */ void lambda$createView$3(boolean notify, int scheduleDate, int scheduleRepeatPeriod) {
+    public /* synthetic */ void opex_lambda$createView$3(boolean notify, int scheduleDate, int scheduleRepeatPeriod) {
         sendSelectedPhotos(selectedPhotos, selectedPhotosOrder, notify, scheduleDate);
         finishFragment();
     }
 
-    public /* synthetic */ void lambda$createView$5(KeyEvent event) {
+    public /* synthetic */ void opex_lambda$createView$5(KeyEvent event) {
         if (event.getKeyCode() == KeyEvent.KEYCODE_BACK && event.getRepeatCount() == 0 && sendPopupWindow != null && sendPopupWindow.isShowing()) {
             sendPopupWindow.dismiss();
         }
     }
 
-    public /* synthetic */ void lambda$createView$6(boolean notify, int scheduleDate, int scheduleRepeatPeriod) {
+    public /* synthetic */ void opex_lambda$createView$6(boolean notify, int scheduleDate, int scheduleRepeatPeriod) {
         sendSelectedPhotos(selectedPhotos, selectedPhotosOrder, notify, scheduleDate);
         finishFragment();
     }
 
-    public /* synthetic */ boolean lambda$onFragmentCreate$0(MediaController.PhotoEntry photoEntry) {
+    public /* synthetic */ boolean opex_lambda$onFragmentCreate$0(MediaController.PhotoEntry photoEntry) {
         return selectedPhotos.containsValue(photoEntry);
     }
 
-    public static /* synthetic */ boolean lambda$onGalleryUpdate$9(PhotoAlbumPickerActivity picker, MediaController.PhotoEntry photoEntry) {
+    public static /* synthetic */ boolean opex_lambda$onGalleryUpdate$9(PhotoAlbumPickerActivity picker, MediaController.PhotoEntry photoEntry) {
         return picker.selectedPhotos.containsValue(photoEntry);
     }
 
@@ -988,7 +988,7 @@ public class PhotoAlbumPickerActivity extends BaseFragment implements Notificati
     }
 
 
-        public /* synthetic */ void lambda$createView$4(View view) {
+        public /* synthetic */ void opex_lambda$createView$4(View view) {
         ChatActivity chatActivity = this.chatActivity;
         if (chatActivity != null && chatActivity.isInScheduleMode()) {
             AlertsCreator.createScheduleDatePickerDialog(getParentActivity(), this.chatActivity.getDialogId(), new dv4(this, (byte) 3));
@@ -999,7 +999,7 @@ public class PhotoAlbumPickerActivity extends BaseFragment implements Notificati
     }
 
 
-    public /* synthetic */ boolean lambda$createView$8(View view) {
+    public /* synthetic */ boolean opex_lambda$createView$8(View view) {
         ChatActivity chatActivity = this.chatActivity;
         if (chatActivity != null && this.maxSelectedPhotos != 1) {
             chatActivity.getCurrentChat();
@@ -1076,11 +1076,11 @@ public class PhotoAlbumPickerActivity extends BaseFragment implements Notificati
 
 
 public static boolean h(android.view.View p0, android.view.MotionEvent p1) {
-        return org.telegram.ui.PhotoAlbumPickerActivity.lambda$createView$2(p0, p1);
+        return org.telegram.ui.PhotoAlbumPickerActivity.opex_lambda$createView$2(p0, p1);
     }
 
 
 public static boolean j(android.view.View p0, android.view.MotionEvent p1) {
-        return org.telegram.ui.PhotoAlbumPickerActivity.lambda$createView$1(p0, p1);
+        return org.telegram.ui.PhotoAlbumPickerActivity.opex_lambda$createView$1(p0, p1);
     }
 }

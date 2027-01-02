@@ -206,11 +206,11 @@ public class CommunityAddOptionsSheet extends BottomSheetWithRecyclerListView {
 
 
 public static void l0(org.telegram.ui.community.sheet.CommunityAddOptionsSheet p0, org.telegram.messenger.Utilities.Callback p1, boolean p2) {
-        p0.lambda$apply$2(p1, p2);
+        p0.opex_lambda$apply$2(p1, p2);
     }
 
 
-    public /* synthetic */ void lambda$apply$2(Utilities.Callback callback, boolean z) {
+    public /* synthetic */ void opex_lambda$apply$2(Utilities.Callback callback, boolean z) {
         apply(callback, z, false);
     }
 }

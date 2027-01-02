@@ -63,7 +63,7 @@ public final /* synthetic */ class k0 implements Utilities.Callback {
         Object obj3 = this.b;
         switch (b) {
             case 0:
-                ((AIEditorAlert.Tabs.Tab) obj3).lambda$set$0((String) obj2, (TLRPC.TL_messages_stickerSet) obj);
+                ((AIEditorAlert.Tabs.Tab) obj3).opex_lambda$set$0((String) obj2, (TLRPC.TL_messages_stickerSet) obj);
                 break;
             case 1:
                 ArticleViewer.b0((ArticleViewer) obj3, (Activity) obj2, (Integer) obj);
@@ -78,7 +78,7 @@ public final /* synthetic */ class k0 implements Utilities.Callback {
                 BotLocation.b((BotLocation) obj3, (Runnable) obj2, (int[]) obj);
                 break;
             case 5:
-                BotShareSheet.lambda$share$3((File[]) obj3, (m10) obj2, (File) obj);
+                BotShareSheet.opex_lambda$share$3((File[]) obj3, (m10) obj2, (File) obj);
                 break;
             case 6:
                 BusinessLinksActivity.k((View) obj3, (EditTextBoldCursor) obj2, (Runnable) obj);
@@ -87,7 +87,7 @@ public final /* synthetic */ class k0 implements Utilities.Callback {
                 CaptionsController.a((CaptionsController) obj3, (CaptionsView) obj2, (Boolean) obj);
                 break;
             case 8:
-                ChannelBoostsController.lambda$userCanBoostChannel$3((ChannelBoostsController.CanApplyBoost) obj3, (Utilities.Callback) obj2, (TLRPC.TL_error) obj);
+                ChannelBoostsController.opex_lambda$userCanBoostChannel$3((ChannelBoostsController.CanApplyBoost) obj3, (Utilities.Callback) obj2, (TLRPC.TL_error) obj);
                 break;
             case Instance.NET_TYPE_OTHER_LOW_SPEED /* 9 */:
                 ChannelColorActivity.x((ChannelColorActivity) obj3, (TLRPC.Chat) obj2, (TL_stories.TL_premium_boostsStatus) obj);
@@ -114,13 +114,13 @@ public final /* synthetic */ class k0 implements Utilities.Callback {
                 ChatActivity.C8((ChatActivity) obj3, (zc0) obj2, (Boolean) obj);
                 break;
             case VoIPService.STATE_BUSY /* 17 */:
-                ((ChatActivityEnterView) obj3).lambda$openAiEditorFor$68((Utilities.Callback) obj2, (CharSequence) obj);
+                ((ChatActivityEnterView) obj3).opex_lambda$openAiEditorFor$68((Utilities.Callback) obj2, (CharSequence) obj);
                 break;
             case 18:
-                ((ChatAttachAlert) obj3).lambda$new$28((ChatActivity) obj2, (MessageSuggestionParams) obj);
+                ((ChatAttachAlert) obj3).opex_lambda$new$28((ChatActivity) obj2, (MessageSuggestionParams) obj);
                 break;
             case 19:
-                ((ChatAttachAlertAudioLayout) obj3).lambda$searchGlobal$7((MessagesController) obj2, (Long) obj);
+                ((ChatAttachAlertAudioLayout) obj3).opex_lambda$searchGlobal$7((MessagesController) obj2, (Long) obj);
                 break;
             case 20:
                 ChatAttachAlertQuickRepliesLayout.d((ChatAttachAlertQuickRepliesLayout) obj3, (QuickRepliesController.QuickReply) obj2, (Long) obj);
@@ -147,7 +147,7 @@ public final /* synthetic */ class k0 implements Utilities.Callback {
                 DialogsActivity.S2((DialogsActivity) obj3, (Activity) obj2, (Boolean) obj);
                 break;
             default:
-                ((FolderBottomSheet) obj3).lambda$onJoinButtonClicked$11((ArrayList) obj2, (BaseFragment) obj);
+                ((FolderBottomSheet) obj3).opex_lambda$onJoinButtonClicked$11((ArrayList) obj2, (BaseFragment) obj);
                 break;
         }
     }

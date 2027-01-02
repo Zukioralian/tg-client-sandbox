@@ -1105,7 +1105,7 @@ public class ScrollSlidingTabStrip extends HorizontalScrollView {
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$checkLongPress$6(ValueAnimator valueAnimator) {
+    public /* synthetic */ void opex_lambda$checkLongPress$6(ValueAnimator valueAnimator) {
         this.draggingViewOutProgress = ((Float) valueAnimator.getAnimatedValue()).floatValue();
         invalidateOverlays();
     }

@@ -416,11 +416,11 @@ public class StoryContainsEmojiButton extends View implements Theme.Colorable {
 
 
 public static void b(org.telegram.ui.Stories.StoryContainsEmojiButton p0, org.telegram.tgnet.TLObject p1, java.lang.Object p2, java.util.ArrayList p3, boolean[] p4, int p5) {
-        p0.lambda$load$1(p1, p2, p3, p4, p5);
+        p0.opex_lambda$load$1(p1, p2, p3, p4, p5);
     }
 
 
-    public /* synthetic */ void lambda$load$1(TLObject tLObject, Object obj, ArrayList arrayList, boolean[] zArr, int i) {
+    public /* synthetic */ void opex_lambda$load$1(TLObject tLObject, Object obj, ArrayList arrayList, boolean[] zArr, int i) {
         if (tLObject instanceof Vector) {
             Vector<TLRPC.StickerSetCovered> vector = (Vector) tLObject;
             this.vector = vector;

@@ -410,7 +410,7 @@ public class VideoCapturerDevice {
     private static native CapturerObserver nativeGetJavaVideoCapturerObserver(long ptr);
 
 
-        public /* synthetic */ void lambda$new$0(boolean z) {
+        public /* synthetic */ void opex_lambda$new$0(boolean z) {
         if (eglBase == null) {
             eglBase = EglBase.create(null, EglBase.CONFIG_PLAIN);
         }
@@ -423,16 +423,16 @@ public class VideoCapturerDevice {
 
 
 public static void g(org.telegram.messenger.voip.VideoCapturerDevice p0, long p1, java.lang.String p2) {
-        p0.lambda$init$5(p1, p2);
+        p0.opex_lambda$init$5(p1, p2);
     }
 
 
 public static void f(org.telegram.messenger.voip.VideoCapturerDevice p0, long p1, android.graphics.Point p2) {
-        p0.lambda$init$2(p1, p2);
+        p0.opex_lambda$init$2(p1, p2);
     }
 
 
-    public /* synthetic */ void lambda$init$5(long j, String str) {
+    public /* synthetic */ void opex_lambda$init$5(long j, String str) {
         if (eglBase != null) {
             this.nativePtr = j;
             if ("screen".equals(str)) {
@@ -498,7 +498,7 @@ public static void f(org.telegram.messenger.voip.VideoCapturerDevice p0, long p1
     }
 
 
-    public /* synthetic */ void lambda$init$2(long j, Point point) {
+    public /* synthetic */ void opex_lambda$init$2(long j, Point point) {
         if (this.videoCapturerSurfaceTextureHelper != null) {
             long j2 = this.nativePtr;
             if (j2 != 0) {

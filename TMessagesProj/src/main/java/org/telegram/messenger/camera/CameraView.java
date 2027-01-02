@@ -3428,14 +3428,14 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
     }
 
 public static void c(org.telegram.messenger.camera.CameraView p0, android.animation.ValueAnimator p1) {
-        p0.lambda$showTexture$6(p1);
+        p0.opex_lambda$showTexture$6(p1);
     }
 
-    public /* synthetic */ void lambda$showTexture$6(ValueAnimator valueAnimator) {
+    public /* synthetic */ void opex_lambda$showTexture$6(ValueAnimator valueAnimator) {
         this.textureView.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
     }
 
-        public /* synthetic */ void lambda$createCamera$11(int i, SurfaceTexture surfaceTexture) {
+        public /* synthetic */ void opex_lambda$createCamera$11(int i, SurfaceTexture surfaceTexture) {
         CameraGLThread cameraGLThread = this.cameraThread;
         if (cameraGLThread != null) {
             if (BuildVars.LOGS_ENABLED) {
@@ -3458,17 +3458,17 @@ public static void c(org.telegram.messenger.camera.CameraView p0, android.animat
         }
     }
 
-        public /* synthetic */ void lambda$createCamera$10(CameraGLThread cameraGLThread, int i) {
+        public /* synthetic */ void opex_lambda$createCamera$10(CameraGLThread cameraGLThread, int i) {
         cameraGLThread.setCurrentSession(this.cameraSession[i], i);
     }
 
 
 public static void d(org.telegram.messenger.camera.CameraView p0, int p1, org.telegram.messenger.camera.CameraSession p2, org.telegram.messenger.camera.CameraView.CameraGLThread p3) {
-        p0.lambda$createCamera$9(p1, p2, p3);
+        p0.opex_lambda$createCamera$9(p1, p2, p3);
     }
 
 
-    public /* synthetic */ void lambda$createCamera$9(int i, CameraSession cameraSession, CameraGLThread cameraGLThread) {
+    public /* synthetic */ void opex_lambda$createCamera$9(int i, CameraSession cameraSession, CameraGLThread cameraGLThread) {
         if (this.cameraSession[i] != null) {
             if (BuildVars.LOGS_ENABLED) {
                 FileLog.d("CameraView camera initied " + i);

@@ -74,61 +74,61 @@ public final /* synthetic */ class y5 implements View.OnClickListener {
                 ActiveAuctionsSheet.m0((ActiveAuctionsSheet) obj4, (Context) obj3, (Theme.ResourcesProvider) obj, (GiftAuctionController.Auction) obj2, view);
                 break;
             case 1:
-                AlertsCreator.lambda$createSoundFrequencyPickerDialog$188((NumberPicker) obj4, (NumberPicker) obj3, (AlertsCreator.SoundFrequencyDelegate) obj, (BottomSheet.Builder) obj2, view);
+                AlertsCreator.opex_lambda$createSoundFrequencyPickerDialog$188((NumberPicker) obj4, (NumberPicker) obj3, (AlertsCreator.SoundFrequencyDelegate) obj, (BottomSheet.Builder) obj2, view);
                 break;
             case 2:
-                ((BotAdView) obj4).lambda$set$3((ChatActivity) obj3, (MessageObject) obj, (String) obj2, view);
+                ((BotAdView) obj4).opex_lambda$set$3((ChatActivity) obj3, (MessageObject) obj, (String) obj2, view);
                 break;
             case 3:
-                BotStorage.lambda$showChooseStorage$2((String[]) obj4, (BotStorage.StorageConfig) obj3, (ArrayList) obj, (ButtonWithCounterView) obj2, view);
+                BotStorage.opex_lambda$showChooseStorage$2((String[]) obj4, (BotStorage.StorageConfig) obj3, (ArrayList) obj, (ButtonWithCounterView) obj2, view);
                 break;
             case 4:
-                BotStorage.lambda$showChooseStorage$3((boolean[]) obj4, (Utilities.Callback) obj3, (String[]) obj, (BottomSheet) obj2, view);
+                BotStorage.opex_lambda$showChooseStorage$3((boolean[]) obj4, (Utilities.Callback) obj3, (String[]) obj, (BottomSheet) obj2, view);
                 break;
             case 5:
-                CallLogActivity.lambda$showCallLinkSheet$29((BottomSheet) obj4, (Theme.ResourcesProvider) obj, (ImageView) obj3, (uj) obj2, view);
+                CallLogActivity.opex_lambda$showCallLinkSheet$29((BottomSheet) obj4, (Theme.ResourcesProvider) obj, (ImageView) obj3, (uj) obj2, view);
                 break;
             case 6:
-                ((ChatActivityEnterView) obj4).lambda$setEditingMessageObject$113((ArrayList) obj3, (MessagePreviewView.ToggleButton) obj, (MessageSendPreview) obj2, view);
+                ((ChatActivityEnterView) obj4).opex_lambda$setEditingMessageObject$113((ArrayList) obj3, (MessagePreviewView.ToggleButton) obj, (MessageSendPreview) obj2, view);
                 break;
             case 7:
-                ((ChatActivityEnterView) obj4).lambda$setEditingMessageObject$114((MessageObject.GroupedMessages) obj3, (MessageObject) obj, (MessageSendPreview) obj2, view);
+                ((ChatActivityEnterView) obj4).opex_lambda$setEditingMessageObject$114((MessageObject.GroupedMessages) obj3, (MessageObject) obj, (MessageSendPreview) obj2, view);
                 break;
             case 8:
-                ((ChatAttachAlert) obj4).lambda$new$33((Context) obj3, (ActionBarMenuSubItem) obj2, (Theme.ResourcesProvider) obj, view);
+                ((ChatAttachAlert) obj4).opex_lambda$new$33((Context) obj3, (ActionBarMenuSubItem) obj2, (Theme.ResourcesProvider) obj, view);
                 break;
             case 9:
-                ((LinkActionView) obj4).lambda$new$9((Context) obj3, (BottomSheet) obj, (BaseFragment) obj2, view);
+                ((LinkActionView) obj4).opex_lambda$new$9((Context) obj3, (BottomSheet) obj, (BaseFragment) obj2, view);
                 break;
             case 10:
-                ((LoginActivity.LoginPayView) obj4).lambda$setParams$2((String) obj3, (String) obj, (String) obj2, view);
+                ((LoginActivity.LoginPayView) obj4).opex_lambda$setParams$2((String) obj3, (String) obj, (String) obj2, view);
                 break;
             case 11:
-                NewsLanguageMenu.lambda$addItem$5((String) obj4, (String) obj3, (HashSet) obj, (i80) obj2, view);
+                NewsLanguageMenu.opex_lambda$addItem$5((String) obj4, (String) obj3, (HashSet) obj, (i80) obj2, view);
                 break;
             case 12:
-                ((PaintView) obj4).lambda$new$12((Context) obj3, (Bitmap) obj, (PersistColorPalette) obj2, view);
+                ((PaintView) obj4).opex_lambda$new$12((Context) obj3, (Bitmap) obj, (PersistColorPalette) obj2, view);
                 break;
             case 13:
-                ((ProfileActivity) obj4).lambda$updateProfileData$117((TLRPC.EmojiStatus) obj3, (TLRPC.User) obj, (SimpleTextView) obj2, view);
+                ((ProfileActivity) obj4).opex_lambda$updateProfileData$117((TLRPC.EmojiStatus) obj3, (TLRPC.User) obj, (SimpleTextView) obj2, view);
                 break;
             case 14:
-                ((ProfileGiftsContainer.UnpinSheet) obj4).lambda$new$2((StarsController.GiftsList) obj3, (TL_stars.SavedStarGift) obj, (Utilities.Callback0Return) obj2, view);
+                ((ProfileGiftsContainer.UnpinSheet) obj4).opex_lambda$new$2((StarsController.GiftsList) obj3, (TL_stars.SavedStarGift) obj, (Utilities.Callback0Return) obj2, view);
                 break;
             case 15:
-                ((RevenueSharingAdsInfoBottomSheet) obj4).lambda$new$1((Utilities.Callback) obj3, (Theme.ResourcesProvider) obj, (ImageView) obj2, view);
+                ((RevenueSharingAdsInfoBottomSheet) obj4).opex_lambda$new$1((Utilities.Callback) obj3, (Theme.ResourcesProvider) obj, (ImageView) obj2, view);
                 break;
             case 16:
-                ((VideoAds) obj4).lambda$show$7((ItemOptions) obj, (TLRPC.TL_sponsoredMessage) obj2, (Context) obj3, view);
+                ((VideoAds) obj4).opex_lambda$show$7((ItemOptions) obj, (TLRPC.TL_sponsoredMessage) obj2, (Context) obj3, view);
                 break;
             case 17:
-                WalletKeysBackupFragment.lambda$showRecoveryPhraseAlert$5((Context) obj3, (Theme.ResourcesProvider) obj, (Runnable) obj4, (BottomSheet) obj2, view);
+                WalletKeysBackupFragment.opex_lambda$showRecoveryPhraseAlert$5((Context) obj3, (Theme.ResourcesProvider) obj, (Runnable) obj4, (BottomSheet) obj2, view);
                 break;
             case Maneuver.TYPE_ON_RAMP_SHARP_RIGHT /* 18 */:
-                ((WalletRecipientView) obj4).lambda$new$2((Theme.ResourcesProvider) obj, (Runnable) obj3, (Runnable) obj2, view);
+                ((WalletRecipientView) obj4).opex_lambda$new$2((Theme.ResourcesProvider) obj, (Runnable) obj3, (Runnable) obj2, view);
                 break;
             default:
-                WalletTonConnectSessionsFragment.lambda$openSessionSheet$3((ButtonWithCounterView) obj4, (Utilities.Callback) obj3, (NewBottomSheet) obj2, (Theme.ResourcesProvider) obj, view);
+                WalletTonConnectSessionsFragment.opex_lambda$openSessionSheet$3((ButtonWithCounterView) obj4, (Utilities.Callback) obj3, (NewBottomSheet) obj2, (Theme.ResourcesProvider) obj, view);
                 break;
         }
     }

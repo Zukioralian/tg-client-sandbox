@@ -419,6 +419,6 @@ public class UnconfirmedAuthHintCell extends FrameLayout implements Theme.Colora
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$set$1(ArrayList arrayList) {
+    public static /* synthetic */ void opex_lambda$set$1(ArrayList arrayList) {
     }
 }

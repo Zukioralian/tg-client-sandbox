@@ -8,6 +8,7 @@ public final class m15 {
     public final vg5 b;
 
     public m15(JSONObject jSONObject) {
+        try {
         jSONObject.optString("basePlanId");
         jSONObject.optString("offerId").getClass();
         this.a = jSONObject.getString("offerIdToken");
@@ -41,5 +42,7 @@ public final class m15 {
                 arrayList.add(optJSONArray.getString(i));
             }
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 }

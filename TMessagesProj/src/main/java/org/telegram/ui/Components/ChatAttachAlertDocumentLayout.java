@@ -1024,7 +1024,7 @@ public class ChatAttachAlertDocumentLayout extends ChatAttachAlert.AttachAlertLa
                         if (duration > MessagesController.getInstance(UserConfig.selectedAccount).config.ringtoneDurationMax.get() * 1000 || fileSize > MessagesController.getInstance(UserConfig.selectedAccount).config.ringtoneSizeMax.get() || (!TextUtils.isEmpty(mimeType) && !("audio/mpeg".equals(mimeType) || !"audio/mpeg4".equals(mimeType)))) {
                             continue;
                         }
-                        
+
                         ListItem item = new ListItem();
                         item.title = file.getName();
                         item.file = file;
@@ -2365,19 +2365,19 @@ public class ChatAttachAlertDocumentLayout extends ChatAttachAlert.AttachAlertLa
             position[0] = 0;
             position[1] = 0;
         }
-    
+
 
 public static void d(org.telegram.ui.Components.ChatAttachAlertDocumentLayout.SearchAdapter p0, java.lang.String p1, boolean p2, java.util.ArrayList p3) {
-        p0.lambda$search$0(p1, p2, p3);
+        p0.opex_lambda$search$0(p1, p2, p3);
     }
 
 
 public static void g(org.telegram.ui.Components.ChatAttachAlertDocumentLayout.SearchAdapter p0, java.lang.String p1) {
-        p0.lambda$search$1(p1);
+        p0.opex_lambda$search$1(p1);
     }
 
 
-        public /* synthetic */ void lambda$search$0(String str, boolean z, ArrayList arrayList) {
+        public /* synthetic */ void opex_lambda$search$0(String str, boolean z, ArrayList arrayList) {
             String lowerCase = str.trim().toLowerCase();
             if (lowerCase.length() == 0) {
                 updateSearchResults(new ArrayList<>(), str);
@@ -2418,7 +2418,7 @@ public static void g(org.telegram.ui.Components.ChatAttachAlertDocumentLayout.Se
         }
 
 
-        public /* synthetic */ void lambda$search$1(String str) {
+        public /* synthetic */ void opex_lambda$search$1(String str) {
             ArrayList arrayList = new ArrayList(ChatAttachAlertDocumentLayout.this.listAdapter.items);
             if (ChatAttachAlertDocumentLayout.this.listAdapter.history.isEmpty()) {
                 arrayList.addAll(0, ChatAttachAlertDocumentLayout.this.listAdapter.recentItems);

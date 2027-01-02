@@ -18,10 +18,10 @@ public final /* synthetic */ class r82 implements OnCompleteListener {
         n01 n01Var = this.b;
         switch (b) {
             case 0:
-                GoogleLocationProvider.lambda$getLastLocation$0(n01Var, task);
+                GoogleLocationProvider.opex_lambda$getLastLocation$0(n01Var, task);
                 break;
             default:
-                GoogleLocationProvider.lambda$checkLocationSettings$1(n01Var, task);
+                GoogleLocationProvider.opex_lambda$checkLocationSettings$1(n01Var, task);
                 break;
         }
     }

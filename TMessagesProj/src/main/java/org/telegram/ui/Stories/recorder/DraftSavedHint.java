@@ -135,11 +135,11 @@ public class DraftSavedHint extends View {
 
 
 public static void a(org.telegram.ui.Stories.recorder.DraftSavedHint p0) {
-        p0.lambda$show$0();
+        p0.opex_lambda$show$0();
     }
 
 
-    public /* synthetic */ void lambda$show$0() {
+    public /* synthetic */ void opex_lambda$show$0() {
         hide(true);
     }
 }

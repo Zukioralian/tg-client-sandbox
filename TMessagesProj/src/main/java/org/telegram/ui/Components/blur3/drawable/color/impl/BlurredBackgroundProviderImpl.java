@@ -476,117 +476,117 @@ public class BlurredBackgroundProviderImpl {
 
 
 public static int d(org.telegram.ui.ActionBar.Theme.ResourcesProvider p0, boolean p1) {
-        return org.telegram.ui.Components.blur3.drawable.color.impl.BlurredBackgroundProviderImpl.lambda$hint$20(p0, p1);
+        return org.telegram.ui.Components.blur3.drawable.color.impl.BlurredBackgroundProviderImpl.opex_lambda$hint$20(p0, p1);
     }
 
 
 public static int r(org.telegram.ui.ActionBar.Theme.ResourcesProvider p0, boolean p1) {
-        return org.telegram.ui.Components.blur3.drawable.color.impl.BlurredBackgroundProviderImpl.lambda$frostedSheet$16(p0, p1);
+        return org.telegram.ui.Components.blur3.drawable.color.impl.BlurredBackgroundProviderImpl.opex_lambda$frostedSheet$16(p0, p1);
     }
 
 
 public static int b(org.telegram.ui.ActionBar.Theme.ResourcesProvider p0, boolean p1) {
-        return org.telegram.ui.Components.blur3.drawable.color.impl.BlurredBackgroundProviderImpl.lambda$counterMini$8(p0, p1);
+        return org.telegram.ui.Components.blur3.drawable.color.impl.BlurredBackgroundProviderImpl.opex_lambda$counterMini$8(p0, p1);
     }
 
 
 public static int e(org.telegram.ui.ActionBar.Theme.ResourcesProvider p0, boolean p1) {
-        return org.telegram.ui.Components.blur3.drawable.color.impl.BlurredBackgroundProviderImpl.lambda$photoViewer$22(p0, p1);
+        return org.telegram.ui.Components.blur3.drawable.color.impl.BlurredBackgroundProviderImpl.opex_lambda$photoViewer$22(p0, p1);
     }
 
 
 public static int k(org.telegram.ui.ActionBar.Theme.ResourcesProvider p0, boolean p1) {
-        return org.telegram.ui.Components.blur3.drawable.color.impl.BlurredBackgroundProviderImpl.lambda$emojiViewButton$7(p0, p1);
+        return org.telegram.ui.Components.blur3.drawable.color.impl.BlurredBackgroundProviderImpl.opex_lambda$emojiViewButton$7(p0, p1);
     }
 
 
 public static int s(org.telegram.ui.ActionBar.Theme.ResourcesProvider p0, boolean p1) {
-        return org.telegram.ui.Components.blur3.drawable.color.impl.BlurredBackgroundProviderImpl.lambda$messageMenuBackground$9(p0, p1);
+        return org.telegram.ui.Components.blur3.drawable.color.impl.BlurredBackgroundProviderImpl.opex_lambda$messageMenuBackground$9(p0, p1);
     }
 
 
 public static int i(org.telegram.ui.ActionBar.Theme.ResourcesProvider p0, boolean p1) {
-        return org.telegram.ui.Components.blur3.drawable.color.impl.BlurredBackgroundProviderImpl.lambda$searchFloatingDate$12(p0, p1);
+        return org.telegram.ui.Components.blur3.drawable.color.impl.BlurredBackgroundProviderImpl.opex_lambda$searchFloatingDate$12(p0, p1);
     }
 
 
 public static int c(org.telegram.ui.ActionBar.Theme.ResourcesProvider p0, boolean p1) {
-        return org.telegram.ui.Components.blur3.drawable.color.impl.BlurredBackgroundProviderImpl.lambda$topPanel$4(p0, p1);
+        return org.telegram.ui.Components.blur3.drawable.color.impl.BlurredBackgroundProviderImpl.opex_lambda$topPanel$4(p0, p1);
     }
 
 
 public static int u(org.telegram.ui.ActionBar.Theme.ResourcesProvider p0, boolean p1) {
-        return org.telegram.ui.Components.blur3.drawable.color.impl.BlurredBackgroundProviderImpl.lambda$scrimMenuBackground$10(p0, p1);
+        return org.telegram.ui.Components.blur3.drawable.color.impl.BlurredBackgroundProviderImpl.opex_lambda$scrimMenuBackground$10(p0, p1);
     }
 
 
 public static int m(org.telegram.ui.ActionBar.Theme.ResourcesProvider p0, boolean p1) {
-        return org.telegram.ui.Components.blur3.drawable.color.impl.BlurredBackgroundProviderImpl.lambda$simpleActionBar$15(p0, p1);
+        return org.telegram.ui.Components.blur3.drawable.color.impl.BlurredBackgroundProviderImpl.opex_lambda$simpleActionBar$15(p0, p1);
     }
 
 
 public static int t(org.telegram.ui.ActionBar.Theme.ResourcesProvider p0, boolean p1) {
-        return org.telegram.ui.Components.blur3.drawable.color.impl.BlurredBackgroundProviderImpl.lambda$topPanelTabs$5(p0, p1);
+        return org.telegram.ui.Components.blur3.drawable.color.impl.BlurredBackgroundProviderImpl.opex_lambda$topPanelTabs$5(p0, p1);
     }
 
 
 public static int j(org.telegram.ui.ActionBar.Theme.ResourcesProvider p0, boolean p1) {
-        return org.telegram.ui.Components.blur3.drawable.color.impl.BlurredBackgroundProviderImpl.lambda$inputFieldShareAlert$21(p0, p1);
+        return org.telegram.ui.Components.blur3.drawable.color.impl.BlurredBackgroundProviderImpl.opex_lambda$inputFieldShareAlert$21(p0, p1);
     }
 
 
 public static int h(org.telegram.ui.ActionBar.Theme.ResourcesProvider p0, boolean p1) {
-        return org.telegram.ui.Components.blur3.drawable.color.impl.BlurredBackgroundProviderImpl.lambda$attachMenuSearch$11(p0, p1);
+        return org.telegram.ui.Components.blur3.drawable.color.impl.BlurredBackgroundProviderImpl.opex_lambda$attachMenuSearch$11(p0, p1);
     }
 
 
 public static int l(org.telegram.ui.ActionBar.Theme.ResourcesProvider p0, boolean p1) {
-        return org.telegram.ui.Components.blur3.drawable.color.impl.BlurredBackgroundProviderImpl.lambda$tabsPanelNoShadow$6(p0, p1);
+        return org.telegram.ui.Components.blur3.drawable.color.impl.BlurredBackgroundProviderImpl.opex_lambda$tabsPanelNoShadow$6(p0, p1);
     }
 
 
 public static int x(org.telegram.ui.ActionBar.Theme.ResourcesProvider p0, boolean p1) {
-        return org.telegram.ui.Components.blur3.drawable.color.impl.BlurredBackgroundProviderImpl.lambda$mainTabs$0(p0, p1);
+        return org.telegram.ui.Components.blur3.drawable.color.impl.BlurredBackgroundProviderImpl.opex_lambda$mainTabs$0(p0, p1);
     }
 
 
 public static int y(org.telegram.ui.ActionBar.Theme.ResourcesProvider p0, boolean p1) {
-        return org.telegram.ui.Components.blur3.drawable.color.impl.BlurredBackgroundProviderImpl.lambda$mainNavigationFloating$1(p0, p1);
+        return org.telegram.ui.Components.blur3.drawable.color.impl.BlurredBackgroundProviderImpl.opex_lambda$mainNavigationFloating$1(p0, p1);
     }
 
 
 public static int q(org.telegram.ui.ActionBar.Theme.ResourcesProvider p0, boolean p1) {
-        return org.telegram.ui.Components.blur3.drawable.color.impl.BlurredBackgroundProviderImpl.lambda$bulletin$19(p0, p1);
+        return org.telegram.ui.Components.blur3.drawable.color.impl.BlurredBackgroundProviderImpl.opex_lambda$bulletin$19(p0, p1);
     }
 
 
-    public static /* synthetic */ int lambda$hint$20(Theme.ResourcesProvider resourcesProvider, boolean z) {
+    public static /* synthetic */ int opex_lambda$hint$20(Theme.ResourcesProvider resourcesProvider, boolean z) {
         return z ? Theme.multAlpha(-15658735, 0.9f) : solveSrcColor(Theme.getColor(Theme.key_windowBackgroundWhite, resourcesProvider), -14145496, LiteMode.isEnabled(262144) ? 0.82f : 0.76f);
     }
 
 
-    public static /* synthetic */ int lambda$frostedSheet$16(Theme.ResourcesProvider resourcesProvider, boolean z) {
+    public static /* synthetic */ int opex_lambda$frostedSheet$16(Theme.ResourcesProvider resourcesProvider, boolean z) {
         return Theme.multAlpha(Theme.getColor(Theme.key_dialogBackground, resourcesProvider), z ? 0.82f : 0.78f);
     }
 
 
-    public static /* synthetic */ int lambda$counterMini$8(Theme.ResourcesProvider resourcesProvider, boolean z) {
+    public static /* synthetic */ int opex_lambda$counterMini$8(Theme.ResourcesProvider resourcesProvider, boolean z) {
         return Theme.multAlpha(-16777216, 0.075f);
     }
 
 
-    public static /* synthetic */ int lambda$photoViewer$22(Theme.ResourcesProvider resourcesProvider, boolean z) {
+    public static /* synthetic */ int opex_lambda$photoViewer$22(Theme.ResourcesProvider resourcesProvider, boolean z) {
         LiteMode.isEnabled(262144);
         return 0;
     }
 
 
-    public static /* synthetic */ int lambda$emojiViewButton$7(Theme.ResourcesProvider resourcesProvider, boolean z) {
+    public static /* synthetic */ int opex_lambda$emojiViewButton$7(Theme.ResourcesProvider resourcesProvider, boolean z) {
         return Theme.multAlpha(Theme.getColor(Theme.key_windowBackgroundWhite, resourcesProvider), LiteMode.isEnabled(262144) ? 0.85f : 0.76f);
     }
 
 
-    public static /* synthetic */ int lambda$messageMenuBackground$9(Theme.ResourcesProvider resourcesProvider, boolean z) {
+    public static /* synthetic */ int opex_lambda$messageMenuBackground$9(Theme.ResourcesProvider resourcesProvider, boolean z) {
         if (LiteMode.isEnabled(256)) {
             return Theme.multAlpha(Theme.getColor(Theme.key_actionBarDefaultSubmenuBackground), z ? 0.85f : 0.825f);
         }
@@ -594,68 +594,68 @@ public static int q(org.telegram.ui.ActionBar.Theme.ResourcesProvider p0, boolea
     }
 
 
-    public static /* synthetic */ int lambda$searchFloatingDate$12(Theme.ResourcesProvider resourcesProvider, boolean z) {
+    public static /* synthetic */ int opex_lambda$searchFloatingDate$12(Theme.ResourcesProvider resourcesProvider, boolean z) {
         return 855638016;
     }
 
 
-    public static /* synthetic */ int lambda$topPanel$4(Theme.ResourcesProvider resourcesProvider, boolean z) {
+    public static /* synthetic */ int opex_lambda$topPanel$4(Theme.ResourcesProvider resourcesProvider, boolean z) {
         return solveSrcColor(Theme.getColor(Theme.key_windowBackgroundWhite, resourcesProvider), Theme.getColor(Theme.key_glass_targetMainTopPanel, resourcesProvider), LiteMode.isEnabled(262144) ? 0.85f : 0.76f);
     }
 
 
-    public static /* synthetic */ int lambda$scrimMenuBackground$10(Theme.ResourcesProvider resourcesProvider, boolean z) {
+    public static /* synthetic */ int opex_lambda$scrimMenuBackground$10(Theme.ResourcesProvider resourcesProvider, boolean z) {
         return Theme.multAlpha(Theme.getColor(Theme.key_actionBarDefaultSubmenuBackground, resourcesProvider), z ? 0.85f : 0.825f);
     }
 
 
-    public static /* synthetic */ int lambda$simpleActionBar$15(Theme.ResourcesProvider resourcesProvider, boolean z) {
+    public static /* synthetic */ int opex_lambda$simpleActionBar$15(Theme.ResourcesProvider resourcesProvider, boolean z) {
         return solveSrcColor(Theme.getColor(Theme.key_windowBackgroundGray, resourcesProvider), Theme.getColor(Theme.key_windowBackgroundWhite, resourcesProvider), LiteMode.isEnabled(262144) ? 0.85f : 0.8f);
     }
 
 
-    public static /* synthetic */ int lambda$topPanelTabs$5(Theme.ResourcesProvider resourcesProvider, boolean z) {
+    public static /* synthetic */ int opex_lambda$topPanelTabs$5(Theme.ResourcesProvider resourcesProvider, boolean z) {
         return solveSrcColor(Theme.getColor(Theme.key_windowBackgroundWhite, resourcesProvider), Theme.getColor(Theme.key_glass_targetMainTopPanel, resourcesProvider), LiteMode.isEnabled(262144) ? 0.85f : 0.76f);
     }
 
 
-    public static /* synthetic */ int lambda$inputFieldShareAlert$21(Theme.ResourcesProvider resourcesProvider, boolean z) {
+    public static /* synthetic */ int opex_lambda$inputFieldShareAlert$21(Theme.ResourcesProvider resourcesProvider, boolean z) {
         return solveSrcColor(Theme.getColor(Theme.key_windowBackgroundWhite, resourcesProvider), Theme.getColor(Theme.key_chat_messagePanelBackground, resourcesProvider), LiteMode.isEnabled(262144) ? 0.85f : 0.76f);
     }
 
 
-    public static /* synthetic */ int lambda$attachMenuSearch$11(Theme.ResourcesProvider resourcesProvider, boolean z) {
+    public static /* synthetic */ int opex_lambda$attachMenuSearch$11(Theme.ResourcesProvider resourcesProvider, boolean z) {
         return Theme.multAlpha(Theme.getColor(Theme.key_windowBackgroundWhite, resourcesProvider), LiteMode.isEnabled(262144) ? 0.85f : 0.76f);
     }
 
 
-    public static /* synthetic */ int lambda$tabsPanelNoShadow$6(Theme.ResourcesProvider resourcesProvider, boolean z) {
+    public static /* synthetic */ int opex_lambda$tabsPanelNoShadow$6(Theme.ResourcesProvider resourcesProvider, boolean z) {
         return Theme.multAlpha(Theme.getColor(Theme.key_windowBackgroundWhite, resourcesProvider), 0.88f);
     }
 
 
-    public static /* synthetic */ int lambda$mainTabs$0(Theme.ResourcesProvider resourcesProvider, boolean z) {
+    public static /* synthetic */ int opex_lambda$mainTabs$0(Theme.ResourcesProvider resourcesProvider, boolean z) {
         return solveSrcColor(Theme.getColor(Theme.key_windowBackgroundWhite, resourcesProvider), Theme.getColor(Theme.key_glass_targetMainTabs, resourcesProvider), LiteMode.isEnabled(262144) ? 0.85f : 0.76f);
     }
 
 
-    public static int lambda$mainNavigationFloating$1(Theme.ResourcesProvider resourcesProvider, boolean z) {
+    public static int opex_lambda$mainNavigationFloating$1(Theme.ResourcesProvider resourcesProvider, boolean z) {
         int[] iArr = g73.a;
         return cw0.f(0.07f, Theme.getColor(Theme.key_windowBackgroundWhite, resourcesProvider), Theme.getColor(Theme.key_windowBackgroundWhiteBlackText, resourcesProvider));
     }
 
 
-    public static /* synthetic */ int lambda$bulletin$19(Theme.ResourcesProvider resourcesProvider, boolean z) {
+    public static /* synthetic */ int opex_lambda$bulletin$19(Theme.ResourcesProvider resourcesProvider, boolean z) {
         return Theme.multAlpha(Theme.getColor(Theme.key_undo_background, resourcesProvider), LiteMode.isEnabled(262144) ? 0.85f : 0.76f);
     }
 
 
 public static int a(org.telegram.ui.ActionBar.Theme.ResourcesProvider p0, boolean p1) {
-        return org.telegram.ui.Components.blur3.drawable.color.impl.BlurredBackgroundProviderImpl.lambda$mainNavigationHeaderBlur$2(p0, p1);
+        return org.telegram.ui.Components.blur3.drawable.color.impl.BlurredBackgroundProviderImpl.opex_lambda$mainNavigationHeaderBlur$2(p0, p1);
     }
 
 
-    public static /* synthetic */ int lambda$mainNavigationHeaderBlur$2(Theme.ResourcesProvider resourcesProvider, boolean z) {
+    public static /* synthetic */ int opex_lambda$mainNavigationHeaderBlur$2(Theme.ResourcesProvider resourcesProvider, boolean z) {
         return Theme.multAlpha(Theme.getColor(Theme.key_glass_targetMainTabs, resourcesProvider), (z ? 178.0f : 216.0f) / 255.0f);
     }
 }

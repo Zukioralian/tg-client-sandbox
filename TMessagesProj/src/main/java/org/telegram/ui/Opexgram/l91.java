@@ -39,6 +39,7 @@ public final class l91 extends qb6 implements j42 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final Object invokeSuspend(Object obj) {
+        try {
         cz1 cz1Var;
         Object obj2;
         byte b = this.b;
@@ -108,5 +109,9 @@ public final class l91 extends qb6 implements j42 {
         this.b = (byte) 3;
         if (!(cz1Var instanceof wf6)) {
         }
-    }
+
+        return null;
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 }

@@ -87,7 +87,7 @@ public final /* synthetic */ class d7 implements Runnable {
                 DraftsController.a((MessagesStorage) this.c, this.b, (Utilities.Callback) this.d);
                 return;
             case 12:
-                ((FileLoader) this.c).lambda$cancelFileUpload$2(this.b, (String) this.d);
+                ((FileLoader) this.c).opex_lambda$cancelFileUpload$2(this.b, (String) this.d);
                 return;
             case 13:
                 FilterChatlistActivity.h((FilterChatlistActivity) this.c, (FolderBottomSheet.HeaderCell) this.d, this.b);
@@ -99,7 +99,7 @@ public final /* synthetic */ class d7 implements Runnable {
                 GroupCallMiniTextureView.f((GroupCallMiniTextureView) this.c, (GroupCallMiniTextureView) this.d, this.b);
                 return;
             case 16:
-                ((ImageLoader) this.c).lambda$cancelLoadingForImageReceiver$4(this.b, (ImageReceiver) this.d);
+                ((ImageLoader) this.c).opex_lambda$cancelLoadingForImageReceiver$4(this.b, (ImageReceiver) this.d);
                 return;
             case Maneuver.TYPE_ON_RAMP_SHARP_LEFT /* 17 */:
                 LanguageSelectActivity.n((LanguageSelectActivity) this.c, (AlertDialog) this.d, this.b);
@@ -111,31 +111,31 @@ public final /* synthetic */ class d7 implements Runnable {
                 MediaActivity.i((MediaActivity) this.c, (ArrayList) this.d, this.b);
                 return;
             case 20:
-                ((MediaDataController) this.c).lambda$loadBotKeyboard$198((MessagesStorage.TopicKey) this.d, this.b);
+                ((MediaDataController) this.c).opex_lambda$loadBotKeyboard$198((MessagesStorage.TopicKey) this.d, this.b);
                 return;
             case 21:
                 MediaDataController.p0((MediaDataController) this.c, this.b, (ArrayList) this.d);
                 return;
             case 22:
-                ((MessagesController) this.c).lambda$processDialogsUpdate$243(this.b, (TLRPC.messages_Dialogs) this.d);
+                ((MessagesController) this.c).opex_lambda$processDialogsUpdate$243(this.b, (TLRPC.messages_Dialogs) this.d);
                 return;
             case 23:
-                ((MessagesController) this.c).lambda$updateEmojiStatus$36(this.b, (Runnable) this.d);
+                ((MessagesController) this.c).opex_lambda$updateEmojiStatus$36(this.b, (Runnable) this.d);
                 return;
             case Maneuver.TYPE_OFF_RAMP_NORMAL_RIGHT /* 24 */:
-                ((MessagesStorage) this.c).lambda$updateUserInfo$151((TLRPC.UserFull) this.d, this.b);
+                ((MessagesStorage) this.c).opex_lambda$updateUserInfo$151((TLRPC.UserFull) this.d, this.b);
                 return;
             case Maneuver.TYPE_FORK_LEFT /* 25 */:
-                ((MessagesStorage) this.c).lambda$updateChatInfo$155((TLRPC.ChatFull) this.d, this.b);
+                ((MessagesStorage) this.c).opex_lambda$updateChatInfo$155((TLRPC.ChatFull) this.d, this.b);
                 return;
             case Maneuver.TYPE_FORK_RIGHT /* 26 */:
-                ((MessagesStorage) this.c).lambda$putCachedPhoneBook$170((HashMap) this.d, this.b);
+                ((MessagesStorage) this.c).opex_lambda$putCachedPhoneBook$170((HashMap) this.d, this.b);
                 return;
             case Maneuver.TYPE_MERGE_LEFT /* 27 */:
-                ((MessagesStorage) this.c).lambda$updateEncryptedChatSeq$192((TLRPC.EncryptedChat) this.d, this.b);
+                ((MessagesStorage) this.c).opex_lambda$updateEncryptedChatSeq$192((TLRPC.EncryptedChat) this.d, this.b);
                 return;
             case Maneuver.TYPE_MERGE_RIGHT /* 28 */:
-                ((MessagesStorage) this.c).lambda$deleteEphemeralMessages$227((m33) this.d, this.b);
+                ((MessagesStorage) this.c).opex_lambda$deleteEphemeralMessages$227((m33) this.d, this.b);
                 return;
             default:
                 we4 we4Var = (we4) this.c;

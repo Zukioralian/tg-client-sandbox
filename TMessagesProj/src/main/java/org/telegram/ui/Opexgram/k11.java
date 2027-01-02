@@ -29,13 +29,13 @@ public final /* synthetic */ class k11 implements RequestDelegate {
         Object obj = this.c;
         switch (b) {
             case 0:
-                ((ContactsController) obj).lambda$loadContacts$29(j, tLObject, tL_error);
+                ((ContactsController) obj).opex_lambda$loadContacts$29(j, tLObject, tL_error);
                 break;
             case 1:
                 LocationActivity.U((LocationActivity) obj, j, tLObject, tL_error);
                 break;
             case 2:
-                ((LocationController) obj).lambda$loadLiveLocations$26(j, tLObject, tL_error);
+                ((LocationController) obj).opex_lambda$loadLiveLocations$26(j, tLObject, tL_error);
                 break;
             case 3:
                 od4 od4Var = (od4) obj;
@@ -43,19 +43,19 @@ public final /* synthetic */ class k11 implements RequestDelegate {
                 AndroidUtilities.runOnUIThread(new g40((Object) od4Var, (Object) tL_error, (Object) tLObject, this.b, (byte) 24));
                 break;
             case 4:
-                ((SavedMessagesController) obj).lambda$hasSavedMessages$15(j, tLObject, tL_error);
+                ((SavedMessagesController) obj).opex_lambda$hasSavedMessages$15(j, tLObject, tL_error);
                 break;
             case 5:
-                ((SecretChatHelper) obj).lambda$declineSecretChat$20(j, tLObject, tL_error);
+                ((SecretChatHelper) obj).opex_lambda$declineSecretChat$20(j, tLObject, tL_error);
                 break;
             case 6:
-                ((SendMessagesHelper) obj).lambda$sendGame$50(j, tLObject, tL_error);
+                ((SendMessagesHelper) obj).opex_lambda$sendGame$50(j, tLObject, tL_error);
                 break;
             case 7:
                 StoriesController.j((StoriesController) obj, j, tLObject, tL_error);
                 break;
             default:
-                ((TopicsController) obj).lambda$loadTopIcons$20(j, tLObject, tL_error);
+                ((TopicsController) obj).opex_lambda$loadTopIcons$20(j, tLObject, tL_error);
                 break;
         }
     }

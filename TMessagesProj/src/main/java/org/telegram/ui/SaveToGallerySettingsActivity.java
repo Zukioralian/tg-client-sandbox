@@ -734,7 +734,7 @@ public class SaveToGallerySettingsActivity extends BaseFragment {
     }
 
 
-        public /* synthetic */ void lambda$createView$4(ActionBarPopupWindow actionBarPopupWindow, SaveToGallerySettingsHelper.DialogException dialogException, View view) {
+        public /* synthetic */ void opex_lambda$createView$4(ActionBarPopupWindow actionBarPopupWindow, SaveToGallerySettingsHelper.DialogException dialogException, View view) {
         actionBarPopupWindow.dismiss();
         LongSparseArray<SaveToGallerySettingsHelper.DialogException> saveGalleryExceptions = getUserConfig().getSaveGalleryExceptions(this.type);
         saveGalleryExceptions.remove(dialogException.dialogId);
@@ -744,11 +744,11 @@ public class SaveToGallerySettingsActivity extends BaseFragment {
 
 
 public static void i(org.telegram.ui.SaveToGallerySettingsActivity p0) {
-        p0.lambda$createView$1();
+        p0.opex_lambda$createView$1();
     }
 
 
-    public /* synthetic */ void lambda$createView$1() {
+    public /* synthetic */ void opex_lambda$createView$1() {
         this.exceptionsDialogs.clear();
         getUserConfig().updateSaveGalleryExceptions(this.type, this.exceptionsDialogs);
         updateRows();

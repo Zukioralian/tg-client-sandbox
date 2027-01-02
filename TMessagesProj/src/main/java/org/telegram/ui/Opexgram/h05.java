@@ -51,7 +51,7 @@ public final /* synthetic */ class h05 implements Runnable {
             case 2:
                 throw new UnsupportedOperationException();
             case 3:
-                ((RichWidgetBlock) obj).lambda$run$0(z);
+                ((RichWidgetBlock) obj).opex_lambda$run$0(z);
                 break;
             case 4:
                 RtmpStreamPlayer.a((RtmpStreamPlayer) obj, z);
@@ -60,7 +60,7 @@ public final /* synthetic */ class h05 implements Runnable {
                 SearchDownloadsContainer.e((SearchDownloadsContainer) obj, z);
                 break;
             case 6:
-                ((SelectPeerView) obj).lambda$setShowing$0(z);
+                ((SelectPeerView) obj).opex_lambda$setShowing$0(z);
                 break;
             case 7:
                 SizeNotifierFrameLayout.a((SizeNotifierFrameLayout) obj, z);
@@ -69,10 +69,10 @@ public final /* synthetic */ class h05 implements Runnable {
                 SizeNotifierFrameLayoutPhoto.C((SizeNotifierFrameLayoutPhoto) obj, z);
                 break;
             case 9:
-                ((StarGiftPreviewSheet) obj).lambda$updateTranslationHeader$10(z);
+                ((StarGiftPreviewSheet) obj).opex_lambda$updateTranslationHeader$10(z);
                 break;
             case 10:
-                ((StarGiftSheet) obj).lambda$toggleWear$26(z);
+                ((StarGiftSheet) obj).opex_lambda$toggleWear$26(z);
                 break;
             case 11:
                 j53 j53Var = ((e66) ((k95) obj).b).e;
@@ -94,7 +94,7 @@ public final /* synthetic */ class h05 implements Runnable {
                 UserConfig.b((UserConfig) obj, z);
                 break;
             case 15:
-                ((VideoCapturerDevice) obj).lambda$new$0(z);
+                ((VideoCapturerDevice) obj).opex_lambda$new$0(z);
                 break;
             case PeerConnectionFactory.Options.ADAPTER_TYPE_LOOPBACK /* 16 */:
                 throw new UnsupportedOperationException();
@@ -105,10 +105,10 @@ public final /* synthetic */ class h05 implements Runnable {
                 VoipAudioManager.e((AudioManager) obj, z);
                 break;
             case 19:
-                WalletSendSelectSender.lambda$animateRecipientButton$11((View) obj, z);
+                WalletSendSelectSender.opex_lambda$animateRecipientButton$11((View) obj, z);
                 break;
             default:
-                ((WidgetSandboxSession) obj).lambda$engineGone$14(z);
+                ((WidgetSandboxSession) obj).opex_lambda$engineGone$14(z);
                 break;
         }
     }

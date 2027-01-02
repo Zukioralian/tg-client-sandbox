@@ -55,7 +55,7 @@ public final /* synthetic */ class c16 implements Runnable {
         Object obj2 = this.b;
         switch (b) {
             case 0:
-                ((StarReactionsOverlay) obj2).lambda$new$1((ChatActivity) obj);
+                ((StarReactionsOverlay) obj2).opex_lambda$new$1((ChatActivity) obj);
                 break;
             case 1:
                 StarsController.j1((StarsController) obj2, (TLRPC.Updates) obj);
@@ -64,13 +64,13 @@ public final /* synthetic */ class c16 implements Runnable {
                 StarsController.GiftsList.b((StarsController.GiftsList) obj2, (TLObject) obj);
                 break;
             case 3:
-                StarsIntroActivity.lambda$showTransactionSheet$65((BottomSheet[]) obj2, (Theme.ResourcesProvider) obj);
+                StarsIntroActivity.opex_lambda$showTransactionSheet$65((BottomSheet[]) obj2, (Theme.ResourcesProvider) obj);
                 break;
             case 4:
-                StarsIntroActivity.lambda$setGiftImage$33((Runnable) obj2, (Runnable) obj);
+                StarsIntroActivity.opex_lambda$setGiftImage$33((Runnable) obj2, (Runnable) obj);
                 break;
             case 5:
-                ((StarsReactionsSheet) obj2).lambda$new$5((StarsController.PendingPaidReactions) obj);
+                ((StarsReactionsSheet) obj2).opex_lambda$new$5((StarsController.PendingPaidReactions) obj);
                 break;
             case 6:
                 c66 c66Var = (c66) obj;
@@ -175,10 +175,10 @@ public final /* synthetic */ class c16 implements Runnable {
                 StoriesController.UploadingStory.e((StoriesController.UploadingStory) obj2, (File) obj);
                 break;
             case 18:
-                ((StoriesStorage) obj2).lambda$processUpdate$9((TL_stories.TL_updateStory) obj);
+                ((StoriesStorage) obj2).opex_lambda$processUpdate$9((TL_stories.TL_updateStory) obj);
                 break;
             case 19:
-                ((StoriesStorage) obj2).lambda$fillMessagesWithStories$13((ArrayList) obj);
+                ((StoriesStorage) obj2).opex_lambda$fillMessagesWithStories$13((ArrayList) obj);
                 break;
             case 20:
                 ((Utilities.Callback) obj2).run((LongSparseIntArray) obj);
@@ -199,16 +199,16 @@ public final /* synthetic */ class c16 implements Runnable {
                 StoryCaptionView.StoryCaptionTextView.TextState.e((StoryCaptionView.StoryCaptionTextView.TextState) obj2, (LinkSpanDrawable) obj);
                 break;
             case 26:
-                ((StoryCaptions) obj2).lambda$new$0((DictationAsr.Route) obj);
+                ((StoryCaptions) obj2).opex_lambda$new$0((DictationAsr.Route) obj);
                 break;
             case 27:
-                ((StoryEntry) obj2).lambda$checkStickers$14((TLObject) obj);
+                ((StoryEntry) obj2).opex_lambda$checkStickers$14((TLObject) obj);
                 break;
             case 28:
-                ((StoryLinkSheet) obj2).lambda$new$5((TLObject) obj);
+                ((StoryLinkSheet) obj2).opex_lambda$new$5((TLObject) obj);
                 break;
             default:
-                ((StoryLinkSheet) obj2).lambda$new$0("https://", (TextView) obj);
+                ((StoryLinkSheet) obj2).opex_lambda$new$0("https://", (TextView) obj);
                 break;
         }
     }

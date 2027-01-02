@@ -91,25 +91,25 @@ public final /* synthetic */ class fl5 implements Runnable {
                 SpoilersTextView.c((SpoilersTextView) obj3, (LinkSpanDrawable) obj2, (ClickableSpan) obj);
                 break;
             case 11:
-                ((StarGiftSheet) obj3).lambda$openTransfer$160((Long) obj2, (GiftRecipientSheet[]) obj);
+                ((StarGiftSheet) obj3).opex_lambda$openTransfer$160((Long) obj2, (GiftRecipientSheet[]) obj);
                 break;
             case 12:
-                ((StarGiftSheet) obj3).lambda$repollMessage$108((TLObject) obj2, (MessageObject) obj);
+                ((StarGiftSheet) obj3).opex_lambda$repollMessage$108((TLObject) obj2, (MessageObject) obj);
                 break;
             case 13:
-                ((StarGiftSheet) obj3).lambda$onResellPressed$32((Browser.Progress) obj2, (TL_stars.TL_starGiftUnique) obj);
+                ((StarGiftSheet) obj3).opex_lambda$onResellPressed$32((Browser.Progress) obj2, (TL_stars.TL_starGiftUnique) obj);
                 break;
             case 14:
-                ((StarGiftSheet) obj3).lambda$onResellPressed$34((Browser.Progress) obj2, (TLRPC.TL_error) obj);
+                ((StarGiftSheet) obj3).opex_lambda$onResellPressed$34((Browser.Progress) obj2, (TLRPC.TL_error) obj);
                 break;
             case 15:
-                StarGiftSheet.lambda$showGiftMovedBulletin$192((Runnable) obj3, (TLRPC.Document) obj2, (CharSequence) obj);
+                StarGiftSheet.opex_lambda$showGiftMovedBulletin$192((Runnable) obj3, (TLRPC.Document) obj2, (CharSequence) obj);
                 break;
             case PeerConnectionFactory.Options.ADAPTER_TYPE_LOOPBACK /* 16 */:
-                ((StarGiftSheet) obj3).lambda$show$128((AlertDialog) obj2, (MessageObject) obj);
+                ((StarGiftSheet) obj3).opex_lambda$show$128((AlertDialog) obj2, (MessageObject) obj);
                 break;
             case 17:
-                ((StarGiftSheet) obj3).lambda$set$65((TL_stars.TL_starGiftUnique) obj2, (String) obj);
+                ((StarGiftSheet) obj3).opex_lambda$set$65((TL_stars.TL_starGiftUnique) obj2, (String) obj);
                 break;
             case 18:
                 StarsController.K0((StarsController) obj3, (TLObject) obj2, (Runnable) obj);
@@ -127,7 +127,7 @@ public final /* synthetic */ class fl5 implements Runnable {
                 StarsController.A0((StarsController) obj3, (boolean[]) obj2, (Utilities.Callback2) obj);
                 break;
             case 23:
-                StarsIntroActivity.lambda$showMediaPriceSheet$98((boolean[]) obj3, (EditTextBoldCursor) obj2, (BottomSheet[]) obj);
+                StarsIntroActivity.opex_lambda$showMediaPriceSheet$98((boolean[]) obj3, (EditTextBoldCursor) obj2, (BottomSheet[]) obj);
                 break;
             case 24:
                 StickersAlert.w0((StickersAlert) obj3, (ArrayList) obj2, (ArrayList) obj);
@@ -147,7 +147,7 @@ public final /* synthetic */ class fl5 implements Runnable {
                 StickersAlert.Q0(textView, (String) obj2, (StickersAlert) obj3);
                 break;
             default:
-                ((StoriesController) obj3).lambda$checkStoryLimit$28((TLObject) obj2, (TLRPC.TL_error) obj);
+                ((StoriesController) obj3).opex_lambda$checkStoryLimit$28((TLObject) obj2, (TLRPC.TL_error) obj);
                 break;
         }
     }

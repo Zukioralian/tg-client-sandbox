@@ -39,8 +39,8 @@ public final class a92 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public static final boolean b(PackageInfo packageInfo, boolean z) {
-        fh7 fh7Var;
-        fh7 fh7Var2;
+        fh7 fh7Var = null;
+        fh7 fh7Var2 = null;
         int i;
         if (packageInfo != null) {
             if (z && ("com.android.vending".equals(packageInfo.packageName) || "com.google.android.gms".equals(packageInfo.packageName))) {

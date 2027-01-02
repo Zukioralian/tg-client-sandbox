@@ -88,7 +88,7 @@ public final class WidgetSandboxResources {
     private WidgetSandboxResources() {}
 
 
-        public static /* synthetic */ Thread lambda$static$0(Runnable runnable) {
+        public static /* synthetic */ Thread opex_lambda$static$0(Runnable runnable) {
         Thread thread = new Thread(runnable, "widget-sandbox-io");
         thread.setDaemon(true);
         return thread;

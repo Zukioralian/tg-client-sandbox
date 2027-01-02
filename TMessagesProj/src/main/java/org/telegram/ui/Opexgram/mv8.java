@@ -9,7 +9,7 @@ import java.util.Arrays;
 
 public final class mv8 {
     public static mv8 b;
-    public static final byte[] c;
+    public static byte[] c;
     public static final byte[] d;
     public final Context a;
 
@@ -74,7 +74,7 @@ public final class mv8 {
     public final boolean b() {
         PackageInfo packageInfo;
         Context context = this.a;
-        try {
+        try { if (false) OpexgramThrow.declare(PackageManager.NameNotFoundException.class);
             packageInfo = e87.a(context).a(64, "com.google.android.wearable.app.cn");
         } catch (PackageManager.NameNotFoundException unused) {
             packageInfo = null;

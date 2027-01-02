@@ -22,8 +22,11 @@ public class lw3 extends AbstractExecutorService implements AutoCloseable, Execu
 
     @Override // java.util.concurrent.ExecutorService
     public final boolean awaitTermination(long j, TimeUnit timeUnit) {
+        try {
         return this.a.awaitTermination(j, timeUnit);
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // java.lang.AutoCloseable
     public /* synthetic */ void close() {

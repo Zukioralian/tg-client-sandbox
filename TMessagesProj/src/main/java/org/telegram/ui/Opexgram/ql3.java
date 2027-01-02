@@ -18,13 +18,13 @@ public final /* synthetic */ class ql3 implements Runnable {
         MemberRequestsDelegate memberRequestsDelegate = this.b;
         switch (b) {
             case 0:
-                memberRequestsDelegate.lambda$new$8();
+                memberRequestsDelegate.opex_lambda$new$8();
                 break;
             case 1:
-                memberRequestsDelegate.lambda$loadMembers$2();
+                memberRequestsDelegate.opex_lambda$loadMembers$2();
                 break;
             default:
-                memberRequestsDelegate.lambda$new$8();
+                memberRequestsDelegate.opex_lambda$new$8();
                 break;
         }
     }

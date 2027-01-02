@@ -26,6 +26,7 @@ public enum wp1 implements Parcelable {
     }
 
     public static wp1 a(int i) {
+        try {
         for (wp1 wp1Var : values()) {
             if (i == wp1Var.a) {
                 return wp1Var;
@@ -33,7 +34,9 @@ public enum wp1 implements Parcelable {
         }
         Locale locale = Locale.US;
         throw new vp1(nv1.j(i, "Error code ", " is not supported"));
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // android.os.Parcelable
     public final int describeContents() {

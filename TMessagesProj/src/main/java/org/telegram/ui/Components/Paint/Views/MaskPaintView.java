@@ -468,11 +468,11 @@ public class MaskPaintView extends FrameLayout {
 
 
 public static void a() {
-        org.telegram.ui.Components.Paint.Views.MaskPaintView.lambda$shutdown$0();
+        org.telegram.ui.Components.Paint.Views.MaskPaintView.opex_lambda$shutdown$0();
     }
 
 
-    public static /* synthetic */ void lambda$shutdown$0() {
+    public static /* synthetic */ void opex_lambda$shutdown$0() {
         Looper myLooper = Looper.myLooper();
         if (myLooper != null) {
             myLooper.quit();

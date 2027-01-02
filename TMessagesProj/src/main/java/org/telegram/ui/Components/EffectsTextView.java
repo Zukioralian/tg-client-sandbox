@@ -156,11 +156,11 @@ public class EffectsTextView extends SpoilersTextView {
 
 
 public static void e(org.telegram.ui.Components.EffectsTextView p0, org.telegram.ui.Components.LinkSpanDrawable p1, android.text.style.ClickableSpan p2) {
-        p0.lambda$onTouchEvent$0(p1, p2);
+        p0.opex_lambda$onTouchEvent$0(p1, p2);
     }
 
 
-    public /* synthetic */ void lambda$onTouchEvent$0(LinkSpanDrawable linkSpanDrawable, ClickableSpan clickableSpan) {
+    public /* synthetic */ void opex_lambda$onTouchEvent$0(LinkSpanDrawable linkSpanDrawable, ClickableSpan clickableSpan) {
         LinkSpanDrawable.LinksTextView.OnLinkPress onLinkPress = this.onLongPressListener;
         if (onLinkPress == null || this.pressedLink != linkSpanDrawable) {
             return;

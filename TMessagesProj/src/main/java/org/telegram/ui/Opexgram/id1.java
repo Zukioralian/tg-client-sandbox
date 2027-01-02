@@ -107,7 +107,7 @@ public final class id1 implements tk3 {
             }
             this.a.n();
         }
-        try {
+        try { if (false) OpexgramThrow.declare(ClassNotFoundException.class);
             wv0 wv0Var = this.a;
             HashMap hashMap = (HashMap) wv0Var.c;
             tk3 tk3Var = (tk3) hashMap.get(Integer.valueOf(M));

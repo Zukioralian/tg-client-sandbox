@@ -24,19 +24,19 @@ public final /* synthetic */ class h36 implements Runnable {
         BottomSheet[] bottomSheetArr = this.b;
         switch (b) {
             case 0:
-                StarsIntroActivity.lambda$showTransactionSheet$48(bottomSheetArr, starsTransaction, j);
+                StarsIntroActivity.opex_lambda$showTransactionSheet$48(bottomSheetArr, starsTransaction, j);
                 break;
             case 1:
-                StarsIntroActivity.lambda$showTransactionSheet$57(bottomSheetArr, starsTransaction, j);
+                StarsIntroActivity.opex_lambda$showTransactionSheet$57(bottomSheetArr, starsTransaction, j);
                 break;
             case 2:
-                StarsIntroActivity.lambda$showTransactionSheet$59(bottomSheetArr, starsTransaction, j);
+                StarsIntroActivity.opex_lambda$showTransactionSheet$59(bottomSheetArr, starsTransaction, j);
                 break;
             case 3:
-                StarsIntroActivity.lambda$showTransactionSheet$63(bottomSheetArr, j, starsTransaction);
+                StarsIntroActivity.opex_lambda$showTransactionSheet$63(bottomSheetArr, j, starsTransaction);
                 break;
             default:
-                StarsIntroActivity.lambda$showTransactionSheet$44(bottomSheetArr, starsTransaction, j);
+                StarsIntroActivity.opex_lambda$showTransactionSheet$44(bottomSheetArr, starsTransaction, j);
                 break;
         }
     }

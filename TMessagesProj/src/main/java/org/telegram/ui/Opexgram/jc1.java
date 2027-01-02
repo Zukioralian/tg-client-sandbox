@@ -131,9 +131,9 @@ public final class jc1 implements ny2 {
         long j;
         sj2 sj2Var;
         long j2;
-        long j3;
-        int i;
-        sf2 sf2Var2;
+        long j3 = 0L;
+        int i = 0;
+        sf2 sf2Var2 = null;
         iv0 iv0Var;
         boolean z3;
         rf2 rf2Var;

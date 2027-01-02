@@ -26,6 +26,7 @@ public final class xw5 {
 
     /* JADX WARN: Multi-variable type inference failed */
     public final Socket a(InetAddress[] inetAddressArr) {
+        try {
         int i = 0;
         ir5 ir5Var = new ir5((byte) 22, false);
         ArrayList arrayList = new ArrayList(inetAddressArr.length);
@@ -60,5 +61,7 @@ public final class xw5 {
             throw exc;
         }
         throw new t47(44, "No viable interface to connect");
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 }

@@ -1322,17 +1322,17 @@ public class EmbedBottomSheet extends BottomSheet {
     }
 
 public static void p0(android.graphics.SurfaceTexture p0) {
-        org.telegram.ui.Components.EmbedBottomSheet.lambda$completePipExpand$0(p0);
+        org.telegram.ui.Components.EmbedBottomSheet.opex_lambda$completePipExpand$0(p0);
     }
 
-    public static /* synthetic */ void lambda$completePipExpand$0(SurfaceTexture surfaceTexture) {
+    public static /* synthetic */ void opex_lambda$completePipExpand$0(SurfaceTexture surfaceTexture) {
     }
 
-        public static /* synthetic */ boolean lambda$new$2(View view, MotionEvent motionEvent) {
+        public static /* synthetic */ boolean opex_lambda$new$2(View view, MotionEvent motionEvent) {
         return true;
     }
 
-        public static /* synthetic */ boolean lambda$new$1(View view, MotionEvent motionEvent) {
+        public static /* synthetic */ boolean opex_lambda$new$1(View view, MotionEvent motionEvent) {
         return true;
     }
 }

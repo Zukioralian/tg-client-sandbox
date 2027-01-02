@@ -28,6 +28,7 @@ public final class x44 {
     }
 
     public final boolean b(ys1 ys1Var) {
+        try {
         int i;
         wy8.p(ys1Var != null);
         boolean z = this.e;
@@ -75,5 +76,7 @@ public final class x44 {
             this.c = i4;
         }
         return true;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 }

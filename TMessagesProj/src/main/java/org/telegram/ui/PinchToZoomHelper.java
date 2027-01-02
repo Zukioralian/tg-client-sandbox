@@ -307,7 +307,7 @@ public class PinchToZoomHelper {
             }
         }
         finishTransition = ValueAnimator.ofFloat(1f, 0);
-        finishTransition.addUpdateListener(this::lambda$finishZoom$0);
+        finishTransition.addUpdateListener(this::opex_lambda$finishZoom$0);
         finishTransition.addListener(new AnimatorListenerAdapter() {
             @Override
             public void onAnimationEnd(Animator animation) {
@@ -324,10 +324,10 @@ public class PinchToZoomHelper {
     }
 
     public static void a(PinchToZoomHelper helper, ValueAnimator animation) {
-        helper.lambda$finishZoom$0(animation);
+        helper.opex_lambda$finishZoom$0(animation);
     }
 
-    private void lambda$finishZoom$0(ValueAnimator animation) {
+    private void opex_lambda$finishZoom$0(ValueAnimator animation) {
         finishProgress = (float) animation.getAnimatedValue();
         invalidateViews();
     }

@@ -21,37 +21,37 @@ public final /* synthetic */ class qf0 implements Runnable {
         ChatActivity chatActivity = this.b;
         switch (b) {
             case 0:
-                chatActivity.lambda$didReceivedNotification3$208(i);
+                chatActivity.opex_lambda$didReceivedNotification3$208(i);
                 break;
             case 1:
-                chatActivity.lambda$didReceivedNotification7$223(i);
+                chatActivity.opex_lambda$didReceivedNotification7$223(i);
                 break;
             case 2:
-                chatActivity.lambda$didPressPhoneNumber$513(i);
+                chatActivity.opex_lambda$didPressPhoneNumber$513(i);
                 break;
             case 3:
-                chatActivity.lambda$processNewMessages$237(i);
+                chatActivity.opex_lambda$processNewMessages$237(i);
                 break;
             case 4:
-                chatActivity.lambda$didLongPressCard$479(i);
+                chatActivity.opex_lambda$didLongPressCard$479(i);
                 break;
             case 5:
-                chatActivity.lambda$showInfoHint$240(i);
+                chatActivity.opex_lambda$showInfoHint$240(i);
                 break;
             case 6:
-                chatActivity.lambda$createView$24(i);
+                chatActivity.opex_lambda$createView$24(i);
                 break;
             case 7:
-                chatActivity.lambda$createView$23(i);
+                chatActivity.opex_lambda$createView$23(i);
                 break;
             case 8:
-                chatActivity.lambda$didLongPressUsername$490(i);
+                chatActivity.opex_lambda$didLongPressUsername$490(i);
                 break;
             case 9:
-                chatActivity.lambda$showSidebarMenu$106(i);
+                chatActivity.opex_lambda$showSidebarMenu$106(i);
                 break;
             default:
-                chatActivity.lambda$didLongPressUsername$487(i);
+                chatActivity.opex_lambda$didLongPressUsername$487(i);
                 break;
         }
     }

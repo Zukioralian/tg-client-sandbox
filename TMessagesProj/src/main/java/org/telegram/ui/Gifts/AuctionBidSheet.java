@@ -1066,11 +1066,11 @@ public static void t0(org.telegram.ui.Gifts.AuctionBidSheet p0, java.util.ArrayL
 
 
 public static void n0(org.telegram.ui.Components.EditTextCaption p0, org.telegram.ui.ActionBar.BaseFragment p1, android.app.Activity p2, android.content.DialogInterface p3) {
-        org.telegram.ui.Gifts.AuctionBidSheet.lambda$showCustomPlaceABid$13(p0, p1, p2, p3);
+        org.telegram.ui.Gifts.AuctionBidSheet.opex_lambda$showCustomPlaceABid$13(p0, p1, p2, p3);
     }
 
 
-    public static /* synthetic */ void lambda$showCustomPlaceABid$13(EditTextCaption editTextCaption, BaseFragment baseFragment, Activity activity, DialogInterface dialogInterface) {
+    public static /* synthetic */ void opex_lambda$showCustomPlaceABid$13(EditTextCaption editTextCaption, BaseFragment baseFragment, Activity activity, DialogInterface dialogInterface) {
         AndroidUtilities.hideKeyboard(editTextCaption);
         if (baseFragment != null) {
             AndroidUtilities.requestAdjustResize(activity, baseFragment.getClassGuid());
@@ -1079,21 +1079,21 @@ public static void n0(org.telegram.ui.Components.EditTextCaption p0, org.telegra
 
 
 public static void m0(org.telegram.ui.ActionBar.AlertDialog p0, int p1) {
-        org.telegram.ui.Gifts.AuctionBidSheet.lambda$showCustomPlaceABid$12(p0, p1);
+        org.telegram.ui.Gifts.AuctionBidSheet.opex_lambda$showCustomPlaceABid$12(p0, p1);
     }
 
 
 public static void y0(android.view.View p0) {
-        org.telegram.ui.Gifts.AuctionBidSheet.lambda$new$4(p0);
+        org.telegram.ui.Gifts.AuctionBidSheet.opex_lambda$new$4(p0);
     }
 
 
-public static void lambda$showCustomPlaceABid$12(org.telegram.ui.ActionBar.AlertDialog p0, int p1) {
+public static void opex_lambda$showCustomPlaceABid$12(org.telegram.ui.ActionBar.AlertDialog p0, int p1) {
         p0.dismiss();
     }
 
 
-    public static /* synthetic */ void lambda$new$4(View view) {
+    public static /* synthetic */ void opex_lambda$new$4(View view) {
     }
 
     public static /* synthetic */ void C0(AuctionBidSheet owner, EditTextCaption editText, AlertDialog dialog, int which) {

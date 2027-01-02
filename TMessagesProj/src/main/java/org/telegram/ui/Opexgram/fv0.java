@@ -19,6 +19,7 @@ public final class fv0 extends hv0 {
     }
 
     public final long A() {
+        try {
         int i = this.f;
         if (this.d - i < 8) {
             throw im2.e();
@@ -26,10 +27,12 @@ public final class fv0 extends hv0 {
         this.f = i + 8;
         byte[] bArr = this.c;
         return (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24) | ((bArr[i + 4] & 255) << 32) | ((bArr[i + 5] & 255) << 40) | ((bArr[i + 6] & 255) << 48) | ((bArr[i + 7] & 255) << 56);
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     /* JADX WARN: Code restructure failed: missing block: B:33:0x0066, code lost:
-    
+
         if (r3[r2] < 0) goto L32;
      */
     /*
@@ -93,7 +96,7 @@ public final class fv0 extends hv0 {
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:40:0x00ad, code lost:
-    
+
         if (r3[r2] < 0) goto L39;
      */
     /*
@@ -101,9 +104,9 @@ public final class fv0 extends hv0 {
     */
     public final long C() {
         long j;
-        long j2;
+        long j2 = 0L;
         long j3;
-        long j4;
+        long j4 = 0L;
         int i;
         int i2 = this.f;
         int i3 = this.d;
@@ -177,6 +180,7 @@ public final class fv0 extends hv0 {
     }
 
     public final long D() {
+        try {
         long j = 0;
         for (int i = 0; i < 64; i += 7) {
             int i2 = this.f;
@@ -191,7 +195,9 @@ public final class fv0 extends hv0 {
             }
         }
         throw im2.c();
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public final void E() {
         int i = this.d + this.e;
@@ -208,6 +214,7 @@ public final class fv0 extends hv0 {
     }
 
     public final void F(int i) {
+        try {
         if (i < 0) {
             throw im2.d();
         }
@@ -217,14 +224,19 @@ public final class fv0 extends hv0 {
             throw im2.e();
         }
         this.f = i3 + i;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // hv0
     public final void a(int i) {
+        try {
         if (this.h != i) {
             throw new im2("Protocol message end-group tag did not match expected tag.");
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // hv0
     public final int b() {
@@ -244,6 +256,7 @@ public final class fv0 extends hv0 {
 
     @Override // hv0
     public final int e(int i) {
+        try {
         if (i < 0) {
             throw im2.d();
         }
@@ -258,7 +271,9 @@ public final class fv0 extends hv0 {
         this.i = b;
         E();
         return i2;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // hv0
     public final boolean f() {
@@ -267,6 +282,7 @@ public final class fv0 extends hv0 {
 
     @Override // hv0
     public final t60 g() {
+        try {
         byte[] bArr;
         int B = B();
         byte[] bArr2 = this.c;
@@ -299,7 +315,9 @@ public final class fv0 extends hv0 {
         }
         t60 t60Var = t60.c;
         return new t60(bArr);
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // hv0
     public final double h() {
@@ -360,6 +378,7 @@ public final class fv0 extends hv0 {
 
     @Override // hv0
     public final String s() {
+        try {
         int B = B();
         if (B > 0) {
             int i = this.d;
@@ -377,10 +396,13 @@ public final class fv0 extends hv0 {
             throw im2.d();
         }
         throw im2.e();
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // hv0
     public final String t() {
+        try {
         int B = B();
         if (B > 0) {
             int i = this.d;
@@ -398,10 +420,13 @@ public final class fv0 extends hv0 {
             throw im2.d();
         }
         throw im2.e();
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // hv0
     public final int u() {
+        try {
         if (c()) {
             this.h = 0;
             return 0;
@@ -412,7 +437,9 @@ public final class fv0 extends hv0 {
             return B;
         }
         throw new im2("Protocol message contained an invalid tag (zero).");
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // hv0
     public final int v() {
@@ -426,6 +453,7 @@ public final class fv0 extends hv0 {
 
     @Override // hv0
     public final boolean x(int i) {
+        try {
         int i2 = i & 7;
         int i3 = 0;
         if (i2 != 0) {
@@ -475,9 +503,12 @@ public final class fv0 extends hv0 {
             i3++;
         }
         throw im2.c();
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public final int z() {
+        try {
         int i = this.f;
         if (this.d - i < 4) {
             throw im2.e();
@@ -485,5 +516,7 @@ public final class fv0 extends hv0 {
         this.f = i + 4;
         byte[] bArr = this.c;
         return (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24);
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 }

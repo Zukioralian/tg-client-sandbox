@@ -82,13 +82,13 @@ public final /* synthetic */ class v20 implements Runnable {
                 BulletinFactory.c((Bulletin) obj2, (CharSequence) obj);
                 break;
             case 9:
-                ((BusinessChatbotController) obj2).lambda$load$0((TLObject) obj);
+                ((BusinessChatbotController) obj2).opex_lambda$load$0((TLObject) obj);
                 break;
             case 10:
-                ((CacheControlActivity) obj2).lambda$cleanupDialogFiles$25((AlertDialog) obj);
+                ((CacheControlActivity) obj2).opex_lambda$cleanupDialogFiles$25((AlertDialog) obj);
                 break;
             case 11:
-                CallLogActivity.lambda$showCallLinkSheet$26((Context) obj2, (String[]) obj);
+                CallLogActivity.opex_lambda$showCallLinkSheet$26((Context) obj2, (String[]) obj);
                 break;
             case 12:
                 CameraController.a((CameraController) obj2, (Runnable) obj);
@@ -97,10 +97,10 @@ public final /* synthetic */ class v20 implements Runnable {
                 CameraController.k((Camera) obj2, (CameraSession) obj);
                 break;
             case 14:
-                ((CameraScanActivity) obj2).lambda$processShot$11((MrzRecognizer.Result) obj);
+                ((CameraScanActivity) obj2).opex_lambda$processShot$11((MrzRecognizer.Result) obj);
                 break;
             case 15:
-                ((CameraScanActivity) obj2).lambda$processShot$15((String) obj);
+                ((CameraScanActivity) obj2).opex_lambda$processShot$15((String) obj);
                 break;
             case 16:
                 CameraView.h((CameraView) obj2, (CameraView.CameraGLThread) obj);
@@ -119,13 +119,13 @@ public final /* synthetic */ class v20 implements Runnable {
                 ((Map.Entry<?, ?>) obj2).getKey().getClass();
                 throw new ClassCastException();
             case 21:
-                ((ChangeUsernameActivity) obj2).lambda$checkUserName$5((String) obj);
+                ((ChangeUsernameActivity) obj2).opex_lambda$checkUserName$5((String) obj);
                 break;
             case 22:
-                ((ChannelAdminLogActivity) obj2).lambda$processSelectedOption$19((TLRPC.User) obj);
+                ((ChannelAdminLogActivity) obj2).opex_lambda$processSelectedOption$19((TLRPC.User) obj);
                 break;
             case 23:
-                ((ChannelAdminLogActivity) obj2).lambda$processSelectedOption$17((TLObject) obj);
+                ((ChannelAdminLogActivity) obj2).opex_lambda$processSelectedOption$17((TLObject) obj);
                 break;
             case 24:
                 ChannelAffiliateProgramsFragment.R((ChannelAffiliateProgramsFragment) obj2, (TL_payments.connectedBotStarRef) obj);
@@ -134,16 +134,16 @@ public final /* synthetic */ class v20 implements Runnable {
                 ChannelAffiliateProgramsFragment.V((ChannelAffiliateProgramsFragment) obj2, (TLRPC.User) obj);
                 break;
             case 26:
-                ((ChannelBoostLayout) obj2).lambda$loadStatistic$1((TL_stories.TL_premium_boostsStatus) obj);
+                ((ChannelBoostLayout) obj2).opex_lambda$loadStatistic$1((TL_stories.TL_premium_boostsStatus) obj);
                 break;
             case 27:
-                ((ChannelColorActivity) obj2).lambda$showLimit$12((TLRPC.Chat) obj);
+                ((ChannelColorActivity) obj2).opex_lambda$showLimit$12((TLRPC.Chat) obj);
                 break;
             case 28:
-                ((ChannelCreateActivity) obj2).lambda$new$0((TLRPC.TL_error) obj);
+                ((ChannelCreateActivity) obj2).opex_lambda$new$0((TLRPC.TL_error) obj);
                 break;
             default:
-                ((ChannelCreateActivity) obj2).lambda$loadAdminedChannels$20((TLObject) obj);
+                ((ChannelCreateActivity) obj2).opex_lambda$loadAdminedChannels$20((TLObject) obj);
                 break;
         }
     }

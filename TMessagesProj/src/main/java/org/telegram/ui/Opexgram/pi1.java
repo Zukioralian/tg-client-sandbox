@@ -111,7 +111,7 @@ public final /* synthetic */ class pi1 implements DictationModels.Progress, Succ
         Throwable th = null;
         long insert;
         Cursor cursor;
-        ni5 ni5Var;
+        ni5 ni5Var = null;
         r03 r03Var;
         byte b = this.a;
         int i = 6;
@@ -521,15 +521,21 @@ public final /* synthetic */ class pi1 implements DictationModels.Progress, Succ
                         return;
                     }
                 }
-                iOnDoneCallback.onSuccess(e50Var);
+                try {
+                    iOnDoneCallback.onSuccess(e50Var);
+                } catch (Throwable _opexEx) {
+                    throw OpexgramThrow.sneaky(_opexEx);
+                }
                 break;
             default:
                 String str2 = (String) obj;
                 try {
-iOnDoneCallback.onFailure(Bundleable.create(new FailureResponse((Exception) obj2)));
+                    iOnDoneCallback.onFailure(Bundleable.create(new FailureResponse((Exception) obj2)));
                     break;
                 } catch (BundlerException e2) {
                     Log.e("CarApp.Dispatch", "Serialization failure in ".concat(str2), e2);
+                } catch (Throwable _opexEx) {
+                    throw OpexgramThrow.sneaky(_opexEx);
                 }
         }
     }

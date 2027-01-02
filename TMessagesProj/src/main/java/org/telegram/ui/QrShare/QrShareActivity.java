@@ -1224,47 +1224,47 @@ public class QrShareActivity extends BaseFragment {
     }
 
 public static void q() {
-        org.telegram.ui.QrShare.QrShareActivity.lambda$showScanError$6();
+        org.telegram.ui.QrShare.QrShareActivity.opex_lambda$showScanError$6();
     }
 
-    public static /* synthetic */ void lambda$showScanError$6() {
+    public static /* synthetic */ void opex_lambda$showScanError$6() {
         BulletinFactory.global().createSimpleBulletin(LocaleController.getString(R.string.ScanQrCode), LocaleController.getString(R.string.ErrorOccurred)).show();
     }
 
-        public /* synthetic */ void lambda$onCustomTransitionAnimation$9(ValueAnimator valueAnimator) {
+        public /* synthetic */ void opex_lambda$onCustomTransitionAnimation$9(ValueAnimator valueAnimator) {
         this.view.setReveal(((Float) valueAnimator.getAnimatedValue()).floatValue());
     }
 
 
 public static void n(org.telegram.ui.QrShare.QrShareActivity p0, org.telegram.ui.QrShare.QrEmojiPanel.Tabs p1, android.graphics.Canvas p2, float p3, float p4, float p5, float p6) {
-        p0.lambda$styleEmojiTabs$11(p1, p2, p3, p4, p5, p6);
+        p0.opex_lambda$styleEmojiTabs$11(p1, p2, p3, p4, p5, p6);
     }
 
 
-    public void lambda$styleEmojiTabs$11(QrEmojiPanel.Tabs tabs, Canvas canvas, float f, float f2, float f3, float f4) {
+    public void opex_lambda$styleEmojiTabs$11(QrEmojiPanel.Tabs tabs, Canvas canvas, float f, float f2, float f3, float f4) {
         stripUnder(canvas, tabs, f, f2, f3, f4);
     }
 
 
 public static void m(org.telegram.ui.QrShare.QrShareActivity p0, java.io.File p1) {
-        p0.lambda$saveToGallery$2(p1);
+        p0.opex_lambda$saveToGallery$2(p1);
     }
 
 
 public static void o(org.telegram.ui.QrShare.QrShareActivity p0, org.telegram.ui.QrShare.QrScanOverlay p1) {
-        p0.lambda$openScanner$5(p1);
+        p0.opex_lambda$openScanner$5(p1);
     }
 
 
 public static void h(org.telegram.ui.QrShare.QrShareActivity p0, android.graphics.Bitmap p1) {
-        p0.lambda$saveToGallery$3(p1);
+        p0.opex_lambda$saveToGallery$3(p1);
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$saveToGallery$3(Bitmap bitmap) {
+    public /* synthetic */ void opex_lambda$saveToGallery$3(Bitmap bitmap) {
         File file = new File(AndroidUtilities.getCacheDir(), "qr_code_" + System.currentTimeMillis() + ".png");
         boolean z = false;
         try {
@@ -1287,7 +1287,7 @@ public static void h(org.telegram.ui.QrShare.QrShareActivity p0, android.graphic
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$openScanner$5(QrScanOverlay qrScanOverlay) {
+    public /* synthetic */ void opex_lambda$openScanner$5(QrScanOverlay qrScanOverlay) {
         if (QrScanOverlay.checkGalleryPermission(getParentActivity())) {
             qrScanOverlay.close();
             QrScanOverlay.pickFromGallery(this, new m7((byte) 27), str -> {
@@ -1302,7 +1302,7 @@ public static void h(org.telegram.ui.QrShare.QrShareActivity p0, android.graphic
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$saveToGallery$2(File file) {
+    public /* synthetic */ void opex_lambda$saveToGallery$2(File file) {
         Activity parentActivity = getParentActivity();
         if (parentActivity == null) {
             return;

@@ -19,8 +19,8 @@ public final class zu4 implements co6 {
 
     @Override // co6
     public final void a(sr4 sr4Var, int i) {
-        int i2;
-        byte b;
+        int i2 = 0;
+        byte b = (byte) 0;
         long j;
         this.e.getClass();
         int i3 = i & 1;

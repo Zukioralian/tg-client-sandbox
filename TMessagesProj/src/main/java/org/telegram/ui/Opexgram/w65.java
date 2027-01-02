@@ -59,19 +59,19 @@ public final /* synthetic */ class w65 implements Runnable {
                 ((QuickRepliesController) obj2).applyQuickReplies((TL_update.TL_updateQuickReplies) obj);
                 break;
             case 2:
-                ((QuickShareSelectorOverlayLayout) obj2).lambda$open$0((String) obj);
+                ((QuickShareSelectorOverlayLayout) obj2).opex_lambda$open$0((String) obj);
                 break;
             case 3:
-                RLottieDiceDrawable.lambda$recycleNativePtr$5((RLottieNative) obj2, (RLottieNative) obj);
+                RLottieDiceDrawable.opex_lambda$recycleNativePtr$5((RLottieNative) obj2, (RLottieNative) obj);
                 break;
             case 4:
-                ((ReactedHeaderView) obj2).lambda$onAttachedToWindow$0((ArrayList) obj);
+                ((ReactedHeaderView) obj2).opex_lambda$onAttachedToWindow$0((ArrayList) obj);
                 break;
             case 5:
-                ((ReactionsLayoutInBubble) obj2).lambda$checkTouchEvent$1((ReactionsLayoutInBubble.ReactionButton) obj);
+                ((ReactionsLayoutInBubble) obj2).opex_lambda$checkTouchEvent$1((ReactionsLayoutInBubble.ReactionButton) obj);
                 break;
             case 6:
-                ((RenderView) obj2).lambda$performInContext$3((Runnable) obj);
+                ((RenderView) obj2).opex_lambda$performInContext$3((Runnable) obj);
                 break;
             case Instance.NET_TYPE_ETHERNET /* 7 */:
                 ReportBottomSheet.applyReportOption((View[]) obj2, (TLRPC.TL_reportResultChooseOption) obj);
@@ -92,7 +92,7 @@ public final /* synthetic */ class w65 implements Runnable {
                 ((a51) obj2).onResult((i62) obj);
                 break;
             case VoIPService.STATE_WAITING /* 13 */:
-                ((RichAIComposeSheet) obj2).lambda$onButtonClick$3((TLObject) obj);
+                ((RichAIComposeSheet) obj2).opex_lambda$onButtonClick$3((TLObject) obj);
                 break;
             case VoIPService.STATE_REQUESTING /* 14 */:
                 ((RichEditorListView) obj2).resolveDocumentUri((Uri) obj);
@@ -113,25 +113,25 @@ public final /* synthetic */ class w65 implements Runnable {
                 ((RichTableCell) obj2).focusAnchor((TL_iv.pageTableCell) obj);
                 break;
             case 20:
-                ((RingtoneDataStore) obj2).lambda$loadUserRingtones$1((TLObject) obj);
+                ((RingtoneDataStore) obj2).opex_lambda$loadUserRingtones$1((TLObject) obj);
                 break;
             case 21:
-                ((RingtoneDataStore) obj2).lambda$checkRingtoneSoundsLoaded$5((ArrayList) obj);
+                ((RingtoneDataStore) obj2).opex_lambda$checkRingtoneSoundsLoaded$5((ArrayList) obj);
                 break;
             case 22:
-                ((RingtoneDataStore) obj2).lambda$checkRingtoneSoundsLoaded$4((TLRPC.Document) obj);
+                ((RingtoneDataStore) obj2).opex_lambda$checkRingtoneSoundsLoaded$4((TLRPC.Document) obj);
                 break;
             case 23:
-                ((RingtoneUploader) obj2).lambda$error$2((TLRPC.TL_error) obj);
+                ((RingtoneUploader) obj2).opex_lambda$error$2((TLRPC.TL_error) obj);
                 break;
             case 24:
                 ((RoundVideoRecorder) obj2).animateHideTo((RoundView) obj);
                 break;
             case 25:
-                ((RtcLivePlayer) obj2).lambda$startBroadcastListenerSession$9((NativeInstance) obj);
+                ((RtcLivePlayer) obj2).opex_lambda$startBroadcastListenerSession$9((NativeInstance) obj);
                 break;
             case 26:
-                ((RtcLivePlayer) obj2).lambda$setWatchedEndpoint$11((String) obj);
+                ((RtcLivePlayer) obj2).opex_lambda$setWatchedEndpoint$11((String) obj);
                 break;
             case 27:
                 ((RtmpLivePlayer) obj2).handleJoinFailure((TLRPC.TL_error) obj);

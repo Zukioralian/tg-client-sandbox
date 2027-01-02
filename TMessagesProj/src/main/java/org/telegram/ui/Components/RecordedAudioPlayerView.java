@@ -1273,7 +1273,7 @@ public class RecordedAudioPlayerView extends View {
     }
 
 
-        public /* synthetic */ void lambda$new$0() {
+        public /* synthetic */ void opex_lambda$new$0() {
         VideoPlayer videoPlayer = this.player;
         if (videoPlayer != null) {
             boolean isPlaying = videoPlayer.isPlaying();

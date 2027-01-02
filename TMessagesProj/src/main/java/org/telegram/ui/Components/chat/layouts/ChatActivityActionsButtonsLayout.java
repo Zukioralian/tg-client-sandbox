@@ -178,14 +178,14 @@ public class ChatActivityActionsButtonsLayout extends LinearLayout {
     }
 
 
-        public static /* synthetic */ void lambda$new$2(View view) {
+        public static /* synthetic */ void opex_lambda$new$2(View view) {
     }
 
 
-        public static /* synthetic */ void lambda$new$1(View view) {
+        public static /* synthetic */ void opex_lambda$new$1(View view) {
     }
 
 
-        public static /* synthetic */ void lambda$new$0(View view) {
+        public static /* synthetic */ void opex_lambda$new$0(View view) {
     }
 }

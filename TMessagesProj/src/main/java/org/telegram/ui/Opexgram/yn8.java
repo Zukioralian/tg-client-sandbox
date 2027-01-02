@@ -8,7 +8,7 @@ public abstract class yn8 {
     */
     public static final Object a(wf6 wf6Var, i91 i91Var, Throwable th, j21 j21Var) {
         ez1 ez1Var;
-        int i;
+        int i = 0;
         try {
             if (j21Var instanceof ez1) {
                 ez1Var = (ez1) j21Var;
@@ -44,10 +44,7 @@ public abstract class yn8 {
             if (th != null && th != th2) {
                 bn8.a(th2, th);
             }
-            throw th2;
+            throw OpexgramThrow.sneaky(th2);
         }
-        ez1Var = new ez1(j21Var);
-        Object obj3 = ez1Var.b;
-        i = ez1Var.c;
     }
 }

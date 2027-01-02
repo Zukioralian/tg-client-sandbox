@@ -67,7 +67,7 @@ public final class nq6 extends c39 {
     @Override // c39
     public final Typeface a(Context context, n02 n02Var, Resources resources, int i) {
         Object obj;
-        int i2;
+        int i2 = 0;
         MappedByteBuffer mappedByteBuffer;
         try {
             obj = b.newInstance(null);

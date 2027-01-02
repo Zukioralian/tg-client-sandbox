@@ -3178,7 +3178,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
                             long finalPush_chat_id = push_chat_id;
                             long finalPush_topic_id = push_topic_id;
                             MessagesController.getInstance(currentAccount).getTopicsController().loadTopic(push_chat_id, push_topic_id,
-                                    () -> lambda$handleIntent$15(finalPush_chat_id, finalPush_topic_id, fragment));
+                                    () -> opex_lambda$handleIntent$15(finalPush_chat_id, finalPush_topic_id, fragment));
                             return true;
                         }
                     }
@@ -3343,7 +3343,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
                 final ContactsActivity contactsFragment = new ContactsActivity(args);
                 contactsFragment.setInitialSearchString(callSearchQuery);
                 final boolean videoCall = videoCallUser;
-                contactsFragment.setDelegate((user, param, activity) -> lambda$handleIntent$22(videoCall, intentAccount, user, param, activity));
+                contactsFragment.setDelegate((user, param, activity) -> opex_lambda$handleIntent$22(videoCall, intentAccount, user, param, activity));
                 getActionBarLayout().presentFragment(new INavigationLayout.NavigationParams(contactsFragment).setRemoveLast(actionBarLayout.getLastFragment() instanceof ContactsActivity));
                 if (AndroidUtilities.isTablet()) {
                     actionBarLayout.rebuildFragments(INavigationLayout.REBUILD_FLAG_REBUILD_LAST);
@@ -3407,7 +3407,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
                             .setTitle(LocaleController.getString(R.string.NewContactAlertTitle))
                             .setMessage(AndroidUtilities.replaceTags(LocaleController.formatString("NewContactAlertMessage", R.string.NewContactAlertMessage, PhoneFormat.getInstance().format(finalNewContactPhone))))
                             .setPositiveButton(LocaleController.getString(R.string.NewContactAlertButton), (d, i) ->
-                                    lambda$handleIntent$27(lastFragment, finalNewContactPhone, finalNewContactName, d, i))
+                                    opex_lambda$handleIntent$27(lastFragment, finalNewContactPhone, finalNewContactName, d, i))
                             .setNegativeButton(LocaleController.getString(R.string.Cancel), null)
                             .create();
                     lastFragment.showDialog(newContactAlertDialog);
@@ -3872,7 +3872,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
         final TLRPC.TL_messages_checkHistoryImport req = new TLRPC.TL_messages_checkHistoryImport();
         req.import_head = content;
         requestId[0] = ConnectionsManager.getInstance(intentAccount).sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(
-                () -> lambda$runImportRequest$34(response, importUri, intentAccount, progressDialog), ConnectionsManager.RequestFlagFailOnServerErrors));
+                () -> opex_lambda$runImportRequest$34(response, importUri, intentAccount, progressDialog), ConnectionsManager.RequestFlagFailOnServerErrors));
         final Runnable cancelRunnableFinal = cancelRunnable;
         progressDialog.setOnCancelListener(dialog -> {
             ConnectionsManager.getInstance(intentAccount).cancelRequest(requestId[0], true);
@@ -4247,7 +4247,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
             TL_chatlists.TL_chatlists_checkChatlistInvite req = new TL_chatlists.TL_chatlists_checkChatlistInvite();
             req.slug = folderSlug;
             requestId[0] = ConnectionsManager.getInstance(intentAccount).sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(
-                    () -> lambda$runLinkRequest$54(response, intentAccount, folderSlug, dismissLoading)));
+                    () -> opex_lambda$runLinkRequest$54(response, intentAccount, folderSlug, dismissLoading)));
         } else if (stargiftPreviewSlug != null) {
             requestId[0] = GiftAuctionController.getInstance(currentAccount).requestGiftAuctionBySlug(stargiftPreviewSlug, (res, err) -> {
                 if (err != null) {
@@ -5175,7 +5175,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
                     } else {
                         updates = null;
                     }
-                    AndroidUtilities.runOnUIThread(() -> lambda$runLinkRequest$94(dismissLoading, error, updates, intentAccount));
+                    AndroidUtilities.runOnUIThread(() -> opex_lambda$runLinkRequest$94(dismissLoading, error, updates, intentAccount));
                 }, ConnectionsManager.RequestFlagFailOnServerErrors);
             }
         } else if (sticker != null) {
@@ -5726,7 +5726,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
                 }
             }
         }
-        Utilities.Callback<TLRPC.User> open = this::lambda$processAttachedMenuBotFromShortcut$126;
+        Utilities.Callback<TLRPC.User> open = this::opex_lambda$processAttachedMenuBotFromShortcut$126;
         TLRPC.User bot = MessagesController.getInstance(currentAccount).getUser(botId);
         if (bot != null) {
             open.run(bot);
@@ -5802,7 +5802,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
         TLRPC.TL_messages_getAttachMenuBot getAttachMenuBot = new TLRPC.TL_messages_getAttachMenuBot();
         getAttachMenuBot.bot = MessagesController.getInstance(intentAccount).getInputUser(peerId);
         ConnectionsManager.getInstance(intentAccount).sendRequest(getAttachMenuBot, (response1, error1) -> AndroidUtilities.runOnUIThread(
-                () -> lambda$processAttachMenuBot$136(response1, intentAccount, startAppParam, attachMenuBotChoose, user, setAsAttachBot, peerId)));
+                () -> opex_lambda$processAttachMenuBot$136(response1, intentAccount, startAppParam, attachMenuBotChoose, user, setAsAttachBot, peerId)));
     }
 
     private void openForumFromLink(long dialogId, Integer messageId, String quote, Integer taskId, byte[] pollOptionId, Runnable onOpened, int fromMessageId, int quoteOffset) {
@@ -5984,7 +5984,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
         }
         final int accountNum = currentAccount;
         int reqId = ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) ->
-                lambda$checkAppUpdate$144(accountNum, progress, response, error));
+                opex_lambda$checkAppUpdate$144(accountNum, progress, response, error));
         if (progress != null) {
             progress.init();
             progress.onCancel(() -> ConnectionsManager.getInstance(currentAccount).cancelRequest(reqId, true));
@@ -7311,7 +7311,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
             builder.setTitle(LocaleController.getString(R.string.AppName));
             builder.setPositiveButton(LocaleController.getString(R.string.OK), null);
             builder.setNegativeButton(LocaleController.getString(R.string.ShareYouLocationUnableManually), (dialog, which) ->
-                    lambda$didReceivedNotification$157(waitingForLocation, account, dialog, which));
+                    opex_lambda$didReceivedNotification$157(waitingForLocation, account, dialog, which));
             builder.setMessage(LocaleController.getString(R.string.ShareYouLocationUnable));
             if (!mainFragmentsStack.isEmpty()) {
                 mainFragmentsStack.get(mainFragmentsStack.size() - 1).showDialog(builder.create());
@@ -8982,7 +8982,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
         req.peer = MessagesController.getInstance(currentAccount).getInputPeer(dialogId);
         req.id.add(storyId);
         ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(
-                () -> lambda$openStory$185(res, storyId, dialogId, openViews)));
+                () -> opex_lambda$openStory$185(res, storyId, dialogId, openViews)));
     }
 
     private void openStories(long[] dialogIds, boolean requestWhenNeeded) {
@@ -9264,10 +9264,10 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
     }
 
     public static void m1(LaunchActivity owner, long chatId, long topicId, ChatActivity fragment) {
-        owner.lambda$handleIntent$15(chatId, topicId, fragment);
+        owner.opex_lambda$handleIntent$15(chatId, topicId, fragment);
     }
 
-    private void lambda$handleIntent$15(long chatId, long topicId, ChatActivity fragment) {
+    private void opex_lambda$handleIntent$15(long chatId, long topicId, ChatActivity fragment) {
         TLRPC.TL_forumTopic loadedTopic = MessagesController.getInstance(currentAccount).getTopicsController().findTopic(chatId, topicId);
         FileLog.d("LaunchActivity openForum after load " + chatId + " " + topicId + " TL_forumTopic " + loadedTopic);
         if (actionBarLayout != null) {
@@ -9277,19 +9277,19 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
     }
 
     public static void I1(LaunchActivity owner, boolean videoCall, int[] intentAccount, TLRPC.User user, String param, ContactsActivity activity) {
-        owner.lambda$handleIntent$22(videoCall, intentAccount, user, param, activity);
+        owner.opex_lambda$handleIntent$22(videoCall, intentAccount, user, param, activity);
     }
 
-    private void lambda$handleIntent$22(boolean videoCall, int[] intentAccount, TLRPC.User user, String param, ContactsActivity activity) {
+    private void opex_lambda$handleIntent$22(boolean videoCall, int[] intentAccount, TLRPC.User user, String param, ContactsActivity activity) {
         final TLRPC.UserFull userFull = MessagesController.getInstance(currentAccount).getUserFull(user.id);
         VoIPHelper.startCall(user, videoCall, userFull != null && userFull.video_calls_available, this, userFull, AccountInstance.getInstance(intentAccount[0]));
     }
 
     public static void W0(LaunchActivity owner, BaseFragment lastFragment, String phone, String name, AlertDialog dialog, int which) {
-        owner.lambda$handleIntent$27(lastFragment, phone, name, dialog, which);
+        owner.opex_lambda$handleIntent$27(lastFragment, phone, name, dialog, which);
     }
 
-    private void lambda$handleIntent$27(BaseFragment lastFragment, String phone, String name, AlertDialog dialog, int which) {
+    private void opex_lambda$handleIntent$27(BaseFragment lastFragment, String phone, String name, AlertDialog dialog, int which) {
         final NewContactBottomSheet fragment = new NewContactBottomSheet(lastFragment, this);
         fragment.setInitialPhoneNumber(phone, false);
         if (name != null) {
@@ -9300,10 +9300,10 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
     }
 
     public static void P1(LaunchActivity owner, TLObject response, Uri importUri, int intentAccount, AlertDialog progressDialog) {
-        owner.lambda$runImportRequest$34(response, importUri, intentAccount, progressDialog);
+        owner.opex_lambda$runImportRequest$34(response, importUri, intentAccount, progressDialog);
     }
 
-    private void lambda$runImportRequest$34(TLObject response, Uri importUri, int intentAccount, AlertDialog progressDialog) {
+    private void opex_lambda$runImportRequest$34(TLObject response, Uri importUri, int intentAccount, AlertDialog progressDialog) {
         if (!isFinishing()) {
             if (response != null && actionBarLayout != null) {
                 final TLRPC.TL_messages_historyImportParsed res = (TLRPC.TL_messages_historyImportParsed) response;
@@ -9388,10 +9388,10 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
     }
 
     public static void w(LaunchActivity owner, TLObject response, int intentAccount, String folderSlug, Runnable dismissLoading) {
-        owner.lambda$runLinkRequest$54(response, intentAccount, folderSlug, dismissLoading);
+        owner.opex_lambda$runLinkRequest$54(response, intentAccount, folderSlug, dismissLoading);
     }
 
-    private void lambda$runLinkRequest$54(TLObject response, int intentAccount, String folderSlug, Runnable dismissLoading) {
+    private void opex_lambda$runLinkRequest$54(TLObject response, int intentAccount, String folderSlug, Runnable dismissLoading) {
         BaseFragment fragment = mainFragmentsStack.get(mainFragmentsStack.size() - 1);
         if (response instanceof TL_chatlists.chatlist_ChatlistInvite) {
             TL_chatlists.chatlist_ChatlistInvite inv = (TL_chatlists.chatlist_ChatlistInvite) response;
@@ -9428,10 +9428,10 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
     }
 
     public static void w1(LaunchActivity owner, Runnable dismissLoading, TLRPC.TL_error error, TLRPC.Updates updates, int intentAccount) {
-        owner.lambda$runLinkRequest$94(dismissLoading, error, updates, intentAccount);
+        owner.opex_lambda$runLinkRequest$94(dismissLoading, error, updates, intentAccount);
     }
 
-    private void lambda$runLinkRequest$94(Runnable dismissLoading, TLRPC.TL_error error, TLRPC.Updates updates, int intentAccount) {
+    private void opex_lambda$runLinkRequest$94(Runnable dismissLoading, TLRPC.TL_error error, TLRPC.Updates updates, int intentAccount) {
         if (!this.isFinishing()) {
             try {
                 dismissLoading.run();
@@ -9471,11 +9471,11 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
         }
     }
 
-    public void lambda$processAttachedMenuBotFromShortcut$126(TLRPC.User user) {
+    public void opex_lambda$processAttachedMenuBotFromShortcut$126(TLRPC.User user) {
         MessagesController.getInstance(currentAccount).openApp(user, 0);
     }
 
-    public void lambda$processAttachMenuBot$136(TLObject response1, int intentAccount, String startAppParam, String attachMenuBotChoose, TLRPC.User user, String setAsAttachBot, long peerId) {
+    public void opex_lambda$processAttachMenuBot$136(TLObject response1, int intentAccount, String startAppParam, String attachMenuBotChoose, TLRPC.User user, String setAsAttachBot, long peerId) {
         if (response1 instanceof TLRPC.TL_attachMenuBotsBot) {
             TLRPC.TL_attachMenuBotsBot attachMenuBotsBot = (TLRPC.TL_attachMenuBotsBot) response1;
             MessagesController.getInstance(intentAccount).putUsers(attachMenuBotsBot.users, false);
@@ -9603,15 +9603,15 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
     }
 
     public static void O1(LaunchActivity owner, int accountNum, Browser.Progress progress, TLObject response, TLRPC.TL_error error) {
-        owner.lambda$checkAppUpdate$144(accountNum, progress, response, error);
+        owner.opex_lambda$checkAppUpdate$144(accountNum, progress, response, error);
     }
 
-    private void lambda$checkAppUpdate$144(int accountNum, Browser.Progress progress, TLObject response, TLRPC.TL_error error) {
+    private void opex_lambda$checkAppUpdate$144(int accountNum, Browser.Progress progress, TLObject response, TLRPC.TL_error error) {
         SharedConfig.lastUpdateCheckTime = System.currentTimeMillis();
         SharedConfig.saveConfig();
         if (response instanceof TLRPC.TL_help_appUpdate) {
             final TLRPC.TL_help_appUpdate res = (TLRPC.TL_help_appUpdate) response;
-            AndroidUtilities.runOnUIThread(() -> lambda$checkAppUpdate$141(res, accountNum, progress));
+            AndroidUtilities.runOnUIThread(() -> opex_lambda$checkAppUpdate$141(res, accountNum, progress));
         } else if (response instanceof TLRPC.TL_help_noAppUpdate) {
             AndroidUtilities.runOnUIThread(() -> {
                 if (progress != null) {
@@ -9628,10 +9628,10 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
     }
 
     public static void U0(LaunchActivity owner, HashMap<String, MessageObject> waitingForLocation, int account, AlertDialog dialog, int which) {
-        owner.lambda$didReceivedNotification$157(waitingForLocation, account, dialog, which);
+        owner.opex_lambda$didReceivedNotification$157(waitingForLocation, account, dialog, which);
     }
 
-    private void lambda$didReceivedNotification$157(HashMap<String, MessageObject> waitingForLocation, int account, AlertDialog dialog, int which) {
+    private void opex_lambda$didReceivedNotification$157(HashMap<String, MessageObject> waitingForLocation, int account, AlertDialog dialog, int which) {
         if (mainFragmentsStack.isEmpty()) {
             return;
         }
@@ -9641,11 +9641,11 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
         }
         LocationActivity fragment = new LocationActivity(0);
         fragment.setDelegate((location, live, notify, scheduleDate, payStars) ->
-                lambda$didReceivedNotification$156(waitingForLocation, account, location, live, notify, scheduleDate, payStars));
+                opex_lambda$didReceivedNotification$156(waitingForLocation, account, location, live, notify, scheduleDate, payStars));
         presentFragment(fragment);
     }
 
-    public void lambda$openStory$185(TLObject res, int storyId, long dialogId, boolean openViews) {
+    public void opex_lambda$openStory$185(TLObject res, int storyId, long dialogId, boolean openViews) {
         if (res instanceof TL_stories.TL_stories_stories) {
             TL_stories.TL_stories_stories response = (TL_stories.TL_stories_stories) res;
             TL_stories.StoryItem storyItem1 = null;
@@ -9680,15 +9680,15 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
         BulletinFactory.global().createSimpleBulletin(R.raw.error, LocaleController.getString(R.string.StoryNotFound)).show(false);
     }
 public static void d2() {
-        org.telegram.ui.LaunchActivity.lambda$onResume$152();
+        org.telegram.ui.LaunchActivity.opex_lambda$onResume$152();
     }
 
 public static void p2(org.telegram.ui.LaunchActivity p0, org.telegram.ui.ActionBar.Theme.ThemeInfo p1, org.telegram.tgnet.TLObject p2, org.telegram.tgnet.TLRPC.TL_error p3) {
-        p0.lambda$didReceivedNotification$164(p1, p2, p3);
+        p0.opex_lambda$didReceivedNotification$164(p1, p2, p3);
     }
 
 public static void T0(int p0) {
-        org.telegram.ui.LaunchActivity.lambda$onPause$151(p0);
+        org.telegram.ui.LaunchActivity.opex_lambda$onPause$151(p0);
     }
 
     public static void K(LaunchActivity launchActivity, ActionIntroActivity fragment, String code) {
@@ -9706,19 +9706,19 @@ public static void T0(int p0) {
     }
 
 public static void l2(org.telegram.ui.ActionBar.AlertDialog p0, org.telegram.tgnet.TLObject p1, org.telegram.ui.ActionIntroActivity p2, org.telegram.tgnet.TLRPC.TL_error p3) {
-        org.telegram.ui.LaunchActivity.lambda$handleIntent$25(p0, p2, p1, p3);
+        org.telegram.ui.LaunchActivity.opex_lambda$handleIntent$25(p0, p2, p1, p3);
     }
 
-    public static /* synthetic */ void lambda$onResume$152() {
+    public static /* synthetic */ void opex_lambda$onResume$152() {
         ApplicationLoader.mainInterfacePausedStageQueue = false;
         ApplicationLoader.mainInterfacePausedStageQueueTime = System.currentTimeMillis();
     }
 
-    public /* synthetic */ void lambda$didReceivedNotification$164(Theme.ThemeInfo themeInfo, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$didReceivedNotification$164(Theme.ThemeInfo themeInfo, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new wr2(this, tLObject, themeInfo, false, (byte) 1));
     }
 
-    public static /* synthetic */ void lambda$onPause$151(int i) {
+    public static /* synthetic */ void opex_lambda$onPause$151(int i) {
         ApplicationLoader.mainInterfacePausedStageQueue = true;
         ApplicationLoader.mainInterfacePausedStageQueueTime = 0L;
         if (VoIPService.getSharedInstance() == null) {
@@ -9726,11 +9726,11 @@ public static void l2(org.telegram.ui.ActionBar.AlertDialog p0, org.telegram.tgn
         }
     }
 
-    public static /* synthetic */ void lambda$handleIntent$25(AlertDialog alertDialog, ActionIntroActivity actionIntroActivity, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public static /* synthetic */ void opex_lambda$handleIntent$25(AlertDialog alertDialog, ActionIntroActivity actionIntroActivity, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new ui1((Object) alertDialog, (Object) tLObject, (Object) actionIntroActivity, (Object) tL_error, (byte) 20));
     }
 
-        public /* synthetic */ void lambda$runLinkRequest$106(Runnable runnable, TLObject tLObject, TLRPC.TL_wallPaper tL_wallPaper, TLRPC.TL_error tL_error) {
+        public /* synthetic */ void opex_lambda$runLinkRequest$106(Runnable runnable, TLObject tLObject, TLRPC.TL_wallPaper tL_wallPaper, TLRPC.TL_error tL_error) {
         try {
             runnable.run();
         } catch (Exception e) {
@@ -9757,11 +9757,11 @@ public static void l2(org.telegram.ui.ActionBar.AlertDialog p0, org.telegram.tgn
         ThemePreviewActivity themePreviewActivity = new ThemePreviewActivity(object, null, true, false);
         TLRPC.WallPaperSettings wallPaperSettings2 = tL_wallPaper.settings;
         themePreviewActivity.setInitialModes(wallPaperSettings2.blur, wallPaperSettings2.motion, wallPaperSettings2.intensity);
-        lambda$runLinkRequest$105(themePreviewActivity);
+        opex_lambda$runLinkRequest$105(themePreviewActivity);
     }
 
-        public /* synthetic */ void lambda$runLinkRequest$78(int i, TLRPC.Chat chat, DialogsActivity dialogsActivity) {
-        NotificationCenter.getInstance(i).lambda$postNotificationNameOnUIThread$1(NotificationCenter.closeChats, new Object[0]);
+        public /* synthetic */ void opex_lambda$runLinkRequest$78(int i, TLRPC.Chat chat, DialogsActivity dialogsActivity) {
+        NotificationCenter.getInstance(i).opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.closeChats, new Object[0]);
         Bundle bundle = new Bundle();
         bundle.putBoolean("scrollToTopOnResume", true);
         bundle.putLong("chat_id", chat.id);
@@ -9770,7 +9770,7 @@ public static void l2(org.telegram.ui.ActionBar.AlertDialog p0, org.telegram.tgn
         }
     }
 
-        public /* synthetic */ void lambda$runLinkRequest$103(Runnable runnable, TLObject tLObject, TLRPC.TL_error tL_error) {
+        public /* synthetic */ void opex_lambda$runLinkRequest$103(Runnable runnable, TLObject tLObject, TLRPC.TL_error tL_error) {
         try {
             runnable.run();
         } catch (Exception e) {
@@ -9792,13 +9792,13 @@ public static void l2(org.telegram.ui.ActionBar.AlertDialog p0, org.telegram.tgn
         }
     }
 
-        public /* synthetic */ void lambda$processAttachMenuBot$133(TLObject tLObject, int i, DialogsActivity dialogsActivity, BaseFragment baseFragment, TLRPC.User user, String str) {
+        public /* synthetic */ void opex_lambda$processAttachMenuBot$133(TLObject tLObject, int i, DialogsActivity dialogsActivity, BaseFragment baseFragment, TLRPC.User user, String str) {
         if (tLObject instanceof TLRPC.TL_boolTrue) {
             MediaDataController.getInstance(i).loadAttachMenuBots(false, true, new o20((Object) this, (Object) dialogsActivity, (Object) baseFragment, (Object) user, str, (byte) 25));
         }
     }
 
-        public /* synthetic */ void lambda$showPasscodeActivity$6(Runnable runnable) {
+        public /* synthetic */ void opex_lambda$showPasscodeActivity$6(Runnable runnable) {
         this.actionBarLayout.getView().setVisibility(4);
         if (AndroidUtilities.isTablet()) {
             ActionBarLayout actionBarLayout = this.layersActionBarLayout;
@@ -9815,7 +9815,7 @@ public static void l2(org.telegram.ui.ActionBar.AlertDialog p0, org.telegram.tgn
         }
     }
 
-        public /* synthetic */ void lambda$processAttachMenuBot$132(DialogsActivity dialogsActivity, BaseFragment baseFragment, TLRPC.User user, String str) {
+        public /* synthetic */ void opex_lambda$processAttachMenuBot$132(DialogsActivity dialogsActivity, BaseFragment baseFragment, TLRPC.User user, String str) {
         if (dialogsActivity == null) {
             if (baseFragment instanceof ChatActivity) {
                 ((ChatActivity) baseFragment).openAttachBotLayout(user.id, str, true);
@@ -9832,7 +9832,7 @@ public static void l2(org.telegram.ui.ActionBar.AlertDialog p0, org.telegram.tgn
             ArrayList<Dialog> arrayList = this.visibleDialogs;
             if (i >= size) {
                 arrayList.clear();
-                lambda$runLinkRequest$105(dialogsActivity);
+                opex_lambda$runLinkRequest$105(dialogsActivity);
                 return;
             } else {
                 if (arrayList.get(i).isShowing()) {
@@ -9843,7 +9843,7 @@ public static void l2(org.telegram.ui.ActionBar.AlertDialog p0, org.telegram.tgn
         }
     }
 
-        public /* synthetic */ void lambda$handleIntent$10(Browser.Progress progress, int[] iArr, Long l) {
+        public /* synthetic */ void opex_lambda$handleIntent$10(Browser.Progress progress, int[] iArr, Long l) {
         if (progress != null) {
             progress.end();
         }
@@ -9858,7 +9858,7 @@ public static void l2(org.telegram.ui.ActionBar.AlertDialog p0, org.telegram.tgn
         ((ChatActivity) lastFragment).shakeContent();
     }
 
-        public /* synthetic */ void lambda$runLinkRequest$108(Browser.Progress progress) {
+        public /* synthetic */ void opex_lambda$runLinkRequest$108(Browser.Progress progress) {
         this.loadingThemeFileName = null;
         this.loadingThemeWallpaperName = null;
         this.loadingThemeWallpaper = null;
@@ -9870,7 +9870,7 @@ public static void l2(org.telegram.ui.ActionBar.AlertDialog p0, org.telegram.tgn
         }
     }
 
-        public /* synthetic */ void lambda$openNoPaidMessagesContactLink$44(TLObject tLObject, Browser.Progress progress, TLRPC.TL_error tL_error, MessagesController messagesController, int i, String str) {
+        public /* synthetic */ void opex_lambda$openNoPaidMessagesContactLink$44(TLObject tLObject, Browser.Progress progress, TLRPC.TL_error tL_error, MessagesController messagesController, int i, String str) {
         if (tLObject instanceof TLRPC.User) {
             TLRPC.User user = (TLRPC.User) tLObject;
             messagesController.putUser(user, false);
@@ -9896,7 +9896,7 @@ public static void l2(org.telegram.ui.ActionBar.AlertDialog p0, org.telegram.tgn
         }
     }
 
-        public static /* synthetic */ void lambda$runLinkRequest$51(Browser.Progress progress, AlertDialog alertDialog) {
+        public static /* synthetic */ void opex_lambda$runLinkRequest$51(Browser.Progress progress, AlertDialog alertDialog) {
         if (progress != null) {
             progress.end();
         }
@@ -9905,7 +9905,7 @@ public static void l2(org.telegram.ui.ActionBar.AlertDialog p0, org.telegram.tgn
         }
     }
 
-        public /* synthetic */ void lambda$runLinkRequest$63(TLRPC.TL_error tL_error, TLObject tLObject, TLRPC.TL_inputInvoiceSlug tL_inputInvoiceSlug, Runnable runnable, int i, String str) {
+        public /* synthetic */ void opex_lambda$runLinkRequest$63(TLRPC.TL_error tL_error, TLObject tLObject, TLRPC.TL_inputInvoiceSlug tL_inputInvoiceSlug, Runnable runnable, int i, String str) {
         PaymentFormActivity paymentFormActivity;
         if (tL_error != null) {
             boolean equalsIgnoreCase = "SUBSCRIPTION_ALREADY_ACTIVE".equalsIgnoreCase(tL_error.text);
@@ -9935,7 +9935,7 @@ public static void l2(org.telegram.ui.ActionBar.AlertDialog p0, org.telegram.tgn
                     this.navigateToPremiumGiftCallback = null;
                     paymentFormActivity.setPaymentFormCallback(new p8(runnable3, (byte) 27));
                 }
-                lambda$runLinkRequest$105(paymentFormActivity);
+                opex_lambda$runLinkRequest$105(paymentFormActivity);
             }
         }
         try {
@@ -9945,7 +9945,7 @@ public static void l2(org.telegram.ui.ActionBar.AlertDialog p0, org.telegram.tgn
         }
     }
 
-        public /* synthetic */ void lambda$handleIntent$13(TLObject tLObject, TLRPC.TL_messages_requestUrlAuth tL_messages_requestUrlAuth, String str, TLRPC.TL_error tL_error) {
+        public /* synthetic */ void opex_lambda$handleIntent$13(TLObject tLObject, TLRPC.TL_messages_requestUrlAuth tL_messages_requestUrlAuth, String str, TLRPC.TL_error tL_error) {
         BaseFragment safeLastFragment = getSafeLastFragment();
         if (tLObject == null) {
             if (tL_error != null) {
@@ -9968,7 +9968,7 @@ public static void l2(org.telegram.ui.ActionBar.AlertDialog p0, org.telegram.tgn
         }
     }
 
-        public static /* synthetic */ void lambda$openNoPaidMessagesChat$47(TLRPC.TL_error tL_error, ChatActivity chatActivity, TLRPC.User user) {
+        public static /* synthetic */ void opex_lambda$openNoPaidMessagesChat$47(TLRPC.TL_error tL_error, ChatActivity chatActivity, TLRPC.User user) {
         if (tL_error != null) {
             BulletinFactory.of(chatActivity).showForError(tL_error);
         } else {
@@ -9979,11 +9979,11 @@ public static void l2(org.telegram.ui.ActionBar.AlertDialog p0, org.telegram.tgn
         }
     }
 
-        public void lambda$runLinkRequest$105(BaseFragment baseFragment) {
+        public void opex_lambda$runLinkRequest$105(BaseFragment baseFragment) {
         getActionBarLayout().presentFragment(baseFragment);
     }
 
-        public /* synthetic */ void lambda$processBoostDialog$130(Browser.Progress progress, Runnable runnable, ChannelBoostsController channelBoostsController, Long l, ChatMessageCell chatMessageCell, TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus) {
+        public /* synthetic */ void opex_lambda$processBoostDialog$130(Browser.Progress progress, Runnable runnable, ChannelBoostsController channelBoostsController, Long l, ChatMessageCell chatMessageCell, TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus) {
         if (tL_premium_boostsStatus != null) {
             channelBoostsController.userCanBoostChannel(l.longValue(), tL_premium_boostsStatus, new jb2(this, progress, l, tL_premium_boostsStatus, chatMessageCell, runnable, (byte) 3));
             return;
@@ -9996,7 +9996,7 @@ public static void l2(org.telegram.ui.ActionBar.AlertDialog p0, org.telegram.tgn
         }
     }
 
-        public /* synthetic */ void lambda$runLinkRequest$91(org.telegram.tgnet.TLRPC.TL_error r7, org.telegram.tgnet.TLObject r8, int r9, org.telegram.ui.ActionBar.AlertDialog r10, final java.lang.Runnable r11, java.lang.String r12) {
+        public /* synthetic */ void opex_lambda$runLinkRequest$91(org.telegram.tgnet.TLRPC.TL_error r7, org.telegram.tgnet.TLObject r8, int r9, org.telegram.ui.ActionBar.AlertDialog r10, final java.lang.Runnable r11, java.lang.String r12) {
         /*
             Method dump skipped, instructions count: 373
             To view this dump add '--comments-level debug' option
@@ -10004,7 +10004,7 @@ public static void l2(org.telegram.ui.ActionBar.AlertDialog p0, org.telegram.tgn
         throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.LaunchActivity.lambda$runLinkRequest$91(org.telegram.tgnet.TLRPC$TL_error, org.telegram.tgnet.TLObject, int, org.telegram.ui.ActionBar.AlertDialog, java.lang.Runnable, java.lang.String):void");
     }
 
-        public static /* synthetic */ void lambda$handleIntent$24(AlertDialog alertDialog, TLObject tLObject, ActionIntroActivity actionIntroActivity, TLRPC.TL_error tL_error) {
+        public static /* synthetic */ void opex_lambda$handleIntent$24(AlertDialog alertDialog, TLObject tLObject, ActionIntroActivity actionIntroActivity, TLRPC.TL_error tL_error) {
         try {
             alertDialog.dismiss();
         } catch (Exception unused) {
@@ -10015,7 +10015,7 @@ public static void l2(org.telegram.ui.ActionBar.AlertDialog p0, org.telegram.tgn
         AndroidUtilities.runOnUIThread(new ct2(actionIntroActivity, tL_error, (byte) 0));
     }
 
-        public static /* synthetic */ void lambda$showLanguageAlertInternal$176(LocaleController.LocaleInfo[] localeInfoArr, LanguageCell[] languageCellArr, View view) {
+        public static /* synthetic */ void opex_lambda$showLanguageAlertInternal$176(LocaleController.LocaleInfo[] localeInfoArr, LanguageCell[] languageCellArr, View view) {
         Integer num = (Integer) view.getTag();
         localeInfoArr[0] = ((LanguageCell) view).getCurrentLocale();
         int i = 0;
@@ -10025,7 +10025,7 @@ public static void l2(org.telegram.ui.ActionBar.AlertDialog p0, org.telegram.tgn
         }
     }
 
-        public static /* synthetic */ void lambda$handleIntent$23(ActionIntroActivity actionIntroActivity, TLRPC.TL_error tL_error) {
+        public static /* synthetic */ void opex_lambda$handleIntent$23(ActionIntroActivity actionIntroActivity, TLRPC.TL_error tL_error) {
         String string = LocaleController.getString(R.string.AuthAnotherClient);
         StringBuilder sb = new StringBuilder();
         w80.o(R.string.ErrorOccurred, "\n", sb);
@@ -10033,7 +10033,7 @@ public static void l2(org.telegram.ui.ActionBar.AlertDialog p0, org.telegram.tgn
         AlertsCreator.showSimpleAlert(actionIntroActivity, string, sb.toString());
     }
 
-        public /* synthetic */ void lambda$runLinkRequest$109(TLObject tLObject, AlertDialog alertDialog, Runnable runnable, TLRPC.TL_error tL_error) {
+        public /* synthetic */ void opex_lambda$runLinkRequest$109(TLObject tLObject, AlertDialog alertDialog, Runnable runnable, TLRPC.TL_error tL_error) {
         char c;
         if (tLObject instanceof TLRPC.TL_theme) {
             TLRPC.TL_theme tL_theme = (TLRPC.TL_theme) tLObject;
@@ -10097,14 +10097,14 @@ public static void l2(org.telegram.ui.ActionBar.AlertDialog p0, org.telegram.tgn
         }
     }
 
-        public /* synthetic */ void lambda$handleIntent$8(String str) {
+        public /* synthetic */ void opex_lambda$handleIntent$8(String str) {
         if (this.actionBarLayout.getFragmentStack().isEmpty()) {
             return;
         }
         this.actionBarLayout.getFragmentStack().get(0).presentFragment(new PremiumPreviewFragment(Uri.parse(str).getQueryParameter("ref")));
     }
 
-        public /* synthetic */ void lambda$checkAppUpdate$141(TLRPC.TL_help_appUpdate tL_help_appUpdate, int i, Browser.Progress progress) {
+        public /* synthetic */ void opex_lambda$checkAppUpdate$141(TLRPC.TL_help_appUpdate tL_help_appUpdate, int i, Browser.Progress progress) {
         BaseFragment lastFragment;
         TLRPC.TL_help_appUpdate tL_help_appUpdate2 = SharedConfig.pendingAppUpdate;
         if (tL_help_appUpdate2 == null || !tL_help_appUpdate2.version.equals(tL_help_appUpdate.version)) {
@@ -10115,7 +10115,7 @@ public static void l2(org.telegram.ui.ActionBar.AlertDialog p0, org.telegram.tgn
                 } else if (ApplicationLoader.isStandaloneBuild() || BuildVars.DEBUG_VERSION) {
                     ApplicationLoader.applicationLoaderInstance.showUpdateAppPopup(this, tL_help_appUpdate, i);
                 }
-                NotificationCenter.getGlobalInstance().lambda$postNotificationNameOnUIThread$1(NotificationCenter.appUpdateAvailable, new Object[0]);
+                NotificationCenter.getGlobalInstance().opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.appUpdateAvailable, new Object[0]);
             }
             if (progress != null) {
                 progress.end();
@@ -10127,11 +10127,11 @@ public static void l2(org.telegram.ui.ActionBar.AlertDialog p0, org.telegram.tgn
         }
     }
 
-        public void lambda$handleIntent$19(TL_account.Password password) {
+        public void opex_lambda$handleIntent$19(TL_account.Password password) {
         String str;
         LoginActivity changeEmail = new LoginActivity().changeEmail(new vy1(this, (byte) 2));
         if (password == null || (str = password.login_email_pattern) == null) {
-            lambda$runLinkRequest$105(changeEmail);
+            opex_lambda$runLinkRequest$105(changeEmail);
             return;
         }
         SpannableStringBuilder valueOf = SpannableStringBuilder.valueOf(str);
@@ -10148,7 +10148,7 @@ public static void l2(org.telegram.ui.ActionBar.AlertDialog p0, org.telegram.tgn
         of4.r(R.string.Cancel, new AlertDialog.Builder(this).setTitle(valueOf).setMessage(LocaleController.getString(R.string.EmailLoginChangeMessage)).setPositiveButton(LocaleController.getString(R.string.ChangeEmail), new x01(this, changeEmail, (byte) 28)), null);
     }
 
-        public /* synthetic */ void lambda$processBoostDialog$129(org.telegram.messenger.browser.Browser.Progress r7, java.lang.Long r8, org.telegram.tgnet.tl.TL_stories.TL_premium_boostsStatus r9, org.telegram.ui.Cells.ChatMessageCell r10, java.lang.Runnable r11, org.telegram.messenger.ChannelBoostsController.CanApplyBoost r12) {
+        public /* synthetic */ void opex_lambda$processBoostDialog$129(org.telegram.messenger.browser.Browser.Progress r7, java.lang.Long r8, org.telegram.tgnet.tl.TL_stories.TL_premium_boostsStatus r9, org.telegram.ui.Cells.ChatMessageCell r10, java.lang.Runnable r11, org.telegram.messenger.ChannelBoostsController.CanApplyBoost r12) {
         /*
             r6 = this;
             if (r7 == 0) goto L5
@@ -10217,19 +10217,19 @@ public static void l2(org.telegram.ui.ActionBar.AlertDialog p0, org.telegram.tgn
         throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.LaunchActivity.lambda$processBoostDialog$129(org.telegram.messenger.browser.Browser$Progress, java.lang.Long, org.telegram.tgnet.tl.TL_stories$TL_premium_boostsStatus, org.telegram.ui.Cells.ChatMessageCell, java.lang.Runnable, org.telegram.messenger.ChannelBoostsController$CanApplyBoost):void");
     }
 
-        public /* synthetic */ void lambda$didReceivedNotification$172(Bulletin bulletin) {
+        public /* synthetic */ void opex_lambda$didReceivedNotification$172(Bulletin bulletin) {
         if (this.finished || !isResumed) {
             return;
         }
         bulletin.show();
     }
 
-        public /* synthetic */ void lambda$processAttachedMenuBotFromShortcut$127(TLRPC.User user, Utilities.Callback callback) {
+        public /* synthetic */ void opex_lambda$processAttachedMenuBotFromShortcut$127(TLRPC.User user, Utilities.Callback callback) {
         MessagesController.getInstance(this.currentAccount).putUser(user, true);
         callback.run(user);
     }
 
-        public /* synthetic */ void lambda$runLinkRequest$99(Runnable runnable, TLRPC.TL_error tL_error) {
+        public /* synthetic */ void opex_lambda$runLinkRequest$99(Runnable runnable, TLRPC.TL_error tL_error) {
         try {
             runnable.run();
             if ("APP_VERSION_OUTDATED".equals(tL_error.text)) {
@@ -10242,12 +10242,12 @@ public static void l2(org.telegram.ui.ActionBar.AlertDialog p0, org.telegram.tgn
         }
     }
 
-        public /* synthetic */ void lambda$didReceivedNotification$166(Theme.ThemeInfo themeInfo, File file) {
+        public /* synthetic */ void opex_lambda$didReceivedNotification$166(Theme.ThemeInfo themeInfo, File file) {
         themeInfo.createBackground(file, themeInfo.pathToWallpaper);
         AndroidUtilities.runOnUIThread(new vy1(this, (byte) 12));
     }
 
-        public /* synthetic */ void lambda$didReceivedNotification$163(TLObject tLObject, Theme.ThemeInfo themeInfo) {
+        public /* synthetic */ void opex_lambda$didReceivedNotification$163(TLObject tLObject, Theme.ThemeInfo themeInfo) {
         if (!(tLObject instanceof TLRPC.TL_wallPaper)) {
             onThemeLoadFinish();
             return;
@@ -10259,7 +10259,7 @@ public static void l2(org.telegram.ui.ActionBar.AlertDialog p0, org.telegram.tgn
         FileLoader.getInstance(themeInfo.account).loadFile(tL_wallPaper.document, tL_wallPaper, 1, 1);
     }
 
-        public /* synthetic */ void lambda$runLinkRequest$101(Runnable runnable, TLObject tLObject) {
+        public /* synthetic */ void opex_lambda$runLinkRequest$101(Runnable runnable, TLObject tLObject) {
         try {
             runnable.run();
         } catch (Exception e) {
@@ -10271,28 +10271,28 @@ public static void l2(org.telegram.ui.ActionBar.AlertDialog p0, org.telegram.tgn
         }
     }
 
-        public /* synthetic */ void lambda$openStories$187(int[] iArr, long[] jArr) {
+        public /* synthetic */ void opex_lambda$openStories$187(int[] iArr, long[] jArr) {
         int i = iArr[0] - 1;
         iArr[0] = i;
         if (i == 0) {
-            NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.storiesUpdated, new Object[0]);
+            NotificationCenter.getInstance(this.currentAccount).opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.storiesUpdated, new Object[0]);
             openStories(jArr, false);
         }
     }
 
 
 public static void M(java.lang.Runnable p0) {
-        org.telegram.ui.LaunchActivity.lambda$runLinkRequest$85(p0);
+        org.telegram.ui.LaunchActivity.opex_lambda$runLinkRequest$85(p0);
     }
 
 
 public static void W(android.view.View p0) {
-        org.telegram.ui.LaunchActivity.lambda$onCreate$2(p0);
+        org.telegram.ui.LaunchActivity.opex_lambda$onCreate$2(p0);
     }
 
 
 public static void L0(org.telegram.ui.LaunchActivity p0, int p1, org.telegram.ui.ActionBar.AlertDialog p2, int p3) {
-        p0.lambda$didReceivedNotification$154(p1, p2, p3);
+        p0.opex_lambda$didReceivedNotification$154(p1, p2, p3);
     }
 
 
@@ -10302,12 +10302,12 @@ public static void L0(org.telegram.ui.LaunchActivity p0, int p1, org.telegram.ui
 
 
 public static void v1(org.telegram.ui.LaunchActivity p0, org.telegram.ui.LoginActivity p1, org.telegram.ui.ActionBar.AlertDialog p2, int p3) {
-        p0.lambda$openEmailSettings$29(p1, p2, p3);
+        p0.opex_lambda$openEmailSettings$29(p1, p2, p3);
     }
 
 
 public static void D(java.lang.Runnable p0) {
-        org.telegram.ui.LaunchActivity.lambda$runLinkRequest$60(p0);
+        org.telegram.ui.LaunchActivity.opex_lambda$runLinkRequest$60(p0);
     }
 
 
@@ -10316,17 +10316,17 @@ public static void D(java.lang.Runnable p0) {
     }
 
 
-    public /* synthetic */ void lambda$runLinkRequest$107(Runnable runnable, TLRPC.TL_wallPaper tL_wallPaper, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$runLinkRequest$107(Runnable runnable, TLRPC.TL_wallPaper tL_wallPaper, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new o20((Object) this, (Object) runnable, tLObject, (TLObject) tL_wallPaper, tL_error, (byte) 24));
     }
 
 
 public static void P0(org.telegram.ui.LaunchActivity p0, org.telegram.ui.ActionBar.BaseFragment p1, int p2, org.telegram.tgnet.TLRPC.User p3, org.telegram.tgnet.TLRPC.TL_messages_botApp p4, java.util.concurrent.atomic.AtomicBoolean p5, java.lang.String p6, boolean p7, boolean p8, boolean p9, boolean p10) {
-        p0.lambda$processWebAppBot$122(p1, p2, p3, p4, p5, p6, p7, p8, p9, p10);
+        p0.opex_lambda$processWebAppBot$122(p1, p2, p3, p4, p5, p6, p7, p8, p9, p10);
     }
 
 
-    public /* synthetic */ void lambda$didReceivedNotification$154(int i, AlertDialog alertDialog, int i2) {
+    public /* synthetic */ void opex_lambda$didReceivedNotification$154(int i, AlertDialog alertDialog, int i2) {
         if (this.mainFragmentsStack.isEmpty()) {
             return;
         }
@@ -10334,17 +10334,17 @@ public static void P0(org.telegram.ui.LaunchActivity p0, org.telegram.ui.ActionB
     }
 
 
-    public /* synthetic */ void lambda$handleIntent$14(TLRPC.TL_messages_requestUrlAuth tL_messages_requestUrlAuth, String str, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$handleIntent$14(TLRPC.TL_messages_requestUrlAuth tL_messages_requestUrlAuth, String str, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new o20(str, tLObject, tL_error, tL_messages_requestUrlAuth, this));
     }
 
 
-    public /* synthetic */ void lambda$openEmailSettings$29(LoginActivity loginActivity, AlertDialog alertDialog, int i) {
-        lambda$runLinkRequest$105(loginActivity);
+    public /* synthetic */ void opex_lambda$openEmailSettings$29(LoginActivity loginActivity, AlertDialog alertDialog, int i) {
+        opex_lambda$runLinkRequest$105(loginActivity);
     }
 
 
-    public static /* synthetic */ void lambda$runLinkRequest$60(Runnable runnable) {
+    public static /* synthetic */ void opex_lambda$runLinkRequest$60(Runnable runnable) {
         try {
             runnable.run();
         } catch (Exception e) {
@@ -10353,12 +10353,12 @@ public static void P0(org.telegram.ui.LaunchActivity p0, org.telegram.ui.ActionB
     }
 
 
-    public /* synthetic */ void lambda$runLinkRequest$110(AlertDialog alertDialog, Runnable runnable, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$runLinkRequest$110(AlertDialog alertDialog, Runnable runnable, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new o20((NotificationCenter.NotificationCenterDelegate) this, tLObject, (Object) alertDialog, (Object) runnable, tL_error, (byte) 27));
     }
 
 
-    public static /* synthetic */ void lambda$onCreate$2(View view) {
+    public static /* synthetic */ void opex_lambda$onCreate$2(View view) {
         int measuredHeight = view.getMeasuredHeight();
         w80.p(AndroidUtilities.displaySize.y, rq5.r(measuredHeight, "height = ", " displayHeight = "));
         int i = (measuredHeight - AndroidUtilities.navigationBarHeight) - AndroidUtilities.statusBarHeight;
@@ -10376,7 +10376,7 @@ public static void P0(org.telegram.ui.LaunchActivity p0, org.telegram.ui.ActionB
     }
 
 
-    public static /* synthetic */ void lambda$runLinkRequest$85(Runnable runnable) {
+    public static /* synthetic */ void opex_lambda$runLinkRequest$85(Runnable runnable) {
         try {
             runnable.run();
         } catch (Exception e) {
@@ -10385,7 +10385,7 @@ public static void P0(org.telegram.ui.LaunchActivity p0, org.telegram.ui.ActionB
     }
 
 
-    public /* synthetic */ void lambda$processWebAppBot$122(BaseFragment baseFragment, int i, TLRPC.User user, TLRPC.TL_messages_botApp tL_messages_botApp, AtomicBoolean atomicBoolean, String str, boolean z, boolean z2, boolean z3, boolean z4) {
+    public /* synthetic */ void opex_lambda$processWebAppBot$122(BaseFragment baseFragment, int i, TLRPC.User user, TLRPC.TL_messages_botApp tL_messages_botApp, AtomicBoolean atomicBoolean, String str, boolean z, boolean z2, boolean z3, boolean z4) {
         if (baseFragment == null || !isActive || isFinishing() || isDestroyed()) {
             return;
         }
@@ -10410,7 +10410,7 @@ public static void P0(org.telegram.ui.LaunchActivity p0, org.telegram.ui.ActionB
     }
 
 
-    public /* synthetic */ void lambda$didReceivedNotification$165() {
+    public /* synthetic */ void opex_lambda$didReceivedNotification$165() {
         if (this.loadingTheme == null) {
             return;
         }
@@ -10418,18 +10418,18 @@ public static void P0(org.telegram.ui.LaunchActivity p0, org.telegram.ui.ActionB
         TLRPC.TL_theme tL_theme = this.loadingTheme;
         Theme.ThemeInfo applyThemeFile = Theme.applyThemeFile(file, tL_theme.title, tL_theme, true);
         if (applyThemeFile != null) {
-            lambda$runLinkRequest$105(new ThemePreviewActivity(applyThemeFile, true, 0, false, false));
+            opex_lambda$runLinkRequest$105(new ThemePreviewActivity(applyThemeFile, true, 0, false, false));
         }
         onThemeLoadFinish();
     }
 
 
-    public /* synthetic */ void lambda$onConfigurationChanged$153() {
+    public /* synthetic */ void opex_lambda$onConfigurationChanged$153() {
         AndroidUtilities.applyPendingOrientationUnlock(this);
     }
 
 
-    public /* synthetic */ void lambda$openEmailSettings$28() {
+    public /* synthetic */ void opex_lambda$openEmailSettings$28() {
         Bulletin.LottieLayout lottieLayout = new Bulletin.LottieLayout(this, null);
         lottieLayout.setAnimation(R.raw.email_check_inbox, new String[0]);
         lottieLayout.textView.setText(LocaleController.getString(R.string.YourLoginEmailChangedSuccess));
@@ -10444,7 +10444,7 @@ public static void P0(org.telegram.ui.LaunchActivity p0, org.telegram.ui.ActionB
     }
 
 
-    public /* synthetic */ void lambda$handleIntent$18() {
+    public /* synthetic */ void opex_lambda$handleIntent$18() {
         if (this.actionBarLayout.getFragmentStack().isEmpty()) {
             return;
         }
@@ -10452,18 +10452,18 @@ public static void P0(org.telegram.ui.LaunchActivity p0, org.telegram.ui.ActionB
     }
 
 
-    public /* synthetic */ void lambda$processAttachedMenuBotFromShortcut$128(long j, Utilities.Callback callback) {
+    public /* synthetic */ void opex_lambda$processAttachedMenuBotFromShortcut$128(long j, Utilities.Callback callback) {
         AndroidUtilities.runOnUIThread(new wr2(this, MessagesStorage.getInstance(this.currentAccount).getUser(j), callback, (byte) 5));
     }
 
 
-    public /* synthetic */ void lambda$onActivityResult$150() {
+    public /* synthetic */ void opex_lambda$onActivityResult$150() {
         GroupCallPip.clearForce();
         GroupCallPip.updateVisibility(this);
     }
 
 
-    public /* synthetic */ void lambda$didReceivedNotification$162() {
+    public /* synthetic */ void opex_lambda$didReceivedNotification$162() {
         if (this.isNavigationBarColorFrozen) {
             this.isNavigationBarColorFrozen = false;
             checkSystemBarColors(false, true);
@@ -10471,17 +10471,17 @@ public static void P0(org.telegram.ui.LaunchActivity p0, org.telegram.ui.ActionB
     }
 
 
-    public /* synthetic */ void lambda$processAttachMenuBot$137(int i, String str, String str2, TLRPC.User user, String str3, long j, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$processAttachMenuBot$137(int i, String str, String str2, TLRPC.User user, String str3, long j, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new j10(this, tLObject, i, str, str2, user, str3, j));
     }
 
 
-    public /* synthetic */ void lambda$didReceivedNotification$168() {
+    public /* synthetic */ void opex_lambda$didReceivedNotification$168() {
         this.tlErrorAlertDialog = null;
     }
 
 
-    public /* synthetic */ void lambda$updateCurrentConnectionState$183() {
+    public /* synthetic */ void opex_lambda$updateCurrentConnectionState$183() {
         BaseFragment baseFragment;
         if (AndroidUtilities.isTablet()) {
             if (!this.layerFragmentsStack.isEmpty()) {
@@ -10497,11 +10497,11 @@ public static void P0(org.telegram.ui.LaunchActivity p0, org.telegram.ui.ActionB
         if ((baseFragment instanceof ProxyListActivity) || (baseFragment instanceof ProxySettingsActivity)) {
             return;
         }
-        lambda$runLinkRequest$105(new ProxyListActivity());
+        opex_lambda$runLinkRequest$105(new ProxyListActivity());
     }
 
 
-    public /* synthetic */ void lambda$checkFreeDiscSpace$174() {
+    public /* synthetic */ void opex_lambda$checkFreeDiscSpace$174() {
         if (this.checkFreeDiscSpaceShown) {
             return;
         }
@@ -10515,7 +10515,7 @@ public static void P0(org.telegram.ui.LaunchActivity p0, org.telegram.ui.ActionB
     }
 
 
-    public /* synthetic */ void lambda$onCreate$1() {
+    public /* synthetic */ void opex_lambda$onCreate$1() {
         checkSystemBarColors(true, false);
         if (getLastFragment() == null || getLastFragment().getLastStoryViewer() == null) {
             return;
@@ -10524,17 +10524,17 @@ public static void P0(org.telegram.ui.LaunchActivity p0, org.telegram.ui.ActionB
     }
 
 
-    public /* synthetic */ void lambda$didReceivedNotification$170() {
+    public /* synthetic */ void opex_lambda$didReceivedNotification$170() {
         this.memoryLeakErrorAlertDialog = null;
     }
 
 
-    public /* synthetic */ void lambda$onPowerSaver$149() {
-        lambda$runLinkRequest$105(new LiteModeSettingsActivity());
+    public /* synthetic */ void opex_lambda$onPowerSaver$149() {
+        opex_lambda$runLinkRequest$105(new LiteModeSettingsActivity());
     }
 
 
-    public /* synthetic */ void lambda$runLinkRequest$89(Long l, long j) {
+    public /* synthetic */ void opex_lambda$runLinkRequest$89(Long l, long j) {
         BaseFragment safeLastFragment = getSafeLastFragment();
         if (safeLastFragment != null) {
             ChatActivity of = ChatActivity.of(l.longValue());
@@ -10548,11 +10548,11 @@ public static void P0(org.telegram.ui.LaunchActivity p0, org.telegram.ui.ActionB
 
 
 public static void r(org.telegram.ui.LaunchActivity p0, org.telegram.ui.ActionBar.AlertDialog p1, android.content.DialogInterface p2) {
-        p0.lambda$showAlertDialog$146(p1, p2);
+        p0.opex_lambda$showAlertDialog$146(p1, p2);
     }
 
 
-    public /* synthetic */ void lambda$showAlertDialog$146(AlertDialog alertDialog, DialogInterface dialogInterface) {
+    public /* synthetic */ void opex_lambda$showAlertDialog$146(AlertDialog alertDialog, DialogInterface dialogInterface) {
         if (alertDialog != null) {
             if (alertDialog == this.localeDialog) {
                 ActionBarLayout actionBarLayout = this.actionBarLayout;
@@ -10574,7 +10574,7 @@ public static void r(org.telegram.ui.LaunchActivity p0, org.telegram.ui.ActionBa
                 edit.putBoolean("proxy_enabled", false);
                 edit.commit();
                 ConnectionsManager.setProxySettings(false, null);
-                NotificationCenter.getGlobalInstance().lambda$postNotificationNameOnUIThread$1(NotificationCenter.proxySettingsChanged, new Object[0]);
+                NotificationCenter.getGlobalInstance().opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.proxySettingsChanged, new Object[0]);
                 this.proxyErrorDialog = null;
             }
         }
@@ -10583,21 +10583,21 @@ public static void r(org.telegram.ui.LaunchActivity p0, org.telegram.ui.ActionBa
 
 
 public static void s(org.telegram.ui.LaunchActivity p0, android.view.View p1) {
-        p0.lambda$showLanguageAlertInternal$177(p1);
+        p0.opex_lambda$showLanguageAlertInternal$177(p1);
     }
 
 
 public static void k2(org.telegram.ui.LaunchActivity p0, org.telegram.ui.ActionBar.BaseFragment p1, boolean p2) {
-        p0.lambda$handleIntent$21(p1, p2);
+        p0.opex_lambda$handleIntent$21(p1, p2);
     }
 
 
-    public static /* synthetic */ void lambda$runLinkRequest$70(int i, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public static /* synthetic */ void opex_lambda$runLinkRequest$70(int i, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new dt2((byte) 1, i, tLObject));
     }
 
 
-    public static /* synthetic */ void lambda$runLinkRequest$119(int i, int[] iArr, Runnable runnable, DialogInterface dialogInterface) {
+    public static /* synthetic */ void opex_lambda$runLinkRequest$119(int i, int[] iArr, Runnable runnable, DialogInterface dialogInterface) {
         ConnectionsManager.getInstance(i).cancelRequest(iArr[0], true);
         if (runnable != null) {
             runnable.run();
@@ -10606,18 +10606,18 @@ public static void k2(org.telegram.ui.LaunchActivity p0, org.telegram.ui.ActionB
 
 
 public static void A(android.view.View p0) {
-        org.telegram.ui.LaunchActivity.lambda$setupActionBarLayout$4(p0);
+        org.telegram.ui.LaunchActivity.opex_lambda$setupActionBarLayout$4(p0);
     }
 
 
-    public static /* synthetic */ void lambda$runLinkRequest$73(int i, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public static /* synthetic */ void opex_lambda$runLinkRequest$73(int i, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new dt2((byte) 0, i, tLObject));
     }
 
 
-    public /* synthetic */ void lambda$showLanguageAlertInternal$177(View view) {
+    public /* synthetic */ void opex_lambda$showLanguageAlertInternal$177(View view) {
         this.localeDialog = null;
-        lambda$runLinkRequest$105(new LanguageSelectActivity());
+        opex_lambda$runLinkRequest$105(new LanguageSelectActivity());
         int i = 0;
         while (true) {
             int size = this.visibleDialogs.size();
@@ -10635,26 +10635,26 @@ public static void A(android.view.View p0) {
     }
 
 
-    public /* synthetic */ void lambda$handleIntent$21(BaseFragment baseFragment, boolean z) {
+    public /* synthetic */ void opex_lambda$handleIntent$21(BaseFragment baseFragment, boolean z) {
         presentFragment(baseFragment, z, false);
     }
 
 
-    public static /* synthetic */ void lambda$setupActionBarLayout$4(View view) {
+    public static /* synthetic */ void opex_lambda$setupActionBarLayout$4(View view) {
     }
 
 
 public static void v2(java.util.HashMap p0, int p1, org.telegram.tgnet.TLRPC.MessageMedia p2, int p3, boolean p4, int p5, long p6) {
-        org.telegram.ui.LaunchActivity.lambda$didReceivedNotification$156(p0, p1, p2, p3, p4, p5, p6);
+        org.telegram.ui.LaunchActivity.opex_lambda$didReceivedNotification$156(p0, p1, p2, p3, p4, p5, p6);
     }
 
 
 public static void n(int[] p0, long p1, org.telegram.tgnet.TLRPC.MessageMedia p2, int p3, boolean p4, int p5, long p6) {
-        org.telegram.ui.LaunchActivity.lambda$handleIntent$16(p0, p1, p2, p3, p4, p5, p6);
+        org.telegram.ui.LaunchActivity.opex_lambda$handleIntent$16(p0, p1, p2, p3, p4, p5, p6);
     }
 
 
-    public static /* synthetic */ void lambda$didReceivedNotification$156(HashMap hashMap, int i, TLRPC.MessageMedia messageMedia, int i2, boolean z, int i3, long j) {
+    public static /* synthetic */ void opex_lambda$didReceivedNotification$156(HashMap hashMap, int i, TLRPC.MessageMedia messageMedia, int i2, boolean z, int i3, long j) {
         Iterator it = hashMap.entrySet().iterator();
         while (it.hasNext()) {
             MessageObject messageObject = (MessageObject) ((Map.Entry) it.next()).getValue();
@@ -10663,17 +10663,17 @@ public static void n(int[] p0, long p1, org.telegram.tgnet.TLRPC.MessageMedia p2
     }
 
 
-    public static /* synthetic */ void lambda$handleIntent$16(int[] iArr, long j, TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j2) {
+    public static /* synthetic */ void opex_lambda$handleIntent$16(int[] iArr, long j, TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j2) {
         SendMessagesHelper.getInstance(iArr[0]).sendMessage(SendMessagesHelper.SendMessageParams.of(messageMedia, j, (MessageObject) null, (MessageObject) null, (TLRPC.ReplyMarkup) null, (HashMap<String, String>) null, z, i2, 0));
     }
 
 
 public static void g0(org.telegram.ui.LaunchActivity p0, org.telegram.messenger.browser.Browser.Progress p1, boolean p2, org.telegram.messenger.BetaUpdate p3) {
-        p0.lambda$checkAppUpdate$140(p1, p2, p3);
+        p0.opex_lambda$checkAppUpdate$140(p1, p2, p3);
     }
 
 
-    public /* synthetic */ void lambda$checkAppUpdate$140(Browser.Progress progress, boolean z, BetaUpdate betaUpdate) {
+    public /* synthetic */ void opex_lambda$checkAppUpdate$140(Browser.Progress progress, boolean z, BetaUpdate betaUpdate) {
         BaseFragment lastFragment;
         BetaUpdate update = ApplicationLoader.applicationLoaderInstance.getUpdate();
         if (progress != null) {
@@ -10691,55 +10691,55 @@ public static void g0(org.telegram.ui.LaunchActivity p0, org.telegram.messenger.
     }
 
 
-    public static /* synthetic */ void lambda$runLinkRequest$72(TLObject tLObject, int i) {
+    public static /* synthetic */ void opex_lambda$runLinkRequest$72(TLObject tLObject, int i) {
         if (tLObject instanceof TLRPC.TL_boolTrue) {
             MediaDataController.getInstance(i).loadAttachMenuBots(false, true, null);
         }
     }
 
 
-    public /* synthetic */ void lambda$didReceivedNotification$169(DialogInterface dialogInterface) {
+    public /* synthetic */ void opex_lambda$didReceivedNotification$169(DialogInterface dialogInterface) {
         AndroidUtilities.runOnUIThread(new vy1(this, (byte) 11), 30000L);
     }
 
 
-    public /* synthetic */ void lambda$didReceivedNotification$171(DialogInterface dialogInterface) {
+    public /* synthetic */ void opex_lambda$didReceivedNotification$171(DialogInterface dialogInterface) {
         AndroidUtilities.runOnUIThread(new vy1(this, (byte) 1), 30000L);
     }
 
 
-    public static /* synthetic */ void lambda$runLinkRequest$69(TLObject tLObject, int i) {
+    public static /* synthetic */ void opex_lambda$runLinkRequest$69(TLObject tLObject, int i) {
         if (tLObject instanceof TLRPC.TL_boolTrue) {
             MediaDataController.getInstance(i).loadAttachMenuBots(false, true, null);
         }
     }
 
 
-    public /* synthetic */ void lambda$handleIntent$12(AlertDialog alertDialog, String str, Bundle bundle, TL_account.sendConfirmPhoneCode sendconfirmphonecode, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$handleIntent$12(AlertDialog alertDialog, String str, Bundle bundle, TL_account.sendConfirmPhoneCode sendconfirmphonecode, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new p20(bundle, str, tLObject, tL_error, sendconfirmphonecode, alertDialog, this));
     }
 
 
 public static void B(android.os.Bundle p0, java.lang.String p1, org.telegram.tgnet.TLObject p2, org.telegram.tgnet.TLRPC.TL_error p3, org.telegram.tgnet.tl.TL_account.sendConfirmPhoneCode p4, org.telegram.ui.ActionBar.AlertDialog p5, org.telegram.ui.LaunchActivity p6) {
-        p6.lambda$handleIntent$11(p5, p3, p1, p0, p2, p4);
+        p6.opex_lambda$handleIntent$11(p5, p3, p1, p0, p2, p4);
     }
 
 
-    public /* synthetic */ void lambda$checkFreeDiscSpace$173(DialogInterface dialogInterface) {
+    public /* synthetic */ void opex_lambda$checkFreeDiscSpace$173(DialogInterface dialogInterface) {
         this.checkFreeDiscSpaceShown = false;
     }
 
 
-    public /* synthetic */ void lambda$handleIntent$11(AlertDialog alertDialog, TLRPC.TL_error tL_error, String str, Bundle bundle, TLObject tLObject, TL_account.sendConfirmPhoneCode sendconfirmphonecode) {
+    public /* synthetic */ void opex_lambda$handleIntent$11(AlertDialog alertDialog, TLRPC.TL_error tL_error, String str, Bundle bundle, TLObject tLObject, TL_account.sendConfirmPhoneCode sendconfirmphonecode) {
         alertDialog.dismiss();
         if (tL_error == null) {
-            lambda$runLinkRequest$105(new LoginActivity().cancelAccountDeletion(str, bundle, (TLRPC.TL_auth_sentCode) tLObject));
+            opex_lambda$runLinkRequest$105(new LoginActivity().cancelAccountDeletion(str, bundle, (TLRPC.TL_auth_sentCode) tLObject));
         } else {
             AlertsCreator.processError(this.currentAccount, tL_error, getActionBarLayout().getLastFragment(), sendconfirmphonecode, new Object[0]);
         }
     }
 
-    public /* synthetic */ void lambda$handleIntent$17(int[] intentAccount, LocationController.SharingLocationInfo info) {
+    public /* synthetic */ void opex_lambda$handleIntent$17(int[] intentAccount, LocationController.SharingLocationInfo info) {
         MessageObject messageObject = info.messageObject;
         intentAccount[0] = messageObject.currentAccount;
         switchToAccount(intentAccount[0], true);
@@ -10753,47 +10753,47 @@ public static void B(android.os.Bundle p0, java.lang.String p1, org.telegram.tgn
         presentFragment(locationActivity);
     }
 
-    public static /* synthetic */ void lambda$runLinkRequest$62(Runnable callback, PaymentFormActivity.InvoiceStatus status) {
+    public static /* synthetic */ void opex_lambda$runLinkRequest$62(Runnable callback, PaymentFormActivity.InvoiceStatus status) {
         if (status == PaymentFormActivity.InvoiceStatus.PAID) {
             callback.run();
         }
     }
 
-    public /* synthetic */ void lambda$showLanguageAlertInternal$178(LocaleController.LocaleInfo[] selectedLanguage, AlertDialog dialog, int which) {
+    public /* synthetic */ void opex_lambda$showLanguageAlertInternal$178(LocaleController.LocaleInfo[] selectedLanguage, AlertDialog dialog, int which) {
         LocaleController.getInstance().applyLanguage(selectedLanguage[0], true, false, currentAccount);
         rebuildAllFragments(true);
     }
 
     public static void Y(java.lang.Runnable p0, org.telegram.ui.PaymentFormActivity.InvoiceStatus p1) {
-        org.telegram.ui.LaunchActivity.lambda$runLinkRequest$62(p0, p1);
+        org.telegram.ui.LaunchActivity.opex_lambda$runLinkRequest$62(p0, p1);
     }
 
     public static void c0(org.telegram.ui.LaunchActivity p0, int[] p1, org.telegram.messenger.LocationController.SharingLocationInfo p2) {
-        p0.lambda$handleIntent$17(p1, p2);
+        p0.opex_lambda$handleIntent$17(p1, p2);
     }
 
     public static void N1(org.telegram.ui.LaunchActivity p0, org.telegram.messenger.LocaleController.LocaleInfo[] p1, org.telegram.ui.ActionBar.AlertDialog p2, int p3) {
-        p0.lambda$showLanguageAlertInternal$178(p1, p2, p3);
+        p0.opex_lambda$showLanguageAlertInternal$178(p1, p2, p3);
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$runLinkRequest$88(BaseFragment baseFragment, long j, TLRPC.Chat chat) {
+    public static /* synthetic */ void opex_lambda$runLinkRequest$88(BaseFragment baseFragment, long j, TLRPC.Chat chat) {
         BulletinFactory.of(baseFragment).createSimpleBulletin(R.raw.stars_send, LocaleController.getString(R.string.StarsSubscriptionCompleted), AndroidUtilities.replaceTags(LocaleController.formatPluralString("StarsSubscriptionCompletedText", (int) j, new Object[]{chat.title}))).show(true);
     }
 
 
 public static void y2(java.lang.Runnable p0, java.lang.String p1) {
-        org.telegram.ui.LaunchActivity.lambda$runLinkRequest$61(p0, p1);
+        org.telegram.ui.LaunchActivity.opex_lambda$runLinkRequest$61(p0, p1);
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$runLinkRequest$61(Runnable runnable, String str) {
+    public static /* synthetic */ void opex_lambda$runLinkRequest$61(Runnable runnable, String str) {
         if (runnable == null || !"paid".equals(str)) {
             return;
         }
@@ -10804,7 +10804,7 @@ public static void y2(java.lang.Runnable p0, java.lang.String p1) {
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$runLinkRequest$97(Runnable runnable, TLObject tLObject, int i, TL_account.authorizationForm authorizationform, TL_account.getAuthorizationForm getauthorizationform, String str, String str2, String str3) {
+    public /* synthetic */ void opex_lambda$runLinkRequest$97(Runnable runnable, TLObject tLObject, int i, TL_account.authorizationForm authorizationform, TL_account.getAuthorizationForm getauthorizationform, String str, String str2, String str3) {
         try {
             runnable.run();
         } catch (Exception e) {
@@ -10812,7 +10812,7 @@ public static void y2(java.lang.Runnable p0, java.lang.String p1) {
         }
         if (tLObject != null) {
             MessagesController.getInstance(i).putUsers(authorizationform.users, false);
-            lambda$runLinkRequest$105(new PassportActivity(5, getauthorizationform.bot_id, getauthorizationform.scope, getauthorizationform.public_key, str, str2, str3, authorizationform, (TL_account.Password) tLObject));
+            opex_lambda$runLinkRequest$105(new PassportActivity(5, getauthorizationform.bot_id, getauthorizationform.scope, getauthorizationform.public_key, str, str2, str3, authorizationform, (TL_account.Password) tLObject));
         }
     }
 
@@ -10821,7 +10821,7 @@ public static void y2(java.lang.Runnable p0, java.lang.String p1) {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ void lambda$runLinkRequest$111(TLObject tLObject, int[] iArr, int i, Runnable runnable, Integer num, Integer num2, Long l, Integer num3) {
+    public /* synthetic */ void opex_lambda$runLinkRequest$111(TLObject tLObject, int[] iArr, int i, Runnable runnable, Integer num, Integer num2, Long l, Integer num3) {
         if (tLObject instanceof TLRPC.TL_messages_chats) {
             TLRPC.TL_messages_chats tL_messages_chats = (TLRPC.TL_messages_chats) tLObject;
             if (!((TLRPC.messages_Chats) tL_messages_chats).chats.isEmpty()) {

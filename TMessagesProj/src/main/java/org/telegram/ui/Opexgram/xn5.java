@@ -18,28 +18,28 @@ public final /* synthetic */ class xn5 implements Runnable {
         SelectorBottomSheet selectorBottomSheet = this.b;
         switch (b) {
             case 0:
-                selectorBottomSheet.lambda$hasChanges$10();
+                selectorBottomSheet.opex_lambda$hasChanges$10();
                 break;
             case 1:
-                selectorBottomSheet.lambda$new$1();
+                selectorBottomSheet.opex_lambda$new$1();
                 break;
             case 2:
                 selectorBottomSheet.clearSearchAfterSelectChannel();
                 break;
             case 3:
-                selectorBottomSheet.lambda$new$4();
+                selectorBottomSheet.opex_lambda$new$4();
                 break;
             case 4:
-                selectorBottomSheet.lambda$new$2();
+                selectorBottomSheet.opex_lambda$new$2();
                 break;
             case 5:
-                selectorBottomSheet.lambda$prepare$12();
+                selectorBottomSheet.opex_lambda$prepare$12();
                 break;
             case 6:
-                selectorBottomSheet.lambda$hasChanges$11();
+                selectorBottomSheet.opex_lambda$hasChanges$11();
                 break;
             default:
-                selectorBottomSheet.lambda$new$0();
+                selectorBottomSheet.opex_lambda$new$0();
                 break;
         }
     }

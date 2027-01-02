@@ -44,7 +44,7 @@ public final /* synthetic */ class h30 implements Utilities.CallbackReturn {
             case 5:
                 return LPhotoPaintView.P((LPhotoPaintView) this.b, (Integer) obj);
             case 6:
-                return ((LoginActivity.LoginPayView) this.b).lambda$setParams$8((TLRPC.TL_error) obj);
+                return ((LoginActivity.LoginPayView) this.b).opex_lambda$setParams$8((TLRPC.TL_error) obj);
             case 7:
                 return ProfileActivity.c1((ProfileActivity) this.b, (URLSpan) obj);
             case 8:

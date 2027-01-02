@@ -27,8 +27,8 @@ public final /* synthetic */ class c37 implements BitmapMemoizedMetadata.Provide
 
     @Override // org.telegram.utils.wallpaper.WallpaperMaskStore.Source
     public final InputStream open() {
-        InputStream lambda$loadBundled$0;
-        lambda$loadBundled$0 = WallpaperMaskStore.lambda$loadBundled$0();
-        return lambda$loadBundled$0;
+        InputStream opex_lambda$loadBundled$0;
+        opex_lambda$loadBundled$0 = WallpaperMaskStore.opex_lambda$loadBundled$0();
+        return opex_lambda$loadBundled$0;
     }
 }

@@ -745,7 +745,7 @@ public class WebBrowserSettings extends UniversalFragment implements Notificatio
     }
 
 
-        public /* synthetic */ void lambda$onClick$10(boolean z, String str) {
+        public /* synthetic */ void opex_lambda$onClick$10(boolean z, String str) {
         getMessagesController().addWebBrowserException(str, z);
         this.listView.adapter.update(true);
     }
@@ -795,7 +795,7 @@ public class WebBrowserSettings extends UniversalFragment implements Notificatio
 
 
 public static void h(org.telegram.ui.web.WebBrowserSettings p0, java.lang.String p1) {
-        p0.lambda$onClick$8(p1);
+        p0.opex_lambda$onClick$8(p1);
     }
 
 
@@ -803,7 +803,7 @@ public static void h(org.telegram.ui.web.WebBrowserSettings p0, java.lang.String
 
     /* JADX INFO: Access modifiers changed from: private */
     /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ void lambda$onClick$8(String str) {
+    public /* synthetic */ void opex_lambda$onClick$8(String str) {
         getMessagesController().removeWebBrowserException(str);
         ((UniversalFragment) this).listView.adapter.update(true);
     }

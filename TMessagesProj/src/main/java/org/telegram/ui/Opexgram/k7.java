@@ -25,10 +25,10 @@ public final /* synthetic */ class k7 implements RequestDelegate {
         AffiliateProgramFragment affiliateProgramFragment = this.b;
         switch (b) {
             case 0:
-                affiliateProgramFragment.lambda$end$9(alertDialog, tLObject, tL_error);
+                affiliateProgramFragment.opex_lambda$end$9(alertDialog, tLObject, tL_error);
                 break;
             default:
-                affiliateProgramFragment.lambda$createView$1(alertDialog, tLObject, tL_error);
+                affiliateProgramFragment.opex_lambda$createView$1(alertDialog, tLObject, tL_error);
                 break;
         }
     }

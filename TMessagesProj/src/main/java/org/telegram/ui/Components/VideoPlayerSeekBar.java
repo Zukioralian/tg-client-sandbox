@@ -715,11 +715,11 @@ public class VideoPlayerSeekBar {
 
 
 public static void a(org.telegram.ui.Components.VideoPlayerSeekBar p0) {
-        p0.lambda$onTouch$0();
+        p0.opex_lambda$onTouch$0();
     }
 
 
-    public /* synthetic */ void lambda$onTouch$0() {
+    public /* synthetic */ void opex_lambda$onTouch$0() {
         this.pressedDelayed = false;
     }
 }

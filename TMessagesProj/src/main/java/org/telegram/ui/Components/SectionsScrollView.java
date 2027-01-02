@@ -580,7 +580,7 @@ public class SectionsScrollView extends ScrollView implements IBlur3Capture {
     }
 
 
-        public /* synthetic */ void lambda$new$0() {
+        public /* synthetic */ void opex_lambda$new$0() {
         setOverscrolling(false);
     }
 }

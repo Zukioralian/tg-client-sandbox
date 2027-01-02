@@ -213,7 +213,7 @@ public class HashtagsSearchAdapter extends UniversalAdapter {
 
 
 
-        public /* synthetic */ void lambda$search$3(int i, String str) {
+        public /* synthetic */ void opex_lambda$search$3(int i, String str) {
         if (i != this.searchId) {
             return;
         }
@@ -243,11 +243,11 @@ public class HashtagsSearchAdapter extends UniversalAdapter {
 
 
 public static void g(org.telegram.ui.Components.HashtagsSearchAdapter p0, int p1, org.telegram.tgnet.TLObject p2, java.lang.String p3) {
-        p0.lambda$search$1(p1, p2, p3);
+        p0.opex_lambda$search$1(p1, p2, p3);
     }
 
 
-    public /* synthetic */ void lambda$search$1(int i, TLObject tLObject, String str) {
+    public /* synthetic */ void opex_lambda$search$1(int i, TLObject tLObject, String str) {
         if (i == this.searchId) {
             boolean isEmpty = this.messages.isEmpty();
             this.loading = false;

@@ -10,6 +10,7 @@ public abstract class jm7 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public static uw5 a(ys1 ys1Var, boolean z) {
+        try {
         uw5 uw5Var;
         boolean z2;
         int i;
@@ -165,5 +166,7 @@ public abstract class jm7 {
         uw5Var = null;
         z2 = false;
         return !z4 ? b99.d : z != z2 ? z2 ? jk2.c : jk2.d : uw5Var;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 }

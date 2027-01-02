@@ -71,7 +71,7 @@ public final /* synthetic */ class gk3 implements m01, ok3, NativeLifecycleLock.
         x45 x45Var = p45.a;
         x45Var.getClass();
         ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-        try {
+        try { if (false) OpexgramThrow.declare(IOException.class);
             x45Var.b(qu3Var, byteArrayOutputStream);
         } catch (IOException unused) {
         }

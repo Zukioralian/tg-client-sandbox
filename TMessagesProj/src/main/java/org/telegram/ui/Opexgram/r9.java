@@ -79,13 +79,13 @@ public final /* synthetic */ class r9 implements Runnable {
         Object obj4 = this.c;
         switch (b) {
             case 0:
-                AlertsCreator.lambda$checkRestrictedInviteUsers$100(i, (TLRPC.Chat) obj4, (ArrayList) obj3, (ArrayList) obj2, (ArrayList) obj);
+                AlertsCreator.opex_lambda$checkRestrictedInviteUsers$100(i, (TLRPC.Chat) obj4, (ArrayList) obj3, (ArrayList) obj2, (ArrayList) obj);
                 break;
             case 1:
-                AlertsCreator.lambda$performAskAQuestion$48((SharedPreferences) obj4, (TLRPC.TL_help_support) obj3, (AlertDialog) obj2, i, (BaseFragment) obj);
+                AlertsCreator.opex_lambda$performAskAQuestion$48((SharedPreferences) obj4, (TLRPC.TL_help_support) obj3, (AlertDialog) obj2, i, (BaseFragment) obj);
                 break;
             case 2:
-                AlertsCreator.lambda$createDeleteMessagesAlert$230((AlertDialog[]) obj4, (int[]) obj3, i, (Runnable) obj2, (BaseFragment) obj);
+                AlertsCreator.opex_lambda$createDeleteMessagesAlert$230((AlertDialog[]) obj4, (int[]) obj3, i, (Runnable) obj2, (BaseFragment) obj);
                 break;
             case 3:
                 ArticleViewer.I((ArticleViewer) obj4, (ArrayList) obj3, (HashMap) obj2, (String) obj, i);
@@ -103,7 +103,7 @@ public final /* synthetic */ class r9 implements Runnable {
                 updateCountdown((AlertDialog) obj4, (TextView) obj3, (iz0) obj2, (String) obj, i - 1);
                 break;
             case 8:
-                ((DeleteMessagesBottomSheet) obj4).lambda$updateParticipantMessageCounts$6((TLObject) obj3, (TLRPC.InputPeer) obj2, i, (int[]) obj);
+                ((DeleteMessagesBottomSheet) obj4).opex_lambda$updateParticipantMessageCounts$6((TLObject) obj3, (TLRPC.InputPeer) obj2, i, (int[]) obj);
                 break;
             case Instance.NET_TYPE_OTHER_LOW_SPEED /* 9 */:
                 DialogsSearchAdapter.h((DialogsSearchAdapter) obj4, i, (ArrayList) obj3, (ArrayList) obj2, (ArrayList) obj);
@@ -115,7 +115,7 @@ public final /* synthetic */ class r9 implements Runnable {
                 GiftSheet.r0((GiftSheet) obj4, (Context) obj3, i, (TL_stars.StarGift) obj2, (Utilities.Callback) obj);
                 break;
             case VoIPService.STATE_EXCHANGING_KEYS /* 12 */:
-                ((JoinGroupAlert) obj4).lambda$new$10((TLRPC.TL_error) obj3, (TLRPC.Updates) obj2, i, (TLRPC.TL_messages_importChatInvite) obj);
+                ((JoinGroupAlert) obj4).opex_lambda$new$10((TLRPC.TL_error) obj3, (TLRPC.Updates) obj2, i, (TLRPC.TL_messages_importChatInvite) obj);
                 break;
             case VoIPService.STATE_WAITING /* 13 */:
                 LaunchActivity.P1((LaunchActivity) obj4, (TLObject) obj3, (Uri) obj2, i, (AlertDialog) obj);
@@ -200,7 +200,7 @@ public final /* synthetic */ class r9 implements Runnable {
                 SetupEmojiStatusSheet.l((TLObject) obj4, (boolean[]) obj3, (Utilities.Callback) obj2, i, (TL_account.updateEmojiStatus) obj);
                 break;
             default:
-                ((SlotsDrawable) obj4).lambda$setBaseDice$4((TLRPC.TL_messages_stickerSet) obj3, i, (MessageObject) obj2, (ChatMessageCell) obj);
+                ((SlotsDrawable) obj4).opex_lambda$setBaseDice$4((TLRPC.TL_messages_stickerSet) obj3, i, (MessageObject) obj2, (ChatMessageCell) obj);
                 break;
         }
     }

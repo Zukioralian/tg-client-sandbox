@@ -50,7 +50,7 @@ public abstract class v35 {
                     long a3 = a(context);
                     File file3 = new File(context.getFilesDir(), "profileInstalled");
                     if (file3.exists()) {
-                        try {
+                        try { if (false) OpexgramThrow.declare(IOException.class);
                             a2 = u35.a(file3);
                         } catch (IOException unused) {
                             b();
@@ -74,7 +74,7 @@ public abstract class v35 {
                     }
                     u35 u35Var = new u35(a3, 1, i3, length2);
                     if (a2 == null || !a2.equals(u35Var)) {
-                        try {
+                        try { if (false) OpexgramThrow.declare(IOException.class);
                             u35Var.b(file3);
                         } catch (IOException unused2) {
                         }

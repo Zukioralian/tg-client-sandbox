@@ -46,10 +46,10 @@ public final /* synthetic */ class b0 implements RecyclerListView.OnItemClickLis
         Object obj = this.b;
         switch (b) {
             case 0:
-                ((AIEditorAlert) obj).lambda$new$14(view, i);
+                ((AIEditorAlert) obj).opex_lambda$new$14(view, i);
                 break;
             case 1:
-                ((AIEditorAlert.AiStyleAlert) obj).lambda$new$1(view, i);
+                ((AIEditorAlert.AiStyleAlert) obj).opex_lambda$new$1(view, i);
                 break;
             case 2:
                 AffiliateProgramFragment.K((AffiliateProgramFragment) obj, view, i);
@@ -79,7 +79,7 @@ public final /* synthetic */ class b0 implements RecyclerListView.OnItemClickLis
                 ChatReactionsEditActivity.i((ChatReactionsEditActivity) obj, view, i);
                 break;
             case 11:
-                ((ChatThemeBottomSheet) obj).lambda$new$2(view, i);
+                ((ChatThemeBottomSheet) obj).opex_lambda$new$2(view, i);
                 break;
             case VoIPService.STATE_EXCHANGING_KEYS /* 12 */:
                 ChatbotSheet.u0((ChatbotSheet) obj, view, i);
@@ -94,7 +94,7 @@ public final /* synthetic */ class b0 implements RecyclerListView.OnItemClickLis
                 CountrySelectActivity.e((CountrySelectActivity) obj, view, i);
                 break;
             case 16:
-                ((CreateGroupCallBottomSheet) obj).lambda$new$2(view, i);
+                ((CreateGroupCallBottomSheet) obj).opex_lambda$new$2(view, i);
                 break;
             case VoIPService.STATE_BUSY /* 17 */:
                 DialogStoriesCell.n((DialogStoriesCell) obj, view, i);
@@ -115,13 +115,13 @@ public final /* synthetic */ class b0 implements RecyclerListView.OnItemClickLis
                 FilteredSearchView.a((FilteredSearchView) obj, view, i);
                 break;
             case 23:
-                ((FiltersListBottomSheet) obj).lambda$new$0(view, i);
+                ((FiltersListBottomSheet) obj).opex_lambda$new$0(view, i);
                 break;
             case 24:
-                ((FloatingDebugView) obj).lambda$new$1(view, i);
+                ((FloatingDebugView) obj).opex_lambda$new$1(view, i);
                 break;
             case 25:
-                ((FolderBottomSheet) obj).lambda$onViewCreated$19(view, i);
+                ((FolderBottomSheet) obj).opex_lambda$onViewCreated$19(view, i);
                 break;
             case 26:
                 GroupInviteActivity.f((GroupInviteActivity) obj, view, i);
@@ -130,7 +130,7 @@ public final /* synthetic */ class b0 implements RecyclerListView.OnItemClickLis
                 GroupStickersActivity.g((GroupStickersActivity) obj, view, i);
                 break;
             case 28:
-                ((GroupVoipInviteAlert) obj).lambda$new$0(view, i);
+                ((GroupVoipInviteAlert) obj).opex_lambda$new$0(view, i);
                 break;
             default:
                 InviteContactsActivity.f((InviteContactsActivity) obj, view, i);

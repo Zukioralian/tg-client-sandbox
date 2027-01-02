@@ -2,7 +2,7 @@ package org.telegram.ui.Opexgram;
 import sun.misc.Unsafe;
 
 public class ko2 extends wo2 {
-    public final boolean d;
+    public boolean d;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public ko2() {

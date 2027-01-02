@@ -128,11 +128,11 @@ public class BoostCounterView extends View {
 
 
 public static void a(org.telegram.ui.Components.Premium.boosts.BoostCounterView p0, android.animation.ValueAnimator p1) {
-        p0.lambda$animateCount$0(p1);
+        p0.opex_lambda$animateCount$0(p1);
     }
 
 
-    public /* synthetic */ void lambda$animateCount$0(ValueAnimator valueAnimator) {
+    public /* synthetic */ void opex_lambda$animateCount$0(ValueAnimator valueAnimator) {
         this.countScale = Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue());
         invalidate();
     }

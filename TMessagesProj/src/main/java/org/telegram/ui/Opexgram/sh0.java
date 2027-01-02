@@ -22,10 +22,10 @@ public final /* synthetic */ class sh0 implements Runnable {
         ChatActivity chatActivity = this.b;
         switch (b) {
             case 0:
-                chatActivity.lambda$didPressPhoneNumber$502(user);
+                chatActivity.opex_lambda$didPressPhoneNumber$502(user);
                 break;
             default:
-                chatActivity.lambda$openSearchWithUser$415(user);
+                chatActivity.opex_lambda$openSearchWithUser$415(user);
                 break;
         }
     }

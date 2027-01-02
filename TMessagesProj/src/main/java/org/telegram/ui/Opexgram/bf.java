@@ -46,7 +46,7 @@ public abstract class bf {
 
     public static String e() {
         Throwable th = null;
-        BufferedReader bufferedReader;
+        BufferedReader bufferedReader = null;
         String str = a;
         if (str != null) {
             return str;

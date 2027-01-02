@@ -46,6 +46,7 @@ public final class cd0 extends qb6 implements j42 {
 
     @Override // ju
     public final Object invokeSuspend(Object obj) {
+        try {
         byte b = this.a;
         Object obj2 = this.e;
         c31 c31Var = c31.a;
@@ -119,5 +120,7 @@ public final class cd0 extends qb6 implements j42 {
                 }
                 return null;
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 }

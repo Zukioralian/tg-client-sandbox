@@ -199,11 +199,11 @@ public class ChatActivityEnterViewAnimatedIconView extends RLottieImageView {
 
 
 public static void b(org.telegram.ui.Components.ChatActivityEnterViewAnimatedIconView p0) {
-        p0.lambda$setState$0();
+        p0.opex_lambda$setState$0();
     }
 
 
-    public /* synthetic */ void lambda$setState$0() {
+    public /* synthetic */ void opex_lambda$setState$0() {
         this.animatingState = null;
     }
 }

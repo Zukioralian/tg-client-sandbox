@@ -69,13 +69,13 @@ public final /* synthetic */ class in4 implements Utilities.Callback {
                 uf4.A(((Integer) obj).intValue());
                 break;
             case 13:
-                PhotoViewer.lambda$completeEmbedPipExpand$173((SurfaceTexture) obj);
+                PhotoViewer.opex_lambda$completeEmbedPipExpand$173((SurfaceTexture) obj);
                 break;
             case 14:
                 PhotoViewer.N1((SurfaceTexture) obj);
                 break;
             case 15:
-                ProfileActivity.lambda$checkCanSendStoryForPosting$53((Boolean) obj);
+                ProfileActivity.opex_lambda$checkCanSendStoryForPosting$53((Boolean) obj);
                 break;
             case 16:
                 QuickRepliesActivity.t((View) obj);
@@ -90,7 +90,7 @@ public final /* synthetic */ class in4 implements Utilities.Callback {
                 SelectAnimatedEmojiDialog.s((View) obj);
                 break;
             case 20:
-                SendMessagesHelper.lambda$sendCallback$42((String) obj);
+                SendMessagesHelper.opex_lambda$sendCallback$42((String) obj);
                 break;
             case 21:
                 StickersAlert.I0((View) obj);
@@ -102,7 +102,7 @@ public final /* synthetic */ class in4 implements Utilities.Callback {
                 TopicsSidePanel.i((View) obj);
                 break;
             default:
-                UnconfirmedAuthHintCell.lambda$set$1((ArrayList) obj);
+                UnconfirmedAuthHintCell.opex_lambda$set$1((ArrayList) obj);
                 break;
         }
     }

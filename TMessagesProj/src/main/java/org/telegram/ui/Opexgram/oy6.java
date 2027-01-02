@@ -22,10 +22,10 @@ public final /* synthetic */ class oy6 implements Runnable {
         VoIPService voIPService = this.b;
         switch (b) {
             case 0:
-                voIPService.lambda$startGroupCall$29(groupCallParticipant);
+                voIPService.opex_lambda$startGroupCall$29(groupCallParticipant);
                 break;
             default:
-                voIPService.lambda$startConferenceGroupCall$40(groupCallParticipant);
+                voIPService.opex_lambda$startConferenceGroupCall$40(groupCallParticipant);
                 break;
         }
     }

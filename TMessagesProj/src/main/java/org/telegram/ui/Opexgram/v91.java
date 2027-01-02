@@ -66,7 +66,7 @@ public final class v91 extends qb6 implements v32 {
                 aa5 aa5Var2 = (aa5) obj3;
                 ca5 ca5Var2 = (ca5) obj4;
                 byte b3 = this.b;
-                try {
+                try { if (false) OpexgramThrow.declare(g31.class);
                 } catch (g31 unused) {
                     Object obj5 = ca5Var2.a;
                     this.d = aa5Var2;
@@ -166,7 +166,9 @@ public final class v91 extends qb6 implements v32 {
                 if ((obj2 == null ? obj2.hashCode() : 0) == u71Var.c) {
                 }
         }
-    }
+
+        return null;
+}
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public v91(z91 z91Var, t21 t21Var, j42 j42Var, j21 j21Var) {

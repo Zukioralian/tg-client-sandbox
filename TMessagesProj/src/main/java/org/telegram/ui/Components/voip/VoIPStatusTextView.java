@@ -293,7 +293,7 @@ public class VoIPStatusTextView extends FrameLayout {
     }
 
 
-        public /* synthetic */ void lambda$setText$0() {
+        public /* synthetic */ void opex_lambda$setText$0() {
         TextView[] textViewArr = this.textView;
         TextView textView = textViewArr[0];
         textViewArr[0] = textViewArr[1];

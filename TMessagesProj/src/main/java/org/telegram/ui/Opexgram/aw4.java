@@ -22,19 +22,19 @@ public final /* synthetic */ class aw4 implements Runnable {
                 photoViewer.onLongPress();
                 break;
             case 2:
-                photoViewer.lambda$new$172();
+                photoViewer.opex_lambda$new$172();
                 break;
             case 3:
-                photoViewer.lambda$openPhoto$148();
+                photoViewer.opex_lambda$openPhoto$148();
                 break;
             case 4:
-                photoViewer.lambda$showCaptionLimitBulletin$86();
+                photoViewer.opex_lambda$showCaptionLimitBulletin$86();
                 break;
             case 5:
-                photoViewer.lambda$showCaptionLimitBulletin$87();
+                photoViewer.opex_lambda$showCaptionLimitBulletin$87();
                 break;
             case 6:
-                photoViewer.lambda$sendPressed$92();
+                photoViewer.opex_lambda$sendPressed$92();
                 break;
             case 7:
                 photoViewer.updateQualityItems();

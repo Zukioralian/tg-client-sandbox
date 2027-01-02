@@ -43,19 +43,19 @@ public final /* synthetic */ class va2 implements Utilities.Callback2 {
         Object obj8 = this.b;
         switch (b) {
             case 0:
-                ((GramWalletTonConnect) obj8).lambda$createSession$1((Utilities.Callback2) obj7, (String) obj6, (String) obj5, (String) obj4, (String) obj3, (TL_wallet.tonConnectSession) obj, (TLRPC.TL_error) obj2);
+                ((GramWalletTonConnect) obj8).opex_lambda$createSession$1((Utilities.Callback2) obj7, (String) obj6, (String) obj5, (String) obj4, (String) obj3, (TL_wallet.tonConnectSession) obj, (TLRPC.TL_error) obj2);
                 break;
             case 1:
-                ((GramWalletTonConnect) obj8).lambda$approveSessionOnUIThread$28((k72) obj7, (TL_wallet.tonConnectSession) obj5, (String) obj6, (byte[]) obj4, (GramWalletTonConnect.ConnectRequest) obj3, (GramWallet.SecretPhrase) obj, (String) obj2);
+                ((GramWalletTonConnect) obj8).opex_lambda$approveSessionOnUIThread$28((k72) obj7, (TL_wallet.tonConnectSession) obj5, (String) obj6, (byte[]) obj4, (GramWalletTonConnect.ConnectRequest) obj3, (GramWallet.SecretPhrase) obj, (String) obj2);
                 break;
             case 2:
-                ((GramWalletTonConnect) obj8).lambda$prepareOauthSession$38((Utilities.Callback2) obj7, (TLRPC.TL_urlAuthResultRequest) obj5, (String) obj6, (byte[]) obj4, (JSONArray) obj3, (TL_wallet.tonConnectSession) obj, (TLRPC.TL_error) obj2);
+                ((GramWalletTonConnect) obj8).opex_lambda$prepareOauthSession$38((Utilities.Callback2) obj7, (TLRPC.TL_urlAuthResultRequest) obj5, (String) obj6, (byte[]) obj4, (JSONArray) obj3, (TL_wallet.tonConnectSession) obj, (TLRPC.TL_error) obj2);
                 break;
             case 3:
-                ((GramWalletTonConnect) obj8).lambda$disconnectSessionOnUIThread$14((w92) obj7, (GramWallet.SecretPhrase) obj5, (TL_wallet.tonConnectSession) obj4, (String) obj6, (byte[]) obj3, (TL_wallet.tonConnectNextEventId) obj, (TLRPC.TL_error) obj2);
+                ((GramWalletTonConnect) obj8).opex_lambda$disconnectSessionOnUIThread$14((w92) obj7, (GramWallet.SecretPhrase) obj5, (TL_wallet.tonConnectSession) obj4, (String) obj6, (byte[]) obj3, (TL_wallet.tonConnectNextEventId) obj, (TLRPC.TL_error) obj2);
                 break;
             default:
-                ((StarGiftSheet) obj8).lambda$openMoveToMyGiftsAlert$182((boolean[]) obj7, (TextView) obj6, (TL_stars.starGiftDepositPayload[]) obj5, (Runnable[]) obj4, (long[]) obj3, (TL_stars.starGiftDepositPayload) obj, (TLRPC.TL_error) obj2);
+                ((StarGiftSheet) obj8).opex_lambda$openMoveToMyGiftsAlert$182((boolean[]) obj7, (TextView) obj6, (TL_stars.starGiftDepositPayload[]) obj5, (Runnable[]) obj4, (long[]) obj3, (TL_stars.starGiftDepositPayload) obj, (TLRPC.TL_error) obj2);
                 break;
         }
     }

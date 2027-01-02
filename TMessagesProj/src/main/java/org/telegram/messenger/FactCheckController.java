@@ -605,12 +605,12 @@ public class FactCheckController {
     }));
 }
 
-    public /* synthetic */ void lambda$applyFactCheck$16(TLRPC.TL_textWithEntities text, boolean created, AlertDialog progressDialog, TLObject response, TLRPC.TL_error error) {
-        AndroidUtilities.runOnUIThread(() -> lambda$applyFactCheck$15(response, text, created, progressDialog));
+    public /* synthetic */ void opex_lambda$applyFactCheck$16(TLRPC.TL_textWithEntities text, boolean created, AlertDialog progressDialog, TLObject response, TLRPC.TL_error error) {
+        AndroidUtilities.runOnUIThread(() -> opex_lambda$applyFactCheck$15(response, text, created, progressDialog));
     }
 
 
-        public /* synthetic */ void lambda$applyFactCheck$15(TLObject tLObject, TLRPC.TL_textWithEntities tL_textWithEntities, boolean z, AlertDialog alertDialog) {
+        public /* synthetic */ void opex_lambda$applyFactCheck$15(TLObject tLObject, TLRPC.TL_textWithEntities tL_textWithEntities, boolean z, AlertDialog alertDialog) {
         int i;
         int i2;
         if (tLObject instanceof TLRPC.Updates) {
@@ -635,12 +635,12 @@ public class FactCheckController {
     }
 
 
-        public /* synthetic */ void lambda$applyFactCheck$14(TLObject tLObject) {
-        MessagesController.getInstance(this.currentAccount).lambda$processUpdates$396((TLRPC.Updates) tLObject, false);
+        public /* synthetic */ void opex_lambda$applyFactCheck$14(TLObject tLObject) {
+        MessagesController.getInstance(this.currentAccount).opex_lambda$processUpdates$396((TLRPC.Updates) tLObject, false);
     }
 
 
-        public static /* synthetic */ void lambda$saveToDatabase$6(MessagesStorage messagesStorage, TLRPC.TL_factCheck tL_factCheck) {
+        public static /* synthetic */ void opex_lambda$saveToDatabase$6(MessagesStorage messagesStorage, TLRPC.TL_factCheck tL_factCheck) {
         SQLitePreparedStatement sQLitePreparedStatement = null;
         try {
             try {
@@ -668,7 +668,7 @@ public class FactCheckController {
     }
 
 
-        public static /* synthetic */ void lambda$getFromDatabase$5(MessagesStorage messagesStorage, ArrayList arrayList, Utilities.Callback callback) {
+        public static /* synthetic */ void opex_lambda$getFromDatabase$5(MessagesStorage messagesStorage, ArrayList arrayList, Utilities.Callback callback) {
         ArrayList arrayList2 = new ArrayList();
         SQLiteCursor sQLiteCursor = null;
         try {
@@ -720,11 +720,11 @@ public class FactCheckController {
 
 
 public static void q(org.telegram.messenger.FactCheckController p0, org.telegram.tgnet.TLObject p1, org.telegram.tgnet.TLRPC.TL_getFactCheck p2, java.util.ArrayList p3, java.util.HashMap p4) {
-        p0.lambda$loadMissing$1(p1, p2, p3, p4);
+        p0.opex_lambda$loadMissing$1(p1, p2, p3, p4);
     }
 
 
-    public static /* synthetic */ void lambda$clearExpiredInDatabase$7(MessagesStorage messagesStorage) {
+    public static /* synthetic */ void opex_lambda$clearExpiredInDatabase$7(MessagesStorage messagesStorage) {
         try {
             messagesStorage.getDatabase().executeFast("DELETE FROM fact_checks WHERE expires > " + System.currentTimeMillis()).stepThis().dispose();
         } catch (Exception e) {
@@ -733,7 +733,7 @@ public static void q(org.telegram.messenger.FactCheckController p0, org.telegram
     }
 
 
-    public /* synthetic */ void lambda$loadMissing$1(TLObject tLObject, TLRPC.TL_getFactCheck tL_getFactCheck, ArrayList arrayList, HashMap hashMap) {
+    public /* synthetic */ void opex_lambda$loadMissing$1(TLObject tLObject, TLRPC.TL_getFactCheck tL_getFactCheck, ArrayList arrayList, HashMap hashMap) {
         ArrayList arrayList2 = new ArrayList();
         if (tLObject instanceof Vector) {
             ArrayList arrayList3 = ((Vector) tLObject).objects;
@@ -763,12 +763,12 @@ public static void q(org.telegram.messenger.FactCheckController p0, org.telegram
             }
         }
         if (i3 > 0) {
-            NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.factCheckLoaded, new Object[0]);
+            NotificationCenter.getInstance(this.currentAccount).opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.factCheckLoaded, new Object[0]);
         }
     }
 
 
-    public /* synthetic */ void lambda$loadMissing$2(TLRPC.TL_getFactCheck tL_getFactCheck, ArrayList arrayList, HashMap hashMap, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$loadMissing$2(TLRPC.TL_getFactCheck tL_getFactCheck, ArrayList arrayList, HashMap hashMap, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new o20(this, tLObject, tL_getFactCheck, arrayList, hashMap));
     }
 

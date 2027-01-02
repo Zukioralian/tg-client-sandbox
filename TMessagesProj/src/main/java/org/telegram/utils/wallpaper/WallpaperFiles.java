@@ -176,11 +176,11 @@ public final class WallpaperFiles {
 
 
 public static void a(android.content.SharedPreferences p0) {
-        org.telegram.utils.wallpaper.WallpaperFiles.lambda$deleteLegacyFiles$0(p0);
+        org.telegram.utils.wallpaper.WallpaperFiles.opex_lambda$deleteLegacyFiles$0(p0);
     }
 
 
-    public static /* synthetic */ void lambda$deleteLegacyFiles$0(SharedPreferences sharedPreferences) {
+    public static /* synthetic */ void opex_lambda$deleteLegacyFiles$0(SharedPreferences sharedPreferences) {
         try {
             File filesDirFixed = ApplicationLoader.getFilesDirFixed();
             String[] list = filesDirFixed.list();

@@ -42,7 +42,7 @@ public class k82 {
         }
         sb.append("-");
         if (context != null) {
-            try { if (false) OpexgramThrow.declare(NameNotFoundException.class);
+            try { if (false) OpexgramThrow.declare(PackageManager.NameNotFoundException.class);
                 sb.append(e87.a(context).a(0, context.getPackageName()).versionCode);
             } catch (PackageManager.NameNotFoundException unused) {
             }

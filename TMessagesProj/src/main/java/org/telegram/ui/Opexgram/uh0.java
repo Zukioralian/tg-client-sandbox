@@ -46,13 +46,13 @@ public final /* synthetic */ class uh0 implements Runnable {
                 ((ActionBarMenuSubItem) obj).performClick();
                 break;
             case 1:
-                ChatActivity.lambda$createMenu$333((AtomicReference) obj);
+                ChatActivity.opex_lambda$createMenu$333((AtomicReference) obj);
                 break;
             case 2:
                 ((ActionBarPopupWindow) obj).dismiss();
                 break;
             case 3:
-                ((ChatActivity.ChatScrollCallback) obj).lambda$onEndAnimation$0();
+                ((ChatActivity.ChatScrollCallback) obj).opex_lambda$onEndAnimation$0();
                 break;
             case 4:
                 ChatActivityEnterView.n((pj0) obj);
@@ -94,7 +94,7 @@ public final /* synthetic */ class uh0 implements Runnable {
                 }
                 break;
             case 14:
-                ((ChatMessageUnsupportedCell) obj).lambda$new$0();
+                ((ChatMessageUnsupportedCell) obj).opex_lambda$new$0();
                 break;
             case 15:
                 ChatNotificationsPopupWrapper.i((ChatNotificationsPopupWrapper.Callback) obj);
@@ -103,10 +103,10 @@ public final /* synthetic */ class uh0 implements Runnable {
                 ChatReplyContainer.a((ChatReplyContainer.Layout) obj);
                 break;
             case 17:
-                ChatUsersActivity.lambda$createMenuForParticipant$11((hs0) obj);
+                ChatUsersActivity.opex_lambda$createMenuForParticipant$11((hs0) obj);
                 break;
             case 18:
-                ((ChatbotSheet) obj).lambda$new$0();
+                ((ChatbotSheet) obj).opex_lambda$new$0();
                 break;
             case 19:
                 ((ChooseQualityLayout.QualityIcon) obj).invalidateSelf();
@@ -136,10 +136,10 @@ public final /* synthetic */ class uh0 implements Runnable {
                 CompoundEmoji.CompoundEmojiDrawable.a((CompoundEmoji.CompoundEmojiDrawable) obj);
                 break;
             case 28:
-                ((ContactsLoadingObserver) obj).lambda$new$1();
+                ((ContactsLoadingObserver) obj).opex_lambda$new$1();
                 break;
             default:
-                ContentPreviewViewer.lambda$addVoteOptions$0((ActionBarPopupWindow.ActionBarPopupWindowLayout) obj);
+                ContentPreviewViewer.opex_lambda$addVoteOptions$0((ActionBarPopupWindow.ActionBarPopupWindowLayout) obj);
                 break;
         }
     }

@@ -28,10 +28,10 @@ public final /* synthetic */ class zw0 implements DialogInterface.OnCancelListen
         int i2 = this.b;
         switch (b) {
             case 0:
-                CommunityUtils.lambda$showChatsToAddToCommunity$1(i2, i, (AlertDialog[]) obj, dialogInterface);
+                CommunityUtils.opex_lambda$showChatsToAddToCommunity$1(i2, i, (AlertDialog[]) obj, dialogInterface);
                 break;
             default:
-                PasskeysController.lambda$create$5(i2, i, (Utilities.Callback2) obj, dialogInterface);
+                PasskeysController.opex_lambda$create$5(i2, i, (Utilities.Callback2) obj, dialogInterface);
                 break;
         }
     }

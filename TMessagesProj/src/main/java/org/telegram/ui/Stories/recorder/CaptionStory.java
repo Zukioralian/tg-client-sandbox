@@ -119,9 +119,9 @@ public class CaptionStory extends CaptionContainerView {
                         LocaleController.getString("StoryPeriodKeep") :
                         LocaleController.formatPluralString("Hours", period / 3600),
                     Theme.key_actionBarDefaultSubmenuItem,
-                    () -> lambda$new$1(period)
+                    () -> opex_lambda$new$1(period)
             ).putPremiumLock(
-                isPremium || period == 86400 || period == Integer.MAX_VALUE ? null : () -> lambda$new$2(period)
+                isPremium || period == 86400 || period == Integer.MAX_VALUE ? null : () -> opex_lambda$new$2(period)
             );
             if (periodIndex == i) {
                 periodPopup.putCheck();
@@ -865,41 +865,41 @@ public class CaptionStory extends CaptionContainerView {
 
 
 public static void A(org.telegram.ui.Opexgram.m90 p0, int p1) {
-        org.telegram.ui.Stories.recorder.CaptionStory.lambda$new$3(p0, p1);
+        org.telegram.ui.Stories.recorder.CaptionStory.opex_lambda$new$3(p0, p1);
     }
 
 
-    public static /* synthetic */ void lambda$new$3(Utilities.Callback callback, int i) {
+    public static /* synthetic */ void opex_lambda$new$3(Utilities.Callback callback, int i) {
         callback.run(Integer.valueOf(i));
     }
 
 
 public static void B(org.telegram.ui.Opexgram.m90 p0, int p1) {
-        org.telegram.ui.Stories.recorder.CaptionStory.lambda$new$4(p0, p1);
+        org.telegram.ui.Stories.recorder.CaptionStory.opex_lambda$new$4(p0, p1);
     }
 
 
-    public static /* synthetic */ void lambda$new$4(Utilities.Callback callback, int i) {
+    public static /* synthetic */ void opex_lambda$new$4(Utilities.Callback callback, int i) {
         callback.run(Integer.valueOf(i));
     }
 
 
 public static void z(org.telegram.ui.Stories.recorder.CaptionStory p0, java.lang.Integer p1) {
-        p0.lambda$new$1(p1);
+        p0.opex_lambda$new$1(p1);
     }
 
 
 public static void u(org.telegram.ui.Stories.recorder.CaptionStory p0, android.view.View p1) {
-        p0.lambda$new$0(p1);
+        p0.opex_lambda$new$0(p1);
     }
 
 
 public static void y(org.telegram.ui.Stories.recorder.CaptionStory p0, java.lang.Integer p1) {
-        p0.lambda$new$2(p1);
+        p0.opex_lambda$new$2(p1);
     }
 
 
-    public /* synthetic */ void lambda$new$1(Integer num) {
+    public /* synthetic */ void opex_lambda$new$1(Integer num) {
         setPeriod(num.intValue());
         Utilities.Callback<Integer> callback = this.onPeriodUpdate;
         if (callback != null) {
@@ -908,12 +908,12 @@ public static void y(org.telegram.ui.Stories.recorder.CaptionStory p0, java.lang
     }
 
 
-    public /* synthetic */ void lambda$new$0(View view) {
+    public /* synthetic */ void opex_lambda$new$0(View view) {
         showRemoveRoundAlert();
     }
 
 
-    public /* synthetic */ void lambda$new$2(Integer num) {
+    public /* synthetic */ void opex_lambda$new$2(Integer num) {
         Utilities.Callback<Integer> callback = this.onPremiumHintShow;
         if (callback != null) {
             callback.run(num);

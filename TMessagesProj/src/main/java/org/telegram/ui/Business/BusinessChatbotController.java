@@ -90,7 +90,7 @@ public class BusinessChatbotController {
     }
 
 
-        public /* synthetic */ void lambda$load$0(TLObject tLObject) {
+        public /* synthetic */ void opex_lambda$load$0(TLObject tLObject) {
         this.loading = false;
         TL_account.connectedBots connectedbots = tLObject instanceof TL_account.connectedBots ? (TL_account.connectedBots) tLObject : null;
         this.value = connectedbots;

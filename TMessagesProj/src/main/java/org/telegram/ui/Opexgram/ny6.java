@@ -21,22 +21,22 @@ public final /* synthetic */ class ny6 implements Runnable {
         VoIPService voIPService = this.b;
         switch (b) {
             case 0:
-                voIPService.lambda$startGroupCall$28(i);
+                voIPService.opex_lambda$startGroupCall$28(i);
                 break;
             case 1:
-                voIPService.lambda$onSignalBarCountChanged$119(i);
+                voIPService.opex_lambda$onSignalBarCountChanged$119(i);
                 break;
             case 2:
-                voIPService.lambda$onConnectionStateChanged$116(i);
+                voIPService.opex_lambda$onConnectionStateChanged$116(i);
                 break;
             case 3:
-                voIPService.lambda$startConferenceGroupCall$39(i);
+                voIPService.opex_lambda$startConferenceGroupCall$39(i);
                 break;
             case 4:
-                voIPService.lambda$startScreenCapture$60(i);
+                voIPService.opex_lambda$startScreenCapture$60(i);
                 break;
             default:
-                voIPService.lambda$updateConnectionState$78(i);
+                voIPService.opex_lambda$updateConnectionState$78(i);
                 break;
         }
     }

@@ -53,48 +53,48 @@ public final /* synthetic */ class ck5 implements Utilities.Callback {
             case 0:
                 throw new UnsupportedOperationException();
             case 1:
-                ((SelectAnimatedEmojiDialog) obj4).lambda$search$30((String) obj2, (ArrayList) obj3, (Runnable) obj);
+                ((SelectAnimatedEmojiDialog) obj4).opex_lambda$search$30((String) obj2, (ArrayList) obj3, (Runnable) obj);
                 break;
             case 2:
-                ((SelectAnimatedEmojiDialog) obj4).lambda$search$24((LinkedHashSet) obj3, (Runnable) obj2, (ArrayList) obj);
+                ((SelectAnimatedEmojiDialog) obj4).opex_lambda$search$24((LinkedHashSet) obj3, (Runnable) obj2, (ArrayList) obj);
                 break;
             case 3:
-                ((StarGiftSheet) obj4).lambda$openTransfer$159((Long) obj3, (GiftRecipientSheet[]) obj2, (Browser.Progress) obj);
+                ((StarGiftSheet) obj4).opex_lambda$openTransfer$159((Long) obj3, (GiftRecipientSheet[]) obj2, (Browser.Progress) obj);
                 break;
             case 4:
-                ((StarGiftSheet) obj4).lambda$depositWalletGift$186((Browser.Progress) obj3, (GiftRecipientSheet) obj2, (String) obj);
+                ((StarGiftSheet) obj4).opex_lambda$depositWalletGift$186((Browser.Progress) obj3, (GiftRecipientSheet) obj2, (String) obj);
                 break;
             case 5:
-                ((StarGiftSheet) obj4).lambda$openTransfer$158((Browser.Progress) obj3, (GiftRecipientSheet[]) obj2, (TLRPC.TL_error) obj);
+                ((StarGiftSheet) obj4).opex_lambda$openTransfer$158((Browser.Progress) obj3, (GiftRecipientSheet[]) obj2, (TLRPC.TL_error) obj);
                 break;
             case 6:
-                StickersDialogs.lambda$showNameEditorDialog$1((AlertDialog) obj4, (AlertDialog) obj3, (EditTextBoldCursor) obj2, (Boolean) obj);
+                StickersDialogs.opex_lambda$showNameEditorDialog$1((AlertDialog) obj4, (AlertDialog) obj3, (EditTextBoldCursor) obj2, (Boolean) obj);
                 break;
             case 7:
-                ((StoryEntry) obj4).lambda$setupGradient$7((Bitmap) obj3, (Runnable) obj2, (int[]) obj);
+                ((StoryEntry) obj4).opex_lambda$setupGradient$7((Bitmap) obj3, (Runnable) obj2, (int[]) obj);
                 break;
             case 8:
                 throw new UnsupportedOperationException();
             case 9:
-                WalletActivity.lambda$createTransactionSheetContent$89((TL_wallet.walletTransaction) obj4, (Utilities.Callback) obj3, (TL_wallet.walletTransaction[]) obj2, (TL_wallet.walletTransaction) obj);
+                WalletActivity.opex_lambda$createTransactionSheetContent$89((TL_wallet.walletTransaction) obj4, (Utilities.Callback) obj3, (TL_wallet.walletTransaction[]) obj2, (TL_wallet.walletTransaction) obj);
                 break;
             case 10:
-                WalletActivity.lambda$createTransactionSheetContent$90((ButtonWithCounterView) obj4, (NewBottomSheet[]) obj3, (Theme.ResourcesProvider) obj2, (String) obj);
+                WalletActivity.opex_lambda$createTransactionSheetContent$90((ButtonWithCounterView) obj4, (NewBottomSheet[]) obj3, (Theme.ResourcesProvider) obj2, (String) obj);
                 break;
             case 11:
-                ((WalletKeysBackupFragment) obj4).lambda$onClick$32((GramWallet) obj3, (ArrayList) obj2, (Utilities.Callback) obj);
+                ((WalletKeysBackupFragment) obj4).opex_lambda$onClick$32((GramWallet) obj3, (ArrayList) obj2, (Utilities.Callback) obj);
                 break;
             case 12:
-                ((WalletSendSelectSender) obj4).lambda$selectRecipient$4((GramWallet) obj3, (TLRPC.User) obj2, (String) obj);
+                ((WalletSendSelectSender) obj4).opex_lambda$selectRecipient$4((GramWallet) obj3, (TLRPC.User) obj2, (String) obj);
                 break;
             case 13:
-                WalletSendSelectSender.lambda$fillItems$23((TLRPC.User) obj4, (CharSequence) obj3, (CharSequence) obj2, (View) obj);
+                WalletSendSelectSender.opex_lambda$fillItems$23((TLRPC.User) obj4, (CharSequence) obj3, (CharSequence) obj2, (View) obj);
                 break;
             case 14:
-                WalletTonConnectSessionsFragment.lambda$openSessionSheet$2((ButtonWithCounterView) obj4, (NewBottomSheet) obj3, (Theme.ResourcesProvider) obj2, (String) obj);
+                WalletTonConnectSessionsFragment.opex_lambda$openSessionSheet$2((ButtonWithCounterView) obj4, (NewBottomSheet) obj3, (Theme.ResourcesProvider) obj2, (String) obj);
                 break;
             default:
-                WidgetProfileDebug.lambda$watch$0((WidgetSandboxSession) obj4, (boolean[]) obj3, (String) obj2, (String) obj);
+                WidgetProfileDebug.opex_lambda$watch$0((WidgetSandboxSession) obj4, (boolean[]) obj3, (String) obj2, (String) obj);
                 break;
         }
     }

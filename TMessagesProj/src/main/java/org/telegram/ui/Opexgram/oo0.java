@@ -77,7 +77,6 @@ public final /* synthetic */ class oo0 implements Runnable {
                     uo0Var.e(uo0.i(th));
                     return;
                 }
-                break;
             default:
                 if (!uo0Var.D && !uo0Var.F) {
                     mt6 mt6Var = uo0Var.d;

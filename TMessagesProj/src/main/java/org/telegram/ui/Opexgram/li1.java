@@ -18,16 +18,16 @@ public final /* synthetic */ class li1 implements Runnable {
     public final void run() {
         switch (this.a) {
             case 0:
-                DictationAsr.lambda$transcribeFile$9(this.b, this.c);
+                DictationAsr.opex_lambda$transcribeFile$9(this.b, this.c);
                 break;
             case 1:
-                DictationAsr.lambda$transcribeFile$11(this.b, this.c);
+                DictationAsr.opex_lambda$transcribeFile$11(this.b, this.c);
                 break;
             case 2:
-                DictationAsr.lambda$transcribe$17(this.b, this.c);
+                DictationAsr.opex_lambda$transcribe$17(this.b, this.c);
                 break;
             default:
-                DictationAsr.lambda$transcribe$21(this.b, this.c);
+                DictationAsr.opex_lambda$transcribe$21(this.b, this.c);
                 break;
         }
     }

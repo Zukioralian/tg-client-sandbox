@@ -177,11 +177,11 @@ public class VideoEditTextureView extends TextureView implements TextureView.Sur
 
 
 public static void a(org.telegram.ui.Components.VideoEditTextureView p0) {
-        p0.lambda$onSurfaceTextureSizeChanged$1();
+        p0.opex_lambda$onSurfaceTextureSizeChanged$1();
     }
 
 
-    public /* synthetic */ void lambda$onSurfaceTextureSizeChanged$1() {
+    public /* synthetic */ void opex_lambda$onSurfaceTextureSizeChanged$1() {
         FilterGLThread filterGLThread = this.eglThread;
         if (filterGLThread != null) {
             filterGLThread.requestRender(false, true, false);

@@ -12,19 +12,19 @@ public abstract class n98 {
     public static final Logger a = Logger.getLogger(n98.class.getName());
     public static final Unsafe b;
     public static final Class c;
-    public static final es6 d;
-    public static final boolean e;
-    public static final boolean f;
-    public static final long g;
-    public static final boolean h;
+    public static es6 d;
+    public static boolean e;
+    public static boolean f;
+    public static long g;
+    public static boolean h;
 
     /* JADX WARN: Can't wrap try/catch for region: R(29:0|1|(2:2|3)|4|(24:6|(1:(1:9)(1:(1:69)))(1:70)|10|(3:57|58|(20:60|(1:62)(2:63|64)|14|(18:49|50|(1:52)|54|17|(1:21)|22|23|24|25|26|27|(1:43)(1:31)|(1:35)|36|(1:38)(1:42)|39|40)|16|17|(2:19|21)|22|23|24|25|26|27|(1:29)|43|(2:33|35)|36|(0)(0)|39|40))|12|13|14|(0)|16|17|(0)|22|23|24|25|26|27|(0)|43|(0)|36|(0)(0)|39|40)|71|10|(0)|12|13|14|(0)|16|17|(0)|22|23|24|25|26|27|(0)|43|(0)|36|(0)(0)|39|40|(1:(0))) */
     /* JADX WARN: Code restructure failed: missing block: B:46:0x0292, code lost:
-    
+
         r0 = null;
      */
     /* JADX WARN: Code restructure failed: missing block: B:48:0x0291, code lost:
-    
+
         r6 = true;
      */
     /* JADX WARN: Removed duplicated region for block: B:19:0x027b  */
@@ -35,17 +35,18 @@ public abstract class n98 {
     /* JADX WARN: Removed duplicated region for block: B:49:0x0131 A[EXC_TOP_SPLITTER, SYNTHETIC] */
     /* JADX WARN: Removed duplicated region for block: B:57:0x006d A[EXC_TOP_SPLITTER, SYNTHETIC] */
     static {
+        try {
         Unsafe unsafe;
-        es6 es6Var;
+        es6 es6Var = null;
         Class<?> cls;
-        Class<?> cls2;
+        Class<?> cls2 = null;
         boolean z;
         Unsafe unsafe2;
-        boolean z2;
+        boolean z2 = false;
         Field f2;
-        Field field;
-        es6 es6Var2;
-        es6 es6Var3;
+        Field field = null;
+        es6 es6Var2 = null;
+        es6 es6Var3 = null;
         try {
             unsafe = (Unsafe) AccessController.doPrivileged(new n1((byte) 3));
         } catch (Throwable unused) {
@@ -259,6 +260,9 @@ public abstract class n98 {
         if (field != null) {
         }
         h = ByteOrder.nativeOrder() == ByteOrder.BIG_ENDIAN ? z3222 : false;
+        } catch (Throwable _opexEx) {
+            throw OpexgramThrow.sneaky(_opexEx);
+        }
     }
 
     public static byte a(long j, byte[] bArr) {

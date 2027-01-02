@@ -241,26 +241,26 @@ import org.telegram.ui.Opexgram.ha;
 
 public class AlertsCreator {
     public static void E(Context context, String url, long dialogId, boolean tryTelegraph, Browser.Progress progress) {
-        lambda$showOpenUrlAlert$42(context, url, dialogId, tryTelegraph, progress);
+        opex_lambda$showOpenUrlAlert$42(context, url, dialogId, tryTelegraph, progress);
     }
 
-    private static void lambda$showOpenUrlAlert$42(Context context, String url, long dialogId, boolean tryTelegraph, Browser.Progress progress) {
+    private static void opex_lambda$showOpenUrlAlert$42(Context context, String url, long dialogId, boolean tryTelegraph, Browser.Progress progress) {
         Browser.openUrl(context, Uri.parse(url), dialogId == 0, tryTelegraph, progress);
     }
 
     public static String u1(int noYear, int year) {
-        return lambda$createBirthdayPickerDialog$149(noYear, year);
+        return opex_lambda$createBirthdayPickerDialog$149(noYear, year);
     }
 
-    private static String lambda$createBirthdayPickerDialog$149(int noYear, int year) {
+    private static String opex_lambda$createBirthdayPickerDialog$149(int noYear, int year) {
         return year == noYear ? "—" : String.format("%02d", Integer.valueOf(year));
     }
 
     public static String a(int currentYear, int day) {
-        return lambda$createSuggestedMessageDatePickerDialog$250(currentYear, day);
+        return opex_lambda$createSuggestedMessageDatePickerDialog$250(currentYear, day);
     }
 
-    private static String lambda$createSuggestedMessageDatePickerDialog$250(int currentYear, int day) {
+    private static String opex_lambda$createSuggestedMessageDatePickerDialog$250(int currentYear, int day) {
         if (day == 0) {
             return LocaleController.getString(R.string.MessageScheduleToday);
         }
@@ -274,19 +274,19 @@ public class AlertsCreator {
     }
 
     public static void o0(BaseFragment fragment, TLRPC.User user, boolean video, AlertDialog dialog, int which) {
-        lambda$createCallDialogAlert$87(fragment, user, video, dialog, which);
+        opex_lambda$createCallDialogAlert$87(fragment, user, video, dialog, which);
     }
 
-    private static void lambda$createCallDialogAlert$87(BaseFragment fragment, TLRPC.User user, boolean video, AlertDialog dialog, int which) {
+    private static void opex_lambda$createCallDialogAlert$87(BaseFragment fragment, TLRPC.User user, boolean video, AlertDialog dialog, int which) {
         TLRPC.UserFull full = fragment.getMessagesController().getUserFull(user.id);
         VoIPHelper.startCall(user, video, full != null && full.video_calls_available, fragment.getParentActivity(), full, fragment.getAccountInstance());
     }
 
     public static void d3(ThemedCursorEditText field, int maxLength, MessagesStorage.StringCallback callback, AlertDialog dialog, int which) {
-        lambda$createSimpleTextInputAlert$14(field, maxLength, callback, dialog, which);
+        opex_lambda$createSimpleTextInputAlert$14(field, maxLength, callback, dialog, which);
     }
 
-    private static void lambda$createSimpleTextInputAlert$14(ThemedCursorEditText field, int maxLength, MessagesStorage.StringCallback callback, AlertDialog dialog, int which) {
+    private static void opex_lambda$createSimpleTextInputAlert$14(ThemedCursorEditText field, int maxLength, MessagesStorage.StringCallback callback, AlertDialog dialog, int which) {
         String text = field.getText().toString().trim();
         if (text.length() > maxLength || text.isEmpty()) {
             AndroidUtilities.shakeView(field);
@@ -297,10 +297,10 @@ public class AlertsCreator {
     }
 
     public static void w2(ArrayList rules) {
-        lambda$createBirthdayPickerDialog$150(rules);
+        opex_lambda$createBirthdayPickerDialog$150(rules);
     }
 
-    private static void lambda$createBirthdayPickerDialog$150(ArrayList rules) {
+    private static void opex_lambda$createBirthdayPickerDialog$150(ArrayList rules) {
         BaseFragment fragment;
         if (rules == null || (fragment = LaunchActivity.getLastFragment()) == null) {
             return;
@@ -311,16 +311,16 @@ public class AlertsCreator {
         fragment.showAsSheet(new PrivacyControlActivity(11), params);
     }
 
-    public static void lambda$createPollCloseDatePickerDialog$168(int maxDate, NumberPicker day, NumberPicker hour, NumberPicker minute, TextView deadline, NumberPicker picker, int oldValue, int newValue) {
+    public static void opex_lambda$createPollCloseDatePickerDialog$168(int maxDate, NumberPicker day, NumberPicker hour, NumberPicker minute, TextView deadline, NumberPicker picker, int oldValue, int newValue) {
         checkScheduleDate(null, null, maxDate, 3, day, hour, minute);
         checkPollCloseCustomDeadline(deadline, day, hour, minute);
     }
 
     public static void f0(NumberPicker year, int noYear, NumberPicker day, NumberPicker month, int currentYear, int currentMonth, int currentDay) {
-        lambda$createBirthdayPickerDialog$145(year, noYear, day, month, currentYear, currentMonth, currentDay);
+        opex_lambda$createBirthdayPickerDialog$145(year, noYear, day, month, currentYear, currentMonth, currentDay);
     }
 
-    private static void lambda$createBirthdayPickerDialog$145(NumberPicker year, int noYear, NumberPicker day, NumberPicker month, int currentYear, int currentMonth, int currentDay) {
+    private static void opex_lambda$createBirthdayPickerDialog$145(NumberPicker year, int noYear, NumberPicker day, NumberPicker month, int currentYear, int currentMonth, int currentDay) {
         if (year.getValue() == noYear) {
             day.setMinValue(1);
             try {
@@ -7788,7 +7788,7 @@ public class AlertsCreator {
             bindRadioColorCell(cell, Theme.key_radioBackground, Theme.key_dialogRadioBackgroundChecked, null);
             cell.setTextAndValue(descriptions[a], selected[0] == a);
             linearLayout.addView(cell);
-            cell.setOnClickListener(v -> lambda$createPopupSelectDialog$216(selected, globalType, builder, onSelect, v));
+            cell.setOnClickListener(v -> opex_lambda$createPopupSelectDialog$216(selected, globalType, builder, onSelect, v));
         }
         builder.setTitle(LocaleController.getString(R.string.PopupNotification));
         builder.setView(linearLayout);
@@ -9547,61 +9547,61 @@ public class AlertsCreator {
 
 
 public static void p3(boolean p0, android.content.Context p1, java.util.concurrent.atomic.AtomicBoolean p2, org.telegram.ui.Opexgram.n01 p3, org.telegram.ui.ActionBar.AlertDialog p4, int p5) {
-        org.telegram.ui.Components.AlertsCreator.lambda$createWebViewPermissionsRequestDialog$3(p0, p1, p2, p3, p4, p5);
+        org.telegram.ui.Components.AlertsCreator.opex_lambda$createWebViewPermissionsRequestDialog$3(p0, p1, p2, p3, p4, p5);
     }
 
 
-    public static /* synthetic */ String lambda$createSoundFrequencyPickerDialog$183(int i) {
+    public static /* synthetic */ String opex_lambda$createSoundFrequencyPickerDialog$183(int i) {
         return LocaleController.formatPluralString("Times", i + 1, new Object[0]);
     }
 
 
-    public static /* synthetic */ String lambda$createSuggestedMessageDatePickerDialog$252(int i) {
+    public static /* synthetic */ String opex_lambda$createSuggestedMessageDatePickerDialog$252(int i) {
         return String.format("%02d", Integer.valueOf(i));
     }
 
 
-    public static /* synthetic */ String lambda$createSoundFrequencyPickerDialog$184(int i) {
+    public static /* synthetic */ String opex_lambda$createSoundFrequencyPickerDialog$184(int i) {
         return LocaleController.formatPluralString("Minutes", i + 1, new Object[0]);
     }
 
 
-    public static /* synthetic */ String lambda$createDatePickerDialog$142(int i) {
+    public static /* synthetic */ String opex_lambda$createDatePickerDialog$142(int i) {
         return String.format("%02d", Integer.valueOf(i));
     }
 
 
 public static java.lang.CharSequence F3(java.lang.Integer p0) {
-        return org.telegram.ui.Components.AlertsCreator.lambda$createFormattedDatePickerDialog$160(p0);
+        return org.telegram.ui.Components.AlertsCreator.opex_lambda$createFormattedDatePickerDialog$160(p0);
     }
 
 
-    public static /* synthetic */ String lambda$createDatePickerDialog$141(int i) {
+    public static /* synthetic */ String opex_lambda$createDatePickerDialog$141(int i) {
         return String.format("%02d", Integer.valueOf(i));
     }
 
 
-    public static /* synthetic */ String lambda$createScheduleDatePickerDialog$129(int i) {
+    public static /* synthetic */ String opex_lambda$createScheduleDatePickerDialog$129(int i) {
         return String.format("%02d", Integer.valueOf(i));
     }
 
 
 public static java.lang.CharSequence I3(java.lang.Integer p0) {
-        return org.telegram.ui.Components.AlertsCreator.lambda$createFormattedDatePickerDialog$158(p0);
+        return org.telegram.ui.Components.AlertsCreator.opex_lambda$createFormattedDatePickerDialog$158(p0);
     }
 
 
-    public static /* synthetic */ String lambda$createScheduleDatePickerDialog$128(int i) {
+    public static /* synthetic */ String opex_lambda$createScheduleDatePickerDialog$128(int i) {
         return String.format("%02d", Integer.valueOf(i));
     }
 
 
-    public static /* synthetic */ String lambda$createSuggestedMessageDatePickerDialog$253(int i) {
+    public static /* synthetic */ String opex_lambda$createSuggestedMessageDatePickerDialog$253(int i) {
         return String.format("%02d", Integer.valueOf(i));
     }
 
 
-    public static /* synthetic */ String lambda$createDatePickerDialog$139(int i) {
+    public static /* synthetic */ String opex_lambda$createDatePickerDialog$139(int i) {
         if (i == 0) {
             return LocaleController.getString(R.string.MessageScheduleToday);
         }
@@ -9613,7 +9613,7 @@ public static java.lang.CharSequence I3(java.lang.Integer p0) {
     }
 
 
-    public static /* synthetic */ String lambda$createScheduleDatePickerDialog$126(int i) {
+    public static /* synthetic */ String opex_lambda$createScheduleDatePickerDialog$126(int i) {
         if (i == 0) {
             return LocaleController.getString(R.string.MessageScheduleToday);
         }
@@ -9628,7 +9628,7 @@ public static java.lang.CharSequence I3(java.lang.Integer p0) {
     }
 
 
-    public static /* synthetic */ String lambda$createBirthdayPickerDialog$148(int i) {
+    public static /* synthetic */ String opex_lambda$createBirthdayPickerDialog$148(int i) {
         switch (i) {
             case 0:
                 return LocaleController.getString(R.string.January);
@@ -9658,7 +9658,7 @@ public static java.lang.CharSequence I3(java.lang.Integer p0) {
     }
 
 
-    public static /* synthetic */ String lambda$createDatePickerDialog$117(int i) {
+    public static /* synthetic */ String opex_lambda$createDatePickerDialog$117(int i) {
         Calendar calendar = Calendar.getInstance();
         calendar.set(5, 1);
         calendar.set(2, i);
@@ -9666,7 +9666,7 @@ public static java.lang.CharSequence I3(java.lang.Integer p0) {
     }
 
 
-    public static /* synthetic */ void lambda$createWebViewPermissionsRequestDialog$3(boolean z, Context context, AtomicBoolean atomicBoolean, n01 n01Var, AlertDialog alertDialog, int i) {
+    public static /* synthetic */ void opex_lambda$createWebViewPermissionsRequestDialog$3(boolean z, Context context, AtomicBoolean atomicBoolean, n01 n01Var, AlertDialog alertDialog, int i) {
         if (!z) {
             atomicBoolean.set(true);
             n01Var.accept(Boolean.TRUE);
@@ -9682,33 +9682,33 @@ public static java.lang.CharSequence I3(java.lang.Integer p0) {
     }
 
 
-    public static /* synthetic */ CharSequence lambda$createFormattedDatePickerDialog$160(Integer num) {
+    public static /* synthetic */ CharSequence opex_lambda$createFormattedDatePickerDialog$160(Integer num) {
         return LocaleController.formatPluralString("Minutes", num.intValue(), new Object[0]);
     }
 
 
-    public static /* synthetic */ CharSequence lambda$createFormattedDatePickerDialog$158(Integer num) {
+    public static /* synthetic */ CharSequence opex_lambda$createFormattedDatePickerDialog$158(Integer num) {
         return LocaleController.formatPluralString("Hours", num.intValue(), new Object[0]);
     }
 
 
-        public static /* synthetic */ String lambda$createPollCloseDatePickerDialog$169(int i) {
+        public static /* synthetic */ String opex_lambda$createPollCloseDatePickerDialog$169(int i) {
         return String.format("%02d", Integer.valueOf(i));
     }
 
 
-        public static /* synthetic */ void lambda$createThemeCreateDialog$236(AlertDialog alertDialog, int i) {
+        public static /* synthetic */ void opex_lambda$createThemeCreateDialog$236(AlertDialog alertDialog, int i) {
     }
 
 
-        public static /* synthetic */ void lambda$createSingleChoiceDialog$217(AlertDialog.Builder builder, DialogInterface.OnClickListener onClickListener, View view) {
+        public static /* synthetic */ void opex_lambda$createSingleChoiceDialog$217(AlertDialog.Builder builder, DialogInterface.OnClickListener onClickListener, View view) {
         int intValue = ((Integer) view.getTag()).intValue();
         builder.getDismissRunnable().run();
         onClickListener.onClick(null, intValue);
     }
 
 
-        public static /* synthetic */ void lambda$createScheduleDatePickerDialog$130(int[] iArr, int[] iArr2, String[] strArr, TextView textView) {
+        public static /* synthetic */ void opex_lambda$createScheduleDatePickerDialog$130(int[] iArr, int[] iArr2, String[] strArr, TextView textView) {
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
         spannableStringBuilder.append((CharSequence) LocaleController.getString(R.string.MessageScheduledRepeatOption));
         spannableStringBuilder.append((CharSequence) " ");
@@ -9743,7 +9743,7 @@ public static java.lang.CharSequence I3(java.lang.Integer p0) {
     }
 
 
-        public static /* synthetic */ void lambda$showAddBrowserException$24(ThemedCursorEditText themedCursorEditText, Utilities.Callback callback, AlertDialog[] alertDialogArr, View view) {
+        public static /* synthetic */ void opex_lambda$showAddBrowserException$24(ThemedCursorEditText themedCursorEditText, Utilities.Callback callback, AlertDialog[] alertDialogArr, View view) {
         String trim = themedCursorEditText.getText().toString().trim();
         Uri parse = Uri.parse(trim);
         if (parse == null || parse.getHost() == null) {
@@ -9768,17 +9768,17 @@ public static java.lang.CharSequence I3(java.lang.Integer p0) {
     }
 
 
-        public static /* synthetic */ void lambda$createTimePickerDialog$115(Utilities.Callback callback, NumberPicker numberPicker, NumberPicker numberPicker2, DialogInterface dialogInterface) {
+        public static /* synthetic */ void opex_lambda$createTimePickerDialog$115(Utilities.Callback callback, NumberPicker numberPicker, NumberPicker numberPicker2, DialogInterface dialogInterface) {
         callback.run(Integer.valueOf(numberPicker2.getValue() + (numberPicker.getValue() * 60)));
     }
 
 
-        public static /* synthetic */ String lambda$createFormattedDatePickerDialog$159(int i) {
+        public static /* synthetic */ String opex_lambda$createFormattedDatePickerDialog$159(int i) {
         return String.format("%02d", Integer.valueOf(i));
     }
 
 
-        public static /* synthetic */ void lambda$createSimpleTextInputAlert$16(ThemedCursorEditText themedCursorEditText, BaseFragment baseFragment, Activity activity, DialogInterface dialogInterface) {
+        public static /* synthetic */ void opex_lambda$createSimpleTextInputAlert$16(ThemedCursorEditText themedCursorEditText, BaseFragment baseFragment, Activity activity, DialogInterface dialogInterface) {
         AndroidUtilities.hideKeyboard(themedCursorEditText);
         if (baseFragment != null) {
             AndroidUtilities.requestAdjustResize(activity, baseFragment.getClassGuid());
@@ -9786,7 +9786,7 @@ public static java.lang.CharSequence I3(java.lang.Integer p0) {
     }
 
 
-        public static /* synthetic */ void lambda$showSecretLocationAlert$41(ArrayList arrayList, Runnable runnable, AlertDialog.Builder builder, View view) {
+        public static /* synthetic */ void opex_lambda$showSecretLocationAlert$41(ArrayList arrayList, Runnable runnable, AlertDialog.Builder builder, View view) {
         SharedConfig.setSecretMapPreviewType(((Integer) arrayList.get(((Integer) view.getTag()).intValue())).intValue());
         if (runnable != null) {
             runnable.run();
@@ -9795,7 +9795,7 @@ public static java.lang.CharSequence I3(java.lang.Integer p0) {
     }
 
 
-        public static /* synthetic */ String lambda$createPollCloseDatePickerDialog$167(int i) {
+        public static /* synthetic */ String opex_lambda$createPollCloseDatePickerDialog$167(int i) {
         if (i == 0) {
             return LocaleController.getString(R.string.MessageScheduleToday);
         }
@@ -9810,12 +9810,12 @@ public static java.lang.CharSequence I3(java.lang.Integer p0) {
     }
 
 
-        public static /* synthetic */ String lambda$createStatusUntilDatePickerDialog$176(int i) {
+        public static /* synthetic */ String opex_lambda$createStatusUntilDatePickerDialog$176(int i) {
         return String.format("%02d", Integer.valueOf(i));
     }
 
 
-        public static /* synthetic */ void lambda$createClearOrDeleteDialogAlertImpl$73(boolean[] zArr, Runnable runnable, View view) {
+        public static /* synthetic */ void opex_lambda$createClearOrDeleteDialogAlertImpl$73(boolean[] zArr, Runnable runnable, View view) {
         boolean z = !zArr[0];
         zArr[0] = z;
         ((CheckBoxCell) view).setChecked(z, true);
@@ -9823,24 +9823,24 @@ public static java.lang.CharSequence I3(java.lang.Integer p0) {
     }
 
 
-        public static /* synthetic */ void lambda$createSuggestedMessageDatePickerDialog$255(boolean[] zArr, ScheduleDatePickerDelegate scheduleDatePickerDelegate, BottomSheet.Builder builder, View view) {
+        public static /* synthetic */ void opex_lambda$createSuggestedMessageDatePickerDialog$255(boolean[] zArr, ScheduleDatePickerDelegate scheduleDatePickerDelegate, BottomSheet.Builder builder, View view) {
         zArr[0] = false;
         scheduleDatePickerDelegate.didSelectDate(true, -1, 0);
         builder.getDismissRunnable().run();
     }
 
 
-        public static /* synthetic */ String lambda$createFormattedDatePickerDialog$161(int i) {
+        public static /* synthetic */ String opex_lambda$createFormattedDatePickerDialog$161(int i) {
         return String.format("%02d", Integer.valueOf(i));
     }
 
 
-        public static /* synthetic */ String lambda$createCalendarPickerDialog$197(int i) {
+        public static /* synthetic */ String opex_lambda$createCalendarPickerDialog$197(int i) {
         return String.format("%02d", Integer.valueOf(i));
     }
 
 
-        public static /* synthetic */ String lambda$createCalendarPickerDialog$196(int i) {
+        public static /* synthetic */ String opex_lambda$createCalendarPickerDialog$196(int i) {
         switch (i) {
             case 0:
                 return LocaleController.getString(R.string.January);
@@ -9870,7 +9870,7 @@ public static java.lang.CharSequence I3(java.lang.Integer p0) {
     }
 
 
-        public static /* synthetic */ void lambda$checkRestrictedInviteUsers$100(int i, TLRPC.Chat chat, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3) {
+        public static /* synthetic */ void opex_lambda$checkRestrictedInviteUsers$100(int i, TLRPC.Chat chat, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3) {
         BaseFragment lastFragment;
         if (!LaunchActivity.isActive || (lastFragment = LaunchActivity.getLastFragment()) == null || lastFragment.getParentActivity() == null) {
             return;
@@ -9881,30 +9881,30 @@ public static java.lang.CharSequence I3(java.lang.Integer p0) {
     }
 
 
-        public static /* synthetic */ String lambda$createTimePickerDialog$109(int i) {
+        public static /* synthetic */ String opex_lambda$createTimePickerDialog$109(int i) {
         boolean z = LocaleController.is24HourFormat;
         String format = String.format("%02d", Integer.valueOf((i % 12 != 0 || z) ? i % (z ? 24 : 12) : 12));
         return i >= 24 ? LocaleController.formatString(R.string.BusinessHoursNextDayPicker, format) : format;
     }
 
 
-        public static /* synthetic */ void lambda$createImportDialogAlert$51(Runnable runnable, AlertDialog alertDialog, int i) {
+        public static /* synthetic */ void opex_lambda$createImportDialogAlert$51(Runnable runnable, AlertDialog alertDialog, int i) {
         if (runnable != null) {
             runnable.run();
         }
     }
 
 
-        public static /* synthetic */ String lambda$createTTLAlert$218(int i) {
+        public static /* synthetic */ String opex_lambda$createTTLAlert$218(int i) {
         return i == 0 ? LocaleController.getString(R.string.ShortMessageLifetimeForever) : (i < 1 || i >= 16) ? i == 16 ? LocaleController.formatTTLString(30) : i == 17 ? LocaleController.formatTTLString(60) : i == 18 ? LocaleController.formatTTLString(3600) : i == 19 ? LocaleController.formatTTLString(86400) : i == 20 ? LocaleController.formatTTLString(604800) : "" : LocaleController.formatTTLString(i);
     }
 
 
-        public static /* synthetic */ void lambda$createSoundFrequencyPickerDialog$187(NumberPicker numberPicker, int i, int i2) {
+        public static /* synthetic */ void opex_lambda$createSoundFrequencyPickerDialog$187(NumberPicker numberPicker, int i, int i2) {
     }
 
 
-        public static /* synthetic */ void lambda$showDisableSharingInfo$267(boolean[] zArr, Runnable runnable) {
+        public static /* synthetic */ void opex_lambda$showDisableSharingInfo$267(boolean[] zArr, Runnable runnable) {
         if (!zArr[0] || runnable == null) {
             return;
         }
@@ -9912,11 +9912,11 @@ public static java.lang.CharSequence I3(java.lang.Integer p0) {
     }
 
 
-        public static /* synthetic */ void lambda$createMuteForPickerDialog$191(NumberPicker numberPicker, int i, int i2) {
+        public static /* synthetic */ void opex_lambda$createMuteForPickerDialog$191(NumberPicker numberPicker, int i, int i2) {
     }
 
 
-        public static /* synthetic */ void lambda$createScheduleDatePickerDialog$124(ActionBarMenuItem actionBarMenuItem, ScheduleDatePickerColors scheduleDatePickerColors, View view) {
+        public static /* synthetic */ void opex_lambda$createScheduleDatePickerDialog$124(ActionBarMenuItem actionBarMenuItem, ScheduleDatePickerColors scheduleDatePickerColors, View view) {
         actionBarMenuItem.toggleSubMenu();
         actionBarMenuItem.setPopupItemsColor(scheduleDatePickerColors.subMenuTextColor, false);
         actionBarMenuItem.setupPopupRadialSelectors(scheduleDatePickerColors.subMenuSelectorColor);
@@ -9924,19 +9924,19 @@ public static java.lang.CharSequence I3(java.lang.Integer p0) {
     }
 
 
-        public static /* synthetic */ void lambda$createSimpleConfirmAlert$30(Runnable runnable, AlertDialog alertDialog, int i) {
+        public static /* synthetic */ void opex_lambda$createSimpleConfirmAlert$30(Runnable runnable, AlertDialog alertDialog, int i) {
         if (runnable != null) {
             runnable.run();
         }
     }
 
 
-        public static /* synthetic */ String lambda$createStatusUntilDatePickerDialog$177(int i) {
+        public static /* synthetic */ String opex_lambda$createStatusUntilDatePickerDialog$177(int i) {
         return String.format("%02d", Integer.valueOf(i));
     }
 
 
-        public static /* synthetic */ void lambda$createWebViewPermissionsRequestDialog$5(AtomicBoolean atomicBoolean, n01 n01Var, DialogInterface dialogInterface) {
+        public static /* synthetic */ void opex_lambda$createWebViewPermissionsRequestDialog$5(AtomicBoolean atomicBoolean, n01 n01Var, DialogInterface dialogInterface) {
         if (atomicBoolean.get()) {
             return;
         }
@@ -9944,40 +9944,40 @@ public static java.lang.CharSequence I3(java.lang.Integer p0) {
     }
 
 
-        public static /* synthetic */ String lambda$createPollCloseDatePickerDialog$170(int i) {
+        public static /* synthetic */ String opex_lambda$createPollCloseDatePickerDialog$170(int i) {
         return String.format("%02d", Integer.valueOf(i));
     }
 
 
-        public static /* synthetic */ void lambda$showDisableSharingInfo$266(boolean[] zArr, Runnable runnable, View view) {
+        public static /* synthetic */ void opex_lambda$showDisableSharingInfo$266(boolean[] zArr, Runnable runnable, View view) {
         zArr[0] = true;
         runnable.run();
     }
 
 
-        public static /* synthetic */ void lambda$createChangeNameAlert$94(EditText editText, EditText editText2, DialogInterface dialogInterface) {
+        public static /* synthetic */ void opex_lambda$createChangeNameAlert$94(EditText editText, EditText editText2, DialogInterface dialogInterface) {
         AndroidUtilities.hideKeyboard(editText);
         AndroidUtilities.hideKeyboard(editText2);
     }
 
 
-        public static /* synthetic */ void lambda$createBirthdayPickerDialog$153(NumberPicker numberPicker, int i, Runnable runnable, View view) {
+        public static /* synthetic */ void opex_lambda$createBirthdayPickerDialog$153(NumberPicker numberPicker, int i, Runnable runnable, View view) {
         numberPicker.setValue(i);
         runnable.run();
     }
 
 
-        public static /* synthetic */ String lambda$createSoundFrequencyPickerDialog$185(int i) {
+        public static /* synthetic */ String opex_lambda$createSoundFrequencyPickerDialog$185(int i) {
         return LocaleController.getString(R.string.NotificationsFrequencyDivider);
     }
 
 
-        public static /* synthetic */ String lambda$createTimePickerDialog$111(int i) {
+        public static /* synthetic */ String opex_lambda$createTimePickerDialog$111(int i) {
         return String.format("%02d", Integer.valueOf(i));
     }
 
 
-        public static /* synthetic */ void lambda$createSimpleAlert$12(Runnable runnable, AlertDialog alertDialog, int i) {
+        public static /* synthetic */ void opex_lambda$createSimpleAlert$12(Runnable runnable, AlertDialog alertDialog, int i) {
         alertDialog.dismiss();
         if (runnable != null) {
             runnable.run();
@@ -9985,13 +9985,13 @@ public static java.lang.CharSequence I3(java.lang.Integer p0) {
     }
 
 
-        public static /* synthetic */ void lambda$createScheduleDatePickerDialog$134(int[] iArr, int i, Runnable runnable) {
+        public static /* synthetic */ void opex_lambda$createScheduleDatePickerDialog$134(int[] iArr, int i, Runnable runnable) {
         iArr[0] = i;
         runnable.run();
     }
 
 
-        public static /* synthetic */ void lambda$createAccountSelectDialog$220(AlertDialog[] alertDialogArr, Runnable runnable, AccountSelectDelegate accountSelectDelegate, View view) {
+        public static /* synthetic */ void opex_lambda$createAccountSelectDialog$220(AlertDialog[] alertDialogArr, Runnable runnable, AccountSelectDelegate accountSelectDelegate, View view) {
         AlertDialog alertDialog = alertDialogArr[0];
         if (alertDialog != null) {
             alertDialog.setOnDismissListener(null);
@@ -10001,7 +10001,7 @@ public static java.lang.CharSequence I3(java.lang.Integer p0) {
     }
 
 
-        public static /* synthetic */ String lambda$createStatusUntilDatePickerDialog$174(int i) {
+        public static /* synthetic */ String opex_lambda$createStatusUntilDatePickerDialog$174(int i) {
         if (i == 0) {
             return LocaleController.getString(R.string.MessageScheduleToday);
         }
@@ -10019,21 +10019,21 @@ public static java.lang.CharSequence I3(java.lang.Integer p0) {
     }
 
 
-        public static /* synthetic */ void lambda$createBotLaunchAlert$53(Runnable runnable, AlertDialog alertDialog, int i) {
+        public static /* synthetic */ void opex_lambda$createBotLaunchAlert$53(Runnable runnable, AlertDialog alertDialog, int i) {
         if (runnable != null) {
             runnable.run();
         }
     }
 
 
-        public static /* synthetic */ void lambda$showBanGroupCreatorFromCommunityConfirmAlert$32(Runnable runnable, AlertDialog alertDialog, int i) {
+        public static /* synthetic */ void opex_lambda$showBanGroupCreatorFromCommunityConfirmAlert$32(Runnable runnable, AlertDialog alertDialog, int i) {
         if (runnable != null) {
             runnable.run();
         }
     }
 
 
-        public static /* synthetic */ void lambda$performAskAQuestion$48(SharedPreferences sharedPreferences, TLRPC.TL_help_support tL_help_support, AlertDialog alertDialog, int i, BaseFragment baseFragment) {
+        public static /* synthetic */ void opex_lambda$performAskAQuestion$48(SharedPreferences sharedPreferences, TLRPC.TL_help_support tL_help_support, AlertDialog alertDialog, int i, BaseFragment baseFragment) {
         SharedPreferences.Editor edit = sharedPreferences.edit();
         edit.putLong("support_id2", tL_help_support.user.id);
         SerializedData serializedData = new SerializedData();
@@ -10056,7 +10056,7 @@ public static java.lang.CharSequence I3(java.lang.Integer p0) {
     }
 
 
-        public static /* synthetic */ void lambda$createDeleteMessagesAlert$230(AlertDialog[] alertDialogArr, int[] iArr, int i, Runnable runnable, BaseFragment baseFragment) {
+        public static /* synthetic */ void opex_lambda$createDeleteMessagesAlert$230(AlertDialog[] alertDialogArr, int[] iArr, int i, Runnable runnable, BaseFragment baseFragment) {
         byte b = 0;
         AlertDialog alertDialog = alertDialogArr[0];
         if (alertDialog == null) {
@@ -10067,19 +10067,19 @@ public static java.lang.CharSequence I3(java.lang.Integer p0) {
     }
 
 
-        public static /* synthetic */ void lambda$createBirthdayPickerDialog$155(BottomSheet.Builder builder, Utilities.Callback callback, View view) {
+        public static /* synthetic */ void opex_lambda$createBirthdayPickerDialog$155(BottomSheet.Builder builder, Utilities.Callback callback, View view) {
         builder.getDismissRunnable().run();
         callback.run(null);
     }
 
 
-        public static /* synthetic */ void lambda$showAddLinkToPoll$21(Runnable runnable, AlertDialog alertDialog, int i) {
+        public static /* synthetic */ void opex_lambda$showAddLinkToPoll$21(Runnable runnable, AlertDialog alertDialog, int i) {
         runnable.run();
         alertDialog.dismiss();
     }
 
 
-        public static /* synthetic */ void lambda$createThemeCreateDialog$242(BaseFragment baseFragment, ThemedCursorEditText themedCursorEditText, Theme.ThemeAccent themeAccent, Theme.ThemeInfo themeInfo, AlertDialog alertDialog, View view) {
+        public static /* synthetic */ void opex_lambda$createThemeCreateDialog$242(BaseFragment baseFragment, ThemedCursorEditText themedCursorEditText, Theme.ThemeAccent themeAccent, Theme.ThemeInfo themeInfo, AlertDialog alertDialog, View view) {
         if (baseFragment.getParentActivity() == null) {
             return;
         }
@@ -10106,31 +10106,31 @@ public static java.lang.CharSequence I3(java.lang.Integer p0) {
 
 
 public static void x0() {
-        org.telegram.ui.Components.AlertsCreator.lambda$processError$7();
+        org.telegram.ui.Components.AlertsCreator.opex_lambda$processError$7();
     }
 
 
 public static boolean p1(org.telegram.ui.Opexgram.l p0, android.widget.TextView p1, int p2, android.view.KeyEvent p3) {
-        return org.telegram.ui.Components.AlertsCreator.lambda$showAddBrowserException$25(p0, p1, p2, p3);
+        return org.telegram.ui.Components.AlertsCreator.opex_lambda$showAddBrowserException$25(p0, p1, p2, p3);
     }
 
 
 public static void G0() {
-        org.telegram.ui.Components.AlertsCreator.lambda$createScheduleDatePickerDialog$133();
+        org.telegram.ui.Components.AlertsCreator.opex_lambda$createScheduleDatePickerDialog$133();
     }
 
 
 public static java.lang.String H(java.util.Calendar p0, int p1, int p2) {
-        return org.telegram.ui.Components.AlertsCreator.lambda$createFormattedDatePickerDialog$157(p0, p1, p2);
+        return org.telegram.ui.Components.AlertsCreator.opex_lambda$createFormattedDatePickerDialog$157(p0, p1, p2);
     }
 
 
 public static void f2(android.content.Context p0, org.telegram.tgnet.TLRPC.Chat p1, org.telegram.tgnet.TLRPC.User p2, int p3, org.telegram.messenger.MessagesStorage.BooleanCallback p4, org.telegram.ui.ActionBar.Theme.ResourcesProvider p5) {
-        org.telegram.ui.Components.AlertsCreator.lambda$createClearOrDeleteDialogAlertImpl$77(p0, p1, p2, p3, p4, p5);
+        org.telegram.ui.Components.AlertsCreator.opex_lambda$createClearOrDeleteDialogAlertImpl$77(p0, p1, p2, p3, p4, p5);
     }
 
 
-    public static /* synthetic */ void lambda$createScheduleDatePickerDialog$133() {
+    public static /* synthetic */ void opex_lambda$createScheduleDatePickerDialog$133() {
         BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
         if (safeLastFragment == null) {
             return;
@@ -10142,7 +10142,7 @@ public static void f2(android.content.Context p0, org.telegram.tgnet.TLRPC.Chat 
     }
 
 
-    public static /* synthetic */ String lambda$createFormattedDatePickerDialog$157(Calendar calendar, int i, int i2) {
+    public static /* synthetic */ String opex_lambda$createFormattedDatePickerDialog$157(Calendar calendar, int i, int i2) {
         calendar.clear();
         calendar.set(1, i);
         calendar.set(2, 0);
@@ -10151,7 +10151,7 @@ public static void f2(android.content.Context p0, org.telegram.tgnet.TLRPC.Chat 
     }
 
 
-    public static /* synthetic */ boolean lambda$showAddBrowserException$25(Runnable runnable, TextView textView, int i, KeyEvent keyEvent) {
+    public static /* synthetic */ boolean opex_lambda$showAddBrowserException$25(Runnable runnable, TextView textView, int i, KeyEvent keyEvent) {
         if (i != 6) {
             return false;
         }
@@ -10160,21 +10160,21 @@ public static void f2(android.content.Context p0, org.telegram.tgnet.TLRPC.Chat 
     }
 
 
-    public static /* synthetic */ void lambda$processError$7() {
+    public static /* synthetic */ void opex_lambda$processError$7() {
     }
 
 
-    public static /* synthetic */ void lambda$createClearOrDeleteDialogAlertImpl$77(Context context, TLRPC.Chat chat, TLRPC.User user, int i, MessagesStorage.BooleanCallback booleanCallback, Theme.ResourcesProvider resourcesProvider) {
+    public static /* synthetic */ void opex_lambda$createClearOrDeleteDialogAlertImpl$77(Context context, TLRPC.Chat chat, TLRPC.User user, int i, MessagesStorage.BooleanCallback booleanCallback, Theme.ResourcesProvider resourcesProvider) {
         new SelectChatUserSheet(context, chat, user, new v8(i, (Object) booleanCallback, (byte) 1), resourcesProvider).show();
     }
 
 
 public static void L0(int p0, org.telegram.ui.Components.LinkSpanDrawable.LinksTextView p1) {
-        org.telegram.ui.Components.AlertsCreator.lambda$createBirthdayPickerDialog$151(p0, p1);
+        org.telegram.ui.Components.AlertsCreator.opex_lambda$createBirthdayPickerDialog$151(p0, p1);
     }
 
 
-    public static /* synthetic */ void lambda$performAskAQuestion$49(AlertDialog alertDialog) {
+    public static /* synthetic */ void opex_lambda$performAskAQuestion$49(AlertDialog alertDialog) {
         try {
             alertDialog.dismiss();
         } catch (Exception e) {
@@ -10184,11 +10184,11 @@ public static void L0(int p0, org.telegram.ui.Components.LinkSpanDrawable.LinksT
 
 
 public static void T1(int p0, org.telegram.messenger.MessagesStorage.BooleanCallback p1) {
-        org.telegram.ui.Components.AlertsCreator.lambda$createClearOrDeleteDialogAlertImpl$76(p0, p1);
+        org.telegram.ui.Components.AlertsCreator.opex_lambda$createClearOrDeleteDialogAlertImpl$76(p0, p1);
     }
 
 
-    public static /* synthetic */ void lambda$createBirthdayPickerDialog$151(int i, LinkSpanDrawable.LinksTextView linksTextView) {
+    public static /* synthetic */ void opex_lambda$createBirthdayPickerDialog$151(int i, LinkSpanDrawable.LinksTextView linksTextView) {
         ArrayList<TLRPC.PrivacyRule> privacyRules = ContactsController.getInstance(i).getPrivacyRules(11);
         String string = LocaleController.getString(R.string.EditProfileBirthdayInfoContacts);
         byte b = 0;
@@ -10212,23 +10212,23 @@ public static void T1(int p0, org.telegram.messenger.MessagesStorage.BooleanCall
     }
 
 
-    public static /* synthetic */ void lambda$createClearOrDeleteDialogAlertImpl$76(int i, MessagesStorage.BooleanCallback booleanCallback) {
-        NotificationCenter.getInstance(i).lambda$postNotificationNameOnUIThread$1(NotificationCenter.closeChats, new Object[0]);
+    public static /* synthetic */ void opex_lambda$createClearOrDeleteDialogAlertImpl$76(int i, MessagesStorage.BooleanCallback booleanCallback) {
+        NotificationCenter.getInstance(i).opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.closeChats, new Object[0]);
         AndroidUtilities.runOnUIThread(new ga(booleanCallback, (byte) 1), 250L);
     }
 
 
 public static void K(org.telegram.ui.Components.AlertsCreator.ScheduleDatePickerDelegate p0, boolean[] p1, org.telegram.ui.ActionBar.BottomSheet.Builder p2, int p3) {
-        org.telegram.ui.Components.AlertsCreator.lambda$createScheduleDatePickerDialog$125(p0, p1, p2, p3);
+        org.telegram.ui.Components.AlertsCreator.opex_lambda$createScheduleDatePickerDialog$125(p0, p1, p2, p3);
     }
 
 
 public static void o3(org.telegram.ui.ActionBar.BottomSheet[] p0, android.view.View p1) {
-        org.telegram.ui.Components.AlertsCreator.lambda$createTimePickerDialog$114(p0, p1);
+        org.telegram.ui.Components.AlertsCreator.opex_lambda$createTimePickerDialog$114(p0, p1);
     }
 
 
-    public static /* synthetic */ void lambda$createScheduleDatePickerDialog$125(ScheduleDatePickerDelegate scheduleDatePickerDelegate, boolean[] zArr, BottomSheet.Builder builder, int i) {
+    public static /* synthetic */ void opex_lambda$createScheduleDatePickerDialog$125(ScheduleDatePickerDelegate scheduleDatePickerDelegate, boolean[] zArr, BottomSheet.Builder builder, int i) {
         if (i == 1) {
             scheduleDatePickerDelegate.didSelectDate(zArr[0], 2147483646, 0);
             builder.getDismissRunnable().run();
@@ -10236,17 +10236,17 @@ public static void o3(org.telegram.ui.ActionBar.BottomSheet[] p0, android.view.V
     }
 
 
-    public static /* synthetic */ void lambda$createTimePickerDialog$114(BottomSheet[] bottomSheetArr, View view) {
-        bottomSheetArr[0].lambda$new$0();
+    public static /* synthetic */ void opex_lambda$createTimePickerDialog$114(BottomSheet[] bottomSheetArr, View view) {
+        bottomSheetArr[0].opex_lambda$new$0();
     }
 
 
 public static void R3(java.util.concurrent.atomic.AtomicBoolean p0, android.view.View p1) {
-        org.telegram.ui.Components.AlertsCreator.lambda$createBotLaunchAlert$57(p0, p1);
+        org.telegram.ui.Components.AlertsCreator.opex_lambda$createBotLaunchAlert$57(p0, p1);
     }
 
 
-    public static /* synthetic */ void lambda$createDeleteMessagesAlert$229(int[] iArr, int i, Runnable runnable, DialogInterface dialogInterface) {
+    public static /* synthetic */ void opex_lambda$createDeleteMessagesAlert$229(int[] iArr, int i, Runnable runnable, DialogInterface dialogInterface) {
         for (int i2 : iArr) {
             if (i2 != 0) {
                 ConnectionsManager.getInstance(i).cancelRequest(i2, true);
@@ -10259,22 +10259,22 @@ public static void R3(java.util.concurrent.atomic.AtomicBoolean p0, android.view
 
 
 public static void Z0(android.content.Context p0, org.telegram.ui.ActionBar.AlertDialog p1) {
-        org.telegram.ui.Components.AlertsCreator.lambda$createBotLaunchAlert$55(p1, p0);
+        org.telegram.ui.Components.AlertsCreator.opex_lambda$createBotLaunchAlert$55(p1, p0);
     }
 
 
 public static void Q0(android.content.Context p0, org.telegram.ui.ActionBar.AlertDialog p1) {
-        org.telegram.ui.Components.AlertsCreator.lambda$createBotLaunchAlert$59(p1, p0);
+        org.telegram.ui.Components.AlertsCreator.opex_lambda$createBotLaunchAlert$59(p1, p0);
     }
 
 
-    public static /* synthetic */ void lambda$createBotLaunchAlert$57(AtomicBoolean atomicBoolean, View view) {
+    public static /* synthetic */ void opex_lambda$createBotLaunchAlert$57(AtomicBoolean atomicBoolean, View view) {
         atomicBoolean.set(!atomicBoolean.get());
         ((CheckBoxCell) view).setChecked(atomicBoolean.get(), true);
     }
 
 
-    public static /* synthetic */ void lambda$createBotLaunchAlert$55(AlertDialog alertDialog, Context context) {
+    public static /* synthetic */ void opex_lambda$createBotLaunchAlert$55(AlertDialog alertDialog, Context context) {
         if (alertDialog != null) {
             alertDialog.dismiss();
         }
@@ -10282,7 +10282,7 @@ public static void Q0(android.content.Context p0, org.telegram.ui.ActionBar.Aler
     }
 
 
-    public static /* synthetic */ void lambda$createBotLaunchAlert$59(AlertDialog alertDialog, Context context) {
+    public static /* synthetic */ void opex_lambda$createBotLaunchAlert$59(AlertDialog alertDialog, Context context) {
         if (alertDialog != null) {
             alertDialog.dismiss();
         }
@@ -10291,25 +10291,25 @@ public static void Q0(android.content.Context p0, org.telegram.ui.ActionBar.Aler
 
 
 public static void D(boolean p0, org.telegram.ui.Components.NumberPicker p1, org.telegram.ui.Components.NumberPicker p2, org.telegram.ui.Components.NumberPicker p3, org.telegram.ui.Components.AlertsCreator.DatePickerDelegate p4, org.telegram.ui.ActionBar.AlertDialog p5, int p6) {
-        org.telegram.ui.Components.AlertsCreator.lambda$createDatePickerDialog$122(p0, p1, p2, p3, p4, p5, p6);
+        org.telegram.ui.Components.AlertsCreator.opex_lambda$createDatePickerDialog$122(p0, p1, p2, p3, p4, p5, p6);
     }
 
 
-    public static void lambda$createDatePickerDialog$122(boolean z, NumberPicker numberPicker, NumberPicker numberPicker2, NumberPicker numberPicker3, DatePickerDelegate datePickerDelegate, AlertDialog alertDialog, int i) {
+    public static void opex_lambda$createDatePickerDialog$122(boolean z, NumberPicker numberPicker, NumberPicker numberPicker2, NumberPicker numberPicker3, DatePickerDelegate datePickerDelegate, AlertDialog alertDialog, int i) {
         if (z) {
             checkPickerDate(numberPicker, numberPicker2, numberPicker3);
         }
         y9 y9Var = (y9) datePickerDelegate;
-        ((PassportActivity) y9Var.c).lambda$createIdentityInterface$47(y9Var.b, (EditTextBoldCursor) y9Var.d, numberPicker3.getValue(), numberPicker2.getValue(), numberPicker.getValue());
+        ((PassportActivity) y9Var.c).opex_lambda$createIdentityInterface$47(y9Var.b, (EditTextBoldCursor) y9Var.d, numberPicker3.getValue(), numberPicker2.getValue(), numberPicker.getValue());
     }
 
 
 public static void W0(boolean p0, org.telegram.tgnet.TLRPC.Chat p1, org.telegram.ui.ActionBar.AlertDialog.Builder p2, boolean[] p3) {
-        org.telegram.ui.Components.AlertsCreator.lambda$createClearOrDeleteDialogAlertImpl$72(p0, p1, p2, p3);
+        org.telegram.ui.Components.AlertsCreator.opex_lambda$createClearOrDeleteDialogAlertImpl$72(p0, p1, p2, p3);
     }
 
 
-    public static /* synthetic */ void lambda$createClearOrDeleteDialogAlertImpl$72(boolean z, TLRPC.Chat chat, AlertDialog.Builder builder, boolean[] zArr) {
+    public static /* synthetic */ void opex_lambda$createClearOrDeleteDialogAlertImpl$72(boolean z, TLRPC.Chat chat, AlertDialog.Builder builder, boolean[] zArr) {
         if (z && ChatObject.isChannel(chat)) {
             View button = builder.create().getButton(-1);
             if (button instanceof TextView) {
@@ -10330,16 +10330,16 @@ public static void W0(boolean p0, org.telegram.tgnet.TLRPC.Chat p1, org.telegram
     }
 
     public static void t(AlertDialog alertDialog) {
-        lambda$performAskAQuestion$49(alertDialog);
+        opex_lambda$performAskAQuestion$49(alertDialog);
     }
 
 
-    public static void lambda$createSoundFrequencyPickerDialog$188(NumberPicker numberPicker, NumberPicker numberPicker2, SoundFrequencyDelegate soundFrequencyDelegate, BottomSheet.Builder builder, View view) {
+    public static void opex_lambda$createSoundFrequencyPickerDialog$188(NumberPicker numberPicker, NumberPicker numberPicker2, SoundFrequencyDelegate soundFrequencyDelegate, BottomSheet.Builder builder, View view) {
         soundFrequencyDelegate.didSelectValues(numberPicker.getValue() + 1, (numberPicker2.getValue() + 1) * 60);
         builder.getDismissRunnable().run();
     }
 
-    public static void lambda$createPopupSelectDialog$216(int[] selected, int globalType, AlertDialog.Builder builder, Runnable onSelect, View view) {
+    public static void opex_lambda$createPopupSelectDialog$216(int[] selected, int globalType, AlertDialog.Builder builder, Runnable onSelect, View view) {
         selected[0] = (Integer) view.getTag();
         SharedPreferences.Editor editor = MessagesController.getNotificationsSettings(UserConfig.selectedAccount).edit();
         if (globalType == NotificationsController.TYPE_PRIVATE) {
@@ -10358,11 +10358,11 @@ public static void W0(boolean p0, org.telegram.tgnet.TLRPC.Chat p1, org.telegram
 
 
 public static void o1(android.widget.EditText p0, long p1, int p2, android.widget.EditText p3, org.telegram.ui.ActionBar.AlertDialog p4, int p5) {
-        org.telegram.ui.Components.AlertsCreator.lambda$createChangeNameAlert$93(p0, p1, p2, p3, p4, p5);
+        org.telegram.ui.Components.AlertsCreator.opex_lambda$createChangeNameAlert$93(p0, p1, p2, p3, p4, p5);
     }
 
 
-    public static /* synthetic */ void lambda$createChangeNameAlert$93(EditText editText, long j, int i, EditText editText2, AlertDialog alertDialog, int i2) {
+    public static /* synthetic */ void opex_lambda$createChangeNameAlert$93(EditText editText, long j, int i, EditText editText2, AlertDialog alertDialog, int i2) {
         if (editText.getText() == null) {
             return;
         }
@@ -10395,10 +10395,10 @@ public static void o1(android.widget.EditText p0, long p1, int p2, android.widge
                 user2.last_name = updateprofile.last_name;
             }
             UserConfig.getInstance(i).saveConfig(true);
-            NotificationCenter.getInstance(i).lambda$postNotificationNameOnUIThread$1(NotificationCenter.mainUserInfoChanged, new Object[0]);
-            NotificationCenter.getInstance(i).lambda$postNotificationNameOnUIThread$1(NotificationCenter.updateInterfaces, Integer.valueOf(MessagesController.UPDATE_MASK_NAME));
+            NotificationCenter.getInstance(i).opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.mainUserInfoChanged, new Object[0]);
+            NotificationCenter.getInstance(i).opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.updateInterfaces, Integer.valueOf(MessagesController.UPDATE_MASK_NAME));
             ConnectionsManager.getInstance(i).sendRequest(updateprofile, new ab(b));
-            NotificationCenter.getGlobalInstance().lambda$postNotificationNameOnUIThread$1(NotificationCenter.showBulletin, 3, Long.valueOf(j));
+            NotificationCenter.getGlobalInstance().opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.showBulletin, 3, Long.valueOf(j));
         } else {
             long j2 = -j;
             TLRPC.Chat chat = MessagesController.getInstance(i).getChat(Long.valueOf(j2));
@@ -10409,9 +10409,9 @@ public static void o1(android.widget.EditText p0, long p1, int p2, android.widge
                 return;
             }
             chat.title = obj3;
-            NotificationCenter.getInstance(i).lambda$postNotificationNameOnUIThread$1(NotificationCenter.updateInterfaces, Integer.valueOf(MessagesController.UPDATE_MASK_CHAT_NAME));
+            NotificationCenter.getInstance(i).opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.updateInterfaces, Integer.valueOf(MessagesController.UPDATE_MASK_CHAT_NAME));
             MessagesController.getInstance(i).changeChatTitle(j2, obj3);
-            NotificationCenter.getGlobalInstance().lambda$postNotificationNameOnUIThread$1(NotificationCenter.showBulletin, 3, Long.valueOf(j));
+            NotificationCenter.getGlobalInstance().opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.showBulletin, 3, Long.valueOf(j));
         }
         alertDialog.dismiss();
     }

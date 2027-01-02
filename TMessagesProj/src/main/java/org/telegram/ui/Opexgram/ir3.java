@@ -18,10 +18,10 @@ public final /* synthetic */ class ir3 implements Runnable {
     public final void run() {
         switch (this.a) {
             case 0:
-                MessagesController.lambda$getNextReactionMentionInternal$1(this.b, this.c);
+                MessagesController.opex_lambda$getNextReactionMentionInternal$1(this.b, this.c);
                 break;
             default:
-                MessagesController.lambda$getNextReactionMentionInternal$2(this.b, this.c);
+                MessagesController.opex_lambda$getNextReactionMentionInternal$2(this.b, this.c);
                 break;
         }
     }

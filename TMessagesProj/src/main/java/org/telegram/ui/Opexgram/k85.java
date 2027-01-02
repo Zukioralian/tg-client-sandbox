@@ -31,6 +31,7 @@ public final class k85 extends ku {
 
     @Override // s81
     public final void close() {
+        try {
         this.b = null;
         try {
             try {
@@ -83,7 +84,9 @@ public final class k85 extends ku {
                 }
             }
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // s81
     public final Uri getUri() {
@@ -96,6 +99,7 @@ public final class k85 extends ku {
 
     @Override // s81
     public final long open(y81 y81Var) {
+        try {
         Resources resourcesForApplication;
         int parseInt;
         int i;
@@ -205,17 +209,20 @@ public final class k85 extends ku {
         } catch (Resources.NotFoundException e4) {
             throw new j85(null, e4, 2005);
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // j81
     public final int read(byte[] bArr, int i, int i2) {
+        try {
         if (i2 == 0) {
             return 0;
         }
         long j = this.e;
         if (j != 0) {
             if (j != -1) {
-                try {
+                try { if (false) OpexgramThrow.declare(IOException.class);
                     i2 = (int) Math.min(j, i2);
                 } catch (IOException e) {
                     throw new j85(null, e, 2000);
@@ -237,5 +244,7 @@ public final class k85 extends ku {
             }
         }
         return -1;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 }

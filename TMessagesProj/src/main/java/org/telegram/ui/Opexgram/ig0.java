@@ -43,13 +43,13 @@ public final /* synthetic */ class ig0 implements Utilities.Callback2 {
         Object obj7 = this.b;
         switch (b) {
             case 0:
-                ((ChatActivity) obj7).lambda$didPressTonAddress$474((boolean[]) obj6, (Browser.Progress) obj5, (TLRPC.User[]) obj4, (i80) obj3, (TL_wallet.walletUserAddress) obj, (String) obj2);
+                ((ChatActivity) obj7).opex_lambda$didPressTonAddress$474((boolean[]) obj6, (Browser.Progress) obj5, (TLRPC.User[]) obj4, (i80) obj3, (TL_wallet.walletUserAddress) obj, (String) obj2);
                 break;
             case 1:
-                ((ChatActivity) obj7).lambda$didLongPressUsername$484((Browser.Progress) obj5, (ChatMessageCell) obj6, (String) obj4, (CharacterStyle) obj3, (TLObject) obj, (Boolean) obj2);
+                ((ChatActivity) obj7).opex_lambda$didLongPressUsername$484((Browser.Progress) obj5, (ChatMessageCell) obj6, (String) obj4, (CharacterStyle) obj3, (TLObject) obj, (Boolean) obj2);
                 break;
             case 2:
-                ((ChatActivity) obj7).lambda$loadFullRichMessage$439((Browser.Progress) obj5, (int[]) obj6, (ChatMessageCell) obj4, (MessageObject) obj3, (TLRPC.messages_Messages) obj, (TLRPC.TL_error) obj2);
+                ((ChatActivity) obj7).opex_lambda$loadFullRichMessage$439((Browser.Progress) obj5, (int[]) obj6, (ChatMessageCell) obj4, (MessageObject) obj3, (TLRPC.messages_Messages) obj, (TLRPC.TL_error) obj2);
                 break;
             case 3:
                 GramWallet.V((GramWallet) obj7, (ui1) obj6, (GramWallet.PreparedDisableBackup) obj5, (GramWallet.SecretPhrase) obj4, (TL_wallet.walletTransaction) obj3, (TLRPC.Updates) obj, (TLRPC.TL_error) obj2);
@@ -64,10 +64,10 @@ public final /* synthetic */ class ig0 implements Utilities.Callback2 {
                 GramWalletTonConnect.E0((GramWalletTonConnect) obj7, (Utilities.Callback) obj6, (GramWalletTonConnect.Pending) obj5, (GramWallet.SecretPhrase) obj4, (TL_wallet.sendTransfer) obj3, (TLRPC.Updates) obj, (TLRPC.TL_error) obj2);
                 break;
             case 7:
-                ((NewsLinks) obj7).lambda$showUsernameMenu$12((Browser.Progress) obj5, (LinkSpanDrawable.LinksTextView) obj6, (String) obj4, (CharacterStyle) obj3, (TLObject) obj, (Boolean) obj2);
+                ((NewsLinks) obj7).opex_lambda$showUsernameMenu$12((Browser.Progress) obj5, (LinkSpanDrawable.LinksTextView) obj6, (String) obj4, (CharacterStyle) obj3, (TLObject) obj, (Boolean) obj2);
                 break;
             default:
-                ((NewsLinks) obj7).lambda$showTonAddressMenu$30((boolean[]) obj6, (Browser.Progress) obj5, (TLRPC.User[]) obj4, (i80) obj3, (TL_wallet.walletUserAddress) obj, (String) obj2);
+                ((NewsLinks) obj7).opex_lambda$showTonAddressMenu$30((boolean[]) obj6, (Browser.Progress) obj5, (TLRPC.User[]) obj4, (i80) obj3, (TL_wallet.walletUserAddress) obj, (String) obj2);
                 break;
         }
     }

@@ -22,7 +22,7 @@ public final /* synthetic */ class l26 implements Runnable {
                 StarsController.T1(profileActivity);
                 break;
             default:
-                profileActivity.lambda$onBlockContactClicked$57();
+                profileActivity.opex_lambda$onBlockContactClicked$57();
                 break;
         }
     }

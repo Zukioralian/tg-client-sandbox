@@ -51,10 +51,10 @@ public final /* synthetic */ class f0 implements RecyclerListView.OnItemClickLis
         Object obj2 = this.b;
         switch (b) {
             case 0:
-                ((AIEditorAlert.CreateAiStyleAlert) obj2).lambda$new$5((Theme.ResourcesProvider) obj, view, i);
+                ((AIEditorAlert.CreateAiStyleAlert) obj2).opex_lambda$new$5((Theme.ResourcesProvider) obj, view, i);
                 break;
             case 1:
-                ((BoostViaGiftsBottomSheet) obj2).lambda$new$2((BaseFragment) obj, view, i);
+                ((BoostViaGiftsBottomSheet) obj2).opex_lambda$new$2((BaseFragment) obj, view, i);
                 break;
             case 2:
                 BoostsActivity.I((BoostsActivity) obj2, (Context) obj, view, i);
@@ -69,10 +69,10 @@ public final /* synthetic */ class f0 implements RecyclerListView.OnItemClickLis
                 ChatActivity.W2((ChatActivity) obj2, (MessageSeenView) obj, view, i);
                 break;
             case 6:
-                ((ChatAttachAlert) obj2).lambda$new$10((Theme.ResourcesProvider) obj, view, i);
+                ((ChatAttachAlert) obj2).opex_lambda$new$10((Theme.ResourcesProvider) obj, view, i);
                 break;
             case Instance.NET_TYPE_ETHERNET /* 7 */:
-                ((ChatAttachAlertContactsLayout) obj2).lambda$new$1((Theme.ResourcesProvider) obj, view, i);
+                ((ChatAttachAlertContactsLayout) obj2).opex_lambda$new$1((Theme.ResourcesProvider) obj, view, i);
                 break;
             case 8:
                 ChatRightsEditActivity.e((ChatRightsEditActivity) obj2, (Context) obj, view, i);
@@ -87,25 +87,25 @@ public final /* synthetic */ class f0 implements RecyclerListView.OnItemClickLis
                 GroupCreateActivity.k((GroupCreateActivity) obj2, (Context) obj, view, i);
                 break;
             case VoIPService.STATE_EXCHANGING_KEYS /* 12 */:
-                ((JoinCallAlert) obj2).lambda$new$6((TLRPC.Chat) obj, view, i);
+                ((JoinCallAlert) obj2).opex_lambda$new$6((TLRPC.Chat) obj, view, i);
                 break;
             case VoIPService.STATE_WAITING /* 13 */:
                 ManageLinksActivity.j((ManageLinksActivity) obj2, (Context) obj, view, i);
                 break;
             case VoIPService.STATE_REQUESTING /* 14 */:
-                ((MentionsContainerView) obj2).lambda$withDelegate$4((MentionsContainerView.Delegate) obj, view, i);
+                ((MentionsContainerView) obj2).opex_lambda$withDelegate$4((MentionsContainerView.Delegate) obj, view, i);
                 break;
             case VoIPService.STATE_WAITING_INCOMING /* 15 */:
                 NotificationsSoundActivity.e((NotificationsSoundActivity) obj2, (Context) obj, view, i);
                 break;
             case 16:
-                ((PollVotesAlert) obj2).lambda$new$4((Context) obj, view, i);
+                ((PollVotesAlert) obj2).opex_lambda$new$4((Context) obj, view, i);
                 break;
             case VoIPService.STATE_BUSY /* 17 */:
                 PrivacySettingsActivity.t((PrivacySettingsActivity) obj2, (Context) obj, view, i);
                 break;
             case 18:
-                ((ReassignBoostBottomSheet) obj2).lambda$new$4((TLRPC.Chat) obj, view, i);
+                ((ReassignBoostBottomSheet) obj2).opex_lambda$new$4((TLRPC.Chat) obj, view, i);
                 break;
             case 19:
                 SelfStoryViewsPage.a((SelfStoryViewsPage) obj2, (StoryViewer) obj, view, i);
@@ -114,10 +114,10 @@ public final /* synthetic */ class f0 implements RecyclerListView.OnItemClickLis
                 ((z46) obj2).l0(i, (Theme.ResourcesProvider) obj);
                 break;
             case 21:
-                ((TopicsSidePanel) obj2).lambda$new$3((TopicsSidePanel.Delegate) obj, view, i);
+                ((TopicsSidePanel) obj2).opex_lambda$new$3((TopicsSidePanel.Delegate) obj, view, i);
                 break;
             case 22:
-                ((TranslateAlert3) obj2).lambda$new$1((Theme.ResourcesProvider) obj, view, i);
+                ((TranslateAlert3) obj2).opex_lambda$new$1((Theme.ResourcesProvider) obj, view, i);
                 break;
             default:
                 UsersSelectActivity.f((UsersSelectActivity) obj2, (Context) obj, view, i);

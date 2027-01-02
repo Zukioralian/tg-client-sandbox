@@ -16,17 +16,17 @@ public final /* synthetic */ class q implements TextView.OnEditorActionListener 
 
     @Override // android.widget.TextView.OnEditorActionListener
     public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
-        boolean lambda$onToLangMenu$30;
-        boolean lambda$show$0;
+        boolean opex_lambda$onToLangMenu$30;
+        boolean opex_lambda$show$0;
         byte b = this.a;
         EditTextBoldCursor editTextBoldCursor = this.b;
         switch (b) {
             case 0:
-                lambda$onToLangMenu$30 = AIEditorAlert.lambda$onToLangMenu$30(editTextBoldCursor, textView, i, keyEvent);
-                return lambda$onToLangMenu$30;
+                opex_lambda$onToLangMenu$30 = AIEditorAlert.opex_lambda$onToLangMenu$30(editTextBoldCursor, textView, i, keyEvent);
+                return opex_lambda$onToLangMenu$30;
             default:
-                lambda$show$0 = NewsLanguageMenu.lambda$show$0(editTextBoldCursor, textView, i, keyEvent);
-                return lambda$show$0;
+                opex_lambda$show$0 = NewsLanguageMenu.opex_lambda$show$0(editTextBoldCursor, textView, i, keyEvent);
+                return opex_lambda$show$0;
         }
     }
 }

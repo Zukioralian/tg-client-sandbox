@@ -51,16 +51,16 @@ public final /* synthetic */ class rk0 implements Runnable {
         Object obj2 = this.d;
         switch (b) {
             case 0:
-                ((ChatAttachAlert) obj2).lambda$focusWhenShown$62((EditTextBoldCursor) obj, z2, i);
+                ((ChatAttachAlert) obj2).opex_lambda$focusWhenShown$62((EditTextBoldCursor) obj, z2, i);
                 break;
             case 1:
                 ConnectionsManager.s((ConnectionsManager) obj2, (Runnable) obj, i, z2);
                 break;
             case 2:
-                ((DialogsBotsAdapter) obj2).lambda$searchMessages$5(i, (TLRPC.TL_messages_searchGlobal) obj, z2);
+                ((DialogsBotsAdapter) obj2).opex_lambda$searchMessages$5(i, (TLRPC.TL_messages_searchGlobal) obj, z2);
                 break;
             case 3:
-                ((DialogsChannelsAdapter) obj2).lambda$searchMessages$2(i, (TLRPC.TL_messages_searchGlobal) obj, z2);
+                ((DialogsChannelsAdapter) obj2).opex_lambda$searchMessages$2(i, (TLRPC.TL_messages_searchGlobal) obj, z2);
                 break;
             case 4:
                 GroupCallActivity.T0((GroupCallActivity) obj2, (TLObject) obj, i, z2);
@@ -81,7 +81,7 @@ public final /* synthetic */ class rk0 implements Runnable {
                 SendMessagesHelper.N0((SendMessagesHelper) obj2, i, z2, (Runnable) obj);
                 break;
             case 10:
-                ((SlotsDrawable) obj2).lambda$setDiceNumber$8(z2, i, (ChatMessageCell) obj);
+                ((SlotsDrawable) obj2).opex_lambda$setDiceNumber$8(z2, i, (ChatMessageCell) obj);
                 break;
             case 11:
                 x46 x46Var = (x46) obj2;
@@ -110,11 +110,13 @@ public final /* synthetic */ class rk0 implements Runnable {
                                 TL_stars.StarsTransaction starsTransaction2 = starsTransaction;
                                 if (z2 && hashSet.contains(x46.b(starsTransaction2))) {
                                     z = true;
+                                    break;
                                 } else {
                                     x46Var.e.add(starsTransaction2);
                                 }
                             } else {
                                 z = false;
+                                break;
                             }
                         }
                         boolean z3 = (starsStatus.flags & 1) == 0 || TextUtils.isEmpty(starsStatus.next_offset) || starsStatus.history.isEmpty();
@@ -153,7 +155,7 @@ public final /* synthetic */ class rk0 implements Runnable {
                 }
                 break;
             default:
-                ((VoIPService) obj2).lambda$startConferenceGroupCall$58((String) obj, i, z2);
+                ((VoIPService) obj2).opex_lambda$startConferenceGroupCall$58((String) obj, i, z2);
                 break;
         }
     }

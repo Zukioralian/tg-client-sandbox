@@ -1836,10 +1836,10 @@ public class Theme {
         }
 
         public static void d(ThemeInfo themeInfo, File file) {
-            themeInfo.lambda$didReceivedNotification$0(file);
+            themeInfo.opex_lambda$didReceivedNotification$0(file);
         }
 
-        private void lambda$didReceivedNotification$0(File file) {
+        private void opex_lambda$didReceivedNotification$0(File file) {
             createBackground(file, newPathToWallpaper);
             AndroidUtilities.runOnUIThread(this::onFinishLoadingRemoteTheme);
         }
@@ -10219,27 +10219,27 @@ public class Theme {
 
 
 public static void q(int p0, java.lang.Runnable p1, android.util.SparseIntArray p2, java.lang.Runnable p3) {
-        org.telegram.ui.ActionBar.Theme.lambda$applyThemeInBackground$3(p0, p1, p2, p3);
+        org.telegram.ui.ActionBar.Theme.opex_lambda$applyThemeInBackground$3(p0, p1, p2, p3);
     }
 
 
 public static void h(boolean p0) {
-        org.telegram.ui.ActionBar.Theme.lambda$refreshThemeColors$5(p0);
+        org.telegram.ui.ActionBar.Theme.opex_lambda$refreshThemeColors$5(p0);
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$refreshThemeColors$5(boolean z) {
-        NotificationCenter.getGlobalInstance().lambda$postNotificationNameOnUIThread$1(NotificationCenter.didSetNewTheme, Boolean.FALSE, Boolean.valueOf(z));
+    public static /* synthetic */ void opex_lambda$refreshThemeColors$5(boolean z) {
+        NotificationCenter.getGlobalInstance().opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.didSetNewTheme, Boolean.FALSE, Boolean.valueOf(z));
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$applyThemeInBackground$3(int i, Runnable runnable, SparseIntArray sparseIntArray, Runnable runnable2) {
+    public static /* synthetic */ void opex_lambda$applyThemeInBackground$3(int i, Runnable runnable, SparseIntArray sparseIntArray, Runnable runnable2) {
         if (i == applyThemeGeneration) {
             currentColorsNoAccent = sparseIntArray;
             runnable2.run();

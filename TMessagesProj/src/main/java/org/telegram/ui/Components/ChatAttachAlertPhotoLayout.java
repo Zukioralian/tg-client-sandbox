@@ -5864,18 +5864,18 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
     }
 
 
-    public /* synthetic */ void lambda$onMenuItemClick$29(Long l, Runnable runnable) {
+    public /* synthetic */ void opex_lambda$onMenuItemClick$29(Long l, Runnable runnable) {
         runnable.run();
         setStarsPrice(l.longValue());
     }
 
 
 public static int c(java.util.List p0, org.telegram.utils.gallery.GalleryAlbum p1, org.telegram.utils.gallery.GalleryAlbum p2) {
-        return org.telegram.ui.Components.ChatAttachAlertPhotoLayout.lambda$updateAlbumsDropDown$13(p0, p1, p2);
+        return org.telegram.ui.Components.ChatAttachAlertPhotoLayout.opex_lambda$updateAlbumsDropDown$13(p0, p1, p2);
     }
 
 
-    public static /* synthetic */ int lambda$updateAlbumsDropDown$13(List list, GalleryAlbum galleryAlbum, GalleryAlbum galleryAlbum2) {
+    public static /* synthetic */ int opex_lambda$updateAlbumsDropDown$13(List list, GalleryAlbum galleryAlbum, GalleryAlbum galleryAlbum2) {
         int indexOf;
         int indexOf2;
         int i = galleryAlbum.bucketId;
@@ -5890,11 +5890,11 @@ public static int c(java.util.List p0, org.telegram.utils.gallery.GalleryAlbum p
 
 
 public static void v(org.telegram.ui.Components.ChatAttachAlertPhotoLayout p0, android.widget.FrameLayout.LayoutParams p1) {
-        p0.lambda$applyCameraViewPosition$20(p1);
+        p0.opex_lambda$applyCameraViewPosition$20(p1);
     }
 
 
-    public /* synthetic */ void lambda$applyCameraViewPosition$20(FrameLayout.LayoutParams layoutParams) {
+    public /* synthetic */ void opex_lambda$applyCameraViewPosition$20(FrameLayout.LayoutParams layoutParams) {
         CameraViewInternal cameraViewInternal = this.cameraView;
         if (cameraViewInternal != null) {
             cameraViewInternal.setLayoutParams(layoutParams);
@@ -5903,11 +5903,11 @@ public static void v(org.telegram.ui.Components.ChatAttachAlertPhotoLayout p0, a
 
 
 public static void A(org.telegram.ui.Components.ChatAttachAlertPhotoLayout p0, org.telegram.ui.Components.ChatAttachAlertPhotoLayout.CameraViewInternal p1) {
-        p0.lambda$hideCamera$19(p1);
+        p0.opex_lambda$hideCamera$19(p1);
     }
 
 
-    public /* synthetic */ void lambda$hideCamera$19(CameraViewInternal cameraViewInternal) {
+    public /* synthetic */ void opex_lambda$hideCamera$19(CameraViewInternal cameraViewInternal) {
         this.parentAlert.getContainer().removeView(cameraViewInternal);
     }
 }

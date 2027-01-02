@@ -1834,7 +1834,7 @@ public class CalendarActivity extends BaseFragment implements NotificationCenter
     }
 
 
-    public /* synthetic */ void lambda$animateSelection$4(ValueAnimator valueAnimator) {
+    public /* synthetic */ void opex_lambda$animateSelection$4(ValueAnimator valueAnimator) {
         float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
         for (int i = 0; i < this.listView.getChildCount(); i++) {
             ((MonthView) this.listView.getChildAt(i)).setSelectionValue(floatValue);
@@ -1843,21 +1843,21 @@ public class CalendarActivity extends BaseFragment implements NotificationCenter
 
 
 public static void g(java.util.Calendar p0, org.telegram.tgnet.TLObject p1, org.telegram.tgnet.TLRPC.TL_error p2, org.telegram.ui.CalendarActivity p3) {
-        p3.lambda$loadNext$3(p0, p1, p2);
+        p3.opex_lambda$loadNext$3(p0, p1, p2);
     }
 
 
-    public /* synthetic */ void lambda$loadNext$3(Calendar calendar, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$loadNext$3(Calendar calendar, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new org.telegram.ui.Opexgram.l((Object) this, (Object) tL_error, (Object) tLObject, (Object) calendar, (byte) 8));
     }
 
 
 public static void i(java.util.Calendar p0, org.telegram.tgnet.TLObject p1, org.telegram.tgnet.TLRPC.TL_error p2, org.telegram.ui.CalendarActivity p3) {
-        p3.lambda$loadNext$2(p2, p1, p0);
+        p3.opex_lambda$loadNext$2(p2, p1, p0);
     }
 
 
-    public /* synthetic */ void lambda$loadNext$2(TLRPC.TL_error tL_error, TLObject tLObject, Calendar calendar) {
+    public /* synthetic */ void opex_lambda$loadNext$2(TLRPC.TL_error tL_error, TLObject tLObject, Calendar calendar) {
         int i;
         if (tL_error == null) {
             TLRPC.TL_messages_searchResultsCalendar tL_messages_searchResultsCalendar = (TLRPC.TL_messages_searchResultsCalendar) tLObject;

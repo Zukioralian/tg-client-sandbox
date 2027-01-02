@@ -52,11 +52,14 @@ public final class mx1 {
 
     public static URL a(String str) {
         try {
+        try {
             return new URL("https://firebaseinstallations.googleapis.com/v1/".concat(str));
         } catch (MalformedURLException e2) {
             throw new qx1(e2.getMessage());
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public static void b(HttpURLConnection httpURLConnection, String str, String str2, String str3) {
         InputStream errorStream = httpURLConnection.getErrorStream();
@@ -103,6 +106,7 @@ public final class mx1 {
     }
 
     public static kr e(HttpURLConnection httpURLConnection) {
+        try {
         InputStream inputStream = httpURLConnection.getInputStream();
         JsonReader jsonReader = new JsonReader(new InputStreamReader(inputStream, e));
         byte b = (byte) (0 | 1);
@@ -148,9 +152,12 @@ public final class mx1 {
         jsonReader.close();
         inputStream.close();
         return new kr(str2, str3, str4, yrVar, 1);
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public static yr f(HttpURLConnection httpURLConnection) {
+        try {
         InputStream inputStream = httpURLConnection.getInputStream();
         JsonReader jsonReader = new JsonReader(new InputStreamReader(inputStream, e));
         byte b = (byte) (0 | 1);
@@ -176,9 +183,12 @@ public final class mx1 {
         }
         le6.f("Missing required properties: tokenExpirationTimestamp");
         return null;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public static void g(HttpURLConnection httpURLConnection, String str, String str2) {
+        try {
         try {
             JSONObject jSONObject = new JSONObject();
             jSONObject.put("fid", str);
@@ -189,9 +199,12 @@ public final class mx1 {
         } catch (JSONException e2) {
             fi5.e(e2);
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public static void h(HttpURLConnection httpURLConnection) {
+        try {
         try {
             JSONObject jSONObject = new JSONObject();
             jSONObject.put("sdkVersion", "a:19.1.2");
@@ -201,9 +214,12 @@ public final class mx1 {
         } catch (JSONException e2) {
             fi5.e(e2);
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public static void i(HttpURLConnection httpURLConnection, byte[] bArr) {
+        try {
         OutputStream outputStream = httpURLConnection.getOutputStream();
         if (outputStream == null) {
             cn1.f("Cannot send request to FIS servers. No OutputStream available.");
@@ -219,7 +235,9 @@ public final class mx1 {
             } catch (IOException unused) {
             }
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     /* JADX WARN: Removed duplicated region for block: B:23:0x00a0 A[Catch: NameNotFoundException -> 0x00e1, TryCatch #0 {NameNotFoundException -> 0x00e1, blocks: (B:8:0x0068, B:10:0x007a, B:17:0x0084, B:21:0x0090, B:23:0x00a0, B:27:0x00b9, B:29:0x00c3, B:31:0x00dc), top: B:7:0x0068 }] */
     /* JADX WARN: Removed duplicated region for block: B:27:0x00b9 A[Catch: NameNotFoundException -> 0x00e1, TryCatch #0 {NameNotFoundException -> 0x00e1, blocks: (B:8:0x0068, B:10:0x007a, B:17:0x0084, B:21:0x0090, B:23:0x00a0, B:27:0x00b9, B:29:0x00c3, B:31:0x00dc), top: B:7:0x0068 }] */
@@ -227,10 +245,11 @@ public final class mx1 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final HttpURLConnection c(URL url, String str) {
-        PackageInfo a;
-        Signature[] signatureArr;
+        try {
+        PackageInfo a = null;
+        Signature[] signatureArr = null;
         byte[] bArr;
-        MessageDigest messageDigest;
+        MessageDigest messageDigest = null;
         try {
             HttpURLConnection httpURLConnection = (HttpURLConnection) url.openConnection();
             httpURLConnection.setConnectTimeout(10000);
@@ -254,7 +273,7 @@ public final class mx1 {
                 }
             }
             String str2 = null;
-            try {
+            try { if (false) OpexgramThrow.declare(PackageManager.NameNotFoundException.class);
                 a = e87.a(context).a(64, context.getPackageName());
                 signatureArr = a.signatures;
             } catch (PackageManager.NameNotFoundException e4) {
@@ -304,5 +323,7 @@ public final class mx1 {
         } catch (IOException unused2) {
             throw new qx1("Firebase Installations Service is unavailable. Please try again later.");
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 }

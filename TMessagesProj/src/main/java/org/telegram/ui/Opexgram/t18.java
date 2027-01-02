@@ -4,6 +4,7 @@ import org.json.JSONObject;
 
 public abstract class t18 {
     public static x41 a(String str, Bundle bundle) {
+        try {
         bundle.getClass();
         try {
             switch (str.hashCode()) {
@@ -73,5 +74,7 @@ public abstract class t18 {
         } catch (o32 unused6) {
             return new x61(str, bundle, (byte) 0);
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 }

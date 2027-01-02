@@ -30,10 +30,10 @@ public final /* synthetic */ class oj implements DialogInterface.OnClickListener
         Object obj2 = this.c;
         switch (b) {
             case 0:
-                ((ArticleViewer) obj2).lambda$showCopyPopup$0((String) obj, dialogInterface, i);
+                ((ArticleViewer) obj2).opex_lambda$showCopyPopup$0((String) obj, dialogInterface, i);
                 break;
             case 1:
-                ((ChatActivity) obj2).lambda$didLongPressCopyButton$494((String) obj, dialogInterface, i);
+                ((ChatActivity) obj2).opex_lambda$didLongPressCopyButton$494((String) obj, dialogInterface, i);
                 break;
             case 2:
                 CropView.a((CropView) obj2, (Integer[][]) obj, dialogInterface, i);
@@ -57,13 +57,13 @@ public final /* synthetic */ class oj implements DialogInterface.OnClickListener
                 ((sc4) obj2).presentFragment(new oc4((String) ((ArrayList) obj).get(i)));
                 break;
             case 5:
-                ((PassportActivity) obj2).lambda$openAddDocumentAlert$23((ArrayList) obj, dialogInterface, i);
+                ((PassportActivity) obj2).opex_lambda$openAddDocumentAlert$23((ArrayList) obj, dialogInterface, i);
                 break;
             case 6:
                 PhonebookShareAlert.o0((PhonebookShareAlert) obj2, (AndroidUtilities.VcardItem) obj, dialogInterface, i);
                 break;
             case 7:
-                ((SessionBottomSheet) obj2).lambda$copyText$1((String) obj, dialogInterface, i);
+                ((SessionBottomSheet) obj2).opex_lambda$copyText$1((String) obj, dialogInterface, i);
                 break;
             default:
                 ShapeDetector.b((ShapeDetector) obj2, (ArrayList) obj, dialogInterface, i);

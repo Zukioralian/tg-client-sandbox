@@ -2,13 +2,14 @@ package org.telegram.ui.Opexgram;
 
 public abstract class ep8 {
     /* JADX WARN: Code restructure failed: missing block: B:23:0x0068, code lost:
-    
+
         return true;
      */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public static boolean a(ys1 ys1Var, boolean z) {
+        try {
         int i;
         sr4 sr4Var = new sr4(16);
         boolean z2 = true;
@@ -58,5 +59,7 @@ public abstract class ep8 {
             }
         }
         return false;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 }

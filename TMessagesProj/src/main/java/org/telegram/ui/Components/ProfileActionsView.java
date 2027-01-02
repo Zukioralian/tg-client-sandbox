@@ -1314,7 +1314,7 @@ public class ProfileActionsView extends View {
     }
 
 
-        public /* synthetic */ void lambda$applyVisibleActions$1(List list) {
+        public /* synthetic */ void opex_lambda$applyVisibleActions$1(List list) {
         int i = this.activeCount;
         int size = list.size();
         this.activeCount = size;

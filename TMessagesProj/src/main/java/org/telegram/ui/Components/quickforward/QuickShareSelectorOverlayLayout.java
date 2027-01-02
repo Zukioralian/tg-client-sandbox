@@ -226,7 +226,7 @@ public class QuickShareSelectorOverlayLayout extends View {
     }
 
 
-        public /* synthetic */ void lambda$open$0(String str) {
+        public /* synthetic */ void opex_lambda$open$0(String str) {
         this.drawablesForRemove.add(str);
         invalidate();
     }

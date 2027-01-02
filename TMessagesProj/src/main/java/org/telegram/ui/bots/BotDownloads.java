@@ -903,11 +903,11 @@ public class BotDownloads {
 
 
 public static void b(org.telegram.ui.Components.AnimatedTextView p0, java.lang.String p1, java.lang.Long p2) {
-        org.telegram.ui.bots.BotDownloads.lambda$showAlert$0(p0, p1, p2);
+        org.telegram.ui.bots.BotDownloads.opex_lambda$showAlert$0(p0, p1, p2);
     }
 
 
-    public static /* synthetic */ void lambda$showAlert$0(AnimatedTextView animatedTextView, String str, Long l) {
+    public static /* synthetic */ void opex_lambda$showAlert$0(AnimatedTextView animatedTextView, String str, Long l) {
         StringBuilder sb = new StringBuilder();
         if (l.longValue() > 0) {
             sb.append("~");

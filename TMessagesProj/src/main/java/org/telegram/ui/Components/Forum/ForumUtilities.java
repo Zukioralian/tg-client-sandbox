@@ -583,7 +583,7 @@ public class ForumUtilities {
     }
 
 
-    public static /* synthetic */ void lambda$switchAllFragmentsInStackToForum$0(ChatActivity chatActivity) {
+    public static /* synthetic */ void opex_lambda$switchAllFragmentsInStackToForum$0(ChatActivity chatActivity) {
         if (chatActivity.getParentLayout() != null) {
             TopicsFragment.prepareToSwitchAnimation(chatActivity);
         }

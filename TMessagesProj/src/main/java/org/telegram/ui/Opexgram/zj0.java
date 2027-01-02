@@ -32,17 +32,17 @@ public final /* synthetic */ class zj0 implements AlertsCreator.ScheduleDatePick
 
     @Override // org.telegram.ui.TwoStepVerificationActivity.TwoStepVerificationActivityDelegate
     public final void didEnterPassword(TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP) {
-        ((SendMessagesHelper) this.c).lambda$sendCallback$43(this.b, (MessageObject) this.d, (TL_keyboard.KeyboardButtonProto) this.a, (TwoStepVerificationActivity) this.e, (ChatActivity) this.f, inputCheckPasswordSRP);
+        ((SendMessagesHelper) this.c).opex_lambda$sendCallback$43(this.b, (MessageObject) this.d, (TL_keyboard.KeyboardButtonProto) this.a, (TwoStepVerificationActivity) this.e, (ChatActivity) this.f, inputCheckPasswordSRP);
     }
 
     @Override // org.telegram.ui.Components.AlertsCreator.ScheduleDatePickerDelegate
     public final void didSelectDate(boolean z, int i, int i2) {
-        ((ChatActivityEnterView) this.c).lambda$onStickerSelected$137((TLRPC.Document) this.d, (String) this.a, this.e, (MessageObject.SendAnimationData) this.f, this.b, z, i, i2);
+        ((ChatActivityEnterView) this.c).opex_lambda$onStickerSelected$137((TLRPC.Document) this.d, (String) this.a, this.e, (MessageObject.SendAnimationData) this.f, this.b, z, i, i2);
     }
 
     @Override // org.telegram.messenger.LanguageDetector.StringCallback
     public final void run(String str) {
-        ((ProfileActivity) this.c).lambda$processOnClickOrPress$89((String[]) this.d, (boolean[]) this.e, (String) this.a, this.b, (uj) this.f, str);
+        ((ProfileActivity) this.c).opex_lambda$processOnClickOrPress$89((String[]) this.d, (boolean[]) this.e, (String) this.a, this.b, (uj) this.f, str);
     }
 
     public /* synthetic */ zj0(ChatActivityEnterView chatActivityEnterView, TLRPC.Document document, String str, Object obj, MessageObject.SendAnimationData sendAnimationData, boolean z) {

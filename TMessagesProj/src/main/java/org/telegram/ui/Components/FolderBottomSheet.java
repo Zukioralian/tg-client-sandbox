@@ -1627,11 +1627,11 @@ public class FolderBottomSheet extends BottomSheetWithRecyclerListView {
 
 
 public static void o0(org.telegram.ui.Components.FolderBottomSheet p0, android.util.Pair p1, org.telegram.tgnet.TLObject p2, org.telegram.tgnet.TLRPC.TL_error p3) {
-        p0.lambda$onJoinButtonClicked$9(p1, p2, p3);
+        p0.opex_lambda$onJoinButtonClicked$9(p1, p2, p3);
     }
 
 
-    public /* synthetic */ void lambda$onJoinButtonClicked$11(ArrayList arrayList, BaseFragment baseFragment) {
+    public /* synthetic */ void opex_lambda$onJoinButtonClicked$11(ArrayList arrayList, BaseFragment baseFragment) {
         if (this.updates != null || (this.invite instanceof TL_chatlists.TL_chatlists_chatlistInviteAlready)) {
             BulletinFactory.of(baseFragment).createSimpleBulletin(R.raw.folder_in, AndroidUtilities.replaceTags(LocaleController.formatString(R.string.FolderLinkUpdatedTitle, this.escapedTitle)), arrayList.size() <= 0 ? LocaleController.formatPluralString("FolderLinkUpdatedSubtitle", this.alreadyJoined.size(), new Object[0]) : LocaleController.formatPluralString("FolderLinkUpdatedJoinedSubtitle", arrayList.size(), new Object[0])).setDuration(5000).show();
         } else {
@@ -1640,22 +1640,22 @@ public static void o0(org.telegram.ui.Components.FolderBottomSheet p0, android.u
     }
 
 
-    public /* synthetic */ void lambda$onJoinButtonClicked$18(Utilities.Callback callback, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$onJoinButtonClicked$18(Utilities.Callback callback, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new ui1((Object) this, (Object) tL_error, (Object) tLObject, (Object) callback, (byte) 4));
     }
 
 
-    public /* synthetic */ void lambda$onJoinButtonClicked$9(Pair pair, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$onJoinButtonClicked$9(Pair pair, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new py1(this, pair, (byte) 1));
     }
 
 
-        public /* synthetic */ void lambda$updateHeaderCell$20(boolean z) {
+        public /* synthetic */ void opex_lambda$updateHeaderCell$20(boolean z) {
         deselectAll(this.headerCell, z);
     }
 
 
-        public static /* synthetic */ void lambda$showForDeletion$2(int i, BaseFragment baseFragment, Utilities.Callback callback) {
+        public static /* synthetic */ void opex_lambda$showForDeletion$2(int i, BaseFragment baseFragment, Utilities.Callback callback) {
         TL_chatlists.TL_chatlists_getLeaveChatlistSuggestions tL_chatlists_getLeaveChatlistSuggestions = new TL_chatlists.TL_chatlists_getLeaveChatlistSuggestions();
         TL_chatlists.TL_inputChatlistDialogFilter tL_inputChatlistDialogFilter = new TL_chatlists.TL_inputChatlistDialogFilter();
         tL_chatlists_getLeaveChatlistSuggestions.chatlist = tL_inputChatlistDialogFilter;
@@ -1664,12 +1664,12 @@ public static void o0(org.telegram.ui.Components.FolderBottomSheet p0, android.u
     }
 
 
-        public /* synthetic */ void lambda$init$5(View view) {
+        public /* synthetic */ void opex_lambda$init$5(View view) {
         onJoinButtonClicked();
     }
 
 
-        public /* synthetic */ void lambda$onViewCreated$19(View view, int i) {
+        public /* synthetic */ void opex_lambda$onViewCreated$19(View view, int i) {
         int i2;
         String str;
         if (!(view instanceof GroupCreateUserCell) || (i2 = (i - 1) - this.usersStartRow) < 0 || i2 >= this.peers.size()) {
@@ -1712,24 +1712,24 @@ public static void o0(org.telegram.ui.Components.FolderBottomSheet p0, android.u
     }
 
 
-        public static /* synthetic */ void lambda$showForDeletion$3(Utilities.Callback callback, AlertDialog alertDialog, int i) {
+        public static /* synthetic */ void opex_lambda$showForDeletion$3(Utilities.Callback callback, AlertDialog alertDialog, int i) {
         if (callback != null) {
             callback.run(Boolean.FALSE);
         }
     }
 
 
-    public /* synthetic */ void lambda$onJoinButtonClicked$7(BaseFragment baseFragment, ArrayList arrayList, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$onJoinButtonClicked$7(BaseFragment baseFragment, ArrayList arrayList, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new nu1(this, baseFragment, arrayList, (byte) 7));
     }
 
 
 public static void u0(org.telegram.ui.ActionBar.BaseFragment p0, org.telegram.tgnet.TLObject p1, int p2, org.telegram.messenger.Utilities.Callback p3) {
-        org.telegram.ui.Components.FolderBottomSheet.lambda$showForDeletion$0(p0, p1, p2, p3);
+        org.telegram.ui.Components.FolderBottomSheet.opex_lambda$showForDeletion$0(p0, p1, p2, p3);
     }
 
 
-    public static /* synthetic */ void lambda$showForDeletion$0(BaseFragment baseFragment, TLObject tLObject, int i, Utilities.Callback callback) {
+    public static /* synthetic */ void opex_lambda$showForDeletion$0(BaseFragment baseFragment, TLObject tLObject, int i, Utilities.Callback callback) {
         FolderBottomSheet folderBottomSheet;
         if (baseFragment.getParentActivity() == null) {
             return;
@@ -1753,32 +1753,32 @@ public static void u0(org.telegram.ui.ActionBar.BaseFragment p0, org.telegram.tg
 
 
 public static void v0(org.telegram.ui.Components.FolderBottomSheet p0, org.telegram.ui.Components.FolderBottomSheet.HeaderCell p1, boolean p2) {
-        p0.lambda$deselectAll$21(p1, p2);
+        p0.opex_lambda$deselectAll$21(p1, p2);
     }
 
 
-    public /* synthetic */ void lambda$deselectAll$21(HeaderCell headerCell, boolean z) {
+    public /* synthetic */ void opex_lambda$deselectAll$21(HeaderCell headerCell, boolean z) {
         deselectAll(headerCell, !z);
     }
 
 
 public static void l0(org.telegram.ui.DialogsActivity p0, java.lang.Integer p1, org.telegram.messenger.Utilities.Callback p2, org.telegram.ui.ActionBar.BaseFragment p3) {
-        org.telegram.ui.Components.FolderBottomSheet.lambda$onJoinButtonClicked$14(p0, p1, p2, p3);
+        org.telegram.ui.Components.FolderBottomSheet.opex_lambda$onJoinButtonClicked$14(p0, p1, p2, p3);
     }
 
 
 public static void q0(org.telegram.messenger.Utilities.Callback p0, org.telegram.tgnet.TLObject p1, org.telegram.tgnet.TLRPC.TL_error p2, org.telegram.ui.Components.FolderBottomSheet p3) {
-        p3.lambda$onJoinButtonClicked$17(p2, p1, p0);
+        p3.opex_lambda$onJoinButtonClicked$17(p2, p1, p0);
     }
 
 
-    public static /* synthetic */ void lambda$onJoinButtonClicked$14(DialogsActivity dialogsActivity, Integer num, Utilities.Callback callback, BaseFragment baseFragment) {
+    public static /* synthetic */ void opex_lambda$onJoinButtonClicked$14(DialogsActivity dialogsActivity, Integer num, Utilities.Callback callback, BaseFragment baseFragment) {
         dialogsActivity.scrollToFolder(num.intValue());
         AndroidUtilities.runOnUIThread(() -> callback.run(baseFragment), 200L);
     }
 
 
-    public /* synthetic */ void lambda$onJoinButtonClicked$17(TLRPC.TL_error tL_error, TLObject tLObject, Utilities.Callback callback) {
+    public /* synthetic */ void opex_lambda$onJoinButtonClicked$17(TLRPC.TL_error tL_error, TLObject tLObject, Utilities.Callback callback) {
         int i = -1;
         this.reqId = -1;
         int i2 = 0;
@@ -1815,13 +1815,13 @@ public static void q0(org.telegram.messenger.Utilities.Callback p0, org.telegram
             getBaseFragment().getMessagesController().checkChatlistFolderUpdate(this.filterId, true);
         }
         this.success = true;
-        lambda$new$0();
+        opex_lambda$new$0();
         callback.run(Integer.valueOf(i));
     }
 
 
-    public void lambda$new$0() {
-        super.lambda$new$0();
+    public void opex_lambda$new$0() {
+        super.opex_lambda$new$0();
         if (this.reqId >= 0) {
             getBaseFragment().getConnectionsManager().cancelRequest(this.reqId, true);
         }

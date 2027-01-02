@@ -86,7 +86,7 @@ public class j3 {
                             Log.e("A11yActionCompat", "Failed to execute command with argument class ViewCommandArgument: ".concat(cls.getName()), e);
                         }
                     }
-                    z = ((FeedRefreshLayout) x01Var.b).lambda$new$0((Runnable) x01Var.c, view, null);
+                    z = ((FeedRefreshLayout) x01Var.b).opex_lambda$new$0((Runnable) x01Var.c, view, null);
                 }
             } else {
                 i2++;

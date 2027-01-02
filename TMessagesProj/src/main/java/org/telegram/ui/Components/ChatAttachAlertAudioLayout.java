@@ -1179,7 +1179,7 @@ public class ChatAttachAlertAudioLayout extends ChatAttachAlert.AttachAlertLayou
     }
 
 
-    public /* synthetic */ void lambda$searchGlobal$7(MessagesController messagesController, Long l) {
+    public /* synthetic */ void opex_lambda$searchGlobal$7(MessagesController messagesController, Long l) {
         this.resolvingGlobalAudioBot = false;
         TLRPC.User user = l == null ? null : messagesController.getUser(l);
         this.globalAudioBot = user;
@@ -1191,11 +1191,11 @@ public class ChatAttachAlertAudioLayout extends ChatAttachAlert.AttachAlertLayou
 
 
 public static void i(org.telegram.ui.Components.ChatAttachAlertAudioLayout p0, java.util.ArrayList p1) {
-        p0.lambda$loadAudio$4(p1);
+        p0.opex_lambda$loadAudio$4(p1);
     }
 
 
-    public /* synthetic */ void lambda$loadAudio$4(ArrayList arrayList) {
+    public /* synthetic */ void opex_lambda$loadAudio$4(ArrayList arrayList) {
         this.loadingAudio = false;
         this.audioEntries = arrayList;
         updateWithSavingScroll();

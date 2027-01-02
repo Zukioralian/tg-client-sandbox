@@ -444,11 +444,11 @@ public class BackgroundGradientDrawable extends GradientDrawable {
 
 
 public static void a(org.telegram.ui.Components.BackgroundGradientDrawable p0, java.lang.Runnable[] p1, android.graphics.Bitmap p2, org.telegram.ui.Components.IntSize p3, int p4, org.telegram.ui.Components.BackgroundGradientDrawable.Listener[] p5) {
-        p0.lambda$startDitheringInternal$1(p1, p2, p3, p4, p5);
+        p0.opex_lambda$startDitheringInternal$1(p1, p2, p3, p4, p5);
     }
 
 
-    public /* synthetic */ void lambda$startDitheringInternal$1(Runnable[] runnableArr, Bitmap bitmap, IntSize intSize, int i, Listener[] listenerArr) {
+    public /* synthetic */ void opex_lambda$startDitheringInternal$1(Runnable[] runnableArr, Bitmap bitmap, IntSize intSize, int i, Listener[] listenerArr) {
         if (!this.ditheringRunnables.contains(runnableArr)) {
             if (bitmap != null) {
                 bitmap.recycle();

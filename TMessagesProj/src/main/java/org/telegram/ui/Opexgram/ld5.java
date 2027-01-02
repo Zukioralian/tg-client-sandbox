@@ -62,7 +62,7 @@ public final /* synthetic */ class ld5 implements Utilities.Callback2 {
                 RichAIComposeSheet.m0((RichAIComposeSheet) obj3, (ArrayList) obj, (UniversalAdapter) obj2);
                 break;
             case 4:
-                RichEditorListView.lambda$new$0((RichEditorListView[]) obj3, (ArrayList) obj, (UniversalAdapter) obj2);
+                RichEditorListView.opex_lambda$new$0((RichEditorListView[]) obj3, (ArrayList) obj, (UniversalAdapter) obj2);
                 break;
             case 5:
                 RichEditorListView.X0((RichEditorListView) obj3, ((Integer) obj).intValue(), (ArrayList) obj2);
@@ -185,7 +185,7 @@ public final /* synthetic */ class ld5 implements Utilities.Callback2 {
                 ((StoryLinkSheet) obj3).fillItems((ArrayList) obj, (UniversalAdapter) obj2);
                 break;
             case 24:
-                ((StoryRecorder) obj3).lambda$onNavigateStart$81((Boolean) obj, (Float) obj2);
+                ((StoryRecorder) obj3).opex_lambda$onNavigateStart$81((Boolean) obj, (Float) obj2);
                 break;
             case 25:
                 ((SuggestedAffiliateProgramsFragment) obj3).fillItems((ArrayList) obj, (UniversalAdapter) obj2);

@@ -416,10 +416,10 @@ public class LimitPreviewView extends LinearLayout implements Theme.Colorable {
     private boolean lastProgressCenter;
 
     public static void a(LimitPreviewView view, ValueAnimator animation) {
-        view.lambda$onLayout$1(animation);
+        view.opex_lambda$onLayout$1(animation);
     }
 
-    private void lambda$onLayout$1(ValueAnimator animation) {
+    private void opex_lambda$onLayout$1(ValueAnimator animation) {
         float p = (float) animation.getAnimatedValue();
         float k = 0.5f;
         float angle = -7;
@@ -537,7 +537,7 @@ public class LimitPreviewView extends LinearLayout implements Theme.Colorable {
             arrowAnimator.setInterpolator(new OvershootInterpolator());
             if (animateIncrease) {
                 final ValueAnimator valueAnimator1 = ValueAnimator.ofFloat(0, 1f);
-                valueAnimator1.addUpdateListener(this::lambda$onLayout$1);
+                valueAnimator1.addUpdateListener(this::opex_lambda$onLayout$1);
                 valueAnimator1.setDuration(500);
                 valueAnimator1.start();
                 arrowAnimator.setDuration(600);

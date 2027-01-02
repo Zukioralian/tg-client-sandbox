@@ -984,7 +984,7 @@ public class UserInfoActivity extends UniversalFragment implements NotificationC
     }
 
 
-        public /* synthetic */ void lambda$onResume$5() {
+        public /* synthetic */ void opex_lambda$onResume$5() {
         UniversalRecyclerView universalRecyclerView = this.listView;
         if (universalRecyclerView != null) {
             universalRecyclerView.adapter.update(true);
@@ -992,22 +992,22 @@ public class UserInfoActivity extends UniversalFragment implements NotificationC
     }
 
 
-        public /* synthetic */ void lambda$createView$0() {
+        public /* synthetic */ void opex_lambda$createView$0() {
         checkDone(true);
     }
 
 
-        public /* synthetic */ void lambda$fillItems$2() {
+        public /* synthetic */ void opex_lambda$fillItems$2() {
         presentFragment(new PrivacyControlActivity(11));
     }
 
 
-    public /* synthetic */ void lambda$processDone$7(TLObject tLObject, TL_account.TL_birthday tL_birthday, TLRPC.UserFull userFull, int[] iArr, ArrayList arrayList, TLObject tLObject2, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$processDone$7(TLObject tLObject, TL_account.TL_birthday tL_birthday, TLRPC.UserFull userFull, int[] iArr, ArrayList arrayList, TLObject tLObject2, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new tz((Object) this, tL_error, tLObject, (TLObject) tL_birthday, (Object) userFull, (Object) tLObject2, (Object) iArr, (Object) arrayList, (byte) 10));
     }
 
 
-    public /* synthetic */ void lambda$processDone$6(TLRPC.TL_error tL_error, TLObject tLObject, TL_account.TL_birthday tL_birthday, TLRPC.UserFull userFull, TLObject tLObject2, int[] iArr, ArrayList arrayList) {
+    public /* synthetic */ void opex_lambda$processDone$6(TLRPC.TL_error tL_error, TLObject tLObject, TL_account.TL_birthday tL_birthday, TLRPC.UserFull userFull, TLObject tLObject2, int[] iArr, ArrayList arrayList) {
         String str;
         if (tL_error == null) {
             if (tLObject2 instanceof TLRPC.TL_boolFalse) {

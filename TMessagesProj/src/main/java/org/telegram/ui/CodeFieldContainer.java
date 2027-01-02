@@ -301,7 +301,7 @@ public class CodeFieldContainer extends LinearLayout {
 
 
 
-        public /* synthetic */ boolean lambda$setNumbersCount$0(TextView textView, int i, KeyEvent keyEvent) {
+        public /* synthetic */ boolean opex_lambda$setNumbersCount$0(TextView textView, int i, KeyEvent keyEvent) {
         if (i != 5) {
             return false;
         }

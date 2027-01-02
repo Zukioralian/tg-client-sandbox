@@ -219,7 +219,7 @@ public final class lc1 implements ny2 {
         }
         this.r = wf2Var;
         cg2 cg2Var = new cg2(wf2Var);
-        try {
+        try { if (false) OpexgramThrow.declare(wr4.class);
             cg2Var.c();
             this.v = cg2Var.f;
             this.w = cg2Var.b(1);
@@ -285,6 +285,7 @@ public final class lc1 implements ny2 {
     }
 
     public final void k(Uri uri) {
+        try {
         kc1 kc1Var = (kc1) this.d.get(uri);
         if (kc1Var != null) {
             HashMap hashMap = kc1Var.b;
@@ -297,7 +298,9 @@ public final class lc1 implements ny2 {
                 throw iOException;
             }
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // ny2
     public final void p(qy2 qy2Var, long j, long j2, int i) {

@@ -3,10 +3,13 @@ import androidx.car.app.navigation.model.Maneuver;
 
 public abstract class gn8 {
     public static void a(String str, boolean z) {
+        try {
         if (!z) {
             throw wr4.a(str, null);
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public static int b(int i) {
         if (i == 20) {

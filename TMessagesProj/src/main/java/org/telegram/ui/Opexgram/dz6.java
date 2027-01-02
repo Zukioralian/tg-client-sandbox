@@ -21,19 +21,19 @@ public final /* synthetic */ class dz6 implements Runnable {
                 voIPService.destroyConverting();
                 break;
             case 1:
-                voIPService.lambda$updateConnectionState$79();
+                voIPService.opex_lambda$updateConnectionState$79();
                 break;
             case 2:
-                voIPService.lambda$updateConnectionState$80();
+                voIPService.opex_lambda$updateConnectionState$80();
                 break;
             case 3:
-                voIPService.lambda$playConnectedSound$85();
+                voIPService.opex_lambda$playConnectedSound$85();
                 break;
             case 4:
-                voIPService.lambda$onConnectionStateChanged$114();
+                voIPService.opex_lambda$onConnectionStateChanged$114();
                 break;
             default:
-                voIPService.lambda$onConnectionStateChanged$115();
+                voIPService.opex_lambda$onConnectionStateChanged$115();
                 break;
         }
     }

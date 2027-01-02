@@ -35,10 +35,10 @@ public final /* synthetic */ class r implements Runnable {
         Object obj5 = this.d;
         switch (b) {
             case 0:
-                ((GramWalletTonConnect) obj5).lambda$approveSessionOnUIThread$23((GramWalletTonConnect.ConnectRequest) obj4, (TL_wallet.tonConnectSession) obj3, this.b, this.c, (GramWalletTonConnect.Prepared) obj2, (Utilities.Callback) obj);
+                ((GramWalletTonConnect) obj5).opex_lambda$approveSessionOnUIThread$23((GramWalletTonConnect.ConnectRequest) obj4, (TL_wallet.tonConnectSession) obj3, this.b, this.c, (GramWalletTonConnect.Prepared) obj2, (Utilities.Callback) obj);
                 break;
             default:
-                GramWalletWidget.lambda$showSignData$20((JSONObject) obj5, this.b, (GramWalletWidget.Window) obj4, (GramWallet) obj3, (String) obj2, this.c, (byte[]) obj);
+                GramWalletWidget.opex_lambda$showSignData$20((JSONObject) obj5, this.b, (GramWalletWidget.Window) obj4, (GramWallet) obj3, (String) obj2, this.c, (byte[]) obj);
                 break;
         }
     }

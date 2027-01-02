@@ -53,16 +53,16 @@ public final /* synthetic */ class q20 implements Utilities.Callback {
                 BotWebViewContainer.E(file, str, str2, str3, (AlertDialog) obj5, (BotWebViewContainer) obj6);
                 break;
             case 1:
-                ((ChannelAdminLogActivity) obj6).lambda$createMenu$16((ArrayList) obj5, (ArrayList) obj4, (ArrayList) obj2, (sb0) obj3, (TLRPC.ChannelParticipant) obj);
+                ((ChannelAdminLogActivity) obj6).opex_lambda$createMenu$16((ArrayList) obj5, (ArrayList) obj4, (ArrayList) obj2, (sb0) obj3, (TLRPC.ChannelParticipant) obj);
                 break;
             case 2:
-                ((ChatActivity) obj6).lambda$didPressPhoneNumber$508((ChatMessageCell) obj5, (String) obj4, (TLRPC.TL_contact) obj2, (CharacterStyle) obj3, (TLRPC.User) obj);
+                ((ChatActivity) obj6).opex_lambda$didPressPhoneNumber$508((ChatMessageCell) obj5, (String) obj4, (TLRPC.TL_contact) obj2, (CharacterStyle) obj3, (TLRPC.User) obj);
                 break;
             case 3:
-                ((ChatActivity) obj6).lambda$createView$42((TLRPC.TL_document) obj5, (String) obj4, this.e, (MessageObject.SendAnimationData) obj3, (Long) obj);
+                ((ChatActivity) obj6).opex_lambda$createView$42((TLRPC.TL_document) obj5, (String) obj4, this.e, (MessageObject.SendAnimationData) obj3, (Long) obj);
                 break;
             case 4:
-                ((DialogsActivity) obj6).lambda$createGroupForThis$79((AlertDialog) obj5, (Long) obj4, (ChannelCreateActivity) obj2, (BaseFragment) obj3, (Runnable) obj);
+                ((DialogsActivity) obj6).opex_lambda$createGroupForThis$79((AlertDialog) obj5, (Long) obj4, (ChannelCreateActivity) obj2, (BaseFragment) obj3, (Runnable) obj);
                 break;
             case 5:
                 GramWallet.h((GramWallet) obj6, (AlertDialog) obj5, (GramWallet.SecretPhrase) obj2, (Utilities.Callback2) obj3, (String) obj4, (GramWallet.SecretPhrase) obj);

@@ -19,10 +19,10 @@ public final /* synthetic */ class tg0 implements MessagesStorage.IntCallback {
         Object obj = this.b;
         switch (b) {
             case 0:
-                ((ChatActivity) obj).lambda$processSelectedOption$365(z, i);
+                ((ChatActivity) obj).opex_lambda$processSelectedOption$365(z, i);
                 break;
             case 1:
-                ((ChatActivity) obj).lambda$processSelectedOption$366(z, i);
+                ((ChatActivity) obj).opex_lambda$processSelectedOption$366(z, i);
                 break;
             default:
                 mo0 mo0Var = (mo0) obj;

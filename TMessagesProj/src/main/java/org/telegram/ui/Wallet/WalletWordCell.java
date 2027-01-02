@@ -560,11 +560,11 @@ public class WalletWordCell extends FrameLayout {
 
 
 public static void c(org.telegram.ui.Wallet.WalletWordCell p0, android.view.View p1, boolean p2) {
-        p0.lambda$new$0(p1, p2);
+        p0.opex_lambda$new$0(p1, p2);
     }
 
 
-    public /* synthetic */ void lambda$new$0(View view, boolean z) {
+    public /* synthetic */ void opex_lambda$new$0(View view, boolean z) {
         if (z) {
             clearError();
             updateNumberColor();
@@ -578,14 +578,14 @@ public static void c(org.telegram.ui.Wallet.WalletWordCell p0, android.view.View
 
 
 public static void d(org.telegram.ui.Wallet.WalletWordCell p0, int p1, android.view.View p2) {
-        p0.lambda$updateTooltip$4(p1, p2);
+        p0.opex_lambda$updateTooltip$4(p1, p2);
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$updateTooltip$4(int i, View view) {
+    public /* synthetic */ void opex_lambda$updateTooltip$4(int i, View view) {
         TextView textView = this.tooltipItems[i];
         if (textView == null || TextUtils.isEmpty(textView.getText())) {
             return;

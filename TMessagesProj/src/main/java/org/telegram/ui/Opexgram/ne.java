@@ -136,9 +136,10 @@ public final class ne extends rt6 implements Animatable {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void inflate(Resources resources, XmlPullParser xmlPullParser, AttributeSet attributeSet, Resources.Theme theme) {
+        try {
         Exception e = null;
         Throwable th = null;
-        XmlResourceParser animation;
+        XmlResourceParser animation = null;
         Animator a;
         Drawable drawable = this.a;
         if (drawable != null) {
@@ -186,7 +187,7 @@ public final class ne extends rt6 implements Animatable {
                         } else {
                             Resources resources2 = context.getResources();
                             Resources.Theme theme2 = context.getTheme();
-                            try {
+                            try { if (false) OpexgramThrow.declare(XmlPullParserException.class); if (false) OpexgramThrow.declare(IOException.class);
                                 try {
                                     animation = resources2.getAnimation(resourceId2);
                                 } catch (Throwable th$1) {
@@ -197,7 +198,7 @@ public final class ne extends rt6 implements Animatable {
                             } catch (XmlPullParserException e2) {
                                 e = e2;
                             }
-                            try {
+                            try { if (false) OpexgramThrow.declare(XmlPullParserException.class); if (false) OpexgramThrow.declare(IOException.class);
                                 a = nu7.a(context, resources2, theme2, animation, Xml.asAttributeSet(animation), null, 0);
                                 animation.close();
                             } catch (IOException e3) {
@@ -235,7 +236,9 @@ public final class ne extends rt6 implements Animatable {
             eventType = xmlPullParser.next();
             i = 1;
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // android.graphics.drawable.Drawable
     public final boolean isAutoMirrored() {

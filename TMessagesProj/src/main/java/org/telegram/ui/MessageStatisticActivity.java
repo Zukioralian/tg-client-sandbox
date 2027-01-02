@@ -1210,7 +1210,7 @@ public class MessageStatisticActivity extends BaseFragment implements Notificati
             super.onThemeColorsChanged();
             if (avatarContainer != null) avatarContainer.setTitleColors(Theme.getColor(Theme.key_player_actionBarTitle, getResourceProvider()), Theme.getColor(Theme.key_player_actionBarSubtitle, getResourceProvider()));
             cellDelegateThemeColors();
-    
+
         } catch (Exception e) {
             FileLog.e(e);
         }
@@ -1267,7 +1267,7 @@ public class MessageStatisticActivity extends BaseFragment implements Notificati
     }
 
 
-        public /* synthetic */ void lambda$loadStat$9(TLRPC.TL_error tL_error, ChartData chartData, String str, TL_stats.TL_loadAsyncGraph tL_loadAsyncGraph) {
+        public /* synthetic */ void opex_lambda$loadStat$9(TLRPC.TL_error tL_error, ChartData chartData, String str, TL_stats.TL_loadAsyncGraph tL_loadAsyncGraph) {
         this.statsLoaded = true;
         if (tL_error != null || chartData == null) {
             updateRows();
@@ -1281,7 +1281,7 @@ public class MessageStatisticActivity extends BaseFragment implements Notificati
     }
 
 
-        public /* synthetic */ void lambda$loadStat$10(String str, TL_stats.TL_loadAsyncGraph tL_loadAsyncGraph, TLObject tLObject, TLRPC.TL_error tL_error) {
+        public /* synthetic */ void opex_lambda$loadStat$10(String str, TL_stats.TL_loadAsyncGraph tL_loadAsyncGraph, TLObject tLObject, TLRPC.TL_error tL_error) {
         ChartData chartData = null;
         if (tLObject instanceof TL_stats.TL_statsGraph) {
             try {
@@ -1297,11 +1297,11 @@ public class MessageStatisticActivity extends BaseFragment implements Notificati
 
 
 public static void l(org.telegram.ui.MessageStatisticActivity p0, android.view.View p1) {
-        p0.lambda$createView$3(p1);
+        p0.opex_lambda$createView$3(p1);
     }
 
 
-    public /* synthetic */ void lambda$createView$3(View view) {
+    public /* synthetic */ void opex_lambda$createView$3(View view) {
         if (this.messageObject.isStory()) {
             return;
         }

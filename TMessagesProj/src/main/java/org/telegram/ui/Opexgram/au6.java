@@ -229,6 +229,7 @@ public final class au6 extends rt6 {
 
     @Override // android.graphics.drawable.Drawable
     public final void inflate(Resources resources, XmlPullParser xmlPullParser, AttributeSet attributeSet, Resources.Theme theme) {
+        try {
         int i;
         int i2;
         Drawable drawable = this.a;
@@ -501,7 +502,9 @@ public final class au6 extends rt6 {
             throw new XmlPullParserException("no path defined");
         }
         this.c = b(yt6Var.c, yt6Var.d);
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // android.graphics.drawable.Drawable
     public final void invalidateSelf() {
@@ -728,11 +731,14 @@ public final class au6 extends rt6 {
 
     @Override // android.graphics.drawable.Drawable
     public final void inflate(Resources resources, XmlPullParser xmlPullParser, AttributeSet attributeSet) {
+        try {
         Drawable drawable = this.a;
         if (drawable != null) {
             drawable.inflate(resources, xmlPullParser, attributeSet);
         } else {
             inflate(resources, xmlPullParser, attributeSet, null);
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 }

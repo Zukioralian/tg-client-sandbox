@@ -29,11 +29,11 @@ public final /* synthetic */ class lg1 implements AlertDialog.OnButtonClickListe
 
     @Override // org.telegram.ui.Components.ShareTopView.OnModeChangeListener
     public final void onModeChanged(int i, int i2) {
-        this.b.lambda$attachShareTopView$139(i, i2);
+        this.b.opex_lambda$attachShareTopView$139(i, i2);
     }
 
     public final void updateFiltersView(boolean z, ArrayList arrayList, ArrayList arrayList2, boolean z2) {
-        this.b.lambda$createSearchViewPager$164(z, arrayList, arrayList2, z2);
+        this.b.opex_lambda$createSearchViewPager$164(z, arrayList, arrayList2, z2);
     }
 
     public final int getThemedColor() {
@@ -59,16 +59,16 @@ public final /* synthetic */ class lg1 implements AlertDialog.OnButtonClickListe
         DialogsActivity dialogsActivity = this.b;
         switch (b) {
             case 0:
-                dialogsActivity.lambda$performSelectedDialogsAction$120(alertDialog, i);
+                dialogsActivity.opex_lambda$performSelectedDialogsAction$120(alertDialog, i);
                 break;
             case 6:
-                dialogsActivity.lambda$showSuggestion$132(alertDialog, i);
+                dialogsActivity.opex_lambda$showSuggestion$132(alertDialog, i);
                 break;
             case 9:
-                dialogsActivity.lambda$onResume$88(alertDialog, i);
+                dialogsActivity.opex_lambda$onResume$88(alertDialog, i);
                 break;
             default:
-                dialogsActivity.lambda$onResume$90(alertDialog, i);
+                dialogsActivity.opex_lambda$onResume$90(alertDialog, i);
                 break;
         }
     }
@@ -86,24 +86,24 @@ public final /* synthetic */ class lg1 implements AlertDialog.OnButtonClickListe
         DialogsActivity dialogsActivity = this.b;
         switch (b) {
             case 1:
-                dialogsActivity.lambda$createSearchViewPager$158(view, i, f, f2);
+                dialogsActivity.opex_lambda$createSearchViewPager$158(view, i, f, f2);
                 break;
             case 2:
-                dialogsActivity.lambda$createSearchViewPager$159(view, i, f, f2);
+                dialogsActivity.opex_lambda$createSearchViewPager$159(view, i, f, f2);
                 break;
             default:
-                dialogsActivity.lambda$createSearchViewPager$163(view, i, f, f2);
+                dialogsActivity.opex_lambda$createSearchViewPager$163(view, i, f, f2);
                 break;
         }
     }
 
     public final void onScroll() {
-        this.b.lambda$createView$18();
+        this.b.opex_lambda$createView$18();
     }
 
     public final boolean onItemClick(View view, int i) {
-        boolean lambda$createSearchViewPager$162;
-        lambda$createSearchViewPager$162 = this.b.lambda$createSearchViewPager$162(view, i);
-        return lambda$createSearchViewPager$162;
+        boolean opex_lambda$createSearchViewPager$162;
+        opex_lambda$createSearchViewPager$162 = this.b.opex_lambda$createSearchViewPager$162(view, i);
+        return opex_lambda$createSearchViewPager$162;
     }
 }

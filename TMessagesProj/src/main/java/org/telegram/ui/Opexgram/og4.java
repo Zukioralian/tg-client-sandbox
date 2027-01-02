@@ -80,6 +80,7 @@ public final class og4 {
     }
 
     public static ByteBuffer e(String str) {
+        try {
         InputStream open = ApplicationLoader.applicationContext.getAssets().open(str);
         try {
             ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream(Math.max(16384, open.available()));
@@ -105,13 +106,16 @@ public final class og4 {
             }
             throw th;
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public static boolean g(int i2, boolean z) {
         return z || i2 == 1 || i2 == 2;
     }
 
     public final Font c(ByteBuffer byteBuffer, int i2, int i3) {
+        try {
         Font.Builder f;
         File file = this.g;
         if (file != null) {
@@ -121,9 +125,12 @@ public final class og4 {
             f = oe0.f(byteBuffer);
         }
         return f.setFontVariationSettings("'wght' " + this.f[i2]).setWeight(i[i2]).setSlant(i3).build();
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public final ng4 d(boolean z) {
+        try {
         long j;
         FontFamily.Builder builder;
         Font.Builder f;
@@ -207,9 +214,12 @@ public final class og4 {
             i5++;
         }
         return ng4Var2;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public final Typeface f(AssetManager assetManager, String str, int i2, boolean z) {
+        try {
         Typeface.Builder d;
         File file = this.g;
         if (file != null) {
@@ -233,7 +243,9 @@ public final class og4 {
         }
         sb.append(str);
         throw new IOException(sb.toString());
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public og4(String str, String str2, boolean z, int... iArr) {
         this.a = str;

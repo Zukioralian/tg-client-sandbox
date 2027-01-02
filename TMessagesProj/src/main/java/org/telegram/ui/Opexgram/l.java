@@ -76,19 +76,19 @@ public final /* synthetic */ class l implements Runnable {
     public final void run() {
         switch (this.a) {
             case 0:
-                ((AIEditorAlert) this.b).lambda$new$3((TL_aicompose.TL_aiComposeTone) this.c, (Context) this.d, (Theme.ResourcesProvider) this.e);
+                ((AIEditorAlert) this.b).opex_lambda$new$3((TL_aicompose.TL_aiComposeTone) this.c, (Context) this.d, (Theme.ResourcesProvider) this.e);
                 break;
             case 1:
-                AlertsCreator.lambda$createScheduleDatePickerDialog$130((int[]) this.b, (int[]) this.c, (String[]) this.d, (TextView) this.e);
+                AlertsCreator.opex_lambda$createScheduleDatePickerDialog$130((int[]) this.b, (int[]) this.c, (String[]) this.d, (TextView) this.e);
                 break;
             case 2:
-                AlertsCreator.lambda$showAddBrowserException$24((AlertsCreator.ThemedCursorEditText) this.b, (Utilities.Callback) this.c, (AlertDialog[]) this.d, (View) this.e);
+                AlertsCreator.opex_lambda$showAddBrowserException$24((AlertsCreator.ThemedCursorEditText) this.b, (Utilities.Callback) this.c, (AlertDialog[]) this.d, (View) this.e);
                 break;
             case 3:
                 AndroidUtilities.g((boolean[]) this.b, (ButtonSpan.TextViewButtons[]) this.c, (ProxySettings) this.d, (Activity) this.e);
                 break;
             case 4:
-                BoostRepository.lambda$getGiveawayInfo$46((TLRPC.TL_error) this.b, (Utilities.Callback) this.c, (TLObject) this.d, (Utilities.Callback) this.e);
+                BoostRepository.opex_lambda$getGiveawayInfo$46((TLRPC.TL_error) this.b, (Utilities.Callback) this.c, (TLObject) this.d, (Utilities.Callback) this.e);
                 break;
             case 5:
                 BotInvite.b((ArrayList) this.c, (String) this.d, (TLObject) this.b, (TLRPC.TL_error) this.e);
@@ -105,10 +105,10 @@ public final /* synthetic */ class l implements Runnable {
                 CalendarActivity.i((Calendar) this.e, (TLObject) this.d, tL_error, calendarActivity);
                 break;
             case Instance.NET_TYPE_OTHER_LOW_SPEED /* 9 */:
-                CameraController.lambda$openRound$9((CameraSession) this.b, (Runnable) this.c, (SurfaceTexture) this.d, (Runnable) this.e);
+                CameraController.opex_lambda$openRound$9((CameraSession) this.b, (Runnable) this.c, (SurfaceTexture) this.d, (Runnable) this.e);
                 break;
             case 10:
-                CameraController.lambda$close$5((Runnable) this.b, (CameraSession) this.c, (CountDownLatch) this.d, (Runnable) this.e);
+                CameraController.opex_lambda$close$5((Runnable) this.b, (CameraSession) this.c, (CountDownLatch) this.d, (Runnable) this.e);
                 break;
             case 11:
                 ChangeUsernameActivity.n((ChangeUsernameActivity) this.b, (AlertDialog) this.c, (TLRPC.TL_error) this.d, (TL_account.updateUsername) this.e);
@@ -139,13 +139,13 @@ public final /* synthetic */ class l implements Runnable {
                 ChatActivity.Y6((ChatActivity) this.b, (TLRPC.TL_messageMediaWebPage) this.c, (TLRPC.TL_webPageAttributeStory) this.d, (Utilities.Callback2) this.e);
                 break;
             case 20:
-                ((ChatActivityEnterView) this.b).lambda$createSenderSelectView$34((SimpleAvatarView) this.c, (int[]) this.d, (SenderSelectPopup.SenderView) this.e);
+                ((ChatActivityEnterView) this.b).opex_lambda$createSenderSelectView$34((SimpleAvatarView) this.c, (int[]) this.d, (SenderSelectPopup.SenderView) this.e);
                 break;
             case 21:
-                ((ChatActivityEnterView) this.b).lambda$voiceLiveSendPreview$81((Boolean) this.c, (Integer) this.d, (Integer) this.e);
+                ((ChatActivityEnterView) this.b).opex_lambda$voiceLiveSendPreview$81((Boolean) this.c, (Integer) this.d, (Integer) this.e);
                 break;
             case 22:
-                ((ChatAttachAlertPollLayout) this.b).lambda$new$3((Context) this.d, (View) this.c, (Theme.ResourcesProvider) this.e);
+                ((ChatAttachAlertPollLayout) this.b).opex_lambda$new$3((Context) this.d, (View) this.c, (Theme.ResourcesProvider) this.e);
                 break;
             case 23:
                 ChatAttachAlertRichLayout.y((ChatAttachAlertRichLayout) this.b, (BlockRow) this.c, (TL_iv.PageBlock) this.d, (ItemOptions) this.e);

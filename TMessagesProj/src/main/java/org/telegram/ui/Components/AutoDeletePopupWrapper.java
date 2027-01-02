@@ -168,7 +168,7 @@ public static void f(org.telegram.ui.ActionBar.ActionBarMenuSubItem p0, int p1) 
 
 
 public static void j(org.telegram.ui.Components.AutoDeletePopupWrapper p0, int p1) {
-        p0.lambda$updateItems$7(p1);
+        p0.opex_lambda$updateItems$7(p1);
     }
 
 
@@ -177,7 +177,7 @@ public static int a(org.telegram.ui.ActionBar.ActionBarMenuSubItem p0) {
     }
 
 
-    public void lambda$updateItems$7(int i) {
+    public void opex_lambda$updateItems$7(int i) {
         if (System.currentTimeMillis() - this.lastDismissTime < 200) {
             AndroidUtilities.runOnUIThread(new v8((Object) this, i, (byte) 6));
             return;

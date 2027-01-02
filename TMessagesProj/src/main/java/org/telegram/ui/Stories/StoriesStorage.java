@@ -827,7 +827,7 @@ public class StoriesStorage {
     }
 
 
-        public void lambda$fillMessagesWithStories$13(List<MessageObject> list) {
+        public void opex_lambda$fillMessagesWithStories$13(List<MessageObject> list) {
         try {
             SQLiteDatabase database = this.storage.getDatabase();
             if (list.isEmpty()) {
@@ -877,7 +877,7 @@ public class StoriesStorage {
     }
 
 
-        public /* synthetic */ void lambda$processUpdate$9(org.telegram.tgnet.tl.TL_stories.TL_updateStory r14) {
+        public /* synthetic */ void opex_lambda$processUpdate$9(org.telegram.tgnet.tl.TL_stories.TL_updateStory r14) {
         /*
             r13 = this;
             java.lang.String r0 = "UPDATE stories_counter SET count = "
@@ -992,11 +992,11 @@ public class StoriesStorage {
 
 
 public static void q(org.telegram.ui.Stories.StoriesStorage p0, java.util.ArrayList p1, boolean p2, boolean p3, java.lang.Runnable p4) {
-        p0.lambda$saveAllStories$4(p1, p2, p3, p4);
+        p0.opex_lambda$saveAllStories$4(p1, p2, p3, p4);
     }
 
 
-    public /* synthetic */ void lambda$saveAllStories$4(ArrayList arrayList, boolean z, boolean z2, Runnable runnable) {
+    public /* synthetic */ void opex_lambda$saveAllStories$4(ArrayList arrayList, boolean z, boolean z2, Runnable runnable) {
         SQLiteDatabase database = this.storage.getDatabase();
         for (int i = 0; i < arrayList.size(); i++) {
             TL_stories.PeerStories peerStories = (TL_stories.PeerStories) arrayList.get(i);
@@ -1049,16 +1049,16 @@ public static void q(org.telegram.ui.Stories.StoriesStorage p0, java.util.ArrayL
 
 
 public static void h(org.telegram.ui.Stories.StoriesStorage p0, long p1, org.telegram.tgnet.tl.TL_stories.StoryItem p2) {
-        p0.lambda$updateStoryItem$7(p1, p2);
+        p0.opex_lambda$updateStoryItem$7(p1, p2);
     }
 
 
 public static void n(org.telegram.ui.Stories.StoriesStorage p0, java.util.ArrayList p1, long p2) {
-        p0.lambda$deleteStories$12(p1, p2);
+        p0.opex_lambda$deleteStories$12(p1, p2);
     }
 
 
-    public /* synthetic */ void lambda$deleteStories$12(ArrayList arrayList, long j) {
+    public /* synthetic */ void opex_lambda$deleteStories$12(ArrayList arrayList, long j) {
         SQLiteDatabase database = this.storage.getDatabase();
         try {
             String join = TextUtils.join(", ", arrayList);
@@ -1070,17 +1070,17 @@ public static void n(org.telegram.ui.Stories.StoriesStorage p0, java.util.ArrayL
     }
 
 
-public void lambda$updateStoryItem$7(long p0, org.telegram.tgnet.tl.TL_stories.StoryItem p1) {
+public void opex_lambda$updateStoryItem$7(long p0, org.telegram.tgnet.tl.TL_stories.StoryItem p1) {
         this.updateStoryItemInternal(p0, p1);
     }
 
 
 public static void i(org.telegram.ui.Stories.StoriesStorage p0, long p1) {
-        p0.lambda$deleteAllUserStories$18(p1);
+        p0.opex_lambda$deleteAllUserStories$18(p1);
     }
 
 
-    public /* synthetic */ void lambda$deleteAllUserStories$18(long j) {
+    public /* synthetic */ void opex_lambda$deleteAllUserStories$18(long j) {
         SQLiteDatabase database = this.storage.getDatabase();
         try {
             Locale locale = Locale.US;

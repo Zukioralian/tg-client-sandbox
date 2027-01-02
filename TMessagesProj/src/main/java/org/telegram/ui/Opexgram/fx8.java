@@ -18,6 +18,7 @@ public abstract class fx8 {
     }
 
     public static String b(Context context, ComponentName componentName) {
+        try {
         String string;
         PackageManager packageManager = context.getPackageManager();
         int i = Build.VERSION.SDK_INT;
@@ -34,5 +35,7 @@ public abstract class fx8 {
             return string;
         }
         return context.getPackageName() + string;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 }

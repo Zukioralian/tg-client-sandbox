@@ -2384,20 +2384,20 @@ public class MentionsAdapter extends RecyclerListView.SelectionAdapter implement
     }
 
 public static void c(org.telegram.ui.Adapters.MentionsAdapter p0, java.lang.String p1, org.telegram.tgnet.TLObject p2, org.telegram.tgnet.TLRPC.TL_error p3) {
-        p0.lambda$searchServerStickers$1(p1, p2, p3);
+        p0.opex_lambda$searchServerStickers$1(p1, p2, p3);
     }
 
-    public /* synthetic */ void lambda$searchServerStickers$1(String str, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$searchServerStickers$1(String str, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new mc3((byte) 8, (Object) this, (Object) tLObject, str));
     }
 
 
 public static void h(org.telegram.ui.Adapters.MentionsAdapter p0, boolean[] p1, android.content.DialogInterface p2) {
-        p0.lambda$processFoundUser$4(p1, p2);
+        p0.opex_lambda$processFoundUser$4(p1, p2);
     }
 
 
-    public /* synthetic */ void lambda$processFoundUser$4(boolean[] zArr, DialogInterface dialogInterface) {
+    public /* synthetic */ void opex_lambda$processFoundUser$4(boolean[] zArr, DialogInterface dialogInterface) {
         if (zArr[0]) {
             return;
         }
@@ -2406,11 +2406,11 @@ public static void h(org.telegram.ui.Adapters.MentionsAdapter p0, boolean[] p1, 
 
 
 public static int e(org.telegram.tgnet.TLRPC.TL_topPeer p0, org.telegram.tgnet.TLRPC.TL_topPeer p1) {
-        return org.telegram.ui.Adapters.MentionsAdapter.lambda$sortAndDeduplicateTopPeers$7(p0, p1);
+        return org.telegram.ui.Adapters.MentionsAdapter.opex_lambda$sortAndDeduplicateTopPeers$7(p0, p1);
     }
 
 
-    public static /* synthetic */ int lambda$sortAndDeduplicateTopPeers$7(TLRPC.TL_topPeer tL_topPeer, TLRPC.TL_topPeer tL_topPeer2) {
+    public static /* synthetic */ int opex_lambda$sortAndDeduplicateTopPeers$7(TLRPC.TL_topPeer tL_topPeer, TLRPC.TL_topPeer tL_topPeer2) {
         return Double.compare(tL_topPeer2.rating, tL_topPeer.rating);
     }
 

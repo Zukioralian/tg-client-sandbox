@@ -1910,7 +1910,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
     protected void onShareStory(View cell) {
 
     }
-    
+
     private void showPremiumBlockedToast(View view, long dialogId) {
         AndroidUtilities.shakeViewSpring(view, shiftDp = -shiftDp);
         BotWebViewVibrationEffect.APP_ERROR.vibrate();
@@ -3403,14 +3403,14 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
         }
 
         public static void a(ShareSearchAdapter adapter, int searchId, ArrayList<Object> result) {
-            adapter.lambda$updateSearchResults$2(searchId, result);
+            adapter.opex_lambda$updateSearchResults$2(searchId, result);
         }
 
         private void updateSearchResults(final ArrayList<Object> result, final int searchId) {
-            AndroidUtilities.runOnUIThread(() -> lambda$updateSearchResults$2(searchId, result));
+            AndroidUtilities.runOnUIThread(() -> opex_lambda$updateSearchResults$2(searchId, result));
         }
 
-        private void lambda$updateSearchResults$2(int searchId, ArrayList<Object> result) {
+        private void opex_lambda$updateSearchResults$2(int searchId, ArrayList<Object> result) {
                 if (searchId != lastSearchId) {
                     return;
                 }
@@ -4057,12 +4057,12 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
     }
 
 
-        public static /* synthetic */ boolean lambda$new$17(View view, MotionEvent motionEvent) {
+        public static /* synthetic */ boolean opex_lambda$new$17(View view, MotionEvent motionEvent) {
         return true;
     }
 
 
-        public /* synthetic */ void lambda$collapseTopics$25(im1 im1Var, boolean z, float f, float f2) {
+        public /* synthetic */ void opex_lambda$collapseTopics$25(im1 im1Var, boolean z, float f, float f2) {
         this.topicsGridView.setVisibility(8);
         this.topicsBackActionBar.setVisibility(8);
         this.shareTopicsAdapter.topics = null;
@@ -4073,11 +4073,11 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
 
 
 public static boolean N0(org.telegram.ui.Components.ShareAlert p0, android.widget.TextView p1, int p2, android.view.KeyEvent p3) {
-        return p0.lambda$new$3(p1, p2, p3);
+        return p0.opex_lambda$new$3(p1, p2, p3);
     }
 
 
-    public /* synthetic */ boolean lambda$new$3(TextView textView, int i, KeyEvent keyEvent) {
+    public /* synthetic */ boolean opex_lambda$new$3(TextView textView, int i, KeyEvent keyEvent) {
         if (keyEvent == null) {
             return false;
         }
@@ -4089,7 +4089,7 @@ public static boolean N0(org.telegram.ui.Components.ShareAlert p0, android.widge
     }
 
 
-    public /* synthetic */ boolean lambda$new$19(View view) {
+    public /* synthetic */ boolean opex_lambda$new$19(View view) {
         return onSendLongClick(this.writeButton);
     }
 }

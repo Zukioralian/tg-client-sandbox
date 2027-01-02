@@ -29,10 +29,10 @@ public final /* synthetic */ class er3 implements Runnable {
         MessagesController messagesController = this.b;
         switch (b) {
             case 0:
-                messagesController.lambda$didReceivedNotification$54(tLObject, themeInfo, themeAccent);
+                messagesController.opex_lambda$didReceivedNotification$54(tLObject, themeInfo, themeAccent);
                 break;
             default:
-                messagesController.lambda$didReceivedNotification$52(tLObject, themeInfo, themeAccent);
+                messagesController.opex_lambda$didReceivedNotification$52(tLObject, themeInfo, themeAccent);
                 break;
         }
     }

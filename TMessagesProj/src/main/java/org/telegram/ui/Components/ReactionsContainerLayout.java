@@ -2363,7 +2363,7 @@ public class ReactionsContainerLayout extends FrameLayout implements Notificatio
 
 
         /* JADX INFO: Access modifiers changed from: private */
-        public /* synthetic */ void lambda$play$0(ValueAnimator valueAnimator) {
+        public /* synthetic */ void opex_lambda$play$0(ValueAnimator valueAnimator) {
             float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
             this.enterScale = floatValue;
             this.loopImageView.setScaleY(floatValue * (this.selected ? 0.76f : 1.0f));
@@ -2762,14 +2762,14 @@ public class ReactionsContainerLayout extends FrameLayout implements Notificatio
 
 
 public static void d(org.telegram.ui.Components.ReactionsContainerLayout p0, boolean p1, android.view.View p2) {
-        p0.lambda$updateSelected$4(p1, p2);
+        p0.opex_lambda$updateSelected$4(p1, p2);
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$updateSelected$4(boolean z, View view) {
+    public /* synthetic */ void opex_lambda$updateSelected$4(boolean z, View view) {
         int childAdapterPosition = this.recyclerListView.getChildAdapterPosition(view);
         if (childAdapterPosition < 0 || childAdapterPosition >= this.items.size() || !(view instanceof ReactionHolderView)) {
             return;
@@ -2781,7 +2781,7 @@ public static void d(org.telegram.ui.Components.ReactionsContainerLayout p0, boo
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$animatePullingBack$2(ValueAnimator valueAnimator) {
+    public /* synthetic */ void opex_lambda$animatePullingBack$2(ValueAnimator valueAnimator) {
         this.pullingLeftOffset = ((Float) this.pullingDownBackAnimator.getAnimatedValue()).floatValue();
         FrameLayout frameLayout = this.customReactionsContainer;
         if (frameLayout != null) {

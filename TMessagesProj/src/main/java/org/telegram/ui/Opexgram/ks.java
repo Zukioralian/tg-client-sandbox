@@ -1,7 +1,7 @@
 package org.telegram.ui.Opexgram;
 
 public class ks implements lm5 {
-    public final /* synthetic */ byte a;
+    public /* synthetic */ byte a;
     public final long b;
     public final Object c;
 

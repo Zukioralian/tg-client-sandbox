@@ -18,10 +18,10 @@ public final /* synthetic */ class w25 implements Runnable {
         ProfileGiftsContainer profileGiftsContainer = this.b;
         switch (b) {
             case 0:
-                profileGiftsContainer.lambda$new$12();
+                profileGiftsContainer.opex_lambda$new$12();
                 break;
             case 1:
-                profileGiftsContainer.lambda$new$5();
+                profileGiftsContainer.opex_lambda$new$5();
                 break;
             case 2:
                 profileGiftsContainer.addGifts();

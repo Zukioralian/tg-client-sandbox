@@ -16,16 +16,16 @@ public final /* synthetic */ class b1 implements Runnable {
         WalletGiftStickers walletGiftStickers = this.b;
         switch (b) {
             case 0:
-                walletGiftStickers.lambda$showMenu$5();
+                walletGiftStickers.opex_lambda$showMenu$5();
                 break;
             case 1:
                 walletGiftStickers.sendCard();
                 break;
             case 2:
-                walletGiftStickers.lambda$new$0();
+                walletGiftStickers.opex_lambda$new$0();
                 break;
             default:
-                walletGiftStickers.lambda$new$1();
+                walletGiftStickers.opex_lambda$new$1();
                 break;
         }
     }

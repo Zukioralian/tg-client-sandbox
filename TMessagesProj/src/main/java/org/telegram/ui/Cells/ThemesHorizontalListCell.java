@@ -910,7 +910,7 @@ public class ThemesHorizontalListCell extends RecyclerListView implements Notifi
     }
 
 
-        public void lambda$didReceivedNotification$2(Theme.ThemeInfo themeInfo) {
+        public void opex_lambda$didReceivedNotification$2(Theme.ThemeInfo themeInfo) {
         int childCount = getChildCount();
         for (int i = 0; i < childCount; i++) {
             View childAt = getChildAt(i);
@@ -926,14 +926,14 @@ public class ThemesHorizontalListCell extends RecyclerListView implements Notifi
 
 
 public static void l0(org.telegram.ui.Cells.ThemesHorizontalListCell p0, org.telegram.ui.ActionBar.Theme.ThemeInfo p1, java.io.File p2) {
-        p0.lambda$didReceivedNotification$3(p1, p2);
+        p0.opex_lambda$didReceivedNotification$3(p1, p2);
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$didReceivedNotification$3(Theme.ThemeInfo themeInfo, File file) {
+    public /* synthetic */ void opex_lambda$didReceivedNotification$3(Theme.ThemeInfo themeInfo, File file) {
         themeInfo.badWallpaper = !themeInfo.createBackground(file, themeInfo.pathToWallpaper);
         AndroidUtilities.runOnUIThread(new d86(this, themeInfo, (byte) 10));
     }

@@ -463,11 +463,11 @@ public class PremiumStickersPreviewRecycler extends RecyclerListView implements 
 
 
 public static void j0(org.telegram.ui.Components.Premium.PremiumStickersPreviewRecycler p0) {
-        p0.lambda$onLayout$2();
+        p0.opex_lambda$onLayout$2();
     }
 
 
-    public /* synthetic */ void lambda$onLayout$2() {
+    public /* synthetic */ void opex_lambda$onLayout$2() {
         int size = 1073741823 - (1073741823 % this.premiumStickers.size());
         androidx.recyclerview.widget.LinearLayoutManager fVar = this.layoutManager;
         this.selectStickerOnNextLayout = size;
@@ -476,7 +476,7 @@ public static void j0(org.telegram.ui.Components.Premium.PremiumStickersPreviewR
     }
 
 
-        public /* synthetic */ void lambda$new$1(View view, int i) {
+        public /* synthetic */ void opex_lambda$new$1(View view, int i) {
         if (view != null) {
             drawEffectForView(view, true);
             this.haptic = false;

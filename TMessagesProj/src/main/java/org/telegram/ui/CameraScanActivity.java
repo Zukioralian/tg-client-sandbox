@@ -1496,7 +1496,7 @@ public class CameraScanActivity extends BaseFragment {
     }
 
 
-        public /* synthetic */ void lambda$processShot$11(MrzRecognizer.Result result) {
+        public /* synthetic */ void opex_lambda$processShot$11(MrzRecognizer.Result result) {
         this.recognizedMrzView.setText(result.rawMRZ);
         this.recognizedMrzView.animate().setDuration(200L).alpha(1.0f).setInterpolator(CubicBezierInterpolator.DEFAULT).start();
         CameraScanActivityDelegate cameraScanActivityDelegate = this.delegate;
@@ -1507,7 +1507,7 @@ public class CameraScanActivity extends BaseFragment {
     }
 
 
-        public /* synthetic */ void lambda$processShot$15(String str) {
+        public /* synthetic */ void opex_lambda$processShot$15(String str) {
         CameraScanActivityDelegate cameraScanActivityDelegate = this.delegate;
         if (cameraScanActivityDelegate != null) {
             cameraScanActivityDelegate.didFindQr(str);
@@ -1518,14 +1518,14 @@ public class CameraScanActivity extends BaseFragment {
     }
 
 
-    public void lambda$new$0() {
+    public void opex_lambda$new$0() {
         qrReader = new QRCodeReader();
         visionQrReader = new BarcodeDetector.Builder(ApplicationLoader.applicationContext)
                 .setBarcodeFormats(Barcode.QR_CODE).build();
     }
 
 
-    public /* synthetic */ void lambda$processShot$17() {
+    public /* synthetic */ void opex_lambda$processShot$17() {
         CameraView cameraView = this.cameraView;
         if (cameraView != null) {
             processShot(cameraView.getTextureView().getBitmap());
@@ -1533,7 +1533,7 @@ public class CameraScanActivity extends BaseFragment {
     }
 
 
-    public /* synthetic */ void lambda$onNoQrFound$10() {
+    public /* synthetic */ void opex_lambda$onNoQrFound$10() {
         if (this.recognizedMrzView.getTag() != null) {
             this.recognizedMrzView.setTag(null);
             this.recognizedMrzView.animate().setDuration(200L).alpha(0.0f).setInterpolator(CubicBezierInterpolator.DEFAULT).start();
@@ -1541,7 +1541,7 @@ public class CameraScanActivity extends BaseFragment {
     }
 
 
-    public /* synthetic */ void lambda$processShot$16() {
+    public /* synthetic */ void opex_lambda$processShot$16() {
         if (isFinishing()) {
             return;
         }
@@ -1555,7 +1555,7 @@ public class CameraScanActivity extends BaseFragment {
     }
 
 
-    public /* synthetic */ void lambda$processShot$12() {
+    public /* synthetic */ void opex_lambda$processShot$12() {
         CameraScanActivityDelegate cameraScanActivityDelegate = this.delegate;
         if (cameraScanActivityDelegate != null) {
             cameraScanActivityDelegate.didFindQr(this.recognizedText);
@@ -1564,7 +1564,7 @@ public class CameraScanActivity extends BaseFragment {
     }
 
 
-    public /* synthetic */ void lambda$processShot$13() {
+    public /* synthetic */ void opex_lambda$processShot$13() {
         CameraView cameraView = this.cameraView;
         if (cameraView != null && cameraView.getCameraSession() != null) {
             CameraController.getInstance().stopPreview(this.cameraView.getCameraSession());

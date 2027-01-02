@@ -22,10 +22,10 @@ public final /* synthetic */ class o85 implements Runnable {
         ReactedUsersListView reactedUsersListView = this.b;
         switch (b) {
             case 0:
-                reactedUsersListView.lambda$load$6(tLObject);
+                reactedUsersListView.opex_lambda$load$6(tLObject);
                 break;
             default:
-                reactedUsersListView.lambda$load$5(tLObject);
+                reactedUsersListView.opex_lambda$load$5(tLObject);
                 break;
         }
     }

@@ -64,7 +64,7 @@ public final /* synthetic */ class rp3 implements RequestDelegate {
             case 20:
                 return;
             case 21:
-                PaymentFormActivity.lambda$sendForm$52(tLObject, tL_error);
+                PaymentFormActivity.opex_lambda$sendForm$52(tLObject, tL_error);
                 return;
             case 22:
                 return;

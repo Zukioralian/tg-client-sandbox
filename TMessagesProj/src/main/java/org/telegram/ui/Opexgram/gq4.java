@@ -46,12 +46,15 @@ public abstract class gq4 {
     }
 
     public static void a(int i, String str, String str2) {
+        try {
         for (int i2 = 0; i2 < str.length(); i2++) {
             if (str.charAt(i2) > i) {
                 throw new wo("Non-encodable character detected: " + str.charAt(i2) + " (Unicode: " + ((int) str.charAt(i2)) + ") at position #" + i2 + " - " + str2);
             }
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public static void b(int i, int i2, StringBuilder sb, byte[] bArr) {
         if (i == 1 && i2 == 0) {
@@ -244,6 +247,7 @@ public abstract class gq4 {
     }
 
     public static void f(int i, StringBuilder sb) {
+        try {
         if (i >= 0 && i < 900) {
             sb.append((char) 927);
             sb.append((char) i);
@@ -258,7 +262,9 @@ public abstract class gq4 {
             sb.append((char) 925);
             sb.append((char) (810900 - i));
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public static boolean g(char c2) {
         if (c2 != ' ') {

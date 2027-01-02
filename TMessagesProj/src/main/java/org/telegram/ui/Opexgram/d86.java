@@ -68,28 +68,28 @@ public final /* synthetic */ class d86 implements Runnable {
                 Theme.ThemeInfo.d((Theme.ThemeInfo) obj2, (File) obj);
                 break;
             case 5:
-                ((ThemeActivity) obj2).lambda$updateSunTime$22((String) obj);
+                ((ThemeActivity) obj2).opex_lambda$updateSunTime$22((String) obj);
                 break;
             case 6:
-                ((ThemeActivity) obj2).lambda$createView$8((View) obj);
+                ((ThemeActivity) obj2).opex_lambda$createView$8((View) obj);
                 break;
             case 7:
-                ((ThemePreviewActivity) obj2).lambda$showAnimationHint$34((SharedPreferences) obj);
+                ((ThemePreviewActivity) obj2).opex_lambda$showAnimationHint$34((SharedPreferences) obj);
                 break;
             case 8:
-                ((ThemeSetUrlActivity) obj2).lambda$saveTheme$10((TLRPC.TL_theme) obj);
+                ((ThemeSetUrlActivity) obj2).opex_lambda$saveTheme$10((TLRPC.TL_theme) obj);
                 break;
             case 9:
-                ((ThemeSetUrlActivity) obj2).lambda$checkUrl$8((String) obj);
+                ((ThemeSetUrlActivity) obj2).opex_lambda$checkUrl$8((String) obj);
                 break;
             case 10:
-                ((ThemesHorizontalListCell) obj2).lambda$didReceivedNotification$2((Theme.ThemeInfo) obj);
+                ((ThemesHorizontalListCell) obj2).opex_lambda$didReceivedNotification$2((Theme.ThemeInfo) obj);
                 break;
             case 11:
-                ((TodoItemMenu) obj2).lambda$setCell$4((String) obj);
+                ((TodoItemMenu) obj2).opex_lambda$setCell$4((String) obj);
                 break;
             case 12:
-                ((TodoItemMenu) obj2).lambda$setCell$5((TLRPC.TodoItem) obj);
+                ((TodoItemMenu) obj2).opex_lambda$setCell$5((TLRPC.TodoItem) obj);
                 break;
             case PushListenerController.PUSH_TYPE_HUAWEI /* 13 */:
                 ((TopicsController) obj2).updateReadOutbox((HashMap) obj);
@@ -125,19 +125,19 @@ public final /* synthetic */ class d86 implements Runnable {
                 TranslateButton.d((TranslateButton) obj2, (TranslateController) obj);
                 break;
             case 23:
-                ((TwoStepVerificationActivity) obj2).lambda$processDone$35((byte[]) obj);
+                ((TwoStepVerificationActivity) obj2).opex_lambda$processDone$35((byte[]) obj);
                 break;
             case 24:
-                ((TwoStepVerificationActivity) obj2).lambda$processDone$33((TLRPC.TL_error) obj);
+                ((TwoStepVerificationActivity) obj2).opex_lambda$processDone$33((TLRPC.TL_error) obj);
                 break;
             case 25:
-                ((TwoStepVerificationActivity) obj2).lambda$clearPassword$27((TL_account.updatePasswordSettings) obj);
+                ((TwoStepVerificationActivity) obj2).opex_lambda$clearPassword$27((TL_account.updatePasswordSettings) obj);
                 break;
             case 26:
-                ((TwoStepVerificationSetupActivity) obj2).lambda$processNext$29((String) obj);
+                ((TwoStepVerificationSetupActivity) obj2).opex_lambda$processNext$29((String) obj);
                 break;
             case 27:
-                ((TwoStepVerificationSetupActivity) obj2).lambda$animateSuccess$22((Runnable) obj);
+                ((TwoStepVerificationSetupActivity) obj2).opex_lambda$animateSuccess$22((Runnable) obj);
                 break;
             case 28:
                 UndoView.a((UndoView) obj2, (TLObject) obj);

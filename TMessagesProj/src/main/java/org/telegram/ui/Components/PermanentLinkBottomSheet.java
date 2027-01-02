@@ -262,16 +262,16 @@ public class PermanentLinkBottomSheet extends BottomSheet {
 
 
 public static void m0(org.telegram.ui.Components.PermanentLinkBottomSheet p0) {
-        p0.lambda$show$5();
+        p0.opex_lambda$show$5();
     }
 
 
-    public /* synthetic */ void lambda$show$5() {
+    public /* synthetic */ void opex_lambda$show$5() {
         this.linkIcon.start();
     }
 
 
-        public /* synthetic */ void lambda$generateLink$3(TLRPC.TL_error tL_error, TLObject tLObject, boolean z) {
+        public /* synthetic */ void opex_lambda$generateLink$3(TLRPC.TL_error tL_error, TLObject tLObject, boolean z) {
         if (tL_error == null) {
             this.invite = (TLRPC.TL_chatInviteExported) tLObject;
             TLRPC.ChatFull chatFull = MessagesController.getInstance(this.currentAccount).getChatFull(this.chatId);
@@ -303,7 +303,7 @@ public static void m0(org.telegram.ui.Components.PermanentLinkBottomSheet p0) {
     }
 
 
-    public /* synthetic */ void lambda$generateLink$4(boolean z, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$generateLink$4(boolean z, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new u04((Object) this, (Object) tL_error, (Object) tLObject, z, (byte) 5));
     }
 }

@@ -119,6 +119,7 @@ public final class k32 implements xs1 {
     }
 
     public static void e(sr4 sr4Var, int i, am6 am6Var) {
+        try {
         sr4Var.N(i + 8);
         int m = sr4Var.m();
         byte[] bArr = z30.a;
@@ -145,9 +146,12 @@ public final class k32 implements xs1 {
         sr4Var.k(0, sr4Var2.c, sr4Var2.a);
         sr4Var2.N(0);
         am6Var.o = false;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public static Pair f(long j, sr4 sr4Var) {
+        try {
         long G;
         long G2;
         sr4 sr4Var2 = sr4Var;
@@ -198,7 +202,9 @@ public final class k32 implements xs1 {
             jArr3 = jArr5;
         }
         return Pair.create(Long.valueOf(b0), new ct0(iArr, jArr, jArr2, jArr3));
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public final void b() {
         this.s = (byte) 0;
@@ -224,6 +230,7 @@ public final class k32 implements xs1 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void g(long j) {
+        try {
         tu3 tu3Var;
         int i;
         tu3 tu3Var2;
@@ -259,7 +266,7 @@ public final class k32 implements xs1 {
         int i16;
         int i17;
         int i18;
-        int i19;
+        int i19 = 0;
         while (true) {
             ArrayDeque arrayDeque = this.m;
             if (arrayDeque.isEmpty() || ((ax3) arrayDeque.peek()).c != j) {
@@ -785,6 +792,8 @@ public final class k32 implements xs1 {
                                             }
                                         }
                                     }
+                                } else {
+                                    break;
                                 }
                             }
                             i34 = i5 + 1;
@@ -850,7 +859,9 @@ public final class k32 implements xs1 {
                 ((ax3) arrayDeque.peek()).e.add(ax3Var);
             }
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // xs1
     public final List getSniffFailureDetails() {
@@ -1494,18 +1505,18 @@ public final class k32 implements xs1 {
         boolean z;
         char c2;
         boolean z2;
-        long j;
+        long j = 0L;
         int i;
-        long j2;
-        long j3;
+        long j2 = 0L;
+        long j3 = 0L;
         long C;
         long C2;
-        String v;
-        String v2;
-        long j4;
-        long j5;
-        long b0;
-        long C3;
+        String v = null;
+        String v2 = null;
+        long j4 = 0L;
+        long j5 = 0L;
+        long b0 = 0L;
+        long C3 = 0L;
         int i2;
         long j6;
         long j7;
@@ -2011,7 +2022,9 @@ public final class k32 implements xs1 {
                 }
             }
         }
-    }
+
+        return 0;
+}
 
     @Override // xs1
     public final void seek(long j, long j2) {

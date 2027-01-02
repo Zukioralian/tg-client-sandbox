@@ -829,21 +829,21 @@ public class MediaActivity extends BaseFragment implements SharedMediaLayout.Sha
 
 
 public static void i(org.telegram.ui.Components.MediaActivity p0, java.util.ArrayList p1, boolean p2) {
-        p0.lambda$onStoriesButtonClick$8(p1, p2);
+        p0.opex_lambda$onStoriesButtonClick$8(p1, p2);
     }
 
 
 public static void p(org.telegram.ui.Components.MediaActivity p0, boolean[] p1, java.util.ArrayList p2, boolean[] p3) {
-        p0.lambda$onStoriesButtonClick$9(p1, p2, p3);
+        p0.opex_lambda$onStoriesButtonClick$9(p1, p2, p3);
     }
 
 
-    public /* synthetic */ void lambda$onStoriesButtonClick$8(ArrayList arrayList, boolean z) {
+    public /* synthetic */ void opex_lambda$onStoriesButtonClick$8(ArrayList arrayList, boolean z) {
         getMessagesController().getStoriesController().updateStoriesPinned(this.dialogId, arrayList, z, null);
     }
 
 
-    public /* synthetic */ void lambda$onStoriesButtonClick$9(boolean[] zArr, ArrayList arrayList, boolean[] zArr2) {
+    public /* synthetic */ void opex_lambda$onStoriesButtonClick$9(boolean[] zArr, ArrayList arrayList, boolean[] zArr2) {
         zArr[0] = true;
         AndroidUtilities.cancelRunOnUIThread(this.applyBulletin);
         for (int i = 0; i < arrayList.size(); i++) {

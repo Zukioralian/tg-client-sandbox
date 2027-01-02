@@ -119,6 +119,8 @@ public final /* synthetic */ class tf4 implements Runnable {
                                 editorArr[i] = null;
                             }
                             i++;
+                        } else {
+                            break;
                         }
                     }
                 }

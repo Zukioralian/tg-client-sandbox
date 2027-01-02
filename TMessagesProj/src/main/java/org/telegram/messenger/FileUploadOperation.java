@@ -721,7 +721,7 @@ public class FileUploadOperation {
     }
 
 
-        public /* synthetic */ void lambda$checkNewDataAvailable$4(java.lang.Float r7, long r8, long r10) {
+        public /* synthetic */ void opex_lambda$checkNewDataAvailable$4(java.lang.Float r7, long r8, long r10) {
         /*
             r6 = this;
             r0 = 0
@@ -793,11 +793,11 @@ public class FileUploadOperation {
 
 
 public static void b(org.telegram.messenger.FileUploadOperation p0, boolean p1) {
-        p0.lambda$onNetworkChanged$1(p1);
+        p0.opex_lambda$onNetworkChanged$1(p1);
     }
 
 
-    public /* synthetic */ void lambda$onNetworkChanged$1(boolean z) {
+    public /* synthetic */ void opex_lambda$onNetworkChanged$1(boolean z) {
         if (this.slowNetwork != z) {
             this.slowNetwork = z;
             if (BuildVars.LOGS_ENABLED) {

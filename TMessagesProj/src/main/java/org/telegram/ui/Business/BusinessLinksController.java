@@ -329,52 +329,52 @@ public class BusinessLinksController {
 
 
 public static void f(org.telegram.ui.Business.BusinessLinksController p0, org.telegram.tgnet.tl.TL_account.TL_businessChatLink p1, org.telegram.tgnet.TLObject p2, org.telegram.tgnet.TLRPC.TL_error p3) {
-        p0.lambda$deleteLinkUndoable$8(p1, p2, p3);
+        p0.opex_lambda$deleteLinkUndoable$8(p1, p2, p3);
     }
 
 
-    public /* synthetic */ void lambda$deleteLinkUndoable$8(TL_account.TL_businessChatLink tL_businessChatLink, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$deleteLinkUndoable$8(TL_account.TL_businessChatLink tL_businessChatLink, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new o(this, tLObject, tL_businessChatLink, (byte) 21));
     }
 
 
-        public /* synthetic */ void lambda$deleteLinkUndoable$9(String str, TL_account.TL_businessChatLink tL_businessChatLink) {
+        public /* synthetic */ void opex_lambda$deleteLinkUndoable$9(String str, TL_account.TL_businessChatLink tL_businessChatLink) {
         TL_account.deleteBusinessChatLink deletebusinesschatlink = new TL_account.deleteBusinessChatLink();
         deletebusinesschatlink.slug = str;
         ConnectionsManager.getInstance(this.currentAccount).sendRequest(deletebusinesschatlink, new wd(this, tL_businessChatLink, (byte) 6));
     }
 
 
-        public /* synthetic */ void lambda$deleteLinkUndoable$7(TLObject tLObject, TL_account.TL_businessChatLink tL_businessChatLink) {
+        public /* synthetic */ void opex_lambda$deleteLinkUndoable$7(TLObject tLObject, TL_account.TL_businessChatLink tL_businessChatLink) {
         if (!(tLObject instanceof TLRPC.TL_boolTrue)) {
             FileLog.e(new RuntimeException("Unexpected response from server!"));
             return;
         }
         if (this.links.contains(tL_businessChatLink)) {
             this.links.remove(tL_businessChatLink);
-            NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.businessLinksUpdated, new Object[0]);
+            NotificationCenter.getInstance(this.currentAccount).opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.businessLinksUpdated, new Object[0]);
         }
         saveToCache();
     }
 
 
-    public /* synthetic */ void lambda$editLink$12(TL_account.TL_businessChatLink tL_businessChatLink, Runnable runnable, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$editLink$12(TL_account.TL_businessChatLink tL_businessChatLink, Runnable runnable, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new l((Object) this, (Object) tLObject, (Object) tL_businessChatLink, (Object) runnable, (byte) 7));
     }
 
 
 public static void m(org.telegram.ui.Business.BusinessLinksController p0, org.telegram.tgnet.TLObject p1, org.telegram.tgnet.tl.TL_account.TL_businessChatLink p2, java.lang.Runnable p3) {
-        p0.lambda$editLink$11(p1, p2, p3);
+        p0.opex_lambda$editLink$11(p1, p2, p3);
     }
 
 
-    public /* synthetic */ void lambda$editLink$11(TLObject tLObject, TL_account.TL_businessChatLink tL_businessChatLink, Runnable runnable) {
+    public /* synthetic */ void opex_lambda$editLink$11(TLObject tLObject, TL_account.TL_businessChatLink tL_businessChatLink, Runnable runnable) {
         if (tLObject instanceof TL_account.TL_businessChatLink) {
             TL_account.TL_businessChatLink tL_businessChatLink2 = (TL_account.TL_businessChatLink) tLObject;
             int indexOf = this.links.indexOf(tL_businessChatLink);
             if (indexOf != -1) {
                 this.links.set(indexOf, tL_businessChatLink2);
-                NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.businessLinksUpdated, new Object[0]);
+                NotificationCenter.getInstance(this.currentAccount).opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.businessLinksUpdated, new Object[0]);
                 if (runnable != null) {
                     runnable.run();
                 }
@@ -385,11 +385,11 @@ public static void m(org.telegram.ui.Business.BusinessLinksController p0, org.te
 
 
 public static void b(org.telegram.ui.Business.BusinessLinksController p0, org.telegram.messenger.MessagesStorage p1, boolean p2) {
-        p0.lambda$load$1(p1, p2);
+        p0.opex_lambda$load$1(p1, p2);
     }
 
 
-    public /* synthetic */ void lambda$load$1(org.telegram.messenger.MessagesStorage r13, boolean r14) {
+    public /* synthetic */ void opex_lambda$load$1(org.telegram.messenger.MessagesStorage r13, boolean r14) {
         /*
             r12 = this;
             java.util.ArrayList r2 = new java.util.ArrayList
@@ -495,16 +495,16 @@ public static void b(org.telegram.ui.Business.BusinessLinksController p0, org.te
 
 
 public static void j(org.telegram.ui.Business.BusinessLinksController p0, java.util.ArrayList p1, java.util.ArrayList p2, java.util.ArrayList p3, boolean p4) {
-        p0.lambda$load$0(p1, p2, p3, p4);
+        p0.opex_lambda$load$0(p1, p2, p3, p4);
     }
 
 
-    public /* synthetic */ void lambda$load$0(ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, boolean z) {
+    public /* synthetic */ void opex_lambda$load$0(ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, boolean z) {
         this.links.clear();
         this.links.addAll(arrayList);
         MessagesController.getInstance(this.currentAccount).putUsers(arrayList2, true);
         MessagesController.getInstance(this.currentAccount).putChats(arrayList3, true);
-        NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.quickRepliesUpdated, new Object[0]);
+        NotificationCenter.getInstance(this.currentAccount).opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.quickRepliesUpdated, new Object[0]);
         this.loading = false;
         load(false, z);
     }

@@ -28,10 +28,10 @@ public final /* synthetic */ class m13 implements Runnable {
         LoginActivity.LoginActivityEmailCodeView loginActivityEmailCodeView = this.b;
         switch (b) {
             case 0:
-                loginActivityEmailCodeView.lambda$onNextPressed$22(tL_error, str, tLObject);
+                loginActivityEmailCodeView.opex_lambda$onNextPressed$22(tL_error, str, tLObject);
                 break;
             default:
-                loginActivityEmailCodeView.lambda$onNextPressed$20(tL_error, tLObject, str);
+                loginActivityEmailCodeView.opex_lambda$onNextPressed$20(tL_error, tLObject, str);
                 break;
         }
     }

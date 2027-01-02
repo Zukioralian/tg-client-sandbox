@@ -633,14 +633,14 @@ public class FiltersSetupActivity extends BaseFragment implements NotificationCe
         public void setOnReorderButtonTouchListener(OnTouchListener listener) {
             moveImageView.setOnTouchListener(listener);
         }
-    
+
 
 public static void c(org.telegram.ui.FiltersSetupActivity.FilterCell p0) {
-        p0.lambda$new$0();
+        p0.opex_lambda$new$0();
     }
 
 
-        public /* synthetic */ void lambda$new$0() {
+        public /* synthetic */ void opex_lambda$new$0() {
             this.shareLoadingDrawable.disappear();
             this.shareImageView.invalidate();
             FiltersSetupActivity.this.updateRows(true);
@@ -1377,7 +1377,7 @@ public static void c(org.telegram.ui.FiltersSetupActivity.FilterCell p0) {
                 ((FilterCell) viewHolder.itemView).setDragging(false);
             }
         }
-    
+
 
         public static void a(TouchHelperCallback callback) {
             callback.onReorderDone.run();
@@ -1443,21 +1443,21 @@ public static void c(org.telegram.ui.FiltersSetupActivity.FilterCell p0) {
 
 
 public static void m(org.telegram.ui.FiltersSetupActivity p0, org.telegram.tgnet.TLRPC.TL_messages_toggleDialogFilterTags p1, org.telegram.tgnet.TLObject p2, org.telegram.tgnet.TLRPC.TL_error p3) {
-        p0.lambda$createView$4(p1, p2, p3);
+        p0.opex_lambda$createView$4(p1, p2, p3);
     }
 
 
-    public /* synthetic */ void lambda$createView$4(TLRPC.TL_messages_toggleDialogFilterTags tL_messages_toggleDialogFilterTags, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$createView$4(TLRPC.TL_messages_toggleDialogFilterTags tL_messages_toggleDialogFilterTags, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new uk1(this, tL_messages_toggleDialogFilterTags, (byte) 28));
     }
 
 
 public static void i(org.telegram.ui.FiltersSetupActivity p0, android.content.Context p1, android.view.View p2, int p3, float p4, float p5) {
-        p0.lambda$createView$5(p1, p2, p3, p4, p5);
+        p0.opex_lambda$createView$5(p1, p2, p3, p4, p5);
     }
 
 
-    public /* synthetic */ void lambda$createView$5(Context context, View view, int i, float f, float f2) {
+    public /* synthetic */ void opex_lambda$createView$5(Context context, View view, int i, float f, float f2) {
         ItemInner itemInner;
         if (i < 0 || i >= this.items.size() || (itemInner = this.items.get(i)) == null) {
             return;
@@ -1498,14 +1498,14 @@ public static void i(org.telegram.ui.FiltersSetupActivity p0, android.content.Co
 
 
 public static void h(org.telegram.ui.FiltersSetupActivity p0, org.telegram.tgnet.TLRPC.TL_messages_toggleDialogFilterTags p1) {
-        p0.lambda$createView$3(p1);
+        p0.opex_lambda$createView$3(p1);
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$createView$3(TLRPC.TL_messages_toggleDialogFilterTags tL_messages_toggleDialogFilterTags) {
+    public /* synthetic */ void opex_lambda$createView$3(TLRPC.TL_messages_toggleDialogFilterTags tL_messages_toggleDialogFilterTags) {
         if (!tL_messages_toggleDialogFilterTags.enabled || this.loadedColors) {
             return;
         }

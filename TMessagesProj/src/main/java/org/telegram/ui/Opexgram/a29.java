@@ -75,7 +75,9 @@ public abstract class a29 {
         l = null;
         if (l != null) {
         }
-    }
+
+        return 0L;
+}
 
     public static int b(int i, int i2, String str) {
         return (int) a(str, i, 1L, (i2 & 8) != 0 ? ConnectionsManager.DEFAULT_DATACENTER_ID : 2097150);

@@ -88,7 +88,7 @@ public class FloatingDebugController {
     }
 
 
-    public static /* synthetic */ void lambda$setActive$0(LaunchActivity launchActivity) {
+    public static /* synthetic */ void opex_lambda$setActive$0(LaunchActivity launchActivity) {
         launchActivity.getMainContainerFrameLayout().removeView(debugView);
         debugView = null;
     }

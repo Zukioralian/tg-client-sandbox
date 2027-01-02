@@ -160,11 +160,11 @@ public final class AiTonesController {
 
 
 public static void a(org.telegram.messenger.AiTonesController p0, org.telegram.tgnet.tl.TL_aicompose.Tones p1, org.telegram.tgnet.TLRPC.TL_error p2) {
-        p0.lambda$request$0(p1, p2);
+        p0.opex_lambda$request$0(p1, p2);
     }
 
 
-    public /* synthetic */ void lambda$request$0(TL_aicompose.Tones tones, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$request$0(TL_aicompose.Tones tones, TLRPC.TL_error tL_error) {
         this.requestId = -1;
         this.requestedTime = System.currentTimeMillis();
         if (tones instanceof TL_aicompose.TL_tones) {

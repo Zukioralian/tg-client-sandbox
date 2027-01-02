@@ -22,7 +22,7 @@ public final /* synthetic */ class pu1 implements Runnable {
         int i = this.b;
         switch (b) {
             case 0:
-                FileLoader.lambda$deleteFiles$18(arrayList, i);
+                FileLoader.opex_lambda$deleteFiles$18(arrayList, i);
                 break;
             default:
                 StoryPrivacySelector.b(i, arrayList);

@@ -424,11 +424,11 @@ public class DialogsChannelsAdapter extends UniversalAdapter {
 
 
 public static void i(org.telegram.ui.Components.DialogsChannelsAdapter p0, int p1, org.telegram.tgnet.TLRPC.TL_messages_searchGlobal p2, boolean p3, org.telegram.tgnet.TLObject p4) {
-        p0.lambda$searchMessages$0(p1, p2, p3, p4);
+        p0.opex_lambda$searchMessages$0(p1, p2, p3, p4);
     }
 
 
-    public /* synthetic */ void lambda$searchMessages$0(int i, TLRPC.TL_messages_searchGlobal tL_messages_searchGlobal, boolean z, TLObject tLObject) {
+    public /* synthetic */ void opex_lambda$searchMessages$0(int i, TLRPC.TL_messages_searchGlobal tL_messages_searchGlobal, boolean z, TLObject tLObject) {
         if (i == this.searchChannelsId && TextUtils.equals(tL_messages_searchGlobal.q, this.query)) {
             this.loadingMessages = false;
             if (!z) {
@@ -458,14 +458,14 @@ public static void i(org.telegram.ui.Components.DialogsChannelsAdapter p0, int p
     }
 
 
-        public /* synthetic */ void lambda$searchMessages$2(int i, TLRPC.TL_messages_searchGlobal tL_messages_searchGlobal, boolean z) {
+        public /* synthetic */ void opex_lambda$searchMessages$2(int i, TLRPC.TL_messages_searchGlobal tL_messages_searchGlobal, boolean z) {
         if (i == this.searchChannelsId && TextUtils.equals(tL_messages_searchGlobal.q, this.query)) {
             ConnectionsManager.getInstance(this.currentAccount).sendRequest(tL_messages_searchGlobal, new th1(this, i, tL_messages_searchGlobal, z, (byte) 1));
         }
     }
 
 
-        public /* synthetic */ void lambda$searchMessages$3(TLRPC.TL_contacts_search tL_contacts_search, TLRPC.TL_contacts_found tL_contacts_found, TLRPC.TL_error tL_error) {
+        public /* synthetic */ void opex_lambda$searchMessages$3(TLRPC.TL_contacts_search tL_contacts_search, TLRPC.TL_contacts_found tL_contacts_found, TLRPC.TL_error tL_error) {
         TLRPC.Chat chat;
         TLRPC.Chat chat2;
         if (!TextUtils.equals(tL_contacts_search.q, this.query) || TextUtils.isEmpty(this.query)) {
@@ -545,11 +545,11 @@ public static void i(org.telegram.ui.Components.DialogsChannelsAdapter p0, int p
 
 
 public static void g(org.telegram.ui.Components.DialogsChannelsAdapter p0) {
-        p0.lambda$new$4();
+        p0.opex_lambda$new$4();
     }
 
 
-    public /* synthetic */ void lambda$new$4() {
+    public /* synthetic */ void opex_lambda$new$4() {
         searchMessages(false);
     }
 
@@ -557,7 +557,7 @@ public static void g(org.telegram.ui.Components.DialogsChannelsAdapter p0) {
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$searchMessages$1(int i, TLRPC.TL_messages_searchGlobal tL_messages_searchGlobal, boolean z, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$searchMessages$1(int i, TLRPC.TL_messages_searchGlobal tL_messages_searchGlobal, boolean z, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new rh1(this, i, tL_messages_searchGlobal, z, tLObject, (byte) 1));
     }
 }

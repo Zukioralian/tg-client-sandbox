@@ -47,37 +47,37 @@ public final /* synthetic */ class y15 implements Runnable {
         Object obj2 = this.b;
         switch (b) {
             case 0:
-                ((ProfileActivity) obj2).lambda$editRow$162((TLRPC.Chat) obj);
+                ((ProfileActivity) obj2).opex_lambda$editRow$162((TLRPC.Chat) obj);
                 break;
             case 1:
-                ((ProfileActivity) obj2).lambda$createView$29((View) obj);
+                ((ProfileActivity) obj2).opex_lambda$createView$29((View) obj);
                 break;
             case 2:
-                ((ProfileActivity) obj2).lambda$processOnClickOrPress$72((TL_fragment.TL_collectibleInfo) obj);
+                ((ProfileActivity) obj2).opex_lambda$processOnClickOrPress$72((TL_fragment.TL_collectibleInfo) obj);
                 break;
             case 3:
-                ((ProfileActivity) obj2).lambda$onCustomTransitionAnimation$110((ChatAvatarContainer) obj);
+                ((ProfileActivity) obj2).opex_lambda$onCustomTransitionAnimation$110((ChatAvatarContainer) obj);
                 break;
             case 4:
-                ((ProfileActivity) obj2).lambda$onFragmentCreate$1((CountDownLatch) obj);
+                ((ProfileActivity) obj2).opex_lambda$onFragmentCreate$1((CountDownLatch) obj);
                 break;
             case 5:
-                ((ProfileActivity) obj2).lambda$createView$11((boolean[]) obj);
+                ((ProfileActivity) obj2).opex_lambda$createView$11((boolean[]) obj);
                 break;
             case 6:
-                ((ProfileActivity) obj2).lambda$didReceivedNotification$104((Object[]) obj);
+                ((ProfileActivity) obj2).opex_lambda$didReceivedNotification$104((Object[]) obj);
                 break;
             case 7:
-                ((ProfileActivity) obj2).lambda$createView$36((TLObject) obj);
+                ((ProfileActivity) obj2).opex_lambda$createView$36((TLObject) obj);
                 break;
             case 8:
-                ProfileActivity.SearchAdapter.lambda$onCreateSearchArray$1((BaseFragment) obj2, (Theme.ResourcesProvider) obj);
+                ProfileActivity.SearchAdapter.opex_lambda$onCreateSearchArray$1((BaseFragment) obj2, (Theme.ResourcesProvider) obj);
                 break;
             case 9:
-                ((ProfileActivity.SearchAdapter) obj2).lambda$search$154((String) obj);
+                ((ProfileActivity.SearchAdapter) obj2).opex_lambda$search$154((String) obj);
                 break;
             case 10:
-                ((ProfileActivity.SearchAdapter) obj2).lambda$loadFaqWebPage$151((ArrayList) obj);
+                ((ProfileActivity.SearchAdapter) obj2).opex_lambda$loadFaqWebPage$151((ArrayList) obj);
                 break;
             case 11:
                 ProfileGiftsContainer.j((ProfileGiftsContainer) obj2, (TL_stars.TL_starGiftCollection) obj);
@@ -110,12 +110,11 @@ public final /* synthetic */ class y15 implements Runnable {
                     n35Var.a();
                     break;
                 }
-                break;
             case 14:
                 ((i45) obj2).B((lm5) obj);
                 break;
             case 15:
-                ((ProxySettingsActivity) obj2).lambda$createView$2((ProxySettings.Type) obj);
+                ((ProxySettingsActivity) obj2).opex_lambda$createView$2((ProxySettings.Type) obj);
                 break;
             case 16:
                 QRScanner.c((QRScanner) obj2, (Context) obj);
@@ -145,19 +144,19 @@ public final /* synthetic */ class y15 implements Runnable {
                 QrShareView.c((Utilities.Callback) obj2, (QrCodeLayer.Code) obj);
                 break;
             case 25:
-                ((QuickRepliesController) obj2).lambda$processUpdate$19((TL_update.TL_updateNewQuickReply) obj);
+                ((QuickRepliesController) obj2).opex_lambda$processUpdate$19((TL_update.TL_updateNewQuickReply) obj);
                 break;
             case 26:
-                ((QuickRepliesController) obj2).lambda$processUpdate$21((TL_update.TL_updateDeleteQuickReply) obj);
+                ((QuickRepliesController) obj2).opex_lambda$processUpdate$21((TL_update.TL_updateDeleteQuickReply) obj);
                 break;
             case 27:
-                ((QuickRepliesController) obj2).lambda$processUpdate$22((TL_update.TL_updateDeleteQuickReplyMessages) obj);
+                ((QuickRepliesController) obj2).opex_lambda$processUpdate$22((TL_update.TL_updateDeleteQuickReplyMessages) obj);
                 break;
             case 28:
-                QuickRepliesController.lambda$addReply$5((MessagesStorage) obj2, (QuickRepliesController.QuickReply) obj);
+                QuickRepliesController.opex_lambda$addReply$5((MessagesStorage) obj2, (QuickRepliesController.QuickReply) obj);
                 break;
             default:
-                ((QuickRepliesController) obj2).lambda$load$2((TLObject) obj);
+                ((QuickRepliesController) obj2).opex_lambda$load$2((TLObject) obj);
                 break;
         }
     }

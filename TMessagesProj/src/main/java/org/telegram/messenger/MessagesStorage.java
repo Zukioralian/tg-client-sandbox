@@ -2111,10 +2111,10 @@ public class MessagesStorage extends BaseController {
     }
 
     public static void c2(MessagesStorage storage, int feedType, ArrayList<TLRPC.Message> messages, TL_feed.FeedPosition offset, TL_feed.FeedPosition readPosition) {
-        storage.lambda$putNewsFeedCache$52(feedType, messages, offset, readPosition);
+        storage.opex_lambda$putNewsFeedCache$52(feedType, messages, offset, readPosition);
     }
 
-    private void lambda$putNewsFeedCache$52(int feedType, ArrayList<TLRPC.Message> messages, TL_feed.FeedPosition offset, TL_feed.FeedPosition readPosition) {
+    private void opex_lambda$putNewsFeedCache$52(int feedType, ArrayList<TLRPC.Message> messages, TL_feed.FeedPosition offset, TL_feed.FeedPosition readPosition) {
         SQLitePreparedStatement state = null;
         SQLitePreparedStatement stateMeta = null;
         boolean inTransaction = false;
@@ -2591,7 +2591,7 @@ public class MessagesStorage extends BaseController {
         }
     }
 
-    public void lambda$saveTopics$64(long dialogId, List<TLRPC.TL_forumTopic> topics, boolean replace, int date) {
+    public void opex_lambda$saveTopics$64(long dialogId, List<TLRPC.TL_forumTopic> topics, boolean replace, int date) {
         saveTopicsInternal(dialogId, topics, replace, true, date);
     }
 
@@ -11047,10 +11047,10 @@ public class MessagesStorage extends BaseController {
     }
 
     public static void y(MessagesStorage storage, String path, int type, Object[] result, CountDownLatch countDownLatch) {
-        storage.lambda$getSentFile$185(path, type, result, countDownLatch);
+        storage.opex_lambda$getSentFile$185(path, type, result, countDownLatch);
     }
 
-    private void lambda$getSentFile$185(String path, int type, Object[] result, CountDownLatch countDownLatch) {
+    private void opex_lambda$getSentFile$185(String path, int type, Object[] result, CountDownLatch countDownLatch) {
         try {
             String id = Utilities.MD5(path);
             if (id != null) {
@@ -11340,10 +11340,10 @@ public class MessagesStorage extends BaseController {
     }
 
     public static void y4(MessagesStorage storage, String path, TLObject file, int type, String parent) {
-        storage.lambda$putSentFile$191(path, file, type, parent);
+        storage.opex_lambda$putSentFile$191(path, file, type, parent);
     }
 
-    private void lambda$putSentFile$191(String path, TLObject file, int type, String parent) {
+    private void opex_lambda$putSentFile$191(String path, TLObject file, int type, String parent) {
         SQLitePreparedStatement state = null;
         try {
             String id = Utilities.MD5(path);
@@ -20235,7 +20235,7 @@ public class MessagesStorage extends BaseController {
     }
 
 
-        public void lambda$saveStoryAlbumsCache$292(long r6, java.util.List<org.telegram.ui.Stories.StoriesController.StoryAlbum> r8) {
+        public void opex_lambda$saveStoryAlbumsCache$292(long r6, java.util.List<org.telegram.ui.Stories.StoriesController.StoryAlbum> r8) {
         /*
             r5 = this;
             java.lang.String r0 = "DELETE FROM profile_stories_albums WHERE dialog_id = "
@@ -20304,17 +20304,17 @@ public class MessagesStorage extends BaseController {
     }
 
 
-        public /* synthetic */ void lambda$deleteAllReactionsFromChat$100(SparseArray sparseArray, long j) {
+        public /* synthetic */ void opex_lambda$deleteAllReactionsFromChat$100(SparseArray sparseArray, long j) {
         if (sparseArray.size() != 0) {
             int min = Math.min(sparseArray.size(), 100);
             for (int i = 0; i < min; i++) {
-                getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.didUpdateReactions, Long.valueOf(j), Integer.valueOf(sparseArray.keyAt(i)), (TLRPC.TL_messageReactions) sparseArray.valueAt(i));
+                getNotificationCenter().opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.didUpdateReactions, Long.valueOf(j), Integer.valueOf(sparseArray.keyAt(i)), (TLRPC.TL_messageReactions) sparseArray.valueAt(i));
             }
         }
     }
 
 
-        public /* synthetic */ void lambda$createPendingTask$16(long j, NativeByteBuffer nativeByteBuffer) {
+        public /* synthetic */ void opex_lambda$createPendingTask$16(long j, NativeByteBuffer nativeByteBuffer) {
         try {
             try {
                 SQLitePreparedStatement executeFast = this.database.executeFast("REPLACE INTO pending_tasks VALUES(?, ?)");
@@ -20331,19 +20331,19 @@ public class MessagesStorage extends BaseController {
     }
 
 
-        public /* synthetic */ void lambda$overwriteChannel$210(long j, TLRPC.TL_updates_channelDifferenceTooLong tL_updates_channelDifferenceTooLong) {
-        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.removeAllMessagesFromDialog, Long.valueOf(j), Boolean.TRUE, tL_updates_channelDifferenceTooLong);
+        public /* synthetic */ void opex_lambda$overwriteChannel$210(long j, TLRPC.TL_updates_channelDifferenceTooLong tL_updates_channelDifferenceTooLong) {
+        getNotificationCenter().opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.removeAllMessagesFromDialog, Long.valueOf(j), Boolean.TRUE, tL_updates_channelDifferenceTooLong);
     }
 
 
-        public /* synthetic */ void lambda$saveDialogFilter$91(MessagesController.DialogFilter dialogFilter, boolean z, boolean z2) {
+        public /* synthetic */ void opex_lambda$saveDialogFilter$91(MessagesController.DialogFilter dialogFilter, boolean z, boolean z2) {
         saveDialogFilterInternal(dialogFilter, z, z2);
         calcUnreadCounters(false);
         AndroidUtilities.runOnUIThread(new et1(this, (byte) 15));
     }
 
 
-        public void lambda$putUsersAndChats$202(List<TLRPC.User> list, List<TLRPC.Chat> list2, boolean z) {
+        public void opex_lambda$putUsersAndChats$202(List<TLRPC.User> list, List<TLRPC.Chat> list2, boolean z) {
         try {
             if (z) {
                 try {
@@ -20374,7 +20374,7 @@ public class MessagesStorage extends BaseController {
     }
 
 
-        public /* synthetic */ void lambda$updateMessagePollResults$118(long r27, org.telegram.tgnet.TLRPC.Poll r29, org.telegram.tgnet.TLRPC.PollResults r30) {
+        public /* synthetic */ void opex_lambda$updateMessagePollResults$118(long r27, org.telegram.tgnet.TLRPC.Poll r29, org.telegram.tgnet.TLRPC.PollResults r30) {
         /*
             Method dump skipped, instructions count: 887
             To view this dump add '--comments-level debug' option
@@ -20383,7 +20383,7 @@ public class MessagesStorage extends BaseController {
     }
 
 
-        public /* synthetic */ void lambda$isDialogHasTopMessage$196(long r6, java.lang.Runnable r8) {
+        public /* synthetic */ void opex_lambda$isDialogHasTopMessage$196(long r6, java.lang.Runnable r8) {
         /*
             r5 = this;
             java.lang.String r0 = "SELECT last_mid FROM dialogs WHERE did = "
@@ -20425,7 +20425,7 @@ public class MessagesStorage extends BaseController {
     }
 
 
-        public /* synthetic */ void lambda$saveSecretParams$13(int i, int i2, byte[] bArr) {
+        public /* synthetic */ void opex_lambda$saveSecretParams$13(int i, int i2, byte[] bArr) {
         try {
             SQLitePreparedStatement executeFast = this.database.executeFast("UPDATE params SET lsv = ?, sg = ?, pbytes = ? WHERE id = 1");
             executeFast.bindInteger(1, i);
@@ -20444,12 +20444,12 @@ public class MessagesStorage extends BaseController {
     }
 
 
-        public static /* synthetic */ void lambda$getWallpapers$97(ArrayList arrayList) {
-        NotificationCenter.getGlobalInstance().lambda$postNotificationNameOnUIThread$1(NotificationCenter.wallpapersDidLoad, arrayList);
+        public static /* synthetic */ void opex_lambda$getWallpapers$97(ArrayList arrayList) {
+        NotificationCenter.getGlobalInstance().opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.wallpapersDidLoad, arrayList);
     }
 
 
-        public /* synthetic */ void lambda$getUnreadMention$177(long j, long j2, IntCallback intCallback) {
+        public /* synthetic */ void opex_lambda$getUnreadMention$177(long j, long j2, IntCallback intCallback) {
         SQLiteCursor queryFinalized;
         SQLiteCursor sQLiteCursor = null;
         try {
@@ -20482,7 +20482,7 @@ public class MessagesStorage extends BaseController {
     }
 
 
-        public /* synthetic */ void lambda$putCachedPhoneBook$170(java.util.HashMap r12, boolean r13) {
+        public /* synthetic */ void opex_lambda$putCachedPhoneBook$170(java.util.HashMap r12, boolean r13) {
         /*
             Method dump skipped, instructions count: 336
             To view this dump add '--comments-level debug' option
@@ -20491,7 +20491,7 @@ public class MessagesStorage extends BaseController {
     }
 
 
-        public /* synthetic */ void lambda$updateNewsFeedState$53(int r5, org.telegram.tgnet.tl.TL_feed.FeedPosition r6, org.telegram.tgnet.tl.TL_feed.FeedPosition r7) {
+        public /* synthetic */ void opex_lambda$updateNewsFeedState$53(int r5, org.telegram.tgnet.tl.TL_feed.FeedPosition r6, org.telegram.tgnet.tl.TL_feed.FeedPosition r7) {
         /*
             r4 = this;
             r0 = 0
@@ -20606,7 +20606,7 @@ public class MessagesStorage extends BaseController {
     }
 
 
-        public /* synthetic */ void lambda$updateMessageCustomParams$130(TLRPC.Message message, long j) {
+        public /* synthetic */ void opex_lambda$updateMessageCustomParams$130(TLRPC.Message message, long j) {
         SQLitePreparedStatement sQLitePreparedStatement = null;
         try {
             this.database.beginTransaction();
@@ -20682,17 +20682,17 @@ public class MessagesStorage extends BaseController {
     }
 
 
-        public /* synthetic */ void lambda$loadPendingTasks$27(long j, TLRPC.InputPeer inputPeer, long j2) {
+        public /* synthetic */ void opex_lambda$loadPendingTasks$27(long j, TLRPC.InputPeer inputPeer, long j2) {
         getMessagesController().markDialogAsUnread(j, inputPeer, j2);
     }
 
 
-        public /* synthetic */ void lambda$loadPendingTasks$20(TLRPC.Dialog dialog, TLRPC.InputPeer inputPeer, long j) {
+        public /* synthetic */ void opex_lambda$loadPendingTasks$20(TLRPC.Dialog dialog, TLRPC.InputPeer inputPeer, long j) {
         getMessagesController().checkLastDialogMessage(dialog, inputPeer, j);
     }
 
 
-        public /* synthetic */ void lambda$prewarmForDeferredIndex$5(java.io.File r6, long r7) {
+        public /* synthetic */ void opex_lambda$prewarmForDeferredIndex$5(java.io.File r6, long r7) {
         /*
             r5 = this;
             long r0 = android.os.SystemClock.elapsedRealtime()
@@ -20774,7 +20774,7 @@ public class MessagesStorage extends BaseController {
     }
 
 
-        public /* synthetic */ void lambda$replaceMessageIfExists$255(org.telegram.tgnet.TLRPC.Message r27, boolean r28, java.util.ArrayList r29, java.util.ArrayList r30) {
+        public /* synthetic */ void opex_lambda$replaceMessageIfExists$255(org.telegram.tgnet.TLRPC.Message r27, boolean r28, java.util.ArrayList r29, java.util.ArrayList r30) {
         /*
             Method dump skipped, instructions count: 853
             To view this dump add '--comments-level debug' option
@@ -20783,7 +20783,7 @@ public class MessagesStorage extends BaseController {
     }
 
 
-        public static /* synthetic */ int lambda$getMessagesInternal$180(TLRPC.Message message, TLRPC.Message message2) {
+        public static /* synthetic */ int opex_lambda$getMessagesInternal$180(TLRPC.Message message, TLRPC.Message message2) {
         int i;
         int i2;
         int i3;
@@ -20836,12 +20836,12 @@ public class MessagesStorage extends BaseController {
     }
 
 
-        public static /* synthetic */ void lambda$deleteLocalVoiceTranscriptions$128(Utilities.Callback callback, int i) {
+        public static /* synthetic */ void opex_lambda$deleteLocalVoiceTranscriptions$128(Utilities.Callback callback, int i) {
         callback.run(Integer.valueOf(i));
     }
 
 
-        public /* synthetic */ void lambda$removeOnchainOfferIntents$51(String str) {
+        public /* synthetic */ void opex_lambda$removeOnchainOfferIntents$51(String str) {
         SQLitePreparedStatement sQLitePreparedStatement = null;
         try {
             try {
@@ -20864,13 +20864,13 @@ public class MessagesStorage extends BaseController {
     }
 
 
-        public static /* synthetic */ void lambda$getMessages$182(Timer.Task task, Runnable runnable) {
+        public static /* synthetic */ void opex_lambda$getMessages$182(Timer.Task task, Runnable runnable) {
         Timer.done(task);
         runnable.run();
     }
 
 
-        public void lambda$markMessagesAsRead$240(org.telegram.messenger.support.LongSparseIntArray r19, org.telegram.messenger.support.LongSparseIntArray r20, android.util.SparseIntArray r21) {
+        public void opex_lambda$markMessagesAsRead$240(org.telegram.messenger.support.LongSparseIntArray r19, org.telegram.messenger.support.LongSparseIntArray r20, android.util.SparseIntArray r21) {
         /*
             Method dump skipped, instructions count: 286
             To view this dump add '--comments-level debug' option
@@ -20879,7 +20879,7 @@ public class MessagesStorage extends BaseController {
     }
 
 
-        public /* synthetic */ void lambda$putEncryptedChat$199(org.telegram.tgnet.TLRPC.EncryptedChat r17, org.telegram.tgnet.TLRPC.User r18, org.telegram.tgnet.TLRPC.Dialog r19) {
+        public /* synthetic */ void opex_lambda$putEncryptedChat$199(org.telegram.tgnet.TLRPC.EncryptedChat r17, org.telegram.tgnet.TLRPC.User r18, org.telegram.tgnet.TLRPC.Dialog r19) {
         /*
             Method dump skipped, instructions count: 413
             To view this dump add '--comments-level debug' option
@@ -20888,7 +20888,7 @@ public class MessagesStorage extends BaseController {
     }
 
 
-        public /* synthetic */ void lambda$putChannelViews$212(org.telegram.ui.Opexgram.m33 r24, org.telegram.ui.Opexgram.m33 r25, org.telegram.ui.Opexgram.m33 r26, boolean r27) {
+        public /* synthetic */ void opex_lambda$putChannelViews$212(org.telegram.ui.Opexgram.m33 r24, org.telegram.ui.Opexgram.m33 r25, org.telegram.ui.Opexgram.m33 r26, boolean r27) {
         /*
             Method dump skipped, instructions count: 626
             To view this dump add '--comments-level debug' option
@@ -20897,7 +20897,7 @@ public class MessagesStorage extends BaseController {
     }
 
 
-        public void lambda$deleteDialogFilter$89(MessagesController.DialogFilter dialogFilter) {
+        public void opex_lambda$deleteDialogFilter$89(MessagesController.DialogFilter dialogFilter) {
         try {
             this.dialogFilters.remove(dialogFilter);
             this.dialogFiltersMap.remove(dialogFilter.id);
@@ -20911,7 +20911,7 @@ public class MessagesStorage extends BaseController {
     }
 
 
-        public /* synthetic */ void lambda$putDialogs$276(TLRPC.messages_Dialogs messages_dialogs, int i) {
+        public /* synthetic */ void opex_lambda$putDialogs$276(TLRPC.messages_Dialogs messages_dialogs, int i) {
         putDialogsInternal(messages_dialogs, i);
         try {
             loadUnreadMessages();
@@ -20921,13 +20921,13 @@ public class MessagesStorage extends BaseController {
     }
 
 
-        public /* synthetic */ void lambda$deleteUserChatHistory$102(ArrayList arrayList, long j, ArrayList arrayList2) {
+        public /* synthetic */ void opex_lambda$deleteUserChatHistory$102(ArrayList arrayList, long j, ArrayList arrayList2) {
         getFileLoader().cancelLoadFiles(arrayList);
         getMessagesController().markDialogMessageAsDeleted(j, arrayList2);
     }
 
 
-        public /* synthetic */ void lambda$markMessageAsSendError$230(int i, TLRPC.Message message) {
+        public /* synthetic */ void opex_lambda$markMessageAsSendError$230(int i, TLRPC.Message message) {
         try {
             long j = message.id;
             if (MessageObject.isQuickReply(message)) {
@@ -20962,7 +20962,7 @@ public class MessagesStorage extends BaseController {
     }
 
 
-        public /* synthetic */ void lambda$containsLocalDialog$200(long r5, java.lang.Boolean[] r7, java.util.concurrent.CountDownLatch r8) {
+        public /* synthetic */ void opex_lambda$containsLocalDialog$200(long r5, java.lang.Boolean[] r7, java.util.concurrent.CountDownLatch r8) {
         /*
             r4 = this;
             java.lang.String r0 = "SELECT date FROM dialogs WHERE did = "
@@ -20999,12 +20999,12 @@ public class MessagesStorage extends BaseController {
     }
 
 
-        public /* synthetic */ void lambda$broadcastScheduledMessagesChange$243(Long l, int i) {
-        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.scheduledMessagesUpdated, l, Integer.valueOf(i), Boolean.TRUE);
+        public /* synthetic */ void opex_lambda$broadcastScheduledMessagesChange$243(Long l, int i) {
+        getNotificationCenter().opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.scheduledMessagesUpdated, l, Integer.valueOf(i), Boolean.TRUE);
     }
 
 
-        public /* synthetic */ void lambda$updateEncryptedChatSeq$192(TLRPC.EncryptedChat encryptedChat, boolean z) {
+        public /* synthetic */ void opex_lambda$updateEncryptedChatSeq$192(TLRPC.EncryptedChat encryptedChat, boolean z) {
         SQLitePreparedStatement sQLitePreparedStatement = null;
         try {
             try {
@@ -21038,7 +21038,7 @@ public class MessagesStorage extends BaseController {
     }
 
 
-        public /* synthetic */ void lambda$onReactionsUpdate$124(TLRPC.TL_messageReactions tL_messageReactions, TLRPC.TL_messageReactions tL_messageReactions2, long j) {
+        public /* synthetic */ void opex_lambda$onReactionsUpdate$124(TLRPC.TL_messageReactions tL_messageReactions, TLRPC.TL_messageReactions tL_messageReactions2, long j) {
         m33 m33Var = new m33();
         m33 m33Var2 = new m33();
         if (tL_messageReactions != null && tL_messageReactions.results != null && tL_messageReactions.reactions_as_tags) {
@@ -21077,7 +21077,7 @@ public class MessagesStorage extends BaseController {
     }
 
 
-        public /* synthetic */ void lambda$getChannelPtsSync$280(long r5, java.lang.Integer[] r7, java.util.concurrent.CountDownLatch r8) {
+        public /* synthetic */ void opex_lambda$getChannelPtsSync$280(long r5, java.lang.Integer[] r7, java.util.concurrent.CountDownLatch r8) {
         /*
             r4 = this;
             java.lang.String r0 = "SELECT pts FROM dialogs WHERE did = "
@@ -21122,12 +21122,12 @@ public class MessagesStorage extends BaseController {
     }
 
 
-        public void lambda$updateUsers$236(ArrayList<TLRPC.User> arrayList, boolean z, boolean z2) {
+        public void opex_lambda$updateUsers$236(ArrayList<TLRPC.User> arrayList, boolean z, boolean z2) {
         updateUsersInternal(arrayList, z, z2);
     }
 
 
-        public /* synthetic */ void lambda$putGiftChatThemes$288(List list) {
+        public /* synthetic */ void opex_lambda$putGiftChatThemes$288(List list) {
         SQLitePreparedStatement sQLitePreparedStatement = null;
         try {
             try {
@@ -21168,7 +21168,7 @@ public class MessagesStorage extends BaseController {
     }
 
 
-        public /* synthetic */ void lambda$getBotCache$147(int r5, java.lang.String r6, org.telegram.tgnet.RequestDelegate r7) {
+        public /* synthetic */ void opex_lambda$getBotCache$147(int r5, java.lang.String r6, org.telegram.tgnet.RequestDelegate r7) {
         /*
             r4 = this;
             java.lang.String r0 = "DELETE FROM botcache WHERE date < "
@@ -21265,7 +21265,7 @@ public class MessagesStorage extends BaseController {
     }
 
 
-        public /* synthetic */ void lambda$getEncryptedChat$198(long j, ArrayList arrayList, CountDownLatch countDownLatch) {
+        public /* synthetic */ void opex_lambda$getEncryptedChat$198(long j, ArrayList arrayList, CountDownLatch countDownLatch) {
         try {
             try {
                 ArrayList<Long> arrayList2 = new ArrayList<>();
@@ -21288,7 +21288,7 @@ public class MessagesStorage extends BaseController {
     }
 
 
-        public static /* synthetic */ void lambda$updateWidgets$186(ArrayList arrayList) {
+        public static /* synthetic */ void opex_lambda$updateWidgets$186(ArrayList arrayList) {
         AppWidgetManager appWidgetManager = AppWidgetManager.getInstance(ApplicationLoader.applicationContext);
         for (int i = 0; i < arrayList.size(); i++) {
             appWidgetManager.notifyAppWidgetViewDataChanged(((Integer) arrayList.get(i)).intValue(), R.id.list_view);
@@ -21296,7 +21296,7 @@ public class MessagesStorage extends BaseController {
     }
 
 
-        public static /* synthetic */ int lambda$localSearch$283(DialogsSearchAdapter.DialogSearchResult dialogSearchResult, DialogsSearchAdapter.DialogSearchResult dialogSearchResult2) {
+        public static /* synthetic */ int opex_lambda$localSearch$283(DialogsSearchAdapter.DialogSearchResult dialogSearchResult, DialogsSearchAdapter.DialogSearchResult dialogSearchResult2) {
         int i = dialogSearchResult.date;
         int i2 = dialogSearchResult2.date;
         if (i < i2) {
@@ -21306,7 +21306,7 @@ public class MessagesStorage extends BaseController {
     }
 
 
-        public /* synthetic */ void lambda$updateTopicsWithReadMessages$76(HashMap hashMap) {
+        public /* synthetic */ void opex_lambda$updateTopicsWithReadMessages$76(HashMap hashMap) {
         for (Object key : hashMap.keySet()) {
             TopicKey topicKey = (TopicKey) key;
             Integer num = (Integer) hashMap.get(topicKey);
@@ -21322,7 +21322,7 @@ public class MessagesStorage extends BaseController {
     }
 
 
-        public static /* synthetic */ int lambda$loadDialogFilters$83(MessagesController.DialogFilter dialogFilter, MessagesController.DialogFilter dialogFilter2) {
+        public static /* synthetic */ int opex_lambda$loadDialogFilters$83(MessagesController.DialogFilter dialogFilter, MessagesController.DialogFilter dialogFilter2) {
         int i = dialogFilter.order;
         int i2 = dialogFilter2.order;
         if (i > i2) {
@@ -21332,7 +21332,7 @@ public class MessagesStorage extends BaseController {
     }
 
 
-        public /* synthetic */ void lambda$getNewsFeedCache$55(int i, Utilities.Callback callback) {
+        public /* synthetic */ void opex_lambda$getNewsFeedCache$55(int i, Utilities.Callback callback) {
         NewsFeedCache newsFeedCache = new NewsFeedCache();
         SQLiteCursor sQLiteCursor = null;
         try {
@@ -21417,7 +21417,7 @@ public class MessagesStorage extends BaseController {
     }
 
 
-        public /* synthetic */ void lambda$getDialogReadMax$279(boolean r6, long r7, java.lang.Integer[] r9, java.util.concurrent.CountDownLatch r10) {
+        public /* synthetic */ void opex_lambda$getDialogReadMax$279(boolean r6, long r7, java.lang.Integer[] r9, java.util.concurrent.CountDownLatch r10) {
         /*
             r5 = this;
             java.lang.String r0 = "SELECT last_mid, inbox_max FROM dialogs WHERE did = "
@@ -21478,18 +21478,18 @@ public class MessagesStorage extends BaseController {
     }
 
 
-        public /* synthetic */ void lambda$loadPendingTasks$18(TLRPC.Chat chat, long j) {
+        public /* synthetic */ void opex_lambda$loadPendingTasks$18(TLRPC.Chat chat, long j) {
         getMessagesController().loadUnknownChannel(chat, j);
     }
 
 
-        public /* synthetic */ void lambda$getChatSync$282(TLRPC.Chat[] chatArr, long j, CountDownLatch countDownLatch) {
+        public /* synthetic */ void opex_lambda$getChatSync$282(TLRPC.Chat[] chatArr, long j, CountDownLatch countDownLatch) {
         chatArr[0] = getChat(j);
         countDownLatch.countDown();
     }
 
 
-        public /* synthetic */ void lambda$putStoryPushMessage$44(NotificationsController.StoryNotification storyNotification) {
+        public /* synthetic */ void opex_lambda$putStoryPushMessage$44(NotificationsController.StoryNotification storyNotification) {
         try {
             this.database.executeFast("DELETE FROM story_pushes WHERE uid = " + storyNotification.dialogId).stepThis().dispose();
             SQLitePreparedStatement executeFast = this.database.executeFast("REPLACE INTO story_pushes VALUES(?, ?, ?, ?, ?, ?)");
@@ -21518,12 +21518,12 @@ public class MessagesStorage extends BaseController {
     }
 
 
-        public /* synthetic */ void lambda$loadPendingTasks$35(long j, long j2, TLObject tLObject) {
+        public /* synthetic */ void opex_lambda$loadPendingTasks$35(long j, long j2, TLObject tLObject) {
         getMessagesController().deleteMessages(null, null, null, j, true, 1, false, j2, tLObject, 0);
     }
 
 
-        public static /* synthetic */ int lambda$processLoadedFilterPeersInternal$87(MessagesController.DialogFilter dialogFilter, MessagesController.DialogFilter dialogFilter2) {
+        public static /* synthetic */ int opex_lambda$processLoadedFilterPeersInternal$87(MessagesController.DialogFilter dialogFilter, MessagesController.DialogFilter dialogFilter2) {
         int i = dialogFilter.order;
         int i2 = dialogFilter2.order;
         if (i > i2) {
@@ -21533,7 +21533,7 @@ public class MessagesStorage extends BaseController {
     }
 
 
-        public /* synthetic */ void lambda$updateUserInfo$151(org.telegram.tgnet.TLRPC.UserFull r10, boolean r11) {
+        public /* synthetic */ void opex_lambda$updateUserInfo$151(org.telegram.tgnet.TLRPC.UserFull r10, boolean r11) {
         /*
             r9 = this;
             java.lang.String r0 = "SELECT uid FROM user_settings WHERE uid = "
@@ -21648,7 +21648,7 @@ public class MessagesStorage extends BaseController {
     }
 
 
-        public /* synthetic */ void lambda$updateChatInfo$155(org.telegram.tgnet.TLRPC.ChatFull r13, boolean r14) {
+        public /* synthetic */ void opex_lambda$updateChatInfo$155(org.telegram.tgnet.TLRPC.ChatFull r13, boolean r14) {
         /*
             Method dump skipped, instructions count: 365
             To view this dump add '--comments-level debug' option
@@ -21657,7 +21657,7 @@ public class MessagesStorage extends BaseController {
     }
 
 
-        public /* synthetic */ void lambda$deleteEphemeralMessages$227(m33 m33Var, boolean z) {
+        public /* synthetic */ void opex_lambda$deleteEphemeralMessages$227(m33 m33Var, boolean z) {
         byte b;
         TLRPC.Message messageInternal;
         LongSparseArray<ArrayList<Integer>> messages = new LongSparseArray<>();
@@ -21702,13 +21702,13 @@ public class MessagesStorage extends BaseController {
     }
 
 
-        public /* synthetic */ void lambda$getUserSync$281(TLRPC.User[] userArr, long j, CountDownLatch countDownLatch) {
+        public /* synthetic */ void opex_lambda$getUserSync$281(TLRPC.User[] userArr, long j, CountDownLatch countDownLatch) {
         userArr[0] = getUser(j);
         countDownLatch.countDown();
     }
 
 
-        public /* synthetic */ void lambda$addRecentLocalFile$99(TLRPC.Document document, String str, String str2) {
+        public /* synthetic */ void opex_lambda$addRecentLocalFile$99(TLRPC.Document document, String str, String str2) {
         SQLitePreparedStatement executeFast;
         SQLitePreparedStatement sQLitePreparedStatement = null;
         try {
@@ -21748,7 +21748,7 @@ public class MessagesStorage extends BaseController {
     }
 
 
-    public void lambda$checkIfFolderEmpty$269(int i) {
+    public void opex_lambda$checkIfFolderEmpty$269(int i) {
         SQLiteCursor sQLiteCursor = null;
         try {
             try {
@@ -21784,7 +21784,7 @@ public class MessagesStorage extends BaseController {
     }
 
 
-    public /* synthetic */ void lambda$fullReset$80() {
+    public /* synthetic */ void opex_lambda$fullReset$80() {
         cleanupInternal(true);
         clearLoadingDialogsOffsets();
         openDatabase(1);
@@ -21792,13 +21792,13 @@ public class MessagesStorage extends BaseController {
     }
 
 
-    public /* synthetic */ void lambda$openDatabase$2() {
+    public /* synthetic */ void opex_lambda$openDatabase$2() {
         this.showClearDatabaseAlert = false;
-        NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.onDatabaseOpened, new Object[0]);
+        NotificationCenter.getInstance(this.currentAccount).opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.onDatabaseOpened, new Object[0]);
     }
 
 
-    public /* synthetic */ void lambda$resetAllUnreadCounters$273() {
+    public /* synthetic */ void opex_lambda$resetAllUnreadCounters$273() {
         ArrayList<MessagesController.DialogFilter> arrayList = getMessagesController().dialogFilters;
         int size = arrayList.size();
         for (int i = 0; i < size; i++) {
@@ -21806,11 +21806,11 @@ public class MessagesStorage extends BaseController {
         }
         this.mainUnreadCount = this.pendingMainUnreadCount;
         this.archiveUnreadCount = this.pendingArchiveUnreadCount;
-        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.updateInterfaces, Integer.valueOf(MessagesController.UPDATE_MASK_READ_DIALOG_MESSAGE));
+        getNotificationCenter().opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.updateInterfaces, Integer.valueOf(MessagesController.UPDATE_MASK_READ_DIALOG_MESSAGE));
     }
 
 
-    public /* synthetic */ void lambda$saveDialogFilter$90() {
+    public /* synthetic */ void opex_lambda$saveDialogFilter$90() {
         ArrayList<MessagesController.DialogFilter> arrayList = getMessagesController().dialogFilters;
         int size = arrayList.size();
         for (int i = 0; i < size; i++) {
@@ -21818,11 +21818,11 @@ public class MessagesStorage extends BaseController {
         }
         this.mainUnreadCount = this.pendingMainUnreadCount;
         this.archiveUnreadCount = this.pendingArchiveUnreadCount;
-        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.updateInterfaces, Integer.valueOf(MessagesController.UPDATE_MASK_READ_DIALOG_MESSAGE));
+        getNotificationCenter().opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.updateInterfaces, Integer.valueOf(MessagesController.UPDATE_MASK_READ_DIALOG_MESSAGE));
     }
 
 
-    public /* synthetic */ void lambda$onDatabaseMigrationEnabled$3() {
+    public /* synthetic */ void opex_lambda$onDatabaseMigrationEnabled$3() {
         if (this.deferredIndexRunnable != null || this.deferredIndexPrewarming) {
             return;
         }
@@ -21831,14 +21831,14 @@ public class MessagesStorage extends BaseController {
     }
 
 
-    public /* synthetic */ void lambda$fullReset$79() {
-        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.onDatabaseReset, new Object[0]);
-        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.didClearDatabase, new Object[0]);
+    public /* synthetic */ void opex_lambda$fullReset$79() {
+        getNotificationCenter().opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.onDatabaseReset, new Object[0]);
+        getNotificationCenter().opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.didClearDatabase, new Object[0]);
         getMessagesController().getSavedMessagesController().cleanup();
     }
 
 
-    public /* synthetic */ void lambda$loadDialogFilters$84() {
+    public /* synthetic */ void opex_lambda$loadDialogFilters$84() {
         /*
             Method dump skipped, instructions count: 709
             To view this dump add '--comments-level debug' option
@@ -21847,25 +21847,25 @@ public class MessagesStorage extends BaseController {
     }
 
 
-    public /* synthetic */ void lambda$openDatabase$1() {
+    public /* synthetic */ void opex_lambda$openDatabase$1() {
         if (this.databaseMigrationInProgress) {
             this.databaseMigrationInProgress = false;
-            NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.onDatabaseMigration, Boolean.FALSE);
+            NotificationCenter.getInstance(this.currentAccount).opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.onDatabaseMigration, Boolean.FALSE);
         }
     }
 
 
-    public /* synthetic */ void lambda$new$0() {
+    public /* synthetic */ void opex_lambda$new$0() {
         openDatabase(1);
     }
 
 
-    public /* synthetic */ void lambda$checkSQLException$14() {
-        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.onDatabaseReset, new Object[0]);
+    public /* synthetic */ void opex_lambda$checkSQLException$14() {
+        getNotificationCenter().opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.onDatabaseReset, new Object[0]);
     }
 
 
-    public /* synthetic */ void lambda$clearSentMedia$184() {
+    public /* synthetic */ void opex_lambda$clearSentMedia$184() {
         try {
             this.database.executeFast("DELETE FROM sent_files_v2 WHERE 1").stepThis().dispose();
         } catch (Exception e) {
@@ -21874,19 +21874,19 @@ public class MessagesStorage extends BaseController {
     }
 
 
-    public /* synthetic */ void lambda$debugShowMigrationHint$7() {
+    public /* synthetic */ void opex_lambda$debugShowMigrationHint$7() {
         this.databaseMigrationInProgress = false;
-        NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.onDatabaseMigration, Boolean.FALSE);
+        NotificationCenter.getInstance(this.currentAccount).opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.onDatabaseMigration, Boolean.FALSE);
     }
 
 
-    public /* synthetic */ void lambda$updateDbToLastVersion$9() {
+    public /* synthetic */ void opex_lambda$updateDbToLastVersion$9() {
         this.databaseMigrationInProgress = true;
-        NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.onDatabaseMigration, Boolean.TRUE);
+        NotificationCenter.getInstance(this.currentAccount).opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.onDatabaseMigration, Boolean.TRUE);
     }
 
 
-    public /* synthetic */ void lambda$deleteAllStoryReactionPushMessages$47() {
+    public /* synthetic */ void opex_lambda$deleteAllStoryReactionPushMessages$47() {
         try {
             this.database.executeFast("DELETE FROM unread_push_messages WHERE is_reaction = 2").stepThis().dispose();
         } catch (Exception e) {
@@ -21895,7 +21895,7 @@ public class MessagesStorage extends BaseController {
     }
 
 
-    public /* synthetic */ void lambda$clearWidgetHeights$59() {
+    public /* synthetic */ void opex_lambda$clearWidgetHeights$59() {
         try {
             this.database.executeFast("DELETE FROM widget_heights").stepThis().dispose();
         } catch (Exception e) {
@@ -21905,7 +21905,7 @@ public class MessagesStorage extends BaseController {
     }
 
 
-    public /* synthetic */ void lambda$updateFiltersReadCounter$139() {
+    public /* synthetic */ void opex_lambda$updateFiltersReadCounter$139() {
         ArrayList<MessagesController.DialogFilter> arrayList = getMessagesController().dialogFilters;
         int size = arrayList.size();
         for (int i = 0; i < size; i++) {
@@ -21916,7 +21916,7 @@ public class MessagesStorage extends BaseController {
     }
 
 
-    public /* synthetic */ void lambda$loadUnreadMessages$94() {
+    public /* synthetic */ void opex_lambda$loadUnreadMessages$94() {
         /*
             Method dump skipped, instructions count: 1440
             To view this dump add '--comments-level debug' option
@@ -21925,7 +21925,7 @@ public class MessagesStorage extends BaseController {
     }
 
 
-    public /* synthetic */ void lambda$prewarmForDeferredIndex$4(boolean z) {
+    public /* synthetic */ void opex_lambda$prewarmForDeferredIndex$4(boolean z) {
         this.deferredIndexPrewarming = false;
         if (!z) {
             scheduleDeferredIndexBuild(60000L);
@@ -21936,7 +21936,7 @@ public class MessagesStorage extends BaseController {
     }
 
 
-    public /* synthetic */ void lambda$loadPendingTasks$39() {
+    public /* synthetic */ void opex_lambda$loadPendingTasks$39() {
         /*
             Method dump skipped, instructions count: 976
             To view this dump add '--comments-level debug' option
@@ -21945,12 +21945,12 @@ public class MessagesStorage extends BaseController {
     }
 
 
-    public /* synthetic */ void lambda$updateMutedDialogsFiltersCounters$42() {
+    public /* synthetic */ void opex_lambda$updateMutedDialogsFiltersCounters$42() {
         resetAllUnreadCounters(true);
     }
 
 
-    public /* synthetic */ void lambda$fixNotificationSettings$15() {
+    public /* synthetic */ void opex_lambda$fixNotificationSettings$15() {
         try {
             m33 m33Var = new m33();
             Map<String, ?> all = MessagesController.getNotificationsSettings(this.currentAccount).getAll();
@@ -21995,7 +21995,7 @@ public class MessagesStorage extends BaseController {
     }
 
 
-    public /* synthetic */ void lambda$getContacts$172() {
+    public /* synthetic */ void opex_lambda$getContacts$172() {
         /*
             r11 = this;
             java.util.ArrayList r0 = new java.util.ArrayList
@@ -22072,7 +22072,7 @@ public class MessagesStorage extends BaseController {
     }
 
 
-    public /* synthetic */ void lambda$getCachedPhoneBook$171(boolean r25) {
+    public /* synthetic */ void opex_lambda$getCachedPhoneBook$171(boolean r25) {
         /*
             Method dump skipped, instructions count: 542
             To view this dump add '--comments-level debug' option
@@ -22081,12 +22081,12 @@ public class MessagesStorage extends BaseController {
     }
 
 
-    public /* synthetic */ void lambda$broadcastQuickRepliesMessagesChange$244() {
-        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.quickRepliesUpdated, new Object[0]);
+    public /* synthetic */ void opex_lambda$broadcastQuickRepliesMessagesChange$244() {
+        getNotificationCenter().opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.quickRepliesUpdated, new Object[0]);
     }
 
 
-    public /* synthetic */ void lambda$deleteAllStoryPushMessages$46() {
+    public /* synthetic */ void opex_lambda$deleteAllStoryPushMessages$46() {
         try {
             this.database.executeFast("DELETE FROM story_pushes").stepThis().dispose();
         } catch (Exception e) {
@@ -22095,13 +22095,13 @@ public class MessagesStorage extends BaseController {
     }
 
 
-    public /* synthetic */ void lambda$updateDbToLastVersion$10() {
+    public /* synthetic */ void opex_lambda$updateDbToLastVersion$10() {
         this.databaseMigrationInProgress = false;
-        NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.onDatabaseMigration, Boolean.FALSE);
+        NotificationCenter.getInstance(this.currentAccount).opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.onDatabaseMigration, Boolean.FALSE);
     }
 
 
-    public /* synthetic */ void lambda$getWallpapers$98() {
+    public /* synthetic */ void opex_lambda$getWallpapers$98() {
         SQLiteCursor sQLiteCursor = null;
         try {
             try {
@@ -22134,23 +22134,23 @@ public class MessagesStorage extends BaseController {
     }
 
 
-    public /* synthetic */ void lambda$cleanup$11() {
+    public /* synthetic */ void opex_lambda$cleanup$11() {
         getMessagesController().getDifference();
     }
 
-    public /* synthetic */ void lambda$deleteDialog$106() {
+    public /* synthetic */ void opex_lambda$deleteDialog$106() {
         getNotificationCenter().postNotificationName(NotificationCenter.needReloadRecentDialogsSearch);
     }
 
-    public /* synthetic */ void lambda$updateChatParticipants$141(TLRPC.ChatFull chatFull) {
+    public /* synthetic */ void opex_lambda$updateChatParticipants$141(TLRPC.ChatFull chatFull) {
         getNotificationCenter().postNotificationName(NotificationCenter.chatInfoDidLoad, chatFull, 0, false, false);
     }
 
-    public /* synthetic */ void lambda$updateChatInfo$160(TLRPC.ChatFull chatFull) {
+    public /* synthetic */ void opex_lambda$updateChatInfo$160(TLRPC.ChatFull chatFull) {
         getNotificationCenter().postNotificationName(NotificationCenter.chatInfoDidLoad, chatFull, 0, false, false);
     }
 
-    public /* synthetic */ void lambda$putWebPages$209(m33 webPages) {
+    public /* synthetic */ void opex_lambda$putWebPages$209(m33 webPages) {
         SQLiteCursor cursor = null;
         SQLitePreparedStatement state = null;
         SQLitePreparedStatement state2 = null;
@@ -22248,13 +22248,13 @@ public class MessagesStorage extends BaseController {
         }
     }
 
-    public /* synthetic */ void lambda$deleteEphemeralMessages$226(m33 replacements) {
+    public /* synthetic */ void opex_lambda$deleteEphemeralMessages$226(m33 replacements) {
         for (int i = 0, count = replacements.m(); i < count; i++) {
             getNotificationCenter().postNotificationName(NotificationCenter.replaceMessagesObjects, replacements.j(i), replacements.n(i));
         }
     }
 
-    public /* synthetic */ void lambda$markMessagesAsDeletedInternal$246(m33 deleted) {
+    public /* synthetic */ void opex_lambda$markMessagesAsDeletedInternal$246(m33 deleted) {
         SavedMessagesController controller = getMessagesController().getSavedMessagesController();
         int count = deleted.m();
         LongSparseArray<ArrayList<Integer>> messageIds = new LongSparseArray<>(count);
@@ -22264,7 +22264,7 @@ public class MessagesStorage extends BaseController {
         controller.updateDeleted(messageIds);
     }
 
-    public /* synthetic */ void lambda$getDialogs$260(m33 draftFolders) {
+    public /* synthetic */ void opex_lambda$getDialogs$260(m33 draftFolders) {
         MediaDataController controller = getMediaDataController();
         controller.clearDraftsFolderIds();
         if (draftFolders != null) {
@@ -22274,7 +22274,7 @@ public class MessagesStorage extends BaseController {
         }
     }
 
-    public /* synthetic */ void lambda$cleanup$12(boolean z) {
+    public /* synthetic */ void opex_lambda$cleanup$12(boolean z) {
         cleanupInternal(true);
         openDatabase(1);
         if (z) {
@@ -22283,7 +22283,7 @@ public class MessagesStorage extends BaseController {
     }
 
 
-    public /* synthetic */ void lambda$clearLocalDatabase$61() {
+    public /* synthetic */ void opex_lambda$clearLocalDatabase$61() {
         /*
             Method dump skipped, instructions count: 1330
             To view this dump add '--comments-level debug' option
@@ -22292,36 +22292,36 @@ public class MessagesStorage extends BaseController {
     }
 
 
-    public /* synthetic */ void lambda$reset$78() {
+    public /* synthetic */ void opex_lambda$reset$78() {
         for (int i = 0; i < 2; i++) {
             getUserConfig().setDialogsLoadOffset(i, 0, 0, 0L, 0L, 0L, 0L);
             getUserConfig().setTotalDialogsCount(i, 0);
         }
         getUserConfig().clearFilters();
         getUserConfig().clearPinnedDialogsLoaded();
-        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.didClearDatabase, new Object[0]);
+        getNotificationCenter().opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.didClearDatabase, new Object[0]);
         getMediaDataController().loadAttachMenuBots(false, true);
-        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.onDatabaseReset, new Object[0]);
+        getNotificationCenter().opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.onDatabaseReset, new Object[0]);
         getMessagesController().getStoriesController().cleanup();
     }
 
 
-    public /* synthetic */ void lambda$clearLocalDatabase$60() {
+    public /* synthetic */ void opex_lambda$clearLocalDatabase$60() {
         getMessagesController().getSavedMessagesController().cleanup();
     }
 
 
-    public /* synthetic */ void lambda$putMessagesInternal$217(int i) {
+    public /* synthetic */ void opex_lambda$putMessagesInternal$217(int i) {
         getDownloadController().newDownloadObjectsAvailable(i);
     }
 
 
-    public /* synthetic */ void lambda$createOrEditTopic$220(long j, TLRPC.TL_forumTopic tL_forumTopic) {
+    public /* synthetic */ void opex_lambda$createOrEditTopic$220(long j, TLRPC.TL_forumTopic tL_forumTopic) {
         getMessagesController().getTopicsController().onTopicCreated(j, tL_forumTopic, false);
     }
 
 
-    public /* synthetic */ void lambda$putChannelAdmins$144(long j, m33 m33Var) {
+    public /* synthetic */ void opex_lambda$putChannelAdmins$144(long j, m33 m33Var) {
         SQLitePreparedStatement sQLitePreparedStatement = null;
         try {
             try {
@@ -22373,7 +22373,7 @@ public class MessagesStorage extends BaseController {
     }
 
 
-    public /* synthetic */ void lambda$clearWidgetDialogs$188(int i) {
+    public /* synthetic */ void opex_lambda$clearWidgetDialogs$188(int i) {
         try {
             this.database.executeFast("DELETE FROM shortcut_widget WHERE id = " + i).stepThis().dispose();
         } catch (Exception e) {
@@ -22382,12 +22382,12 @@ public class MessagesStorage extends BaseController {
     }
 
 
-    public /* synthetic */ void lambda$updateUserInfoContactBlocked$152(long j, TL_account.RequirementToContact requirementToContact) {
+    public /* synthetic */ void opex_lambda$updateUserInfoContactBlocked$152(long j, TL_account.RequirementToContact requirementToContact) {
         updateUserInfoContactBlockedInternal(j, requirementToContact);
     }
 
 
-    public /* synthetic */ void lambda$clearDownloadQueue$205(int i) {
+    public /* synthetic */ void opex_lambda$clearDownloadQueue$205(int i) {
         try {
             SQLiteDatabase sQLiteDatabase = this.database;
             if (i == 0) {
@@ -22402,11 +22402,11 @@ public class MessagesStorage extends BaseController {
     }
 
 
-    public /* synthetic */ void lambda$getDownloadQueue$206(int type, ArrayList<DownloadObject> objects) {
+    public /* synthetic */ void opex_lambda$getDownloadQueue$206(int type, ArrayList<DownloadObject> objects) {
         getDownloadController().processDownloadObjects(type, objects);
     }
 
-    public /* synthetic */ void lambda$putWallpapers$95(int action, ArrayList<TLRPC.WallPaper> wallPapers) {
+    public /* synthetic */ void opex_lambda$putWallpapers$95(int action, ArrayList<TLRPC.WallPaper> wallPapers) {
         SQLitePreparedStatement state = null;
         try {
             if (action == 1) {
@@ -22453,7 +22453,7 @@ public class MessagesStorage extends BaseController {
         }
     }
 
-    public /* synthetic */ void lambda$putWidgetDialogs$187(int widgetId, ArrayList<TopicKey> dids) {
+    public /* synthetic */ void opex_lambda$putWidgetDialogs$187(int widgetId, ArrayList<TopicKey> dids) {
         try {
             database.beginTransaction();
             database.executeFast("DELETE FROM shortcut_widget WHERE id = " + widgetId).stepThis().dispose();
@@ -22481,7 +22481,7 @@ public class MessagesStorage extends BaseController {
         }
     }
 
-    public /* synthetic */ void lambda$saveDialogFilterCache$262(int filterId, ArrayList<Pair<Long, Integer>> dialogDates) {
+    public /* synthetic */ void opex_lambda$saveDialogFilterCache$262(int filterId, ArrayList<Pair<Long, Integer>> dialogDates) {
         SQLitePreparedStatement state = null;
         try {
             database.beginTransaction();
@@ -22507,7 +22507,7 @@ public class MessagesStorage extends BaseController {
         }
     }
 
-    public /* synthetic */ void lambda$unpinAllDialogsExceptNew$270(ArrayList<Long> dids, int folderId) {
+    public /* synthetic */ void opex_lambda$unpinAllDialogsExceptNew$270(ArrayList<Long> dids, int folderId) {
         SQLiteCursor cursor = null;
         SQLitePreparedStatement state = null;
         try {
@@ -22546,17 +22546,17 @@ public class MessagesStorage extends BaseController {
         }
     }
 
-    public /* synthetic */ void lambda$getDownloadQueue$207(int i) {
+    public /* synthetic */ void opex_lambda$getDownloadQueue$207(int i) {
         getDownloadQueueInternal(i);
     }
 
 
-    public /* synthetic */ void lambda$checkIfFolderEmptyInternal$268(int i) {
+    public /* synthetic */ void opex_lambda$checkIfFolderEmptyInternal$268(int i) {
         getMessagesController().onFolderEmpty(i);
     }
 
 
-    public /* synthetic */ void lambda$readAllDialogs$82(int r12) {
+    public /* synthetic */ void opex_lambda$readAllDialogs$82(int r12) {
         /*
             Method dump skipped, instructions count: 285
             To view this dump add '--comments-level debug' option
@@ -22565,7 +22565,7 @@ public class MessagesStorage extends BaseController {
     }
 
 
-    public /* synthetic */ void lambda$getUnsentMessages$173(int r23) {
+    public /* synthetic */ void opex_lambda$getUnsentMessages$173(int r23) {
         /*
             Method dump skipped, instructions count: 1128
             To view this dump add '--comments-level debug' option
@@ -22575,35 +22575,35 @@ public class MessagesStorage extends BaseController {
 
 
 public static void H3(org.telegram.messenger.MessagesStorage p0, org.telegram.messenger.support.LongSparseIntArray p1, org.telegram.messenger.support.LongSparseIntArray p2, org.telegram.ui.Opexgram.m33 p3, org.telegram.messenger.support.LongSparseIntArray p4) {
-        p0.lambda$updateDialogsWithReadMessages$140(p1, p2, p3, p4);
+        p0.opex_lambda$updateDialogsWithReadMessages$140(p1, p2, p3, p4);
     }
 
 
 public static void A3(org.telegram.messenger.MessagesStorage p0, java.util.ArrayList p1, java.util.ArrayList p2, java.util.ArrayList p3, org.telegram.ui.Opexgram.m33 p4) {
-        p0.lambda$readAllDialogs$81(p1, p2, p3, p4);
+        p0.opex_lambda$readAllDialogs$81(p1, p2, p3, p4);
     }
 
 
 public static void x1(org.telegram.messenger.MessagesStorage p0, org.telegram.tgnet.TLRPC.User p1, boolean p2, int p3) {
-        p0.lambda$loadUserInfo$150(p1, p2, p3);
+        p0.opex_lambda$loadUserInfo$150(p1, p2, p3);
     }
 
 
     public static void s0(Utilities.Callback4 p0, ArrayList p1, ArrayList p2, ArrayList p3, ArrayList p4) {
-        lambda$searchSavedByTag$119(p0, p1, p2, p3, p4);
+        opex_lambda$searchSavedByTag$119(p0, p1, p2, p3, p4);
     }
 
-    private static /* synthetic */ void lambda$searchSavedByTag$119(Utilities.Callback4 callback, ArrayList messageObjects, ArrayList users, ArrayList chats, ArrayList animatedEmoji) {
+    private static /* synthetic */ void opex_lambda$searchSavedByTag$119(Utilities.Callback4 callback, ArrayList messageObjects, ArrayList users, ArrayList chats, ArrayList animatedEmoji) {
         callback.run(messageObjects, users, chats, animatedEmoji);
     }
 
 
-    public /* synthetic */ void lambda$updateDialogsWithReadMessages$140(LongSparseIntArray longSparseIntArray, LongSparseIntArray longSparseIntArray2, m33 m33Var, LongSparseIntArray longSparseIntArray3) {
+    public /* synthetic */ void opex_lambda$updateDialogsWithReadMessages$140(LongSparseIntArray longSparseIntArray, LongSparseIntArray longSparseIntArray2, m33 m33Var, LongSparseIntArray longSparseIntArray3) {
         updateDialogsWithReadMessagesInternal(null, longSparseIntArray, longSparseIntArray2, m33Var, longSparseIntArray3);
     }
 
 
-    public /* synthetic */ void lambda$readAllDialogs$81(ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, m33 m33Var) {
+    public /* synthetic */ void opex_lambda$readAllDialogs$81(ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, m33 m33Var) {
         MessagesStorage messagesStorage;
         getMessagesController().putUsers(arrayList, true);
         getMessagesController().putChats(arrayList2, true);
@@ -22629,7 +22629,7 @@ public static void x1(org.telegram.messenger.MessagesStorage p0, org.telegram.tg
     }
 
 
-    public /* synthetic */ void lambda$loadUserInfo$150(org.telegram.tgnet.TLRPC.User r19, boolean r20, int r21) {
+    public /* synthetic */ void opex_lambda$loadUserInfo$150(org.telegram.tgnet.TLRPC.User r19, boolean r20, int r21) {
         /*
             Method dump skipped, instructions count: 654
             To view this dump add '--comments-level debug' option
@@ -22638,17 +22638,17 @@ public static void x1(org.telegram.messenger.MessagesStorage p0, org.telegram.tg
     }
 
 
-    public /* synthetic */ void lambda$updateChatParticipants$142(TLRPC.ChatParticipants chatParticipants) {
+    public /* synthetic */ void opex_lambda$updateChatParticipants$142(TLRPC.ChatParticipants chatParticipants) {
         updateChatParticipantsInternal(chatParticipants);
     }
 
 
-    public /* synthetic */ void lambda$loadPendingTasks$21(long j, boolean z, TLRPC.InputPeer inputPeer, long j2) {
+    public /* synthetic */ void opex_lambda$loadPendingTasks$21(long j, boolean z, TLRPC.InputPeer inputPeer, long j2) {
         getMessagesController().pinDialog(j, z, inputPeer, j2);
     }
 
 
-    public /* synthetic */ void lambda$buildDeferredIndexes$6(SQLiteDatabase sQLiteDatabase) {
+    public /* synthetic */ void opex_lambda$buildDeferredIndexes$6(SQLiteDatabase sQLiteDatabase) {
         while (true) {
             try {
                 Thread.sleep(50L);
@@ -22671,17 +22671,17 @@ public static void x1(org.telegram.messenger.MessagesStorage p0, org.telegram.tg
     }
 
 
-    public /* synthetic */ void lambda$updateMessageStateAndIdInternal$233(TLRPC.TL_updates tL_updates) {
-        getMessagesController().lambda$processUpdates$396(tL_updates, false);
+    public /* synthetic */ void opex_lambda$updateMessageStateAndIdInternal$233(TLRPC.TL_updates tL_updates) {
+        getMessagesController().opex_lambda$processUpdates$396(tL_updates, false);
     }
 
 
-    public /* synthetic */ void lambda$loadUnreadMessages$93(m33 m33Var, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, ArrayList arrayList4, ArrayList arrayList5, HashMap hashMap) {
+    public /* synthetic */ void opex_lambda$loadUnreadMessages$93(m33 m33Var, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, ArrayList arrayList4, ArrayList arrayList5, HashMap hashMap) {
         getNotificationsController().processLoadedUnreadMessages(m33Var, arrayList, arrayList2, arrayList3, arrayList4, arrayList5, hashMap.values());
     }
 
 
-    public /* synthetic */ void lambda$putPushMessage$48(MessageObject messageObject) {
+    public /* synthetic */ void opex_lambda$putPushMessage$48(MessageObject messageObject) {
         try {
             NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(messageObject.messageOwner.getObjectSize());
             messageObject.messageOwner.serializeToStream(nativeByteBuffer);

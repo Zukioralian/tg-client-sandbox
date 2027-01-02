@@ -23,6 +23,6 @@ public final /* synthetic */ class hh1 implements RecyclerListView.OnItemClickLi
 
     @Override // org.telegram.ui.Components.RecyclerListView.OnItemClickListenerExtended
     public final void onItemClick(View view, int i, float f, float f2) {
-        this.a.lambda$createView$17(this.b, view, i, f, f2);
+        this.a.opex_lambda$createView$17(this.b, view, i, f, f2);
     }
 }

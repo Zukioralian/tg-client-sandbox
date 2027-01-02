@@ -661,14 +661,14 @@ public class RestrictedLanguagesSelectActivity extends BaseFragment implements N
 
 
 public static void g(org.telegram.ui.RestrictedLanguagesSelectActivity p0, android.view.View p1, int p2) {
-        p0.lambda$createView$1(p1, p2);
+        p0.opex_lambda$createView$1(p1, p2);
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$createView$1(View view, int i) {
+    public /* synthetic */ void opex_lambda$createView$1(View view, int i) {
         TranslateController.Language translateController$Language;
         ArrayList<TranslateController.Language> arrayList;
         if (getParentActivity() == null || this.parentLayout == null || !(view instanceof TextCheckbox2Cell)) {

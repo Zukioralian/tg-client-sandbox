@@ -51,10 +51,10 @@ public final /* synthetic */ class gg0 implements Runnable {
         Object obj5 = this.c;
         switch (b) {
             case 0:
-                ((ChatActivity) obj5).lambda$didLongPressFormattedDate$467((ItemOptions) obj4, this.b, (TLRPC.TL_messageEntityFormattedDate) obj, (ArrayList) obj3, (ScrimOptions) obj2);
+                ((ChatActivity) obj5).opex_lambda$didLongPressFormattedDate$467((ItemOptions) obj4, this.b, (TLRPC.TL_messageEntityFormattedDate) obj, (ArrayList) obj3, (ScrimOptions) obj2);
                 break;
             case 1:
-                ((ConnectionsManager) obj5).lambda$sendRequestInternal$8((RequestDelegate) obj4, (TLObject) obj, (TLRPC.TL_error) obj3, (RequestDelegateTimestamp) obj2, this.b);
+                ((ConnectionsManager) obj5).opex_lambda$sendRequestInternal$8((RequestDelegate) obj4, (TLObject) obj, (TLRPC.TL_error) obj3, (RequestDelegateTimestamp) obj2, this.b);
                 break;
             case 2:
                 FilterCreateActivity.FilterInvitesBottomSheet.n0((BaseFragment) obj5, (MessagesController.DialogFilter) obj, (Runnable) obj2, this.b, (TLObject) obj4, (TLRPC.TL_error) obj3);
@@ -63,15 +63,15 @@ public final /* synthetic */ class gg0 implements Runnable {
                 NewsLinks.K((NewsLinks) obj5, (ItemOptions) obj4, this.b, (TLRPC.TL_messageEntityFormattedDate) obj, (ArrayList) obj3, (ScrimOptions) obj2);
                 break;
             case 4:
-                ((StarGiftSheet) obj5).lambda$doUpgrade$151((TLObject) obj4, (String) obj, (TL_stars.InputSavedStarGift) obj3, (TLRPC.TL_error) obj2, this.b);
+                ((StarGiftSheet) obj5).opex_lambda$doUpgrade$151((TLObject) obj4, (String) obj, (TL_stars.InputSavedStarGift) obj3, (TLRPC.TL_error) obj2, this.b);
                 break;
             case 5:
-                ((StarsController) obj5).lambda$buyPremiumGift$116((boolean[]) obj4, this.b, this.e, (TLRPC.TL_textWithEntities) obj3, (Utilities.Callback2) obj2);
+                ((StarsController) obj5).opex_lambda$buyPremiumGift$116((boolean[]) obj4, this.b, this.e, (TLRPC.TL_textWithEntities) obj3, (Utilities.Callback2) obj2);
                 break;
             case 6:
                 throw new UnsupportedOperationException();
             default:
-                ((TopicsController) obj5).lambda$reloadTopics$14((TLObject) obj4, this.b, (TLRPC.TL_messages_forumTopics) obj, (m33) obj3, (Runnable) obj2);
+                ((TopicsController) obj5).opex_lambda$reloadTopics$14((TLObject) obj4, this.b, (TLRPC.TL_messages_forumTopics) obj, (m33) obj3, (Runnable) obj2);
                 break;
         }
     }

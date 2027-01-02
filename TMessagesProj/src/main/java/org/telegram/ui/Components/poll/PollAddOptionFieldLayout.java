@@ -462,11 +462,11 @@ public class PollAddOptionFieldLayout extends FrameLayout implements ViewTreeObs
 
 
 public static void d(org.telegram.ui.Components.poll.PollAddOptionFieldLayout p0) {
-        p0.lambda$new$0();
+        p0.opex_lambda$new$0();
     }
 
 
-    public /* synthetic */ void lambda$new$0() {
+    public /* synthetic */ void opex_lambda$new$0() {
         AndroidUtilities.showKeyboard(this.textView);
     }
 }

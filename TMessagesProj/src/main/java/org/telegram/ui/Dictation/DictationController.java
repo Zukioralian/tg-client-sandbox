@@ -1997,11 +1997,11 @@ public class DictationController implements DictationRecognizer.Listener, Dictat
 
 
 public static void t(org.telegram.ui.Dictation.DictationController p0, org.telegram.ui.Dictation.DictationAi.Style p1, boolean p2, org.telegram.ui.Dictation.DictationAi.Style p3, java.lang.String p4, org.telegram.tgnet.TLRPC.TL_error p5) {
-        p0.lambda$apply$32(p1, p2, p3, p4, p5);
+        p0.opex_lambda$apply$32(p1, p2, p3, p4, p5);
     }
 
 
-    public /* synthetic */ void lambda$apply$32(DictationAi.Style style, boolean z, DictationAi.Style style2, String str, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$apply$32(DictationAi.Style style, boolean z, DictationAi.Style style2, String str, TLRPC.TL_error tL_error) {
         if (this.state != 4) {
             return;
         }
@@ -2024,7 +2024,7 @@ public static void t(org.telegram.ui.Dictation.DictationController p0, org.teleg
 
 
 public static void F(org.telegram.ui.Dictation.DictationController p0, org.telegram.ui.Dictation.DictationAi.Style p1) {
-        p0.lambda$onIslandMenu$22(p1);
+        p0.opex_lambda$onIslandMenu$22(p1);
     }
 
 
@@ -2034,26 +2034,26 @@ public static void r(org.telegram.ui.Dictation.DictationController p0, java.lang
 
 
 public static void c(org.telegram.ui.Dictation.DictationController p0, org.telegram.ui.Dictation.DictationRecognizer p1) {
-        p0.lambda$start$3(p1);
+        p0.opex_lambda$start$3(p1);
     }
 
 
 public static void j(org.telegram.ui.Dictation.DictationController p0, java.lang.String p1, org.telegram.ui.Dictation.DictationAi.Style p2) {
-        p0.lambda$apply$31(p1, p2);
+        p0.opex_lambda$apply$31(p1, p2);
     }
 
 
 public static void I(org.telegram.messenger.Utilities.Callback p0, org.telegram.ui.Dictation.DictationAi.Style p1) {
-        org.telegram.ui.Dictation.DictationController.lambda$showStylesMenu$27(p0, p1);
+        org.telegram.ui.Dictation.DictationController.opex_lambda$showStylesMenu$27(p0, p1);
     }
 
 
 public static void A(org.telegram.ui.Dictation.DictationController p0, java.lang.String p1, java.lang.String p2) {
-        p0.lambda$onIslandLanguage$15(p1, p2);
+        p0.opex_lambda$onIslandLanguage$15(p1, p2);
     }
 
 
-    public void lambda$onIslandMenu$22(DictationAi.Style style) {
+    public void opex_lambda$onIslandMenu$22(DictationAi.Style style) {
         boolean z;
         if (this.state == 3) {
             if (this.regionStart > this.host.getEditText().length()) {
@@ -2096,14 +2096,14 @@ public static void A(org.telegram.ui.Dictation.DictationController p0, java.lang
     }
 
 
-    public /* synthetic */ void lambda$start$3(DictationRecognizer dictationRecognizer) {
+    public /* synthetic */ void opex_lambda$start$3(DictationRecognizer dictationRecognizer) {
         if (this.recognizer == dictationRecognizer && this.state == 1) {
             dictationRecognizer.start();
         }
     }
 
 
-    public /* synthetic */ void lambda$apply$31(String str, DictationAi.Style style) {
+    public /* synthetic */ void opex_lambda$apply$31(String str, DictationAi.Style style) {
         if (this.state != 4) {
             return;
         }
@@ -2114,13 +2114,13 @@ public static void A(org.telegram.ui.Dictation.DictationController p0, java.lang
     }
 
 
-    public /* synthetic */ void lambda$onIslandLanguage$15(String str, String str2) {
+    public /* synthetic */ void opex_lambda$onIslandLanguage$15(String str, String str2) {
         DictationAsr.setVariant(str, str2);
-        lambda$onIslandLanguage$14(str);
+        opex_lambda$onIslandLanguage$14(str);
     }
 
 
-    public void lambda$onIslandLanguage$14(String str) {
+    public void opex_lambda$onIslandLanguage$14(String str) {
         DictationRecognizer dictationRecognizer;
         DictationAsr.selectLanguage(str);
         DictationAsr.download(DictationAsr.modelOf(str), str);
@@ -2132,7 +2132,7 @@ public static void A(org.telegram.ui.Dictation.DictationController p0, java.lang
     }
 
 
-    public static /* synthetic */ void lambda$showStylesMenu$27(Utilities.Callback callback, DictationAi.Style style) {
+    public static /* synthetic */ void opex_lambda$showStylesMenu$27(Utilities.Callback callback, DictationAi.Style style) {
         callback.run(style);
     }
 }

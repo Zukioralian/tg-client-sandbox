@@ -168,14 +168,14 @@ public class GigagroupConvertAlert extends BottomSheet {
     }
 
 
-        public /* synthetic */ void lambda$new$2(View view) {
+        public /* synthetic */ void opex_lambda$new$2(View view) {
         onCancel();
-        lambda$new$0();
+        opex_lambda$new$0();
     }
 
 
-        public /* synthetic */ void lambda$new$1(Context context, BaseFragment baseFragment, View view) {
-        lambda$new$0();
+        public /* synthetic */ void opex_lambda$new$1(Context context, BaseFragment baseFragment, View view) {
+        opex_lambda$new$0();
         AlertDialog.Builder builder = new AlertDialog.Builder(context);
         builder.setTitle(LocaleController.getString(R.string.GigagroupConvertAlertTitle));
         builder.setMessage(AndroidUtilities.replaceTags(LocaleController.getString(R.string.GigagroupConvertAlertText)));
@@ -185,7 +185,7 @@ public class GigagroupConvertAlert extends BottomSheet {
     }
 
 
-        public /* synthetic */ void lambda$new$0(AlertDialog alertDialog, int i) {
+        public /* synthetic */ void opex_lambda$new$0(AlertDialog alertDialog, int i) {
         onCovert();
     }
 }

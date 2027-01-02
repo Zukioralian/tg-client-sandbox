@@ -19,13 +19,13 @@ public final /* synthetic */ class ns2 implements DialogInterface.OnDismissListe
         LaunchActivity launchActivity = this.b;
         switch (b) {
             case 0:
-                launchActivity.lambda$checkFreeDiscSpace$173(dialogInterface);
+                launchActivity.opex_lambda$checkFreeDiscSpace$173(dialogInterface);
                 break;
             case 1:
-                launchActivity.lambda$didReceivedNotification$169(dialogInterface);
+                launchActivity.opex_lambda$didReceivedNotification$169(dialogInterface);
                 break;
             default:
-                launchActivity.lambda$didReceivedNotification$171(dialogInterface);
+                launchActivity.opex_lambda$didReceivedNotification$171(dialogInterface);
                 break;
         }
     }

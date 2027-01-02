@@ -21,10 +21,10 @@ public final /* synthetic */ class e55 implements RequestTimeDelegate {
         SharedConfig.ProxyInfo proxyInfo = this.b;
         switch (b) {
             case 0:
-                ProxyListActivity.lambda$checkProxyList$5(proxyInfo, j);
+                ProxyListActivity.opex_lambda$checkProxyList$5(proxyInfo, j);
                 break;
             default:
-                ProxyRotationController.lambda$new$1(proxyInfo, j);
+                ProxyRotationController.opex_lambda$new$1(proxyInfo, j);
                 break;
         }
     }

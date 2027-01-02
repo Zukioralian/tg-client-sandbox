@@ -40,6 +40,7 @@ public final class j37 implements xs1 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final int read(ys1 ys1Var, zy4 zy4Var) {
+        try {
         byte[] bArr;
         int i;
         int i2;
@@ -193,7 +194,9 @@ public final class j37 implements xs1 {
         }
         this.c = (byte) 3;
         return 0;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // xs1
     public final void seek(long j, long j2) {

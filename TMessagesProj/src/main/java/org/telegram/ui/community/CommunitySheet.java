@@ -1442,24 +1442,24 @@ public class CommunitySheet extends BottomSheet implements NotificationCenter.No
 
 
 public static void x0(org.telegram.ui.community.CommunitySheet p0, org.telegram.tgnet.TLRPC.Chat p1, java.lang.Boolean p2) {
-        p0.lambda$onClickChatToAdd$3(p1, p2);
+        p0.opex_lambda$onClickChatToAdd$3(p1, p2);
     }
 
 
-    public /* synthetic */ void lambda$onClickChatToAdd$3(TLRPC.Chat chat, Boolean bool) {
+    public /* synthetic */ void opex_lambda$onClickChatToAdd$3(TLRPC.Chat chat, Boolean bool) {
         linkToCommunity(chat, this.communityId, bool.booleanValue());
     }
 
 
-    public void lambda$checkPendingRequestClick$7(CommunityPendingRequestCell.Data data) {
+    public void opex_lambda$checkPendingRequestClick$7(CommunityPendingRequestCell.Data data) {
         parentFragment.presentFragment(ChatActivity.of(data.requestFromUser.id));
     }
 public static void r0(org.telegram.ui.community.CommunitySheet p0, org.telegram.ui.community.cells.CommunityPendingRequestCell.Data p1) {
-        p0.lambda$checkPendingRequestClick$7(p1);
+        p0.opex_lambda$checkPendingRequestClick$7(p1);
     }
 
 
-    public void lambda$onLongClickCommunity$5(long dialogId) {
+    public void opex_lambda$onLongClickCommunity$5(long dialogId) {
         MessagesController.getInstance(currentAccount).unlinkCommunity(dialogId, communityId, (result, error) -> {
             if (error != null) {
                 BulletinFactory.of((FrameLayout) containerView, resourcesProvider).showForError(error);
@@ -1467,6 +1467,6 @@ public static void r0(org.telegram.ui.community.CommunitySheet p0, org.telegram.
         });
     }
 public static void u0(org.telegram.ui.community.CommunitySheet p0, long p1) {
-        p0.lambda$onLongClickCommunity$5(p1);
+        p0.opex_lambda$onLongClickCommunity$5(p1);
     }
 }

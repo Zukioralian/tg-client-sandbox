@@ -1342,7 +1342,7 @@ public class TwoStepVerificationActivity extends BaseFragment implements Notific
             if (radialProgressView != null) {
                 radialProgressView.setProgressColor(Theme.getColor(Theme.key_windowBackgroundWhiteInputFieldActivated));
             }
-    
+
         } catch (Exception e) {
             FileLog.e(e);
         }
@@ -1363,12 +1363,12 @@ public class TwoStepVerificationActivity extends BaseFragment implements Notific
     }
 
 
-    public /* synthetic */ void lambda$processDone$33(TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$processDone$33(TLRPC.TL_error tL_error) {
         onPasswordSettingsError(tL_error);
     }
 
 
-        public /* synthetic */ void lambda$processDone$35(byte[] bArr) {
+        public /* synthetic */ void opex_lambda$processDone$35(byte[] bArr) {
         TL_account.getPasswordSettings getpasswordsettings = new TL_account.getPasswordSettings();
         TLRPC.PasswordKdfAlgo passwordKdfAlgo = this.currentPassword.current_algo;
         byte[] x = passwordKdfAlgo instanceof TLRPC.TL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow ? SRPHelper.getX(bArr, (TLRPC.TL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow) passwordKdfAlgo) : null;
@@ -1393,17 +1393,17 @@ public class TwoStepVerificationActivity extends BaseFragment implements Notific
     }
 
 
-        public /* synthetic */ void lambda$createView$1(View view, boolean z) {
+        public /* synthetic */ void opex_lambda$createView$1(View view, boolean z) {
         this.passwordOutlineView.animateSelection(z ? 1.0f : 0.0f);
     }
 
 
-    public /* synthetic */ void lambda$clearPassword$27(TL_account.updatePasswordSettings updatepasswordsettings) {
+    public /* synthetic */ void opex_lambda$clearPassword$27(TL_account.updatePasswordSettings updatepasswordsettings) {
         sendClearPasswordRequest(updatepasswordsettings);
     }
 
 
-        public /* synthetic */ boolean lambda$createView$2(TextView textView, int i, KeyEvent keyEvent) {
+        public /* synthetic */ boolean opex_lambda$createView$2(TextView textView, int i, KeyEvent keyEvent) {
         if (i != 5 && i != 6) {
             return false;
         }
@@ -1412,13 +1412,13 @@ public class TwoStepVerificationActivity extends BaseFragment implements Notific
     }
 
 
-        public /* synthetic */ void lambda$resetPassword$11(DialogInterface dialogInterface) {
-        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.didSetOrRemoveTwoStepPassword, new Object[0]);
+        public /* synthetic */ void opex_lambda$resetPassword$11(DialogInterface dialogInterface) {
+        getNotificationCenter().opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.didSetOrRemoveTwoStepPassword, new Object[0]);
         finishFragment();
     }
 
 
-    public /* synthetic */ void lambda$processDone$34(byte[] bArr, byte[] bArr2, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$processDone$34(byte[] bArr, byte[] bArr2, TLObject tLObject, TLRPC.TL_error tL_error) {
         if (tL_error == null) {
             Utilities.globalQueue.postRunnable(new js5((Object) this, (Object) bArr, (Object) tLObject, (Object) bArr2, (byte) 25));
         } else {
@@ -1430,6 +1430,6 @@ public class TwoStepVerificationActivity extends BaseFragment implements Notific
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$checkSecretValues$28(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public static /* synthetic */ void opex_lambda$checkSecretValues$28(TLObject tLObject, TLRPC.TL_error tL_error) {
     }
 }

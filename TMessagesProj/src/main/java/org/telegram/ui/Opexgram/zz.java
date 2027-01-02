@@ -14,12 +14,12 @@ public final /* synthetic */ class zz implements AlertsCreator.ScheduleDatePicke
 
     @Override // org.telegram.ui.Components.AlertsCreator.ScheduleDatePickerDelegate
     public final void didSelectDate(boolean z, int i, int i2) {
-        this.a.lambda$new$1(z, i, i2);
+        this.a.opex_lambda$new$1(z, i, i2);
     }
 
     @Override // org.telegram.ui.Components.SlideChooseView.Callback
     public final void onOptionSelected(int i) {
-        this.a.lambda$new$3(i);
+        this.a.opex_lambda$new$3(i);
     }
 
     @Override // org.telegram.ui.Components.SlideChooseView.Callback

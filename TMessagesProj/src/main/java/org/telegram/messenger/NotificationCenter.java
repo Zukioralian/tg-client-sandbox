@@ -629,10 +629,10 @@ public class NotificationCenter {
     }
 
     public static void c(NotificationCenter center, int id, Object[] args) {
-        center.lambda$postNotificationNameOnUIThread$1(id, args);
+        center.opex_lambda$postNotificationNameOnUIThread$1(id, args);
     }
 
-    public void lambda$postNotificationNameOnUIThread$1(int i, Object... objArr) {
+    public void opex_lambda$postNotificationNameOnUIThread$1(int i, Object... objArr) {
         postNotificationName(i, objArr);
     }
 

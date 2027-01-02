@@ -670,11 +670,11 @@ public class BotStarsController {
 
 
 public static void a(org.telegram.ui.Stars.BotStarsController p0, org.telegram.ui.ActionBar.AlertDialog p1, org.telegram.tgnet.TLObject p2, long p3, org.telegram.messenger.Utilities.Callback p4) {
-        p0.lambda$getConnectedBot$10(p1, p2, p3, p4);
+        p0.opex_lambda$getConnectedBot$10(p1, p2, p3, p4);
     }
 
 
-    public /* synthetic */ void lambda$getConnectedBot$10(AlertDialog alertDialog, TLObject tLObject, long j, Utilities.Callback callback) {
+    public /* synthetic */ void opex_lambda$getConnectedBot$10(AlertDialog alertDialog, TLObject tLObject, long j, Utilities.Callback callback) {
         alertDialog.dismiss();
         if (tLObject instanceof TL_payments.connectedStarRefBots) {
             TL_payments.connectedStarRefBots connectedstarrefbots = (TL_payments.connectedStarRefBots) tLObject;
@@ -690,7 +690,7 @@ public static void a(org.telegram.ui.Stars.BotStarsController p0, org.telegram.u
     }
 
 
-    public /* synthetic */ void lambda$getConnectedBot$11(AlertDialog alertDialog, long j, Utilities.Callback callback, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$getConnectedBot$11(AlertDialog alertDialog, long j, Utilities.Callback callback, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new z10((Object) this, (Object) alertDialog, (Object) tLObject, j, (Object) callback, (byte) 0));
     }
 }

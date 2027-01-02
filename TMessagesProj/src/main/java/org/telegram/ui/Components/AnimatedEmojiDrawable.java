@@ -346,7 +346,7 @@ public class AnimatedEmojiDrawable extends Drawable {
             })));
         }
 
-        public void lambda$loadFromServer$4(ArrayList arrayList, TLObject tLObject) {
+        public void opex_lambda$loadFromServer$4(ArrayList arrayList, TLObject tLObject) {
             HashSet hashSet = new HashSet(arrayList);
             if (tLObject instanceof Vector) {
                 ArrayList<Object> arrayList2 = ((Vector) tLObject).objects;
@@ -364,11 +364,11 @@ public class AnimatedEmojiDrawable extends Drawable {
             }
         }
 
-        public void lambda$loadFromServer$5(ArrayList arrayList, TLObject tLObject) {
+        public void opex_lambda$loadFromServer$5(ArrayList arrayList, TLObject tLObject) {
             AndroidUtilities.runOnUIThread(new xd(this, arrayList, tLObject, (byte) 1));
         }
 
-        public void lambda$loadFromServer$6(ArrayList arrayList, TLObject tLObject, TLRPC.TL_error tL_error) {
+        public void opex_lambda$loadFromServer$6(ArrayList arrayList, TLObject tLObject, TLRPC.TL_error tL_error) {
             NotificationCenter.getInstance(this.currentAccount).doOnIdle(new xd(this, arrayList, tLObject, (byte) 0));
         }
 
@@ -1603,11 +1603,11 @@ public class AnimatedEmojiDrawable extends Drawable {
 
 
 public static void c() {
-        org.telegram.ui.Components.AnimatedEmojiDrawable.lambda$static$2();
+        org.telegram.ui.Components.AnimatedEmojiDrawable.opex_lambda$static$2();
     }
 
 
-    public static /* synthetic */ void lambda$static$2() {
+    public static /* synthetic */ void opex_lambda$static$2() {
         AndroidUtilities.cancelRunOnUIThread(cleanup);
         try {
             if (globalEmojiCache != null) {

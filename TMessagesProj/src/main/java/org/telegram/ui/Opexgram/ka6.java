@@ -91,8 +91,8 @@ public final class ka6 implements wa6 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public static m61 a(Spanned spanned, String str) {
-        int i;
-        int i2;
+        int i = 0;
+        int i2 = 0;
         float f;
         if (str == null) {
             return new m61(spanned, null, null, null, -3.4028235E38f, Integer.MIN_VALUE, Integer.MIN_VALUE, -3.4028235E38f, Integer.MIN_VALUE, Integer.MIN_VALUE, -3.4028235E38f, -3.4028235E38f, -3.4028235E38f, false, -16777216, Integer.MIN_VALUE, 0.0f, 0);
@@ -196,7 +196,7 @@ public final class ka6 implements wa6 {
 
     @Override // wa6
     public final void C(byte[] bArr, int i, int i2, va6 va6Var, m01 m01Var) {
-        String n;
+        String n = null;
         String str;
         ka6 ka6Var = this;
         long j = va6Var.b;

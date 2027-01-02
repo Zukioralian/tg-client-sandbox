@@ -50,6 +50,7 @@ public final class dj9 extends sd6 implements xu {
 
     @Override // sd6
     public final void c(f82 f82Var, TaskCompletionSource taskCompletionSource) {
+        try {
         this.d = taskCompletionSource;
         ye7 ye7Var = (ye7) ((wf7) f82Var).k();
         o88 o88Var = new o88(this);
@@ -66,5 +67,7 @@ public final class dj9 extends sd6 implements xu {
             obtain.recycle();
             obtain2.recycle();
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 }

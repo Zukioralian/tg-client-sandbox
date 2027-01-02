@@ -477,7 +477,7 @@ public class BotFullscreenButtons extends View {
     }
 
 
-    public /* synthetic */ void lambda$new$0() {
+    public /* synthetic */ void opex_lambda$new$0() {
         setPreview(false, true);
     }
 }

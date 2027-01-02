@@ -26,7 +26,7 @@ public final /* synthetic */ class d01 implements Runnable {
                 this.b.run(this.c, this.d);
                 break;
             default:
-                GramEarningsWithdraw.lambda$loadStatus$3(this.b, this.c, this.d);
+                GramEarningsWithdraw.opex_lambda$loadStatus$3(this.b, this.c, this.d);
                 break;
         }
     }

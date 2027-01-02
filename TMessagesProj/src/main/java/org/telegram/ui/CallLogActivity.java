@@ -1990,7 +1990,7 @@ public static void z(org.telegram.ui.CallLogActivity p0, java.util.ArrayList p1,
         p0.fillItems(p1, p2);
     }
 
-        public static /* synthetic */ void lambda$showCallLinkSheet$21(TLObject tLObject, String[] strArr, FrameLayout frameLayout, final LinkSpanDrawable.LinksTextView linksTextView, BottomSheet bottomSheet, Theme.ResourcesProvider resourcesProvider) {
+        public static /* synthetic */ void opex_lambda$showCallLinkSheet$21(TLObject tLObject, String[] strArr, FrameLayout frameLayout, final LinkSpanDrawable.LinksTextView linksTextView, BottomSheet bottomSheet, Theme.ResourcesProvider resourcesProvider) {
         if (tLObject instanceof TL_phone.exportedGroupCallInvite) {
             String str = ((TL_phone.exportedGroupCallInvite) tLObject).link;
             strArr[0] = str;
@@ -2016,7 +2016,7 @@ public static void z(org.telegram.ui.CallLogActivity p0, java.util.ArrayList p1,
         }
     }
 
-        public /* synthetic */ void lambda$getCalls$14(org.telegram.tgnet.TLRPC.TL_error r17, org.telegram.tgnet.TLObject r18) {
+        public /* synthetic */ void opex_lambda$getCalls$14(org.telegram.tgnet.TLRPC.TL_error r17, org.telegram.tgnet.TLObject r18) {
         /*
             Method dump skipped, instructions count: 640
             To view this dump add '--comments-level debug' option
@@ -2024,13 +2024,13 @@ public static void z(org.telegram.ui.CallLogActivity p0, java.util.ArrayList p1,
         throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.CallLogActivity.lambda$getCalls$14(org.telegram.tgnet.TLRPC$TL_error, org.telegram.tgnet.TLObject):void");
     }
 
-        public static /* synthetic */ void lambda$showCallLinkSheet$26(Context context, String[] strArr) {
+        public static /* synthetic */ void opex_lambda$showCallLinkSheet$26(Context context, String[] strArr) {
         QRCodeBottomSheet qRCodeBottomSheet = new QRCodeBottomSheet(context, LocaleController.getString(R.string.InviteByQRCode), strArr[0], LocaleController.getString(R.string.QRCodeLinkGroupCall), false);
         qRCodeBottomSheet.setCenterAnimation(R.raw.qr_code_logo);
         qRCodeBottomSheet.show();
     }
 
-        public static /* synthetic */ void lambda$createCallLink$30(TLObject tLObject, AlertDialog alertDialog, Context context, int i, TL_phone.exportGroupCallInvite exportgroupcallinvite, Theme.ResourcesProvider resourcesProvider, Runnable runnable) {
+        public static /* synthetic */ void opex_lambda$createCallLink$30(TLObject tLObject, AlertDialog alertDialog, Context context, int i, TL_phone.exportGroupCallInvite exportgroupcallinvite, Theme.ResourcesProvider resourcesProvider, Runnable runnable) {
         if (tLObject instanceof TL_phone.exportedGroupCallInvite) {
             alertDialog.dismiss();
             showCallLinkSheet(context, i, exportgroupcallinvite.call, ((TL_phone.exportedGroupCallInvite) tLObject).link, resourcesProvider, true, true);
@@ -2040,19 +2040,19 @@ public static void z(org.telegram.ui.CallLogActivity p0, java.util.ArrayList p1,
         AndroidUtilities.runOnUIThread(runnable);
     }
 
-        public static /* synthetic */ void lambda$showCallLinkSheet$25(String[] strArr, BottomSheet bottomSheet, Theme.ResourcesProvider resourcesProvider) {
+        public static /* synthetic */ void opex_lambda$showCallLinkSheet$25(String[] strArr, BottomSheet bottomSheet, Theme.ResourcesProvider resourcesProvider) {
         AndroidUtilities.addToClipboard(strArr[0]);
         of4.w(BulletinFactory.of(bottomSheet.topBulletinContainer, resourcesProvider), R.string.LinkCopied);
     }
 
-        public static /* synthetic */ void lambda$showCallLinkSheet$24(TLRPC.InputGroupCall inputGroupCall, int i, String[] strArr, FrameLayout frameLayout, LinkSpanDrawable.LinksTextView linksTextView, BottomSheet bottomSheet, Theme.ResourcesProvider resourcesProvider) {
+        public static /* synthetic */ void opex_lambda$showCallLinkSheet$24(TLRPC.InputGroupCall inputGroupCall, int i, String[] strArr, FrameLayout frameLayout, LinkSpanDrawable.LinksTextView linksTextView, BottomSheet bottomSheet, Theme.ResourcesProvider resourcesProvider) {
         TL_phone.toggleGroupCallSettings togglegroupcallsettings = new TL_phone.toggleGroupCallSettings();
         togglegroupcallsettings.call = inputGroupCall;
         togglegroupcallsettings.reset_invite_hash = true;
         ConnectionsManager.getInstance(i).sendRequest(togglegroupcallsettings, new v70(inputGroupCall, i, strArr, frameLayout, linksTextView, bottomSheet, resourcesProvider));
     }
 
-        public static /* synthetic */ void lambda$showCallLinkSheet$28(Context context, String str, String[] strArr, Theme.ResourcesProvider resourcesProvider, final BottomSheet bottomSheet, View view) {
+        public static /* synthetic */ void opex_lambda$showCallLinkSheet$28(Context context, String str, String[] strArr, Theme.ResourcesProvider resourcesProvider, final BottomSheet bottomSheet, View view) {
         new ShareAlert(context, null, str, false, strArr[0], false, resourcesProvider) { // from class: org.telegram.ui.CallLogActivity.8
             @Override // org.telegram.ui.Components.ShareAlert
             public void onSend(LongSparseArray<TLRPC.Dialog> m33Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
@@ -2074,11 +2074,11 @@ public static void z(org.telegram.ui.CallLogActivity p0, java.util.ArrayList p1,
 
 
 public static void A(org.telegram.tgnet.TLObject p0, int p1, org.telegram.ui.ActionBar.AlertDialog p2, android.content.Context p3, org.telegram.ui.ActionBar.Theme.ResourcesProvider p4, java.lang.Runnable p5) {
-        org.telegram.ui.CallLogActivity.lambda$createCallLink$32(p0, p1, p2, p3, p4, p5);
+        org.telegram.ui.CallLogActivity.opex_lambda$createCallLink$32(p0, p1, p2, p3, p4, p5);
     }
 
 
-    public static /* synthetic */ void lambda$createCallLink$32(TLObject tLObject, int i, AlertDialog alertDialog, Context context, Theme.ResourcesProvider resourcesProvider, Runnable runnable) {
+    public static /* synthetic */ void opex_lambda$createCallLink$32(TLObject tLObject, int i, AlertDialog alertDialog, Context context, Theme.ResourcesProvider resourcesProvider, Runnable runnable) {
         int i2 = 0;
         if (!(tLObject instanceof TLRPC.Updates)) {
             if (!(tLObject instanceof TL_phone.groupCall)) {
@@ -2095,7 +2095,7 @@ public static void A(org.telegram.tgnet.TLObject p0, int p1, org.telegram.ui.Act
             TLRPC.GroupCall groupCall = groupcall.call;
             tL_inputGroupCall.id = groupCall.id;
             tL_inputGroupCall.access_hash = groupCall.access_hash;
-            ConnectionsManager.getInstance(i).sendRequest(exportgroupcallinvite, (response, error) -> lambda$createCallLink$30(response, alertDialog, context, i, exportgroupcallinvite, resourcesProvider, runnable));
+            ConnectionsManager.getInstance(i).sendRequest(exportgroupcallinvite, (response, error) -> opex_lambda$createCallLink$30(response, alertDialog, context, i, exportgroupcallinvite, resourcesProvider, runnable));
             return;
         }
         TLRPC.Updates updates = (TLRPC.Updates) tLObject;
@@ -2120,17 +2120,17 @@ public static void A(org.telegram.tgnet.TLObject p0, int p1, org.telegram.ui.Act
     }
 
 
-    public static /* synthetic */ void lambda$showCallLinkSheet$29(BottomSheet bottomSheet, Theme.ResourcesProvider resourcesProvider, ImageView imageView, Runnable runnable, View view) {
+    public static /* synthetic */ void opex_lambda$showCallLinkSheet$29(BottomSheet bottomSheet, Theme.ResourcesProvider resourcesProvider, ImageView imageView, Runnable runnable, View view) {
         ItemOptions.makeOptions(bottomSheet.getContainer(), resourcesProvider, imageView).add(R.drawable.menu_link_revoke, LocaleController.getString(R.string.GroupCallCreatedLinkRevoke), runnable).setOnTopOfScrim().translate(0.0f, -AndroidUtilities.dp(6.0f)).setDimAlpha(0).show();
     }
 
 
-    public static /* synthetic */ void lambda$showCallLinkSheet$22(String[] strArr, FrameLayout frameLayout, LinkSpanDrawable.LinksTextView linksTextView, BottomSheet bottomSheet, Theme.ResourcesProvider resourcesProvider, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public static /* synthetic */ void opex_lambda$showCallLinkSheet$22(String[] strArr, FrameLayout frameLayout, LinkSpanDrawable.LinksTextView linksTextView, BottomSheet bottomSheet, Theme.ResourcesProvider resourcesProvider, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new dw(tLObject, strArr, frameLayout, linksTextView, bottomSheet, resourcesProvider, (byte) 3));
     }
 
 
-    public /* synthetic */ void lambda$deleteAllMessages$11(boolean z, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$deleteAllMessages$11(boolean z, TLObject tLObject, TLRPC.TL_error tL_error) {
         if (tLObject != null) {
             TLRPC.TL_messages_affectedFoundMessages tL_messages_affectedFoundMessages = (TLRPC.TL_messages_affectedFoundMessages) tLObject;
             TL_update.TL_updateDeleteMessages tL_updateDeleteMessages = new TL_update.TL_updateDeleteMessages();
@@ -2139,7 +2139,7 @@ public static void A(org.telegram.tgnet.TLObject p0, int p1, org.telegram.ui.Act
             tL_updateDeleteMessages.pts_count = tL_messages_affectedFoundMessages.pts_count;
             TLRPC.TL_updates tL_updates = new TLRPC.TL_updates();
             tL_updates.updates.add(tL_updateDeleteMessages);
-            getMessagesController().lambda$processUpdates$396(tL_updates, false);
+            getMessagesController().opex_lambda$processUpdates$396(tL_updates, false);
             if (tL_messages_affectedFoundMessages.offset != 0) {
                 deleteAllMessages(z);
             }
@@ -2150,7 +2150,7 @@ public static void A(org.telegram.tgnet.TLObject p0, int p1, org.telegram.ui.Act
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$showCallLinkSheet$20(FrameLayout frameLayout, AtomicBoolean atomicBoolean, LinkSpanDrawable.LinksTextView linksTextView, String str, ValueAnimator valueAnimator) {
+    public static /* synthetic */ void opex_lambda$showCallLinkSheet$20(FrameLayout frameLayout, AtomicBoolean atomicBoolean, LinkSpanDrawable.LinksTextView linksTextView, String str, ValueAnimator valueAnimator) {
         float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
         float abs = (Math.abs(floatValue - 0.5f) / 5.0f) + 0.9f;
         frameLayout.setScaleX(abs);
@@ -2164,14 +2164,14 @@ public static void A(org.telegram.tgnet.TLObject p0, int p1, org.telegram.ui.Act
 
 
 public static void y(org.telegram.ui.CallLogActivity p0, boolean p1, boolean[] p2, org.telegram.ui.ActionBar.AlertDialog p3, int p4) {
-        p0.lambda$showDeleteAlert$10(p1, p2, p3, p4);
+        p0.opex_lambda$showDeleteAlert$10(p1, p2, p3, p4);
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$showCallLinkSheet$23(int i, TLRPC.InputGroupCall inputGroupCall, String[] strArr, FrameLayout frameLayout, LinkSpanDrawable.LinksTextView linksTextView, BottomSheet bottomSheet, Theme.ResourcesProvider resourcesProvider, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public static /* synthetic */ void opex_lambda$showCallLinkSheet$23(int i, TLRPC.InputGroupCall inputGroupCall, String[] strArr, FrameLayout frameLayout, LinkSpanDrawable.LinksTextView linksTextView, BottomSheet bottomSheet, Theme.ResourcesProvider resourcesProvider, TLObject tLObject, TLRPC.TL_error tL_error) {
         if (tLObject instanceof TLRPC.Updates) {
             MessagesController.getInstance(i).processUpdates((TLRPC.Updates) tLObject, false);
         }
@@ -2184,7 +2184,7 @@ public static void y(org.telegram.ui.CallLogActivity p0, boolean p1, boolean[] p
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$showDeleteAlert$10(boolean z, boolean[] zArr, AlertDialog alertDialog, int i) {
+    public /* synthetic */ void opex_lambda$showDeleteAlert$10(boolean z, boolean[] zArr, AlertDialog alertDialog, int i) {
         if (z) {
             deleteAllMessages(zArr[0]);
             this.calls.clear();

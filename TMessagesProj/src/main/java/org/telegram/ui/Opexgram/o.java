@@ -64,13 +64,13 @@ public final /* synthetic */ class o implements Runnable {
                 AIEditorAlert.q0((AIEditorAlert) this.b, (Context) this.c, (Theme.ResourcesProvider) this.d);
                 return;
             case 1:
-                ((ActionBarLayout) this.b).lambda$closeLastFragment$3((BaseFragment) this.c, (BaseFragment) this.d);
+                ((ActionBarLayout) this.b).opex_lambda$closeLastFragment$3((BaseFragment) this.c, (BaseFragment) this.d);
                 return;
             case 2:
                 AndroidUtilities.e((boolean[]) this.b, (ButtonSpan.TextViewButtons[]) this.c, (ProxySettings) this.d);
                 return;
             case 3:
-                ((ArchivedStickersActivity) this.b).lambda$getStickers$1((TLRPC.TL_error) this.c, (TLObject) this.d);
+                ((ArchivedStickersActivity) this.b).opex_lambda$getStickers$1((TLRPC.TL_error) this.c, (TLObject) this.d);
                 return;
             case 4:
                 AudioPlayerAlert.J0((AudioPlayerAlert) this.b, (AlertDialog) this.c, (TLObject) this.d);
@@ -123,7 +123,7 @@ public final /* synthetic */ class o implements Runnable {
                     }
                 }
             case 7:
-                ((AwayMessagesActivity) this.b).lambda$processDone$1((TLRPC.TL_error) this.c, (TLObject) this.d);
+                ((AwayMessagesActivity) this.b).opex_lambda$processDone$1((TLRPC.TL_error) this.c, (TLObject) this.d);
                 return;
             case 8:
                 BillingController.l((ArrayList) this.b, (AtomicInteger) this.c, (dw) this.d);
@@ -138,10 +138,10 @@ public final /* synthetic */ class o implements Runnable {
                 BoostRepository.D((TLObject) this.b, (MessagesController) this.c, (Utilities.Callback) this.d);
                 return;
             case 12:
-                ((BotStarsActivity) this.b).lambda$createView$5((TLObject) this.d, (Context) this.c);
+                ((BotStarsActivity) this.b).opex_lambda$createView$5((TLObject) this.d, (Context) this.c);
                 return;
             case PushListenerController.PUSH_TYPE_HUAWEI /* 13 */:
-                BotVerifySheet.lambda$openRemoveVerify$6((boolean[]) this.b, (TLObject) this.c, (Utilities.Callback) this.d);
+                BotVerifySheet.opex_lambda$openRemoveVerify$6((boolean[]) this.b, (TLObject) this.c, (Utilities.Callback) this.d);
                 return;
             case 14:
                 BotWebViewContainer.c((File) this.b, (int[]) this.c, (p20) this.d);
@@ -156,40 +156,40 @@ public final /* synthetic */ class o implements Runnable {
                 BotWebViewContainer.WebViewProxy.b((BotWebViewContainer.WebViewProxy) this.b, (String) this.c, (String) this.d);
                 return;
             case 18:
-                ((BottomSheetTabs) this.b).lambda$openTab$1((BaseFragment) this.c, (ChatActivity) this.d);
+                ((BottomSheetTabs) this.b).opex_lambda$openTab$1((BaseFragment) this.c, (ChatActivity) this.d);
                 return;
             case 19:
-                ((BottomSheetTabs) this.b).lambda$removeTab$5((ArrayList) this.c, (BottomSheetTabs.WebTabData) this.d);
+                ((BottomSheetTabs) this.b).opex_lambda$removeTab$5((ArrayList) this.c, (BottomSheetTabs.WebTabData) this.d);
                 return;
             case 20:
-                ((BusinessIntroActivity) this.b).lambda$processDone$3((TLRPC.TL_error) this.c, (TLObject) this.d);
+                ((BusinessIntroActivity) this.b).opex_lambda$processDone$3((TLRPC.TL_error) this.c, (TLObject) this.d);
                 return;
             case 21:
-                ((BusinessLinksController) this.b).lambda$deleteLinkUndoable$7((TLObject) this.c, (TL_account.TL_businessChatLink) this.d);
+                ((BusinessLinksController) this.b).opex_lambda$deleteLinkUndoable$7((TLObject) this.c, (TL_account.TL_businessChatLink) this.d);
                 return;
             case 22:
-                ((BusinessLinksController) this.b).lambda$deleteLinkUndoable$9((String) this.c, (TL_account.TL_businessChatLink) this.d);
+                ((BusinessLinksController) this.b).opex_lambda$deleteLinkUndoable$9((String) this.c, (TL_account.TL_businessChatLink) this.d);
                 return;
             case 23:
-                ((CacheControlActivity) this.b).lambda$cleanupDialogFiles$26((ArrayList) this.c, (AlertDialog) this.d);
+                ((CacheControlActivity) this.b).opex_lambda$cleanupDialogFiles$26((ArrayList) this.c, (AlertDialog) this.d);
                 return;
             case 24:
                 CacheFetcher.d((CacheFetcher) this.b, (Pair) this.c, (Utilities.Callback) this.d);
                 return;
             case 25:
-                ((CachedMediaLayout) this.b).lambda$checkMessageObjectForAudio$3((CacheModel.FileInfo) this.c, (TLRPC.TL_documentAttributeAudio) this.d);
+                ((CachedMediaLayout) this.b).opex_lambda$checkMessageObjectForAudio$3((CacheModel.FileInfo) this.c, (TLRPC.TL_documentAttributeAudio) this.d);
                 return;
             case 26:
-                ((CallLogActivity) this.b).lambda$getCalls$14((TLRPC.TL_error) this.c, (TLObject) this.d);
+                ((CallLogActivity) this.b).opex_lambda$getCalls$14((TLRPC.TL_error) this.c, (TLObject) this.d);
                 return;
             case 27:
-                CallLogActivity.lambda$showCallLinkSheet$25((String[]) this.b, (BottomSheet) this.c, (Theme.ResourcesProvider) this.d);
+                CallLogActivity.opex_lambda$showCallLinkSheet$25((String[]) this.b, (BottomSheet) this.c, (Theme.ResourcesProvider) this.d);
                 return;
             case 28:
-                ((ChangeUsernameActivity) this.b).lambda$saveName$6((AlertDialog) this.c, (TLRPC.User) this.d);
+                ((ChangeUsernameActivity) this.b).opex_lambda$saveName$6((AlertDialog) this.c, (TLRPC.User) this.d);
                 return;
             default:
-                ((ChannelAdminLogActivity) this.b).lambda$loadAdmins$21((TLRPC.TL_error) this.c, (TLObject) this.d);
+                ((ChannelAdminLogActivity) this.b).opex_lambda$loadAdmins$21((TLRPC.TL_error) this.c, (TLObject) this.d);
                 return;
         }
     }

@@ -73,11 +73,11 @@ public class ChatListViewPaddingsAnimator {
 
 
 public static void a(org.telegram.ui.Components.chat.ChatListViewPaddingsAnimator p0, int p1) {
-        p0.lambda$setPaddings$0(p1);
+        p0.opex_lambda$setPaddings$0(p1);
     }
 
 
-    public /* synthetic */ void lambda$setPaddings$0(int i) {
+    public /* synthetic */ void opex_lambda$setPaddings$0(int i) {
         try {
             this.recyclerView.scrollBy(0, i);
         } catch (Throwable th) {

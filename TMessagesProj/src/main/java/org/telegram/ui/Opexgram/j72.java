@@ -26,7 +26,7 @@ public final /* synthetic */ class j72 implements Runnable {
                 GiftSheet.D0(starGiftSheet, tL_error);
                 break;
             default:
-                starGiftSheet.lambda$openTransfer$157(tL_error);
+                starGiftSheet.opex_lambda$openTransfer$157(tL_error);
                 break;
         }
     }

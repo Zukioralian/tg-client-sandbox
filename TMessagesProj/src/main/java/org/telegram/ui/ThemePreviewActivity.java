@@ -1421,7 +1421,7 @@ public class ThemePreviewActivity extends BaseFragment implements DownloadContro
             if (screenType == SCREEN_TYPE_CHANGE_BACKGROUND) {
                 final boolean drawShadow = insideBottomSheet();
                 bottomOverlayChat = new FrameLayout(context) {
-                    
+
                     private LinearGradient gradient;
                     private int gradientHeight;
                     private final Paint gradientPaint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
@@ -1434,7 +1434,7 @@ public class ThemePreviewActivity extends BaseFragment implements DownloadContro
                         AndroidUtilities.multiplyBrightnessColorMatrix(colorMatrix, 0.65f);
                         colorFilter = new ColorMatrixColorFilter(colorMatrix);
                     }
-                    
+
                     @Override
                     protected void dispatchDraw(Canvas canvas) {
                         if (drawShadow) {
@@ -6312,7 +6312,7 @@ public class ThemePreviewActivity extends BaseFragment implements DownloadContro
             super.onThemeColorsChanged();
             descriptionDelegateThemeColors();
             updateThemeColorsExtra();
-    
+
         } catch (Exception e) {
             FileLog.e(e);
         }
@@ -6432,7 +6432,7 @@ public class ThemePreviewActivity extends BaseFragment implements DownloadContro
     }
 
 
-        public /* synthetic */ void lambda$showAnimationHint$34(SharedPreferences sharedPreferences) {
+        public /* synthetic */ void opex_lambda$showAnimationHint$34(SharedPreferences sharedPreferences) {
         if (this.colorType != 3) {
             return;
         }
@@ -6450,11 +6450,11 @@ public class ThemePreviewActivity extends BaseFragment implements DownloadContro
 
 
 public static void e(org.telegram.ui.ThemePreviewActivity p0) {
-        p0.lambda$createView$16();
+        p0.opex_lambda$createView$16();
     }
 
 
-    public /* synthetic */ void lambda$createView$16() {
+    public /* synthetic */ void opex_lambda$createView$16() {
         this.watchForKeyboardEndTime = SystemClock.elapsedRealtime() + 1500;
         this.frameLayout.invalidate();
     }

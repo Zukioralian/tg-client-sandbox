@@ -443,11 +443,11 @@ public class AdminLogFilterAlert2 extends BottomSheetWithRecyclerListView {
 
 
 public static void n0(org.telegram.ui.Components.AdminLogFilterAlert2 p0, android.view.View p1) {
-        p0.lambda$new$1(p1);
+        p0.opex_lambda$new$1(p1);
     }
 
 
-    public void lambda$new$1(View view) {
+    public void opex_lambda$new$1(View view) {
         TLRPC.TL_channelAdminLogEventsFilter tL_channelAdminLogEventsFilter = this.currentFilter;
         if (tL_channelAdminLogEventsFilter.join && tL_channelAdminLogEventsFilter.leave && tL_channelAdminLogEventsFilter.edit_rank && tL_channelAdminLogEventsFilter.invite && tL_channelAdminLogEventsFilter.ban && tL_channelAdminLogEventsFilter.unban && tL_channelAdminLogEventsFilter.kick && tL_channelAdminLogEventsFilter.unkick && tL_channelAdminLogEventsFilter.promote && tL_channelAdminLogEventsFilter.demote && tL_channelAdminLogEventsFilter.info && tL_channelAdminLogEventsFilter.settings && tL_channelAdminLogEventsFilter.pinned && tL_channelAdminLogEventsFilter.edit && tL_channelAdminLogEventsFilter.delete && tL_channelAdminLogEventsFilter.group_call && tL_channelAdminLogEventsFilter.invites) {
             this.currentFilter = null;
@@ -460,7 +460,7 @@ public static void n0(org.telegram.ui.Components.AdminLogFilterAlert2 p0, androi
     }
 
 
-    public /* synthetic */ void lambda$new$0(View view, int i, float f, float f2) {
+    public /* synthetic */ void opex_lambda$new$0(View view, int i, float f, float f2) {
         onClick(this.adapter.getItem(i - 1), view, f);
     }
 }

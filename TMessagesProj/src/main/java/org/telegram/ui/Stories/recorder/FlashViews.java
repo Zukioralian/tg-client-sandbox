@@ -307,11 +307,11 @@ public class FlashViews {
 
 
 public static void d(org.telegram.ui.Stories.recorder.FlashViews p0, java.lang.Runnable p1) {
-        p0.lambda$flash$1(p1);
+        p0.opex_lambda$flash$1(p1);
     }
 
 
-    public /* synthetic */ void lambda$flash$1(Runnable runnable) {
+    public /* synthetic */ void opex_lambda$flash$1(Runnable runnable) {
         setScreenBrightness(-1.0f);
         AndroidUtilities.runOnUIThread(new py1(this, runnable, (byte) 0), 80L);
     }

@@ -125,7 +125,7 @@ public final class xn3 implements ik5 {
         int i18;
         int[] iArr2;
         int i19;
-        int i20;
+        int i20 = 0;
         int i21;
         int i22;
         int i23;
@@ -134,13 +134,13 @@ public final class xn3 implements ik5 {
         int i26;
         Field F;
         char charAt10;
-        int i27;
+        int i27 = 0;
         int i28;
-        int i29;
+        int i29 = 0;
         Object obj;
-        Field F2;
+        Field F2 = null;
         Object obj2;
-        Field F3;
+        Field F3 = null;
         int i30;
         char charAt11;
         int i31;
@@ -647,6 +647,7 @@ public final class xn3 implements ik5 {
     }
 
     public final void B(Object obj, long j, fu fuVar, ik5 ik5Var, ss1 ss1Var) {
+        try {
         int u;
         this.k.getClass();
         yl2 a = qw2.a(j, obj);
@@ -667,9 +668,12 @@ public final class xn3 implements ik5 {
             }
         } while (u == i);
         fuVar.c = u;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public final void C(Object obj, int i, fu fuVar, ik5 ik5Var, ss1 ss1Var) {
+        try {
         int u;
         this.k.getClass();
         yl2 a = qw2.a(i & 1048575, obj);
@@ -690,7 +694,9 @@ public final class xn3 implements ik5 {
             }
         } while (u == i2);
         fuVar.c = u;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public final void D(int i, fu fuVar, Object obj) {
         hv0 hv0Var = (hv0) fuVar.d;
@@ -1436,12 +1442,15 @@ public final class xn3 implements ik5 {
                 }
                 if (z) {
                     i += 3;
+                } else {
+                    break;
                 }
             } else {
                 this.l.getClass();
                 if (w52Var.unknownFields.equals(w52Var2.unknownFields)) {
                     return true;
                 }
+                break;
             }
         }
         return false;
@@ -3065,15 +3074,15 @@ public final class xn3 implements ik5 {
     */
     public final void i(Object obj, fu fuVar, ss1 ss1Var) {
         Throwable th = null;
-        xn3 xn3Var;
+        xn3 xn3Var = null;
         int[] iArr;
         int i;
         int i2;
-        fu fuVar2;
-        ss1 ss1Var2;
-        int I;
-        Unsafe unsafe;
-        qw2 qw2Var;
+        fu fuVar2 = null;
+        ss1 ss1Var2 = null;
+        int I = 0;
+        Unsafe unsafe = null;
+        qw2 qw2Var = null;
         xn3 xn3Var2 = this;
         Object obj2 = obj;
         fu fuVar3 = fuVar;
@@ -3095,7 +3104,7 @@ public final class xn3 implements ik5 {
                 if (A >= 0) {
                     int J = xn3Var2.J(A);
                     try {
-                        try {
+                        try { if (false) OpexgramThrow.declare(hm2.class);
                             I = I(J);
                             unsafe = o;
                             qw2Var = xn3Var2.k;
@@ -3114,7 +3123,7 @@ public final class xn3 implements ik5 {
                                 long x = x(J);
                                 fuVar2.C(1);
                                 try {
-                                    try {
+                                    try { if (false) OpexgramThrow.declare(hm2.class);
                                         fs6.c.f(obj, x, ((hv0) fuVar2.d).h());
                                         obj2 = obj;
                                         xn3Var.G(A, obj2);
@@ -3536,7 +3545,7 @@ public final class xn3 implements ik5 {
                                 xn3Var = xn3Var2;
                                 fuVar2 = fuVar3;
                                 ss1Var2 = ss1Var3;
-                                try {
+                                try { if (false) OpexgramThrow.declare(hm2.class);
                                     xn3Var.E(J, fuVar2, obj2);
                                 } catch (hm2 unused4) {
                                     rr6Var.getClass();
@@ -3559,7 +3568,7 @@ public final class xn3 implements ik5 {
                             case Maneuver.TYPE_MERGE_LEFT /* 27 */:
                                 iArr = iArr2;
                                 i2 = i3;
-                                try {
+                                try { if (false) OpexgramThrow.declare(hm2.class);
                                     xn3Var2.C(obj2, J, fuVar3, xn3Var2.m(A), ss1Var);
                                     fuVar2 = fuVar3;
                                     ss1Var2 = ss1Var;
@@ -3884,7 +3893,7 @@ public final class xn3 implements ik5 {
                             case 48:
                                 iArr = iArr2;
                                 i2 = i3;
-                                try {
+                                try { if (false) OpexgramThrow.declare(hm2.class);
                                     long x42 = x(J);
                                     qw2Var.getClass();
                                     fuVar3.v(qw2.a(x42, obj2));
@@ -3916,7 +3925,7 @@ public final class xn3 implements ik5 {
                                 iArr = iArr2;
                                 i2 = i3;
                                 obj2 = obj;
-                                try {
+                                try { if (false) OpexgramThrow.declare(hm2.class);
                                     xn3Var2.B(obj2, x(J), fuVar, xn3Var2.m(A), ss1Var);
                                     fuVar3 = fuVar;
                                     ss1Var2 = ss1Var;
@@ -3946,7 +3955,7 @@ public final class xn3 implements ik5 {
                             case Maneuver.TYPE_FERRY_TRAIN_RIGHT /* 50 */:
                                 iArr = iArr2;
                                 i2 = i3;
-                                try {
+                                try { if (false) OpexgramThrow.declare(hm2.class);
                                     xn3Var2.r(obj2, A, xn3Var2.b[(A / 3) << 1], ss1Var3, fuVar3);
                                     obj2 = obj;
                                     fuVar2 = fuVar;
@@ -4487,7 +4496,9 @@ public final class xn3 implements ik5 {
             if ((fs6.f(j, obj) & (1 << (i2 >>> 20))) != 0) {
             }
         }
-    }
+
+        return false;
+}
 
     public final boolean o(Object obj, int i, int i2, int i3, int i4) {
         return i2 == 1048575 ? n(i, obj) : (i3 & i4) != 0;
@@ -4509,6 +4520,7 @@ public final class xn3 implements ik5 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void r(Object obj, int i, Object obj2, ss1 ss1Var, fu fuVar) {
+        try {
         long J = J(i) & 1048575;
         Object h = fs6.h(J, obj);
         y53 y53Var = this.m;
@@ -4560,7 +4572,9 @@ public final class xn3 implements ik5 {
                 hv0Var.d(e);
             }
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public final void s(int i, Object obj, Object obj2) {
         if (n(i, obj2)) {

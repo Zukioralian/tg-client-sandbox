@@ -1813,17 +1813,17 @@ public class RichTextCell extends FrameLayout implements Theme.Colorable, TextSe
     }
 
 
-        public static /* synthetic */ boolean lambda$updateLanguageButton$5(View view) {
+        public static /* synthetic */ boolean opex_lambda$updateLanguageButton$5(View view) {
         return true;
     }
 
 
 public static void b(org.telegram.ui.iv.RichTextCell p0, android.view.View p1, boolean p2) {
-        p0.lambda$new$2(p1, p2);
+        p0.opex_lambda$new$2(p1, p2);
     }
 
 
-    public /* synthetic */ void lambda$new$2(View view, boolean z) {
+    public /* synthetic */ void opex_lambda$new$2(View view, boolean z) {
         Delegate delegate;
         this.editText.setHint(getHint());
         if (z || (delegate = this.delegate) == null) {

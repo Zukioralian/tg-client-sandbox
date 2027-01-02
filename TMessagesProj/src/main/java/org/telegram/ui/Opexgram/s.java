@@ -29,7 +29,7 @@ public final /* synthetic */ class s implements Runnable {
                 AndroidUtilities.showKeyboard(editTextBoldCursor);
                 break;
             case 2:
-                GroupCallActivity.lambda$makeFocusable$7(editTextBoldCursor);
+                GroupCallActivity.opex_lambda$makeFocusable$7(editTextBoldCursor);
                 break;
             case 3:
                 AndroidUtilities.showKeyboard(editTextBoldCursor);
@@ -50,16 +50,16 @@ public final /* synthetic */ class s implements Runnable {
                 AndroidUtilities.showKeyboard(editTextBoldCursor);
                 break;
             case 9:
-                PollCreateActivity.lambda$onBecomeFullyVisible$0(editTextBoldCursor);
+                PollCreateActivity.opex_lambda$onBecomeFullyVisible$0(editTextBoldCursor);
                 break;
             case 10:
                 AndroidUtilities.showKeyboard(editTextBoldCursor);
                 break;
             case 11:
-                StickersAlert.lambda$showNameEnterAlert$39(editTextBoldCursor);
+                StickersAlert.opex_lambda$showNameEnterAlert$39(editTextBoldCursor);
                 break;
             default:
-                TagEditCell.lambda$showSheet$5(editTextBoldCursor);
+                TagEditCell.opex_lambda$showSheet$5(editTextBoldCursor);
                 break;
         }
     }

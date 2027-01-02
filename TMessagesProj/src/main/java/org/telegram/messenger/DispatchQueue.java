@@ -147,7 +147,7 @@ public class DispatchQueue extends Thread {
     }
 
 
-        public /* synthetic */ boolean lambda$run$0(Message message) {
+        public /* synthetic */ boolean opex_lambda$run$0(Message message) {
         handleMessage(message);
         return true;
     }

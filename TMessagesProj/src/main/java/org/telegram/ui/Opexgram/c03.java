@@ -22,10 +22,10 @@ public final /* synthetic */ class c03 implements Runnable {
         LocationController locationController = this.b;
         switch (b) {
             case 0:
-                locationController.lambda$loadSharingLocations$15(arrayList);
+                locationController.opex_lambda$loadSharingLocations$15(arrayList);
                 break;
             default:
-                locationController.lambda$loadSharingLocations$14(arrayList);
+                locationController.opex_lambda$loadSharingLocations$14(arrayList);
                 break;
         }
     }

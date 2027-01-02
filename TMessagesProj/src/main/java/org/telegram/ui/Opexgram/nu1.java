@@ -76,7 +76,7 @@ public final /* synthetic */ class nu1 implements Runnable {
                 FilePathDatabase.h((FilePathDatabase) obj3, (File) obj2, (FilePathDatabase.FileMeta) obj);
                 break;
             case 4:
-                ((FilterCreateActivity) obj3).lambda$onClickCreateLink$11((TLRPC.TL_error) obj2, (TLObject) obj);
+                ((FilterCreateActivity) obj3).opex_lambda$onClickCreateLink$11((TLRPC.TL_error) obj2, (TLObject) obj);
                 break;
             case 5:
                 FilterCreateActivity.FilterInvitesBottomSheet.p0((TLObject) obj, (TLRPC.TL_error) obj2, (FilterCreateActivity.FilterInvitesBottomSheet) obj3);
@@ -122,7 +122,7 @@ public final /* synthetic */ class nu1 implements Runnable {
                 GramWalletWidget.h((uj) obj3, (boolean[]) obj2, (GramWalletWidget.Delegate) obj);
                 break;
             case 19:
-                ((GreetMessagesActivity) obj3).lambda$processDone$1((TLRPC.TL_error) obj2, (TLObject) obj);
+                ((GreetMessagesActivity) obj3).opex_lambda$processDone$1((TLRPC.TL_error) obj2, (TLObject) obj);
                 break;
             case 20:
                 GroupCallRenderersContainer.d((GroupCallRenderersContainer) obj3, (GroupCallMiniTextureView) obj2, (GroupCallMiniTextureView) obj);
@@ -137,7 +137,7 @@ public final /* synthetic */ class nu1 implements Runnable {
                 ImageUpdater.a((ImageUpdater) obj3, (String) obj2, (Uri) obj);
                 break;
             case 24:
-                ((IntroActivity) obj3).lambda$checkContinueText$3((TLRPC.TL_langPackString) obj2, (String) obj);
+                ((IntroActivity) obj3).opex_lambda$checkContinueText$3((TLRPC.TL_langPackString) obj2, (String) obj);
                 break;
             case 25:
                 InviteContactsActivity.InviteAdapter.a((InviteContactsActivity.InviteAdapter) obj3, (ArrayList) obj2, (ArrayList) obj);
@@ -153,7 +153,7 @@ public final /* synthetic */ class nu1 implements Runnable {
                 ItemOptions.p((ItemOptions) obj3, (OverScroller) obj2, (Runnable[]) obj);
                 break;
             default:
-                LaunchActivity.lambda$openNoPaidMessagesChat$47((TLRPC.TL_error) obj3, (ChatActivity) obj2, (TLRPC.User) obj);
+                LaunchActivity.opex_lambda$openNoPaidMessagesChat$47((TLRPC.TL_error) obj3, (ChatActivity) obj2, (TLRPC.User) obj);
                 break;
         }
     }

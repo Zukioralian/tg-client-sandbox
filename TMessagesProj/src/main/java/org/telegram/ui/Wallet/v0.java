@@ -17,7 +17,7 @@ public final /* synthetic */ class v0 implements WalletCardComponent.ShadowLayer
 
     @Override // org.telegram.messenger.ImageReceiver.ImageReceiverDelegate
     public final void didSetImage(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
-        ((WalletGiftStickers.Sticker) this.b).lambda$new$0(imageReceiver, z, z2, z3);
+        ((WalletGiftStickers.Sticker) this.b).opex_lambda$new$0(imageReceiver, z, z2, z3);
     }
 
     @Override // org.telegram.messenger.ImageReceiver.ImageReceiverDelegate
@@ -34,7 +34,7 @@ public final /* synthetic */ class v0 implements WalletCardComponent.ShadowLayer
         Object obj = this.b;
         switch (b) {
             case 0:
-                ((WalletCardComponent) obj).lambda$drawCardNumber$0(f, f2, f3, i);
+                ((WalletCardComponent) obj).opex_lambda$drawCardNumber$0(f, f2, f3, i);
                 break;
             case 1:
                 ((TextPaint) obj).setShadowLayer(f, f2, f3, i);

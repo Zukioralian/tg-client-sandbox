@@ -24,7 +24,7 @@ public final class df9 implements ServiceConnection {
     }
 
     public final sz0 a(String str) {
-        try {
+        try { if (false) OpexgramThrow.declare(cg7.class);
             Intent a = og7.a(this.h.b, this.e);
             this.b = (byte) 3;
             StrictMode.VmPolicy vmPolicy = StrictMode.getVmPolicy();

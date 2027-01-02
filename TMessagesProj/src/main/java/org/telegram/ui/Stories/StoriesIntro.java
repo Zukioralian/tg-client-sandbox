@@ -292,11 +292,11 @@ public class StoriesIntro extends FrameLayout {
 
 
 public static void a(org.telegram.ui.Stories.StoriesIntro p0) {
-        p0.lambda$new$0();
+        p0.opex_lambda$new$0();
     }
 
 
-    public /* synthetic */ void lambda$new$0() {
+    public /* synthetic */ void opex_lambda$new$0() {
         updateCurrentAnimatedItem();
         startAnimation(true);
     }

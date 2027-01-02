@@ -67,19 +67,19 @@ public final /* synthetic */ class jd implements ValueAnimator.AnimatorUpdateLis
                 AudioPlayerAlert.k1((AudioPlayerAlert) obj2, (m43) obj, valueAnimator);
                 break;
             case 2:
-                ((BaseChartView) obj2).lambda$setMaxMinValue$2((ChartHorizontalLinesData) obj, valueAnimator);
+                ((BaseChartView) obj2).opex_lambda$setMaxMinValue$2((ChartHorizontalLinesData) obj, valueAnimator);
                 break;
             case 3:
-                ((BaseChartView) obj2).lambda$updateDates$3((ChartBottomSignatureData) obj, valueAnimator);
+                ((BaseChartView) obj2).opex_lambda$updateDates$3((ChartBottomSignatureData) obj, valueAnimator);
                 break;
             case 4:
-                ((ChatActivity) obj2).lambda$onCustomTransitionAnimation$441((ChatActivity) obj, valueAnimator);
+                ((ChatActivity) obj2).opex_lambda$onCustomTransitionAnimation$441((ChatActivity) obj, valueAnimator);
                 break;
             case 5:
                 ChatAttachAlert.l0((ChatAttachAlert) obj2, (ChatAttachAlert.AttachAlertLayout) obj, valueAnimator);
                 break;
             case 6:
-                ((ChatEditActivity) obj2).lambda$updateHistoryShow$69((ArrayList) obj, valueAnimator);
+                ((ChatEditActivity) obj2).opex_lambda$updateHistoryShow$69((ArrayList) obj, valueAnimator);
                 break;
             case 7:
                 ChatListItemAnimator.j((ChatActionCell.TransitionParams) obj2, (ChatActionCell) obj, valueAnimator);
@@ -94,10 +94,10 @@ public final /* synthetic */ class jd implements ValueAnimator.AnimatorUpdateLis
                 EllipsizeSpanAnimator.a((EllipsizeSpanAnimator) obj2, (EllipsizeSpanAnimator.TextAlphaSpan) obj, valueAnimator);
                 break;
             case 11:
-                ((FeedPromptCell) obj2).lambda$updateInPlace$7((HashSet) obj, valueAnimator);
+                ((FeedPromptCell) obj2).opex_lambda$updateInPlace$7((HashSet) obj, valueAnimator);
                 break;
             case 12:
-                ((FeedPromptCell) obj2).lambda$foldAway$2((kb) obj, valueAnimator);
+                ((FeedPromptCell) obj2).opex_lambda$foldAway$2((kb) obj, valueAnimator);
                 break;
             case PushListenerController.PUSH_TYPE_HUAWEI /* 13 */:
                 ForumBubbleDrawable.a((ForumBubbleDrawable) obj2, (int[]) obj, valueAnimator);
@@ -125,22 +125,22 @@ public final /* synthetic */ class jd implements ValueAnimator.AnimatorUpdateLis
                 MediaController.n((MediaController) obj2, (VideoPlayer) obj, valueAnimator);
                 break;
             case 19:
-                ((PhotoViewer) obj2).lambda$checkChangedTextureView$4((View) obj, valueAnimator);
+                ((PhotoViewer) obj2).opex_lambda$checkChangedTextureView$4((View) obj, valueAnimator);
                 break;
             case 20:
-                ((PieChartView) obj2).lambda$updateCharValues$0((PieChartViewData) obj, valueAnimator);
+                ((PieChartView) obj2).opex_lambda$updateCharValues$0((PieChartViewData) obj, valueAnimator);
                 break;
             case 21:
                 ProfileStoriesView.a((ProfileStoriesView) obj2, (boolean[]) obj, valueAnimator);
                 break;
             case 22:
-                QuickRepliesActivity.lambda$openRenameReplyAlert$2((TextView) obj2, (TextView) obj, valueAnimator);
+                QuickRepliesActivity.opex_lambda$openRenameReplyAlert$2((TextView) obj2, (TextView) obj, valueAnimator);
                 break;
             case 23:
                 ReactionWidgetEntityView.O((ReactionWidgetEntityView) obj2, (boolean[]) obj, valueAnimator);
                 break;
             case 24:
-                ((RecyclerListViewScroller) obj2).lambda$smoothScrollBy$0((int[]) obj, valueAnimator);
+                ((RecyclerListViewScroller) obj2).opex_lambda$smoothScrollBy$0((int[]) obj, valueAnimator);
                 break;
             case 25:
                 StorageDiagramView.a((StorageDiagramView) obj2, (StorageDiagramView.ClearViewData[]) obj, valueAnimator);

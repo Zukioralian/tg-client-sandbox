@@ -2,6 +2,7 @@ package org.telegram.ui.Opexgram;
 
 public abstract class h29 {
     public static final Object a(long j, j42 j42Var, j21 j21Var) {
+        try {
         Object ux0Var;
         Object C;
         if (j <= 0) {
@@ -34,5 +35,7 @@ public abstract class h29 {
             ux0Var = zj7.a(C);
         }
         return ux0Var;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 }

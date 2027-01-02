@@ -18,10 +18,10 @@ public final /* synthetic */ class iu3 implements Runnable {
         MessagesStorage messagesStorage = this.b;
         switch (b) {
             case 0:
-                messagesStorage.lambda$deleteDialog$106();
+                messagesStorage.opex_lambda$deleteDialog$106();
                 break;
             default:
-                messagesStorage.lambda$cleanup$11();
+                messagesStorage.opex_lambda$cleanup$11();
                 break;
         }
     }

@@ -28,10 +28,10 @@ public final /* synthetic */ class dj implements Runnable {
         NotificationCenter.NotificationCenterDelegate notificationCenterDelegate = this.c;
         switch (b) {
             case 0:
-                ((ArticleViewer) notificationCenterDelegate).lambda$setParentActivity$31((ItemOptions) obj, f);
+                ((ArticleViewer) notificationCenterDelegate).opex_lambda$setParentActivity$31((ItemOptions) obj, f);
                 break;
             default:
-                ((MediaController) notificationCenterDelegate).lambda$setPlaybackSpeed$13((MessageObject) obj, f);
+                ((MediaController) notificationCenterDelegate).opex_lambda$setPlaybackSpeed$13((MessageObject) obj, f);
                 break;
         }
     }

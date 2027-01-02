@@ -25,10 +25,10 @@ public final /* synthetic */ class ay6 implements DialogInterface.OnDismissListe
                 VoIPFragment.L((VoIPFragment) obj, dialogInterface);
                 break;
             case 1:
-                WalletActivity.lambda$createTransactionSheetContent$70((TLRPC.User) obj, dialogInterface);
+                WalletActivity.opex_lambda$createTransactionSheetContent$70((TLRPC.User) obj, dialogInterface);
                 break;
             default:
-                ((WalletSendEnterAmount) obj).lambda$openAddCommentAlert$20(dialogInterface);
+                ((WalletSendEnterAmount) obj).opex_lambda$openAddCommentAlert$20(dialogInterface);
                 break;
         }
     }

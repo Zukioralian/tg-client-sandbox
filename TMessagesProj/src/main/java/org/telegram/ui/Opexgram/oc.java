@@ -58,39 +58,39 @@ public final /* synthetic */ class oc implements View.OnClickListener {
         Object obj5 = this.b;
         switch (b) {
             case 0:
-                AlertsCreator.lambda$createThemeCreateDialog$242((BaseFragment) obj5, (AlertsCreator.ThemedCursorEditText) obj4, (Theme.ThemeAccent) obj3, (Theme.ThemeInfo) obj2, (AlertDialog) obj, view);
+                AlertsCreator.opex_lambda$createThemeCreateDialog$242((BaseFragment) obj5, (AlertsCreator.ThemedCursorEditText) obj4, (Theme.ThemeAccent) obj3, (Theme.ThemeInfo) obj2, (AlertDialog) obj, view);
                 break;
             case 1:
-                BackButtonMenu.lambda$show$0((AtomicReference) obj4, (BackButtonMenu.PulledDialog) obj3, (INavigationLayout) obj2, (TLRPC.TL_forumTopic) obj, (BaseFragment) obj5, view);
+                BackButtonMenu.opex_lambda$show$0((AtomicReference) obj4, (BackButtonMenu.PulledDialog) obj3, (INavigationLayout) obj2, (TLRPC.TL_forumTopic) obj, (BaseFragment) obj5, view);
                 break;
             case 2:
-                CallLogActivity.lambda$showCallLinkSheet$28((Context) obj5, (String) obj4, (String[]) obj3, (Theme.ResourcesProvider) obj2, (BottomSheet) obj, view);
+                CallLogActivity.opex_lambda$showCallLinkSheet$28((Context) obj5, (String) obj4, (String[]) obj3, (Theme.ResourcesProvider) obj2, (BottomSheet) obj, view);
                 break;
             case 3:
-                ((ChatActivity) obj5).lambda$updateBotHelpCellClick$448((String) obj4, (String) obj3, (CharSequence) obj2, (BotHelpCell) obj, view);
+                ((ChatActivity) obj5).opex_lambda$updateBotHelpCellClick$448((String) obj4, (String) obj3, (CharSequence) obj2, (BotHelpCell) obj, view);
                 break;
             case 4:
-                ((ChatActivity) obj5).lambda$updateBotHelpCellClick$446((String) obj4, (String) obj3, (CharSequence) obj2, (Runnable[]) obj, view);
+                ((ChatActivity) obj5).opex_lambda$updateBotHelpCellClick$446((String) obj4, (String) obj3, (CharSequence) obj2, (Runnable[]) obj, view);
                 break;
             case 5:
-                ChatAttachAlertRichLayout.lambda$showEditLatexSheet$36((ButtonWithCounterView) obj5, (boolean[]) obj4, (Utilities.Callback) obj3, (String[]) obj2, (BottomSheet) obj, view);
+                ChatAttachAlertRichLayout.opex_lambda$showEditLatexSheet$36((ButtonWithCounterView) obj5, (boolean[]) obj4, (Utilities.Callback) obj3, (String[]) obj2, (BottomSheet) obj, view);
                 break;
             case 6:
-                LiveCommentsView.lambda$openDeleteMessage$22((CheckBoxCell) obj5, (CheckBoxCell) obj4, (CheckBoxCell) obj3, (Utilities.Callback3) obj2, (BottomSheet) obj, view);
+                LiveCommentsView.opex_lambda$openDeleteMessage$22((CheckBoxCell) obj5, (CheckBoxCell) obj4, (CheckBoxCell) obj3, (Utilities.Callback3) obj2, (BottomSheet) obj, view);
                 break;
             case 7:
-                ((LoginActivity.LoginPayView) obj5).lambda$setParams$25((n15) obj4, (TLRPC.TL_inputStorePaymentAuthCode) obj3, (String) obj2, (TLRPC.TL_payments_canPurchaseStore) obj, view);
+                ((LoginActivity.LoginPayView) obj5).opex_lambda$setParams$25((n15) obj4, (TLRPC.TL_inputStorePaymentAuthCode) obj3, (String) obj2, (TLRPC.TL_payments_canPurchaseStore) obj, view);
                 break;
             case 8:
                 throw new UnsupportedOperationException();
             case 9:
-                ((PeerStoriesView) obj5).lambda$new$8((Theme.ResourcesProvider) obj4, (StoryViewer) obj3, (Context) obj2, (PeerStoriesView.SharedResources) obj, view);
+                ((PeerStoriesView) obj5).opex_lambda$new$8((Theme.ResourcesProvider) obj4, (StoryViewer) obj3, (Context) obj2, (PeerStoriesView.SharedResources) obj, view);
                 break;
             case 10:
-                StickersDialogs.lambda$showAddStickerDialog$12((ActionBarPopupWindow) obj4, (ArrayList) obj3, (TLRPC.TL_messages_stickerSet) obj2, (BaseFragment) obj5, (Theme.ResourcesProvider) obj, view);
+                StickersDialogs.opex_lambda$showAddStickerDialog$12((ActionBarPopupWindow) obj4, (ArrayList) obj3, (TLRPC.TL_messages_stickerSet) obj2, (BaseFragment) obj5, (Theme.ResourcesProvider) obj, view);
                 break;
             default:
-                ((TranslateButton) obj5).lambda$onMenuClick$8((String) obj4, (TranslateController) obj3, (String) obj2, (ActionBarPopupWindow) obj, view);
+                ((TranslateButton) obj5).opex_lambda$onMenuClick$8((String) obj4, (TranslateController) obj3, (String) obj2, (ActionBarPopupWindow) obj, view);
                 break;
         }
     }

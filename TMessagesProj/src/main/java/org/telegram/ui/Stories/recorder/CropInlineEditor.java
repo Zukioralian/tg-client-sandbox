@@ -460,11 +460,11 @@ public class CropInlineEditor extends FrameLayout {
 
 
 public static void c(org.telegram.ui.Stories.recorder.CropInlineEditor p0) {
-        p0.lambda$apply$3();
+        p0.opex_lambda$apply$3();
     }
 
 
-    public /* synthetic */ void lambda$apply$3() {
+    public /* synthetic */ void opex_lambda$apply$3() {
         EntityView.SelectionView selectionView = this.photoView.selectionView;
         if (selectionView != null) {
             selectionView.updatePosition();

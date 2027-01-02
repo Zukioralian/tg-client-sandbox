@@ -21,13 +21,13 @@ public final /* synthetic */ class yz2 implements RequestDelegate {
         LocationController locationController = this.b;
         switch (b) {
             case 0:
-                locationController.lambda$removeAllLocationSharings$22(tLObject, tL_error);
+                locationController.opex_lambda$removeAllLocationSharings$22(tLObject, tL_error);
                 break;
             case 1:
-                locationController.lambda$removeSharingLocation$19(tLObject, tL_error);
+                locationController.opex_lambda$removeSharingLocation$19(tLObject, tL_error);
                 break;
             default:
-                locationController.lambda$markLiveLoactionsAsRead$27(tLObject, tL_error);
+                locationController.opex_lambda$markLiveLoactionsAsRead$27(tLObject, tL_error);
                 break;
         }
     }

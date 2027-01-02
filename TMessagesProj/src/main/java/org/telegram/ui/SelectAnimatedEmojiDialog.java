@@ -6511,7 +6511,7 @@ public class SelectAnimatedEmojiDialog extends FrameLayout implements Notificati
     }
 
 
-        public /* synthetic */ void lambda$search$29(java.lang.String r13, java.util.ArrayList r14, java.util.HashMap r15, java.lang.Runnable r16) {
+        public /* synthetic */ void opex_lambda$search$29(java.lang.String r13, java.util.ArrayList r14, java.util.HashMap r15, java.lang.Runnable r16) {
         /*
             Method dump skipped, instructions count: 265
             To view this dump add '--comments-level debug' option
@@ -6520,12 +6520,12 @@ public class SelectAnimatedEmojiDialog extends FrameLayout implements Notificati
     }
 
 
-        public /* synthetic */ void lambda$onRecentLongClick$6(DialogInterface dialogInterface) {
+        public /* synthetic */ void opex_lambda$onRecentLongClick$6(DialogInterface dialogInterface) {
         setDim(0.0f, true);
     }
 
 
-        public /* synthetic */ void lambda$search$25(String[] strArr, String str, LinkedHashSet linkedHashSet, Runnable runnable) {
+        public /* synthetic */ void opex_lambda$search$25(String[] strArr, String str, LinkedHashSet linkedHashSet, Runnable runnable) {
         if (ConnectionsManager.getInstance(this.currentAccount).getConnectionState() != 3) {
             runnable.run();
         } else {
@@ -6534,7 +6534,7 @@ public class SelectAnimatedEmojiDialog extends FrameLayout implements Notificati
     }
 
 
-        public /* synthetic */ void lambda$search$30(String str, ArrayList arrayList, Runnable runnable) {
+        public /* synthetic */ void opex_lambda$search$30(String str, ArrayList arrayList, Runnable runnable) {
         TLRPC.StickerSet stickerSet;
         ArrayList<TLRPC.Document> arrayList2;
         TLRPC.StickerSet stickerSet2;
@@ -6581,7 +6581,7 @@ public class SelectAnimatedEmojiDialog extends FrameLayout implements Notificati
     }
 
 
-        public /* synthetic */ void lambda$search$24(LinkedHashSet linkedHashSet, Runnable runnable, ArrayList arrayList) {
+        public /* synthetic */ void opex_lambda$search$24(LinkedHashSet linkedHashSet, Runnable runnable, ArrayList arrayList) {
         AnimatedEmojiDrawable.getDocumentFetcher(this.currentAccount).putDocuments(arrayList);
         int size = arrayList.size();
         int i = 0;
@@ -6594,17 +6594,17 @@ public class SelectAnimatedEmojiDialog extends FrameLayout implements Notificati
     }
 
 
-    public /* synthetic */ void lambda$onEmojiClick$32(View view, AnimatedEmojiSpan animatedEmojiSpan, TLRPC.Document document, ImageViewEmoji imageViewEmoji) {
+    public /* synthetic */ void opex_lambda$onEmojiClick$32(View view, AnimatedEmojiSpan animatedEmojiSpan, TLRPC.Document document, ImageViewEmoji imageViewEmoji) {
         onEmojiSelected(view, Long.valueOf(animatedEmojiSpan.documentId), document, imageViewEmoji.starGift, null);
     }
 
 
 public static void F(org.telegram.ui.SelectAnimatedEmojiDialog p0, java.lang.String p1, boolean p2, boolean p3, java.lang.String[] p4) {
-        p0.lambda$search$31(p1, p2, p3, p4);
+        p0.opex_lambda$search$31(p1, p2, p3, p4);
     }
 
 
-    public /* synthetic */ void lambda$search$31(final String str, final boolean z, final boolean z2, String[] strArr) {
+    public /* synthetic */ void opex_lambda$search$31(final String str, final boolean z, final boolean z2, String[] strArr) {
         Utilities.Callback callback;
         final LinkedHashSet linkedHashSet = new LinkedHashSet();
         final LinkedHashSet linkedHashSet2 = new LinkedHashSet();
@@ -6618,7 +6618,7 @@ public static void F(org.telegram.ui.SelectAnimatedEmojiDialog p0, java.lang.Str
         Utilities.Callback callback2 = new Utilities.Callback() { // from class: fn5
             @Override // org.telegram.messenger.Utilities.Callback
             public final void run(Object obj) {
-                SelectAnimatedEmojiDialog.this.lambda$search$14(str, z, arrayList, reactionsMap, arrayList2, linkedHashSet, linkedHashSet2, arrayList4, arrayList3, z2, (Runnable) obj);
+                SelectAnimatedEmojiDialog.this.opex_lambda$search$14(str, z, arrayList, reactionsMap, arrayList2, linkedHashSet, linkedHashSet2, arrayList4, arrayList3, z2, (Runnable) obj);
             }
         };
         int i = this.type;
@@ -6638,10 +6638,10 @@ public static void F(org.telegram.ui.SelectAnimatedEmojiDialog p0, java.lang.Str
                     Runnable runnable = (Runnable) obj;
                     switch (b3) {
                         case 0:
-                            selectAnimatedEmojiDialog.lambda$search$16(str2, linkedHashSet3, runnable);
+                            selectAnimatedEmojiDialog.opex_lambda$search$16(str2, linkedHashSet3, runnable);
                             break;
                         default:
-                            selectAnimatedEmojiDialog.lambda$search$23(str2, linkedHashSet3, runnable);
+                            selectAnimatedEmojiDialog.opex_lambda$search$23(str2, linkedHashSet3, runnable);
                             break;
                     }
                 }
@@ -6662,10 +6662,10 @@ public static void F(org.telegram.ui.SelectAnimatedEmojiDialog p0, java.lang.Str
                     Runnable runnable = (Runnable) obj;
                     switch (b3) {
                         case 0:
-                            selectAnimatedEmojiDialog.lambda$search$16(str2, linkedHashSet3, runnable);
+                            selectAnimatedEmojiDialog.opex_lambda$search$16(str2, linkedHashSet3, runnable);
                             break;
                         default:
-                            selectAnimatedEmojiDialog.lambda$search$23(str2, linkedHashSet3, runnable);
+                            selectAnimatedEmojiDialog.opex_lambda$search$23(str2, linkedHashSet3, runnable);
                             break;
                     }
                 }
@@ -6688,10 +6688,10 @@ public static void F(org.telegram.ui.SelectAnimatedEmojiDialog p0, java.lang.Str
                     Runnable runnable = (Runnable) obj;
                     switch (b4) {
                         case 0:
-                            selectAnimatedEmojiDialog.lambda$search$17(str2, arrayList6, arrayList5, runnable);
+                            selectAnimatedEmojiDialog.opex_lambda$search$17(str2, arrayList6, arrayList5, runnable);
                             break;
                         default:
-                            selectAnimatedEmojiDialog.lambda$search$19(str2, arrayList6, arrayList5, runnable);
+                            selectAnimatedEmojiDialog.opex_lambda$search$19(str2, arrayList6, arrayList5, runnable);
                             break;
                     }
                 }
@@ -6712,10 +6712,10 @@ public static void F(org.telegram.ui.SelectAnimatedEmojiDialog p0, java.lang.Str
                     Runnable runnable = (Runnable) obj;
                     switch (b42) {
                         case 0:
-                            selectAnimatedEmojiDialog.lambda$search$17(str2, arrayList6, arrayList5, runnable);
+                            selectAnimatedEmojiDialog.opex_lambda$search$17(str2, arrayList6, arrayList5, runnable);
                             break;
                         default:
-                            selectAnimatedEmojiDialog.lambda$search$19(str2, arrayList6, arrayList5, runnable);
+                            selectAnimatedEmojiDialog.opex_lambda$search$19(str2, arrayList6, arrayList5, runnable);
                             break;
                     }
                 }
@@ -6725,27 +6725,27 @@ public static void F(org.telegram.ui.SelectAnimatedEmojiDialog p0, java.lang.Str
     }
 
 
-    public /* synthetic */ void lambda$search$14(final String str, final boolean z, final ArrayList arrayList, final HashMap hashMap, final ArrayList arrayList2, final LinkedHashSet linkedHashSet, final LinkedHashSet linkedHashSet2, final ArrayList arrayList3, final ArrayList arrayList4, final boolean z2, Runnable runnable) {
+    public /* synthetic */ void opex_lambda$search$14(final String str, final boolean z, final ArrayList arrayList, final HashMap hashMap, final ArrayList arrayList2, final LinkedHashSet linkedHashSet, final LinkedHashSet linkedHashSet2, final ArrayList arrayList3, final ArrayList arrayList4, final boolean z2, Runnable runnable) {
         AndroidUtilities.runOnUIThread(new Runnable() { // from class: jn5
             @Override // java.lang.Runnable
             public final void run() {
-                SelectAnimatedEmojiDialog.this.lambda$search$13(str, z, arrayList, hashMap, arrayList2, linkedHashSet, linkedHashSet2, arrayList3, arrayList4, z2);
+                SelectAnimatedEmojiDialog.this.opex_lambda$search$13(str, z, arrayList, hashMap, arrayList2, linkedHashSet, linkedHashSet2, arrayList3, arrayList4, z2);
             }
         });
     }
 
 
-    public /* synthetic */ void lambda$search$19(String str, ArrayList arrayList, ArrayList arrayList2, Runnable runnable) {
+    public /* synthetic */ void opex_lambda$search$19(String str, ArrayList arrayList, ArrayList arrayList2, Runnable runnable) {
         MediaDataController.getInstance(this.currentAccount).getEmojiSuggestions(lastSearchKeyboardLanguage, str, false, new rj((Object) this, (Object) arrayList, (Object) arrayList2, (Object) runnable, (byte) 17), null, false, false, false, 0);
     }
 
 
-    public /* synthetic */ void lambda$search$16(String str, LinkedHashSet linkedHashSet, Runnable runnable) {
+    public /* synthetic */ void opex_lambda$search$16(String str, LinkedHashSet linkedHashSet, Runnable runnable) {
         MediaDataController.getInstance(this.currentAccount).getEmojiSuggestions(lastSearchKeyboardLanguage, str, false, new a25(linkedHashSet, runnable, (byte) 16), null, false, false, false, 0);
     }
 
 
-    public /* synthetic */ void lambda$search$17(String str, ArrayList arrayList, ArrayList arrayList2, Runnable runnable) {
+    public /* synthetic */ void opex_lambda$search$17(String str, ArrayList arrayList, ArrayList arrayList2, Runnable runnable) {
         TLRPC.messages_AvailableEffects availableEffects = MessagesController.getInstance(this.currentAccount).getAvailableEffects();
         if (availableEffects != null) {
             for (int i = 0; i < availableEffects.effects.size(); i++) {
@@ -6762,12 +6762,12 @@ public static void F(org.telegram.ui.SelectAnimatedEmojiDialog p0, java.lang.Str
     }
 
 
-    public /* synthetic */ void lambda$search$23(String str, LinkedHashSet linkedHashSet, Runnable runnable) {
+    public /* synthetic */ void opex_lambda$search$23(String str, LinkedHashSet linkedHashSet, Runnable runnable) {
         MediaDataController.getInstance(this.currentAccount).getAnimatedEmojiByKeywords(str, new in5(linkedHashSet, runnable, (byte) 0));
     }
 
 
-    public /* synthetic */ void lambda$search$13(String str, boolean z, ArrayList arrayList, HashMap hashMap, ArrayList arrayList2, LinkedHashSet linkedHashSet, LinkedHashSet linkedHashSet2, ArrayList arrayList3, ArrayList arrayList4, boolean z2) {
+    public /* synthetic */ void opex_lambda$search$13(String str, boolean z, ArrayList arrayList, HashMap hashMap, ArrayList arrayList2, LinkedHashSet linkedHashSet, LinkedHashSet linkedHashSet2, ArrayList arrayList3, ArrayList arrayList4, boolean z2) {
         Runnable runnable = this.clearSearchRunnable;
         if (runnable != null) {
             AndroidUtilities.cancelRunOnUIThread(runnable);
@@ -6844,11 +6844,11 @@ public static void F(org.telegram.ui.SelectAnimatedEmojiDialog p0, java.lang.Str
 
 
 public static void h(java.util.LinkedHashSet p0, java.lang.Runnable p1, java.util.ArrayList p2, java.lang.String p3) {
-        org.telegram.ui.SelectAnimatedEmojiDialog.lambda$search$15(p0, p1, p2, p3);
+        org.telegram.ui.SelectAnimatedEmojiDialog.opex_lambda$search$15(p0, p1, p2, p3);
     }
 
 
-    public static /* synthetic */ void lambda$search$15(LinkedHashSet linkedHashSet, Runnable runnable, ArrayList arrayList, String str) {
+    public static /* synthetic */ void opex_lambda$search$15(LinkedHashSet linkedHashSet, Runnable runnable, ArrayList arrayList, String str) {
         for (int i = 0; i < arrayList.size(); i++) {
             try {
                 if (!((MediaDataController.KeywordResult) arrayList.get(i)).emoji.startsWith("animated_")) {
@@ -6867,7 +6867,7 @@ public static void h(java.util.LinkedHashSet p0, java.lang.Runnable p1, java.uti
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ boolean lambda$new$2(View view) {
+    public /* synthetic */ boolean opex_lambda$new$2(View view) {
         onRecentLongClick();
         try {
             performHapticFeedback(0, 1);
@@ -6876,14 +6876,14 @@ public static void h(java.util.LinkedHashSet p0, java.lang.Runnable p1, java.uti
         return true;
     }
 
-    public static /* synthetic */ void lambda$search$20(LinkedHashSet<Long> documentIds, Runnable done, TLRPC.TL_emojiList emojiList) {
+    public static /* synthetic */ void opex_lambda$search$20(LinkedHashSet<Long> documentIds, Runnable done, TLRPC.TL_emojiList emojiList) {
         if (emojiList != null) {
             documentIds.addAll(emojiList.document_id);
         }
         done.run();
     }
 
-    public static /* synthetic */ void lambda$search$21(boolean queryFullyConsistsOfEmojis, String query, LinkedHashSet<Long> documentIds, Runnable done) {
+    public static /* synthetic */ void opex_lambda$search$21(boolean queryFullyConsistsOfEmojis, String query, LinkedHashSet<Long> documentIds, Runnable done) {
         if (queryFullyConsistsOfEmojis) {
             StickerCategoriesListView.search.fetch(UserConfig.selectedAccount, query, new in5(documentIds, done, (byte) 1));
         } else {
@@ -6894,10 +6894,10 @@ public static void h(java.util.LinkedHashSet p0, java.lang.Runnable p1, java.uti
     public static void x(SelectAnimatedEmojiDialog owner, ArrayList<ReactionsLayoutInBubble.VisibleReaction> stickerReactions,
                          ArrayList<ReactionsLayoutInBubble.VisibleReaction> reactions, Runnable done,
                          ArrayList<MediaDataController.KeywordResult> results, String alias) {
-        owner.lambda$search$18(stickerReactions, reactions, done, results, alias);
+        owner.opex_lambda$search$18(stickerReactions, reactions, done, results, alias);
     }
 
-    private void lambda$search$18(ArrayList<ReactionsLayoutInBubble.VisibleReaction> stickerReactions,
+    private void opex_lambda$search$18(ArrayList<ReactionsLayoutInBubble.VisibleReaction> stickerReactions,
                                   ArrayList<ReactionsLayoutInBubble.VisibleReaction> reactions, Runnable done,
                                   ArrayList<MediaDataController.KeywordResult> results, String alias) {
         TLRPC.messages_AvailableEffects effects = MessagesController.getInstance(currentAccount).getAvailableEffects();
@@ -6927,10 +6927,10 @@ public static void h(java.util.LinkedHashSet p0, java.lang.Runnable p1, java.uti
                          HashMap<ArrayList<TLRPC.Document>, String> emojiByStickers,
                          ArrayList<ArrayList<TLRPC.Document>> stickerArrays, Runnable done,
                          ArrayList<MediaDataController.KeywordResult> results, String alias) {
-        lambda$search$28(stickersByEmoji, emojiByStickers, stickerArrays, done, results, alias);
+        opex_lambda$search$28(stickersByEmoji, emojiByStickers, stickerArrays, done, results, alias);
     }
 
-    private static void lambda$search$28(HashMap<String, ArrayList<TLRPC.Document>> stickersByEmoji,
+    private static void opex_lambda$search$28(HashMap<String, ArrayList<TLRPC.Document>> stickersByEmoji,
                                          HashMap<ArrayList<TLRPC.Document>, String> emojiByStickers,
                                          ArrayList<ArrayList<TLRPC.Document>> stickerArrays, Runnable done,
                                          ArrayList<MediaDataController.KeywordResult> results, String alias) {

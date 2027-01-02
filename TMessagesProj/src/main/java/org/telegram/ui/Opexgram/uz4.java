@@ -21,6 +21,7 @@ public final class uz4 extends w52 {
     }
 
     public static uz4 o(FileInputStream fileInputStream) {
+        try {
         uz4 uz4Var = DEFAULT_INSTANCE;
         gv0 gv0Var = new gv0(fileInputStream);
         ss1 a = ss1.a();
@@ -57,7 +58,9 @@ public final class uz4 extends w52 {
             }
             throw e4;
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // w52
     public final Object c(int i) {

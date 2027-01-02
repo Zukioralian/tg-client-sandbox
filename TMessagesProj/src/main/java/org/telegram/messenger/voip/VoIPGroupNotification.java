@@ -428,19 +428,19 @@ public class VoIPGroupNotification {
 
 
 
-    public static /* synthetic */ void lambda$decline$3(int i, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public static /* synthetic */ void opex_lambda$decline$3(int i, TLObject tLObject, TLRPC.TL_error tL_error) {
         if (tLObject instanceof TLRPC.Updates) {
-            MessagesController.getInstance(i).lambda$processUpdates$396((TLRPC.Updates) tLObject, false);
+            MessagesController.getInstance(i).opex_lambda$processUpdates$396((TLRPC.Updates) tLObject, false);
         }
     }
 
 
 public static void d(android.content.Context p0, int p1, int p2) {
-        org.telegram.messenger.voip.VoIPGroupNotification.lambda$showNotification$2(p0, p1, p2);
+        org.telegram.messenger.voip.VoIPGroupNotification.opex_lambda$showNotification$2(p0, p1, p2);
     }
 
 
-public static void lambda$showNotification$2(android.content.Context p0, int p1, int p2) {
+public static void opex_lambda$showNotification$2(android.content.Context p0, int p1, int p2) {
         org.telegram.messenger.voip.VoIPGroupNotification.decline(p0, p1, p2);
     }
 }

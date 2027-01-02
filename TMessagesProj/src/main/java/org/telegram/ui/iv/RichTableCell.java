@@ -1121,11 +1121,11 @@ public class RichTableCell extends RichBlockCell implements Theme.Colorable, Tex
 
 
 public static void e(org.telegram.ui.iv.RichTableCell p0, org.telegram.ui.iv.RichTableCellHost p1) {
-        p0.lambda$wireCellListeners$3(p1);
+        p0.opex_lambda$wireCellListeners$3(p1);
     }
 
 
-    public /* synthetic */ void lambda$wireCellListeners$3(RichTableCellHost richTableCellHost) {
+    public /* synthetic */ void opex_lambda$wireCellListeners$3(RichTableCellHost richTableCellHost) {
         BlockRow blockRow;
         TL_iv.pageTableCell pagetablecell = richTableCellHost.cell;
         if (pagetablecell != null) {

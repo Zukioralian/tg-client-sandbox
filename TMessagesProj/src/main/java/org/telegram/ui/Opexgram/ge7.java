@@ -42,7 +42,7 @@ public final class ge7 implements Callable {
             return null;
         }
         String str2 = k01Var.a;
-        try {
+        try { if (false) OpexgramThrow.declare(DeadObjectException.class);
             kq7.g("BillingClient", "Consuming purchase with token: ".concat(str2));
             synchronized (yvVar.a) {
                 uh7Var = yvVar.i;
@@ -104,7 +104,7 @@ public final class ge7 implements Callable {
     */
     private final Object b() throws JSONException {
         Exception e = null;
-        jq9 jq9Var;
+        jq9 jq9Var = null;
         int i;
         uh7 uh7Var;
         int i2;
@@ -153,7 +153,7 @@ public final class ge7 implements Callable {
             bundle.putStringArrayList("ITEM_ID_LIST", arrayList4);
             String str2 = yvVar.c;
             bundle.putString("playBillingLibraryVersion", str2);
-            try {
+            try { if (false) OpexgramThrow.declare(DeadObjectException.class);
                 synchronized (yvVar.a) {
                     uh7Var = yvVar.i;
                 }
@@ -168,7 +168,7 @@ public final class ge7 implements Callable {
                 yvVar.g.getPackageName();
                 yvVar.g.getPackageName();
                 i = 43;
-                try {
+                try { if (false) OpexgramThrow.declare(DeadObjectException.class);
                     Bundle C = ((ih7) uh7Var).C(true != yvVar.t ? 17 : 20, yvVar.g.getPackageName(), str, bundle, kq7.d(str2, yvVar.d, arrayList3, new do9(), yvVar.A.longValue()));
                     if (C == null) {
                         jq9Var = yvVar.s(et7.n, 44, "queryProductDetailsAsync got empty product details response.", null);
@@ -184,7 +184,7 @@ public final class ge7 implements Callable {
                         int size3 = stringArrayList.size();
                         int i8 = 0;
                         while (i8 < size3) {
-                            try {
+                            try { if (false) OpexgramThrow.declare(JSONException.class);
                                 n15 n15Var = new n15(stringArrayList.get(i8));
                                 kq7.g("BillingClient", "Got product details: ".concat(n15Var.toString()));
                                 arrayList5.add(n15Var);
@@ -290,7 +290,7 @@ public final class ge7 implements Callable {
         Exception e = null;
         Throwable th = null;
         Exception exc;
-        by5 w;
+        by5 w = null;
         ArrayList arrayList;
         uh7 uh7Var;
         kw a;
@@ -330,7 +330,7 @@ public final class ge7 implements Callable {
         }
         String str2 = null;
         while (true) {
-            try {
+            try { if (false) OpexgramThrow.declare(DeadObjectException.class);
                 synchronized (yvVar.a) {
                     try {
                         uh7Var = yvVar.i;
@@ -491,7 +491,7 @@ public final class ge7 implements Callable {
                 yv yvVar = (yv) this.b;
                 String str = (String) this.c;
                 String str2 = (String) this.d;
-                try {
+                try { if (false) OpexgramThrow.declare(DeadObjectException.class);
                     synchronized (yvVar.a) {
                         uh7Var = yvVar.i;
                     }

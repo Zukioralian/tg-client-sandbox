@@ -35,7 +35,7 @@ public final class z42 implements Runnable {
                 hh9Var.b("Null service connection");
                 return;
             }
-            try {
+            try { if (false) OpexgramThrow.declare(RemoteException.class);
                 hh9Var.c = new fj9(iBinder);
                 hh9Var.a = (byte) 2;
                 ((ScheduledExecutorService) hh9Var.f.c).execute(new nw8(hh9Var, (byte) 1));
@@ -230,7 +230,6 @@ public final class z42 implements Runnable {
                         return;
                     }
                 }
-                break;
             case 7:
                 ((j02) this.b).accept(this.c);
                 return;

@@ -678,7 +678,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         walletDisplayLayout.addView(walletDisplayTextView, LayoutHelper.createLinear(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, Gravity.CENTER_VERTICAL, 9, 0, 0, 0));
         infoLayout.addView(walletDisplayLayout, LayoutHelper.createLinear(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, Gravity.CENTER_HORIZONTAL, 0, -4, 0, 4));
         ScaleStateListAnimator.apply(walletDisplayLayout, 0.025f, 1.5f);
-        walletDisplayLayout.setOnClickListener(this::lambda$new$0);
+        walletDisplayLayout.setOnClickListener(this::opex_lambda$new$0);
         walletDisplayLayout.setVisibility(View.GONE);
 
         upgradeLayout = new LinearLayout(context) {
@@ -5485,16 +5485,16 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         }
 
         ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) ->
-            lambda$showDeleteDescriptionAlert$84(text, gift, invoice, res, err));
+            opex_lambda$showDeleteDescriptionAlert$84(text, gift, invoice, res, err));
     }
 
     public static void E0(CharSequence text, TLObject res, TLRPC.TL_error err,
                           TLRPC.TL_inputInvoiceStarGiftDropOriginalDetails invoice,
                           TL_stars.TL_starGiftUnique gift, StarGiftSheet sheet) {
-        sheet.lambda$showDeleteDescriptionAlert$83(res, text, gift, invoice, err);
+        sheet.opex_lambda$showDeleteDescriptionAlert$83(res, text, gift, invoice, err);
     }
 
-    private void lambda$showDeleteDescriptionAlert$83(TLObject res, CharSequence text, TL_stars.TL_starGiftUnique gift,
+    private void opex_lambda$showDeleteDescriptionAlert$83(TLObject res, CharSequence text, TL_stars.TL_starGiftUnique gift,
                                                      TLRPC.TL_inputInvoiceStarGiftDropOriginalDetails invoice, TLRPC.TL_error err) {
         if (res instanceof TLRPC.PaymentForm) {
             final TLRPC.PaymentForm form = (TLRPC.PaymentForm) res;
@@ -5561,23 +5561,23 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
                 }
             }
             set(gift, savedStarGift != null && savedStarGift.refunded);
-            AndroidUtilities.runOnUIThread(() -> lambda$showDeleteDescriptionAlert$78(gift));
+            AndroidUtilities.runOnUIThread(() -> opex_lambda$showDeleteDescriptionAlert$78(gift));
         } else if (err != null && "BALANCE_TOO_LOW".equalsIgnoreCase(err.text)) {
             new StarsIntroActivity.StarsNeededSheet(getContext(), resourcesProvider, stars,
                 StarsIntroActivity.StarsNeededSheet.TYPE_REMOVE_GIFT_DESCRIPTION, null,
-                () -> lambda$showDeleteDescriptionAlert$79(text), 0).show();
+                () -> opex_lambda$showDeleteDescriptionAlert$79(text), 0).show();
         } else if (err != null) {
             getBulletinFactory().showForError(err);
         }
     }
 
-    public void lambda$showDeleteDescriptionAlert$78(TL_stars.TL_starGiftUnique gift) {
+    public void opex_lambda$showDeleteDescriptionAlert$78(TL_stars.TL_starGiftUnique gift) {
         getBulletinFactory()
             .createSimpleBulletin(R.raw.ic_delete, AndroidUtilities.replaceTags(formatString(R.string.GiftRemovedDescription, gift.title + " #" + gift.num)))
             .show();
     }
 
-    public void lambda$showDeleteDescriptionAlert$79(CharSequence text) {
+    public void opex_lambda$showDeleteDescriptionAlert$79(CharSequence text) {
         showDeleteDescriptionAlert(text);
     }
 
@@ -6660,11 +6660,11 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
     }
 
     public static void O1(StarGiftSheet sheet, Utilities.Callback2 callback, ArrayList gifts, Runnable runnable, TLRPC.Updates updates, TLRPC.TL_error error) {
-        sheet.lambda$openCrafting$5(callback, gifts, runnable, updates, error);
+        sheet.opex_lambda$openCrafting$5(callback, gifts, runnable, updates, error);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$openCrafting$5(Utilities.Callback2 callback2, ArrayList arrayList, Runnable runnable, TLRPC.Updates updates, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$openCrafting$5(Utilities.Callback2 callback2, ArrayList arrayList, Runnable runnable, TLRPC.Updates updates, TLRPC.TL_error tL_error) {
         MessageObject messageObject;
         if (updates == null) {
             if (tL_error != null) {
@@ -6699,7 +6699,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
                 break;
             }
         }
-        MessagesController.getInstance(this.currentAccount).lambda$processUpdates$396(updates, false);
+        MessagesController.getInstance(this.currentAccount).opex_lambda$processUpdates$396(updates, false);
         if (messageObject != null) {
             TL_stars.StarGift starGift = ((TLRPC.TL_messageActionStarGiftUnique) messageObject.messageOwner.action).gift;
             callback2.run(starGift, new js5((Object) this, (Object) messageObject, (Object) arrayList, (Object) starGift, (byte) 6));
@@ -7477,11 +7477,11 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
             final long formStars = _formStars;
 
             ConnectionsManager.getInstance(currentAccount).sendRequest(req2, (res, err) ->
-                lambda$doUpgrade$152(prepaid_upgrade_hash, inputStarGift, formStars, res, err));
+                opex_lambda$doUpgrade$152(prepaid_upgrade_hash, inputStarGift, formStars, res, err));
         }
     }
 
-    public void lambda$doUpgrade$151(TLObject res, String prepaidUpgradeHash, TL_stars.InputSavedStarGift inputStarGift,
+    public void opex_lambda$doUpgrade$151(TLObject res, String prepaidUpgradeHash, TL_stars.InputSavedStarGift inputStarGift,
                                      TLRPC.TL_error err, long formStars) {
         if (res instanceof TLRPC.TL_payments_paymentResult) {
             TLRPC.TL_payments_paymentResult r = (TLRPC.TL_payments_paymentResult) res;
@@ -7525,7 +7525,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
                 NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.closeProfileActivity, dialogId, false);
                 NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.closeChatActivity, dialogId, false);
                 chatActivity = ChatActivity.of(dialogId);
-                chatActivity.whenFullyVisible(() -> lambda$doUpgrade$145(chatActivity));
+                chatActivity.whenFullyVisible(() -> opex_lambda$doUpgrade$145(chatActivity));
                 fragment.presentFragment(chatActivity);
             } else {
                 chatActivity = (ChatActivity) fragment;
@@ -7538,7 +7538,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         }
     }
 
-    public void lambda$doUpgrade$145(ChatActivity chatActivity) {
+    public void opex_lambda$doUpgrade$145(ChatActivity chatActivity) {
         BulletinFactory.of(chatActivity)
             .createSimpleBulletin(R.raw.gift, getString(R.string.StarsGiftUpgradeCompleted),
                 AndroidUtilities.replaceTags(formatString(R.string.StarsGiftUpgradeCompletedText, DialogObject.getShortName(dialogId))),
@@ -7564,12 +7564,12 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
     private void showUpgradeStarsNeeded(long formStars) {
         final boolean[] purchased = new boolean[] { false };
         StarsIntroActivity.StarsNeededSheet sheet = new StarsIntroActivity.StarsNeededSheet(getContext(), resourcesProvider,
-            formStars, StarsIntroActivity.StarsNeededSheet.TYPE_STAR_GIFT_UPGRADE, null, () -> lambda$doUpgrade$148(purchased), 0);
+            formStars, StarsIntroActivity.StarsNeededSheet.TYPE_STAR_GIFT_UPGRADE, null, () -> opex_lambda$doUpgrade$148(purchased), 0);
         sheet.setOnDismissListener(d -> button.setLoading(false));
         sheet.show();
     }
 
-    public void lambda$doUpgrade$148(boolean[] purchased) {
+    public void opex_lambda$doUpgrade$148(boolean[] purchased) {
         purchased[0] = true;
         button.setLoading(false);
         doUpgrade();
@@ -7794,7 +7794,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
                     final TLRPC.TL_users_getFullUser req = new TLRPC.TL_users_getFullUser();
                     req.id = MessagesController.getInstance(currentAccount).getInputUser(user);
                     ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) ->
-                        lambda$openTransfer$164(sheet, dialogId, showAlert, res, err));
+                        opex_lambda$openTransfer$164(sheet, dialogId, showAlert, res, err));
                     return;
                 }
             }
@@ -7806,10 +7806,10 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
 
     public static void R0(StarGiftSheet sheet, TLObject res, GiftRecipientSheet[] recipients, Long dialogId,
                           Runnable showAlert, TLRPC.TL_error err) {
-        sheet.lambda$openTransfer$163(res, recipients, dialogId, showAlert, err);
+        sheet.opex_lambda$openTransfer$163(res, recipients, dialogId, showAlert, err);
     }
 
-    private void lambda$openTransfer$163(TLObject res, GiftRecipientSheet[] sheet, Long dialogId, Runnable showAlert, TLRPC.TL_error err) {
+    private void opex_lambda$openTransfer$163(TLObject res, GiftRecipientSheet[] sheet, Long dialogId, Runnable showAlert, TLRPC.TL_error err) {
         if (res instanceof TLRPC.TL_users_userFull) {
             final TLRPC.TL_users_userFull r = (TLRPC.TL_users_userFull) res;
             MessagesController.getInstance(currentAccount).putUsers(r.users, false);
@@ -8536,20 +8536,20 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
             req = r;
         }
         ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) ->
-            lambda$initTONTransfer$202(onTmpPasswordResult, passwordFragment, toWallet, response, error));
+            opex_lambda$initTONTransfer$202(onTmpPasswordResult, passwordFragment, toWallet, response, error));
     }
 
-    public void lambda$initTONTransfer$202(Utilities.Callback onTmpPasswordResult, TwoStepVerificationActivity passwordFragment,
+    public void opex_lambda$initTONTransfer$202(Utilities.Callback onTmpPasswordResult, TwoStepVerificationActivity passwordFragment,
                                           boolean toWallet, TLObject response, TLRPC.TL_error error) {
         AndroidUtilities.runOnUIThread(new i80(this, error, onTmpPasswordResult, passwordFragment, toWallet, response, (byte) 13));
     }
 
     public static void E2(Utilities.Callback onTmpPasswordResult, TLObject response, TLRPC.TL_error error,
                           StarGiftSheet sheet, TwoStepVerificationActivity passwordFragment, boolean toWallet) {
-        sheet.lambda$initTONTransfer$201(error, onTmpPasswordResult, passwordFragment, toWallet, response);
+        sheet.opex_lambda$initTONTransfer$201(error, onTmpPasswordResult, passwordFragment, toWallet, response);
     }
 
-    public void lambda$initTONTransfer$201(TLRPC.TL_error error, Utilities.Callback onTmpPasswordResult,
+    public void opex_lambda$initTONTransfer$201(TLRPC.TL_error error, Utilities.Callback onTmpPasswordResult,
                                           TwoStepVerificationActivity passwordFragment, boolean toWallet, TLObject response) {
         if (getContext() == null) return;
         if (error != null && onTmpPasswordResult != null && error.text.startsWith("TMP_PASSWORD")) {
@@ -9307,7 +9307,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
             super.onDetachedFromWindow();
             userImageReceiver.onDetachedFromWindow();
         }
-    
+
         private int colorsGeneration = ThemeBind.generation();
 
         @Override
@@ -9316,7 +9316,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
                 arrowPaint.setColor(Theme.getColor(Theme.key_windowBackgroundWhiteGrayText7));
                 arrowPaint.setColor(Theme.getColor(Theme.key_windowBackgroundWhiteGrayText7));
                 invalidate();
-        
+
             } catch (Exception e) {
                 FileLog.e(e);
             }
@@ -9395,7 +9395,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
             fromUserImageReceiver.onDetachedFromWindow();
             toUserImageReceiver.onDetachedFromWindow();
         }
-    
+
         private int colorsGeneration = ThemeBind.generation();
 
         @Override
@@ -9403,7 +9403,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
             try {
                 arrowPaint.setColor(Theme.getColor(Theme.key_windowBackgroundWhiteGrayText7));
                 invalidate();
-        
+
             } catch (Exception e) {
                 FileLog.e(e);
             }
@@ -11388,7 +11388,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
             view.setup();
         }
 
-        public void lambda$playAnimation$9(int face, TL_stars.StarGift gift) {
+        public void opex_lambda$playAnimation$9(int face, TL_stars.StarGift gift) {
             setupFinishFace(face, gift);
         }
 
@@ -12991,13 +12991,13 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
     }
 
 
-        public /* synthetic */ void lambda$onResellPressed$34(Browser.Progress progress, TLRPC.TL_error tL_error) {
+        public /* synthetic */ void opex_lambda$onResellPressed$34(Browser.Progress progress, TLRPC.TL_error tL_error) {
         progress.end();
         getBulletinFactory().showForError(tL_error);
     }
 
 
-        public /* synthetic */ void lambda$refreshWalletCollectibleGift$167(TLObject tLObject, TL_wallet.nftItem nftitem, String str) {
+        public /* synthetic */ void opex_lambda$refreshWalletCollectibleGift$167(TLObject tLObject, TL_wallet.nftItem nftitem, String str) {
         if (tLObject instanceof TL_stars.TL_payments_uniqueStarGift) {
             TL_stars.TL_payments_uniqueStarGift tL_payments_uniqueStarGift = (TL_stars.TL_payments_uniqueStarGift) tLObject;
             if ((tL_payments_uniqueStarGift.gift instanceof TL_stars.TL_starGiftUnique) && !isDismissed() && this.walletCollectible == nftitem && TextUtils.equals(this.slug, str)) {
@@ -13011,12 +13011,12 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
     }
 
 
-        public /* synthetic */ void lambda$toggleWear$26(boolean z) {
+        public /* synthetic */ void opex_lambda$toggleWear$26(boolean z) {
         showHint(AndroidUtilities.replaceTags(LocaleController.formatString(z ? R.string.Gift2ActionWearDone : R.string.Gift2ActionWearOffDone, getGiftName())), this.ownerTextView, true);
     }
 
 
-        public /* synthetic */ void lambda$doUpgrade$141(TLRPC.TL_error tL_error, TLObject tLObject, TL_stars.InputSavedStarGift inputSavedStarGift) {
+        public /* synthetic */ void opex_lambda$doUpgrade$141(TLRPC.TL_error tL_error, TLObject tLObject, TL_stars.InputSavedStarGift inputSavedStarGift) {
         if (tL_error != null || !(tLObject instanceof TLRPC.Updates)) {
             getBulletinFactory().showForError(tL_error);
             return;
@@ -13029,7 +13029,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
     }
 
 
-        public /* synthetic */ void lambda$addAttributeRow$47(boolean[] zArr, TL_stars.StarGiftAttribute starGiftAttribute, ButtonSpan.TextViewButtons[] textViewButtonsArr) {
+        public /* synthetic */ void opex_lambda$addAttributeRow$47(boolean[] zArr, TL_stars.StarGiftAttribute starGiftAttribute, ButtonSpan.TextViewButtons[] textViewButtonsArr) {
         if (zArr[0]) {
             return;
         }
@@ -13039,7 +13039,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
     }
 
 
-        public /* synthetic */ void lambda$onResellPressed$32(Browser.Progress progress, TL_stars.TL_starGiftUnique tL_starGiftUnique) {
+        public /* synthetic */ void opex_lambda$onResellPressed$32(Browser.Progress progress, TL_stars.TL_starGiftUnique tL_starGiftUnique) {
         progress.end();
         tL_starGiftUnique.flags &= -17;
         tL_starGiftUnique.resale_ton_only = false;
@@ -13053,7 +13053,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
     }
 
 
-        public /* synthetic */ void lambda$openTransfer$161(TLObject tLObject, Runnable runnable, TLRPC.TL_error tL_error) {
+        public /* synthetic */ void opex_lambda$openTransfer$161(TLObject tLObject, Runnable runnable, TLRPC.TL_error tL_error) {
         if (!(tLObject instanceof TLRPC.TL_messages_chatFull)) {
             getBulletinFactory().makeForError(tL_error).ignoreDetach().show();
             return;
@@ -13070,7 +13070,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
     }
 
 
-        public /* synthetic */ void lambda$repollMessage$108(TLObject tLObject, MessageObject messageObject) {
+        public /* synthetic */ void opex_lambda$repollMessage$108(TLObject tLObject, MessageObject messageObject) {
         TLRPC.Message message;
         TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
         MessagesController.getInstance(this.currentAccount).putUsers(messages_messages.users, false);
@@ -13089,17 +13089,17 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
     }
 
 
-        public /* synthetic */ void lambda$openTransfer$160(Long l, GiftRecipientSheet[] giftRecipientSheetArr) {
+        public /* synthetic */ void opex_lambda$openTransfer$160(Long l, GiftRecipientSheet[] giftRecipientSheetArr) {
         openTransferAlert(l.longValue(), new ck5(this, l, giftRecipientSheetArr, (byte) 3));
     }
 
 
-        public /* synthetic */ void lambda$set$65(TL_stars.TL_starGiftUnique tL_starGiftUnique, String str) {
+        public /* synthetic */ void opex_lambda$set$65(TL_stars.TL_starGiftUnique tL_starGiftUnique, String str) {
         openValueStats(tL_starGiftUnique.gift_id, tL_starGiftUnique.title, getGiftName(), str, tL_starGiftUnique.getDocument(), tL_starGiftUnique.slug);
     }
 
 
-        public /* synthetic */ void lambda$show$128(AlertDialog alertDialog, MessageObject messageObject) {
+        public /* synthetic */ void opex_lambda$show$128(AlertDialog alertDialog, MessageObject messageObject) {
         alertDialog.dismiss();
         this.messageObjectRepolled = true;
         set(messageObject);
@@ -13107,7 +13107,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
     }
 
 
-        public /* synthetic */ void lambda$openValueStats$233(HintView2[] hintView2Arr, FrameLayout frameLayout, View view, CharSequence charSequence) {
+        public /* synthetic */ void opex_lambda$openValueStats$233(HintView2[] hintView2Arr, FrameLayout frameLayout, View view, CharSequence charSequence) {
         ButtonSpan buttonSpan;
         HintView2 hintView2 = hintView2Arr[0];
         if (hintView2 != null) {
@@ -13144,7 +13144,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
     }
 
 
-        public /* synthetic */ void lambda$openCrafting$4(MessageObject messageObject, ArrayList arrayList, TL_stars.StarGift starGift) {
+        public /* synthetic */ void opex_lambda$openCrafting$4(MessageObject messageObject, ArrayList arrayList, TL_stars.StarGift starGift) {
         this.nextButtonCrafting = true;
         set(messageObject);
         switchPage(0, true);
@@ -13160,14 +13160,14 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
     }
 
 
-        public /* synthetic */ void lambda$openTONTransferPassword$197(Runnable runnable, Browser.Progress progress, TwoStepVerificationActivity twoStepVerificationActivity) {
+        public /* synthetic */ void opex_lambda$openTONTransferPassword$197(Runnable runnable, Browser.Progress progress, TwoStepVerificationActivity twoStepVerificationActivity) {
         runnable.run();
         progress.end();
         presentFragment(twoStepVerificationActivity);
     }
 
 
-        public static /* synthetic */ void lambda$depositWalletGift$188(long j) {
+        public static /* synthetic */ void opex_lambda$depositWalletGift$188(long j) {
         BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
         if (safeLastFragment == null) {
             return;
@@ -13180,7 +13180,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
     }
 
 
-        public /* synthetic */ void lambda$onBuyPressed$219(GiftMessageBottomSheet giftMessageBottomSheet, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, TLRPC.TL_textWithEntities tL_textWithEntities, boolean z) {
+        public /* synthetic */ void opex_lambda$onBuyPressed$219(GiftMessageBottomSheet giftMessageBottomSheet, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, TLRPC.TL_textWithEntities tL_textWithEntities, boolean z) {
         if (giftMessageBottomSheet.isLoading()) {
             return;
         }
@@ -13188,14 +13188,14 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
     }
 
 
-        public static /* synthetic */ void lambda$showGiftMovedBulletin$192(Runnable runnable, TLRPC.Document document, CharSequence charSequence) {
+        public static /* synthetic */ void opex_lambda$showGiftMovedBulletin$192(Runnable runnable, TLRPC.Document document, CharSequence charSequence) {
         BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
         BulletinFactory of = safeLastFragment != null ? BulletinFactory.of(safeLastFragment) : BulletinFactory.global();
         (runnable == null ? document != null ? of.createEmojiBulletin(document, charSequence) : of.createSimpleBulletin(R.raw.contact_check, charSequence) : document != null ? of.createEmojiBulletin(document, charSequence, LocaleController.getString(R.string.Gift2UniqueView), runnable) : of.createSimpleBulletin(R.raw.contact_check, charSequence, LocaleController.getString(R.string.Gift2UniqueView), runnable)).ignoreDetach().show();
     }
 
 
-        public /* synthetic */ void lambda$depositWalletGift$186(Browser.Progress progress, GiftRecipientSheet giftRecipientSheet, String str) {
+        public /* synthetic */ void opex_lambda$depositWalletGift$186(Browser.Progress progress, GiftRecipientSheet giftRecipientSheet, String str) {
         progress.end();
         if (GramWallet.isCancelled(str)) {
             return;
@@ -13205,9 +13205,9 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
             return;
         }
         if (giftRecipientSheet != null) {
-            giftRecipientSheet.lambda$new$0();
+            giftRecipientSheet.opex_lambda$new$0();
         }
-        lambda$new$0();
+        opex_lambda$new$0();
         BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
         if (safeLastFragment instanceof WalletActivity) {
             ((WalletActivity) safeLastFragment).showTransactions();
@@ -13215,24 +13215,24 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
     }
 
 
-        public /* synthetic */ void lambda$openTransfer$159(Long l, GiftRecipientSheet[] giftRecipientSheetArr, Browser.Progress progress) {
+        public /* synthetic */ void opex_lambda$openTransfer$159(Long l, GiftRecipientSheet[] giftRecipientSheetArr, Browser.Progress progress) {
         progress.init();
         doTransfer(l.longValue(), new ck5(this, progress, giftRecipientSheetArr, (byte) 5));
     }
 
 
-        public /* synthetic */ void lambda$openTransfer$158(Browser.Progress progress, GiftRecipientSheet[] giftRecipientSheetArr, TLRPC.TL_error tL_error) {
+        public /* synthetic */ void opex_lambda$openTransfer$158(Browser.Progress progress, GiftRecipientSheet[] giftRecipientSheetArr, TLRPC.TL_error tL_error) {
         progress.end();
-        giftRecipientSheetArr[0].lambda$new$0();
+        giftRecipientSheetArr[0].opex_lambda$new$0();
         if (tL_error != null) {
             AndroidUtilities.runOnUIThread(new j72(this, tL_error, (byte) 1));
         } else {
-            lambda$new$0();
+            opex_lambda$new$0();
         }
     }
 
 
-        public static /* synthetic */ void lambda$openMoveToMyGiftsAlert$181(TextView textView, long[] jArr, TL_wallet.walletTransaction wallettransaction, String str) {
+        public static /* synthetic */ void opex_lambda$openMoveToMyGiftsAlert$181(TextView textView, long[] jArr, TL_wallet.walletTransaction wallettransaction, String str) {
         if (wallettransaction != null) {
             long j = wallettransaction.fee;
             if (j > 0) {
@@ -13246,7 +13246,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
 
 
     // Keep constructor listeners as method references: lambda$new$0 is an explicit adapter target.
-    public /* synthetic */ void lambda$new$0(View view) {
+    public /* synthetic */ void opex_lambda$new$0(View view) {
         toggleWalletDisplay();
     }
 
@@ -13265,7 +13265,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
     }
 
 
-    public /* synthetic */ void lambda$show$130(TLRPC.TL_messageActionStarGift tL_messageActionStarGift, AlertDialog alertDialog, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$show$130(TLRPC.TL_messageActionStarGift tL_messageActionStarGift, AlertDialog alertDialog, TLObject tLObject, TLRPC.TL_error tL_error) {
         MessageObject messageObject;
         if (tLObject instanceof TLRPC.messages_Messages) {
             TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
@@ -13289,9 +13289,9 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
     }
 
 
-    public /* synthetic */ void lambda$onResellPressed$35(Browser.Progress progress, TL_stars.TL_starGiftUnique tL_starGiftUnique, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$onResellPressed$35(Browser.Progress progress, TL_stars.TL_starGiftUnique tL_starGiftUnique, TLObject tLObject, TLRPC.TL_error tL_error) {
         if (tLObject instanceof TLRPC.Updates) {
-            MessagesController.getInstance(this.currentAccount).lambda$processUpdates$396((TLRPC.Updates) tLObject, false);
+            MessagesController.getInstance(this.currentAccount).opex_lambda$processUpdates$396((TLRPC.Updates) tLObject, false);
             AndroidUtilities.runOnUIThread(new fl5(this, progress, tL_starGiftUnique, (byte) 13));
         } else if (tL_error != null) {
             if (tL_error.text.startsWith("STARGIFT_RESELL_TOO_EARLY_")) {
@@ -13303,22 +13303,22 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
     }
 
 
-    public /* synthetic */ void lambda$refreshWalletCollectibleGift$168(TL_wallet.nftItem nftitem, String str, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$refreshWalletCollectibleGift$168(TL_wallet.nftItem nftitem, String str, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new js5((Object) this, tLObject, (TLObject) nftitem, (Object) str, (byte) 4));
     }
 
 
-    public /* synthetic */ void lambda$showDeleteDescriptionAlert$84(CharSequence charSequence, TL_stars.TL_starGiftUnique tL_starGiftUnique, TLRPC.TL_inputInvoiceStarGiftDropOriginalDetails tL_inputInvoiceStarGiftDropOriginalDetails, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$showDeleteDescriptionAlert$84(CharSequence charSequence, TL_stars.TL_starGiftUnique tL_starGiftUnique, TLRPC.TL_inputInvoiceStarGiftDropOriginalDetails tL_inputInvoiceStarGiftDropOriginalDetails, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new dw(this, tLObject, charSequence, tL_starGiftUnique, tL_inputInvoiceStarGiftDropOriginalDetails, tL_error, (byte) 28));
     }
 
 
-    public /* synthetic */ void lambda$openTransfer$164(GiftRecipientSheet[] giftRecipientSheetArr, Long l, Runnable runnable, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$openTransfer$164(GiftRecipientSheet[] giftRecipientSheetArr, Long l, Runnable runnable, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new dw(this, tLObject, giftRecipientSheetArr, l, runnable, tL_error, (byte) 29));
     }
 
 
-    public static /* synthetic */ void lambda$show$129(AlertDialog alertDialog) {
+    public static /* synthetic */ void opex_lambda$show$129(AlertDialog alertDialog) {
         alertDialog.dismiss();
         BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
         if (safeLastFragment != null) {
@@ -13328,11 +13328,11 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
 
 
 public static void N4(boolean[] p0, java.lang.Runnable[] p1, android.content.DialogInterface p2) {
-        org.telegram.ui.Stars.StarGiftSheet.lambda$openMoveToMyGiftsAlert$184(p0, p1, p2);
+        org.telegram.ui.Stars.StarGiftSheet.opex_lambda$openMoveToMyGiftsAlert$184(p0, p1, p2);
     }
 
 
-    public static /* synthetic */ void lambda$openMoveToMyGiftsAlert$184(boolean[] zArr, Runnable[] runnableArr, DialogInterface dialogInterface) {
+    public static /* synthetic */ void opex_lambda$openMoveToMyGiftsAlert$184(boolean[] zArr, Runnable[] runnableArr, DialogInterface dialogInterface) {
         zArr[0] = true;
         Runnable runnable = runnableArr[0];
         if (runnable != null) {
@@ -13342,16 +13342,16 @@ public static void N4(boolean[] p0, java.lang.Runnable[] p1, android.content.Dia
 
 
 public static void f4(org.telegram.ui.Stars.StarGiftSheet p0, long p1, java.lang.Runnable p2) {
-        p0.lambda$onResellPressed$39(p1, p2);
+        p0.opex_lambda$onResellPressed$39(p1, p2);
     }
 
 
 public static void r0(org.telegram.ui.Stars.StarGiftSheet p0, org.telegram.messenger.browser.Browser.Progress p1, long p2) {
-        p0.lambda$onResellPressed$33(p1, p2);
+        p0.opex_lambda$onResellPressed$33(p1, p2);
     }
 
 
-    public /* synthetic */ void lambda$onResellPressed$39(long j, Runnable runnable) {
+    public /* synthetic */ void opex_lambda$onResellPressed$39(long j, Runnable runnable) {
         showTimeoutAlert(getContext(), true, (int) j);
         if (runnable != null) {
             runnable.run();
@@ -13359,40 +13359,40 @@ public static void r0(org.telegram.ui.Stars.StarGiftSheet p0, org.telegram.messe
     }
 
 
-    public /* synthetic */ void lambda$onResellPressed$33(Browser.Progress progress, long j) {
+    public /* synthetic */ void opex_lambda$onResellPressed$33(Browser.Progress progress, long j) {
         progress.end();
         showTimeoutAlert(getContext(), true, (int) j);
     }
 
 public static void q4(org.telegram.ui.Stars.StarsIntroActivity p0, long p1) {
-        org.telegram.ui.Stars.StarGiftSheet.lambda$convert$113(p0, p1);
+        org.telegram.ui.Stars.StarGiftSheet.opex_lambda$convert$113(p0, p1);
     }
 
 
 public static void L4(org.telegram.ui.StatisticActivity p0, long p1) {
-        org.telegram.ui.Stars.StarGiftSheet.lambda$convert$114(p0, p1);
+        org.telegram.ui.Stars.StarGiftSheet.opex_lambda$convert$114(p0, p1);
     }
 
 
-    public /* synthetic */ void lambda$doUpgrade$152(String str, TL_stars.InputSavedStarGift inputSavedStarGift, long j, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$doUpgrade$152(String str, TL_stars.InputSavedStarGift inputSavedStarGift, long j, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new gg0((Object) this, (Object) tLObject, (Object) str, (TLObject) inputSavedStarGift, (Object) tL_error, j, (byte) 4));
     }
 
-    public static /* synthetic */ void lambda$convert$113(StarsIntroActivity starsIntroActivity, long j) {
+    public static /* synthetic */ void opex_lambda$convert$113(StarsIntroActivity starsIntroActivity, long j) {
         BulletinFactory.of(starsIntroActivity).createSimpleBulletin(R.raw.stars_topup, LocaleController.getString(R.string.Gift2ConvertedTitle), LocaleController.formatPluralStringComma("Gift2Converted", (int) j)).show(true);
     }
 
 
-    public static /* synthetic */ void lambda$convert$114(StatisticActivity statisticActivity, long j) {
+    public static /* synthetic */ void opex_lambda$convert$114(StatisticActivity statisticActivity, long j) {
         BulletinFactory.of(statisticActivity).createSimpleBulletin(R.raw.stars_topup, LocaleController.getString(R.string.Gift2ConvertedTitle), LocaleController.formatPluralStringComma("Gift2ConvertedChannel", (int) j)).show(true);
     }
 
     public static void e1(AlertDialog alertDialog) {
-        lambda$show$129(alertDialog);
+        opex_lambda$show$129(alertDialog);
     }
 
 
-    public /* synthetic */ void lambda$openMoveToMyGiftsAlert$182(boolean[] zArr, TextView textView, TL_stars.starGiftDepositPayload[] stargiftdepositpayloadArr, Runnable[] runnableArr, long[] jArr, TL_stars.starGiftDepositPayload stargiftdepositpayload, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$openMoveToMyGiftsAlert$182(boolean[] zArr, TextView textView, TL_stars.starGiftDepositPayload[] stargiftdepositpayloadArr, Runnable[] runnableArr, long[] jArr, TL_stars.starGiftDepositPayload stargiftdepositpayload, TLRPC.TL_error tL_error) {
         if (zArr[0]) {
             return;
         }
@@ -13437,27 +13437,27 @@ public static void L4(org.telegram.ui.StatisticActivity p0, long p1) {
         StarsController.getInstance(owner.currentAccount).invalidateProfileGifts(fromDialogId);
     }
 
-    public /* synthetic */ void lambda$doTransfer$208(Utilities.Callback callback, long j, long j2, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$doTransfer$208(Utilities.Callback callback, long j, long j2, TLObject tLObject, TLRPC.TL_error tL_error) {
         if (tLObject instanceof TLRPC.Updates) {
-            MessagesController.getInstance(this.currentAccount).lambda$processUpdates$396((TLRPC.Updates) tLObject, false);
+            MessagesController.getInstance(this.currentAccount).opex_lambda$processUpdates$396((TLRPC.Updates) tLObject, false);
         }
         AndroidUtilities.runOnUIThread(new ma2(j, j2, callback, tLObject, tL_error, this));
     }
 
 
 public static void W4(org.telegram.ui.ActionBar.AlertDialog p0, int p1) {
-        org.telegram.ui.Stars.StarGiftSheet.lambda$onResellPressed$37(p0, p1);
+        org.telegram.ui.Stars.StarGiftSheet.opex_lambda$onResellPressed$37(p0, p1);
     }
 
 
-    public static /* synthetic */ void lambda$onResellPressed$37(AlertDialog alertDialog, int i) {
+    public static /* synthetic */ void opex_lambda$onResellPressed$37(AlertDialog alertDialog, int i) {
     }
 
     public static void q2(org.telegram.ui.Stars.StarGiftSheet owner, org.telegram.ui.TwoStepVerificationActivity fragment, boolean toWallet, TLRPC.InputCheckPasswordSRP password) {
         owner.requestTmpPasswordAndTransfer(password, fragment, toWallet);
     }
 
-    private void lambda$addAttributeRow$46(TL_stars.StarGift starGift, TL_stars.StarGiftAttribute attribute, ButtonSpan.TextViewButtons[] buttons, boolean[] loading, ArrayList<TL_stars.StarGiftAttribute> attributes) {
+    private void opex_lambda$addAttributeRow$46(TL_stars.StarGift starGift, TL_stars.StarGiftAttribute attribute, ButtonSpan.TextViewButtons[] buttons, boolean[] loading, ArrayList<TL_stars.StarGiftAttribute> attributes) {
         if (attributes != null) {
             new StarGiftPreviewSheet(getContext(), resourcesProvider, currentAccount, starGift.title, attributes, false).show();
         } else {
@@ -13466,7 +13466,7 @@ public static void W4(org.telegram.ui.ActionBar.AlertDialog p0, int p1) {
         loading[0] = false;
     }
 
-    private void lambda$doTransfer$214(long stars, long dialogId, Utilities.Callback<TLRPC.TL_error> callback) {
+    private void opex_lambda$doTransfer$214(long stars, long dialogId, Utilities.Callback<TLRPC.TL_error> callback) {
         final boolean[] purchased = new boolean[1];
         StarsIntroActivity.StarsNeededSheet sheet = new StarsIntroActivity.StarsNeededSheet(getContext(), resourcesProvider,
                 stars, StarsIntroActivity.StarsNeededSheet.TYPE_STAR_GIFT_TRANSFER, null,
@@ -13475,7 +13475,7 @@ public static void W4(org.telegram.ui.ActionBar.AlertDialog p0, int p1) {
         sheet.show();
     }
 
-    private boolean lambda$openSetAsTheme$19(TL_stars.TL_starGiftUnique gift, DialogsActivity source, DialogsActivity fragment, ArrayList<MessagesStorage.TopicKey> dids, CharSequence message, boolean param, boolean notify, int scheduleDate, int scheduleRepeatPeriod, TopicsFragment topicsFragment) {
+    private boolean opex_lambda$openSetAsTheme$19(TL_stars.TL_starGiftUnique gift, DialogsActivity source, DialogsActivity fragment, ArrayList<MessagesStorage.TopicKey> dids, CharSequence message, boolean param, boolean notify, int scheduleDate, int scheduleRepeatPeriod, TopicsFragment topicsFragment) {
         if (dids.isEmpty()) return false;
         final long userId = dids.get(0).dialogId;
         final long busyBy = ChatThemeController.getInstance(currentAccount).getGiftThemeUser(gift.slug);
@@ -13492,19 +13492,19 @@ public static void W4(org.telegram.ui.ActionBar.AlertDialog p0, int p1) {
     }
 
     public static void M4(StarGiftSheet owner, long stars, long dialogId, Utilities.Callback<TLRPC.TL_error> callback) {
-        owner.lambda$doTransfer$214(stars, dialogId, callback);
+        owner.opex_lambda$doTransfer$214(stars, dialogId, callback);
     }
 
     public static void O2(StarGiftSheet owner, int messageId, TLObject response, TLRPC.TL_error error) {
-        owner.lambda$repollMessage$109(messageId, response, error);
+        owner.opex_lambda$repollMessage$109(messageId, response, error);
     }
 
     public static boolean g1(StarGiftSheet owner, TL_stars.TL_starGiftUnique gift, DialogsActivity source, DialogsActivity fragment, ArrayList<MessagesStorage.TopicKey> dids, CharSequence message, boolean param, boolean notify, int scheduleDate, int scheduleRepeatPeriod, TopicsFragment topicsFragment) {
-        return owner.lambda$openSetAsTheme$19(gift, source, fragment, dids, message, param, notify, scheduleDate, scheduleRepeatPeriod, topicsFragment);
+        return owner.opex_lambda$openSetAsTheme$19(gift, source, fragment, dids, message, param, notify, scheduleDate, scheduleRepeatPeriod, topicsFragment);
     }
 
     public static void o2(StarGiftSheet owner, TL_stars.StarGift gift, TL_stars.StarGiftAttribute attribute, ButtonSpan.TextViewButtons[] buttons, boolean[] loading, ArrayList<TL_stars.StarGiftAttribute> attributes) {
-        owner.lambda$addAttributeRow$46(gift, attribute, buttons, loading, attributes);
+        owner.opex_lambda$addAttributeRow$46(gift, attribute, buttons, loading, attributes);
     }
 
     public static void i4(Utilities.Callback2<View, CharSequence> callback, ButtonSpan.TextViewButtons[] buttons, TL_stars.UniqueStarGiftValueInfo info, String collectionTitle) {
@@ -13517,25 +13517,25 @@ public static void W4(org.telegram.ui.ActionBar.AlertDialog p0, int p1) {
                 BillingController.getInstance().formatCurrency(info.average_price, info.currency), collectionTitle));
     }
 
-    public void lambda$openTransfer$157(TLRPC.TL_error error) {
+    public void opex_lambda$openTransfer$157(TLRPC.TL_error error) {
         getBulletinFactory().showForError(error);
     }
 
-    public void lambda$toggleShow$124(boolean saved, TLRPC.Document document, boolean unsave, TL_stars.saveStarGift request, TLObject response, TLRPC.TL_error error) {
-        AndroidUtilities.runOnUIThread(() -> lambda$toggleShow$123(response, saved, document, unsave, error, request));
+    public void opex_lambda$toggleShow$124(boolean saved, TLRPC.Document document, boolean unsave, TL_stars.saveStarGift request, TLObject response, TLRPC.TL_error error) {
+        AndroidUtilities.runOnUIThread(() -> opex_lambda$toggleShow$123(response, saved, document, unsave, error, request));
     }
 
     public static void t4(TLObject response, TLRPC.Document document, TLRPC.TL_error error, TL_stars.saveStarGift request, StarGiftSheet owner, boolean saved, boolean unsave) {
-        owner.lambda$toggleShow$123(response, saved, document, unsave, error, request);
+        owner.opex_lambda$toggleShow$123(response, saved, document, unsave, error, request);
     }
 
-    public static void lambda$openWalletTransferAlert$179(Runnable timeout, Utilities.Callback<Long> callback, TL_wallet.walletTransaction transaction, String error) {
+    public static void opex_lambda$openWalletTransferAlert$179(Runnable timeout, Utilities.Callback<Long> callback, TL_wallet.walletTransaction transaction, String error) {
         AndroidUtilities.cancelRunOnUIThread(timeout);
         final long fee = transaction != null && transaction.fee > 0 ? transaction.fee : 0;
         callback.run(fee);
     }
 
-    private void lambda$toggleShow$123(TLObject response, boolean saved, TLRPC.Document document, boolean unsave, TLRPC.TL_error error, TL_stars.saveStarGift request) {
+    private void opex_lambda$toggleShow$123(TLObject response, boolean saved, TLRPC.Document document, boolean unsave, TLRPC.TL_error error, TL_stars.saveStarGift request) {
         final BaseFragment lastFragment = LaunchActivity.getSafeLastFragment();
         if (lastFragment == null) return;
         if (!(response instanceof TLRPC.TL_boolTrue)) {
@@ -13547,7 +13547,7 @@ public static void W4(org.telegram.ui.ActionBar.AlertDialog p0, int p1) {
             getBulletinFactory().createErrorBulletin(BulletinFactory.errorText(error.text)).show(false);
             return;
         }
-        lambda$new$0();
+        opex_lambda$new$0();
         final long did = getDialogId();
         if (!saved) StarsController.getInstance(currentAccount).invalidateProfileGifts(did);
         if (did >= 0) {
@@ -13566,7 +13566,7 @@ public static void W4(org.telegram.ui.ActionBar.AlertDialog p0, int p1) {
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$repollMessage$109(int i, TLObject tLObject, TLRPC.TL_error tLRPC$TL_error) {
+    public /* synthetic */ void opex_lambda$repollMessage$109(int i, TLObject tLObject, TLRPC.TL_error tLRPC$TL_error) {
         MessageObject messageObject;
         if (tLObject instanceof TLRPC.messages_Messages) {
             TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
@@ -13595,7 +13595,7 @@ public static void W4(org.telegram.ui.ActionBar.AlertDialog p0, int p1) {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ void lambda$toggleWear$24(TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus, long j, MessagesController messagesController, ChannelBoostsController.CanApplyBoost canApplyBoost) {
+    public /* synthetic */ void opex_lambda$toggleWear$24(TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus, long j, MessagesController messagesController, ChannelBoostsController.CanApplyBoost canApplyBoost) {
         this.button.setLoading(false);
         LimitReachedBottomSheet limitReachedBottomSheet = new LimitReachedBottomSheet(getDummyFragment(), getContext(), 26, ((BottomSheet) this).currentAccount, ((BottomSheet) this).resourcesProvider);
         limitReachedBottomSheet.setCanApplyBoost(canApplyBoost);

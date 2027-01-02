@@ -36,10 +36,10 @@ public final /* synthetic */ class pb3 implements Runnable {
     public final void run() {
         switch (this.a) {
             case 0:
-                this.b.lambda$processLoadedMedia$134(this.c, this.d, this.e, this.f, this.h, this.l, this.n, this.p, this.r);
+                this.b.opex_lambda$processLoadedMedia$134(this.c, this.d, this.e, this.f, this.h, this.l, this.n, this.p, this.r);
                 break;
             default:
-                this.b.lambda$processLoadedMedia$133(this.c, this.d, this.e, this.f, this.h, this.l, this.n, this.p, this.r);
+                this.b.opex_lambda$processLoadedMedia$133(this.c, this.d, this.e, this.f, this.h, this.l, this.n, this.p, this.r);
                 break;
         }
     }

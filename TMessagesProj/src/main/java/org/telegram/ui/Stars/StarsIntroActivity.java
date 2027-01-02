@@ -6228,55 +6228,55 @@ public class StarsIntroActivity extends GradientHeaderActivity implements Notifi
         return ssb;
     }
 
-    public static /* synthetic */ void lambda$showTransactionSheet$68(BottomSheet[] bottomSheetArr, View view) {
-        bottomSheetArr[0].lambda$new$0();
+    public static /* synthetic */ void opex_lambda$showTransactionSheet$68(BottomSheet[] bottomSheetArr, View view) {
+        bottomSheetArr[0].opex_lambda$new$0();
     }
 
-    public static /* synthetic */ void lambda$showSoldOutGiftSheet$105(BottomSheet[] bottomSheetArr, View view) {
-        bottomSheetArr[0].lambda$new$0();
+    public static /* synthetic */ void opex_lambda$showSoldOutGiftSheet$105(BottomSheet[] bottomSheetArr, View view) {
+        bottomSheetArr[0].opex_lambda$new$0();
     }
 
-    public static /* synthetic */ void lambda$showBoostsSheet$90(BottomSheet[] bottomSheetArr, View view) {
+    public static /* synthetic */ void opex_lambda$showBoostsSheet$90(BottomSheet[] bottomSheetArr, View view) {
         BottomSheet bottomSheet = bottomSheetArr[0];
         if (bottomSheet != null) {
-            bottomSheet.lambda$new$0();
+            bottomSheet.opex_lambda$new$0();
         }
     }
 
-        public void lambda$new$0() {
+        public void opex_lambda$new$0() {
             if (this.scrollCoordinator != null && this.transactionsRow != -1) {
                 traceTransactions("POSTED_ALIGN");
                 this.scrollCoordinator.alignCommonBoundaryToPin();
             }
         }
 
-        public static /* synthetic */ void lambda$openStarsChannelInviteSheet$25(Context context) {
+        public static /* synthetic */ void opex_lambda$openStarsChannelInviteSheet$25(Context context) {
         Browser.openUrl(context, LocaleController.getString(R.string.StarsSubscribeInfoLink));
     }
 
-        public static /* synthetic */ void lambda$showTransactionSheet$41(Context context, int i, String str) {
+        public static /* synthetic */ void opex_lambda$showTransactionSheet$41(Context context, int i, String str) {
         Browser.openUrl(context, "https://" + MessagesController.getInstance(i).linkPrefix + "/nft/" + str);
     }
 
-        public static /* synthetic */ void lambda$setGiftImage$33(Runnable runnable, Runnable runnable2) {
+        public static /* synthetic */ void opex_lambda$setGiftImage$33(Runnable runnable, Runnable runnable2) {
         runnable.run();
         runnable2.run();
     }
 
-        public static /* synthetic */ void lambda$showTransactionSheet$65(BottomSheet[] bottomSheetArr, Theme.ResourcesProvider resourcesProvider) {
+        public static /* synthetic */ void opex_lambda$showTransactionSheet$65(BottomSheet[] bottomSheetArr, Theme.ResourcesProvider resourcesProvider) {
         BulletinFactory.of(bottomSheetArr[0].topBulletinContainer, resourcesProvider).createSimpleBulletin(R.raw.copy, LocaleController.getString(R.string.StarsTransactionIDCopied)).show(false);
     }
 
-        public static /* synthetic */ void lambda$openConfirmPurchaseSheet$19(Context context) {
+        public static /* synthetic */ void opex_lambda$openConfirmPurchaseSheet$19(Context context) {
         Browser.openUrl(context, LocaleController.getString(R.string.StarsTOSLink));
     }
 
-        public static /* synthetic */ void lambda$showSubscriptionSheet$69(Context context) {
+        public static /* synthetic */ void opex_lambda$showSubscriptionSheet$69(Context context) {
         Browser.openUrl(context, LocaleController.getString(R.string.StarsTOSLink));
     }
 
-        public static /* synthetic */ void lambda$showTransactionSheet$59(BottomSheet[] bottomSheetArr, TL_stars.StarsTransaction starsTransaction, long j) {
-        bottomSheetArr[0].lambda$new$0();
+        public static /* synthetic */ void opex_lambda$showTransactionSheet$59(BottomSheet[] bottomSheetArr, TL_stars.StarsTransaction starsTransaction, long j) {
+        bottomSheetArr[0].opex_lambda$new$0();
         BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
         if (safeLastFragment != null) {
             if ((starsTransaction.flags & TLObject.FLAG_13) != 0) {
@@ -6287,20 +6287,20 @@ public class StarsIntroActivity extends GradientHeaderActivity implements Notifi
         }
     }
 
-        public static /* synthetic */ void lambda$showTransactionSheet$66(Context context) {
+        public static /* synthetic */ void opex_lambda$showTransactionSheet$66(Context context) {
         Browser.openUrl(context, LocaleController.getString(R.string.StarsTOSLink));
     }
 
-        public static /* synthetic */ void lambda$showBoostsSheet$89(Context context) {
+        public static /* synthetic */ void opex_lambda$showBoostsSheet$89(Context context) {
         Browser.openUrl(context, LocaleController.getString(R.string.StarsTOSLink));
     }
 
-        public static /* synthetic */ void lambda$showMediaPriceSheet$93(Context context) {
+        public static /* synthetic */ void opex_lambda$showMediaPriceSheet$93(Context context) {
         Browser.openUrl(context, LocaleController.getString(R.string.PaidContentInfoLink));
     }
 
-        public static /* synthetic */ void lambda$showTransactionSheet$48(BottomSheet[] bottomSheetArr, TL_stars.StarsTransaction starsTransaction, long j) {
-        bottomSheetArr[0].lambda$new$0();
+        public static /* synthetic */ void opex_lambda$showTransactionSheet$48(BottomSheet[] bottomSheetArr, TL_stars.StarsTransaction starsTransaction, long j) {
+        bottomSheetArr[0].opex_lambda$new$0();
         BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
         if (safeLastFragment != null) {
             if ((starsTransaction.flags & TLObject.FLAG_13) != 0) {
@@ -6311,8 +6311,8 @@ public class StarsIntroActivity extends GradientHeaderActivity implements Notifi
         }
     }
 
-        public static /* synthetic */ void lambda$showTransactionSheet$57(BottomSheet[] bottomSheetArr, TL_stars.StarsTransaction starsTransaction, long j) {
-        bottomSheetArr[0].lambda$new$0();
+        public static /* synthetic */ void opex_lambda$showTransactionSheet$57(BottomSheet[] bottomSheetArr, TL_stars.StarsTransaction starsTransaction, long j) {
+        bottomSheetArr[0].opex_lambda$new$0();
         BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
         if (safeLastFragment != null) {
             if ((starsTransaction.flags & TLObject.FLAG_13) != 0) {
@@ -6323,8 +6323,8 @@ public class StarsIntroActivity extends GradientHeaderActivity implements Notifi
         }
     }
 
-        public static /* synthetic */ void lambda$showTransactionSheet$63(BottomSheet[] bottomSheetArr, long j, TL_stars.StarsTransaction starsTransaction) {
-        bottomSheetArr[0].lambda$new$0();
+        public static /* synthetic */ void opex_lambda$showTransactionSheet$63(BottomSheet[] bottomSheetArr, long j, TL_stars.StarsTransaction starsTransaction) {
+        bottomSheetArr[0].opex_lambda$new$0();
         BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
         if (safeLastFragment != null) {
             Bundle bundle = new Bundle();
@@ -6334,8 +6334,8 @@ public class StarsIntroActivity extends GradientHeaderActivity implements Notifi
         }
     }
 
-        public static /* synthetic */ void lambda$showTransactionSheet$44(BottomSheet[] bottomSheetArr, TL_stars.StarsTransaction starsTransaction, long j) {
-        bottomSheetArr[0].lambda$new$0();
+        public static /* synthetic */ void opex_lambda$showTransactionSheet$44(BottomSheet[] bottomSheetArr, TL_stars.StarsTransaction starsTransaction, long j) {
+        bottomSheetArr[0].opex_lambda$new$0();
         BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
         if (safeLastFragment != null) {
             if ((starsTransaction.flags & TLObject.FLAG_13) != 0) {
@@ -6346,23 +6346,23 @@ public class StarsIntroActivity extends GradientHeaderActivity implements Notifi
         }
     }
 
-        public static /* synthetic */ void lambda$createView$2(Context context) {
+        public static /* synthetic */ void opex_lambda$createView$2(Context context) {
         new ExplainStarsSheet(context).show();
     }
 
-        public static /* synthetic */ void lambda$showMediaPriceSheet$98(boolean[] zArr, EditTextBoldCursor editTextBoldCursor, BottomSheet[] bottomSheetArr) {
+        public static /* synthetic */ void opex_lambda$showMediaPriceSheet$98(boolean[] zArr, EditTextBoldCursor editTextBoldCursor, BottomSheet[] bottomSheetArr) {
         zArr[0] = false;
         AndroidUtilities.hideKeyboard(editTextBoldCursor);
-        bottomSheetArr[0].lambda$new$0();
+        bottomSheetArr[0].opex_lambda$new$0();
     }
 
 
 public static void m1(boolean p0, int p1, java.lang.String p2, org.telegram.messenger.ImageReceiver p3, boolean[] p4) {
-        org.telegram.ui.Stars.StarsIntroActivity.lambda$setGiftImage$30(p0, p1, p2, p3, p4);
+        org.telegram.ui.Stars.StarsIntroActivity.opex_lambda$setGiftImage$30(p0, p1, p2, p3, p4);
     }
 
 
-    public static /* synthetic */ void lambda$setGiftImage$30(boolean z, int i, String str, ImageReceiver imageReceiver, final boolean[] zArr) {
+    public static /* synthetic */ void opex_lambda$setGiftImage$30(boolean z, int i, String str, ImageReceiver imageReceiver, final boolean[] zArr) {
         String str2;
         TLRPC.Document document;
         if (z) {
@@ -6446,11 +6446,11 @@ public static void m1(boolean p0, int p1, java.lang.String p2, org.telegram.mess
 
 
 public static void R0(org.telegram.ui.Stories.recorder.ButtonWithCounterView p0, org.telegram.tgnet.TLObject p1, org.telegram.ui.ActionBar.BottomSheet[] p2, org.telegram.ui.ActionBar.Theme.ResourcesProvider p3, int p4, org.telegram.tgnet.TLRPC.TL_messages_checkChatInvite p5) {
-        org.telegram.ui.Stars.StarsIntroActivity.lambda$showSubscriptionSheet$83(p0, p1, p2, p3, p4, p5);
+        org.telegram.ui.Stars.StarsIntroActivity.opex_lambda$showSubscriptionSheet$83(p0, p1, p2, p3, p4, p5);
     }
 
 
-    public static /* synthetic */ void lambda$showSubscriptionSheet$83(ButtonWithCounterView buttonWithCounterView, TLObject tLObject, BottomSheet[] bottomSheetArr, Theme.ResourcesProvider resourcesProvider, final int i, TLRPC.TL_messages_checkChatInvite tL_messages_checkChatInvite) {
+    public static /* synthetic */ void opex_lambda$showSubscriptionSheet$83(ButtonWithCounterView buttonWithCounterView, TLObject tLObject, BottomSheet[] bottomSheetArr, Theme.ResourcesProvider resourcesProvider, final int i, TLRPC.TL_messages_checkChatInvite tL_messages_checkChatInvite) {
         buttonWithCounterView.setLoading(false);
         if (!(tLObject instanceof TLRPC.ChatInvite)) {
             BulletinFactory.of(bottomSheetArr[0].topBulletinContainer, resourcesProvider).createErrorBulletin(LocaleController.getString(R.string.LinkHashExpired)).show(false);
@@ -6465,14 +6465,14 @@ public static void R0(org.telegram.ui.Stories.recorder.ButtonWithCounterView p0,
             StarsController.getInstance(i).subscribeTo(tL_messages_checkChatInvite.hash, chatInvite, new Utilities.Callback2() { // from class: c36
                 @Override // org.telegram.messenger.Utilities.Callback2
                 public final void run(Object obj, Object obj2) {
-                    StarsIntroActivity.lambda$showSubscriptionSheet$82(i, j, (String) obj, (Long) obj2);
+                    StarsIntroActivity.opex_lambda$showSubscriptionSheet$82(i, j, (String) obj, (Long) obj2);
                 }
             });
         }
     }
 
 
-    public static /* synthetic */ void lambda$showSubscriptionSheet$82(int i, long j, String str, Long l) {
+    public static /* synthetic */ void opex_lambda$showSubscriptionSheet$82(int i, long j, String str, Long l) {
         if (!"paid".equals(str) || l.longValue() == 0) {
             return;
         }
@@ -6481,14 +6481,14 @@ public static void R0(org.telegram.ui.Stories.recorder.ButtonWithCounterView p0,
 
 
 public static void u0(org.telegram.ui.ActionBar.BottomSheet[] p0, long p1, org.telegram.tgnet.tl.TL_stories.Boost p2) {
-        org.telegram.ui.Stars.StarsIntroActivity.lambda$showBoostsSheet$88(p0, p1, p2);
+        org.telegram.ui.Stars.StarsIntroActivity.opex_lambda$showBoostsSheet$88(p0, p1, p2);
     }
 
 
-    public static /* synthetic */ void lambda$showBoostsSheet$88(BottomSheet[] bottomSheetArr, long j, TL_stories.Boost boost) {
+    public static /* synthetic */ void opex_lambda$showBoostsSheet$88(BottomSheet[] bottomSheetArr, long j, TL_stories.Boost boost) {
         BottomSheet bottomSheet = bottomSheetArr[0];
         if (bottomSheet != null) {
-            bottomSheet.lambda$new$0();
+            bottomSheet.opex_lambda$new$0();
         }
         BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
         if (safeLastFragment == null) {
@@ -6498,7 +6498,7 @@ public static void u0(org.telegram.ui.ActionBar.BottomSheet[] p0, long p1, org.t
     }
 
 
-    public static /* synthetic */ void lambda$showSubscriptionSheet$81(Long l, int i, long j) {
+    public static /* synthetic */ void opex_lambda$showSubscriptionSheet$81(Long l, int i, long j) {
         BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
         if (safeLastFragment != null) {
             ChatActivity of = ChatActivity.of(l.longValue());
@@ -6512,11 +6512,11 @@ public static void u0(org.telegram.ui.ActionBar.BottomSheet[] p0, long p1, org.t
 
 
 public static androidx.recyclerview.widget.RecyclerView P0(android.view.View p0) {
-        return org.telegram.ui.Stars.StarsIntroActivity.lambda$attachMainList$11(p0);
+        return org.telegram.ui.Stars.StarsIntroActivity.opex_lambda$attachMainList$11(p0);
     }
 
 
-    public static /* synthetic */ RecyclerView lambda$attachMainList$11(View view) {
+    public static /* synthetic */ RecyclerView opex_lambda$attachMainList$11(View view) {
         return ((StarsTransactionsLayout.Page) view).listView;
     }
 
@@ -6524,20 +6524,20 @@ public static androidx.recyclerview.widget.RecyclerView P0(android.view.View p0)
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$showSubscriptionSheet$80(BaseFragment baseFragment, long j, TLRPC.Chat chat) {
+    public static /* synthetic */ void opex_lambda$showSubscriptionSheet$80(BaseFragment baseFragment, long j, TLRPC.Chat chat) {
         BulletinFactory.of(baseFragment).createSimpleBulletin(R.raw.stars_send, LocaleController.getString(R.string.StarsSubscriptionCompleted), AndroidUtilities.replaceTags(LocaleController.formatPluralString("StarsSubscriptionCompletedText", (int) j, new Object[]{chat.title}))).show(true);
     }
 
 
 public static void I0(int p0, android.content.Context p1, org.telegram.ui.ActionBar.Theme.ResourcesProvider p2, org.telegram.tgnet.tl.TL_stars.SavedStarGift p3) {
-        org.telegram.ui.Stars.StarsIntroActivity.lambda$showTransactionSheet$38(p0, p1, p2, p3);
+        org.telegram.ui.Stars.StarsIntroActivity.opex_lambda$showTransactionSheet$38(p0, p1, p2, p3);
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$showTransactionSheet$38(int i, Context context, Theme.ResourcesProvider resourcesProvider, TL_stars.SavedStarGift savedStarGift) {
+    public static /* synthetic */ void opex_lambda$showTransactionSheet$38(int i, Context context, Theme.ResourcesProvider resourcesProvider, TL_stars.SavedStarGift savedStarGift) {
         new StarGiftSheet(context, i, UserConfig.getInstance(i).getClientUserId(), resourcesProvider).set(savedStarGift, (StarsController.IGiftsList) null).show();
     }
 }

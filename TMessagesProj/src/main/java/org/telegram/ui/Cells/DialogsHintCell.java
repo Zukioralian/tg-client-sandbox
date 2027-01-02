@@ -213,7 +213,7 @@ public class DialogsHintCell extends FrameLayout implements Theme.Colorable {
     }
 
 
-        public /* synthetic */ void lambda$setOnClickListener$0(View.OnClickListener onClickListener, View view) {
+        public /* synthetic */ void opex_lambda$setOnClickListener$0(View.OnClickListener onClickListener, View view) {
         if (getAlpha() <= 0.5f || onClickListener == null) {
             return;
         }

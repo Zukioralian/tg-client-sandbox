@@ -11,10 +11,10 @@ public abstract class hp8 {
     public static final Unsafe a;
     public static final Class b;
     public static final es6 c;
-    public static final boolean d;
-    public static final boolean e;
-    public static final long f;
-    public static final boolean g;
+    public static boolean d;
+    public static boolean e;
+    public static long f;
+    public static boolean g;
 
     /* JADX WARN: Removed duplicated region for block: B:22:0x014e  */
     /* JADX WARN: Removed duplicated region for block: B:27:0x015f  */
@@ -23,9 +23,9 @@ public abstract class hp8 {
         Unsafe unsafe;
         boolean z;
         es6 es6Var;
-        boolean z2;
+        boolean z2 = false;
         Field b2;
-        es6 es6Var2;
+        es6 es6Var2 = null;
         to8 to8Var = null;
         try {
             unsafe = (Unsafe) AccessController.doPrivileged(new n1((byte) 4));

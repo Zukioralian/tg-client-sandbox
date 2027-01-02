@@ -245,7 +245,7 @@ public class DownloadController extends BaseController implements NotificationCe
     public int currentMobilePreset;
     public int currentWifiPreset;
     public int currentRoamingPreset;
-    
+
     private static volatile DownloadController[] Instance = new DownloadController[UserConfig.MAX_ACCOUNT_COUNT];
 
     public static DownloadController getInstance(int num) {
@@ -1785,7 +1785,7 @@ public class DownloadController extends BaseController implements NotificationCe
     }
 
 
-        public /* synthetic */ void lambda$loadAutoDownloadConfig$1(TLObject tLObject) {
+        public /* synthetic */ void opex_lambda$loadAutoDownloadConfig$1(TLObject tLObject) {
         this.loadingAutoDownloadConfig = false;
         getUserConfig().autoDownloadConfigLoadTime = System.currentTimeMillis();
         getUserConfig().saveConfig(false);
@@ -1824,7 +1824,7 @@ public class DownloadController extends BaseController implements NotificationCe
     }
 
 
-        public /* synthetic */ void lambda$deleteRecentFiles$13(ArrayList arrayList) {
+        public /* synthetic */ void opex_lambda$deleteRecentFiles$13(ArrayList arrayList) {
         try {
             SQLitePreparedStatement executeFast = getMessagesStorage().getDatabase().executeFast("DELETE FROM downloading_documents WHERE hash = ? AND id = ?");
             for (int i = 0; i < arrayList.size(); i++) {
@@ -1845,11 +1845,11 @@ public class DownloadController extends BaseController implements NotificationCe
     }
 
 
-        public static /* synthetic */ void lambda$savePresetToServer$3(TLObject tLObject, TLRPC.TL_error tL_error) {
+        public static /* synthetic */ void opex_lambda$savePresetToServer$3(TLObject tLObject, TLRPC.TL_error tL_error) {
     }
 
 
-        public /* synthetic */ void lambda$loadDownloadingFiles$10(ArrayList arrayList, ArrayList arrayList2) {
+        public /* synthetic */ void opex_lambda$loadDownloadingFiles$10(ArrayList arrayList, ArrayList arrayList2) {
         this.downloadingFiles.clear();
         this.downloadingFiles.addAll(arrayList);
         this.recentDownloadingFiles.clear();

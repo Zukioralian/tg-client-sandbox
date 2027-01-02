@@ -49,7 +49,7 @@ public final /* synthetic */ class bj implements Runnable {
                 ChatNotificationsPopupWrapper.b(i2, i, (Utilities.Callback) obj);
                 break;
             case 3:
-                ((ConnectionsManager) obj).lambda$discardConnection$0(i2, i);
+                ((ConnectionsManager) obj).opex_lambda$discardConnection$0(i2, i);
                 break;
             case 4:
                 DialogsSearchAdapter.m(i2, i, (DialogsSearchAdapter.OnRecentSearchLoaded) obj);

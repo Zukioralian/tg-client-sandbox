@@ -19,6 +19,7 @@ public final class k40 implements e07 {
     }
 
     public final Object b(dz1 dz1Var) {
+        try {
         ud0 ud0Var;
         ud0 ud0Var2;
         Object obj = this.a;
@@ -143,5 +144,7 @@ public final class k40 implements e07 {
             }
         }
         return Boolean.valueOf(z);
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 }

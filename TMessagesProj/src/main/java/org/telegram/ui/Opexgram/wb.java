@@ -43,7 +43,7 @@ public final /* synthetic */ class wb implements Runnable {
                 GramWalletStorage.f((GramWalletStorage) obj3, this.b, (String) obj2, this.c, (Utilities.Callback) obj);
                 break;
             case 3:
-                ((MessagesStorage) obj3).lambda$getDialogReadMax$279(this.c, this.b, (Integer[]) obj2, (CountDownLatch) obj);
+                ((MessagesStorage) obj3).opex_lambda$getDialogReadMax$279(this.c, this.b, (Integer[]) obj2, (CountDownLatch) obj);
                 break;
             default:
                 xa4 xa4Var = (xa4) obj3;

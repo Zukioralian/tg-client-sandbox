@@ -143,7 +143,7 @@ public class FingerprintController {
     }
 
 
-        public static /* synthetic */ void lambda$generateNewKey$0(boolean z) {
-        NotificationCenter.getGlobalInstance().lambda$postNotificationNameOnUIThread$1(NotificationCenter.didGenerateFingerprintKeyPair, Boolean.valueOf(z));
+        public static /* synthetic */ void opex_lambda$generateNewKey$0(boolean z) {
+        NotificationCenter.getGlobalInstance().opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.didGenerateFingerprintKeyPair, Boolean.valueOf(z));
     }
 }

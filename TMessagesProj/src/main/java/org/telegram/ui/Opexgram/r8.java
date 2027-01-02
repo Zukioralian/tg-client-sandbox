@@ -29,13 +29,13 @@ public final /* synthetic */ class r8 implements Runnable {
                 AlertsCreator.Q0(context, alertDialog);
                 break;
             case 2:
-                MessagesController.lambda$convertToMegaGroup$276(context, alertDialog);
+                MessagesController.opex_lambda$convertToMegaGroup$276(context, alertDialog);
                 break;
             case 3:
-                MessagesController.lambda$convertToGigaGroup$281(context, alertDialog);
+                MessagesController.opex_lambda$convertToGigaGroup$281(context, alertDialog);
                 break;
             default:
-                SecretChatHelper.lambda$startSecretChat$24(context, alertDialog);
+                SecretChatHelper.opex_lambda$startSecretChat$24(context, alertDialog);
                 break;
         }
     }

@@ -41,7 +41,7 @@ public final class kd2 implements in1 {
         int i2;
         boolean z;
         int i3;
-        int i4;
+        int i4 = 0;
         float f;
         this.f.getClass();
         this.i.getClass();

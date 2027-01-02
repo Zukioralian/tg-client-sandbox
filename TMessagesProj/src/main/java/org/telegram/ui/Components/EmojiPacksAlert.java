@@ -1906,7 +1906,7 @@ public class EmojiPacksAlert extends BottomSheet implements NotificationCenter.N
             super.onMeasure(widthMeasureSpec, MeasureSpec.makeMeasureSpec(AndroidUtilities.dp(single ? 42 : 56), MeasureSpec.EXACTLY));
         }
 
-        public /* synthetic */ void lambda$new$4(View view) {
+        public /* synthetic */ void opex_lambda$new$4(View view) {
             this.optionsButton.toggleSubMenu();
         }
     }
@@ -2192,7 +2192,7 @@ public class EmojiPacksAlert extends BottomSheet implements NotificationCenter.N
                 containerView.invalidate();
             }
             // addButtonView / removeButtonView backgrounds: ThemeBind.selectorBackground at creation
-    
+
         } catch (Exception e) {
             FileLog.e(e);
         }
@@ -2200,18 +2200,18 @@ public class EmojiPacksAlert extends BottomSheet implements NotificationCenter.N
 
 
 
-            public /* synthetic */ void lambda$new$0(View view) {
+            public /* synthetic */ void opex_lambda$new$0(View view) {
             EmojiPacksAlert.this.premiumButtonClicked = SystemClock.elapsedRealtime();
             EmojiPacksAlert.this.showPremiumAlert();
         }
 
 
 public static boolean v0(org.telegram.ui.Components.EmojiPacksAlert p0, android.content.Context p1, android.view.View p2, int p3) {
-        return p0.lambda$new$2(p1, p2, p3);
+        return p0.opex_lambda$new$2(p1, p2, p3);
     }
 
 
-    public /* synthetic */ boolean lambda$new$2(Context context, View view, int i) {
+    public /* synthetic */ boolean opex_lambda$new$2(Context context, View view, int i) {
         AnimatedEmojiSpan animatedEmojiSpan;
         if (!(view instanceof EmojiImageView) || (animatedEmojiSpan = ((EmojiImageView) view).span) == null) {
             return false;

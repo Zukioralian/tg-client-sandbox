@@ -133,7 +133,7 @@ public class HashtagHistoryView extends FrameLayout {
 
 
 public static void d(org.telegram.ui.Components.HashtagHistoryView p0, java.lang.String p1, org.telegram.ui.ActionBar.AlertDialog p2, int p3) {
-        p0.lambda$onLongClick$0(p1, p2, p3);
+        p0.opex_lambda$onLongClick$0(p1, p2, p3);
     }
 
 
@@ -142,7 +142,7 @@ public static void b(org.telegram.ui.Components.HashtagHistoryView p0, java.util
     }
 
 
-    public /* synthetic */ void lambda$onLongClick$0(String str, AlertDialog alertDialog, int i) {
+    public /* synthetic */ void opex_lambda$onLongClick$0(String str, AlertDialog alertDialog, int i) {
         HashtagSearchController.getInstance(this.currentAccount).removeHashtagFromHistory(str);
         update();
     }

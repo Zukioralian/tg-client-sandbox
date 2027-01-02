@@ -723,20 +723,20 @@ public class GramWalletStorage {
     }
 
 
-        public static /* synthetic */ Thread lambda$static$0(Runnable runnable) {
+        public static /* synthetic */ Thread opex_lambda$static$0(Runnable runnable) {
         return new Thread(runnable, "GramWalletStorage");
     }
 
 
 public static void f(org.telegram.ui.Wallet.GramWalletStorage p0, long p1, java.lang.String p2, boolean p3, org.telegram.messenger.Utilities.Callback p4) {
-        p0.lambda$getSecretPhrase$5(p1, p2, p3, p4);
+        p0.opex_lambda$getSecretPhrase$5(p1, p2, p3, p4);
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ boolean lambda$authenticate$7(long j) {
+    public /* synthetic */ boolean opex_lambda$authenticate$7(long j) {
         return j == epoch();
     }
 
@@ -744,7 +744,7 @@ public static void f(org.telegram.ui.Wallet.GramWalletStorage p0, long p1, java.
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$getSecretPhrase$5(long j, String str, boolean z, Utilities.Callback callback) {
+    public /* synthetic */ void opex_lambda$getSecretPhrase$5(long j, String str, boolean z, Utilities.Callback callback) {
         Exception exc;
         GramWallet.SecretPhrase secretPhrase;
         Wallet load;

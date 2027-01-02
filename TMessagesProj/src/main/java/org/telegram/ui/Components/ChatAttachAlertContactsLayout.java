@@ -1238,14 +1238,14 @@ public class ChatAttachAlertContactsLayout extends ChatAttachAlert.AttachAlertLa
             super.notifyDataSetChanged();
             updateEmptyView();
         }
-    
+
 
 public static void a(org.telegram.ui.Components.ChatAttachAlertContactsLayout.ShareSearchAdapter p0, int p1, java.util.ArrayList p2, java.util.ArrayList p3) {
-        p0.lambda$updateSearchResults$3(p1, p2, p3);
+        p0.opex_lambda$updateSearchResults$3(p1, p2, p3);
     }
 
 
-        public /* synthetic */ void lambda$updateSearchResults$3(int i, ArrayList arrayList, ArrayList arrayList2) {
+        public /* synthetic */ void opex_lambda$updateSearchResults$3(int i, ArrayList arrayList, ArrayList arrayList2) {
             if (i != this.lastSearchId) {
                 return;
             }
@@ -1286,7 +1286,7 @@ public static void a(org.telegram.ui.Components.ChatAttachAlertContactsLayout.Sh
     public void updateColors() {
         try {
             cellDelegateThemeColors();
-    
+
         } catch (Exception e) {
             FileLog.e(e);
         }
@@ -1328,12 +1328,12 @@ public static void a(org.telegram.ui.Components.ChatAttachAlertContactsLayout.Sh
         return false;
     }
 
-    public /* synthetic */ void lambda$new$0(TLRPC.User user, boolean notify, int scheduleDate, long effectId, boolean invertMedia, long payStars) {
+    public /* synthetic */ void opex_lambda$new$0(TLRPC.User user, boolean notify, int scheduleDate, long effectId, boolean invertMedia, long payStars) {
         parentAlert.dismiss(true);
         delegate.didSelectContact(user, notify, scheduleDate, effectId, invertMedia, payStars);
     }
 
-    public /* synthetic */ boolean lambda$new$2(View view, int position) {
+    public /* synthetic */ boolean opex_lambda$new$2(View view, int position) {
         androidx.recyclerview.widget.RecyclerView.Adapter adapter = listView.getAdapter();
         Object item = adapter == searchAdapter ? searchAdapter.getItem(position) : listAdapter.getItem(position);
         if (item == null) {
@@ -1343,7 +1343,7 @@ public static void a(org.telegram.ui.Components.ChatAttachAlertContactsLayout.Sh
         return true;
     }
 
-        public /* synthetic */ void lambda$new$1(Theme.ResourcesProvider resourcesProvider, View view, int i) {
+        public /* synthetic */ void opex_lambda$new$1(Theme.ResourcesProvider resourcesProvider, View view, int i) {
         Object item;
         ContactsController.Contact contact;
         String str;

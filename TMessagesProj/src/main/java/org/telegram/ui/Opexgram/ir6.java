@@ -10,6 +10,7 @@ public final class ir6 {
     public final int d;
 
     public ir6(String str) {
+        try {
         this.a = str;
         JSONObject jSONObject = new JSONObject(str);
         this.b = jSONObject.optString("productId");
@@ -21,7 +22,9 @@ public final class ir6 {
             throw null;
         }
         jSONObject.optString("serializedDocid");
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public final boolean equals(Object obj) {
         if (this == obj) {

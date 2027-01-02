@@ -974,7 +974,7 @@ public class OnchainGiftSale {
     }
 
 
-        public static /* synthetic */ void lambda$quoteStarsLot$14(org.telegram.messenger.Utilities.Callback r5, org.telegram.messenger.Utilities.Callback2 r6, org.telegram.tgnet.tl.TL_stars.TL_starGiftUnique r7, org.telegram.tgnet.tl.TL_stars.StarGiftOnchainSalePayload r8, org.telegram.tgnet.TLRPC.TL_error r9) {
+        public static /* synthetic */ void opex_lambda$quoteStarsLot$14(org.telegram.messenger.Utilities.Callback r5, org.telegram.messenger.Utilities.Callback2 r6, org.telegram.tgnet.tl.TL_stars.TL_starGiftUnique r7, org.telegram.tgnet.tl.TL_stars.StarGiftOnchainSalePayload r8, org.telegram.tgnet.TLRPC.TL_error r9) {
         /*
             if (r5 == 0) goto L7
             java.lang.Boolean r0 = java.lang.Boolean.FALSE
@@ -1024,11 +1024,11 @@ public class OnchainGiftSale {
 
 
 public static void x(java.lang.Runnable p0, org.telegram.tgnet.tl.TL_stars.TL_starGiftUnique p1, java.lang.String p2, int p3) {
-        org.telegram.ui.Gifts.OnchainGiftSale.lambda$cancel$23(p0, p1, p2, p3);
+        org.telegram.ui.Gifts.OnchainGiftSale.opex_lambda$cancel$23(p0, p1, p2, p3);
     }
 
 
-    public static /* synthetic */ void lambda$cancel$23(Runnable runnable, TL_stars.TL_starGiftUnique tL_starGiftUnique, String str, int i) {
+    public static /* synthetic */ void opex_lambda$cancel$23(Runnable runnable, TL_stars.TL_starGiftUnique tL_starGiftUnique, String str, int i) {
         if (runnable != null) {
             runnable.run();
         }
@@ -1038,11 +1038,11 @@ public static void x(java.lang.Runnable p0, org.telegram.tgnet.tl.TL_stars.TL_st
 
 
 public static void f(org.telegram.ui.ActionBar.AlertDialog p0, int p1) {
-        org.telegram.ui.Gifts.OnchainGiftSale.lambda$showError$35(p0, p1);
+        org.telegram.ui.Gifts.OnchainGiftSale.opex_lambda$showError$35(p0, p1);
     }
 
 
-    public static /* synthetic */ void lambda$showError$35(AlertDialog alertDialog, int i) {
+    public static /* synthetic */ void opex_lambda$showError$35(AlertDialog alertDialog, int i) {
         BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
         if (safeLastFragment != null) {
             safeLastFragment.presentFragment(new WalletActivity());
@@ -1051,11 +1051,11 @@ public static void f(org.telegram.ui.ActionBar.AlertDialog p0, int p1) {
 
 
 public static void E(org.telegram.tgnet.tl.TL_stars.TL_starGiftUnique p0, java.lang.String p1, java.lang.Runnable p2, int p3, long p4, long p5, java.lang.Boolean p6) {
-        org.telegram.ui.Gifts.OnchainGiftSale.lambda$buy$3(p0, p1, p2, p3, p4, p5, p6);
+        org.telegram.ui.Gifts.OnchainGiftSale.opex_lambda$buy$3(p0, p1, p2, p3, p4, p5, p6);
     }
 
 
-    public static /* synthetic */ void lambda$buy$3(TL_stars.TL_starGiftUnique tL_starGiftUnique, String str, Runnable runnable, int i, long j, long j2, Boolean bool) {
+    public static /* synthetic */ void opex_lambda$buy$3(TL_stars.TL_starGiftUnique tL_starGiftUnique, String str, Runnable runnable, int i, long j, long j2, Boolean bool) {
         if (!bool.booleanValue()) {
             showGlobalBulletin(tL_starGiftUnique, LocaleController.formatString(R.string.GiftOnchainFailed, str));
             return;
@@ -1074,7 +1074,7 @@ public static void E(org.telegram.tgnet.tl.TL_stars.TL_starGiftUnique p0, java.l
         }
     }
 
-    public static void lambda$showGlobalBulletin$36(TL_stars.StarGift gift, CharSequence text) {
+    public static void opex_lambda$showGlobalBulletin$36(TL_stars.StarGift gift, CharSequence text) {
         BaseFragment fragment = LaunchActivity.getSafeLastFragment();
         BulletinFactory factory = fragment != null ? BulletinFactory.of(fragment) : BulletinFactory.global();
         TLRPC.Document document = gift.getDocument();
@@ -1085,16 +1085,16 @@ public static void E(org.telegram.tgnet.tl.TL_stars.TL_starGiftUnique p0, java.l
         }
     }
     public static void z(org.telegram.tgnet.tl.TL_stars.StarGift p0, java.lang.CharSequence p1) {
-        org.telegram.ui.Gifts.OnchainGiftSale.lambda$showGlobalBulletin$36(p0, p1);
+        org.telegram.ui.Gifts.OnchainGiftSale.opex_lambda$showGlobalBulletin$36(p0, p1);
     }
 
 
 public static void o(android.content.Context p0, int p1, org.telegram.ui.ActionBar.Theme.ResourcesProvider p2, org.telegram.ui.ActionBar.AlertDialog p3, int p4) {
-        org.telegram.ui.Gifts.OnchainGiftSale.lambda$showNotEnough$34(p0, p1, p2, p3, p4);
+        org.telegram.ui.Gifts.OnchainGiftSale.opex_lambda$showNotEnough$34(p0, p1, p2, p3, p4);
     }
 
 
-public static void lambda$showNotEnough$34(android.content.Context p0, int p1, org.telegram.ui.ActionBar.Theme.ResourcesProvider p2, org.telegram.ui.ActionBar.AlertDialog p3, int p4) {
+public static void opex_lambda$showNotEnough$34(android.content.Context p0, int p1, org.telegram.ui.ActionBar.Theme.ResourcesProvider p2, org.telegram.ui.ActionBar.AlertDialog p3, int p4) {
         org.telegram.ui.Wallet.WalletActivity.openWalletQRAlert(p0, p1, p2);
     }
 }

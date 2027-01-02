@@ -2089,7 +2089,7 @@ public class DialogStoriesCell extends FrameLayout implements NotificationCenter
 
 
 public static void c(android.view.View p0) {
-        org.telegram.ui.Stories.DialogStoriesCell.lambda$updateColors$13(p0);
+        org.telegram.ui.Stories.DialogStoriesCell.opex_lambda$updateColors$13(p0);
     }
 }
 
@@ -2324,38 +2324,38 @@ public static void c(android.view.View p0) {
 
 
 public static void d(android.view.View p0) {
-        org.telegram.ui.Stories.DialogStoriesCell.lambda$setProgressToCollapse$11(p0);
+        org.telegram.ui.Stories.DialogStoriesCell.opex_lambda$setProgressToCollapse$11(p0);
     }
 
 
 public static void l(android.view.View p0) {
-        org.telegram.ui.Stories.DialogStoriesCell.lambda$updateCurrentState$16(p0);
+        org.telegram.ui.Stories.DialogStoriesCell.opex_lambda$updateCurrentState$16(p0);
     }
 
 
 public static void c(android.view.View p0) {
-        org.telegram.ui.Stories.DialogStoriesCell.lambda$updateColors$13(p0);
+        org.telegram.ui.Stories.DialogStoriesCell.opex_lambda$updateColors$13(p0);
     }
 
 
-    public static /* synthetic */ void lambda$updateCurrentState$16(View view) {
+    public static /* synthetic */ void opex_lambda$updateCurrentState$16(View view) {
         view.setAlpha(1.0f);
         view.setTranslationX(0.0f);
         view.setTranslationY(0.0f);
     }
 
 
-    public static /* synthetic */ void lambda$updateColors$13(View view) {
+    public static /* synthetic */ void opex_lambda$updateColors$13(View view) {
         ((StoryCell) view).invalidate();
     }
 
-    public static void lambda$setProgressToCollapse$11(View view) {
+    public static void opex_lambda$setProgressToCollapse$11(View view) {
         view.setTranslationY(0.0f);
     }
 
 
 
-    public /* synthetic */ void lambda$openStoryForCell$5(StoryCell storyCell, long j) {
+    public /* synthetic */ void opex_lambda$openStoryForCell$5(StoryCell storyCell, long j) {
         boolean z;
         boolean z2;
         boolean z3;
@@ -2412,21 +2412,21 @@ public static void c(android.view.View p0) {
 
 
 public static int q(org.telegram.ui.Stories.DialogStoriesCell.StoryCell p0, org.telegram.ui.Stories.DialogStoriesCell.StoryCell p1) {
-        return org.telegram.ui.Stories.DialogStoriesCell.lambda$new$6(p0, p1);
+        return org.telegram.ui.Stories.DialogStoriesCell.opex_lambda$new$6(p0, p1);
     }
 
 
-    public static /* synthetic */ int lambda$new$6(StoryCell storyCell, StoryCell storyCell2) {
+    public static /* synthetic */ int opex_lambda$new$6(StoryCell storyCell, StoryCell storyCell2) {
         return storyCell2.position - storyCell.position;
     }
 
 
 public static void j(org.telegram.ui.Stories.DialogStoriesCell p0, long p1) {
-        p0.lambda$openStoryForCell$3(p1);
+        p0.opex_lambda$openStoryForCell$3(p1);
     }
 
 
-    public /* synthetic */ void lambda$openStoryForCell$3(long j) {
+    public /* synthetic */ void opex_lambda$openStoryForCell$3(long j) {
         this.storiesController.setLoading(j, false);
     }
 
@@ -2434,7 +2434,7 @@ public static void j(org.telegram.ui.Stories.DialogStoriesCell p0, long p1) {
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$openStoryRecorder$14(AlertDialog alertDialog, long j, StoryCell storyCell, Boolean bool) {
+    public /* synthetic */ void opex_lambda$openStoryRecorder$14(AlertDialog alertDialog, long j, StoryCell storyCell, Boolean bool) {
         alertDialog.dismiss();
         if (bool.booleanValue()) {
             StoryRecorder.getInstance(this.fragment.getParentActivity(), this.currentAccount).selectedPeerId(j).canChangePeer(false).open(StoryRecorder.SourceView.fromStoryCell(storyCell));

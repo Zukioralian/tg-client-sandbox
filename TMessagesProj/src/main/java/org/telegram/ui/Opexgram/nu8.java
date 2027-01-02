@@ -7,6 +7,7 @@ import java.util.zip.GZIPInputStream;
 
 public abstract class nu8 {
     public static String a(String str) {
+        try {
         if (str == null) {
             try {
                 str = "";
@@ -15,9 +16,12 @@ public abstract class nu8 {
             }
         }
         return URLEncoder.encode(str, "UTF-8");
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public static String b(HttpURLConnection httpURLConnection) {
+        try {
         InputStream gZIPInputStream = "gzip".equalsIgnoreCase(httpURLConnection.getContentEncoding()) ? new GZIPInputStream(httpURLConnection.getInputStream()) : httpURLConnection.getInputStream();
         try {
             ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream(16384);
@@ -46,5 +50,7 @@ public abstract class nu8 {
             }
             throw th;
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 }

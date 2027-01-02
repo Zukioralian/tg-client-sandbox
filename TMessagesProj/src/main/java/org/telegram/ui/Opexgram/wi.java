@@ -19,22 +19,22 @@ public final /* synthetic */ class wi implements View.OnClickListener {
         ArticleViewer articleViewer = this.b;
         switch (b) {
             case 0:
-                articleViewer.lambda$setParentActivity$43(view);
+                articleViewer.opex_lambda$setParentActivity$43(view);
                 break;
             case 1:
-                articleViewer.lambda$setParentActivity$44(view);
+                articleViewer.opex_lambda$setParentActivity$44(view);
                 break;
             case 2:
-                articleViewer.lambda$setParentActivity$26(view);
+                articleViewer.opex_lambda$setParentActivity$26(view);
                 break;
             case 3:
-                articleViewer.lambda$setParentActivity$40(view);
+                articleViewer.opex_lambda$setParentActivity$40(view);
                 break;
             case 4:
-                articleViewer.lambda$setParentActivity$38(view);
+                articleViewer.opex_lambda$setParentActivity$38(view);
                 break;
             default:
-                articleViewer.lambda$showPopup$4(view);
+                articleViewer.opex_lambda$showPopup$4(view);
                 break;
         }
     }

@@ -93,7 +93,7 @@ public final /* synthetic */ class rj implements AlertDialog.OnButtonClickListen
         int i5;
         int i6;
         int i7;
-        Point point;
+        Point point = null;
         int i8;
         int i9;
         bm6 bm6Var2 = bm6Var;
@@ -429,7 +429,7 @@ t32 t32Var = () -> {
                 SelectChatUserSheet.A0((SelectChatUserSheet) obj4, (TLRPC.User) obj3, (TLRPC.InputCheckPasswordSRP) obj2, (TwoStepVerificationActivity) obj, j);
                 break;
             default:
-                ((SendMessagesHelper) obj4).lambda$prepareImportHistory$110((Uri) obj3, (ArrayList) obj2, (MessagesStorage.LongCallback) obj, j);
+                ((SendMessagesHelper) obj4).opex_lambda$prepareImportHistory$110((Uri) obj3, (ArrayList) obj2, (MessagesStorage.LongCallback) obj, j);
                 break;
         }
     }

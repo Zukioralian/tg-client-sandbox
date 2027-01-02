@@ -39,7 +39,7 @@ public final /* synthetic */ class sk3 implements Runnable {
                 PaymentFormActivity.P(j);
                 break;
             case 4:
-                StarGiftSheet.lambda$depositWalletGift$188(j);
+                StarGiftSheet.opex_lambda$depositWalletGift$188(j);
                 break;
             default:
                 throw new UnsupportedOperationException();

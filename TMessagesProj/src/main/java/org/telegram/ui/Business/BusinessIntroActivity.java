@@ -612,7 +612,7 @@ public static void h(org.telegram.ui.Business.BusinessIntroActivity p0, java.lan
     }
 
 
-        public /* synthetic */ void lambda$createView$1(Integer num) {
+        public /* synthetic */ void opex_lambda$createView$1(Integer num) {
         boolean z = num.intValue() > AndroidUtilities.dp(20.0f);
         if (this.keyboardVisible != z) {
             this.keyboardVisible = z;
@@ -624,7 +624,7 @@ public static void h(org.telegram.ui.Business.BusinessIntroActivity p0, java.lan
     }
 
 
-        public /* synthetic */ void lambda$processDone$3(TLRPC.TL_error tL_error, TLObject tLObject) {
+        public /* synthetic */ void opex_lambda$processDone$3(TLRPC.TL_error tL_error, TLObject tLObject) {
         if (tL_error != null) {
             this.doneButton.setLoading(false, true);
             BulletinFactory.showError(tL_error);

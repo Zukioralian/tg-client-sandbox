@@ -223,7 +223,7 @@ public final /* synthetic */ class os2 implements AlertDialog.OnButtonClickListe
                 ((LoginActivity.LoginActivityNewPasswordView) obj2).opexRecoveryAuthorized((TLRPC.auth_Authorization) obj);
                 break;
             case 12:
-                ((LoginActivity.LoginActivityPasswordView) obj2).lambda$new$2((TLRPC.TL_auth_passwordRecovery) obj, alertDialog, i);
+                ((LoginActivity.LoginActivityPasswordView) obj2).opex_lambda$new$2((TLRPC.TL_auth_passwordRecovery) obj, alertDialog, i);
                 break;
             case Maneuver.TYPE_ON_RAMP_SLIGHT_RIGHT /* 14 */:
                 ((LoginActivity.LoginActivitySmsView) obj2).opexSendSmsHelp((Context) obj);
@@ -285,9 +285,9 @@ public final /* synthetic */ class os2 implements AlertDialog.OnButtonClickListe
 
     @Override // org.telegram.messenger.MessagesController.ErrorDelegate
     public final boolean run(TLRPC.TL_error tL_error) {
-        boolean lambda$addUsersToChat$310;
-        lambda$addUsersToChat$310 = MessagesController.lambda$addUsersToChat$310((n01) this.b, (TLRPC.User) this.c, tL_error);
-        return lambda$addUsersToChat$310;
+        boolean opex_lambda$addUsersToChat$310;
+        opex_lambda$addUsersToChat$310 = MessagesController.opex_lambda$addUsersToChat$310((n01) this.b, (TLRPC.User) this.c, tL_error);
+        return opex_lambda$addUsersToChat$310;
     }
 
     public final void didSelectLocation(LocationController.SharingLocationInfo sharingLocationInfo) {

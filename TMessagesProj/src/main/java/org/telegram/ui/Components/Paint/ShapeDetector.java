@@ -551,7 +551,7 @@ public class ShapeDetector {
     }
 
 
-        public /* synthetic */ void lambda$new$1(Shape shape, int i, ArrayList arrayList) {
+        public /* synthetic */ void opex_lambda$new$1(Shape shape, int i, ArrayList arrayList) {
         boolean z = shape != null;
         this.shapeDetected = z;
         if (!z || i < 0 || i >= this.templates.size()) {
@@ -567,14 +567,14 @@ public class ShapeDetector {
 
 
 public static void b(org.telegram.ui.Components.Paint.ShapeDetector p0, java.util.ArrayList p1, android.content.DialogInterface p2, int p3) {
-        p0.lambda$showSaveLearnDialog$3(p1, p2, p3);
+        p0.opex_lambda$showSaveLearnDialog$3(p1, p2, p3);
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$showSaveLearnDialog$3(ArrayList arrayList, android.content.DialogInterface dialogInterface, int i) {
+    public /* synthetic */ void opex_lambda$showSaveLearnDialog$3(ArrayList arrayList, android.content.DialogInterface dialogInterface, int i) {
         String sb;
         int i2 = 0;
         if (i != 0) {

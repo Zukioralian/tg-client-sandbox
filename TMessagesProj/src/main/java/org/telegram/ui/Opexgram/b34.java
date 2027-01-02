@@ -29,8 +29,9 @@ public final class b34 {
     }
 
     public final boolean a() {
-        Method method;
-        Integer num;
+        try {
+        Method method = null;
+        Integer num = null;
         if (Build.VERSION.SDK_INT >= 24) {
             return sv.a(this.b);
         }
@@ -39,7 +40,7 @@ public final class b34 {
         ApplicationInfo applicationInfo = context.getApplicationInfo();
         String packageName = context.getApplicationContext().getPackageName();
         int i = applicationInfo.uid;
-        try {
+        try { if (false) OpexgramThrow.declare(InvocationTargetException.class);
             Class<?> cls = Class.forName(AppOpsManager.class.getName());
             Class<?> cls2 = Integer.TYPE;
             method = cls.getMethod("checkOpNoThrow", cls2, cls2, String.class);
@@ -48,7 +49,9 @@ public final class b34 {
         } catch (ClassNotFoundException | IllegalAccessException | NoSuchFieldException | NoSuchMethodException | RuntimeException | InvocationTargetException unused) {
         }
         return ((Integer) method.invoke(appOpsManager, num, Integer.valueOf(i), packageName)).intValue() == 0;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public final void b(int i, String str) {
         this.b.cancel(str, i);

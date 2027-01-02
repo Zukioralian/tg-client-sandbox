@@ -15,6 +15,7 @@ public final class e91 extends fr2 implements t32 {
 
     @Override // t32
     public final Object invoke() {
+        try {
         switch (this.b) {
             case 0:
                 return ((tv1) this.c.p.a()).b;
@@ -32,5 +33,7 @@ public final class e91 extends fr2 implements t32 {
                 }
                 return new tv1(canonicalFile, (yv5) qv1Var.a.invoke(canonicalFile), new pv1(canonicalFile, (byte) 0));
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 }

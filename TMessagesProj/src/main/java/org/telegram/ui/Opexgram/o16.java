@@ -21,13 +21,13 @@ public final /* synthetic */ class o16 implements Runnable {
     public final void run() {
         switch (this.a) {
             case 0:
-                StarsController.lambda$buy$31(this.b, this.c, this.d);
+                StarsController.opex_lambda$buy$31(this.b, this.c, this.d);
                 break;
             case 1:
-                StarsController.lambda$buyGift$42(this.b, this.c, this.d);
+                StarsController.opex_lambda$buyGift$42(this.b, this.c, this.d);
                 break;
             default:
-                StarsController.lambda$buyGiveaway$55(this.b, this.c, this.d);
+                StarsController.opex_lambda$buyGiveaway$55(this.b, this.c, this.d);
                 break;
         }
     }

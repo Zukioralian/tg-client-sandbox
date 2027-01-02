@@ -4,7 +4,7 @@ import java.lang.reflect.Modifier;
 import sun.misc.Unsafe;
 
 public abstract /* synthetic */ class ak {
-    public static final /* synthetic */ Unsafe a;
+    public static /* synthetic */ Unsafe a;
 
     static {
         Field field;

@@ -34,6 +34,7 @@ public final class hg3 extends AsyncTask {
     }
 
     public final BufferedInputStream a(Uri uri) {
+        try {
         InputStream openInputStream;
         String lowerCase = uri.getScheme().toLowerCase();
         if ("android.resource".equals(lowerCase) || "content".equals(lowerCase) || "file".equals(lowerCase)) {
@@ -48,7 +49,9 @@ public final class hg3 extends AsyncTask {
             return null;
         }
         return new BufferedInputStream(openInputStream);
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     /* JADX WARN: Not initialized variable reg: 5, insn: 0x00ab: MOVE (r3 I:??[OBJECT, ARRAY]) = (r5 I:??[OBJECT, ARRAY]) (LINE:172), block:B:61:0x00ab */
     /* JADX WARN: Removed duplicated region for block: B:72:0x00f2  */
@@ -59,7 +62,7 @@ public final class hg3 extends AsyncTask {
     public final Object doInBackground(Object[] objArr) {
         Exception e = null;
         Throwable th = null;
-        InputStream inputStream;
+        InputStream inputStream = null;
         BufferedInputStream bufferedInputStream;
         InputStream inputStream2 = null;
         Bitmap bitmap = this.a;
@@ -67,9 +70,9 @@ public final class hg3 extends AsyncTask {
             Uri uri = this.b;
             try {
                 if (uri != null) {
-                    try {
+                    try { if (false) OpexgramThrow.declare(IOException.class);
                         bufferedInputStream = a(uri);
-                        try {
+                        try { if (false) OpexgramThrow.declare(IOException.class);
                             try {
                                 if (bufferedInputStream == null) {
                                     Log.w("MediaRouteCtrlDialog", "Unable to open: " + uri);

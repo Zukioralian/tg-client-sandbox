@@ -31,16 +31,16 @@ public final /* synthetic */ class wn implements hm1 {
         Object obj = this.b;
         switch (b) {
             case 0:
-                ((AudioPlayerAlert) obj).lambda$new$0(im1Var, f, f2);
+                ((AudioPlayerAlert) obj).opex_lambda$new$0(im1Var, f, f2);
                 break;
             case 1:
-                ((Bulletin) obj).lambda$show$0(im1Var, f, f2);
+                ((Bulletin) obj).opex_lambda$show$0(im1Var, f, f2);
                 break;
             case 2:
                 ChatAttachAlertGramLayout.v((ChatAttachAlertGramLayout) obj, im1Var, f, f2);
                 break;
             case 3:
-                ((FloatingDebugView) obj).lambda$showFab$9(im1Var, f, f2);
+                ((FloatingDebugView) obj).opex_lambda$showFab$9(im1Var, f, f2);
                 break;
             case 4:
                 ((tz1) obj).a(f);
@@ -57,7 +57,7 @@ public final /* synthetic */ class wn implements hm1 {
                 }
                 break;
             case 6:
-                ((LPhotoPaintView) obj).lambda$showTypefaceMenu$29(im1Var, f, f2);
+                ((LPhotoPaintView) obj).opex_lambda$showTypefaceMenu$29(im1Var, f, f2);
                 break;
             case Instance.NET_TYPE_ETHERNET /* 7 */:
                 LoginActivity.w((LoginActivity) obj, im1Var, f, f2);
@@ -68,7 +68,7 @@ public final /* synthetic */ class wn implements hm1 {
                 qn3Var.k();
                 break;
             case Instance.NET_TYPE_OTHER_LOW_SPEED /* 9 */:
-                ((PaintView) obj).lambda$showTypefaceMenu$38(im1Var, f, f2);
+                ((PaintView) obj).opex_lambda$showTypefaceMenu$38(im1Var, f, f2);
                 break;
             case 10:
                 ((MotionBackgroundDrawable) obj).updateAnimation();

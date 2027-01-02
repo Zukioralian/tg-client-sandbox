@@ -136,16 +136,16 @@ public class BackSpaceButtonView extends FrameLayout {
     }
 
 
-        public static /* synthetic */ void lambda$new$0(View view) {
+        public static /* synthetic */ void opex_lambda$new$0(View view) {
     }
 
 
 public static void b(org.telegram.ui.Components.Reactions.BackSpaceButtonView p0, int p1) {
-        p0.lambda$postBackspaceRunnable$1(p1);
+        p0.opex_lambda$postBackspaceRunnable$1(p1);
     }
 
 
-    public /* synthetic */ void lambda$postBackspaceRunnable$1(int i) {
+    public /* synthetic */ void opex_lambda$postBackspaceRunnable$1(int i) {
         if (this.backspacePressed) {
             Utilities.Callback<Boolean> callback = this.onBackspace;
             if (callback != null) {

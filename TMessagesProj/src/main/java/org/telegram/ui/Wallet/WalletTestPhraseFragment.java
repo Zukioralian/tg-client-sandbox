@@ -230,7 +230,7 @@ public class WalletTestPhraseFragment extends BaseFragment {
     }
 
 
-        public /* synthetic */ void lambda$createView$2(int i, WalletWordCell walletWordCell) {
+        public /* synthetic */ void opex_lambda$createView$2(int i, WalletWordCell walletWordCell) {
         int i2 = i + 1;
         if (i2 < this.cells.size()) {
             this.cells.get(i2).requestFieldFocus();

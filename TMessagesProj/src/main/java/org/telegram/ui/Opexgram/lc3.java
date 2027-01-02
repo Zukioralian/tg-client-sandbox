@@ -25,10 +25,10 @@ public final /* synthetic */ class lc3 implements Utilities.Callback {
         ArrayList arrayList = (ArrayList) obj;
         switch (b) {
             case 0:
-                mediaDataController.lambda$toggleStickerSetInternal$112(stickerSet, arrayList);
+                mediaDataController.opex_lambda$toggleStickerSetInternal$112(stickerSet, arrayList);
                 break;
             default:
-                mediaDataController.lambda$toggleStickerSetInternal$115(stickerSet, arrayList);
+                mediaDataController.opex_lambda$toggleStickerSetInternal$115(stickerSet, arrayList);
                 break;
         }
     }

@@ -25,10 +25,10 @@ public final /* synthetic */ class fb3 implements Runnable {
         MediaDataController mediaDataController = this.b;
         switch (b) {
             case 0:
-                mediaDataController.lambda$loadBotKeyboard$197(message, topicKey);
+                mediaDataController.opex_lambda$loadBotKeyboard$197(message, topicKey);
                 break;
             default:
-                mediaDataController.lambda$putBotKeyboard$202(topicKey, message);
+                mediaDataController.opex_lambda$putBotKeyboard$202(topicKey, message);
                 break;
         }
     }

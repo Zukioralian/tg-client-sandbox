@@ -24,10 +24,10 @@ public final /* synthetic */ class e27 implements Utilities.Callback {
         String str = (String) obj;
         switch (b) {
             case 0:
-                walletKeysBackupFragment.lambda$onClick$16(progress, str);
+                walletKeysBackupFragment.opex_lambda$onClick$16(progress, str);
                 break;
             default:
-                walletKeysBackupFragment.lambda$onClick$10(progress, str);
+                walletKeysBackupFragment.opex_lambda$onClick$10(progress, str);
                 break;
         }
     }

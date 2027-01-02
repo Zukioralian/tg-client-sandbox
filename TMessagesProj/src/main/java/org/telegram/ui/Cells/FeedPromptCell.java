@@ -828,7 +828,7 @@ public class FeedPromptCell extends ViewGroup implements NotificationCenter.Noti
     }
 
 
-        public /* synthetic */ void lambda$apply$5(ChipSpec chipSpec, View view) {
+        public /* synthetic */ void opex_lambda$apply$5(ChipSpec chipSpec, View view) {
         Utilities.Callback<String> callback;
         lastChip = view;
         Prompt prompt = this.bound;
@@ -839,7 +839,7 @@ public class FeedPromptCell extends ViewGroup implements NotificationCenter.Noti
     }
 
 
-        public /* synthetic */ void lambda$updateInPlace$7(HashSet hashSet, ValueAnimator valueAnimator) {
+        public /* synthetic */ void opex_lambda$updateInPlace$7(HashSet hashSet, ValueAnimator valueAnimator) {
         this.heightProgress = ((Float) valueAnimator.getAnimatedValue()).floatValue();
         ArrayList<Chip> arrayList = this.chips;
         int size = arrayList.size();
@@ -856,7 +856,7 @@ public class FeedPromptCell extends ViewGroup implements NotificationCenter.Noti
     }
 
 
-        public /* synthetic */ void lambda$foldAway$2(Runnable runnable, ValueAnimator valueAnimator) {
+        public /* synthetic */ void opex_lambda$foldAway$2(Runnable runnable, ValueAnimator valueAnimator) {
         float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
         this.fold = floatValue;
         float max = Math.max(0.0f, (floatValue - 0.35f) / 0.65f);
@@ -871,29 +871,29 @@ public class FeedPromptCell extends ViewGroup implements NotificationCenter.Noti
 
 
 public static void g(org.telegram.ui.Cells.FeedPromptCell p0) {
-        p0.lambda$bind$4();
+        p0.opex_lambda$bind$4();
     }
 
 
-    public /* synthetic */ void lambda$bind$4() {
+    public /* synthetic */ void opex_lambda$bind$4() {
         apply(this.bound, false);
     }
 
 
 public static void d(org.telegram.ui.Cells.FeedPromptCell p0, java.lang.CharSequence p1) {
-        p0.lambda$updateInPlace$8(p1);
+        p0.opex_lambda$updateInPlace$8(p1);
     }
 
 
 public static void a(boolean[] p0, java.lang.Runnable p1) {
-        org.telegram.ui.Cells.FeedPromptCell.lambda$foldAway$1(p0, p1);
+        org.telegram.ui.Cells.FeedPromptCell.opex_lambda$foldAway$1(p0, p1);
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$foldAway$1(boolean[] zArr, Runnable runnable) {
+    public static /* synthetic */ void opex_lambda$foldAway$1(boolean[] zArr, Runnable runnable) {
         if (zArr[0]) {
             return;
         }
@@ -907,7 +907,7 @@ public static void a(boolean[] p0, java.lang.Runnable p1) {
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$updateInPlace$8(CharSequence charSequence) {
+    public /* synthetic */ void opex_lambda$updateInPlace$8(CharSequence charSequence) {
         this.title.setText(charSequence);
         this.title.animate().alpha(1.0f).setDuration(125L).withEndAction(null).start();
     }

@@ -237,7 +237,7 @@ public class PremiumButtonView extends FrameLayout implements Loadable {
                 loadingAnimator = null;
             }
             loadingAnimator = ValueAnimator.ofFloat(loadingT, (this.loading = loading) ? 1 : 0);
-            loadingAnimator.addUpdateListener(this::lambda$setLoading$0);
+            loadingAnimator.addUpdateListener(this::opex_lambda$setLoading$0);
             loadingAnimator.addListener(new AnimatorListenerAdapter() {
                 @Override
                 public void onAnimationEnd(Animator animation) {
@@ -255,10 +255,10 @@ public class PremiumButtonView extends FrameLayout implements Loadable {
     }
 
     public static void b(PremiumButtonView view, ValueAnimator animation) {
-        view.lambda$setLoading$0(animation);
+        view.opex_lambda$setLoading$0(animation);
     }
 
-    private void lambda$setLoading$0(ValueAnimator animation) {
+    private void opex_lambda$setLoading$0(ValueAnimator animation) {
         loadingT = (float) animation.getAnimatedValue();
         buttonTextView.invalidate();
         if (overlayTextView != null) {
@@ -452,11 +452,11 @@ public class PremiumButtonView extends FrameLayout implements Loadable {
 
 
 public static void a(org.telegram.ui.Components.Premium.PremiumButtonView p0) {
-        p0.lambda$setIcon$1();
+        p0.opex_lambda$setIcon$1();
     }
 
 
-    public /* synthetic */ void lambda$setIcon$1() {
+    public /* synthetic */ void opex_lambda$setIcon$1() {
         this.iconView.getAnimatedDrawable().setCurrentFrame(0, true);
         this.iconView.playAnimation();
     }

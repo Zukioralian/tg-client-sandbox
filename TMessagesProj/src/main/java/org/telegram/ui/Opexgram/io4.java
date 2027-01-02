@@ -43,14 +43,20 @@ public final /* synthetic */ class io4 implements Runnable {
                                     if (i < length) {
                                         if (sendMessagesHelper.isSendingMessage(iArr[i])) {
                                             z = true;
+                                            break;
                                         } else {
                                             i++;
                                         }
+                                    } else {
+                                        break;
                                     }
                                 }
                                 if (z) {
                                     jo4Var = jo4Var2;
+                                    break;
                                 }
+                            } else {
+                                break;
                             }
                         }
                         ko4Var.c = jo4Var;

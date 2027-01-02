@@ -326,7 +326,7 @@ public class TranscribeButton {
         this.radius = Math.min(Math.min(w, h) / 2, r);
         this.diameter = this.radius * 2;
     }
-    
+
     public int width() {
         return this.bounds.width();
     }
@@ -1251,11 +1251,11 @@ public class TranscribeButton {
 
 
 public static void k(org.telegram.messenger.MessageObject p0, org.telegram.ui.Cells.ChatMessageCell.ChatMessageCellDelegate p1, int p2) {
-        org.telegram.ui.Components.TranscribeButton.lambda$transcribePressed$4(p0, p1, p2);
+        org.telegram.ui.Components.TranscribeButton.opex_lambda$transcribePressed$4(p0, p1, p2);
     }
 
 
-    public static /* synthetic */ void lambda$transcribePressed$4(MessageObject messageObject, ChatMessageCell.ChatMessageCellDelegate chatMessageCellDelegate, int i) {
+    public static /* synthetic */ void opex_lambda$transcribePressed$4(MessageObject messageObject, ChatMessageCell.ChatMessageCellDelegate chatMessageCellDelegate, int i) {
         HashMap<Integer, MessageObject> hashMap = transcribeOperationsByDialogPosition;
         if (hashMap != null) {
             hashMap.remove(Integer.valueOf(reqInfoHash(messageObject)));
@@ -1263,7 +1263,7 @@ public static void k(org.telegram.messenger.MessageObject p0, org.telegram.ui.Ce
         if (chatMessageCellDelegate != null) {
             chatMessageCellDelegate.needShowPremiumBulletin(3);
         }
-        NotificationCenter.getInstance(i).lambda$postNotificationNameOnUIThread$1(NotificationCenter.voiceTranscriptionUpdate, messageObject);
-        NotificationCenter.getInstance(i).lambda$postNotificationNameOnUIThread$1(NotificationCenter.updateTranscriptionLock, new Object[0]);
+        NotificationCenter.getInstance(i).opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.voiceTranscriptionUpdate, messageObject);
+        NotificationCenter.getInstance(i).opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.updateTranscriptionLock, new Object[0]);
     }
 }

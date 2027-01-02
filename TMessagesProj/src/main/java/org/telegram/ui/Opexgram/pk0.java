@@ -47,9 +47,9 @@ public final /* synthetic */ class pk0 implements AlertsCreator.ScheduleDatePick
 
     @Override // q81
     public final s81 createDataSource() {
-        s81 lambda$mediaSourceFromUri$0;
-        lambda$mediaSourceFromUri$0 = ((VideoPlayer) this.c).lambda$mediaSourceFromUri$0(this.b);
-        return lambda$mediaSourceFromUri$0;
+        s81 opex_lambda$mediaSourceFromUri$0;
+        opex_lambda$mediaSourceFromUri$0 = ((VideoPlayer) this.c).opex_lambda$mediaSourceFromUri$0(this.b);
+        return opex_lambda$mediaSourceFromUri$0;
     }
 
     public final void didSelectDate(boolean z, int i, int i2) {

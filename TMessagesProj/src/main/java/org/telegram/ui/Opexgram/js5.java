@@ -71,28 +71,28 @@ public final /* synthetic */ class js5 implements Runnable {
                 SettingsActivity.r(str, tLObject, (TLRPC.TL_error) obj3, (SettingsActivity) obj4);
                 break;
             case 1:
-                SetupEmojiStatusSheet.lambda$askPermission$10((TLObject) obj2, (boolean[]) obj4, (Utilities.Callback2) obj3, (TLRPC.UserFull) obj);
+                SetupEmojiStatusSheet.opex_lambda$askPermission$10((TLObject) obj2, (boolean[]) obj4, (Utilities.Callback2) obj3, (TLRPC.UserFull) obj);
                 break;
             case 2:
                 ShareAlert.C0((ShareAlert) obj4, (AtomicReference) obj3, (NotificationCenter.NotificationCenterDelegate) obj2, (TLRPC.Dialog) obj);
                 break;
             case 3:
-                ((StarGiftSheet) obj4).lambda$addAttributeRow$47((boolean[]) obj3, (TL_stars.StarGiftAttribute) obj2, (ButtonSpan.TextViewButtons[]) obj);
+                ((StarGiftSheet) obj4).opex_lambda$addAttributeRow$47((boolean[]) obj3, (TL_stars.StarGiftAttribute) obj2, (ButtonSpan.TextViewButtons[]) obj);
                 break;
             case 4:
-                ((StarGiftSheet) obj4).lambda$refreshWalletCollectibleGift$167((TLObject) obj2, (TL_wallet.nftItem) obj3, (String) obj);
+                ((StarGiftSheet) obj4).opex_lambda$refreshWalletCollectibleGift$167((TLObject) obj2, (TL_wallet.nftItem) obj3, (String) obj);
                 break;
             case 5:
-                ((StarGiftSheet) obj4).lambda$openTransfer$161((TLObject) obj2, (Runnable) obj, (TLRPC.TL_error) obj3);
+                ((StarGiftSheet) obj4).opex_lambda$openTransfer$161((TLObject) obj2, (Runnable) obj, (TLRPC.TL_error) obj3);
                 break;
             case 6:
-                ((StarGiftSheet) obj4).lambda$openCrafting$4((MessageObject) obj3, (ArrayList) obj2, (TL_stars.StarGift) obj);
+                ((StarGiftSheet) obj4).opex_lambda$openCrafting$4((MessageObject) obj3, (ArrayList) obj2, (TL_stars.StarGift) obj);
                 break;
             case 7:
-                ((StarGiftSheet) obj4).lambda$doUpgrade$141((TLRPC.TL_error) obj3, (TLObject) obj2, (TL_stars.InputSavedStarGift) obj);
+                ((StarGiftSheet) obj4).opex_lambda$doUpgrade$141((TLRPC.TL_error) obj3, (TLObject) obj2, (TL_stars.InputSavedStarGift) obj);
                 break;
             case 8:
-                ((StarGiftSheet) obj4).lambda$openTONTransferPassword$197((Runnable) obj3, (Browser.Progress) obj2, (TwoStepVerificationActivity) obj);
+                ((StarGiftSheet) obj4).opex_lambda$openTONTransferPassword$197((Runnable) obj3, (Browser.Progress) obj2, (TwoStepVerificationActivity) obj);
                 break;
             case 9:
                 StarGiftSheet.CraftTopView.c((Runnable) obj, (ArrayList) obj2, (TL_stars.StarGift) obj3, (StarGiftSheet.CraftTopView) obj4);
@@ -129,7 +129,7 @@ public final /* synthetic */ class js5 implements Runnable {
                 StoriesController.StoriesList.b((StoriesController.StoriesList) obj4, (ArrayList) obj3, (MessagesStorage) obj2, (ArrayList) obj);
                 break;
             case 19:
-                ((StoryEntry) obj4).lambda$getVideoEditedInfo$9((String) obj, (int[][]) obj3, (Utilities.Callback) obj2);
+                ((StoryEntry) obj4).opex_lambda$getVideoEditedInfo$9((String) obj, (int[][]) obj3, (Utilities.Callback) obj2);
                 break;
             case 20:
                 TermsOfServiceView.f((TermsOfServiceView) obj4, (AlertDialog) obj, (TLObject) obj2, (TLRPC.TL_error) obj3);

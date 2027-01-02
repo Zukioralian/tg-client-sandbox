@@ -75,6 +75,7 @@ public abstract class nu7 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public static Animator a(Context context, Resources resources, Resources.Theme theme, XmlResourceParser xmlResourceParser, AttributeSet attributeSet, AnimatorSet animatorSet, int i) {
+        try {
         int i2;
         PropertyValuesHolder[] propertyValuesHolderArr;
         AttributeSet attributeSet2;
@@ -93,7 +94,7 @@ public abstract class nu7 {
         AttributeSet attributeSet3;
         Resources resources2;
         XmlResourceParser xmlResourceParser2;
-        ValueAnimator valueAnimator;
+        ValueAnimator valueAnimator = null;
         int depth = xmlResourceParser.getDepth();
         Animator valueAnimator2 = null;
         ArrayList arrayList = null;
@@ -352,7 +353,11 @@ public abstract class nu7 {
                 depth = i2;
             }
         }
-    }
+
+        return null;
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public static PropertyValuesHolder b(TypedArray typedArray, int i, int i2, int i3, String str) {
         PropertyValuesHolder ofFloat;

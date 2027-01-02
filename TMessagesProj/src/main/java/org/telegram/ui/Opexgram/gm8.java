@@ -11,6 +11,7 @@ import org.telegram.tgnet.ConnectionsManager;
 
 public abstract class gm8 {
     public static byte[] a(byte[] bArr) {
+        try {
         Deflater deflater = new Deflater(1);
         ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
         try {
@@ -26,9 +27,12 @@ public abstract class gm8 {
             deflater.end();
             throw th;
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public static byte[] b(InputStream inputStream, int i) {
+        try {
         byte[] bArr = new byte[i];
         int i2 = 0;
         while (i2 < i) {
@@ -40,7 +44,9 @@ public abstract class gm8 {
             i2 += read;
         }
         return bArr;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     /* JADX WARN: Code restructure failed: missing block: B:27:0x005b, code lost:
 
@@ -58,6 +64,7 @@ public abstract class gm8 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public static byte[] c(FileInputStream fileInputStream, int i, int i2) {
+        try {
         Inflater inflater = new Inflater();
         try {
             byte[] bArr = new byte[i2];
@@ -81,7 +88,9 @@ public abstract class gm8 {
         } finally {
             inflater.end();
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public static long d(InputStream inputStream, int i) {
         byte[] b = b(inputStream, i);
@@ -93,12 +102,15 @@ public abstract class gm8 {
     }
 
     public static void e(OutputStream outputStream, long j, int i) {
+        try {
         byte[] bArr = new byte[i];
         for (int i2 = 0; i2 < i; i2++) {
             bArr[i2] = (byte) ((j >> (i2 << 3)) & 255);
         }
         outputStream.write(bArr);
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public static void f(ByteArrayOutputStream byteArrayOutputStream, int i) {
         e(byteArrayOutputStream, i, 2);

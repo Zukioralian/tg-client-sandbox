@@ -161,6 +161,7 @@ public final class ra6 implements xs1 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final int read(ys1 ys1Var, zy4 zy4Var) {
+        try {
         int i;
         byte b = this.j;
         wy8.p((b == 0 || b == 5) ? false : true);
@@ -208,7 +209,9 @@ public final class ra6 implements xs1 {
             return -1;
         }
         return i;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // xs1
     public final void release() {

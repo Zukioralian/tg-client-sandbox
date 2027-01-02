@@ -471,14 +471,14 @@ public class EmojiTabsStrip extends ScrollableHorizontalScrollView {
         return null;
     }
 
-    public /* synthetic */ void lambda$updateClickListeners$3(View view) {
+    public /* synthetic */ void opex_lambda$updateClickListeners$3(View view) {
         Runnable runnable = this.onSettingsOpenRunnable;
         if (runnable != null) {
             runnable.run();
         }
     }
 
-    public /* synthetic */ void lambda$showGifts$0(boolean z) {
+    public /* synthetic */ void opex_lambda$showGifts$0(boolean z) {
         if (z) {
             return;
         }

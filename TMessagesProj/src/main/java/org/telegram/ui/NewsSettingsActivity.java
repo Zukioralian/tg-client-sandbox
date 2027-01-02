@@ -503,11 +503,11 @@ public class NewsSettingsActivity extends UniversalFragment implements Notificat
 
 
 public static void m(org.telegram.tgnet.TLObject p0, int p1, org.telegram.tgnet.tl.TL_feed.TL_feed_setInterestCategories p2, org.telegram.messenger.Utilities.Callback p3) {
-        org.telegram.ui.NewsSettingsActivity.lambda$onFragmentDestroy$12(p0, p1, p2, p3);
+        org.telegram.ui.NewsSettingsActivity.opex_lambda$onFragmentDestroy$12(p0, p1, p2, p3);
     }
 
 
-    public static /* synthetic */ void lambda$onFragmentDestroy$12(TLObject tLObject, int i, TL_feed.TL_feed_setInterestCategories tL_feed_setInterestCategories, Utilities.Callback callback) {
+    public static /* synthetic */ void opex_lambda$onFragmentDestroy$12(TLObject tLObject, int i, TL_feed.TL_feed_setInterestCategories tL_feed_setInterestCategories, Utilities.Callback callback) {
         boolean z = tLObject instanceof TLRPC.TL_boolTrue;
         if (z) {
             NewsSettings.setSelectedInterests(i, tL_feed_setInterestCategories.category_ids);
@@ -517,11 +517,11 @@ public static void m(org.telegram.tgnet.TLObject p0, int p1, org.telegram.tgnet.
 
 
 public static void h(boolean[] p0, int[] p1, boolean p2, org.telegram.ui.NewsSettingsActivity.Delegate p3, boolean p4, java.lang.Boolean p5) {
-        org.telegram.ui.NewsSettingsActivity.lambda$onFragmentDestroy$11(p0, p1, p2, p3, p4, p5);
+        org.telegram.ui.NewsSettingsActivity.opex_lambda$onFragmentDestroy$11(p0, p1, p2, p3, p4, p5);
     }
 
 
-    public static /* synthetic */ void lambda$onFragmentDestroy$11(boolean[] zArr, int[] iArr, boolean z, Delegate delegate, boolean z2, Boolean bool) {
+    public static /* synthetic */ void opex_lambda$onFragmentDestroy$11(boolean[] zArr, int[] iArr, boolean z, Delegate delegate, boolean z2, Boolean bool) {
         if (!bool.booleanValue()) {
             zArr[0] = true;
         }
@@ -535,11 +535,11 @@ public static void h(boolean[] p0, int[] p1, boolean p2, org.telegram.ui.NewsSet
 
 
 public static void q(org.telegram.ui.NewsSettingsActivity p0, android.view.View p1) {
-        p0.lambda$translateHeader$8(p1);
+        p0.opex_lambda$translateHeader$8(p1);
     }
 
 
-    public /* synthetic */ void lambda$translateHeader$8(View view) {
+    public /* synthetic */ void opex_lambda$translateHeader$8(View view) {
         showTargetLanguages(this.translateHeader.layout2);
     }
 }

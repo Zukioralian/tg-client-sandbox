@@ -149,7 +149,7 @@ public class OverlayActionBarLayoutDialog extends Dialog implements INavigationL
             }
             return;
         }
-        
+
         actionBarLayout.onBackPressed();
         if (actionBarLayout.getFragmentStack().size() <= 1) {
             dismiss();
@@ -202,11 +202,11 @@ public class OverlayActionBarLayoutDialog extends Dialog implements INavigationL
 
 
 public static void b(org.telegram.ui.Components.OverlayActionBarLayoutDialog p0, android.view.View p1) {
-        p0.lambda$new$0(p1);
+        p0.opex_lambda$new$0(p1);
     }
 
 
-    public /* synthetic */ void lambda$new$0(View view) {
+    public /* synthetic */ void opex_lambda$new$0(View view) {
         onBackPressed();
     }
 }

@@ -19,9 +19,12 @@ public final class pq6 extends oq6 {
 
     @Override // oq6
     public final Method l(Class cls) {
+        try {
         Class cls2 = Integer.TYPE;
         Method declaredMethod = Typeface.class.getDeclaredMethod("createFromFamiliesWithDefault", Array.newInstance((Class<?>) cls, 1).getClass(), String.class, cls2, cls2);
         declaredMethod.setAccessible(true);
         return declaredMethod;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 }

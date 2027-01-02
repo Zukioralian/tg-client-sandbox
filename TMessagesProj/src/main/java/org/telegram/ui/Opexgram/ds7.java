@@ -41,6 +41,7 @@ public final class ds7 implements m44 {
     }
 
     public final void b(zt1 zt1Var, Object obj, boolean z) {
+        try {
         if (obj != null) {
             if (obj instanceof CharSequence) {
                 CharSequence charSequence = (CharSequence) obj;
@@ -125,7 +126,9 @@ public final class ds7 implements m44 {
                 h(hh7.g, zt1Var, obj, z);
             }
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // m44
     public final /* synthetic */ m44 c(zt1 zt1Var, int i) {
@@ -140,6 +143,7 @@ public final class ds7 implements m44 {
     }
 
     public final void e(zt1 zt1Var, int i, boolean z) {
+        try {
         if (z && i == 0) {
             return;
         }
@@ -161,9 +165,12 @@ public final class ds7 implements m44 {
             i((ur7Var.zza() << 3) | 5);
             this.a.write(ByteBuffer.allocate(4).order(ByteOrder.LITTLE_ENDIAN).putInt(i).array());
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public final void f(zt1 zt1Var, long j, boolean z) {
+        try {
         if (z && j == 0) {
             return;
         }
@@ -185,9 +192,12 @@ public final class ds7 implements m44 {
             i((ur7Var.zza() << 3) | 1);
             this.a.write(ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN).putLong(j).array());
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public final void h(l44 l44Var, zt1 zt1Var, Object obj, boolean z) {
+        try {
         bu2 bu2Var = new bu2((byte) 3);
         bu2Var.b = 0L;
         try {
@@ -219,9 +229,12 @@ public final class ds7 implements m44 {
             }
             throw th2;
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public final void i(int i) {
+        try {
         while (true) {
             long j = i & (-128);
             int i2 = i & 127;
@@ -234,9 +247,12 @@ public final class ds7 implements m44 {
                 i >>>= 7;
             }
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public final void j(long j) {
+        try {
         while (true) {
             long j2 = (-128) & j;
             int i = ((int) j) & 127;
@@ -249,5 +265,7 @@ public final class ds7 implements m44 {
                 j >>>= 7;
             }
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 }

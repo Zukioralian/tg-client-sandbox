@@ -63,13 +63,13 @@ public final /* synthetic */ class oz0 implements Runnable {
                 ((Utilities.Callback2) this.b).run((TLRPC.Updates) this.c, (TLRPC.TL_error) this.d);
                 return;
             case 2:
-                ((ContactsController) this.b).lambda$reloadContactsStatuses$59((SharedPreferences.Editor) this.c, (Vector) this.d);
+                ((ContactsController) this.b).opex_lambda$reloadContactsStatuses$59((SharedPreferences.Editor) this.c, (Vector) this.d);
                 return;
             case 3:
-                ((ContactsController) this.b).lambda$applyContactsUpdates$49((ArrayList) this.c, (ArrayList) this.d);
+                ((ContactsController) this.b).opex_lambda$applyContactsUpdates$49((ArrayList) this.c, (ArrayList) this.d);
                 return;
             case 4:
-                ((ContactsController) this.b).lambda$addContact$52((TLRPC.Updates) this.c, (TLRPC.User) this.d);
+                ((ContactsController) this.b).opex_lambda$addContact$52((TLRPC.Updates) this.c, (TLRPC.User) this.d);
                 return;
             case 5:
                 CreateBotAlert.a((TextInfoPrivacyCell) this.b, (CharSequence) this.c, (Theme.ResourcesProvider) this.d);
@@ -123,10 +123,10 @@ public final /* synthetic */ class oz0 implements Runnable {
                 DictationController.j((DictationController) this.b, (String) this.c, (DictationAi.Style) this.d);
                 return;
             case 16:
-                ((DispatchQueuePoolBackground) this.b).lambda$execute$1((Runnable) this.c, (DispatchQueue) this.d);
+                ((DispatchQueuePoolBackground) this.b).opex_lambda$execute$1((Runnable) this.c, (DispatchQueue) this.d);
                 return;
             case Maneuver.TYPE_ON_RAMP_SHARP_LEFT /* 17 */:
-                ((DownloadController) this.b).lambda$loadDownloadingFiles$10((ArrayList) this.c, (ArrayList) this.d);
+                ((DownloadController) this.b).opex_lambda$loadDownloadingFiles$10((ArrayList) this.c, (ArrayList) this.d);
                 return;
             case Maneuver.TYPE_ON_RAMP_SHARP_RIGHT /* 18 */:
                 gl1 gl1Var = (gl1) this.b;
@@ -185,13 +185,13 @@ public final /* synthetic */ class oz0 implements Runnable {
                 ExternalActionActivity.a((ExternalActionActivity) this.b, (AlertDialog) this.c, (TLRPC.TL_error) this.d);
                 return;
             case Maneuver.TYPE_MERGE_LEFT /* 27 */:
-                FactCheckController.lambda$getFromDatabase$5((MessagesStorage) this.b, (ArrayList) this.c, (Utilities.Callback) this.d);
+                FactCheckController.opex_lambda$getFromDatabase$5((MessagesStorage) this.b, (ArrayList) this.c, (Utilities.Callback) this.d);
                 return;
             case Maneuver.TYPE_MERGE_RIGHT /* 28 */:
-                FileLoadOperation.lambda$cancelRequests$16((FileLoadOperation.RequestInfo) this.b, (int[]) this.c, (Runnable) this.d);
+                FileLoadOperation.opex_lambda$cancelRequests$16((FileLoadOperation.RequestInfo) this.b, (int[]) this.c, (Runnable) this.d);
                 return;
             default:
-                ((FileLoadOperation) this.b).lambda$getCurrentFile$4((File[]) this.c, (CountDownLatch) this.d);
+                ((FileLoadOperation) this.b).opex_lambda$getCurrentFile$4((File[]) this.c, (CountDownLatch) this.d);
                 return;
         }
     }

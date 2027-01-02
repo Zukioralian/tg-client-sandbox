@@ -107,7 +107,7 @@ public class SelectPeerView extends FrameLayout {
 
 
 
-        public /* synthetic */ void lambda$setShowing$0(boolean z) {
+        public /* synthetic */ void opex_lambda$setShowing$0(boolean z) {
         if (z) {
             return;
         }

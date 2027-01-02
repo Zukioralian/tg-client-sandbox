@@ -53,9 +53,9 @@ public final class g7 implements in1 {
     /* JADX WARN: Type inference failed for: r8v16 */
     @Override // in1
     public final void a(sr4 sr4Var) {
-        int i;
-        byte b;
-        byte b2;
+        int i = 0;
+        byte b = (byte) 0;
+        byte b2 = (byte) 0;
         int r4;
         byte b3;
         int i2;

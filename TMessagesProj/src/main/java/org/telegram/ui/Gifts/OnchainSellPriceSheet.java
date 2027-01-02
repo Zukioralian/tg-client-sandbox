@@ -271,7 +271,7 @@ public class OnchainSellPriceSheet extends BottomSheet {
     }
 
 
-        public static /* synthetic */ void lambda$new$1(View view) {
+        public static /* synthetic */ void opex_lambda$new$1(View view) {
         BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
         if (safeLastFragment != null) {
             safeLastFragment.presentFragment(new WalletActivity());
@@ -280,10 +280,10 @@ public class OnchainSellPriceSheet extends BottomSheet {
 
 
 public static void k0(org.telegram.ui.Gifts.OnchainSellPriceSheet p0, org.telegram.messenger.Utilities.Callback p1, android.view.View p2) {
-        p0.lambda$new$0(p1, p2);
+        p0.opex_lambda$new$0(p1, p2);
     }
 
-    public void lambda$new$0(Utilities.Callback callback, View view) {
+    public void opex_lambda$new$0(Utilities.Callback callback, View view) {
         if (!this.button.isEnabled() || this.button.isLoading()) {
             return;
         }

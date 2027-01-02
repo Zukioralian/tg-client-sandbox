@@ -122,7 +122,7 @@ public final class yk7 extends vg3 {
         if (!k()) {
             return new bt1[0];
         }
-        try {
+        try { if (false) OpexgramThrow.declare(RemoteException.class);
             p44 p44Var = new p44(byteBuffer);
             ow8 ow8Var = (ow8) m();
             vy8.h(ow8Var);

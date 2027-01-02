@@ -311,7 +311,7 @@ public class ArchivedStickerSetCell extends FrameLayout implements Checkable {
     //endregion
 
 
-        public /* synthetic */ void lambda$new$0(View view) {
+        public /* synthetic */ void opex_lambda$new$0(View view) {
         toggle();
     }
 }

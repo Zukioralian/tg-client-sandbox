@@ -24,13 +24,13 @@ public final /* synthetic */ class wz implements n01 {
         Object obj3 = this.b;
         switch (b) {
             case 0:
-                BoostRepository.lambda$payGiftCodeByGoogle$6((kw) obj3, (Utilities.Callback) obj2, (kw) obj);
+                BoostRepository.opex_lambda$payGiftCodeByGoogle$6((kw) obj3, (Utilities.Callback) obj2, (kw) obj);
                 break;
             case 1:
-                BoostRepository.lambda$payGiveAwayByGoogle$19((kw) obj3, (Utilities.Callback) obj2, (kw) obj);
+                BoostRepository.opex_lambda$payGiveAwayByGoogle$19((kw) obj3, (Utilities.Callback) obj2, (kw) obj);
                 break;
             default:
-                ((PaintView) obj3).lambda$new$11((PersistColorPalette) obj2, (Integer) obj);
+                ((PaintView) obj3).opex_lambda$new$11((PersistColorPalette) obj2, (Integer) obj);
                 break;
         }
     }

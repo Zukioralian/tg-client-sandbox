@@ -144,31 +144,31 @@ public class DictationAi {
 
 
 public static void a(org.telegram.ui.Dictation.DictationAi.Result p0) {
-        org.telegram.ui.Dictation.DictationAi.lambda$apply$0(p0);
+        org.telegram.ui.Dictation.DictationAi.opex_lambda$apply$0(p0);
     }
 
 
 public static void c(org.telegram.ui.Dictation.DictationAi.Result p0, org.telegram.tgnet.TLRPC.TL_composedMessageWithAI p1) {
-        org.telegram.ui.Dictation.DictationAi.lambda$apply$2(p0, p1);
+        org.telegram.ui.Dictation.DictationAi.opex_lambda$apply$2(p0, p1);
     }
 
 
-    public static /* synthetic */ void lambda$apply$2(Result result, TLRPC.TL_composedMessageWithAI tL_composedMessageWithAI) {
+    public static /* synthetic */ void opex_lambda$apply$2(Result result, TLRPC.TL_composedMessageWithAI tL_composedMessageWithAI) {
         result.done(tL_composedMessageWithAI.result_text.text, null);
     }
 
 
-    public static /* synthetic */ void lambda$apply$0(Result result) {
+    public static /* synthetic */ void opex_lambda$apply$0(Result result) {
         result.done(null, null);
     }
 
 
 public static void b(org.telegram.ui.Dictation.DictationAi p0, boolean[] p1, org.telegram.ui.Dictation.DictationAi.Result p2) {
-        p0.lambda$apply$1(p1, p2);
+        p0.opex_lambda$apply$1(p1, p2);
     }
 
 
-    public /* synthetic */ void lambda$apply$1(boolean[] zArr, Result result) {
+    public /* synthetic */ void opex_lambda$apply$1(boolean[] zArr, Result result) {
         if (zArr[0]) {
             return;
         }

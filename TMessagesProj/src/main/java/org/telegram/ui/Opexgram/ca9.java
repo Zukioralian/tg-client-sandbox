@@ -11,10 +11,10 @@ public abstract class ca9 {
     public static final Unsafe a;
     public static final Class b;
     public static final es6 c;
-    public static final boolean d;
-    public static final boolean e;
-    public static final long f;
-    public static final boolean g;
+    public static boolean d;
+    public static boolean e;
+    public static long f;
+    public static boolean g;
 
     /* JADX WARN: Removed duplicated region for block: B:20:0x012a  */
     /* JADX WARN: Removed duplicated region for block: B:24:0x028b  */
@@ -22,17 +22,18 @@ public abstract class ca9 {
     /* JADX WARN: Removed duplicated region for block: B:33:0x029f  */
     /* JADX WARN: Removed duplicated region for block: B:34:0x0130 A[EXC_TOP_SPLITTER, SYNTHETIC] */
     static {
+        try {
         Unsafe unsafe;
         Class<?> cls;
         Class<?> cls2;
-        Class<?> cls3;
+        Class<?> cls3 = null;
         boolean z;
         Unsafe unsafe2;
         boolean z2;
-        boolean z3;
-        Class<?> cls4;
+        boolean z3 = false;
+        Class<?> cls4 = null;
         Field m;
-        es6 es6Var;
+        es6 es6Var = null;
         es6 es6Var2 = null;
         try {
             unsafe = (Unsafe) AccessController.doPrivileged(new n1((byte) 5));
@@ -289,6 +290,9 @@ public abstract class ca9 {
         if (m != null) {
         }
         g = ByteOrder.nativeOrder() == ByteOrder.BIG_ENDIAN ? z2 : false;
+        } catch (Throwable _opexEx) {
+            throw OpexgramThrow.sneaky(_opexEx);
+        }
     }
 
     public static byte a(long j, byte[] bArr) {

@@ -24696,7 +24696,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
     }
 
 
-    public /* synthetic */ void lambda$startRevealMedia$13(ValueAnimator valueAnimator) {
+    public /* synthetic */ void opex_lambda$startRevealMedia$13(ValueAnimator valueAnimator) {
         this.mediaSpoilerRevealProgress = ((Float) valueAnimator.getAnimatedValue()).floatValue();
         invalidate();
     }
@@ -24775,21 +24775,21 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
     }
 
 public static void x(org.telegram.ui.Cells.ChatMessageCell p0, org.telegram.messenger.MessageObject p1) {
-        p0.lambda$requestPkPass$14(p1);
+        p0.opex_lambda$requestPkPass$14(p1);
     }
 
 
 public static void n(android.graphics.Canvas p0, org.telegram.ui.Cells.ChatMessageCell p1) {
-        p1.lambda$drawContent$12(p0);
+        p1.opex_lambda$drawContent$12(p0);
     }
 
 
 public static void y(org.telegram.ui.Cells.ChatMessageCell p0, org.telegram.ui.Cells.ChatMessageCell p1) {
-        p0.lambda$checkSpoilersMotionEvent$3(p1);
+        p0.opex_lambda$checkSpoilersMotionEvent$3(p1);
     }
 
 
-    public /* synthetic */ void lambda$requestPkPass$14(MessageObject messageObject) {
+    public /* synthetic */ void opex_lambda$requestPkPass$14(MessageObject messageObject) {
         if (this.currentMessageObject == messageObject && this.drawPkPass && this.delegate != null) {
             if (PkPassLoader.get(messageObject.getDocument().id) == null) {
                 this.delegate.forceUpdateNoAnimation(this, false);
@@ -24802,17 +24802,17 @@ public static void y(org.telegram.ui.Cells.ChatMessageCell p0, org.telegram.ui.C
     }
 
 
-    public /* synthetic */ void lambda$drawContent$12(Canvas canvas) {
+    public /* synthetic */ void opex_lambda$drawContent$12(Canvas canvas) {
         this.radialProgress.draw(canvas);
     }
 
 
-    public /* synthetic */ void lambda$checkSpoilersMotionEvent$3(ChatMessageCell chatMessageCell) {
+    public /* synthetic */ void opex_lambda$checkSpoilersMotionEvent$3(ChatMessageCell chatMessageCell) {
         post(new mq0(chatMessageCell, (byte) 8));
     }
 
 
-    public /* synthetic */ void lambda$setMessageContent$6(long j, int i) {
+    public /* synthetic */ void opex_lambda$setMessageContent$6(long j, int i) {
         BotForumHelper.BotDraftAnimationsPool botDraftAnimationsPool = this.draftAnimationsPool;
         if (botDraftAnimationsPool != null) {
             botDraftAnimationsPool.removeAnimator(j, i);

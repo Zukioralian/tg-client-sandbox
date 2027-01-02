@@ -22,6 +22,7 @@ public final class ti2 implements Closeable {
     }
 
     public final Bitmap a() {
+        try {
         byte[] a;
         boolean isLoggable = Log.isLoggable("FirebaseMessaging", 4);
         URL url = this.a;
@@ -83,7 +84,9 @@ public final class ti2 implements Closeable {
             return decodeByteArray;
         } finally {
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // java.io.Closeable, java.lang.AutoCloseable
     public final void close() {

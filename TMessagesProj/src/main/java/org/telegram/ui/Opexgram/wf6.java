@@ -9,6 +9,9 @@ public final class wf6 implements cz1 {
 
     @Override // cz1
     public final Object c(Object obj, j21 j21Var) {
+        try {
         throw this.a;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 }

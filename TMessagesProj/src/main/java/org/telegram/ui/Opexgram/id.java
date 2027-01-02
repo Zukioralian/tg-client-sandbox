@@ -25,7 +25,7 @@ public final /* synthetic */ class id implements gm1 {
                 AndroidUtilities.t(this.c, (View) obj, f3, im1Var, z, f, f2);
                 break;
             default:
-                ((GallerySheet) obj).lambda$animate$3(this.b, this.c, im1Var, z, f, f2);
+                ((GallerySheet) obj).opex_lambda$animate$3(this.b, this.c, im1Var, z, f, f2);
                 break;
         }
     }

@@ -175,7 +175,7 @@ public class MenuToItemOptions implements Menu {
     }
 
 
-        public /* synthetic */ void lambda$add$0(int i) {
+        public /* synthetic */ void opex_lambda$add$0(int i) {
         this.onMenuClicked.run(Integer.valueOf(i));
     }
 }

@@ -785,13 +785,13 @@ public class BotShareSheet extends BottomSheetWithRecyclerListView {
     }
 
 
-    public static /* synthetic */ void lambda$share$3(File[] fileArr, Runnable runnable, File file) {
+    public static /* synthetic */ void opex_lambda$share$3(File[] fileArr, Runnable runnable, File file) {
         fileArr[0] = file;
         runnable.run();
     }
 
 
-        public static /* synthetic */ void lambda$loadWebPagePreview$8(int[] iArr, int i, NotificationCenter.NotificationCenterDelegate[] notificationCenterDelegateArr) {
+        public static /* synthetic */ void opex_lambda$loadWebPagePreview$8(int[] iArr, int i, NotificationCenter.NotificationCenterDelegate[] notificationCenterDelegateArr) {
         if (iArr[0] >= 0) {
             ConnectionsManager.getInstance(i).cancelRequest(iArr[0], true);
             iArr[0] = -1;
@@ -803,17 +803,17 @@ public class BotShareSheet extends BottomSheetWithRecyclerListView {
     }
 
 
-    public static /* synthetic */ void lambda$share$6(int i, AlertDialog alertDialog, Context context, long j, Theme.ResourcesProvider resourcesProvider, Runnable runnable, Utilities.Callback2 callback2, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public static /* synthetic */ void opex_lambda$share$6(int i, AlertDialog alertDialog, Context context, long j, Theme.ResourcesProvider resourcesProvider, Runnable runnable, Utilities.Callback2 callback2, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new j10(tLObject, i, alertDialog, context, j, resourcesProvider, runnable, callback2));
     }
 
 
 public static void p0(int[] p0, org.telegram.messenger.Utilities.Callback p1, org.telegram.messenger.NotificationCenter.NotificationCenterDelegate[] p2, int p3, org.telegram.tgnet.tl.TL_account.webPagePreview p4, org.telegram.tgnet.TLRPC.TL_error p5) {
-        org.telegram.ui.bots.BotShareSheet.lambda$loadWebPagePreview$7(p0, p1, p2, p3, p4, p5);
+        org.telegram.ui.bots.BotShareSheet.opex_lambda$loadWebPagePreview$7(p0, p1, p2, p3, p4, p5);
     }
 
 
-    public static /* synthetic */ void lambda$loadWebPagePreview$7(int[] iArr, final Utilities.Callback callback, final NotificationCenter.NotificationCenterDelegate[] notificationCenterDelegateArr, final int i, TL_account.webPagePreview webpagepreview, TLRPC.TL_error tL_error) {
+    public static /* synthetic */ void opex_lambda$loadWebPagePreview$7(int[] iArr, final Utilities.Callback callback, final NotificationCenter.NotificationCenterDelegate[] notificationCenterDelegateArr, final int i, TL_account.webPagePreview webpagepreview, TLRPC.TL_error tL_error) {
         iArr[0] = -1;
         TLRPC.MessageMedia messageMedia = webpagepreview.media;
         if (!(messageMedia instanceof TLRPC.TL_messageMediaEmpty)) {
@@ -859,7 +859,7 @@ public static void p0(int[] p0, org.telegram.messenger.Utilities.Callback p1, or
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$share$5(TLObject tLObject, final int i, final AlertDialog alertDialog, final Context context, final long j, final Theme.ResourcesProvider resourcesProvider, final Runnable runnable, final Utilities.Callback2 callback2) {
+    public static /* synthetic */ void opex_lambda$share$5(TLObject tLObject, final int i, final AlertDialog alertDialog, final Context context, final long j, final Theme.ResourcesProvider resourcesProvider, final Runnable runnable, final Utilities.Callback2 callback2) {
         if (!(tLObject instanceof TLRPC.TL_messages_preparedInlineMessage)) {
             if (callback2 != null) {
                 callback2.run("MESSAGE_EXPIRED", (Object) null);
@@ -875,7 +875,7 @@ public static void p0(int[] p0, org.telegram.messenger.Utilities.Callback p1, or
                 final Runnable cancelPreview = loadWebPagePreview(i, tL_botInlineMessageMediaWebPage.url, new Utilities.Callback() { // from class: k10
                     @Override // org.telegram.messenger.Utilities$Callback
                     public final void run(Object obj) {
-                        BotShareSheet.lambda$share$0(alertDialog, context, i, j, tL_messages_preparedInlineMessage, resourcesProvider, runnable, callback2, (TLRPC.WebPage) obj);
+                        BotShareSheet.opex_lambda$share$0(alertDialog, context, i, j, tL_messages_preparedInlineMessage, resourcesProvider, runnable, callback2, (TLRPC.WebPage) obj);
                     }
                 });
                 alertDialog.setOnCancelListener(d -> {
@@ -916,7 +916,7 @@ public static void p0(int[] p0, org.telegram.messenger.Utilities.Callback p1, or
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$share$0(AlertDialog alertDialog, Context context, int i, long j, TLRPC.TL_messages_preparedInlineMessage tL_messages_preparedInlineMessage, Theme.ResourcesProvider resourcesProvider, Runnable runnable, Utilities.Callback2 callback2, TLRPC.WebPage webPage) {
+    public static /* synthetic */ void opex_lambda$share$0(AlertDialog alertDialog, Context context, int i, long j, TLRPC.TL_messages_preparedInlineMessage tL_messages_preparedInlineMessage, Theme.ResourcesProvider resourcesProvider, Runnable runnable, Utilities.Callback2 callback2, TLRPC.WebPage webPage) {
         alertDialog.dismiss();
         new BotShareSheet(context, i, j, tL_messages_preparedInlineMessage, null, webPage, resourcesProvider, runnable, callback2).show();
     }

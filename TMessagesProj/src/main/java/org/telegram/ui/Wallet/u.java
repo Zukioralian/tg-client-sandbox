@@ -18,13 +18,13 @@ public final /* synthetic */ class u implements View.OnClickListener {
         Object obj = this.b;
         switch (b) {
             case 0:
-                GramWalletWidget.lambda$showSignData$18((GramWalletWidget.Window) obj, view);
+                GramWalletWidget.opex_lambda$showSignData$18((GramWalletWidget.Window) obj, view);
                 break;
             case 1:
-                GramWalletWidget.lambda$showTransaction$7((GramWalletWidget.Window) obj, view);
+                GramWalletWidget.opex_lambda$showTransaction$7((GramWalletWidget.Window) obj, view);
                 break;
             default:
-                ((WalletSearchTabs) obj).lambda$new$1(view);
+                ((WalletSearchTabs) obj).opex_lambda$new$1(view);
                 break;
         }
     }

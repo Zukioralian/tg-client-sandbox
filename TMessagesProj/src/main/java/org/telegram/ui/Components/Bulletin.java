@@ -2698,13 +2698,13 @@ public class Bulletin {
     }
 
 
-        public /* synthetic */ void lambda$show$0(im1 im1Var, float f, float f2) {
+        public /* synthetic */ void opex_lambda$show$0(im1 im1Var, float f, float f2) {
         this.lastBottomOffset = (int) f;
         updatePosition();
     }
 
 
-        public /* synthetic */ void lambda$show$1(Object im1Var, boolean z, float f, float f2) {
+        public /* synthetic */ void opex_lambda$show$1(Object im1Var, boolean z, float f, float f2) {
         if (this.bottomOffsetSpring == im1Var) {
             this.bottomOffsetSpring = null;
         }

@@ -22,10 +22,10 @@ public final /* synthetic */ class q13 implements Runnable {
         LoginActivity.LoginActivityEmailCodeView loginActivityEmailCodeView = this.b;
         switch (b) {
             case 0:
-                loginActivityEmailCodeView.lambda$onNextPressed$17(bundle);
+                loginActivityEmailCodeView.opex_lambda$onNextPressed$17(bundle);
                 break;
             default:
-                loginActivityEmailCodeView.lambda$onNextPressed$19(bundle);
+                loginActivityEmailCodeView.opex_lambda$onNextPressed$19(bundle);
                 break;
         }
     }

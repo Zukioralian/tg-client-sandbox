@@ -9,13 +9,14 @@ public abstract class xm7 {
     public static final String[] c = {"Camera:MicroVideoOffset", "GCamera:MicroVideoOffset"};
 
     /* JADX WARN: Code restructure failed: missing block: B:22:0x005f, code lost:
-    
+
         if (r6 == (-1)) goto L22;
      */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public static ws0 a(String str) {
+        try {
         XmlPullParser newPullParser = XmlPullParserFactory.newInstance().newPullParser();
         newPullParser.setInput(new StringReader(str));
         newPullParser.next();
@@ -81,9 +82,12 @@ public abstract class xm7 {
             }
         }
         return null;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public static gb5 b(XmlPullParser xmlPullParser, String str, String str2) {
+        try {
         pj2 p = sj2.p();
         String concat = str.concat(":Item");
         String concat2 = str.concat(":Directory");
@@ -105,5 +109,7 @@ public abstract class xm7 {
             }
         } while (!y39.b(xmlPullParser, concat2));
         return p.f();
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 }

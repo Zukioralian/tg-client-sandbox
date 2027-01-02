@@ -16,7 +16,7 @@ public final /* synthetic */ class pe0 implements Runnable {
         ChatActionCell chatActionCell = this.b;
         switch (b) {
             case 0:
-                chatActionCell.lambda$openGramTransaction$6();
+                chatActionCell.opex_lambda$openGramTransaction$6();
                 break;
             case 1:
                 chatActionCell.openGramTransaction();
@@ -25,10 +25,10 @@ public final /* synthetic */ class pe0 implements Runnable {
                 chatActionCell.invalidateOutbounds();
                 break;
             case 3:
-                chatActionCell.lambda$setMessageObject$1();
+                chatActionCell.opex_lambda$setMessageObject$1();
                 break;
             case 4:
-                chatActionCell.lambda$onTouchEvent$3();
+                chatActionCell.opex_lambda$onTouchEvent$3();
                 break;
             case 5:
                 chatActionCell.requestLayout();

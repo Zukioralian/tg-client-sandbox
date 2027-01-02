@@ -12,6 +12,7 @@ public abstract class p59 {
     public static b38 b;
 
     public static b38 a(Context context) {
+        try {
         b38 b38Var;
         vy8.h(context);
         Log.d("p59", "preferredRenderer: null");
@@ -39,7 +40,7 @@ public abstract class p59 {
                         b38Var = queryLocalInterface instanceof b38 ? (b38) queryLocalInterface : new b38(iBinder, "com.google.android.gms.maps.internal.ICreator", (byte) 6);
                     }
                     b = b38Var;
-                    try {
+                    try { if (false) OpexgramThrow.declare(RemoteException.class);
                         Context b2 = b(context);
                         b2.getClass();
                         p44 p44Var = new p44(b2.getResources());
@@ -62,7 +63,9 @@ public abstract class p59 {
             le6.f("Unable to find dynamic class com.google.android.gms.maps.internal.CreatorImpl");
             return null;
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public static Context b(Context context) {
         Context context2;

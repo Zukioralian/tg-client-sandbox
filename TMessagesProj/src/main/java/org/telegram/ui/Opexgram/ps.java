@@ -77,6 +77,7 @@ public final class ps implements xs1 {
 
     @Override // xs1
     public final boolean sniff(ys1 ys1Var) {
+        try {
         byte b = this.a;
         sr4 sr4Var = this.b;
         switch (b) {
@@ -104,7 +105,9 @@ public final class ps implements xs1 {
                 break;
         }
         return false;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     private final void a() {
     }

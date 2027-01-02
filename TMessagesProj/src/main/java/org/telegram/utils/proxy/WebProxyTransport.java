@@ -1038,7 +1038,7 @@ public final class WebProxyTransport implements ForegroundDetector.Listener {
     }
 
 
-        public void lambda$onWebMessage$4(byte[] bArr) {
+        public void opex_lambda$onWebMessage$4(byte[] bArr) {
         int i = 0;
         while (i < bArr.length) {
             if (bArr.length - i < 8) {
@@ -1066,13 +1066,13 @@ public final class WebProxyTransport implements ForegroundDetector.Listener {
     }
 
 
-        public /* synthetic */ void lambda$onWebMessage$3(String str) {
+        public /* synthetic */ void opex_lambda$onWebMessage$3(String str) {
         try {
             byte[] decode = Base64.decode(str.substring(14), 2);
             if (decode.length < 8 || decode.length > 1048584) {
                 failCarrier();
             } else {
-                lambda$onWebMessage$4(decode);
+                opex_lambda$onWebMessage$4(decode);
             }
         } catch (IllegalArgumentException e) {
             FileLog.e(e);

@@ -48,13 +48,13 @@ public final /* synthetic */ class a85 implements Runnable {
                 ReactionsContainerLayout.b((ReactionsContainerLayout) obj);
                 break;
             case 2:
-                ((RecentVotersCell) obj).lambda$createListView$0();
+                ((RecentVotersCell) obj).opex_lambda$createListView$0();
                 break;
             case 3:
                 ((RecordedAudioPlayerView.VacuumCallback) obj).onDone();
                 break;
             case 4:
-                ((RecordedAudioPlayerView) obj).lambda$new$0();
+                ((RecordedAudioPlayerView) obj).opex_lambda$new$0();
                 break;
             case 5:
                 RecyclerListView.o((RecyclerListView) obj);
@@ -66,7 +66,7 @@ public final /* synthetic */ class a85 implements Runnable {
                 ResaleGiftsFragment.ResaleGiftsList.a((ResaleGiftsFragment.ResaleGiftsList) obj);
                 break;
             case 8:
-                ((RichAIComposeSheet) obj).lambda$show$2();
+                ((RichAIComposeSheet) obj).opex_lambda$show$2();
                 break;
             case Instance.NET_TYPE_OTHER_LOW_SPEED /* 9 */:
                 RichCommandSuggestions.b((RichCommandSuggestions) obj);
@@ -78,7 +78,7 @@ public final /* synthetic */ class a85 implements Runnable {
                 RichEditorHistory.a((RichEditorHistory) obj);
                 break;
             case VoIPService.STATE_EXCHANGING_KEYS /* 12 */:
-                ((RichMessageLayout.PreviewView) obj).lambda$onTouchEvent$0();
+                ((RichMessageLayout.PreviewView) obj).opex_lambda$onTouchEvent$0();
                 break;
             case VoIPService.STATE_WAITING /* 13 */:
                 RichMessageLayout.RichButtonRowBlock.c((RichMessageLayout.RichButtonRowBlock) obj);
@@ -116,22 +116,22 @@ public final /* synthetic */ class a85 implements Runnable {
                 SearchAdsInfoBottomSheet.m0((SearchAdsInfoBottomSheet) obj);
                 break;
             case 24:
-                ((SearchDownloadsContainer) obj).lambda$checkFilesExist$3();
+                ((SearchDownloadsContainer) obj).opex_lambda$checkFilesExist$3();
                 break;
             case 25:
                 ((SearchStateDrawable) obj).invalidateSelf();
                 break;
             case 26:
-                ((SearchTagsList) obj).lambda$updateTags$12();
+                ((SearchTagsList) obj).opex_lambda$updateTags$12();
                 break;
             case 27:
                 SecretChatHelper.m((SecretChatHelper) obj);
                 break;
             case 28:
-                ((SectionsScrollView) obj).lambda$new$0();
+                ((SectionsScrollView) obj).opex_lambda$new$0();
                 break;
             default:
-                ((SeekBarView) obj).lambda$onTouch$0();
+                ((SeekBarView) obj).opex_lambda$onTouch$0();
                 break;
         }
     }

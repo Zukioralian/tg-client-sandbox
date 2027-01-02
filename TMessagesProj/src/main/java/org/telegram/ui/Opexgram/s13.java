@@ -31,10 +31,10 @@ public final /* synthetic */ class s13 implements Runnable {
         LoginActivity.LoginActivityNewPasswordView loginActivityNewPasswordView = this.b;
         switch (b) {
             case 0:
-                loginActivityNewPasswordView.lambda$recoverPassword$4(tL_error, tLObject, str2, str);
+                loginActivityNewPasswordView.opex_lambda$recoverPassword$4(tL_error, tLObject, str2, str);
                 break;
             default:
-                loginActivityNewPasswordView.lambda$recoverPassword$7(tL_error, str2, str, tLObject);
+                loginActivityNewPasswordView.opex_lambda$recoverPassword$7(tL_error, str2, str, tLObject);
                 break;
         }
     }

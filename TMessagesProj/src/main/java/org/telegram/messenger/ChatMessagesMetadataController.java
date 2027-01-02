@@ -183,7 +183,7 @@ public class ChatMessagesMetadataController {
     }
 
 
-        public /* synthetic */ void lambda$loadStoriesForMessages$1(MessageObject messageObject, long j, TL_stories.StoryItem storyItem) {
+        public /* synthetic */ void opex_lambda$loadStoriesForMessages$1(MessageObject messageObject, long j, TL_stories.StoryItem storyItem) {
         boolean isExpiredStory = messageObject.isExpiredStory();
         StoriesStorage.applyStory(this.chatActivity.getCurrentAccount(), j, messageObject, storyItem);
         ArrayList<MessageObject> arrayList = new ArrayList<>();
@@ -198,7 +198,7 @@ public class ChatMessagesMetadataController {
     }
 
 
-        public /* synthetic */ void lambda$loadStoriesForMessages$0(ArrayList arrayList) {
-        this.chatActivity.getMessagesController().getStoriesController().getStoriesStorage().lambda$fillMessagesWithStories$13(arrayList);
+        public /* synthetic */ void opex_lambda$loadStoriesForMessages$0(ArrayList arrayList) {
+        this.chatActivity.getMessagesController().getStoriesController().getStoriesStorage().opex_lambda$fillMessagesWithStories$13(arrayList);
     }
 }

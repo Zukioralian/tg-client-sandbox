@@ -16,7 +16,7 @@ public final /* synthetic */ class el0 implements RecyclerListView.OnItemLongCli
 
     @Override // org.telegram.ui.Components.ChatAttachAlertContactsLayout.PhonebookShareAlertDelegate
     public final void didSelectContact(TLRPC.User user, boolean z, int i, long j, boolean z2, long j2) {
-        this.a.lambda$new$0(user, z, i, j, z2, j2);
+        this.a.opex_lambda$new$0(user, z, i, j, z2, j2);
     }
 
     @Override // org.telegram.ui.Components.ChatAttachAlertContactsLayout.PhonebookShareAlertDelegate
@@ -25,8 +25,8 @@ public final /* synthetic */ class el0 implements RecyclerListView.OnItemLongCli
 
     @Override // org.telegram.ui.Components.RecyclerListView.OnItemLongClickListener
     public final boolean onItemClick(View view, int i) {
-        boolean lambda$new$2;
-        lambda$new$2 = this.a.lambda$new$2(view, i);
-        return lambda$new$2;
+        boolean opex_lambda$new$2;
+        opex_lambda$new$2 = this.a.opex_lambda$new$2(view, i);
+        return opex_lambda$new$2;
     }
 }

@@ -182,21 +182,21 @@ public final class zf2 implements xr4 {
         mf2 mf2Var;
         ArrayList arrayList;
         LinkedHashMap linkedHashMap;
-        String str;
-        int i;
-        String str2;
-        int i2;
-        long j;
-        int i3;
-        nf2 nf2Var;
-        String str3;
-        long j2;
-        String str4;
-        HashMap hashMap2;
-        LinkedHashMap linkedHashMap2;
-        ArrayList arrayList2;
-        String str5;
-        TreeMap treeMap;
+        String str = null;
+        int i = 0;
+        String str2 = null;
+        int i2 = 0;
+        long j = 0L;
+        int i3 = 0;
+        nf2 nf2Var = null;
+        String str3 = null;
+        long j2 = 0L;
+        String str4 = null;
+        HashMap hashMap2 = null;
+        LinkedHashMap linkedHashMap2 = null;
+        ArrayList arrayList2 = null;
+        String str5 = null;
+        TreeMap treeMap = null;
         ArrayList arrayList3;
         String str6;
         bl1 bl1Var;
@@ -1599,7 +1599,6 @@ public final class zf2 implements xr4 {
             }
             hashMap4 = hashMap7;
         }
-        throw new yf2();
     }
 
     /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
@@ -1627,6 +1626,7 @@ public final class zf2 implements xr4 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public static wf2 e(di diVar, Uri uri, s32 s32Var) {
+        try {
         int i;
         int i2;
         char c2;
@@ -1803,9 +1803,12 @@ public final class zf2 implements xr4 {
                                     vf2Var = (vf2) arrayList19.get(i9);
                                     if (!l2.equals(vf2Var.e)) {
                                         i9++;
+                                    } else {
+                                        break;
                                     }
                                 } else {
                                     vf2Var = null;
+                                    break;
                                 }
                             }
                             if (vf2Var != null) {
@@ -1856,9 +1859,12 @@ public final class zf2 implements xr4 {
                                     vf2Var2 = (vf2) arrayList19.get(i10);
                                     if (!l2.equals(vf2Var2.d)) {
                                         i10++;
+                                    } else {
+                                        break;
                                     }
                                 } else {
                                     vf2Var2 = null;
+                                    break;
                                 }
                             }
                             if (vf2Var2 != null) {
@@ -1908,9 +1914,12 @@ public final class zf2 implements xr4 {
                                     vf2Var3 = (vf2) arrayList19.get(i11);
                                     if (!l2.equals(vf2Var3.c)) {
                                         i11++;
+                                    } else {
+                                        break;
                                     }
                                 } else {
                                     vf2Var3 = null;
+                                    break;
                                 }
                             }
                             if (vf2Var3 != null) {
@@ -2167,7 +2176,9 @@ public final class zf2 implements xr4 {
             arrayList11 = arrayList5;
             arrayList15 = arrayList6;
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public static boolean f(String str, Pattern pattern, s32 s32Var) {
         int i = s32.b;
@@ -2222,12 +2233,15 @@ public final class zf2 implements xr4 {
     }
 
     public static String l(String str, Pattern pattern, Map map, s32 s32Var) {
+        try {
         String k = k(str, pattern, null, map, s32Var);
         if (k != null) {
             return k;
         }
         throw wr4.b("Couldn't match " + pattern.pattern() + " in " + str, null);
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public static String m(String str, Map map, s32 s32Var) {
         int i = s32.b;
@@ -2244,10 +2258,13 @@ public final class zf2 implements xr4 {
     }
 
     public static void n(HashMap hashMap, String str) {
+        try {
         if (hashMap.containsKey(str)) {
             throw wr4.b("duplicate variable name \"" + str + "\"", null);
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     /* JADX WARN: Removed duplicated region for block: B:12:0x0071 A[Catch: all -> 0x0108, LOOP:0: B:12:0x0071->B:37:0x0071, LOOP_START, TryCatch #3 {all -> 0x0108, blocks: (B:3:0x0019, B:5:0x0022, B:7:0x002a, B:9:0x0032, B:12:0x0071, B:14:0x0077, B:17:0x0081, B:55:0x0089, B:19:0x009b, B:21:0x00a3, B:23:0x00ab, B:25:0x00b3, B:27:0x00bb, B:29:0x00c3, B:31:0x00cb, B:33:0x00d3, B:35:0x00db, B:39:0x00df, B:71:0x0101, B:72:0x0107, B:76:0x0039, B:78:0x003f, B:83:0x0048, B:85:0x0050, B:89:0x0059, B:91:0x005f, B:93:0x0065, B:95:0x006a), top: B:2:0x0019 }] */
     /* JADX WARN: Removed duplicated region for block: B:71:0x0101 A[Catch: all -> 0x0108, TRY_ENTER, TryCatch #3 {all -> 0x0108, blocks: (B:3:0x0019, B:5:0x0022, B:7:0x002a, B:9:0x0032, B:12:0x0071, B:14:0x0077, B:17:0x0081, B:55:0x0089, B:19:0x009b, B:21:0x00a3, B:23:0x00ab, B:25:0x00b3, B:27:0x00bb, B:29:0x00c3, B:31:0x00cb, B:33:0x00d3, B:35:0x00db, B:39:0x00df, B:71:0x0101, B:72:0x0107, B:76:0x0039, B:78:0x003f, B:83:0x0048, B:85:0x0050, B:89:0x0059, B:91:0x005f, B:93:0x0065, B:95:0x006a), top: B:2:0x0019 }] */
@@ -2331,5 +2348,7 @@ public final class zf2 implements xr4 {
             } catch (IOException unused4) {
             }
         }
-    }
+
+        return null;
+}
 }

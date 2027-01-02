@@ -30,9 +30,9 @@ public final /* synthetic */ class y implements Utilities.CallbackReturn {
     }
 
     public final Object run(Object obj) {
-        Boolean lambda$new$8;
-        Drawable lambda$openEditOrReplaceMenu$19;
-        Boolean lambda$openStickersView$29;
+        Boolean opex_lambda$new$8;
+        Drawable opex_lambda$openEditOrReplaceMenu$19;
+        Boolean opex_lambda$openStickersView$29;
         Boolean cachedShadow;
         byte b = this.a;
         Object obj2 = this.d;
@@ -40,16 +40,16 @@ public final /* synthetic */ class y implements Utilities.CallbackReturn {
         Object obj4 = this.b;
         switch (b) {
             case 0:
-                lambda$new$8 = AIEditorAlert.C0((AIEditorAlert) obj4, (Theme.ResourcesProvider) obj3, (Context) obj2, (AIEditorAlert.Tabs.Tab) obj);
-                return lambda$new$8;
+                opex_lambda$new$8 = AIEditorAlert.C0((AIEditorAlert) obj4, (Theme.ResourcesProvider) obj3, (Context) obj2, (AIEditorAlert.Tabs.Tab) obj);
+                return opex_lambda$new$8;
             case 1:
                 return ChatActivity.f0((ChatActivity) obj4, (MessageObject) obj3, (ChatMessageCell) obj2, (URLSpan) obj);
             case 2:
-                lambda$openEditOrReplaceMenu$19 = ChatAttachAlertPollLayout.lambda$openEditOrReplaceMenu$19((String) obj4, (String) obj3, (PollAttachedMediaMusic) obj2, (View) obj);
-                return lambda$openEditOrReplaceMenu$19;
+                opex_lambda$openEditOrReplaceMenu$19 = ChatAttachAlertPollLayout.opex_lambda$openEditOrReplaceMenu$19((String) obj4, (String) obj3, (PollAttachedMediaMusic) obj2, (View) obj);
+                return opex_lambda$openEditOrReplaceMenu$19;
             case 3:
-                lambda$openStickersView$29 = ((PaintView) obj4).lambda$openStickersView$29((boolean[]) obj3, (EmojiBottomSheet) obj2, (Integer) obj);
-                return lambda$openStickersView$29;
+                opex_lambda$openStickersView$29 = ((PaintView) obj4).opex_lambda$openStickersView$29((boolean[]) obj3, (EmojiBottomSheet) obj2, (Integer) obj);
+                return opex_lambda$openStickersView$29;
             default:
                 cachedShadow = RecyclerListView.n((RecyclerListView) obj4, (Utilities.CallbackReturn) obj3, (SparseIntArray) obj2, (View) obj);
                 return cachedShadow;

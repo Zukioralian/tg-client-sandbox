@@ -339,7 +339,7 @@ public class OnchainOfferSheet extends BottomSheet {
     }
 
 
-        public static /* synthetic */ void lambda$new$2(View view) {
+        public static /* synthetic */ void opex_lambda$new$2(View view) {
         BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
         if (safeLastFragment != null) {
             safeLastFragment.presentFragment(new WalletActivity());

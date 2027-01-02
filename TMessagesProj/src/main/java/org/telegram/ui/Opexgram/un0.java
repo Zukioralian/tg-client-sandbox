@@ -21,13 +21,13 @@ public final /* synthetic */ class un0 implements RequestDelegate {
         ChatEditActivity chatEditActivity = this.b;
         switch (b) {
             case 0:
-                chatEditActivity.lambda$loadLinksCount$1(tLObject, tL_error);
+                chatEditActivity.opex_lambda$loadLinksCount$1(tLObject, tL_error);
                 break;
             case 1:
-                chatEditActivity.lambda$didUploadPhoto$58(tLObject, tL_error);
+                chatEditActivity.opex_lambda$didUploadPhoto$58(tLObject, tL_error);
                 break;
             default:
-                chatEditActivity.lambda$openSetPhotoAlert$54(tLObject, tL_error);
+                chatEditActivity.opex_lambda$openSetPhotoAlert$54(tLObject, tL_error);
                 break;
         }
     }

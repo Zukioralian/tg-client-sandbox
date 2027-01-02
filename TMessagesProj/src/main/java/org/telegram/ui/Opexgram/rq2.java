@@ -48,13 +48,13 @@ public final /* synthetic */ class rq2 implements RecyclerListView.OnItemClickLi
         Object obj = this.b;
         switch (b) {
             case 0:
-                ((LPhotoPaintView) obj).lambda$new$8(view, i);
+                ((LPhotoPaintView) obj).opex_lambda$new$8(view, i);
                 break;
             case 1:
                 LanguageSelectActivity.k((LanguageSelectActivity) obj, view, i);
                 break;
             case 2:
-                ((LimitReachedBottomSheet) obj).lambda$onViewCreated$5(view, i);
+                ((LimitReachedBottomSheet) obj).opex_lambda$onViewCreated$5(view, i);
                 break;
             case 3:
                 ((MemberRequestsDelegate) obj).onItemClick(view, i);
@@ -74,10 +74,10 @@ public final /* synthetic */ class rq2 implements RecyclerListView.OnItemClickLi
                 }
                 break;
             case Instance.NET_TYPE_ETHERNET /* 7 */:
-                ((PaintColorsListView) obj).lambda$new$0(view, i);
+                ((PaintColorsListView) obj).opex_lambda$new$0(view, i);
                 break;
             case 8:
-                ((PaintView) obj).lambda$new$8(view, i);
+                ((PaintView) obj).opex_lambda$new$8(view, i);
                 break;
             case Instance.NET_TYPE_OTHER_LOW_SPEED /* 9 */:
                 PasscodeActivity.j((PasscodeActivity) obj, view, i);
@@ -95,7 +95,7 @@ public final /* synthetic */ class rq2 implements RecyclerListView.OnItemClickLi
                 PremiumPreviewFragment.h((PremiumPreviewFragment) obj, view, i);
                 break;
             case VoIPService.STATE_REQUESTING /* 14 */:
-                ((PremiumStickersPreviewRecycler) obj).lambda$new$1(view, i);
+                ((PremiumStickersPreviewRecycler) obj).opex_lambda$new$1(view, i);
                 break;
             case VoIPService.STATE_WAITING_INCOMING /* 15 */:
                 PrivacyControlActivity.r((PrivacyControlActivity) obj, view, i);
@@ -113,7 +113,7 @@ public final /* synthetic */ class rq2 implements RecyclerListView.OnItemClickLi
                 QrEmojiPanel.b((QrEmojiPanel.Delegate) obj, view, i);
                 break;
             case 20:
-                ((ReactedUsersListView) obj).lambda$new$0(view, i);
+                ((ReactedUsersListView) obj).opex_lambda$new$0(view, i);
                 break;
             case 21:
                 ReactionsContainerLayout.f((ReactionsContainerLayout) obj, view, i);

@@ -19,16 +19,16 @@ public final /* synthetic */ class ad0 implements View.OnClickListener {
         ChannelCreateActivity channelCreateActivity = this.b;
         switch (b) {
             case 0:
-                channelCreateActivity.lambda$loadAdminedChannels$19(view);
+                channelCreateActivity.opex_lambda$loadAdminedChannels$19(view);
                 break;
             case 1:
-                channelCreateActivity.lambda$createView$8(view);
+                channelCreateActivity.opex_lambda$createView$8(view);
                 break;
             case 2:
-                channelCreateActivity.lambda$createView$11(view);
+                channelCreateActivity.opex_lambda$createView$11(view);
                 break;
             default:
-                channelCreateActivity.lambda$createView$12(view);
+                channelCreateActivity.opex_lambda$createView$12(view);
                 break;
         }
     }

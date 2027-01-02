@@ -61,6 +61,7 @@ public final class lb1 implements s81 {
 
     @Override // s81
     public final void close() {
+        try {
         s81 s81Var = this.r;
         if (s81Var != null) {
             try {
@@ -69,7 +70,9 @@ public final class lb1 implements s81 {
                 this.r = null;
             }
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // s81
     public final Map getResponseHeaders() {
@@ -88,6 +91,7 @@ public final class lb1 implements s81 {
 
     @Override // s81
     public final long open(y81 y81Var) {
+        try {
         s81 s81Var;
         wy8.p(this.r == null);
         Uri uri = y81Var.a;
@@ -186,12 +190,17 @@ public final class lb1 implements s81 {
             }
         }
         return s81Var.open(y81Var);
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // j81
     public final int read(byte[] bArr, int i, int i2) {
+        try {
         s81 s81Var = this.r;
         s81Var.getClass();
         return s81Var.read(bArr, i, i2);
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 }

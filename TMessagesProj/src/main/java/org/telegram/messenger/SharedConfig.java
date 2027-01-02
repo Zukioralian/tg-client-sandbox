@@ -2000,11 +2000,11 @@ public class SharedConfig {
 
 
 public static void d(int p0) {
-        org.telegram.messenger.SharedConfig.lambda$checkLogsToDelete$3(p0);
+        org.telegram.messenger.SharedConfig.opex_lambda$checkLogsToDelete$3(p0);
     }
 
 
-    public static /* synthetic */ void lambda$checkLogsToDelete$3(int i) {
+    public static /* synthetic */ void opex_lambda$checkLogsToDelete$3(int i) {
         File logsDir = null;
         long j = i - 864000;
         try {

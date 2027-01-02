@@ -1636,28 +1636,28 @@ public class AvatarConstructorFragment extends BaseFragment {
 
 
 public static void m(org.telegram.ui.Components.AvatarConstructorFragment p0, android.animation.ValueAnimator p1) {
-        p0.lambda$isLightStatusBar$7(p1);
+        p0.opex_lambda$isLightStatusBar$7(p1);
     }
 
 
-    public /* synthetic */ void lambda$isLightStatusBar$7(ValueAnimator valueAnimator) {
+    public /* synthetic */ void opex_lambda$isLightStatusBar$7(ValueAnimator valueAnimator) {
         setProgressToLightStatusBar(((Float) valueAnimator.getAnimatedValue()).floatValue());
     }
 
 
-        public /* synthetic */ void lambda$showColorPicker$6(boolean[] zArr, View view) {
+        public /* synthetic */ void opex_lambda$showColorPicker$6(boolean[] zArr, View view) {
         zArr[0] = true;
         this.backgroundSelectView.selectGradient(this.colorPickerGradient);
-        this.bottomSheet.lambda$new$0();
+        this.bottomSheet.opex_lambda$new$0();
     }
 
 
 public static void k(org.telegram.ui.Components.AvatarConstructorFragment p0, android.view.View p1) {
-        p0.lambda$createView$0(p1);
+        p0.opex_lambda$createView$0(p1);
     }
 
 
-    public /* synthetic */ void lambda$createView$0(View view) {
+    public /* synthetic */ void opex_lambda$createView$0(View view) {
         onDonePressed();
     }
 }

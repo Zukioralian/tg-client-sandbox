@@ -15,6 +15,7 @@ public final /* synthetic */ class z77 implements OnCompleteListener, xb6, pb5 {
 
     @Override // pb5
     public final void accept(Object obj, Object obj2) {
+        try {
         aa7 aa7Var = (aa7) this.a;
         w97 w97Var = (w97) obj;
         w97Var.getClass();
@@ -39,7 +40,9 @@ public final /* synthetic */ class z77 implements OnCompleteListener, xb6, pb5 {
             obtain.recycle();
             obtain2.recycle();
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // xb6
     public final Object b() {

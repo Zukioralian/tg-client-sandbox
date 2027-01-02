@@ -37,7 +37,7 @@ public final /* synthetic */ class f86 implements AlertDialog.OnButtonClickListe
 
     @Override // org.telegram.messenger.ImageReceiver.ImageReceiverDelegate
     public final void didSetImage(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
-        ((ThemeSmallPreviewView) this.b).lambda$setItem$1((ChatThemeBottomSheet.ChatThemeItem) this.c, (TLRPC.WallPaper) this.d, imageReceiver, z, z2, z3);
+        ((ThemeSmallPreviewView) this.b).opex_lambda$setItem$1((ChatThemeBottomSheet.ChatThemeItem) this.c, (TLRPC.WallPaper) this.d, imageReceiver, z, z2, z3);
     }
 
     @Override // org.telegram.messenger.ImageReceiver.ImageReceiverDelegate
@@ -59,24 +59,24 @@ public final /* synthetic */ class f86 implements AlertDialog.OnButtonClickListe
                 StoryPrivacyBottomSheet.m0((StoryPrivacyBottomSheet) notificationCenterDelegate, (StoryPrivacyBottomSheet.StoryPrivacy) obj2, (Runnable) obj, alertDialog, i);
                 break;
             case 4:
-                ((WalletKeysBackupFragment) notificationCenterDelegate).lambda$onClick$25((Boolean) obj2, (GramWallet) obj, alertDialog, i);
+                ((WalletKeysBackupFragment) notificationCenterDelegate).opex_lambda$onClick$25((Boolean) obj2, (GramWallet) obj, alertDialog, i);
                 break;
             case 5:
-                ((WalletKeysBackupFragment) notificationCenterDelegate).lambda$onClick$17((GramWallet) obj2, (GramWallet.PreparedDisableBackup) obj, alertDialog, i);
+                ((WalletKeysBackupFragment) notificationCenterDelegate).opex_lambda$onClick$17((GramWallet) obj2, (GramWallet.PreparedDisableBackup) obj, alertDialog, i);
                 break;
             default:
-                ((WalletSendEnterAmount) notificationCenterDelegate).lambda$openAddCommentAlert$18((EditTextBoldCursor) obj2, (CheckBoxCell) obj, alertDialog, i);
+                ((WalletSendEnterAmount) notificationCenterDelegate).opex_lambda$openAddCommentAlert$18((EditTextBoldCursor) obj2, (CheckBoxCell) obj, alertDialog, i);
                 break;
         }
     }
 
     @Override // org.telegram.ui.Components.voip.VoIpSwitchLayout.VoIpButtonView.OnBtnClickedListener
     public final void onClicked(View view) {
-        ((VoIPFragment) this.b).lambda$setFrontalCameraAction$39((VoIPService) this.c, (VoIpSwitchLayout) this.d, view);
+        ((VoIPFragment) this.b).opex_lambda$setFrontalCameraAction$39((VoIPService) this.c, (VoIpSwitchLayout) this.d, view);
     }
 
     @Override // org.telegram.messenger.voip.broadcast.BroadcastListenerSession.Listener
     public final void onRejoinRequested() {
-        ((VoIPService) this.b).lambda$onBroadcastStateChanged$18((ChatObject.Call) this.c, (NativeInstance) this.d);
+        ((VoIPService) this.b).opex_lambda$onBroadcastStateChanged$18((ChatObject.Call) this.c, (NativeInstance) this.d);
     }
 }

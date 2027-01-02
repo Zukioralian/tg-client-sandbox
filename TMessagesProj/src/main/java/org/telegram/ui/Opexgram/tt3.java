@@ -25,19 +25,19 @@ public final /* synthetic */ class tt3 implements Runnable {
         MessagesStorage messagesStorage = this.b;
         switch (b) {
             case 0:
-                messagesStorage.lambda$putWallpapers$95(i, arrayList);
+                messagesStorage.opex_lambda$putWallpapers$95(i, arrayList);
                 break;
             case 1:
-                messagesStorage.lambda$getDownloadQueue$206(i, arrayList);
+                messagesStorage.opex_lambda$getDownloadQueue$206(i, arrayList);
                 break;
             case 2:
-                messagesStorage.lambda$putWidgetDialogs$187(i, arrayList);
+                messagesStorage.opex_lambda$putWidgetDialogs$187(i, arrayList);
                 break;
             case 3:
-                messagesStorage.lambda$unpinAllDialogsExceptNew$270(arrayList, i);
+                messagesStorage.opex_lambda$unpinAllDialogsExceptNew$270(arrayList, i);
                 break;
             default:
-                messagesStorage.lambda$saveDialogFilterCache$262(i, arrayList);
+                messagesStorage.opex_lambda$saveDialogFilterCache$262(i, arrayList);
                 break;
         }
     }

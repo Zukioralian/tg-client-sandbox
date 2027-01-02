@@ -899,7 +899,7 @@ public class EmojiThemes {
 
 
 
-    public static /* synthetic */ void lambda$loadWallpaper$0(ResultCallback resultCallback, long j, WallpaperBitmapHolder wallpaperBitmapHolder) {
+    public static /* synthetic */ void opex_lambda$loadWallpaper$0(ResultCallback resultCallback, long j, WallpaperBitmapHolder wallpaperBitmapHolder) {
         if (resultCallback != null) {
             resultCallback.onComplete(new Pair(Long.valueOf(j), wallpaperBitmapHolder));
         }
@@ -907,7 +907,7 @@ public class EmojiThemes {
 
 
 public static void f(org.telegram.messenger.Utilities.Callback p0, int p1, long p2, org.telegram.messenger.ImageReceiver p3, boolean p4, boolean p5, boolean p6) {
-        org.telegram.ui.ActionBar.EmojiThemes.lambda$loadWallpaperImage$2(p0, p1, p2, p3, p4, p5, p6);
+        org.telegram.ui.ActionBar.EmojiThemes.opex_lambda$loadWallpaperImage$2(p0, p1, p2, p3, p4, p5, p6);
     }
 
 
@@ -919,7 +919,7 @@ public static void f(org.telegram.messenger.Utilities.Callback p0, int p1, long 
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static /* synthetic */ void lambda$loadWallpaperImage$2(Utilities.Callback callback, int i, long j, ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
+    public static /* synthetic */ void opex_lambda$loadWallpaperImage$2(Utilities.Callback callback, int i, long j, ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
         List list;
         Bitmap bitmap;
         ImageReceiver.BitmapHolder bitmapSafe = imageReceiver.getBitmapSafe();
@@ -949,7 +949,7 @@ public static void f(org.telegram.messenger.Utilities.Callback p0, int p1, long 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$loadWallpaperImage$3(Utilities.Callback callback, TLRPC.WallPaper wallPaper, int i, long j, WallpaperBitmapHolder wallpaperBitmapHolder) {
+    public static /* synthetic */ void opex_lambda$loadWallpaperImage$3(Utilities.Callback callback, TLRPC.WallPaper wallPaper, int i, long j, WallpaperBitmapHolder wallpaperBitmapHolder) {
         if (wallpaperBitmapHolder != null && callback != null) {
             callback.run(wallpaperBitmapHolder);
             return;

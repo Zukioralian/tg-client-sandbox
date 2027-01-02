@@ -42,7 +42,7 @@ public final class lu0 implements re3, qe3 {
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:32:0x007c, code lost:
-    
+
         if (r4 == false) goto L34;
      */
     @Override // re3
@@ -153,12 +153,15 @@ public final class lu0 implements re3, qe3 {
 
     @Override // re3
     public final void i() {
+        try {
         nu0 nu0Var = this.p;
         if (nu0Var != null) {
             throw nu0Var;
         }
         this.a.i();
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // ar5
     public final boolean isLoading() {

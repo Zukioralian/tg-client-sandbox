@@ -19,10 +19,10 @@ public final /* synthetic */ class n37 implements OnFailureListener {
         ButtonWithCounterView buttonWithCounterView = this.b;
         switch (b) {
             case 0:
-                WearAuthSheet.lambda$show$4(buttonWithCounterView, exc);
+                WearAuthSheet.opex_lambda$show$4(buttonWithCounterView, exc);
                 break;
             default:
-                WearAuthSheet.lambda$showEmojis$7(buttonWithCounterView, exc);
+                WearAuthSheet.opex_lambda$showEmojis$7(buttonWithCounterView, exc);
                 break;
         }
     }

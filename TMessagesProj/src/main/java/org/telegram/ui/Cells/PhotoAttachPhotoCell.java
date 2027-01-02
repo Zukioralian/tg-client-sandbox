@@ -893,7 +893,7 @@ public class PhotoAttachPhotoCell extends FrameLayout {
     }
 
 
-    public /* synthetic */ void lambda$new$0() {
+    public /* synthetic */ void opex_lambda$new$0() {
         this.imageView.invalidate();
     }
 }

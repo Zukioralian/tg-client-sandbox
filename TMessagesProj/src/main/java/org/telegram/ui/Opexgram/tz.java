@@ -65,37 +65,37 @@ public final /* synthetic */ class tz implements Runnable {
         Object obj8 = this.c;
         switch (b) {
             case 0:
-                BoostRepository.lambda$payGiveAwayByGoogle$22((TLRPC.TL_error) obj7, (Utilities.Callback) obj8, (TLObject) obj6, (List) obj4, (kw) obj3, (Utilities.Callback) obj5, (BaseFragment) obj2, (TLRPC.TL_inputStorePaymentPremiumGiveaway) obj);
+                BoostRepository.opex_lambda$payGiveAwayByGoogle$22((TLRPC.TL_error) obj7, (Utilities.Callback) obj8, (TLObject) obj6, (List) obj4, (kw) obj3, (Utilities.Callback) obj5, (BaseFragment) obj2, (TLRPC.TL_inputStorePaymentPremiumGiveaway) obj);
                 break;
             case 1:
-                BoostRepository.lambda$payGiftCodeByGoogle$9((TLRPC.TL_error) obj7, (Utilities.Callback) obj8, (TLObject) obj6, (List) obj4, (kw) obj3, (Utilities.Callback) obj5, (BaseFragment) obj2, (TLRPC.TL_inputStorePaymentPremiumGiftCode) obj);
+                BoostRepository.opex_lambda$payGiftCodeByGoogle$9((TLRPC.TL_error) obj7, (Utilities.Callback) obj8, (TLObject) obj6, (List) obj4, (kw) obj3, (Utilities.Callback) obj5, (BaseFragment) obj2, (TLRPC.TL_inputStorePaymentPremiumGiftCode) obj);
                 break;
             case 2:
-                ChatAttachAlertRichLayout.lambda$showEditLatexSheet$34((String[]) obj7, (HorizontalScrollView) obj8, (ButtonWithCounterView) obj5, (boolean[]) obj6, (g) obj4, (ImageView) obj3, (Theme.ResourcesProvider) obj2, (int[]) obj);
+                ChatAttachAlertRichLayout.opex_lambda$showEditLatexSheet$34((String[]) obj7, (HorizontalScrollView) obj8, (ButtonWithCounterView) obj5, (boolean[]) obj6, (g) obj4, (ImageView) obj3, (Theme.ResourcesProvider) obj2, (int[]) obj);
                 break;
             case 3:
-                ((GramWalletTonConnect) obj7).lambda$approveSessionOnUIThread$24((GramWallet.SecretPhrase) obj5, (TL_wallet.tonConnectSession) obj6, (String) obj4, (byte[]) obj3, (GramWalletTonConnect.ConnectRequest) obj2, (TL_wallet.tonConnectChallenge) obj, (Utilities.Callback) obj8);
+                ((GramWalletTonConnect) obj7).opex_lambda$approveSessionOnUIThread$24((GramWallet.SecretPhrase) obj5, (TL_wallet.tonConnectSession) obj6, (String) obj4, (byte[]) obj3, (GramWalletTonConnect.ConnectRequest) obj2, (TL_wallet.tonConnectChallenge) obj, (Utilities.Callback) obj8);
                 break;
             case 4:
-                ((GramWalletTonConnect) obj7).lambda$prepareOauthSession$36((GramWallet.SecretPhrase) obj8, (TL_wallet.tonConnectSession) obj5, (String) obj6, (byte[]) obj4, (JSONArray) obj3, (TLRPC.TL_urlAuthResultRequest) obj2, (mb2) obj);
+                ((GramWalletTonConnect) obj7).opex_lambda$prepareOauthSession$36((GramWallet.SecretPhrase) obj8, (TL_wallet.tonConnectSession) obj5, (String) obj6, (byte[]) obj4, (JSONArray) obj3, (TLRPC.TL_urlAuthResultRequest) obj2, (mb2) obj);
                 break;
             case 5:
-                ((LinkManager) obj7).lambda$handleTc$31((GramWallet) obj8, (String) obj5, (String) obj6, (String) obj4, (String) obj3, (String) obj2, (String) obj);
+                ((LinkManager) obj7).opex_lambda$handleTc$31((GramWallet) obj8, (String) obj5, (String) obj6, (String) obj4, (String) obj3, (String) obj2, (String) obj);
                 break;
             case 6:
-                ((MessagesStorage) obj7).lambda$loadUnreadMessages$93((m33) obj8, (ArrayList) obj5, (ArrayList) obj6, (ArrayList) obj4, (ArrayList) obj3, (ArrayList) obj2, (HashMap) obj);
+                ((MessagesStorage) obj7).opex_lambda$loadUnreadMessages$93((m33) obj8, (ArrayList) obj5, (ArrayList) obj6, (ArrayList) obj4, (ArrayList) obj3, (ArrayList) obj2, (HashMap) obj);
                 break;
             case 7:
-                ((NewsLinks) obj8).lambda$showUsernameMenu$16((TLRPC.TL_error) obj7, (TLObject) obj6, (TLObject) obj5, (Utilities.Callback2) obj4, (String) obj3, (ConnectionsManager) obj2, (Browser.Progress) obj);
+                ((NewsLinks) obj8).opex_lambda$showUsernameMenu$16((TLRPC.TL_error) obj7, (TLObject) obj6, (TLObject) obj5, (Utilities.Callback2) obj4, (String) obj3, (ConnectionsManager) obj2, (Browser.Progress) obj);
                 break;
             case 8:
-                StarsController.lambda$buyGift$46((TLObject) obj6, (n15) obj8, (kw) obj3, (Utilities.Callback2) obj5, (Activity) obj2, (TLRPC.TL_inputStorePaymentStarsGift) obj, (List) obj4, (TLRPC.TL_error) obj7);
+                StarsController.opex_lambda$buyGift$46((TLObject) obj6, (n15) obj8, (kw) obj3, (Utilities.Callback2) obj5, (Activity) obj2, (TLRPC.TL_inputStorePaymentStarsGift) obj, (List) obj4, (TLRPC.TL_error) obj7);
                 break;
             case 9:
-                StarsController.lambda$buyGiveaway$59((TLObject) obj6, (n15) obj8, (kw) obj3, (Utilities.Callback2) obj5, (Activity) obj2, (TLRPC.TL_inputStorePaymentStarsGiveaway) obj, (List) obj4, (TLRPC.TL_error) obj7);
+                StarsController.opex_lambda$buyGiveaway$59((TLObject) obj6, (n15) obj8, (kw) obj3, (Utilities.Callback2) obj5, (Activity) obj2, (TLRPC.TL_inputStorePaymentStarsGiveaway) obj, (List) obj4, (TLRPC.TL_error) obj7);
                 break;
             default:
-                ((UserInfoActivity) obj8).lambda$processDone$6((TLRPC.TL_error) obj7, (TLObject) obj6, (TL_account.TL_birthday) obj5, (TLRPC.UserFull) obj4, (TLObject) obj3, (int[]) obj2, (ArrayList) obj);
+                ((UserInfoActivity) obj8).opex_lambda$processDone$6((TLRPC.TL_error) obj7, (TLObject) obj6, (TL_account.TL_birthday) obj5, (TLRPC.UserFull) obj4, (TLObject) obj3, (int[]) obj2, (ArrayList) obj);
                 break;
         }
     }

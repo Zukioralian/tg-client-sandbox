@@ -127,7 +127,7 @@ public class GroupCreateFinalActivity extends BaseFragment implements Notificati
     private boolean canToggleTopics;
 
     private RLottieDrawable cameraDrawable;
-    
+
     private boolean forImport;
 
     private String currentGroupCreateAddress;
@@ -1099,7 +1099,7 @@ public class GroupCreateFinalActivity extends BaseFragment implements Notificati
             super.onThemeColorsChanged();
             // editTextContainer background: ThemeBind.fillBackground at creation
             cellDelegateThemeColors();
-    
+
         } catch (Exception e) {
             FileLog.e(e);
         }
@@ -1157,13 +1157,13 @@ public class GroupCreateFinalActivity extends BaseFragment implements Notificati
     }
 
 
-        public /* synthetic */ void lambda$onFragmentCreate$0(ArrayList arrayList, ArrayList arrayList2, CountDownLatch countDownLatch) {
+        public /* synthetic */ void opex_lambda$onFragmentCreate$0(ArrayList arrayList, ArrayList arrayList2, CountDownLatch countDownLatch) {
         arrayList.addAll(MessagesStorage.getInstance(this.currentAccount).getUsers(arrayList2));
         countDownLatch.countDown();
     }
 
 
-        public /* synthetic */ void lambda$createView$3(DialogInterface dialogInterface) {
+        public /* synthetic */ void opex_lambda$createView$3(DialogInterface dialogInterface) {
         boolean isUploadingImage = this.imageUpdater.isUploadingImage();
         RLottieDrawable rLottieDrawable = this.cameraDrawable;
         if (isUploadingImage) {

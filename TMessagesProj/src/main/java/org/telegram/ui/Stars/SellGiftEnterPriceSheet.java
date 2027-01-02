@@ -403,7 +403,7 @@ public class SellGiftEnterPriceSheet extends BottomSheet {
     }
 
 
-        public /* synthetic */ void lambda$new$1(View view) {
+        public /* synthetic */ void opex_lambda$new$1(View view) {
         AmountUtils.Currency amountUtils$Currency = this.inputAmount.currency;
         AmountUtils.Currency amountUtils$Currency2 = AmountUtils.Currency.TON;
         if (amountUtils$Currency == amountUtils$Currency2) {
@@ -415,11 +415,11 @@ public class SellGiftEnterPriceSheet extends BottomSheet {
 
 
 public static void k0(org.telegram.ui.Stars.SellGiftEnterPriceSheet p0, android.view.View p1, boolean p2) {
-        p0.lambda$new$0(p1, p2);
+        p0.opex_lambda$new$0(p1, p2);
     }
 
 
-    public /* synthetic */ void lambda$new$0(View view, boolean z) {
+    public /* synthetic */ void opex_lambda$new$0(View view, boolean z) {
         this.starsCountEditOutline.animateSelection(z, !TextUtils.isEmpty(this.starsCountEditField.getText()));
     }
 }

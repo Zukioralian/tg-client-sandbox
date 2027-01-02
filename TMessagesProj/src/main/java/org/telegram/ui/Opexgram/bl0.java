@@ -35,7 +35,7 @@ public final /* synthetic */ class bl0 implements RequestDelegate {
                 ContactsController.C(i, (ContactsController) obj, tLObject, tL_error);
                 break;
             case 2:
-                ((MessageAuthorView) obj).lambda$new$1(i, tLObject, tL_error);
+                ((MessageAuthorView) obj).opex_lambda$new$1(i, tLObject, tL_error);
                 break;
             case 3:
                 AndroidUtilities.runOnUIThread(new fy2(i, (String) obj, tLObject, tL_error));

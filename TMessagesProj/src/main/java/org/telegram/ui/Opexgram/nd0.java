@@ -40,19 +40,19 @@ public final /* synthetic */ class nd0 implements RequestDelegate {
         Object obj3 = this.c;
         switch (b) {
             case 0:
-                ((ChannelMonetizationLayout) obj3).lambda$initWithdraw$26((TwoStepVerificationActivity) obj, (Activity) obj2, this.b, tLObject, tL_error);
+                ((ChannelMonetizationLayout) obj3).opex_lambda$initWithdraw$26((TwoStepVerificationActivity) obj, (Activity) obj2, this.b, tLObject, tL_error);
                 break;
             case 1:
-                ((ChatActivity) obj3).lambda$didLongPressUsername$486((Browser.Progress) obj, (Utilities.Callback2) obj2, this.b, tLObject, tL_error);
+                ((ChatActivity) obj3).opex_lambda$didLongPressUsername$486((Browser.Progress) obj, (Utilities.Callback2) obj2, this.b, tLObject, tL_error);
                 break;
             case 2:
-                ((CreateGroupCallSheet) obj3).lambda$createCall$6((ButtonWithCounterView) obj, this.b, (HashSet) obj2, tLObject, tL_error);
+                ((CreateGroupCallSheet) obj3).opex_lambda$createCall$6((ButtonWithCounterView) obj, this.b, (HashSet) obj2, tLObject, tL_error);
                 break;
             case 3:
-                ((FactCheckController) obj3).lambda$applyFactCheck$16((TLRPC.TL_textWithEntities) obj, this.b, (AlertDialog) obj2, tLObject, tL_error);
+                ((FactCheckController) obj3).opex_lambda$applyFactCheck$16((TLRPC.TL_textWithEntities) obj, this.b, (AlertDialog) obj2, tLObject, tL_error);
                 break;
             default:
-                ((StarGiftSheet) obj3).lambda$initTONTransfer$202((Utilities.Callback) obj2, (TwoStepVerificationActivity) obj, this.b, tLObject, tL_error);
+                ((StarGiftSheet) obj3).opex_lambda$initTONTransfer$202((Utilities.Callback) obj2, (TwoStepVerificationActivity) obj, this.b, tLObject, tL_error);
                 break;
         }
     }

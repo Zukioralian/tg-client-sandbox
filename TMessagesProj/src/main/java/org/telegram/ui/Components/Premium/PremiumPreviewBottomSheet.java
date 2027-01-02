@@ -930,11 +930,11 @@ public class PremiumPreviewBottomSheet extends BottomSheetWithRecyclerListView i
 
 
 public static void s0(org.telegram.ui.Components.Premium.PremiumPreviewBottomSheet p0, android.view.View p1) {
-        p0.lambda$onViewCreated$2(p1);
+        p0.opex_lambda$onViewCreated$2(p1);
     }
 
 
-    public /* synthetic */ void lambda$onViewCreated$2(View view) {
+    public /* synthetic */ void opex_lambda$onViewCreated$2(View view) {
         PremiumPreviewFragment.sentPremiumButtonClick();
         PremiumPreviewFragment.buyPremium(this.fragment, "profile");
     }

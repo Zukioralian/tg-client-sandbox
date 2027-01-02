@@ -1185,7 +1185,7 @@ public class EmojiView extends FrameLayout implements
                 shadowView.setVisibility(factor > 0 ? VISIBLE : INVISIBLE);
             }
         }
-    
+
         private int colorsGeneration = ThemeBind.generation();
 
         @Override
@@ -1193,7 +1193,7 @@ public class EmojiView extends FrameLayout implements
             try {
                 searchEditText.setCursorColor(getThemedColor(Theme.key_featuredStickers_addedIcon));
                 invalidate();
-        
+
             } catch (Exception e) {
                 FileLog.e(e);
             }
@@ -2428,7 +2428,7 @@ public class EmojiView extends FrameLayout implements
             stickerSearchHeader.setVisibility(View.GONE);
             stickerSearchHeader.setOnBackClickListener(v -> stickersSearchGridAdapter.resetSelectedPackId());
             stickersContainer.addView(stickerSearchHeader, new FrameLayout.LayoutParams(LayoutHelper.MATCH_PARENT, searchFieldHeight));
-            
+
             stickersTab = new DraggableScrollSlidingTabStrip(context, resourcesProvider) {
                 @Override
                 protected void updatePosition() {
@@ -4031,7 +4031,7 @@ public class EmojiView extends FrameLayout implements
                 premiumButtonView.setVisibility(lockShow ? View.VISIBLE : View.GONE);
             }
         }
-    
+
         private int colorsGeneration = ThemeBind.generation();
 
         @Override
@@ -4046,7 +4046,7 @@ public class EmojiView extends FrameLayout implements
                     addButtonView.invalidate();
                 }
                 invalidate();
-        
+
             } catch (Exception e) {
                 FileLog.e(e);
             }
@@ -4439,7 +4439,7 @@ public class EmojiView extends FrameLayout implements
                 removeButtonView.setVisibility(state == BUTTON_STATE_REMOVE ? View.VISIBLE : View.GONE);
             }
         }
-    
+
         private int colorsGeneration = ThemeBind.generation();
 
         @Override
@@ -4462,7 +4462,7 @@ public class EmojiView extends FrameLayout implements
                     }
                 }
                 invalidate();
-        
+
             } catch (Exception e) {
                 FileLog.e(e);
             }
@@ -9416,7 +9416,7 @@ public class EmojiView extends FrameLayout implements
                 progressView.setVisibility(loadingState ? VISIBLE : GONE);
             }
         }
-    
+
         private int colorsGeneration = ThemeBind.generation();
 
         @Override
@@ -9424,7 +9424,7 @@ public class EmojiView extends FrameLayout implements
             try {
                 progressView.setProgressColor(getThemedColor(Theme.key_progressCircle));
                 invalidate();
-        
+
             } catch (Exception e) {
                 FileLog.e(e);
             }
@@ -10524,17 +10524,17 @@ public class EmojiView extends FrameLayout implements
     }
 
 
-        public /* synthetic */ void lambda$showStickerBanHint$22(boolean z, boolean z2) {
+        public /* synthetic */ void opex_lambda$showStickerBanHint$22(boolean z, boolean z2) {
         showStickerBanHint(false, z, z2);
     }
 
 
 public static void s(org.telegram.ui.Components.EmojiView p0, int p1) {
-        p0.lambda$postBackspaceRunnable$19(p1);
+        p0.opex_lambda$postBackspaceRunnable$19(p1);
     }
 
 
-    public /* synthetic */ void lambda$postBackspaceRunnable$19(int i) {
+    public /* synthetic */ void opex_lambda$postBackspaceRunnable$19(int i) {
         if (this.backspacePressed) {
             EmojiViewDelegate emojiViewDelegate = this.delegate;
             if (emojiViewDelegate != null && emojiViewDelegate.onBackspace()) {
@@ -10550,11 +10550,11 @@ public static void s(org.telegram.ui.Components.EmojiView p0, int p1) {
 
 
 public static void y(org.telegram.ui.Components.EmojiView p0, org.telegram.ui.Components.emojiview.FoundStickerPackButton p1, org.telegram.tgnet.TLObject p2, org.telegram.tgnet.TLRPC.StickerSet p3, org.telegram.tgnet.TLRPC.Document p4, boolean p5) {
-        p0.lambda$setFoundPackButtonText$24(p1, p2, p3, p4, p5);
+        p0.opex_lambda$setFoundPackButtonText$24(p1, p2, p3, p4, p5);
     }
 
 
-    public /* synthetic */ void lambda$setFoundPackButtonText$24(FoundStickerPackButton foundStickerPackButton, TLObject tLObject, TLRPC.StickerSet stickerSet, TLRPC.Document document, boolean z) {
+    public /* synthetic */ void opex_lambda$setFoundPackButtonText$24(FoundStickerPackButton foundStickerPackButton, TLObject tLObject, TLRPC.StickerSet stickerSet, TLRPC.Document document, boolean z) {
         setFoundPackButtonText(foundStickerPackButton, tLObject, stickerSet, document, z, true);
     }
 }

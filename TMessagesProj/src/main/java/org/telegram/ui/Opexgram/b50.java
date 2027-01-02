@@ -152,12 +152,15 @@ public abstract class b50 {
     }
 
     public static void f(cb0 cb0Var) {
+        try {
         int f = cb0Var.f(6);
         if (f < 2 || f > 42) {
             throw wr4.d(String.format("Invalid language tag bytes number: %d. Must be between 2 and 42.", Integer.valueOf(f)));
         }
         cb0Var.n(f << 3);
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public static ArrayList g(Collection collection, f42 f42Var) {
         ArrayList arrayList = new ArrayList(collection.size());

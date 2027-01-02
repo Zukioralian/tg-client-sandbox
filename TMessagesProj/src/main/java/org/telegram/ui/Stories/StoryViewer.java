@@ -3219,7 +3219,7 @@ public class StoryViewer implements NotificationCenter.NotificationCenterDelegat
     }
 
 
-        public /* synthetic */ void lambda$open$2() {
+        public /* synthetic */ void opex_lambda$open$2() {
         LaunchActivity launchActivity = LaunchActivity.instance;
         if (launchActivity != null) {
             launchActivity.onBackPressed();
@@ -3229,18 +3229,18 @@ public class StoryViewer implements NotificationCenter.NotificationCenterDelegat
     }
 
 
-        public /* synthetic */ void lambda$openViews$11() {
+        public /* synthetic */ void opex_lambda$openViews$11() {
         this.allowSelfStoriesView = true;
         cancelSwipeToViews(true);
     }
 
 
-        public /* synthetic */ void lambda$new$0() {
+        public /* synthetic */ void opex_lambda$new$0() {
         setLongPressed(true);
     }
 
 
-        public /* synthetic */ void lambda$layoutAndFindView$7() {
+        public /* synthetic */ void opex_lambda$layoutAndFindView$7() {
         updateTransitionParams();
         ImageReceiver imageReceiver = this.transitionViewHolder.avatarImage;
         if (imageReceiver != null) {
@@ -3253,7 +3253,7 @@ public class StoryViewer implements NotificationCenter.NotificationCenterDelegat
     }
 
 
-        public l77 lambda$open$1(View view, l77 l77Var) {
+        public l77 opex_lambda$open$1(View view, l77 l77Var) {
         ml2 defaultWindowInsets = AndroidUtilities.getDefaultWindowInsets(l77Var, false);
         ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) this.containerView.getLayoutParams();
         marginLayoutParams.topMargin = this.ATTACHED_FRAGMENT_IS_EDGE_TO_EDGE ? 0 : l77Var.d();
@@ -3272,13 +3272,13 @@ public class StoryViewer implements NotificationCenter.NotificationCenterDelegat
     }
 
 
-        public /* synthetic */ void lambda$listenToAttachedSheet$5() {
+        public /* synthetic */ void opex_lambda$listenToAttachedSheet$5() {
         this.currentSheet = null;
         updatePlayingMode();
     }
 
 
-        public /* synthetic */ void lambda$startCloseAnimation$10() {
+        public /* synthetic */ void opex_lambda$startCloseAnimation$10() {
         if (this.openCloseAnimator == null) {
             return;
         }

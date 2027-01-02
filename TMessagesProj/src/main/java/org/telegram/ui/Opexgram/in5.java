@@ -25,7 +25,7 @@ public final /* synthetic */ class in5 implements Utilities.Callback {
                 SelectAnimatedEmojiDialog.j(this.b, this.c, (ArrayList) obj);
                 break;
             default:
-                SelectAnimatedEmojiDialog.lambda$search$20(this.b, this.c, (TLRPC.TL_emojiList) obj);
+                SelectAnimatedEmojiDialog.opex_lambda$search$20(this.b, this.c, (TLRPC.TL_emojiList) obj);
                 break;
         }
     }

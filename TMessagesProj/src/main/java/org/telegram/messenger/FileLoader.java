@@ -2003,7 +2003,7 @@ public class FileLoader extends BaseController {
     }
 
 
-        public /* synthetic */ void lambda$cancelFileUpload$2(boolean z, String str) {
+        public /* synthetic */ void opex_lambda$cancelFileUpload$2(boolean z, String str) {
         FileUploadOperation fileUploadOperation = !z ? this.uploadOperationPaths.get(str) : this.uploadOperationPathsEnc.get(str);
         this.uploadSizes.remove(str);
         if (fileUploadOperation != null) {
@@ -2015,24 +2015,24 @@ public class FileLoader extends BaseController {
     }
 
 
-        public /* synthetic */ void lambda$uploadFile$21(NotificationCenter.NotificationCenterDelegate[] notificationCenterDelegateArr) {
+        public /* synthetic */ void opex_lambda$uploadFile$21(NotificationCenter.NotificationCenterDelegate[] notificationCenterDelegateArr) {
         getNotificationCenter().removeObserver(notificationCenterDelegateArr[0], NotificationCenter.fileUploaded);
         getNotificationCenter().removeObserver(notificationCenterDelegateArr[0], NotificationCenter.fileUploadFailed);
     }
 
 
-        public /* synthetic */ void lambda$checkCurrentDownloadsFiles$19(ArrayList arrayList) {
+        public /* synthetic */ void opex_lambda$checkCurrentDownloadsFiles$19(ArrayList arrayList) {
         getDownloadController().recentDownloadingFiles.removeAll(arrayList);
-        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.onDownloadingFilesChanged, new Object[0]);
+        getNotificationCenter().opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.onDownloadingFilesChanged, new Object[0]);
     }
 
 
 public static void e(org.telegram.messenger.FileLoader p0, boolean p1) {
-        p0.lambda$onNetworkChanged$4(p1);
+        p0.opex_lambda$onNetworkChanged$4(p1);
     }
 
 
-    public /* synthetic */ void lambda$onNetworkChanged$4(boolean z) {
+    public /* synthetic */ void opex_lambda$onNetworkChanged$4(boolean z) {
         Iterator<Map.Entry<String, FileUploadOperation>> it = this.uploadOperationPaths.entrySet().iterator();
         while (it.hasNext()) {
             it.next().getValue().onNetworkChanged(z);
@@ -2047,7 +2047,7 @@ public static void e(org.telegram.messenger.FileLoader p0, boolean p1) {
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$deleteFiles$18(ArrayList arrayList, int i) {
+    public static /* synthetic */ void opex_lambda$deleteFiles$18(ArrayList arrayList, int i) {
         for (int i2 = 0; i2 < arrayList.size(); i2++) {
             File file = (File) arrayList.get(i2);
             File file2 = new File(file.getAbsolutePath() + ".enc");

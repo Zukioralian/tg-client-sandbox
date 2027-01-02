@@ -575,7 +575,7 @@ public final class t99 implements Parcelable.Creator {
                 b09.m(parcel, z29);
                 return new ye9(str26, str27, tv8Var, str28, str29, f3, vm9Var);
             case Maneuver.TYPE_ON_RAMP_SHARP_LEFT /* 17 */:
-                try {
+                try { if (false) OpexgramThrow.declare(x60.class);
                     return y60.a(parcel.readInt());
                 } catch (x60 e) {
                     le6.i(e);

@@ -67,10 +67,10 @@ import org.telegram.ui.Opexgram.zs1;
  */
 public final class RtmpStreamPlayer implements BroadcastController.Host {
     public static org.telegram.ui.Opexgram.xs1[] b() {
-        return lambda$deliver$9();
+        return opex_lambda$deliver$9();
     }
 
-    private static org.telegram.ui.Opexgram.xs1[] lambda$deliver$9() {
+    private static org.telegram.ui.Opexgram.xs1[] opex_lambda$deliver$9() {
         return new org.telegram.ui.Opexgram.xs1[]{new PartExtractor()};
     }
     public static void a(RtmpStreamPlayer owner, boolean value) {
@@ -568,7 +568,7 @@ public final class RtmpStreamPlayer implements BroadcastController.Host {
     // endregion
 
 
-        public /* synthetic */ void lambda$schedule$6(Runnable runnable) {
+        public /* synthetic */ void opex_lambda$schedule$6(Runnable runnable) {
         if (this.released) {
             return;
         }
@@ -576,7 +576,7 @@ public final class RtmpStreamPlayer implements BroadcastController.Host {
     }
 
 
-        public /* synthetic */ void lambda$release$5(Runnable runnable) {
+        public /* synthetic */ void opex_lambda$release$5(Runnable runnable) {
         if (!this.released) {
             this.released = true;
             this.controller.stop();
@@ -595,12 +595,12 @@ public final class RtmpStreamPlayer implements BroadcastController.Host {
     }
 
 
-        public /* synthetic */ void lambda$schedule$7(Runnable runnable) {
+        public /* synthetic */ void opex_lambda$schedule$7(Runnable runnable) {
         this.handler.removeCallbacks(runnable);
     }
 
 
-        public /* synthetic */ void lambda$new$0(ArrayList arrayList) {
+        public /* synthetic */ void opex_lambda$new$0(ArrayList arrayList) {
         Listener listener = this.listener;
         if (listener != null) {
             listener.onStreamChannels(arrayList);

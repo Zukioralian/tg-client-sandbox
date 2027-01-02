@@ -1086,11 +1086,11 @@ public class StickersActivity extends BaseFragment implements NotificationCenter
 
 
 public static int i(org.telegram.ui.StickersActivity p0, org.telegram.tgnet.TLRPC.TL_messages_stickerSet p1, org.telegram.tgnet.TLRPC.TL_messages_stickerSet p2) {
-        return p0.lambda$whenReordered$3(p1, p2);
+        return p0.opex_lambda$whenReordered$3(p1, p2);
     }
 
 
-    public /* synthetic */ int lambda$whenReordered$3(TLRPC.TL_messages_stickerSet tL_messages_stickerSet, TLRPC.TL_messages_stickerSet tL_messages_stickerSet2) {
+    public /* synthetic */ int opex_lambda$whenReordered$3(TLRPC.TL_messages_stickerSet tL_messages_stickerSet, TLRPC.TL_messages_stickerSet tL_messages_stickerSet2) {
         int indexOf = this.sets.indexOf(tL_messages_stickerSet);
         int indexOf2 = this.sets.indexOf(tL_messages_stickerSet2);
         if (indexOf < 0 || indexOf2 < 0) {
@@ -1100,30 +1100,30 @@ public static int i(org.telegram.ui.StickersActivity p0, org.telegram.tgnet.TLRP
     }
 
 
-        public /* synthetic */ void lambda$sendReorder$6(TLObject tLObject, TLRPC.TL_error tL_error) {
+        public /* synthetic */ void opex_lambda$sendReorder$6(TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new p66(this, (byte) 1));
     }
 
 
-        public static /* synthetic */ void lambda$onClick$2(View view) {
+        public static /* synthetic */ void opex_lambda$onClick$2(View view) {
         SharedConfig.setSuggestStickers(2);
         ((TextSettingsCell) view).setValue(LocaleController.getString(R.string.SuggestStickersNone), true);
     }
 
 
-        public static /* synthetic */ void lambda$onClick$0(View view) {
+        public static /* synthetic */ void opex_lambda$onClick$0(View view) {
         SharedConfig.setSuggestStickers(0);
         ((TextSettingsCell) view).setValue(LocaleController.getString(R.string.SuggestStickersAll), true);
     }
 
 
-        public static /* synthetic */ void lambda$onClick$1(View view) {
+        public static /* synthetic */ void opex_lambda$onClick$1(View view) {
         SharedConfig.setSuggestStickers(1);
         ((TextSettingsCell) view).setValue(LocaleController.getString(R.string.SuggestStickersInstalled), true);
     }
 
 
-    public void lambda$new$4() {
+    public void opex_lambda$new$4() {
         if (this.needReorder) {
             this.needReorder = false;
             MediaDataController.getInstance(this.currentAccount).calcNewHash(this.currentType);
@@ -1137,7 +1137,7 @@ public static int i(org.telegram.ui.StickersActivity p0, org.telegram.tgnet.TLRP
                 i2 = s47.f(this.sets.get(i2).set.id, tL_messages_reorderStickerSets.order, i2, 1);
             }
             ConnectionsManager.getInstance(this.currentAccount).sendRequest(tL_messages_reorderStickerSets, new gn3(this, (byte) 29));
-            NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.stickersDidLoad, Integer.valueOf(this.currentType), Boolean.TRUE);
+            NotificationCenter.getInstance(this.currentAccount).opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.stickersDidLoad, Integer.valueOf(this.currentType), Boolean.TRUE);
             if (SharedConfig.updateStickersOrderOnSend) {
                 SharedConfig.toggleUpdateStickersOrderOnSend();
                 BulletinFactory.of(this).createSimpleBulletin(R.raw.filter_reorder, LocaleController.getString(R.string.DynamicPackOrderOff), LocaleController.getString(R.string.DynamicPackOrderOffInfo)).show();
@@ -1147,20 +1147,20 @@ public static int i(org.telegram.ui.StickersActivity p0, org.telegram.tgnet.TLRP
     }
 
 
-    public /* synthetic */ void lambda$sendReorder$5() {
+    public /* synthetic */ void opex_lambda$sendReorder$5() {
         this.activeReorderingRequests--;
     }
 
 
 public static void m(org.telegram.ui.StickersActivity p0, java.util.ArrayList p1, int p2, org.telegram.ui.ActionBar.AlertDialog p3, int p4) {
-        p0.lambda$processSelectionMenu$12(p1, p2, p3, p4);
+        p0.opex_lambda$processSelectionMenu$12(p1, p2, p3, p4);
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$processSelectionMenu$12(ArrayList arrayList, int i, AlertDialog alertDialog, int i2) {
+    public /* synthetic */ void opex_lambda$processSelectionMenu$12(ArrayList arrayList, int i, AlertDialog alertDialog, int i2) {
         clearSelected();
         MediaDataController.getInstance(this.currentAccount).toggleStickerSets(arrayList, this.currentType, i == 1 ? 0 : 1, this, true);
     }

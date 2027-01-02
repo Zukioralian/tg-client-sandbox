@@ -736,7 +736,6 @@ public final class wz1 {
                 z2 = false;
                 if (z2 == this.f[i] || (z2 && g(i) != this.g[i])) {
                     break;
-                    break;
                 }
                 i++;
             }

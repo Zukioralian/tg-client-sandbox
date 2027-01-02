@@ -88,25 +88,25 @@ public final /* synthetic */ class a02 implements RequestDelegate {
                 LoginActivity.PhoneView.G((String) obj, tLObject, tL_error, (LoginActivity.PhoneView) obj2);
                 break;
             case 12:
-                ((LoginActivity.PhoneView) obj2).lambda$new$14((HashMap) obj, tLObject, tL_error);
+                ((LoginActivity.PhoneView) obj2).opex_lambda$new$14((HashMap) obj, tLObject, tL_error);
                 break;
             case 13:
                 MediaDataController.h0((MediaDataController) obj2, (TLRPC.TL_messages_saveGif) obj, tLObject, tL_error);
                 break;
             case Maneuver.TYPE_ON_RAMP_SLIGHT_RIGHT /* 14 */:
-                ((MediaDataController) obj2).lambda$saveToRingtones$206((TLRPC.Document) obj, tLObject, tL_error);
+                ((MediaDataController) obj2).opex_lambda$saveToRingtones$206((TLRPC.Document) obj, tLObject, tL_error);
                 break;
             case Maneuver.TYPE_ON_RAMP_NORMAL_LEFT /* 15 */:
-                ((MediaDataController) obj2).lambda$loadAttachMenuBots$4((Runnable) obj, tLObject, tL_error);
+                ((MediaDataController) obj2).opex_lambda$loadAttachMenuBots$4((Runnable) obj, tLObject, tL_error);
                 break;
             case 16:
                 MentionsAdapter.c((MentionsAdapter) obj2, (String) obj, tLObject, tL_error);
                 break;
             case Maneuver.TYPE_ON_RAMP_SHARP_LEFT /* 17 */:
-                ((MessagesController) obj2).lambda$requestIsUserContactBlocked$519((ArrayList) obj, tLObject, tL_error);
+                ((MessagesController) obj2).opex_lambda$requestIsUserContactBlocked$519((ArrayList) obj, tLObject, tL_error);
                 break;
             case Maneuver.TYPE_ON_RAMP_SHARP_RIGHT /* 18 */:
-                ((MessagesController) obj2).lambda$changeChatTitle$334((Runnable) obj, tLObject, tL_error);
+                ((MessagesController) obj2).opex_lambda$changeChatTitle$334((Runnable) obj, tLObject, tL_error);
                 break;
             case Maneuver.TYPE_ON_RAMP_U_TURN_LEFT /* 19 */:
                 NewContactBottomSheet.p0((NewContactBottomSheet) obj2, (k72) obj, tLObject, tL_error);

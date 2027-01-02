@@ -71,10 +71,10 @@ public final /* synthetic */ class wq2 implements Runnable {
                 LocaleController.notifyInterfaceReload();
                 return;
             case 6:
-                LocationController.lambda$setLastKnownLocation$10();
+                LocationController.opex_lambda$setLastKnownLocation$10();
                 return;
             case 7:
-                LocationSharingService.lambda$onCreate$0();
+                LocationSharingService.opex_lambda$onCreate$0();
                 return;
             case 8:
                 LoginActivity.LoginActivitySmsView.s();
@@ -86,13 +86,13 @@ public final /* synthetic */ class wq2 implements Runnable {
                 MaskPaintView.a();
                 return;
             case 11:
-                MediaDataController.lambda$cleanup$1();
+                MediaDataController.opex_lambda$cleanup$1();
                 return;
             case 12:
                 Theme.checkAutoNightThemeConditions();
                 return;
             case 13:
-                MessagesController.lambda$new$20();
+                MessagesController.opex_lambda$new$20();
                 return;
             case Maneuver.TYPE_ON_RAMP_SLIGHT_RIGHT /* 14 */:
                 try {

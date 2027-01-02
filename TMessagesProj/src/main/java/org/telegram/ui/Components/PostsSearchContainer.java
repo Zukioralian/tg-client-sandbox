@@ -670,7 +670,7 @@ public class PostsSearchContainer extends FrameLayout {
 
 
 
-        public /* synthetic */ void lambda$loadFlood$5(TLObject tLObject) {
+        public /* synthetic */ void opex_lambda$loadFlood$5(TLObject tLObject) {
         this.floodLoading = false;
         if (tLObject instanceof TLRPC.SearchPostsFlood) {
             TLRPC.SearchPostsFlood searchPostsFlood = (TLRPC.SearchPostsFlood) tLObject;
@@ -686,7 +686,7 @@ public class PostsSearchContainer extends FrameLayout {
 
 
 public static void m(org.telegram.ui.Components.PostsSearchContainer p0, org.telegram.tgnet.TLObject p1, org.telegram.tgnet.TLRPC.TL_error p2) {
-        p0.lambda$loadFlood$6(p1, p2);
+        p0.opex_lambda$loadFlood$6(p1, p2);
     }
 
 
@@ -695,17 +695,17 @@ public static void k(org.telegram.ui.Components.PostsSearchContainer p0, java.ut
     }
 
 
-    public /* synthetic */ void lambda$loadFlood$6(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$loadFlood$6(TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new os4(this, tLObject, (byte) 22));
     }
 
 
 public static void d(org.telegram.ui.Components.PostsSearchContainer p0, long p1) {
-        p0.lambda$load$2(p1);
+        p0.opex_lambda$load$2(p1);
     }
 
 
-    public /* synthetic */ void lambda$load$2(long j) {
+    public /* synthetic */ void opex_lambda$load$2(long j) {
         Theme.ResourcesProvider darkThemeResourceProvider = null;
         Activity activity = AndroidUtilities.getActivity();
         BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();

@@ -46,25 +46,25 @@ public final /* synthetic */ class ha implements View.OnClickListener {
         Object obj3 = this.c;
         switch (b) {
             case 0:
-                AlertsCreator.lambda$createPopupSelectDialog$216((int[]) obj3, i, (AlertDialog.Builder) obj2, (Runnable) obj, view);
+                AlertsCreator.opex_lambda$createPopupSelectDialog$216((int[]) obj3, i, (AlertDialog.Builder) obj2, (Runnable) obj, view);
                 break;
             case 1:
-                ((ChannelAdminLogActivity) obj3).lambda$createMenu$13(i, (ArrayList) obj2, (Integer) obj, view);
+                ((ChannelAdminLogActivity) obj3).opex_lambda$createMenu$13(i, (ArrayList) obj2, (Integer) obj, view);
                 break;
             case 2:
-                ((GroupCallActivity) obj3).lambda$showMenuForCell$75(i, (ArrayList) obj2, (TLRPC.GroupCallParticipant) obj, view);
+                ((GroupCallActivity) obj3).opex_lambda$showMenuForCell$75(i, (ArrayList) obj2, (TLRPC.GroupCallParticipant) obj, view);
                 break;
             case 3:
-                PasskeysActivity.lambda$showLearnSheet$9((ButtonWithCounterView) obj3, (Context) obj2, i, (BottomSheet) obj, view);
+                PasskeysActivity.opex_lambda$showLearnSheet$9((ButtonWithCounterView) obj3, (Context) obj2, i, (BottomSheet) obj, view);
                 break;
             case 4:
-                ((ProfileActivity) obj3).lambda$processOnClickOrPress$91((AtomicReference) obj2, (String) obj, i, view);
+                ((ProfileActivity) obj3).opex_lambda$processOnClickOrPress$91((AtomicReference) obj2, (String) obj, i, view);
                 break;
             case 5:
-                ((StealthModeAlert) obj3).lambda$new$3((TLRPC.User) obj2, i, (Theme.ResourcesProvider) obj, view);
+                ((StealthModeAlert) obj3).opex_lambda$new$3((TLRPC.User) obj2, i, (Theme.ResourcesProvider) obj, view);
                 break;
             default:
-                ((TopicsFragment) obj3).lambda$showChatPreview$17((TLRPC.TL_forumTopic) obj2, (ActionBarPopupWindow.ActionBarPopupWindowLayout[]) obj, i, view);
+                ((TopicsFragment) obj3).opex_lambda$showChatPreview$17((TLRPC.TL_forumTopic) obj2, (ActionBarPopupWindow.ActionBarPopupWindowLayout[]) obj, i, view);
                 break;
         }
     }

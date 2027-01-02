@@ -49,7 +49,7 @@ public final /* synthetic */ class y4 implements ValueAnimator.AnimatorUpdateLis
         Object obj = this.b;
         switch (b) {
             case 0:
-                ((ActionBarMenuSlider) obj).lambda$setValue$0(valueAnimator);
+                ((ActionBarMenuSlider) obj).opex_lambda$setValue$0(valueAnimator);
                 break;
             case 1:
                 ActionBarPopupWindow.c((ActionBarPopupWindow.ActionBarPopupWindowLayout) obj, valueAnimator);
@@ -76,7 +76,7 @@ public final /* synthetic */ class y4 implements ValueAnimator.AnimatorUpdateLis
                 AvatarConstructorFragment.m((AvatarConstructorFragment) obj, valueAnimator);
                 break;
             case 9:
-                ((AvatarPreviewPagerIndicator) obj).lambda$new$0(valueAnimator);
+                ((AvatarPreviewPagerIndicator) obj).opex_lambda$new$0(valueAnimator);
                 break;
             case 10:
                 AvatarsDrawable.a((AvatarsDrawable) obj, valueAnimator);
@@ -94,16 +94,16 @@ public final /* synthetic */ class y4 implements ValueAnimator.AnimatorUpdateLis
                 BotPreviewsEditContainer.a((BotPreviewsEditContainer) obj, valueAnimator);
                 break;
             case 15:
-                ((BotProfileWidgetActivity) obj).lambda$onCustomTransitionAnimation$6(valueAnimator);
+                ((BotProfileWidgetActivity) obj).opex_lambda$onCustomTransitionAnimation$6(valueAnimator);
                 break;
             case 16:
-                ((BottomSheetTabs) obj).lambda$updateVisibility$7(valueAnimator);
+                ((BottomSheetTabs) obj).opex_lambda$updateVisibility$7(valueAnimator);
                 break;
             case 17:
                 ButtonBounce.a((ButtonBounce) obj, valueAnimator);
                 break;
             case 18:
-                ((CalendarActivity) obj).lambda$animateSelection$4(valueAnimator);
+                ((CalendarActivity) obj).opex_lambda$animateSelection$4(valueAnimator);
                 break;
             case 19:
                 CameraView.c((CameraView) obj, valueAnimator);
@@ -112,10 +112,10 @@ public final /* synthetic */ class y4 implements ValueAnimator.AnimatorUpdateLis
                 CaptionContainerView.b((CaptionContainerView) obj, valueAnimator);
                 break;
             case 21:
-                ((ChannelCreateActivity) obj).lambda$updateDoneProgress$4(valueAnimator);
+                ((ChannelCreateActivity) obj).opex_lambda$updateDoneProgress$4(valueAnimator);
                 break;
             case 22:
-                ChatActivity.lambda$createMenu$309((CrossfadeDrawable) obj, valueAnimator);
+                ChatActivity.opex_lambda$createMenu$309((CrossfadeDrawable) obj, valueAnimator);
                 break;
             case 23:
                 ChatActivityEnterView.SendButton.a((ChatActivityEnterView.SendButton) obj, valueAnimator);
@@ -133,10 +133,10 @@ public final /* synthetic */ class y4 implements ValueAnimator.AnimatorUpdateLis
                 ChatListItemAnimator.i((ChatListItemAnimator) obj, valueAnimator);
                 break;
             case 28:
-                ((ChatMessageCell) obj).lambda$startRevealMedia$13(valueAnimator);
+                ((ChatMessageCell) obj).opex_lambda$startRevealMedia$13(valueAnimator);
                 break;
             default:
-                ((ChatRightsEditActivity) obj).lambda$updateAsAdmin$31(valueAnimator);
+                ((ChatRightsEditActivity) obj).opex_lambda$updateAsAdmin$31(valueAnimator);
                 break;
         }
     }

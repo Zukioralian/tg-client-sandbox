@@ -2339,7 +2339,7 @@ public class NotificationsCustomSettingsActivity extends BaseFragment implements
     }
 
 
-        public /* synthetic */ void lambda$loadExceptions$19(ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, ArrayList arrayList4, ArrayList arrayList5, ArrayList arrayList6, ArrayList arrayList7, ArrayList arrayList8) {
+        public /* synthetic */ void opex_lambda$loadExceptions$19(ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, ArrayList arrayList4, ArrayList arrayList5, ArrayList arrayList6, ArrayList arrayList7, ArrayList arrayList8) {
         getMessagesController().putUsers(arrayList, true);
         getMessagesController().putChats(arrayList2, true);
         getMessagesController().putEncryptedChats(arrayList3, true);
@@ -2359,11 +2359,11 @@ public class NotificationsCustomSettingsActivity extends BaseFragment implements
 
 
 public static void t(org.telegram.ui.NotificationsCustomSettingsActivity p0, android.view.View p1, java.lang.String p2, int p3) {
-        p0.lambda$createView$13(p1, p2, p3);
+        p0.opex_lambda$createView$13(p1, p2, p3);
     }
 
 
-    public /* synthetic */ void lambda$createView$13(View view, String str, int i) {
+    public /* synthetic */ void opex_lambda$createView$13(View view, String str, int i) {
         if (!(view instanceof TextSettingsCell)) {
             updateRows(true);
             return;
@@ -2377,15 +2377,15 @@ public static void t(org.telegram.ui.NotificationsCustomSettingsActivity p0, and
 
 
 public static void o(org.telegram.ui.NotificationsCustomSettingsActivity p0, android.content.SharedPreferences p1, java.lang.String p2, boolean[] p3, org.telegram.ui.ActionBar.AlertDialog p4, int p5) {
-        p0.lambda$createView$16(p1, p2, p3, p4, p5);
+        p0.opex_lambda$createView$16(p1, p2, p3, p4, p5);
     }
 
 
 public static void m(org.telegram.ui.NotificationsCustomSettingsActivity p0, java.util.ArrayList p1) {
-        p0.lambda$loadExceptions$20(p1);
+        p0.opex_lambda$loadExceptions$20(p1);
     }
 
-    private void lambda$loadExceptions$20(ArrayList<TLRPC.TL_topPeer> topPeers) {
+    private void opex_lambda$loadExceptions$20(ArrayList<TLRPC.TL_topPeer> topPeers) {
         ArrayList<NotificationsSettingsActivity.NotificationException> usersResult = new ArrayList<>();
         ArrayList<NotificationsSettingsActivity.NotificationException> chatsResult = new ArrayList<>();
         ArrayList<NotificationsSettingsActivity.NotificationException> storiesResult = new ArrayList<>();
@@ -2582,7 +2582,7 @@ public static void m(org.telegram.ui.NotificationsCustomSettingsActivity p0, jav
 
 
 public static void v(org.telegram.ui.NotificationsCustomSettingsActivity p0, android.content.Context p1, android.view.View p2, int p3, float p4, float p5) {
-        p0.lambda$createView$17(p1, p2, p3, p4, p5);
+        p0.opex_lambda$createView$17(p1, p2, p3, p4, p5);
     }
 
 
@@ -2597,7 +2597,7 @@ public static void v(org.telegram.ui.NotificationsCustomSettingsActivity p0, and
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public /* synthetic */ void lambda$createView$17(Context context, final View view, final int i, float f, float f2) {
+    public /* synthetic */ void opex_lambda$createView$17(Context context, final View view, final int i, float f, float f2) {
         int i2;
         NotificationsSettingsActivity.NotificationException notificationException;
         ArrayList<NotificationsSettingsActivity.NotificationException> arrayList;
@@ -2640,16 +2640,16 @@ public static void v(org.telegram.ui.NotificationsCustomSettingsActivity p0, and
                         NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this._self;
                         switch (b4) {
                             case 0:
-                                notificationsCustomSettingsActivity.lambda$createView$2(notificationException6, view2, i4);
+                                notificationsCustomSettingsActivity.opex_lambda$createView$2(notificationException6, view2, i4);
                                 break;
                             case 1:
-                                notificationsCustomSettingsActivity.lambda$createView$3(notificationException6, view2, i4);
+                                notificationsCustomSettingsActivity.opex_lambda$createView$3(notificationException6, view2, i4);
                                 break;
                             case 2:
-                                notificationsCustomSettingsActivity.lambda$createView$6(notificationException6, view2, i4);
+                                notificationsCustomSettingsActivity.opex_lambda$createView$6(notificationException6, view2, i4);
                                 break;
                             default:
-                                notificationsCustomSettingsActivity.lambda$createView$1(notificationException6, view2, i4);
+                                notificationsCustomSettingsActivity.opex_lambda$createView$1(notificationException6, view2, i4);
                                 break;
                         }
                     }
@@ -2669,16 +2669,16 @@ public static void v(org.telegram.ui.NotificationsCustomSettingsActivity p0, and
                         NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this._self;
                         switch (b42) {
                             case 0:
-                                notificationsCustomSettingsActivity.lambda$createView$2(notificationException6, view2, i4);
+                                notificationsCustomSettingsActivity.opex_lambda$createView$2(notificationException6, view2, i4);
                                 break;
                             case 1:
-                                notificationsCustomSettingsActivity.lambda$createView$3(notificationException6, view2, i4);
+                                notificationsCustomSettingsActivity.opex_lambda$createView$3(notificationException6, view2, i4);
                                 break;
                             case 2:
-                                notificationsCustomSettingsActivity.lambda$createView$6(notificationException6, view2, i4);
+                                notificationsCustomSettingsActivity.opex_lambda$createView$6(notificationException6, view2, i4);
                                 break;
                             default:
-                                notificationsCustomSettingsActivity.lambda$createView$1(notificationException6, view2, i4);
+                                notificationsCustomSettingsActivity.opex_lambda$createView$1(notificationException6, view2, i4);
                                 break;
                         }
                     }
@@ -2695,16 +2695,16 @@ public static void v(org.telegram.ui.NotificationsCustomSettingsActivity p0, and
                         NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this._self;
                         switch (b42) {
                             case 0:
-                                notificationsCustomSettingsActivity.lambda$createView$2(notificationException6, view2, i4);
+                                notificationsCustomSettingsActivity.opex_lambda$createView$2(notificationException6, view2, i4);
                                 break;
                             case 1:
-                                notificationsCustomSettingsActivity.lambda$createView$3(notificationException6, view2, i4);
+                                notificationsCustomSettingsActivity.opex_lambda$createView$3(notificationException6, view2, i4);
                                 break;
                             case 2:
-                                notificationsCustomSettingsActivity.lambda$createView$6(notificationException6, view2, i4);
+                                notificationsCustomSettingsActivity.opex_lambda$createView$6(notificationException6, view2, i4);
                                 break;
                             default:
-                                notificationsCustomSettingsActivity.lambda$createView$1(notificationException6, view2, i4);
+                                notificationsCustomSettingsActivity.opex_lambda$createView$1(notificationException6, view2, i4);
                                 break;
                         }
                     }
@@ -2748,10 +2748,10 @@ public static void v(org.telegram.ui.NotificationsCustomSettingsActivity p0, and
                                     NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this._self;
                                     switch (b7) {
                                         case 0:
-                                            notificationsCustomSettingsActivity.lambda$createView$4(notificationException7, view2, z6);
+                                            notificationsCustomSettingsActivity.opex_lambda$createView$4(notificationException7, view2, z6);
                                             break;
                                         default:
-                                            notificationsCustomSettingsActivity.lambda$createView$5(notificationException7, view2, z6);
+                                            notificationsCustomSettingsActivity.opex_lambda$createView$5(notificationException7, view2, z6);
                                             break;
                                     }
                                 }
@@ -2770,10 +2770,10 @@ public static void v(org.telegram.ui.NotificationsCustomSettingsActivity p0, and
                                     NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this._self;
                                     switch (b72) {
                                         case 0:
-                                            notificationsCustomSettingsActivity.lambda$createView$4(notificationException7, view2, z6);
+                                            notificationsCustomSettingsActivity.opex_lambda$createView$4(notificationException7, view2, z6);
                                             break;
                                         default:
-                                            notificationsCustomSettingsActivity.lambda$createView$5(notificationException7, view2, z6);
+                                            notificationsCustomSettingsActivity.opex_lambda$createView$5(notificationException7, view2, z6);
                                             break;
                                     }
                                 }
@@ -2792,16 +2792,16 @@ public static void v(org.telegram.ui.NotificationsCustomSettingsActivity p0, and
                                     NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this._self;
                                     switch (b42) {
                                         case 0:
-                                            notificationsCustomSettingsActivity.lambda$createView$2(notificationException62, view2, i4);
+                                            notificationsCustomSettingsActivity.opex_lambda$createView$2(notificationException62, view2, i4);
                                             break;
                                         case 1:
-                                            notificationsCustomSettingsActivity.lambda$createView$3(notificationException62, view2, i4);
+                                            notificationsCustomSettingsActivity.opex_lambda$createView$3(notificationException62, view2, i4);
                                             break;
                                         case 2:
-                                            notificationsCustomSettingsActivity.lambda$createView$6(notificationException62, view2, i4);
+                                            notificationsCustomSettingsActivity.opex_lambda$createView$6(notificationException62, view2, i4);
                                             break;
                                         default:
-                                            notificationsCustomSettingsActivity.lambda$createView$1(notificationException62, view2, i4);
+                                            notificationsCustomSettingsActivity.opex_lambda$createView$1(notificationException62, view2, i4);
                                             break;
                                     }
                                 }
@@ -2983,13 +2983,13 @@ public static void v(org.telegram.ui.NotificationsCustomSettingsActivity p0, and
                                 NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this._self;
                                 switch (b10) {
                                     case 0:
-                                        notificationsCustomSettingsActivity.lambda$createView$11(view2, i7);
+                                        notificationsCustomSettingsActivity.opex_lambda$createView$11(view2, i7);
                                         break;
                                     case 1:
-                                        notificationsCustomSettingsActivity.lambda$createView$12(view2, i7);
+                                        notificationsCustomSettingsActivity.opex_lambda$createView$12(view2, i7);
                                         break;
                                     default:
-                                        notificationsCustomSettingsActivity.lambda$createView$14(view2, i7);
+                                        notificationsCustomSettingsActivity.opex_lambda$createView$14(view2, i7);
                                         break;
                                 }
                             }
@@ -3015,13 +3015,13 @@ public static void v(org.telegram.ui.NotificationsCustomSettingsActivity p0, and
                                 NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this._self;
                                 switch (b102) {
                                     case 0:
-                                        notificationsCustomSettingsActivity.lambda$createView$11(view2, i72);
+                                        notificationsCustomSettingsActivity.opex_lambda$createView$11(view2, i72);
                                         break;
                                     case 1:
-                                        notificationsCustomSettingsActivity.lambda$createView$12(view2, i72);
+                                        notificationsCustomSettingsActivity.opex_lambda$createView$12(view2, i72);
                                         break;
                                     default:
-                                        notificationsCustomSettingsActivity.lambda$createView$14(view2, i72);
+                                        notificationsCustomSettingsActivity.opex_lambda$createView$14(view2, i72);
                                         break;
                                 }
                             }
@@ -3053,13 +3053,13 @@ public static void v(org.telegram.ui.NotificationsCustomSettingsActivity p0, and
                                 NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this._self;
                                 switch (b102) {
                                     case 0:
-                                        notificationsCustomSettingsActivity.lambda$createView$11(view2, i72);
+                                        notificationsCustomSettingsActivity.opex_lambda$createView$11(view2, i72);
                                         break;
                                     case 1:
-                                        notificationsCustomSettingsActivity.lambda$createView$12(view2, i72);
+                                        notificationsCustomSettingsActivity.opex_lambda$createView$12(view2, i72);
                                         break;
                                     default:
-                                        notificationsCustomSettingsActivity.lambda$createView$14(view2, i72);
+                                        notificationsCustomSettingsActivity.opex_lambda$createView$14(view2, i72);
                                         break;
                                 }
                             }
@@ -3337,7 +3337,7 @@ public static void v(org.telegram.ui.NotificationsCustomSettingsActivity p0, and
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$createView$16(SharedPreferences sharedPreferences, String str, boolean[] zArr, AlertDialog alertDialog, int i) {
+    public /* synthetic */ void opex_lambda$createView$16(SharedPreferences sharedPreferences, String str, boolean[] zArr, AlertDialog alertDialog, int i) {
         SharedPreferences.Editor edit = sharedPreferences.edit();
         edit.putBoolean(str, zArr[0]);
         edit.apply();
@@ -3349,7 +3349,7 @@ public static void v(org.telegram.ui.NotificationsCustomSettingsActivity p0, and
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$createView$14(View view, int i) {
+    public /* synthetic */ void opex_lambda$createView$14(View view, int i) {
         if (!(view instanceof TextSettingsCell)) {
             updateRows(true);
             return;
@@ -3365,7 +3365,7 @@ public static void v(org.telegram.ui.NotificationsCustomSettingsActivity p0, and
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$createView$12(View view, int i) {
+    public /* synthetic */ void opex_lambda$createView$12(View view, int i) {
         if (!(view instanceof TextSettingsCell)) {
             updateRows(true);
             return;
@@ -3381,7 +3381,7 @@ public static void v(org.telegram.ui.NotificationsCustomSettingsActivity p0, and
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$createView$11(View view, int i) {
+    public /* synthetic */ void opex_lambda$createView$11(View view, int i) {
         if (!(view instanceof TextColorCell)) {
             updateRows(true);
             return;
@@ -3396,7 +3396,7 @@ public static void v(org.telegram.ui.NotificationsCustomSettingsActivity p0, and
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$createView$5(NotificationsSettingsActivity.NotificationException notificationException, View view, boolean z) {
+    public /* synthetic */ void opex_lambda$createView$5(NotificationsSettingsActivity.NotificationException notificationException, View view, boolean z) {
         this.simpleActionBar.closeSearchField();
         updateMute(notificationException, view, -1, z, false);
     }
@@ -3405,7 +3405,7 @@ public static void v(org.telegram.ui.NotificationsCustomSettingsActivity p0, and
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$createView$4(NotificationsSettingsActivity.NotificationException notificationException, View view, boolean z) {
+    public /* synthetic */ void opex_lambda$createView$4(NotificationsSettingsActivity.NotificationException notificationException, View view, boolean z) {
         this.simpleActionBar.closeSearchField();
         updateMute(notificationException, view, -1, z, true);
     }
@@ -3414,7 +3414,7 @@ public static void v(org.telegram.ui.NotificationsCustomSettingsActivity p0, and
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$createView$1(NotificationsSettingsActivity.NotificationException notificationException, View view, int i) {
+    public /* synthetic */ void opex_lambda$createView$1(NotificationsSettingsActivity.NotificationException notificationException, View view, int i) {
         updateMute(notificationException, view, i, false, true);
     }
 
@@ -3423,7 +3423,7 @@ public static void v(org.telegram.ui.NotificationsCustomSettingsActivity p0, and
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: deleteException, reason: merged with bridge method [inline-methods] and merged with bridge method [inline-methods] */
-    public void lambda$createView$6(NotificationsSettingsActivity.NotificationException notificationException, View view, int i) {
+    public void opex_lambda$createView$6(NotificationsSettingsActivity.NotificationException notificationException, View view, int i) {
         String sharedPrefKey = NotificationsController.getSharedPrefKey(notificationException.did, 0L);
         getNotificationsSettings().edit().remove("stories_" + sharedPrefKey).commit();
         ArrayList<NotificationsSettingsActivity.NotificationException> arrayList = this.autoExceptions;
@@ -3448,7 +3448,7 @@ public static void v(org.telegram.ui.NotificationsCustomSettingsActivity p0, and
     }
 
 
-public void lambda$createView$3(org.telegram.ui.NotificationsSettingsActivity.NotificationException p0, android.view.View p1, int p2) {
+public void opex_lambda$createView$3(org.telegram.ui.NotificationsSettingsActivity.NotificationException p0, android.view.View p1, int p2) {
         this.deleteException(p0, p1, p2);
     }
 
@@ -3456,7 +3456,7 @@ public void lambda$createView$3(org.telegram.ui.NotificationsSettingsActivity.No
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$createView$2(NotificationsSettingsActivity.NotificationException notificationException, View view, int i) {
+    public /* synthetic */ void opex_lambda$createView$2(NotificationsSettingsActivity.NotificationException notificationException, View view, int i) {
         updateMute(notificationException, view, i, false, false);
     }
 }

@@ -22,25 +22,25 @@ public final /* synthetic */ class vv4 implements Runnable {
         PhotoViewer photoViewer = this.b;
         switch (b) {
             case 0:
-                photoViewer.lambda$setParentActivity$47(bitmap);
+                photoViewer.opex_lambda$setParentActivity$47(bitmap);
                 break;
             case 1:
-                photoViewer.lambda$setParentActivity$49(bitmap);
+                photoViewer.opex_lambda$setParentActivity$49(bitmap);
                 break;
             case 2:
-                photoViewer.lambda$setParentActivity$51(bitmap);
+                photoViewer.opex_lambda$setParentActivity$51(bitmap);
                 break;
             case 3:
-                photoViewer.lambda$setParentActivity$52(bitmap);
+                photoViewer.opex_lambda$setParentActivity$52(bitmap);
                 break;
             case 4:
-                photoViewer.lambda$setParentActivity$48(bitmap);
+                photoViewer.opex_lambda$setParentActivity$48(bitmap);
                 break;
             case 5:
-                photoViewer.lambda$setParentActivity$46(bitmap);
+                photoViewer.opex_lambda$setParentActivity$46(bitmap);
                 break;
             default:
-                photoViewer.lambda$setParentActivity$50(bitmap);
+                photoViewer.opex_lambda$setParentActivity$50(bitmap);
                 break;
         }
     }

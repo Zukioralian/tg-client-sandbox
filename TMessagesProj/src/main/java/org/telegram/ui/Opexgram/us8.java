@@ -23,7 +23,7 @@ public abstract class us8 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public static boolean a(kq2 kq2Var, View view, Window.Callback callback, KeyEvent keyEvent) {
-        DialogInterface.OnKeyListener onKeyListener;
+        DialogInterface.OnKeyListener onKeyListener = null;
         Window window;
         boolean z = false;
         if (kq2Var != null) {

@@ -11,6 +11,7 @@ import org.telegram.tgnet.ConnectionsManager;
 
 public abstract class cy8 {
     public static byte[] a(InputStream inputStream, boolean z) {
+        try {
         if (z) {
             inputStream = new GZIPInputStream(inputStream);
         }
@@ -41,7 +42,9 @@ public abstract class cy8 {
             }
             throw th;
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public static gg b(String str, String str2, String str3, String str4, String str5, String str6, String str7, int i) {
         Throwable th = null;
@@ -121,5 +124,7 @@ public abstract class cy8 {
             th = th3;
             httpURLConnection = null;
         }
-    }
+
+        return null;
+}
 }

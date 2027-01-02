@@ -47,6 +47,7 @@ public abstract class qv5 implements ga1 {
 
     @Override // ga1
     public final Object d() {
+        try {
         la1 la1Var;
         synchronized (this.b) {
             ja1 ja1Var = this.j;
@@ -66,7 +67,9 @@ public abstract class qv5 implements ga1 {
             this.i = la1Var;
         }
         return la1Var;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public la1 f() {
         return new la1(1, 0);
@@ -102,6 +105,7 @@ public abstract class qv5 implements ga1 {
     public abstract ja1 i(la1 la1Var, na1 na1Var, boolean z);
 
     public final boolean j() {
+        try {
         ja1 h;
         synchronized (this.b) {
             while (!this.l) {
@@ -168,11 +172,14 @@ public abstract class qv5 implements ga1 {
             }
             return true;
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // ga1
     /* renamed from: k, reason: merged with bridge method [inline-methods] */
     public final na1 c() {
+        try {
         synchronized (this.b) {
             ja1 ja1Var = this.j;
             if (ja1Var != null) {
@@ -183,7 +190,9 @@ public abstract class qv5 implements ga1 {
             }
             return (na1) this.d.removeFirst();
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public final boolean l(long j) {
         boolean z;
@@ -196,6 +205,7 @@ public abstract class qv5 implements ga1 {
 
     @Override // ga1
     public final void e(Object obj) {
+        try {
         la1 la1Var = (la1) obj;
         synchronized (this.b) {
             ja1 ja1Var = this.j;
@@ -209,7 +219,9 @@ public abstract class qv5 implements ga1 {
             }
             this.i = null;
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public final void n(la1 la1Var, boolean z) {
         la1Var.clear();

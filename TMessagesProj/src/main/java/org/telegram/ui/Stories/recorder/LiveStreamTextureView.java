@@ -165,11 +165,11 @@ public class LiveStreamTextureView extends TextureView implements RtmpStreamPlay
 
 
 public static void b(org.telegram.ui.Stories.recorder.LiveStreamTextureView p0, int p1, int p2) {
-        p0.lambda$onVideoSizeChanged$0(p1, p2);
+        p0.opex_lambda$onVideoSizeChanged$0(p1, p2);
     }
 
 
-    public /* synthetic */ void lambda$onVideoSizeChanged$0(int i, int i2) {
+    public /* synthetic */ void opex_lambda$onVideoSizeChanged$0(int i, int i2) {
         if (this.videoWidth == i && this.videoHeight == i2) {
             return;
         }

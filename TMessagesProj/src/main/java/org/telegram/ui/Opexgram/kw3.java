@@ -95,10 +95,10 @@ public abstract class kw3 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public static void e() {
-        boolean z;
+        boolean z = false;
         int i2;
         double[] e2;
-        WallpaperManager wallpaperManager;
+        WallpaperManager wallpaperManager = null;
         WallpaperColors wallpaperColors;
         Context context = ApplicationLoader.applicationContext;
         if (c != null && (!k || context == null)) {

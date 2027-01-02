@@ -17,19 +17,19 @@ public final /* synthetic */ class lv4 implements Runnable {
         PhotoViewer photoViewer = this.b;
         switch (b) {
             case 0:
-                photoViewer.lambda$closePaintMode$128();
+                photoViewer.opex_lambda$closePaintMode$128();
                 break;
             case 1:
-                photoViewer.lambda$setParentActivity$79();
+                photoViewer.opex_lambda$setParentActivity$79();
                 break;
             case 2:
-                photoViewer.lambda$setParentActivity$76();
+                photoViewer.opex_lambda$setParentActivity$76();
                 break;
             case 3:
-                photoViewer.lambda$setParentActivity$63();
+                photoViewer.opex_lambda$setParentActivity$63();
                 break;
             case 4:
-                photoViewer.lambda$setParentActivity$64();
+                photoViewer.opex_lambda$setParentActivity$64();
                 break;
             case 5:
                 photoViewer.replacePressed();
@@ -38,55 +38,55 @@ public final /* synthetic */ class lv4 implements Runnable {
                 photoViewer.showScheduleDatePickerDialog();
                 break;
             case 7:
-                photoViewer.lambda$setParentActivity$65();
+                photoViewer.opex_lambda$setParentActivity$65();
                 break;
             case 8:
-                photoViewer.lambda$setParentActivity$66();
+                photoViewer.opex_lambda$setParentActivity$66();
                 break;
             case 9:
-                photoViewer.lambda$setImageIndex$141();
+                photoViewer.opex_lambda$setImageIndex$141();
                 break;
             case 10:
-                photoViewer.lambda$setParentActivity$31();
+                photoViewer.opex_lambda$setParentActivity$31();
                 break;
             case 11:
-                photoViewer.lambda$setParentActivity$32();
+                photoViewer.opex_lambda$setParentActivity$32();
                 break;
             case 12:
                 photoViewer.applyCurrentEditMode();
                 break;
             case PushListenerController.PUSH_TYPE_HUAWEI /* 13 */:
-                photoViewer.lambda$onDraw$160();
+                photoViewer.opex_lambda$onDraw$160();
                 break;
             case 14:
-                photoViewer.lambda$onDraw$161();
+                photoViewer.opex_lambda$onDraw$161();
                 break;
             case 15:
-                photoViewer.lambda$setParentActivity$53();
+                photoViewer.opex_lambda$setParentActivity$53();
                 break;
             case 16:
-                photoViewer.lambda$setParentActivity$23();
+                photoViewer.opex_lambda$setParentActivity$23();
                 break;
             case 17:
                 photoViewer.pipInvalidateAvailability();
                 break;
             case 18:
-                photoViewer.lambda$createPaintView$124();
+                photoViewer.opex_lambda$createPaintView$124();
                 break;
             case 19:
-                photoViewer.lambda$createPaintView$125();
+                photoViewer.opex_lambda$createPaintView$125();
                 break;
             case 20:
-                photoViewer.lambda$completePipExpand$175();
+                photoViewer.opex_lambda$completePipExpand$175();
                 break;
             case 21:
-                photoViewer.lambda$setParentActivity$24();
+                photoViewer.opex_lambda$setParentActivity$24();
                 break;
             case 22:
-                photoViewer.lambda$setParentActivity$25();
+                photoViewer.opex_lambda$setParentActivity$25();
                 break;
             case 23:
-                photoViewer.lambda$completePipExpand$176();
+                photoViewer.opex_lambda$completePipExpand$176();
                 break;
             case 24:
                 photoViewer.applyCaption();
@@ -95,13 +95,13 @@ public final /* synthetic */ class lv4 implements Runnable {
                 photoViewer.updateActionBarTitlePadding();
                 break;
             case 26:
-                photoViewer.lambda$new$0();
+                photoViewer.opex_lambda$new$0();
                 break;
             case 27:
                 photoViewer.onUserLeaveHint();
                 break;
             case 28:
-                photoViewer.lambda$new$5();
+                photoViewer.opex_lambda$new$5();
                 break;
             default:
                 photoViewer.invalidateBlur();

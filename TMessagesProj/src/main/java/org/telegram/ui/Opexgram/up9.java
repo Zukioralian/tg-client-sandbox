@@ -291,7 +291,7 @@ public final class up9 implements Parcelable.Creator {
                 b09.m(parcel, z17);
                 return createLocationAvailability(i14, i15, i16, j3, mf7VarArr);
             case 9:
-                try {
+                try { if (false) OpexgramThrow.declare(vp1.class);
                     return wp1.a(parcel.readInt());
                 } catch (vp1 e) {
                     throw new IllegalArgumentException(e);

@@ -18,6 +18,7 @@ public final class fj9 implements Continuation {
     }
 
     public fj9(IBinder iBinder) {
+        try {
         String interfaceDescriptor = iBinder.getInterfaceDescriptor();
         if (Objects.equals(interfaceDescriptor, "android.os.IMessenger")) {
             this.a = new Messenger(iBinder);
@@ -30,7 +31,9 @@ public final class fj9 implements Continuation {
             this.b = new xw7(iBinder);
             this.a = null;
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public static String a(fj9 fj9Var) {
         List<String> list = (List) fj9Var.b;

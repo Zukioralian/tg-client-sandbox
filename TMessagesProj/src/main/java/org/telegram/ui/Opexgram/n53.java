@@ -42,10 +42,10 @@ public final /* synthetic */ class n53 implements View.OnClickListener {
                     break;
                 }
             case 2:
-                OnchainOfferSheet.lambda$new$2(view);
+                OnchainOfferSheet.opex_lambda$new$2(view);
                 break;
             case 3:
-                OnchainSellPriceSheet.lambda$new$1(view);
+                OnchainSellPriceSheet.opex_lambda$new$1(view);
                 break;
             case 4:
                 PhotoViewer.getInstance().zoomOut();
@@ -60,25 +60,25 @@ public final /* synthetic */ class n53 implements View.OnClickListener {
                 openUrl(view, "https://fragment.com");
                 break;
             case 8:
-                ProfileWalletCardDialog.lambda$new$5(view);
+                ProfileWalletCardDialog.opex_lambda$new$5(view);
                 break;
             case 9:
                 StarGiftPreviewSheet.n0(view);
                 break;
             case 10:
-                StarGiftPreviewSheet.lambda$new$1(view);
+                StarGiftPreviewSheet.opex_lambda$new$1(view);
                 break;
             case 11:
-                StarGiftPreviewSheet.lambda$new$2(view);
+                StarGiftPreviewSheet.opex_lambda$new$2(view);
                 break;
             case 12:
-                StarGiftPreviewSheet.lambda$new$3(view);
+                StarGiftPreviewSheet.opex_lambda$new$3(view);
                 break;
             case 13:
-                StarGiftPreviewSheet.lambda$new$4(view);
+                StarGiftPreviewSheet.opex_lambda$new$4(view);
                 break;
             case 14:
-                StarGiftPreviewSheet.lambda$new$5(view);
+                StarGiftPreviewSheet.opex_lambda$new$5(view);
                 break;
             case 15:
                 StarGiftSheet.ResaleBuyTransferAlert.a(view);
@@ -91,7 +91,7 @@ public final /* synthetic */ class n53 implements View.OnClickListener {
                 checkBox.setChecked(!checkBox.isChecked(), true);
                 break;
             default:
-                VoIPPiPView.lambda$new$1(view);
+                VoIPPiPView.opex_lambda$new$1(view);
                 break;
         }
     }

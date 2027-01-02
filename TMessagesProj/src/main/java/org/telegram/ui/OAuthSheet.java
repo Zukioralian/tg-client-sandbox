@@ -804,20 +804,20 @@ public class OAuthSheet {
 
 
 public static void s() {
-        org.telegram.ui.OAuthSheet.lambda$handle$13();
+        org.telegram.ui.OAuthSheet.opex_lambda$handle$13();
     }
 
 
-    public static /* synthetic */ void lambda$handle$13() {
+    public static /* synthetic */ void opex_lambda$handle$13() {
     }
 
 
-        public static /* synthetic */ void lambda$handle$5(Utilities.Callback callback, int i) {
+        public static /* synthetic */ void opex_lambda$handle$5(Utilities.Callback callback, int i) {
         callback.run(Integer.valueOf(i));
     }
 
 
-        public static /* synthetic */ void lambda$handle$21(TLRPC.TL_urlAuthResultRequest tL_urlAuthResultRequest, BottomSheet bottomSheet, BottomSheet[] bottomSheetArr, Context context, int[] iArr, Theme.ResourcesProvider resourcesProvider, boolean[] zArr, TL_wallet.inputTonConnectOauthSession[] inputtonconnectoauthsessionArr, Runnable runnable) {
+        public static /* synthetic */ void opex_lambda$handle$21(TLRPC.TL_urlAuthResultRequest tL_urlAuthResultRequest, BottomSheet bottomSheet, BottomSheet[] bottomSheetArr, Context context, int[] iArr, Theme.ResourcesProvider resourcesProvider, boolean[] zArr, TL_wallet.inputTonConnectOauthSession[] inputtonconnectoauthsessionArr, Runnable runnable) {
         if (!tL_urlAuthResultRequest.request_wallet) {
             showing = bottomSheet;
             bottomSheet.show();
@@ -829,18 +829,18 @@ public static void s() {
     }
 
 
-        public static /* synthetic */ void lambda$showMatchCodeSheet$27(ButtonWithCounterView buttonWithCounterView, BottomSheet[] bottomSheetArr, Runnable runnable, View view) {
+        public static /* synthetic */ void opex_lambda$showMatchCodeSheet$27(ButtonWithCounterView buttonWithCounterView, BottomSheet[] bottomSheetArr, Runnable runnable, View view) {
         BottomSheet bottomSheet;
         if (buttonWithCounterView.isLoading() || (bottomSheet = bottomSheetArr[0]) == null) {
             return;
         }
-        bottomSheet.lambda$new$0();
+        bottomSheet.opex_lambda$new$0();
         bottomSheetArr[0] = null;
         runnable.run();
     }
 
 
-        public static /* synthetic */ void lambda$handle$19(BottomSheet[] bottomSheetArr, boolean[] zArr, TL_wallet.inputTonConnectOauthSession[] inputtonconnectoauthsessionArr, TLRPC.TL_urlAuthResultRequest tL_urlAuthResultRequest, BottomSheet bottomSheet, Runnable runnable, TL_wallet.inputTonConnectOauthSession inputtonconnectoauthsession) {
+        public static /* synthetic */ void opex_lambda$handle$19(BottomSheet[] bottomSheetArr, boolean[] zArr, TL_wallet.inputTonConnectOauthSession[] inputtonconnectoauthsessionArr, TLRPC.TL_urlAuthResultRequest tL_urlAuthResultRequest, BottomSheet bottomSheet, Runnable runnable, TL_wallet.inputTonConnectOauthSession inputtonconnectoauthsession) {
         bottomSheetArr[0] = null;
         showing = null;
         if (zArr[0]) {
@@ -857,33 +857,33 @@ public static void s() {
     }
 
 
-        public static /* synthetic */ void lambda$handle$2(TextCheckCell textCheckCell, View view) {
+        public static /* synthetic */ void opex_lambda$handle$2(TextCheckCell textCheckCell, View view) {
         textCheckCell.setChecked(!textCheckCell.isChecked());
     }
 
 
-        public static /* synthetic */ void lambda$showMatchCodeSheet$25(BottomSheet[] bottomSheetArr, Utilities.Callback callback, String str, View view) {
+        public static /* synthetic */ void opex_lambda$showMatchCodeSheet$25(BottomSheet[] bottomSheetArr, Utilities.Callback callback, String str, View view) {
         BottomSheet bottomSheet = bottomSheetArr[0];
         if (bottomSheet != null) {
-            bottomSheet.lambda$new$0();
+            bottomSheet.opex_lambda$new$0();
             bottomSheetArr[0] = null;
             callback.run(str);
         }
     }
 
 
-        public static /* synthetic */ void lambda$handle$7(boolean[] zArr, BottomSheet bottomSheet, TLRPC.Bool bool, TLRPC.TL_error tL_error) {
+        public static /* synthetic */ void opex_lambda$handle$7(boolean[] zArr, BottomSheet bottomSheet, TLRPC.Bool bool, TLRPC.TL_error tL_error) {
         zArr[0] = true;
-        bottomSheet.lambda$new$0();
+        bottomSheet.opex_lambda$new$0();
     }
 
 
 public static void x(boolean[] p0, org.telegram.ui.web.BotWebViewContainer p1, org.telegram.tgnet.TLRPC.TL_messages_requestUrlAuth p2, int p3) {
-        org.telegram.ui.OAuthSheet.lambda$handle$24(p0, p1, p2, p3);
+        org.telegram.ui.OAuthSheet.opex_lambda$handle$24(p0, p1, p2, p3);
     }
 
 
-    public static /* synthetic */ void lambda$handle$24(boolean[] zArr, BotWebViewContainer botWebViewContainer, TLRPC.TL_messages_requestUrlAuth tL_messages_requestUrlAuth, int i) {
+    public static /* synthetic */ void opex_lambda$handle$24(boolean[] zArr, BotWebViewContainer botWebViewContainer, TLRPC.TL_messages_requestUrlAuth tL_messages_requestUrlAuth, int i) {
         showing = null;
         if (zArr[0]) {
             return;
@@ -902,16 +902,16 @@ public static void x(boolean[] p0, org.telegram.ui.web.BotWebViewContainer p1, o
 
 
 public static void r(org.telegram.tgnet.TLRPC.TL_urlAuthResultRequest p0, java.lang.String[] p1, android.content.Context p2, int p3, org.telegram.ui.Opexgram.f44 p4, org.telegram.ui.ActionBar.BaseFragment p5) {
-        org.telegram.ui.OAuthSheet.lambda$handle$14(p0, p1, p2, p3, p4, p5);
+        org.telegram.ui.OAuthSheet.opex_lambda$handle$14(p0, p1, p2, p3, p4, p5);
     }
 
 
 public static void z(org.telegram.ui.Stories.recorder.ButtonWithCounterView p0, org.telegram.ui.Stories.recorder.ButtonWithCounterView p1, org.telegram.tgnet.TLRPC.TL_urlAuthResultRequest p2, org.telegram.tgnet.tl.TL_wallet.inputTonConnectOauthSession[] p3, org.telegram.tgnet.TLRPC.TL_messages_requestUrlAuth p4, java.lang.String[] p5, org.telegram.ui.Cells.TextCheckCell p6, boolean[] p7, boolean[] p8, int[] p9, boolean[] p10, org.telegram.ui.ActionBar.BottomSheet p11, java.lang.String p12, org.telegram.ui.ActionBar.Theme.ResourcesProvider p13, boolean p14, java.lang.String p15, org.telegram.ui.web.BotWebViewContainer p16) {
-        org.telegram.ui.OAuthSheet.lambda$handle$11(p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15, p16);
+        org.telegram.ui.OAuthSheet.opex_lambda$handle$11(p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15, p16);
     }
 
 
-    public static /* synthetic */ void lambda$handle$14(TLRPC.TL_urlAuthResultRequest tL_urlAuthResultRequest, String[] strArr, Context context, int i, Runnable runnable, BaseFragment baseFragment) {
+    public static /* synthetic */ void opex_lambda$handle$14(TLRPC.TL_urlAuthResultRequest tL_urlAuthResultRequest, String[] strArr, Context context, int i, Runnable runnable, BaseFragment baseFragment) {
         if (tL_urlAuthResultRequest.match_codes.isEmpty() || !TextUtils.isEmpty(strArr[0])) {
             runnable.run();
         } else {
@@ -921,11 +921,11 @@ public static void z(org.telegram.ui.Stories.recorder.ButtonWithCounterView p0, 
 
 
 public static void c(android.content.Context p0) {
-        org.telegram.ui.OAuthSheet.lambda$handle$0(p0);
+        org.telegram.ui.OAuthSheet.opex_lambda$handle$0(p0);
     }
 
 
-    public static /* synthetic */ void lambda$handle$0(Context context) {
+    public static /* synthetic */ void opex_lambda$handle$0(Context context) {
         Activity findActivity = AndroidUtilities.findActivity(context);
         if (findActivity == null) {
             findActivity = LaunchActivity.instance;
@@ -940,11 +940,11 @@ public static void c(android.content.Context p0) {
 
 
     public static void q(AlertDialog dialog, Runnable onSuccess, String domain, Theme.ResourcesProvider resourcesProvider, TLRPC.Bool result, TLRPC.TL_error error) {
-        lambda$handle$22(dialog, onSuccess, domain, resourcesProvider, result, error);
+        opex_lambda$handle$22(dialog, onSuccess, domain, resourcesProvider, result, error);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$handle$22(AlertDialog alertDialog, Runnable runnable, String str, Theme.ResourcesProvider resourcesProvider, TLRPC.Bool bool, TLRPC.TL_error tL_error) {
+    public static /* synthetic */ void opex_lambda$handle$22(AlertDialog alertDialog, Runnable runnable, String str, Theme.ResourcesProvider resourcesProvider, TLRPC.Bool bool, TLRPC.TL_error tL_error) {
         alertDialog.dismiss();
         if (bool instanceof TLRPC.TL_boolTrue) {
             runnable.run();
@@ -952,14 +952,14 @@ public static void c(android.content.Context p0) {
         }
         BottomSheet bottomSheet = showing;
         if (bottomSheet != null) {
-            bottomSheet.lambda$new$0();
+            bottomSheet.opex_lambda$new$0();
             showing = null;
         }
         getBulletinFactory().createSimpleBulletin(R.raw.error, LocaleController.getString(R.string.BotAuthLoggedInFailTitle), TextUtils.isEmpty(str) ? LocaleController.getString(R.string.BotAuthLoggedInFailNoDomain) : AndroidUtilities.replaceSingleLinkBold(LocaleController.formatString(R.string.BotAuthLoggedInFail, str), Theme.getColor(Theme.key_undo_cancelColor, resourcesProvider))).show();
     }
 
 
-    private static void lambda$handle$9(ButtonWithCounterView login, TLRPC.TL_messages_acceptUrlAuth request, boolean[] processed, BottomSheet sheet, String domain, Theme.ResourcesProvider resourcesProvider, boolean external, int[] selectedAccount, TLRPC.TL_messages_requestUrlAuth originalRequest, String originUrl, TLRPC.TL_urlAuthResultRequest previousResult, BotWebViewContainer webView, TLRPC.UrlAuthResult result, TLRPC.TL_error error) {
+    private static void opex_lambda$handle$9(ButtonWithCounterView login, TLRPC.TL_messages_acceptUrlAuth request, boolean[] processed, BottomSheet sheet, String domain, Theme.ResourcesProvider resourcesProvider, boolean external, int[] selectedAccount, TLRPC.TL_messages_requestUrlAuth originalRequest, String originUrl, TLRPC.TL_urlAuthResultRequest previousResult, BotWebViewContainer webView, TLRPC.UrlAuthResult result, TLRPC.TL_error error) {
         login.setLoading(false);
         if (request.tonconnect_session != null) {
             Arrays.fill(request.tonconnect_session.challenge_answer, (byte) 0);
@@ -979,7 +979,7 @@ public static void c(android.content.Context p0) {
         }
     }
 
-    private static void lambda$handle$10(boolean[] dismissed, TLRPC.TL_messages_acceptUrlAuth request, int[] selectedAccount, ButtonWithCounterView login, boolean[] processed, BottomSheet sheet, String domain, Theme.ResourcesProvider resourcesProvider, boolean external, TLRPC.TL_messages_requestUrlAuth originalRequest, String originUrl, TLRPC.TL_urlAuthResultRequest previousResult, BotWebViewContainer webView) {
+    private static void opex_lambda$handle$10(boolean[] dismissed, TLRPC.TL_messages_acceptUrlAuth request, int[] selectedAccount, ButtonWithCounterView login, boolean[] processed, BottomSheet sheet, String domain, Theme.ResourcesProvider resourcesProvider, boolean external, TLRPC.TL_messages_requestUrlAuth originalRequest, String originUrl, TLRPC.TL_urlAuthResultRequest previousResult, BotWebViewContainer webView) {
         if (dismissed[0]) {
             if (request.tonconnect_session != null) {
                 Arrays.fill(request.tonconnect_session.challenge_answer, (byte) 0);
@@ -987,11 +987,11 @@ public static void c(android.content.Context p0) {
             return;
         }
         ConnectionsManager.getInstance(selectedAccount[0]).sendRequestTyped(request, AndroidUtilities::runOnUIThread, (result, error) ->
-            lambda$handle$9(login, request, processed, sheet, domain, resourcesProvider, external, selectedAccount, originalRequest, originUrl, previousResult, webView, result, error)
+            opex_lambda$handle$9(login, request, processed, sheet, domain, resourcesProvider, external, selectedAccount, originalRequest, originUrl, previousResult, webView, result, error)
         );
     }
 
-    private static void lambda$handle$11(ButtonWithCounterView login, ButtonWithCounterView cancel, TLRPC.TL_urlAuthResultRequest result, TL_wallet.inputTonConnectOauthSession[] walletGrant, TLRPC.TL_messages_requestUrlAuth request, String[] selectedMatchCode, TextCheckCell allowMessages, boolean[] allowPhoneNumber, boolean[] dismissed, int[] selectedAccount, boolean[] processed, BottomSheet sheet, String domain, Theme.ResourcesProvider resourcesProvider, boolean external, String originUrl, BotWebViewContainer webView) {
+    private static void opex_lambda$handle$11(ButtonWithCounterView login, ButtonWithCounterView cancel, TLRPC.TL_urlAuthResultRequest result, TL_wallet.inputTonConnectOauthSession[] walletGrant, TLRPC.TL_messages_requestUrlAuth request, String[] selectedMatchCode, TextCheckCell allowMessages, boolean[] allowPhoneNumber, boolean[] dismissed, int[] selectedAccount, boolean[] processed, BottomSheet sheet, String domain, Theme.ResourcesProvider resourcesProvider, boolean external, String originUrl, BotWebViewContainer webView) {
         if (login.isLoading() || cancel.isLoading() || (result.request_wallet && walletGrant[0] == null)) {
             return;
         }
@@ -1014,16 +1014,16 @@ public static void c(android.content.Context p0) {
         acceptRequest.share_phone_number = allowPhoneNumber[0];
         acceptRequest.tonconnect_session = walletGrant[0];
         walletGrant[0] = null;
-        lambda$handle$10(dismissed, acceptRequest, selectedAccount, login, processed, sheet, domain, resourcesProvider, external, request, originUrl, result, webView);
+        opex_lambda$handle$10(dismissed, acceptRequest, selectedAccount, login, processed, sheet, domain, resourcesProvider, external, request, originUrl, result, webView);
     }
 
-    public static void lambda$handle$20(BottomSheet[] bottomSheetArr, boolean[] zArr) {
+    public static void opex_lambda$handle$20(BottomSheet[] bottomSheetArr, boolean[] zArr) {
         bottomSheetArr[0] = null;
         showing = null;
         zArr[0] = true;
     }
 
     public static void a(org.telegram.ui.ActionBar.BottomSheet[] p0, boolean[] p1) {
-        org.telegram.ui.OAuthSheet.lambda$handle$20(p0, p1);
+        org.telegram.ui.OAuthSheet.opex_lambda$handle$20(p0, p1);
     }
 }

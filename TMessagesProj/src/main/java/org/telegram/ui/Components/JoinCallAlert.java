@@ -788,7 +788,7 @@ public class JoinCallAlert extends BottomSheet {
     }
 
 
-        public static /* synthetic */ void lambda$open$3(AlertDialog alertDialog, TLObject tLObject, AccountInstance accountInstance, JoinCallAlertDelegate joinCallAlertDelegate, long j, Context context, BaseFragment baseFragment, int i, TLRPC.Peer peer) {
+        public static /* synthetic */ void opex_lambda$open$3(AlertDialog alertDialog, TLObject tLObject, AccountInstance accountInstance, JoinCallAlertDelegate joinCallAlertDelegate, long j, Context context, BaseFragment baseFragment, int i, TLRPC.Peer peer) {
         try {
             alertDialog.dismiss();
         } catch (Exception e) {
@@ -811,7 +811,7 @@ public class JoinCallAlert extends BottomSheet {
     }
 
 
-    public /* synthetic */ void lambda$new$7(JoinCallAlertDelegate joinCallAlertDelegate, View view) {
+    public /* synthetic */ void opex_lambda$new$7(JoinCallAlertDelegate joinCallAlertDelegate, View view) {
         TLRPC.InputPeer peer = MessagesController.getInstance(currentAccount).getInputPeer(MessageObject.getPeerId(selectedPeer));
         if (currentType != TYPE_DISPLAY) {
             selectAfterDismiss = peer;
@@ -821,14 +821,14 @@ public class JoinCallAlert extends BottomSheet {
         dismiss();
     }
 
-        public /* synthetic */ void lambda$new$8(View view) {
+        public /* synthetic */ void opex_lambda$new$8(View view) {
         this.selectAfterDismiss = MessagesController.getInstance(this.currentAccount).getInputPeer(MessageObject.getPeerId(this.selectedPeer));
         this.schedule = true;
         dismiss();
     }
 
 
-        public /* synthetic */ void lambda$new$6(TLRPC.Chat chat, View view, int i) {
+        public /* synthetic */ void opex_lambda$new$6(TLRPC.Chat chat, View view, int i) {
         if (this.animationInProgress || this.chats.get(i) == this.selectedPeer) {
             return;
         }
@@ -858,16 +858,16 @@ public class JoinCallAlert extends BottomSheet {
 
 
 public static void r0(org.telegram.ui.Components.JoinCallAlert p0, org.telegram.ui.Components.JoinCallAlert.JoinCallAlertDelegate p1, android.view.View p2) {
-        p0.lambda$new$7(p1, p2);
+        p0.opex_lambda$new$7(p1, p2);
     }
 
 
 public static void o0(org.telegram.ui.ActionBar.AlertDialog p0, org.telegram.tgnet.TLObject p1, long p2, org.telegram.messenger.AccountInstance p3, org.telegram.messenger.MessagesStorage.BooleanCallback p4) {
-        org.telegram.ui.Components.JoinCallAlert.lambda$checkFewUsers$0(p0, p1, p2, p3, p4);
+        org.telegram.ui.Components.JoinCallAlert.opex_lambda$checkFewUsers$0(p0, p1, p2, p3, p4);
     }
 
 
-    public static /* synthetic */ void lambda$checkFewUsers$0(AlertDialog alertDialog, TLObject tLObject, long j, AccountInstance accountInstance, MessagesStorage.BooleanCallback booleanCallback) {
+    public static /* synthetic */ void opex_lambda$checkFewUsers$0(AlertDialog alertDialog, TLObject tLObject, long j, AccountInstance accountInstance, MessagesStorage.BooleanCallback booleanCallback) {
         try {
             alertDialog.dismiss();
         } catch (Exception e) {
@@ -886,7 +886,7 @@ public static void o0(org.telegram.ui.ActionBar.AlertDialog p0, org.telegram.tgn
     }
 
 
-    public static /* synthetic */ void lambda$checkFewUsers$1(AlertDialog alertDialog, long j, AccountInstance accountInstance, MessagesStorage.BooleanCallback booleanCallback, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public static /* synthetic */ void opex_lambda$checkFewUsers$1(AlertDialog alertDialog, long j, AccountInstance accountInstance, MessagesStorage.BooleanCallback booleanCallback, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new z10(alertDialog, tLObject, j, accountInstance, booleanCallback));
     }
 }

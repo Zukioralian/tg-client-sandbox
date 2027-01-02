@@ -18,6 +18,7 @@ public final /* synthetic */ class fc1 implements Callable {
     }
 
     private final Object a() {
+        try {
         String byteArrayOutputStream;
         gc1 gc1Var = this.b;
         synchronized (gc1Var) {
@@ -50,7 +51,9 @@ public final /* synthetic */ class fc1 implements Callable {
             }
         }
         return byteArrayOutputStream;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // java.util.concurrent.Callable
     public final Object call() {

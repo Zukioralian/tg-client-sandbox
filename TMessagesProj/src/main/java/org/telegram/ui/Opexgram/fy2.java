@@ -67,7 +67,7 @@ public final /* synthetic */ class fy2 implements Runnable {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void run() {
-        int parseInt;
+        int parseInt = 0;
         String str;
         qd4 qd4Var;
         int i = 0;
@@ -121,28 +121,28 @@ public final /* synthetic */ class fy2 implements Runnable {
                 }
                 return;
             case 6:
-                ((MessagesController) this.c).lambda$loadFullUser$77((TLRPC.UserFull) this.d, (TLRPC.User) this.e, this.b);
+                ((MessagesController) this.c).opex_lambda$loadFullUser$77((TLRPC.UserFull) this.d, (TLRPC.User) this.e, this.b);
                 return;
             case 7:
-                ((MessagesController) this.c).lambda$loadMessagesInternal$192(this.b, (TLRPC.TL_messages_getReplies) this.d, (TLRPC.TL_error) this.e);
+                ((MessagesController) this.c).opex_lambda$loadMessagesInternal$192(this.b, (TLRPC.TL_messages_getReplies) this.d, (TLRPC.TL_error) this.e);
                 return;
             case 8:
-                ((MessagesController) this.c).lambda$loadMessagesInternal$197(this.b, (TLRPC.TL_messages_getHistory) this.d, (TLRPC.TL_error) this.e);
+                ((MessagesController) this.c).opex_lambda$loadMessagesInternal$197(this.b, (TLRPC.TL_messages_getHistory) this.d, (TLRPC.TL_error) this.e);
                 return;
             case 9:
-                ((MessagesController) this.c).lambda$loadMessagesInternal$195(this.b, (TLRPC.TL_messages_getPeerDialogs) this.d, (TLRPC.TL_error) this.e);
+                ((MessagesController) this.c).opex_lambda$loadMessagesInternal$195(this.b, (TLRPC.TL_messages_getPeerDialogs) this.d, (TLRPC.TL_error) this.e);
                 return;
             case 10:
-                ((MessagesController) this.c).lambda$loadMessagesInternal$190(this.b, (TLRPC.TL_messages_getSavedHistory) this.d, (TLRPC.TL_error) this.e);
+                ((MessagesController) this.c).opex_lambda$loadMessagesInternal$190(this.b, (TLRPC.TL_messages_getSavedHistory) this.d, (TLRPC.TL_error) this.e);
                 return;
             case 11:
-                ((MessagesController) this.c).lambda$processLoadedDeleteTask$99((m33) this.d, (m33) this.e, this.b);
+                ((MessagesController) this.c).opex_lambda$processLoadedDeleteTask$99((m33) this.d, (m33) this.e, this.b);
                 return;
             case 12:
-                ((MessagesStorage) this.c).lambda$getBotCache$147(this.b, (String) this.d, (RequestDelegate) this.e);
+                ((MessagesStorage) this.c).opex_lambda$getBotCache$147(this.b, (String) this.d, (RequestDelegate) this.e);
                 return;
             case 13:
-                ((MessagesStorage) this.c).lambda$updateNewsFeedState$53(this.b, (TL_feed.FeedPosition) this.d, (TL_feed.FeedPosition) this.e);
+                ((MessagesStorage) this.c).opex_lambda$updateNewsFeedState$53(this.b, (TL_feed.FeedPosition) this.d, (TL_feed.FeedPosition) this.e);
                 return;
             case Maneuver.TYPE_ON_RAMP_SLIGHT_RIGHT /* 14 */:
                 NewsSettingsActivity.m((TLObject) this.d, this.b, (TL_feed.TL_feed_setInterestCategories) this.c, (Utilities.Callback) this.e);
@@ -321,7 +321,7 @@ public final /* synthetic */ class fy2 implements Runnable {
                 PasskeysActivity.e((PasskeysActivity) this.c, (TL_account.Passkey) this.d, (String) this.e, this.b);
                 return;
             case Maneuver.TYPE_FORK_LEFT /* 25 */:
-                PasskeysController.lambda$create$6((Context) this.c, this.b, (TL_account.registerPasskey) this.d, (Utilities.Callback2) this.e);
+                PasskeysController.opex_lambda$create$6((Context) this.c, this.b, (TL_account.registerPasskey) this.d, (Utilities.Callback2) this.e);
                 return;
             case Maneuver.TYPE_FORK_RIGHT /* 26 */:
                 PhotoViewer.Y1((PhotoViewer) this.c, (ImageReceiver.BitmapHolder) this.d, this.b, (String) this.e);

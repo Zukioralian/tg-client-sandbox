@@ -46,6 +46,7 @@ public final class hp2 implements xs1 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final int read(ys1 ys1Var, zy4 zy4Var) {
+        try {
         String v;
         ws0 ws0Var;
         gb5 gb5Var;
@@ -145,7 +146,7 @@ public final class hp2 implements xs1 {
             if (this.g == null && "http://ns.adobe.com/xap/1.0/".equals(sr4Var2.v()) && (v = sr4Var2.v()) != null) {
                 long length = ys1Var.getLength();
                 if (length != -1) {
-                    try {
+                    try { if (false) OpexgramThrow.declare(wr4.class); if (false) OpexgramThrow.declare(XmlPullParserException.class);
                         ws0Var = xm7.a(v);
                     } catch (NumberFormatException | XmlPullParserException | wr4 unused) {
                         ak7.f("MotionPhotoXmpParser", "Ignoring unexpected XMP metadata");
@@ -201,7 +202,9 @@ public final class hp2 implements xs1 {
         }
         this.c = (byte) 0;
         return 0;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // xs1
     public final void release() {
@@ -225,6 +228,7 @@ public final class hp2 implements xs1 {
 
     @Override // xs1
     public final boolean sniff(ys1 ys1Var) {
+        try {
         String v;
         sr4 sr4Var = this.a;
         sr4Var.K(2);
@@ -260,5 +264,7 @@ public final class hp2 implements xs1 {
             }
         }
         return false;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 }

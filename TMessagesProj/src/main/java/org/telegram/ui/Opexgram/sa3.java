@@ -61,26 +61,26 @@ public final /* synthetic */ class sa3 implements RequestDelegate {
                 AndroidUtilities.runOnUIThread(() -> MessagePrivateSeenView.g(tL_error, (ButtonWithCounterView) obj3, (BottomSheet) obj2, (Runnable) obj));
                 break;
             case 2:
-                ((MessageStatisticActivity) obj3).lambda$loadStat$10((String) obj2, (TL_stats.TL_loadAsyncGraph) obj, tLObject, tL_error);
+                ((MessageStatisticActivity) obj3).opex_lambda$loadStat$10((String) obj2, (TL_stats.TL_loadAsyncGraph) obj, tLObject, tL_error);
                 break;
             case 3:
                 MessagesController groupController = (MessagesController) obj3;
                 if (tL_error != null) {
-                    AndroidUtilities.runOnUIThread(() -> groupController.lambda$createChat$270(tL_error, (BaseFragment) obj2, (TLRPC.TL_messages_createChat) obj));
+                    AndroidUtilities.runOnUIThread(() -> groupController.opex_lambda$createChat$270(tL_error, (BaseFragment) obj2, (TLRPC.TL_messages_createChat) obj));
                 } else if (tLObject instanceof TLRPC.TL_messages_invitedUsers) {
                     TLRPC.TL_messages_invitedUsers invited = (TLRPC.TL_messages_invitedUsers) tLObject;
                     groupController.processUpdates(invited.updates, false);
-                    AndroidUtilities.runOnUIThread(() -> groupController.lambda$createChat$271(invited));
+                    AndroidUtilities.runOnUIThread(() -> groupController.opex_lambda$createChat$271(invited));
                 }
                 break;
             case 4:
                 MessagesController channelController = (MessagesController) obj3;
                 if (tL_error != null) {
-                    AndroidUtilities.runOnUIThread(() -> channelController.lambda$createChat$273(tL_error, (BaseFragment) obj2, (TLRPC.TL_channels_createChannel) obj));
+                    AndroidUtilities.runOnUIThread(() -> channelController.opex_lambda$createChat$273(tL_error, (BaseFragment) obj2, (TLRPC.TL_channels_createChannel) obj));
                 } else {
                     TLRPC.Updates updates = (TLRPC.Updates) tLObject;
                     channelController.processUpdates(updates, false);
-                    AndroidUtilities.runOnUIThread(() -> channelController.lambda$createChat$274(updates));
+                    AndroidUtilities.runOnUIThread(() -> channelController.opex_lambda$createChat$274(updates));
                 }
                 break;
             case 5:
@@ -102,7 +102,7 @@ public final /* synthetic */ class sa3 implements RequestDelegate {
                 if (tLObject != null) {
                     MessagesController controller = (MessagesController) obj3;
                     controller.processUpdates((TLRPC.Updates) tLObject, false);
-                    AndroidUtilities.runOnUIThread(controller::lambda$toggleChatJoinToSend$293);
+                    AndroidUtilities.runOnUIThread(controller::opex_lambda$toggleChatJoinToSend$293);
                 } else if (tL_error != null && !"CHAT_NOT_MODIFIED".equals(tL_error.text)) {
                     callback = (Runnable) obj;
                 }
@@ -111,10 +111,10 @@ public final /* synthetic */ class sa3 implements RequestDelegate {
                 }
                 break;
             case 10:
-                ((NewContactBottomSheet) obj3).lambda$done$23((TLRPC.TL_inputPhoneContact) obj2, (TLRPC.TL_contacts_importContacts) obj, tLObject, tL_error);
+                ((NewContactBottomSheet) obj3).opex_lambda$done$23((TLRPC.TL_inputPhoneContact) obj2, (TLRPC.TL_contacts_importContacts) obj, tLObject, tL_error);
                 break;
             case 11:
-                ((NewsLinks) obj3).lambda$showPhoneMenu$53((Browser.Progress) obj2, (jb2) obj, tLObject, tL_error);
+                ((NewsLinks) obj3).opex_lambda$showPhoneMenu$53((Browser.Progress) obj2, (jb2) obj, tLObject, tL_error);
                 break;
             case 12:
                 AndroidUtilities.runOnUIThread(new g33(tLObject, (HashMap) obj3, (String) obj2, (b04) obj));
@@ -123,31 +123,31 @@ public final /* synthetic */ class sa3 implements RequestDelegate {
                 AndroidUtilities.runOnUIThread(new o13((om4) obj3, (String) obj2, tLObject, tL_error, (TLRPC.TL_inputInvoiceStarGift) obj));
                 break;
             case 14:
-                AndroidUtilities.runOnUIThread(() -> ((PassportActivity.PhoneConfirmationView) obj3).lambda$resendCode$2(tL_error, (Bundle) obj2, tLObject, (TLRPC.TL_auth_resendCode) obj));
+                AndroidUtilities.runOnUIThread(() -> ((PassportActivity.PhoneConfirmationView) obj3).opex_lambda$resendCode$2(tL_error, (Bundle) obj2, tLObject, (TLRPC.TL_auth_resendCode) obj));
                 break;
             case 15:
-                ((PaymentFormActivity) obj3).lambda$sendSavedForm$51((Runnable) obj2, (TLObject) obj, tLObject, tL_error);
+                ((PaymentFormActivity) obj3).opex_lambda$sendSavedForm$51((Runnable) obj2, (TLObject) obj, tLObject, tL_error);
                 break;
             case 16:
-                ((PaymentFormActivity) obj3).lambda$checkPassword$74((String) obj2, (TL_account.getPassword) obj, tLObject, tL_error);
+                ((PaymentFormActivity) obj3).opex_lambda$checkPassword$74((String) obj2, (TL_account.getPassword) obj, tLObject, tL_error);
                 break;
             case 17:
-                ((PrivacySettingsActivity) obj3).lambda$createView$5((AlertDialog) obj2, (TL_account.setAccountTTL) obj, tLObject, tL_error);
+                ((PrivacySettingsActivity) obj3).opex_lambda$createView$5((AlertDialog) obj2, (TL_account.setAccountTTL) obj, tLObject, tL_error);
                 break;
             case 18:
-                ((ProfileActivity) obj3).lambda$processOnClickOrPress$75((TLRPC.TL_username) obj2, (ShareAlert) obj, tLObject, tL_error);
+                ((ProfileActivity) obj3).opex_lambda$processOnClickOrPress$75((TLRPC.TL_username) obj2, (ShareAlert) obj, tLObject, tL_error);
                 break;
             case 19:
-                ((ProfileActivity) obj3).lambda$processOnClickOrPress$79((String) obj2, (TLRPC.User) obj, tLObject, tL_error);
+                ((ProfileActivity) obj3).opex_lambda$processOnClickOrPress$79((String) obj2, (TLRPC.User) obj, tLObject, tL_error);
                 break;
             case 20:
-                ((ProfileActivity) obj3).lambda$editRow$154((TLRPC.UserFull) obj2, (TL_account.TL_birthday) obj, tLObject, tL_error);
+                ((ProfileActivity) obj3).opex_lambda$editRow$154((TLRPC.UserFull) obj2, (TL_account.TL_birthday) obj, tLObject, tL_error);
                 break;
             case 21:
-                ((QuickRepliesController) obj3).lambda$sendQuickReplyTo$25((ArrayList) obj2, (TLRPC.TL_messages_sendQuickReplyMessages) obj, tLObject, tL_error);
+                ((QuickRepliesController) obj3).opex_lambda$sendQuickReplyTo$25((ArrayList) obj2, (TLRPC.TL_messages_sendQuickReplyMessages) obj, tLObject, tL_error);
                 break;
             case 22:
-                ((SelectChatUserSheet) obj3).lambda$initTransfer$11((TwoStepVerificationActivity) obj2, (TLRPC.User) obj, tLObject, tL_error);
+                ((SelectChatUserSheet) obj3).opex_lambda$initTransfer$11((TwoStepVerificationActivity) obj2, (TLRPC.User) obj, tLObject, tL_error);
                 break;
             case 23:
                 SendGiftSheet.D0(tLObject, tL_error, (TLRPC.TL_inputStorePaymentGiftPremium) obj2, (TLRPC.TL_payments_canPurchaseStore) obj, (SendGiftSheet) obj3);
@@ -162,13 +162,13 @@ public final /* synthetic */ class sa3 implements RequestDelegate {
                 SendMessagesHelper.A((SendMessagesHelper) obj3, (String) obj2, (List) obj, tLObject, tL_error);
                 break;
             case 27:
-                ((SessionsActivity) obj3).lambda$createView$16((AlertDialog) obj2, (TLRPC.TL_authorization) obj, tLObject, tL_error);
+                ((SessionsActivity) obj3).opex_lambda$createView$16((AlertDialog) obj2, (TLRPC.TL_authorization) obj, tLObject, tL_error);
                 break;
             case 28:
-                ((SessionsActivity) obj3).lambda$createView$18((AlertDialog) obj2, (TLRPC.TL_webAuthorization) obj, tLObject, tL_error);
+                ((SessionsActivity) obj3).opex_lambda$createView$18((AlertDialog) obj2, (TLRPC.TL_webAuthorization) obj, tLObject, tL_error);
                 break;
             default:
-                AndroidUtilities.runOnUIThread(() -> SetupEmojiStatusSheet.lambda$askPermission$10(tLObject, (boolean[]) obj3, (Utilities.Callback2) obj2, (TLRPC.UserFull) obj));
+                AndroidUtilities.runOnUIThread(() -> SetupEmojiStatusSheet.opex_lambda$askPermission$10(tLObject, (boolean[]) obj3, (Utilities.Callback2) obj2, (TLRPC.UserFull) obj));
                 break;
         }
     }

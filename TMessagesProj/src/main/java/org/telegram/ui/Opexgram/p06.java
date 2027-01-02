@@ -26,8 +26,11 @@ public final /* synthetic */ class p06 implements AlertDialog.OnButtonClickListe
     }
 
     public static /* synthetic */ void b(Object obj, String str) {
+        try {
         throw new FileNotFoundException(str + obj);
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // org.telegram.tgnet.Vector.TLDeserializer
     public final TLObject deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
@@ -79,7 +82,7 @@ public final /* synthetic */ class p06 implements AlertDialog.OnButtonClickListe
                 StarGiftSheet.W4(alertDialog, i);
                 break;
             case 4:
-                StickersAlert.lambda$showNameEnterAlert$36(alertDialog, i);
+                StickersAlert.opex_lambda$showNameEnterAlert$36(alertDialog, i);
                 break;
             default:
                 alertDialog.dismiss();
@@ -88,7 +91,7 @@ public final /* synthetic */ class p06 implements AlertDialog.OnButtonClickListe
     }
 
     public final void onFailure(Exception exc) {
-        StickerMakerView.lambda$segment$11(exc);
+        StickerMakerView.opex_lambda$segment$11(exc);
     }
 
     @Override // org.telegram.ui.Components.SiblingRecyclerPagerLayout.Pages

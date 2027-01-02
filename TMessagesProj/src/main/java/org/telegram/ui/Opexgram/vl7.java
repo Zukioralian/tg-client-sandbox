@@ -57,25 +57,26 @@ public abstract class vl7 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public static void b(Context context, Executor executor, j35 j35Var, boolean z) {
+        try {
         Exception e = null;
         Throwable th = null;
-        boolean z2;
+        boolean z2 = false;
         FileInputStream fileInputStream;
-        byte[] bArr;
+        byte[] bArr = null;
         int r6c;
         int r62c;
-        boolean r6;
-        boolean r62;
+        boolean r6 = false;
+        boolean r62 = false;
         wf1[] wf1VarArr;
         wf1[] wf1VarArr2;
         wf1[] wf1VarArr3;
         byte[] bArr2;
         boolean z3;
-        boolean z4;
-        int i;
+        boolean z4 = false;
+        int i = 0;
         vf1 vf1Var;
         FileInputStream a2;
-        boolean z5;
+        boolean z5 = false;
         Context applicationContext = context.getApplicationContext();
         String packageName = applicationContext.getPackageName();
         ApplicationInfo applicationInfo = applicationContext.getApplicationInfo();
@@ -129,7 +130,7 @@ public abstract class vl7 {
                 }
                 vf1Var2.a = true;
                 try {
-                    try {
+                    try { if (false) OpexgramThrow.declare(IOException.class); if (false) OpexgramThrow.declare(FileNotFoundException.class);
                         fileInputStream = vf1Var2.a(assets, "dexopt/baseline.prof");
                     } catch (FileNotFoundException e$1) {
                         j35Var.h(6, e);
@@ -177,7 +178,7 @@ public abstract class vl7 {
                         v35.c(context, (z4 || !z) ? false : z2);
                     }
                     if (fileInputStream != null) {
-                        try {
+                        try { if (false) OpexgramThrow.declare(IOException.class);
                         } catch (IOException e3) {
                             j35Var.h(7, e3);
                             try {
@@ -193,7 +194,7 @@ public abstract class vl7 {
                                     switch (i) {
                                     }
                                 }
-                                try {
+                                try { if (false) OpexgramThrow.declare(IOException.class); if (false) OpexgramThrow.declare(FileNotFoundException.class);
                                     a2 = vf1Var2.a(assets, "dexopt/baseline.profm");
                                     if (a2 == null) {
                                     }
@@ -313,8 +314,8 @@ public abstract class vl7 {
                                 le6.f("This device doesn't support aot. Did you call deviceSupportsAotProfile()?");
                                 return;
                             }
-                            try {
-                                try {
+                            try { if (false) OpexgramThrow.declare(IOException.class); if (false) OpexgramThrow.declare(FileNotFoundException.class);
+                                try { if (false) OpexgramThrow.declare(IOException.class); if (false) OpexgramThrow.declare(FileNotFoundException.class);
                                     ByteArrayInputStream byteArrayInputStream = new ByteArrayInputStream(bArr2);
                                     try {
                                         FileOutputStream fileOutputStream = new FileOutputStream((File) vf1Var2.f);
@@ -435,5 +436,7 @@ public abstract class vl7 {
             j35Var.h(7, e16);
             v35.c(context, false);
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 }

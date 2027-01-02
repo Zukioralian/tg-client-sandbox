@@ -1,8 +1,8 @@
 package org.telegram.ui.Opexgram;
 
 public final class bd5 {
-    public static final /* synthetic */ Throwable a;
-    public static final /* synthetic */ bd5 b;
+    public static /* synthetic */ Throwable a;
+    public static /* synthetic */ bd5 b;
 
     static {
         try {

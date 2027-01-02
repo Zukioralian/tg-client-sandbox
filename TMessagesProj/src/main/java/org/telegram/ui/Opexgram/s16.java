@@ -67,7 +67,7 @@ public final /* synthetic */ class s16 implements Runnable {
                 StarsController.GiftsCollections.f((Utilities.Callback) obj2, (TLObject) obj5, (TLRPC.TL_error) obj, (TL_stars.TL_starGiftCollection) obj4, (StarsController.GiftsCollections) obj6, (StarsController.GiftsList) obj3);
                 break;
             case 5:
-                ((StickersAlert) obj6).lambda$showNameEnterAlert$41((TLObject) obj5, (EditTextBoldCursor) obj4, (TextView) obj3, (TextView) obj2, (int[]) obj);
+                ((StickersAlert) obj6).opex_lambda$showNameEnterAlert$41((TLObject) obj5, (EditTextBoldCursor) obj4, (TextView) obj3, (TextView) obj2, (int[]) obj);
                 break;
             case 6:
                 StoriesController.StoriesList.j((StoriesController.StoriesList) obj6, (ArrayList) obj5, (ArrayList) obj4, (ArrayList) obj3, (ArrayList) obj2, (HashSet) obj);

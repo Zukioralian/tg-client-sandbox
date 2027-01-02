@@ -162,7 +162,7 @@ public final class WidgetConformanceActivity extends Activity {
         boolean stress = intent.getBooleanExtra("stress", false);
         String pass = intent.getStringExtra("pass");
         log.setText((stress ? "stress · " + (pass != null ? pass : "measure") : attacks ? "attacks" : "conformance · width " + width + " · " + (dark ? "dark" : "light")) + (filter != null ? " · " + filter : "") + "\n");
-        WidgetConformanceRunner.Progress progress = this::lambda$start$3;
+        WidgetConformanceRunner.Progress progress = this::opex_lambda$start$3;
         if (stress) pinRefreshRate();
         boolean hostile = intent.getBooleanExtra("hostileClient", false) && BuildVars.DEBUG_PRIVATE_VERSION;
         Runnable runner = intent.getBooleanExtra("boot", false)
@@ -180,7 +180,7 @@ public final class WidgetConformanceActivity extends Activity {
                 : new WidgetConformanceRunner(this, width, dark, filter, progress)::run;
         // A run takes up to an hour (the stress kit's two passes): the screen stays on, the widget must stay shown.
         getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
-        worker = new Thread(() -> lambda$start$5(runner), "WidgetConformance");
+        worker = new Thread(() -> opex_lambda$start$5(runner), "WidgetConformance");
         worker.start();
     }
 
@@ -215,35 +215,35 @@ public final class WidgetConformanceActivity extends Activity {
     }
 
 
-    private /* synthetic */ void lambda$start$2() {
+    private /* synthetic */ void opex_lambda$start$2() {
         this.scroll.fullScroll(ScrollView.FOCUS_DOWN);
     }
 
-    private /* synthetic */ void lambda$start$4() {
+    private /* synthetic */ void opex_lambda$start$4() {
         getWindow().clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
     }
 
     public static /* synthetic */ void d(WidgetConformanceActivity activity) {
-        activity.lambda$start$2();
+        activity.opex_lambda$start$2();
     }
 
     public static /* synthetic */ void e(WidgetConformanceActivity activity) {
-        activity.lambda$start$4();
+        activity.opex_lambda$start$4();
     }
 
-    public /* synthetic */ void lambda$start$3(String str) {
+    public /* synthetic */ void opex_lambda$start$3(String str) {
         this.log.append(str + "\n");
         this.scroll.post(new z57(this, (byte) 1));
     }
 
 
-    public /* synthetic */ void lambda$start$5(Runnable runnable) {
+    public /* synthetic */ void opex_lambda$start$5(Runnable runnable) {
         runnable.run();
         runOnUiThread(new z57(this, (byte) 0));
     }
 
 
-    public static /* synthetic */ void lambda$openProfile$0(ChatActivity chatActivity) {
+    public static /* synthetic */ void opex_lambda$openProfile$0(ChatActivity chatActivity) {
         if (chatActivity.getAvatarContainer() != null) {
             chatActivity.getAvatarContainer().openProfile(false);
         }

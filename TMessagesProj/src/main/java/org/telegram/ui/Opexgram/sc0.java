@@ -63,7 +63,7 @@ public final /* synthetic */ class sc0 implements Utilities.Callback {
         Object obj5 = this.b;
         switch (b) {
             case 0:
-                ((ChannelColorActivity) obj5).lambda$buttonClick$7((boolean[]) obj4, (int[]) obj3, (int[]) obj2, (TLRPC.TL_error) obj);
+                ((ChannelColorActivity) obj5).opex_lambda$buttonClick$7((boolean[]) obj4, (int[]) obj3, (int[]) obj2, (TLRPC.TL_error) obj);
                 break;
             case 1:
                 ChatActivityEnterView.U((ChatActivityEnterView) obj5, (MessageObject) obj4, (TL_keyboard.TL_buttonTypeRequestPeer) obj3, (TLRPC.User) obj2, (TLRPC.User) obj);
@@ -78,7 +78,7 @@ public final /* synthetic */ class sc0 implements Utilities.Callback {
                 ChatAttachAlertPollLayout.z((ChatAttachAlertPollLayout) obj5, (ChatActivity) obj4, (TLRPC.TL_messageMediaPoll) obj3, (ArrayList) obj2, (Long) obj);
                 break;
             case 5:
-                ((DialogsActivity) obj5).lambda$createGroupForThis$72((Long) obj4, (ChannelCreateActivity) obj3, (BaseFragment) obj2, (Runnable) obj);
+                ((DialogsActivity) obj5).opex_lambda$createGroupForThis$72((Long) obj4, (ChannelCreateActivity) obj3, (BaseFragment) obj2, (Runnable) obj);
                 break;
             case 6:
                 GiftAuctionController.f((GiftAuctionController) obj5, (TL_payments.TL_StarGiftAuctionState) obj4, (Utilities.Callback2) obj3, (TLRPC.TL_error) obj2, (ArrayList) obj);
@@ -93,10 +93,10 @@ public final /* synthetic */ class sc0 implements Utilities.Callback {
                 GramWallet.q0((GramWallet) obj5, (GramWallet.AddressInfo) obj4, (String) obj3, (Runnable) obj2, (byte[]) obj);
                 break;
             case 10:
-                ((NewsTranslator) obj5).lambda$detect$4((TLRPC.Message) obj4, (String) obj3, (String) obj2, (String) obj);
+                ((NewsTranslator) obj5).opex_lambda$detect$4((TLRPC.Message) obj4, (String) obj3, (String) obj2, (String) obj);
                 break;
             case 11:
-                QuickRepliesActivity.lambda$openRenameReplyAlert$3((Runnable[]) obj5, (ValueAnimator[]) obj4, (TextView) obj3, (TextView) obj2, (Boolean) obj);
+                QuickRepliesActivity.opex_lambda$openRenameReplyAlert$3((Runnable[]) obj5, (ValueAnimator[]) obj4, (TextView) obj3, (TextView) obj2, (Boolean) obj);
                 break;
             case 12:
                 ReassignBoostBottomSheet.o0((ReassignBoostBottomSheet) obj5, (TLRPC.Chat) obj4, (ArrayList) obj3, (HashSet) obj2, (TL_stories.TL_premium_myBoosts) obj);
@@ -105,10 +105,10 @@ public final /* synthetic */ class sc0 implements Utilities.Callback {
                 ReassignBoostBottomSheet.n0((ReassignBoostBottomSheet) obj5, (TL_stories.TL_premium_myBoosts) obj4, (List) obj3, (HashSet) obj2, (TL_stories.TL_premium_boostsStatus) obj);
                 break;
             case 14:
-                ((SelectAnimatedEmojiDialog) obj5).lambda$search$25((String[]) obj4, (String) obj3, (LinkedHashSet) obj2, (Runnable) obj);
+                ((SelectAnimatedEmojiDialog) obj5).opex_lambda$search$25((String[]) obj4, (String) obj3, (LinkedHashSet) obj2, (Runnable) obj);
                 break;
             case 15:
-                ((SelectAnimatedEmojiDialog) obj5).lambda$search$29((String) obj4, (ArrayList) obj3, (HashMap) obj2, (Runnable) obj);
+                ((SelectAnimatedEmojiDialog) obj5).opex_lambda$search$29((String) obj4, (ArrayList) obj3, (HashMap) obj2, (Runnable) obj);
                 break;
             case 16:
                 SharedMediaLayout.b0((SharedMediaLayout) obj5, (HashSet) obj4, (TL_stories.StoryItem) obj3, (ItemOptions) obj2, (StoriesController.StoryAlbum) obj);

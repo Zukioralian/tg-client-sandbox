@@ -27,10 +27,10 @@ public final /* synthetic */ class v13 implements RequestDelegate {
         LoginActivity.LoginActivityNewPasswordView loginActivityNewPasswordView = this.b;
         switch (b) {
             case 0:
-                loginActivityNewPasswordView.lambda$recoverPassword$8(str2, str, tLObject, tL_error);
+                loginActivityNewPasswordView.opex_lambda$recoverPassword$8(str2, str, tLObject, tL_error);
                 break;
             default:
-                loginActivityNewPasswordView.lambda$recoverPassword$5(str2, str, tLObject, tL_error);
+                loginActivityNewPasswordView.opex_lambda$recoverPassword$5(str2, str, tLObject, tL_error);
                 break;
         }
     }

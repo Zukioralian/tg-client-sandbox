@@ -53,28 +53,28 @@ public final /* synthetic */ class qz implements RequestDelegate {
         Object obj6 = this.b;
         switch (b) {
             case 0:
-                BoostRepository.lambda$payGiveAwayByGoogle$23((Utilities.Callback) obj6, (List) obj4, (kw) obj3, (Utilities.Callback) obj5, (BaseFragment) obj2, (TLRPC.TL_inputStorePaymentPremiumGiveaway) obj, tLObject, tL_error);
+                BoostRepository.opex_lambda$payGiveAwayByGoogle$23((Utilities.Callback) obj6, (List) obj4, (kw) obj3, (Utilities.Callback) obj5, (BaseFragment) obj2, (TLRPC.TL_inputStorePaymentPremiumGiveaway) obj, tLObject, tL_error);
                 break;
             case 1:
-                BoostRepository.lambda$payGiftCodeByGoogle$10((Utilities.Callback) obj6, (List) obj4, (kw) obj3, (Utilities.Callback) obj5, (BaseFragment) obj2, (TLRPC.TL_inputStorePaymentPremiumGiftCode) obj, tLObject, tL_error);
+                BoostRepository.opex_lambda$payGiftCodeByGoogle$10((Utilities.Callback) obj6, (List) obj4, (kw) obj3, (Utilities.Callback) obj5, (BaseFragment) obj2, (TLRPC.TL_inputStorePaymentPremiumGiftCode) obj, tLObject, tL_error);
                 break;
             case 2:
-                ((MessagesController) obj6).lambda$convertToGigaGroup$284((Context) obj5, (AlertDialog) obj4, (MessagesStorage.BooleanCallback) obj3, (BaseFragment) obj2, (TLRPC.TL_channels_convertToGigagroup) obj, tLObject, tL_error);
+                ((MessagesController) obj6).opex_lambda$convertToGigaGroup$284((Context) obj5, (AlertDialog) obj4, (MessagesStorage.BooleanCallback) obj3, (BaseFragment) obj2, (TLRPC.TL_channels_convertToGigagroup) obj, tLObject, tL_error);
                 break;
             case 3:
-                ((NewsLinks) obj6).lambda$showUsernameMenu$17((TLObject) obj5, (ig0) obj4, (String) obj3, (ConnectionsManager) obj2, (Browser.Progress) obj, tLObject, tL_error);
+                ((NewsLinks) obj6).opex_lambda$showUsernameMenu$17((TLObject) obj5, (ig0) obj4, (String) obj3, (ConnectionsManager) obj2, (Browser.Progress) obj, tLObject, tL_error);
                 break;
             case 4:
-                ((SecretChatHelper) obj6).lambda$performSendEncryptedRequest$7((TLRPC.DecryptedMessage) obj5, (TLRPC.EncryptedChat) obj4, (TLRPC.Message) obj3, (MessageObject) obj2, (String) obj, tLObject, tL_error);
+                ((SecretChatHelper) obj6).opex_lambda$performSendEncryptedRequest$7((TLRPC.DecryptedMessage) obj5, (TLRPC.EncryptedChat) obj4, (TLRPC.Message) obj3, (MessageObject) obj2, (String) obj, tLObject, tL_error);
                 break;
             case 5:
-                StarsController.lambda$buyGift$47((n15) obj6, (kw) obj3, (Utilities.Callback2) obj5, (Activity) obj2, (TLRPC.TL_inputStorePaymentStarsGift) obj, (List) obj4, tLObject, tL_error);
+                StarsController.opex_lambda$buyGift$47((n15) obj6, (kw) obj3, (Utilities.Callback2) obj5, (Activity) obj2, (TLRPC.TL_inputStorePaymentStarsGift) obj, (List) obj4, tLObject, tL_error);
                 break;
             case 6:
-                StarsController.lambda$buyGiveaway$60((n15) obj6, (kw) obj3, (Utilities.Callback2) obj5, (Activity) obj2, (TLRPC.TL_inputStorePaymentStarsGiveaway) obj, (List) obj4, tLObject, tL_error);
+                StarsController.opex_lambda$buyGiveaway$60((n15) obj6, (kw) obj3, (Utilities.Callback2) obj5, (Activity) obj2, (TLRPC.TL_inputStorePaymentStarsGiveaway) obj, (List) obj4, tLObject, tL_error);
                 break;
             default:
-                ((UserInfoActivity) obj6).lambda$processDone$7((TLObject) obj5, (TL_account.TL_birthday) obj4, (TLRPC.UserFull) obj3, (int[]) obj2, (ArrayList) obj, tLObject, tL_error);
+                ((UserInfoActivity) obj6).opex_lambda$processDone$7((TLObject) obj5, (TL_account.TL_birthday) obj4, (TLRPC.UserFull) obj3, (int[]) obj2, (ArrayList) obj, tLObject, tL_error);
                 break;
         }
     }

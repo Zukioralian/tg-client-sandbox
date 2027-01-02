@@ -2202,7 +2202,7 @@ public class TwoStepVerificationSetupActivity extends BaseFragment {
             if (floatingButtonIcon != null) {
                 floatingButtonIcon.setColor(Theme.getColor(Theme.key_chats_actionIcon));
             }
-    
+
         } catch (Exception e) {
             FileLog.e(e);
         }
@@ -2227,7 +2227,7 @@ public class TwoStepVerificationSetupActivity extends BaseFragment {
     }
 
 
-        public /* synthetic */ void lambda$animateSuccess$22(Runnable runnable) {
+        public /* synthetic */ void opex_lambda$animateSuccess$22(Runnable runnable) {
         for (CodeNumberField codeNumberField : this.codeFieldContainer.codeField) {
             codeNumberField.animateSuccessProgress(0.0f);
         }
@@ -2235,7 +2235,7 @@ public class TwoStepVerificationSetupActivity extends BaseFragment {
     }
 
 
-        public /* synthetic */ void lambda$processNext$29(String str) {
+        public /* synthetic */ void opex_lambda$processNext$29(String str) {
         TwoStepVerificationSetupActivity twoStepVerificationSetupActivity = new TwoStepVerificationSetupActivity(this.currentAccount, 0, this.currentPassword);
         twoStepVerificationSetupActivity.fromRegistration = this.fromRegistration;
         twoStepVerificationSetupActivity.fragmentsToClose.addAll(this.fragmentsToClose);
@@ -2247,32 +2247,32 @@ public class TwoStepVerificationSetupActivity extends BaseFragment {
 
 
 public static void L(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL_error p1, org.telegram.ui.TwoStepVerificationSetupActivity p2, boolean p3) {
-        p2.lambda$setNewPassword$45(p1, p0, p3);
+        p2.opex_lambda$setNewPassword$45(p1, p0, p3);
     }
 
 
-    public /* synthetic */ void lambda$setNewPassword$45(TLRPC.TL_error tL_error, TLObject tLObject, boolean z) {
+    public /* synthetic */ void opex_lambda$setNewPassword$45(TLRPC.TL_error tL_error, TLObject tLObject, boolean z) {
         if (tL_error == null) {
             TL_account.Password password = (TL_account.Password) tLObject;
             this.currentPassword = password;
             TwoStepVerificationActivity.initPasswordNewAlgo(password);
             setNewPassword(z);
-            NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.didSetOrRemoveTwoStepPassword, this.currentPassword);
+            NotificationCenter.getInstance(this.currentAccount).opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.didSetOrRemoveTwoStepPassword, this.currentPassword);
         }
     }
 
 
-    public /* synthetic */ void lambda$setNewPassword$49(boolean z, byte[] bArr, String str, TL_account.passwordInputSettings passwordinputsettings, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$setNewPassword$49(boolean z, byte[] bArr, String str, TL_account.passwordInputSettings passwordinputsettings, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new ps0(str, tLObject, tL_error, passwordinputsettings, this, z, bArr));
     }
 
 
 public static void Y(org.telegram.ui.TwoStepVerificationSetupActivity p0, org.telegram.tgnet.TLObject p1, boolean p2, java.lang.String p3, org.telegram.tgnet.tl.TL_account.passwordInputSettings p4) {
-        p0.lambda$setNewPassword$50(p1, p2, p3, p4);
+        p0.opex_lambda$setNewPassword$50(p1, p2, p3, p4);
     }
 
 
-    public /* synthetic */ void lambda$setNewPassword$50(TLObject tLObject, boolean z, String str, TL_account.passwordInputSettings passwordinputsettings) {
+    public /* synthetic */ void opex_lambda$setNewPassword$50(TLObject tLObject, boolean z, String str, TL_account.passwordInputSettings passwordinputsettings) {
         byte[] bArr;
         byte[] bArr2;
         byte[] bArr3;
@@ -2342,11 +2342,11 @@ public static void Y(org.telegram.ui.TwoStepVerificationSetupActivity p0, org.te
 
 
 public static void a0(org.telegram.ui.TwoStepVerificationSetupActivity p0, byte[] p1, org.telegram.ui.ActionBar.AlertDialog p2, int p3) {
-        p0.lambda$setNewPassword$47(p1, p2, p3);
+        p0.opex_lambda$setNewPassword$47(p1, p2, p3);
     }
 
 
-    public /* synthetic */ void lambda$setNewPassword$47(byte[] bArr, AlertDialog alertDialog, int i) {
+    public /* synthetic */ void opex_lambda$setNewPassword$47(byte[] bArr, AlertDialog alertDialog, int i) {
         int size = this.fragmentsToClose.size();
         for (int i2 = 0; i2 < size; i2++) {
             this.fragmentsToClose.get(i2).removeSelfFromStack();
@@ -2364,7 +2364,7 @@ public static void a0(org.telegram.ui.TwoStepVerificationSetupActivity p0, byte[
         twoStepVerificationActivity.setCurrentPasswordParams(password2, bArr, this.currentSecretId, this.currentSecret);
         twoStepVerificationActivity.setBlockingAlert(this.otherwiseReloginDays);
         presentFragment(twoStepVerificationActivity, true);
-        NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.didSetOrRemoveTwoStepPassword, this.currentPassword);
+        NotificationCenter.getInstance(this.currentAccount).opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.didSetOrRemoveTwoStepPassword, this.currentPassword);
         Runnable runnable = this.openedSettings;
         if (runnable != null) {
             AndroidUtilities.runOnUIThread(runnable);
@@ -2373,7 +2373,7 @@ public static void a0(org.telegram.ui.TwoStepVerificationSetupActivity p0, byte[
     }
 
 
-    public /* synthetic */ void lambda$setNewPassword$46(boolean z, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$setNewPassword$46(boolean z, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new u04((Object) this, (Object) tL_error, (Object) tLObject, z, (byte) 8));
     }
 
@@ -2381,14 +2381,14 @@ public static void a0(org.telegram.ui.TwoStepVerificationSetupActivity p0, byte[
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$createView$19(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public static /* synthetic */ void opex_lambda$createView$19(TLObject tLObject, TLRPC.TL_error tL_error) {
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$setNewPassword$48(TLRPC.TL_error tL_error, boolean z, TLObject tLObject, byte[] bArr, String str, TL_account.passwordInputSettings passwordinputsettings) {
+    public /* synthetic */ void opex_lambda$setNewPassword$48(TLRPC.TL_error tL_error, boolean z, TLObject tLObject, byte[] bArr, String str, TL_account.passwordInputSettings passwordinputsettings) {
         TL_account.Password password;
         byte b = 8;
         if (tL_error != null && "SRP_ID_INVALID".equals(tL_error.text)) {
@@ -2414,7 +2414,7 @@ public static void a0(org.telegram.ui.TwoStepVerificationSetupActivity p0, byte[
                     return;
                 }
             }
-            NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.twoStepPasswordChanged, new Object[0]);
+            NotificationCenter.getInstance(this.currentAccount).opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.twoStepPasswordChanged, new Object[0]);
             int size = this.fragmentsToClose.size();
             for (int i = 0; i < size; i++) {
                 this.fragmentsToClose.get(i).removeSelfFromStack();
@@ -2426,7 +2426,7 @@ public static void a0(org.telegram.ui.TwoStepVerificationSetupActivity p0, byte[
             TLRPC.SecurePasswordKdfAlgo securePasswordKdfAlgo = password2.new_secure_algo;
             byte[] bArr2 = password2.secure_random;
             String str2 = this.email;
-            notificationCenter.lambda$postNotificationNameOnUIThread$1(i2, bArr, passwordKdfAlgo, securePasswordKdfAlgo, bArr2, str2, this.hint, str2, this.firstPassword);
+            notificationCenter.opex_lambda$postNotificationNameOnUIThread$1(i2, bArr, passwordKdfAlgo, securePasswordKdfAlgo, bArr2, str2, this.hint, str2, this.firstPassword);
             TL_account.Password password3 = this.currentPassword;
             password3.email_unconfirmed_pattern = this.email;
             TwoStepVerificationSetupActivity twoStepVerificationSetupActivity = new TwoStepVerificationSetupActivity(5, password3);
@@ -2444,8 +2444,8 @@ public static void a0(org.telegram.ui.TwoStepVerificationSetupActivity p0, byte[
                 for (int i3 = 0; i3 < size2; i3++) {
                     this.fragmentsToClose.get(i3).removeSelfFromStack();
                 }
-                NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.didRemoveTwoStepPassword, new Object[0]);
-                NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.didSetOrRemoveTwoStepPassword, new Object[0]);
+                NotificationCenter.getInstance(this.currentAccount).opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.didRemoveTwoStepPassword, new Object[0]);
+                NotificationCenter.getInstance(this.currentAccount).opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.didSetOrRemoveTwoStepPassword, new Object[0]);
                 finishFragment();
                 return;
             }
@@ -2477,7 +2477,7 @@ public static void a0(org.telegram.ui.TwoStepVerificationSetupActivity p0, byte[
                     password4.has_recovery = !TextUtils.isEmpty(password4.email_unconfirmed_pattern);
                 }
                 if (this.closeAfterSet) {
-                    NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.twoStepPasswordChanged, new Object[0]);
+                    NotificationCenter.getInstance(this.currentAccount).opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.twoStepPasswordChanged, new Object[0]);
                 }
                 TwoStepVerificationSetupActivity twoStepVerificationSetupActivity2 = new TwoStepVerificationSetupActivity(7, this.currentPassword);
                 twoStepVerificationSetupActivity2.fromRegistration = this.fromRegistration;
@@ -2485,7 +2485,7 @@ public static void a0(org.telegram.ui.TwoStepVerificationSetupActivity p0, byte[
                 twoStepVerificationSetupActivity2.closeAfterSet = this.closeAfterSet;
                 twoStepVerificationSetupActivity2.setBlockingAlert(this.otherwiseReloginDays);
                 presentFragment(twoStepVerificationSetupActivity2, true);
-                NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.didSetOrRemoveTwoStepPassword, this.currentPassword);
+                NotificationCenter.getInstance(this.currentAccount).opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.didSetOrRemoveTwoStepPassword, this.currentPassword);
             }
         }
     }

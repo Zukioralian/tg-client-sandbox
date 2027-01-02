@@ -591,7 +591,7 @@ public class GiftOfferSheet extends BottomSheet {
         }, 50);
     }
 
-    public void lambda$show$5() {
+    public void opex_lambda$show$5() {
         starsCountEditField.requestFocus();
         AndroidUtilities.showKeyboard(starsCountEditField);
     }
@@ -840,28 +840,28 @@ public class GiftOfferSheet extends BottomSheet {
     }
 
 
-        public static /* synthetic */ void lambda$openOfferAcceptAlert$10(int i, BaseFragment baseFragment, Browser.Progress progress, AlertDialog alertDialog, TLRPC.Updates updates, TLRPC.TL_error tL_error) {
+        public static /* synthetic */ void opex_lambda$openOfferAcceptAlert$10(int i, BaseFragment baseFragment, Browser.Progress progress, AlertDialog alertDialog, TLRPC.Updates updates, TLRPC.TL_error tL_error) {
         if (updates != null && tL_error == null) {
-            MessagesController.getInstance(i).lambda$processUpdates$396(updates, false);
+            MessagesController.getInstance(i).opex_lambda$processUpdates$396(updates, false);
         }
         AndroidUtilities.runOnUIThread(new ui1((Object) baseFragment, (Object) tL_error, (Object) progress, (Object) alertDialog, (byte) 6));
     }
 
 
-        public /* synthetic */ void lambda$openConfirmAlert$7(Browser.Progress progress, AlertDialog alertDialog, TLRPC.Updates updates, TLRPC.TL_error tL_error) {
+        public /* synthetic */ void opex_lambda$openConfirmAlert$7(Browser.Progress progress, AlertDialog alertDialog, TLRPC.Updates updates, TLRPC.TL_error tL_error) {
         if (updates != null && tL_error == null) {
-            MessagesController.getInstance(this.currentAccount).lambda$processUpdates$396(updates, false);
+            MessagesController.getInstance(this.currentAccount).opex_lambda$processUpdates$396(updates, false);
         }
         AndroidUtilities.runOnUIThread(new o20((Object) this, (Object) progress, (Object) alertDialog, (Object) updates, tL_error, (byte) 16));
     }
 
 
 public static void s0(org.telegram.ui.Stars.GiftOfferSheet p0) {
-        p0.lambda$show$5();
+        p0.opex_lambda$show$5();
     }
 
 
-    public void lambda$openConfirmAlert$6(Browser.Progress progress, AlertDialog alertDialog, TLRPC.Updates updates, TLRPC.TL_error error) {
+    public void opex_lambda$openConfirmAlert$6(Browser.Progress progress, AlertDialog alertDialog, TLRPC.Updates updates, TLRPC.TL_error error) {
         if (closeParentSheet != null) {
             closeParentSheet.run();
         }
@@ -881,26 +881,26 @@ public static void s0(org.telegram.ui.Stars.GiftOfferSheet p0) {
         }
     }
 public static void l0(org.telegram.ui.Stars.GiftOfferSheet p0, org.telegram.messenger.browser.Browser.Progress p1, org.telegram.ui.ActionBar.AlertDialog p2, org.telegram.tgnet.TLRPC.Updates p3, org.telegram.tgnet.TLRPC.TL_error p4) {
-        p0.lambda$openConfirmAlert$6(p1, p2, p3, p4);
+        p0.opex_lambda$openConfirmAlert$6(p1, p2, p3, p4);
     }
 
 
 public static void o0(org.telegram.ui.Stars.GiftOfferSheet p0, int p1) {
-        p0.lambda$showDurations$4(p1);
+        p0.opex_lambda$showDurations$4(p1);
     }
 
 
-    public /* synthetic */ void lambda$showDurations$4(int i) {
+    public /* synthetic */ void opex_lambda$showDurations$4(int i) {
         setSelectedDuration(i, true);
     }
 
 
 public static void n0(org.telegram.ui.ActionBar.BaseFragment p0, org.telegram.tgnet.TLRPC.TL_error p1, org.telegram.messenger.browser.Browser.Progress p2, org.telegram.ui.ActionBar.AlertDialog p3) {
-        org.telegram.ui.Stars.GiftOfferSheet.lambda$openOfferAcceptAlert$9(p0, p1, p2, p3);
+        org.telegram.ui.Stars.GiftOfferSheet.opex_lambda$openOfferAcceptAlert$9(p0, p1, p2, p3);
     }
 
 
-    public static /* synthetic */ void lambda$openOfferAcceptAlert$9(BaseFragment baseFragment, TLRPC.TL_error tL_error, Browser.Progress progress, AlertDialog alertDialog) {
+    public static /* synthetic */ void opex_lambda$openOfferAcceptAlert$9(BaseFragment baseFragment, TLRPC.TL_error tL_error, Browser.Progress progress, AlertDialog alertDialog) {
         if (baseFragment != null && tL_error != null) {
             BulletinFactory.of(baseFragment).showForError(tL_error);
         }
@@ -913,14 +913,14 @@ public static void n0(org.telegram.ui.ActionBar.BaseFragment p0, org.telegram.tg
 
 
 public static void u0(org.telegram.ui.Stars.GiftOfferSheet p0, android.view.View p1) {
-        p0.lambda$new$1(p1);
+        p0.opex_lambda$new$1(p1);
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$new$1(View view) {
+    public /* synthetic */ void opex_lambda$new$1(View view) {
         showDurations(this.durationValue);
     }
 }

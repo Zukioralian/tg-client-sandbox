@@ -36,25 +36,25 @@ public final /* synthetic */ class tf0 implements Predicate {
 
     @Override // java.util.function.Predicate
     public final boolean test(Object obj) {
-        boolean lambda$applyChatLinkMessageMaybe$281;
-        boolean lambda$updateParticipantMessageCounts$5;
-        boolean lambda$performDelete$20;
-        boolean lambda$fillItems$31;
+        boolean opex_lambda$applyChatLinkMessageMaybe$281;
+        boolean opex_lambda$updateParticipantMessageCounts$5;
+        boolean opex_lambda$performDelete$20;
+        boolean opex_lambda$fillItems$31;
         byte b = this.a;
         Object obj2 = this.b;
         switch (b) {
             case 0:
-                lambda$applyChatLinkMessageMaybe$281 = ((ChatActivity) obj2).lambda$applyChatLinkMessageMaybe$281((TLRPC.MessageEntity) obj);
-                return lambda$applyChatLinkMessageMaybe$281;
+                opex_lambda$applyChatLinkMessageMaybe$281 = ((ChatActivity) obj2).opex_lambda$applyChatLinkMessageMaybe$281((TLRPC.MessageEntity) obj);
+                return opex_lambda$applyChatLinkMessageMaybe$281;
             case 1:
-                lambda$updateParticipantMessageCounts$5 = DeleteMessagesBottomSheet.z0((TLRPC.InputPeer) obj2, (MessageObject) obj);
-                return lambda$updateParticipantMessageCounts$5;
+                opex_lambda$updateParticipantMessageCounts$5 = DeleteMessagesBottomSheet.z0((TLRPC.InputPeer) obj2, (MessageObject) obj);
+                return opex_lambda$updateParticipantMessageCounts$5;
             case 2:
-                lambda$performDelete$20 = DeleteMessagesBottomSheet.lambda$performDelete$20((TLObject) obj2, (MessageObject) obj);
-                return lambda$performDelete$20;
+                opex_lambda$performDelete$20 = DeleteMessagesBottomSheet.opex_lambda$performDelete$20((TLObject) obj2, (MessageObject) obj);
+                return opex_lambda$performDelete$20;
             default:
-                lambda$fillItems$31 = ((GiftSheet) obj2).lambda$fillItems$31((TL_stars.StarGift) obj);
-                return lambda$fillItems$31;
+                opex_lambda$fillItems$31 = ((GiftSheet) obj2).opex_lambda$fillItems$31((TL_stars.StarGift) obj);
+                return opex_lambda$fillItems$31;
         }
     }
 }

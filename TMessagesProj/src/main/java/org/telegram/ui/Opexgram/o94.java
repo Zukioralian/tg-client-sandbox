@@ -96,7 +96,7 @@ public abstract class o94 {
 
     public static void e(long j, ArrayList arrayList, boolean z, int i) {
         File c2;
-        int i2;
+        int i2 = 0;
         if (z || arrayList == null || arrayList.isEmpty() || !p74.L() || !p74.B() || DialogObject.isEncryptedDialog(j)) {
             return;
         }

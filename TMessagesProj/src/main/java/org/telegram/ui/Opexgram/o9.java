@@ -30,16 +30,16 @@ public final /* synthetic */ class o9 implements Runnable {
                 AndroidUtilities.queueBitmapRecycling(arrayList);
                 break;
             case 3:
-                DispatchQueuePoolBackground.lambda$finishCollectUpdateRunnables$3(arrayList);
+                DispatchQueuePoolBackground.opex_lambda$finishCollectUpdateRunnables$3(arrayList);
                 break;
             case 4:
-                DispatchQueuePoolBackground.lambda$finishCollectUpdateRunnables$2(arrayList);
+                DispatchQueuePoolBackground.opex_lambda$finishCollectUpdateRunnables$2(arrayList);
                 break;
             case 5:
-                MessagesStorage.lambda$updateWidgets$186(arrayList);
+                MessagesStorage.opex_lambda$updateWidgets$186(arrayList);
                 break;
             case 6:
-                MessagesStorage.lambda$getWallpapers$97(arrayList);
+                MessagesStorage.opex_lambda$getWallpapers$97(arrayList);
                 break;
             default:
                 PaintTypeface.f(arrayList);

@@ -20,7 +20,7 @@ public final /* synthetic */ class lt2 implements Utilities.Callback {
         LaunchActivity launchActivity = this.b;
         switch (b) {
             case 0:
-                launchActivity.lambda$processAttachedMenuBotFromShortcut$126((TLRPC.User) obj);
+                launchActivity.opex_lambda$processAttachedMenuBotFromShortcut$126((TLRPC.User) obj);
                 break;
             default:
                 launchActivity.onPowerSaver(((Boolean) obj).booleanValue());

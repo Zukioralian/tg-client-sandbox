@@ -385,7 +385,7 @@ public class WalletDiamondView extends FrameLayout {
             if (!lottieView.isPlaying()) {
                 lottieView.setProgress(0);
                 lottieView.playAnimation();
-            }   
+            }
             return;
         }
         // Add/delete impulses oppose each other and decay back to the idle spin.
@@ -671,14 +671,14 @@ public class WalletDiamondView extends FrameLayout {
 
 
 public static void f(org.telegram.ui.Wallet.WalletDiamondView p0, org.telegram.ui.Opexgram.im1 p1, boolean p2, float p3, float p4) {
-        p0.lambda$animateDragScale$3(p1, p2, p3, p4);
+        p0.opex_lambda$animateDragScale$3(p1, p2, p3, p4);
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$animateDragScale$3(im1 im1Var, boolean z, float f, float f2) {
+    public /* synthetic */ void opex_lambda$animateDragScale$3(im1 im1Var, boolean z, float f, float f2) {
         if (z || f > 1.001f || this.renderer == null) {
             return;
         }

@@ -19,94 +19,94 @@ public final /* synthetic */ class nf0 implements Runnable {
         ChatActivity chatActivity = this.b;
         switch (b) {
             case 0:
-                chatActivity.lambda$didReceivedNotification4$209();
+                chatActivity.opex_lambda$didReceivedNotification4$209();
                 break;
             case 1:
-                chatActivity.lambda$updateMessagesVisiblePart$179();
+                chatActivity.opex_lambda$updateMessagesVisiblePart$179();
                 break;
             case 2:
-                chatActivity.lambda$didReceivedNotification6$221();
+                chatActivity.opex_lambda$didReceivedNotification6$221();
                 break;
             case 3:
-                chatActivity.lambda$updateTopPanel$270();
+                chatActivity.opex_lambda$updateTopPanel$270();
                 break;
             case 4:
-                chatActivity.lambda$updateTopPanel$271();
+                chatActivity.opex_lambda$updateTopPanel$271();
                 break;
             case 5:
-                chatActivity.lambda$onPause$280();
+                chatActivity.opex_lambda$onPause$280();
                 break;
             case 6:
-                chatActivity.lambda$createView$72();
+                chatActivity.opex_lambda$createView$72();
                 break;
             case 7:
-                chatActivity.lambda$createView$69();
+                chatActivity.opex_lambda$createView$69();
                 break;
             case 8:
-                chatActivity.lambda$updateBottomOverlay$254();
+                chatActivity.opex_lambda$updateBottomOverlay$254();
                 break;
             case 9:
-                chatActivity.lambda$onSideControlButtonOnLongClick$528();
+                chatActivity.opex_lambda$onSideControlButtonOnLongClick$528();
                 break;
             case 10:
-                chatActivity.lambda$onSideControlButtonOnLongClick$529();
+                chatActivity.opex_lambda$onSideControlButtonOnLongClick$529();
                 break;
             case 11:
-                chatActivity.lambda$onSideControlButtonOnLongClick$530();
+                chatActivity.opex_lambda$onSideControlButtonOnLongClick$530();
                 break;
             case 12:
-                chatActivity.lambda$showChannelMembershipMenu$185();
+                chatActivity.opex_lambda$showChannelMembershipMenu$185();
                 break;
             case 13:
-                chatActivity.lambda$showChannelMembershipMenu$186();
+                chatActivity.opex_lambda$showChannelMembershipMenu$186();
                 break;
             case 14:
-                chatActivity.lambda$showChannelMembershipMenu$188();
+                chatActivity.opex_lambda$showChannelMembershipMenu$188();
                 break;
             case 15:
-                chatActivity.lambda$checkSecretMessageForLocation$232();
+                chatActivity.opex_lambda$checkSecretMessageForLocation$232();
                 break;
             case 16:
-                chatActivity.lambda$updateBottomOverlay$257();
+                chatActivity.opex_lambda$updateBottomOverlay$257();
                 break;
             case 17:
-                chatActivity.lambda$checkThemeEmoticonOrWallpaper$444();
+                chatActivity.opex_lambda$checkThemeEmoticonOrWallpaper$444();
                 break;
             case Maneuver.TYPE_ON_RAMP_SHARP_RIGHT /* 18 */:
                 chatActivity.checkInsets();
                 break;
             case Maneuver.TYPE_ON_RAMP_U_TURN_LEFT /* 19 */:
-                chatActivity.lambda$checkListViewPaddings$277();
+                chatActivity.opex_lambda$checkListViewPaddings$277();
                 break;
             case 20:
-                chatActivity.lambda$new$0();
+                chatActivity.opex_lambda$new$0();
                 break;
             case 21:
-                chatActivity.lambda$forwardMessages$169();
+                chatActivity.opex_lambda$forwardMessages$169();
                 break;
             case 22:
-                chatActivity.lambda$sendMedia$417();
+                chatActivity.opex_lambda$sendMedia$417();
                 break;
             case 23:
-                chatActivity.lambda$new$7();
+                chatActivity.opex_lambda$new$7();
                 break;
             case Maneuver.TYPE_OFF_RAMP_NORMAL_RIGHT /* 24 */:
-                chatActivity.lambda$createDeleteMessagesAlert$283();
+                chatActivity.opex_lambda$createDeleteMessagesAlert$283();
                 break;
             case Maneuver.TYPE_FORK_LEFT /* 25 */:
-                chatActivity.lambda$createDeleteMessagesAlert$284();
+                chatActivity.opex_lambda$createDeleteMessagesAlert$284();
                 break;
             case Maneuver.TYPE_FORK_RIGHT /* 26 */:
-                chatActivity.lambda$new$8();
+                chatActivity.opex_lambda$new$8();
                 break;
             case Maneuver.TYPE_MERGE_LEFT /* 27 */:
-                chatActivity.lambda$didSelectDialogs$406();
+                chatActivity.opex_lambda$didSelectDialogs$406();
                 break;
             case Maneuver.TYPE_MERGE_RIGHT /* 28 */:
-                chatActivity.lambda$didReceivedNotification_messagesDidLoad$204();
+                chatActivity.opex_lambda$didReceivedNotification_messagesDidLoad$204();
                 break;
             default:
-                chatActivity.lambda$new$9();
+                chatActivity.opex_lambda$new$9();
                 break;
         }
     }

@@ -1232,12 +1232,12 @@ public class SavedMessagesController {
     }
 
 
-        public static /* synthetic */ int lambda$updatePinnedOrder$4(SavedDialog savedDialog, SavedDialog savedDialog2) {
+        public static /* synthetic */ int opex_lambda$updatePinnedOrder$4(SavedDialog savedDialog, SavedDialog savedDialog2) {
         return savedDialog2.getDate() - savedDialog.getDate();
     }
 
 
-        public /* synthetic */ void lambda$updateDialogsLastMessage$9(org.telegram.messenger.MessagesStorage r20, java.util.ArrayList r21, long r22) {
+        public /* synthetic */ void opex_lambda$updateDialogsLastMessage$9(org.telegram.messenger.MessagesStorage r20, java.util.ArrayList r21, long r22) {
         /*
             Method dump skipped, instructions count: 239
             To view this dump add '--comments-level debug' option
@@ -1246,7 +1246,7 @@ public class SavedMessagesController {
     }
 
 
-        public /* synthetic */ void lambda$loadCache$7(org.telegram.messenger.MessagesStorage r36, long r37, java.lang.Runnable r39) {
+        public /* synthetic */ void opex_lambda$loadCache$7(org.telegram.messenger.MessagesStorage r36, long r37, java.lang.Runnable r39) {
         /*
             Method dump skipped, instructions count: 458
             To view this dump add '--comments-level debug' option
@@ -1255,7 +1255,7 @@ public class SavedMessagesController {
     }
 
 
-        public /* synthetic */ void lambda$hasSavedMessages$14(TLObject tLObject, long j) {
+        public /* synthetic */ void opex_lambda$hasSavedMessages$14(TLObject tLObject, long j) {
         if (tLObject instanceof TLRPC.messages_Messages) {
             TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
             int size = messages_messages.messages.size();
@@ -1288,22 +1288,22 @@ public class SavedMessagesController {
     }
 
 
-        public static /* synthetic */ int lambda$updatePinnedOrder$5(SavedDialog savedDialog, SavedDialog savedDialog2) {
+        public static /* synthetic */ int opex_lambda$updatePinnedOrder$5(SavedDialog savedDialog, SavedDialog savedDialog2) {
         return savedDialog.pinnedOrder - savedDialog2.pinnedOrder;
     }
 
 
-        public /* synthetic */ void lambda$hasSavedMessages$15(long j, TLObject tLObject, TLRPC.TL_error tL_error) {
+        public /* synthetic */ void opex_lambda$hasSavedMessages$15(long j, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new dt3((Object) this, (Object) tLObject, j, (byte) 14));
     }
 
 
 public static void g(java.util.ArrayList p0, org.telegram.messenger.SavedMessagesController p1, org.telegram.tgnet.TLObject p2, org.telegram.tgnet.TLRPC.TL_error p3) {
-        p1.lambda$loadDialogs$2(p2, p0, p3);
+        p1.opex_lambda$loadDialogs$2(p2, p0, p3);
     }
 
 
-    public /* synthetic */ void lambda$loadDialogs$2(TLObject tLObject, ArrayList arrayList, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$loadDialogs$2(TLObject tLObject, ArrayList arrayList, TLRPC.TL_error tL_error) {
         boolean z = this.unsupported;
         if (tLObject instanceof TLRPC.TL_messages_savedDialogs) {
             this.dialogsLoaded = true;

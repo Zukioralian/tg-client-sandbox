@@ -885,7 +885,7 @@ public class AboutLinkCell extends FrameLayout implements Theme.Colorable {
     }
 
 
-        public /* synthetic */ void lambda$updateCollapse$1(AtomicReference atomicReference, float f, float f2, SpringInterpolator springInterpolator, ValueAnimator valueAnimator) {
+        public /* synthetic */ void opex_lambda$updateCollapse$1(AtomicReference atomicReference, float f, float f2, SpringInterpolator springInterpolator, ValueAnimator valueAnimator) {
         Float f3 = (Float) valueAnimator.getAnimatedValue();
         float floatValue = (f3.floatValue() - ((Float) atomicReference.getAndSet(f3)).floatValue()) * 1000.0f * 8.0f;
         this.rawCollapseT = AndroidUtilities.lerp(f, f2, ((Float) valueAnimator.getAnimatedValue()).floatValue());
@@ -901,7 +901,7 @@ public class AboutLinkCell extends FrameLayout implements Theme.Colorable {
     }
 
 
-        public /* synthetic */ void lambda$new$0(View view) {
+        public /* synthetic */ void opex_lambda$new$0(View view) {
         updateCollapse(true, true);
     }
 }

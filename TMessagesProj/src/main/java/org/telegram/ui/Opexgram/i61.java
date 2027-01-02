@@ -12,8 +12,11 @@ public abstract class i61 {
     }
 
     public static void c(KeyGenerator keyGenerator, KeyGenParameterSpec keyGenParameterSpec) {
+        try {
         keyGenerator.init(keyGenParameterSpec);
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public static void d(KeyGenParameterSpec.Builder builder) {
         builder.setBlockModes("CBC");

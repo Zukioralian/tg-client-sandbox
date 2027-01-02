@@ -2443,11 +2443,11 @@ public class ContentPreviewViewer {
 
 
 public static void o(org.telegram.ui.ContentPreviewViewer p0, org.telegram.ui.ActionBar.BaseFragment p1, java.lang.Long p2) {
-        p0.lambda$addVoteOptions$1(p1, p2);
+        p0.opex_lambda$addVoteOptions$1(p1, p2);
     }
 
 
-    public /* synthetic */ void lambda$addVoteOptions$1(BaseFragment baseFragment, Long l) {
+    public /* synthetic */ void opex_lambda$addVoteOptions$1(BaseFragment baseFragment, Long l) {
         Bundle bundle = new Bundle();
         if (l.longValue() >= 0) {
             bundle.putLong("user_id", l.longValue());
@@ -2459,7 +2459,7 @@ public static void o(org.telegram.ui.ContentPreviewViewer p0, org.telegram.ui.Ac
     }
 
 
-        public /* synthetic */ void lambda$getMyStickersRemote$16(TLRPC.TL_error tL_error, TLObject tLObject, List list, TLRPC.TL_messages_getMyStickers tL_messages_getMyStickers) {
+        public /* synthetic */ void opex_lambda$getMyStickersRemote$16(TLRPC.TL_error tL_error, TLObject tLObject, List list, TLRPC.TL_messages_getMyStickers tL_messages_getMyStickers) {
         if (tL_error == null && (tLObject instanceof TLRPC.TL_messages_myStickers)) {
             TLRPC.TL_messages_myStickers tL_messages_myStickers = (TLRPC.TL_messages_myStickers) tLObject;
             ArrayList<TLRPC.StickerSetCovered> arrayList = tL_messages_myStickers.sets;
@@ -2487,7 +2487,7 @@ public static void o(org.telegram.ui.ContentPreviewViewer p0, org.telegram.ui.Ac
     }
 
 
-        public /* synthetic */ void lambda$onInterceptTouchEvent$10(RecyclerListView recyclerListView, int i, Theme.ResourcesProvider resourcesProvider) {
+        public /* synthetic */ void opex_lambda$onInterceptTouchEvent$10(RecyclerListView recyclerListView, int i, Theme.ResourcesProvider resourcesProvider) {
         TLRPC.Document document;
         if (this.openPreviewRunnable != null) {
             recyclerListView.setOnItemClickListener((RecyclerListView.OnItemClickListener) null);
@@ -2566,22 +2566,22 @@ public static void o(org.telegram.ui.ContentPreviewViewer p0, org.telegram.ui.Ac
     }
 
 
-        public static /* synthetic */ void lambda$addVoteOptions$0(ActionBarPopupWindow.ActionBarPopupWindowLayout actionBarPopupWindowLayout) {
+        public static /* synthetic */ void opex_lambda$addVoteOptions$0(ActionBarPopupWindow.ActionBarPopupWindowLayout actionBarPopupWindowLayout) {
         actionBarPopupWindowLayout.getSwipeBack().closeForeground();
     }
 
 
-    public /* synthetic */ void lambda$getMyStickersRemote$17(List list, TLRPC.TL_messages_getMyStickers tL_messages_getMyStickers, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$getMyStickersRemote$17(List list, TLRPC.TL_messages_getMyStickers tL_messages_getMyStickers, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new o20(list, tLObject, tL_error, tL_messages_getMyStickers, this));
     }
 
 
 public static void d(org.telegram.ui.Components.RecyclerListView p0, java.lang.Object p1) {
-        org.telegram.ui.ContentPreviewViewer.lambda$onTouch$9(p0, p1);
+        org.telegram.ui.ContentPreviewViewer.opex_lambda$onTouch$9(p0, p1);
     }
 
 
-    public static /* synthetic */ void lambda$onTouch$9(RecyclerListView recyclerListView, Object obj) {
+    public static /* synthetic */ void opex_lambda$onTouch$9(RecyclerListView recyclerListView, Object obj) {
         if (recyclerListView != null) {
             recyclerListView.setOnItemClickListener((RecyclerListView.OnItemClickListener) obj);
         }

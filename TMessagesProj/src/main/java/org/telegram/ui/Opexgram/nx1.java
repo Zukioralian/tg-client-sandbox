@@ -40,7 +40,7 @@ public final /* synthetic */ class nx1 implements Runnable {
                         }
                     }
                 }
-                try {
+                try { if (false) OpexgramThrow.declare(qx1.class);
                     int i2 = M.b;
                     if (!(i2 == 5)) {
                         if (!(i2 == 3)) {

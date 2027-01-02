@@ -384,7 +384,7 @@ public class AvatarPreviewPagerIndicator extends View implements ProfileGalleryV
     }
 
 
-    public /* synthetic */ void lambda$new$0(ValueAnimator valueAnimator) {
+    public /* synthetic */ void opex_lambda$new$0(ValueAnimator valueAnimator) {
         float[] fArr = this.animatorValues;
         float animatedFraction = valueAnimator.getAnimatedFraction();
         this.currentAnimationValue = animatedFraction;

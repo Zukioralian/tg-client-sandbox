@@ -96,7 +96,7 @@ public final /* synthetic */ class y9 implements AlertDialog.OnButtonClickListen
 
     @Override // org.telegram.ui.MultiLayoutTypingAnimator.Renderer
     public final void draw(Canvas canvas) {
-        ((RichMessageLayout.Text) this.c).lambda$drawFade$1((View) this.d, this.b, canvas);
+        ((RichMessageLayout.Text) this.c).opex_lambda$drawFade$1((View) this.d, this.b, canvas);
     }
 
     public final void onClick(AlertDialog alertDialog, int i) {

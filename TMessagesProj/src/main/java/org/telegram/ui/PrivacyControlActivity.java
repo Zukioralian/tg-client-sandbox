@@ -2530,15 +2530,15 @@ public class PrivacyControlActivity extends BaseFragment implements Notification
 
 
 public static void F() {
-        org.telegram.ui.PrivacyControlActivity.lambda$createView$4();
+        org.telegram.ui.PrivacyControlActivity.opex_lambda$createView$4();
     }
 
 
-    public static /* synthetic */ void lambda$createView$4() {
+    public static /* synthetic */ void opex_lambda$createView$4() {
     }
 
 
-        public /* synthetic */ void lambda$applyCurrentPrivacySettings$16(TLRPC.TL_error tL_error, boolean[] zArr, TLRPC.GlobalPrivacySettings globalPrivacySettings, TL_account.setGlobalPrivacySettings setglobalprivacysettings) {
+        public /* synthetic */ void opex_lambda$applyCurrentPrivacySettings$16(TLRPC.TL_error tL_error, boolean[] zArr, TLRPC.GlobalPrivacySettings globalPrivacySettings, TL_account.setGlobalPrivacySettings setglobalprivacysettings) {
         if (tL_error != null) {
             showErrorAlert();
             return;
@@ -2562,16 +2562,16 @@ public static void F() {
         if (zArr[0]) {
             finished();
         }
-        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.privacyRulesUpdated, new Object[0]);
+        getNotificationCenter().opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.privacyRulesUpdated, new Object[0]);
     }
 
 
-        public /* synthetic */ void lambda$didUploadPhoto$1(TLObject tLObject, TLRPC.TL_error tL_error) {
+        public /* synthetic */ void opex_lambda$didUploadPhoto$1(TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new os4(this, tLObject, (byte) 24));
     }
 
 
-        public /* synthetic */ void lambda$createView$5(DialogInterface dialogInterface) {
+        public /* synthetic */ void opex_lambda$createView$5(DialogInterface dialogInterface) {
         boolean isUploadingImage = this.imageUpdater.isUploadingImage();
         RLottieDrawable rLottieDrawable = this.cameraDrawable;
         if (isUploadingImage) {
@@ -2583,7 +2583,7 @@ public static void F() {
     }
 
 
-        public /* synthetic */ void lambda$applyCurrentPrivacySettings$14(TLRPC.TL_error tL_error, TLObject tLObject, boolean[] zArr) {
+        public /* synthetic */ void opex_lambda$applyCurrentPrivacySettings$14(TLRPC.TL_error tL_error, TLObject tLObject, boolean[] zArr) {
         if (tL_error != null) {
             showErrorAlert();
             return;
@@ -2596,7 +2596,7 @@ public static void F() {
     }
 
 
-        public /* synthetic */ void lambda$applyCurrentPrivacySettings$13(boolean[] zArr) {
+        public /* synthetic */ void opex_lambda$applyCurrentPrivacySettings$13(boolean[] zArr) {
         zArr[0] = true;
         if (zArr[1]) {
             finished();
@@ -2604,14 +2604,14 @@ public static void F() {
     }
 
 
-        public /* synthetic */ void lambda$didUploadPhoto$0(TLObject tLObject) {
+        public /* synthetic */ void opex_lambda$didUploadPhoto$0(TLObject tLObject) {
         if (tLObject != null) {
             TLRPC.TL_photos_photo tL_photos_photo = (TLRPC.TL_photos_photo) tLObject;
             TLRPC.UserFull userFull = getMessagesController().getUserFull(getUserConfig().clientUserId);
             userFull.flags |= TLObject.FLAG_22;
             userFull.fallback_photo = tL_photos_photo.photo;
             getMessagesStorage().updateUserInfo(userFull, true);
-            NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.reloadDialogPhotos, new Object[0]);
+            NotificationCenter.getInstance(this.currentAccount).opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.reloadDialogPhotos, new Object[0]);
             TLRPC.PhotoSize closestPhotoSizeWithSize = FileLoader.getClosestPhotoSizeWithSize(tL_photos_photo.photo.sizes, 100);
             TLRPC.PhotoSize closestPhotoSizeWithSize2 = FileLoader.getClosestPhotoSizeWithSize(tL_photos_photo.photo.sizes, 1000);
             if (closestPhotoSizeWithSize != null && this.avatarForRest != null) {
@@ -2641,17 +2641,17 @@ public static void F() {
     }
 
 
-    public /* synthetic */ void lambda$applyCurrentPrivacySettings$17(boolean[] zArr, TLRPC.GlobalPrivacySettings globalPrivacySettings, TL_account.setGlobalPrivacySettings setglobalprivacysettings, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$applyCurrentPrivacySettings$17(boolean[] zArr, TLRPC.GlobalPrivacySettings globalPrivacySettings, TL_account.setGlobalPrivacySettings setglobalprivacysettings, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new o13((NotificationCenter.NotificationCenterDelegate) this, tL_error, (Object) zArr, (Object) globalPrivacySettings, (Object) setglobalprivacysettings, (byte) 24));
     }
 
 
 public static void w(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL_error p1, org.telegram.ui.PrivacyControlActivity p2, boolean[] p3) {
-        p2.lambda$applyCurrentPrivacySettings$15(p3, p0, p1);
+        p2.opex_lambda$applyCurrentPrivacySettings$15(p3, p0, p1);
     }
 
 
-    public /* synthetic */ void lambda$applyCurrentPrivacySettings$15(boolean[] zArr, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$applyCurrentPrivacySettings$15(boolean[] zArr, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new oh4((Object) this, (Object) tL_error, (Object) tLObject, (Object) zArr, (byte) 11));
     }
 

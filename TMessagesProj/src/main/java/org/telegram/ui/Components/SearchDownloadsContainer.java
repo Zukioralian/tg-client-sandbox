@@ -824,7 +824,7 @@ public class SearchDownloadsContainer extends FrameLayout implements Notificatio
     }
 
 
-        public /* synthetic */ void lambda$checkFilesExist$3() {
+        public /* synthetic */ void opex_lambda$checkFilesExist$3() {
         ArrayList<MessageObject> arrayList = new ArrayList<>();
         ArrayList<MessageObject> arrayList2 = new ArrayList<>();
         ArrayList arrayList3 = new ArrayList();

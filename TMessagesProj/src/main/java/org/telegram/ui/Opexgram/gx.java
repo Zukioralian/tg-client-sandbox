@@ -68,6 +68,7 @@ public final class gx implements rn1 {
     }
 
     public final e51 c() {
+        try {
         String string;
         Context context = this.a;
         PackageInfo packageInfo = context.getPackageManager().getPackageInfo(context.getPackageName(), 132);
@@ -105,5 +106,7 @@ public final class gx implements rn1 {
             }
         }
         return e51Var;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 }

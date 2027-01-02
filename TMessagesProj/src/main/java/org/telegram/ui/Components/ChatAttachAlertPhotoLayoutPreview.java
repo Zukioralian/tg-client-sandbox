@@ -2739,11 +2739,11 @@ public class ChatAttachAlertPhotoLayoutPreview extends ChatAttachAlert.AttachAle
 
 
 public static void c(org.telegram.ui.Components.ChatAttachAlertPhotoLayoutPreview p0) {
-        p0.lambda$onShow$0();
+        p0.opex_lambda$onShow$0();
     }
 
 
-    public /* synthetic */ void lambda$onShow$0() {
+    public /* synthetic */ void opex_lambda$onShow$0() {
         if (this.shown && this.parentAlert.getCurrentAttachLayout() == this && this.parentAlert.getPhotoLayout() != null) {
             this.parentAlert.getPhotoLayout().previewItem.setIcon(R.drawable.ic_ab_back);
             this.parentAlert.getPhotoLayout().previewItem.setText(LocaleController.getString(R.string.Back));

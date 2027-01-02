@@ -19,10 +19,10 @@ public final /* synthetic */ class ci5 implements Runnable {
         RtmpStreamPlayer rtmpStreamPlayer = this.b;
         switch (b) {
             case 0:
-                rtmpStreamPlayer.lambda$schedule$6(runnable);
+                rtmpStreamPlayer.opex_lambda$schedule$6(runnable);
                 break;
             default:
-                rtmpStreamPlayer.lambda$release$5(runnable);
+                rtmpStreamPlayer.opex_lambda$release$5(runnable);
                 break;
         }
     }

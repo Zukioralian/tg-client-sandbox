@@ -46,6 +46,7 @@ public final class fi2 implements s81 {
 
     @Override // j81
     public final int read(byte[] bArr, int i, int i2) {
+        try {
         int i3 = this.e;
         s81 s81Var = this.a;
         if (i3 == 0) {
@@ -92,5 +93,7 @@ public final class fi2 implements s81 {
             this.e -= read2;
         }
         return read2;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 }

@@ -689,7 +689,7 @@ public class ThemeSetUrlActivity extends BaseFragment implements NotificationCen
             if (linkField != null) {
                 ThemeBind.cursorColor(linkField, Theme.key_windowBackgroundWhiteBlackText);
             }
-    
+
         } catch (Exception e) {
             FileLog.e(e);
         }
@@ -726,7 +726,7 @@ public class ThemeSetUrlActivity extends BaseFragment implements NotificationCen
     }
 
 
-        public /* synthetic */ void lambda$saveTheme$10(TLRPC.TL_theme tL_theme) {
+        public /* synthetic */ void opex_lambda$saveTheme$10(TLRPC.TL_theme tL_theme) {
         try {
             this.progressDialog.dismiss();
             this.progressDialog = null;
@@ -738,15 +738,15 @@ public class ThemeSetUrlActivity extends BaseFragment implements NotificationCen
     }
 
 
-        public /* synthetic */ void lambda$saveTheme$12(TL_account.updateTheme updatetheme, TLObject tLObject, TLRPC.TL_error tL_error) {
+        public /* synthetic */ void opex_lambda$saveTheme$12(TL_account.updateTheme updatetheme, TLObject tLObject, TLRPC.TL_error tL_error) {
         if (tLObject instanceof TLRPC.TL_theme) {
             AndroidUtilities.runOnUIThread(new d86(this, (TLRPC.TL_theme) tLObject, (byte) 8));
         } else {
-            AndroidUtilities.runOnUIThread(() -> lambda$saveTheme$11(tL_error, updatetheme));
+            AndroidUtilities.runOnUIThread(() -> opex_lambda$saveTheme$11(tL_error, updatetheme));
         }
     }
 
-    private void lambda$saveTheme$11(TLRPC.TL_error error, TL_account.updateTheme request) {
+    private void opex_lambda$saveTheme$11(TLRPC.TL_error error, TL_account.updateTheme request) {
         try {
             progressDialog.dismiss();
             progressDialog = null;
@@ -757,7 +757,7 @@ public class ThemeSetUrlActivity extends BaseFragment implements NotificationCen
     }
 
 
-        public /* synthetic */ void lambda$createView$3(View view, boolean z) {
+        public /* synthetic */ void opex_lambda$createView$3(View view, boolean z) {
         TextInfoPrivacyCell textInfoPrivacyCell = this.helpInfoCell;
         if (z) {
             textInfoPrivacyCell.setText(AndroidUtilities.replaceTags(LocaleController.getString(R.string.ThemeCreateHelp2)));
@@ -767,11 +767,11 @@ public class ThemeSetUrlActivity extends BaseFragment implements NotificationCen
     }
 
 
-        public /* synthetic */ void lambda$checkUrl$7(String str, TLObject tLObject, TLRPC.TL_error tL_error) {
-        AndroidUtilities.runOnUIThread(() -> lambda$checkUrl$6(str, tL_error));
+        public /* synthetic */ void opex_lambda$checkUrl$7(String str, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(() -> opex_lambda$checkUrl$6(str, tL_error));
     }
 
-    private void lambda$checkUrl$6(String slug, TLRPC.TL_error error) {
+    private void opex_lambda$checkUrl$6(String slug, TLRPC.TL_error error) {
         checkReqId = 0;
         if (lastCheckName == null || !lastCheckName.equals(slug)) return;
         if (error != null && ("THEME_SLUG_INVALID".equals(error.text) || "THEME_SLUG_OCCUPIED".equals(error.text))) {
@@ -784,7 +784,7 @@ public class ThemeSetUrlActivity extends BaseFragment implements NotificationCen
     }
 
 
-        public /* synthetic */ void lambda$checkUrl$8(String str) {
+        public /* synthetic */ void opex_lambda$checkUrl$8(String str) {
         TL_account.createTheme createtheme = new TL_account.createTheme();
         createtheme.slug = str;
         createtheme.title = "";
@@ -793,19 +793,19 @@ public class ThemeSetUrlActivity extends BaseFragment implements NotificationCen
     }
 
 
-    private static boolean lambda$createView$0(View view, MotionEvent motionEvent) {
+    private static boolean opex_lambda$createView$0(View view, MotionEvent motionEvent) {
         return true;
     }
 
     public static boolean h(android.view.View p0, android.view.MotionEvent p1) {
-        return lambda$createView$0(p0, p1);
+        return opex_lambda$createView$0(p0, p1);
     }
 
     public static void n(ThemeSetUrlActivity activity, TLRPC.TL_error error, TL_account.updateTheme request) {
-        activity.lambda$saveTheme$11(error, request);
+        activity.opex_lambda$saveTheme$11(error, request);
     }
 
     public static void f(ThemeSetUrlActivity activity, String slug, TLRPC.TL_error error) {
-        activity.lambda$checkUrl$6(slug, error);
+        activity.opex_lambda$checkUrl$6(slug, error);
     }
 }

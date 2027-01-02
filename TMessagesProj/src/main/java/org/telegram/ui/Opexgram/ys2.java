@@ -27,10 +27,10 @@ public final /* synthetic */ class ys2 implements Runnable {
         ChatActivity chatActivity = this.b;
         switch (b) {
             case 0:
-                LaunchActivity.lambda$runLinkRequest$88(chatActivity, j, chat);
+                LaunchActivity.opex_lambda$runLinkRequest$88(chatActivity, j, chat);
                 break;
             default:
-                StarsIntroActivity.lambda$showSubscriptionSheet$80(chatActivity, j, chat);
+                StarsIntroActivity.opex_lambda$showSubscriptionSheet$80(chatActivity, j, chat);
                 break;
         }
     }

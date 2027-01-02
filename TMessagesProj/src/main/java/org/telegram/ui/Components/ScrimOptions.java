@@ -941,7 +941,7 @@ public class ScrimOptions extends Dialog {
 
 
 
-        public /* synthetic */ void lambda$prepareBlur$6(View view, Bitmap bitmap, Bitmap bitmap2) {
+        public /* synthetic */ void opex_lambda$prepareBlur$6(View view, Bitmap bitmap, Bitmap bitmap2) {
         if (view != null) {
             view.setVisibility(0);
         }
@@ -962,7 +962,7 @@ public class ScrimOptions extends Dialog {
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$animateOpenTo$5(ValueAnimator valueAnimator) {
+    public /* synthetic */ void opex_lambda$animateOpenTo$5(ValueAnimator valueAnimator) {
         float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
         this.openProgress = floatValue;
         this.optionsView.setScaleX(AndroidUtilities.lerp(0.8f, 1.0f, floatValue));

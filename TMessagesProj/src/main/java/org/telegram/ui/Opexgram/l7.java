@@ -30,10 +30,10 @@ public final /* synthetic */ class l7 implements Runnable {
         AffiliateProgramFragment affiliateProgramFragment = this.b;
         switch (b) {
             case 0:
-                affiliateProgramFragment.lambda$createView$0(alertDialog, tLObject, tL_error);
+                affiliateProgramFragment.opex_lambda$createView$0(alertDialog, tLObject, tL_error);
                 break;
             default:
-                affiliateProgramFragment.lambda$end$8(alertDialog, tLObject, tL_error);
+                affiliateProgramFragment.opex_lambda$end$8(alertDialog, tLObject, tL_error);
                 break;
         }
     }

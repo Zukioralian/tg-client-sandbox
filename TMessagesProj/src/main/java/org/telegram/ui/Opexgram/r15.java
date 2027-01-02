@@ -18,19 +18,19 @@ public final /* synthetic */ class r15 implements Utilities.Callback {
         ProfileActivity profileActivity = this.b;
         switch (b) {
             case 0:
-                profileActivity.lambda$loadAccountAge$59((g74) obj);
+                profileActivity.opex_lambda$loadAccountAge$59((g74) obj);
                 break;
             case 1:
-                profileActivity.lambda$setLoadingSpan$132((View) obj);
+                profileActivity.opex_lambda$setLoadingSpan$132((View) obj);
                 break;
             case 2:
-                profileActivity.lambda$createView$23((Boolean) obj);
+                profileActivity.opex_lambda$createView$23((Boolean) obj);
                 break;
             case 3:
-                profileActivity.lambda$updatedPeerColor$121((View) obj);
+                profileActivity.opex_lambda$updatedPeerColor$121((View) obj);
                 break;
             default:
-                profileActivity.lambda$createView$39((TLRPC.InputStickerSet) obj);
+                profileActivity.opex_lambda$createView$39((TLRPC.InputStickerSet) obj);
                 break;
         }
     }

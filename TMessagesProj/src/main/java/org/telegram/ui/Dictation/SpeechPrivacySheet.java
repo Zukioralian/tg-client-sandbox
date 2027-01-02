@@ -402,14 +402,14 @@ public class SpeechPrivacySheet {
 
 
 public static void a(org.telegram.ui.ActionBar.BottomSheet[] p0, android.view.View p1) {
-        org.telegram.ui.Dictation.SpeechPrivacySheet.lambda$show$0(p0, p1);
+        org.telegram.ui.Dictation.SpeechPrivacySheet.opex_lambda$show$0(p0, p1);
     }
 
 
-    public static /* synthetic */ void lambda$show$0(BottomSheet[] bottomSheetArr, View view) {
+    public static /* synthetic */ void opex_lambda$show$0(BottomSheet[] bottomSheetArr, View view) {
         BottomSheet bottomSheet = bottomSheetArr[0];
         if (bottomSheet != null) {
-            bottomSheet.lambda$new$0();
+            bottomSheet.opex_lambda$new$0();
         }
     }
 }

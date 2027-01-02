@@ -27,19 +27,19 @@ public final /* synthetic */ class uo1 implements Runnable {
         Object obj = this.d;
         switch (b) {
             case 0:
-                ((EmojiView) obj).lambda$showStickerBanHint$22(z2, z);
+                ((EmojiView) obj).opex_lambda$showStickerBanHint$22(z2, z);
                 break;
             case 1:
-                ((NativeInstance) obj).lambda$onNetworkStateUpdated$0(z2, z);
+                ((NativeInstance) obj).opex_lambda$onNetworkStateUpdated$0(z2, z);
                 break;
             case 2:
-                ((VideoPlayerHolderBase) obj).lambda$setAudioEnabled$8(z2, z);
+                ((VideoPlayerHolderBase) obj).opex_lambda$setAudioEnabled$8(z2, z);
                 break;
             case 3:
-                ((VoIPService) obj).lambda$createGroupInstance$76(z2, z);
+                ((VoIPService) obj).opex_lambda$createGroupInstance$76(z2, z);
                 break;
             case 4:
-                VoipAudioManager.lambda$isBluetoothAndSpeakerOnAsync$3((Utilities.Callback2) obj, z2, z);
+                VoipAudioManager.opex_lambda$isBluetoothAndSpeakerOnAsync$3((Utilities.Callback2) obj, z2, z);
                 break;
             default:
                 ((by5) ((h07) obj).c).g(z2, z);

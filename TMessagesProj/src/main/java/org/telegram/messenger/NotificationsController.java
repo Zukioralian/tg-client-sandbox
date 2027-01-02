@@ -6596,7 +6596,7 @@ public class NotificationsController extends BaseController implements Notificat
         }
     }
 
-        public /* synthetic */ void lambda$processEditedMessages$23(m33 m33Var) {
+        public /* synthetic */ void opex_lambda$processEditedMessages$23(m33 m33Var) {
         long j;
         int m = m33Var.m();
         boolean z = false;
@@ -6752,11 +6752,11 @@ public class NotificationsController extends BaseController implements Notificat
 
 
 public static void E(org.telegram.messenger.NotificationsController p0, org.telegram.ui.Opexgram.m33 p1, boolean p2, java.util.ArrayList p3) {
-        p0.lambda$removeDeletedMessagesFromNotifications$11(p1, p2, p3);
+        p0.opex_lambda$removeDeletedMessagesFromNotifications$11(p1, p2, p3);
     }
 
 
-    public /* synthetic */ void lambda$removeDeletedMessagesFromNotifications$11(m33 m33Var, boolean z, ArrayList arrayList) {
+    public /* synthetic */ void opex_lambda$removeDeletedMessagesFromNotifications$11(m33 m33Var, boolean z, ArrayList arrayList) {
         boolean z2;
         long j;
         int i;

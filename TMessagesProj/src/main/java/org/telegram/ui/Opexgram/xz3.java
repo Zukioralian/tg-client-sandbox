@@ -18,10 +18,10 @@ public final /* synthetic */ class xz3 implements Runnable {
         NewContactBottomSheet newContactBottomSheet = this.b;
         switch (b) {
             case 0:
-                newContactBottomSheet.lambda$dismiss$25();
+                newContactBottomSheet.opex_lambda$dismiss$25();
                 break;
             default:
-                newContactBottomSheet.lambda$show$24();
+                newContactBottomSheet.opex_lambda$show$24();
                 break;
         }
     }

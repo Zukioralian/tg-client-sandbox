@@ -649,7 +649,7 @@ public class FileLog {
     }
 
 
-        public static /* synthetic */ void lambda$e$3(String str, Throwable th) {
+        public static /* synthetic */ void opex_lambda$e$3(String str, Throwable th) {
         try {
             getInstance().streamWriter.write(getInstance().dateFormat.format(System.currentTimeMillis()) + " E/tmessages: " + str + "\n");
             getInstance().streamWriter.write(th.toString());
@@ -664,7 +664,7 @@ public class FileLog {
     }
 
 
-        public static /* synthetic */ void lambda$postProtocolDump$0(Runnable runnable) {
+        public static /* synthetic */ void opex_lambda$postProtocolDump$0(Runnable runnable) {
         try {
             runnable.run();
         } finally {

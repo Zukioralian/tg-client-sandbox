@@ -305,7 +305,7 @@ public class RevenueSharingAdsInfoBottomSheet extends BottomSheetWithRecyclerLis
 
 
 
-    public /* synthetic */ void lambda$new$1(Utilities.Callback callback, Theme.ResourcesProvider resourcesProvider, ImageView imageView, View view) {
+    public /* synthetic */ void opex_lambda$new$1(Utilities.Callback callback, Theme.ResourcesProvider resourcesProvider, ImageView imageView, View view) {
         callback.run(ItemOptions.makeOptions((ViewGroup) this.container, resourcesProvider, (View) imageView, true).setGravity(5).setDrawScrim(false).translate(AndroidUtilities.dp(12.0f), AndroidUtilities.dp(-32.0f)));
     }
 }

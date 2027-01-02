@@ -378,7 +378,7 @@ public class ProfileStoriesView extends View implements NotificationCenter.Notif
                     break;
                 }
             }
-            
+
             if (index == -1) {
                 storyItem.dialogId = dialogId;
                 StoryCircle circle = new StoryCircle(storyItem);
@@ -1223,7 +1223,7 @@ public class ProfileStoriesView extends View implements NotificationCenter.Notif
     }
 
 
-        public /* synthetic */ void lambda$animateBounce$3(ValueAnimator valueAnimator) {
+        public /* synthetic */ void opex_lambda$animateBounce$3(ValueAnimator valueAnimator) {
         ProfileActivity.AvatarImageView avatarImageView = this.avatarImage;
         float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
         this.bounceScale = floatValue;

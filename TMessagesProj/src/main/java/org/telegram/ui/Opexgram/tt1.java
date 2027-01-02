@@ -43,6 +43,7 @@ public final /* synthetic */ class tt1 implements FeedTelemetry.Timed.Sink, Cont
 
     @Override // com.google.android.gms.tasks.Continuation
     public final Object then(Task task) {
+        try {
         byte b = this.a;
         String str = this.b;
         switch (b) {
@@ -58,7 +59,9 @@ public final /* synthetic */ class tt1 implements FeedTelemetry.Timed.Sink, Cont
             default:
                 return !task.isSuccessful() ? Tasks.forException(wv0.d(task)) : Tasks.forResult(new Pair((String) task.getResult(), str));
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public /* synthetic */ tt1(String str, byte b) {
         this.a = b;

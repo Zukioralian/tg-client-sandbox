@@ -1838,11 +1838,11 @@ public class UndoView extends FrameLayout implements Theme.Colorable {
 
 
 public static void e(org.telegram.ui.Components.UndoView p0) {
-        p0.lambda$showWithAction$7();
+        p0.opex_lambda$showWithAction$7();
     }
 
 
-    public /* synthetic */ void lambda$showWithAction$7() {
+    public /* synthetic */ void opex_lambda$showWithAction$7() {
         try {
             this.leftImageView.performHapticFeedback(3, 2);
         } catch (Exception unused) {

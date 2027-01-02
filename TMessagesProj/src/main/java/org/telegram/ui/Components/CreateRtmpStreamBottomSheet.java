@@ -382,7 +382,7 @@ public class CreateRtmpStreamBottomSheet extends BottomSheetWithRecyclerListView
     }
 
 
-        public /* synthetic */ void lambda$new$2(Utilities.Callback callback, ButtonWithCounterView buttonWithCounterView, View view) {
+        public /* synthetic */ void opex_lambda$new$2(Utilities.Callback callback, ButtonWithCounterView buttonWithCounterView, View view) {
         callback.run(new Browser.Progress(new s41(buttonWithCounterView, (byte) 0), new js0(this, buttonWithCounterView, (byte) 27)));
     }
 }

@@ -1206,34 +1206,34 @@ public class ChatLinkActivity extends BaseFragment implements NotificationCenter
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$linkChat$14(int i, DialogInterface dialogInterface) {
+    public /* synthetic */ void opex_lambda$linkChat$14(int i, DialogInterface dialogInterface) {
         ConnectionsManager.getInstance(this.currentAccount).cancelRequest(i, true);
     }
 
 
 
 
-        public /* synthetic */ void lambda$showLinkAlert$7(DialogInterface dialogInterface) {
+        public /* synthetic */ void opex_lambda$showLinkAlert$7(DialogInterface dialogInterface) {
         this.waitingForFullChat = null;
     }
 
 
-    public /* synthetic */ void lambda$linkChat$13(AlertDialog[] alertDialogArr, TLRPC.Chat chat, BaseFragment baseFragment, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$linkChat$13(AlertDialog[] alertDialogArr, TLRPC.Chat chat, BaseFragment baseFragment, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new org.telegram.ui.Opexgram.l((Object) this, (Object) alertDialogArr, (Object) chat, (Object) baseFragment, (byte) 25));
     }
 
 
 public static void s(org.telegram.ui.ChatLinkActivity p0, org.telegram.ui.ActionBar.AlertDialog[] p1, org.telegram.tgnet.TLRPC.Chat p2, org.telegram.ui.ActionBar.BaseFragment p3) {
-        p0.lambda$linkChat$12(p1, p2, p3);
+        p0.opex_lambda$linkChat$12(p1, p2, p3);
     }
 
 
 public static void i(org.telegram.ui.ChatLinkActivity p0, org.telegram.ui.ActionBar.AlertDialog[] p1, org.telegram.tgnet.TLObject p2, org.telegram.tgnet.TLRPC.TL_error p3) {
-        p0.lambda$createView$2(p1, p2, p3);
+        p0.opex_lambda$createView$2(p1, p2, p3);
     }
 
 
-    public /* synthetic */ void lambda$linkChat$12(AlertDialog[] alertDialogArr, TLRPC.Chat chat, BaseFragment baseFragment) {
+    public /* synthetic */ void opex_lambda$linkChat$12(AlertDialog[] alertDialogArr, TLRPC.Chat chat, BaseFragment baseFragment) {
         AlertDialog alertDialog = alertDialogArr[0];
         if (alertDialog != null) {
             try {
@@ -1246,7 +1246,7 @@ public static void i(org.telegram.ui.ChatLinkActivity p0, org.telegram.ui.Action
         NotificationCenter notificationCenter = NotificationCenter.getInstance(this.currentAccount);
         int i = NotificationCenter.chatInfoDidLoad;
         Boolean bool = Boolean.FALSE;
-        notificationCenter.lambda$postNotificationNameOnUIThread$1(i, this.info, 0, bool, bool);
+        notificationCenter.opex_lambda$postNotificationNameOnUIThread$1(i, this.info, 0, bool, bool);
         AndroidUtilities.runOnUIThread(() -> getMessagesController().loadFullChat(currentChatId, 0, true), 1000L);
         if (baseFragment == null) {
             finishFragment();
@@ -1257,17 +1257,17 @@ public static void i(org.telegram.ui.ChatLinkActivity p0, org.telegram.ui.Action
     }
 
 
-    public /* synthetic */ void lambda$createView$2(AlertDialog[] alertDialogArr, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$createView$2(AlertDialog[] alertDialogArr, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new tk0(this, alertDialogArr, (byte) 21));
     }
 
 
 public static void l(org.telegram.ui.ChatLinkActivity p0, org.telegram.tgnet.TLRPC.ChatFull p1, org.telegram.tgnet.TLRPC.Chat p2, org.telegram.ui.ActionBar.AlertDialog p3, int p4) {
-        p0.lambda$showLinkAlert$9(p1, p2, p3, p4);
+        p0.opex_lambda$showLinkAlert$9(p1, p2, p3, p4);
     }
 
 
-    public /* synthetic */ void lambda$showLinkAlert$9(TLRPC.ChatFull chatFull, TLRPC.Chat chat, AlertDialog alertDialog, int i) {
+    public /* synthetic */ void opex_lambda$showLinkAlert$9(TLRPC.ChatFull chatFull, TLRPC.Chat chat, AlertDialog alertDialog, int i) {
         if (chatFull.hidden_prehistory) {
             getMessagesController().toggleChannelInvitesHistory(chat.id, false);
         }
@@ -1276,16 +1276,16 @@ public static void l(org.telegram.ui.ChatLinkActivity p0, org.telegram.tgnet.TLR
 
 
 public static void f(org.telegram.ui.ChatLinkActivity p0, org.telegram.ui.ActionBar.AlertDialog[] p1) {
-        p0.lambda$createView$1(p1);
+        p0.opex_lambda$createView$1(p1);
     }
 
 
 public static void w(org.telegram.ui.ChatLinkActivity p0, org.telegram.tgnet.TLObject p1) {
-        p0.lambda$loadChats$16(p1);
+        p0.opex_lambda$loadChats$16(p1);
     }
 
 
-    public /* synthetic */ void lambda$createView$1(AlertDialog[] alertDialogArr) {
+    public /* synthetic */ void opex_lambda$createView$1(AlertDialog[] alertDialogArr) {
         try {
             alertDialogArr[0].dismiss();
         } catch (Throwable unused) {
@@ -1295,7 +1295,7 @@ public static void w(org.telegram.ui.ChatLinkActivity p0, org.telegram.tgnet.TLO
         NotificationCenter notificationCenter = NotificationCenter.getInstance(this.currentAccount);
         int i = NotificationCenter.chatInfoDidLoad;
         Boolean bool = Boolean.FALSE;
-        notificationCenter.lambda$postNotificationNameOnUIThread$1(i, this.info, 0, bool, bool);
+        notificationCenter.opex_lambda$postNotificationNameOnUIThread$1(i, this.info, 0, bool, bool);
         AndroidUtilities.runOnUIThread(() -> getMessagesController().loadFullChat(currentChatId, 0, true), 1000L);
         if (this.isChannel) {
             return;
@@ -1304,7 +1304,7 @@ public static void w(org.telegram.ui.ChatLinkActivity p0, org.telegram.tgnet.TLO
     }
 
 
-    public /* synthetic */ void lambda$loadChats$16(TLObject tLObject) {
+    public /* synthetic */ void opex_lambda$loadChats$16(TLObject tLObject) {
         if (tLObject instanceof TLRPC.messages_Chats) {
             TLRPC.messages_Chats messages_chats = (TLRPC.messages_Chats) tLObject;
             getMessagesController().putChats(messages_chats.chats, false);

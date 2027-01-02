@@ -1327,7 +1327,7 @@ public class BottomSheet extends Dialog implements BaseFragment.AttachedSheet {
     public BottomSheet(Context context, boolean needFocus) {
         this(context, needFocus, null);
     }
-    
+
     public BottomSheet(Context context, boolean needFocus, Theme.ResourcesProvider resourcesProvider) {
         this(context, needFocus, false, resourcesProvider);
     }
@@ -2727,7 +2727,7 @@ public class BottomSheet extends Dialog implements BaseFragment.AttachedSheet {
     }
 
 
-        public void lambda$new$0() {
+        public void opex_lambda$new$0() {
         /*
             Method dump skipped, instructions count: 360
             To view this dump add '--comments-level debug' option

@@ -56,16 +56,16 @@ public final /* synthetic */ class sm0 implements ValueAnimator.AnimatorUpdateLi
                 PollCreateActivity.j((PollCreateActivity) obj, f2, f, valueAnimator);
                 break;
             case 6:
-                ((PrivateVideoPreviewDialogNew) obj).lambda$new$2(f2, f, valueAnimator);
+                ((PrivateVideoPreviewDialogNew) obj).opex_lambda$new$2(f2, f, valueAnimator);
                 break;
             case 7:
-                ((StoryRecorder) obj).lambda$animateContainerBack$70(f2, f, valueAnimator);
+                ((StoryRecorder) obj).opex_lambda$animateContainerBack$70(f2, f, valueAnimator);
                 break;
             case 8:
-                ((WalletActionLayout) obj).lambda$releaseDiamond$5(f2, f, valueAnimator);
+                ((WalletActionLayout) obj).opex_lambda$releaseDiamond$5(f2, f, valueAnimator);
                 break;
             default:
-                ((WalletCard2DView) obj).lambda$animateBackFromDrag$3(f2, f, valueAnimator);
+                ((WalletCard2DView) obj).opex_lambda$animateBackFromDrag$3(f2, f, valueAnimator);
                 break;
         }
     }

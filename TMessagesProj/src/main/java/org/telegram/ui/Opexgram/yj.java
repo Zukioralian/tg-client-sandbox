@@ -45,7 +45,7 @@ public final /* synthetic */ class yj implements n01 {
                 ((ArrayList) obj2).add((TLRPC.User) obj);
                 break;
             case 17:
-                ((ProfileActivity) obj2).lambda$openAddMember$101((TLRPC.User) obj);
+                ((ProfileActivity) obj2).opex_lambda$openAddMember$101((TLRPC.User) obj);
                 break;
         }
     }

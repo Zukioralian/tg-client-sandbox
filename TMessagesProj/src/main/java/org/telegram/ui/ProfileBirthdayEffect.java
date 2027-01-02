@@ -445,7 +445,7 @@ public class ProfileBirthdayEffect extends View {
 
 
 
-    public boolean lambda$onDraw$0() {
+    public boolean opex_lambda$onDraw$0() {
         if (!this.fetcher.loaded || this.t < 1.0f) {
             return false;
         }

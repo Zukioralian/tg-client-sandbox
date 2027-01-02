@@ -28,8 +28,9 @@ public final class qq6 extends c39 {
     }
 
     public static FontFamily g(r02[] r02VarArr, ContentResolver contentResolver) {
-        int i;
-        ParcelFileDescriptor openFileDescriptor;
+        try {
+        int i = 0;
+        ParcelFileDescriptor openFileDescriptor = null;
         int length = r02VarArr.length;
         FontFamily.Builder builder = null;
         while (i < length) {
@@ -64,7 +65,9 @@ public final class qq6 extends c39 {
             return null;
         }
         return builder.build();
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public static int h(FontStyle fontStyle, FontStyle fontStyle2) {
         return (Math.abs(fontStyle.getWeight() - fontStyle2.getWeight()) / 100) + (fontStyle.getSlant() == fontStyle2.getSlant() ? 0 : 2);

@@ -834,7 +834,7 @@ public class BoostViaGiftsBottomSheet extends BottomSheetWithRecyclerListView im
     }
 
 
-        public /* synthetic */ void lambda$new$2(BaseFragment baseFragment, View view, int i) {
+        public /* synthetic */ void opex_lambda$new$2(BaseFragment baseFragment, View view, int i) {
         ActionListener actionListener;
         if (view instanceof SwitcherCell) {
             SwitcherCell switcherCell = (SwitcherCell) view;
@@ -935,7 +935,7 @@ public class BoostViaGiftsBottomSheet extends BottomSheetWithRecyclerListView im
     }
 
 
-        public /* synthetic */ void lambda$new$12(TL_stars.TL_starsGiveawayOption tL_starsGiveawayOption, Boolean bool, String str) {
+        public /* synthetic */ void opex_lambda$new$12(TL_stars.TL_starsGiveawayOption tL_starsGiveawayOption, Boolean bool, String str) {
         this.actionBtn.button.setLoading(false);
         if (getContext() != null) {
             BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
@@ -943,13 +943,13 @@ public class BoostViaGiftsBottomSheet extends BottomSheetWithRecyclerListView im
             if (safeLastFragment != null) {
                 if (!bool.booleanValue()) {
                     if (str != null) {
-                        lambda$new$0();
+                        opex_lambda$new$0();
                         x93.u(R.string.UnknownErrorCode, new Object[]{str}, BulletinFactory.of(safeLastFragment), R.raw.error);
                         return;
                     }
                     return;
                 }
-                lambda$new$0();
+                opex_lambda$new$0();
                 ChatActivity of = ChatActivity.of(-this.currentChat.id);
                 safeLastFragment.presentFragment(of);
                 safeLastFragment.whenFullyVisible(new m(of, tL_starsGiveawayOption, (byte) 22));
@@ -961,18 +961,18 @@ public class BoostViaGiftsBottomSheet extends BottomSheetWithRecyclerListView im
     }
 
 
-        public /* synthetic */ void lambda$new$0() {
+        public /* synthetic */ void opex_lambda$new$0() {
         AndroidUtilities.hideKeyboard(this.recyclerListView);
     }
 
 
-    public /* synthetic */ void lambda$new$1(boolean z, int i, int i2) {
+    public /* synthetic */ void opex_lambda$new$1(boolean z, int i, int i2) {
         this.selectedEndDate = i * 1000;
         updateRows(false, true);
     }
 
 
-    public /* synthetic */ void lambda$new$3(int i) {
+    public /* synthetic */ void opex_lambda$new$3(int i) {
         if (this.selectedBoostType == BoostTypeCell.TYPE_PREMIUM) {
             this.selectedSliderIndex = i;
         } else {

@@ -5926,7 +5926,7 @@ public class GroupCallActivity extends BottomSheet implements NotificationCenter
                                         showLimitSheet.run();
                                     } else {
                                         ConnectionsManager.getInstance(currentAccount).sendRequest(req3, (res3, err3) -> AndroidUtilities.runOnUIThread(() ->
-                                            lambda$new$19(res3, users2, premiumBlockedUsers, showLimitSheet)));
+                                            opex_lambda$new$19(res3, users2, premiumBlockedUsers, showLimitSheet)));
                                     }
                                 });
                             }
@@ -5957,7 +5957,7 @@ public class GroupCallActivity extends BottomSheet implements NotificationCenter
         }
     }
 
-    public static void lambda$new$19(TLObject response, ArrayList<TLRPC.User> users, ArrayList<Long> premiumBlockedUsers, Runnable showLimitSheet) {
+    public static void opex_lambda$new$19(TLObject response, ArrayList<TLRPC.User> users, ArrayList<Long> premiumBlockedUsers, Runnable showLimitSheet) {
         if (response instanceof Vector) {
             Vector<?> result = (Vector<?>) response;
             for (int i = 0; i < Math.min(users.size(), result.objects.size()); ++i) {
@@ -7812,7 +7812,7 @@ public class GroupCallActivity extends BottomSheet implements NotificationCenter
         }
     }
 
-    public void lambda$showMenuForCell$75(int i, ArrayList<Integer> options, TLRPC.GroupCallParticipant participant, View view) {
+    public void opex_lambda$showMenuForCell$75(int i, ArrayList<Integer> options, TLRPC.GroupCallParticipant participant, View view) {
         if (i >= options.size()) {
             return;
         }
@@ -8097,7 +8097,7 @@ public class GroupCallActivity extends BottomSheet implements NotificationCenter
             buttonsLayout.addView(cell);
             final int i = a;
             cell.setTag(options.get(a));
-            cell.setOnClickListener(v1 -> lambda$showMenuForCell$75(i, options, participant, v1));
+            cell.setOnClickListener(v1 -> opex_lambda$showMenuForCell$75(i, options, participant, v1));
         }
         scrollView.addView(linearLayout, LayoutHelper.createScroll(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, Gravity.LEFT | Gravity.TOP));
 
@@ -10536,7 +10536,7 @@ public class GroupCallActivity extends BottomSheet implements NotificationCenter
         final float heightOfInputView = animatorMessageInputHeight.getFactor();
         final float heightOfKeyboard = windowInsetsStateHolder.getAnimatedMaxBottomInset() - containerView.getPaddingBottom();
         final float reactionsLayoutHeight = dp(68) * animatorMessageIsEmpty.getFloatValue();
-        
+
         final float imeOffset = -(heightOfKeyboard + heightOfInputView + reactionsLayoutHeight + dp(10));
         final float defaultOffset;
 
@@ -10675,7 +10675,7 @@ public class GroupCallActivity extends BottomSheet implements NotificationCenter
             setSubItemColors(permissionItem, items);
             setSubItemColors(recordItem, items);
             setSubItemColors(screenItem, items);
-    
+
         } catch (Exception e) {
             FileLog.e(e);
         }
@@ -10704,7 +10704,7 @@ public class GroupCallActivity extends BottomSheet implements NotificationCenter
     }
 
 
-        public /* synthetic */ void lambda$new$18(ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, String str) {
+        public /* synthetic */ void opex_lambda$new$18(ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, String str) {
         BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
         if (safeLastFragment == null) {
             return;
@@ -10715,7 +10715,7 @@ public class GroupCallActivity extends BottomSheet implements NotificationCenter
     }
 
 
-        public /* synthetic */ void lambda$new$43(TLRPC.Chat chat, TLRPC.InputPeer inputPeer, TL_update.TL_updateGroupCall tL_updateGroupCall) {
+        public /* synthetic */ void opex_lambda$new$43(TLRPC.Chat chat, TLRPC.InputPeer inputPeer, TL_update.TL_updateGroupCall tL_updateGroupCall) {
         ChatObject.Call call = new ChatObject.Call();
         this.call = call;
         call.call = new TLRPC.TL_groupCall();
@@ -10746,7 +10746,7 @@ public class GroupCallActivity extends BottomSheet implements NotificationCenter
     }
 
 
-        public /* synthetic */ void lambda$openShareConferenceLink$80(AlertDialog alertDialog, TLObject tLObject, TL_phone.exportGroupCallInvite exportgroupcallinvite, TLRPC.TL_error tL_error) {
+        public /* synthetic */ void opex_lambda$openShareConferenceLink$80(AlertDialog alertDialog, TLObject tLObject, TL_phone.exportGroupCallInvite exportgroupcallinvite, TLRPC.TL_error tL_error) {
         TLRPC.GroupCall groupCall;
         alertDialog.dismiss();
         if (!(tLObject instanceof TL_phone.exportedGroupCallInvite)) {
@@ -10766,7 +10766,7 @@ public class GroupCallActivity extends BottomSheet implements NotificationCenter
     }
 
 
-        public /* synthetic */ void lambda$new$21(HashSet hashSet, ChatObject.Call call, String str) {
+        public /* synthetic */ void opex_lambda$new$21(HashSet hashSet, ChatObject.Call call, String str) {
         TL_account.getRequirementsToContact getrequirementstocontact = new TL_account.getRequirementsToContact();
         ArrayList arrayList = new ArrayList();
         ArrayList arrayList2 = new ArrayList();
@@ -10790,12 +10790,12 @@ public class GroupCallActivity extends BottomSheet implements NotificationCenter
     }
 
 
-        public static /* synthetic */ Long lambda$new$16(TLRPC.GroupCallParticipant groupCallParticipant) {
+        public static /* synthetic */ Long opex_lambda$new$16(TLRPC.GroupCallParticipant groupCallParticipant) {
         return Long.valueOf(DialogObject.getPeerDialogId(groupCallParticipant.peer));
     }
 
 
-        public /* synthetic */ void lambda$new$23(ChatObject.Call call, Boolean bool, HashSet hashSet) {
+        public /* synthetic */ void opex_lambda$new$23(ChatObject.Call call, Boolean bool, HashSet hashSet) {
         TLRPC.GroupCall groupCall;
         VoIPService sharedInstance;
         ChatObject.Call call2 = this.call;
@@ -10837,31 +10837,31 @@ public class GroupCallActivity extends BottomSheet implements NotificationCenter
 
 
 public static void M0(org.telegram.ui.GroupCallActivity p0, org.telegram.tgnet.TLObject p1, org.telegram.ui.ActionBar.AlertDialog p2, int p3) {
-        p0.lambda$processSelectedOption$69(p1, p2, p3);
+        p0.opex_lambda$processSelectedOption$69(p1, p2, p3);
     }
 
 
 public static void s1(org.telegram.ui.GroupCallActivity p0, int p1, boolean p2, org.telegram.tgnet.TLObject p3, org.telegram.tgnet.TLRPC.TL_error p4) {
-        p0.lambda$getLink$59(p1, p2, p3, p4);
+        p0.opex_lambda$getLink$59(p1, p2, p3, p4);
     }
 
 
-    public static /* synthetic */ void lambda$new$20(ArrayList arrayList, ArrayList arrayList2, Runnable runnable, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public static /* synthetic */ void opex_lambda$new$20(ArrayList arrayList, ArrayList arrayList2, Runnable runnable, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new jc2(tLObject, arrayList, arrayList2, runnable, (byte) 0));
     }
 
 
-    public /* synthetic */ void lambda$openShareConferenceLink$81(AlertDialog alertDialog, TL_phone.exportGroupCallInvite exportgroupcallinvite, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$openShareConferenceLink$81(AlertDialog alertDialog, TL_phone.exportGroupCallInvite exportgroupcallinvite, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new o20((Object) this, (Object) alertDialog, tLObject, (TLObject) exportgroupcallinvite, tL_error, (byte) 22));
     }
 
 
-    public /* synthetic */ void lambda$getLink$59(int i, boolean z, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$getLink$59(int i, boolean z, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new rk0((Object) this, (Object) tLObject, i, z, (byte) 4));
     }
 
 
-    public /* synthetic */ void lambda$new$45(TLRPC.Chat chat, TLRPC.InputPeer inputPeer, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$new$45(TLRPC.Chat chat, TLRPC.InputPeer inputPeer, TLObject tLObject, TLRPC.TL_error tL_error) {
         GroupCallActivity groupCallActivity;
         if (tLObject == null) {
             AndroidUtilities.runOnUIThread(new py1(this, tL_error, (byte) 10));
@@ -10882,11 +10882,11 @@ public static void s1(org.telegram.ui.GroupCallActivity p0, int p1, boolean p2, 
             }
             i++;
         }
-        groupCallActivity.accountInstance.getMessagesController().lambda$processUpdates$396(updates, false);
+        groupCallActivity.accountInstance.getMessagesController().opex_lambda$processUpdates$396(updates, false);
     }
 
 
-    public /* synthetic */ void lambda$processSelectedOption$69(TLObject tLObject, AlertDialog alertDialog, int i) {
+    public /* synthetic */ void opex_lambda$processSelectedOption$69(TLObject tLObject, AlertDialog alertDialog, int i) {
         ConferenceCall conferenceCall;
         if (!isConference()) {
             if (tLObject instanceof TLRPC.User) {
@@ -10912,10 +10912,10 @@ public static void s1(org.telegram.ui.GroupCallActivity p0, int p1, boolean p2, 
     }
 
 
-    public /* synthetic */ void lambda$new$22(long j, HashSet hashSet, AtomicInteger atomicInteger, int i, ChatObject.Call call, String str, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$new$22(long j, HashSet hashSet, AtomicInteger atomicInteger, int i, ChatObject.Call call, String str, TLObject tLObject, TLRPC.TL_error tL_error) {
         if (tLObject instanceof TLRPC.Updates) {
             TLRPC.Updates updates = (TLRPC.Updates) tLObject;
-            MessagesController.getInstance(this.currentAccount).lambda$processUpdates$396(updates, false);
+            MessagesController.getInstance(this.currentAccount).opex_lambda$processUpdates$396(updates, false);
             AndroidUtilities.runOnUIThread(new nd((Object) this, (Object) updates, j, (byte) 11));
         } else if (tL_error != null && "USER_PRIVACY_RESTRICTED".equalsIgnoreCase(tL_error.text)) {
             hashSet.add(Long.valueOf(j));
@@ -10927,7 +10927,7 @@ public static void s1(org.telegram.ui.GroupCallActivity p0, int p1, boolean p2, 
     }
 
 
-    public /* synthetic */ void lambda$new$17(TLRPC.Updates updates, long j) {
+    public /* synthetic */ void opex_lambda$new$17(TLRPC.Updates updates, long j) {
         TLRPC.Update update = updates.update;
         int i = 0;
         if (update instanceof TL_update.TL_updateNewMessage) {
@@ -10969,28 +10969,28 @@ public static void s1(org.telegram.ui.GroupCallActivity p0, int p1, boolean p2, 
     }
 
 
-    public static /* synthetic */ void lambda$makeFocusable$7(EditTextBoldCursor editTextBoldCursor) {
+    public static /* synthetic */ void opex_lambda$makeFocusable$7(EditTextBoldCursor editTextBoldCursor) {
         editTextBoldCursor.requestFocus();
         AndroidUtilities.showKeyboard(editTextBoldCursor);
     }
 
 
 public static void j1(org.telegram.ui.GroupCallActivity p0, long p1) {
-        p0.lambda$processSelectedOption$70(p1);
+        p0.opex_lambda$processSelectedOption$70(p1);
     }
 
 
 public static void T0(org.telegram.ui.GroupCallActivity p0, org.telegram.tgnet.TLObject p1, int p2, boolean p3) {
-        p0.lambda$getLink$58(p1, p2, p3);
+        p0.opex_lambda$getLink$58(p1, p2, p3);
     }
 
 
-    public /* synthetic */ void lambda$processSelectedOption$70(long j) {
+    public /* synthetic */ void opex_lambda$processSelectedOption$70(long j) {
         inviteUserToCall(j, false);
     }
 
 
-    public /* synthetic */ void lambda$getLink$58(TLObject tLObject, int i, boolean z) {
+    public /* synthetic */ void opex_lambda$getLink$58(TLObject tLObject, int i, boolean z) {
         boolean z2 = tLObject instanceof TL_phone.exportedGroupCallInvite;
         String[] strArr = this.invites;
         if (z2) {
@@ -11021,16 +11021,16 @@ public static void T0(org.telegram.ui.GroupCallActivity p0, org.telegram.tgnet.T
 
 
 public static void Q0(org.telegram.ui.GroupCallActivity p0, org.telegram.tgnet.TLObject p1, org.telegram.tgnet.TLRPC.ChatFull p2, boolean p3) {
-        p0.lambda$getLink$56(p1, p2, p3);
+        p0.opex_lambda$getLink$56(p1, p2, p3);
     }
 
 
 public static void L0(org.telegram.ui.ActionBar.BottomSheet p0, org.telegram.ui.Components.EditTextBoldCursor p1, boolean p2, org.telegram.ui.ActionBar.AlertDialog p3) {
-        org.telegram.ui.GroupCallActivity.lambda$makeFocusable$6(p0, p1, p2, p3);
+        org.telegram.ui.GroupCallActivity.opex_lambda$makeFocusable$6(p0, p1, p2, p3);
     }
 
 
-    public /* synthetic */ void lambda$getLink$56(TLObject tLObject, TLRPC.ChatFull chatFull, boolean z) {
+    public /* synthetic */ void opex_lambda$getLink$56(TLObject tLObject, TLRPC.ChatFull chatFull, boolean z) {
         if (tLObject instanceof TLRPC.TL_chatInviteExported) {
             TLRPC.TL_chatInviteExported tL_chatInviteExported = (TLRPC.TL_chatInviteExported) tLObject;
             if (chatFull != null) {
@@ -11042,7 +11042,7 @@ public static void L0(org.telegram.ui.ActionBar.BottomSheet p0, org.telegram.ui.
     }
 
 
-    public static /* synthetic */ void lambda$makeFocusable$6(BottomSheet bottomSheet, EditTextBoldCursor editTextBoldCursor, boolean z, AlertDialog alertDialog) {
+    public static /* synthetic */ void opex_lambda$makeFocusable$6(BottomSheet bottomSheet, EditTextBoldCursor editTextBoldCursor, boolean z, AlertDialog alertDialog) {
         if (bottomSheet != null && !bottomSheet.isDismissed()) {
             bottomSheet.setFocusable(true);
             editTextBoldCursor.requestFocus();

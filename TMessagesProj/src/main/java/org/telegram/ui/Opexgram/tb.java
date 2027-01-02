@@ -103,9 +103,9 @@ public final /* synthetic */ class tb implements NumberPicker.OnValueChangeListe
 
     @Override // org.telegram.ui.Stories.recorder.StoryEntry.DecodeBitmap
     public final Bitmap decode(BitmapFactory.Options options) {
-        Bitmap lambda$setupImage$3;
-        lambda$setupImage$3 = ((PreviewView) this.c).lambda$setupImage$3((StoryEntry) this.d, this.b, (String) this.e, options);
-        return lambda$setupImage$3;
+        Bitmap opex_lambda$setupImage$3;
+        opex_lambda$setupImage$3 = ((PreviewView) this.c).opex_lambda$setupImage$3((StoryEntry) this.d, this.b, (String) this.e, options);
+        return opex_lambda$setupImage$3;
     }
 
     public final void didEnterPassword(TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP) {
@@ -157,7 +157,7 @@ public final /* synthetic */ class tb implements NumberPicker.OnValueChangeListe
     }
 
     public final void performSend(TLRPC.TL_textWithEntities tL_textWithEntities, boolean z) {
-        ((StarGiftSheet) this.c).lambda$onBuyPressed$219((GiftMessageBottomSheet) this.d, (TL_stars.TL_starGiftUnique) this.e, this.b, tL_textWithEntities, z);
+        ((StarGiftSheet) this.c).opex_lambda$onBuyPressed$219((GiftMessageBottomSheet) this.d, (TL_stars.TL_starGiftUnique) this.e, this.b, tL_textWithEntities, z);
     }
 
     public final boolean supportsBulletin() {

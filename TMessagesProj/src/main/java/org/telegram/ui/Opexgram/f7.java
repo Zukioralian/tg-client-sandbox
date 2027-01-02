@@ -179,7 +179,9 @@ public final class f7 implements xs1 {
         z = true;
         if (z2) {
         }
-    }
+
+        return 0;
+}
 
     @Override // xs1
     public final void seek(long j, long j2) {

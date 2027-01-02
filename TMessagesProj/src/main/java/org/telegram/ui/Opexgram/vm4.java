@@ -61,14 +61,14 @@ public final class vm4 implements pa4 {
 
     @Override // pa4
     public final boolean a(float f, boolean z) {
-        boolean lambda$opexgramBackTarget$92;
+        boolean opex_lambda$opexgramBackTarget$92;
         ValueAnimator valueAnimator = this.p;
         if (valueAnimator != null) {
             this.p = null;
             valueAnimator.cancel();
         }
-        lambda$opexgramBackTarget$92 = this.b.b.lambda$opexgramBackTarget$92();
-        if (!lambda$opexgramBackTarget$92 || this.a.getWidth() <= 0) {
+        opex_lambda$opexgramBackTarget$92 = this.b.b.opex_lambda$opexgramBackTarget$92();
+        if (!opex_lambda$opexgramBackTarget$92 || this.a.getWidth() <= 0) {
             h();
             return false;
         }
@@ -195,6 +195,7 @@ public final class vm4 implements pa4 {
                     i = this.u + 1;
                     this.u = i;
                 }
+                final int iCopy = i;
                 try {
                     PixelCopy.request(findActivity.getWindow(), rect, createBitmap, new PixelCopy.OnPixelCopyFinishedListener() { // from class: tm4
                         @Override // android.view.PixelCopy.OnPixelCopyFinishedListener
@@ -202,7 +203,7 @@ public final class vm4 implements pa4 {
                             vm4 vm4Var = vm4.this;
                             Bitmap bitmap = createBitmap;
                             boolean z2 = z;
-                            int i5 = i;
+                            int i5 = iCopy;
                             if (i4 != 0) {
                                 bitmap.recycle();
                                 return;

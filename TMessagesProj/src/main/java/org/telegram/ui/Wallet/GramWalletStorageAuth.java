@@ -37,7 +37,7 @@ public final class GramWalletStorageAuth {
             if (request.expired) return;
             try {
                 j jVar = (j) isCurrent;
-                if (!jVar.a.lambda$authenticate$7(jVar.b)) { request.finish("STORAGE_CANCELED"); return; }
+                if (!jVar.a.opex_lambda$authenticate$7(jVar.b)) { request.finish("STORAGE_CANCELED"); return; }
                 active = request;
                 LaunchActivity activity = LaunchActivity.instance;
                 if (Build.VERSION.SDK_INT < 23 || activity == null || activity.isFinishing()
@@ -204,15 +204,15 @@ public final class GramWalletStorageAuth {
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static void lambda$authenticate$0(Request request, Current current, boolean z) {
-        boolean lambda$authenticate$7;
+    public static void opex_lambda$authenticate$0(Request request, Current current, boolean z) {
+        boolean opex_lambda$authenticate$7;
         if (request.expired) {
             return;
         }
         try {
             j jVar = (j) current;
-            lambda$authenticate$7 = jVar.a.lambda$authenticate$7(jVar.b);
-            if (!lambda$authenticate$7) {
+            opex_lambda$authenticate$7 = jVar.a.opex_lambda$authenticate$7(jVar.b);
+            if (!opex_lambda$authenticate$7) {
                 request.finish("STORAGE_CANCELED");
                 return;
             }
@@ -234,7 +234,7 @@ public final class GramWalletStorageAuth {
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$authenticate$1(Request request) {
+    public static /* synthetic */ void opex_lambda$authenticate$1(Request request) {
         request.finish("AUTH_CANCELED");
         request.stopBiometrics();
         if (active == request) {

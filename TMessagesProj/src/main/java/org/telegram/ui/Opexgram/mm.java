@@ -33,7 +33,7 @@ public final /* synthetic */ class mm implements Comparator {
 
     @Override // java.util.Comparator
     public final int compare(Object obj, Object obj2) {
-        int lambda$getContactsHash$26;
+        int opex_lambda$getContactsHash$26;
         byte b = 0;
         switch (this.a) {
             case 0:
@@ -88,8 +88,8 @@ public final /* synthetic */ class mm implements Comparator {
             case 21:
                 return ChatUsersActivity.r((TLObject) obj, (TLObject) obj2);
             case 22:
-                lambda$getContactsHash$26 = ContactsController.lambda$getContactsHash$26((TLRPC.TL_contact) obj, (TLRPC.TL_contact) obj2);
-                return lambda$getContactsHash$26;
+                opex_lambda$getContactsHash$26 = ContactsController.opex_lambda$getContactsHash$26((TLRPC.TL_contact) obj, (TLRPC.TL_contact) obj2);
+                return opex_lambda$getContactsHash$26;
             case 23:
                 return DataAutoDownloadActivity.e((DownloadController.Preset) obj, (DownloadController.Preset) obj2);
             case Maneuver.TYPE_OFF_RAMP_NORMAL_RIGHT /* 24 */:

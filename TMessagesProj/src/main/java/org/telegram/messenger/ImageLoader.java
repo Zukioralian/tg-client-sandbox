@@ -4826,7 +4826,7 @@ public class ImageLoader {
     }
 
 
-        public /* synthetic */ void lambda$cancelLoadingForImageReceiver$4(boolean z, ImageReceiver imageReceiver) {
+        public /* synthetic */ void opex_lambda$cancelLoadingForImageReceiver$4(boolean z, ImageReceiver imageReceiver) {
         int i = 0;
         while (true) {
             int i2 = 3;
@@ -4856,12 +4856,12 @@ public class ImageLoader {
     }
 
 
-        public /* synthetic */ void lambda$checkMediaPaths$1(Runnable runnable) {
+        public /* synthetic */ void opex_lambda$checkMediaPaths$1(Runnable runnable) {
         AndroidUtilities.runOnUIThread(new py1(createMediaPaths(), runnable, (byte) 19));
     }
 
 
-        public static /* synthetic */ void lambda$checkMediaPaths$0(SparseArray sparseArray, Runnable runnable) {
+        public static /* synthetic */ void opex_lambda$checkMediaPaths$0(SparseArray sparseArray, Runnable runnable) {
         FileLoader.setMediaDirs(sparseArray);
         if (runnable != null) {
             runnable.run();
@@ -4870,11 +4870,11 @@ public class ImageLoader {
 
 
 public static void m(int p0, java.io.File p1, java.lang.String p2, org.telegram.messenger.ImageLoader p3) {
-        p3.lambda$fileDidLoaded$11(p2, p0, p1);
+        p3.opex_lambda$fileDidLoaded$11(p2, p0, p1);
     }
 
 
-    public /* synthetic */ void lambda$fileDidLoaded$11(String str, int i, File file) {
+    public /* synthetic */ void opex_lambda$fileDidLoaded$11(String str, int i, File file) {
         ThumbGenerateInfo thumbGenerateInfo = this.waitingForQualityThumb.get(str);
         if (thumbGenerateInfo != null && thumbGenerateInfo.parentDocument != null) {
             generateThumb(i, file, thumbGenerateInfo);
@@ -4930,11 +4930,11 @@ public static void m(int p0, java.io.File p1, java.lang.String p2, org.telegram.
 
 
 public static void k(org.telegram.messenger.ImageLoader p0, java.lang.String p1, java.lang.String p2, org.telegram.messenger.ImageLocation p3) {
-        p0.lambda$replaceImageInCache$5(p1, p2, p3);
+        p0.opex_lambda$replaceImageInCache$5(p1, p2, p3);
     }
 
 
-    public void lambda$replaceImageInCache$5(String str, String str2, ImageLocation imageLocation) {
+    public void opex_lambda$replaceImageInCache$5(String str, String str2, ImageLocation imageLocation) {
         int i = 0;
         while (i < 2) {
             ArrayList<String> filterKeys = i == 0 ? this.memCache.getFilterKeys(str) : this.smallImagesMemCache.getFilterKeys(str);
@@ -4944,11 +4944,11 @@ public static void k(org.telegram.messenger.ImageLoader p0, java.lang.String p1,
                     String l = nv1.l(str, "@", str3);
                     String l2 = nv1.l(str2, "@", str3);
                     performReplace(l, l2);
-                    NotificationCenter.getGlobalInstance().lambda$postNotificationNameOnUIThread$1(NotificationCenter.didReplacedPhotoInMemCache, l, l2, imageLocation);
+                    NotificationCenter.getGlobalInstance().opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.didReplacedPhotoInMemCache, l, l2, imageLocation);
                 }
             } else {
                 performReplace(str, str2);
-                NotificationCenter.getGlobalInstance().lambda$postNotificationNameOnUIThread$1(NotificationCenter.didReplacedPhotoInMemCache, str, str2, imageLocation);
+                NotificationCenter.getGlobalInstance().opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.didReplacedPhotoInMemCache, str, str2, imageLocation);
             }
             i++;
         }

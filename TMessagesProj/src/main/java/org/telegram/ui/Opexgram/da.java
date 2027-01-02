@@ -35,16 +35,16 @@ public final /* synthetic */ class da implements DialogInterface.OnDismissListen
         Object obj2 = this.b;
         switch (b) {
             case 0:
-                AlertsCreator.lambda$createChangeNameAlert$94((EditText) obj2, (EditText) obj, dialogInterface);
+                AlertsCreator.opex_lambda$createChangeNameAlert$94((EditText) obj2, (EditText) obj, dialogInterface);
                 break;
             case 1:
-                AlertsCreator.lambda$createWebViewPermissionsRequestDialog$5((AtomicBoolean) obj2, (n01) obj, dialogInterface);
+                AlertsCreator.opex_lambda$createWebViewPermissionsRequestDialog$5((AtomicBoolean) obj2, (n01) obj, dialogInterface);
                 break;
             case 2:
                 BaseFragment.a((BaseFragment) obj2, (DialogInterface.OnDismissListener) obj, dialogInterface);
                 break;
             case 3:
-                BoostDialogs.lambda$showPrivateChannelAlert$21((AtomicBoolean) obj2, (Runnable) obj, dialogInterface);
+                BoostDialogs.opex_lambda$showPrivateChannelAlert$21((AtomicBoolean) obj2, (Runnable) obj, dialogInterface);
                 break;
             case 4:
                 BotWebViewContainer.J((BotWebViewContainer) obj2, (Runnable) obj, dialogInterface);

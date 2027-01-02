@@ -10,14 +10,14 @@ public abstract class d87 {
     public static final Method a;
     public static final Method b;
     public static final Method c;
-    public static final Method d;
+    public static Method d;
     public static Boolean e;
 
     static {
         Method method;
         Method method2;
         Method method3;
-        Method method4;
+        Method method4 = null;
         Class<?> cls = Integer.TYPE;
         Process.myUid();
         try {

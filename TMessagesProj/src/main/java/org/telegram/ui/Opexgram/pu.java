@@ -4,7 +4,7 @@ import java.util.Objects;
 public class pu {
     public static final nu d;
     public final mu a;
-    public final Character b;
+    public Character b;
     public volatile pu c;
 
     static {

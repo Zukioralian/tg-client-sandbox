@@ -1666,7 +1666,7 @@ public abstract class BaseChartView<T extends ChartData, L extends LineViewData>
     }
 
 
-        public /* synthetic */ void lambda$updateDates$3(ChartBottomSignatureData chartBottomSignatureData, ValueAnimator valueAnimator) {
+        public /* synthetic */ void opex_lambda$updateDates$3(ChartBottomSignatureData chartBottomSignatureData, ValueAnimator valueAnimator) {
         float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
         ArrayList<ChartBottomSignatureData> arrayList = this.bottomSignatureDate;
         int size = arrayList.size();
@@ -1685,7 +1685,7 @@ public abstract class BaseChartView<T extends ChartData, L extends LineViewData>
     }
 
 
-        public /* synthetic */ void lambda$setMaxMinValue$2(ChartHorizontalLinesData chartHorizontalLinesData, ValueAnimator valueAnimator) {
+        public /* synthetic */ void opex_lambda$setMaxMinValue$2(ChartHorizontalLinesData chartHorizontalLinesData, ValueAnimator valueAnimator) {
         chartHorizontalLinesData.alpha = (int) ((Float) valueAnimator.getAnimatedValue()).floatValue();
         ArrayList<ChartHorizontalLinesData> arrayList = this.horizontalLines;
         int size = arrayList.size();

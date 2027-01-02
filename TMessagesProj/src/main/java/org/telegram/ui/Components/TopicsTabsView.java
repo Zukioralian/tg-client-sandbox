@@ -2402,7 +2402,7 @@ public class TopicsTabsView extends FrameLayout implements NotificationCenter.No
     }
 
 
-    public /* synthetic */ void lambda$showTopicOptions$14(MessagesController messagesController, TLRPC.TL_forumTopic tL_forumTopic, ItemOptions itemOptions, ItemOptions itemOptions2) {
+    public /* synthetic */ void opex_lambda$showTopicOptions$14(MessagesController messagesController, TLRPC.TL_forumTopic tL_forumTopic, ItemOptions itemOptions, ItemOptions itemOptions2) {
         if (!messagesController.isDialogMuted(this.dialogId, tL_forumTopic.id)) {
             itemOptions.openSwipeback(itemOptions2);
             return;
@@ -2416,21 +2416,21 @@ public class TopicsTabsView extends FrameLayout implements NotificationCenter.No
 
 
 public static void o(org.telegram.ui.ActionBar.AlertDialog p0, int p1) {
-        org.telegram.ui.Components.TopicsTabsView.lambda$deleteTopics$21(p0, p1);
+        org.telegram.ui.Components.TopicsTabsView.opex_lambda$deleteTopics$21(p0, p1);
     }
 
 
-public static void lambda$deleteTopics$21(org.telegram.ui.ActionBar.AlertDialog p0, int p1) {
+public static void opex_lambda$deleteTopics$21(org.telegram.ui.ActionBar.AlertDialog p0, int p1) {
         p0.dismiss();
     }
 
 
 public static void a(org.telegram.ui.Components.TopicsTabsView p0, long p1, boolean p2) {
-        p0.lambda$showTopicOptions$4(p1, p2);
+        p0.opex_lambda$showTopicOptions$4(p1, p2);
     }
 
 
-    public /* synthetic */ void lambda$showTopicOptions$4(long j, boolean z) {
+    public /* synthetic */ void opex_lambda$showTopicOptions$4(long j, boolean z) {
         BaseFragment baseFragment = this.fragment;
         if (baseFragment instanceof ChatActivity) {
             ((ChatActivity) baseFragment).performHistoryClear(j, false, true);
@@ -2441,7 +2441,7 @@ public static void a(org.telegram.ui.Components.TopicsTabsView p0, long p1, bool
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$showTopicOptions$7(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$showTopicOptions$7(TLObject tLObject, TLRPC.TL_error tL_error) {
         if (tLObject != null) {
             TLRPC.Updates updates = (TLRPC.Updates) tLObject;
             MessagesController.getInstance(this.currentAccount).processUpdates(updates, false);
@@ -2456,7 +2456,7 @@ public static void a(org.telegram.ui.Components.TopicsTabsView p0, long p1, bool
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$showTopicOptions$10(ActionBarMenuSubItem subitem, ItemOptions options, long chatId, TLRPC.User user, TLRPC.Chat channel, TLRPC.ChannelParticipant participant) {
+    public /* synthetic */ void opex_lambda$showTopicOptions$10(ActionBarMenuSubItem subitem, ItemOptions options, long chatId, TLRPC.User user, TLRPC.Chat channel, TLRPC.ChannelParticipant participant) {
         AndroidUtilities.runOnUIThread(() -> {
             final boolean banned = participant instanceof TLRPC.TL_channelParticipantBanned && participant.banned_rights != null && participant.banned_rights.view_messages;
             subitem.setVisibility(View.VISIBLE);

@@ -5645,24 +5645,24 @@ public class PaintView extends SizeNotifierFrameLayoutPhoto implements IPhotoPai
     }
 
 public static void J() {
-        org.telegram.ui.Stories.recorder.PaintView.lambda$shutdown$35();
+        org.telegram.ui.Stories.recorder.PaintView.opex_lambda$shutdown$35();
     }
 
-    public static /* synthetic */ void lambda$shutdown$35() {
+    public static /* synthetic */ void opex_lambda$shutdown$35() {
         Looper myLooper = Looper.myLooper();
         if (myLooper != null) {
             myLooper.quit();
         }
     }
 
-        public /* synthetic */ void lambda$new$8(View view, int i) {
+        public /* synthetic */ void opex_lambda$new$8(View view, int i) {
         PaintTypeface paintTypeface = PaintTypeface.get().get(i);
         this.textOptionsView.setTypeface(paintTypeface.getKey());
         onTypefaceSelected(paintTypeface);
         showTypefaceMenu(false);
     }
 
-        public /* synthetic */ void lambda$showTypefaceMenu$38(im1 im1Var, float f, float f2) {
+        public /* synthetic */ void opex_lambda$showTypefaceMenu$38(im1 im1Var, float f, float f2) {
         float f3 = f / 1000.0f;
         this.typefaceMenuTransformProgress = f3;
         this.typefaceListView.setAlpha(f3);
@@ -5671,14 +5671,14 @@ public static void J() {
         this.textOptionsView.getTypefaceCell().setAlpha(1.0f - this.typefaceMenuTransformProgress);
     }
 
-        public /* synthetic */ void lambda$updateTextDim$67(boolean z) {
+        public /* synthetic */ void opex_lambda$updateTextDim$67(boolean z) {
         if (z) {
             return;
         }
         this.textDim.setVisibility(8);
     }
 
-        public /* synthetic */ Boolean lambda$openStickersView$29(boolean[] zArr, EmojiBottomSheet emojiBottomSheet, Integer num) {
+        public /* synthetic */ Boolean opex_lambda$openStickersView$29(boolean[] zArr, EmojiBottomSheet emojiBottomSheet, Integer num) {
         byte b = 20;
         if (num.intValue() == 0) {
             zArr[0] = false;
@@ -5699,7 +5699,7 @@ public static void J() {
         }
         byte b2 = 2;
         if (num.intValue() == 2) {
-            emojiBottomSheet.lambda$new$0();
+            emojiBottomSheet.opex_lambda$new$0();
             onGalleryClick();
             return Boolean.TRUE;
         }
@@ -5736,13 +5736,13 @@ public static void J() {
         }
         zArr[0] = false;
         showLinkAlert(null);
-        emojiBottomSheet.lambda$new$0();
+        emojiBottomSheet.opex_lambda$new$0();
         return Boolean.TRUE;
     }
 
     public static void F0(PaintView paintView, LocationView locationView, View view) {
         paintView.selectEntity(null);
-        paintView.showLocationAlert(locationView, (location, area) -> paintView.lambda$showMenuForEntity$50(locationView, location, area));
+        paintView.showLocationAlert(locationView, (location, area) -> paintView.opex_lambda$showMenuForEntity$50(locationView, location, area));
         paintView.dismissEntityMenu();
     }
 
@@ -5766,18 +5766,18 @@ public static void J() {
         }
     }
 
-    public /* synthetic */ void lambda$showMenuForEntity$50(EntityView entityView, TLRPC.MessageMedia messageMedia, TL_stories.MediaArea mediaArea) {
+    public /* synthetic */ void opex_lambda$showMenuForEntity$50(EntityView entityView, TLRPC.MessageMedia messageMedia, TL_stories.MediaArea mediaArea) {
         ((LocationView) entityView).setLocation(this.currentAccount, messageMedia, mediaArea);
         appearAnimation(entityView);
     }
 
 
 public static void L(org.telegram.ui.Stories.recorder.PaintView p0, org.telegram.tgnet.TLRPC.MessageMedia p1, org.telegram.tgnet.tl.TL_stories.MediaArea p2) {
-        p0.lambda$openStickersView$26(p1, p2);
+        p0.opex_lambda$openStickersView$26(p1, p2);
     }
 
 
-    public void lambda$detectFaces$34() {
+    public void opex_lambda$detectFaces$34() {
         x41 x41Var = null;
         try {
             try {
@@ -5832,12 +5832,12 @@ public static void L(org.telegram.ui.Stories.recorder.PaintView p0, org.telegram
     }
 
 
-    public /* synthetic */ void lambda$openStickersView$26(TLRPC.MessageMedia messageMedia, TL_stories.MediaArea mediaArea) {
+    public /* synthetic */ void opex_lambda$openStickersView$26(TLRPC.MessageMedia messageMedia, TL_stories.MediaArea mediaArea) {
         appearAnimation(createLocationSticker(messageMedia, mediaArea, false));
     }
 
 
-    public /* synthetic */ void lambda$new$0() {
+    public /* synthetic */ void opex_lambda$new$0() {
         EmojiBottomSheet emojiBottomSheet = this.emojiPopup;
         if (emojiBottomSheet != null) {
             emojiBottomSheet.updateWidgets();
@@ -5845,14 +5845,14 @@ public static void L(org.telegram.ui.Stories.recorder.PaintView p0, org.telegram
     }
 
 
-    public /* synthetic */ void lambda$openStickersView$23() {
+    public /* synthetic */ void opex_lambda$openStickersView$23() {
         if (this.facesBitmap != null) {
             detectFaces();
         }
     }
 
 
-    public /* synthetic */ void lambda$createCaptions$16() {
+    public /* synthetic */ void opex_lambda$createCaptions$16() {
         PaintWeightChooserView paintWeightChooserView = this.weightChooserView;
         if (paintWeightChooserView != null) {
             paintWeightChooserView.invalidate();
@@ -5860,7 +5860,7 @@ public static void L(org.telegram.ui.Stories.recorder.PaintView p0, org.telegram
     }
 
 
-    public /* synthetic */ void lambda$createText$17() {
+    public /* synthetic */ void opex_lambda$createText$17() {
         PaintWeightChooserView paintWeightChooserView = this.weightChooserView;
         if (paintWeightChooserView != null) {
             paintWeightChooserView.invalidate();
@@ -5868,7 +5868,7 @@ public static void L(org.telegram.ui.Stories.recorder.PaintView p0, org.telegram
     }
 
 
-    public /* synthetic */ void lambda$onAddButtonPressed$46() {
+    public /* synthetic */ void opex_lambda$onAddButtonPressed$46() {
         boolean fillShapes = PersistColorPalette.getInstance(this.currentAccount).getFillShapes();
         for (int i = 0; i < Brush.Shape.SHAPES_LIST.size(); i++) {
             Brush.Shape shape = Brush.Shape.SHAPES_LIST.get(i);
@@ -5880,12 +5880,12 @@ public static void L(org.telegram.ui.Stories.recorder.PaintView p0, org.telegram
     }
 
 
-    public /* synthetic */ void lambda$showAudioAlert$33() {
+    public /* synthetic */ void opex_lambda$showAudioAlert$33() {
         onOpenCloseStickersAlert(false);
     }
 
 
-    public /* synthetic */ void lambda$openStickersView$28() {
+    public /* synthetic */ void opex_lambda$openStickersView$28() {
         new PremiumFeatureBottomSheet(new BaseFragment() { // from class: org.telegram.ui.Stories.recorder.PaintView.24
             @Override // org.telegram.ui.ActionBar.BaseFragment
             public Context getContext() {
@@ -5923,7 +5923,7 @@ public static void L(org.telegram.ui.Stories.recorder.PaintView p0, org.telegram
     }
 
 
-    public /* synthetic */ boolean lambda$onAddButtonPressed$45(View view) {
+    public /* synthetic */ boolean opex_lambda$onAddButtonPressed$45(View view) {
         if (this.popupLayout != null) {
             PersistColorPalette.getInstance(this.currentAccount).toggleFillShapes();
             boolean fillShapes = PersistColorPalette.getInstance(this.currentAccount).getFillShapes();
@@ -5939,7 +5939,7 @@ public static void L(org.telegram.ui.Stories.recorder.PaintView p0, org.telegram
     }
 
 
-    public /* synthetic */ void lambda$new$11(PersistColorPalette palette, Integer color) {
+    public /* synthetic */ void opex_lambda$new$11(PersistColorPalette palette, Integer color) {
         palette.selectColor(color);
         palette.saveColors();
         setNewColor(color);
@@ -5947,7 +5947,7 @@ public static void L(org.telegram.ui.Stories.recorder.PaintView p0, org.telegram
         colorPickerBottomSheet = null;
     }
 
-    public /* synthetic */ void lambda$new$12(Context context, Bitmap originalBitmap, PersistColorPalette palette, View view) {
+    public /* synthetic */ void opex_lambda$new$12(Context context, Bitmap originalBitmap, PersistColorPalette palette, View view) {
         if (isColorListShown) {
             colorPickerBottomSheet = new ColorPickerBottomSheet(context, this.resourcesProvider);
             colorPickerBottomSheet.setColor(colorSwatch.color).setPipetteDelegate(new ColorPickerBottomSheet.PipetteDelegate() {
@@ -6005,7 +6005,7 @@ public static void L(org.telegram.ui.Stories.recorder.PaintView p0, org.telegram
                     colorsListView.setSelectedColorIndex(palette.getCurrentColorPosition());
                     colorsListView.getAdapter().notifyDataSetChanged();
                 }
-            }).setColorListener(color -> lambda$new$11(palette, color)).show();
+            }).setColorListener(color -> opex_lambda$new$11(palette, color)).show();
             return;
         }
         if (onDoneButtonClickedListener != null) {

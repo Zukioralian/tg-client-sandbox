@@ -522,7 +522,7 @@ public class BotBiometry {
 
 
 
-    public void lambda$requestToken$0(Utilities.Callback2 callback2, Boolean bool, ix ixVar, BiometricPrompt.CryptoObject jxVar) {
+    public void opex_lambda$requestToken$0(Utilities.Callback2 callback2, Boolean bool, ix ixVar, BiometricPrompt.CryptoObject jxVar) {
         String str = null;
         if (ixVar != null) {
             try {
@@ -545,16 +545,16 @@ public class BotBiometry {
 
 
 public static void b(int p0, java.util.ArrayList p1, java.util.HashMap p2, org.telegram.messenger.Utilities.Callback p3) {
-        org.telegram.ui.bots.BotBiometry.lambda$getBots$4(p0, p1, p2, p3);
+        org.telegram.ui.bots.BotBiometry.opex_lambda$getBots$4(p0, p1, p2, p3);
     }
 
 
-    public static /* synthetic */ void lambda$getBots$4(int i, ArrayList arrayList, HashMap hashMap, Utilities.Callback callback) {
+    public static /* synthetic */ void opex_lambda$getBots$4(int i, ArrayList arrayList, HashMap hashMap, Utilities.Callback callback) {
         AndroidUtilities.runOnUIThread(new pz(MessagesStorage.getInstance(i).getUsers(arrayList), hashMap, callback));
     }
 
 
-    public static /* synthetic */ void lambda$getBots$3(ArrayList arrayList, HashMap hashMap, Utilities.Callback callback) {
+    public static /* synthetic */ void opex_lambda$getBots$3(ArrayList arrayList, HashMap hashMap, Utilities.Callback callback) {
         ArrayList arrayList2 = new ArrayList();
         int i = 0;
         for (int i2 = 0; i2 < arrayList.size(); i2++) {

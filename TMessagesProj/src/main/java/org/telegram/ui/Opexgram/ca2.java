@@ -25,10 +25,10 @@ public final /* synthetic */ class ca2 implements Utilities.Callback4 {
         Object obj6 = this.b;
         switch (b) {
             case 0:
-                ((GramWallet) obj6).lambda$prepareDisableBackup$15((Utilities.Callback2) obj5, (TL_wallet.sendTransfer) obj, (GramWallet.SecretPhrase) obj2, (byte[]) obj3, (String) obj4);
+                ((GramWallet) obj6).opex_lambda$prepareDisableBackup$15((Utilities.Callback2) obj5, (TL_wallet.sendTransfer) obj, (GramWallet.SecretPhrase) obj2, (byte[]) obj3, (String) obj4);
                 break;
             default:
-                ((PeerStoriesView) obj6).lambda$openRepostStory$37((StoryRecorder) obj5, (Long) obj, (Runnable) obj2, (Boolean) obj3, (Long) obj4);
+                ((PeerStoriesView) obj6).opex_lambda$openRepostStory$37((StoryRecorder) obj5, (Long) obj, (Runnable) obj2, (Boolean) obj3, (Long) obj4);
                 break;
         }
     }

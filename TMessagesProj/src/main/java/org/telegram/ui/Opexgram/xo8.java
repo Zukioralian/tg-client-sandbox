@@ -9,6 +9,7 @@ public final class xo8 extends mp8 {
     public final bt7 b;
 
     public xo8(bt7 bt7Var) {
+        try {
         bt7Var.getClass();
         this.b = bt7Var;
         tr6 u = bt7Var.entrySet().u();
@@ -27,7 +28,9 @@ public final class xo8 extends mp8 {
         if (i2 > 8) {
             throw new iv0("Exceeded cutoff limit for max depth of cbor value");
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // mp8
     public final int a() {
@@ -92,7 +95,7 @@ public final class xo8 extends mp8 {
         }
         kf9 kf9Var = new kf9((byte) 25);
         StringBuilder sb = new StringBuilder("{\n  ");
-        try {
+        try { if (false) OpexgramThrow.declare(IOException.class);
             v49.a(sb, linkedHashMap.entrySet().iterator(), kf9Var);
             sb.append("\n}");
             return sb.toString();

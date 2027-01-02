@@ -321,16 +321,16 @@ public class PostSuggestionsEditActivity extends BaseFragment {
 
 
 public static void k(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL_error p1, org.telegram.tgnet.tl.TL_stars.updatePaidMessagesPrice p2, org.telegram.ui.PostSuggestionsEditActivity p3) {
-        p3.lambda$processDone$3(p2, p0, p1);
+        p3.opex_lambda$processDone$3(p2, p0, p1);
     }
 
 
-    public /* synthetic */ void lambda$processDone$3(TL_stars.updatePaidMessagesPrice updatepaidmessagesprice, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$processDone$3(TL_stars.updatePaidMessagesPrice updatepaidmessagesprice, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new oh4((Object) this, (Object) tL_error, (Object) tLObject, (Object) updatepaidmessagesprice, (byte) 9));
     }
 
 
-        public /* synthetic */ void lambda$processDone$2(TLRPC.TL_error tL_error, TLObject tLObject, TL_stars.updatePaidMessagesPrice updatepaidmessagesprice) {
+        public /* synthetic */ void opex_lambda$processDone$2(TLRPC.TL_error tL_error, TLObject tLObject, TL_stars.updatePaidMessagesPrice updatepaidmessagesprice) {
         if (tL_error != null) {
             this.doneButton.setLoading(false, true);
             BulletinFactory.showError(tL_error);
@@ -338,7 +338,7 @@ public static void k(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL
         }
         TLRPC.Updates updates = (TLRPC.Updates) tLObject;
         getMessagesController().putChats(updates.chats, false);
-        getMessagesController().lambda$processUpdates$396(updates, false);
+        getMessagesController().opex_lambda$processUpdates$396(updates, false);
         if (this.isFinished || this.finishing) {
             return;
         }
@@ -356,11 +356,11 @@ public static void e(org.telegram.ui.PostSuggestionsEditActivity p0, java.util.A
 
 
 public static java.lang.CharSequence i(java.lang.Integer p0, java.lang.Integer p1) {
-        return org.telegram.ui.PostSuggestionsEditActivity.lambda$fillItems$0(p0, p1);
+        return org.telegram.ui.PostSuggestionsEditActivity.opex_lambda$fillItems$0(p0, p1);
     }
 
 
-    public static /* synthetic */ CharSequence lambda$fillItems$0(Integer num, Integer num2) {
+    public static /* synthetic */ CharSequence opex_lambda$fillItems$0(Integer num, Integer num2) {
         return num.intValue() == 0 ? StarsIntroActivity.replaceStarsWithPlain(LocaleController.formatPluralStringComma("Stars", num2.intValue()), 0.66f) : LocaleController.formatNumber(num2.intValue(), ',');
     }
 }

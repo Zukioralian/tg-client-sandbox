@@ -410,7 +410,7 @@ public final class MosaicLayout {
     }
 
 
-    public static /* synthetic */ int lambda$stableOrder$0(int[] iArr, Integer num, Integer num2) {
+    public static /* synthetic */ int opex_lambda$stableOrder$0(int[] iArr, Integer num, Integer num2) {
         int i = iArr[num.intValue()];
         int i2 = ConnectionsManager.DEFAULT_DATACENTER_ID;
         int i3 = i < 0 ? Integer.MAX_VALUE : iArr[num.intValue()];

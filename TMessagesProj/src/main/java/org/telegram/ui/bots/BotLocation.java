@@ -581,26 +581,26 @@ public class BotLocation {
 
 
 public static void b(org.telegram.ui.bots.BotLocation p0, java.lang.Runnable p1, int[] p2) {
-        p0.lambda$setGranted$1(p1, p2);
+        p0.opex_lambda$setGranted$1(p1, p2);
     }
 
 
 public static void d(android.app.Activity p0, boolean[] p1, org.telegram.messenger.Utilities.Callback2 p2, org.telegram.ui.ActionBar.AlertDialog p3, int p4) {
-        org.telegram.ui.bots.BotLocation.lambda$request$4(p0, p1, p2, p3, p4);
+        org.telegram.ui.bots.BotLocation.opex_lambda$request$4(p0, p1, p2, p3, p4);
     }
 
 
 public static void g(org.telegram.ui.bots.BotLocation p0, boolean[] p1, org.telegram.messenger.Utilities.Callback2 p2, android.content.DialogInterface p3) {
-        p0.lambda$request$8(p1, p2, p3);
+        p0.opex_lambda$request$8(p1, p2, p3);
     }
 
 
 public static void c(org.telegram.ui.bots.BotLocation p0, org.telegram.messenger.Utilities.Callback2 p1, int[] p2) {
-        p0.lambda$request$5(p1, p2);
+        p0.opex_lambda$request$5(p1, p2);
     }
 
 
-    public /* synthetic */ void lambda$setGranted$1(Runnable runnable, int[] iArr) {
+    public /* synthetic */ void opex_lambda$setGranted$1(Runnable runnable, int[] iArr) {
         boolean z = false;
         for (int i : iArr) {
             if (i == 0) {
@@ -620,7 +620,7 @@ public static void c(org.telegram.ui.bots.BotLocation p0, org.telegram.messenger
     }
 
 
-    public static /* synthetic */ void lambda$request$4(Activity activity, boolean[] zArr, Utilities.Callback2 callback2, AlertDialog alertDialog, int i) {
+    public static /* synthetic */ void opex_lambda$request$4(Activity activity, boolean[] zArr, Utilities.Callback2 callback2, AlertDialog alertDialog, int i) {
         try {
             Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
             intent.setData(Uri.parse("package:" + ApplicationLoader.applicationContext.getPackageName()));
@@ -636,7 +636,7 @@ public static void c(org.telegram.ui.bots.BotLocation p0, org.telegram.messenger
     }
 
 
-    public /* synthetic */ void lambda$request$8(boolean[] zArr, Utilities.Callback2 callback2, DialogInterface dialogInterface) {
+    public /* synthetic */ void opex_lambda$request$8(boolean[] zArr, Utilities.Callback2 callback2, DialogInterface dialogInterface) {
         if (zArr[0]) {
             return;
         }
@@ -654,7 +654,7 @@ public static void c(org.telegram.ui.bots.BotLocation p0, org.telegram.messenger
     }
 
 
-    public /* synthetic */ void lambda$request$5(Utilities.Callback2 callback2, int[] iArr) {
+    public /* synthetic */ void opex_lambda$request$5(Utilities.Callback2 callback2, int[] iArr) {
         boolean z = false;
         for (int i : iArr) {
             if (i == 0) {

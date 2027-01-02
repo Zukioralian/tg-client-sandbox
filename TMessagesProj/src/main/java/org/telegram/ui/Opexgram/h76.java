@@ -78,7 +78,7 @@ public final /* synthetic */ class h76 implements Runnable {
                 StoryRecorder.U((StoryRecorder) this.b, (Bitmap) this.c, (Runnable) this.d);
                 break;
             case 7:
-                ((TelegramMediaSession) this.b).lambda$loadBrowseChildren$3((TelegramMediaSession.BrowseChildrenCallback) this.c, (String) this.d);
+                ((TelegramMediaSession) this.b).opex_lambda$loadBrowseChildren$3((TelegramMediaSession.BrowseChildrenCallback) this.c, (String) this.d);
                 break;
             case 8:
                 Theme.ThemeInfo.a((Theme.ThemeInfo) this.b, (TLObject) this.c, (Theme.ThemeInfo) this.d);

@@ -511,7 +511,7 @@ public class ProfileNotificationsActivity extends BaseFragment implements Notifi
         return fragmentView;
     }
 
-    public void lambda$createView$4(String key, int time, int minute) {
+    public void opex_lambda$createView$4(String key, int time, int minute) {
         MessagesController.getNotificationsSettings(currentAccount).edit()
                 .putInt("smart_max_count_" + key, time)
                 .putInt("smart_delay_" + key, minute)
@@ -521,7 +521,7 @@ public class ProfileNotificationsActivity extends BaseFragment implements Notifi
         }
     }
 
-    public void lambda$createView$0(String key, AlertDialog dialog, int which) {
+    public void opex_lambda$createView$0(String key, AlertDialog dialog, int which) {
         needReset = true;
         MessagesController.getNotificationsSettings(currentAccount).edit()
                 .putBoolean("custom_" + key, false)
@@ -1072,7 +1072,7 @@ public class ProfileNotificationsActivity extends BaseFragment implements Notifi
         try {
             super.onThemeColorsChanged();
             cellDelegateThemeColors();
-    
+
         } catch (Exception e) {
             FileLog.e(e);
         }

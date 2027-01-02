@@ -176,7 +176,7 @@ public final /* synthetic */ class a25 implements AlertDialog.OnButtonClickListe
 
     @Override // org.telegram.messenger.broadcast.BroadcastController.Cancellable
     public final void cancel() {
-        ((RtmpStreamPlayer) this.b).lambda$schedule$7((ci5) this.c);
+        ((RtmpStreamPlayer) this.b).opex_lambda$schedule$7((ci5) this.c);
     }
 
     public final boolean didSelectDialogs(DialogsActivity dialogsActivity, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, TopicsFragment topicsFragment) {
@@ -337,7 +337,7 @@ public final /* synthetic */ class a25 implements AlertDialog.OnButtonClickListe
 
     @Override // org.telegram.ui.MultiLayoutTypingAnimator.Renderer
     public final void draw(Canvas canvas) {
-        ((RichMessageLayout.RichThinkingBlock) this.b).lambda$onDrawFaded$0((View) this.c, canvas);
+        ((RichMessageLayout.RichThinkingBlock) this.b).opex_lambda$onDrawFaded$0((View) this.c, canvas);
     }
 
     public final boolean onItemClick(View view, int i) {
@@ -350,7 +350,7 @@ public final /* synthetic */ class a25 implements AlertDialog.OnButtonClickListe
 
     @Override // org.telegram.tgnet.QuickAckDelegate
     public final void run() {
-        ((SendMessagesHelper) this.b).lambda$performSendMessageRequest$108((TLRPC.Message) this.c);
+        ((SendMessagesHelper) this.b).opex_lambda$performSendMessageRequest$108((TLRPC.Message) this.c);
     }
 
     @Override // org.telegram.messenger.MediaDataController.KeywordResultCallback

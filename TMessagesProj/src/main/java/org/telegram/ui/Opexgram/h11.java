@@ -19,18 +19,18 @@ public final /* synthetic */ class h11 implements Comparator {
 
     @Override // java.util.Comparator
     public final int compare(Object obj, Object obj2) {
-        int lambda$buildContactsSectionsArrays$44;
-        int lambda$processLoadedContacts$31;
+        int opex_lambda$buildContactsSectionsArrays$44;
+        int opex_lambda$processLoadedContacts$31;
         byte b = this.a;
         Collator collator = this.b;
         Object obj3 = this.c;
         switch (b) {
             case 0:
-                lambda$buildContactsSectionsArrays$44 = ((ContactsController) obj3).lambda$buildContactsSectionsArrays$44(collator, (TLRPC.TL_contact) obj, (TLRPC.TL_contact) obj2);
-                return lambda$buildContactsSectionsArrays$44;
+                opex_lambda$buildContactsSectionsArrays$44 = ((ContactsController) obj3).opex_lambda$buildContactsSectionsArrays$44(collator, (TLRPC.TL_contact) obj, (TLRPC.TL_contact) obj2);
+                return opex_lambda$buildContactsSectionsArrays$44;
             default:
-                lambda$processLoadedContacts$31 = ContactsController.lambda$processLoadedContacts$31((m33) obj3, collator, (TLRPC.TL_contact) obj, (TLRPC.TL_contact) obj2);
-                return lambda$processLoadedContacts$31;
+                opex_lambda$processLoadedContacts$31 = ContactsController.opex_lambda$processLoadedContacts$31((m33) obj3, collator, (TLRPC.TL_contact) obj, (TLRPC.TL_contact) obj2);
+                return opex_lambda$processLoadedContacts$31;
         }
     }
 }

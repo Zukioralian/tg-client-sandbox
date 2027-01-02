@@ -43,31 +43,31 @@ public final /* synthetic */ class d20 implements RequestDelegate {
         Object obj3 = this.c;
         switch (b) {
             case 0:
-                ((BotStarsController) obj3).lambda$getConnectedBot$11((AlertDialog) obj2, this.b, (Utilities.Callback) obj, tLObject, tL_error);
+                ((BotStarsController) obj3).opex_lambda$getConnectedBot$11((AlertDialog) obj2, this.b, (Utilities.Callback) obj, tLObject, tL_error);
                 break;
             case 1:
                 FilterCreateActivity.FilterInvitesBottomSheet.q0((BaseFragment) obj3, (MessagesController.DialogFilter) obj2, (Runnable) obj, this.b, tLObject, tL_error);
                 break;
             case 2:
-                JoinCallAlert.lambda$checkFewUsers$1((AlertDialog) obj2, this.b, (AccountInstance) obj3, (MessagesStorage.BooleanCallback) obj, tLObject, tL_error);
+                JoinCallAlert.opex_lambda$checkFewUsers$1((AlertDialog) obj2, this.b, (AccountInstance) obj3, (MessagesStorage.BooleanCallback) obj, tLObject, tL_error);
                 break;
             case 3:
-                ((MessagesController) obj3).lambda$addUsersToChannel$288((BaseFragment) obj2, (TLRPC.TL_channels_inviteToChannel) obj, this.b, tLObject, tL_error);
+                ((MessagesController) obj3).opex_lambda$addUsersToChannel$288((BaseFragment) obj2, (TLRPC.TL_channels_inviteToChannel) obj, this.b, tLObject, tL_error);
                 break;
             case 4:
-                ((MessagesController) obj3).lambda$getSavedReactionTags$510(this.b, (TLRPC.messages_SavedReactionTags) obj2, (TLRPC.TL_messages_getSavedReactionTags) obj, tLObject, tL_error);
+                ((MessagesController) obj3).opex_lambda$getSavedReactionTags$510(this.b, (TLRPC.messages_SavedReactionTags) obj2, (TLRPC.TL_messages_getSavedReactionTags) obj, tLObject, tL_error);
                 break;
             case 5:
-                ((MessagesController) obj3).lambda$deleteSavedDialog$154(this.b, (int[]) obj2, (TLRPC.InputPeer) obj, tLObject, tL_error);
+                ((MessagesController) obj3).opex_lambda$deleteSavedDialog$154(this.b, (int[]) obj2, (TLRPC.InputPeer) obj, tLObject, tL_error);
                 break;
             case 6:
-                ((StarGiftSheet) obj3).lambda$doUpgrade$152((String) obj2, (TL_stars.InputSavedStarGift) obj, this.b, tLObject, tL_error);
+                ((StarGiftSheet) obj3).opex_lambda$doUpgrade$152((String) obj2, (TL_stars.InputSavedStarGift) obj, this.b, tLObject, tL_error);
                 break;
             case 7:
                 StarsController.B0((StarsController) obj3, (MessageObject) obj2, this.b, (Runnable) obj, tLObject, tL_error);
                 break;
             default:
-                ((TopicsController) obj3).lambda$pinTopic$24((BaseFragment) obj2, this.b, (ArrayList) obj, tLObject, tL_error);
+                ((TopicsController) obj3).opex_lambda$pinTopic$24((BaseFragment) obj2, this.b, (ArrayList) obj, tLObject, tL_error);
                 break;
         }
     }

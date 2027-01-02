@@ -19,22 +19,22 @@ public final /* synthetic */ class sp1 implements ValueAnimator.AnimatorUpdateLi
         EntityView entityView = this.b;
         switch (b) {
             case 0:
-                entityView.lambda$rotate$5(valueAnimator);
+                entityView.opex_lambda$rotate$5(valueAnimator);
                 break;
             case 1:
-                entityView.lambda$updateTrash$7(valueAnimator);
+                entityView.opex_lambda$updateTrash$7(valueAnimator);
                 break;
             case 2:
-                entityView.lambda$updateSelect$6(valueAnimator);
+                entityView.opex_lambda$updateSelect$6(valueAnimator);
                 break;
             case 3:
-                entityView.lambda$runStickyXAnimator$1(valueAnimator);
+                entityView.opex_lambda$runStickyXAnimator$1(valueAnimator);
                 break;
             case 4:
-                entityView.lambda$runStickyYAnimator$2(valueAnimator);
+                entityView.opex_lambda$runStickyYAnimator$2(valueAnimator);
                 break;
             default:
-                entityView.lambda$rotate$3(valueAnimator);
+                entityView.opex_lambda$rotate$3(valueAnimator);
                 break;
         }
     }

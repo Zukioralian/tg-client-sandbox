@@ -82,7 +82,7 @@ public abstract class vm {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public static int f(AudioManager audioManager, um umVar) {
-        int volumeControlStream;
+        int volumeControlStream = 0;
         int i = Build.VERSION.SDK_INT;
         if (i >= 26) {
             Object obj = umVar.f;

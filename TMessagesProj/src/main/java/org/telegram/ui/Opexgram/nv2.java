@@ -19,16 +19,16 @@ public final /* synthetic */ class nv2 implements View.OnClickListener {
         LinkActionView linkActionView = this.b;
         switch (b) {
             case 0:
-                linkActionView.lambda$new$1(view);
+                linkActionView.opex_lambda$new$1(view);
                 break;
             case 1:
-                linkActionView.lambda$new$5(view);
+                linkActionView.opex_lambda$new$5(view);
                 break;
             case 2:
-                linkActionView.lambda$new$6(view);
+                linkActionView.opex_lambda$new$6(view);
                 break;
             default:
-                linkActionView.lambda$new$7(view);
+                linkActionView.opex_lambda$new$7(view);
                 break;
         }
     }

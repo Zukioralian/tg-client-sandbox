@@ -41,22 +41,22 @@ public final /* synthetic */ class ms0 implements RequestDelegate {
         Object obj4 = this.d;
         switch (b) {
             case 0:
-                ((ChatbotsActivity) obj4).lambda$processDone$20((int[]) obj3, (ArrayList) obj2, this.c, (TLRPC.User) obj, tLObject, tL_error);
+                ((ChatbotsActivity) obj4).opex_lambda$processDone$20((int[]) obj3, (ArrayList) obj2, this.c, (TLRPC.User) obj, tLObject, tL_error);
                 break;
             case 1:
-                ((ContactsController) obj4).lambda$deleteContact$58((ArrayList) obj2, (ArrayList) obj3, this.c, (String) obj, tLObject, tL_error);
+                ((ContactsController) obj4).opex_lambda$deleteContact$58((ArrayList) obj2, (ArrayList) obj3, this.c, (String) obj, tLObject, tL_error);
                 break;
             case 2:
-                ((MemberRequestsDelegate) obj4).lambda$hideChatJoinRequest$7((TLRPC.TL_chatInviteImporter) obj3, this.c, (TLRPC.User) obj, (TLRPC.TL_messages_hideChatJoinRequest) obj2, tLObject, tL_error);
+                ((MemberRequestsDelegate) obj4).opex_lambda$hideChatJoinRequest$7((TLRPC.TL_chatInviteImporter) obj3, this.c, (TLRPC.User) obj, (TLRPC.TL_messages_hideChatJoinRequest) obj2, tLObject, tL_error);
                 break;
             case 3:
-                ((SendMessagesHelper) obj4).lambda$requestUrlAuth$40((TLRPC.TL_messages_requestUrlAuth) obj3, (ChatActivity) obj2, (String) obj, this.c, tLObject, tL_error);
+                ((SendMessagesHelper) obj4).opex_lambda$requestUrlAuth$40((TLRPC.TL_messages_requestUrlAuth) obj3, (ChatActivity) obj2, (String) obj, this.c, tLObject, tL_error);
                 break;
             case 4:
-                ((SendMessagesHelper) obj4).lambda$sendEditRichMessageRequest$29(this.c, (MessageObject) obj3, (TLRPC.TL_messages_editMessage) obj2, (BaseFragment) obj, tLObject, tL_error);
+                ((SendMessagesHelper) obj4).opex_lambda$sendEditRichMessageRequest$29(this.c, (MessageObject) obj3, (TLRPC.TL_messages_editMessage) obj2, (BaseFragment) obj, tLObject, tL_error);
                 break;
             default:
-                ((TwoStepVerificationSetupActivity) obj4).lambda$setNewPassword$49(this.c, (byte[]) obj3, (String) obj2, (TL_account.passwordInputSettings) obj, tLObject, tL_error);
+                ((TwoStepVerificationSetupActivity) obj4).opex_lambda$setNewPassword$49(this.c, (byte[]) obj3, (String) obj2, (TL_account.passwordInputSettings) obj, tLObject, tL_error);
                 break;
         }
     }

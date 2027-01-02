@@ -99,8 +99,8 @@ public final class nd2 implements in1 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void b(long j, int i, int i2, long j2) {
-        int i3;
-        boolean z;
+        int i3 = 0;
+        boolean z = false;
         gy3 gy3Var;
         md2 md2Var;
         boolean z2;
@@ -109,7 +109,7 @@ public final class nd2 implements in1 {
         int i4;
         boolean z4;
         boolean z5;
-        boolean z6;
+        boolean z6 = false;
         int i5;
         gf gfVar = this.a.d;
         if (!this.l || this.k.c) {
@@ -387,10 +387,10 @@ public final class nd2 implements in1 {
         boolean z;
         boolean z2;
         boolean z3;
-        boolean z4;
-        int i3;
+        boolean z4 = false;
+        int i3 = 0;
         int i4;
-        int i5;
+        int i5 = 0;
         int i6;
         int g;
         int i7;

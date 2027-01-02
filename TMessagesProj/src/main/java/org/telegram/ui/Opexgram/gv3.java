@@ -177,6 +177,8 @@ public final class gv3 extends View {
                     int i11 = i8 + 1;
                     if (i11 < length2 && c[i11 << 1] <= i10) {
                         i8 = i11;
+                    } else {
+                        break;
                     }
                 }
                 iArr[i9] = i8;
@@ -196,7 +198,7 @@ public final class gv3 extends View {
         LinearGradient linearGradient;
         float f7;
         float f8;
-        TextPaint textPaint;
+        TextPaint textPaint = null;
         float f9;
         float interpolation;
         float f10;
@@ -600,14 +602,14 @@ public final class gv3 extends View {
         int i;
         float f3;
         float clamp01;
-        float f4;
-        float max;
+        float f4 = 0.0f;
+        float max = 0.0f;
         float f5;
         boolean isNaN;
         float f6;
         float f7;
-        float f8;
-        gv3 gv3Var;
+        float f8 = 0.0f;
+        gv3 gv3Var = null;
         fv3 fv3Var;
         float f9;
         float f10;

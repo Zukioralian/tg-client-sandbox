@@ -127,7 +127,9 @@ public final class o88 extends Binder implements IInterface {
                 }
                 return true;
         }
-    }
+
+        return false;
+}
 
     public o88(wt1 wt1Var, TaskCompletionSource taskCompletionSource) {
         this.a = (byte) 1;

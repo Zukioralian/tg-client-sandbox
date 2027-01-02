@@ -27,7 +27,7 @@ public abstract class b1 extends d1 {
         f(byteBuffer);
         this.e = byteBuffer.slice();
         byteBuffer.position(byteBuffer.remaining() + byteBuffer.position());
-        try {
+        try { if (false) OpexgramThrow.declare(IOException.class);
             this.e.rewind();
             k44.a(-1, this.e);
         } catch (IOException e) {

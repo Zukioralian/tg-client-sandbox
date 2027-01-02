@@ -65,7 +65,7 @@ public final /* synthetic */ class w8 implements View.OnClickListener {
         int i = this.b;
         switch (b) {
             case 0:
-                AlertsCreator.lambda$createBirthdayPickerDialog$153((NumberPicker) obj2, i, (t8) obj, view);
+                AlertsCreator.opex_lambda$createBirthdayPickerDialog$153((NumberPicker) obj2, i, (t8) obj, view);
                 break;
             case 1:
                 ChannelMonetizationLayout.x((ChannelMonetizationLayout) obj2, i, (BaseFragment) obj, view);
@@ -80,13 +80,13 @@ public final /* synthetic */ class w8 implements View.OnClickListener {
                 ChatAttachAlertGramLayout.E((ChatAttachAlertGramLayout) obj2, (Theme.ResourcesProvider) obj, i, view);
                 break;
             case 5:
-                ((DeleteMessagesBottomSheet) obj2).lambda$fillItems$11(i, (UniversalAdapter) obj, view);
+                ((DeleteMessagesBottomSheet) obj2).opex_lambda$fillItems$11(i, (UniversalAdapter) obj, view);
                 break;
             case 6:
                 DialogsActivity.m0((DialogsActivity) obj2, i, (ItemOptions) obj, view);
                 break;
             case Instance.NET_TYPE_ETHERNET /* 7 */:
-                ((HorizontalRoundTabsLayout) obj2).lambda$setTabs$2(i, (MessagesStorage.IntCallback) obj, view);
+                ((HorizontalRoundTabsLayout) obj2).opex_lambda$setTabs$2(i, (MessagesStorage.IntCallback) obj, view);
                 break;
             case 8:
                 MainTabsActivity.j((MainTabsActivity) obj2, i, (ItemOptions) obj, view);
@@ -95,10 +95,10 @@ public final /* synthetic */ class w8 implements View.OnClickListener {
                 NotificationsCustomSettingsActivity.j((boolean[]) obj2, i, (RadioColorCell[]) obj, view);
                 break;
             case 10:
-                ((PaintToolsView) obj2).lambda$new$1(i, (Brush) obj, view);
+                ((PaintToolsView) obj2).opex_lambda$new$1(i, (Brush) obj, view);
                 break;
             case 11:
-                ((PhonebookShareAlert) obj2).lambda$new$2(i, (View) obj, view);
+                ((PhonebookShareAlert) obj2).opex_lambda$new$2(i, (View) obj, view);
                 break;
             case VoIPService.STATE_EXCHANGING_KEYS /* 12 */:
                 ProfileGiftsContainer.d((StarsController.GiftsList) obj2, i, (Runnable) obj, view);
@@ -125,7 +125,7 @@ public final /* synthetic */ class w8 implements View.OnClickListener {
                 StarsIntroActivity.H0((Context) obj2, i, (TL_stars.TL_starGiftUnique) obj, view);
                 break;
             case 18:
-                TranslateButton.lambda$onMenuClick$6((ta2) obj2, (ActionBarPopupWindow.ActionBarPopupWindowLayout) obj, i, view);
+                TranslateButton.opex_lambda$onMenuClick$6((ta2) obj2, (ActionBarPopupWindow.ActionBarPopupWindowLayout) obj, i, view);
                 break;
             case 19:
                 UnconfirmedAuthHintCell.f((UnconfirmedAuthHintCell) obj2, i, (ArrayList) obj, view);

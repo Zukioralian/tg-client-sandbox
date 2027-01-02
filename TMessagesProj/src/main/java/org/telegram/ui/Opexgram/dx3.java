@@ -33,7 +33,7 @@ public final class dx3 implements lm5 {
         long j3;
         long j4;
         long j5;
-        int i;
+        int i = 0;
         int b;
         ex3[] ex3VarArr = this.b;
         int length = ex3VarArr.length;
@@ -96,7 +96,9 @@ public final class dx3 implements lm5 {
         nm5 nm5Var22 = new nm5(j3, j62);
         if (j5 != -9223372036854775807L) {
         }
-    }
+
+        return null;
+}
 
     @Override // lm5
     public final long h() {

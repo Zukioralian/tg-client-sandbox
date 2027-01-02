@@ -622,11 +622,11 @@ public class DialogsBotsAdapter extends UniversalAdapter {
 
 
 public static void j(org.telegram.ui.Components.DialogsBotsAdapter p0, int p1, org.telegram.tgnet.TLRPC.TL_messages_searchGlobal p2, boolean p3, org.telegram.tgnet.TLObject p4) {
-        p0.lambda$searchMessages$3(p1, p2, p3, p4);
+        p0.opex_lambda$searchMessages$3(p1, p2, p3, p4);
     }
 
 
-    public /* synthetic */ void lambda$searchMessages$3(int i, TLRPC.TL_messages_searchGlobal tL_messages_searchGlobal, boolean z, TLObject tLObject) {
+    public /* synthetic */ void opex_lambda$searchMessages$3(int i, TLRPC.TL_messages_searchGlobal tL_messages_searchGlobal, boolean z, TLObject tLObject) {
         if (i == this.searchBotsId && TextUtils.equals(tL_messages_searchGlobal.q, this.query)) {
             this.loadingMessages = false;
             if (!z) {
@@ -656,14 +656,14 @@ public static void j(org.telegram.ui.Components.DialogsBotsAdapter p0, int p1, o
     }
 
 
-        public /* synthetic */ void lambda$searchMessages$5(int i, TLRPC.TL_messages_searchGlobal tL_messages_searchGlobal, boolean z) {
+        public /* synthetic */ void opex_lambda$searchMessages$5(int i, TLRPC.TL_messages_searchGlobal tL_messages_searchGlobal, boolean z) {
         if (i == this.searchBotsId && TextUtils.equals(tL_messages_searchGlobal.q, this.query)) {
             ConnectionsManager.getInstance(this.currentAccount).sendRequest(tL_messages_searchGlobal, new th1(this, i, tL_messages_searchGlobal, z, (byte) 0));
         }
     }
 
 
-        public /* synthetic */ void lambda$searchMessages$6(TLRPC.TL_contacts_search tL_contacts_search, TLRPC.TL_contacts_found tL_contacts_found, TLRPC.TL_error tL_error) {
+        public /* synthetic */ void opex_lambda$searchMessages$6(TLRPC.TL_contacts_search tL_contacts_search, TLRPC.TL_contacts_found tL_contacts_found, TLRPC.TL_error tL_error) {
         TLRPC.User user;
         TLRPC.User user2;
         if (!TextUtils.equals(tL_contacts_search.q, this.query) || TextUtils.isEmpty(this.query)) {
@@ -717,11 +717,11 @@ public static void j(org.telegram.ui.Components.DialogsBotsAdapter p0, int p1, o
 
 
 public static void m(org.telegram.ui.Components.DialogsBotsAdapter p0, org.telegram.ui.ActionBar.Theme.ResourcesProvider p1, android.content.Context p2) {
-        p0.lambda$new$2(p1, p2);
+        p0.opex_lambda$new$2(p1, p2);
     }
 
 
-    public /* synthetic */ void lambda$new$2(Theme.ResourcesProvider resourcesProvider, final Context context) {
+    public /* synthetic */ void opex_lambda$new$2(Theme.ResourcesProvider resourcesProvider, final Context context) {
         final AlertDialog[] alertDialogArr = new AlertDialog[1];
         SpannableStringBuilder replaceTags = AndroidUtilities.replaceTags(AndroidUtilities.replaceLinks(LocaleController.getString(R.string.AppsTabInfoText), resourcesProvider, new aw(alertDialogArr, (byte) 8)));
         Matcher matcher = Pattern.compile("@([a-zA-Z0-9_-]+)").matcher(replaceTags);
@@ -748,7 +748,7 @@ public static void m(org.telegram.ui.Components.DialogsBotsAdapter p0, org.teleg
     }
 
 
-    public static /* synthetic */ void lambda$new$1(AlertDialog[] alertDialogArr) {
+    public static /* synthetic */ void opex_lambda$new$1(AlertDialog[] alertDialogArr) {
         AlertDialog alertDialog = alertDialogArr[0];
         if (alertDialog != null) {
             alertDialog.dismiss();
@@ -759,7 +759,7 @@ public static void m(org.telegram.ui.Components.DialogsBotsAdapter p0, org.teleg
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$searchMessages$4(int i, TLRPC.TL_messages_searchGlobal tL_messages_searchGlobal, boolean z, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$searchMessages$4(int i, TLRPC.TL_messages_searchGlobal tL_messages_searchGlobal, boolean z, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new rh1(this, i, tL_messages_searchGlobal, z, tLObject, (byte) 0));
     }
 }

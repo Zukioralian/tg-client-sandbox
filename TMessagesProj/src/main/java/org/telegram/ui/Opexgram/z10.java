@@ -89,16 +89,16 @@ public final /* synthetic */ class z10 implements Runnable {
                 JoinCallAlert.o0((AlertDialog) obj3, (TLObject) obj, this.b, (AccountInstance) obj4, (MessagesStorage.BooleanCallback) obj2);
                 break;
             case 8:
-                ((MessagesController) obj4).lambda$getSponsoredMessages$463((ArrayList) obj3, this.b, (MessagesController.SponsoredMessagesInfo) obj, (Integer) obj2);
+                ((MessagesController) obj4).opex_lambda$getSponsoredMessages$463((ArrayList) obj3, this.b, (MessagesController.SponsoredMessagesInfo) obj, (Integer) obj2);
                 break;
             case 9:
-                ((MessagesController) obj4).lambda$addUserToChat$321((TLRPC.Updates) obj3, (Utilities.Callback) obj2, (TLRPC.TL_messages_invitedUsers) obj, this.b);
+                ((MessagesController) obj4).opex_lambda$addUserToChat$321((TLRPC.Updates) obj3, (Utilities.Callback) obj2, (TLRPC.TL_messages_invitedUsers) obj, this.b);
                 break;
             case 10:
-                ((MessagesController) obj4).lambda$getSavedReactionTags$509((TLObject) obj, this.b, (TLRPC.messages_SavedReactionTags) obj3, (TLRPC.TL_messages_getSavedReactionTags) obj2);
+                ((MessagesController) obj4).opex_lambda$getSavedReactionTags$509((TLObject) obj, this.b, (TLRPC.messages_SavedReactionTags) obj3, (TLRPC.TL_messages_getSavedReactionTags) obj2);
                 break;
             case 11:
-                ((MessagesController) obj4).lambda$reportNotSpam$87((TLRPC.TL_error) obj3, (TLObject) obj, this.b, (Utilities.Callback2) obj2);
+                ((MessagesController) obj4).opex_lambda$reportNotSpam$87((TLRPC.TL_error) obj3, (TLObject) obj, this.b, (Utilities.Callback2) obj2);
                 break;
             case 12:
                 String str = (String) obj;
@@ -110,10 +110,10 @@ public final /* synthetic */ class z10 implements Runnable {
                 ProfileActivity.q1((ProfileActivity) obj4, (boolean[]) obj3, (ArrayList) obj, (boolean[]) obj2, this.b);
                 break;
             case Maneuver.TYPE_ON_RAMP_SLIGHT_RIGHT /* 14 */:
-                ((SendMessagesHelper) obj4).lambda$prepareImportHistory$115((ArrayList) obj3, this.b, (Uri) obj, (MessagesStorage.LongCallback) obj2);
+                ((SendMessagesHelper) obj4).opex_lambda$prepareImportHistory$115((ArrayList) obj3, this.b, (Uri) obj, (MessagesStorage.LongCallback) obj2);
                 break;
             case Maneuver.TYPE_ON_RAMP_NORMAL_LEFT /* 15 */:
-                ((SendMessagesHelper) obj4).lambda$prepareImportHistory$114((HashMap) obj3, this.b, (SendMessagesHelper.ImportingHistory) obj, (MessagesStorage.LongCallback) obj2);
+                ((SendMessagesHelper) obj4).opex_lambda$prepareImportHistory$114((HashMap) obj3, this.b, (SendMessagesHelper.ImportingHistory) obj, (MessagesStorage.LongCallback) obj2);
                 break;
             case 16:
                 long j3 = this.b;

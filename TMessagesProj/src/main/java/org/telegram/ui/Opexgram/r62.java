@@ -24,19 +24,19 @@ public final /* synthetic */ class r62 implements Utilities.Callback2 {
     public final void run(Object obj, Object obj2) {
         switch (this.a) {
             case 0:
-                GiftAuctionController.lambda$requestAuctionUpgrades$5(this.b, (TL_stars.starGiftUpgradeAttributes) obj, (TLRPC.TL_error) obj2);
+                GiftAuctionController.opex_lambda$requestAuctionUpgrades$5(this.b, (TL_stars.starGiftUpgradeAttributes) obj, (TLRPC.TL_error) obj2);
                 break;
             case 1:
-                GramWalletTonConnect.lambda$disconnectSessionOnUIThread$11(this.b, (TLRPC.Bool) obj, (TLRPC.TL_error) obj2);
+                GramWalletTonConnect.opex_lambda$disconnectSessionOnUIThread$11(this.b, (TLRPC.Bool) obj, (TLRPC.TL_error) obj2);
                 break;
             case 2:
-                MediaDataController.lambda$searchStickerSets$251(this.b, (TLRPC.messages_FoundStickerSets) obj, (TLRPC.TL_error) obj2);
+                MediaDataController.opex_lambda$searchStickerSets$251(this.b, (TLRPC.messages_FoundStickerSets) obj, (TLRPC.TL_error) obj2);
                 break;
             case 3:
                 this.b.run((TL_stats.TL_statsPollStats) obj);
                 break;
             default:
-                WalletActivity.lambda$openOnramp$47(this.b, (TL_toncenter.onrampSession) obj, (TLRPC.TL_error) obj2);
+                WalletActivity.opex_lambda$openOnramp$47(this.b, (TL_toncenter.onrampSession) obj, (TLRPC.TL_error) obj2);
                 break;
         }
     }

@@ -2044,17 +2044,17 @@ public class PasscodeView extends FrameLayout implements NotificationCenter.Noti
     }
 
 
-        public static /* synthetic */ boolean lambda$onShow$17(View view, MotionEvent motionEvent) {
+        public static /* synthetic */ boolean opex_lambda$onShow$17(View view, MotionEvent motionEvent) {
         return true;
     }
 
 
 public static boolean g(org.telegram.ui.Components.PasscodeView p0, android.widget.TextView p1, int p2, android.view.KeyEvent p3) {
-        return p0.lambda$new$0(p1, p2, p3);
+        return p0.opex_lambda$new$0(p1, p2, p3);
     }
 
 
-    public /* synthetic */ boolean lambda$new$0(TextView textView, int i, KeyEvent keyEvent) {
+    public /* synthetic */ boolean opex_lambda$new$0(TextView textView, int i, KeyEvent keyEvent) {
         if (i != 6) {
             return false;
         }
@@ -2063,7 +2063,7 @@ public static boolean g(org.telegram.ui.Components.PasscodeView p0, android.widg
     }
 
 
-    public /* synthetic */ boolean lambda$new$3(View view) {
+    public /* synthetic */ boolean opex_lambda$new$3(View view) {
         this.passwordEditText.setText("");
         this.passwordEditText2.eraseAllCharacters(true);
         Drawable drawable = this.backgroundDrawable;

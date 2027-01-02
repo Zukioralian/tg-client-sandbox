@@ -806,7 +806,7 @@ public class TelegramMediaSession {
 
 
 
-        public /* synthetic */ void lambda$loadBrowseChildren$3(BrowseChildrenCallback browseChildrenCallback, String str) {
+        public /* synthetic */ void opex_lambda$loadBrowseChildren$3(BrowseChildrenCallback browseChildrenCallback, String str) {
         ((hr2) browseChildrenCallback).i(loadChildrenSync(str));
     }
 

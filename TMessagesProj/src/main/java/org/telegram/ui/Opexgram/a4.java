@@ -73,7 +73,7 @@ public final /* synthetic */ class a4 implements Runnable {
                 AccountFrozenAlert.a(i, (Context) obj2, (BottomSheet[]) obj);
                 break;
             case 1:
-                AlertsCreator.lambda$createScheduleDatePickerDialog$134((int[]) obj2, i, (Runnable) obj);
+                AlertsCreator.opex_lambda$createScheduleDatePickerDialog$134((int[]) obj2, i, (Runnable) obj);
                 break;
             case 2:
                 ArticleViewer.i((ArticleViewer) obj2, (String) obj, i);
@@ -85,7 +85,7 @@ public final /* synthetic */ class a4 implements Runnable {
                 ArticleViewer.s0((ArticleViewer) obj2, i, (Browser.Progress) obj);
                 break;
             case 5:
-                BotShareSheet.lambda$loadWebPagePreview$8((int[]) obj2, i, (NotificationCenter.NotificationCenterDelegate[]) obj);
+                BotShareSheet.opex_lambda$loadWebPagePreview$8((int[]) obj2, i, (NotificationCenter.NotificationCenterDelegate[]) obj);
                 break;
             case 6:
                 BusinessLinksController.l((BusinessLinksController) obj2, i, (TL_account.TL_businessChatLink) obj);
@@ -94,10 +94,10 @@ public final /* synthetic */ class a4 implements Runnable {
                 CallLogActivity.I((String) obj2, i, (BottomSheet[]) obj);
                 break;
             case 8:
-                ((CameraView) obj2).lambda$createCamera$11(i, (SurfaceTexture) obj);
+                ((CameraView) obj2).opex_lambda$createCamera$11(i, (SurfaceTexture) obj);
                 break;
             case Instance.NET_TYPE_OTHER_LOW_SPEED /* 9 */:
-                ((CameraView) obj2).lambda$createCamera$10((CameraView.CameraGLThread) obj, i);
+                ((CameraView) obj2).opex_lambda$createCamera$10((CameraView.CameraGLThread) obj, i);
                 break;
             case 10:
                 ChatActivity.z8((ChatActivity) obj2, i, (EditTextBoldCursor) obj);
@@ -109,10 +109,10 @@ public final /* synthetic */ class a4 implements Runnable {
                 ChatAttachAlertGramLayout.u((ChatAttachAlertGramLayout) obj2, i, (Theme.ResourcesProvider) obj);
                 break;
             case VoIPService.STATE_WAITING /* 13 */:
-                ((ChatAttachAlertPollLayout) obj2).lambda$new$0(i, (View) obj);
+                ((ChatAttachAlertPollLayout) obj2).opex_lambda$new$0(i, (View) obj);
                 break;
             case VoIPService.STATE_REQUESTING /* 14 */:
-                ((ChatCustomReactionsEditActivity) obj2).lambda$initSelectAnimatedEmojiDialog$10((AnimatedEmojiSpan) obj, i);
+                ((ChatCustomReactionsEditActivity) obj2).opex_lambda$initSelectAnimatedEmojiDialog$10((AnimatedEmojiSpan) obj, i);
                 break;
             case VoIPService.STATE_WAITING_INCOMING /* 15 */:
                 DialogsSearchAdapter.J((DialogsSearchAdapter) obj2, i, (String) obj);
@@ -130,22 +130,22 @@ public final /* synthetic */ class a4 implements Runnable {
                 FileLoader.c((FileLoader) obj2, (String) obj, i);
                 break;
             case 20:
-                FolderBottomSheet.lambda$showForDeletion$2(i, (BaseFragment) obj2, (Utilities.Callback) obj);
+                FolderBottomSheet.opex_lambda$showForDeletion$2(i, (BaseFragment) obj2, (Utilities.Callback) obj);
                 break;
             case 21:
-                ((FoundEmojiPacksRecyclerView) obj2).lambda$scrollOnSelect$1((View) obj, i);
+                ((FoundEmojiPacksRecyclerView) obj2).opex_lambda$scrollOnSelect$1((View) obj, i);
                 break;
             case 22:
                 GroupCallActivity.n1((GroupCallActivity) obj2, (AlertDialog[]) obj, i);
                 break;
             case 23:
-                ((HashtagsSearchAdapter) obj2).lambda$search$3(i, (String) obj);
+                ((HashtagsSearchAdapter) obj2).opex_lambda$search$3(i, (String) obj);
                 break;
             case 24:
                 ImageLoader.l((ImageLoader) obj2, (ImageReceiver) obj, i);
                 break;
             case 25:
-                ((LPhotoPaintView) obj2).lambda$onAddButtonPressed$35((Brush.Shape) obj, i);
+                ((LPhotoPaintView) obj2).opex_lambda$onAddButtonPressed$35((Brush.Shape) obj, i);
                 break;
             case 26:
                 LaunchActivity.i0(i, (int[]) obj2, (ct2) obj);

@@ -25,13 +25,13 @@ public final /* synthetic */ class jc2 implements Runnable {
     public final void run() {
         switch (this.a) {
             case 0:
-                GroupCallActivity.lambda$new$19(this.b, this.c, this.d, this.e);
+                GroupCallActivity.opex_lambda$new$19(this.b, this.c, this.d, this.e);
                 break;
             case 1:
-                VoIPService.lambda$startConferenceGroupCall$51(this.b, this.c, this.d, this.e);
+                VoIPService.opex_lambda$startConferenceGroupCall$51(this.b, this.c, this.d, this.e);
                 break;
             default:
-                VoIPService.lambda$startConferenceGroupCall$43(this.b, this.c, this.d, this.e);
+                VoIPService.opex_lambda$startConferenceGroupCall$43(this.b, this.c, this.d, this.e);
                 break;
         }
     }

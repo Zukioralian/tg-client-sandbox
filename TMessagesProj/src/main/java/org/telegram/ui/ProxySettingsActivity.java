@@ -698,7 +698,7 @@ public class ProxySettingsActivity extends BaseFragment {
             } else if (animated) {
                 shareDoneAnimator = ValueAnimator.ofFloat(0f, 1f);
                 shareDoneAnimator.setDuration(200);
-                shareDoneAnimator.addUpdateListener(this::lambda$setShareDoneEnabled$5);
+                shareDoneAnimator.addUpdateListener(this::opex_lambda$setShareDoneEnabled$5);
             }
             if (animated) {
                 shareDoneProgressAnimValues[0] = shareDoneProgress;
@@ -715,10 +715,10 @@ public class ProxySettingsActivity extends BaseFragment {
     }
 
     public static void e(ProxySettingsActivity activity, ValueAnimator animation) {
-        activity.lambda$setShareDoneEnabled$5(animation);
+        activity.opex_lambda$setShareDoneEnabled$5(animation);
     }
 
-    private void lambda$setShareDoneEnabled$5(ValueAnimator animation) {
+    private void opex_lambda$setShareDoneEnabled$5(ValueAnimator animation) {
         shareDoneProgress = AndroidUtilities.lerp(shareDoneProgressAnimValues, animation.getAnimatedFraction());
         shareCell.setTextColor(ColorUtils.blendARGB(Theme.getColor(Theme.key_windowBackgroundWhiteGrayText2), Theme.getColor(Theme.key_windowBackgroundWhiteBlueText4), shareDoneProgress));
     }
@@ -933,7 +933,7 @@ public class ProxySettingsActivity extends BaseFragment {
     }
 
 
-        public /* synthetic */ boolean lambda$createView$1(TextView textView, int i, KeyEvent keyEvent) {
+        public /* synthetic */ boolean opex_lambda$createView$1(TextView textView, int i, KeyEvent keyEvent) {
         if (i != 5) {
             if (i != 6) {
                 return false;
@@ -950,7 +950,7 @@ public class ProxySettingsActivity extends BaseFragment {
     }
 
 
-        public /* synthetic */ void lambda$createView$4(Context context, View view) {
+        public /* synthetic */ void opex_lambda$createView$4(Context context, View view) {
         String str;
         StringBuilder sb = new StringBuilder();
         String obj = this.inputFields[0].getText().toString();
@@ -1006,7 +1006,7 @@ public class ProxySettingsActivity extends BaseFragment {
     }
 
 
-        public /* synthetic */ void lambda$createView$2(ProxySettings.Type type) {
+        public /* synthetic */ void opex_lambda$createView$2(ProxySettings.Type type) {
         AndroidUtilities.hideKeyboard(this.inputFieldsContainer.findFocus());
         int i = 0;
         while (true) {

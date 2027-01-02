@@ -721,7 +721,7 @@ public class ShareTopView extends FrameLayout implements NotificationCenter.Noti
     }
 
 
-        public /* synthetic */ void lambda$requestLinkPreview$1(int r4, org.telegram.tgnet.TLObject r5, java.lang.String r6) {
+        public /* synthetic */ void opex_lambda$requestLinkPreview$1(int r4, org.telegram.tgnet.TLObject r5, java.lang.String r6) {
         /*
             r3 = this;
             int r0 = r3.linkRequestSerial

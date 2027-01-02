@@ -36,10 +36,10 @@ public final /* synthetic */ class g70 implements Utilities.Callback {
         Object obj3 = this.c;
         switch (b) {
             case 0:
-                CacheControlActivity.lambda$cleanupFoldersInternal$13((Utilities.Callback2) obj3, (int[]) obj2, i, (Float) obj);
+                CacheControlActivity.opex_lambda$cleanupFoldersInternal$13((Utilities.Callback2) obj3, (int[]) obj2, i, (Float) obj);
                 break;
             case 1:
-                CommunityUtils.lambda$showChatsToAddSheet$3((BaseFragment) obj3, (TLRPC.Chat) obj2, i, (TLRPC.Chat) obj);
+                CommunityUtils.opex_lambda$showChatsToAddSheet$3((BaseFragment) obj3, (TLRPC.Chat) obj2, i, (TLRPC.Chat) obj);
                 break;
             case 2:
                 FolderBottomSheet.E0((FolderBottomSheet) obj3, (Utilities.Callback) obj2, i, (Boolean) obj);

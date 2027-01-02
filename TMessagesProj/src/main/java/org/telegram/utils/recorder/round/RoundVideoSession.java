@@ -1639,12 +1639,12 @@ public final class RoundVideoSession {
     }
 
 
-        public static /* synthetic */ Thread lambda$new$1(Runnable runnable) {
+        public static /* synthetic */ Thread opex_lambda$new$1(Runnable runnable) {
         return new Thread(runnable, "RoundVideoOutput");
     }
 
 
-        public static /* synthetic */ Thread lambda$new$0(Runnable runnable) {
+        public static /* synthetic */ Thread opex_lambda$new$0(Runnable runnable) {
         return new Thread(runnable, "RoundVideoFiles");
     }
 }

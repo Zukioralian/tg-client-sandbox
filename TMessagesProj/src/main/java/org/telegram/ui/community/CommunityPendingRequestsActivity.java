@@ -279,11 +279,11 @@ public class CommunityPendingRequestsActivity extends BaseFragment implements Fa
 
 
 public static void f(org.telegram.ui.community.CommunityPendingRequestsActivity p0, org.telegram.ui.community.cells.CommunityPendingRequestCell.Data p1) {
-        p0.lambda$onClick$2(p1);
+        p0.opex_lambda$onClick$2(p1);
     }
 
 
-    public /* synthetic */ void lambda$onClick$2(CommunityPendingRequestCell.Data data) {
+    public /* synthetic */ void opex_lambda$onClick$2(CommunityPendingRequestCell.Data data) {
         presentFragment(ChatActivity.of(data.requestFromUser.id));
     }
 }

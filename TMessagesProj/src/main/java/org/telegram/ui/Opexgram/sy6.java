@@ -31,10 +31,10 @@ public final /* synthetic */ class sy6 implements Runnable {
         VoIPService voIPService = this.b;
         switch (b) {
             case 0:
-                voIPService.lambda$startConferenceGroupCall$50(arrayList3, arrayList2, arrayList, str);
+                voIPService.opex_lambda$startConferenceGroupCall$50(arrayList3, arrayList2, arrayList, str);
                 break;
             default:
-                voIPService.lambda$startConferenceGroupCall$42(arrayList3, arrayList2, arrayList, str);
+                voIPService.opex_lambda$startConferenceGroupCall$42(arrayList3, arrayList2, arrayList, str);
                 break;
         }
     }

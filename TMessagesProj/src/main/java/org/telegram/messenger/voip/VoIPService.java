@@ -6194,7 +6194,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
 	}
 
 
-        public /* synthetic */ void lambda$startConferenceGroupCall$59(Runnable runnable) {
+        public /* synthetic */ void opex_lambda$startConferenceGroupCall$59(Runnable runnable) {
         ConferenceCall conferenceCall = this.conference;
         if (conferenceCall != null) {
             conferenceCall.generateAddSelfBlock();
@@ -6209,7 +6209,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
     }
 
 
-        public /* synthetic */ void lambda$startScreenCapture$61(TLRPC.Updates updates) {
+        public /* synthetic */ void opex_lambda$startScreenCapture$61(TLRPC.Updates updates) {
         if (this.tgVoip[1] != null) {
             long selfId = getSelfId();
             int size = updates.updates.size();
@@ -6253,7 +6253,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
     }
 
 
-        public void lambda$createGroupInstance$76(boolean z, boolean z2) {
+        public void opex_lambda$createGroupInstance$76(boolean z, boolean z2) {
         ChatObject.Call call;
         if (z2 || isRtmpStreamCall()) {
             return;
@@ -6274,7 +6274,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
     }
 
 
-        public /* synthetic */ void lambda$startGroupCall$32(int i, boolean z, TLObject tLObject, TLRPC.TL_error tL_error) {
+        public /* synthetic */ void opex_lambda$startGroupCall$32(int i, boolean z, TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = 0;
         if (tLObject == null) {
             AndroidUtilities.runOnUIThread(new py6(this, tL_error, b));
@@ -6310,13 +6310,13 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
                 }
             }
         }
-        MessagesController.getInstance(this.currentAccount).lambda$processUpdates$396(updates, false);
+        MessagesController.getInstance(this.currentAccount).opex_lambda$processUpdates$396(updates, false);
         AndroidUtilities.runOnUIThread(new h05((byte) 17, (Object) this, z));
         startGroupCheckShortpoll();
     }
 
 
-        public /* synthetic */ void lambda$startGroupCall$24(TL_update.TL_updateGroupCall tL_updateGroupCall) {
+        public /* synthetic */ void opex_lambda$startGroupCall$24(TL_update.TL_updateGroupCall tL_updateGroupCall) {
         if (sharedInstance == null) {
             return;
         }
@@ -6331,7 +6331,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
     }
 
 
-        public /* synthetic */ void lambda$acknowledgeCall$12(TLObject tLObject, TLRPC.TL_error tL_error, boolean z) {
+        public /* synthetic */ void opex_lambda$acknowledgeCall$12(TLObject tLObject, TLRPC.TL_error tL_error, boolean z) {
         if (sharedInstance != null) {
             if (BuildVars.LOGS_ENABLED) {
                 FileLog.w("receivedCall response = " + tLObject);
@@ -6356,7 +6356,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
     }
 
 
-        public /* synthetic */ void lambda$startConferenceGroupCall$58(String str, int i, boolean z) {
+        public /* synthetic */ void opex_lambda$startConferenceGroupCall$58(String str, int i, boolean z) {
         TL_phone.joinGroupCall joingroupcall = new TL_phone.joinGroupCall();
         joingroupcall.muted = this.micMute;
         joingroupcall.video_stopped = this.videoState[0] != 2;
@@ -6391,22 +6391,22 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
     }
 
 
-    public /* synthetic */ void lambda$startConferenceGroupCall$48(TL_phone.PhoneCall phoneCall, TL_phone.exportGroupCallInvite exportgroupcallinvite, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$startConferenceGroupCall$48(TL_phone.PhoneCall phoneCall, TL_phone.exportGroupCallInvite exportgroupcallinvite, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new ky6(this, tLObject, phoneCall, exportgroupcallinvite));
     }
 
 
-    public /* synthetic */ void lambda$updateConnectionState$78(int i) {
+    public /* synthetic */ void opex_lambda$updateConnectionState$78(int i) {
         if (this.switchingStreamTimeoutRunnable == null) {
             return;
         }
         this.switchingStream = false;
-        lambda$createGroupInstance$75(i, 0, true);
+        opex_lambda$createGroupInstance$75(i, 0, true);
         this.switchingStreamTimeoutRunnable = null;
     }
 
 
-    public /* synthetic */ void lambda$startGroupCall$31(TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$startGroupCall$31(TLRPC.TL_error tL_error) {
         TLRPC.ChatFull chatFull;
         if (!"JOIN_AS_PEER_INVALID".equals(tL_error.text)) {
             if ("GROUPCALL_SSRC_DUPLICATE_MUCH".equals(tL_error.text)) {
@@ -6416,7 +6416,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
             if ("GROUPCALL_INVALID".equals(tL_error.text) && this.chat != null) {
                 MessagesController.getInstance(this.currentAccount).loadFullChat(this.chat.id, 0, true);
             }
-            NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.needShowAlert, 6, tL_error.text);
+            NotificationCenter.getInstance(this.currentAccount).opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.needShowAlert, 6, tL_error.text);
             hangUp(0);
             return;
         }
@@ -6435,12 +6435,12 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
     }
 
 
-    public /* synthetic */ void lambda$startGroupCall$29(TLRPC.GroupCallParticipant groupCallParticipant) {
+    public /* synthetic */ void opex_lambda$startGroupCall$29(TLRPC.GroupCallParticipant groupCallParticipant) {
         this.mySource[0] = groupCallParticipant.source;
     }
 
 
-    public /* synthetic */ void lambda$startScreenCapture$62(TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$startScreenCapture$62(TLRPC.TL_error tL_error) {
         TLRPC.ChatFull chatFull;
         if ("GROUPCALL_VIDEO_TOO_MUCH".equals(tL_error.text)) {
             this.groupCall.reloadGroupCall();
@@ -6473,7 +6473,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
     }
 
 
-    public /* synthetic */ void lambda$onConnectionStateChanged$116(int i) {
+    public /* synthetic */ void opex_lambda$onConnectionStateChanged$116(int i) {
         if (this.convertingVoip != null) {
             return;
         }
@@ -6526,23 +6526,23 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
     }
 
 
-    public /* synthetic */ void lambda$startGroupCall$25(TLRPC.TL_error tL_error) {
-        NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.needShowAlert, 6, tL_error.text);
+    public /* synthetic */ void opex_lambda$startGroupCall$25(TLRPC.TL_error tL_error) {
+        NotificationCenter.getInstance(this.currentAccount).opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.needShowAlert, 6, tL_error.text);
         hangUp(0);
     }
 
 
-    public /* synthetic */ void lambda$startConferenceGroupCall$39(int i) {
+    public /* synthetic */ void opex_lambda$startConferenceGroupCall$39(int i) {
         this.mySource[0] = i;
     }
 
 
-    public /* synthetic */ void lambda$startScreenCapture$60(int i) {
+    public /* synthetic */ void opex_lambda$startScreenCapture$60(int i) {
         this.mySource[1] = i;
     }
 
 
-    public /* synthetic */ void lambda$onSignalBarCountChanged$119(int i) {
+    public /* synthetic */ void opex_lambda$onSignalBarCountChanged$119(int i) {
         this.signalBarCount = i;
         for (int i2 = 0; i2 < this.stateListeners.size(); i2++) {
             this.stateListeners.get(i2).onSignalBarsCountChanged(i);
@@ -6550,17 +6550,17 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
     }
 
 
-    public /* synthetic */ void lambda$startGroupCall$28(int i) {
+    public /* synthetic */ void opex_lambda$startGroupCall$28(int i) {
         this.mySource[0] = i;
     }
 
 
-    public /* synthetic */ void lambda$startConferenceGroupCall$40(TLRPC.GroupCallParticipant groupCallParticipant) {
+    public /* synthetic */ void opex_lambda$startConferenceGroupCall$40(TLRPC.GroupCallParticipant groupCallParticipant) {
         this.mySource[0] = groupCallParticipant.source;
     }
 
 
-    public void lambda$createGroupInstance$75(int i, int i2, boolean z) {
+    public void opex_lambda$createGroupInstance$75(int i, int i2, boolean z) {
         if (i == 0) {
             byte b = 5;
             byte b2 = 1;
@@ -6615,22 +6615,22 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
     }
 
 
-    public /* synthetic */ void lambda$onBroadcastStateChanged$18(ChatObject.Call call, NativeInstance nativeInstance) {
+    public /* synthetic */ void opex_lambda$onBroadcastStateChanged$18(ChatObject.Call call, NativeInstance nativeInstance) {
         AndroidUtilities.runOnUIThread(new tx6(this, call, nativeInstance, (byte) 3));
     }
 
 
 public static void l(org.telegram.messenger.voip.VoIPService p0, int p1, int p2) {
-        p0.lambda$initiateActualEncryptedCall$83(p1, p2);
+        p0.opex_lambda$initiateActualEncryptedCall$83(p1, p2);
     }
 
 
 public static void c0(org.telegram.messenger.voip.VoipAudioManager p0) {
-        org.telegram.messenger.voip.VoIPService.lambda$updateBluetoothHeadsetState$110(p0);
+        org.telegram.messenger.voip.VoIPService.opex_lambda$updateBluetoothHeadsetState$110(p0);
     }
 
 
-    public /* synthetic */ void lambda$initiateActualEncryptedCall$83(int i, int i2) {
+    public /* synthetic */ void opex_lambda$initiateActualEncryptedCall$83(int i, int i2) {
         this.remoteAudioState = i;
         this.remoteVideoState = i2;
         checkIsNear();
@@ -6640,7 +6640,7 @@ public static void c0(org.telegram.messenger.voip.VoipAudioManager p0) {
     }
 
 
-    public static /* synthetic */ void lambda$updateBluetoothHeadsetState$110(VoipAudioManager voipAudioManager) {
+    public static /* synthetic */ void opex_lambda$updateBluetoothHeadsetState$110(VoipAudioManager voipAudioManager) {
         try {
             voipAudioManager.startBluetooth();
         } catch (Throwable unused) {
@@ -6648,12 +6648,12 @@ public static void c0(org.telegram.messenger.voip.VoipAudioManager p0) {
     }
 
 
-    public /* synthetic */ void lambda$acknowledgeCall$13(boolean z, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$acknowledgeCall$13(boolean z, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new u04((Object) this, (Object) tLObject, (Object) tL_error, z, (byte) 9));
     }
 
 
-    public /* synthetic */ void lambda$onConnectionStateChanged$115() {
+    public /* synthetic */ void opex_lambda$onConnectionStateChanged$115() {
         int i = this.spPlayId;
         if (i != 0) {
             this.soundPool.stop(i);
@@ -6665,7 +6665,7 @@ public static void c0(org.telegram.messenger.voip.VoipAudioManager p0) {
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$onConnectionStateChanged$114() {
+    public /* synthetic */ void opex_lambda$onConnectionStateChanged$114() {
         int i = this.spPlayId;
         if (i != 0) {
             this.soundPool.stop(i);
@@ -6677,7 +6677,7 @@ public static void c0(org.telegram.messenger.voip.VoipAudioManager p0) {
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$playConnectedSound$85() {
+    public /* synthetic */ void opex_lambda$playConnectedSound$85() {
         this.soundPool.play(this.spVoiceChatStartId, 1.0f, 1.0f, 0, 0, 1.0f);
     }
 
@@ -6685,7 +6685,7 @@ public static void c0(org.telegram.messenger.voip.VoipAudioManager p0) {
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$updateConnectionState$80() {
+    public /* synthetic */ void opex_lambda$updateConnectionState$80() {
         int i = this.spPlayId;
         if (i != 0) {
             this.soundPool.stop(i);
@@ -6697,7 +6697,7 @@ public static void c0(org.telegram.messenger.voip.VoipAudioManager p0) {
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$updateConnectionState$79() {
+    public /* synthetic */ void opex_lambda$updateConnectionState$79() {
         int i = this.spPlayId;
         if (i != 0) {
             this.soundPool.stop(i);
@@ -6709,7 +6709,7 @@ public static void c0(org.telegram.messenger.voip.VoipAudioManager p0) {
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$callFailed$111(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public static /* synthetic */ void opex_lambda$callFailed$111(TLObject tLObject, TLRPC.TL_error tL_error) {
         if (tL_error != null) {
             if (BuildVars.LOGS_ENABLED) {
                 FileLog.e("error on phone.discardCall: " + tL_error);
@@ -6726,14 +6726,14 @@ public static void c0(org.telegram.messenger.voip.VoipAudioManager p0) {
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$createGroupInstance$71(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public static /* synthetic */ void opex_lambda$createGroupInstance$71(TLObject tLObject, TLRPC.TL_error tL_error) {
     }
 
 	public static void E0(int ssrc, String json, VoIPService service, TLObject response, TLRPC.TL_error error) {
-		service.lambda$startConferenceGroupCall$37(ssrc, json, response, error);
+		service.opex_lambda$startConferenceGroupCall$37(ssrc, json, response, error);
 	}
 
-	private void lambda$startConferenceGroupCall$37(int ssrc, String json, TLObject response, TLRPC.TL_error error) {
+	private void opex_lambda$startConferenceGroupCall$37(int ssrc, String json, TLObject response, TLRPC.TL_error error) {
 		AndroidUtilities.runOnUIThread(() -> {
 			if (response instanceof TL_phone.groupCall) {
 				TL_phone.groupCall result = (TL_phone.groupCall) response;
@@ -6750,7 +6750,7 @@ public static void c0(org.telegram.messenger.voip.VoipAudioManager p0) {
 		});
 	}
 
-	public static void lambda$startConferenceGroupCall$43(TLObject response, ArrayList<TLRPC.User> users, ArrayList<Long> premiumBlockedUsers, Runnable showLimitSheet) {
+	public static void opex_lambda$startConferenceGroupCall$43(TLObject response, ArrayList<TLRPC.User> users, ArrayList<Long> premiumBlockedUsers, Runnable showLimitSheet) {
 		if (response instanceof Vector) {
 			Vector<?> result = (Vector<?>) response;
 			for (int i = 0; i < Math.min(users.size(), result.objects.size()); ++i) {
@@ -6762,7 +6762,7 @@ public static void c0(org.telegram.messenger.voip.VoipAudioManager p0) {
 		showLimitSheet.run();
 	}
 
-	public static void lambda$startConferenceGroupCall$51(TLObject response, ArrayList<TLRPC.User> users, ArrayList<Long> premiumBlockedUsers, Runnable showLimitSheet) {
+	public static void opex_lambda$startConferenceGroupCall$51(TLObject response, ArrayList<TLRPC.User> users, ArrayList<Long> premiumBlockedUsers, Runnable showLimitSheet) {
 		if (response instanceof Vector) {
 			Vector<?> result = (Vector<?>) response;
 			for (int i = 0; i < Math.min(users.size(), result.objects.size()); ++i) {
@@ -6774,7 +6774,7 @@ public static void c0(org.telegram.messenger.voip.VoipAudioManager p0) {
 		showLimitSheet.run();
 	}
 
-	public void lambda$startConferenceGroupCall$57(int ssrc, boolean create, String json, TLObject response, TLRPC.TL_error error) {
+	public void opex_lambda$startConferenceGroupCall$57(int ssrc, boolean create, String json, TLObject response, TLRPC.TL_error error) {
 		if (response == null) {
 			AndroidUtilities.runOnUIThread(new tx6(this, error, json, (byte) 2));
 			return;
@@ -6821,10 +6821,10 @@ public static void c0(org.telegram.messenger.voip.VoipAudioManager p0) {
 	}
 
 	public static void G(VoIPService service, int ssrc, TLObject response, TLRPC.TL_error error) {
-		service.lambda$startScreenCapture$63(ssrc, response, error);
+		service.opex_lambda$startScreenCapture$63(ssrc, response, error);
 	}
 
-	private void lambda$startScreenCapture$63(int ssrc, TLObject response, TLRPC.TL_error error) {
+	private void opex_lambda$startScreenCapture$63(int ssrc, TLObject response, TLRPC.TL_error error) {
 		if (response == null) {
 			AndroidUtilities.runOnUIThread(new py6(this, error, (byte) 1));
 			return;
@@ -6837,10 +6837,10 @@ public static void c0(org.telegram.messenger.voip.VoipAudioManager p0) {
 	}
 
 	public static void w1(VoIPService service, int type, boolean[] first, int ssrc, String json) {
-		service.lambda$createGroupInstance$70(type, first, ssrc, json);
+		service.opex_lambda$createGroupInstance$70(type, first, ssrc, json);
 	}
 
-	private void lambda$createGroupInstance$70(int type, boolean[] first, int ssrc, String json) {
+	private void opex_lambda$createGroupInstance$70(int type, boolean[] first, int ssrc, String json) {
 		if (type == CAPTURE_DEVICE_CAMERA) {
 			if (conference != null) {
 				startConferenceGroupCall(false, ssrc, json, !first[0]);
@@ -6854,10 +6854,10 @@ public static void c0(org.telegram.messenger.voip.VoipAudioManager p0) {
 	}
 
 	public static void U(VoIPService service, int account, Runnable onComplete, TLObject response, TLRPC.TL_error error) {
-		service.lambda$editCallMember$87(account, onComplete, response, error);
+		service.opex_lambda$editCallMember$87(account, onComplete, response, error);
 	}
 
-	private void lambda$editCallMember$87(int account, Runnable onComplete, TLObject response, TLRPC.TL_error error) {
+	private void opex_lambda$editCallMember$87(int account, Runnable onComplete, TLObject response, TLRPC.TL_error error) {
 		if (response != null) {
 			AccountInstance.getInstance(account).getMessagesController().processUpdates((TLRPC.Updates) response, false);
 		} else if (error != null && "GROUPCALL_VIDEO_TOO_MUCH".equals(error.text)) {
@@ -6868,7 +6868,7 @@ public static void c0(org.telegram.messenger.voip.VoipAudioManager p0) {
 		}
 	}
 
-	public static void lambda$updateServerConfig$104(SharedPreferences preferences, TLObject response, TLRPC.TL_error error) {
+	public static void opex_lambda$updateServerConfig$104(SharedPreferences preferences, TLObject response, TLRPC.TL_error error) {
 		if (error == null) {
 			String data = ((TLRPC.TL_dataJSON) response).data;
 			Instance.setGlobalServerConfig(data);
@@ -6880,7 +6880,7 @@ public static void c0(org.telegram.messenger.voip.VoipAudioManager p0) {
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$startConferenceGroupCall$42(ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, String str) {
+    public /* synthetic */ void opex_lambda$startConferenceGroupCall$42(ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, String str) {
         BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
         if (safeLastFragment == null) {
             return;
@@ -6894,7 +6894,7 @@ public static void c0(org.telegram.messenger.voip.VoipAudioManager p0) {
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$startConferenceGroupCall$50(ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, String str) {
+    public /* synthetic */ void opex_lambda$startConferenceGroupCall$50(ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, String str) {
         BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
         if (safeLastFragment == null) {
             return;
@@ -6908,7 +6908,7 @@ public static void c0(org.telegram.messenger.voip.VoipAudioManager p0) {
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$startConferenceGroupCall$44(ArrayList arrayList, ArrayList arrayList2, Runnable runnable, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public static /* synthetic */ void opex_lambda$startConferenceGroupCall$44(ArrayList arrayList, ArrayList arrayList2, Runnable runnable, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new jc2(tLObject, arrayList, arrayList2, runnable, (byte) 2));
     }
 
@@ -6916,7 +6916,7 @@ public static void c0(org.telegram.messenger.voip.VoipAudioManager p0) {
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$startConferenceGroupCall$52(ArrayList arrayList, ArrayList arrayList2, Runnable runnable, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public static /* synthetic */ void opex_lambda$startConferenceGroupCall$52(ArrayList arrayList, ArrayList arrayList2, Runnable runnable, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new jc2(tLObject, arrayList, arrayList2, runnable, (byte) 1));
     }
 }

@@ -1042,7 +1042,7 @@ public class StickerCategoriesListView extends RecyclerListView implements Theme
     }
 
 
-        public void lambda$new$1(int i, View view) {
+        public void opex_lambda$new$1(int i, View view) {
         EmojiCategory[] emojiCategoryArr;
         if (i < 1 || (emojiCategoryArr = this.categories) == null) {
             return;

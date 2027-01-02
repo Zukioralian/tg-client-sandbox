@@ -1822,7 +1822,7 @@ public class StoryEntry {
     }
 
 
-        public /* synthetic */ void lambda$getVideoEditedInfo$9(String str, int[][] iArr, Utilities.Callback callback) {
+        public /* synthetic */ void opex_lambda$getVideoEditedInfo$9(String str, int[][] iArr, Utilities.Callback callback) {
         float f;
         long j;
         long j2;
@@ -2105,7 +2105,7 @@ public class StoryEntry {
     }
 
 
-        public /* synthetic */ void lambda$checkStickers$14(TLObject tLObject) {
+        public /* synthetic */ void opex_lambda$checkStickers$14(TLObject tLObject) {
         this.checkStickersReqId = 0;
         if (tLObject instanceof Vector) {
             this.editStickers = new ArrayList();
@@ -2134,7 +2134,7 @@ public class StoryEntry {
     }
 
 
-        public /* synthetic */ void lambda$setupGradient$7(Bitmap bitmap, Runnable runnable, int[] iArr) {
+        public /* synthetic */ void opex_lambda$setupGradient$7(Bitmap bitmap, Runnable runnable, int[] iArr) {
         this.gradientTopColor = iArr[0];
         this.gradientBottomColor = iArr[1];
         bitmap.recycle();
@@ -2145,11 +2145,11 @@ public class StoryEntry {
 
 
 public static void l(org.telegram.ui.Stories.recorder.StoryEntry p0, android.graphics.Bitmap p1, boolean p2, java.lang.Runnable p3) {
-        p0.lambda$updateFilter$6(p1, p2, p3);
+        p0.opex_lambda$updateFilter$6(p1, p2, p3);
     }
 
 
-    public /* synthetic */ void lambda$updateFilter$6(Bitmap bitmap, boolean z, Runnable runnable) {
+    public /* synthetic */ void opex_lambda$updateFilter$6(Bitmap bitmap, boolean z, Runnable runnable) {
         try {
             bitmap.compress(z ? Bitmap.CompressFormat.WEBP : Bitmap.CompressFormat.JPEG, 90, new FileOutputStream(this.filterFile));
         } catch (Exception e) {
@@ -2167,7 +2167,7 @@ public static void l(org.telegram.ui.Stories.recorder.StoryEntry p0, android.gra
     }
 
 
-    public /* synthetic */ void lambda$checkStickers$16(TL_stories.StoryItem storyItem, TLRPC.TL_messages_getAttachedStickers tL_messages_getAttachedStickers, RequestDelegate requestDelegate, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$checkStickers$16(TL_stories.StoryItem storyItem, TLRPC.TL_messages_getAttachedStickers tL_messages_getAttachedStickers, RequestDelegate requestDelegate, TLObject tLObject, TLRPC.TL_error tL_error) {
         if (tL_error == null || !FileRefController.isFileRefError(tL_error.text) || storyItem == null) {
             requestDelegate.run(tLObject, tL_error);
         } else {

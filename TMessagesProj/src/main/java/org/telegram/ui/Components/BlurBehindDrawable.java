@@ -396,10 +396,10 @@ public class BlurBehindDrawable {
                     return;
                 }
             }
-            AndroidUtilities.runOnUIThread(this::lambda$run$0);
+            AndroidUtilities.runOnUIThread(this::opex_lambda$run$0);
         }
 
-        public void lambda$run$0() {
+        public void opex_lambda$run$0() {
             if (canceled) {
                 return;
             }
@@ -427,7 +427,7 @@ public class BlurBehindDrawable {
     }
 
 
-    public /* synthetic */ void lambda$draw$0() {
+    public /* synthetic */ void opex_lambda$draw$0() {
         this.error = true;
         this.parentView.invalidate();
     }

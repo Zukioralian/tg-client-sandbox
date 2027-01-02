@@ -2228,7 +2228,7 @@ public class VideoPlayer implements Player.Listener, VideoListener, AnalyticsLis
 
 
 
-        public /* synthetic */ s81 lambda$mediaSourceFromUri$0(long j) {
+        public /* synthetic */ s81 opex_lambda$mediaSourceFromUri$0(long j) {
         return new OffsetDataSource(this.mediaDataSourceFactory.createDataSource(), j);
     }
 }

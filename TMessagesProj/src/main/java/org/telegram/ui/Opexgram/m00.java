@@ -28,16 +28,16 @@ public final /* synthetic */ class m00 implements Utilities.Callback3 {
         Object obj5 = this.b;
         switch (b) {
             case 0:
-                ((BotBiometry) obj5).lambda$requestToken$0((Utilities.Callback2) obj4, (Boolean) obj, (ix) obj2, (androidx.biometric.BiometricPrompt.CryptoObject) obj3);
+                ((BotBiometry) obj5).opex_lambda$requestToken$0((Utilities.Callback2) obj4, (Boolean) obj, (ix) obj2, (androidx.biometric.BiometricPrompt.CryptoObject) obj3);
                 break;
             case 1:
-                ((ChatEditActivity) obj5).lambda$createView$26((View) obj4, (Boolean) obj, (Boolean) obj2, (Boolean) obj3);
+                ((ChatEditActivity) obj5).opex_lambda$createView$26((View) obj4, (Boolean) obj, (Boolean) obj2, (Boolean) obj3);
                 break;
             case 2:
-                ((GramWallet) obj5).lambda$getSecretPhrase$57((Utilities.Callback2) obj4, (TL_wallet.secretPhraseParts) obj, (TLRPC.TL_error) obj2, (TLRPC.InputCheckPasswordSRP) obj3);
+                ((GramWallet) obj5).opex_lambda$getSecretPhrase$57((Utilities.Callback2) obj4, (TL_wallet.secretPhraseParts) obj, (TLRPC.TL_error) obj2, (TLRPC.InputCheckPasswordSRP) obj3);
                 break;
             default:
-                ((LiveCommentsView) obj5).lambda$new$3((LiveCommentsView.Message) obj4, (Boolean) obj, (Boolean) obj2, (Boolean) obj3);
+                ((LiveCommentsView) obj5).opex_lambda$new$3((LiveCommentsView.Message) obj4, (Boolean) obj, (Boolean) obj2, (Boolean) obj3);
                 break;
         }
     }

@@ -3359,24 +3359,24 @@ public static void n0(org.telegram.ui.Stories.recorder.EmojiBottomSheet p0) {
 
 
 public static void m0(org.telegram.ui.Stories.recorder.EmojiBottomSheet p0, int p1) {
-        p0.lambda$onWidgetClick$1(p1);
+        p0.opex_lambda$onWidgetClick$1(p1);
     }
 
 
-    public void lambda$onWidgetClick$1(int i) {
+    public void opex_lambda$onWidgetClick$1(int i) {
         if (canClickWidget(Integer.valueOf(i))) {
             if ((i != 1 || checkAudioPermission(new v8((Object) this, i, (byte) 22))) && this.onWidgetSelected.run(Integer.valueOf(i)).booleanValue()) {
-                lambda$new$0();
+                opex_lambda$new$0();
             }
         }
     }
 
 
-    public void lambda$new$0() {
+    public void opex_lambda$new$0() {
         NotificationCenter.getInstance(this.currentAccount).removeObserver(this, NotificationCenter.stickersDidLoad);
         NotificationCenter.getInstance(this.currentAccount).removeObserver(this, NotificationCenter.groupStickersDidLoad);
         closeKeyboard();
-        super.lambda$new$0();
+        super.opex_lambda$new$0();
         FileLog.disableGson(false);
     }
 }

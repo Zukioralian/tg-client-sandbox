@@ -55,7 +55,7 @@ public final /* synthetic */ class m92 implements Runnable {
                 TLRPC.User user = this.s;
                 TL_wallet.nftItem nftitem = this.e;
                 GramWallet.PreparedMessage preparedMessage = this.p;
-                this.b.lambda$send$50(str, callback2, nftitem, str2, str3, this.l, j, preparedMessage, this.r, user, str4, callback, transaction);
+                this.b.opex_lambda$send$50(str, callback2, nftitem, str2, str3, this.l, j, preparedMessage, this.r, user, str4, callback, transaction);
                 break;
             default:
                 Utilities.Callback callback3 = this.v;
@@ -69,7 +69,7 @@ public final /* synthetic */ class m92 implements Runnable {
                 TLRPC.User user2 = this.s;
                 TL_wallet.nftItem nftitem2 = this.e;
                 GramWallet.PreparedMessage preparedMessage2 = this.p;
-                this.b.lambda$send$48(str5, callback4, nftitem2, str6, str7, this.l, j2, preparedMessage2, this.r, user2, str8, callback3, transaction2);
+                this.b.opex_lambda$send$48(str5, callback4, nftitem2, str6, str7, this.l, j2, preparedMessage2, this.r, user2, str8, callback3, transaction2);
                 break;
         }
     }

@@ -217,7 +217,7 @@ public final class jk1 {
         char charAt2;
         mw2 mw2Var2;
         int i9;
-        char charAt3;
+        char charAt3 = (char) 0;
         int i10;
         char charAt4;
         int i11;

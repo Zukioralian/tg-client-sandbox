@@ -54,7 +54,7 @@ public final /* synthetic */ class gq0 implements View.OnClickListener {
                 CommunityEditActivity.p((CommunityEditActivity) obj, view);
                 break;
             case 3:
-                ((CommunityInviteOnlySheet) obj).lambda$new$0(view);
+                ((CommunityInviteOnlySheet) obj).opex_lambda$new$0(view);
                 break;
             case 4:
                 ContactsActivity.i((ContactsActivity) obj, view);
@@ -63,7 +63,7 @@ public final /* synthetic */ class gq0 implements View.OnClickListener {
                 ((r31) obj).run();
                 break;
             case 6:
-                ((CustomEmojiReactionsWindow) obj).lambda$new$0(view);
+                ((CustomEmojiReactionsWindow) obj).opex_lambda$new$0(view);
                 break;
             case Instance.NET_TYPE_ETHERNET /* 7 */:
                 TextCheckCell textCheckCell = ((TextCheckCell[]) obj)[0];
@@ -73,7 +73,7 @@ public final /* synthetic */ class gq0 implements View.OnClickListener {
                 ((BottomSheet.Builder) obj).getDismissRunnable().run();
                 break;
             case Instance.NET_TYPE_OTHER_LOW_SPEED /* 9 */:
-                ((DeleteMessagesBottomSheet) obj).lambda$new$1(view);
+                ((DeleteMessagesBottomSheet) obj).opex_lambda$new$1(view);
                 break;
             case 10:
                 DialogCacheBottomSheet.o0((DialogCacheBottomSheet) obj, view);
@@ -102,7 +102,7 @@ public final /* synthetic */ class gq0 implements View.OnClickListener {
                 ((EmojiPacksAlert) obj).showPremiumAlert();
                 break;
             case VoIPService.STATE_BUSY /* 17 */:
-                ((EmojiTabsStrip) obj).lambda$updateClickListeners$3(view);
+                ((EmojiTabsStrip) obj).opex_lambda$updateClickListeners$3(view);
                 break;
             case 18:
                 ((ExplainStarsSheet) obj).dismiss();
@@ -157,10 +157,10 @@ public final /* synthetic */ class gq0 implements View.OnClickListener {
                 }
                 break;
             case 26:
-                ((FolderBottomSheet) obj).lambda$init$5(view);
+                ((FolderBottomSheet) obj).opex_lambda$init$5(view);
                 break;
             case 27:
-                ((GiftInfoAdapter) obj).lambda$onBindViewHolder$3(view);
+                ((GiftInfoAdapter) obj).opex_lambda$onBindViewHolder$3(view);
                 break;
             case 28:
                 GiftOfferSheet.u0((GiftOfferSheet) obj, view);

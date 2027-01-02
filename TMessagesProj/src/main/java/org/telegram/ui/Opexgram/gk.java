@@ -12,6 +12,7 @@ public final class gk extends FilterInputStream {
 
     @Override // java.io.FilterInputStream, java.io.InputStream
     public final int read(byte[] bArr, int i, int i2) {
+        try {
         long j = this.a;
         if (j <= 0) {
             return -1;
@@ -21,10 +22,13 @@ public final class gk extends FilterInputStream {
             this.a -= read;
         }
         return read;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // java.io.FilterInputStream, java.io.InputStream
     public final int read() {
+        try {
         if (this.a <= 0) {
             return -1;
         }
@@ -33,5 +37,7 @@ public final class gk extends FilterInputStream {
             this.a--;
         }
         return read;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 }

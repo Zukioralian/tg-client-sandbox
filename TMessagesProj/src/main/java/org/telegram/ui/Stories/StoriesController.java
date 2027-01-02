@@ -2651,14 +2651,14 @@ public class StoriesController {
         public boolean isCloseFriends() {
             return isCloseFriends;
         }
-    
+
 
 public static void b(org.telegram.ui.Stories.StoriesController.UploadingStory p0, long p1, org.telegram.tgnet.tl.TL_stories.StoryItem p2) {
-        p0.lambda$sendUploadedRequest$5(p1, p2);
+        p0.opex_lambda$sendUploadedRequest$5(p1, p2);
     }
 
 
-        public /* synthetic */ void lambda$sendUploadedRequest$5(long j, TL_stories.StoryItem storyItem) {
+        public /* synthetic */ void opex_lambda$sendUploadedRequest$5(long j, TL_stories.StoryItem storyItem) {
             this.entryDestroyed = true;
             if (this.entry.isError) {
                 StoriesController.this.getDraftsController().delete(this.entry);
@@ -5377,7 +5377,7 @@ public static void b(org.telegram.ui.Stories.StoriesController.UploadingStory p0
 
 
         /* JADX INFO: Access modifiers changed from: private */
-        public /* synthetic */ void lambda$load$3(TLObject tLObject, TLRPC.TL_error tLRPC$TL_error) {
+        public /* synthetic */ void opex_lambda$load$3(TLObject tLObject, TLRPC.TL_error tLRPC$TL_error) {
             AndroidUtilities.runOnUIThread(new c16(this, tLObject, (byte) 13));
         }
 }
@@ -5440,7 +5440,7 @@ public static void b(org.telegram.ui.Stories.StoriesController.UploadingStory p0
         }));
     }
 
-    public /* synthetic */ int lambda$new$23(TL_stories.PeerStories peerStories, TL_stories.PeerStories peerStories2) {
+    public /* synthetic */ int opex_lambda$new$23(TL_stories.PeerStories peerStories, TL_stories.PeerStories peerStories2) {
         long peerDialogId = DialogObject.getPeerDialogId(peerStories.peer);
         long peerDialogId2 = DialogObject.getPeerDialogId(peerStories2.peer);
         boolean hasUploadingStories = hasUploadingStories(peerDialogId);
@@ -5474,26 +5474,26 @@ public static void b(org.telegram.ui.Stories.StoriesController.UploadingStory p0
         return i2 - i;
     }
 
-        public /* synthetic */ void lambda$checkStoryLimit$28(TLObject tLObject, TLRPC.TL_error tL_error) {
+        public /* synthetic */ void opex_lambda$checkStoryLimit$28(TLObject tLObject, TLRPC.TL_error tL_error) {
         this.storyLimitFetched = true;
         if (tLObject instanceof TLRPC.TL_boolTrue) {
             this.storyLimitCached = null;
-            NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.storiesLimitUpdate, new Object[0]);
+            NotificationCenter.getInstance(this.currentAccount).opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.storiesLimitUpdate, new Object[0]);
         } else if (!(tLObject instanceof TL_stories.canSendStoryCount)) {
             checkStoryError(tL_error);
         } else {
             this.storyLimitCached = new StoryLimit(1, ((TL_stories.canSendStoryCount) tLObject).count_remains, -1L);
-            NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.storiesLimitUpdate, new Object[0]);
+            NotificationCenter.getInstance(this.currentAccount).opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.storiesLimitUpdate, new Object[0]);
         }
     }
 
 
 public static void v(org.telegram.ui.Stories.StoriesController p0, boolean p1, org.telegram.tgnet.tl.TL_stories.TL_stories_getAllStories p2, org.telegram.tgnet.TLObject p3, boolean p4) {
-        p0.lambda$loadFromServer$7(p1, p2, p3, p4);
+        p0.opex_lambda$loadFromServer$7(p1, p2, p3, p4);
     }
 
 
-    public /* synthetic */ void lambda$loadFromServer$7(boolean z, TL_stories.TL_stories_getAllStories tL_stories_getAllStories, TLObject tLObject, boolean z2) {
+    public /* synthetic */ void opex_lambda$loadFromServer$7(boolean z, TL_stories.TL_stories_getAllStories tL_stories_getAllStories, TLObject tLObject, boolean z2) {
         boolean z3;
         if (z) {
             this.loadingFromServerHidden = false;
@@ -5533,18 +5533,18 @@ public static void v(org.telegram.ui.Stories.StoriesController p0, boolean p1, o
                 z3 = this.hasMore;
             }
             if (z3) {
-                NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.storiesUpdated, new Object[0]);
+                NotificationCenter.getInstance(this.currentAccount).opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.storiesUpdated, new Object[0]);
             }
         }
     }
 
 
 public static void n(java.lang.Runnable p0) {
-        org.telegram.ui.Stories.StoriesController.lambda$updateBlockedUsers$26(p0);
+        org.telegram.ui.Stories.StoriesController.opex_lambda$updateBlockedUsers$26(p0);
     }
 
 
-    public static /* synthetic */ void lambda$updateBlockedUsers$26(Runnable runnable) {
+    public static /* synthetic */ void opex_lambda$updateBlockedUsers$26(Runnable runnable) {
         if (runnable != null) {
             runnable.run();
         }
@@ -5552,11 +5552,11 @@ public static void n(java.lang.Runnable p0) {
 
 
 public static void q(org.telegram.ui.Stories.StoriesController p0, long p1, org.telegram.tgnet.TLObject p2) {
-        p0.lambda$loadAllStoriesForDialog$11(p1, p2);
+        p0.opex_lambda$loadAllStoriesForDialog$11(p1, p2);
     }
 
 
-    public /* synthetic */ void lambda$loadAllStoriesForDialog$11(long j, TLObject tLObject) {
+    public /* synthetic */ void opex_lambda$loadAllStoriesForDialog$11(long j, TLObject tLObject) {
         this.allStoriesLoading.remove(Long.valueOf(j));
         if (tLObject == null) {
             return;
@@ -5573,11 +5573,11 @@ public static void q(org.telegram.ui.Stories.StoriesController p0, long p1, org.
         StringBuilder k = yz4.k(j, "StoriesController processAllStoriesResponse dialogId=", " overwrite stories ");
         k.append(tL_stories_peerStories.stories.stories.size());
         FileLog.d(k.toString());
-        NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.storiesUpdated, new Object[0]);
+        NotificationCenter.getInstance(this.currentAccount).opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.storiesUpdated, new Object[0]);
     }
 
 
-    public /* synthetic */ void lambda$markStoriesAsReadFromServer$17(long j, int i) {
+    public /* synthetic */ void opex_lambda$markStoriesAsReadFromServer$17(long j, int i) {
         int max = Math.max(this.dialogIdToMaxReadId.get(j, 0), i);
         this.dialogIdToMaxReadId.put(j, max);
         this.storiesStorage.updateMaxReadId(j, max);
@@ -5587,16 +5587,16 @@ public static void q(org.telegram.ui.Stories.StoriesController p0, long p1, org.
         }
         stories.max_read_id = i;
         Collections.sort(this.dialogListStories, this.peerStoriesComparator);
-        NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.storiesUpdated, new Object[0]);
+        NotificationCenter.getInstance(this.currentAccount).opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.storiesUpdated, new Object[0]);
     }
 
 
 public static void C(org.telegram.ui.Stories.StoriesController p0, long p1) {
-        p0.lambda$canSendStoryFor$30(p1);
+        p0.opex_lambda$canSendStoryFor$30(p1);
     }
 
 
-    public /* synthetic */ void lambda$canSendStoryFor$30(long j) {
+    public /* synthetic */ void opex_lambda$canSendStoryFor$30(long j) {
         BaseFragment create = StatisticActivity.create(MessagesController.getInstance(this.currentAccount).getChat(Long.valueOf(-j)));
         BaseFragment lastFragment = LaunchActivity.getLastFragment();
         if (lastFragment != null) {
@@ -5614,7 +5614,7 @@ public static void C(org.telegram.ui.Stories.StoriesController p0, long p1) {
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$canSendStoryFor$31(Utilities.Callback callback, long j, TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus, ChannelBoostsController.CanApplyBoost canApplyBoost) {
+    public /* synthetic */ void opex_lambda$canSendStoryFor$31(Utilities.Callback callback, long j, TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus, ChannelBoostsController.CanApplyBoost canApplyBoost) {
         if (canApplyBoost == null) {
             callback.run(Boolean.FALSE);
         } else {
@@ -5627,11 +5627,11 @@ public static void C(org.telegram.ui.Stories.StoriesController p0, long p1) {
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$canSendStoryFor$32(Utilities.Callback callback, MessagesController messagesController, long j, TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus) {
+    public /* synthetic */ void opex_lambda$canSendStoryFor$32(Utilities.Callback callback, MessagesController messagesController, long j, TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus) {
         if (tL_premium_boostsStatus == null) {
             callback.run(Boolean.FALSE);
         } else {
-            messagesController.getBoostsController().userCanBoostChannel(j, tL_premium_boostsStatus, canApplyBoost -> lambda$canSendStoryFor$31(callback, j, tL_premium_boostsStatus, canApplyBoost));
+            messagesController.getBoostsController().userCanBoostChannel(j, tL_premium_boostsStatus, canApplyBoost -> opex_lambda$canSendStoryFor$31(callback, j, tL_premium_boostsStatus, canApplyBoost));
             callback.run(Boolean.FALSE);
         }
     }

@@ -45,19 +45,19 @@ public final /* synthetic */ class o72 implements View.OnClickListener {
         Object obj = this.b;
         switch (b) {
             case 0:
-                ((GigagroupConvertAlert) obj).lambda$new$2(view);
+                ((GigagroupConvertAlert) obj).opex_lambda$new$2(view);
                 break;
             case 1:
                 GroupCallMiniTextureView.b((GroupCallMiniTextureView) obj, view);
                 break;
             case 2:
-                ((GroupCallPip) obj).lambda$new$1(view);
+                ((GroupCallPip) obj).opex_lambda$new$1(view);
                 break;
             case 3:
-                ((GroupCallPipAlertView) obj).lambda$new$0(view);
+                ((GroupCallPipAlertView) obj).opex_lambda$new$0(view);
                 break;
             case 4:
-                ((GroupCallRecordAlert) obj).lambda$new$0(view);
+                ((GroupCallRecordAlert) obj).opex_lambda$new$0(view);
                 break;
             case 5:
                 GroupCallSheet.g((CheckBox2) obj, view);
@@ -69,13 +69,13 @@ public final /* synthetic */ class o72 implements View.OnClickListener {
                 GroupCreateActivity.GroupCreateAdapter.e((GroupCreateActivity.GroupCreateAdapter) obj, view);
                 break;
             case 8:
-                ((GuardBotReplaceSheet) obj).lambda$new$1(view);
+                ((GuardBotReplaceSheet) obj).opex_lambda$new$1(view);
                 break;
             case Instance.NET_TYPE_OTHER_LOW_SPEED /* 9 */:
-                ((HashtagActivity) obj).lambda$createView$0(view);
+                ((HashtagActivity) obj).opex_lambda$createView$0(view);
                 break;
             case 10:
-                ((ImportingAlert) obj).lambda$new$1(view);
+                ((ImportingAlert) obj).opex_lambda$new$1(view);
                 break;
             case 11:
                 InviteContactsActivity.e((InviteContactsActivity) obj, view);
@@ -84,13 +84,13 @@ public final /* synthetic */ class o72 implements View.OnClickListener {
                 InviteUserCell.a((InviteUserCell) obj, view);
                 break;
             case VoIPService.STATE_WAITING /* 13 */:
-                ((JoinCallAlert) obj).lambda$new$8(view);
+                ((JoinCallAlert) obj).opex_lambda$new$8(view);
                 break;
             case VoIPService.STATE_REQUESTING /* 14 */:
-                ((JoinCallByUrlAlert) obj).lambda$new$0(view);
+                ((JoinCallByUrlAlert) obj).opex_lambda$new$0(view);
                 break;
             case VoIPService.STATE_WAITING_INCOMING /* 15 */:
-                ((JoinGroupAlert) obj).lambda$new$0(view);
+                ((JoinGroupAlert) obj).opex_lambda$new$0(view);
                 break;
             case 16:
                 LaunchActivity.s((LaunchActivity) obj, view);
@@ -123,7 +123,7 @@ public final /* synthetic */ class o72 implements View.OnClickListener {
                 ((in3) obj).c.dismiss();
                 break;
             case 26:
-                ((MessagePrivateSeenView) obj).lambda$request$0(view);
+                ((MessagePrivateSeenView) obj).opex_lambda$request$0(view);
                 break;
             case 27:
                 MessageStatisticActivity.l((MessageStatisticActivity) obj, view);

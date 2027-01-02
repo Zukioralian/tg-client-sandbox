@@ -299,7 +299,7 @@ public class CreateGroupCallBottomSheet extends BottomSheetWithRecyclerListView 
     }
 
 
-        public /* synthetic */ void lambda$new$2(View view, int i) {
+        public /* synthetic */ void opex_lambda$new$2(View view, int i) {
         if (i > 3) {
             this.selectedPeer = this.chats.get(i - 4);
             if (view instanceof GroupCreateUserCell) {

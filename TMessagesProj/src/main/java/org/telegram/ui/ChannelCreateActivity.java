@@ -1536,13 +1536,13 @@ public class ChannelCreateActivity extends BaseFragment implements NotificationC
     }
 
 
-    public /* synthetic */ void lambda$updateDoneProgress$4(ValueAnimator valueAnimator) {
+    public /* synthetic */ void opex_lambda$updateDoneProgress$4(ValueAnimator valueAnimator) {
         this.doneButtonDrawable.setProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
         this.doneButtonDrawable.invalidateSelf();
     }
 
 
-        public /* synthetic */ void lambda$generateLink$13(TLRPC.TL_error tL_error, TLObject tLObject) {
+        public /* synthetic */ void opex_lambda$generateLink$13(TLRPC.TL_error tL_error, TLObject tLObject) {
         if (tL_error == null) {
             this.invite = (TLRPC.TL_chatInviteExported) ((TLRPC.TL_messages_exportedChatInvites) tLObject).invites.get(0);
         }
@@ -1553,7 +1553,7 @@ public class ChannelCreateActivity extends BaseFragment implements NotificationC
     }
 
 
-        public /* synthetic */ void lambda$checkUserName$24(String str) {
+        public /* synthetic */ void opex_lambda$checkUserName$24(String str) {
         TLRPC.TL_channels_checkUsername tL_channels_checkUsername = new TLRPC.TL_channels_checkUsername();
         tL_channels_checkUsername.username = str;
         tL_channels_checkUsername.channel = MessagesController.getInstance(this.currentAccount).getInputChannel(this.chatId);
@@ -1561,7 +1561,7 @@ public class ChannelCreateActivity extends BaseFragment implements NotificationC
     }
 
 
-        public /* synthetic */ void lambda$loadAdminedChannels$20(TLObject tLObject) {
+        public /* synthetic */ void opex_lambda$loadAdminedChannels$20(TLObject tLObject) {
         byte b = 0;
         this.loadingAdminedChannels = false;
         if (tLObject == null || getParentActivity() == null) {
@@ -1587,12 +1587,12 @@ public class ChannelCreateActivity extends BaseFragment implements NotificationC
     }
 
 
-        public /* synthetic */ void lambda$new$0(TLRPC.TL_error tL_error) {
+        public /* synthetic */ void opex_lambda$new$0(TLRPC.TL_error tL_error) {
         this.canCreatePublic = tL_error == null || !tL_error.text.equals("CHANNELS_ADMIN_PUBLIC_TOO_MUCH");
     }
 
 
-        public /* synthetic */ void lambda$checkUserName$22(String str, TLRPC.TL_error tL_error, TLObject tLObject, TLRPC.TL_channels_checkUsername tL_channels_checkUsername) {
+        public /* synthetic */ void opex_lambda$checkUserName$22(String str, TLRPC.TL_error tL_error, TLObject tLObject, TLRPC.TL_channels_checkUsername tL_channels_checkUsername) {
         this.checkReqId = 0;
         String str2 = this.lastCheckName;
         if (str2 == null || !str2.equals(str)) {
@@ -1636,7 +1636,7 @@ public class ChannelCreateActivity extends BaseFragment implements NotificationC
     }
 
 
-        public /* synthetic */ void lambda$createView$7(DialogInterface dialogInterface) {
+        public /* synthetic */ void opex_lambda$createView$7(DialogInterface dialogInterface) {
         boolean isUploadingImage = this.imageUpdater.isUploadingImage();
         RLottieDrawable rLottieDrawable = this.cameraDrawable;
         if (isUploadingImage) {
@@ -1648,12 +1648,12 @@ public class ChannelCreateActivity extends BaseFragment implements NotificationC
     }
 
 
-    public /* synthetic */ void lambda$checkUserName$23(String str, TLRPC.TL_channels_checkUsername tL_channels_checkUsername, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$checkUserName$23(String str, TLRPC.TL_channels_checkUsername tL_channels_checkUsername, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new o20((BaseFragment) this, str, tL_error, tLObject, (TLObject) tL_channels_checkUsername, (byte) 7));
     }
 
 
-    public /* synthetic */ void lambda$createView$8(View view) {
+    public /* synthetic */ void opex_lambda$createView$8(View view) {
         this.imageUpdater.openMenu(this.avatar != null, new wc0(this, (byte) 2), new org.telegram.ui.Opexgram.b8(this, (byte) 2), 0);
         this.cameraDrawable.setCurrentFrame(0);
         this.cameraDrawable.setCustomEndFrame(43);
@@ -1661,7 +1661,7 @@ public class ChannelCreateActivity extends BaseFragment implements NotificationC
     }
 
 
-    public /* synthetic */ void lambda$createView$11(View view) {
+    public /* synthetic */ void opex_lambda$createView$11(View view) {
         if (!this.canCreatePublic) {
             showPremiumIncreaseLimitDialog();
         } else if (this.isPrivate) {
@@ -1671,7 +1671,7 @@ public class ChannelCreateActivity extends BaseFragment implements NotificationC
     }
 
 
-    public /* synthetic */ void lambda$createView$12(View view) {
+    public /* synthetic */ void opex_lambda$createView$12(View view) {
         if (this.isPrivate) {
             return;
         }
@@ -1680,7 +1680,7 @@ public class ChannelCreateActivity extends BaseFragment implements NotificationC
     }
 
 
-    public /* synthetic */ void lambda$loadAdminedChannels$19(View view) {
+    public /* synthetic */ void opex_lambda$loadAdminedChannels$19(View view) {
         TLRPC.Chat currentChannel = ((AdminedChannelCell) view.getParent()).getCurrentChannel();
         AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
         builder.setTitle(LocaleController.getString(R.string.AppName));

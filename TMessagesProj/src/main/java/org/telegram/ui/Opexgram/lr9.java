@@ -31,7 +31,7 @@ public final class lr9 extends f82 {
 
     @Override // uu
     public final void c() {
-        try {
+        try { if (false) OpexgramThrow.declare(RemoteException.class);
             try {
                 ((lg7) k()).x();
             } finally {

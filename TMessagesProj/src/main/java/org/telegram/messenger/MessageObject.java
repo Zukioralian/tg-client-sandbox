@@ -317,7 +317,7 @@ public class MessageObject {
     public boolean sentHighQuality;
 
     public boolean notime;
-    
+
     public int richMessageMediaType;
 
     public int getChatMode() {
@@ -13437,7 +13437,7 @@ public class MessageObject {
     public boolean isQuickReply() {
         return isQuickReply(messageOwner);
     }
-    
+
     public TLRPC.TL_availableEffect getEffect() {
         if (messageOwner == null || (messageOwner.flags2 & 4) == 0)
             return null;
@@ -14031,7 +14031,7 @@ public class MessageObject {
     }
 
 
-        public static /* synthetic */ int lambda$addEntitiesToText$2(TLRPC.MessageEntity messageEntity, TLRPC.MessageEntity messageEntity2) {
+        public static /* synthetic */ int opex_lambda$addEntitiesToText$2(TLRPC.MessageEntity messageEntity, TLRPC.MessageEntity messageEntity2) {
         int i = messageEntity.offset;
         int i2 = messageEntity2.offset;
         if (i > i2) {
@@ -14041,13 +14041,13 @@ public class MessageObject {
     }
 
 
-        public /* synthetic */ void lambda$loadAnimatedEmojiDocument$0(TLRPC.Document document) {
+        public /* synthetic */ void opex_lambda$loadAnimatedEmojiDocument$0(TLRPC.Document document) {
         this.emojiAnimatedSticker = document;
-        NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.animatedEmojiDocumentLoaded, this);
+        NotificationCenter.getInstance(this.currentAccount).opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.animatedEmojiDocumentLoaded, this);
     }
 
 
-        public static /* synthetic */ int lambda$handleFoundWords$3(String str, String str2) {
+        public static /* synthetic */ int opex_lambda$handleFoundWords$3(String str, String str2) {
         return str2.length() - str.length();
     }
 }

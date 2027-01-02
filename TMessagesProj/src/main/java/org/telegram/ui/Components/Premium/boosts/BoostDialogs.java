@@ -923,15 +923,15 @@ public class BoostDialogs {
 
 
 public static void m(org.telegram.tgnet.TLRPC.TL_error p0) {
-        org.telegram.ui.Components.Premium.boosts.BoostDialogs.lambda$showBulletinAbout$27(p0);
+        org.telegram.ui.Components.Premium.boosts.BoostDialogs.opex_lambda$showBulletinAbout$27(p0);
     }
 
 
-    public static /* synthetic */ void lambda$showBulletinAbout$27(TLRPC.TL_error tL_error) {
+    public static /* synthetic */ void opex_lambda$showBulletinAbout$27(TLRPC.TL_error tL_error) {
     }
 
 
-        public static /* synthetic */ void lambda$showPrivateChannelAlert$21(AtomicBoolean atomicBoolean, Runnable runnable, DialogInterface dialogInterface) {
+        public static /* synthetic */ void opex_lambda$showPrivateChannelAlert$21(AtomicBoolean atomicBoolean, Runnable runnable, DialogInterface dialogInterface) {
         if (atomicBoolean.get()) {
             return;
         }
@@ -944,7 +944,7 @@ public static void m(org.telegram.tgnet.TLRPC.TL_error p0) {
     }
 
 
-    public static /* synthetic */ void lambda$showBulletin$0(TLRPC.Chat chat) {
+    public static /* synthetic */ void opex_lambda$showBulletin$0(TLRPC.Chat chat) {
         if (chat != null) {
             BaseFragment.BottomSheetParams bottomSheetParams = new BaseFragment.BottomSheetParams();
             bottomSheetParams.transitionFromLeft = true;
@@ -954,11 +954,11 @@ public static void m(org.telegram.tgnet.TLRPC.TL_error p0) {
 
 
 public static void f(org.telegram.ui.Components.BulletinFactory p0, boolean p1, org.telegram.tgnet.TLRPC.Chat p2, org.telegram.ui.ActionBar.Theme.ResourcesProvider p3) {
-        org.telegram.ui.Components.Premium.boosts.BoostDialogs.lambda$showBulletin$1(p0, p1, p2, p3);
+        org.telegram.ui.Components.Premium.boosts.BoostDialogs.opex_lambda$showBulletin$1(p0, p1, p2, p3);
     }
 
 
-    public static /* synthetic */ void lambda$showBulletin$1(BulletinFactory bulletinFactory, boolean z, TLRPC.Chat chat, Theme.ResourcesProvider resourcesProvider) {
+    public static /* synthetic */ void opex_lambda$showBulletin$1(BulletinFactory bulletinFactory, boolean z, TLRPC.Chat chat, Theme.ResourcesProvider resourcesProvider) {
         String string;
         int i = R.raw.star_premium_2;
         String string2 = z ? LocaleController.getString("BoostingGiveawayCreated", R.string.BoostingGiveawayCreated) : LocaleController.getString("BoostingAwardsCreated", R.string.BoostingAwardsCreated);

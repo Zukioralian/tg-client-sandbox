@@ -41,7 +41,7 @@ public final /* synthetic */ class qa implements AlertDialog.OnButtonClickListen
                 AlertsCreator.D(this.b, (NumberPicker) obj4, (NumberPicker) obj3, (NumberPicker) obj2, (AlertsCreator.DatePickerDelegate) obj, alertDialog, i);
                 break;
             default:
-                ((SendMessagesHelper) obj4).lambda$sendCallback$44(this.b, (MessageObject) obj3, (TL_keyboard.KeyboardButtonProto) obj2, (ChatActivity) obj, alertDialog, i);
+                ((SendMessagesHelper) obj4).opex_lambda$sendCallback$44(this.b, (MessageObject) obj3, (TL_keyboard.KeyboardButtonProto) obj2, (ChatActivity) obj, alertDialog, i);
                 break;
         }
     }

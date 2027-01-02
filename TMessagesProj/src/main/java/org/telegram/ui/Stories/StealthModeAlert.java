@@ -296,7 +296,7 @@ public class StealthModeAlert extends BottomSheet {
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$new$2(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public static /* synthetic */ void opex_lambda$new$2(TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new nc5((byte) 17));
     }
 
@@ -304,7 +304,7 @@ public class StealthModeAlert extends BottomSheet {
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$new$3(TLRPC.User user, int i, Theme.ResourcesProvider resourcesProvider, View view) {
+    public /* synthetic */ void opex_lambda$new$3(TLRPC.User user, int i, Theme.ResourcesProvider resourcesProvider, View view) {
         if (!user.premium) {
             dismiss();
             BaseFragment lastFragment = LaunchActivity.getLastFragment();

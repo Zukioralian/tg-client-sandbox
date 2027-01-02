@@ -610,11 +610,11 @@ public abstract class PrivateVideoPreviewDialog extends FrameLayout implements V
 
 
 public static void b(org.telegram.ui.Components.voip.PrivateVideoPreviewDialog p0, android.view.View p1) {
-        p0.lambda$new$0(p1);
+        p0.opex_lambda$new$0(p1);
     }
 
 
-    public /* synthetic */ void lambda$new$0(View view) {
+    public /* synthetic */ void opex_lambda$new$0(View view) {
         if (this.isDismissed) {
             return;
         }

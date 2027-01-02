@@ -34,19 +34,19 @@ public final /* synthetic */ class th1 implements RequestDelegate {
         switch (b) {
             case 0:
                 boolean z = this.d;
-                ((DialogsBotsAdapter) obj2).lambda$searchMessages$4(this.b, (TLRPC.TL_messages_searchGlobal) obj, z, tLObject, tL_error);
+                ((DialogsBotsAdapter) obj2).opex_lambda$searchMessages$4(this.b, (TLRPC.TL_messages_searchGlobal) obj, z, tLObject, tL_error);
                 break;
             case 1:
                 boolean z2 = this.d;
-                ((DialogsChannelsAdapter) obj2).lambda$searchMessages$1(this.b, (TLRPC.TL_messages_searchGlobal) obj, z2, tLObject, tL_error);
+                ((DialogsChannelsAdapter) obj2).opex_lambda$searchMessages$1(this.b, (TLRPC.TL_messages_searchGlobal) obj, z2, tLObject, tL_error);
                 break;
             case 2:
-                ((SendMessagesHelper) obj2).lambda$performSendDelayedMessage$53((SendMessagesHelper.DelayedMessage) obj, this.d, this.b, tLObject, tL_error);
+                ((SendMessagesHelper) obj2).opex_lambda$performSendDelayedMessage$53((SendMessagesHelper.DelayedMessage) obj, this.d, this.b, tLObject, tL_error);
                 break;
             case 3:
                 throw new UnsupportedOperationException();
             default:
-                ((VoIPService) obj2).lambda$startConferenceGroupCall$57(this.b, this.d, (String) obj, tLObject, tL_error);
+                ((VoIPService) obj2).opex_lambda$startConferenceGroupCall$57(this.b, this.d, (String) obj, tLObject, tL_error);
                 break;
         }
     }

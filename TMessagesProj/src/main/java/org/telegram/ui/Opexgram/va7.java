@@ -139,7 +139,7 @@ public final class va7 implements bb7 {
                     gh2 gh2Var = this.w;
                     vy8.h(gh2Var);
                     boolean z = this.y;
-                    try {
+                    try { if (false) OpexgramThrow.declare(RemoteException.class);
                         ec7 ec7Var = (ec7) zu5Var.k();
                         Integer num = zu5Var.I;
                         vy8.h(num);
@@ -233,7 +233,7 @@ public final class va7 implements bb7 {
         zu5 zu5Var = this.r;
         if (zu5Var != null) {
             if (zu5Var.q() && z) {
-                try {
+                try { if (false) OpexgramThrow.declare(RemoteException.class);
                     ec7 ec7Var = (ec7) zu5Var.k();
                     Integer num = zu5Var.I;
                     vy8.h(num);

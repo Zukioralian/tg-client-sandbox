@@ -241,7 +241,7 @@ public class GroupInviteActivity extends BaseFragment implements NotificationCen
     }
 
     private class ListAdapter extends RecyclerListView.SelectionAdapter {
-        
+
         private Context mContext;
 
         public ListAdapter(Context context) {
@@ -381,11 +381,11 @@ public class GroupInviteActivity extends BaseFragment implements NotificationCen
 
 
 public static void e(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL_error p1, org.telegram.ui.GroupInviteActivity p2, boolean p3) {
-        p2.lambda$generateLink$2(p1, p0, p3);
+        p2.opex_lambda$generateLink$2(p1, p0, p3);
     }
 
 
-    public /* synthetic */ void lambda$generateLink$2(TLRPC.TL_error tL_error, TLObject tLObject, boolean z) {
+    public /* synthetic */ void opex_lambda$generateLink$2(TLRPC.TL_error tL_error, TLObject tLObject, boolean z) {
         if (tL_error == null) {
             this.invite = (TLRPC.TL_chatInviteExported) tLObject;
             if (z) {
@@ -404,7 +404,7 @@ public static void e(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL
     }
 
 
-    public /* synthetic */ void lambda$generateLink$3(boolean z, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$generateLink$3(boolean z, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new b9((Object) this, (Object) tL_error, (Object) tLObject, z, (byte) 17));
     }
 }

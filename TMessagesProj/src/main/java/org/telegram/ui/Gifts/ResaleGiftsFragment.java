@@ -1513,12 +1513,12 @@ public class ResaleGiftsFragment extends BaseFragment implements FactorAnimator.
             }
         }
 
-        public void lambda$load$0() {
+        public void opex_lambda$load$0() {
             this.onUpdate.run(Boolean.TRUE);
         }
 
         public static void a(ResaleGiftsList resaleGiftsList) {
-            resaleGiftsList.lambda$load$0();
+            resaleGiftsList.opex_lambda$load$0();
         }
 
         private final int account;
@@ -2716,23 +2716,23 @@ public class ResaleGiftsFragment extends BaseFragment implements FactorAnimator.
     }
 
     public static class SelectGiftSheet extends BottomSheetWithRecyclerListView {
-        public static Integer lambda$new$23(Integer value) {
+        public static Integer opex_lambda$new$23(Integer value) {
             return Integer.valueOf(0);
         }
 
-        public static void lambda$new$4(ItemOptions options) {
+        public static void opex_lambda$new$4(ItemOptions options) {
             if (options.actionBarPopupWindow != null) {
                 AndroidUtilities.hideKeyboard(options.actionBarPopupWindow.getContentView());
             }
         }
 
-        public static void lambda$new$10(ItemOptions options) {
+        public static void opex_lambda$new$10(ItemOptions options) {
             if (options.actionBarPopupWindow != null) {
                 AndroidUtilities.hideKeyboard(options.actionBarPopupWindow.getContentView());
             }
         }
 
-        public static void lambda$new$16(ItemOptions options) {
+        public static void opex_lambda$new$16(ItemOptions options) {
             if (options.actionBarPopupWindow != null) {
                 AndroidUtilities.hideKeyboard(options.actionBarPopupWindow.getContentView());
             }
@@ -3300,10 +3300,10 @@ public class ResaleGiftsFragment extends BaseFragment implements FactorAnimator.
         }
 
         public static void r0(SelectGiftSheet sheet, State state, View view, int i, float f, float f2) {
-            sheet.lambda$new$22(state, view, i, f, f2);
+            sheet.opex_lambda$new$22(state, view, i, f, f2);
         }
 
-        public /* synthetic */ void lambda$new$22(State state, View view, int i, float f, float f2) {
+        public /* synthetic */ void opex_lambda$new$22(State state, View view, int i, float f, float f2) {
             TL_stars.SavedStarGift savedStarGift;
             UItem item = this.adapter.getItem(i - 1);
             if (item != null) {
@@ -3523,21 +3523,21 @@ public class ResaleGiftsFragment extends BaseFragment implements FactorAnimator.
 
 
 public static void h(android.view.ViewGroup p0) {
-        org.telegram.ui.Gifts.ResaleGiftsFragment.lambda$showPillMenu$40(p0);
+        org.telegram.ui.Gifts.ResaleGiftsFragment.opex_lambda$showPillMenu$40(p0);
     }
 
 
-public static void lambda$showPillMenu$40(android.view.View p0) {
+public static void opex_lambda$showPillMenu$40(android.view.View p0) {
         org.telegram.messenger.AndroidUtilities.hideKeyboard(p0);
     }
 
 
 public static void F(org.telegram.ui.Gifts.ResaleGiftsFragment p0, org.telegram.ui.Components.ItemOptions p1, org.telegram.ui.Components.CheckBox2 p2, org.telegram.ui.ActionBar.ActionBarMenuSubItem[] p3) {
-        p0.lambda$createView$11(p1, p2, p3);
+        p0.opex_lambda$createView$11(p1, p2, p3);
     }
 
 
-    public /* synthetic */ void lambda$createView$11(ItemOptions itemOptions, CheckBox2 checkBox2, ActionBarMenuSubItem[] actionBarMenuSubItemArr) {
+    public /* synthetic */ void opex_lambda$createView$11(ItemOptions itemOptions, CheckBox2 checkBox2, ActionBarMenuSubItem[] actionBarMenuSubItemArr) {
         itemOptions.dontDismiss();
         checkBox2.setChecked(this.list.isStarsOnly(), true);
         ActionBarMenuSubItem actionBarMenuSubItem = actionBarMenuSubItemArr[1];
@@ -3558,7 +3558,7 @@ public static void F(org.telegram.ui.Gifts.ResaleGiftsFragment p0, org.telegram.
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$createView$28(ItemOptions itemOptions) {
+    public static /* synthetic */ void opex_lambda$createView$28(ItemOptions itemOptions) {
         ActionBarPopupWindow actionBarPopupWindow = itemOptions.actionBarPopupWindow;
         if (actionBarPopupWindow != null) {
             AndroidUtilities.hideKeyboard(actionBarPopupWindow.getContentView());
@@ -3569,7 +3569,7 @@ public static void F(org.telegram.ui.Gifts.ResaleGiftsFragment p0, org.telegram.
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$showCollectionsMenu$35(ItemOptions itemOptions) {
+    public static /* synthetic */ void opex_lambda$showCollectionsMenu$35(ItemOptions itemOptions) {
         ActionBarPopupWindow actionBarPopupWindow = itemOptions.actionBarPopupWindow;
         if (actionBarPopupWindow != null) {
             AndroidUtilities.hideKeyboard(actionBarPopupWindow.getContentView());
@@ -3580,7 +3580,7 @@ public static void F(org.telegram.ui.Gifts.ResaleGiftsFragment p0, org.telegram.
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$createView$16(ItemOptions itemOptions) {
+    public static /* synthetic */ void opex_lambda$createView$16(ItemOptions itemOptions) {
         ActionBarPopupWindow actionBarPopupWindow = itemOptions.actionBarPopupWindow;
         if (actionBarPopupWindow != null) {
             AndroidUtilities.hideKeyboard(actionBarPopupWindow.getContentView());
@@ -3591,7 +3591,7 @@ public static void F(org.telegram.ui.Gifts.ResaleGiftsFragment p0, org.telegram.
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$createView$22(ItemOptions itemOptions) {
+    public static /* synthetic */ void opex_lambda$createView$22(ItemOptions itemOptions) {
         ActionBarPopupWindow actionBarPopupWindow = itemOptions.actionBarPopupWindow;
         if (actionBarPopupWindow != null) {
             AndroidUtilities.hideKeyboard(actionBarPopupWindow.getContentView());

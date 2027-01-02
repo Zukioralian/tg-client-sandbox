@@ -83,6 +83,7 @@ public abstract class jw0 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public static ni3 a(FirebaseMessagingService firebaseMessagingService, zd7 zd7Var) {
+        try {
         Bundle bundle;
         String string;
         String packageName;
@@ -92,19 +93,19 @@ public abstract class jw0 {
         String q;
         int i;
         String q2;
-        Uri defaultUri;
+        Uri defaultUri = null;
         String q3;
-        Intent launchIntentForPackage;
-        PendingIntent activity;
-        PendingIntent broadcast;
+        Intent launchIntentForPackage = null;
+        PendingIntent activity = null;
+        PendingIntent broadcast = null;
         String q4;
-        Integer valueOf;
+        Integer valueOf = null;
         String q5;
         Integer m;
         Integer m2;
         Integer m3;
         String q6;
-        Long valueOf2;
+        Long valueOf2 = null;
         JSONArray n;
         long[] jArr;
         JSONArray n2;
@@ -268,7 +269,7 @@ public abstract class jw0 {
                                             }
                                             n = zd7Var.n("gcm.n.vibrate_timings");
                                             if (n != null) {
-                                                try {
+                                                try { if (false) OpexgramThrow.declare(JSONException.class);
                                                 } catch (NumberFormatException | JSONException unused3) {
                                                     Log.w("NotificationParams", "User defined vibrateTimings is invalid: " + n + ". Skipping setting vibrateTimings.");
                                                 }
@@ -286,7 +287,7 @@ public abstract class jw0 {
                                                 n2 = zd7Var.n("gcm.n.light_settings");
                                                 if (n2 != null) {
                                                     int[] iArr2 = new int[3];
-                                                    try {
+                                                    try { if (false) OpexgramThrow.declare(JSONException.class);
                                                     } catch (IllegalArgumentException e2) {
                                                         Log.w("NotificationParams", "LightSettings is invalid: " + n2 + ". " + e2.getMessage() + ". Skipping setting LightSettings");
                                                     } catch (JSONException unused4) {
@@ -1081,7 +1082,9 @@ public abstract class jw0 {
         if (TextUtils.isEmpty(q7)) {
         }
         return new ni3((Object) j24Var222, (Object) q7, (byte) 17);
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public static boolean b(Resources resources, int i) {
         if (Build.VERSION.SDK_INT != 26) {

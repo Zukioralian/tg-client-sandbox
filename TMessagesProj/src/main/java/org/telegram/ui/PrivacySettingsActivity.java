@@ -1508,28 +1508,28 @@ public class PrivacySettingsActivity extends BaseFragment implements Notificatio
 
 
 public static void h(org.telegram.ui.PrivacySettingsActivity p0, org.telegram.ui.Cells.TextCheckCell p1, org.telegram.tgnet.TLObject p2, org.telegram.tgnet.TLRPC.TL_error p3) {
-        p0.lambda$createView$12(p1, p2, p3);
+        p0.opex_lambda$createView$12(p1, p2, p3);
     }
 
 
-    public /* synthetic */ void lambda$createView$12(TextCheckCell textCheckCell, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$createView$12(TextCheckCell textCheckCell, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new os4(this, textCheckCell, (byte) 27));
     }
 
 
-        public /* synthetic */ void lambda$loadPasswordSettings$22(TLObject tLObject, TLRPC.TL_error tL_error) {
+        public /* synthetic */ void opex_lambda$loadPasswordSettings$22(TLObject tLObject, TLRPC.TL_error tL_error) {
         if (tLObject != null) {
             AndroidUtilities.runOnUIThread(new os4(this, (TL_account.Password) tLObject, (byte) 26));
         }
     }
 
 
-        public /* synthetic */ void lambda$createView$5(AlertDialog alertDialog, TL_account.setAccountTTL setaccountttl, TLObject tLObject, TLRPC.TL_error tL_error) {
+        public /* synthetic */ void opex_lambda$createView$5(AlertDialog alertDialog, TL_account.setAccountTTL setaccountttl, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new oh4((Object) this, (Object) alertDialog, (Object) tLObject, (Object) setaccountttl, (byte) 12));
     }
 
 
-        public /* synthetic */ void lambda$createView$6(AlertDialog.Builder builder, View view) {
+        public /* synthetic */ void opex_lambda$createView$6(AlertDialog.Builder builder, View view) {
         builder.getDismissRunnable().run();
         Integer num = (Integer) view.getTag();
         int i = num.intValue() == 0 ? 30 : num.intValue() == 1 ? 90 : num.intValue() == 2 ? 182 : num.intValue() == 3 ? 365 : num.intValue() == 4 ? 548 : num.intValue() == 5 ? 730 : 0;
@@ -1544,7 +1544,7 @@ public static void h(org.telegram.ui.PrivacySettingsActivity p0, org.telegram.ui
     }
 
 
-        public /* synthetic */ void lambda$createView$4(AlertDialog alertDialog, TLObject tLObject, TL_account.setAccountTTL setaccountttl) {
+        public /* synthetic */ void opex_lambda$createView$4(AlertDialog alertDialog, TLObject tLObject, TL_account.setAccountTTL setaccountttl) {
         try {
             alertDialog.dismiss();
         } catch (Exception e) {
@@ -1558,7 +1558,7 @@ public static void h(org.telegram.ui.PrivacySettingsActivity p0, org.telegram.ui
     }
 
 
-        public /* synthetic */ void lambda$createView$15(View view) {
+        public /* synthetic */ void opex_lambda$createView$15(View view) {
         CheckBoxCell checkBoxCell = (CheckBoxCell) view;
         int intValue = ((Integer) checkBoxCell.getTag()).intValue();
         boolean[] zArr = this.clear;
@@ -1568,28 +1568,28 @@ public static void h(org.telegram.ui.PrivacySettingsActivity p0, org.telegram.ui
     }
 
 
-        public /* synthetic */ void lambda$createView$11(TextCheckCell textCheckCell) {
+        public /* synthetic */ void opex_lambda$createView$11(TextCheckCell textCheckCell) {
         boolean z = !this.newSuggest;
         this.newSuggest = z;
         textCheckCell.setChecked(z);
     }
 
 
-        public /* synthetic */ void lambda$loadPasswordSettings$21(TL_account.Password password) {
+        public /* synthetic */ void opex_lambda$loadPasswordSettings$21(TL_account.Password password) {
         this.currentPassword = password;
         initPassword();
     }
 
 
 public static void m(org.telegram.ui.PrivacySettingsActivity p0, org.telegram.tgnet.tl.TL_account.Passkeys p1, org.telegram.tgnet.TLRPC.TL_error p2) {
-        p0.lambda$loadPasskeys$23(p1, p2);
+        p0.opex_lambda$loadPasskeys$23(p1, p2);
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$loadPasskeys$23(TL_account.Passkeys passkeys, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$loadPasskeys$23(TL_account.Passkeys passkeys, TLRPC.TL_error tL_error) {
         if (passkeys != null) {
             this.currentPasskeys = passkeys.passkeys;
             updateRows();

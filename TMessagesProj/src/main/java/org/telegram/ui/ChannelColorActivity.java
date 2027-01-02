@@ -2051,7 +2051,7 @@ public class ChannelColorActivity extends BaseFragment implements NotificationCe
 
         private final HashMap<String, Theme.ThemeInfo> loadingThemes = new HashMap<>();
         private final HashMap<Theme.ThemeInfo, String> loadingWallpapers = new HashMap<>();
-        public void lambda$parseTheme$3(TLObject tLObject, Theme.ThemeInfo themeInfo) {
+        public void opex_lambda$parseTheme$3(TLObject tLObject, Theme.ThemeInfo themeInfo) {
             if (!(tLObject instanceof TLRPC.TL_wallPaper)) {
                 themeInfo.badWallpaper = true;
                 return;
@@ -2065,12 +2065,12 @@ public class ChannelColorActivity extends BaseFragment implements NotificationCe
             FileLoader.getInstance(themeInfo.account).loadFile(wallPaper.document, wallPaper, 1, 1);
         }
 
-        public void lambda$parseTheme$4(Theme.ThemeInfo themeInfo, TLObject tLObject, TLRPC.TL_error tL_error) {
+        public void opex_lambda$parseTheme$4(Theme.ThemeInfo themeInfo, TLObject tLObject, TLRPC.TL_error tL_error) {
             AndroidUtilities.runOnUIThread(new wb0(this, tLObject, themeInfo, (byte) 3));
         }
 
         public static void e(ThemeChooser themeChooser, Theme.ThemeInfo themeInfo, TLObject tLObject, TLRPC.TL_error tL_error) {
-            themeChooser.lambda$parseTheme$4(themeInfo, tLObject, tL_error);
+            themeChooser.opex_lambda$parseTheme$4(themeInfo, tLObject, tL_error);
         }
 
         private boolean parseTheme(Theme.ThemeInfo themeInfo) {
@@ -2806,11 +2806,11 @@ public class ChannelColorActivity extends BaseFragment implements NotificationCe
 
 
 public static void x(org.telegram.ui.ChannelColorActivity p0, org.telegram.tgnet.TLRPC.Chat p1, org.telegram.tgnet.tl.TL_stories.TL_premium_boostsStatus p2) {
-        p0.lambda$new$0(p1, p2);
+        p0.opex_lambda$new$0(p1, p2);
     }
 
 
-    public /* synthetic */ void lambda$new$0(TLRPC.Chat chat, TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus) {
+    public /* synthetic */ void opex_lambda$new$0(TLRPC.Chat chat, TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus) {
         this.boostsStatus = tL_premium_boostsStatus;
         if (tL_premium_boostsStatus != null) {
             int i = tL_premium_boostsStatus.level;
@@ -2828,12 +2828,12 @@ public static void x(org.telegram.ui.ChannelColorActivity p0, org.telegram.tgnet
     }
 
 
-        public /* synthetic */ void lambda$showLimit$12(TLRPC.Chat chat) {
+        public /* synthetic */ void opex_lambda$showLimit$12(TLRPC.Chat chat) {
         presentFragment(StatisticActivity.create(chat));
     }
 
 
-        public /* synthetic */ void lambda$buttonClick$6(boolean[] zArr, int[] iArr, int[] iArr2, TLRPC.TL_error tL_error) {
+        public /* synthetic */ void opex_lambda$buttonClick$6(boolean[] zArr, int[] iArr, int[] iArr2, TLRPC.TL_error tL_error) {
         int i;
         if (zArr[0] || (i = iArr[0]) >= iArr2[0]) {
             return;
@@ -2859,12 +2859,12 @@ public static void x(org.telegram.ui.ChannelColorActivity p0, org.telegram.tgnet
     }
 
 
-        public /* synthetic */ void lambda$createView$5(View view) {
+        public /* synthetic */ void opex_lambda$createView$5(View view) {
         buttonClick();
     }
 
 
-        public /* synthetic */ void lambda$buttonClick$7(boolean[] zArr, int[] iArr, int[] iArr2, TLRPC.TL_error tL_error) {
+        public /* synthetic */ void opex_lambda$buttonClick$7(boolean[] zArr, int[] iArr, int[] iArr2, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new o20((Object) this, (Object) zArr, (Object) iArr, (Object) iArr2, tL_error, (byte) 6));
     }
 }

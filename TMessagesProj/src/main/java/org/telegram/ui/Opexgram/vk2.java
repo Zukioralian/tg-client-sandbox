@@ -154,11 +154,11 @@ public final class vk2 implements sk2 {
         int i2;
         n14 yw5Var;
         n14 n14Var2;
-        n14 ce6Var;
+        n14 ce6Var = null;
         ce6 ce6Var2;
-        lv2 lv2Var;
+        lv2 lv2Var = null;
         String d;
-        n14 n14Var3;
+        n14 n14Var3 = null;
         int i3;
         boolean z;
         String str2;
@@ -439,7 +439,11 @@ public final class vk2 implements sk2 {
                                             if (i25 != length) {
                                                 if (!this.a.get(this.e.charAt(i25))) {
                                                     this.f++;
+                                                } else {
+                                                    break;
                                                 }
+                                            } else {
+                                                break;
                                             }
                                         }
                                         int i26 = this.f;

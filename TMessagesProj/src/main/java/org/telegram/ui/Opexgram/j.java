@@ -22,13 +22,13 @@ public final /* synthetic */ class j implements Utilities.Callback {
                 aIEditorAlert.selectStyle((TL_aicompose.AiComposeTone) obj);
                 break;
             case 1:
-                aIEditorAlert.lambda$selectStyle$24((TL_aicompose.AiComposeTone) obj);
+                aIEditorAlert.opex_lambda$selectStyle$24((TL_aicompose.AiComposeTone) obj);
                 break;
             case 2:
                 aIEditorAlert.selectTab(((Integer) obj).intValue());
                 break;
             default:
-                aIEditorAlert.lambda$new$1((TL_aicompose.AiComposeTone) obj);
+                aIEditorAlert.opex_lambda$new$1((TL_aicompose.AiComposeTone) obj);
                 break;
         }
     }

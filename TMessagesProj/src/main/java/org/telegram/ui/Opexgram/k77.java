@@ -3,7 +3,7 @@ import android.view.WindowInsets;
 
 public abstract class k77 {
     public static int a(int i) {
-        int statusBars;
+        int statusBars = 0;
         int i2 = 0;
         for (int i3 = 1; i3 <= 512; i3 <<= 1) {
             if ((i & i3) != 0) {

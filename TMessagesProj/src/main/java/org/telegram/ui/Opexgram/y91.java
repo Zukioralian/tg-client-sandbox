@@ -80,5 +80,7 @@ public final class y91 extends qb6 implements j42 {
         this.c = null;
         this.a = null;
         this.b = (byte) 2;
-    }
+
+        return null;
+}
 }

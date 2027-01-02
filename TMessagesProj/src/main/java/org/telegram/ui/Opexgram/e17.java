@@ -18,7 +18,7 @@ public final /* synthetic */ class e17 implements Runnable {
         WalletActivity.TabsView tabsView = this.b;
         switch (b) {
             case 0:
-                tabsView.lambda$new$0();
+                tabsView.opex_lambda$new$0();
                 break;
             default:
                 tabsView.stepAnimation();

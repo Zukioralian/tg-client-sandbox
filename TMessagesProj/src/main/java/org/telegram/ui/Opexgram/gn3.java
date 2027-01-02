@@ -60,10 +60,10 @@ public final /* synthetic */ class gn3 implements RequestDelegate {
                 MessagesController.SavedMusicList.b((MessagesController.SavedMusicList) obj, tLObject, tL_error);
                 break;
             case 6:
-                ((NotificationsSettingsActivity) obj).lambda$createView$5(tLObject, tL_error);
+                ((NotificationsSettingsActivity) obj).opex_lambda$createView$5(tLObject, tL_error);
                 break;
             case 7:
-                ((OpeningHoursActivity) obj).lambda$processDone$2(tLObject, tL_error);
+                ((OpeningHoursActivity) obj).opex_lambda$processDone$2(tLObject, tL_error);
                 break;
             case 8:
                 AndroidUtilities.runOnUIThread(new ra4((hc4) obj, tL_error, (byte) 11));
@@ -83,22 +83,22 @@ public final /* synthetic */ class gn3 implements RequestDelegate {
                 PostsSearchContainer.m((PostsSearchContainer) obj, tLObject, tL_error);
                 break;
             case PushListenerController.PUSH_TYPE_HUAWEI /* 13 */:
-                ((PremiumPreviewFragment) obj).lambda$createView$3(tLObject, tL_error);
+                ((PremiumPreviewFragment) obj).opex_lambda$createView$3(tLObject, tL_error);
                 break;
             case 14:
-                ((PrivacyControlActivity) obj).lambda$didUploadPhoto$1(tLObject, tL_error);
+                ((PrivacyControlActivity) obj).opex_lambda$didUploadPhoto$1(tLObject, tL_error);
                 break;
             case 15:
-                ((PrivacySettingsActivity) obj).lambda$loadPasswordSettings$22(tLObject, tL_error);
+                ((PrivacySettingsActivity) obj).opex_lambda$loadPasswordSettings$22(tLObject, tL_error);
                 break;
             case 16:
-                ((ProfileActivity.SearchAdapter) obj).lambda$loadFaqWebPage$152(tLObject, tL_error);
+                ((ProfileActivity.SearchAdapter) obj).opex_lambda$loadFaqWebPage$152(tLObject, tL_error);
                 break;
             case 17:
                 AndroidUtilities.runOnUIThread(new y15((n35) obj, tLObject, b2));
                 break;
             case 18:
-                ((QuickRepliesController) obj).lambda$load$3(tLObject, tL_error);
+                ((QuickRepliesController) obj).opex_lambda$load$3(tLObject, tL_error);
                 break;
             case 19:
                 ReactedHeaderView.a((ReactedHeaderView) obj, tLObject, tL_error);
@@ -131,7 +131,7 @@ public final /* synthetic */ class gn3 implements RequestDelegate {
                 StarsReactionsSheet.l0((StarsReactionsSheet) obj, tLObject, tL_error);
                 break;
             default:
-                ((StickersActivity) obj).lambda$sendReorder$6(tLObject, tL_error);
+                ((StickersActivity) obj).opex_lambda$sendReorder$6(tLObject, tL_error);
                 break;
         }
     }

@@ -738,11 +738,11 @@ public class AvatarsDrawable {
 
 
 public static void a(org.telegram.ui.Components.AvatarsDrawable p0, android.animation.ValueAnimator p1) {
-        p0.lambda$commitTransition$0(p1);
+        p0.opex_lambda$commitTransition$0(p1);
     }
 
 
-    public /* synthetic */ void lambda$commitTransition$0(ValueAnimator valueAnimator) {
+    public /* synthetic */ void opex_lambda$commitTransition$0(ValueAnimator valueAnimator) {
         this.transitionProgress = ((Float) valueAnimator.getAnimatedValue()).floatValue();
         invalidate();
     }

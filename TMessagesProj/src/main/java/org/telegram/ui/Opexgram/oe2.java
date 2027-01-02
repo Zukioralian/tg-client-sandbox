@@ -95,6 +95,7 @@ public final class oe2 {
     }
 
     public final synchronized void i(long j, String str) {
+        try {
         Throwable th = null;
         try {
             try {
@@ -110,7 +111,9 @@ public final class oe2 {
             th = th2;
             throw th;
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public final synchronized void j(final long j) {
         this.a.a(new v32() { // from class: ne2

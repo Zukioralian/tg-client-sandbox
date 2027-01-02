@@ -3998,10 +3998,10 @@ public class ArticleViewer extends IArticleViewer implements NotificationCenter.
                 }
             }
         }
-        AndroidUtilities.runOnUIThread(() -> viewer.lambda$processSearch$48(searchIndex, results, text));
+        AndroidUtilities.runOnUIThread(() -> viewer.opex_lambda$processSearch$48(searchIndex, results, text));
     }
 
-    public void lambda$setParentActivity$31(ItemOptions options, float rotation) {
+    public void opex_lambda$setParentActivity$31(ItemOptions options, float rotation) {
         actionBar.backButtonDrawable.setRotation(0f, true);
         options.setOnDismiss(() -> actionBar.backButtonDrawable.setRotation(rotation, true));
         options.show();
@@ -4810,7 +4810,7 @@ public class ArticleViewer extends IArticleViewer implements NotificationCenter.
             options.setBackgroundColor(backgroundColor);
             options.updateColors();
             if (options.getItemsCount() <= 0) return false;
-            checkScrollAnimated(() -> lambda$setParentActivity$31(options, wasRotation));
+            checkScrollAnimated(() -> opex_lambda$setParentActivity$31(options, wasRotation));
 
             return true;
         });
@@ -7760,9 +7760,9 @@ public class ArticleViewer extends IArticleViewer implements NotificationCenter.
             updateRows();
             super.notifyItemRangeRemoved(positionStart, itemCount);
         }
-    
 
-        public /* synthetic */ void lambda$new$0(int i, int[] iArr, int[] iArr2) {
+
+        public /* synthetic */ void opex_lambda$new$0(int i, int[] iArr, int[] iArr2) {
             this.fullHeight = i;
             this.itemHeights = iArr;
             this.sumItemHeights = iArr2;
@@ -15836,9 +15836,9 @@ public class ArticleViewer extends IArticleViewer implements NotificationCenter.
                 ThemeBind.backgroundColor(errorContainer, Theme.key_iv_background, ArticleViewer.this.getResourcesProvider());
             }
         }
-    
 
-        public /* synthetic */ void lambda$createErrorContainer$5(View view) {
+
+        public /* synthetic */ void opex_lambda$createErrorContainer$5(View view) {
             BotWebViewContainer.MyWebView webView = this.webViewContainer.getWebView();
             if (webView != null) {
                 webView.reload();
@@ -15971,7 +15971,7 @@ public class ArticleViewer extends IArticleViewer implements NotificationCenter.
     }
 
     public class Sheet implements BaseFragment.AttachedSheet, BottomSheetTabsOverlay.Sheet {
-        public void lambda$new$0(Integer keyboardHeight) {
+        public void opex_lambda$new$0(Integer keyboardHeight) {
             keyboardVisible = keyboardHeight - AndroidUtilities.navigationBarHeight > dp(20);
         }
 
@@ -16004,7 +16004,7 @@ public class ArticleViewer extends IArticleViewer implements NotificationCenter.
             this.resourcesProvider = fragment.getResourceProvider();
             this.context = fragment.getContext();
             this.windowView = new WindowView(context);
-            new KeyboardNotifier(windowView, true, this::lambda$new$0);
+            new KeyboardNotifier(windowView, true, this::opex_lambda$new$0);
         }
 
         public void setContainerView(View containerView) {
@@ -16860,14 +16860,14 @@ public class ArticleViewer extends IArticleViewer implements NotificationCenter.
     }
 
 public static void b0(org.telegram.ui.ArticleViewer p0, android.app.Activity p1, java.lang.Integer p2) {
-        p0.lambda$setParentActivity$39(p1, p2);
+        p0.opex_lambda$setParentActivity$39(p1, p2);
     }
 
 public static void L(org.telegram.ui.ArticleViewer.PageLayout p0, android.app.Activity p1, java.lang.String p2) {
-        org.telegram.ui.ArticleViewer.lambda$setParentActivity$23(p0, p1, p2);
+        org.telegram.ui.ArticleViewer.opex_lambda$setParentActivity$23(p0, p1, p2);
     }
 
-    public /* synthetic */ void lambda$setParentActivity$39(Activity activity, Integer num) {
+    public /* synthetic */ void opex_lambda$setParentActivity$39(Activity activity, Integer num) {
         WebInstantView.Loader loader;
         String str;
         File file;
@@ -17052,7 +17052,7 @@ public static void L(org.telegram.ui.ArticleViewer.PageLayout p0, android.app.Ac
         showDialog(create);
     }
 
-    public static /* synthetic */ void lambda$setParentActivity$23(PageLayout pageLayout, Activity activity, String str) {
+    public static /* synthetic */ void opex_lambda$setParentActivity$23(PageLayout pageLayout, Activity activity, String str) {
         if (TextUtils.isEmpty(str) || pageLayout.getWebView() == null) {
             return;
         }
@@ -17079,7 +17079,7 @@ public static void L(org.telegram.ui.ArticleViewer.PageLayout p0, android.app.Ac
         }
     }
 
-        public /* synthetic */ void lambda$showCopyPopup$0(String str, DialogInterface dialogInterface, int i) {
+        public /* synthetic */ void opex_lambda$showCopyPopup$0(String str, DialogInterface dialogInterface, int i) {
         String str2;
         if (this.parentActivity != null) {
             if (this.pages[0].adapter.currentPage != null) {
@@ -17122,7 +17122,7 @@ public static void L(org.telegram.ui.ArticleViewer.PageLayout p0, android.app.Ac
         }
     }
 
-        public /* synthetic */ void lambda$openWebpageUrlInternal$11(int i, Browser.Progress progress, TLObject tLObject, String str, Utilities.Callback0Return callback0Return, TLRPC.TL_messages_getWebPage tL_messages_getWebPage) {
+        public /* synthetic */ void opex_lambda$openWebpageUrlInternal$11(int i, Browser.Progress progress, TLObject tLObject, String str, Utilities.Callback0Return callback0Return, TLRPC.TL_messages_getWebPage tL_messages_getWebPage) {
         if (this.openUrlReqId == 0 || i != this.lastReqId) {
             return;
         }
@@ -17170,7 +17170,7 @@ public static void L(org.telegram.ui.ArticleViewer.PageLayout p0, android.app.Ac
         }
     }
 
-        public /* synthetic */ void lambda$setParentActivity$36(String str, String str2, Boolean bool) {
+        public /* synthetic */ void opex_lambda$setParentActivity$36(String str, String str2, Boolean bool) {
         MessagesController.getInstance(this.currentAccount).addWebBrowserException(str, true);
         if (!TextUtils.isEmpty(str2) && !TextUtils.equals(str2, str)) {
             MessagesController.getInstance(this.currentAccount).addWebBrowserException(str2, true);
@@ -17182,7 +17182,7 @@ public static void L(org.telegram.ui.ArticleViewer.PageLayout p0, android.app.Ac
         }
     }
 
-        public /* synthetic */ void lambda$setParentActivity$20(PageLayout pageLayout, Activity activity, String str) {
+        public /* synthetic */ void opex_lambda$setParentActivity$20(PageLayout pageLayout, Activity activity, String str) {
         if (TextUtils.isEmpty(str) || pageLayout.getWebView() == null) {
             return;
         }
@@ -17208,7 +17208,7 @@ public static void L(org.telegram.ui.ArticleViewer.PageLayout p0, android.app.Ac
         pageLayout.getWebView().loadUrl(str);
     }
 
-        public /* synthetic */ void lambda$processSearch$48(int i, ArrayList arrayList, String str) {
+        public /* synthetic */ void opex_lambda$processSearch$48(int i, ArrayList arrayList, String str) {
         if (i == this.lastSearchIndex) {
             showSearchPanel(true);
             this.searchResults = arrayList;
@@ -17219,12 +17219,12 @@ public static void L(org.telegram.ui.ArticleViewer.PageLayout p0, android.app.Ac
         }
     }
 
-        public static /* synthetic */ void lambda$joinChannel$61(BlockChannelCell blockChannelCell, int i, TLRPC.TL_error tL_error, TLRPC.TL_channels_joinChannel tL_channels_joinChannel) {
+        public static /* synthetic */ void opex_lambda$joinChannel$61(BlockChannelCell blockChannelCell, int i, TLRPC.TL_error tL_error, TLRPC.TL_channels_joinChannel tL_channels_joinChannel) {
         blockChannelCell.setState(0, false);
         AlertsCreator.processError(i, tL_error, null, tL_channels_joinChannel, Boolean.TRUE);
     }
 
-        public /* synthetic */ void lambda$setParentActivity$43(View view) {
+        public /* synthetic */ void opex_lambda$setParentActivity$43(View view) {
         if (!this.pages[0].isWeb()) {
             scrollToSearchIndex(this.currentSearchIndex - 1);
         } else if (this.pages[0].getWebView() != null) {
@@ -17232,7 +17232,7 @@ public static void L(org.telegram.ui.ArticleViewer.PageLayout p0, android.app.Ac
         }
     }
 
-        public /* synthetic */ void lambda$close$57() {
+        public /* synthetic */ void opex_lambda$close$57() {
         FrameLayout frameLayout = this.containerView;
         if (frameLayout == null) {
             return;
@@ -17242,11 +17242,11 @@ public static void L(org.telegram.ui.ArticleViewer.PageLayout p0, android.app.Ac
         onClosed();
     }
 
-        public /* synthetic */ void lambda$setParentActivity$34() {
+        public /* synthetic */ void opex_lambda$setParentActivity$34() {
         this.sheet.dismiss(true);
     }
 
-        public /* synthetic */ void lambda$open$55() {
+        public /* synthetic */ void opex_lambda$open$55() {
         FrameLayout frameLayout = this.containerView;
         if (frameLayout == null || this.windowView == null) {
             return;
@@ -17256,7 +17256,7 @@ public static void L(org.telegram.ui.ArticleViewer.PageLayout p0, android.app.Ac
         AndroidUtilities.hideKeyboard(this.parentActivity.getCurrentFocus());
     }
 
-        public /* synthetic */ void lambda$setParentActivity$19(String str) {
+        public /* synthetic */ void opex_lambda$setParentActivity$19(String str) {
         EditTextBoldCursor editTextBoldCursor = this.actionBar.addressEditText;
         if (TextUtils.isEmpty(str)) {
             str = "about:blank";
@@ -17267,7 +17267,7 @@ public static void L(org.telegram.ui.ArticleViewer.PageLayout p0, android.app.Ac
         AndroidUtilities.showKeyboard(this.actionBar.addressEditText);
     }
 
-        public /* synthetic */ void lambda$showPopup$4(View view) {
+        public /* synthetic */ void opex_lambda$showPopup$4(View view) {
         DrawingText drawingText = this.pressedLinkOwnerLayout;
         if (drawingText != null) {
             AndroidUtilities.addToClipboard(drawingText.getText());
@@ -17282,11 +17282,11 @@ public static void L(org.telegram.ui.ArticleViewer.PageLayout p0, android.app.Ac
         this.popupWindow.dismiss(true);
     }
 
-        public /* synthetic */ void lambda$setParentActivity$33() {
+        public /* synthetic */ void opex_lambda$setParentActivity$33() {
         this.sheet.dismiss(true);
     }
 
-        public /* synthetic */ void lambda$setParentActivity$25() {
+        public /* synthetic */ void opex_lambda$setParentActivity$25() {
         float currentProgress = 0.7f - this.actionBar.lineProgressView.getCurrentProgress();
         if (currentProgress > 0.0f) {
             float f = currentProgress < 0.25f ? 0.01f : 0.02f;
@@ -17296,7 +17296,7 @@ public static void L(org.telegram.ui.ArticleViewer.PageLayout p0, android.app.Ac
         }
     }
 
-        public /* synthetic */ void lambda$setParentActivity$38(View view) {
+        public /* synthetic */ void opex_lambda$setParentActivity$38(View view) {
         int intValue = ((Integer) view.getTag()).intValue();
         this.selectedFont = intValue;
         int i = 0;
@@ -17316,18 +17316,18 @@ public static void L(org.telegram.ui.ArticleViewer.PageLayout p0, android.app.Ac
         }
     }
 
-        public /* synthetic */ void lambda$setParentActivity$42(Integer num) {
+        public /* synthetic */ void opex_lambda$setParentActivity$42(Integer num) {
         FrameLayout frameLayout = this.searchPanel;
         float f = -num.intValue();
         this.searchPanelTranslation = f;
         frameLayout.setTranslationY(((1.0f - this.searchPanelAlpha) * AndroidUtilities.dp(51.0f)) + f);
     }
 
-        public /* synthetic */ void lambda$new$68() {
+        public /* synthetic */ void opex_lambda$new$68() {
         AndroidUtilities.runOnUIThread(new yi(this, (byte) 10));
     }
 
-        public /* synthetic */ void lambda$setParentActivity$21(String str) {
+        public /* synthetic */ void opex_lambda$setParentActivity$21(String str) {
         if (TextUtils.isEmpty(str)) {
             return;
         }
@@ -17337,11 +17337,11 @@ public static void L(org.telegram.ui.ArticleViewer.PageLayout p0, android.app.Ac
         AndroidUtilities.showKeyboard(this.actionBar.addressEditText);
     }
 
-        public /* synthetic */ void lambda$setParentActivity$35(String str) {
+        public /* synthetic */ void opex_lambda$setParentActivity$35(String str) {
         Browser.openInExternalBrowser(this.parentActivity, str, false);
     }
 
-        public static /* synthetic */ void lambda$setParentActivity$37(Utilities.Callback callback, Runnable runnable, Boolean bool, Boolean bool2) {
+        public static /* synthetic */ void opex_lambda$setParentActivity$37(Utilities.Callback callback, Runnable runnable, Boolean bool, Boolean bool2) {
         if (bool.booleanValue()) {
             if (bool2.booleanValue()) {
                 callback.run(Boolean.TRUE);
@@ -17350,7 +17350,7 @@ public static void L(org.telegram.ui.ArticleViewer.PageLayout p0, android.app.Ac
         }
     }
 
-        public /* synthetic */ void lambda$setParentActivity$26(View view) {
+        public /* synthetic */ void opex_lambda$setParentActivity$26(View view) {
         boolean isSearching = this.actionBar.isSearching();
         WebActionBar webActionBar = this.actionBar;
         if (isSearching) {
@@ -17377,18 +17377,18 @@ public static void L(org.telegram.ui.ArticleViewer.PageLayout p0, android.app.Ac
         }
     }
 
-        public /* synthetic */ void lambda$new$67() {
+        public /* synthetic */ void opex_lambda$new$67() {
         AndroidUtilities.runOnUIThread(new yi(this, (byte) 10));
     }
 
-        public /* synthetic */ void lambda$setParentActivity$40(View view) {
+        public /* synthetic */ void opex_lambda$setParentActivity$40(View view) {
         Sheet sheet = this.sheet;
         if (sheet != null) {
             sheet.dismiss(true);
         }
     }
 
-        public /* synthetic */ void lambda$onClosed$58() {
+        public /* synthetic */ void opex_lambda$onClosed$58() {
         try {
             if (this.windowView.getParent() != null) {
                 ((WindowManager) this.parentActivity.getSystemService("window")).removeView(this.windowView);
@@ -17398,7 +17398,7 @@ public static void L(org.telegram.ui.ArticleViewer.PageLayout p0, android.app.Ac
         }
     }
 
-        public /* synthetic */ void lambda$setParentActivity$44(View view) {
+        public /* synthetic */ void opex_lambda$setParentActivity$44(View view) {
         if (!this.pages[0].isWeb()) {
             scrollToSearchIndex(this.currentSearchIndex + 1);
         } else if (this.pages[0].getWebView() != null) {
@@ -17408,21 +17408,21 @@ public static void L(org.telegram.ui.ArticleViewer.PageLayout p0, android.app.Ac
 
 
 public static void b(int p0, org.telegram.tgnet.TLRPC.Chat p1) {
-        org.telegram.ui.ArticleViewer.lambda$joinChannel$64(p0, p1);
+        org.telegram.ui.ArticleViewer.opex_lambda$joinChannel$64(p0, p1);
     }
 
 
-    public static /* synthetic */ void lambda$joinChannel$64(int i, TLRPC.Chat chat) {
+    public static /* synthetic */ void opex_lambda$joinChannel$64(int i, TLRPC.Chat chat) {
         MessagesController.getInstance(i).loadFullChat(chat.id, 0, true);
     }
 
 
 public static void h(org.telegram.ui.IArticleViewer p0, org.telegram.ui.ArticleViewer.WebpageAdapter p1, int p2, org.telegram.ui.ArticleViewer.BlockChannelCell p3, org.telegram.tgnet.TLObject p4, org.telegram.tgnet.TLRPC.TL_error p5) {
-        org.telegram.ui.ArticleViewer.lambda$loadChannel$59(p0, p1, p5, p4, p2, p3);
+        org.telegram.ui.ArticleViewer.opex_lambda$loadChannel$59(p0, p1, p5, p4, p2, p3);
     }
 
 
-    public static /* synthetic */ void lambda$loadChannel$59(IArticleViewer iArticleViewer, WebpageAdapter webpageAdapter, TLRPC.TL_error tL_error, TLObject tLObject, int i, BlockChannelCell blockChannelCell) {
+    public static /* synthetic */ void opex_lambda$loadChannel$59(IArticleViewer iArticleViewer, WebpageAdapter webpageAdapter, TLRPC.TL_error tL_error, TLObject tLObject, int i, BlockChannelCell blockChannelCell) {
         iArticleViewer.loadingChannel = false;
         if (webpageAdapter.blocks.isEmpty()) {
             return;
@@ -17449,7 +17449,7 @@ public static void h(org.telegram.ui.IArticleViewer p0, org.telegram.ui.ArticleV
     }
 
 
-    public /* synthetic */ boolean lambda$setParentActivity$32(View view) {
+    public /* synthetic */ boolean opex_lambda$setParentActivity$32(View view) {
         if (this.pages[0] == null) {
             return false;
         }
@@ -17601,33 +17601,33 @@ public static void h(org.telegram.ui.IArticleViewer p0, org.telegram.ui.ArticleV
 
 
 public static void e(int p0, int p1, org.telegram.ui.web.BotWebViewContainer.MyWebView p2) {
-        org.telegram.ui.ArticleViewer.lambda$setParentActivity$27(p0, p1, p2);
+        org.telegram.ui.ArticleViewer.opex_lambda$setParentActivity$27(p0, p1, p2);
     }
 
 
 public static void X(org.telegram.ui.ArticleViewer.Sheet p0, long p1) {
-        org.telegram.ui.ArticleViewer.lambda$addBookmark$47(p0, p1);
+        org.telegram.ui.ArticleViewer.opex_lambda$addBookmark$47(p0, p1);
     }
 
 
 public static void y(org.telegram.ui.ArticleViewer p0, android.app.Activity p1, android.view.View p2) {
-        p0.lambda$setParentActivity$24(p1, p2);
+        p0.opex_lambda$setParentActivity$24(p1, p2);
     }
 
 
 public static void V(org.telegram.ui.ArticleViewer.BlockChannelCell p0, int p1, org.telegram.tgnet.TLRPC.TL_channels_joinChannel p2, org.telegram.tgnet.TLRPC.Chat p3, org.telegram.tgnet.TLRPC.ChatInviteJoinResult p4, org.telegram.tgnet.TLRPC.TL_error p5) {
-        org.telegram.ui.ArticleViewer.lambda$joinChannel$65(p0, p1, p2, p3, p4, p5);
+        org.telegram.ui.ArticleViewer.opex_lambda$joinChannel$65(p0, p1, p2, p3, p4, p5);
     }
 
 
-    public static /* synthetic */ void lambda$setParentActivity$27(int i, int i2, BotWebViewContainer.MyWebView myWebView) {
+    public static /* synthetic */ void opex_lambda$setParentActivity$27(int i, int i2, BotWebViewContainer.MyWebView myWebView) {
         for (int i3 = 0; i3 < i - i2; i3++) {
             myWebView.goBack();
         }
     }
 
 
-    public static /* synthetic */ void lambda$addBookmark$47(Sheet sheet, long j) {
+    public static /* synthetic */ void opex_lambda$addBookmark$47(Sheet sheet, long j) {
         if (sheet != null) {
             sheet.dismiss(true);
         }
@@ -17638,7 +17638,7 @@ public static void V(org.telegram.ui.ArticleViewer.BlockChannelCell p0, int p1, 
     }
 
 
-    public /* synthetic */ void lambda$setParentActivity$24(Activity activity, View view) {
+    public /* synthetic */ void opex_lambda$setParentActivity$24(Activity activity, View view) {
         String str;
         String str2;
         if (this.actionBar.longClicked) {
@@ -17687,7 +17687,7 @@ public static void V(org.telegram.ui.ArticleViewer.BlockChannelCell p0, int p1, 
     }
 
 
-    public static /* synthetic */ void lambda$joinChannel$65(BlockChannelCell blockChannelCell, int i, TLRPC.TL_channels_joinChannel tL_channels_joinChannel, TLRPC.Chat chat, TLRPC.ChatInviteJoinResult chatInviteJoinResult, TLRPC.TL_error tL_error) {
+    public static /* synthetic */ void opex_lambda$joinChannel$65(BlockChannelCell blockChannelCell, int i, TLRPC.TL_channels_joinChannel tL_channels_joinChannel, TLRPC.Chat chat, TLRPC.ChatInviteJoinResult chatInviteJoinResult, TLRPC.TL_error tL_error) {
         boolean z;
         if (tL_error != null) {
             AndroidUtilities.runOnUIThread(new org.telegram.ui.Opexgram.n4((Object) blockChannelCell, i, (Object) tL_error, (Object) tL_channels_joinChannel, (byte) 1));
@@ -17709,7 +17709,7 @@ public static void V(org.telegram.ui.ArticleViewer.BlockChannelCell p0, int p1, 
                 }
                 i2++;
             }
-            MessagesController.getInstance(i).lambda$processUpdates$396(updates, false);
+            MessagesController.getInstance(i).opex_lambda$processUpdates$396(updates, false);
             z2 = z;
         } else if (chatInviteJoinResult instanceof TLRPC.TL_chatInviteJoinResultWebView) {
             AndroidUtilities.runOnUIThread(new org.telegram.ui.Opexgram.a4(i, chatInviteJoinResult, (Object) chat, (byte) 3));
@@ -17727,21 +17727,21 @@ public static void V(org.telegram.ui.ArticleViewer.BlockChannelCell p0, int p1, 
 
 
 public static void a(ArticleViewer articleViewer, int i) {
-        articleViewer.lambda$setParentActivity$28(i);
+        articleViewer.opex_lambda$setParentActivity$28(i);
     }
 
 
     public static void v(ArticleViewer articleViewer, int i) {
-        articleViewer.lambda$setParentActivity$29(i);
+        articleViewer.opex_lambda$setParentActivity$29(i);
     }
 
 
-    public void lambda$setParentActivity$28(int p0) {
+    public void opex_lambda$setParentActivity$28(int p0) {
         this.goBack(p0);
     }
 
 
-public void lambda$setParentActivity$29(int p0) {
+public void opex_lambda$setParentActivity$29(int p0) {
         this.goBack(p0);
     }
 

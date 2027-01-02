@@ -1626,21 +1626,21 @@ public class ConnectionsManager extends BaseController {
 
 
 public static void g(java.util.concurrent.Executor p0, org.telegram.messenger.Utilities.Callback2 p1, org.telegram.tgnet.TLObject p2, org.telegram.tgnet.TLRPC.TL_error p3) {
-        org.telegram.tgnet.ConnectionsManager.lambda$sendRequestTyped$3(p0, p1, p2, p3);
+        org.telegram.tgnet.ConnectionsManager.opex_lambda$sendRequestTyped$3(p0, p1, p2, p3);
     }
 
 
-    public static /* synthetic */ void lambda$onSessionCreated$15(int i) {
+    public static /* synthetic */ void opex_lambda$onSessionCreated$15(int i) {
         AccountInstance.getInstance(i).getMessagesController().getDifference();
     }
 
 
-    public static /* synthetic */ void lambda$onUpdate$14(int i) {
+    public static /* synthetic */ void opex_lambda$onUpdate$14(int i) {
         AccountInstance.getInstance(i).getMessagesController().updateTimerProc();
     }
 
 
-    public static /* synthetic */ void lambda$onLogout$17(int i) {
+    public static /* synthetic */ void opex_lambda$onLogout$17(int i) {
         AccountInstance accountInstance = AccountInstance.getInstance(i);
         if (accountInstance.getUserConfig().getClientUserId() != 0) {
             accountInstance.getUserConfig().clearConfig();
@@ -1649,7 +1649,7 @@ public static void g(java.util.concurrent.Executor p0, org.telegram.messenger.Ut
     }
 
 
-    public static /* synthetic */ void lambda$sendRequestTyped$3(Executor executor, Utilities.Callback2 callback2, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public static /* synthetic */ void opex_lambda$sendRequestTyped$3(Executor executor, Utilities.Callback2 callback2, TLObject tLObject, TLRPC.TL_error tL_error) {
         if (executor != null) {
             executor.execute(new d01(callback2, tLObject, tL_error, (byte) 0));
         } else {
@@ -1658,7 +1658,7 @@ public static void g(java.util.concurrent.Executor p0, org.telegram.messenger.Ut
     }
 
 
-        public static void lambda$sendRequestInternal$7(RequestDelegate requestDelegate, RequestDelegateTimestamp requestDelegateTimestamp) {
+        public static void opex_lambda$sendRequestInternal$7(RequestDelegate requestDelegate, RequestDelegateTimestamp requestDelegateTimestamp) {
         Set set = cd4.a;
         TLRPC.TL_error tL_error = new TLRPC.TL_error();
         tL_error.code = 400;
@@ -1671,7 +1671,7 @@ public static void g(java.util.concurrent.Executor p0, org.telegram.messenger.Ut
     }
 
 
-        public static /* synthetic */ void lambda$onIntegrityCheckClassic$28(int i, String str, String str2, int i2) {
+        public static /* synthetic */ void opex_lambda$onIntegrityCheckClassic$28(int i, String str, String str2, int i2) {
         long currentTimeMillis = System.currentTimeMillis();
         StringBuilder sb = new StringBuilder("account");
         sb.append(i);
@@ -1688,12 +1688,12 @@ public static void g(java.util.concurrent.Executor p0, org.telegram.messenger.Ut
     }
 
 
-        public static /* synthetic */ void lambda$cancelRequest$10(Runnable runnable) {
+        public static /* synthetic */ void opex_lambda$cancelRequest$10(Runnable runnable) {
         Utilities.stageQueue.postRunnable(runnable);
     }
 
 
-        public static /* synthetic */ void lambda$getHostByName$21(String str, long j) {
+        public static /* synthetic */ void opex_lambda$getHostByName$21(String str, long j) {
         ResolvedDomain resolvedDomain = dnsCache.get(str);
         if (resolvedDomain != null && SystemClock.elapsedRealtime() - resolvedDomain.ttl < 300000) {
             native_onHostNameResolved(str, j, resolvedDomain.getAddress());
@@ -1715,37 +1715,37 @@ public static void g(java.util.concurrent.Executor p0, org.telegram.messenger.Ut
     }
 
 
-        public /* synthetic */ void lambda$discardConnection$0(int i, int i2) {
+        public /* synthetic */ void opex_lambda$discardConnection$0(int i, int i2) {
         native_discardConnection(this.currentAccount, i, i2);
     }
 
 
-        public static /* synthetic */ void lambda$onUpdateConfig$22(int i, TLRPC.TL_config tL_config) {
+        public static /* synthetic */ void opex_lambda$onUpdateConfig$22(int i, TLRPC.TL_config tL_config) {
         AccountInstance.getInstance(i).getMessagesController().updateConfig(tL_config);
     }
 
 
 public static void h(org.telegram.tgnet.ConnectionsManager p0, boolean p1) {
-        p0.lambda$setIsUpdating$23(p1);
+        p0.opex_lambda$setIsUpdating$23(p1);
     }
 
 
 public static void s(org.telegram.tgnet.ConnectionsManager p0, java.lang.Runnable p1, int p2, boolean p3) {
-        p0.lambda$cancelRequest$11(p1, p2, p3);
+        p0.opex_lambda$cancelRequest$11(p1, p2, p3);
     }
 
 
-    public /* synthetic */ void lambda$setIsUpdating$23(boolean z) {
+    public /* synthetic */ void opex_lambda$setIsUpdating$23(boolean z) {
         if (this.isUpdating != z) {
             this.isUpdating = z;
             if (this.connectionState == 3) {
-                AccountInstance.getInstance(this.currentAccount).getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.didUpdateConnectionState, new Object[0]);
+                AccountInstance.getInstance(this.currentAccount).getNotificationCenter().opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.didUpdateConnectionState, new Object[0]);
             }
         }
     }
 
 
-    public /* synthetic */ void lambda$cancelRequest$11(Runnable runnable, int i, boolean z) {
+    public /* synthetic */ void opex_lambda$cancelRequest$11(Runnable runnable, int i, boolean z) {
         if (runnable != null) {
             listenCancel(i, new a01(runnable, (byte) 0));
         }
@@ -1756,14 +1756,14 @@ public static void s(org.telegram.tgnet.ConnectionsManager p0, java.lang.Runnabl
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$sendRequestInternal$8(RequestDelegate requestDelegate, TLObject tLObject, TLRPC.TL_error tL_error, RequestDelegateTimestamp requestDelegateTimestamp, long j) {
+    public /* synthetic */ void opex_lambda$sendRequestInternal$8(RequestDelegate requestDelegate, TLObject tLObject, TLRPC.TL_error tL_error, RequestDelegateTimestamp requestDelegateTimestamp, long j) {
         if (requestDelegate != null) {
             requestDelegate.run(tLObject, tL_error);
         } else if (requestDelegateTimestamp != null) {
             requestDelegateTimestamp.run(tLObject, tL_error, j);
         } else if (tLObject instanceof TLRPC.Updates) {
             KeepAliveJob.finishJob();
-            AccountInstance.getInstance(this.currentAccount).getMessagesController().lambda$processUpdates$396((TLRPC.Updates) tLObject, false);
+            AccountInstance.getInstance(this.currentAccount).getMessagesController().opex_lambda$processUpdates$396((TLRPC.Updates) tLObject, false);
         }
         if (tLObject != null) {
             tLObject.freeResources();
@@ -1786,7 +1786,7 @@ public static void z(ConnectionsManager manager, Executor executor, Utilities.Ca
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$onIntegrityCheckClassic$26(int i, long j, int i2, String str, IntegrityTokenResponse integrityTokenResponse) {
+    public static /* synthetic */ void opex_lambda$onIntegrityCheckClassic$26(int i, long j, int i2, String str, IntegrityTokenResponse integrityTokenResponse) {
         String str2 = integrityTokenResponse.token();
         if (str2 == null) {
             StringBuilder r = rq5.r(i, "account", ": integrity check gave null token in ");
@@ -1808,7 +1808,7 @@ public static void z(ConnectionsManager manager, Executor executor, Utilities.Ca
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$onIntegrityCheckClassic$27(int i, long j, int i2, String str, Exception exc) {
+    public static /* synthetic */ void opex_lambda$onIntegrityCheckClassic$27(int i, long j, int i2, String str, Exception exc) {
         StringBuilder r = rq5.r(i, "account", ": integrity check failed to give a token in ");
         r.append(System.currentTimeMillis() - j);
         r.append("ms");

@@ -31,52 +31,52 @@ public final /* synthetic */ class v10 implements View.OnFocusChangeListener {
         Object obj = this.b;
         switch (b) {
             case 0:
-                ((BotStarsActivity) obj).lambda$createView$1(view, z);
+                ((BotStarsActivity) obj).opex_lambda$createView$1(view, z);
                 break;
             case 1:
-                ((ChannelMonetizationLayout) obj).lambda$new$7(view, z);
+                ((ChannelMonetizationLayout) obj).opex_lambda$new$7(view, z);
                 break;
             case 2:
                 CustomReactionEditText.C((CustomReactionEditText) obj, view, z);
                 break;
             case 3:
-                ((DialogsActivity) obj).lambda$createView$10(view, z);
+                ((DialogsActivity) obj).opex_lambda$createView$10(view, z);
                 break;
             case 4:
-                ((LoginActivity.LoginActivityEmailCodeView) obj).lambda$setParams$14(view, z);
+                ((LoginActivity.LoginActivityEmailCodeView) obj).opex_lambda$setParams$14(view, z);
                 break;
             case 5:
-                LoginActivity.LoginActivityNewPasswordView.lambda$new$0((OutlineTextContainerView) obj, view, z);
+                LoginActivity.LoginActivityNewPasswordView.opex_lambda$new$0((OutlineTextContainerView) obj, view, z);
                 break;
             case 6:
-                ((LoginActivity.LoginActivityPasswordView) obj).lambda$new$0(view, z);
+                ((LoginActivity.LoginActivityPasswordView) obj).opex_lambda$new$0(view, z);
                 break;
             case 7:
-                ((LoginActivity.LoginActivityPhraseView) obj).lambda$new$0(view, z);
+                ((LoginActivity.LoginActivityPhraseView) obj).opex_lambda$new$0(view, z);
                 break;
             case 8:
-                ((LoginActivity.LoginActivityRecoverView) obj).lambda$new$1(view, z);
+                ((LoginActivity.LoginActivityRecoverView) obj).opex_lambda$new$1(view, z);
                 break;
             case 9:
-                ((LoginActivity.LoginActivitySetupEmail) obj).lambda$new$0(view, z);
+                ((LoginActivity.LoginActivitySetupEmail) obj).opex_lambda$new$0(view, z);
                 break;
             case 10:
-                ((LoginActivity.LoginActivitySmsView) obj).lambda$setParams$21(view, z);
+                ((LoginActivity.LoginActivitySmsView) obj).opex_lambda$setParams$21(view, z);
                 break;
             case 11:
-                ((LoginActivity.PhoneView) obj).lambda$new$3(view, z);
+                ((LoginActivity.PhoneView) obj).opex_lambda$new$3(view, z);
                 break;
             case 12:
                 MessageSuggestionOfferSheet.q0((MessageSuggestionOfferSheet) obj, view, z);
                 break;
             case PushListenerController.PUSH_TYPE_HUAWEI /* 13 */:
-                ((NewsActivity) obj).lambda$createSearchField$70(view, z);
+                ((NewsActivity) obj).opex_lambda$createSearchField$70(view, z);
                 break;
             case 14:
                 ((wc4) obj).f.animateSelection(z ? 1.0f : 0.0f);
                 break;
             case 15:
-                ((PasscodeActivity) obj).lambda$createView$9(view, z);
+                ((PasscodeActivity) obj).opex_lambda$createView$9(view, z);
                 break;
             case 16:
                 RichTextCell.b((RichTextCell) obj, view, z);
@@ -85,10 +85,10 @@ public final /* synthetic */ class v10 implements View.OnFocusChangeListener {
                 SellGiftEnterPriceSheet.k0((SellGiftEnterPriceSheet) obj, view, z);
                 break;
             case 18:
-                ((ThemeSetUrlActivity) obj).lambda$createView$3(view, z);
+                ((ThemeSetUrlActivity) obj).opex_lambda$createView$3(view, z);
                 break;
             case 19:
-                ((TwoStepVerificationActivity) obj).lambda$createView$1(view, z);
+                ((TwoStepVerificationActivity) obj).opex_lambda$createView$1(view, z);
                 break;
             default:
                 WalletWordCell.c((WalletWordCell) obj, view, z);

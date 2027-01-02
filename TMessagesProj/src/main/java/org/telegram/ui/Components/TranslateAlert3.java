@@ -862,7 +862,7 @@ public class TranslateAlert3 extends BottomSheetWithRecyclerListView {
             if (this.collapsed && !collapsed) {
                 shortTextView.setVisibility(View.VISIBLE);
                 textView.setVisibility(View.VISIBLE);
-                shortTextView.animate().alpha(0.0f).withEndAction(this::lambda$set$0)
+                shortTextView.animate().alpha(0.0f).withEndAction(this::opex_lambda$set$0)
                         .setInterpolator(CubicBezierInterpolator.EASE_OUT_QUINT).setDuration(320).start();
                 textView.animate().alpha(1.0f).setInterpolator(CubicBezierInterpolator.EASE_OUT_QUINT).setDuration(320).start();
             } else {
@@ -885,7 +885,7 @@ public class TranslateAlert3 extends BottomSheetWithRecyclerListView {
             setWillNotDraw(!(needDivider = divider));
         }
 
-        public final /* synthetic */ void lambda$set$0() {
+        public final /* synthetic */ void opex_lambda$set$0() {
             shortTextView.setVisibility(View.GONE);
         }
 
@@ -1008,7 +1008,7 @@ public class TranslateAlert3 extends BottomSheetWithRecyclerListView {
     }
 
 
-        public /* synthetic */ void lambda$new$1(Theme.ResourcesProvider resourcesProvider, View view, int i) {
+        public /* synthetic */ void opex_lambda$new$1(Theme.ResourcesProvider resourcesProvider, View view, int i) {
         UItem item = this.adapter.getItem(i - 1);
         if (item != null) {
             int i2 = item.id;
@@ -1023,7 +1023,7 @@ public class TranslateAlert3 extends BottomSheetWithRecyclerListView {
             if (i2 == 2) {
                 if (UserConfig.getInstance(this.currentAccount).isPremium()) {
                     MessagesController.getInstance(this.currentAccount).getTranslateController().toggleTranslatingDialog(this.dialogId);
-                    lambda$new$0();
+                    opex_lambda$new$0();
                 } else if (LaunchActivity.getSafeLastFragment() != null) {
                     new PremiumFeatureBottomSheet(getContext(), 13, true, resourcesProvider).show();
                 }
@@ -1032,7 +1032,7 @@ public class TranslateAlert3 extends BottomSheetWithRecyclerListView {
     }
 
 
-        public static /* synthetic */ void lambda$addChecked$7(ItemOptions itemOptions, boolean z, Runnable runnable, View view) {
+        public static /* synthetic */ void opex_lambda$addChecked$7(ItemOptions itemOptions, boolean z, Runnable runnable, View view) {
         itemOptions.dismiss();
         if (z || runnable == null) {
             return;
@@ -1041,17 +1041,17 @@ public class TranslateAlert3 extends BottomSheetWithRecyclerListView {
     }
 
 
-        public /* synthetic */ void lambda$new$0(View view) {
-        lambda$new$0();
+        public /* synthetic */ void opex_lambda$new$0(View view) {
+        opex_lambda$new$0();
     }
 
 
 public static void r0(java.lang.Exception p0) {
-        org.telegram.ui.Components.TranslateAlert3.lambda$setText$3(p0);
+        org.telegram.ui.Components.TranslateAlert3.opex_lambda$setText$3(p0);
     }
 
 
-public static void lambda$setText$3(java.lang.Exception p0) {
+public static void opex_lambda$setText$3(java.lang.Exception p0) {
         org.telegram.messenger.FileLog.e(p0);
     }
 }

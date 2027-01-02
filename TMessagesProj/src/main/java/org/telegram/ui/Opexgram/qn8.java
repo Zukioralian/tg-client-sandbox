@@ -9,6 +9,7 @@ public final class qn8 extends mp8 {
     public final int b;
 
     public qn8(bv7 bv7Var) {
+        try {
         bv7Var.getClass();
         this.a = bv7Var;
         int i = 0;
@@ -29,7 +30,9 @@ public final class qn8 extends mp8 {
         if (i3 > 8) {
             throw new iv0("Exceeded cutoff limit for max depth of cbor value");
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // mp8
     public final int a() {
@@ -86,7 +89,7 @@ public final class qn8 extends mp8 {
         }
         StringBuilder sb = new StringBuilder("[\n  ");
         Iterator it = arrayList.iterator();
-        try {
+        try { if (false) OpexgramThrow.declare(IOException.class);
             if (it.hasNext()) {
                 sb.append(kf9.s(it.next()));
                 while (it.hasNext()) {

@@ -149,6 +149,7 @@ public final class ht0 implements ij5, ar5, ny2, ry2 {
 
     @Override // ij5
     public final void b() {
+        try {
         di diVar = this.n;
         diVar.b();
         this.t.v();
@@ -161,7 +162,9 @@ public final class ht0 implements ij5, ar5, ny2, ry2 {
             throw rvVar;
         }
         kb1Var.a.b();
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // ry2
     public final void c() {
@@ -378,7 +381,7 @@ public final class ht0 implements ij5, ar5, ny2, ry2 {
         boolean z4;
         bt0 bt0Var;
         boolean z5;
-        long j8;
+        long j8 = 0L;
         if (this.N) {
             return false;
         }

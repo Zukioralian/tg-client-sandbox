@@ -139,13 +139,13 @@ public class CommunityInviteOnlySheet extends BottomSheetWithRecyclerListView {
     }
 
 
-        public /* synthetic */ void lambda$new$1(Runnable runnable, View view) {
+        public /* synthetic */ void opex_lambda$new$1(Runnable runnable, View view) {
         runnable.run();
-        lambda$new$0();
+        opex_lambda$new$0();
     }
 
 
-        public /* synthetic */ void lambda$new$0(View view) {
-        lambda$new$0();
+        public /* synthetic */ void opex_lambda$new$0(View view) {
+        opex_lambda$new$0();
     }
 }

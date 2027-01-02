@@ -65,9 +65,12 @@ public final class cq8 implements Closeable {
 
     @Override // java.io.Closeable, java.lang.AutoCloseable
     public final void close() {
+        try {
         this.a.close();
         this.d.y();
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     /* JADX WARN: Code restructure failed: missing block: B:52:0x008d, code lost:
 
@@ -77,6 +80,7 @@ public final class cq8 implements Closeable {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final fu6 d() {
+        try {
         k95 k95Var = this.d;
         ArrayDeque arrayDeque = (ArrayDeque) k95Var.b;
         if (this.b == null) {
@@ -136,7 +140,9 @@ public final class cq8 implements Closeable {
             return null;
         }
         return this.b;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public final boolean e() {
         h((byte) -32);
@@ -156,6 +162,7 @@ public final class cq8 implements Closeable {
     }
 
     public final long f() {
+        try {
         fu6 fu6Var = this.b;
         byte b = fu6Var.b;
         if (b < 24) {
@@ -186,7 +193,9 @@ public final class cq8 implements Closeable {
         }
         i(8, bArr);
         return ((bArr[0] & 255) << 56) | ((bArr[1] & 255) << 48) | ((bArr[2] & 255) << 40) | ((bArr[3] & 255) << 32) | ((bArr[4] & 255) << 24) | ((bArr[5] & 255) << 16) | ((bArr[6] & 255) << 8) | (bArr[7] & 255);
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public final void g() {
         d();
@@ -207,6 +216,7 @@ public final class cq8 implements Closeable {
     }
 
     public final void i(int i, byte[] bArr) {
+        try {
         int i2 = 0;
         while (i2 != i) {
             int read = this.a.read(bArr, i2, i - i2);
@@ -216,9 +226,12 @@ public final class cq8 implements Closeable {
             i2 += read;
         }
         this.b = null;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public final byte[] j() {
+        try {
         g();
         long f = f();
         if (f < 0 || f > 2147483647L) {
@@ -232,5 +245,7 @@ public final class cq8 implements Closeable {
         byte[] bArr = new byte[i];
         i(i, bArr);
         return bArr;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 }

@@ -21,10 +21,10 @@ public final /* synthetic */ class fj implements Runnable {
         ArticleViewer articleViewer = this.b;
         switch (b) {
             case 0:
-                articleViewer.lambda$setParentActivity$19(str);
+                articleViewer.opex_lambda$setParentActivity$19(str);
                 break;
             default:
-                articleViewer.lambda$setParentActivity$35(str);
+                articleViewer.opex_lambda$setParentActivity$35(str);
                 break;
         }
     }

@@ -11,6 +11,7 @@ import org.xmlpull.v1.XmlPullParserException;
 
 public abstract class eo8 {
     public static m02 a(XmlResourceParser xmlResourceParser, Resources resources) {
+        try {
         int next;
         do {
             next = xmlResourceParser.next();
@@ -67,7 +68,9 @@ public abstract class eo8 {
             }
         } while (next != 1);
         throw new XmlPullParserException("No start tag found");
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public static List b(Resources resources, int i) {
         if (i == 0) {
@@ -106,6 +109,7 @@ public abstract class eo8 {
     }
 
     public static void c(XmlResourceParser xmlResourceParser) {
+        try {
         int i = 1;
         while (i > 0) {
             int next = xmlResourceParser.next();
@@ -115,5 +119,7 @@ public abstract class eo8 {
                 i--;
             }
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 }

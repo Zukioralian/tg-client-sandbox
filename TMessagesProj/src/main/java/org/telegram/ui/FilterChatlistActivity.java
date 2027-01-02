@@ -946,13 +946,13 @@ frameLayout.addView(listView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT
                 path.addRoundRect(AndroidUtilities.rectTmp, radii, Path.Direction.CW);
                 canvas.drawPath(path, paint);
             }
-        
+
             @Override
             public void updateColors() {
                 try {
                     paint.setColor(Theme.getColor(Theme.key_featuredStickers_addButton));
                     invalidate();
-            
+
                 } catch (Exception e) {
                     FileLog.e(e);
                 }
@@ -1387,31 +1387,31 @@ frameLayout.addView(listView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT
 
 
 public static void m(org.telegram.ui.FilterChatlistActivity p0) {
-        p0.lambda$new$7();
+        p0.opex_lambda$new$7();
     }
 
 
-    public /* synthetic */ void lambda$new$7() {
+    public /* synthetic */ void opex_lambda$new$7() {
         updateDoneProgress(true);
     }
 
 
 public static void h(org.telegram.ui.FilterChatlistActivity p0, org.telegram.ui.Components.FolderBottomSheet.HeaderCell p1, boolean p2) {
-        p0.lambda$deselectAll$6(p1, p2);
+        p0.opex_lambda$deselectAll$6(p1, p2);
     }
 
 
-    public /* synthetic */ void lambda$deselectAll$6(FolderBottomSheet.HeaderCell headerCell, boolean z) {
+    public /* synthetic */ void opex_lambda$deselectAll$6(FolderBottomSheet.HeaderCell headerCell, boolean z) {
         deselectAll(headerCell, !z);
     }
 
 
 public static void e(org.telegram.ui.FilterChatlistActivity p0, boolean p1) {
-        p0.lambda$updateHeaderCell$5(p1);
+        p0.opex_lambda$updateHeaderCell$5(p1);
     }
 
 
-    public /* synthetic */ void lambda$updateHeaderCell$5(boolean z) {
+    public /* synthetic */ void opex_lambda$updateHeaderCell$5(boolean z) {
         deselectAll(this.headerCountCell, z);
     }
 }

@@ -410,12 +410,12 @@ public final class DictationLid {
     private static native boolean nativeRestrict(long model, float[] probs, String langs);
 
 
-        public static /* synthetic */ Thread lambda$static$0(Runnable runnable) {
+        public static /* synthetic */ Thread opex_lambda$static$0(Runnable runnable) {
         return new Thread(runnable, "DictationLid");
     }
 
 
-        public static /* synthetic */ void lambda$measureSpeech$10(Utilities.Callback callback, int i) {
+        public static /* synthetic */ void opex_lambda$measureSpeech$10(Utilities.Callback callback, int i) {
         callback.run(Integer.valueOf(i));
     }
 
@@ -426,11 +426,11 @@ public static void a(org.telegram.ui.Dictation.DictationLid.Result p0, int p1) {
 
 
 public static void k(byte[] p0, int p1, org.telegram.ui.Dictation.DictationLid.Result p2, java.lang.String p3) {
-        org.telegram.ui.Dictation.DictationLid.lambda$predict$8(p0, p1, p2, p3);
+        org.telegram.ui.Dictation.DictationLid.opex_lambda$predict$8(p0, p1, p2, p3);
     }
 
 
-    public static /* synthetic */ void lambda$predict$8(byte[] bArr, int i, Result result, String str) {
+    public static /* synthetic */ void opex_lambda$predict$8(byte[] bArr, int i, Result result, String str) {
         long j = model;
         if (j == 0) {
             return;

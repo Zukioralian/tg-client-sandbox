@@ -161,7 +161,7 @@ public final class DictationAsr {
             return false;
         }
 
-        public static /* synthetic */ int lambda$variants$0(String[] strArr, String str, String str2) {
+        public static /* synthetic */ int opex_lambda$variants$0(String[] strArr, String str, String str2) {
             return Integer.compare(DictationAsr.D(str, strArr), DictationAsr.D(str2, strArr));
         }
     }
@@ -1886,23 +1886,23 @@ public final class DictationAsr {
         }
     }
 
-    public static /* synthetic */ void lambda$transcribeFile$9(boolean[] cancelled, FileListener listener) {
+    public static /* synthetic */ void opex_lambda$transcribeFile$9(boolean[] cancelled, FileListener listener) {
         if (!cancelled[0]) listener.onText(null, null, true);
     }
 
-    public static /* synthetic */ void lambda$transcribeFile$11(boolean[] cancelled, FileListener listener) {
+    public static /* synthetic */ void opex_lambda$transcribeFile$11(boolean[] cancelled, FileListener listener) {
         if (!cancelled[0]) listener.onText(null, null, true);
     }
 
-    public static /* synthetic */ void lambda$transcribe$17(boolean[] cancelled, FileListener listener) {
+    public static /* synthetic */ void opex_lambda$transcribe$17(boolean[] cancelled, FileListener listener) {
         if (!cancelled[0]) listener.onText(null, null, true);
     }
 
-    public static /* synthetic */ void lambda$transcribe$21(boolean[] cancelled, FileListener listener) {
+    public static /* synthetic */ void opex_lambda$transcribe$21(boolean[] cancelled, FileListener listener) {
         if (!cancelled[0]) listener.onText(null, null, true);
     }
 
-    public static /* synthetic */ void lambda$transcribe$18(float[] pcm, Route route, FileListener listener, boolean[] cancelled) {
+    public static /* synthetic */ void opex_lambda$transcribe$18(float[] pcm, Route route, FileListener listener, boolean[] cancelled) {
         try {
             transcribe(pcm, route, listener, cancelled, false);
         } catch (Throwable e) {
@@ -1911,7 +1911,7 @@ public final class DictationAsr {
         }
     }
 
-    public static /* synthetic */ void lambda$transcribeFile$12(float[] pcm, Route route, FileListener listener, boolean[] cancelled) {
+    public static /* synthetic */ void opex_lambda$transcribeFile$12(float[] pcm, Route route, FileListener listener, boolean[] cancelled) {
         try {
             transcribe(pcm, route, listener, cancelled, true);
         } catch (Throwable e) {
@@ -1920,7 +1920,7 @@ public final class DictationAsr {
         }
     }
 
-    public static /* synthetic */ void lambda$transcribeFile$14(boolean[] cancelled, Route route, FileListener listener, float[] pcm) {
+    public static /* synthetic */ void opex_lambda$transcribeFile$14(boolean[] cancelled, Route route, FileListener listener, float[] pcm) {
         if (cancelled[0]) return;
         if (route == null) {
             listener.onUnknownLanguage();
@@ -1968,11 +1968,11 @@ public final class DictationAsr {
 
 
 public static void w(boolean[] p0, org.telegram.ui.Dictation.DictationAsr.FileListener p1, java.lang.String p2, int[] p3, boolean p4) {
-        org.telegram.ui.Dictation.DictationAsr.lambda$post$22(p0, p1, p2, p3, p4);
+        org.telegram.ui.Dictation.DictationAsr.opex_lambda$post$22(p0, p1, p2, p3, p4);
     }
 
 
-    public static /* synthetic */ void lambda$post$22(boolean[] zArr, FileListener fileListener, String str, int[] iArr, boolean z) {
+    public static /* synthetic */ void opex_lambda$post$22(boolean[] zArr, FileListener fileListener, String str, int[] iArr, boolean z) {
         if (zArr[0]) {
             return;
         }
@@ -1981,11 +1981,11 @@ public static void w(boolean[] p0, org.telegram.ui.Dictation.DictationAsr.FileLi
 
 
 public static void h(java.lang.String p0, boolean[] p1, org.telegram.ui.Dictation.DictationAsr.FileListener p2, org.telegram.ui.Dictation.DictationAsr.Route p3) {
-        org.telegram.ui.Dictation.DictationAsr.lambda$transcribeFile$15(p0, p1, p2, p3);
+        org.telegram.ui.Dictation.DictationAsr.opex_lambda$transcribeFile$15(p0, p1, p2, p3);
     }
 
 
-    public static /* synthetic */ void lambda$transcribeFile$15(String str, boolean[] zArr, FileListener fileListener, Route route) {
+    public static /* synthetic */ void opex_lambda$transcribeFile$15(String str, boolean[] zArr, FileListener fileListener, Route route) {
         float[] decodeSafely = decodeSafely(str);
         byte b = 0;
         if (decodeSafely != null) {

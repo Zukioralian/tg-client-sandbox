@@ -28,13 +28,13 @@ public final /* synthetic */ class j9 implements DialogInterface.OnCancelListene
         Object obj2 = this.c;
         switch (b) {
             case 0:
-                AlertsCreator.lambda$createDeleteMessagesAlert$229((int[]) obj2, i, (Runnable) obj, dialogInterface);
+                AlertsCreator.opex_lambda$createDeleteMessagesAlert$229((int[]) obj2, i, (Runnable) obj, dialogInterface);
                 break;
             case 1:
-                LaunchActivity.lambda$runLinkRequest$119(i, (int[]) obj2, (ct2) obj, dialogInterface);
+                LaunchActivity.opex_lambda$runLinkRequest$119(i, (int[]) obj2, (ct2) obj, dialogInterface);
                 break;
             default:
-                ((MessagesController) obj2).lambda$checkCanOpenChat$477(i, (BaseFragment) obj, dialogInterface);
+                ((MessagesController) obj2).opex_lambda$checkCanOpenChat$477(i, (BaseFragment) obj, dialogInterface);
                 break;
         }
     }

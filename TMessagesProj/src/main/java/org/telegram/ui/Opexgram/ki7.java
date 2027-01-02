@@ -269,7 +269,7 @@ public final class ki7 extends ug7 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final Object get(Object obj) {
-        Object obj2;
+        Object obj2 = null;
         if (obj != null) {
             int i = this.h;
             Object[] objArr = this.f;
@@ -342,7 +342,9 @@ public final class ki7 extends ug7 {
         obj2 = null;
         if (obj2 != null) {
         }
-    }
+
+        return null;
+}
 
     @Override // java.util.Map
     public final int size() {

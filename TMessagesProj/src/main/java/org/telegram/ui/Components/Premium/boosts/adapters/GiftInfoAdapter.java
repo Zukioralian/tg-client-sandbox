@@ -210,7 +210,7 @@ public abstract class GiftInfoAdapter extends RecyclerListView.SelectionAdapter 
                 cell.setOnClickListener(v -> onActionClick(cell));
                 if (giftCode.boost != null || giftCode.flags == -1) {
                     cell.setCloseStyle();
-                    cell.setOnClickListener(this::lambda$onBindViewHolder$3);
+                    cell.setOnClickListener(this::opex_lambda$onBindViewHolder$3);
                 }
                 break;
             }
@@ -237,7 +237,7 @@ public abstract class GiftInfoAdapter extends RecyclerListView.SelectionAdapter 
         return 5;
     }
 
-    public void lambda$onBindViewHolder$3(View view) {
+    public void opex_lambda$onBindViewHolder$3(View view) {
         dismiss();
     }
 

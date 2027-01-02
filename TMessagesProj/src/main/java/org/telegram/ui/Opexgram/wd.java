@@ -62,13 +62,13 @@ public final /* synthetic */ class wd implements RequestDelegate {
         Object obj2 = this.b;
         switch (b) {
             case 0:
-                ((AnimatedEmojiDrawable.EmojiDocumentFetcher) obj2).lambda$loadFromServer$6((ArrayList) obj, tLObject, tL_error);
+                ((AnimatedEmojiDrawable.EmojiDocumentFetcher) obj2).opex_lambda$loadFromServer$6((ArrayList) obj, tLObject, tL_error);
                 break;
             case 1:
-                ((AudioPlayerAlert) obj2).lambda$onSubItemClick$21((AlertDialog) obj, tLObject, tL_error);
+                ((AudioPlayerAlert) obj2).opex_lambda$onSubItemClick$21((AlertDialog) obj, tLObject, tL_error);
                 break;
             case 2:
-                BoostRepository.lambda$loadChatParticipants$41((MessagesController) obj2, (Utilities.Callback) obj, tLObject, tL_error);
+                BoostRepository.opex_lambda$loadChatParticipants$41((MessagesController) obj2, (Utilities.Callback) obj, tLObject, tL_error);
                 break;
             case 3:
                 BotInvite.c((ArrayList) obj, (String) obj2, tLObject, tL_error);
@@ -107,7 +107,7 @@ public final /* synthetic */ class wd implements RequestDelegate {
                 ChatActivity.D8((MessagesStorage) obj, tLObject, tL_error, (ChatActivity) obj2);
                 break;
             case VoIPService.STATE_WAITING_INCOMING /* 15 */:
-                ((ChatAttachAlert) obj2).lambda$onLongClickBotButton$43((TLRPC.TL_attachMenuBot) obj, tLObject, tL_error);
+                ((ChatAttachAlert) obj2).opex_lambda$onLongClickBotButton$43((TLRPC.TL_attachMenuBot) obj, tLObject, tL_error);
                 break;
             case 16:
                 ChatEditActivity.g0((ChatEditActivity) obj2, (TL_bots.setBotInfo) obj, tLObject, tL_error);
@@ -123,7 +123,7 @@ public final /* synthetic */ class wd implements RequestDelegate {
                 ChatRightsEditActivity.A(tLObject, tL_error, (ChatRightsEditActivity) obj2, (TwoStepVerificationActivity) obj);
                 break;
             case 20:
-                ((ChatThemeBottomSheet.Adapter) obj2).lambda$parseTheme$1((Theme.ThemeInfo) obj, tLObject, tL_error);
+                ((ChatThemeBottomSheet.Adapter) obj2).opex_lambda$parseTheme$1((Theme.ThemeInfo) obj, tLObject, tL_error);
                 break;
             case 21:
                 ChatbotSheet.r0((ChatbotSheet) obj2, (Runnable) obj, tLObject, tL_error);
@@ -150,7 +150,7 @@ public final /* synthetic */ class wd implements RequestDelegate {
                 FiltersSetupActivity.m((FiltersSetupActivity) obj2, (TLRPC.TL_messages_toggleDialogFilterTags) obj, tLObject, tL_error);
                 break;
             default:
-                ((FolderBottomSheet) obj2).lambda$onJoinButtonClicked$18((Utilities.Callback) obj, tLObject, tL_error);
+                ((FolderBottomSheet) obj2).opex_lambda$onJoinButtonClicked$18((Utilities.Callback) obj, tLObject, tL_error);
                 break;
         }
     }

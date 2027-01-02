@@ -85,16 +85,16 @@ public final /* synthetic */ class gb2 implements View.OnClickListener {
                 LinkActionView.i((LinkActionView) obj3, (BottomSheet) obj2, (BaseFragment) obj, view);
                 break;
             case 4:
-                ((MainTabsActivity) obj3).lambda$openFoldersSelector$8((ItemOptions) obj2, (DialogFilter) obj, view);
+                ((MainTabsActivity) obj3).opex_lambda$openFoldersSelector$8((ItemOptions) obj2, (DialogFilter) obj, view);
                 break;
             case 5:
                 MessageSuggestionOfferSheet.l0((MessageSuggestionOfferSheet) obj3, (Context) obj2, (Theme.ResourcesProvider) obj, view);
                 break;
             case 6:
-                OAuthSheet.lambda$showMatchCodeSheet$25((BottomSheet[]) obj3, (Utilities.Callback) obj2, (String) obj, view);
+                OAuthSheet.opex_lambda$showMatchCodeSheet$25((BottomSheet[]) obj3, (Utilities.Callback) obj2, (String) obj, view);
                 break;
             case 7:
-                OAuthSheet.lambda$showMatchCodeSheet$27((ButtonWithCounterView) obj3, (BottomSheet[]) obj2, (Runnable) obj, view);
+                OAuthSheet.opex_lambda$showMatchCodeSheet$27((ButtonWithCounterView) obj3, (BottomSheet[]) obj2, (Runnable) obj, view);
                 break;
             case 8:
                 x74 x74Var = (x74) obj3;
@@ -109,7 +109,7 @@ public final /* synthetic */ class gb2 implements View.OnClickListener {
                         if (u74.d.remove(u74.k(currentAccount, messageObject.getId(), messageObject.getDialogId())) != null) {
                             u74.n();
                             try {
-                                NotificationCenter.getInstance(currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.factCheckLoaded, new Object[0]);
+                                NotificationCenter.getInstance(currentAccount).opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.factCheckLoaded, new Object[0]);
                             } catch (Throwable th) {
                                 FileLog.e(th, false);
                             }
@@ -154,7 +154,7 @@ public final /* synthetic */ class gb2 implements View.OnClickListener {
                 RichCommandSuggestions.a((RichCommandSuggestions) obj3, (RichTextCell) obj2, (RichCommand) obj, view);
                 break;
             case 15:
-                ((SaveToGallerySettingsActivity) obj3).lambda$createView$4((ActionBarPopupWindow) obj2, (DialogException) obj, view);
+                ((SaveToGallerySettingsActivity) obj3).opex_lambda$createView$4((ActionBarPopupWindow) obj2, (DialogException) obj, view);
                 break;
             case 16:
                 SelectorSearchCell.a((SelectorSearchCell) obj3, (HashSet) obj2, (Runnable) obj, view);

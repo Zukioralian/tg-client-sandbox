@@ -815,7 +815,7 @@ public abstract class PrivateVideoPreviewDialogNew extends FrameLayout implement
     }
 
 
-        public /* synthetic */ void lambda$new$2(float f, float f2, ValueAnimator valueAnimator) {
+        public /* synthetic */ void opex_lambda$new$2(float f, float f2, ValueAnimator valueAnimator) {
         this.openProgress1 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
         float dp = f + AndroidUtilities.dp(28.0f);
         float dp2 = f2 + AndroidUtilities.dp(52.0f);
@@ -827,11 +827,11 @@ public abstract class PrivateVideoPreviewDialogNew extends FrameLayout implement
 
 
 public static void b(org.telegram.ui.Components.voip.PrivateVideoPreviewDialogNew p0, android.view.View p1) {
-        p0.lambda$new$0(p1);
+        p0.opex_lambda$new$0(p1);
     }
 
 
-    public /* synthetic */ void lambda$new$0(View view) {
+    public /* synthetic */ void opex_lambda$new$0(View view) {
         if (this.isDismissed) {
             return;
         }

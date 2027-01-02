@@ -793,11 +793,11 @@ public class SelectAudioAlert extends BottomSheetWithRecyclerListView implements
 
 
 public static void l0(org.telegram.ui.Stories.recorder.SelectAudioAlert p0, org.telegram.tgnet.TLObject p1, org.telegram.tgnet.TLRPC.TL_error p2) {
-        p0.lambda$loadSharedAudio$4(p1, p2);
+        p0.opex_lambda$loadSharedAudio$4(p1, p2);
     }
 
 
-    public /* synthetic */ void lambda$loadSharedAudio$4(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$loadSharedAudio$4(TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new dl5(this, tLObject, (byte) 4));
     }
 

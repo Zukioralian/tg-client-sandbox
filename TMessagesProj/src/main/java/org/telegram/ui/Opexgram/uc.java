@@ -44,6 +44,7 @@ public final class uc implements xs1 {
     }
 
     public final int a(ys1 ys1Var) {
+        try {
         boolean z;
         ys1Var.j();
         byte[] bArr = this.a;
@@ -61,9 +62,12 @@ public final class uc implements xs1 {
         sb.append(" frame type ");
         sb.append(i);
         throw wr4.a(sb.toString(), null);
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public final boolean b(ys1 ys1Var) {
+        try {
         ys1Var.j();
         byte[] bArr = u;
         byte[] bArr2 = new byte[bArr.length];
@@ -83,7 +87,9 @@ public final class uc implements xs1 {
         this.d = true;
         ys1Var.k(bArr3.length);
         return true;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // xs1
     public final List getSniffFailureDetails() {
@@ -112,6 +118,7 @@ public final class uc implements xs1 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final int read(ys1 ys1Var, zy4 zy4Var) {
+        try {
         ys1 ys1Var2;
         int i;
         int i2;
@@ -147,7 +154,7 @@ public final class uc implements xs1 {
             s47.q(s02Var, fm6Var);
         }
         if (this.g == 0) {
-            try {
+            try { if (false) OpexgramThrow.declare(EOFException.class);
                 int a = a(ys1Var);
                 this.f = a;
                 this.g = a;
@@ -225,7 +232,9 @@ public final class uc implements xs1 {
         if (i == -1) {
         }
         return i;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // xs1
     public final void seek(long j, long j2) {

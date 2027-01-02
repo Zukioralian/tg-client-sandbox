@@ -23,32 +23,32 @@ public final /* synthetic */ class dv4 implements GalleryPhotoPool.Keep, ActionB
         PhotoAlbumPickerActivity photoAlbumPickerActivity = this.b;
         switch (b) {
             case 3:
-                photoAlbumPickerActivity.lambda$createView$3(z, i, i2);
+                photoAlbumPickerActivity.opex_lambda$createView$3(z, i, i2);
                 break;
             default:
-                photoAlbumPickerActivity.lambda$createView$6(z, i, i2);
+                photoAlbumPickerActivity.opex_lambda$createView$6(z, i, i2);
                 break;
         }
     }
 
     @Override // org.telegram.messenger.GalleryPhotoPool.Keep
     public final boolean keep(MediaController.PhotoEntry photoEntry) {
-        boolean lambda$onFragmentCreate$0;
-        boolean lambda$onGalleryUpdate$9;
+        boolean opex_lambda$onFragmentCreate$0;
+        boolean opex_lambda$onGalleryUpdate$9;
         byte b = this.a;
         PhotoAlbumPickerActivity photoAlbumPickerActivity = this.b;
         switch (b) {
             case 0:
-                lambda$onFragmentCreate$0 = photoAlbumPickerActivity.lambda$onFragmentCreate$0(photoEntry);
-                return lambda$onFragmentCreate$0;
+                opex_lambda$onFragmentCreate$0 = photoAlbumPickerActivity.opex_lambda$onFragmentCreate$0(photoEntry);
+                return opex_lambda$onFragmentCreate$0;
             default:
-                lambda$onGalleryUpdate$9 = PhotoAlbumPickerActivity.lambda$onGalleryUpdate$9(photoAlbumPickerActivity, photoEntry);
-                return lambda$onGalleryUpdate$9;
+                opex_lambda$onGalleryUpdate$9 = PhotoAlbumPickerActivity.opex_lambda$onGalleryUpdate$9(photoAlbumPickerActivity, photoEntry);
+                return opex_lambda$onGalleryUpdate$9;
         }
     }
 
     @Override // org.telegram.ui.ActionBar.ActionBarPopupWindow.OnDispatchKeyEventListener
     public final void onDispatchKeyEvent(KeyEvent keyEvent) {
-        this.b.lambda$createView$5(keyEvent);
+        this.b.opex_lambda$createView$5(keyEvent);
     }
 }

@@ -276,7 +276,7 @@ public class DialogsEmptyCell extends LinearLayout {
         updateLayout();
     }
 
-    private static /* synthetic */ boolean lambda$new$0(View view, MotionEvent motionEvent) {
+    private static /* synthetic */ boolean opex_lambda$new$0(View view, MotionEvent motionEvent) {
         return true;
     }
 
@@ -349,19 +349,19 @@ public class DialogsEmptyCell extends LinearLayout {
 
 
 public static boolean e(android.view.View p0, android.view.MotionEvent p1) {
-        return org.telegram.ui.Cells.DialogsEmptyCell.lambda$new$0(p0, p1);
+        return org.telegram.ui.Cells.DialogsEmptyCell.opex_lambda$new$0(p0, p1);
     }
 
 
 public static void c(org.telegram.ui.Cells.DialogsEmptyCell p0, android.view.View p1) {
-        p0.lambda$new$1(p1);
+        p0.opex_lambda$new$1(p1);
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$new$1(View view) {
+    public /* synthetic */ void opex_lambda$new$1(View view) {
         if (this.imageView.isPlaying()) {
             return;
         }

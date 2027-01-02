@@ -20,37 +20,37 @@ public final /* synthetic */ class li0 implements Runnable {
         ChatActivity chatActivity = this.b;
         switch (b) {
             case 0:
-                chatActivity.lambda$createMenu$327();
+                chatActivity.opex_lambda$createMenu$327();
                 break;
             case 1:
-                chatActivity.lambda$createMenu$311();
+                chatActivity.opex_lambda$createMenu$311();
                 break;
             case 2:
-                chatActivity.lambda$deleteHistory$2();
+                chatActivity.opex_lambda$deleteHistory$2();
                 break;
             case 3:
-                chatActivity.lambda$createView$21();
+                chatActivity.opex_lambda$createView$21();
                 break;
             case 4:
-                chatActivity.lambda$processLoadedDiscussionMessage$420();
+                chatActivity.opex_lambda$processLoadedDiscussionMessage$420();
                 break;
             case 5:
                 chatActivity.finishFragment();
                 break;
             case 6:
-                chatActivity.lambda$updateMessagesVisiblePart$178();
+                chatActivity.opex_lambda$updateMessagesVisiblePart$178();
                 break;
             case 7:
-                chatActivity.lambda$createView$89();
+                chatActivity.opex_lambda$createView$89();
                 break;
             case 8:
-                chatActivity.lambda$createView$27();
+                chatActivity.opex_lambda$createView$27();
                 break;
             case 9:
-                chatActivity.lambda$onFragmentCreate$18();
+                chatActivity.opex_lambda$onFragmentCreate$18();
                 break;
             case 10:
-                chatActivity.lambda$updateMessagesVisiblePart$181();
+                chatActivity.opex_lambda$updateMessagesVisiblePart$181();
                 break;
             case 11:
                 chatActivity.checkSavedMessagesTagHint();
@@ -62,10 +62,10 @@ public final /* synthetic */ class li0 implements Runnable {
                 chatActivity.resetProgressDialogLoading();
                 break;
             case 14:
-                ForumUtilities.lambda$switchAllFragmentsInStackToForum$0(chatActivity);
+                ForumUtilities.opex_lambda$switchAllFragmentsInStackToForum$0(chatActivity);
                 break;
             default:
-                WidgetConformanceActivity.lambda$openProfile$0(chatActivity);
+                WidgetConformanceActivity.opex_lambda$openProfile$0(chatActivity);
                 break;
         }
     }

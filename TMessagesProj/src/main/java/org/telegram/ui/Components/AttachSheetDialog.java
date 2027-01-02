@@ -1362,14 +1362,14 @@ public abstract class AttachSheetDialog extends Dialog {
             }
             return true;
         }
-    
+
 
 public static void a(org.telegram.ui.Components.AttachSheetDialog.RootView p0, android.animation.ValueAnimator p1) {
-        p0.lambda$animateSheetBack$0(p1);
+        p0.opex_lambda$animateSheetBack$0(p1);
     }
 
 
-        public /* synthetic */ void lambda$animateSheetBack$0(ValueAnimator valueAnimator) {
+        public /* synthetic */ void opex_lambda$animateSheetBack$0(ValueAnimator valueAnimator) {
             invalidate();
         }
 }

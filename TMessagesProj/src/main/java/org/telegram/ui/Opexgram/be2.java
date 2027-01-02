@@ -250,13 +250,13 @@ public final /* synthetic */ class be2 implements Utilities.Callback2 {
                 LoginActivity.LoginActivityRegisterView.h((LoginActivity.LoginActivityRegisterView) this.b, (TLRPC.auth_Authorization) obj, (TLRPC.TL_error) obj2);
                 return;
             case 6:
-                ((MediaDataController) this.b).lambda$loadHints$148((TLRPC.contacts_TopPeers) obj, (TLRPC.TL_error) obj2);
+                ((MediaDataController) this.b).opex_lambda$loadHints$148((TLRPC.contacts_TopPeers) obj, (TLRPC.TL_error) obj2);
                 return;
             case 7:
                 MessageEntityView.Q((MessageEntityView) this.b, (Integer) obj, (Integer) obj2);
                 return;
             case 8:
-                MessagesController.lambda$getNextReactionMentionInternal$3((n01) this.b, (TLRPC.messages_Messages) obj, (TLRPC.TL_error) obj2);
+                MessagesController.opex_lambda$getNextReactionMentionInternal$3((n01) this.b, (TLRPC.messages_Messages) obj, (TLRPC.TL_error) obj2);
                 return;
             case 9:
                 NewBottomSheet.l0((NewBottomSheet) this.b, (ArrayList) obj, (UniversalAdapter) obj2);

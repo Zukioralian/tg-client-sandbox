@@ -21,11 +21,11 @@ public final /* synthetic */ class xz0 implements OnSuccessListener, OnFailureLi
 
     @Override // com.google.android.gms.tasks.OnFailureListener
     public final void onFailure(Exception exc) {
-        ConnectionsManager.lambda$onIntegrityCheckClassic$27(this.a, this.b, this.c, this.d, exc);
+        ConnectionsManager.opex_lambda$onIntegrityCheckClassic$27(this.a, this.b, this.c, this.d, exc);
     }
 
     @Override // com.google.android.gms.tasks.OnSuccessListener
     public final void onSuccess(Object obj) {
-        ConnectionsManager.lambda$onIntegrityCheckClassic$26(this.a, this.b, this.c, this.d, (IntegrityTokenResponse) obj);
+        ConnectionsManager.opex_lambda$onIntegrityCheckClassic$26(this.a, this.b, this.c, this.d, (IntegrityTokenResponse) obj);
     }
 }

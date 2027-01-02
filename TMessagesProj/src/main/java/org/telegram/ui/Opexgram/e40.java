@@ -33,11 +33,11 @@ public final /* synthetic */ class e40 implements Comparator {
 
     @Override // java.util.Comparator
     public final int compare(Object obj, Object obj2) {
-        int lambda$variants$0;
+        int opex_lambda$variants$0;
         int sortTopMessages;
-        int lambda$stableOrder$0;
-        int lambda$new$23;
-        int lambda$mergeCells$0;
+        int opex_lambda$stableOrder$0;
+        int opex_lambda$new$23;
+        int opex_lambda$mergeCells$0;
         byte b = this.a;
         Object obj3 = this.b;
         switch (b) {
@@ -48,8 +48,8 @@ public final /* synthetic */ class e40 implements Comparator {
             case 2:
                 return ChatAttachAlertPhotoLayout.c((List) obj3, (GalleryAlbum) obj, (GalleryAlbum) obj2);
             case 3:
-                lambda$variants$0 = DictationAsr.Model.lambda$variants$0((String[]) obj3, (String) obj, (String) obj2);
-                return lambda$variants$0;
+                opex_lambda$variants$0 = DictationAsr.Model.opex_lambda$variants$0((String[]) obj3, (String) obj, (String) obj2);
+                return opex_lambda$variants$0;
             case 4:
                 sortTopMessages = ((LiveCommentsView) obj3).sortTopMessages((LiveCommentsView.TopSender) obj, (LiveCommentsView.TopSender) obj2);
                 return sortTopMessages;
@@ -57,8 +57,8 @@ public final /* synthetic */ class e40 implements Comparator {
                 a93 a93Var = (a93) obj3;
                 return a93Var.a(obj2) - a93Var.a(obj);
             case 6:
-                lambda$stableOrder$0 = MosaicLayout.lambda$stableOrder$0((int[]) obj3, (Integer) obj, (Integer) obj2);
-                return lambda$stableOrder$0;
+                opex_lambda$stableOrder$0 = MosaicLayout.opex_lambda$stableOrder$0((int[]) obj3, (Integer) obj, (Integer) obj2);
+                return opex_lambda$stableOrder$0;
             case 7:
                 IdentityHashMap identityHashMap = (IdentityHashMap) obj3;
                 return Integer.compare(((Integer) identityHashMap.get((UItem) obj)).intValue(), ((Integer) identityHashMap.get((UItem) obj2)).intValue());
@@ -70,11 +70,11 @@ public final /* synthetic */ class e40 implements Comparator {
             case 10:
                 return StickersActivity.i((StickersActivity) obj3, (TLRPC.TL_messages_stickerSet) obj, (TLRPC.TL_messages_stickerSet) obj2);
             case 11:
-                lambda$new$23 = ((StoriesController) obj3).lambda$new$23((TL_stories.PeerStories) obj, (TL_stories.PeerStories) obj2);
-                return lambda$new$23;
+                opex_lambda$new$23 = ((StoriesController) obj3).opex_lambda$new$23((TL_stories.PeerStories) obj, (TL_stories.PeerStories) obj2);
+                return opex_lambda$new$23;
             case 12:
-                lambda$mergeCells$0 = ((TableModel) obj3).lambda$mergeCells$0((TL_iv.pageTableCell) obj, (TL_iv.pageTableCell) obj2);
-                return lambda$mergeCells$0;
+                opex_lambda$mergeCells$0 = ((TableModel) obj3).opex_lambda$mergeCells$0((TL_iv.pageTableCell) obj, (TL_iv.pageTableCell) obj2);
+                return opex_lambda$mergeCells$0;
             default:
                 return TextSelectionHelper.ArticleTextSelectionHelper.J((SpannableStringBuilder) obj3, (TextSelectionHelper.ReplaceCopyTextSpannable) obj, (TextSelectionHelper.ReplaceCopyTextSpannable) obj2);
         }

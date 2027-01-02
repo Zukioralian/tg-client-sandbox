@@ -16,6 +16,7 @@ public abstract class nw7 {
 
     /* JADX WARN: Multi-variable type inference failed */
     public static final Object c(t21 t21Var, j42 j42Var, j21 j21Var) {
+        try {
         Unsafe unsafe;
         long j;
         t21 context = j21Var.getContext();
@@ -60,5 +61,7 @@ public abstract class nw7 {
             zj1Var.resumeWith(new me5(th));
             throw th;
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 }

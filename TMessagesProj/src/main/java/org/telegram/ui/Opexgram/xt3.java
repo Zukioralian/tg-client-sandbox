@@ -67,25 +67,25 @@ public final /* synthetic */ class xt3 implements Runnable {
         Object obj2 = this.b;
         switch (b) {
             case 0:
-                MessagesStorage.lambda$getMessages$182((Timer.Task) obj2, (Runnable) obj);
+                MessagesStorage.opex_lambda$getMessages$182((Timer.Task) obj2, (Runnable) obj);
                 return;
             case 1:
-                ((MessagesStorage) obj2).lambda$deleteDialogFilter$89((MessagesController.DialogFilter) obj);
+                ((MessagesStorage) obj2).opex_lambda$deleteDialogFilter$89((MessagesController.DialogFilter) obj);
                 return;
             case 2:
-                ((MessagesStorage) obj2).lambda$putGiftChatThemes$288((List) obj);
+                ((MessagesStorage) obj2).opex_lambda$putGiftChatThemes$288((List) obj);
                 return;
             case 3:
                 ((Utilities.Callback) obj2).run((MessagesStorage.NewsFeedCache) obj);
                 return;
             case 4:
-                ((MessagesStorage) obj2).lambda$removeOnchainOfferIntents$51((String) obj);
+                ((MessagesStorage) obj2).opex_lambda$removeOnchainOfferIntents$51((String) obj);
                 return;
             case 5:
-                ((MessagesStorage) obj2).lambda$putStoryPushMessage$44((NotificationsController.StoryNotification) obj);
+                ((MessagesStorage) obj2).opex_lambda$putStoryPushMessage$44((NotificationsController.StoryNotification) obj);
                 return;
             case 6:
-                ((MessagesStorage) obj2).lambda$updateTopicsWithReadMessages$76((HashMap) obj);
+                ((MessagesStorage) obj2).opex_lambda$updateTopicsWithReadMessages$76((HashMap) obj);
                 return;
             case 7:
                 IntentFilter intentFilter = new IntentFilter();
@@ -204,7 +204,7 @@ public final /* synthetic */ class xt3 implements Runnable {
                 NotificationsController.l((Consumer) obj2, (HashSet) obj);
                 return;
             case 23:
-                ((NotificationsController) obj2).lambda$processEditedMessages$23((m33) obj);
+                ((NotificationsController) obj2).opex_lambda$processEditedMessages$23((m33) obj);
                 return;
             case Maneuver.TYPE_OFF_RAMP_NORMAL_RIGHT /* 24 */:
                 NotificationsCustomSettingsActivity.m((NotificationsCustomSettingsActivity) obj2, (ArrayList) obj);

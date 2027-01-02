@@ -50,13 +50,13 @@ public final /* synthetic */ class w15 implements RequestDelegate {
         Object obj2 = this.b;
         switch (b) {
             case 0:
-                ((ProfileActivity) obj2).lambda$processOnClickOrPress$77((TLRPC.TL_username) obj, tLObject, tL_error);
+                ((ProfileActivity) obj2).opex_lambda$processOnClickOrPress$77((TLRPC.TL_username) obj, tLObject, tL_error);
                 break;
             case 1:
-                ((ProfileActivity) obj2).lambda$createView$31((int[]) obj, tLObject, tL_error);
+                ((ProfileActivity) obj2).opex_lambda$createView$31((int[]) obj, tLObject, tL_error);
                 break;
             case 2:
-                ((ProfileActivity) obj2).lambda$didUploadPhoto$124((String) obj, tLObject, tL_error);
+                ((ProfileActivity) obj2).opex_lambda$didUploadPhoto$124((String) obj, tLObject, tL_error);
                 break;
             case 3:
                 ProfileGiftsContainer.f((ProfileGiftsContainer) obj2, (BaseFragment) obj, tLObject, tL_error);
@@ -68,10 +68,10 @@ public final /* synthetic */ class w15 implements RequestDelegate {
                 ResaleGiftsFragment.ResaleGiftsList.c((ResaleGiftsFragment.ResaleGiftsList) obj2, (String) obj, tLObject, tL_error);
                 break;
             case 6:
-                ((RtmpStreamActivity) obj2).lambda$getLink$21((String) obj, tLObject, tL_error);
+                ((RtmpStreamActivity) obj2).opex_lambda$getLink$21((String) obj, tLObject, tL_error);
                 break;
             case 7:
-                ((RtmpStreamActivity) obj2).lambda$getLink$23((TLRPC.ChatFull) obj, tLObject, tL_error);
+                ((RtmpStreamActivity) obj2).opex_lambda$getLink$23((TLRPC.ChatFull) obj, tLObject, tL_error);
                 break;
             case 8:
                 SavedMessagesController.q((ArrayList) obj, (SavedMessagesController) obj2, tLObject, tL_error);
@@ -80,10 +80,10 @@ public final /* synthetic */ class w15 implements RequestDelegate {
                 SendMessagesHelper.f((SendMessagesHelper) obj2, (Runnable) obj, tLObject, tL_error);
                 break;
             case 10:
-                ((SettingsActivity) obj2).lambda$onClick$14((TLRPC.TL_attachMenuBot) obj, tLObject, tL_error);
+                ((SettingsActivity) obj2).opex_lambda$onClick$14((TLRPC.TL_attachMenuBot) obj, tLObject, tL_error);
                 break;
             case 11:
-                ((SettingsActivity) obj2).lambda$didUploadPhoto$19((String) obj, tLObject, tL_error);
+                ((SettingsActivity) obj2).opex_lambda$didUploadPhoto$19((String) obj, tLObject, tL_error);
                 break;
             case 12:
                 ShareAlert.I0((ShareAlert) obj2, (Context) obj, tLObject, tL_error);
@@ -128,13 +128,13 @@ public final /* synthetic */ class w15 implements RequestDelegate {
                 Theme.ThemeInfo.b((Theme.ThemeInfo) obj2, (Theme.ThemeInfo) obj, tLObject, tL_error);
                 break;
             case 26:
-                ((ThemeSetUrlActivity) obj2).lambda$checkUrl$7((String) obj, tLObject, tL_error);
+                ((ThemeSetUrlActivity) obj2).opex_lambda$checkUrl$7((String) obj, tLObject, tL_error);
                 break;
             case 27:
-                ((ThemeSetUrlActivity) obj2).lambda$saveTheme$12((TL_account.updateTheme) obj, tLObject, tL_error);
+                ((ThemeSetUrlActivity) obj2).opex_lambda$saveTheme$12((TL_account.updateTheme) obj, tLObject, tL_error);
                 break;
             case 28:
-                ((TimezonesController) obj2).lambda$load$1((SharedPreferences) obj, tLObject, tL_error);
+                ((TimezonesController) obj2).opex_lambda$load$1((SharedPreferences) obj, tLObject, tL_error);
                 break;
             default:
                 TranslateAlert2.l0(tLObject, tL_error, (TLRPC.TL_textWithEntities) obj, (TranslateAlert2) obj2);

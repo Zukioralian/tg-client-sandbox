@@ -138,13 +138,13 @@ public final class j49 implements q69 {
         int i23;
         Field k;
         char charAt12;
-        int i24;
+        int i24 = 0;
         int i25;
-        int i26;
+        int i26 = 0;
         Object obj;
-        Field k2;
+        Field k2 = null;
         Object obj2;
-        Field k3;
+        Field k3 = null;
         int i27;
         char charAt13;
         int i28;
@@ -592,6 +592,7 @@ public final class j49 implements q69 {
     }
 
     public static void n(int i, Object obj, vn5 vn5Var) {
+        try {
         if (!(obj instanceof String)) {
             vn5Var.h(i, (ms8) obj);
             return;
@@ -621,7 +622,7 @@ public final class j49 implements q69 {
             ft8Var.d = i2;
             ft8.e.logp(Level.WARNING, "com.google.protobuf.CodedOutputStream", "inefficientWriteStringNoTag", "Converting ill-formed UTF-16. Your Protocol Buffer will not round trip correctly!", (Throwable) e2);
             byte[] bytes = str.getBytes(ay8.a);
-            try {
+            try { if (false) OpexgramThrow.declare(gt8.class);
                 ft8Var.g(bytes.length);
                 ft8Var.k(bytes, 0, bytes.length);
             } catch (gt8 e3) {
@@ -630,14 +631,16 @@ public final class j49 implements q69 {
                 throw new gt8(e4);
             }
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public static int z(long j, Object obj) {
         return ((Integer) ca9.l(obj, j)).intValue();
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:15:0x00e1, code lost:
-    
+
         return false;
      */
     @Override // q69
@@ -719,7 +722,9 @@ public final class j49 implements q69 {
                 i2++;
             }
         }
-    }
+
+        return false;
+}
 
     @Override // q69
     public final void b(Object obj) {
@@ -754,20 +759,21 @@ public final class j49 implements q69 {
     /* JADX WARN: Multi-variable type inference failed */
     @Override // q69
     public final void c(Object obj, byte[] bArr, int i, int i2, hk7 hk7Var) {
+        try {
         int i3;
         int i4;
-        int i5;
-        Object obj2;
-        int i6;
-        int i7;
-        int i8;
+        int i5 = 0;
+        Object obj2 = null;
+        int i6 = 0;
+        int i7 = 0;
+        int i8 = 0;
         int i9;
         Object obj3;
         int i10;
         int i11;
-        Object obj4;
-        int i12;
-        int i13;
+        Object obj4 = null;
+        int i12 = 0;
+        int i13 = 0;
         int i14;
         j49 j49Var = this;
         Object obj5 = obj;
@@ -1218,7 +1224,9 @@ public final class j49 implements q69 {
             i15 = i2;
             i17 = i27;
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
     /* JADX WARN: Multi-variable type inference failed */
@@ -2676,79 +2684,79 @@ public final class j49 implements q69 {
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:16:0x006a, code lost:
-    
+
         if (y69.i(ca9.l(r12, r7), ca9.l(r13, r7)) != false) goto L105;
      */
     /* JADX WARN: Code restructure failed: missing block: B:20:0x007e, code lost:
-    
+
         if (ca9.g(r7, r12) == ca9.g(r7, r13)) goto L105;
      */
     /* JADX WARN: Code restructure failed: missing block: B:24:0x0090, code lost:
-    
+
         if (ca9.b(r7, r12) == ca9.b(r7, r13)) goto L105;
      */
     /* JADX WARN: Code restructure failed: missing block: B:28:0x00a4, code lost:
-    
+
         if (ca9.g(r7, r12) == ca9.g(r7, r13)) goto L105;
      */
     /* JADX WARN: Code restructure failed: missing block: B:32:0x00b6, code lost:
-    
+
         if (ca9.b(r7, r12) == ca9.b(r7, r13)) goto L105;
      */
     /* JADX WARN: Code restructure failed: missing block: B:36:0x00c8, code lost:
-    
+
         if (ca9.b(r7, r12) == ca9.b(r7, r13)) goto L105;
      */
     /* JADX WARN: Code restructure failed: missing block: B:40:0x00da, code lost:
-    
+
         if (ca9.b(r7, r12) == ca9.b(r7, r13)) goto L105;
      */
     /* JADX WARN: Code restructure failed: missing block: B:44:0x00f0, code lost:
-    
+
         if (y69.i(ca9.l(r12, r7), ca9.l(r13, r7)) != false) goto L105;
      */
     /* JADX WARN: Code restructure failed: missing block: B:48:0x0106, code lost:
-    
+
         if (y69.i(ca9.l(r12, r7), ca9.l(r13, r7)) != false) goto L105;
      */
     /* JADX WARN: Code restructure failed: missing block: B:52:0x011c, code lost:
-    
+
         if (y69.i(ca9.l(r12, r7), ca9.l(r13, r7)) != false) goto L105;
      */
     /* JADX WARN: Code restructure failed: missing block: B:56:0x0130, code lost:
-    
+
         if (r5.q(r7, r12) != r5.q(r7, r13)) goto L104;
      */
     /* JADX WARN: Code restructure failed: missing block: B:60:0x0142, code lost:
-    
+
         if (ca9.b(r7, r12) == ca9.b(r7, r13)) goto L105;
      */
     /* JADX WARN: Code restructure failed: missing block: B:64:0x0156, code lost:
-    
+
         if (ca9.g(r7, r12) == ca9.g(r7, r13)) goto L105;
      */
     /* JADX WARN: Code restructure failed: missing block: B:68:0x0168, code lost:
-    
+
         if (ca9.b(r7, r12) == ca9.b(r7, r13)) goto L105;
      */
     /* JADX WARN: Code restructure failed: missing block: B:72:0x017b, code lost:
-    
+
         if (ca9.g(r7, r12) == ca9.g(r7, r13)) goto L105;
      */
     /* JADX WARN: Code restructure failed: missing block: B:76:0x018e, code lost:
-    
+
         if (ca9.g(r7, r12) == ca9.g(r7, r13)) goto L105;
      */
     /* JADX WARN: Code restructure failed: missing block: B:80:0x01a9, code lost:
-    
+
         if (java.lang.Float.floatToIntBits(r5.r(r7, r12)) != java.lang.Float.floatToIntBits(r5.r(r7, r13))) goto L104;
      */
     /* JADX WARN: Code restructure failed: missing block: B:84:0x01c6, code lost:
-    
+
         if (java.lang.Double.doubleToLongBits(r5.t(r7, r12)) != java.lang.Double.doubleToLongBits(r5.t(r7, r13))) goto L104;
      */
     /* JADX WARN: Code restructure failed: missing block: B:9:0x0038, code lost:
-    
+
         if (y69.i(ca9.l(r12, r7), ca9.l(r13, r7)) != false) goto L105;
      */
     @Override // q69
@@ -2940,31 +2948,34 @@ public final class j49 implements q69 {
                 }
                 if (z) {
                     i += 3;
+                } else {
+                    break;
                 }
             } else {
                 this.l.getClass();
                 if (hx8Var.zzb.equals(hx8Var2.zzb)) {
                     return true;
                 }
+                break;
             }
         }
         return false;
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:103:0x01ee, code lost:
-    
+
         if (r4 != false) goto L83;
      */
     /* JADX WARN: Code restructure failed: missing block: B:51:0x00d6, code lost:
-    
+
         if (r4 != false) goto L83;
      */
     /* JADX WARN: Code restructure failed: missing block: B:52:0x01f1, code lost:
-    
+
         r3 = r8 + r3;
      */
     /* JADX WARN: Code restructure failed: missing block: B:54:0x01f0, code lost:
-    
+
         r8 = 1231;
      */
     @Override // q69
@@ -3289,6 +3300,7 @@ public final class j49 implements q69 {
     }
 
     public final int h(Object obj, byte[] bArr, int i, int i2, int i3, int i4, int i5, int i6, int i7, long j, int i8, hk7 hk7Var) {
+        try {
         int i9;
         int i10;
         int i11;
@@ -3449,10 +3461,13 @@ public final class j49 implements q69 {
             default:
                 return i;
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
     public final int i(Object obj, byte[] bArr, int i, int i2, int i3, int i4, int i5, int i6, long j, int i7, long j2, hk7 hk7Var) {
+        try {
         int b;
         Unsafe unsafe = o;
         fz8 fz8Var = (fz8) unsafe.getObject(obj, j2);
@@ -3878,20 +3893,23 @@ public final class j49 implements q69 {
             default:
                 return i;
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public final int j(Object obj, byte[] bArr, int i, int i2, int i3, hk7 hk7Var) {
-        int i4;
+        try {
+        int i4 = 0;
         Unsafe unsafe;
         int[] iArr;
         int i5;
-        j49 j49Var;
-        Object obj2;
+        j49 j49Var = null;
+        Object obj2 = null;
         int i6;
         int i7;
         int i8;
-        int i9;
-        int i10;
+        int i9 = 0;
+        int i10 = 0;
         int i11;
         int[] iArr2;
         int i12;
@@ -3905,7 +3923,7 @@ public final class j49 implements q69 {
         int i16;
         Object obj3;
         int i17;
-        int i18;
+        int i18 = 0;
         int i19;
         int h;
         j49 j49Var2 = this;
@@ -4610,6 +4628,7 @@ public final class j49 implements q69 {
                 i5 = 0;
                 j49Var = j49Var2;
                 obj2 = obj4;
+                break;
             }
         }
         int i51 = i4;
@@ -4637,7 +4656,9 @@ public final class j49 implements q69 {
             throw new az8("Failed to parse the message.");
         }
         return i21;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public final q69 m(int i) {
         int i2 = (i / 3) << 1;

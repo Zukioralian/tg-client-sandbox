@@ -993,11 +993,11 @@ public class DataAutoDownloadActivity extends BaseFragment {
 
 
 public static int e(org.telegram.messenger.DownloadController.Preset p0, org.telegram.messenger.DownloadController.Preset p1) {
-        return org.telegram.ui.DataAutoDownloadActivity.lambda$fillPresets$5(p0, p1);
+        return org.telegram.ui.DataAutoDownloadActivity.opex_lambda$fillPresets$5(p0, p1);
     }
 
 
-    public static /* synthetic */ int lambda$fillPresets$5(DownloadController.Preset preset, DownloadController.Preset preset2) {
+    public static /* synthetic */ int opex_lambda$fillPresets$5(DownloadController.Preset preset, DownloadController.Preset preset2) {
         int typeToIndex = DownloadController.typeToIndex(4);
         int typeToIndex2 = DownloadController.typeToIndex(8);
         int i = 0;

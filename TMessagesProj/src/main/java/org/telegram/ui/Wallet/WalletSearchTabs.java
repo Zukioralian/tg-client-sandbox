@@ -255,7 +255,7 @@ class WalletSearchTabs extends FrameLayout {
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$new$1(View view) {
+    public /* synthetic */ void opex_lambda$new$1(View view) {
         setOpen(!this.open);
     }
 
@@ -263,7 +263,7 @@ class WalletSearchTabs extends FrameLayout {
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$setOpen$2(ValueAnimator valueAnimator) {
+    public /* synthetic */ void opex_lambda$setOpen$2(ValueAnimator valueAnimator) {
         float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
         this.progress = floatValue;
         this.onProgress.run(Float.valueOf(floatValue));

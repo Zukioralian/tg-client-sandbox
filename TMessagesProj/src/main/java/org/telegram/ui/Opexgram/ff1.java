@@ -37,7 +37,7 @@ public final class ff1 extends qv5 implements na6 {
     public final ja1 i(la1 la1Var, na1 na1Var, boolean z) {
         sa6 sa6Var = (sa6) la1Var;
         ta6 ta6Var = (ta6) na1Var;
-        try {
+        try { if (false) OpexgramThrow.declare(oa6.class);
             ByteBuffer byteBuffer = sa6Var.c;
             byteBuffer.getClass();
             byte[] array = byteBuffer.array();

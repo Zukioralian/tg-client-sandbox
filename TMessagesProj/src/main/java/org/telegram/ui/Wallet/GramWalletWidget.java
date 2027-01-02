@@ -213,7 +213,7 @@ public final class GramWalletWidget {
         Window window = new Window(sheet, delegate);
         // 0: previewing, 1: ready to send, 2: not enough Gram (the button tops the wallet up), 3: the preview failed.
         int[] state = {0};
-        Runnable updateButtons = () -> GramWalletWidget.lambda$showTransaction$2(window, confirm, state, decline);
+        Runnable updateButtons = () -> GramWalletWidget.opex_lambda$showTransaction$2(window, confirm, state, decline);
         Runnable[] preview = {new g(window, state, status, updateButtons, wallet, transaction, (byte) 3)};
         NotificationCenter.NotificationCenterDelegate balance = new org.telegram.ui.Opexgram.pb2(state, wallet, transaction, preview);
         NotificationCenter.getInstance(account).addObserver(balance, NotificationCenter.walletUpdate);
@@ -281,14 +281,14 @@ public final class GramWalletWidget {
     }
 
     // The Wallet adapters call the lambda bodies directly rather than through the DEX accessors.
-    static void lambda$showTransaction$2(Window window, ButtonWithCounterView confirm, int[] state, ButtonWithCounterView decline) {
+    static void opex_lambda$showTransaction$2(Window window, ButtonWithCounterView confirm, int[] state, ButtonWithCounterView decline) {
         boolean guard = window.guarded();
         confirm.setText(LocaleController.getString(state[0] == 2 ? R.string.WalletTopUp : R.string.WalletConfirm));
         confirm.setEnabled(!guard && !window.busy && (state[0] == 1 || state[0] == 2));
         decline.setEnabled(!guard && !window.busy);
     }
 
-    static void lambda$showTransaction$4(Window window, int[] state, TextView status, Runnable updateButtons,
+    static void opex_lambda$showTransaction$4(Window window, int[] state, TextView status, Runnable updateButtons,
             GramWallet wallet, GramWalletTonConnect.Transaction transaction) {
         if (window.closed || window.busy) return;
         state[0] = 0;
@@ -330,7 +330,7 @@ public final class GramWalletWidget {
         if (state[0] == 2 && wallet.getBalance() >= transaction.total) preview[0].run();
     }
 
-    static void lambda$showTransaction$7(Window window, View view) {
+    static void opex_lambda$showTransaction$7(Window window, View view) {
         if (window.guarded() || window.busy) return;
         window.finish(Delegate::rejected);
     }
@@ -431,7 +431,7 @@ public final class GramWalletWidget {
         sheet.setFixedFooter(footer);
 
         Window window = new Window(sheet, delegate);
-        Runnable updateButtons = () -> GramWalletWidget.lambda$showSignData$17(window, sign, decline);
+        Runnable updateButtons = () -> GramWalletWidget.opex_lambda$showSignData$17(window, sign, decline);
         window.onGuardPassed = updateButtons;
         decline.setOnClickListener(new u(window, (byte) 0));
         sign.setOnClickListener(v -> {
@@ -476,17 +476,17 @@ public final class GramWalletWidget {
         updateButtons.run();
     }
 
-    static void lambda$showSignData$17(Window window, ButtonWithCounterView sign, ButtonWithCounterView decline) {
+    static void opex_lambda$showSignData$17(Window window, ButtonWithCounterView sign, ButtonWithCounterView decline) {
         boolean guard = window.guarded();
         sign.setEnabled(!guard && !window.busy);
         decline.setEnabled(!guard && !window.busy);
     }
 
-    static void lambda$showSignData$18(Window window, View view) {
-        lambda$showTransaction$7(window, view);
+    static void opex_lambda$showSignData$18(Window window, View view) {
+        opex_lambda$showTransaction$7(window, view);
     }
 
-    static void lambda$showSignData$20(JSONObject result, String error, Window window, GramWallet wallet,
+    static void opex_lambda$showSignData$20(JSONObject result, String error, Window window, GramWallet wallet,
             String address, byte[] publicKey, byte[] stateInit) {
         if (result == null) {
             BulletinFactory.showError(error);
@@ -590,10 +590,10 @@ public final class GramWalletWidget {
         });
         sheet.setOnDismissListener(dialog -> window.close());
         sheet.show();
-        AndroidUtilities.runOnUIThread(() -> GramWalletWidget.lambda$showGuarded$25(window, sheet), TAP_GUARD_MS);
+        AndroidUtilities.runOnUIThread(() -> GramWalletWidget.opex_lambda$showGuarded$25(window, sheet), TAP_GUARD_MS);
     }
 
-    static void lambda$showGuarded$25(Window window, BottomSheet sheet) {
+    static void opex_lambda$showGuarded$25(Window window, BottomSheet sheet) {
         if (window.closed) return;
         sheet.setCanDismissWithTouchOutside(true);
         if (window.onGuardPassed != null) window.onGuardPassed.run();
@@ -671,11 +671,11 @@ public final class GramWalletWidget {
 
 
 public static void f(boolean[] p0, android.content.Context p1, int p2, org.telegram.tgnet.TLRPC.User p3, org.json.JSONObject p4, org.telegram.ui.ActionBar.Theme.ResourcesProvider p5, org.telegram.ui.Wallet.GramWalletWidget.Delegate p6) {
-        org.telegram.ui.Wallet.GramWalletWidget.lambda$open$0(p0, p1, p2, p3, p4, p5, p6);
+        org.telegram.ui.Wallet.GramWalletWidget.opex_lambda$open$0(p0, p1, p2, p3, p4, p5, p6);
     }
 
 
-    public static /* synthetic */ void lambda$open$0(boolean[] zArr, Context context, int i, TLRPC.User user, JSONObject jSONObject, Theme.ResourcesProvider resourcesProvider, Delegate delegate) {
+    public static /* synthetic */ void opex_lambda$open$0(boolean[] zArr, Context context, int i, TLRPC.User user, JSONObject jSONObject, Theme.ResourcesProvider resourcesProvider, Delegate delegate) {
         if (zArr[0]) {
             return;
         }

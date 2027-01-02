@@ -81,7 +81,7 @@ public class PaidReactionButton extends View {
                 anm.cancel();
             }
             focusAnimator = ValueAnimator.ofFloat(focus, dst);
-            focusAnimator.addUpdateListener(this::lambda$focusTo$0);
+            focusAnimator.addUpdateListener(this::opex_lambda$focusTo$0);
             focusAnimator.addListener(new AnimatorListenerAdapter() {
                 @Override
                 public void onAnimationEnd(Animator animation) {
@@ -98,10 +98,10 @@ public class PaidReactionButton extends View {
         }
 
         public static void c(PaidReactionButtonEffectsView view, ValueAnimator animation) {
-            view.lambda$focusTo$0(animation);
+            view.opex_lambda$focusTo$0(animation);
         }
 
-        private void lambda$focusTo$0(ValueAnimator animation) {
+        private void opex_lambda$focusTo$0(ValueAnimator animation) {
             focus = (float) animation.getAnimatedValue();
             invalidate();
         }

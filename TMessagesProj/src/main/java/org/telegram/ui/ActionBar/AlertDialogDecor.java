@@ -264,7 +264,7 @@ public class AlertDialogDecor extends AlertDialog {
     }
 
 
-        public /* synthetic */ void lambda$show$1(View view) {
+        public /* synthetic */ void opex_lambda$show$1(View view) {
         dismiss();
     }
 }

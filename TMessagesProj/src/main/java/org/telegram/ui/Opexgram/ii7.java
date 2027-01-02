@@ -7,6 +7,7 @@ public abstract class ii7 {
     public static final char[] a = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z', ' ', '$', '%', '*', '+', '-', '.', '/', ':'};
 
     public static void a(tx txVar, StringBuilder sb, int i, boolean z) {
+        try {
         while (i > 1) {
             if (txVar.d() < 11) {
                 throw u02.a();
@@ -35,7 +36,9 @@ public abstract class ii7 {
                 }
             }
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     /* JADX WARN: Removed duplicated region for block: B:131:0x011b A[SYNTHETIC] */
     /* JADX WARN: Removed duplicated region for block: B:80:0x00b3  */
@@ -44,8 +47,9 @@ public abstract class ii7 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public static void b(tx txVar, StringBuilder sb, int i, ke0 ke0Var, ArrayList arrayList) {
+        try {
         Charset forName;
-        boolean z;
+        boolean z = false;
         byte b;
         if ((i << 3) > txVar.d()) {
             throw u02.a();
@@ -200,9 +204,12 @@ public abstract class ii7 {
         }
         sb.append(new String(bArr, forName));
         arrayList.add(bArr);
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public static void c(tx txVar, StringBuilder sb, int i) {
+        try {
         if (i96.c == null) {
             throw u02.a();
         }
@@ -221,9 +228,12 @@ public abstract class ii7 {
             i--;
         }
         sb.append(new String(bArr, i96.c));
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public static void d(tx txVar, StringBuilder sb, int i) {
+        try {
         if (i96.b == null) {
             throw u02.a();
         }
@@ -242,9 +252,12 @@ public abstract class ii7 {
             i--;
         }
         sb.append(new String(bArr, i96.b));
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public static void e(tx txVar, StringBuilder sb, int i) {
+        try {
         while (i >= 3) {
             if (txVar.d() < 10) {
                 throw u02.a();
@@ -280,12 +293,17 @@ public abstract class ii7 {
             }
             sb.append(f(e3));
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public static char f(int i) {
+        try {
         if (i < 45) {
             return a[i];
         }
         throw u02.a();
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 }

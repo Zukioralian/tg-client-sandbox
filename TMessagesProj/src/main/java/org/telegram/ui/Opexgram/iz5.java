@@ -42,40 +42,40 @@ public final /* synthetic */ class iz5 implements RequestDelegate {
         Object obj3 = this.b;
         switch (b) {
             case 0:
-                ((StarGiftSheet) obj3).lambda$show$130((TLRPC.TL_messageActionStarGift) obj2, (AlertDialog) obj, tLObject, tL_error);
+                ((StarGiftSheet) obj3).opex_lambda$show$130((TLRPC.TL_messageActionStarGift) obj2, (AlertDialog) obj, tLObject, tL_error);
                 break;
             case 1:
-                ((StarGiftSheet) obj3).lambda$onResellPressed$35((Browser.Progress) obj2, (TL_stars.TL_starGiftUnique) obj, tLObject, tL_error);
+                ((StarGiftSheet) obj3).opex_lambda$onResellPressed$35((Browser.Progress) obj2, (TL_stars.TL_starGiftUnique) obj, tLObject, tL_error);
                 break;
             case 2:
-                ((StarGiftSheet) obj3).lambda$refreshWalletCollectibleGift$168((TL_wallet.nftItem) obj2, (String) obj, tLObject, tL_error);
+                ((StarGiftSheet) obj3).opex_lambda$refreshWalletCollectibleGift$168((TL_wallet.nftItem) obj2, (String) obj, tLObject, tL_error);
                 break;
             case 3:
-                ((StatisticActivity.ChartCell) obj3).lambda$onZoomed$1((String) obj2, (StatisticActivity.ZoomCancelable) obj, tLObject, tL_error);
+                ((StatisticActivity.ChartCell) obj3).opex_lambda$onZoomed$1((String) obj2, (StatisticActivity.ZoomCancelable) obj, tLObject, tL_error);
                 break;
             case 4:
-                ((StickersAlert) obj3).lambda$checkUrlAvailable$46((String) obj2, (TextView) obj, tLObject, tL_error);
+                ((StickersAlert) obj3).opex_lambda$checkUrlAvailable$46((String) obj2, (TextView) obj, tLObject, tL_error);
                 break;
             case 5:
-                ((SuggestBirthdayActionLayout) obj3).lambda$open$1((TLRPC.UserFull) obj2, (TL_account.TL_birthday) obj, tLObject, tL_error);
+                ((SuggestBirthdayActionLayout) obj3).opex_lambda$open$1((TLRPC.UserFull) obj2, (TL_account.TL_birthday) obj, tLObject, tL_error);
                 break;
             case 6:
                 Theme.k((Theme.ThemeAccent) obj3, (Theme.ThemeInfo) obj2, (TLRPC.TL_theme) obj, tLObject, tL_error);
                 break;
             case 7:
-                ((TwoStepVerificationActivity) obj3).lambda$processDone$34((byte[]) obj2, (byte[]) obj, tLObject, tL_error);
+                ((TwoStepVerificationActivity) obj3).opex_lambda$processDone$34((byte[]) obj2, (byte[]) obj, tLObject, tL_error);
                 break;
             case 8:
-                ((UserSelectorBottomSheet) obj3).lambda$openBirthdaySetup$28((TLRPC.UserFull) obj2, (TL_account.TL_birthday) obj, tLObject, tL_error);
+                ((UserSelectorBottomSheet) obj3).opex_lambda$openBirthdaySetup$28((TLRPC.UserFull) obj2, (TL_account.TL_birthday) obj, tLObject, tL_error);
                 break;
             case 9:
-                ((VoIPService) obj3).lambda$startConferenceGroupCall$48((TL_phone.PhoneCall) obj2, (TL_phone.exportGroupCallInvite) obj, tLObject, tL_error);
+                ((VoIPService) obj3).opex_lambda$startConferenceGroupCall$48((TL_phone.PhoneCall) obj2, (TL_phone.exportGroupCallInvite) obj, tLObject, tL_error);
                 break;
             case 10:
-                VoIPService.lambda$startConferenceGroupCall$52((ArrayList) obj3, (ArrayList) obj2, (sy6) obj, tLObject, tL_error);
+                VoIPService.opex_lambda$startConferenceGroupCall$52((ArrayList) obj3, (ArrayList) obj2, (sy6) obj, tLObject, tL_error);
                 break;
             default:
-                VoIPService.lambda$startConferenceGroupCall$44((ArrayList) obj3, (ArrayList) obj2, (sy6) obj, tLObject, tL_error);
+                VoIPService.opex_lambda$startConferenceGroupCall$44((ArrayList) obj3, (ArrayList) obj2, (sy6) obj, tLObject, tL_error);
                 break;
         }
     }

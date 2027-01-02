@@ -971,19 +971,19 @@ public class GroupVoipInviteAlert extends UsersAlertBase {
 
 
 public static void o0(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL_channels_getParticipants p1, org.telegram.tgnet.TLRPC.TL_error p2, org.telegram.ui.Components.GroupVoipInviteAlert p3) {
-        p3.lambda$loadChatParticipants$4(p1, p0, p2);
+        p3.opex_lambda$loadChatParticipants$4(p1, p0, p2);
     }
 
 
-    public /* synthetic */ void lambda$loadChatParticipants$4(TLRPC.TL_channels_getParticipants tL_channels_getParticipants, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$loadChatParticipants$4(TLRPC.TL_channels_getParticipants tL_channels_getParticipants, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new ui1((Object) this, (Object) tL_error, (Object) tLObject, (Object) tL_channels_getParticipants, (byte) 17));
     }
 
 
-        public /* synthetic */ void lambda$new$0(View view, int i) {
+        public /* synthetic */ void opex_lambda$new$0(View view, int i) {
         if (i == this.addNewRow) {
             this.delegate.copyInviteLink();
-            lambda$new$0();
+            opex_lambda$new$0();
         } else if (view instanceof ManageChatUserCell) {
             ManageChatUserCell manageChatUserCell = (ManageChatUserCell) view;
             if (this.invitedUsers.contains(Long.valueOf(manageChatUserCell.getUserId()))) {
@@ -995,11 +995,11 @@ public static void o0(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.T
 
 
 public static void s0(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL_channels_getParticipants p1, org.telegram.tgnet.TLRPC.TL_error p2, org.telegram.ui.Components.GroupVoipInviteAlert p3) {
-        p3.lambda$loadChatParticipants$3(p2, p0, p1);
+        p3.opex_lambda$loadChatParticipants$3(p2, p0, p1);
     }
 
 
-    public /* synthetic */ void lambda$loadChatParticipants$3(TLRPC.TL_error tL_error, TLObject tLObject, TLRPC.TL_channels_getParticipants tL_channels_getParticipants) {
+    public /* synthetic */ void opex_lambda$loadChatParticipants$3(TLRPC.TL_error tL_error, TLObject tLObject, TLRPC.TL_channels_getParticipants tL_channels_getParticipants) {
         int itemCount;
         ArrayList<TLObject> arrayList;
         LongSparseArray<TLObject> m33Var;

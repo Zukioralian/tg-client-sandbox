@@ -191,7 +191,7 @@ public final /* synthetic */ class mn1 implements Runnable {
                 FfmpegAudioWaveformLoader.a((FfmpegAudioWaveformLoader) this.b);
                 return;
             case 11:
-                ((FilePathDatabase) this.b).lambda$clear$3();
+                ((FilePathDatabase) this.b).opex_lambda$clear$3();
                 return;
             case 12:
                 Theme.setThemeFileReference((TLRPC.TL_theme) this.b);

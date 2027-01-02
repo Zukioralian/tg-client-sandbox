@@ -349,14 +349,14 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
         }
 
         public static void n(Page page, TL_stars.SavedStarGift savedStarGift, GiftSheet.GiftCell giftCell, GiftSheet.GiftCell giftCell2) {
-            page.lambda$onItemLongPress$12(savedStarGift, giftCell, giftCell2);
+            page.opex_lambda$onItemLongPress$12(savedStarGift, giftCell, giftCell2);
         }
 
         public static void s(Page page, TL_stars.SavedStarGift savedStarGift, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, boolean z) {
-            page.lambda$onItemClick$4(savedStarGift, tL_starGiftUnique, j, z);
+            page.opex_lambda$onItemClick$4(savedStarGift, tL_starGiftUnique, j, z);
         }
 
-        public /* synthetic */ void lambda$onItemClick$4(TL_stars.SavedStarGift savedStarGift, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, boolean z) {
+        public /* synthetic */ void opex_lambda$onItemClick$4(TL_stars.SavedStarGift savedStarGift, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, boolean z) {
             this.list.gifts.remove(savedStarGift);
             update(true);
             long clientUserId = UserConfig.getInstance(this.currentAccount).getClientUserId();
@@ -379,13 +379,13 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
             }
         }
 
-        public /* synthetic */ BulletinFactory lambda$onItemLongPress$11(View view, boolean z) {
+        public /* synthetic */ BulletinFactory opex_lambda$onItemLongPress$11(View view, boolean z) {
             ((GiftSheet.GiftCell) view).setPinned(z, true);
             this.listView.scrollToPosition(0);
             return BulletinFactory.of(this.parent.fragment);
         }
 
-        public /* synthetic */ void lambda$onItemLongPress$12(TL_stars.SavedStarGift savedStarGift, GiftSheet.GiftCell giftCell, final View view) {
+        public /* synthetic */ void opex_lambda$onItemLongPress$12(TL_stars.SavedStarGift savedStarGift, GiftSheet.GiftCell giftCell, final View view) {
             if (savedStarGift.unsaved) {
                 savedStarGift.unsaved = false;
                 giftCell.setStarsGift(savedStarGift, true, false);
@@ -397,7 +397,7 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
             boolean z = savedStarGift.pinned_to_top;
             final boolean z2 = !z;
             if (this.list.togglePinned(savedStarGift, z2, false)) {
-                new UnpinSheet(getContext(), this.parent.dialogId, savedStarGift, Theme.getWindowsProvider(this.resourcesProvider), () -> this.lambda$onItemLongPress$11(view, z2)).show();
+                new UnpinSheet(getContext(), this.parent.dialogId, savedStarGift, Theme.getWindowsProvider(this.resourcesProvider), () -> this.opex_lambda$onItemLongPress$11(view, z2)).show();
                 return;
             }
             ProfileGiftsContainer profileGiftsContainer = this.parent;
@@ -2098,10 +2098,10 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
         long selectedGift = 0;
 
         public static void m0(UnpinSheet sheet, ButtonWithCounterView buttonWithCounterView, UItem uItem, View view, Integer num, Float f, Float f2) {
-            sheet.lambda$new$1(buttonWithCounterView, uItem, view, num, f, f2);
+            sheet.opex_lambda$new$1(buttonWithCounterView, uItem, view, num, f, f2);
         }
 
-        public /* synthetic */ void lambda$new$1(ButtonWithCounterView buttonWithCounterView, UItem uItem, View view, Integer num, Float f, Float f2) {
+        public /* synthetic */ void opex_lambda$new$1(ButtonWithCounterView buttonWithCounterView, UItem uItem, View view, Integer num, Float f, Float f2) {
             long j = ((TL_stars.SavedStarGift) uItem.object).gift.id;
             if (this.selectedGift == j) {
                 this.selectedGift = 0L;
@@ -2122,7 +2122,7 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
             }
         }
 
-        public /* synthetic */ void lambda$new$0(StarsController.GiftsList giftsList, ArrayList<UItem> arrayList, UniversalAdapter universalAdapter) {
+        public /* synthetic */ void opex_lambda$new$0(StarsController.GiftsList giftsList, ArrayList<UItem> arrayList, UniversalAdapter universalAdapter) {
             ArrayList<TL_stars.SavedStarGift> gifts = giftsList.gifts;
             for (int i = 0, size = gifts.size(); i < size; i++) {
                 TL_stars.SavedStarGift gift = gifts.get(i);
@@ -2132,7 +2132,7 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
             }
         }
 
-        public /* synthetic */ void lambda$new$2(StarsController.GiftsList giftsList, TL_stars.SavedStarGift savedStarGift, Utilities.Callback0Return<BulletinFactory> callback0Return, View view) {
+        public /* synthetic */ void opex_lambda$new$2(StarsController.GiftsList giftsList, TL_stars.SavedStarGift savedStarGift, Utilities.Callback0Return<BulletinFactory> callback0Return, View view) {
             ArrayList<TL_stars.SavedStarGift> pinned = giftsList.getPinned();
             int index = -1;
             TL_stars.SavedStarGift replacing = null;
@@ -2267,7 +2267,7 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
     }
 
 
-        public /* synthetic */ void lambda$new$6(int i, TL_stars.TL_starGiftCollection tL_starGiftCollection) {
+        public /* synthetic */ void opex_lambda$new$6(int i, TL_stars.TL_starGiftCollection tL_starGiftCollection) {
         if (i != -1) {
             this.collections.removeCollection(tL_starGiftCollection.collection_id);
             fillTabs(true);
@@ -2317,14 +2317,14 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
 
 
 public static void c(org.telegram.ui.Gifts.ProfileGiftsContainer p0, int p1, org.telegram.ui.Gifts.ProfileGiftsContainer.Page p2, java.util.ArrayList p3) {
-        p0.lambda$addGifts$16(p1, p2, p3);
+        p0.opex_lambda$addGifts$16(p1, p2, p3);
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ Boolean lambda$new$7(int i, BaseFragment baseFragment, Context context, Theme.ResourcesProvider resourcesProvider, Integer num, View view) {
+    public /* synthetic */ Boolean opex_lambda$new$7(int i, BaseFragment baseFragment, Context context, Theme.ResourcesProvider resourcesProvider, Integer num, View view) {
         TL_stars.TL_starGiftCollection tL_stars$TL_starGiftCollection;
         int i2 = -1;
         if (num.intValue() == -1 || num.intValue() == -2 || num.intValue() == 0 || this.reorderingCollections) {
@@ -2386,14 +2386,14 @@ public static void c(org.telegram.ui.Gifts.ProfileGiftsContainer p0, int p1, org
 
 
 public static void j(org.telegram.ui.Gifts.ProfileGiftsContainer p0, org.telegram.tgnet.tl.TL_stars.TL_starGiftCollection p1) {
-        p0.lambda$new$4(p1);
+        p0.opex_lambda$new$4(p1);
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$new$4(TL_stars.TL_starGiftCollection tL_stars$TL_starGiftCollection) {
+    public /* synthetic */ void opex_lambda$new$4(TL_stars.TL_starGiftCollection tL_stars$TL_starGiftCollection) {
         openEnterNameAlert(tL_stars$TL_starGiftCollection.title, new k72(this, tL_stars$TL_starGiftCollection, (byte) 27));
     }
 
@@ -2401,7 +2401,7 @@ public static void j(org.telegram.ui.Gifts.ProfileGiftsContainer p0, org.telegra
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$addGifts$16(int i, Page page, ArrayList arrayList) {
+    public /* synthetic */ void opex_lambda$addGifts$16(int i, Page page, ArrayList arrayList) {
         this.collections.addGifts(i, arrayList, true);
         page.update(true);
         fillTabs(true);
@@ -2427,7 +2427,7 @@ public static void j(org.telegram.ui.Gifts.ProfileGiftsContainer p0, org.telegra
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$new$5() {
+    public /* synthetic */ void opex_lambda$new$5() {
         setReorderingCollections(true);
     }
 
@@ -2435,7 +2435,7 @@ public static void j(org.telegram.ui.Gifts.ProfileGiftsContainer p0, org.telegra
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$new$12() {
+    public /* synthetic */ void opex_lambda$new$12() {
         this.collections.sendOrder();
     }
 }

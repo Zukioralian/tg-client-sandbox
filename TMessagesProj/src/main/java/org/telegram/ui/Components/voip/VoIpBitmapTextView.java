@@ -69,7 +69,7 @@ public class VoIpBitmapTextView extends View {
     }
 
 
-        public /* synthetic */ void lambda$onLayout$0() {
+        public /* synthetic */ void opex_lambda$onLayout$0() {
         this.bitmap = Bitmap.createBitmap(getMeasuredWidth(), getMeasuredHeight(), Bitmap.Config.ARGB_8888);
         new Canvas(this.bitmap).drawText(this.text, getMeasuredWidth() / 2, (int) ((getMeasuredHeight() / 2) - ((this.textPaint.ascent() + this.textPaint.descent()) / 2.0f)), this.textPaint);
         postInvalidate();

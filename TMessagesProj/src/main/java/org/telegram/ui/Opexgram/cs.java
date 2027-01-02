@@ -31,6 +31,7 @@ public final class cs {
 
     public static cs b(byte[] bArr) {
         try {
+        try {
             cb0 cb0Var = new cb0(bArr, bArr.length);
             cb0Var.m();
             int f = cb0Var.f(7);
@@ -120,7 +121,9 @@ public final class cs {
         } catch (RuntimeException e5) {
             throw wr4.a("Error parsing AV1 config", e5);
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public cs(int i, String str) {
         this(str, i, -1, -1, -1);

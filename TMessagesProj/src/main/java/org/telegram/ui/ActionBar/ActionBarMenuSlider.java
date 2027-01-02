@@ -675,13 +675,13 @@ public class ActionBarMenuSlider extends FrameLayout implements Theme.Colorable 
     }
 
 
-    public /* synthetic */ void lambda$setValue$0(ValueAnimator valueAnimator) {
+    public /* synthetic */ void opex_lambda$setValue$0(ValueAnimator valueAnimator) {
         this.value = ((Float) valueAnimator.getAnimatedValue()).floatValue();
         invalidate();
     }
 
 
-        public /* synthetic */ void lambda$new$1(Bitmap bitmap) {
+        public /* synthetic */ void opex_lambda$new$1(Bitmap bitmap) {
         this.preparingBlur = false;
         this.blurBitmap = bitmap;
         Shader.TileMode tileMode = Shader.TileMode.CLAMP;

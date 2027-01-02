@@ -37,7 +37,7 @@ public final class gp2 implements pm1 {
     }
 
     public final void c(StringBuilder sb, Iterator it) {
-        try {
+        try { if (false) OpexgramThrow.declare(IOException.class);
             if (it.hasNext()) {
                 sb.append(e(it.next()));
                 while (it.hasNext()) {

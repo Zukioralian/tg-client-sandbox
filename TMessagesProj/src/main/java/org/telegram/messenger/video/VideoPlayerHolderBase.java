@@ -613,7 +613,7 @@ public class VideoPlayerHolderBase {
     }
 
 
-        public /* synthetic */ void lambda$setAudioEnabled$8(boolean z, boolean z2) {
+        public /* synthetic */ void opex_lambda$setAudioEnabled$8(boolean z, boolean z2) {
         VideoPlayer videoPlayer = this.videoPlayer;
         if (videoPlayer == null) {
             return;
@@ -661,14 +661,14 @@ public class VideoPlayerHolderBase {
 
 
 public static void b(org.telegram.messenger.video.VideoPlayerHolderBase p0, org.telegram.tgnet.TLRPC.Document p1, java.lang.Runnable p2) {
-        p0.lambda$release$3(p1, p2);
+        p0.opex_lambda$release$3(p1, p2);
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$release$3(TLRPC.Document document, Runnable runnable) {
+    public /* synthetic */ void opex_lambda$release$3(TLRPC.Document document, Runnable runnable) {
         VideoPlayer videoPlayer = this.videoPlayer;
         if (videoPlayer != null) {
             videoPlayer.setSurface((Surface) null);

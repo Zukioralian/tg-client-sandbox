@@ -1511,11 +1511,11 @@ public class ContactsActivity extends BaseFragment implements FactorAnimator.Tar
 
 
 public static void h(org.telegram.ui.ContactsActivity p0, int p1, android.view.View p2, int p3, float p4, float p5) {
-        p0.lambda$createView$1(p1, p2, p3, p4, p5);
+        p0.opex_lambda$createView$1(p1, p2, p3, p4, p5);
     }
 
 
-    public /* synthetic */ void lambda$createView$1(int i, View view, int i2, float f, float f2) {
+    public /* synthetic */ void opex_lambda$createView$1(int i, View view, int i2, float f, float f2) {
         RecyclerView.Adapter adapter = this.listView.getAdapter();
         SearchAdapter searchAdapter = this.searchListViewAdapter;
         byte b = 0;
@@ -1709,12 +1709,12 @@ public static void h(org.telegram.ui.ContactsActivity p0, int p1, android.view.V
 
 
 public static void l(org.telegram.ui.ContactsActivity p0, org.telegram.tgnet.TLRPC.User p1, org.telegram.ui.Components.EditTextBoldCursor p2, org.telegram.ui.ActionBar.AlertDialog p3, int p4) {
-        p0.lambda$didSelectResult$9(p1, p2, p3, p4);
+        p0.opex_lambda$didSelectResult$9(p1, p2, p3, p4);
     }
 
 
 public static void m(org.telegram.ui.ContactsActivity p0, org.telegram.tgnet.TLRPC.User p1, java.lang.String p2, org.telegram.ui.ActionBar.AlertDialog p3, int p4) {
-        p0.lambda$didSelectResult$8(p1, p2, p3, p4);
+        p0.opex_lambda$didSelectResult$8(p1, p2, p3, p4);
     }
 
 
@@ -1728,16 +1728,16 @@ public static void i(org.telegram.ui.ContactsActivity p0, android.view.View p1) 
 
 
 public static void j(org.telegram.ui.ContactsActivity p0, java.lang.String p1, org.telegram.ui.ActionBar.AlertDialog p2, int p3) {
-        p0.lambda$createView$0(p1, p2, p3);
+        p0.opex_lambda$createView$0(p1, p2, p3);
     }
 
 
-    public /* synthetic */ void lambda$didSelectResult$9(TLRPC.User user, EditText editText, AlertDialog alertDialog, int i) {
+    public /* synthetic */ void opex_lambda$didSelectResult$9(TLRPC.User user, EditText editText, AlertDialog alertDialog, int i) {
         didSelectResult(user, false, editText != null ? editText.getText().toString() : "0");
     }
 
 
-    public /* synthetic */ void lambda$didSelectResult$8(TLRPC.User user, String str, AlertDialog alertDialog, int i) {
+    public /* synthetic */ void opex_lambda$didSelectResult$8(TLRPC.User user, String str, AlertDialog alertDialog, int i) {
         ContactsActivityDelegate contactsActivityDelegate = this.delegate;
         if (contactsActivityDelegate != null) {
             contactsActivityDelegate.didSelectContact(user, str, this);
@@ -1746,7 +1746,7 @@ public static void j(org.telegram.ui.ContactsActivity p0, java.lang.String p1, o
     }
 
 
-    public /* synthetic */ void lambda$createView$0(String str, AlertDialog alertDialog, int i) {
+    public /* synthetic */ void opex_lambda$createView$0(String str, AlertDialog alertDialog, int i) {
         try {
             Intent intent = new Intent("android.intent.action.VIEW", Uri.fromParts("sms", str, null));
             intent.putExtra("sms_body", ContactsController.getInstance(this.currentAccount).getInviteText(1));

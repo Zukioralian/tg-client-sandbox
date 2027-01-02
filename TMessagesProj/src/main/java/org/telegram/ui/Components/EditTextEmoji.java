@@ -260,7 +260,7 @@ public class EditTextEmoji extends FrameLayout implements NotificationCenter.Not
     public EditTextEmoji(Context context, SizeNotifierFrameLayout parent, BaseFragment fragment, int style, boolean allowAnimatedEmoji) {
         this(context, parent, fragment, style, allowAnimatedEmoji, null);
     }
-    
+
     public EditTextEmoji(Context context, SizeNotifierFrameLayout parent, BaseFragment fragment, int style, boolean allowAnimatedEmoji, Theme.ResourcesProvider resourcesProvider) {
         super(context);
         this.allowAnimatedEmoji = allowAnimatedEmoji;
@@ -1256,7 +1256,7 @@ public class EditTextEmoji extends FrameLayout implements NotificationCenter.Not
     }
 
 
-        public /* synthetic */ void lambda$new$1(SizeNotifierFrameLayout sizeNotifierFrameLayout, Theme.ResourcesProvider resourcesProvider, View view) {
+        public /* synthetic */ void opex_lambda$new$1(SizeNotifierFrameLayout sizeNotifierFrameLayout, Theme.ResourcesProvider resourcesProvider, View view) {
         if (!this.emojiButton.isEnabled() || this.emojiButton.getAlpha() < 0.5f) {
             return;
         }

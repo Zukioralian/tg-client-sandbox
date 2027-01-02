@@ -1143,7 +1143,7 @@ public class GroupCallUserCell extends FrameLayout implements Theme.Colorable {
                 fullAboutTextView.setTextColor(statusTextView[fullAboutStatus].getTextColor());
             }
             invalidate();
-    
+
         } catch (Exception e) {
             FileLog.e(e);
         }
@@ -1151,11 +1151,11 @@ public class GroupCallUserCell extends FrameLayout implements Theme.Colorable {
 
 
 public static void c(org.telegram.ui.Cells.GroupCallUserCell p0, android.view.View p1) {
-        p0.lambda$new$5(p1);
+        p0.opex_lambda$new$5(p1);
     }
 
 
-    public void lambda$new$5(View view) {
+    public void opex_lambda$new$5(View view) {
         onMuteClick(this);
     }
 }

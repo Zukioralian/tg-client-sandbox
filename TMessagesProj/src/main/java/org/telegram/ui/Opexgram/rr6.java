@@ -13,6 +13,7 @@ public final class rr6 {
     }
 
     public static boolean b(int i, fu fuVar, Object obj) {
+        try {
         hv0 hv0Var = (hv0) fuVar.d;
         int i2 = fuVar.a;
         int i3 = i2 >>> 3;
@@ -59,5 +60,7 @@ public final class rr6 {
         }
         ((qr6) obj).c(i5 | 3, qr6Var);
         return true;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 }

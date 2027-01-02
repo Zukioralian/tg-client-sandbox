@@ -375,7 +375,7 @@ public class ReactedHeaderView extends FrameLayout {
     }
 
 
-        public /* synthetic */ void lambda$onAttachedToWindow$0(List list) {
+        public /* synthetic */ void opex_lambda$onAttachedToWindow$0(List list) {
         this.seenUsers.addAll(list);
         Iterator it = list.iterator();
         while (it.hasNext()) {
@@ -403,16 +403,16 @@ public class ReactedHeaderView extends FrameLayout {
 
 
 public static void a(org.telegram.ui.Components.ReactedHeaderView p0, org.telegram.tgnet.TLObject p1, org.telegram.tgnet.TLRPC.TL_error p2) {
-        p0.lambda$loadReactions$7(p1, p2);
+        p0.opex_lambda$loadReactions$7(p1, p2);
     }
 
 
 public static void g(org.telegram.ui.Components.ReactedHeaderView p0, int p1, org.telegram.tgnet.TLRPC.TL_messages_messageReactionsList p2) {
-        p0.lambda$loadReactions$6(p1, p2);
+        p0.opex_lambda$loadReactions$6(p1, p2);
     }
 
 
-    public /* synthetic */ void lambda$loadReactions$6(int i, TLRPC.TL_messages_messageReactionsList tL_messages_messageReactionsList) {
+    public /* synthetic */ void opex_lambda$loadReactions$6(int i, TLRPC.TL_messages_messageReactionsList tL_messages_messageReactionsList) {
         String formatPluralString;
         if (this.seenUsers.isEmpty() || this.seenUsers.size() < i) {
             formatPluralString = LocaleController.formatPluralString("ReactionsCount", i, new Object[0]);
@@ -487,7 +487,7 @@ public static void g(org.telegram.ui.Components.ReactedHeaderView p0, int p1, or
     }
 
 
-    public /* synthetic */ void lambda$loadReactions$7(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$loadReactions$7(TLObject tLObject, TLRPC.TL_error tL_error) {
         if (tLObject instanceof TLRPC.TL_messages_messageReactionsList) {
             TLRPC.TL_messages_messageReactionsList tL_messages_messageReactionsList = (TLRPC.TL_messages_messageReactionsList) tLObject;
             int i = tL_messages_messageReactionsList.count;

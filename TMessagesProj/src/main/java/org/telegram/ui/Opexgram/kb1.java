@@ -19,10 +19,10 @@ public final class kb1 {
     public boolean m;
 
     public kb1(k50 k50Var, ty2 ty2Var, j71 j71Var, ir5 ir5Var, int i, int[] iArr, is1 is1Var, int i2, s81 s81Var, long j, boolean z, gb5 gb5Var, by4 by4Var) {
-        xc5 xc5Var;
-        ib1[] ib1VarArr;
-        xs1 k32Var;
-        t02 t02Var;
+        xc5 xc5Var = null;
+        ib1[] ib1VarArr = null;
+        xs1 k32Var = null;
+        t02 t02Var = null;
         l50 l50Var;
         this.a = ty2Var;
         this.j = j71Var;

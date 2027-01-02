@@ -1050,7 +1050,7 @@ public class Emoji {
     }
 
 
-        public static /* synthetic */ int lambda$sortEmoji$3(String str, String str2) {
+        public static /* synthetic */ int opex_lambda$sortEmoji$3(String str, String str2) {
         Integer num = 0;
         HashMap<String, Integer> hashMap = emojiUseHistory;
         Integer num2 = hashMap.get(str);

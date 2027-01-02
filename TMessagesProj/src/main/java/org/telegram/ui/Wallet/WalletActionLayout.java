@@ -1228,7 +1228,7 @@ public class WalletActionLayout {
 
 
 
-        public /* synthetic */ void lambda$releaseDiamond$5(float f, float f2, ValueAnimator valueAnimator) {
+        public /* synthetic */ void opex_lambda$releaseDiamond$5(float f, float f2, ValueAnimator valueAnimator) {
         float floatValue = 1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue();
         this.diamondYaw = (f * floatValue) + getDiamondRestingYaw();
         this.diamondPitch = (f2 * floatValue) + getDiamondRestingPitch();
@@ -1238,14 +1238,14 @@ public class WalletActionLayout {
 
 
 public static void g(org.telegram.ui.Wallet.WalletActionLayout p0, float p1, android.animation.ValueAnimator p2) {
-        p0.lambda$playReceiveAnimation$1(p1, p2);
+        p0.opex_lambda$playReceiveAnimation$1(p1, p2);
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$playReceiveAnimation$1(float f, ValueAnimator valueAnimator) {
+    public /* synthetic */ void opex_lambda$playReceiveAnimation$1(float f, ValueAnimator valueAnimator) {
         this.sendingGradientRotation = ((((Float) valueAnimator.getAnimatedValue()).floatValue() * 240.0f) + f) % 360.0f;
         this.parentView.invalidate();
     }

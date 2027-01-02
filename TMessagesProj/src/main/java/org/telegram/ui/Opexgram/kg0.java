@@ -21,7 +21,7 @@ public final /* synthetic */ class kg0 implements ValueAnimator.AnimatorUpdateLi
     public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         switch (this.a) {
             case 0:
-                ((ChatActivity) this.c).lambda$dimBehindView$129(this.b, valueAnimator);
+                ((ChatActivity) this.c).opex_lambda$dimBehindView$129(this.b, valueAnimator);
                 break;
             case 1:
                 ChatActivityEnterView.R((ChatActivityEnterView) this.c, this.b, valueAnimator);
@@ -43,7 +43,7 @@ public final /* synthetic */ class kg0 implements ValueAnimator.AnimatorUpdateLi
                 wo4Var.a.setPeek(floatValue2);
                 break;
             case 5:
-                ((ProxyListActivity.TextDetailProxyCell) this.c).lambda$setSelectionEnabled$1(0.0f, this.b, valueAnimator);
+                ((ProxyListActivity.TextDetailProxyCell) this.c).opex_lambda$setSelectionEnabled$1(0.0f, this.b, valueAnimator);
                 break;
             default:
                 WalletActionLayout.g((WalletActionLayout) this.c, this.b, valueAnimator);

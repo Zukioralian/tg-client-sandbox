@@ -21,19 +21,19 @@ public final /* synthetic */ class z implements View.OnLongClickListener {
 
     @Override // android.view.View.OnLongClickListener
     public final boolean onLongClick(View view) {
-        boolean lambda$new$12;
-        boolean lambda$setEditingMessageObject$115;
+        boolean opex_lambda$new$12;
+        boolean opex_lambda$setEditingMessageObject$115;
         byte b = this.a;
         Object obj = this.d;
         Object obj2 = this.c;
         Object obj3 = this.b;
         switch (b) {
             case 0:
-                lambda$new$12 = ((AIEditorAlert) obj3).lambda$new$12((Theme.ResourcesProvider) obj2, (Context) obj, view);
-                return lambda$new$12;
+                opex_lambda$new$12 = ((AIEditorAlert) obj3).opex_lambda$new$12((Theme.ResourcesProvider) obj2, (Context) obj, view);
+                return opex_lambda$new$12;
             default:
-                lambda$setEditingMessageObject$115 = ((ChatActivityEnterView) obj3).lambda$setEditingMessageObject$115((MessageObject) obj2, (MessageObject.GroupedMessages) obj, view);
-                return lambda$setEditingMessageObject$115;
+                opex_lambda$setEditingMessageObject$115 = ((ChatActivityEnterView) obj3).opex_lambda$setEditingMessageObject$115((MessageObject) obj2, (MessageObject.GroupedMessages) obj, view);
+                return opex_lambda$setEditingMessageObject$115;
         }
     }
 }

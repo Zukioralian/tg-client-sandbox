@@ -36,16 +36,16 @@ public final /* synthetic */ class g implements Runnable {
         Object obj6 = this.c;
         switch (b) {
             case 0:
-                ((GramWalletStaking) obj6).lambda$prepare$8((TLMethod) obj5, (GramWalletStaking.Check) obj4, (GramWalletStaking.ActionOf) obj3, (GramWalletStaking.AmountOf) obj2, (Utilities.Callback) obj);
+                ((GramWalletStaking) obj6).opex_lambda$prepare$8((TLMethod) obj5, (GramWalletStaking.Check) obj4, (GramWalletStaking.ActionOf) obj3, (GramWalletStaking.AmountOf) obj2, (Utilities.Callback) obj);
                 break;
             case 1:
-                ((GramWalletTonConnect) obj6).lambda$disconnectSessionOnUIThread$12((String) obj5, (byte[]) obj4, (Utilities.Callback) obj, (TL_wallet.tonConnectSession) obj3, (GramWalletTonConnect.Prepared) obj2);
+                ((GramWalletTonConnect) obj6).opex_lambda$disconnectSessionOnUIThread$12((String) obj5, (byte[]) obj4, (Utilities.Callback) obj, (TL_wallet.tonConnectSession) obj3, (GramWalletTonConnect.Prepared) obj2);
                 break;
             case 2:
-                ((GramWalletTonConnect) obj6).lambda$prepareOauthSession$32((String) obj5, (byte[]) obj4, (GramWalletTonConnect.Prepared) obj3, (Utilities.Callback2) obj2, (TL_wallet.tonConnectSession) obj);
+                ((GramWalletTonConnect) obj6).opex_lambda$prepareOauthSession$32((String) obj5, (byte[]) obj4, (GramWalletTonConnect.Prepared) obj3, (Utilities.Callback2) obj2, (TL_wallet.tonConnectSession) obj);
                 break;
             default:
-                GramWalletWidget.lambda$showTransaction$4((GramWalletWidget.Window) obj6, (int[]) obj5, (TextView) obj4, (Runnable) obj3, (GramWallet) obj2, (GramWalletTonConnect.Transaction) obj);
+                GramWalletWidget.opex_lambda$showTransaction$4((GramWalletWidget.Window) obj6, (int[]) obj5, (TextView) obj4, (Runnable) obj3, (GramWallet) obj2, (GramWalletTonConnect.Transaction) obj);
                 break;
         }
     }

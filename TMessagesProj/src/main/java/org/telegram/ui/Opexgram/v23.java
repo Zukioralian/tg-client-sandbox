@@ -21,16 +21,16 @@ public final /* synthetic */ class v23 implements Runnable {
                 loginPayView.poll();
                 break;
             case 1:
-                loginPayView.lambda$new$0();
+                loginPayView.opex_lambda$new$0();
                 break;
             case 2:
-                loginPayView.lambda$setParams$9();
+                loginPayView.opex_lambda$setParams$9();
                 break;
             case 3:
-                loginPayView.lambda$setParams$7();
+                loginPayView.opex_lambda$setParams$7();
                 break;
             default:
-                loginPayView.lambda$setParams$20();
+                loginPayView.opex_lambda$setParams$20();
                 break;
         }
     }

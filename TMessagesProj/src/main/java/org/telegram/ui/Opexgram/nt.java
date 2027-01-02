@@ -46,34 +46,34 @@ public final /* synthetic */ class nt implements Runnable {
         Object obj = this.b;
         switch (b) {
             case 0:
-                ((BalanceCloud) obj).lambda$updateBalance$1();
+                ((BalanceCloud) obj).opex_lambda$updateBalance$1();
                 break;
             case 1:
-                ((BlurBehindDrawable) obj).lambda$draw$0();
+                ((BlurBehindDrawable) obj).opex_lambda$draw$0();
                 break;
             case 2:
-                ((BlurBehindDrawable.BlurBackgroundTask) obj).lambda$run$0();
+                ((BlurBehindDrawable.BlurBackgroundTask) obj).opex_lambda$run$0();
                 break;
             case 3:
-                ((BlurringShader) obj).lambda$new$0();
+                ((BlurringShader) obj).opex_lambda$new$0();
                 break;
             case 4:
                 ((BlurringShader.BlurManager) obj).invalidateFallbackBlur();
                 break;
             case 5:
-                BoostDialogs.lambda$showBulletin$0((TLRPC.Chat) obj);
+                BoostDialogs.opex_lambda$showBulletin$0((TLRPC.Chat) obj);
                 break;
             case 6:
                 ((BotDownloads.FileDownload) obj).updateProgress();
                 break;
             case 7:
-                ((BotFullscreenButtons) obj).lambda$new$0();
+                ((BotFullscreenButtons) obj).opex_lambda$new$0();
                 break;
             case 8:
                 ((BotFullscreenButtons.OptionsIcon) obj).invalidateSelf();
                 break;
             case 9:
-                ((BotPreviewsEditContainer.BotPreviewsEditLangContainer) obj).lambda$updateFooter$0();
+                ((BotPreviewsEditContainer.BotPreviewsEditLangContainer) obj).opex_lambda$updateFooter$0();
                 break;
             case 10:
                 ((BotProfileWidgetPage) obj).startIfReady();
@@ -85,55 +85,55 @@ public final /* synthetic */ class nt implements Runnable {
                 ((AnimationNotificationsLocker) obj).unlock();
                 break;
             case 13:
-                BottomSheetTabsOverlay.lambda$dismissSheet$3((BottomSheetTabsOverlay.Sheet) obj);
+                BottomSheetTabsOverlay.opex_lambda$dismissSheet$3((BottomSheetTabsOverlay.Sheet) obj);
                 break;
             case 14:
                 ((BottomSheetTabsOverlay) obj).openTabsView();
                 break;
             case 15:
-                ((BroadcastListenerSession) obj).lambda$stop$1();
+                ((BroadcastListenerSession) obj).opex_lambda$stop$1();
                 break;
             case 16:
-                BusinessLinksActivity.lambda$onLongClick$8((TL_account.TL_businessChatLink) obj);
+                BusinessLinksActivity.opex_lambda$onLongClick$8((TL_account.TL_businessChatLink) obj);
                 break;
             case 17:
-                ((CacheChatsExceptionsFragment) obj).lambda$createView$2();
+                ((CacheChatsExceptionsFragment) obj).opex_lambda$createView$2();
                 break;
             case Maneuver.TYPE_ON_RAMP_SHARP_RIGHT /* 18 */:
-                ((CameraController) obj).lambda$initCamera$1();
+                ((CameraController) obj).opex_lambda$initCamera$1();
                 break;
             case Maneuver.TYPE_ON_RAMP_U_TURN_LEFT /* 19 */:
-                ((CapsuleBlobDrawable) obj).lambda$new$1();
+                ((CapsuleBlobDrawable) obj).opex_lambda$new$1();
                 break;
             case 20:
                 ((CaptionContainerView.PeriodDrawable) obj).invalidateSelf();
                 break;
             case 21:
-                ((CaptionPhotoViewer) obj).lambda$new$5();
+                ((CaptionPhotoViewer) obj).opex_lambda$new$5();
                 break;
             case 22:
-                ((CaptionsController) obj).lambda$new$0();
+                ((CaptionsController) obj).opex_lambda$new$0();
                 break;
             case 23:
-                ((CaptionsDownloadToast) obj).lambda$update$0();
+                ((CaptionsDownloadToast) obj).opex_lambda$update$0();
                 break;
             case Maneuver.TYPE_OFF_RAMP_NORMAL_RIGHT /* 24 */:
-                ((ChangeNameActivity) obj).lambda$onTransitionAnimationEnd$4();
+                ((ChangeNameActivity) obj).opex_lambda$onTransitionAnimationEnd$4();
                 break;
             case Maneuver.TYPE_FORK_LEFT /* 25 */:
-                ((ChangeUsernameActivity) obj).lambda$createView$1();
+                ((ChangeUsernameActivity) obj).opex_lambda$createView$1();
                 break;
             case Maneuver.TYPE_FORK_RIGHT /* 26 */:
-                ((ChannelAdminLogActivity.ChatScrollCallback) obj).lambda$onEndAnimation$0();
+                ((ChannelAdminLogActivity.ChatScrollCallback) obj).opex_lambda$onEndAnimation$0();
                 break;
             case Maneuver.TYPE_MERGE_LEFT /* 27 */:
-                ((ChannelMembershipMenu) obj).lambda$show$1();
+                ((ChannelMembershipMenu) obj).opex_lambda$show$1();
                 break;
             case Maneuver.TYPE_MERGE_RIGHT /* 28 */:
                 ((ActionBar) obj).invalidate();
                 break;
             default:
-                ChatActivity.lambda$didPressPhoneNumber$497((gj) obj);
+                ChatActivity.opex_lambda$didPressPhoneNumber$497((gj) obj);
                 break;
         }
     }

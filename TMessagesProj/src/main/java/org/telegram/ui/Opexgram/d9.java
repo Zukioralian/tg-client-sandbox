@@ -102,7 +102,7 @@ public final /* synthetic */ class d9 implements ActionBarMenuItem.ActionBarMenu
 
     @Override // l01
     public final void c(kw kwVar, String str) {
-        BillingController.lambda$consumeGiftPurchase$12((TLRPC.InputStorePaymentPurpose) this.b, (Purchase) this.c, (Runnable) this.d, kwVar, str);
+        BillingController.opex_lambda$consumeGiftPurchase$12((TLRPC.InputStorePaymentPurpose) this.b, (Purchase) this.c, (Runnable) this.d, kwVar, str);
     }
 
     public final boolean canSelectStories() {

@@ -269,7 +269,7 @@ public final class uf3 extends j8 {
 
     public final void n(MediaSessionCompat.Token mediaSessionCompat$Token) {
         MediaMetadataCompat mediaMetadataCompat;
-        PlaybackStateCompat g;
+        PlaybackStateCompat g = null;
         pr1 pr1Var = this.d0;
         rf3 rf3Var = this.e0;
         if (pr1Var != null) {
@@ -299,6 +299,7 @@ public final class uf3 extends j8 {
         MediaSessionCompat.Token mediaSessionCompat$Token2 = aVar.e;
         if (mediaSessionCompat$Token2.a() != null) {
             try {
+                if (false) org.telegram.ui.Opexgram.OpexgramThrow.declare(RemoteException.class);
                 g = mediaSessionCompat$Token2.a().g();
             } catch (RemoteException e) {
                 Log.e("MediaControllerCompat", "Dead object in getPlaybackState.", e);
@@ -325,7 +326,7 @@ public final class uf3 extends j8 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void o(boolean z) {
-        boolean z2;
+        boolean z2 = false;
         boolean z3;
         PlaybackStateCompat playbackStateCompat;
         int i;

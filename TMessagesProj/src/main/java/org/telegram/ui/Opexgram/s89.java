@@ -7,6 +7,7 @@ import java.util.TreeMap;
 public abstract class s89 {
     public static final mp8 a(cq8 cq8Var) {
         try {
+        try {
             fu6 d = cq8Var.d();
             if (d == null) {
                 throw new jo8("Parser being asked to parse an empty input stream");
@@ -89,9 +90,12 @@ public abstract class s89 {
         } catch (IOException e2) {
             throw new jo8(e2);
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public static final void b(byte b, long j) {
+        try {
         switch (b) {
             case Maneuver.TYPE_OFF_RAMP_NORMAL_RIGHT /* 24 */:
                 if (j < 24) {
@@ -116,5 +120,7 @@ public abstract class s89 {
             default:
                 return;
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 }

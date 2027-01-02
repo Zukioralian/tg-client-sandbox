@@ -50,7 +50,7 @@ public final /* synthetic */ class xm2 implements ValueAnimator.AnimatorUpdateLi
                 LimitPreviewView.a((LimitPreviewView) obj, valueAnimator);
                 break;
             case 3:
-                ((LiveCaptionsDrawable) obj).lambda$setOn$0(valueAnimator);
+                ((LiveCaptionsDrawable) obj).opex_lambda$setOn$0(valueAnimator);
                 break;
             case 4:
                 LiveCommentsView.LiveCommentView comment = (LiveCommentsView.LiveCommentView) obj;
@@ -75,7 +75,7 @@ public final /* synthetic */ class xm2 implements ValueAnimator.AnimatorUpdateLi
                 qn3Var.k();
                 break;
             case 8:
-                ((MultipleStoriesSelector) obj).lambda$showList$4(valueAnimator);
+                ((MultipleStoriesSelector) obj).opex_lambda$showList$4(valueAnimator);
                 break;
             case 9:
                 ((if4) obj).b(valueAnimator);
@@ -165,22 +165,22 @@ public final /* synthetic */ class xm2 implements ValueAnimator.AnimatorUpdateLi
                 PremiumButtonView.b((PremiumButtonView) obj, valueAnimator);
                 break;
             case 24:
-                ((PreviewButtons) obj).lambda$appear$0(valueAnimator);
+                ((PreviewButtons) obj).opex_lambda$appear$0(valueAnimator);
                 break;
             case 25:
                 ProfileStoriesCollectionTabs.a((ProfileStoriesCollectionTabs) obj, valueAnimator);
                 break;
             case 26:
-                ((ProfileStoriesView) obj).lambda$animateBounce$3(valueAnimator);
+                ((ProfileStoriesView) obj).opex_lambda$animateBounce$3(valueAnimator);
                 break;
             case 27:
                 ProxySettingsActivity.e((ProxySettingsActivity) obj, valueAnimator);
                 break;
             case 28:
-                ((QrScanOverlay) obj).lambda$animate$5(valueAnimator);
+                ((QrScanOverlay) obj).opex_lambda$animate$5(valueAnimator);
                 break;
             default:
-                ((QrShareActivity) obj).lambda$onCustomTransitionAnimation$9(valueAnimator);
+                ((QrShareActivity) obj).opex_lambda$onCustomTransitionAnimation$9(valueAnimator);
                 break;
         }
     }

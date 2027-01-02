@@ -1673,7 +1673,7 @@ public class ChatEditTypeActivity extends BaseFragment implements NotificationCe
             if (inviteLinkBottomSheet != null) {
                 inviteLinkBottomSheet.updateColors();
             }
-    
+
         } catch (Exception e) {
             FileLog.e(e);
         }
@@ -1724,7 +1724,7 @@ public class ChatEditTypeActivity extends BaseFragment implements NotificationCe
     }
 
 
-        public /* synthetic */ void lambda$checkUserName$22(String str, TLRPC.TL_error tL_error, TLObject tLObject, TLRPC.TL_channels_checkUsername tL_channels_checkUsername) {
+        public /* synthetic */ void opex_lambda$checkUserName$22(String str, TLRPC.TL_error tL_error, TLObject tLObject, TLRPC.TL_channels_checkUsername tL_channels_checkUsername) {
         this.checkReqId = 0;
         String str2 = this.lastCheckName;
         if (str2 == null || !str2.equals(str)) {
@@ -1764,22 +1764,22 @@ public class ChatEditTypeActivity extends BaseFragment implements NotificationCe
     }
 
 
-    public /* synthetic */ void lambda$checkUserName$23(String str, TLRPC.TL_channels_checkUsername tL_channels_checkUsername, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$checkUserName$23(String str, TLRPC.TL_channels_checkUsername tL_channels_checkUsername, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new o20((BaseFragment) this, str, tL_error, tLObject, (TLObject) tL_channels_checkUsername, (byte) 10));
     }
 
 
 public static void C(org.telegram.ui.ChatEditTypeActivity p0, java.lang.String p1) {
-        p0.lambda$checkUserName$24(p1);
+        p0.opex_lambda$checkUserName$24(p1);
     }
 
 
 public static void o(org.telegram.ui.ChatEditTypeActivity p0, org.telegram.tgnet.TLRPC.TL_error p1) {
-        p0.lambda$onFragmentCreate$0(p1);
+        p0.opex_lambda$onFragmentCreate$0(p1);
     }
 
 
-    public /* synthetic */ void lambda$checkUserName$24(String str) {
+    public /* synthetic */ void opex_lambda$checkUserName$24(String str) {
         TLRPC.TL_channels_checkUsername tL_channels_checkUsername = new TLRPC.TL_channels_checkUsername();
         tL_channels_checkUsername.username = str;
         tL_channels_checkUsername.channel = getMessagesController().getInputChannel(this.chatId);
@@ -1787,7 +1787,7 @@ public static void o(org.telegram.ui.ChatEditTypeActivity p0, org.telegram.tgnet
     }
 
 
-    public /* synthetic */ void lambda$onFragmentCreate$0(TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$onFragmentCreate$0(TLRPC.TL_error tL_error) {
         boolean z = tL_error == null || !tL_error.text.equals("CHANNELS_ADMIN_PUBLIC_TOO_MUCH");
         this.canCreatePublic = z;
         if (z || !getUserConfig().isPremium()) {
@@ -1798,11 +1798,11 @@ public static void o(org.telegram.ui.ChatEditTypeActivity p0, org.telegram.tgnet
 
 
 public static void k(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL_error p1, org.telegram.ui.ChatEditTypeActivity p2, boolean p3) {
-        p2.lambda$generateLink$25(p1, p0, p3);
+        p2.opex_lambda$generateLink$25(p1, p0, p3);
     }
 
 
-    public /* synthetic */ void lambda$generateLink$25(TLRPC.TL_error tL_error, TLObject tLObject, boolean z) {
+    public /* synthetic */ void opex_lambda$generateLink$25(TLRPC.TL_error tL_error, TLObject tLObject, boolean z) {
         if (tL_error == null) {
             TLRPC.TL_chatInviteExported tL_chatInviteExported = (TLRPC.TL_chatInviteExported) tLObject;
             this.invite = tL_chatInviteExported;
@@ -1831,7 +1831,7 @@ public static void k(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL
     }
 
 
-    public /* synthetic */ void lambda$generateLink$26(boolean z, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$generateLink$26(boolean z, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new b9((Object) this, (Object) tL_error, (Object) tLObject, z, (byte) 9));
     }
 }

@@ -33,7 +33,7 @@ public final /* synthetic */ class u92 implements Utilities.Callback {
         boolean z = this.b;
         switch (b) {
             case 0:
-                ((GramWallet) obj3).lambda$getSecretPhrase$54((Utilities.Callback2) obj2, z, (GramWallet.SecretPhrase) obj);
+                ((GramWallet) obj3).opex_lambda$getSecretPhrase$54((Utilities.Callback2) obj2, z, (GramWallet.SecretPhrase) obj);
                 break;
             case 1:
                 ((db4) obj3).f((View) obj, (String) obj2, z);
@@ -43,13 +43,13 @@ public final /* synthetic */ class u92 implements Utilities.Callback {
                 ((eo4) obj3).h(z);
                 break;
             case 3:
-                ((PhotoViewer) obj3).lambda$setParentActivity$56(z, (MediaController.MediaEditState) obj2, (StickerMakerView.SegmentedObject) obj);
+                ((PhotoViewer) obj3).opex_lambda$setParentActivity$56(z, (MediaController.MediaEditState) obj2, (StickerMakerView.SegmentedObject) obj);
                 break;
             case 4:
-                SelectAnimatedEmojiDialog.lambda$search$21(z, (String) obj3, (LinkedHashSet) obj2, (Runnable) obj);
+                SelectAnimatedEmojiDialog.opex_lambda$search$21(z, (String) obj3, (LinkedHashSet) obj2, (Runnable) obj);
                 break;
             default:
-                Weather.lambda$fetch$0(z, (AlertDialog) obj3, (Utilities.Callback) obj2, (Weather.State) obj);
+                Weather.opex_lambda$fetch$0(z, (AlertDialog) obj3, (Utilities.Callback) obj2, (Weather.State) obj);
                 break;
         }
     }

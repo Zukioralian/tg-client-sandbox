@@ -19,10 +19,10 @@ public final /* synthetic */ class xs4 implements AlertDialog.OnButtonClickListe
         PassportActivity.PhoneConfirmationView phoneConfirmationView = this.b;
         switch (b) {
             case 0:
-                phoneConfirmationView.lambda$resendCode$1(alertDialog, i);
+                phoneConfirmationView.opex_lambda$resendCode$1(alertDialog, i);
                 break;
             default:
-                phoneConfirmationView.lambda$onBackPressed$8(alertDialog, i);
+                phoneConfirmationView.opex_lambda$onBackPressed$8(alertDialog, i);
                 break;
         }
     }

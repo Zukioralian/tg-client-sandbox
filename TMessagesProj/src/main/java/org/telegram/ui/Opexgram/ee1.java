@@ -42,7 +42,7 @@ public final class ee1 extends le1 implements Comparable {
         super(i, bm6Var, i2);
         int i5;
         int i6;
-        boolean z2;
+        boolean z2 = false;
         String[] I;
         int i7;
         int i8;
@@ -134,14 +134,17 @@ public final class ee1 extends le1 implements Comparable {
             I = et6.I();
             i7 = 0;
             while (true) {
-                if (i7 >= I.length) {
+                if (i7 < I.length) {
                     i8 = oe1.i(this.d, I[i7], false);
                     if (i8 <= 0) {
                         i7++;
+                    } else {
+                        break;
                     }
                 } else {
                     i8 = 0;
                     i7 = Integer.MAX_VALUE;
+                    break;
                 }
             }
             this.x = i7;
@@ -154,7 +157,10 @@ public final class ee1 extends le1 implements Comparable {
                         i9++;
                     } else {
                         i5 = i9;
+                        break;
                     }
+                } else {
+                    break;
                 }
             }
             this.H = i5;
@@ -181,17 +187,21 @@ public final class ee1 extends le1 implements Comparable {
         I = et6.I();
         i7 = 0;
         while (true) {
-            if (i7 >= I.length) {
+            if (i7 < I.length) {
+                i7++;
+            } else {
+                break;
             }
-            i7++;
         }
         this.x = i7;
         this.y = i8;
         i9 = 0;
         while (true) {
             if (i9 < gb5Var.d) {
+                i9++;
+            } else {
+                break;
             }
-            i9++;
         }
         this.H = i5;
         this.I = (i3 & 384) != 128;

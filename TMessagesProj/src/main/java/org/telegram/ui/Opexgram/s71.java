@@ -344,9 +344,9 @@ public final class s71 extends bv {
         j71 j71Var;
         boolean z3;
         long j5;
-        long j6;
-        tu4 tu4Var2;
-        long j7;
+        long j6 = 0L;
+        tu4 tu4Var2 = null;
+        long j7 = 0L;
         int i;
         long j8;
         td3 td3Var;

@@ -21,7 +21,7 @@ public final /* synthetic */ class c8 implements Runnable {
         View view = this.b;
         switch (b) {
             case 0:
-                AlertDialog.lambda$makeButtonLoading$10(view);
+                AlertDialog.opex_lambda$makeButtonLoading$10(view);
                 break;
             case 1:
                 view.callOnClick();
@@ -33,7 +33,7 @@ public final /* synthetic */ class c8 implements Runnable {
                 PaintToolsView.c(view);
                 break;
             case 4:
-                PhotoViewer.lambda$showPhotoQualityHint$178(view);
+                PhotoViewer.opex_lambda$showPhotoQualityHint$178(view);
                 break;
             case 5:
                 PhotoViewer.O1(view);
@@ -45,13 +45,13 @@ public final /* synthetic */ class c8 implements Runnable {
                 ((InputMethodManager) view.getContext().getSystemService("input_method")).showSoftInput(view, 0);
                 break;
             case 8:
-                StickersActivity.lambda$onClick$0(view);
+                StickersActivity.opex_lambda$onClick$0(view);
                 break;
             case 9:
-                StickersActivity.lambda$onClick$1(view);
+                StickersActivity.opex_lambda$onClick$1(view);
                 break;
             default:
-                StickersActivity.lambda$onClick$2(view);
+                StickersActivity.opex_lambda$onClick$2(view);
                 break;
         }
     }

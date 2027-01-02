@@ -126,7 +126,9 @@ public abstract class ub2 extends GridLayoutManager.SpanSizeLookup {
             if (i3 >= i) {
             }
         }
-    }
+
+        return 0;
+}
 
     public int getSpanSize(int i) {
         return 1;

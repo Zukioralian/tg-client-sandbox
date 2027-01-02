@@ -3083,16 +3083,16 @@ public class FilterCreateActivity extends BaseFragment {
 
 
 public static void x(org.telegram.ui.FilterCreateActivity p0, org.telegram.ui.ActionBar.AlertDialog p1, org.telegram.tgnet.TLObject p2, org.telegram.tgnet.TLRPC.TL_error p3) {
-        p0.lambda$deleteFolder$17(p1, p2, p3);
+        p0.opex_lambda$deleteFolder$17(p1, p2, p3);
     }
 
 
-    public /* synthetic */ void lambda$deleteFolder$17(AlertDialog alertDialog, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$deleteFolder$17(AlertDialog alertDialog, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new uk1(this, alertDialog, (byte) 24));
     }
 
 
-        public /* synthetic */ void lambda$onClickCreateLink$11(TLRPC.TL_error tL_error, TLObject tLObject) {
+        public /* synthetic */ void opex_lambda$onClickCreateLink$11(TLRPC.TL_error tL_error, TLObject tLObject) {
         if (processErrors(tL_error, this, BulletinFactory.of(this)) && (tLObject instanceof TL_chatlists.TL_chatlists_exportedChatlistInvite)) {
             hideNew(0);
             getMessagesController().loadRemoteFilters(true);
@@ -3107,11 +3107,11 @@ public static void x(org.telegram.ui.FilterCreateActivity p0, org.telegram.ui.Ac
 
 
 public static void y(org.telegram.ui.FilterCreateActivity p0, boolean p1, int p2) {
-        p0.lambda$onUpdate$29(p1, p2);
+        p0.opex_lambda$onUpdate$29(p1, p2);
     }
 
 
-    public /* synthetic */ void lambda$onUpdate$29(boolean z, int i) {
+    public /* synthetic */ void opex_lambda$onUpdate$29(boolean z, int i) {
         int i2;
         String formatPluralString;
         BulletinFactory of = BulletinFactory.of(this);
@@ -3127,29 +3127,29 @@ public static void y(org.telegram.ui.FilterCreateActivity p0, boolean p1, int p2
 
 
 public static void E(org.telegram.ui.FilterCreateActivity p0, org.telegram.ui.ActionBar.AlertDialog p1) {
-        p0.lambda$deleteFolder$16(p1);
+        p0.opex_lambda$deleteFolder$16(p1);
     }
 
 
 public static void p(org.telegram.ui.FilterCreateActivity p0, org.telegram.tgnet.TLObject p1) {
-        p0.lambda$loadInvites$0(p1);
+        p0.opex_lambda$loadInvites$0(p1);
     }
 
 
 public static void u(org.telegram.ui.FilterCreateActivity p0, java.lang.Runnable p1) {
-        p0.lambda$save$25(p1);
+        p0.opex_lambda$save$25(p1);
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$save$25(Runnable runnable) {
+    public /* synthetic */ void opex_lambda$save$25(Runnable runnable) {
         this.hasUserChanged = false;
         this.creatingNew = false;
         this.filter.flags = this.newFilterFlags;
         checkDoneButton(true);
-        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.dialogFiltersUpdated, new Object[0]);
+        getNotificationCenter().opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.dialogFiltersUpdated, new Object[0]);
         if (runnable != null) {
             runnable.run();
         }
@@ -3159,7 +3159,7 @@ public static void u(org.telegram.ui.FilterCreateActivity p0, java.lang.Runnable
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$loadInvites$0(TLObject tLObject) {
+    public /* synthetic */ void opex_lambda$loadInvites$0(TLObject tLObject) {
         this.loadingInvites = false;
         if (tLObject instanceof TL_chatlists.TL_chatlists_exportedInvites) {
             TL_chatlists.TL_chatlists_exportedInvites tL_chatlists_exportedInvites = (TL_chatlists.TL_chatlists_exportedInvites) tLObject;
@@ -3176,7 +3176,7 @@ public static void u(org.telegram.ui.FilterCreateActivity p0, java.lang.Runnable
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$deleteFolder$16(AlertDialog alertDialog) {
+    public /* synthetic */ void opex_lambda$deleteFolder$16(AlertDialog alertDialog) {
         if (alertDialog != null) {
             try {
                 alertDialog.dismiss();

@@ -31,6 +31,7 @@ public final class q51 extends l51 {
     }
 
     public static p41 e(m55 m55Var) {
+        try {
         JSONObject jSONObject;
         try {
             bq bqVar = m55Var.f;
@@ -101,10 +102,13 @@ public final class q51 extends l51 {
         } catch (Throwable th) {
             throw new t31("The PublicKeyCredential response json had an unexpected exception when parsing: " + th.getMessage(), (byte) 2);
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     /* JADX WARN: Multi-variable type inference failed */
     public final o55 d(o41 o41Var) {
+        try {
         wp wpVar;
         dq dqVar;
         wp wpVar2;
@@ -271,7 +275,9 @@ public final class q51 extends l51 {
             wpVar2 = wpVar;
         }
         return new o55(r55Var, u55Var, a, arrayList2, valueOf, arrayList3, dqVar, null, null, a2.a, wpVar2, null, null);
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     private static Transport a(String str) throws jn6 {
         try {

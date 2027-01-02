@@ -37,11 +37,14 @@ public abstract class s57 {
     }
 
     public static void d(sr4 sr4Var) {
+        try {
         int i = sr4Var.b;
         if (a(sr4Var)) {
             return;
         }
         sr4Var.N(i);
         throw wr4.a("Expected WEBVTT. Got " + sr4Var.n(StandardCharsets.UTF_8), null);
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 }

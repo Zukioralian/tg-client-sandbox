@@ -21,13 +21,13 @@ public final /* synthetic */ class st3 implements Runnable {
         MessagesStorage messagesStorage = this.b;
         switch (b) {
             case 0:
-                messagesStorage.lambda$cleanup$12(z);
+                messagesStorage.opex_lambda$cleanup$12(z);
                 break;
             case 1:
-                messagesStorage.lambda$getCachedPhoneBook$171(z);
+                messagesStorage.opex_lambda$getCachedPhoneBook$171(z);
                 break;
             default:
-                messagesStorage.lambda$prewarmForDeferredIndex$4(z);
+                messagesStorage.opex_lambda$prewarmForDeferredIndex$4(z);
                 break;
         }
     }

@@ -3079,7 +3079,7 @@ public class ThemeActivity extends BaseFragment implements NotificationCenter.No
     }
 
 
-        public /* synthetic */ void lambda$updateSunTime$22(String str) {
+        public /* synthetic */ void opex_lambda$updateSunTime$22(String str) {
         RecyclerListView.Holder holder;
         Theme.autoNightCityName = str;
         if (str == null) {
@@ -3097,21 +3097,21 @@ public class ThemeActivity extends BaseFragment implements NotificationCenter.No
     }
 
 
-        public /* synthetic */ void lambda$didReceivedNotification$1(DialogInterface dialogInterface) {
+        public /* synthetic */ void opex_lambda$didReceivedNotification$1(DialogInterface dialogInterface) {
         this.sharingProgressDialog = null;
         this.sharingTheme = null;
         this.sharingAccent = null;
     }
 
 
-        public /* synthetic */ void lambda$createView$8(View view) {
+        public /* synthetic */ void opex_lambda$createView$8(View view) {
         getMessagesController().setContentSettings(true);
         if (view instanceof TextCheckCell) {
             ((TextCheckCell) view).setChecked(getMessagesController().showSensitiveContent());
         }
     }
 
-    private void lambda$createView$3(int type, AtomicReference dialogRef, View view) {
+    private void opex_lambda$createView$3(int type, AtomicReference dialogRef, View view) {
         SharedConfig.setDistanceSystemType(type);
         this.updateDistance = true;
         RecyclerListView.Holder holder = (RecyclerListView.Holder) this.listView.findViewHolderForAdapterPosition(this.distanceRow);
@@ -3121,7 +3121,7 @@ public class ThemeActivity extends BaseFragment implements NotificationCenter.No
         ((android.app.Dialog) dialogRef.get()).dismiss();
     }
 
-    private void lambda$createView$4(int type, AtomicReference dialogRef, View view) {
+    private void opex_lambda$createView$4(int type, AtomicReference dialogRef, View view) {
         SharedConfig.setSearchEngineType(type);
         this.updateSearchEngine = true;
         RecyclerListView.Holder holder = (RecyclerListView.Holder) this.listView.findViewHolderForAdapterPosition(this.searchEngineRow);
@@ -3131,7 +3131,7 @@ public class ThemeActivity extends BaseFragment implements NotificationCenter.No
         ((android.app.Dialog) dialogRef.get()).dismiss();
     }
 
-    private void lambda$createView$5(AtomicReference dialogRef, View view) {
+    private void opex_lambda$createView$5(AtomicReference dialogRef, View view) {
         SharedConfig.recordViaSco = false;
         SharedConfig.saveConfig();
         this.updateRecordViaSco = true;
@@ -3142,7 +3142,7 @@ public class ThemeActivity extends BaseFragment implements NotificationCenter.No
         }
     }
 
-    private void lambda$createView$7(AtomicReference dialogRef, View view) {
+    private void opex_lambda$createView$7(AtomicReference dialogRef, View view) {
         PermissionRequest.ensurePermission(R.raw.permission_request_microphone, R.string.PermissionNoBluetoothWithHint, "android.permission.BLUETOOTH_CONNECT", new bf5(this, dialogRef, (byte) 19));
         SharedConfig.recordViaSco = true;
         SharedConfig.saveConfig();
@@ -3156,21 +3156,21 @@ public class ThemeActivity extends BaseFragment implements NotificationCenter.No
 
 
 public static void j(org.telegram.ui.ThemeActivity p0, org.telegram.ui.Opexgram.d86 p1, org.telegram.ui.ActionBar.AlertDialog p2, int p3) {
-        p0.lambda$createView$10(p1, p2, p3);
+        p0.opex_lambda$createView$10(p1, p2, p3);
     }
 
 
 public static void i(org.telegram.ui.ThemeActivity p0, android.content.Context p1, android.view.View p2, int p3, float p4, float p5) {
-        p0.lambda$createView$13(p1, p2, p3, p4, p5);
+        p0.opex_lambda$createView$13(p1, p2, p3, p4, p5);
     }
 
 
-    public /* synthetic */ void lambda$createView$10(Runnable runnable, AlertDialog alertDialog, int i) {
+    public /* synthetic */ void opex_lambda$createView$10(Runnable runnable, AlertDialog alertDialog, int i) {
         verifyAge(getContext(), this.currentAccount, new bf5(this, runnable, (byte) 20), getResourceProvider());
     }
 
 
-    public /* synthetic */ void lambda$createView$13(Context context, View view, final int i, float f, float f2) {
+    public /* synthetic */ void opex_lambda$createView$13(Context context, View view, final int i, float f, float f2) {
         int i2;
         int i3;
         final byte b = 1;
@@ -3275,7 +3275,7 @@ public static void i(org.telegram.ui.ThemeActivity p0, android.content.Context p
                     radioColorCell.setOnClickListener(new View.OnClickListener() {
                         @Override
                         public void onClick(View view2) {
-                            ThemeActivity.this.lambda$createView$3(selectedDistanceType, atomicReference, view2);
+                            ThemeActivity.this.opex_lambda$createView$3(selectedDistanceType, atomicReference, view2);
                         }
                     });
                 }
@@ -3306,7 +3306,7 @@ public static void i(org.telegram.ui.ThemeActivity p0, android.content.Context p
                     radioColorCell2.setOnClickListener(new View.OnClickListener() {
                         @Override
                         public void onClick(View view2) {
-                            ThemeActivity.this.lambda$createView$4(selectedSearchEngine, atomicReference2, view2);
+                            ThemeActivity.this.opex_lambda$createView$4(selectedSearchEngine, atomicReference2, view2);
                         }
                     });
                 }
@@ -3334,7 +3334,7 @@ public static void i(org.telegram.ui.ThemeActivity p0, android.content.Context p
                 radioColorCell3.setOnClickListener(new View.OnClickListener() {
                     @Override
                     public void onClick(View view2) {
-                        ThemeActivity.this.lambda$createView$5(atomicReference3, view2);
+                        ThemeActivity.this.opex_lambda$createView$5(atomicReference3, view2);
                     }
                 });
                 RadioColorCell radioColorCell4 = new RadioColorCell(getParentActivity());
@@ -3346,7 +3346,7 @@ public static void i(org.telegram.ui.ThemeActivity p0, android.content.Context p
                 radioColorCell4.setOnClickListener(new View.OnClickListener() {
                     @Override
                     public void onClick(View view2) {
-                        ThemeActivity.this.lambda$createView$7(atomicReference3, view2);
+                        ThemeActivity.this.opex_lambda$createView$7(atomicReference3, view2);
                     }
                 });
                 AlertDialog create3 = new AlertDialog.Builder(getParentActivity()).setTitle(LocaleController.getString(R.string.MicrophoneForVoiceMessages)).setView(m3).setNegativeButton(LocaleController.getString("Cancel", R.string.Cancel), null).create();
@@ -3494,7 +3494,7 @@ public static void i(org.telegram.ui.ThemeActivity p0, android.content.Context p
                 showDialog(new TimePickerDialog(getParentActivity(), new TimePickerDialog.OnTimeSetListener() { // from class: we6
                     @Override // android.app.TimePickerDialog.OnTimeSetListener
                     public final void onTimeSet(TimePicker timePicker, int i14, int i15) {
-                        ThemeActivity.this.lambda$createView$12(i, textSettingsCell, timePicker, i14, i15);
+                        ThemeActivity.this.opex_lambda$createView$12(i, textSettingsCell, timePicker, i14, i15);
                     }
                 }, i3, i13, true));
                 return;
@@ -3522,7 +3522,7 @@ public static void i(org.telegram.ui.ThemeActivity p0, android.content.Context p
     }
 
 
-    public /* synthetic */ void lambda$createView$12(int i, TextSettingsCell textSettingsCell, TimePicker timePicker, int i2, int i3) {
+    public /* synthetic */ void opex_lambda$createView$12(int i, TextSettingsCell textSettingsCell, TimePicker timePicker, int i2, int i3) {
         int i4 = (i2 * 60) + i3;
         if (i == this.scheduleFromRow) {
             Theme.autoNightDayStartTime = i4;

@@ -66,7 +66,7 @@ public final /* synthetic */ class d implements Utilities.Callback2 {
                 CommunityUtils.f((AlertDialog[]) obj5, (BaseFragment) obj4, this.d, (TLRPC.Chat) obj3, (ArrayList) obj, (TLRPC.TL_error) obj2);
                 break;
             case 6:
-                GiftOfferSheet.lambda$openOfferAcceptAlert$10(this.d, (BaseFragment) obj5, (Browser.Progress) obj4, (AlertDialog) obj3, (TLRPC.Updates) obj, (TLRPC.TL_error) obj2);
+                GiftOfferSheet.opex_lambda$openOfferAcceptAlert$10(this.d, (BaseFragment) obj5, (Browser.Progress) obj4, (AlertDialog) obj3, (TLRPC.Updates) obj, (TLRPC.TL_error) obj2);
                 break;
             case 7:
                 PasskeysActivity.f((ButtonWithCounterView) obj5, (Context) obj4, (BottomSheet) obj3, this.d, (TL_account.Passkey) obj, (String) obj2);
@@ -75,7 +75,7 @@ public final /* synthetic */ class d implements Utilities.Callback2 {
                 TranslateAlert2.k0((boolean[]) obj5, (ArrayList) obj4, this.d, (Utilities.Callback2) obj3, (String) obj, (Boolean) obj2);
                 break;
             default:
-                WalletActivity.lambda$createTransactionSheetContent$64((Runnable[]) obj5, (TextView[]) obj4, this.d, (Theme.ResourcesProvider) obj3, (TL_wallet.walletTransaction) obj, (String) obj2);
+                WalletActivity.opex_lambda$createTransactionSheetContent$64((Runnable[]) obj5, (TextView[]) obj4, this.d, (Theme.ResourcesProvider) obj3, (TL_wallet.walletTransaction) obj, (String) obj2);
                 break;
         }
     }

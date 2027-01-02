@@ -21,7 +21,7 @@ public final /* synthetic */ class se0 implements Runnable {
                 rLottieDrawable.restart();
                 break;
             case 1:
-                rLottieDrawable.lambda$uiRunnableGenerateCacheImpl$2();
+                rLottieDrawable.opex_lambda$uiRunnableGenerateCacheImpl$2();
                 break;
             case 2:
                 rLottieDrawable.uiRunnableNoFrameImpl();

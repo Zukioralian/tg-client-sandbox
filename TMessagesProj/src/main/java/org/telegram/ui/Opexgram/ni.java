@@ -5,8 +5,8 @@ public final class ni implements Iterator {
     public int a;
     public int b;
     public boolean c;
-    public final /* synthetic */ byte d;
-    public final /* synthetic */ Object e;
+    public /* synthetic */ byte d;
+    public /* synthetic */ Object e;
 
     /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
     public ni(qi qiVar, byte b) {

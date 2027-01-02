@@ -948,16 +948,16 @@ public class InviteContactsActivity extends BaseFragment implements Notification
 
 
 public static int g(org.telegram.messenger.ContactsController.Contact p0, org.telegram.messenger.ContactsController.Contact p1) {
-        return org.telegram.ui.InviteContactsActivity.lambda$fetchContacts$2(p0, p1);
+        return org.telegram.ui.InviteContactsActivity.opex_lambda$fetchContacts$2(p0, p1);
     }
 
 
 public static void e(org.telegram.ui.InviteContactsActivity p0, android.view.View p1) {
-        p0.lambda$createView$1(p1);
+        p0.opex_lambda$createView$1(p1);
     }
 
 
-    public static /* synthetic */ int lambda$fetchContacts$2(ContactsController.Contact contact, ContactsController.Contact contact2) {
+    public static /* synthetic */ int opex_lambda$fetchContacts$2(ContactsController.Contact contact, ContactsController.Contact contact2) {
         int i = contact.imported;
         int i2 = contact2.imported;
         if (i > i2) {
@@ -967,7 +967,7 @@ public static void e(org.telegram.ui.InviteContactsActivity p0, android.view.Vie
     }
 
 
-    public /* synthetic */ void lambda$createView$1(View view) {
+    public /* synthetic */ void opex_lambda$createView$1(View view) {
         try {
             StringBuilder sb = new StringBuilder();
             int i = 0;

@@ -21,10 +21,10 @@ public final /* synthetic */ class kb implements Runnable {
         boolean[] zArr = this.b;
         switch (b) {
             case 0:
-                AlertsCreator.lambda$showDisableSharingInfo$267(zArr, runnable);
+                AlertsCreator.opex_lambda$showDisableSharingInfo$267(zArr, runnable);
                 break;
             case 1:
-                BulletinFactory.lambda$createForwardedBulletin$6(zArr, runnable);
+                BulletinFactory.opex_lambda$createForwardedBulletin$6(zArr, runnable);
                 break;
             default:
                 FeedPromptCell.a(zArr, runnable);

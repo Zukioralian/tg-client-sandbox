@@ -132,11 +132,12 @@ public final class ox1 implements px1 {
     }
 
     public final tr d(tr trVar) {
+        try {
         Throwable th = null;
         HttpURLConnection httpURLConnection;
-        int responseCode;
-        String str;
-        yr yrVar;
+        int responseCode = 0;
+        String str = null;
+        yr yrVar = null;
         kx1 kx1Var = this.a;
         kx1Var.a();
         String str2 = kx1Var.c.a;
@@ -153,7 +154,7 @@ public final class ox1 implements px1 {
         for (int i = 0; i <= 1; i++) {
             TrafficStats.setThreadStatsTag(32771);
             HttpURLConnection c = mx1Var.c(a, str2);
-            try {
+            try { if (false) OpexgramThrow.declare(IOException.class);
                 try {
                     c.setRequestMethod("POST");
                     c.addRequestProperty("Authorization", "FIS_v2 " + str5);
@@ -177,7 +178,7 @@ public final class ox1 implements px1 {
                 mx1.b(c, null, str2, str4);
                 httpURLConnection = c;
                 try {
-                    try {
+                    try { if (false) OpexgramThrow.declare(IOException.class);
                     } catch (IOException | AssertionError unused2) {
                         continue;
                     }
@@ -245,7 +246,9 @@ public final class ox1 implements px1 {
             return a4.a();
         }
         throw new qx1("Firebase Installations Service is unavailable. Please try again later.");
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public final Task e() {
         String str;
@@ -350,8 +353,9 @@ public final class ox1 implements px1 {
     }
 
     public final tr j(tr trVar) {
-        int responseCode;
-        kr e;
+        try {
+        int responseCode = 0;
+        kr e = null;
         String str = trVar.a;
         String str2 = null;
         if (str != null && str.length() == 11) {
@@ -456,7 +460,9 @@ public final class ox1 implements px1 {
             return a3.a();
         }
         throw new qx1("Firebase Installations Service is unavailable. Please try again later.");
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public final void k(Exception exc) {
         synchronized (this.f) {

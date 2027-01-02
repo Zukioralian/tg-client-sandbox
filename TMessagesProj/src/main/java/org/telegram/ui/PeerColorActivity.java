@@ -921,9 +921,9 @@ public class PeerColorActivity extends BaseFragment implements NotificationCente
                 subtitle.setTextColor(getThemedColor(Theme.key_chat_messageLinkIn));
                 subtitle.setLinkTextColor(getThemedColor(Theme.key_chat_messageLinkIn));
             }
-        
 
-            public /* synthetic */ void lambda$new$1() {
+
+            public /* synthetic */ void opex_lambda$new$1() {
                 if (Page.this.giftTabsView == null || Page.this.tabs.size() <= 1) {
                     return;
                 }
@@ -4291,14 +4291,14 @@ public class PeerColorActivity extends BaseFragment implements NotificationCente
         }
     }
 
-    public /* synthetic */ void lambda$toggleTheme$14() {
+    public /* synthetic */ void opex_lambda$toggleTheme$14() {
         this.isDark = !this.isDark;
         updateThemeColors();
         setForceDark(this.isDark, true);
         updateColors();
     }
 
-        public /* synthetic */ void lambda$apply$11(ArrayList arrayList) {
+        public /* synthetic */ void opex_lambda$apply$11(ArrayList arrayList) {
         int size = arrayList.size();
         int i = 0;
         while (i < size) {
@@ -4308,7 +4308,7 @@ public class PeerColorActivity extends BaseFragment implements NotificationCente
         }
     }
 
-        public static /* synthetic */ void lambda$buy$7(Browser.Progress progress, Utilities.Callback callback, Boolean bool, String str) {
+        public static /* synthetic */ void opex_lambda$buy$7(Browser.Progress progress, Utilities.Callback callback, Boolean bool, String str) {
         progress.end();
         if (callback != null) {
             callback.run(bool);

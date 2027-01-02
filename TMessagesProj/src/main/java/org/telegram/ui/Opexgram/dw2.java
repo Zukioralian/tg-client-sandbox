@@ -34,7 +34,7 @@ public final class dw2 extends AbstractSet {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final boolean contains(Object obj) {
-        ew2 a;
+        ew2 a = null;
         byte b = this.a;
         fw2 fw2Var = this.b;
         switch (b) {
@@ -84,7 +84,7 @@ public final class dw2 extends AbstractSet {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final boolean remove(Object obj) {
-        ew2 a;
+        ew2 a = null;
         byte b = this.a;
         ew2 ew2Var = null;
         fw2 fw2Var = this.b;

@@ -16,8 +16,11 @@ public final class bg6 implements ij5 {
 
     @Override // ij5
     public final void b() {
+        try {
         this.a.b();
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // ij5
     public final boolean isReady() {

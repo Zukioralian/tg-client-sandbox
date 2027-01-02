@@ -4664,23 +4664,23 @@ public class NewsActivity extends BaseFragment implements MainTabsActivity.TabFr
 
 
 public static void R(org.telegram.ui.NewsActivity p0, org.telegram.tgnet.tl.TL_feed.TL_feed_setInterestCategories p1, org.telegram.tgnet.TLObject p2, org.telegram.tgnet.TLRPC.TL_error p3) {
-        p0.lambda$saveCategories$38(p1, p2, p3);
+        p0.opex_lambda$saveCategories$38(p1, p2, p3);
     }
 
 
-    public /* synthetic */ void lambda$saveCategories$38(TL_feed.TL_feed_setInterestCategories tL_feed_setInterestCategories, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$saveCategories$38(TL_feed.TL_feed_setInterestCategories tL_feed_setInterestCategories, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new b04((Object) this, (Object) tLObject, (Object) tL_feed_setInterestCategories, (byte) 1));
     }
 
 
-        public /* synthetic */ void lambda$createSearchField$70(View view, boolean z) {
+        public /* synthetic */ void opex_lambda$createSearchField$70(View view, boolean z) {
         if (z) {
             openSearch();
         }
     }
 
 
-        public /* synthetic */ void lambda$previewItem$64(Runnable runnable, View view) {
+        public /* synthetic */ void opex_lambda$previewItem$64(Runnable runnable, View view) {
         finishPreviewFragment();
         if (runnable != null) {
             runnable.run();
@@ -4689,11 +4689,11 @@ public static void R(org.telegram.ui.NewsActivity p0, org.telegram.tgnet.tl.TL_f
 
 
 public static java.lang.Boolean g(org.telegram.ui.NewsActivity p0, int p1, org.telegram.ui.Components.UItem p2, android.view.View p3, java.lang.Integer p4, java.lang.Float p5, java.lang.Float p6) {
-        return p0.lambda$createFeedList$6(p1, p2, p3, p4, p5, p6);
+        return p0.opex_lambda$createFeedList$6(p1, p2, p3, p4, p5, p6);
     }
 
 
-    public /* synthetic */ Boolean lambda$createFeedList$6(int i, UItem uItem, View view, Integer num, Float f, Float f2) {
+    public /* synthetic */ Boolean opex_lambda$createFeedList$6(int i, UItem uItem, View view, Integer num, Float f, Float f2) {
         if (view instanceof FeedAdCell) {
             showAdMenu((FeedAdCell) view);
         } else {
@@ -4711,16 +4711,16 @@ public static java.lang.Boolean g(org.telegram.ui.NewsActivity p0, int p1, org.t
 
 
 public static int I(org.telegram.ui.ActionBar.Theme.ResourcesProvider p0, boolean p1) {
-        return org.telegram.ui.NewsActivity.lambda$headerGlassColors$71(p0, p1);
+        return org.telegram.ui.NewsActivity.opex_lambda$headerGlassColors$71(p0, p1);
     }
 
 
 public static void F(org.telegram.ui.NewsActivity p0, org.telegram.tgnet.TLObject p1, org.telegram.tgnet.tl.TL_feed.TL_feed_setInterestCategories p2) {
-        p0.lambda$saveCategories$37(p1, p2);
+        p0.opex_lambda$saveCategories$37(p1, p2);
     }
 
 
-    public static /* synthetic */ int lambda$headerGlassColors$71(Theme.ResourcesProvider resourcesProvider, boolean z) {
+    public static /* synthetic */ int opex_lambda$headerGlassColors$71(Theme.ResourcesProvider resourcesProvider, boolean z) {
         boolean isEnabled = LiteMode.isEnabled(262144);
         float f = 0.85f;
         if (z) {
@@ -4734,7 +4734,7 @@ public static void F(org.telegram.ui.NewsActivity p0, org.telegram.tgnet.TLObjec
     }
 
 
-    public /* synthetic */ void lambda$saveCategories$37(TLObject tLObject, TL_feed.TL_feed_setInterestCategories tL_feed_setInterestCategories) {
+    public /* synthetic */ void opex_lambda$saveCategories$37(TLObject tLObject, TL_feed.TL_feed_setInterestCategories tL_feed_setInterestCategories) {
         FeedState[] feedStateArr;
         if (this.destroyed) {
             return;

@@ -32,6 +32,7 @@ public final class qe2 implements xs1 {
 
     @Override // xs1
     public final int read(ys1 ys1Var, zy4 zy4Var) {
+        try {
         while (true) {
             byte b = this.f;
             if (b == 0) {
@@ -118,7 +119,9 @@ public final class qe2 implements xs1 {
                 }
             }
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // xs1
     public final void release() {

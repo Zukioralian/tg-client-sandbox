@@ -7381,14 +7381,14 @@ public static void e(boolean[] p0, org.telegram.ui.Components.ButtonSpan.TextVie
 
 
 public static java.lang.Boolean f(org.telegram.messenger.Utilities.Callback0Return p0) {
-        return org.telegram.messenger.AndroidUtilities.lambda$doSafe$9(p0);
+        return org.telegram.messenger.AndroidUtilities.opex_lambda$doSafe$9(p0);
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ Boolean lambda$doSafe$9(Utilities.Callback0Return callback0Return) {
+    public static /* synthetic */ Boolean opex_lambda$doSafe$9(Utilities.Callback0Return callback0Return) {
         try {
             return (Boolean) callback0Return.run();
         } catch (Exception e) {

@@ -92,7 +92,6 @@ public final class gv7 implements Runnable {
                     kxVar.c(th2);
                     return;
                 }
-                break;
             case 1:
                 yc1 yc1Var = (yc1) this.c;
                 ArrayList arrayList = (ArrayList) this.b;

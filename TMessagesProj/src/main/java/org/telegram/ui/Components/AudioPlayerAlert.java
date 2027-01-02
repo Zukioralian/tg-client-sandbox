@@ -3857,33 +3857,33 @@ public class AudioPlayerAlert extends BottomSheet implements NotificationCenter.
     }
 
 
-    public /* synthetic */ void lambda$onSubItemClick$21(AlertDialog alertDialog, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$onSubItemClick$21(AlertDialog alertDialog, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new org.telegram.ui.Opexgram.o(this, alertDialog, tLObject, (byte) 4));
     }
 
 
-        public /* synthetic */ void lambda$saveToProfile$27() {
+        public /* synthetic */ void opex_lambda$saveToProfile$27() {
         BulletinFactory.of((FrameLayout) this.containerView, this.resourcesProvider).createErrorBulletin(LocaleController.formatString(R.string.UnknownErrorCode, "CLIENT_MESSAGE_NOT_FOUND")).show();
     }
 
 
-        public /* synthetic */ void lambda$saveToProfile$30() {
+        public /* synthetic */ void opex_lambda$saveToProfile$30() {
         BulletinFactory.of((FrameLayout) this.containerView, this.resourcesProvider).createErrorBulletin(LocaleController.formatString(R.string.UnknownErrorCode, "CLIENT_MESSAGE_NOT_FOUND")).show();
     }
 
 
-        public /* synthetic */ void lambda$onSubItemClick$18() {
+        public /* synthetic */ void opex_lambda$onSubItemClick$18() {
         MediaController.getInstance().cleanup();
         dismiss();
     }
 
 
-        public /* synthetic */ void lambda$toggleLyrics$15() {
+        public /* synthetic */ void opex_lambda$toggleLyrics$15() {
         toggleLyrics(false);
     }
 
 
-        public /* synthetic */ void lambda$new$3(float[] fArr, View view) {
+        public /* synthetic */ void opex_lambda$new$3(float[] fArr, View view) {
         float playbackSpeed = MediaController.getInstance().getPlaybackSpeed(true);
         int i = 0;
         while (true) {
@@ -3902,7 +3902,7 @@ public class AudioPlayerAlert extends BottomSheet implements NotificationCenter.
     }
 
 
-        public static /* synthetic */ void lambda$new$7(View view) {
+        public static /* synthetic */ void opex_lambda$new$7(View view) {
         if (MediaController.getInstance().isDownloadingCurrentMessage()) {
             return;
         }
@@ -3910,27 +3910,27 @@ public class AudioPlayerAlert extends BottomSheet implements NotificationCenter.
         if (MediaController.getInstance().isMessagePaused()) {
             MediaController.getInstance().playMessage(MediaController.getInstance().getPlayingMessageObject());
         } else {
-            MediaController.getInstance().lambda$startAudioAgain$6(MediaController.getInstance().getPlayingMessageObject());
+            MediaController.getInstance().opex_lambda$startAudioAgain$6(MediaController.getInstance().getPlayingMessageObject());
         }
     }
 
 
-        public /* synthetic */ void lambda$showMenuOptions$41(ItemOptions itemOptions, View view) {
+        public /* synthetic */ void opex_lambda$showMenuOptions$41(ItemOptions itemOptions, View view) {
         itemOptions.dismiss();
         onSubItemClick(6);
     }
 
-    public /* synthetic */ void lambda$new$0(im1 im1Var, float f, float f2) {
+    public /* synthetic */ void opex_lambda$new$0(im1 im1Var, float f, float f2) {
         this.seekBarView.setBufferedProgress(f / 1000.0f);
     }
 
-    public static /* synthetic */ void lambda$new$11() {
+    public static /* synthetic */ void opex_lambda$new$11() {
     }
 
-    public static /* synthetic */ void lambda$new$13() {
+    public static /* synthetic */ void opex_lambda$new$13() {
     }
 
-    public /* synthetic */ void lambda$onSubItemClick$20(AlertDialog alertDialog, TLObject tLObject) {
+    public /* synthetic */ void opex_lambda$onSubItemClick$20(AlertDialog alertDialog, TLObject tLObject) {
         alertDialog.dismiss();
         if (tLObject instanceof TLRPC.TL_messageMediaDocument) {
             TLRPC.TL_account_saveMusic tL_account_saveMusic = new TLRPC.TL_account_saveMusic();
@@ -3951,7 +3951,7 @@ public class AudioPlayerAlert extends BottomSheet implements NotificationCenter.
         }
     }
 
-    public /* synthetic */ void lambda$onSubItemClick$22(AlertDialog alertDialog, TLRPC.Document document, TLRPC.InputFile inputFile) {
+    public /* synthetic */ void opex_lambda$onSubItemClick$22(AlertDialog alertDialog, TLRPC.Document document, TLRPC.InputFile inputFile) {
         if (inputFile == null) {
             alertDialog.dismiss();
             return;
@@ -3966,7 +3966,7 @@ public class AudioPlayerAlert extends BottomSheet implements NotificationCenter.
         ConnectionsManager.getInstance(this.currentAccount).sendRequest(tL_messages_uploadMedia, new wd(this, alertDialog, (byte) 1));
     }
 
-    public /* synthetic */ void lambda$onSubItemClick$23(MessageObject messageObject) {
+    public /* synthetic */ void opex_lambda$onSubItemClick$23(MessageObject messageObject) {
         TLRPC.Document document;
         if (messageObject == null || this.savedMusicList == null || (document = messageObject.getDocument()) == null) {
             return;
@@ -3997,11 +3997,11 @@ public class AudioPlayerAlert extends BottomSheet implements NotificationCenter.
         ConnectionsManager.getInstance(this.currentAccount).sendRequest(tL_account_saveMusic, null);
     }
 
-    public /* synthetic */ void lambda$saveToMusic$57(Uri uri) {
+    public /* synthetic */ void opex_lambda$saveToMusic$57(Uri uri) {
         BulletinFactory.of((FrameLayout) this.containerView, this.resourcesProvider).createDownloadBulletin(BulletinFactory.FileType.AUDIO).show();
     }
 
-    public /* synthetic */ void lambda$saveToProfile$34(long j, boolean z, TLRPC.Document document, Runnable runnable) {
+    public /* synthetic */ void opex_lambda$saveToProfile$34(long j, boolean z, TLRPC.Document document, Runnable runnable) {
         MessagesController.getInstance(this.currentAccount).getSavedMusicIds().update(j, z);
         long clientUserId = UserConfig.getInstance(this.currentAccount).getClientUserId();
         TLRPC.UserFull userFull = MessagesController.getInstance(this.currentAccount).getUserFull(clientUserId);
@@ -4017,14 +4017,14 @@ public class AudioPlayerAlert extends BottomSheet implements NotificationCenter.
                 }
             }
             MessagesStorage.getInstance(this.currentAccount).updateUserInfo(userFull, true);
-            NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.profileMusicUpdated, Long.valueOf(clientUserId));
+            NotificationCenter.getInstance(this.currentAccount).opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.profileMusicUpdated, Long.valueOf(clientUserId));
         }
         if (runnable != null) {
             runnable.run();
         }
     }
 
-    public /* synthetic */ void lambda$toggleLyrics$16(Long l) {
+    public /* synthetic */ void opex_lambda$toggleLyrics$16(Long l) {
         MessageObject playingMessageObject = MediaController.getInstance().getPlayingMessageObject();
         if (playingMessageObject != null) {
             MediaController.getInstance().seekToProgressMs(playingMessageObject, l.longValue());
@@ -4032,13 +4032,13 @@ public class AudioPlayerAlert extends BottomSheet implements NotificationCenter.
         }
     }
 
-    public /* synthetic */ void lambda$toggleLyrics$17(m43 m43Var, ValueAnimator valueAnimator) {
+    public /* synthetic */ void opex_lambda$toggleLyrics$17(m43 m43Var, ValueAnimator valueAnimator) {
         float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
         this.lyricsShowProgress = floatValue;
         m43Var.setShowProgress(floatValue);
     }
 
-    public /* synthetic */ boolean lambda$forward$58(ArrayList arrayList, TLRPC.TL_document tL_document, MessageObject messageObject, DialogsActivity dialogsActivity, ArrayList arrayList2, CharSequence charSequence, boolean z, boolean z2, int i, int i2, TopicsFragment topicsFragment) {
+    public /* synthetic */ boolean opex_lambda$forward$58(ArrayList arrayList, TLRPC.TL_document tL_document, MessageObject messageObject, DialogsActivity dialogsActivity, ArrayList arrayList2, CharSequence charSequence, boolean z, boolean z2, int i, int i2, TopicsFragment topicsFragment) {
         if (arrayList2.size() > 1 || ((MessagesStorage.TopicKey) arrayList2.get(0)).dialogId == UserConfig.getInstance(this.currentAccount).getClientUserId() || charSequence != null || arrayList == null) {
             for (int a = 0; a < arrayList2.size(); a++) {
                 long did = ((MessagesStorage.TopicKey) arrayList2.get(a)).dialogId;
@@ -4084,39 +4084,39 @@ public class AudioPlayerAlert extends BottomSheet implements NotificationCenter.
     }
 
     public static /* synthetic */ void H0() {
-        lambda$new$13();
+        opex_lambda$new$13();
     }
 
     public static /* synthetic */ void M0() {
-        lambda$new$11();
+        opex_lambda$new$11();
     }
 
     public static /* synthetic */ void E0(AudioPlayerAlert audioPlayerAlert, AlertDialog alertDialog, TLRPC.Document document, TLRPC.InputFile inputFile) {
-        audioPlayerAlert.lambda$onSubItemClick$22(alertDialog, document, inputFile);
+        audioPlayerAlert.opex_lambda$onSubItemClick$22(alertDialog, document, inputFile);
     }
 
     public static /* synthetic */ void J0(AudioPlayerAlert audioPlayerAlert, AlertDialog alertDialog, TLObject tLObject) {
-        audioPlayerAlert.lambda$onSubItemClick$20(alertDialog, tLObject);
+        audioPlayerAlert.opex_lambda$onSubItemClick$20(alertDialog, tLObject);
     }
 
     public static /* synthetic */ void S0(AudioPlayerAlert audioPlayerAlert, long j, boolean z, TLRPC.Document document, Runnable runnable) {
-        audioPlayerAlert.lambda$saveToProfile$34(j, z, document, runnable);
+        audioPlayerAlert.opex_lambda$saveToProfile$34(j, z, document, runnable);
     }
 
     public static /* synthetic */ void k1(AudioPlayerAlert audioPlayerAlert, m43 m43Var, ValueAnimator valueAnimator) {
-        audioPlayerAlert.lambda$toggleLyrics$17(m43Var, valueAnimator);
+        audioPlayerAlert.opex_lambda$toggleLyrics$17(m43Var, valueAnimator);
     }
 
     public static /* synthetic */ void b1(AudioPlayerAlert audioPlayerAlert, im1 im1Var, float f, float f2) {
-        audioPlayerAlert.lambda$new$0(im1Var, f, f2);
+        audioPlayerAlert.opex_lambda$new$0(im1Var, f, f2);
     }
 
     public static /* synthetic */ void c1(AudioPlayerAlert audioPlayerAlert, float[] fArr, View view) {
-        audioPlayerAlert.lambda$new$3(fArr, view);
+        audioPlayerAlert.opex_lambda$new$3(fArr, view);
     }
 
     public static /* synthetic */ boolean r0(AudioPlayerAlert audioPlayerAlert, ArrayList arrayList, TLRPC.TL_document tL_document, MessageObject messageObject, DialogsActivity dialogsActivity, ArrayList arrayList2, CharSequence charSequence, boolean z, boolean z2, int i, int i2, TopicsFragment topicsFragment) {
-        return audioPlayerAlert.lambda$forward$58(arrayList, tL_document, messageObject, dialogsActivity, arrayList2, charSequence, z, z2, i, i2, topicsFragment);
+        return audioPlayerAlert.opex_lambda$forward$58(arrayList, tL_document, messageObject, dialogsActivity, arrayList2, charSequence, z, z2, i, i2, topicsFragment);
     }
 
     private void toggleLyrics(boolean z) {

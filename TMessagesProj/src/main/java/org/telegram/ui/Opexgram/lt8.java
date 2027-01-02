@@ -27,7 +27,7 @@ public abstract class lt8 {
     public static void b(ma6 ma6Var, va6 va6Var, m01 m01Var) {
         int e;
         boolean z;
-        int i;
+        int i = 0;
         long j = va6Var.b;
         if (j == -9223372036854775807L) {
             e = 0;

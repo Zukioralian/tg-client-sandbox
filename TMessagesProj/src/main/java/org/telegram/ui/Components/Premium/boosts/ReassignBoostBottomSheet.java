@@ -604,7 +604,7 @@ public class ReassignBoostBottomSheet extends BottomSheetWithRecyclerListView {
     }
 
 
-        public /* synthetic */ void lambda$new$4(TLRPC.Chat chat, View view, int i) {
+        public /* synthetic */ void opex_lambda$new$4(TLRPC.Chat chat, View view, int i) {
         if (view instanceof SelectorUserCell) {
             SelectorUserCell selectorUserCell = (SelectorUserCell) view;
             if (selectorUserCell.getBoost().cooldown_until_date > 0) {

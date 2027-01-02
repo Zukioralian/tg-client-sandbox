@@ -12,8 +12,9 @@ public abstract class og7 {
     public static final Uri a = new Uri.Builder().scheme("content").authority("com.google.android.gms.chimera").build();
 
     public static Intent a(Context context, sc9 sc9Var) {
+        try {
         Bundle bundle;
-        ContentProviderClient acquireUnstableContentProviderClient;
+        ContentProviderClient acquireUnstableContentProviderClient = null;
         String str = sc9Var.a;
         Intent intent = null;
         if (str == null) {
@@ -22,7 +23,7 @@ public abstract class og7 {
         if (sc9Var.c) {
             Bundle bundle2 = new Bundle();
             bundle2.putString("serviceActionBundleKey", str);
-            try {
+            try { if (false) OpexgramThrow.declare(RemoteException.class);
                 acquireUnstableContentProviderClient = context.getContentResolver().acquireUnstableContentProviderClient(a);
             } catch (RemoteException | IllegalArgumentException e) {
                 Log.w("ServiceBindIntentUtils", "Dynamic intent resolution failed: ".concat(e.toString()));
@@ -59,5 +60,7 @@ public abstract class og7 {
             }
         }
         return intent == null ? new Intent(str).setPackage(sc9Var.b) : intent;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 }

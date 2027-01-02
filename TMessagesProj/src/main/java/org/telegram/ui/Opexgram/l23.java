@@ -18,37 +18,37 @@ public final /* synthetic */ class l23 implements Runnable {
         LoginActivity.LoginActivitySmsView loginActivitySmsView = this.b;
         switch (b) {
             case 0:
-                loginActivitySmsView.lambda$onShow$44();
+                loginActivitySmsView.opex_lambda$onShow$44();
                 break;
             case 1:
-                loginActivitySmsView.lambda$tryHideProgress$19();
+                loginActivitySmsView.opex_lambda$tryHideProgress$19();
                 break;
             case 2:
-                loginActivitySmsView.lambda$new$0();
+                loginActivitySmsView.opex_lambda$new$0();
                 break;
             case 3:
-                loginActivitySmsView.lambda$tryShowProgress$15();
+                loginActivitySmsView.opex_lambda$tryShowProgress$15();
                 break;
             case 4:
-                loginActivitySmsView.lambda$tryShowProgress$14();
+                loginActivitySmsView.opex_lambda$tryShowProgress$14();
                 break;
             case 5:
-                loginActivitySmsView.lambda$onNextPressed$23();
+                loginActivitySmsView.opex_lambda$onNextPressed$23();
                 break;
             case 6:
-                loginActivitySmsView.lambda$tryHideProgress$18();
+                loginActivitySmsView.opex_lambda$tryHideProgress$18();
                 break;
             case 7:
-                loginActivitySmsView.lambda$shakeWrongCode$41();
+                loginActivitySmsView.opex_lambda$shakeWrongCode$41();
                 break;
             case 8:
-                loginActivitySmsView.lambda$tryHideProgress$17();
+                loginActivitySmsView.opex_lambda$tryHideProgress$17();
                 break;
             case 9:
-                loginActivitySmsView.lambda$shakeWrongCode$40();
+                loginActivitySmsView.opex_lambda$shakeWrongCode$40();
                 break;
             default:
-                loginActivitySmsView.lambda$tryHideProgress$16();
+                loginActivitySmsView.opex_lambda$tryHideProgress$16();
                 break;
         }
     }

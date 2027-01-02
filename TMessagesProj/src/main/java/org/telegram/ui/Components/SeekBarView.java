@@ -920,7 +920,7 @@ public class SeekBarView extends FrameLayout implements Theme.Colorable {
     }
 
 
-        public /* synthetic */ void lambda$onTouch$0() {
+        public /* synthetic */ void opex_lambda$onTouch$0() {
         this.pressedDelayed = false;
     }
 }

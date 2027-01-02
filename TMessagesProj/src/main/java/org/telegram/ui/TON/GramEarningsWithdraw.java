@@ -580,12 +580,12 @@ public class GramEarningsWithdraw {
     }
 
 
-        public static /* synthetic */ void lambda$loadStatus$3(Utilities.Callback2 callback2, TLObject tLObject, TLRPC.TL_error tL_error) {
+        public static /* synthetic */ void opex_lambda$loadStatus$3(Utilities.Callback2 callback2, TLObject tLObject, TLRPC.TL_error tL_error) {
         callback2.run(tLObject instanceof TLRPC.TL_payments_starsRevenueStats ? ((TLRPC.TL_payments_starsRevenueStats) tLObject).status : null, tL_error);
     }
 
 
-        public static /* synthetic */ void lambda$showAvailable$0(org.telegram.ui.Stories.recorder.ButtonWithCounterView r2, org.telegram.ui.ActionBar.BaseFragment r3, org.telegram.tgnet.TLRPC.TL_starsRevenueStatus r4, org.telegram.tgnet.TLRPC.TL_error r5) {
+        public static /* synthetic */ void opex_lambda$showAvailable$0(org.telegram.ui.Stories.recorder.ButtonWithCounterView r2, org.telegram.ui.ActionBar.BaseFragment r3, org.telegram.tgnet.TLRPC.TL_starsRevenueStatus r4, org.telegram.tgnet.TLRPC.TL_error r5) {
         /*
             r0 = 0
             r2.setLoading(r0)
@@ -632,7 +632,7 @@ public class GramEarningsWithdraw {
     }
 
 
-    public static /* synthetic */ void lambda$doWithdraw$17(int currentAccount, TLRPC.TL_error error, Utilities.Callback2 fallbackToFragment, TLRPC.InputCheckPasswordSRP password, TwoStepVerificationActivity passwordFragment, Runnable onWithdrawn, BaseFragment fragment, long amount) {
+    public static /* synthetic */ void opex_lambda$doWithdraw$17(int currentAccount, TLRPC.TL_error error, Utilities.Callback2 fallbackToFragment, TLRPC.InputCheckPasswordSRP password, TwoStepVerificationActivity passwordFragment, Runnable onWithdrawn, BaseFragment fragment, long amount) {
         withdrawing[currentAccount] = false;
         final boolean featureDisabled = error != null && ("API_WITHDRAWAL_FEATURE_DISABLED".equals(error.text) || "FEATURE_DISABLED".equals(error.text));
         if (featureDisabled && fallbackToFragment != null) {
@@ -683,7 +683,7 @@ public class GramEarningsWithdraw {
         GramWallet.getInstance(currentAccount).invalidateState();
     }
 
-    public static /* synthetic */ void lambda$doWithdraw$18(int i, Utilities.Callback2 callback2, TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP, TwoStepVerificationActivity twoStepVerificationActivity, Runnable runnable, BaseFragment baseFragment, long j, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public static /* synthetic */ void opex_lambda$doWithdraw$18(int i, Utilities.Callback2 callback2, TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP, TwoStepVerificationActivity twoStepVerificationActivity, Runnable runnable, BaseFragment baseFragment, long j, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new j10(i, tL_error, callback2, inputCheckPasswordSRP, twoStepVerificationActivity, runnable, baseFragment, j));
     }
 
@@ -695,7 +695,7 @@ public class GramEarningsWithdraw {
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$doWithdraw$14(TLRPC.TL_error tLRPC$TL_error, TLObject tLObject, TwoStepVerificationActivity twoStepVerificationActivity, BaseFragment baseFragment, long j, Utilities.Callback2 callback2, Runnable runnable, int i) {
+    public static /* synthetic */ void opex_lambda$doWithdraw$14(TLRPC.TL_error tLRPC$TL_error, TLObject tLObject, TwoStepVerificationActivity twoStepVerificationActivity, BaseFragment baseFragment, long j, Utilities.Callback2 callback2, Runnable runnable, int i) {
         if (tLRPC$TL_error != null) {
             withdrawing[i] = false;
             twoStepVerificationActivity.needHideProgress();
@@ -712,7 +712,7 @@ public class GramEarningsWithdraw {
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$loadBalance$2(Utilities.Callback2 callback2, TLRPC.TL_starsRevenueStatus tLRPC$TL_starsRevenueStatus, TLRPC.TL_error tLRPC$TL_error) {
+    public static /* synthetic */ void opex_lambda$loadBalance$2(Utilities.Callback2 callback2, TLRPC.TL_starsRevenueStatus tLRPC$TL_starsRevenueStatus, TLRPC.TL_error tLRPC$TL_error) {
         TL_stars.StarsAmount tL_stars$StarsAmount;
         callback2.run(Long.valueOf(Math.max(0L, (tLRPC$TL_starsRevenueStatus == null || (tL_stars$StarsAmount = tLRPC$TL_starsRevenueStatus.current_balance) == null || !tLRPC$TL_starsRevenueStatus.withdrawal_enabled) ? 0L : tL_stars$StarsAmount.amount)), tLRPC$TL_error);
     }
@@ -721,7 +721,7 @@ public class GramEarningsWithdraw {
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$loadAvailable$1(Utilities.Callback2 callback2, TLRPC.TL_starsRevenueStatus tLRPC$TL_starsRevenueStatus, TLRPC.TL_error tLRPC$TL_error) {
+    public static /* synthetic */ void opex_lambda$loadAvailable$1(Utilities.Callback2 callback2, TLRPC.TL_starsRevenueStatus tLRPC$TL_starsRevenueStatus, TLRPC.TL_error tLRPC$TL_error) {
         TL_stars.StarsAmount tL_stars$StarsAmount;
         callback2.run(Long.valueOf(Math.max(0L, (tLRPC$TL_starsRevenueStatus == null || (tL_stars$StarsAmount = tLRPC$TL_starsRevenueStatus.available_balance) == null || !tLRPC$TL_starsRevenueStatus.withdrawal_enabled) ? 0L : tL_stars$StarsAmount.amount)), tLRPC$TL_error);
     }

@@ -31,11 +31,11 @@ public final /* synthetic */ class rg1 implements Runnable {
         Object obj2 = this.e;
         switch (b) {
             case 0:
-                ((DialogsActivity) obj2).lambda$didSelectResult$144(this.b, this.d, this.c, (TopicsFragment) obj);
+                ((DialogsActivity) obj2).opex_lambda$didSelectResult$144(this.b, this.d, this.c, (TopicsFragment) obj);
                 break;
             case 1:
                 long j = this.d;
-                ((MessagesStorage) obj2).lambda$loadPendingTasks$21(this.b, this.c, (TLRPC.InputPeer) obj, j);
+                ((MessagesStorage) obj2).opex_lambda$loadPendingTasks$21(this.b, this.c, (TLRPC.InputPeer) obj, j);
                 break;
             default:
                 StarsController.w1((StarsController) obj2, (TLObject) obj, this.b, this.d, this.c);

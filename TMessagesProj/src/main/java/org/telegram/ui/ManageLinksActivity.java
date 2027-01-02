@@ -1784,7 +1784,7 @@ public class ManageLinksActivity extends BaseFragment implements NotificationCen
         try {
             super.onThemeColorsChanged();
             cellDelegateThemeColors();
-    
+
         } catch (Exception e) {
             FileLog.e(e);
         }
@@ -1838,7 +1838,7 @@ public class ManageLinksActivity extends BaseFragment implements NotificationCen
     }
 
 
-        public /* synthetic */ void lambda$deleteLink$13(TLRPC.TL_error tL_error, TLRPC.TL_chatInviteExported tL_chatInviteExported) {
+        public /* synthetic */ void opex_lambda$deleteLink$13(TLRPC.TL_error tL_error, TLRPC.TL_chatInviteExported tL_chatInviteExported) {
         if (tL_error == null) {
             this.linkEditActivityCallback.onLinkRemoved(tL_chatInviteExported);
         }

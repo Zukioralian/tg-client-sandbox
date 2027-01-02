@@ -32,6 +32,7 @@ public final class s11 extends zu {
 
     @Override // qy2
     public final void load() {
+        try {
         ni3 ni3Var = this.t;
         ni3Var.getClass();
         if (this.z == 0) {
@@ -82,5 +83,7 @@ public final class s11 extends zu {
             q38.a(this.n);
             throw th;
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 }

@@ -1324,10 +1324,10 @@ public class DeleteMessagesBottomSheet extends BottomSheetWithRecyclerListView {
     private int lastThemedBackgroundColor;
 
 public static void M0(org.telegram.ui.Components.DeleteMessagesBottomSheet p0, java.util.ArrayList p1, java.util.ArrayList p2, org.telegram.tgnet.TLObject p3, int p4) {
-        p0.lambda$performDelete$17(p1, p2, p3, p4);
+        p0.opex_lambda$performDelete$17(p1, p2, p3, p4);
     }
 
-    public /* synthetic */ void lambda$performDelete$17(ArrayList arrayList, ArrayList arrayList2, TLObject tLObject, int i) {
+    public /* synthetic */ void opex_lambda$performDelete$17(ArrayList arrayList, ArrayList arrayList2, TLObject tLObject, int i) {
         long dialogId = DialogObject.getDialogId(tLObject);
         int size = arrayList.size();
         int i2 = 0;
@@ -1342,7 +1342,7 @@ public static void M0(org.telegram.ui.Components.DeleteMessagesBottomSheet p0, j
         }
     }
 
-        public /* synthetic */ void lambda$updateParticipantMessageCounts$6(TLObject tLObject, TLRPC.InputPeer inputPeer, int i, int[] iArr) {
+        public /* synthetic */ void opex_lambda$updateParticipantMessageCounts$6(TLObject tLObject, TLRPC.InputPeer inputPeer, int i, int[] iArr) {
         byte b = 1;
         if (tLObject instanceof TLRPC.TL_messages_channelMessages) {
             this.participantMessageCounts[i] = ((TLRPC.TL_messages_channelMessages) tLObject).count - ((int) this.messages.stream().filter(new tf0(inputPeer, b)).count());
@@ -1356,11 +1356,11 @@ public static void M0(org.telegram.ui.Components.DeleteMessagesBottomSheet p0, j
         }
     }
 
-        public /* synthetic */ void lambda$new$1(View view) {
+        public /* synthetic */ void opex_lambda$new$1(View view) {
         proceed();
     }
 
-        public /* synthetic */ void lambda$fillItems$11(int i, UniversalAdapter universalAdapter, View view) {
+        public /* synthetic */ void opex_lambda$fillItems$11(int i, UniversalAdapter universalAdapter, View view) {
         if (allDefaultMediaBanned()) {
             new AlertDialog.Builder(getContext()).setTitle(LocaleController.getString(R.string.UserRestrictionsCantModify)).setMessage(LocaleController.getString(R.string.UserRestrictionsCantModifyDisabled)).setPositiveButton(LocaleController.getString(R.string.OK), null).create().show();
             return;
@@ -1387,21 +1387,21 @@ public static void M0(org.telegram.ui.Components.DeleteMessagesBottomSheet p0, j
 
 
 public static void I0(org.telegram.ui.Components.DeleteMessagesBottomSheet p0, int[] p1, org.telegram.tgnet.TLObject p2, int p3) {
-        p0.lambda$getTitle$4(p1, p2, p3);
+        p0.opex_lambda$getTitle$4(p1, p2, p3);
     }
 
 
-    public /* synthetic */ void lambda$getTitle$4(int[] iArr, TLObject tLObject, int i) {
+    public /* synthetic */ void opex_lambda$getTitle$4(int[] iArr, TLObject tLObject, int i) {
         iArr[0] = iArr[0] + this.participantMessageCounts[i];
     }
 
 
 public static void p0(org.telegram.tgnet.TLRPC.Bool p0, org.telegram.tgnet.TLRPC.TL_error p1) {
-        org.telegram.ui.Components.DeleteMessagesBottomSheet.lambda$performDelete$14(p0, p1);
+        org.telegram.ui.Components.DeleteMessagesBottomSheet.opex_lambda$performDelete$14(p0, p1);
     }
 
 
-    public static /* synthetic */ void lambda$performDelete$14(TLRPC.Bool bool, TLRPC.TL_error tL_error) {
+    public static /* synthetic */ void opex_lambda$performDelete$14(TLRPC.Bool bool, TLRPC.TL_error tL_error) {
     }
 
     public static boolean z0(TLRPC.InputPeer peer, org.telegram.messenger.MessageObject message) {
@@ -1417,7 +1417,7 @@ public static void p0(org.telegram.tgnet.TLRPC.Bool p0, org.telegram.tgnet.TLRPC
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ boolean lambda$performDelete$20(TLObject tLObject, MessageObject messageObject) {
+    public static /* synthetic */ boolean opex_lambda$performDelete$20(TLObject tLObject, MessageObject messageObject) {
         return tLObject instanceof TLRPC.User ? messageObject.messageOwner.from_id.user_id == ((TLRPC.User) tLObject).id : (tLObject instanceof TLRPC.Chat) && messageObject.messageOwner.from_id.user_id == ((TLRPC.Chat) tLObject).id;
     }
 }

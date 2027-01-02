@@ -45,7 +45,7 @@ public final class RenderSynchronizer {
     }
 
     public static void a(RenderSynchronizer renderSynchronizer) {
-        renderSynchronizer.lambda$registerListener$1();
+        renderSynchronizer.opex_lambda$registerListener$1();
     }
 
     public static void b(RenderSynchronizer renderSynchronizer, long j) {
@@ -53,7 +53,7 @@ public final class RenderSynchronizer {
     }
 
     public static void c(RenderSynchronizer renderSynchronizer) {
-        renderSynchronizer.lambda$new$0();
+        renderSynchronizer.opex_lambda$new$0();
     }
 
     private void closeRenderWindow() {
@@ -65,11 +65,11 @@ public final class RenderSynchronizer {
         }
     }
 
-    private void lambda$new$0() {
+    private void opex_lambda$new$0() {
         this.choreographer = Choreographer.getInstance();
     }
 
-    private void lambda$registerListener$1() {
+    private void opex_lambda$registerListener$1() {
         this.choreographer.postFrameCallback(new m32(this, (byte) 4));
     }
 

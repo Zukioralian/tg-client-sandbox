@@ -131,7 +131,7 @@ public final /* synthetic */ class g implements Utilities.Callback2 {
                 ((ChatAttachAlertAudioLayout) obj3).fillItems((ArrayList) obj, (UniversalAdapter) obj2);
                 break;
             case 25:
-                ((ChatAttachAlertPhotoLayout) obj3).lambda$onMenuItemClick$29((Long) obj, (Runnable) obj2);
+                ((ChatAttachAlertPhotoLayout) obj3).opex_lambda$onMenuItemClick$29((Long) obj, (Runnable) obj2);
                 break;
             case 26:
                 ChatAttachAlertRichLayout.l((String) obj, (String[]) obj3, (Utilities.Callback2) obj2);
@@ -222,9 +222,12 @@ public final /* synthetic */ class g implements Utilities.Callback2 {
                                                             if (aq0.j[i10] == i9) {
                                                                 mo0Var2.r = i10;
                                                                 mo0Var2.s = 0;
+                                                                break;
                                                             } else {
                                                                 i10++;
                                                             }
+                                                        } else {
+                                                            break;
                                                         }
                                                     }
                                                     mo0Var2.e.update(true);

@@ -34,7 +34,7 @@ public final /* synthetic */ class sq0 implements Utilities.Callback {
         Object obj4 = this.e;
         switch (b) {
             case 0:
-                ChatNotificationsPopupWrapper.lambda$addAsItemOptions$12((ItemOptions) obj4, this.b, this.c, this.d, (BaseFragment) obj3, (Theme.ResourcesProvider) obj2, (Integer) obj);
+                ChatNotificationsPopupWrapper.opex_lambda$addAsItemOptions$12((ItemOptions) obj4, this.b, this.c, this.d, (BaseFragment) obj3, (Theme.ResourcesProvider) obj2, (Integer) obj);
                 break;
             default:
                 OnchainGiftSale.E((TL_stars.TL_starGiftUnique) obj4, (String) obj3, (Runnable) obj2, this.b, this.c, this.d, (Boolean) obj);

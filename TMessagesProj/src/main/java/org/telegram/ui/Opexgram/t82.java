@@ -12,7 +12,7 @@ public final class t82 {
     }
 
     public final void a(int i) {
-        try {
+        try { if (false) OpexgramThrow.declare(RemoteException.class);
             uf8 uf8Var = this.a;
             Parcel p = uf8Var.p();
             p.writeInt(i);

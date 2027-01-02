@@ -4864,7 +4864,7 @@ public class LocaleController {
 
 
     public static void notifyInterfaceReload() {
-        NotificationCenter.getGlobalInstance().lambda$postNotificationNameOnUIThread$1(NotificationCenter.reloadInterface, new Object[0]);
+        NotificationCenter.getGlobalInstance().opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.reloadInterface, new Object[0]);
     }
 
 
@@ -4965,7 +4965,7 @@ public static void d(org.telegram.messenger.LocaleController p0, org.telegram.tg
             i4++;
         }
         saveOtherLanguages();
-        NotificationCenter.getGlobalInstance().lambda$postNotificationNameOnUIThread$1(NotificationCenter.suggestedLangpack, new Object[0]);
+        NotificationCenter.getGlobalInstance().opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.suggestedLangpack, new Object[0]);
         if (z) {
             applyLanguage(this.currentLocaleInfo, true, false, i);
         }

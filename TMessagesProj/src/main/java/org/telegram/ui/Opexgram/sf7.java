@@ -32,7 +32,9 @@ public final class sf7 extends ug7 {
         obj2 = null;
         if (obj2 != null) {
         }
-    }
+
+        return null;
+}
 
     @Override // java.util.Map
     public final int size() {

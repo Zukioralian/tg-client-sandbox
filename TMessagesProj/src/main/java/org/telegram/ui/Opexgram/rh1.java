@@ -88,7 +88,7 @@ public final /* synthetic */ class rh1 implements Runnable {
                 });
                 break;
             case 3:
-                ((MessagesController) obj3).lambda$startShortPoll$351((TLRPC.Chat) obj2, z, i, (n01) obj);
+                ((MessagesController) obj3).opex_lambda$startShortPoll$351((TLRPC.Chat) obj2, z, i, (n01) obj);
                 break;
             case 4:
                 ej4 ej4Var = (ej4) obj3;
@@ -123,7 +123,7 @@ public final /* synthetic */ class rh1 implements Runnable {
                 Painting.m((Painting) obj3, (Path) obj2, i, z, (Runnable) obj);
                 break;
             case 6:
-                ((SendMessagesHelper) obj3).lambda$performSendDelayedMessage$52((TLObject) obj, (SendMessagesHelper.DelayedMessage) obj2, z, i);
+                ((SendMessagesHelper) obj3).opex_lambda$performSendDelayedMessage$52((TLObject) obj, (SendMessagesHelper.DelayedMessage) obj2, z, i);
                 break;
             case 7:
                 StarsController.GiftsList.e((StarsController.GiftsList) obj3, (int[]) obj2, (TLObject) obj, i, z);

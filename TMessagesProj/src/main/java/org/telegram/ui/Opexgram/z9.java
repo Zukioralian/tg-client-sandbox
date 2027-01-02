@@ -36,10 +36,10 @@ public final /* synthetic */ class z9 implements DialogInterface.OnDismissListen
         Object obj3 = this.b;
         switch (b) {
             case 0:
-                AlertsCreator.lambda$createSimpleTextInputAlert$16((AlertsCreator.ThemedCursorEditText) obj3, (BaseFragment) obj2, (Activity) obj, dialogInterface);
+                AlertsCreator.opex_lambda$createSimpleTextInputAlert$16((AlertsCreator.ThemedCursorEditText) obj3, (BaseFragment) obj2, (Activity) obj, dialogInterface);
                 break;
             case 1:
-                AlertsCreator.lambda$createTimePickerDialog$115((Utilities.Callback) obj3, (NumberPicker) obj2, (NumberPicker) obj, dialogInterface);
+                AlertsCreator.opex_lambda$createTimePickerDialog$115((Utilities.Callback) obj3, (NumberPicker) obj2, (NumberPicker) obj, dialogInterface);
                 break;
             case 2:
                 AuctionBidSheet.n0((EditTextCaption) obj3, (BaseFragment) obj2, (Activity) obj, dialogInterface);
@@ -48,7 +48,7 @@ public final /* synthetic */ class z9 implements DialogInterface.OnDismissListen
                 BotLocation.g((BotLocation) obj3, (boolean[]) obj2, (Utilities.Callback2) obj, dialogInterface);
                 break;
             case 4:
-                ((ChatActivityEnterView) obj3).lambda$onSendLongClick$51((AiAlways.SendFx) obj2, (ChatActivityEnterView.SendButton) obj, dialogInterface);
+                ((ChatActivityEnterView) obj3).opex_lambda$onSendLongClick$51((AiAlways.SendFx) obj2, (ChatActivityEnterView.SendButton) obj, dialogInterface);
                 break;
             case 5:
                 LoginActivity.PhoneView.o((LoginActivity.PhoneView) obj3, (AlertDialog) obj2, (boolean[]) obj, dialogInterface);

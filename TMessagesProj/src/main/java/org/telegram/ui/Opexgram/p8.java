@@ -22,22 +22,22 @@ public final /* synthetic */ class p8 implements AlertDialog.OnButtonClickListen
         Runnable runnable = this.b;
         switch (b) {
             case 0:
-                AlertsCreator.lambda$createBotLaunchAlert$53(runnable, alertDialog, i);
+                AlertsCreator.opex_lambda$createBotLaunchAlert$53(runnable, alertDialog, i);
                 break;
             case 3:
-                AlertsCreator.lambda$createImportDialogAlert$51(runnable, alertDialog, i);
+                AlertsCreator.opex_lambda$createImportDialogAlert$51(runnable, alertDialog, i);
                 break;
             case 4:
-                AlertsCreator.lambda$showBanGroupCreatorFromCommunityConfirmAlert$32(runnable, alertDialog, i);
+                AlertsCreator.opex_lambda$showBanGroupCreatorFromCommunityConfirmAlert$32(runnable, alertDialog, i);
                 break;
             case Instance.NET_TYPE_ETHERNET /* 7 */:
-                AlertsCreator.lambda$showAddLinkToPoll$21(runnable, alertDialog, i);
+                AlertsCreator.opex_lambda$showAddLinkToPoll$21(runnable, alertDialog, i);
                 break;
             case 8:
-                AlertsCreator.lambda$createSimpleAlert$12(runnable, alertDialog, i);
+                AlertsCreator.opex_lambda$createSimpleAlert$12(runnable, alertDialog, i);
                 break;
             case Instance.NET_TYPE_OTHER_LOW_SPEED /* 9 */:
-                AlertsCreator.lambda$createSimpleConfirmAlert$30(runnable, alertDialog, i);
+                AlertsCreator.opex_lambda$createSimpleConfirmAlert$30(runnable, alertDialog, i);
                 break;
             case 10:
                 AuctionJoinSheet.o0(runnable, alertDialog, i);

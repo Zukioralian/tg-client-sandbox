@@ -57,6 +57,7 @@ public final class ny implements xs1 {
 
     @Override // xs1
     public final int read(ys1 ys1Var, zy4 zy4Var) {
+        try {
         byte b = this.a;
         Object obj = this.b;
         switch (b) {
@@ -70,7 +71,9 @@ public final class ny implements xs1 {
                 break;
         }
         return ((zv5) obj).read(ys1Var, zy4Var);
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // xs1
     public final void release() {

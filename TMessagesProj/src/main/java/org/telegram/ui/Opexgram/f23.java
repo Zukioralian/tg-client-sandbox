@@ -16,10 +16,10 @@ public final class f23 implements AlertDialog.OnButtonClickListener {
     public final void onClick(AlertDialog alertDialog, int i) {
         switch (this.a) {
             case 0:
-                this.b.lambda$new$2(alertDialog, i);
+                this.b.opex_lambda$new$2(alertDialog, i);
                 break;
             default:
-                this.b.lambda$new$3(alertDialog, i);
+                this.b.opex_lambda$new$3(alertDialog, i);
                 break;
         }
     }

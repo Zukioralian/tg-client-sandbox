@@ -85,7 +85,7 @@ public final class oy5 implements wa6 {
         sr4 sr4Var;
         wl1 wl1Var;
         long j;
-        int parseInt;
+        int parseInt = 0;
         long c;
         float f;
         float f2;

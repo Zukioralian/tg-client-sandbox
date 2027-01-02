@@ -30,7 +30,7 @@ public abstract class hg7 {
     }
 
     public static dh7 b(Context context) throws ew3 {
-        try {
+        try { if (false) OpexgramThrow.declare(km1.class);
             IBinder b = mm1.c(context, mm1.b, "com.google.android.gms.cast.framework.dynamite").b("com.google.android.gms.cast.framework.internal.CastDynamiteModuleImpl");
             if (b == null) {
                 return null;

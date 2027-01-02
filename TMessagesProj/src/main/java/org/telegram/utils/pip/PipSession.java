@@ -234,11 +234,11 @@ public final class PipSession {
 
 
 public static void a(org.telegram.utils.pip.PipSession p0) {
-        p0.lambda$expand$0();
+        p0.opex_lambda$expand$0();
     }
 
 
-    public /* synthetic */ void lambda$expand$0() {
+    public /* synthetic */ void opex_lambda$expand$0() {
         if (this.state == 1) {
             this.content.onExpandRequested();
         }

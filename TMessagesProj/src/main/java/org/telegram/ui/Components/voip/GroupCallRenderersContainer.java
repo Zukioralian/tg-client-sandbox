@@ -1547,16 +1547,16 @@ public class GroupCallRenderersContainer extends FrameLayout {
 
 
 public static void e(org.telegram.ui.Components.voip.GroupCallRenderersContainer p0, org.telegram.ui.GroupCallActivity p1, android.view.View p2) {
-        p0.lambda$new$2(p1, p2);
+        p0.opex_lambda$new$2(p1, p2);
     }
 
 
-    public /* synthetic */ void lambda$new$2(GroupCallActivity groupCallActivity, View view) {
+    public /* synthetic */ void opex_lambda$new$2(GroupCallActivity groupCallActivity, View view) {
         if (isRtmpStream()) {
             RtmpStreamPipContent.openFloating(groupCallActivity.getParentActivity());
         } else {
             GroupCallPip.clearForce();
-            groupCallActivity.lambda$new$0();
+            groupCallActivity.opex_lambda$new$0();
         }
     }
 }

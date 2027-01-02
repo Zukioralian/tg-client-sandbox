@@ -568,13 +568,13 @@ public class RtcLivePlayer extends LivePlayer implements AudioManager.OnAudioFoc
     }
 
 
-        public /* synthetic */ void lambda$setWatchedEndpoint$11(String str) {
+        public /* synthetic */ void opex_lambda$setWatchedEndpoint$11(String str) {
         this.watchedEndpoint = str;
         updateBroadcastVideoRequests();
     }
 
 
-        public /* synthetic */ void lambda$startBroadcastListenerSession$9(NativeInstance nativeInstance) {
+        public /* synthetic */ void opex_lambda$startBroadcastListenerSession$9(NativeInstance nativeInstance) {
         if (this.destroyed || this.instance != nativeInstance) {
             return;
         }
@@ -585,11 +585,11 @@ public class RtcLivePlayer extends LivePlayer implements AudioManager.OnAudioFoc
 
 
 public static void t(org.telegram.ui.Stories.RtcLivePlayer p0, org.telegram.tgnet.TLObject p1, org.telegram.tgnet.TLRPC.TL_error p2) {
-        p0.lambda$onJoined$2(p1, p2);
+        p0.opex_lambda$onJoined$2(p1, p2);
     }
 
 
-    public /* synthetic */ void lambda$onJoined$2(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$onJoined$2(TLObject tLObject, TLRPC.TL_error tL_error) {
         TLRPC.TL_groupCallParticipantVideo tL_groupCallParticipantVideo;
         if (tLObject instanceof TL_phone.groupCall) {
             TL_phone.groupCall groupcall = (TL_phone.groupCall) tLObject;
@@ -621,19 +621,19 @@ public static void t(org.telegram.ui.Stories.RtcLivePlayer p0, org.telegram.tgne
 
 
 public static void q(int[] p0, float[] p1, boolean[] p2) {
-        org.telegram.ui.Stories.RtcLivePlayer.lambda$init$4(p0, p1, p2);
+        org.telegram.ui.Stories.RtcLivePlayer.opex_lambda$init$4(p0, p1, p2);
     }
 
 
 public static void y(org.telegram.ui.Stories.RtcLivePlayer p0, org.telegram.messenger.voip.NativeInstance p1, boolean p2, boolean p3) {
-        p0.lambda$init$7(p1, p2, p3);
+        p0.opex_lambda$init$7(p1, p2, p3);
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$init$7(NativeInstance nativeInstance, boolean z, boolean z2) {
+    public /* synthetic */ void opex_lambda$init$7(NativeInstance nativeInstance, boolean z, boolean z2) {
         if (((LivePlayer) this).destroyed || this.instance != nativeInstance || z || ((LivePlayer) this).isRtmpStream) {
             return;
         }
@@ -648,6 +648,6 @@ public static void y(org.telegram.ui.Stories.RtcLivePlayer p0, org.telegram.mess
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$init$4(int[] iArr, float[] fArr, boolean[] zArr) {
+    public static /* synthetic */ void opex_lambda$init$4(int[] iArr, float[] fArr, boolean[] zArr) {
     }
 }

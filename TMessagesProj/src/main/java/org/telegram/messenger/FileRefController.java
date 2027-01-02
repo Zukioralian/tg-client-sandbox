@@ -2381,38 +2381,38 @@ public class FileRefController extends BaseController {
     }
 
 
-        public static /* synthetic */ void lambda$onUpdateObjectReference$38(TLObject tLObject, TLRPC.TL_error tL_error) {
+        public static /* synthetic */ void opex_lambda$onUpdateObjectReference$38(TLObject tLObject, TLRPC.TL_error tL_error) {
     }
 
 
-        public static /* synthetic */ void lambda$onUpdateObjectReference$39(TLObject tLObject, TLRPC.TL_error tL_error) {
+        public static /* synthetic */ void opex_lambda$onUpdateObjectReference$39(TLObject tLObject, TLRPC.TL_error tL_error) {
     }
 
 
-        public /* synthetic */ void lambda$onRequestComplete$51(TLRPC.TL_messages_stickerSet tL_messages_stickerSet) {
+        public /* synthetic */ void opex_lambda$onRequestComplete$51(TLRPC.TL_messages_stickerSet tL_messages_stickerSet) {
         getMediaDataController().replaceStickerSet(tL_messages_stickerSet);
     }
 
 
-        public static /* synthetic */ void lambda$onUpdateObjectReference$40(TLObject tLObject, TLRPC.TL_error tL_error) {
+        public static /* synthetic */ void opex_lambda$onUpdateObjectReference$40(TLObject tLObject, TLRPC.TL_error tL_error) {
     }
 
 
-        public static /* synthetic */ void lambda$onUpdateObjectReference$41(TLObject tLObject, TLRPC.TL_error tL_error) {
+        public static /* synthetic */ void opex_lambda$onUpdateObjectReference$41(TLObject tLObject, TLRPC.TL_error tL_error) {
     }
 
 
-        public /* synthetic */ void lambda$onRequestComplete$48(TLRPC.User user) {
+        public /* synthetic */ void opex_lambda$onRequestComplete$48(TLRPC.User user) {
         getMessagesController().putUser(user, false);
     }
 
 
 public static void s(org.telegram.messenger.FileRefController p0, java.lang.String p1, java.lang.String p2, org.telegram.ui.Stories.StoriesController.BotPreview p3) {
-        p0.lambda$requestReferenceFromServer$0(p1, p2, p3);
+        p0.opex_lambda$requestReferenceFromServer$0(p1, p2, p3);
     }
 
 
-    public /* synthetic */ void lambda$requestReferenceFromServer$0(String str, String str2, StoriesController.BotPreview botPreview) {
+    public /* synthetic */ void opex_lambda$requestReferenceFromServer$0(String str, String str2, StoriesController.BotPreview botPreview) {
         onRequestComplete(str, str2, botPreview, null, true, false);
     }
 }

@@ -19,10 +19,10 @@ public final /* synthetic */ class j0 implements View.OnClickListener {
     public final void onClick(View view) {
         switch (this.a) {
             case 0:
-                AIEditorAlert.Tabs.lambda$addTab$0(this.b, this.c, view);
+                AIEditorAlert.Tabs.opex_lambda$addTab$0(this.b, this.c, view);
                 break;
             default:
-                AIEditorAlert.Tabs.lambda$addTab$1(this.b, this.c, view);
+                AIEditorAlert.Tabs.opex_lambda$addTab$1(this.b, this.c, view);
                 break;
         }
     }

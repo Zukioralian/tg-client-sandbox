@@ -4797,7 +4797,7 @@ public class StarsController {
         payAfterConfirmed(str, chatInvite, new m16(zArr2, callback2, callback));
     }
 
-        public void lambda$buyGift$48(List list, Utilities.Callback2 callback2, TLRPC.TL_inputStorePaymentStarsGift tL_inputStorePaymentStarsGift, TL_stars.TL_starsGiftOption tL_starsGiftOption, kw kwVar, Activity activity) {
+        public void opex_lambda$buyGift$48(List list, Utilities.Callback2 callback2, TLRPC.TL_inputStorePaymentStarsGift tL_inputStorePaymentStarsGift, TL_stars.TL_starsGiftOption tL_starsGiftOption, kw kwVar, Activity activity) {
         if (list.isEmpty()) {
             AndroidUtilities.runOnUIThread(new b70(callback2, (byte) 6));
             return;
@@ -4857,7 +4857,7 @@ public class StarsController {
     }
 
     private void dispatchUpdateMediaPricej1(TLObject tLObject) {
-        MessagesController.getInstance(this.currentAccount).lambda$processUpdates$396((TLRPC.Updates) tLObject, false);
+        MessagesController.getInstance(this.currentAccount).opex_lambda$processUpdates$396((TLRPC.Updates) tLObject, false);
     }
 
     public static void K0(StarsController owner, TLObject tLObject, Runnable runnable) {
@@ -4921,13 +4921,13 @@ public class StarsController {
         this.balanceLoading = false;
         this.balanceLoaded = true;
         if (z3) {
-            NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.starBalanceUpdated, new Object[0]);
+            NotificationCenter.getInstance(this.currentAccount).opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.starBalanceUpdated, new Object[0]);
         }
         if (z) {
-            NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.starTransactionsLoaded, new Object[0]);
+            NotificationCenter.getInstance(this.currentAccount).opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.starTransactionsLoaded, new Object[0]);
         }
         if (z2) {
-            NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.starSubscriptionsLoaded, new Object[0]);
+            NotificationCenter.getInstance(this.currentAccount).opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.starSubscriptionsLoaded, new Object[0]);
         }
         if (runnable != null) {
             runnable.run();
@@ -4951,7 +4951,7 @@ public class StarsController {
             zArr[i] = z;
             this.offset[i] = z ? null : starsStatus.next_offset;
             updateBalance(starsStatus.balance);
-            NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.starTransactionsLoaded, new Object[0]);
+            NotificationCenter.getInstance(this.currentAccount).opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.starTransactionsLoaded, new Object[0]);
         }
     }
 
@@ -4974,7 +4974,7 @@ public class StarsController {
         this.giftsHash = num.intValue();
         this.giftsRemoteTime = l.longValue();
         this.giftsLoading = false;
-        NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.starGiftsLoaded, new Object[0]);
+        NotificationCenter.getInstance(this.currentAccount).opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.starGiftsLoaded, new Object[0]);
         loadStarGifts();
     }
 
@@ -5142,12 +5142,12 @@ public static void X(org.telegram.ui.Stars.StarsController p0, boolean p1, int p
     }
 
 
-    public static /* synthetic */ void lambda$buyGift$47(n15 n15Var, kw kwVar, Utilities.Callback2 callback2, Activity activity, TLRPC.TL_inputStorePaymentStarsGift tL_inputStorePaymentStarsGift, List list, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public static /* synthetic */ void opex_lambda$buyGift$47(n15 n15Var, kw kwVar, Utilities.Callback2 callback2, Activity activity, TLRPC.TL_inputStorePaymentStarsGift tL_inputStorePaymentStarsGift, List list, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new tz(tLObject, n15Var, kwVar, callback2, activity, (TLRPC.InputStorePaymentPurpose) tL_inputStorePaymentStarsGift, list, tL_error, (byte) 8));
     }
 
 
-    public static /* synthetic */ void lambda$buyGiveaway$60(n15 n15Var, kw kwVar, Utilities.Callback2 callback2, Activity activity, TLRPC.TL_inputStorePaymentStarsGiveaway tL_inputStorePaymentStarsGiveaway, List list, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public static /* synthetic */ void opex_lambda$buyGiveaway$60(n15 n15Var, kw kwVar, Utilities.Callback2 callback2, Activity activity, TLRPC.TL_inputStorePaymentStarsGiveaway tL_inputStorePaymentStarsGiveaway, List list, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new tz(tLObject, n15Var, kwVar, callback2, activity, (TLRPC.InputStorePaymentPurpose) tL_inputStorePaymentStarsGiveaway, list, tL_error, (byte) 9));
     }
 
@@ -5281,7 +5281,7 @@ public static void e1(org.telegram.ui.ProfileActivity p0, org.telegram.tgnet.tl.
     }
 
 
-    public static void lambda$buyGiveaway$59(TLObject tLObject, n15 n15Var, kw kwVar, Utilities.Callback2 callback2, Activity activity, TLRPC.TL_inputStorePaymentStarsGiveaway tL_inputStorePaymentStarsGiveaway, List list, TLRPC.TL_error tL_error) {
+    public static void opex_lambda$buyGiveaway$59(TLObject tLObject, n15 n15Var, kw kwVar, Utilities.Callback2 callback2, Activity activity, TLRPC.TL_inputStorePaymentStarsGiveaway tL_inputStorePaymentStarsGiveaway, List list, TLRPC.TL_error tL_error) {
         if (tLObject instanceof TLRPC.TL_boolTrue) {
             BillingController.getInstance().addResultListener(n15Var.c, new y16(kwVar, callback2, (byte) 1));
             BillingController.getInstance().setOnCanceled(new b70(callback2, (byte) 4));
@@ -5311,7 +5311,7 @@ public static void e1(org.telegram.ui.ProfileActivity p0, org.telegram.tgnet.tl.
     }
 
 
-    public static void lambda$buyGift$46(TLObject tLObject, n15 n15Var, kw kwVar, Utilities.Callback2 callback2, Activity activity, TLRPC.TL_inputStorePaymentStarsGift tL_inputStorePaymentStarsGift, List list, TLRPC.TL_error tL_error) {
+    public static void opex_lambda$buyGift$46(TLObject tLObject, n15 n15Var, kw kwVar, Utilities.Callback2 callback2, Activity activity, TLRPC.TL_inputStorePaymentStarsGift tL_inputStorePaymentStarsGift, List list, TLRPC.TL_error tL_error) {
         if (tLObject instanceof TLRPC.TL_boolTrue) {
             BillingController.getInstance().addResultListener(n15Var.c, new y16(kwVar, callback2, (byte) 0));
             BillingController.getInstance().setOnCanceled(new b70(callback2, (byte) 10));
@@ -5351,7 +5351,7 @@ public static void e1(org.telegram.ui.ProfileActivity p0, org.telegram.tgnet.tl.
             MessagesController.getNotificationsSettings(this.currentAccount).edit().putLong(x93.h(j2, "dialog_bar_paying_"), 0L).apply();
             MessagesController.getInstance(this.currentAccount).loadPeerSettings(MessagesController.getInstance(this.currentAccount).getUser(Long.valueOf(j2)), MessagesController.getInstance(this.currentAccount).getChat(Long.valueOf(-j2)), true);
             ContactsController.getInstance(this.currentAccount).loadPrivacySettings(true);
-            NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.messagesFeeUpdated, Long.valueOf(j2));
+            NotificationCenter.getInstance(this.currentAccount).opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.messagesFeeUpdated, Long.valueOf(j2));
         }
     }
 
@@ -5367,19 +5367,19 @@ public static void e1(org.telegram.ui.ProfileActivity p0, org.telegram.tgnet.tl.
 
 
 public static void E1(org.telegram.messenger.Utilities.Callback2 p0, org.telegram.tgnet.TLRPC.TL_inputStorePaymentStarsTopup p1, org.telegram.tgnet.tl.TL_stars.TL_starsTopupOption p2, android.app.Activity p3, org.telegram.ui.Opexgram.kw p4, java.util.List p5) {
-        org.telegram.ui.Stars.StarsController.lambda$buy$36(p0, p1, p2, p3, p4, p5);
+        org.telegram.ui.Stars.StarsController.opex_lambda$buy$36(p0, p1, p2, p3, p4, p5);
     }
 
 
 public static void d(org.telegram.ui.Stars.StarsController p0, boolean p1, java.util.HashSet p2) {
-        p0.lambda$beforeSendingMessage$151(p1, p2);
+        p0.opex_lambda$beforeSendingMessage$151(p1, p2);
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static void lambda$buyGiveaway$56(kw kwVar, Utilities.Callback2 callback2, kw kwVar2) {
+    public static void opex_lambda$buyGiveaway$56(kw kwVar, Utilities.Callback2 callback2, kw kwVar2) {
         int i = kwVar.a;
         boolean z = i == 0;
         AndroidUtilities.runOnUIThread(new o16(callback2, z, z ? null : BillingController.getResponseCodeString(i), (byte) 2));
@@ -5389,7 +5389,7 @@ public static void d(org.telegram.ui.Stars.StarsController p0, boolean p1, java.
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static void lambda$buyGift$43(kw kwVar, Utilities.Callback2 callback2, kw kwVar2) {
+    public static void opex_lambda$buyGift$43(kw kwVar, Utilities.Callback2 callback2, kw kwVar2) {
         int i = kwVar.a;
         boolean z = i == 0;
         AndroidUtilities.runOnUIThread(new o16(callback2, z, z ? null : BillingController.getResponseCodeString(i), (byte) 1));
@@ -5399,7 +5399,7 @@ public static void d(org.telegram.ui.Stars.StarsController p0, boolean p1, java.
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$buyPremiumGift$116(boolean[] zArr, long j, Object obj, TLRPC.TL_textWithEntities tL_textWithEntities, Utilities.Callback2 callback2) {
+    public /* synthetic */ void opex_lambda$buyPremiumGift$116(boolean[] zArr, long j, Object obj, TLRPC.TL_textWithEntities tL_textWithEntities, Utilities.Callback2 callback2) {
         zArr[0] = true;
         buyPremiumGift(j, obj, tL_textWithEntities, callback2);
     }
@@ -5408,7 +5408,7 @@ public static void d(org.telegram.ui.Stars.StarsController p0, boolean p1, java.
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$beforeSendingMessage$151(boolean z, HashSet hashSet) {
+    public /* synthetic */ void opex_lambda$beforeSendingMessage$151(boolean z, HashSet hashSet) {
         if (z) {
             SendMessagesHelper.getInstance(this.currentAccount).cancelSendingMessage(new ArrayList(hashSet));
         }
@@ -5418,7 +5418,7 @@ public static void d(org.telegram.ui.Stars.StarsController p0, boolean p1, java.
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$buy$36(Utilities.Callback2 callback2, TLRPC.TL_inputStorePaymentStarsTopup tLRPC$TL_inputStorePaymentStarsTopup, TL_stars.TL_starsTopupOption tL_stars$TL_starsTopupOption, Activity activity, kw kwVar, List list) {
+    public static /* synthetic */ void opex_lambda$buy$36(Utilities.Callback2 callback2, TLRPC.TL_inputStorePaymentStarsTopup tLRPC$TL_inputStorePaymentStarsTopup, TL_stars.TL_starsTopupOption tL_stars$TL_starsTopupOption, Activity activity, kw kwVar, List list) {
         AndroidUtilities.runOnUIThread(new v65(list, callback2, tLRPC$TL_inputStorePaymentStarsTopup, tL_stars$TL_starsTopupOption, activity, (byte) 11));
     }
 
@@ -5428,7 +5428,7 @@ public static void d(org.telegram.ui.Stars.StarsController p0, boolean p1, java.
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$buyGiveaway$55(Utilities.Callback2 callback2, boolean z, String str) {
+    public static /* synthetic */ void opex_lambda$buyGiveaway$55(Utilities.Callback2 callback2, boolean z, String str) {
         callback2.run(Boolean.valueOf(z), str);
     }
 
@@ -5436,7 +5436,7 @@ public static void d(org.telegram.ui.Stars.StarsController p0, boolean p1, java.
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$buyGift$42(Utilities.Callback2 callback2, boolean z, String str) {
+    public static /* synthetic */ void opex_lambda$buyGift$42(Utilities.Callback2 callback2, boolean z, String str) {
         callback2.run(Boolean.valueOf(z), str);
     }
 
@@ -5444,7 +5444,7 @@ public static void d(org.telegram.ui.Stars.StarsController p0, boolean p1, java.
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$buy$31(Utilities.Callback2 callback2, boolean z, String str) {
+    public static /* synthetic */ void opex_lambda$buy$31(Utilities.Callback2 callback2, boolean z, String str) {
         callback2.run(Boolean.valueOf(z), str);
     }
 }

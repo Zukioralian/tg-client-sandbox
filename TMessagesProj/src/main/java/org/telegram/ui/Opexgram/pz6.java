@@ -54,13 +54,13 @@ public final /* synthetic */ class pz6 implements Runnable {
         PowerManager.WakeLock wakeLock;
         switch (this.a) {
             case 0:
-                ((VoiceLiveController) this.b).lambda$handOff$1((VoiceFieldOverlay) this.c);
+                ((VoiceLiveController) this.b).opex_lambda$handOff$1((VoiceFieldOverlay) this.c);
                 return;
             case 1:
-                ((VoiceLiveController) this.b).lambda$startEditing$3((EditTextBoldCursor) this.c);
+                ((VoiceLiveController) this.b).opex_lambda$startEditing$3((EditTextBoldCursor) this.c);
                 return;
             case 2:
-                ((VoiceLiveController) this.b).lambda$fieldRestyle$4((String) this.c);
+                ((VoiceLiveController) this.b).opex_lambda$fieldRestyle$4((String) this.c);
                 return;
             case 3:
                 VoipAudioManager.c((AudioManager) this.b, (AudioDeviceInfo) this.c);
@@ -87,46 +87,46 @@ public final /* synthetic */ class pz6 implements Runnable {
                 }
                 return;
             case 7:
-                WalletActivity.lambda$openTransactionSheet$60((Utilities.Callback2) this.b, (TL_wallet.walletTransaction) this.c);
+                WalletActivity.opex_lambda$openTransactionSheet$60((Utilities.Callback2) this.b, (TL_wallet.walletTransaction) this.c);
                 return;
             case 8:
-                WalletActivity.lambda$createTransactionSheetContent$63((TextView[]) this.b, (SpannableString[]) this.c);
+                WalletActivity.opex_lambda$createTransactionSheetContent$63((TextView[]) this.b, (SpannableString[]) this.c);
                 return;
             case 9:
-                WalletActivity.lambda$createTransactionSheetContent$88((Utilities.Callback) this.b, (TL_wallet.walletTransaction[]) this.c);
+                WalletActivity.opex_lambda$createTransactionSheetContent$88((Utilities.Callback) this.b, (TL_wallet.walletTransaction[]) this.c);
                 return;
             case 10:
-                WalletActivity.lambda$createTransactionSheetContent$71((NewBottomSheet[]) this.b, (TLRPC.User) this.c);
+                WalletActivity.opex_lambda$createTransactionSheetContent$71((NewBottomSheet[]) this.b, (TLRPC.User) this.c);
                 return;
             case 11:
-                ((WalletChatSendTransition) this.b).lambda$finish$2((ViewGroup) this.c);
+                ((WalletChatSendTransition) this.b).opex_lambda$finish$2((ViewGroup) this.c);
                 return;
             case 12:
                 ((Utilities.Callback) this.b).run((TL_wallet.walletTransaction) this.c);
                 return;
             case 13:
-                ((WalletImportFragment) this.b).lambda$onImportPressed$8((BaseFragment) this.c);
+                ((WalletImportFragment) this.b).opex_lambda$onImportPressed$8((BaseFragment) this.c);
                 return;
             case 14:
-                ((WalletKeysBackupFragment) this.b).lambda$onClick$33((GramWalletStorage) this.c);
+                ((WalletKeysBackupFragment) this.b).opex_lambda$onClick$33((GramWalletStorage) this.c);
                 return;
             case 15:
-                ((WalletKeysBackupFragment) this.b).lambda$onClick$12((GramWallet) this.c);
+                ((WalletKeysBackupFragment) this.b).opex_lambda$onClick$12((GramWallet) this.c);
                 return;
             case PeerConnectionFactory.Options.ADAPTER_TYPE_LOOPBACK /* 16 */:
-                WalletRecipientView.lambda$new$0((AlertDialog[]) this.b, (Runnable) this.c);
+                WalletRecipientView.opex_lambda$new$0((AlertDialog[]) this.b, (Runnable) this.c);
                 return;
             case 17:
-                ((WalletSendTransition) this.b).lambda$finish$2((ViewGroup) this.c);
+                ((WalletSendTransition) this.b).opex_lambda$finish$2((ViewGroup) this.c);
                 return;
             case 18:
-                Weather.lambda$fetch$8((int[]) this.b, (ConnectionsManager) this.c);
+                Weather.opex_lambda$fetch$8((int[]) this.b, (ConnectionsManager) this.c);
                 return;
             case 19:
-                ((WebActionBar) this.b).lambda$new$0((Integer) this.c);
+                ((WebActionBar) this.b).opex_lambda$new$0((Integer) this.c);
                 return;
             case 20:
-                WebActionBar.lambda$new$2((ActionBarMenuSubItem) this.b, (WebInstantView.Loader) this.c);
+                WebActionBar.opex_lambda$new$2((ActionBarMenuSubItem) this.b, (WebInstantView.Loader) this.c);
                 return;
             case 21:
                 WebBrowserSettings.h((WebBrowserSettings) this.b, (String) this.c);
@@ -136,22 +136,22 @@ public final /* synthetic */ class pz6 implements Runnable {
             case 23:
                 throw new UnsupportedOperationException();
             case 24:
-                ((WebProxyTransport) this.b).lambda$onWebMessage$3((String) this.c);
+                ((WebProxyTransport) this.b).opex_lambda$onWebMessage$3((String) this.c);
                 return;
             case 25:
-                ((WebProxyTransport) this.b).lambda$onWebMessage$4((byte[]) this.c);
+                ((WebProxyTransport) this.b).opex_lambda$onWebMessage$4((byte[]) this.c);
                 return;
             case 26:
                 WebviewActivity.e((WebviewActivity) this.b, (TLObject) this.c);
                 return;
             case 27:
-                ((WidgetAttackRunner) this.b).lambda$line$5((String) this.c);
+                ((WidgetAttackRunner) this.b).opex_lambda$line$5((String) this.c);
                 return;
             case 28:
-                ((WidgetBootRunner) this.b).lambda$line$2((String) this.c);
+                ((WidgetBootRunner) this.b).opex_lambda$line$2((String) this.c);
                 return;
             default:
-                ((WidgetConformanceActivity) this.b).lambda$start$5((Runnable) this.c);
+                ((WidgetConformanceActivity) this.b).opex_lambda$start$5((Runnable) this.c);
                 return;
         }
     }

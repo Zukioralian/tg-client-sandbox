@@ -140,7 +140,7 @@ public class ChatListCell extends LinearLayout {
     }
 
 
-        public /* synthetic */ void lambda$new$0(boolean z, View view) {
+        public /* synthetic */ void opex_lambda$new$0(boolean z, View view) {
         for (int i = 0; i < 2; i++) {
             this.listView[i].button.setChecked(this.listView[i] == view, true);
         }

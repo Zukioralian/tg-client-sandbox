@@ -19,7 +19,7 @@ public final /* synthetic */ class hp implements lx2, m01, NativeLifecycleLock.N
 
     @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
     public final Object call(long j) {
-        Boolean lambda$setTrack$0;
+        Boolean opex_lambda$setTrack$0;
         switch (this.a) {
             case 2:
                 return MediaStream.m(this.b, j);

@@ -25,10 +25,10 @@ public final /* synthetic */ class g13 implements RequestDelegate {
     public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         switch (this.a) {
             case 0:
-                this.b.lambda$fillNextCodeParams$28(this.c, this.d, this.e, tLObject, tL_error);
+                this.b.opex_lambda$fillNextCodeParams$28(this.c, this.d, this.e, tLObject, tL_error);
                 break;
             default:
-                this.b.lambda$fillNextCodeParams$24(this.c, this.d, this.e, tLObject, tL_error);
+                this.b.opex_lambda$fillNextCodeParams$24(this.c, this.d, this.e, tLObject, tL_error);
                 break;
         }
     }

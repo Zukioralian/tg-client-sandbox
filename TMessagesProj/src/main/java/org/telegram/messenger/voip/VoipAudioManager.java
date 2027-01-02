@@ -149,7 +149,7 @@ public class VoipAudioManager {
     }
 
 
-        public static /* synthetic */ void lambda$isBluetoothAndSpeakerOnAsync$3(Utilities.Callback2 callback2, boolean z, boolean z2) {
+        public static /* synthetic */ void opex_lambda$isBluetoothAndSpeakerOnAsync$3(Utilities.Callback2 callback2, boolean z, boolean z2) {
         callback2.run(Boolean.valueOf(z), Boolean.valueOf(z2));
     }
 
@@ -159,14 +159,14 @@ public class VoipAudioManager {
 
 
 public static void b(org.telegram.messenger.voip.VoipAudioManager p0, org.telegram.messenger.Utilities.Callback2 p1) {
-        p0.lambda$isBluetoothAndSpeakerOnAsync$4(p1);
+        p0.opex_lambda$isBluetoothAndSpeakerOnAsync$4(p1);
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$isBluetoothAndSpeakerOnAsync$4(Utilities.Callback2 callback2) {
+    public /* synthetic */ void opex_lambda$isBluetoothAndSpeakerOnAsync$4(Utilities.Callback2 callback2) {
         AndroidUtilities.runOnUIThread(new uo1(callback2, isBluetoothOn(), getAudioManager().isSpeakerphoneOn(), (byte) 4));
     }
 }

@@ -307,11 +307,11 @@ public class PremiumPreviewGiftSentBottomSheet extends PremiumPreviewBottomSheet
 
 
 public static void w0(org.telegram.ui.Components.Premium.boosts.PremiumPreviewGiftSentBottomSheet p0, android.view.View p1) {
-        p0.lambda$init$0(p1);
+        p0.opex_lambda$init$0(p1);
     }
 
 
-    public /* synthetic */ void lambda$init$0(View view) {
-        lambda$new$0();
+    public /* synthetic */ void opex_lambda$init$0(View view) {
+        opex_lambda$new$0();
     }
 }

@@ -44,7 +44,7 @@ public final /* synthetic */ class mo implements Runnable {
                 NotificationsController.X(((NotificationsController) obj), this.c, this.d, this.b);
                 break;
             default:
-                ((TopicsController) obj).lambda$updateMentionsUnread$25(this.c, this.d, this.b);
+                ((TopicsController) obj).opex_lambda$updateMentionsUnread$25(this.c, this.d, this.b);
                 break;
         }
     }

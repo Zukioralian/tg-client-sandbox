@@ -1566,7 +1566,7 @@ public class TopicsSidePanel extends FrameLayout implements NotificationCenter.N
     }
 
 
-        public /* synthetic */ void lambda$new$6(View view, int i) {
+        public /* synthetic */ void opex_lambda$new$6(View view, int i) {
         if (i < 0 || i >= this.tags.size()) {
             return;
         }
@@ -1586,7 +1586,7 @@ public class TopicsSidePanel extends FrameLayout implements NotificationCenter.N
     }
 
 
-        public /* synthetic */ void lambda$new$3(Delegate delegate, View view, int i) {
+        public /* synthetic */ void opex_lambda$new$3(Delegate delegate, View view, int i) {
         Item item = this.adapter.items.get(i);
         if (delegate != null) {
             delegate.onTopicSelected(item.getId());
@@ -1606,11 +1606,11 @@ public class TopicsSidePanel extends FrameLayout implements NotificationCenter.N
 
 
 public static boolean e(org.telegram.ui.Components.TopicsSidePanel p0, org.telegram.ui.Components.TopicsSidePanel.Delegate p1, android.view.View p2, int p3) {
-        return p0.lambda$new$4(p1, p2, p3);
+        return p0.opex_lambda$new$4(p1, p2, p3);
     }
 
 
-    public /* synthetic */ boolean lambda$new$4(Delegate delegate, View view, int i) {
+    public /* synthetic */ boolean opex_lambda$new$4(Delegate delegate, View view, int i) {
         TLRPC.TL_forumTopic tL_forumTopic = this.adapter.items.get(i).topic;
         return (tL_forumTopic == null || delegate == null || !delegate.onTopicLongClick(tL_forumTopic, view)) ? false : true;
     }

@@ -66,16 +66,16 @@ public final /* synthetic */ class uj implements Runnable {
         Object obj6 = this.d;
         switch (b) {
             case 0:
-                ((ArticleViewer) obj6).lambda$openWebpageUrlInternal$11(this.c, (Browser.Progress) obj5, (TLObject) obj2, (String) obj4, (Utilities.Callback0Return) obj, (TLRPC.TL_messages_getWebPage) obj3);
+                ((ArticleViewer) obj6).opex_lambda$openWebpageUrlInternal$11(this.c, (Browser.Progress) obj5, (TLObject) obj2, (String) obj4, (Utilities.Callback0Return) obj, (TLRPC.TL_messages_getWebPage) obj3);
                 break;
             case 1:
-                CallLogActivity.lambda$createCallLink$30((TLObject) obj2, (AlertDialog) obj6, (Context) obj5, this.c, (TL_phone.exportGroupCallInvite) obj4, (Theme.ResourcesProvider) obj, (Runnable) obj3);
+                CallLogActivity.opex_lambda$createCallLink$30((TLObject) obj2, (AlertDialog) obj6, (Context) obj5, this.c, (TL_phone.exportGroupCallInvite) obj4, (Theme.ResourcesProvider) obj, (Runnable) obj3);
                 break;
             case 2:
-                CallLogActivity.lambda$showCallLinkSheet$24((TLRPC.InputGroupCall) obj6, this.c, (String[]) obj5, (FrameLayout) obj2, (LinkSpanDrawable.LinksTextView) obj4, (BottomSheet) obj, (Theme.ResourcesProvider) obj3);
+                CallLogActivity.opex_lambda$showCallLinkSheet$24((TLRPC.InputGroupCall) obj6, this.c, (String[]) obj5, (FrameLayout) obj2, (LinkSpanDrawable.LinksTextView) obj4, (BottomSheet) obj, (Theme.ResourcesProvider) obj3);
                 break;
             case 3:
-                ChatUsersActivity.lambda$loadChatParticipants$32((TLRPC.TL_error) obj6, (TLObject) obj2, (ArrayList) obj5, this.c, (AtomicInteger) obj4, (ArrayList) obj, (Runnable) obj3);
+                ChatUsersActivity.opex_lambda$loadChatParticipants$32((TLRPC.TL_error) obj6, (TLObject) obj2, (ArrayList) obj5, this.c, (AtomicInteger) obj4, (ArrayList) obj, (Runnable) obj3);
                 break;
             case 4:
                 GramWalletTonConnect.O((GramWalletTonConnect) obj6, (GramWalletTonConnect.Pending) obj5, this.c, this.b, (String) obj4, (GramWallet.SecretPhrase) obj, (Utilities.Callback) obj3);
@@ -84,22 +84,22 @@ public final /* synthetic */ class uj implements Runnable {
                 GramWalletWidget.f((boolean[]) obj6, (Context) obj5, this.c, (TLRPC.User) obj2, (JSONObject) obj4, (Theme.ResourcesProvider) obj, (GramWalletWidget.Delegate) obj3);
                 break;
             case 6:
-                ((LaunchActivity) obj6).lambda$runLinkRequest$91((TLRPC.TL_error) obj5, (TLObject) obj2, this.c, (AlertDialog) obj, (Runnable) obj3, (String) obj4);
+                ((LaunchActivity) obj6).opex_lambda$runLinkRequest$91((TLRPC.TL_error) obj5, (TLObject) obj2, this.c, (AlertDialog) obj, (Runnable) obj3, (String) obj4);
                 break;
             case 7:
-                ((LaunchActivity) obj6).lambda$openNoPaidMessagesContactLink$44((TLObject) obj2, (Browser.Progress) obj5, (TLRPC.TL_error) obj, (MessagesController) obj3, this.c, (String) obj4);
+                ((LaunchActivity) obj6).opex_lambda$openNoPaidMessagesContactLink$44((TLObject) obj2, (Browser.Progress) obj5, (TLRPC.TL_error) obj, (MessagesController) obj3, this.c, (String) obj4);
                 break;
             case 8:
-                ((LaunchActivity) obj6).lambda$processAttachMenuBot$133((TLObject) obj2, this.c, (DialogsActivity) obj5, (BaseFragment) obj, (TLRPC.User) obj3, (String) obj4);
+                ((LaunchActivity) obj6).opex_lambda$processAttachMenuBot$133((TLObject) obj2, this.c, (DialogsActivity) obj5, (BaseFragment) obj, (TLRPC.User) obj3, (String) obj4);
                 break;
             case 9:
-                ((LaunchActivity) obj6).lambda$runLinkRequest$63((TLRPC.TL_error) obj5, (TLObject) obj2, (TLRPC.TL_inputInvoiceSlug) obj, (Runnable) obj3, this.c, (String) obj4);
+                ((LaunchActivity) obj6).opex_lambda$runLinkRequest$63((TLRPC.TL_error) obj5, (TLObject) obj2, (TLRPC.TL_inputInvoiceSlug) obj, (Runnable) obj3, this.c, (String) obj4);
                 break;
             case 10:
-                ((LoginActivity.LoginPayView) obj6).lambda$setParams$28((String) obj4, (kw) obj5, (List) obj2, (String) obj, (String) obj3, this.c);
+                ((LoginActivity.LoginPayView) obj6).opex_lambda$setParams$28((String) obj4, (kw) obj5, (List) obj2, (String) obj, (String) obj3, this.c);
                 break;
             case 11:
-                ((ProfileActivity) obj6).lambda$processOnClickOrPress$88((View) obj5, (String) obj4, this.c, (boolean[]) obj2, (String[]) obj, (String) obj3);
+                ((ProfileActivity) obj6).opex_lambda$processOnClickOrPress$88((View) obj5, (String) obj4, this.c, (boolean[]) obj2, (String[]) obj, (String) obj3);
                 break;
             case 12:
                 ProfileGiftsContainer.m((ProfileGiftsContainer) obj6, this.c, (String) obj4, (TL_stars.TL_starGiftCollection) obj5, (Context) obj2, (Theme.ResourcesProvider) obj, (BaseFragment) obj3);

@@ -2325,27 +2325,27 @@ public class WalletSendEnterAmount extends UniversalFragment implements Notifica
 
 
 public static void w(org.telegram.ui.Wallet.WalletSendEnterAmount p0, org.telegram.ui.Opexgram.im1 p1, float p2, float p3) {
-        p0.lambda$startIntroAnimation$11(p1, p2, p3);
+        p0.opex_lambda$startIntroAnimation$11(p1, p2, p3);
     }
 
 
-    public /* synthetic */ void lambda$startIntroAnimation$11(im1 im1Var, float f, float f2) {
+    public /* synthetic */ void opex_lambda$startIntroAnimation$11(im1 im1Var, float f, float f2) {
         this.introProgress = f;
         updateIntroGeometry();
     }
 
 
 public static void r(org.telegram.ui.ActionBar.AlertDialog p0, int p1) {
-        org.telegram.ui.Wallet.WalletSendEnterAmount.lambda$openAddCommentAlert$17(p0, p1);
+        org.telegram.ui.Wallet.WalletSendEnterAmount.opex_lambda$openAddCommentAlert$17(p0, p1);
     }
 
 
-public static void lambda$openAddCommentAlert$17(org.telegram.ui.ActionBar.AlertDialog p0, int p1) {
+public static void opex_lambda$openAddCommentAlert$17(org.telegram.ui.ActionBar.AlertDialog p0, int p1) {
         p0.dismiss();
     }
 
 
-    public /* synthetic */ void lambda$openAddCommentAlert$18(EditTextBoldCursor editTextBoldCursor, CheckBoxCell checkBoxCell, AlertDialog alertDialog, int i) {
+    public /* synthetic */ void opex_lambda$openAddCommentAlert$18(EditTextBoldCursor editTextBoldCursor, CheckBoxCell checkBoxCell, AlertDialog alertDialog, int i) {
         if (editTextBoldCursor.getText().toString().getBytes(StandardCharsets.UTF_8).length > 960) {
             int i2 = -this.shakeDp;
             this.shakeDp = i2;
@@ -2375,7 +2375,7 @@ public static void lambda$openAddCommentAlert$17(org.telegram.ui.ActionBar.Alert
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$openAddCommentAlert$20(DialogInterface dialogInterface) {
+    public /* synthetic */ void opex_lambda$openAddCommentAlert$20(DialogInterface dialogInterface) {
         EditTextBoldCursor editTextBoldCursor = this.amountEdit;
         if (editTextBoldCursor != null) {
             editTextBoldCursor.requestFocus();
@@ -2385,14 +2385,14 @@ public static void lambda$openAddCommentAlert$17(org.telegram.ui.ActionBar.Alert
 
 
 public static void F(org.telegram.ui.Wallet.WalletSendEnterAmount p0, org.telegram.ui.Opexgram.im1 p1, boolean p2, float p3, float p4) {
-        p0.lambda$startIntroAnimation$12(p1, p2, p3, p4);
+        p0.opex_lambda$startIntroAnimation$12(p1, p2, p3, p4);
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$startIntroAnimation$12(im1 im1Var, boolean z, float f, float f2) {
+    public /* synthetic */ void opex_lambda$startIntroAnimation$12(im1 im1Var, boolean z, float f, float f2) {
         this.introAnimator = null;
         this.introProgress = 1.0f;
         updateIntroGeometry();

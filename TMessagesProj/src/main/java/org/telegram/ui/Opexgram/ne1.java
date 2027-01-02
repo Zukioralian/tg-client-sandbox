@@ -4,20 +4,20 @@ import org.telegram.tgnet.ConnectionsManager;
 
 public final class ne1 extends le1 {
     public final boolean E;
-    public final byte F;
+    public byte F;
     public final boolean G;
     public final boolean H;
     public final boolean I;
-    public final byte J;
-    public final boolean K;
+    public byte J;
+    public boolean K;
     public final String L;
     public final boolean e;
     public final ie1 f;
-    public final boolean h;
-    public final boolean l;
-    public final boolean n;
-    public final int p;
-    public final int r;
+    public boolean h;
+    public boolean l;
+    public boolean n;
+    public int p;
+    public int r;
     public final int s;
     public final int t;
     public final int v;
@@ -69,7 +69,7 @@ public final class ne1 extends le1 {
         int z7;
         String c;
         int i11;
-        t02 t02Var2;
+        t02 t02Var2 = null;
         int i12;
         int i13;
         float f;
@@ -271,8 +271,10 @@ public final class ne1 extends le1 {
                     i6 = gb5Var2.d;
                     i7 = ConnectionsManager.DEFAULT_DATACENTER_ID;
                     if (i5 < i6) {
+                        i5++;
+                    } else {
+                        break;
                     }
-                    i5++;
                 }
                 this.t = i5;
                 this.v = i8;
@@ -292,8 +294,10 @@ public final class ne1 extends le1 {
                 i10 = 0;
                 while (true) {
                     if (i10 < gb5Var.d) {
+                        i10++;
+                    } else {
+                        break;
                     }
-                    i10++;
                 }
                 this.s = i7;
                 this.x = oe1.h(this.d, ie1Var.n);
@@ -339,8 +343,10 @@ public final class ne1 extends le1 {
                 i6 = gb5Var2.d;
                 i7 = ConnectionsManager.DEFAULT_DATACENTER_ID;
                 if (i5 < i6) {
+                    i5++;
+                } else {
+                    break;
                 }
-                i5++;
             }
             this.t = i5;
             this.v = i8;
@@ -359,8 +365,10 @@ public final class ne1 extends le1 {
             i10 = 0;
             while (true) {
                 if (i10 < gb5Var.d) {
+                    i10++;
+                } else {
+                    break;
                 }
-                i10++;
             }
             this.s = i7;
             this.x = oe1.h(this.d, ie1Var.n);
@@ -399,8 +407,10 @@ public final class ne1 extends le1 {
             i6 = gb5Var2.d;
             i7 = ConnectionsManager.DEFAULT_DATACENTER_ID;
             if (i5 < i6) {
+                i5++;
+            } else {
+                break;
             }
-            i5++;
         }
         this.t = i5;
         this.v = i8;
@@ -419,8 +429,10 @@ public final class ne1 extends le1 {
         i10 = 0;
         while (true) {
             if (i10 < gb5Var.d) {
+                i10++;
+            } else {
+                break;
             }
-            i10++;
         }
         this.s = i7;
         this.x = oe1.h(this.d, ie1Var.n);

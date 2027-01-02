@@ -4,7 +4,7 @@ public final class ld1 {
     public final String a;
     public int b;
     public long c;
-    public final uk3 d;
+    public uk3 d;
     public boolean e;
     public boolean f;
     public final /* synthetic */ md1 g;
@@ -59,7 +59,7 @@ public final class ld1 {
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:4:0x000e, code lost:
-    
+
         if (r0 < r8.o()) goto L15;
      */
     /*

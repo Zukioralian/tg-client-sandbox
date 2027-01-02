@@ -6,19 +6,19 @@ import org.telegram.tgnet.ConnectionsManager;
 public final class mu {
     public final String a;
     public final char[] b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final byte[] g;
-    public final boolean h;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public byte[] g;
+    public boolean h;
 
     /* JADX WARN: Removed duplicated region for block: B:13:0x007a A[LOOP:0: B:11:0x0076->B:13:0x007a, LOOP_END] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public mu(String str, char[] cArr, byte[] bArr, boolean z) {
-        int i;
+        int i = 0;
         this.a = str;
         cArr.getClass();
         this.b = cArr;

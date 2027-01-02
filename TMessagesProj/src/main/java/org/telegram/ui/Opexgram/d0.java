@@ -75,13 +75,13 @@ public final /* synthetic */ class d0 implements View.OnClickListener {
                 AIEditorAlert.AiStyleAlert.p0((AIEditorAlert.AiStyleAlert) obj3, (TL_aicompose.AiComposeTone) obj2, (Theme.ResourcesProvider) obj, view);
                 break;
             case 1:
-                AlertsCreator.lambda$showSecretLocationAlert$41((ArrayList) obj3, (Runnable) obj2, (AlertDialog.Builder) obj, view);
+                AlertsCreator.opex_lambda$showSecretLocationAlert$41((ArrayList) obj3, (Runnable) obj2, (AlertDialog.Builder) obj, view);
                 break;
             case 2:
-                AlertsCreator.lambda$createSuggestedMessageDatePickerDialog$255((boolean[]) obj3, (AlertsCreator.ScheduleDatePickerDelegate) obj2, (BottomSheet.Builder) obj, view);
+                AlertsCreator.opex_lambda$createSuggestedMessageDatePickerDialog$255((boolean[]) obj3, (AlertsCreator.ScheduleDatePickerDelegate) obj2, (BottomSheet.Builder) obj, view);
                 break;
             case 3:
-                AlertsCreator.lambda$createAccountSelectDialog$220((AlertDialog[]) obj3, (Runnable) obj2, (AlertsCreator.AccountSelectDelegate) obj, view);
+                AlertsCreator.opex_lambda$createAccountSelectDialog$220((AlertDialog[]) obj3, (Runnable) obj2, (AlertsCreator.AccountSelectDelegate) obj, view);
                 break;
             case 4:
                 AndroidUtilities.c((ProxySettings) obj3, (Activity) obj2, (Runnable) obj, view);
@@ -120,10 +120,10 @@ public final /* synthetic */ class d0 implements View.OnClickListener {
                 ChatActivity.g7((ChatActivity) obj3, (ChatActivityEnterTopView.EditViewButton) obj2, (boolean[]) obj, view);
                 break;
             case 16:
-                ((ChatAttachAlert) obj3).lambda$new$24((BaseFragment) obj2, (Theme.ResourcesProvider) obj, view);
+                ((ChatAttachAlert) obj3).opex_lambda$new$24((BaseFragment) obj2, (Theme.ResourcesProvider) obj, view);
                 break;
             case VoIPService.STATE_BUSY /* 17 */:
-                ((ChatAttachAlert) obj3).lambda$new$25((MessageObject) obj2, (MessagePreviewView.ToggleButton) obj, view);
+                ((ChatAttachAlert) obj3).opex_lambda$new$25((MessageObject) obj2, (MessagePreviewView.ToggleButton) obj, view);
                 break;
             case 18:
                 ChatEditActivity.j0((ChatEditActivity) obj3, (RadioButtonCell[]) obj2, (BottomSheet.Builder) obj, view);
@@ -141,7 +141,7 @@ public final /* synthetic */ class d0 implements View.OnClickListener {
                 ContactAddActivity.l((ContactAddActivity) obj3, (Context) obj2, (TLRPC.User) obj, view);
                 break;
             case 23:
-                ((CreateRtmpStreamBottomSheet) obj3).lambda$new$2((Utilities.Callback) obj2, (ButtonWithCounterView) obj, view);
+                ((CreateRtmpStreamBottomSheet) obj3).opex_lambda$new$2((Utilities.Callback) obj2, (ButtonWithCounterView) obj, view);
                 break;
             case 24:
                 CreateRtmpStreamBottomSheet.TextDetailCellFactory.a((CreateRtmpStreamBottomSheet.TextDetailCellFactory) obj3, (Context) obj2, (TextDetailCell) obj, view);
@@ -150,7 +150,7 @@ public final /* synthetic */ class d0 implements View.OnClickListener {
                 EditTextCaption.t((EditTextCaption) obj3, (EditTextBoldCursor) obj2, (my) obj, view);
                 break;
             case 26:
-                ((EditTextEmoji) obj3).lambda$new$1((SizeNotifierFrameLayout) obj2, (Theme.ResourcesProvider) obj, view);
+                ((EditTextEmoji) obj3).opex_lambda$new$1((SizeNotifierFrameLayout) obj2, (Theme.ResourcesProvider) obj, view);
                 break;
             case 27:
                 GiftOfferSheet.v0((GiftOfferSheet) obj3, (Context) obj2, (Theme.ResourcesProvider) obj, view);
@@ -159,7 +159,7 @@ public final /* synthetic */ class d0 implements View.OnClickListener {
                 GiftSheet.P0((GiftSheet) obj3, (FrameLayout) obj2, (ResaleGiftsFragment.BalancePill) obj, view);
                 break;
             default:
-                ((GigagroupConvertAlert) obj3).lambda$new$1((Context) obj2, (BaseFragment) obj, view);
+                ((GigagroupConvertAlert) obj3).opex_lambda$new$1((Context) obj2, (BaseFragment) obj, view);
                 break;
         }
     }

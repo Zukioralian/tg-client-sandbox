@@ -19,46 +19,46 @@ public final /* synthetic */ class xg1 implements Runnable {
         DialogsActivity dialogsActivity = this.b;
         switch (b) {
             case 0:
-                dialogsActivity.lambda$updateDialogsHint$55();
+                dialogsActivity.opex_lambda$updateDialogsHint$55();
                 break;
             case 1:
-                dialogsActivity.lambda$updateDialogsHint$45();
+                dialogsActivity.opex_lambda$updateDialogsHint$45();
                 break;
             case 2:
-                dialogsActivity.lambda$showArchiveHelp$93();
+                dialogsActivity.opex_lambda$showArchiveHelp$93();
                 break;
             case 3:
-                dialogsActivity.lambda$showFiltersHint$134();
+                dialogsActivity.opex_lambda$showFiltersHint$134();
                 break;
             case 4:
-                dialogsActivity.lambda$showItemOptions$174();
+                dialogsActivity.opex_lambda$showItemOptions$174();
                 break;
             case 5:
-                dialogsActivity.lambda$pinDialog$125();
+                dialogsActivity.opex_lambda$pinDialog$125();
                 break;
             case 6:
-                dialogsActivity.lambda$onGetDebugItems$156();
+                dialogsActivity.opex_lambda$onGetDebugItems$156();
                 break;
             case 7:
-                dialogsActivity.lambda$onGetDebugItems$157();
+                dialogsActivity.opex_lambda$onGetDebugItems$157();
                 break;
             case 8:
-                dialogsActivity.lambda$setStoriesOvercroll$33();
+                dialogsActivity.opex_lambda$setStoriesOvercroll$33();
                 break;
             case 9:
-                dialogsActivity.lambda$showPremiumBlockedToast$37();
+                dialogsActivity.opex_lambda$showPremiumBlockedToast$37();
                 break;
             case 10:
-                dialogsActivity.lambda$createView$29();
+                dialogsActivity.opex_lambda$createView$29();
                 break;
             case 11:
-                dialogsActivity.lambda$createView$30();
+                dialogsActivity.opex_lambda$createView$30();
                 break;
             case 12:
-                dialogsActivity.lambda$createView$9();
+                dialogsActivity.opex_lambda$createView$9();
                 break;
             case 13:
-                dialogsActivity.lambda$createView$13();
+                dialogsActivity.opex_lambda$createView$13();
                 break;
             case 14:
                 dialogsActivity.checkInsets();
@@ -67,16 +67,16 @@ public final /* synthetic */ class xg1 implements Runnable {
                 dialogsActivity.listViewTick();
                 break;
             case 16:
-                dialogsActivity.lambda$new$113();
+                dialogsActivity.opex_lambda$new$113();
                 break;
             case 17:
-                dialogsActivity.lambda$onRequestPermissionsResultFragment$129();
+                dialogsActivity.opex_lambda$onRequestPermissionsResultFragment$129();
                 break;
             case Maneuver.TYPE_ON_RAMP_SHARP_RIGHT /* 18 */:
                 dialogsActivity.createSearchViewPager();
                 break;
             case Maneuver.TYPE_ON_RAMP_U_TURN_LEFT /* 19 */:
-                dialogsActivity.lambda$updateDialogsHint$45();
+                dialogsActivity.opex_lambda$updateDialogsHint$45();
                 break;
             default:
                 dialogsActivity.updateSelectedCount();

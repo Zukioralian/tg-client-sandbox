@@ -39,14 +39,14 @@ public final /* synthetic */ class ic3 implements Runnable {
         Object obj5 = this.e;
         switch (b) {
             case 0:
-                ((MediaDataController) obj5).lambda$fillWithAnimatedEmoji$227((Integer) obj4, (ArrayList) obj3, this.b, this.d, (ArrayList[]) obj2, (Runnable) obj);
+                ((MediaDataController) obj5).opex_lambda$fillWithAnimatedEmoji$227((Integer) obj4, (ArrayList) obj3, this.b, this.d, (ArrayList[]) obj2, (Runnable) obj);
                 break;
             case 1:
                 boolean z = this.d;
                 MemberRequestsDelegate.h((MemberRequestsDelegate) obj5, this.b, (Runnable) obj, (String) obj4, (TLRPC.TL_error) obj3, (TLObject) obj2, z);
                 break;
             case 2:
-                ((MessagesController) obj5).lambda$addUserToChat$317((MessagesController.ErrorDelegate) obj4, (TLRPC.TL_error) obj3, (BaseFragment) obj2, (TLObject) obj, this.b, this.d);
+                ((MessagesController) obj5).opex_lambda$addUserToChat$317((MessagesController.ErrorDelegate) obj4, (TLRPC.TL_error) obj3, (BaseFragment) obj2, (TLObject) obj, this.b, this.d);
                 break;
             default:
                 StarGiftSheet.t4((TLObject) obj4, (TLRPC.Document) obj3, (TLRPC.TL_error) obj2, (TL_stars.saveStarGift) obj, (StarGiftSheet) obj5, this.b, this.d);

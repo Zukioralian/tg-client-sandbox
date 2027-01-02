@@ -50,30 +50,30 @@ public final /* synthetic */ class wr2 implements Runnable {
         Object obj3 = this.b;
         switch (b) {
             case 0:
-                ((LaunchActivity) obj3).lambda$runLinkRequest$101((Runnable) obj, (TLObject) obj2);
+                ((LaunchActivity) obj3).opex_lambda$runLinkRequest$101((Runnable) obj, (TLObject) obj2);
                 break;
             case 1:
-                ((LaunchActivity) obj3).lambda$didReceivedNotification$163((TLObject) obj2, (Theme.ThemeInfo) obj);
+                ((LaunchActivity) obj3).opex_lambda$didReceivedNotification$163((TLObject) obj2, (Theme.ThemeInfo) obj);
                 break;
             case 2:
-                ((LaunchActivity) obj3).lambda$runLinkRequest$99((Runnable) obj, (TLRPC.TL_error) obj2);
+                ((LaunchActivity) obj3).opex_lambda$runLinkRequest$99((Runnable) obj, (TLRPC.TL_error) obj2);
                 break;
             case 3:
-                ((LaunchActivity) obj3).lambda$openStories$187((int[]) obj, (long[]) obj2);
+                ((LaunchActivity) obj3).opex_lambda$openStories$187((int[]) obj, (long[]) obj2);
                 break;
             case 4:
-                ((LaunchActivity) obj3).lambda$didReceivedNotification$166((Theme.ThemeInfo) obj, (File) obj2);
+                ((LaunchActivity) obj3).opex_lambda$didReceivedNotification$166((Theme.ThemeInfo) obj, (File) obj2);
                 break;
             case 5:
-                ((LaunchActivity) obj3).lambda$processAttachedMenuBotFromShortcut$127((TLRPC.User) obj, (Utilities.Callback) obj2);
+                ((LaunchActivity) obj3).opex_lambda$processAttachedMenuBotFromShortcut$127((TLRPC.User) obj, (Utilities.Callback) obj2);
                 break;
             case 6:
-                ((LinkManager) obj3).lambda$handleSettings$10((TLObject) obj2, (String) obj);
+                ((LinkManager) obj3).opex_lambda$handleSettings$10((TLObject) obj2, (String) obj);
                 break;
             case 7:
                 throw new UnsupportedOperationException();
             case 8:
-                ((LivePlayer) obj3).lambda$poll2$9((TLObject) obj2, (TLRPC.TL_error) obj);
+                ((LivePlayer) obj3).opex_lambda$poll2$9((TLObject) obj2, (TLRPC.TL_error) obj);
                 break;
             case 9:
                 LocaleController.onRemoteLanguagePartLoaded((int[]) obj3, (int[]) obj2, (Runnable) obj);
@@ -88,40 +88,40 @@ public final /* synthetic */ class wr2 implements Runnable {
                 LocationActivity.L((LocationActivity) obj3, (AlertDialog[]) obj, (TLRPC.TL_messageMediaVenue) obj2);
                 break;
             case 13:
-                ((LocationController) obj3).lambda$addSharingLocation$11((LocationController.SharingLocationInfo) obj, (LocationController.SharingLocationInfo) obj2);
+                ((LocationController) obj3).opex_lambda$addSharingLocation$11((LocationController.SharingLocationInfo) obj, (LocationController.SharingLocationInfo) obj2);
                 break;
             case 14:
-                ((LoginActivity) obj3).lambda$open$22((String) obj, (TLRPC.auth_SentCode) obj2);
+                ((LoginActivity) obj3).opex_lambda$open$22((String) obj, (TLRPC.auth_SentCode) obj2);
                 break;
             case 15:
-                ((LoginActivity) obj3).lambda$resendCodeFromSafetyNet$18((Bundle) obj, (TLRPC.auth_SentCode) obj2);
+                ((LoginActivity) obj3).opex_lambda$resendCodeFromSafetyNet$18((Bundle) obj, (TLRPC.auth_SentCode) obj2);
                 break;
             case 16:
-                ((LoginActivity.LoginActivityEmailCodeView) obj3).lambda$onNextPressed$18((TLObject) obj2, (Bundle) obj);
+                ((LoginActivity.LoginActivityEmailCodeView) obj3).opex_lambda$onNextPressed$18((TLObject) obj2, (Bundle) obj);
                 break;
             case 17:
-                ((LoginActivity.LoginActivityRegisterView) obj3).lambda$didUploadPhoto$13((TLRPC.PhotoSize) obj, (TLRPC.PhotoSize) obj2);
+                ((LoginActivity.LoginActivityRegisterView) obj3).opex_lambda$didUploadPhoto$13((TLRPC.PhotoSize) obj, (TLRPC.PhotoSize) obj2);
                 break;
             case Maneuver.TYPE_ON_RAMP_SHARP_RIGHT /* 18 */:
-                ((LoginActivity.LoginActivitySmsView) obj3).lambda$onNextPressed$28((TLRPC.TL_error) obj, (TL_account.confirmPhone) obj2);
+                ((LoginActivity.LoginActivitySmsView) obj3).opex_lambda$onNextPressed$28((TLRPC.TL_error) obj, (TL_account.confirmPhone) obj2);
                 break;
             case Maneuver.TYPE_ON_RAMP_U_TURN_LEFT /* 19 */:
-                ((LoginActivity.LoginActivitySmsView) obj3).lambda$onNextPressed$24((TLRPC.TL_error) obj, (TLObject) obj2);
+                ((LoginActivity.LoginActivitySmsView) obj3).opex_lambda$onNextPressed$24((TLRPC.TL_error) obj, (TLObject) obj2);
                 break;
             case 20:
-                ((LoginActivity.LoginActivitySmsView) obj3).lambda$new$2((Bundle) obj, (TLObject) obj2);
+                ((LoginActivity.LoginActivitySmsView) obj3).opex_lambda$new$2((Bundle) obj, (TLObject) obj2);
                 break;
             case 21:
-                ((LoginActivity.LoginPayView) obj3).lambda$poll$31((TLObject) obj2, (TLRPC.TL_error) obj);
+                ((LoginActivity.LoginPayView) obj3).opex_lambda$poll$31((TLObject) obj2, (TLRPC.TL_error) obj);
                 break;
             case 22:
-                ((LoginActivity.LoginPayView) obj3).lambda$setParams$19((TLRPC.TL_inputStorePaymentAuthCode) obj, (TL_update.TL_updateSentPhoneCode) obj2);
+                ((LoginActivity.LoginPayView) obj3).opex_lambda$setParams$19((TLRPC.TL_inputStorePaymentAuthCode) obj, (TL_update.TL_updateSentPhoneCode) obj2);
                 break;
             case 23:
-                ((LoginActivity.PhoneView) obj3).lambda$new$13((TLObject) obj2, (HashMap) obj);
+                ((LoginActivity.PhoneView) obj3).opex_lambda$new$13((TLObject) obj2, (HashMap) obj);
                 break;
             case Maneuver.TYPE_OFF_RAMP_NORMAL_RIGHT /* 24 */:
-                ((ManageLinksActivity) obj3).lambda$deleteLink$13((TLRPC.TL_error) obj, (TLRPC.TL_chatInviteExported) obj2);
+                ((ManageLinksActivity) obj3).opex_lambda$deleteLink$13((TLRPC.TL_error) obj, (TLRPC.TL_chatInviteExported) obj2);
                 break;
             case Maneuver.TYPE_FORK_LEFT /* 25 */:
                 MediaDataController.z((MediaDataController) obj3, (String) obj, (TLRPC.TL_messages_stickerSet) obj2);
@@ -130,13 +130,13 @@ public final /* synthetic */ class wr2 implements Runnable {
                 MediaDataController.A((MediaDataController) obj3, (TLRPC.Message) obj, (String) obj2);
                 break;
             case Maneuver.TYPE_MERGE_LEFT /* 27 */:
-                ((MediaDataController) obj3).lambda$processLoadedMedia$135((ArrayList) obj, (pb3) obj2);
+                ((MediaDataController) obj3).opex_lambda$processLoadedMedia$135((ArrayList) obj, (pb3) obj2);
                 break;
             case Maneuver.TYPE_MERGE_RIGHT /* 28 */:
-                ((MediaDataController) obj3).lambda$clearBotKeyboard$195((ArrayList) obj, (MessagesStorage.TopicKey) obj2);
+                ((MediaDataController) obj3).opex_lambda$clearBotKeyboard$195((ArrayList) obj, (MessagesStorage.TopicKey) obj2);
                 break;
             default:
-                ((MediaDataController) obj3).lambda$saveToRingtones$205((TLObject) obj2, (TLRPC.Document) obj);
+                ((MediaDataController) obj3).opex_lambda$saveToRingtones$205((TLObject) obj2, (TLRPC.Document) obj);
                 break;
         }
     }

@@ -41,7 +41,7 @@ public final class aw6 {
     public final void a(View view, Object obj) {
         Object tag;
         boolean z;
-        boolean z2;
+        boolean z2 = false;
         boolean z3;
         int i = Build.VERSION.SDK_INT;
         byte b = this.e;
@@ -93,7 +93,6 @@ public final class aw6 {
                     z = false;
                     break;
                 }
-                break;
             case 1:
                 z2 = !TextUtils.equals((CharSequence) tag, (CharSequence) obj);
                 break;

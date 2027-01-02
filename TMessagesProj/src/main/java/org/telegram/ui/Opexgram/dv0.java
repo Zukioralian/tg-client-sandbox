@@ -379,14 +379,14 @@ public abstract class dv0 {
         int parseInt2;
         int i7;
         int i8;
-        int i9;
+        int i9 = 0;
         int i10;
         int i11;
         int i12;
         int i13;
-        int i14;
+        int i14 = 0;
         int i15;
-        char c3;
+        char c3 = (char) 0;
         char c4;
         Integer num;
         char c5;

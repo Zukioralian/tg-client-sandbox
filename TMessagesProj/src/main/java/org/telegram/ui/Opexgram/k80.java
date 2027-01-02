@@ -40,10 +40,10 @@ public final /* synthetic */ class k80 implements Runnable {
                 GramWallet.Y((GramWallet) obj2, (Utilities.Callback) obj, z2, z);
                 break;
             case 2:
-                ((MessagesStorage) obj2).lambda$updateUsers$236((ArrayList) obj, z2, z);
+                ((MessagesStorage) obj2).opex_lambda$updateUsers$236((ArrayList) obj, z2, z);
                 break;
             case 3:
-                ((MessagesStorage) obj2).lambda$saveDialogFilter$91((MessagesController.DialogFilter) obj, z2, z);
+                ((MessagesStorage) obj2).opex_lambda$saveDialogFilter$91((MessagesController.DialogFilter) obj, z2, z);
                 break;
             case 4:
                 NewsLinks.c0((NewsLinks) obj2, z2, (String) obj, z);

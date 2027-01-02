@@ -176,17 +176,17 @@ public class MessageAuthorView extends FrameLayout implements Theme.Colorable {
     }
 
 
-        public /* synthetic */ void lambda$new$1(int i, TLObject tLObject, TLRPC.TL_error tL_error) {
+        public /* synthetic */ void opex_lambda$new$1(int i, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new ua3((Object) this, (Object) tLObject, i, (byte) 4));
     }
 
 
 public static void b(org.telegram.ui.MessageAuthorView p0, long p1) {
-        p0.lambda$updateView$2(p1);
+        p0.opex_lambda$updateView$2(p1);
     }
 
 
-    public void lambda$updateView$2(long j) {
+    public void opex_lambda$updateView$2(long j) {
         openUser(j);
     }
 }

@@ -421,13 +421,13 @@ public final class FeedReports {
     }
 
 
-        public static /* synthetic */ void lambda$sendAs$5(int i, int[] iArr, RequestDelegate requestDelegate, TLObject tLObject, TLRPC.TL_error tL_error) {
+        public static /* synthetic */ void opex_lambda$sendAs$5(int i, int[] iArr, RequestDelegate requestDelegate, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new v8(i, (Object) iArr, (byte) 26));
         requestDelegate.run(tLObject, tL_error);
     }
 
 
-        public static /* synthetic */ void lambda$sendAs$4(int i, int[] iArr) {
+        public static /* synthetic */ void opex_lambda$sendAs$4(int i, int[] iArr) {
         inFlight.answered(i, iArr[0]);
     }
 }

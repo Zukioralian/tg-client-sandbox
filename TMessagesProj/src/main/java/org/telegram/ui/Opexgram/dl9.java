@@ -32,6 +32,7 @@ public final class dl9 extends BroadcastReceiver {
     }
 
     public final synchronized void b(Context context, IntentFilter intentFilter) {
+        try {
         Throwable th = null;
         dl9 dl9Var;
         try {
@@ -55,7 +56,9 @@ public final class dl9 extends BroadcastReceiver {
             th = th2;
             throw th;
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public final void c(Bundle bundle, kw kwVar, int i, xt8 xt8Var, long j, boolean z) {
         h78 b;
@@ -96,7 +99,7 @@ public final class dl9 extends BroadcastReceiver {
         kw e;
         long j;
         ArrayList arrayList;
-        kw kwVar;
+        kw kwVar = null;
         int intValue;
         String action = intent.getAction();
         int hashCode = action.hashCode();

@@ -20,16 +20,16 @@ public final /* synthetic */ class wj0 implements Utilities.Callback {
         ChatActivityEnterView chatActivityEnterView = this.b;
         switch (b) {
             case 0:
-                chatActivityEnterView.lambda$onSendLongClick$49((Canvas) obj);
+                chatActivityEnterView.opex_lambda$onSendLongClick$49((Canvas) obj);
                 break;
             case 1:
                 chatActivityEnterView.saveRichDraft((TL_iv.RichMessage) obj);
                 break;
             case 2:
-                chatActivityEnterView.lambda$openAiEditor$65((CharSequence) obj);
+                chatActivityEnterView.opex_lambda$openAiEditor$65((CharSequence) obj);
                 break;
             default:
-                chatActivityEnterView.lambda$askAi$61((String) obj);
+                chatActivityEnterView.opex_lambda$askAi$61((String) obj);
                 break;
         }
     }

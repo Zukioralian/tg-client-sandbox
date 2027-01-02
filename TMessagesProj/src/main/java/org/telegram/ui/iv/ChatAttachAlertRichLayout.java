@@ -1719,20 +1719,20 @@ public class ChatAttachAlertRichLayout extends ChatAttachAlert.AttachAlertLayout
     }
 
 public static void F(org.telegram.ui.iv.ChatAttachAlertRichLayout p0, android.animation.ValueAnimator p1) {
-        p0.lambda$startListTopAnimator$2(p1);
+        p0.opex_lambda$startListTopAnimator$2(p1);
     }
 
 public static void L(org.telegram.ui.iv.ChatAttachAlertRichLayout p0, org.telegram.tgnet.tl.TL_iv.pageBlockMath p1, java.lang.String p2) {
-        p0.lambda$onBlockButtonClicked$5(p1, p2);
+        p0.opex_lambda$onBlockButtonClicked$5(p1, p2);
     }
 
-    public /* synthetic */ void lambda$startListTopAnimator$2(ValueAnimator valueAnimator) {
+    public /* synthetic */ void opex_lambda$startListTopAnimator$2(ValueAnimator valueAnimator) {
         if (this.listTopAnimator == valueAnimator) {
             setListTopProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
         }
     }
 
-    public /* synthetic */ void lambda$onBlockButtonClicked$5(TL_iv.pageBlockMath pageblockmath, String str) {
+    public /* synthetic */ void opex_lambda$onBlockButtonClicked$5(TL_iv.pageBlockMath pageblockmath, String str) {
         if (pageblockmath != null) {
             pageblockmath.source = str;
             this.listView.adapter.update(false);
@@ -1743,34 +1743,34 @@ public static void L(org.telegram.ui.iv.ChatAttachAlertRichLayout p0, org.telegr
         }
     }
 
-        public static /* synthetic */ void lambda$showEditLatexSheet$36(ButtonWithCounterView buttonWithCounterView, boolean[] zArr, Utilities.Callback callback, String[] strArr, BottomSheet bottomSheet, View view) {
+        public static /* synthetic */ void opex_lambda$showEditLatexSheet$36(ButtonWithCounterView buttonWithCounterView, boolean[] zArr, Utilities.Callback callback, String[] strArr, BottomSheet bottomSheet, View view) {
         if (buttonWithCounterView.isEnabled()) {
             if (!zArr[0]) {
                 zArr[0] = true;
                 callback.run(strArr[0]);
             }
-            bottomSheet.lambda$new$0();
+            bottomSheet.opex_lambda$new$0();
         }
     }
 
 
 public static void y(org.telegram.ui.iv.ChatAttachAlertRichLayout p0, org.telegram.ui.iv.BlockRow p1, org.telegram.tgnet.tl.TL_iv.PageBlock p2, org.telegram.ui.Components.ItemOptions p3) {
-        p0.lambda$addHeadingItem$13(p1, p2, p3);
+        p0.opex_lambda$addHeadingItem$13(p1, p2, p3);
     }
 
 
-    public /* synthetic */ void lambda$addHeadingItem$13(BlockRow blockRow, TL_iv.PageBlock pageBlock, ItemOptions itemOptions) {
+    public /* synthetic */ void opex_lambda$addHeadingItem$13(BlockRow blockRow, TL_iv.PageBlock pageBlock, ItemOptions itemOptions) {
         this.listView.turnIntoKeepList(blockRow, pageBlock);
         itemOptions.dismiss();
     }
 
 
 public static void l(java.lang.String p0, java.lang.String[] p1, org.telegram.messenger.Utilities.Callback2 p2) {
-        org.telegram.ui.iv.ChatAttachAlertRichLayout.lambda$showEditLatexSheet$32(p1, p0, p2);
+        org.telegram.ui.iv.ChatAttachAlertRichLayout.opex_lambda$showEditLatexSheet$32(p1, p0, p2);
     }
 
 
-    public static /* synthetic */ void lambda$showEditLatexSheet$32(String[] strArr, String str, Utilities.Callback2 callback2) {
+    public static /* synthetic */ void opex_lambda$showEditLatexSheet$32(String[] strArr, String str, Utilities.Callback2 callback2) {
         Utilities.themeQueue.postRunnable(new wb0(str, strArr, callback2, (byte) 20));
     }
 
@@ -1780,21 +1780,21 @@ public static void l(java.lang.String p0, java.lang.String[] p1, org.telegram.me
 
 
 public static void j(org.telegram.messenger.Utilities.Callback2 p0, android.graphics.Bitmap p1, boolean p2) {
-        org.telegram.ui.iv.ChatAttachAlertRichLayout.lambda$showEditLatexSheet$30(p0, p1, p2);
+        org.telegram.ui.iv.ChatAttachAlertRichLayout.opex_lambda$showEditLatexSheet$30(p0, p1, p2);
     }
 
 
 public static void k(org.telegram.ui.iv.ChatAttachAlertRichLayout p0, android.view.View p1) {
-        p0.lambda$showSendPreview$21(p1);
+        p0.opex_lambda$showSendPreview$21(p1);
     }
 
 
-    public static /* synthetic */ void lambda$showEditLatexSheet$30(Utilities.Callback2 callback2, Bitmap bitmap, boolean z) {
+    public static /* synthetic */ void opex_lambda$showEditLatexSheet$30(Utilities.Callback2 callback2, Bitmap bitmap, boolean z) {
         callback2.run(bitmap, Boolean.valueOf(z));
     }
 
 
-    public /* synthetic */ void lambda$showSendPreview$21(View view) {
+    public /* synthetic */ void opex_lambda$showSendPreview$21(View view) {
         sendSelectedItems(true, 0, 0, 0L, false);
         MessageSendPreview messageSendPreview = this.messageSendPreview;
         if (messageSendPreview != null) {
@@ -1805,11 +1805,11 @@ public static void k(org.telegram.ui.iv.ChatAttachAlertRichLayout p0, android.vi
 
 
 public static void I(org.telegram.ui.iv.ChatAttachAlertRichLayout p0, org.telegram.ui.iv.BlockRow p1, org.telegram.ui.Components.ChatAttachAlert p2, org.telegram.tgnet.TLRPC.MessageMedia p3, int p4, boolean p5, int p6, long p7) {
-        p0.lambda$openLocationPicker$26(p1, p2, p3, p4, p5, p6, p7);
+        p0.opex_lambda$openLocationPicker$26(p1, p2, p3, p4, p5, p6, p7);
     }
 
 
-    public /* synthetic */ void lambda$openLocationPicker$26(BlockRow blockRow, ChatAttachAlert chatAttachAlert, TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
+    public /* synthetic */ void opex_lambda$openLocationPicker$26(BlockRow blockRow, ChatAttachAlert chatAttachAlert, TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
         if (messageMedia == null || messageMedia.geo == null) {
             return;
         }
@@ -1835,11 +1835,11 @@ public static void I(org.telegram.ui.iv.ChatAttachAlertRichLayout p0, org.telegr
 
 
 public static void o(org.telegram.ui.iv.ChatAttachAlertRichLayout p0, long p1) {
-        p0.lambda$showSendPreview$22(p1);
+        p0.opex_lambda$showSendPreview$22(p1);
     }
 
 
-    public /* synthetic */ void lambda$showSendPreview$22(long j) {
+    public /* synthetic */ void opex_lambda$showSendPreview$22(long j) {
         AlertsCreator.createScheduleDatePickerDialog(this.parentAlert.baseFragment.getParentActivity(), j, new AlertsCreator.ScheduleDatePickerDelegate() { // from class: org.telegram.ui.iv.ChatAttachAlertRichLayout.4
             @Override // org.telegram.ui.Components.AlertsCreator.ScheduleDatePickerDelegate
             public void didSelectDate(boolean z, int i, int i2) {
@@ -1853,7 +1853,7 @@ public static void o(org.telegram.ui.iv.ChatAttachAlertRichLayout p0, long p1) {
     }
 
 
-    public static /* synthetic */ void lambda$showEditLatexSheet$34(String[] strArr, HorizontalScrollView horizontalScrollView, ButtonWithCounterView buttonWithCounterView, boolean[] zArr, Utilities.Callback2 callback2, ImageView imageView, Theme.ResourcesProvider resourcesProvider, int[] iArr) {
+    public static /* synthetic */ void opex_lambda$showEditLatexSheet$34(String[] strArr, HorizontalScrollView horizontalScrollView, ButtonWithCounterView buttonWithCounterView, boolean[] zArr, Utilities.Callback2 callback2, ImageView imageView, Theme.ResourcesProvider resourcesProvider, int[] iArr) {
         if (TextUtils.isEmpty(strArr[0].trim())) {
             horizontalScrollView.setVisibility(8);
             buttonWithCounterView.setEnabled(false);

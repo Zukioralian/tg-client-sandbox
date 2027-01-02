@@ -178,7 +178,7 @@ public class WalletSecretPhraseFragment extends BaseFragment {
     }
 
 
-        public /* synthetic */ void lambda$onContinuePressed$2() {
+        public /* synthetic */ void opex_lambda$onContinuePressed$2() {
         removeSelfFromStack();
         Runnable runnable = this.onTested;
         if (runnable != null) {

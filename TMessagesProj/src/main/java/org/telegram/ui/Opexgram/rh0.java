@@ -25,31 +25,31 @@ public final /* synthetic */ class rh0 implements Runnable {
                 itemOptions.closeSwipeback();
                 break;
             case 2:
-                itemOptions.lambda$showInMenuOverlay$20();
+                itemOptions.opex_lambda$showInMenuOverlay$20();
                 break;
             case 3:
                 itemOptions.closeSwipeback();
                 break;
             case 4:
-                ResaleGiftsFragment.lambda$createView$22(itemOptions);
+                ResaleGiftsFragment.opex_lambda$createView$22(itemOptions);
                 break;
             case 5:
-                ResaleGiftsFragment.lambda$createView$16(itemOptions);
+                ResaleGiftsFragment.opex_lambda$createView$16(itemOptions);
                 break;
             case 6:
-                ResaleGiftsFragment.lambda$showCollectionsMenu$35(itemOptions);
+                ResaleGiftsFragment.opex_lambda$showCollectionsMenu$35(itemOptions);
                 break;
             case 7:
-                ResaleGiftsFragment.lambda$createView$28(itemOptions);
+                ResaleGiftsFragment.opex_lambda$createView$28(itemOptions);
                 break;
             case 8:
-                ResaleGiftsFragment.SelectGiftSheet.lambda$new$10(itemOptions);
+                ResaleGiftsFragment.SelectGiftSheet.opex_lambda$new$10(itemOptions);
                 break;
             case 9:
-                ResaleGiftsFragment.SelectGiftSheet.lambda$new$16(itemOptions);
+                ResaleGiftsFragment.SelectGiftSheet.opex_lambda$new$16(itemOptions);
                 break;
             case 10:
-                ResaleGiftsFragment.SelectGiftSheet.lambda$new$4(itemOptions);
+                ResaleGiftsFragment.SelectGiftSheet.opex_lambda$new$4(itemOptions);
                 break;
             case 11:
                 itemOptions.closeSwipeback();

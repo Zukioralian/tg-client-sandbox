@@ -2051,14 +2051,14 @@ public class CacheControlActivity extends BaseFragment implements NotificationCe
                 AndroidUtilities.rectTmp.set(0, 0, getMeasuredWidth() * progressT.set(this.progress), getMeasuredHeight());
                 canvas.drawRoundRect(AndroidUtilities.rectTmp, AndroidUtilities.dp(3), AndroidUtilities.dp(3), in);
             }
-        
+
             @Override
             public void updateColors() {
                 try {
                     in.setColor(Theme.getColor(Theme.key_switchTrackChecked));
                     out.setColor(Theme.multAlpha(Theme.getColor(Theme.key_switchTrackChecked), .2f));
                     invalidate();
-            
+
                 } catch (Exception e) {
                     FileLog.e(e);
                 }
@@ -3265,7 +3265,7 @@ public class CacheControlActivity extends BaseFragment implements NotificationCe
             }
             deldegagteThemeColors();
             applyThemeColorsHook();
-    
+
         } catch (Exception e) {
             FileLog.e(e);
         }
@@ -3314,7 +3314,7 @@ public class CacheControlActivity extends BaseFragment implements NotificationCe
     }
 
 
-        public /* synthetic */ void lambda$cleanupDialogFiles$25(AlertDialog alertDialog) {
+        public /* synthetic */ void opex_lambda$cleanupDialogFiles$25(AlertDialog alertDialog) {
         FileLoader.getInstance(this.currentAccount).checkCurrentDownloadsFiles();
         try {
             alertDialog.dismiss();
@@ -3324,13 +3324,13 @@ public class CacheControlActivity extends BaseFragment implements NotificationCe
     }
 
 
-        public static /* synthetic */ void lambda$cleanupFoldersInternal$13(Utilities.Callback2 callback2, int[] iArr, int i, Float f) {
+        public static /* synthetic */ void opex_lambda$cleanupFoldersInternal$13(Utilities.Callback2 callback2, int[] iArr, int i, Float f) {
         float f2 = i;
         callback2.run(Float.valueOf((fv8.a(f.floatValue(), 0.0f, 1.0f) * (1.0f / f2)) + (iArr[0] / f2)), Boolean.FALSE);
     }
 
 
-        public /* synthetic */ void lambda$cleanupDialogFiles$26(ArrayList arrayList, AlertDialog alertDialog) {
+        public /* synthetic */ void opex_lambda$cleanupDialogFiles$26(ArrayList arrayList, AlertDialog alertDialog) {
         for (int i = 0; i < arrayList.size(); i++) {
             ((CacheModel.FileInfo) arrayList.get(i)).file.delete();
         }
@@ -3339,21 +3339,21 @@ public class CacheControlActivity extends BaseFragment implements NotificationCe
 
 
 public static int D(org.telegram.ui.CacheControlActivity.ItemInner p0, org.telegram.ui.CacheControlActivity.ItemInner p1) {
-        return org.telegram.ui.CacheControlActivity.lambda$updateRows$10(p0, p1);
+        return org.telegram.ui.CacheControlActivity.opex_lambda$updateRows$10(p0, p1);
     }
 
 
 public static int u(org.telegram.ui.CacheControlActivity.DialogFileEntities p0, org.telegram.ui.CacheControlActivity.DialogFileEntities p1) {
-        return org.telegram.ui.CacheControlActivity.lambda$sort$9(p0, p1);
+        return org.telegram.ui.CacheControlActivity.opex_lambda$sort$9(p0, p1);
     }
 
 
-    public static /* synthetic */ int lambda$updateRows$10(ItemInner itemInner, ItemInner itemInner2) {
+    public static /* synthetic */ int opex_lambda$updateRows$10(ItemInner itemInner, ItemInner itemInner2) {
         return Long.compare(itemInner2.size, itemInner.size);
     }
 
 
-    public static /* synthetic */ int lambda$sort$9(DialogFileEntities dialogFileEntities, DialogFileEntities dialogFileEntities2) {
+    public static /* synthetic */ int opex_lambda$sort$9(DialogFileEntities dialogFileEntities, DialogFileEntities dialogFileEntities2) {
         long j = dialogFileEntities2.totalSize;
         long j2 = dialogFileEntities.totalSize;
         if (j > j2) {
@@ -3364,11 +3364,11 @@ public static int u(org.telegram.ui.CacheControlActivity.DialogFileEntities p0, 
 
 
 public static void C(org.telegram.ui.CacheControlActivity p0, long p1) {
-        p0.lambda$cleanupFoldersInternal$15(p1);
+        p0.opex_lambda$cleanupFoldersInternal$15(p1);
     }
 
 
-    public /* synthetic */ void lambda$cleanupFoldersInternal$15(long j) {
+    public /* synthetic */ void opex_lambda$cleanupFoldersInternal$15(long j) {
         Bulletin createSimpleBulletin = BulletinFactory.of(this).createSimpleBulletin(R.raw.ic_delete, LocaleController.formatString(R.string.CacheWasCleared, AndroidUtilities.formatFileSize(j)));
         createSimpleBulletin.hideAfterBottomSheet = false;
         createSimpleBulletin.show();
@@ -3376,14 +3376,14 @@ public static void C(org.telegram.ui.CacheControlActivity p0, long p1) {
 
 
 public static void z(org.telegram.messenger.Utilities.Callback p0) {
-        org.telegram.ui.CacheControlActivity.lambda$calculateTotalSize$1(p0);
+        org.telegram.ui.CacheControlActivity.opex_lambda$calculateTotalSize$1(p0);
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$calculateTotalSize$1(Utilities.Callback callback) {
+    public static /* synthetic */ void opex_lambda$calculateTotalSize$1(Utilities.Callback callback) {
         canceled = false;
         long directorySize = getDirectorySize(FileLoader.checkDirectory(4), 5);
         long directorySize2 = getDirectorySize(FileLoader.checkDirectory(4), 4);

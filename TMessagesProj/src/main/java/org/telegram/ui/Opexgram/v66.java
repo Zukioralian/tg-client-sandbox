@@ -16,22 +16,22 @@ public final /* synthetic */ class v66 implements Runnable {
         StickersAlert stickersAlert = this.b;
         switch (b) {
             case 0:
-                stickersAlert.lambda$disableEditMode$52();
+                stickersAlert.opex_lambda$disableEditMode$52();
                 break;
             case 1:
                 stickersAlert.dismiss();
                 break;
             case 2:
-                stickersAlert.lambda$enableEditMode$50();
+                stickersAlert.opex_lambda$enableEditMode$50();
                 break;
             case 3:
-                stickersAlert.lambda$onSubItemClick$25();
+                stickersAlert.opex_lambda$onSubItemClick$25();
                 break;
             case 4:
-                stickersAlert.lambda$checkOptions$20();
+                stickersAlert.opex_lambda$checkOptions$20();
                 break;
             default:
-                stickersAlert.lambda$checkOptions$18();
+                stickersAlert.opex_lambda$checkOptions$18();
                 break;
         }
     }

@@ -4250,12 +4250,12 @@ public class ChatUsersActivity extends BaseFragment implements NotificationCente
     }
 
 
-        public static /* synthetic */ void lambda$createMenuForParticipant$11(Utilities.Callback callback) {
+        public static /* synthetic */ void opex_lambda$createMenuForParticipant$11(Utilities.Callback callback) {
         callback.run(0);
     }
 
 
-        public /* synthetic */ void lambda$loadChatParticipants$31(ArrayList arrayList, ArrayList arrayList2) {
+        public /* synthetic */ void opex_lambda$loadChatParticipants$31(ArrayList arrayList, ArrayList arrayList2) {
         int i;
         ArrayList<TLObject> arrayList3;
         LongSparseArray<TLObject> m33Var;
@@ -4385,7 +4385,7 @@ public class ChatUsersActivity extends BaseFragment implements NotificationCente
     }
 
 
-        public static /* synthetic */ void lambda$loadChatParticipants$32(TLRPC.TL_error tL_error, TLObject tLObject, ArrayList arrayList, int i, AtomicInteger atomicInteger, ArrayList arrayList2, Runnable runnable) {
+        public static /* synthetic */ void opex_lambda$loadChatParticipants$32(TLRPC.TL_error tL_error, TLObject tLObject, ArrayList arrayList, int i, AtomicInteger atomicInteger, ArrayList arrayList2, Runnable runnable) {
         if (tL_error == null && (tLObject instanceof TLRPC.TL_channels_channelParticipants)) {
             arrayList.set(i, (TLRPC.TL_channels_channelParticipants) tLObject);
         }
@@ -4397,21 +4397,21 @@ public class ChatUsersActivity extends BaseFragment implements NotificationCente
 
 
 public static void x(org.telegram.ui.ChatUsersActivity p0, org.telegram.tgnet.TLObject p1, org.telegram.tgnet.TLRPC.User p2, org.telegram.ui.Opexgram.hs0 p3) {
-        p0.lambda$createMenuForParticipant$13(p1, p2, p3);
+        p0.opex_lambda$createMenuForParticipant$13(p1, p2, p3);
     }
 
 
 public static int r(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLObject p1) {
-        return org.telegram.ui.ChatUsersActivity.lambda$onOwnerChaged$9(p0, p1);
+        return org.telegram.ui.ChatUsersActivity.opex_lambda$onOwnerChaged$9(p0, p1);
     }
 
 
 public static int v(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLObject p1) {
-        return org.telegram.ui.ChatUsersActivity.lambda$sortAdmins$8(p0, p1);
+        return org.telegram.ui.ChatUsersActivity.opex_lambda$sortAdmins$8(p0, p1);
     }
 
 
-    public /* synthetic */ void lambda$createMenuForParticipant$13(TLObject tLObject, TLRPC.User user, Utilities.Callback callback) {
+    public /* synthetic */ void opex_lambda$createMenuForParticipant$13(TLObject tLObject, TLRPC.User user, Utilities.Callback callback) {
         byte b = 1;
         if ((tLObject instanceof TLRPC.TL_channelParticipantAdmin) || (tLObject instanceof TLRPC.TL_chatParticipantAdmin)) {
             showDialog(new AlertDialog.Builder(getParentActivity()).setTitle(LocaleController.getString("AppName", R.string.AppName)).setMessage(LocaleController.formatString(R.string.AdminWillBeRemoved, UserObject.getUserName(user))).setPositiveButton(LocaleController.getString("OK", R.string.OK), new rm0(callback, b)).setNegativeButton(LocaleController.getString("Cancel", R.string.Cancel), null).create());
@@ -4421,7 +4421,7 @@ public static int v(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLObject 
     }
 
 
-    public static /* synthetic */ int lambda$onOwnerChaged$9(TLObject tLObject, TLObject tLObject2) {
+    public static /* synthetic */ int opex_lambda$onOwnerChaged$9(TLObject tLObject, TLObject tLObject2) {
         int channelAdminParticipantType = getChannelAdminParticipantType(tLObject);
         int channelAdminParticipantType2 = getChannelAdminParticipantType(tLObject2);
         if (channelAdminParticipantType > channelAdminParticipantType2) {
@@ -4431,7 +4431,7 @@ public static int v(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLObject 
     }
 
 
-    public static /* synthetic */ int lambda$sortAdmins$8(TLObject tLObject, TLObject tLObject2) {
+    public static /* synthetic */ int opex_lambda$sortAdmins$8(TLObject tLObject, TLObject tLObject2) {
         int channelAdminParticipantType = getChannelAdminParticipantType(tLObject);
         int channelAdminParticipantType2 = getChannelAdminParticipantType(tLObject2);
         if (channelAdminParticipantType > channelAdminParticipantType2) {
@@ -4447,7 +4447,7 @@ public static int v(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLObject 
     }
 
 
-    public /* synthetic */ void lambda$createMenuForParticipant$14(TLRPC.User user, long j) {
+    public /* synthetic */ void opex_lambda$createMenuForParticipant$14(TLRPC.User user, long j) {
         getMessagesController().deleteParticipantFromChat(this.chatId, user);
         removeParticipants(j);
         if (this.currentChat == null || user == null || !BulletinFactory.canShowBulletin(this)) {
@@ -4458,31 +4458,31 @@ public static int v(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLObject 
 
 
 public static void B(org.telegram.ui.ChatUsersActivity p0, org.telegram.tgnet.TLRPC.Updates p1) {
-        p0.lambda$deletePeer$23(p1);
+        p0.opex_lambda$deletePeer$23(p1);
     }
 
 
-    public /* synthetic */ void lambda$deletePeer$23(TLRPC.Updates updates) {
+    public /* synthetic */ void opex_lambda$deletePeer$23(TLRPC.Updates updates) {
         getMessagesController().loadFullChat(updates.chats.get(0).id, 0, true);
     }
 
 
 public static void K(org.telegram.ui.ChatUsersActivity p0, long p1, org.telegram.tgnet.TLRPC.TL_chatBannedRights p2, java.lang.String p3, org.telegram.tgnet.TLObject p4) {
-        p0.lambda$createMenuForParticipant$15(p1, p2, p3, p4);
+        p0.opex_lambda$createMenuForParticipant$15(p1, p2, p3, p4);
     }
 
 
 public static void n(org.telegram.ui.ChatUsersActivity p0, long p1, int p2, org.telegram.tgnet.TLObject p3, org.telegram.tgnet.TLRPC.TL_chatAdminRights p4, org.telegram.tgnet.TLRPC.TL_chatBannedRights p5, java.lang.String p6, boolean p7, java.lang.Integer p8) {
-        p0.lambda$createMenuForParticipant$10(p1, p2, p3, p4, p5, p6, p7, p8);
+        p0.opex_lambda$createMenuForParticipant$10(p1, p2, p3, p4, p5, p6, p7, p8);
     }
 
 
 public static void m(org.telegram.ui.ChatUsersActivity p0, long p1, org.telegram.tgnet.TLRPC.TL_chatAdminRights p2, java.lang.String p3, org.telegram.tgnet.TLObject p4) {
-        p0.lambda$createMenuForParticipant$19(p1, p2, p3, p4);
+        p0.opex_lambda$createMenuForParticipant$19(p1, p2, p3, p4);
     }
 
 
-    public /* synthetic */ void lambda$createMenuForParticipant$15(long j, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str, final TLObject tLObject) {
+    public /* synthetic */ void opex_lambda$createMenuForParticipant$15(long j, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str, final TLObject tLObject) {
         ChatRightsEditActivity chatRightsEditActivity = new ChatRightsEditActivity(j, this.chatId, null, this.defaultBannedRights, tL_chatBannedRights, str, 1, true, false, null);
         chatRightsEditActivity.setDelegate(new ChatRightsEditActivity.ChatRightsEditActivityDelegate() { // from class: org.telegram.ui.ChatUsersActivity.16
             @Override // org.telegram.ui.ChatRightsEditActivity.ChatRightsEditActivityDelegate
@@ -4506,7 +4506,7 @@ public static void m(org.telegram.ui.ChatUsersActivity p0, long p1, org.telegram
     }
 
 
-    public /* synthetic */ void lambda$createMenuForParticipant$19(long j, TLRPC.TL_chatAdminRights tL_chatAdminRights, String str, final TLObject tLObject) {
+    public /* synthetic */ void opex_lambda$createMenuForParticipant$19(long j, TLRPC.TL_chatAdminRights tL_chatAdminRights, String str, final TLObject tLObject) {
         ChatRightsEditActivity chatRightsEditActivity = new ChatRightsEditActivity(j, this.chatId, tL_chatAdminRights, null, null, str, 0, true, false, null);
         chatRightsEditActivity.setDelegate(new ChatRightsEditActivity.ChatRightsEditActivityDelegate() { // from class: org.telegram.ui.ChatUsersActivity.17
             @Override // org.telegram.ui.ChatRightsEditActivity.ChatRightsEditActivityDelegate
@@ -4530,13 +4530,13 @@ public static void m(org.telegram.ui.ChatUsersActivity p0, long p1, org.telegram
     }
 
 
-    public /* synthetic */ void lambda$createMenuForParticipant$10(long j, int i, TLObject tLObject, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str, boolean z, Integer num) {
+    public /* synthetic */ void opex_lambda$createMenuForParticipant$10(long j, int i, TLObject tLObject, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str, boolean z, Integer num) {
         openRightsEdit2(j, i, tLObject, tL_chatAdminRights, tL_chatBannedRights, str, z, num.intValue(), false);
     }
 
 
     public static void h(Utilities.Callback callback, AlertDialog alertDialog, int button) {
-        lambda$createMenuForParticipant$12(callback, alertDialog, button);
+        opex_lambda$createMenuForParticipant$12(callback, alertDialog, button);
     }
 
     public static void j(TLObject response, TLRPC.TL_error error) {
@@ -4548,7 +4548,7 @@ public static void m(org.telegram.ui.ChatUsersActivity p0, long p1, org.telegram
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$createMenuForParticipant$12(Utilities.Callback callback, AlertDialog alertDialog, int i) {
+    public static /* synthetic */ void opex_lambda$createMenuForParticipant$12(Utilities.Callback callback, AlertDialog alertDialog, int i) {
         callback.run(1);
     }
 }

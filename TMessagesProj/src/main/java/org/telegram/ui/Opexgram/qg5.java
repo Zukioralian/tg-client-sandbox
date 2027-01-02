@@ -136,12 +136,12 @@ public final /* synthetic */ class qg5 implements BaseFragment.PreviewDelegate, 
 
     @Override // org.telegram.ui.Gifts.GiftMarketMorphMenu.Backdrop
     public final void draw(Canvas canvas) {
-        ((SpeechSettingsActivity) this.b).lambda$showVariants$8(canvas);
+        ((SpeechSettingsActivity) this.b).opex_lambda$showVariants$8(canvas);
     }
 
     @Override
     public final void onStreamChannels(ArrayList<TL_phone.TL_groupCallStreamChannel> channels) {
-        ((RtmpStreamPlayer) this.b).lambda$new$0(channels);
+        ((RtmpStreamPlayer) this.b).opex_lambda$new$0(channels);
     }
 
     @Override
@@ -193,7 +193,7 @@ public final /* synthetic */ class qg5 implements BaseFragment.PreviewDelegate, 
     }
 
     public final void onFactorChanged(int i, float f, float f2, ht1 ht1Var) {
-        ((StarGiftUniqueActionLayout) this.b).lambda$new$0(i, f, f2, ht1Var);
+        ((StarGiftUniqueActionLayout) this.b).opex_lambda$new$0(i, f, f2, ht1Var);
     }
 
     public final boolean onItemClick(View view, int i) {

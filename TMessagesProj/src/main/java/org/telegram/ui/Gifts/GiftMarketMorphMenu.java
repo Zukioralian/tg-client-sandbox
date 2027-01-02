@@ -651,11 +651,11 @@ public class GiftMarketMorphMenu extends FrameLayout {
 
 
 public static void d(org.telegram.ui.Gifts.GiftMarketMorphMenu p0) {
-        p0.lambda$close$8();
+        p0.opex_lambda$close$8();
     }
 
 
-    public /* synthetic */ void lambda$close$8() {
+    public /* synthetic */ void opex_lambda$close$8() {
         Drawable drawable = this.anchorBg;
         if (drawable != null && !this.keepAnchorBg) {
             drawable.setAlpha(255);

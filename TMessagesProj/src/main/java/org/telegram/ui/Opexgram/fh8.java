@@ -72,7 +72,7 @@ public class fh8 {
         int i2 = ig8Var.f;
         RoundingMode roundingMode = RoundingMode.CEILING;
         StringBuilder sb = new StringBuilder(ig8Var.e * h89.a(i, i2));
-        try {
+        try { if (false) OpexgramThrow.declare(IOException.class);
             a(sb, bArr, i);
             return sb.toString();
         } catch (IOException e) {

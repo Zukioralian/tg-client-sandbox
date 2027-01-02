@@ -19,43 +19,43 @@ public final /* synthetic */ class vy1 implements Runnable {
         LaunchActivity launchActivity = this.b;
         switch (b) {
             case 0:
-                FloatingDebugController.lambda$setActive$0(launchActivity);
+                FloatingDebugController.opex_lambda$setActive$0(launchActivity);
                 break;
             case 1:
-                launchActivity.lambda$didReceivedNotification$170();
+                launchActivity.opex_lambda$didReceivedNotification$170();
                 break;
             case 2:
-                launchActivity.lambda$openEmailSettings$28();
+                launchActivity.opex_lambda$openEmailSettings$28();
                 break;
             case 3:
-                launchActivity.lambda$checkFreeDiscSpace$174();
+                launchActivity.opex_lambda$checkFreeDiscSpace$174();
                 break;
             case 4:
-                launchActivity.lambda$handleIntent$18();
+                launchActivity.opex_lambda$handleIntent$18();
                 break;
             case 5:
-                launchActivity.lambda$onActivityResult$150();
+                launchActivity.opex_lambda$onActivityResult$150();
                 break;
             case 6:
-                launchActivity.lambda$onConfigurationChanged$153();
+                launchActivity.opex_lambda$onConfigurationChanged$153();
                 break;
             case 7:
-                launchActivity.lambda$didReceivedNotification$162();
+                launchActivity.opex_lambda$didReceivedNotification$162();
                 break;
             case 8:
-                launchActivity.lambda$updateCurrentConnectionState$183();
+                launchActivity.opex_lambda$updateCurrentConnectionState$183();
                 break;
             case 9:
-                launchActivity.lambda$onPowerSaver$149();
+                launchActivity.opex_lambda$onPowerSaver$149();
                 break;
             case 10:
-                launchActivity.lambda$onCreate$1();
+                launchActivity.opex_lambda$onCreate$1();
                 break;
             case 11:
-                launchActivity.lambda$didReceivedNotification$168();
+                launchActivity.opex_lambda$didReceivedNotification$168();
                 break;
             default:
-                launchActivity.lambda$didReceivedNotification$165();
+                launchActivity.opex_lambda$didReceivedNotification$165();
                 break;
         }
     }

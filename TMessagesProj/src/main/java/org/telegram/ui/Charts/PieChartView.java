@@ -581,7 +581,7 @@ public class PieChartView extends StackLinearChartView<PieChartViewData> {
     }
 
 
-        public /* synthetic */ void lambda$updateCharValues$0(PieChartViewData pieChartViewData, ValueAnimator valueAnimator) {
+        public /* synthetic */ void opex_lambda$updateCharValues$0(PieChartViewData pieChartViewData, ValueAnimator valueAnimator) {
         pieChartViewData.drawingPart = ((Float) valueAnimator.getAnimatedValue()).floatValue();
         invalidate();
     }

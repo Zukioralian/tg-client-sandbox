@@ -95,21 +95,21 @@ public class BotInvite {
 
 
 public static void c(java.util.ArrayList p0, java.lang.String p1, org.telegram.tgnet.TLObject p2, org.telegram.tgnet.TLRPC.TL_error p3) {
-        org.telegram.ui.bots.BotInvite.lambda$invite$2(p0, p1, p2, p3);
+        org.telegram.ui.bots.BotInvite.opex_lambda$invite$2(p0, p1, p2, p3);
     }
 
 
-    public static /* synthetic */ void lambda$invite$2(ArrayList arrayList, String str, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public static /* synthetic */ void opex_lambda$invite$2(ArrayList arrayList, String str, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new l((Object) tLObject, (Object) arrayList, (Object) str, (Object) tL_error, (byte) 5));
     }
 
 
 public static void b(java.util.ArrayList p0, java.lang.String p1, org.telegram.tgnet.TLObject p2, org.telegram.tgnet.TLRPC.TL_error p3) {
-        org.telegram.ui.bots.BotInvite.lambda$invite$1(p2, p0, p1, p3);
+        org.telegram.ui.bots.BotInvite.opex_lambda$invite$1(p2, p0, p1, p3);
     }
 
 
-    public static /* synthetic */ void lambda$invite$1(TLObject tLObject, ArrayList arrayList, String str, TLRPC.TL_error tL_error) {
+    public static /* synthetic */ void opex_lambda$invite$1(TLObject tLObject, ArrayList arrayList, String str, TLRPC.TL_error tL_error) {
         BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
         BulletinFactory of = safeLastFragment != null ? BulletinFactory.of(safeLastFragment) : BulletinFactory.global();
         if (tLObject instanceof TLRPC.TL_boolTrue) {

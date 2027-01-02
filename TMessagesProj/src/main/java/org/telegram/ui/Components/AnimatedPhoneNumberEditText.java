@@ -278,11 +278,11 @@ public class AnimatedPhoneNumberEditText extends HintEditText {
 
 
 public static void o(org.telegram.ui.Components.AnimatedPhoneNumberEditText p0, boolean p1, java.lang.String p2) {
-        p0.lambda$setHintText$0(p1, p2);
+        p0.opex_lambda$setHintText$0(p1, p2);
     }
 
 
-    public /* synthetic */ void lambda$setHintText$0(boolean z, String str) {
+    public /* synthetic */ void opex_lambda$setHintText$0(boolean z, String str) {
         this.hintAnimationValues.clear();
         Iterator<SpringAnimation> it = this.hintAnimations.iterator();
         while (it.hasNext()) {

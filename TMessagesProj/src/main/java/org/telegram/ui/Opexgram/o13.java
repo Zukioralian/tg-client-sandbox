@@ -75,22 +75,22 @@ public final /* synthetic */ class o13 implements Runnable {
         int i2 = 0;
         switch (this.a) {
             case 0:
-                ((LoginActivity.LoginActivityEmailCodeView) this.e).lambda$new$9((TLObject) this.b, (Bundle) this.c, (TLRPC.TL_error) this.d, (TLRPC.TL_auth_resendCode) this.f);
+                ((LoginActivity.LoginActivityEmailCodeView) this.e).opex_lambda$new$9((TLObject) this.b, (Bundle) this.c, (TLRPC.TL_error) this.d, (TLRPC.TL_auth_resendCode) this.f);
                 break;
             case 1:
-                ((LoginActivity.LoginActivitySetupEmail) this.e).lambda$onNextPressed$7((TLObject) this.b, (Bundle) this.c, (TLRPC.TL_error) this.d, (TL_account.sendVerifyEmailCode) this.f);
+                ((LoginActivity.LoginActivitySetupEmail) this.e).opex_lambda$onNextPressed$7((TLObject) this.b, (Bundle) this.c, (TLRPC.TL_error) this.d, (TL_account.sendVerifyEmailCode) this.f);
                 break;
             case 2:
-                ((LoginActivity.LoginActivitySetupEmail) this.e).lambda$onNextPressed$5((TLObject) this.b, (Bundle) this.c, (TLRPC.TL_error) this.d, (TL_account.verifyEmail) this.f);
+                ((LoginActivity.LoginActivitySetupEmail) this.e).opex_lambda$onNextPressed$5((TLObject) this.b, (Bundle) this.c, (TLRPC.TL_error) this.d, (TL_account.verifyEmail) this.f);
                 break;
             case 3:
-                ((LoginActivity.LoginPayView) this.e).lambda$setParams$10((TLObject) this.b, (TLRPC.TL_inputInvoicePremiumAuthCode) this.c, (TLRPC.TL_inputStorePaymentAuthCode) this.f, (TLRPC.TL_error) this.d);
+                ((LoginActivity.LoginPayView) this.e).opex_lambda$setParams$10((TLObject) this.b, (TLRPC.TL_inputInvoicePremiumAuthCode) this.c, (TLRPC.TL_inputStorePaymentAuthCode) this.f, (TLRPC.TL_error) this.d);
                 break;
             case 4:
                 MediaController.H((MediaController) this.e, (File) this.b, (TLRPC.TL_document) this.c, (byte[]) this.d, (MediaDataController.DraftVoice) this.f);
                 break;
             case 5:
-                ((MessageStatisticActivity) this.e).lambda$loadStat$9((TLRPC.TL_error) this.d, (ChartData) this.b, (String) this.c, (TL_stats.TL_loadAsyncGraph) this.f);
+                ((MessageStatisticActivity) this.e).opex_lambda$loadStat$9((TLRPC.TL_error) this.d, (ChartData) this.b, (String) this.c, (TL_stats.TL_loadAsyncGraph) this.f);
                 break;
             case 6:
                 MessagesController.m8((MessagesController) this.e, (String) this.b, (String) this.c, (Theme.ThemeAccent) this.d, (Theme.ThemeInfo) this.f);
@@ -120,7 +120,7 @@ public final /* synthetic */ class o13 implements Runnable {
                 MessagesStorage.H3((MessagesStorage) this.e, (LongSparseIntArray) this.b, (LongSparseIntArray) this.c, (m33) this.d, (LongSparseIntArray) this.f);
                 break;
             case 15:
-                ((NewContactBottomSheet) this.e).lambda$done$22((TLRPC.TL_contacts_importedContacts) this.b, (TLRPC.TL_inputPhoneContact) this.c, (TLRPC.TL_error) this.d, (TLRPC.TL_contacts_importContacts) this.f);
+                ((NewContactBottomSheet) this.e).opex_lambda$done$22((TLRPC.TL_contacts_importedContacts) this.b, (TLRPC.TL_inputPhoneContact) this.c, (TLRPC.TL_error) this.d, (TLRPC.TL_contacts_importContacts) this.f);
                 break;
             case 16:
                 NotificationsController.C((NotificationsController) this.e, (ArrayList) this.b, (m33) this.c, (ArrayList) this.d, (Collection) this.f);
@@ -203,7 +203,6 @@ public final /* synthetic */ class o13 implements Runnable {
                     om4Var.j();
                     break;
                 }
-                break;
             case 19:
                 File file = (File) this.e;
                 TLRPC.Document document = (TLRPC.Document) this.b;
@@ -235,10 +234,10 @@ public final /* synthetic */ class o13 implements Runnable {
                 AndroidUtilities.runOnUIThread(new ar0((byte) 4, i, callback));
                 break;
             case 20:
-                ((PassportActivity.PhoneConfirmationView) this.e).lambda$resendCode$2((TLRPC.TL_error) this.d, (Bundle) this.c, (TLObject) this.b, (TLRPC.TL_auth_resendCode) this.f);
+                ((PassportActivity.PhoneConfirmationView) this.e).opex_lambda$resendCode$2((TLRPC.TL_error) this.d, (Bundle) this.c, (TLObject) this.b, (TLRPC.TL_auth_resendCode) this.f);
                 break;
             case 21:
-                ((PaymentFormActivity) this.e).lambda$checkPassword$73((TLRPC.TL_error) this.d, (TLObject) this.b, (String) this.c, (TL_account.getPassword) this.f);
+                ((PaymentFormActivity) this.e).opex_lambda$checkPassword$73((TLRPC.TL_error) this.d, (TLObject) this.b, (String) this.c, (TL_account.getPassword) this.f);
                 break;
             case 22:
                 PeerStoriesView.m0((PeerStoriesView) this.e, (Runnable) this.b, (TLRPC.TL_error) this.d, (TL_stories.StoryItem) this.c, (StoryPrivacyBottomSheet.StoryPrivacy) this.f);
@@ -247,22 +246,22 @@ public final /* synthetic */ class o13 implements Runnable {
                 PeerStoriesView.I0((DialogStoriesCell.StoryCell) this.e, (DialogStoriesCell) this.b, (Long) this.c, (StoryRecorder) this.d, (Runnable) this.f);
                 break;
             case 24:
-                ((PrivacyControlActivity) this.e).lambda$applyCurrentPrivacySettings$16((TLRPC.TL_error) this.d, (boolean[]) this.b, (TLRPC.GlobalPrivacySettings) this.c, (TL_account.setGlobalPrivacySettings) this.f);
+                ((PrivacyControlActivity) this.e).opex_lambda$applyCurrentPrivacySettings$16((TLRPC.TL_error) this.d, (boolean[]) this.b, (TLRPC.GlobalPrivacySettings) this.c, (TL_account.setGlobalPrivacySettings) this.f);
                 break;
             case 25:
-                ((ProfileActivity) this.e).lambda$onMemberClick$70((TLRPC.ChannelParticipant) this.b, (TLRPC.ChatParticipant) this.c, (TLRPC.User) this.d, (t15) this.f);
+                ((ProfileActivity) this.e).opex_lambda$onMemberClick$70((TLRPC.ChannelParticipant) this.b, (TLRPC.ChatParticipant) this.c, (TLRPC.User) this.d, (t15) this.f);
                 break;
             case 26:
-                ((ProfileActivity) this.e).lambda$processOnClickOrPress$78((TLObject) this.b, (String) this.c, (TLRPC.User) this.f, (TLRPC.TL_error) this.d);
+                ((ProfileActivity) this.e).opex_lambda$processOnClickOrPress$78((TLObject) this.b, (String) this.c, (TLRPC.User) this.f, (TLRPC.TL_error) this.d);
                 break;
             case 27:
-                ((ProfileActivity) this.e).lambda$processOnClickOrPress$74((TLObject) this.b, (TLRPC.TL_username) this.c, (ShareAlert) this.f, (TLRPC.TL_error) this.d);
+                ((ProfileActivity) this.e).opex_lambda$processOnClickOrPress$74((TLObject) this.b, (TLRPC.TL_username) this.c, (ShareAlert) this.f, (TLRPC.TL_error) this.d);
                 break;
             case 28:
-                ((ProfileActivity) this.e).lambda$editRow$153((TLObject) this.b, (TLRPC.UserFull) this.c, (TL_account.TL_birthday) this.f, (TLRPC.TL_error) this.d);
+                ((ProfileActivity) this.e).opex_lambda$editRow$153((TLObject) this.b, (TLRPC.UserFull) this.c, (TL_account.TL_birthday) this.f, (TLRPC.TL_error) this.d);
                 break;
             default:
-                ((ProfileActivity.SearchAdapter) this.e).lambda$search$153((String) this.b, (ArrayList) this.c, (ArrayList) this.d, (ArrayList) this.f);
+                ((ProfileActivity.SearchAdapter) this.e).opex_lambda$search$153((String) this.b, (ArrayList) this.c, (ArrayList) this.d, (ArrayList) this.f);
                 break;
         }
     }

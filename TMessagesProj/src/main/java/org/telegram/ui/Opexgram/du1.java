@@ -15,6 +15,7 @@ public final class du1 extends ku {
 
     @Override // s81
     public final void close() {
+        try {
         this.b = null;
         try {
             try {
@@ -32,7 +33,9 @@ public final class du1 extends ku {
                 transferEnded();
             }
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // s81
     public final Uri getUri() {
@@ -41,6 +44,7 @@ public final class du1 extends ku {
 
     @Override // s81
     public final long open(y81 y81Var) {
+        try {
         Uri uri = y81Var.a;
         long j = y81Var.e;
         this.b = uri;
@@ -81,10 +85,13 @@ public final class du1 extends ku {
         } catch (RuntimeException e4) {
             throw new cu1(e4, 2000);
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // j81
     public final int read(byte[] bArr, int i, int i2) {
+        try {
         if (i2 == 0) {
             return 0;
         }
@@ -104,7 +111,9 @@ public final class du1 extends ku {
         } catch (IOException e) {
             throw new cu1(e, 2000);
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public du1(boolean z) {
         super(z);

@@ -732,7 +732,7 @@ public class MultipleStoriesSelector extends FrameLayout {
     }
 
 
-        public /* synthetic */ void lambda$showList$4(ValueAnimator valueAnimator) {
+        public /* synthetic */ void opex_lambda$showList$4(ValueAnimator valueAnimator) {
         invalidate();
     }
 }

@@ -283,11 +283,11 @@ public class PillMenu implements MenuOverlayHost {
 
 
 public static void a(org.telegram.ui.Components.PillMenu p0, android.view.View p1) {
-        p0.lambda$openPage$0(p1);
+        p0.opex_lambda$openPage$0(p1);
     }
 
 
-    public /* synthetic */ void lambda$openPage$0(View view) {
+    public /* synthetic */ void opex_lambda$openPage$0(View view) {
         this.layout.getSwipeBack().closeForeground();
     }
 }

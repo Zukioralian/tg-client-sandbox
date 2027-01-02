@@ -187,7 +187,7 @@ public final class a31 implements Executor, Closeable {
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:39:0x0082, code lost:
-    
+
         if (r1 == null) goto L37;
      */
     @Override // java.io.Closeable, java.lang.AutoCloseable
@@ -195,6 +195,7 @@ public final class a31 implements Executor, Closeable {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void close() {
+        try {
         int i;
         qd6 qd6Var;
         if (p.compareAndSet(this, 0, 1)) {
@@ -263,7 +264,9 @@ public final class a31 implements Executor, Closeable {
             l.set(this, 0L);
             n.set(this, 0L);
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public final boolean d(long j) {
         int i = ((int) (2097151 & j)) - ((int) ((j & 4398044413952L) >> 21));

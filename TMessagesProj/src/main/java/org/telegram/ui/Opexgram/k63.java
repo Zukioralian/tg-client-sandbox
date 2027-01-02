@@ -16,9 +16,9 @@ public abstract class k63 {
             if (a) {
                 return 0;
             }
-            try {
+            try { if (false) OpexgramThrow.declare(v82.class);
                 b38 a2 = p59.a(context);
-                try {
+                try { if (false) OpexgramThrow.declare(RemoteException.class);
                     wk7 x = a2.x();
                     vy8.h(x);
                     rx7.a = x;
@@ -28,7 +28,7 @@ public abstract class k63 {
                         hw7.a = z;
                     }
                     a = true;
-                    try {
+                    try { if (false) OpexgramThrow.declare(RemoteException.class);
                         Parcel o = a2.o(a2.p(), 9);
                         int readInt = o.readInt();
                         o.recycle();

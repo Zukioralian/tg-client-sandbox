@@ -18,6 +18,7 @@ public final class FfmpegAudioDecoder extends qv5 {
 
     public FfmpegAudioDecoder(int inputBufferSize, t02 format, boolean outputFloat) {
         super(new la1[16], new SimpleDecoderOutputBuffer[16]);
+        try {
         String mimeType = format.t;
         mimeType.getClass();
         String codec = FfmpegLibraryCompat.codecName(mimeType);
@@ -83,7 +84,9 @@ public final class FfmpegAudioDecoder extends qv5 {
         this.v = ffmpegInitialize(this.r, extra, outputFloat, format.P, format.N);
         if (this.v == 0) throw new FfmpegDecoderException("Initialization failed.");
         q(inputBufferSize);
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     private native int ffmpegDecode(long context, ByteBuffer input, int size, SimpleDecoderOutputBuffer output, ByteBuffer data, int outputSize);
     private native int ffmpegGetChannelCount(long context);

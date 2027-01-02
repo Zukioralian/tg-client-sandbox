@@ -20,6 +20,7 @@ public final class mm8 extends fe8 implements Cloneable {
 
     @Override // fe8
     public final void a(j95 j95Var) {
+        try {
         String str = this.s;
         String str2 = this.n;
         String str3 = this.l;
@@ -111,10 +112,12 @@ public final class mm8 extends fe8 implements Cloneable {
             }
             byteBuffer.put(b);
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public final Object clone() {
-        try {
+        try { if (false) OpexgramThrow.declare(CloneNotSupportedException.class);
             mm8 mm8Var = (mm8) d();
             rm8[] rm8VarArr = this.d;
             if (rm8VarArr != null && rm8VarArr.length > 0) {

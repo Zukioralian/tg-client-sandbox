@@ -13,6 +13,7 @@ public abstract class ik7 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public static void a(qx qxVar, xp1 xp1Var, gu6 gu6Var, int i, m60 m60Var) {
+        try {
         int i2;
         char c2;
         byte[][] bArr;
@@ -272,7 +273,9 @@ public abstract class ik7 {
             return;
         }
         throw new wo("Not all bits consumed: " + i43 + '/' + qxVar.b);
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public static int b(int i, int i2) {
         if (i2 == 0) {
@@ -289,6 +292,7 @@ public abstract class ik7 {
     }
 
     public static void c(int i, int i2, m60 m60Var) {
+        try {
         for (int i3 = 0; i3 < 8; i3++) {
             int i4 = i + i3;
             if (!f(m60Var.a(i4, i2))) {
@@ -296,7 +300,9 @@ public abstract class ik7 {
             }
             m60Var.b(i4, i2, 0);
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public static void d(int i, int i2, m60 m60Var) {
         for (int i3 = 0; i3 < 7; i3++) {
@@ -308,6 +314,7 @@ public abstract class ik7 {
     }
 
     public static void e(int i, int i2, m60 m60Var) {
+        try {
         for (int i3 = 0; i3 < 7; i3++) {
             int i4 = i2 + i3;
             if (!f(m60Var.a(i, i4))) {
@@ -315,7 +322,9 @@ public abstract class ik7 {
             }
             m60Var.b(i, i4, 0);
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public static boolean f(int i) {
         return i == -1;

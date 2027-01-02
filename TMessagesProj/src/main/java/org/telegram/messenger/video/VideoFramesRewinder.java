@@ -267,7 +267,7 @@ public class VideoFramesRewinder {
     }
 
 
-    public /* synthetic */ void lambda$new$1(ArrayList arrayList, long j) {
+    public /* synthetic */ void opex_lambda$new$1(ArrayList arrayList, long j) {
         FileLog.d("[VideoFramesRewinder] total prepare of " + arrayList.size() + " took " + (System.currentTimeMillis() - j) + "ms");
         if (!arrayList.isEmpty()) {
             FileLog.d("[VideoFramesRewinder] prepared from " + ((Frame) arrayList.get(0)).position + "ms to " + ((Frame) arrayList.get(arrayList.size() - 1)).position + "ms (requested up to " + this.prepareToMs + "ms)");
@@ -299,11 +299,11 @@ public class VideoFramesRewinder {
 
 
 public static void b(org.telegram.messenger.video.VideoFramesRewinder p0) {
-        p0.lambda$new$2();
+        p0.opex_lambda$new$2();
     }
 
 
-    public /* synthetic */ void lambda$new$2() {
+    public /* synthetic */ void opex_lambda$new$2() {
         char c;
         int i;
         int i2;

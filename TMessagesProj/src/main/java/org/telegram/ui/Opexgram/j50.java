@@ -31,10 +31,13 @@ public final class j50 implements fm6 {
 
     @Override // fm6
     public final int sampleData(j81 j81Var, int i, boolean z, int i2) {
+        try {
         fm6 fm6Var = this.e;
         String str = et6.a;
         return fm6Var.sampleData(j81Var, i, z);
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // fm6
     public final void sampleMetadata(long j, int i, int i2, int i3, em6 em6Var) {
@@ -54,8 +57,11 @@ public final class j50 implements fm6 {
 
     @Override // fm6
     public final /* synthetic */ int sampleData(j81 j81Var, int i, boolean z) {
+        try {
         return rq5.f(this, j81Var, i, z);
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // fm6
     public final void sampleData(sr4 sr4Var, int i, int i2) {

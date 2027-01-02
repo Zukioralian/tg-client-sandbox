@@ -115,6 +115,7 @@ public final class tv1 implements tu0 {
     }
 
     private static Object finishA(tv1 self, fv1 fv1Var, boolean z, Object obj) {
+        try {
         Throwable th = null;
         try {
             fv1Var.close();
@@ -131,7 +132,9 @@ public final class tv1 implements tu0 {
             self.e.e(null);
         }
         return obj;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     /* JADX WARN: Multi-variable type inference failed */
     /* JADX WARN: Removed duplicated region for block: B:18:0x00d6 A[Catch: IOException -> 0x0128, all -> 0x0135, TRY_ENTER, TryCatch #2 {IOException -> 0x0128, blocks: (B:18:0x00d6, B:20:0x00dc, B:22:0x00e4, B:24:0x00ef, B:25:0x010f, B:27:0x00e9, B:30:0x011a, B:37:0x0127, B:40:0x0124), top: B:7:0x0023 }] */
@@ -144,6 +147,7 @@ public final class tv1 implements tu0 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final Object b(y91 y91Var, k21 k21Var) {
+        try {
         sv1 sv1Var;
         if (k21Var instanceof sv1) {
             sv1Var = (sv1) k21Var;
@@ -183,7 +187,7 @@ public final class tv1 implements tu0 {
                     }
                     throw th;
                 }
-                try {
+                try { if (false) OpexgramThrow.declare(IOException.class);
                     return finishRename(self, file, zv1Var, dy3Var);
                 } catch (IOException e2) {
                     if (file.exists()) {
@@ -227,9 +231,9 @@ public final class tv1 implements tu0 {
             dy3Var = fy3Var;
         }
         File file3 = new File(self.a.getAbsolutePath() + ".tmp");
-        try {
+        try { if (false) OpexgramThrow.declare(IOException.class);
             zv1 zv1Var2;
-            try {
+            try { if (false) OpexgramThrow.declare(IOException.class);
                 zv1Var2 = new zv1(file3);
             } catch (IOException e) {
                 if (file3.exists()) {
@@ -266,9 +270,12 @@ public final class tv1 implements tu0 {
             ((fy3) dy3Var).e(null);
             throw th5;
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     private static Object finishRename(tv1 self, File file, zv1 zv1Var, dy3 dy3Var) {
+        try {
         Throwable th = null;
         try {
             zv1Var.close();
@@ -290,7 +297,9 @@ public final class tv1 implements tu0 {
         }
         ((fy3) dy3Var).e(null);
         return kr6.a;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // tu0
     public final void close() {

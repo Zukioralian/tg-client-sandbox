@@ -16,8 +16,9 @@ public abstract class sn8 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public static final Object a(cz1 cz1Var, j15 j15Var, boolean z, k21 k21Var) {
+        try {
         dz1 dz1Var;
-        int i;
+        int i = 0;
         k40 k40Var;
         k40 k40Var2;
         cz1 cz1Var2;
@@ -126,5 +127,9 @@ public abstract class sn8 {
         Object obj3 = dz1Var.e;
         i = dz1Var.f;
         c31 c31Var2 = c31.a;
-    }
+
+        return null;
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 }

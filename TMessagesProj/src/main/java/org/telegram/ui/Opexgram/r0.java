@@ -31,10 +31,10 @@ public final /* synthetic */ class r0 implements ValueAnimator.AnimatorUpdateLis
         FrameLayout frameLayout = this.d;
         switch (b) {
             case 0:
-                ((AboutLinkCell) frameLayout).lambda$updateCollapse$1((AtomicReference) obj2, this.b, this.c, (AboutLinkCell.SpringInterpolator) obj, valueAnimator);
+                ((AboutLinkCell) frameLayout).opex_lambda$updateCollapse$1((AtomicReference) obj2, this.b, this.c, (AboutLinkCell.SpringInterpolator) obj, valueAnimator);
                 break;
             default:
-                ChatActivity.lambda$createMenu$294((HorizontalScrollView) frameLayout, this.b, this.c, (ReactionTabHolderView) obj2, (ReactionTabHolderView) obj, valueAnimator);
+                ChatActivity.opex_lambda$createMenu$294((HorizontalScrollView) frameLayout, this.b, this.c, (ReactionTabHolderView) obj2, (ReactionTabHolderView) obj, valueAnimator);
                 break;
         }
     }

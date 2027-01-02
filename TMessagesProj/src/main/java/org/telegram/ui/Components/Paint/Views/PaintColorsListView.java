@@ -204,7 +204,7 @@ public class PaintColorsListView extends RecyclerListView {
     }
 
 
-        public /* synthetic */ void lambda$new$0(View view, int i) {
+        public /* synthetic */ void opex_lambda$new$0(View view, int i) {
         this.colorListener.accept(Integer.valueOf(this.colorPalette.getColor(i)));
         this.colorPalette.setCurrentBrushColorByColorIndex(i);
     }

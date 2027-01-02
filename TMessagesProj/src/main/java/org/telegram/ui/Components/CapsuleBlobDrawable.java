@@ -768,7 +768,7 @@ public class CapsuleBlobDrawable extends Drawable {
     }
 
 
-    public /* synthetic */ void lambda$new$1() {
+    public /* synthetic */ void opex_lambda$new$1() {
         if (LiteMode.isEnabled(512)) {
             invalidateSelf();
         }

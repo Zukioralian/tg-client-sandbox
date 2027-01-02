@@ -1045,7 +1045,7 @@ public class MentionsContainerView extends FrameLayout implements NotificationCe
 
 
 
-        public /* synthetic */ void lambda$withDelegate$4(Delegate delegate, View view, int i) {
+        public /* synthetic */ void opex_lambda$withDelegate$4(Delegate delegate, View view, int i) {
         Paint.FontMetricsInt fontMetricsInt;
         String str;
         if (i == 0 || getAdapter().isBannedInline()) {
@@ -1135,11 +1135,11 @@ public class MentionsContainerView extends FrameLayout implements NotificationCe
 
 
 public static void e(android.view.View p0) {
-        org.telegram.ui.Components.MentionsContainerView.lambda$didReceivedNotification$6(p0);
+        org.telegram.ui.Components.MentionsContainerView.opex_lambda$didReceivedNotification$6(p0);
     }
 
 
-    public static /* synthetic */ void lambda$didReceivedNotification$6(View view) {
+    public static /* synthetic */ void opex_lambda$didReceivedNotification$6(View view) {
         if (view instanceof MentionCell) {
             ((MentionCell) view).invalidateEmojis();
         } else if (view instanceof QuickRepliesActivity.QuickReplyView) {

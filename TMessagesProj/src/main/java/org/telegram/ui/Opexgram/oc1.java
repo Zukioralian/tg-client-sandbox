@@ -58,6 +58,7 @@ public final class oc1 extends ku {
     @Override // s81
     public final void close() {
         try {
+        try {
             InputStream inputStream = this.n;
             if (inputStream != null) {
                 try {
@@ -78,7 +79,9 @@ public final class oc1 extends ku {
             this.h = null;
             TrafficStats.clearThreadStatsTag();
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // ku, s81
     public final Map getResponseHeaders() {
@@ -100,6 +103,7 @@ public final class oc1 extends ku {
     }
 
     public final URL i(URL url, String str) {
+        try {
         if (str == null) {
             throw new bh2("Null location redirect", 2001);
         }
@@ -116,9 +120,12 @@ public final class oc1 extends ku {
         } catch (MalformedURLException e) {
             throw new bh2(e, 2001, 1);
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public final HttpURLConnection m(y81 y81Var) {
+        try {
         HttpURLConnection n;
         URL url = new URL(y81Var.a.toString());
         byte b = y81Var.b;
@@ -155,9 +162,12 @@ public final class oc1 extends ku {
             b2 = 1;
         }
         return n;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public final HttpURLConnection n(URL url, int i, byte[] bArr, long j, long j2, boolean z, boolean z2, Map map) {
+        try {
         String sb;
         String str;
         HttpURLConnection httpURLConnection = (HttpURLConnection) url.openConnection();
@@ -213,9 +223,12 @@ public final class oc1 extends ku {
         outputStream.write(bArr);
         outputStream.close();
         return httpURLConnection;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public final void o(long j) {
+        try {
         if (j != 0) {
             byte[] bArr = new byte[4096];
             while (j > 0) {
@@ -233,7 +246,9 @@ public final class oc1 extends ku {
                 bytesTransferred(read);
             }
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     /* JADX WARN: Removed duplicated region for block: B:24:0x012e A[Catch: IOException -> 0x0155, TRY_LEAVE, TryCatch #0 {IOException -> 0x0155, blocks: (B:22:0x0126, B:24:0x012e), top: B:21:0x0126 }] */
     /* JADX WARN: Removed duplicated region for block: B:48:0x00ac  */
@@ -244,10 +259,11 @@ public final class oc1 extends ku {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final long open(y81 y81Var) {
+        try {
         boolean z;
         long j;
         HttpURLConnection httpURLConnection;
-        long j2;
+        long j2 = 0L;
         this.h = y81Var;
         this.t = 0L;
         this.s = 0L;
@@ -377,7 +393,7 @@ public final class oc1 extends ku {
                 }
                 this.p = true;
                 transferStarted(y81Var);
-                try {
+                try { if (false) OpexgramThrow.declare(IOException.class);
                     o(j4);
                     return this.s;
                 } catch (IOException e) {
@@ -395,10 +411,13 @@ public final class oc1 extends ku {
             b();
             throw bh2.a(e3, 1);
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // j81
     public final int read(byte[] bArr, int i, int i2) {
+        try {
         if (i2 == 0) {
             return 0;
         }
@@ -424,5 +443,7 @@ public final class oc1 extends ku {
             String str2 = et6.a;
             throw bh2.a(e, 2);
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 }

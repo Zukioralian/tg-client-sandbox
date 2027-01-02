@@ -2726,12 +2726,12 @@ public class PremiumPreviewFragment extends BaseFragment implements Notification
     }
 
 
-        public /* synthetic */ void lambda$createView$3(TLObject tLObject, TLRPC.TL_error tL_error) {
+        public /* synthetic */ void opex_lambda$createView$3(TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new wv4((Object) this, (Object) tL_error, (Object) tLObject, (byte) 3));
     }
 
 
-        public /* synthetic */ void lambda$createView$4(PremiumFeatureCell premiumFeatureCell, Long l, Integer num) {
+        public /* synthetic */ void opex_lambda$createView$4(PremiumFeatureCell premiumFeatureCell, Long l, Integer num) {
         TLRPC.EmojiStatus emojiStatus;
         if (l == null) {
             emojiStatus = new TLRPC.TL_emojiStatusEmpty();
@@ -2753,29 +2753,29 @@ public class PremiumPreviewFragment extends BaseFragment implements Notification
     }
 
 public static void z(int p0, org.telegram.tgnet.TLRPC.TL_error p1, org.telegram.ui.ActionBar.BaseFragment p2, org.telegram.tgnet.TLRPC.TL_payments_assignPlayMarketTransaction p3) {
-        org.telegram.ui.PremiumPreviewFragment.lambda$buyPremium$10(p0, p1, p2, p3);
+        org.telegram.ui.PremiumPreviewFragment.opex_lambda$buyPremium$10(p0, p1, p2, p3);
     }
 
 
-    public static /* synthetic */ void lambda$buyPremium$10(int i, TLRPC.TL_error tL_error, BaseFragment baseFragment, TLRPC.TL_payments_assignPlayMarketTransaction tL_payments_assignPlayMarketTransaction) {
+    public static /* synthetic */ void opex_lambda$buyPremium$10(int i, TLRPC.TL_error tL_error, BaseFragment baseFragment, TLRPC.TL_payments_assignPlayMarketTransaction tL_payments_assignPlayMarketTransaction) {
         AlertsCreator.processError(i, tL_error, baseFragment, tL_payments_assignPlayMarketTransaction, new Object[0]);
     }
 
 
 public static void s(org.telegram.ui.ActionBar.BaseFragment p0, boolean p1) {
-        org.telegram.ui.PremiumPreviewFragment.lambda$buyPremium$9(p0, p1);
+        org.telegram.ui.PremiumPreviewFragment.opex_lambda$buyPremium$9(p0, p1);
     }
 
 
 public static void h(org.telegram.ui.PremiumPreviewFragment p0, android.view.View p1, int p2) {
-        p0.lambda$createView$5(p1, p2);
+        p0.opex_lambda$createView$5(p1, p2);
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$createView$5(View view, int i) {
+    public /* synthetic */ void opex_lambda$createView$5(View view, int i) {
         if (getUserConfig().isClientActivated()) {
             if (i == this.showAdsRow) {
                 TLRPC.UserFull userFull = getMessagesController().getUserFull(getUserConfig().getClientUserId());
@@ -2854,7 +2854,7 @@ public static void h(org.telegram.ui.PremiumPreviewFragment p0, android.view.Vie
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$buyPremium$9(BaseFragment baseFragment, boolean z) {
+    public static /* synthetic */ void opex_lambda$buyPremium$9(BaseFragment baseFragment, boolean z) {
         if (baseFragment instanceof PremiumPreviewFragment) {
             PremiumPreviewFragment premiumPreviewFragment = (PremiumPreviewFragment) baseFragment;
             if (z) {

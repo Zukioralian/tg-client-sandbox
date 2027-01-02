@@ -118,7 +118,7 @@ public abstract class tn3 {
     public static void c(w52 w52Var, StringBuilder sb, int i) {
         int i2;
         boolean booleanValue;
-        boolean equals;
+        boolean equals = false;
         Method method;
         Method method2;
         HashSet hashSet = new HashSet();

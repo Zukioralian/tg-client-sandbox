@@ -20,10 +20,10 @@ public final /* synthetic */ class f55 implements Runnable {
     public final void run() {
         switch (this.a) {
             case 0:
-                ProxyListActivity.lambda$checkProxyList$4(this.b, this.c);
+                ProxyListActivity.opex_lambda$checkProxyList$4(this.b, this.c);
                 break;
             default:
-                ProxyRotationController.lambda$new$0(this.b, this.c);
+                ProxyRotationController.opex_lambda$new$0(this.b, this.c);
                 break;
         }
     }

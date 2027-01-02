@@ -59,10 +59,10 @@ public final /* synthetic */ class e32 implements View.OnClickListener {
         Object obj2 = this.b;
         switch (b) {
             case 0:
-                FragmentUsernameBottomSheet.lambda$open$1((Context) obj2, (TL_fragment.TL_collectibleInfo) obj, view);
+                FragmentUsernameBottomSheet.opex_lambda$open$1((Context) obj2, (TL_fragment.TL_collectibleInfo) obj, view);
                 break;
             case 1:
-                FragmentUsernameBottomSheet.lambda$open$2((n4) obj2, (BottomSheet) obj, view);
+                FragmentUsernameBottomSheet.opex_lambda$open$2((n4) obj2, (BottomSheet) obj, view);
                 break;
             case 2:
                 GalleryEmptyView.b((GalleryEmptyView) obj2, (Utilities.Callback) obj, view);
@@ -92,13 +92,13 @@ public final /* synthetic */ class e32 implements View.OnClickListener {
                 GuardBotReplaceSheet.l0((GuardBotReplaceSheet) obj2, (Runnable) obj, view);
                 break;
             case 11:
-                ((IntroActivity) obj2).lambda$createView$0((RLottieImageView) obj, view);
+                ((IntroActivity) obj2).opex_lambda$createView$0((RLottieImageView) obj, view);
                 break;
             case 12:
                 JoinCallAlert.r0((JoinCallAlert) obj2, (JoinCallAlert.JoinCallAlertDelegate) obj, view);
                 break;
             case PushListenerController.PUSH_TYPE_HUAWEI /* 13 */:
-                ((KeepMediaPopupView) obj2).lambda$new$2((BaseFragment) obj, view);
+                ((KeepMediaPopupView) obj2).opex_lambda$new$2((BaseFragment) obj, view);
                 break;
             case 14:
                 LPhotoPaintView.S((LPhotoPaintView) obj2, (EntityView) obj, view);
@@ -110,31 +110,31 @@ public final /* synthetic */ class e32 implements View.OnClickListener {
                 LPhotoPaintView.x0((LPhotoPaintView) obj2, (PhotoView) obj, view);
                 break;
             case 17:
-                LaunchActivity.lambda$showLanguageAlertInternal$176((LocaleController.LocaleInfo[]) obj2, (LanguageCell[]) obj, view);
+                LaunchActivity.opex_lambda$showLanguageAlertInternal$176((LocaleController.LocaleInfo[]) obj2, (LanguageCell[]) obj, view);
                 break;
             case 18:
                 LimitReachedBottomSheet.F0((LimitReachedBottomSheet) obj, (Context) obj2, view);
                 break;
             case 19:
-                ((LinkEditActivity) obj).lambda$createView$1((Context) obj2, view);
+                ((LinkEditActivity) obj).opex_lambda$createView$1((Context) obj2, view);
                 break;
             case 20:
-                ((LinkEditActivity) obj2).lambda$createView$7((Runnable[]) obj, view);
+                ((LinkEditActivity) obj2).opex_lambda$createView$7((Runnable[]) obj, view);
                 break;
             case 21:
-                ((LocationActivity) obj2).lambda$createView$8((LocationActivity.LiveLocation) obj, view);
+                ((LocationActivity) obj2).opex_lambda$createView$8((LocationActivity.LiveLocation) obj, view);
                 break;
             case 22:
-                ((LoginActivity.LoginActivityEmailCodeView) obj).lambda$new$7((Context) obj2, view);
+                ((LoginActivity.LoginActivityEmailCodeView) obj).opex_lambda$new$7((Context) obj2, view);
                 break;
             case 23:
-                ((LoginActivity.LoginActivityPasswordView) obj).lambda$new$6((Context) obj2, view);
+                ((LoginActivity.LoginActivityPasswordView) obj).opex_lambda$new$6((Context) obj2, view);
                 break;
             case 24:
-                ((LoginActivity.LoginActivitySmsView) obj).lambda$new$9((Context) obj2, view);
+                ((LoginActivity.LoginActivitySmsView) obj).opex_lambda$new$9((Context) obj2, view);
                 break;
             case 25:
-                ((LoginActivity.PhoneView) obj).lambda$new$1((Context) obj2, view);
+                ((LoginActivity.PhoneView) obj).opex_lambda$new$1((Context) obj2, view);
                 break;
             case 26:
                 in3 in3Var = (in3) obj2;
@@ -152,7 +152,7 @@ public final /* synthetic */ class e32 implements View.OnClickListener {
                     break;
                 }
             case 27:
-                ((NewsActivity) obj2).lambda$previewItem$64((Runnable) obj, view);
+                ((NewsActivity) obj2).opex_lambda$previewItem$64((Runnable) obj, view);
                 break;
             case 28:
                 OnchainGiftConfirmSheet.w0((OnchainGiftConfirmSheet) obj2, (Runnable) obj, view);

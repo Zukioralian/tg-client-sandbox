@@ -444,7 +444,7 @@ public final class SlotsDrawable extends RLottieDiceDrawable {
     }
 
 
-        public /* synthetic */ void lambda$setBaseDice$4(TLRPC.TL_messages_stickerSet tL_messages_stickerSet, int i, MessageObject messageObject, ChatMessageCell chatMessageCell) {
+        public /* synthetic */ void opex_lambda$setBaseDice$4(TLRPC.TL_messages_stickerSet tL_messages_stickerSet, int i, MessageObject messageObject, ChatMessageCell chatMessageCell) {
         byte b;
         byte b2 = 2;
         if (this.destroyAfterLoading) {
@@ -483,7 +483,7 @@ public final class SlotsDrawable extends RLottieDiceDrawable {
     }
 
 
-        public /* synthetic */ void lambda$setDiceNumber$8(boolean z, int i, ChatMessageCell chatMessageCell) {
+        public /* synthetic */ void opex_lambda$setDiceNumber$8(boolean z, int i, ChatMessageCell chatMessageCell) {
         if (z && bothRenderingBitmapsAreNull() && this.loadFrameTask == null) {
             this.isDice = 2;
             this.setLastFrame = true;
@@ -501,28 +501,28 @@ public final class SlotsDrawable extends RLottieDiceDrawable {
 
 
 public static void x(org.telegram.ui.Components.SlotsDrawable p0, org.telegram.tgnet.TLRPC.TL_messages_stickerSet p1, int p2, org.telegram.messenger.MessageObject p3, org.telegram.ui.Cells.ChatMessageCell p4, boolean p5) {
-        p0.lambda$setDiceNumber$9(p1, p2, p3, p4, p5);
+        p0.opex_lambda$setDiceNumber$9(p1, p2, p3, p4, p5);
     }
 
 
 public static void s(org.telegram.ui.Components.SlotsDrawable p0, int p1, org.telegram.ui.Cells.ChatMessageCell p2) {
-        p0.lambda$setBaseDice$3(p1, p2);
+        p0.opex_lambda$setBaseDice$3(p1, p2);
     }
 
 
-    public static /* synthetic */ void lambda$setBaseDice$1(TLRPC.Document document, int i, MessageObject messageObject, ChatMessageCell chatMessageCell, TLRPC.TL_messages_stickerSet tL_messages_stickerSet) {
+    public static /* synthetic */ void opex_lambda$setBaseDice$1(TLRPC.Document document, int i, MessageObject messageObject, ChatMessageCell chatMessageCell, TLRPC.TL_messages_stickerSet tL_messages_stickerSet) {
         DownloadController.getInstance(i).addLoadingFileObserver(FileLoader.getAttachFileName(document), messageObject, chatMessageCell);
         FileLoader.getInstance(i).loadFile(document, tL_messages_stickerSet, 1, 1);
     }
 
 
-    public static /* synthetic */ void lambda$setDiceNumber$6(TLRPC.Document document, int i, MessageObject messageObject, ChatMessageCell chatMessageCell, TLRPC.TL_messages_stickerSet tL_messages_stickerSet) {
+    public static /* synthetic */ void opex_lambda$setDiceNumber$6(TLRPC.Document document, int i, MessageObject messageObject, ChatMessageCell chatMessageCell, TLRPC.TL_messages_stickerSet tL_messages_stickerSet) {
         DownloadController.getInstance(i).addLoadingFileObserver(FileLoader.getAttachFileName(document), messageObject, chatMessageCell);
         FileLoader.getInstance(i).loadFile(document, tL_messages_stickerSet, 1, 1);
     }
 
 
-    public /* synthetic */ void lambda$setDiceNumber$9(org.telegram.tgnet.TLRPC.TL_messages_stickerSet r17, int r18, org.telegram.messenger.MessageObject r19, org.telegram.ui.Cells.ChatMessageCell r20, boolean r21) {
+    public /* synthetic */ void opex_lambda$setDiceNumber$9(org.telegram.tgnet.TLRPC.TL_messages_stickerSet r17, int r18, org.telegram.messenger.MessageObject r19, org.telegram.ui.Cells.ChatMessageCell r20, boolean r21) {
         /*
             Method dump skipped, instructions count: 268
             To view this dump add '--comments-level debug' option
@@ -531,7 +531,7 @@ public static void s(org.telegram.ui.Components.SlotsDrawable p0, int p1, org.te
     }
 
 
-    public /* synthetic */ void lambda$setBaseDice$3(int i, ChatMessageCell chatMessageCell) {
+    public /* synthetic */ void opex_lambda$setBaseDice$3(int i, ChatMessageCell chatMessageCell) {
         this.loadingInBackground = false;
         if (!this.secondLoadingInBackground && this.destroyAfterLoading) {
             recycle(true);
@@ -545,7 +545,7 @@ public static void s(org.telegram.ui.Components.SlotsDrawable p0, int p1, org.te
     }
 
 
-    public /* synthetic */ void lambda$setDiceNumber$5() {
+    public /* synthetic */ void opex_lambda$setDiceNumber$5() {
         this.secondLoadingInBackground = false;
         if (this.loadingInBackground || !this.destroyAfterLoading) {
             return;
@@ -554,17 +554,17 @@ public static void s(org.telegram.ui.Components.SlotsDrawable p0, int p1, org.te
     }
 
 
-    public /* synthetic */ void lambda$setBaseDice$2() {
+    public /* synthetic */ void opex_lambda$setBaseDice$2() {
         this.loadingInBackground = false;
     }
 
 
-    public /* synthetic */ void lambda$setDiceNumber$7() {
+    public /* synthetic */ void opex_lambda$setDiceNumber$7() {
         this.secondLoadingInBackground = false;
     }
 
 
-    public /* synthetic */ void lambda$setBaseDice$0() {
+    public /* synthetic */ void opex_lambda$setBaseDice$0() {
         this.loadingInBackground = false;
         if (this.secondLoadingInBackground || !this.destroyAfterLoading) {
             return;

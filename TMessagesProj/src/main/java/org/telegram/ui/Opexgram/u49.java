@@ -2,6 +2,7 @@ package org.telegram.ui.Opexgram;
 
 public abstract class u49 {
     public static int a(int i, byte[] bArr, int i2, int i3, hk7 hk7Var) {
+        try {
         if ((i >>> 3) == 0) {
             throw new ju7("Protocol message contained an invalid tag (zero).");
         }
@@ -35,9 +36,12 @@ public abstract class u49 {
             throw ju7.b();
         }
         return i2;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public static int b(int i, byte[] bArr, int i2, int i3, x78 x78Var, hk7 hk7Var) {
+        try {
         if ((i >>> 3) == 0) {
             throw new ju7("Protocol message contained an invalid tag (zero).");
         }
@@ -86,7 +90,9 @@ public abstract class u49 {
         }
         x78Var.a(i, b);
         return i2;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public static int c(int i, byte[] bArr, int i2, hk7 hk7Var) {
         int i3;
@@ -169,6 +175,7 @@ public abstract class u49 {
     }
 
     public static int g(byte[] bArr, int i, hk7 hk7Var) {
+        try {
         int d = d(bArr, i, hk7Var);
         int i2 = hk7Var.a;
         if (i2 == 0) {
@@ -181,7 +188,9 @@ public abstract class u49 {
         }
         hk7Var.c = new String(bArr, d, i2, ss7.a);
         return i3;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public static long h(int i, byte[] bArr) {
         return (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24) | ((bArr[i + 4] & 255) << 32) | ((bArr[i + 5] & 255) << 40) | ((bArr[i + 6] & 255) << 48) | ((bArr[i + 7] & 255) << 56);

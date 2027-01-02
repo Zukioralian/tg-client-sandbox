@@ -9627,7 +9627,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
 
 
         /* JADX INFO: Access modifiers changed from: private */
-        public /* synthetic */ void lambda$queryServerSearch$0(int i, ArrayList arrayList, String str) {
+        public /* synthetic */ void opex_lambda$queryServerSearch$0(int i, ArrayList arrayList, String str) {
             if (this.reqId != 0) {
                 if (i == this.lastReqId) {
                     int itemCount = getItemCount();
@@ -13591,50 +13591,50 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
     }
 
 
-        public /* synthetic */ void lambda$onItemLongClick$57(MessageObject messageObject, View view, int i) {
+        public /* synthetic */ void opex_lambda$onItemLongClick$57(MessageObject messageObject, View view, int i) {
         onItemLongClick(messageObject, view, i, false);
     }
 
 
-        public /* synthetic */ void lambda$onItemLongClick$60(int i, TL_stories.StoryItem storyItem, String str) {
+        public /* synthetic */ void opex_lambda$onItemLongClick$60(int i, TL_stories.StoryItem storyItem, String str) {
         b25 b25Var = new b25((Object) this, i, (Object) storyItem, (byte) 11);
         getStoriesController().removeStoryFromAlbum(this.dialog_id, i, storyItem);
         BulletinFactory.of(this.profileActivity).createSimpleBulletin(R.raw.chats_archived, AndroidUtilities.replaceTags(LocaleController.formatPluralString("StoryRemovedFromAlbumTitle", 1, str)), LocaleController.getString(R.string.UndoNoCaps), b25Var).show();
     }
 
 
-        public /* synthetic */ void lambda$new$19(int i, TLRPC.TL_error tL_error, TLRPC.TL_messages_editMessage tL_messages_editMessage) {
+        public /* synthetic */ void opex_lambda$new$19(int i, TLRPC.TL_error tL_error, TLRPC.TL_messages_editMessage tL_messages_editMessage) {
         AlertsCreator.processError(i, tL_error, this.profileActivity, tL_messages_editMessage, new Object[0]);
     }
 
 
-        public static /* synthetic */ boolean lambda$new$28(View view, MotionEvent motionEvent) {
+        public static /* synthetic */ boolean opex_lambda$new$28(View view, MotionEvent motionEvent) {
         return true;
     }
 
 
 public static void A0(org.telegram.ui.Components.SharedMediaLayout p0, int p1, org.telegram.ui.Components.RecyclerListView p2) {
-        p0.lambda$checkLoadMoreScroll$33(p1, p2);
+        p0.opex_lambda$checkLoadMoreScroll$33(p1, p2);
     }
 
 
 public static void q(org.telegram.ui.Components.SharedMediaLayout p0, int p1, org.telegram.tgnet.tl.TL_stories.StoryItem p2) {
-        p0.lambda$onItemLongClick$59(p1, p2);
+        p0.opex_lambda$onItemLongClick$59(p1, p2);
     }
 
 
-    public /* synthetic */ void lambda$checkLoadMoreScroll$33(int i, RecyclerListView recyclerListView) {
+    public /* synthetic */ void opex_lambda$checkLoadMoreScroll$33(int i, RecyclerListView recyclerListView) {
         findPeriodAndJumpToDate(i, recyclerListView, false);
         this.jumpToRunnable = null;
     }
 
 
-    public /* synthetic */ void lambda$onItemLongClick$59(int i, TL_stories.StoryItem storyItem) {
+    public /* synthetic */ void opex_lambda$onItemLongClick$59(int i, TL_stories.StoryItem storyItem) {
         getStoriesController().addStoryToAlbum(this.dialog_id, i, storyItem);
     }
 
 
-    public static /* synthetic */ void lambda$new$14(AlertDialog[] alertDialogArr) {
+    public static /* synthetic */ void opex_lambda$new$14(AlertDialog[] alertDialogArr) {
         try {
             alertDialogArr[0].dismiss();
         } catch (Throwable unused) {
@@ -13643,7 +13643,7 @@ public static void q(org.telegram.ui.Components.SharedMediaLayout p0, int p1, or
     }
 
 
-    public static /* synthetic */ void lambda$new$18(AlertDialog[] alertDialogArr) {
+    public static /* synthetic */ void opex_lambda$new$18(AlertDialog[] alertDialogArr) {
         try {
             alertDialogArr[0].dismiss();
         } catch (Throwable unused) {
@@ -13653,56 +13653,56 @@ public static void q(org.telegram.ui.Components.SharedMediaLayout p0, int p1, or
 
 
 public static void K(org.telegram.ui.Components.SharedMediaLayout p0, long p1, org.telegram.messenger.MessageObject p2) {
-        p0.lambda$new$13(p1, p2);
+        p0.opex_lambda$new$13(p1, p2);
     }
 
 
-    public /* synthetic */ void lambda$new$13(long j, MessageObject messageObject) {
+    public /* synthetic */ void opex_lambda$new$13(long j, MessageObject messageObject) {
         this.profileActivity.presentFragment(ChatActivity.of(j, messageObject.getId()));
     }
 
 
-    public /* synthetic */ void lambda$openDeleteStoriesAlbumAlert$73(long j, int i) {
+    public /* synthetic */ void opex_lambda$openDeleteStoriesAlbumAlert$73(long j, int i) {
         getStoriesController().removeAlbum(j, i);
     }
 
 
 public static void q0(org.telegram.ui.Components.SharedMediaLayout p0, org.telegram.ui.Components.SharedMediaLayout.InternalListView p1, android.graphics.Canvas p2, android.graphics.RectF p3, java.lang.Float p4, java.lang.Float p5, java.lang.Float p6) {
-        p0.lambda$updatePageBackground$71(p1, p2, p3, p4, p5, p6);
+        p0.opex_lambda$updatePageBackground$71(p1, p2, p3, p4, p5, p6);
     }
 
 
 public static void b(org.telegram.ui.Components.SharedMediaLayout p0, org.telegram.tgnet.TLRPC.User p1, boolean p2) {
-        p0.lambda$fillOptions$86(p1, p2);
+        p0.opex_lambda$fillOptions$86(p1, p2);
     }
 
 
-    public /* synthetic */ void lambda$updatePageBackground$71(RecyclerListView recyclerListView, Canvas canvas, RectF rectF, Float f, Float f2, Float f3) {
+    public /* synthetic */ void opex_lambda$updatePageBackground$71(RecyclerListView recyclerListView, Canvas canvas, RectF rectF, Float f, Float f2, Float f3) {
         this.pagesBackground.drawCard(canvas, recyclerListView, rectF, f.floatValue(), f2.floatValue(), f3.floatValue());
     }
 
 
-    public /* synthetic */ void lambda$fillOptions$86(TLRPC.User user, boolean z) {
+    public /* synthetic */ void opex_lambda$fillOptions$86(TLRPC.User user, boolean z) {
         this.profileActivity.finishFragment();
         BaseFragment baseFragment = this.profileActivity;
         if (baseFragment instanceof NotificationCenter.NotificationCenterDelegate) {
             baseFragment.getNotificationCenter().removeObserver((NotificationCenter.NotificationCenterDelegate) this.profileActivity, NotificationCenter.closeChats);
         }
-        this.profileActivity.getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.closeChats, new Object[0]);
-        this.profileActivity.getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.needDeleteDialog, Long.valueOf(this.dialog_id), user, null, Boolean.valueOf(z));
+        this.profileActivity.getNotificationCenter().opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.closeChats, new Object[0]);
+        this.profileActivity.getNotificationCenter().opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.needDeleteDialog, Long.valueOf(this.dialog_id), user, null, Boolean.valueOf(z));
         this.profileActivity.getMessagesController().setSavedViewAs(false);
     }
 
 
 public static void I0(org.telegram.ui.Components.SharedMediaLayout p0, android.view.View p1, int p2, int p3, int p4, int p5, int p6, int p7, int p8, int p9) {
-        p0.lambda$new$27(p1, p2, p3, p4, p5, p6, p7, p8, p9);
+        p0.opex_lambda$new$27(p1, p2, p3, p4, p5, p6, p7, p8, p9);
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$new$27(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+    public /* synthetic */ void opex_lambda$new$27(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
         if (i4 - i2 == i8 - i6 || this.lastVisibleHeight == 0) {
             return;
         }
@@ -13713,7 +13713,7 @@ public static void I0(org.telegram.ui.Components.SharedMediaLayout p0, android.v
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$changeMediaFilterType$32(MediaPage mediaPage, ValueAnimator valueAnimator) {
+    public static /* synthetic */ void opex_lambda$changeMediaFilterType$32(MediaPage mediaPage, ValueAnimator valueAnimator) {
         mediaPage.listView.invalidate();
     }
 
@@ -13721,7 +13721,7 @@ public static void I0(org.telegram.ui.Components.SharedMediaLayout p0, android.v
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$stopScroll$47(ValueAnimator valueAnimator) {
+    public /* synthetic */ void opex_lambda$stopScroll$47(ValueAnimator valueAnimator) {
         onTabProgress(getTabProgress());
     }
 }

@@ -1208,7 +1208,7 @@ public class CachedMediaLayout extends FrameLayout implements Theme.Colorable, N
     }
 
 
-        public /* synthetic */ void lambda$checkMessageObjectForAudio$2(CacheModel.FileInfo fileInfo, TLRPC.TL_documentAttributeAudio tL_documentAttributeAudio, String str, String str2) {
+        public /* synthetic */ void opex_lambda$checkMessageObjectForAudio$2(CacheModel.FileInfo fileInfo, TLRPC.TL_documentAttributeAudio tL_documentAttributeAudio, String str, String str2) {
         CacheModel.FileInfo.FileMetadata fileMetadata = fileInfo.metadata;
         fileMetadata.loading = false;
         fileMetadata.title = str;
@@ -1219,7 +1219,7 @@ public class CachedMediaLayout extends FrameLayout implements Theme.Colorable, N
     }
 
 
-        public /* synthetic */ void lambda$checkMessageObjectForAudio$3(org.telegram.ui.Storage.CacheModel.FileInfo r13, org.telegram.tgnet.TLRPC.TL_documentAttributeAudio r14) {
+        public /* synthetic */ void opex_lambda$checkMessageObjectForAudio$3(org.telegram.ui.Storage.CacheModel.FileInfo r13, org.telegram.tgnet.TLRPC.TL_documentAttributeAudio r14) {
         /*
             r12 = this;
             java.lang.String r1 = ""

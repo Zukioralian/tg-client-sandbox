@@ -48,8 +48,11 @@ public final class mw3 extends fo8 implements ScheduledFuture, hx2, Future {
 
     @Override // java.util.concurrent.Future
     public final Object get() {
+        try {
         return this.b.get();
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // java.util.concurrent.Delayed
     public final long getDelay(TimeUnit timeUnit) {
@@ -68,6 +71,9 @@ public final class mw3 extends fo8 implements ScheduledFuture, hx2, Future {
 
     @Override // java.util.concurrent.Future
     public final Object get(long j, TimeUnit timeUnit) {
+        try {
         return this.b.get(j, timeUnit);
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 }

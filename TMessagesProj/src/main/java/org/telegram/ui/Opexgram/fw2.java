@@ -273,7 +273,7 @@ public final class fw2 extends AbstractMap implements Serializable {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final Object get(Object obj) {
-        ew2 ew2Var;
+        ew2 ew2Var = null;
         if (obj != null) {
             try {
                 ew2Var = a(obj, false);
@@ -287,7 +287,9 @@ public final class fw2 extends AbstractMap implements Serializable {
         ew2Var = null;
         if (ew2Var == null) {
         }
-    }
+
+        return null;
+}
 
     @Override // java.util.AbstractMap, java.util.Map
     public final Set keySet() {
@@ -324,7 +326,7 @@ public final class fw2 extends AbstractMap implements Serializable {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final Object remove(Object obj) {
-        ew2 ew2Var;
+        ew2 ew2Var = null;
         if (obj != null) {
             try {
                 ew2Var = a(obj, false);
@@ -343,7 +345,9 @@ public final class fw2 extends AbstractMap implements Serializable {
         }
         if (ew2Var == null) {
         }
-    }
+
+        return null;
+}
 
     @Override // java.util.AbstractMap, java.util.Map
     public final int size() {

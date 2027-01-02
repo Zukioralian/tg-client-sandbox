@@ -1102,13 +1102,13 @@ public class WebActionBar extends FrameLayout {
     }
 
 
-        public static /* synthetic */ void lambda$new$2(ActionBarMenuSubItem actionBarMenuSubItem, WebInstantView.Loader loader) {
+        public static /* synthetic */ void opex_lambda$new$2(ActionBarMenuSubItem actionBarMenuSubItem, WebInstantView.Loader loader) {
         actionBarMenuSubItem.setEnabled(loader.getWebPage() != null);
         actionBarMenuSubItem.animate().alpha(actionBarMenuSubItem.isEnabled() ? 1.0f : 0.5f);
     }
 
 
-        public /* synthetic */ void lambda$new$0(Integer num) {
+        public /* synthetic */ void opex_lambda$new$0(Integer num) {
         this.menuListener.run(num);
     }
 }

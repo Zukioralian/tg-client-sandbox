@@ -20,6 +20,7 @@ public final class u35 {
     }
 
     public static u35 a(File file) {
+        try {
         DataInputStream dataInputStream = new DataInputStream(new FileInputStream(file));
         try {
             u35 u35Var = new u35(dataInputStream.readLong(), dataInputStream.readInt(), dataInputStream.readInt(), dataInputStream.readLong());
@@ -27,9 +28,12 @@ public final class u35 {
             return u35Var;
         } finally {
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public final void b(File file) {
+        try {
         file.delete();
         DataOutputStream dataOutputStream = new DataOutputStream(new FileOutputStream(file));
         try {
@@ -46,7 +50,9 @@ public final class u35 {
             }
             throw th;
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public final boolean equals(Object obj) {
         if (this == obj) {

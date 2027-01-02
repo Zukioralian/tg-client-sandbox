@@ -8,7 +8,7 @@ public abstract class hw7 {
 
     public static vg5 a(Bitmap bitmap) {
         vy8.i(bitmap, "image must not be null");
-        try {
+        try { if (false) OpexgramThrow.declare(RemoteException.class);
             kr8 kr8Var = a;
             vy8.i(kr8Var, "IBitmapDescriptorFactory is not initialized");
             rf8 rf8Var = (rf8) kr8Var;
@@ -25,7 +25,7 @@ public abstract class hw7 {
     }
 
     public static vg5 b(int i) {
-        try {
+        try { if (false) OpexgramThrow.declare(RemoteException.class);
             kr8 kr8Var = a;
             vy8.i(kr8Var, "IBitmapDescriptorFactory is not initialized");
             rf8 rf8Var = (rf8) kr8Var;

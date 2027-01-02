@@ -769,7 +769,7 @@ public class SelectChatUserSheet extends BottomSheetWithRecyclerListView {
     }
 
 
-        public /* synthetic */ boolean lambda$new$0(TextView textView, int i, KeyEvent keyEvent) {
+        public /* synthetic */ boolean opex_lambda$new$0(TextView textView, int i, KeyEvent keyEvent) {
         if (keyEvent == null) {
             return false;
         }
@@ -781,7 +781,7 @@ public class SelectChatUserSheet extends BottomSheetWithRecyclerListView {
     }
 
 
-        public /* synthetic */ void lambda$initTransfer$12(TLRPC.TL_error tL_error, TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP, TLRPC.User user, TwoStepVerificationActivity twoStepVerificationActivity, TLRPC.TL_channels_editCreator tL_channels_editCreator) {
+        public /* synthetic */ void opex_lambda$initTransfer$12(TLRPC.TL_error tL_error, TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP, TLRPC.User user, TwoStepVerificationActivity twoStepVerificationActivity, TLRPC.TL_channels_editCreator tL_channels_editCreator) {
         int i;
         if (tL_error == null) {
             if (inputCheckPasswordSRP != null) {
@@ -789,7 +789,7 @@ public class SelectChatUserSheet extends BottomSheetWithRecyclerListView {
                 if (runnable != null) {
                     runnable.run();
                 }
-                lambda$new$0();
+                opex_lambda$new$0();
                 twoStepVerificationActivity.needHideProgress();
                 twoStepVerificationActivity.finishFragment();
                 return;
@@ -805,7 +805,7 @@ public class SelectChatUserSheet extends BottomSheetWithRecyclerListView {
                     builder.setTitle(LocaleController.getString(ChatObject.isChannelAndNotMegaGroup(this.chat) ? R.string.EditAdminChannelTransfer : R.string.EditAdminGroupTransfer));
                     builder.setMessage(AndroidUtilities.replaceTags(LocaleController.formatString(R.string.EditAdminTransferReadyAlertText2, this.chat.title, UserObject.getFirstName(user))));
                     builder.setPositiveButton(LocaleController.getString(R.string.EditAdminTransferChangeOwner), new a25(this, user, (byte) 17));
-                    builder.setNegativeButton(LocaleController.getString(R.string.Cancel), (alertDialog, i2) -> lambda$initTransfer$6(alertDialog, i2));
+                    builder.setNegativeButton(LocaleController.getString(R.string.Cancel), (alertDialog, i2) -> opex_lambda$initTransfer$6(alertDialog, i2));
                     builder.show();
                     return;
                 }
@@ -838,7 +838,7 @@ public class SelectChatUserSheet extends BottomSheetWithRecyclerListView {
                 }
                 BaseFragment safeLastFragment3 = LaunchActivity.getSafeLastFragment();
                 if (safeLastFragment3 != null) {
-                    lambda$new$0();
+                    opex_lambda$new$0();
                     safeLastFragment3.presentFragment(new TooManyCommunitiesActivity(1));
                     return;
                 }
@@ -906,9 +906,9 @@ public class SelectChatUserSheet extends BottomSheetWithRecyclerListView {
                 linearLayout3.addView(textView3, LayoutHelper.createLinear(-1, -2));
             }
             if ("PASSWORD_MISSING".equals(tL_error.text)) {
-                builder2.setPositiveButton(LocaleController.getString(R.string.EditAdminTransferSetPassword), (alertDialog, i22) -> lambda$initTransfer$7(alertDialog, i22));
+                builder2.setPositiveButton(LocaleController.getString(R.string.EditAdminTransferSetPassword), (alertDialog, i22) -> opex_lambda$initTransfer$7(alertDialog, i22));
                 final byte b3 = 2;
-                builder2.setNegativeButton(LocaleController.getString(R.string.Cancel), (alertDialog, i22) -> lambda$initTransfer$8(alertDialog, i22));
+                builder2.setNegativeButton(LocaleController.getString(R.string.Cancel), (alertDialog, i22) -> opex_lambda$initTransfer$8(alertDialog, i22));
             } else {
                 TextView textView4 = new TextView(this.context);
                 ThemeBind.textColor(textView4, i2);
@@ -917,75 +917,75 @@ public class SelectChatUserSheet extends BottomSheetWithRecyclerListView {
                 textView4.setText(LocaleController.getString(R.string.EditAdminTransferAlertText3));
                 linearLayout.addView(textView4, LayoutHelper.createLinear(-1, -2, 0.0f, 11.0f, 0.0f, 0.0f));
                 final byte b4 = 3;
-                builder2.setNegativeButton(LocaleController.getString(R.string.OK), (alertDialog, i22) -> lambda$initTransfer$9(alertDialog, i22));
+                builder2.setNegativeButton(LocaleController.getString(R.string.OK), (alertDialog, i22) -> opex_lambda$initTransfer$9(alertDialog, i22));
             }
             builder2.show();
         }
     }
 
 
-        public /* synthetic */ void lambda$initTransfer$11(TwoStepVerificationActivity twoStepVerificationActivity, TLRPC.User user, TLObject tLObject, TLRPC.TL_error tL_error) {
+        public /* synthetic */ void opex_lambda$initTransfer$11(TwoStepVerificationActivity twoStepVerificationActivity, TLRPC.User user, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new v65(this, tL_error, tLObject, twoStepVerificationActivity, user, (byte) 4));
     }
 
 
-        public /* synthetic */ void lambda$initTransfer$8(AlertDialog alertDialog, int i) {
+        public /* synthetic */ void opex_lambda$initTransfer$8(AlertDialog alertDialog, int i) {
         this.button.setLoading(false);
     }
 
 
-        public /* synthetic */ void lambda$initTransfer$7(AlertDialog alertDialog, int i) {
+        public /* synthetic */ void opex_lambda$initTransfer$7(AlertDialog alertDialog, int i) {
         BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
         if (safeLastFragment == null) {
             return;
         }
-        lambda$new$0();
+        opex_lambda$new$0();
         safeLastFragment.presentFragment(new TwoStepVerificationSetupActivity(6, null));
     }
 
 
-        public /* synthetic */ void lambda$initTransfer$6(AlertDialog alertDialog, int i) {
+        public /* synthetic */ void opex_lambda$initTransfer$6(AlertDialog alertDialog, int i) {
         this.button.setLoading(false);
     }
 
 
-        public /* synthetic */ void lambda$initTransfer$9(AlertDialog alertDialog, int i) {
+        public /* synthetic */ void opex_lambda$initTransfer$9(AlertDialog alertDialog, int i) {
         this.button.setLoading(false);
     }
 
 
-    public /* synthetic */ void lambda$initTransfer$10(TLRPC.TL_error tL_error, TLObject tLObject, TwoStepVerificationActivity twoStepVerificationActivity, TLRPC.User user) {
+    public /* synthetic */ void opex_lambda$initTransfer$10(TLRPC.TL_error tL_error, TLObject tLObject, TwoStepVerificationActivity twoStepVerificationActivity, TLRPC.User user) {
         if (tL_error == null) {
             TL_account.Password password = (TL_account.Password) tLObject;
             twoStepVerificationActivity.setCurrentPasswordInfo(null, password);
             TwoStepVerificationActivity.initPasswordNewAlgo(password);
-            lambda$initTransfer$4(user, twoStepVerificationActivity, twoStepVerificationActivity.getNewSrpPassword());
+            opex_lambda$initTransfer$4(user, twoStepVerificationActivity, twoStepVerificationActivity.getNewSrpPassword());
         }
     }
 
 
-    public void lambda$initTransfer$4(TLRPC.User user, TwoStepVerificationActivity twoStepVerificationActivity, TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP) {
+    public void opex_lambda$initTransfer$4(TLRPC.User user, TwoStepVerificationActivity twoStepVerificationActivity, TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP) {
         initTransfer(user, inputCheckPasswordSRP, twoStepVerificationActivity);
     }
 
 public static void o0(org.telegram.ui.SelectChatUserSheet p0, org.telegram.tgnet.TLRPC.User p1, org.telegram.ui.ActionBar.AlertDialog p2, int p3) {
-        p0.lambda$initTransfer$5(p1, p2, p3);
+        p0.opex_lambda$initTransfer$5(p1, p2, p3);
     }
 
 
-    public /* synthetic */ void lambda$initTransfer$5(TLRPC.User user, AlertDialog alertDialog, int i) {
+    public /* synthetic */ void opex_lambda$initTransfer$5(TLRPC.User user, AlertDialog alertDialog, int i) {
         BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
         if (safeLastFragment == null) {
             return;
         }
-        lambda$new$0();
+        opex_lambda$new$0();
         TwoStepVerificationActivity twoStepVerificationActivity = new TwoStepVerificationActivity();
         twoStepVerificationActivity.setDelegate(0, new pi1((Object) this, (Object) user, (Object) twoStepVerificationActivity, (byte) 26));
         safeLastFragment.presentFragment(twoStepVerificationActivity);
     }
 
 
-    public /* synthetic */ void lambda$initTransfer$13(TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP, TLRPC.User user, TwoStepVerificationActivity twoStepVerificationActivity, TLRPC.TL_channels_editCreator tL_channels_editCreator, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$initTransfer$13(TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP, TLRPC.User user, TwoStepVerificationActivity twoStepVerificationActivity, TLRPC.TL_channels_editCreator tL_channels_editCreator, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new dw(this, tL_error, inputCheckPasswordSRP, user, twoStepVerificationActivity, tL_channels_editCreator, (byte) 23));
     }
 
@@ -1008,12 +1008,12 @@ public static void o0(org.telegram.ui.SelectChatUserSheet p0, org.telegram.tgnet
 
 
 public static void A0(org.telegram.ui.SelectChatUserSheet p0, org.telegram.tgnet.TLRPC.User p1, org.telegram.tgnet.TLRPC.InputCheckPasswordSRP p2, org.telegram.ui.TwoStepVerificationActivity p3, long p4) {
-        p0.lambda$initTransfer$3(p1, p2, p3, p4);
+        p0.opex_lambda$initTransfer$3(p1, p2, p3, p4);
     }
 
 
 public static void r0(org.telegram.ui.SelectChatUserSheet p0, org.telegram.tgnet.TLRPC.User p1, org.telegram.ui.TwoStepVerificationActivity p2, org.telegram.tgnet.TLRPC.InputCheckPasswordSRP p3) {
-        p0.lambda$initTransfer$4(p1, p2, p3);
+        p0.opex_lambda$initTransfer$4(p1, p2, p3);
     }
 
 
@@ -1021,10 +1021,10 @@ public static void r0(org.telegram.ui.SelectChatUserSheet p0, org.telegram.tgnet
 
     /* JADX INFO: Access modifiers changed from: private */
     /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ void lambda$initTransfer$3(TLRPC.User user, TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP, TwoStepVerificationActivity twoStepVerificationActivity, long j) {
+    public /* synthetic */ void opex_lambda$initTransfer$3(TLRPC.User user, TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP, TwoStepVerificationActivity twoStepVerificationActivity, long j) {
         if (j != 0) {
             this.chat = MessagesController.getInstance(((BottomSheet) this).currentAccount).getChat(Long.valueOf(j));
-            lambda$initTransfer$4(user, twoStepVerificationActivity, inputCheckPasswordSRP);
+            opex_lambda$initTransfer$4(user, twoStepVerificationActivity, inputCheckPasswordSRP);
         }
     }
 }

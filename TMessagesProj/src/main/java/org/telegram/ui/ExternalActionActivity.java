@@ -687,29 +687,29 @@ public class ExternalActionActivity extends Activity implements INavigationLayou
     }
 
 
-        public /* synthetic */ void lambda$handleIntent$4(DialogInterface dialogInterface) {
+        public /* synthetic */ void opex_lambda$handleIntent$4(DialogInterface dialogInterface) {
         setResult(0);
         finish();
     }
 
 
 public static void k(org.telegram.ui.ExternalActionActivity p0, org.telegram.tgnet.TLRPC.TL_error p1, android.content.DialogInterface p2) {
-        p0.lambda$handleIntent$8(p1, p2);
+        p0.opex_lambda$handleIntent$8(p1, p2);
     }
 
 
-    public /* synthetic */ void lambda$handleIntent$8(TLRPC.TL_error tL_error, DialogInterface dialogInterface) {
+    public /* synthetic */ void opex_lambda$handleIntent$8(TLRPC.TL_error tL_error, DialogInterface dialogInterface) {
         setResult(1, new Intent().putExtra("error", tL_error.text));
         finish();
     }
 
 
 public static void a(org.telegram.ui.ExternalActionActivity p0, org.telegram.ui.ActionBar.AlertDialog p1, org.telegram.tgnet.TLRPC.TL_error p2) {
-        p0.lambda$handleIntent$9(p1, p2);
+        p0.opex_lambda$handleIntent$9(p1, p2);
     }
 
 
-    public /* synthetic */ void lambda$handleIntent$9(AlertDialog alertDialog, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$handleIntent$9(AlertDialog alertDialog, TLRPC.TL_error tL_error) {
         try {
             alertDialog.dismiss();
             if ("APP_VERSION_OUTDATED".equals(tL_error.text)) {
@@ -737,18 +737,18 @@ public static void a(org.telegram.ui.ExternalActionActivity p0, org.telegram.ui.
 
 
 public static void h(android.view.View p0) {
-        org.telegram.ui.ExternalActionActivity.lambda$onCreate$1(p0);
+        org.telegram.ui.ExternalActionActivity.opex_lambda$onCreate$1(p0);
     }
 
 
-    public static /* synthetic */ void lambda$onCreate$1(View view) {
+    public static /* synthetic */ void opex_lambda$onCreate$1(View view) {
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$handleIntent$7(AlertDialog alertDialog, int i, TL_account.authorizationForm authorizationform, TL_account.getAuthorizationForm getauthorizationform, String str, String str2, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$handleIntent$7(AlertDialog alertDialog, int i, TL_account.authorizationForm authorizationform, TL_account.getAuthorizationForm getauthorizationform, String str, String str2, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(() -> {
             try {
                 alertDialog.dismiss();
@@ -776,7 +776,7 @@ public static void h(android.view.View p0) {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$handleIntent$10(int[] iArr, int i, AlertDialog alertDialog, TL_account.getAuthorizationForm getauthorizationform, String str, String str2, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$handleIntent$10(int[] iArr, int i, AlertDialog alertDialog, TL_account.getAuthorizationForm getauthorizationform, String str, String str2, TLObject tLObject, TLRPC.TL_error tL_error) {
         TL_account.authorizationForm authorizationform = (TL_account.authorizationForm) tLObject;
         if (authorizationform == null) {
             AndroidUtilities.runOnUIThread(new oz0(this, alertDialog, tL_error, (byte) 26));

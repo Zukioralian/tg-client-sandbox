@@ -47,28 +47,28 @@ public final /* synthetic */ class ct2 implements Runnable {
         Object obj2 = this.b;
         switch (b) {
             case 0:
-                LaunchActivity.lambda$handleIntent$23((ActionIntroActivity) obj2, (TLRPC.TL_error) obj);
+                LaunchActivity.opex_lambda$handleIntent$23((ActionIntroActivity) obj2, (TLRPC.TL_error) obj);
                 break;
             case 1:
-                ((LaunchActivity) obj2).lambda$didReceivedNotification$172((Bulletin) obj);
+                ((LaunchActivity) obj2).opex_lambda$didReceivedNotification$172((Bulletin) obj);
                 break;
             case 2:
-                ((LaunchActivity) obj2).lambda$handleIntent$19((TL_account.Password) obj);
+                ((LaunchActivity) obj2).opex_lambda$handleIntent$19((TL_account.Password) obj);
                 break;
             case 3:
-                ((LaunchActivity) obj2).lambda$showPasscodeActivity$6((Runnable) obj);
+                ((LaunchActivity) obj2).opex_lambda$showPasscodeActivity$6((Runnable) obj);
                 break;
             case 4:
-                ((LaunchActivity) obj2).lambda$runLinkRequest$105((ThemePreviewActivity) obj);
+                ((LaunchActivity) obj2).opex_lambda$runLinkRequest$105((ThemePreviewActivity) obj);
                 break;
             case 5:
-                ((LaunchActivity) obj2).lambda$runLinkRequest$108((Browser.Progress) obj);
+                ((LaunchActivity) obj2).opex_lambda$runLinkRequest$108((Browser.Progress) obj);
                 break;
             case 6:
-                LaunchActivity.lambda$runLinkRequest$51((Browser.Progress) obj2, (AlertDialog) obj);
+                LaunchActivity.opex_lambda$runLinkRequest$51((Browser.Progress) obj2, (AlertDialog) obj);
                 break;
             case 7:
-                ((LaunchActivity) obj2).lambda$handleIntent$8((String) obj);
+                ((LaunchActivity) obj2).opex_lambda$handleIntent$8((String) obj);
                 break;
             case 8:
                 LimitReachedBottomSheet.w0((LimitReachedBottomSheet) obj2, (TLObject) obj);
@@ -77,10 +77,10 @@ public final /* synthetic */ class ct2 implements Runnable {
                 LimitReachedBottomSheet.r0((LimitReachedBottomSheet) obj2, (Loadable) obj);
                 break;
             case 10:
-                ((LinkManager) obj2).lambda$handleSettings$1((TLObject) obj);
+                ((LinkManager) obj2).opex_lambda$handleSettings$1((TLObject) obj);
                 break;
             case 11:
-                ((LinkManager) obj2).lambda$handleSettings$0((FiltersSetupActivity) obj);
+                ((LinkManager) obj2).opex_lambda$handleSettings$0((FiltersSetupActivity) obj);
                 break;
             case 12:
                 LinkSpanDrawable.ClickableSmallTextView.a((LinkSpanDrawable.ClickableSmallTextView) obj2, (LinkSpanDrawable) obj);
@@ -104,37 +104,37 @@ public final /* synthetic */ class ct2 implements Runnable {
                 LivePlayer.l((LivePlayer) obj2, (ArrayList) obj);
                 break;
             case 19:
-                ((LocationActivity) obj2).lambda$onCheckGlScreenshot$47((GLSurfaceView) obj);
+                ((LocationActivity) obj2).opex_lambda$onCheckGlScreenshot$47((GLSurfaceView) obj);
                 break;
             case 20:
-                ((LocationActivity) obj2).lambda$createView$4((LocationController.SharingLocationInfo) obj);
+                ((LocationActivity) obj2).opex_lambda$createView$4((LocationController.SharingLocationInfo) obj);
                 break;
             case 21:
                 ((EditText) obj2).removeTextChangedListener((TextWatcher) obj);
                 break;
             case 22:
-                ((LoginActivity.LoginActivityEmailCodeView) obj2).lambda$animateSuccess$25((Runnable) obj);
+                ((LoginActivity.LoginActivityEmailCodeView) obj2).opex_lambda$animateSuccess$25((Runnable) obj);
                 break;
             case 23:
-                ((LoginActivity.LoginActivityPasswordView) obj2).lambda$onNextPressed$9((TLRPC.TL_auth_authorization) obj);
+                ((LoginActivity.LoginActivityPasswordView) obj2).opex_lambda$onNextPressed$9((TLRPC.TL_auth_authorization) obj);
                 break;
             case 24:
-                ((LoginActivity.LoginActivityPasswordView) obj2).lambda$onNextPressed$12((String) obj);
+                ((LoginActivity.LoginActivityPasswordView) obj2).opex_lambda$onNextPressed$12((String) obj);
                 break;
             case 25:
-                ((LoginActivity.LoginActivityRegisterView) obj2).lambda$onNextPressed$17((TLRPC.TL_auth_authorization) obj);
+                ((LoginActivity.LoginActivityRegisterView) obj2).opex_lambda$onNextPressed$17((TLRPC.TL_auth_authorization) obj);
                 break;
             case 26:
-                ((LoginActivity.LoginActivityRegisterView) obj2).lambda$onNextPressed$16((TLRPC.FileLocation) obj);
+                ((LoginActivity.LoginActivityRegisterView) obj2).opex_lambda$onNextPressed$16((TLRPC.FileLocation) obj);
                 break;
             case 27:
-                ((LoginActivity.LoginActivityResetWaitView) obj2).lambda$new$0((TLRPC.TL_error) obj);
+                ((LoginActivity.LoginActivityResetWaitView) obj2).opex_lambda$new$0((TLRPC.TL_error) obj);
                 break;
             case 28:
-                ((LoginActivity.LoginActivitySmsView) obj2).lambda$onNextPressed$27((Activity) obj);
+                ((LoginActivity.LoginActivitySmsView) obj2).opex_lambda$onNextPressed$27((Activity) obj);
                 break;
             default:
-                ((LoginActivity.LoginActivitySmsView) obj2).lambda$new$3((TLRPC.TL_error) obj);
+                ((LoginActivity.LoginActivitySmsView) obj2).opex_lambda$new$3((TLRPC.TL_error) obj);
                 break;
         }
     }

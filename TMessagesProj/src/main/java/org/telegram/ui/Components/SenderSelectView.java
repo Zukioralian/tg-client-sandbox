@@ -267,7 +267,7 @@ public class SenderSelectView extends View implements Theme.Colorable {
     }
 
 
-        public /* synthetic */ void lambda$setProgress$3(im1 im1Var, boolean z, float f, float f2) {
+        public /* synthetic */ void opex_lambda$setProgress$3(im1 im1Var, boolean z, float f, float f2) {
         this.scaleIn = false;
         this.scaleOut = false;
         if (!z) {
@@ -279,7 +279,7 @@ public class SenderSelectView extends View implements Theme.Colorable {
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$setProgress$4(ValueAnimator valueAnimator) {
+    public /* synthetic */ void opex_lambda$setProgress$4(ValueAnimator valueAnimator) {
         this.menuProgress = ((Float) valueAnimator.getAnimatedValue()).floatValue();
         invalidate();
     }

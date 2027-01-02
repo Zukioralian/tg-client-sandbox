@@ -18,6 +18,7 @@ public final class g37 implements h37 {
     public long l;
 
     public g37(zs1 zs1Var, fm6 fm6Var, k37 k37Var) {
+        try {
         this.a = zs1Var;
         this.b = fm6Var;
         this.c = k37Var;
@@ -49,7 +50,9 @@ public final class g37 implements h37 {
         s02Var.O = i;
         s02Var.P = 2;
         this.h = new t02(s02Var);
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // h37
     public final void a(long j) {
@@ -60,7 +63,7 @@ public final class g37 implements h37 {
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:56:0x0021, code lost:
-    
+
         r9 = true;
      */
     @Override // h37
@@ -68,6 +71,7 @@ public final class g37 implements h37 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final boolean b(ys1 ys1Var, long j) {
+        try {
         boolean z;
         byte[] bArr;
         int i;
@@ -140,6 +144,8 @@ public final class g37 implements h37 {
                             i11++;
                             i9 = i19;
                             z2 = z3;
+                        } else {
+                            break;
                         }
                     }
                     i10++;
@@ -163,7 +169,11 @@ public final class g37 implements h37 {
             return z;
         }
         z = true;
-    }
+
+        return false;
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // h37
     public final void c(int i, long j) {

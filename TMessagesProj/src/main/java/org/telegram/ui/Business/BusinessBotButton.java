@@ -197,7 +197,7 @@ public class BusinessBotButton extends FrameLayout {
 
 
 
-        public /* synthetic */ void lambda$new$0(View view) {
+        public /* synthetic */ void opex_lambda$new$0(View view) {
         boolean z = this.paused;
         this.paused = !z;
         this.pauseButton.setText(LocaleController.getString(!z ? R.string.BizBotStart : R.string.BizBotStop), true);

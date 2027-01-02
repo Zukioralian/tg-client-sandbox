@@ -531,24 +531,24 @@ public class ProfileWalletCardDialog extends Dialog {
     }
 
 
-        public /* synthetic */ void lambda$new$0(View view) {
+        public /* synthetic */ void opex_lambda$new$0(View view) {
         dismiss();
     }
 
 
-        public static /* synthetic */ void lambda$new$5(View view) {
+        public static /* synthetic */ void opex_lambda$new$5(View view) {
     }
 
 
 public static void f(org.telegram.ui.Wallet.ProfileWalletCardDialog p0, android.graphics.Bitmap p1, android.graphics.Bitmap p2) {
-        p0.lambda$show$12(p1, p2);
+        p0.opex_lambda$show$12(p1, p2);
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$show$12(Bitmap bitmap, Bitmap bitmap2) {
+    public /* synthetic */ void opex_lambda$show$12(Bitmap bitmap, Bitmap bitmap2) {
         if (this.closed || this.dismissing) {
             bitmap.recycle();
             bitmap2.recycle();
@@ -565,7 +565,7 @@ public static void f(org.telegram.ui.Wallet.ProfileWalletCardDialog p0, android.
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$show$10() {
+    public /* synthetic */ void opex_lambda$show$10() {
         if (this.closed || this.dismissing) {
             return;
         }
@@ -576,7 +576,7 @@ public static void f(org.telegram.ui.Wallet.ProfileWalletCardDialog p0, android.
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$show$11() {
+    public /* synthetic */ void opex_lambda$show$11() {
         if (this.closed || this.dismissing) {
             return;
         }

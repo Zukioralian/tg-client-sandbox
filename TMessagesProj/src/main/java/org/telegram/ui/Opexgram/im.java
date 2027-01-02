@@ -306,7 +306,9 @@ public final class im {
         i = et6.t(i3);
         if (i != 0) {
         }
-    }
+
+        return null;
+}
 
     public final boolean equals(Object obj) {
         if (this == obj) {

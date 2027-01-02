@@ -4120,28 +4120,28 @@ public class LPhotoPaintView extends SizeNotifierFrameLayoutPhoto implements IPh
     }
 
 public static void U() {
-        org.telegram.ui.Components.Paint.Views.LPhotoPaintView.lambda$shutdown$27();
+        org.telegram.ui.Components.Paint.Views.LPhotoPaintView.opex_lambda$shutdown$27();
     }
 
 public static void o0() {
-        org.telegram.ui.Components.Paint.Views.LPhotoPaintView.lambda$onSwitchSegmentedAnimation$52();
+        org.telegram.ui.Components.Paint.Views.LPhotoPaintView.opex_lambda$onSwitchSegmentedAnimation$52();
     }
 
-    public static /* synthetic */ void lambda$shutdown$27() {
+    public static /* synthetic */ void opex_lambda$shutdown$27() {
         Looper myLooper = Looper.myLooper();
         if (myLooper != null) {
             myLooper.quit();
         }
     }
 
-    public static /* synthetic */ void lambda$onSwitchSegmentedAnimation$52() {
+    public static /* synthetic */ void opex_lambda$onSwitchSegmentedAnimation$52() {
     }
 
-        public static /* synthetic */ void lambda$new$4(View view) {
+        public static /* synthetic */ void opex_lambda$new$4(View view) {
         PhotoViewer.getInstance().zoomOut();
     }
 
-        public /* synthetic */ void lambda$showTypefaceMenu$29(im1 im1Var, float f, float f2) {
+        public /* synthetic */ void opex_lambda$showTypefaceMenu$29(im1 im1Var, float f, float f2) {
         float f3 = f / 1000.0f;
         this.typefaceMenuTransformProgress = f3;
         this.typefaceListView.setAlpha(f3);
@@ -4150,7 +4150,7 @@ public static void o0() {
         this.textOptionsView.getTypefaceCell().setAlpha(1.0f - this.typefaceMenuTransformProgress);
     }
 
-        public /* synthetic */ void lambda$onAddButtonPressed$35(Brush.Shape shape, int i) {
+        public /* synthetic */ void opex_lambda$onAddButtonPressed$35(Brush.Shape shape, int i) {
         if (this.renderView.getCurrentBrush() instanceof Brush.Shape) {
             this.ignoreToolChangeAnimationOnce = true;
         }
@@ -4158,7 +4158,7 @@ public static void o0() {
         this.paintToolsView.animatePlusToIcon(i);
     }
 
-        public /* synthetic */ void lambda$new$8(View view, int i) {
+        public /* synthetic */ void opex_lambda$new$8(View view, int i) {
         PaintTypeface paintTypeface = PaintTypeface.get().get(i);
         this.textOptionsView.setTypeface(paintTypeface.getKey());
         onTypefaceSelected(paintTypeface);
@@ -4167,22 +4167,22 @@ public static void o0() {
 
 
 public static void O(org.telegram.ui.Components.Paint.Views.LPhotoPaintView p0, org.telegram.ui.Components.Paint.Views.StickerView p1, android.view.View p2) {
-        p0.lambda$showMenuForEntity$40(p1, p2);
+        p0.opex_lambda$showMenuForEntity$40(p1, p2);
     }
 
 
 public static void x0(org.telegram.ui.Components.Paint.Views.LPhotoPaintView p0, org.telegram.ui.Components.Paint.Views.PhotoView p1, android.view.View p2) {
-        p0.lambda$showMenuForEntity$42(p1, p2);
+        p0.opex_lambda$showMenuForEntity$42(p1, p2);
     }
 
 
 public static void S(org.telegram.ui.Components.Paint.Views.LPhotoPaintView p0, org.telegram.ui.Components.Paint.Views.EntityView p1, android.view.View p2) {
-        p0.lambda$showMenuForEntity$38(p1, p2);
+        p0.opex_lambda$showMenuForEntity$38(p1, p2);
     }
 
 
-    public /* synthetic */ void lambda$showMenuForEntity$38(EntityView entityView, View view) {
-        lambda$registerRemovalUndo$47(entityView);
+    public /* synthetic */ void opex_lambda$showMenuForEntity$38(EntityView entityView, View view) {
+        opex_lambda$registerRemovalUndo$47(entityView);
         ActionBarPopupWindow actionBarPopupWindow = this.popupWindow;
         if (actionBarPopupWindow == null || !actionBarPopupWindow.isShowing()) {
             return;
@@ -4191,7 +4191,7 @@ public static void S(org.telegram.ui.Components.Paint.Views.LPhotoPaintView p0, 
     }
 
 
-    public /* synthetic */ void lambda$showMenuForEntity$40(EntityView entityView, View view) {
+    public /* synthetic */ void opex_lambda$showMenuForEntity$40(EntityView entityView, View view) {
         ((StickerView) entityView).mirror(true);
         ActionBarPopupWindow actionBarPopupWindow = this.popupWindow;
         if (actionBarPopupWindow == null || !actionBarPopupWindow.isShowing()) {
@@ -4201,7 +4201,7 @@ public static void S(org.telegram.ui.Components.Paint.Views.LPhotoPaintView p0, 
     }
 
 
-    public /* synthetic */ void lambda$showMenuForEntity$42(PhotoView photoView, View view) {
+    public /* synthetic */ void opex_lambda$showMenuForEntity$42(PhotoView photoView, View view) {
         photoView.toggleSegmented(true);
         if (photoView.isSegmented()) {
             onSwitchSegmentedAnimation(photoView);
@@ -4213,7 +4213,7 @@ public static void S(org.telegram.ui.Components.Paint.Views.LPhotoPaintView p0, 
         this.popupWindow.dismiss(true);
     }
 
-    public void lambda$registerRemovalUndo$47(EntityView entityView) {
+    public void opex_lambda$registerRemovalUndo$47(EntityView entityView) {
         EntityView entityView2 = this.currentEntityView;
         if (entityView == entityView2 && entityView2 != null) {
             entityView2.deselect();
@@ -4237,7 +4237,7 @@ public static void S(org.telegram.ui.Components.Paint.Views.LPhotoPaintView p0, 
     }
 
 
-    public /* synthetic */ boolean lambda$onAddButtonPressed$36(View view) {
+    public /* synthetic */ boolean opex_lambda$onAddButtonPressed$36(View view) {
         if (this.popupLayout != null) {
             PersistColorPalette.getInstance(this.currentAccount).toggleFillShapes();
             boolean fillShapes = PersistColorPalette.getInstance(this.currentAccount).getFillShapes();
@@ -4254,19 +4254,19 @@ public static void S(org.telegram.ui.Components.Paint.Views.LPhotoPaintView p0, 
 
 
 public static void A0(org.telegram.ui.Components.Paint.Views.LPhotoPaintView p0, int p1) {
-        p0.lambda$new$12(p1);
+        p0.opex_lambda$new$12(p1);
     }
 
 
 public static void T(org.telegram.ui.Components.Paint.Views.LPhotoPaintView p0, android.content.Context p1, android.graphics.Bitmap p2, android.view.View p3) {
-        p0.lambda$new$11(p1, p2, p3);
+        p0.opex_lambda$new$11(p1, p2, p3);
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$new$11(Context context, final Bitmap bitmap, View view) {
+    public /* synthetic */ void opex_lambda$new$11(Context context, final Bitmap bitmap, View view) {
         if (this.isColorListShown) {
             new ColorPickerBottomSheet(context, this.resourcesProvider).setColor(this.colorSwatch.color).setPipetteDelegate(new ColorPickerBottomSheet.PipetteDelegate() { // from class: org.telegram.ui.Components.Paint.Views.LPhotoPaintView.10
                 private boolean hasPipette;
@@ -4340,7 +4340,7 @@ public static void T(org.telegram.ui.Components.Paint.Views.LPhotoPaintView p0, 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$new$12(int i) {
+    public /* synthetic */ void opex_lambda$new$12(int i) {
         setCurrentSwatch(this.colorSwatch, true);
         PersistColorPalette.getInstance(i).setCurrentWeight(this.colorSwatch.brushWeight);
     }

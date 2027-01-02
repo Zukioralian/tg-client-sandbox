@@ -8,6 +8,7 @@ public final class v44 implements xs1 {
     public boolean c;
 
     public final boolean a(ys1 ys1Var) {
+        try {
         boolean z;
         y44 y44Var = new y44();
         if (y44Var.a(ys1Var, true) && (y44Var.a & 2) == 2) {
@@ -20,7 +21,7 @@ public final class v44 implements xs1 {
                 return true;
             }
             sr4Var.N(0);
-            try {
+            try { if (false) OpexgramThrow.declare(wr4.class);
                 z = r39.c(1, sr4Var, true);
             } catch (wr4 unused) {
                 z = false;
@@ -36,7 +37,9 @@ public final class v44 implements xs1 {
             return true;
         }
         return false;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // xs1
     public final List getSniffFailureDetails() {
@@ -61,6 +64,7 @@ public final class v44 implements xs1 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final int read(ys1 ys1Var, zy4 zy4Var) {
+        try {
         byte b;
         byte[] bArr;
         this.a.getClass();
@@ -175,7 +179,9 @@ public final class v44 implements xs1 {
         }
         d96Var2.h = (byte) 3;
         return -1;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // xs1
     public final void seek(long j, long j2) {
@@ -208,7 +214,7 @@ public final class v44 implements xs1 {
 
     @Override // xs1
     public final boolean sniff(ys1 ys1Var) {
-        try {
+        try { if (false) OpexgramThrow.declare(wr4.class);
             return a(ys1Var);
         } catch (wr4 unused) {
             return false;

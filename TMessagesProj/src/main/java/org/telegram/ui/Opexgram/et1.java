@@ -20,94 +20,94 @@ public final /* synthetic */ class et1 implements Runnable {
         MessagesStorage messagesStorage = this.b;
         switch (b) {
             case 0:
-                FactCheckController.lambda$clearExpiredInDatabase$7(messagesStorage);
+                FactCheckController.opex_lambda$clearExpiredInDatabase$7(messagesStorage);
                 break;
             case 1:
-                messagesStorage.lambda$updateFiltersReadCounter$139();
+                messagesStorage.opex_lambda$updateFiltersReadCounter$139();
                 break;
             case 2:
-                messagesStorage.lambda$new$0();
+                messagesStorage.opex_lambda$new$0();
                 break;
             case 3:
-                messagesStorage.lambda$reset$78();
+                messagesStorage.opex_lambda$reset$78();
                 break;
             case 4:
                 messagesStorage.buildDeferredIndexes();
                 break;
             case 5:
-                messagesStorage.lambda$updateMutedDialogsFiltersCounters$42();
+                messagesStorage.opex_lambda$updateMutedDialogsFiltersCounters$42();
                 break;
             case 6:
-                messagesStorage.lambda$clearSentMedia$184();
+                messagesStorage.opex_lambda$clearSentMedia$184();
                 break;
             case 7:
-                messagesStorage.lambda$broadcastQuickRepliesMessagesChange$244();
+                messagesStorage.opex_lambda$broadcastQuickRepliesMessagesChange$244();
                 break;
             case 8:
-                messagesStorage.lambda$deleteAllStoryPushMessages$46();
+                messagesStorage.opex_lambda$deleteAllStoryPushMessages$46();
                 break;
             case 9:
-                messagesStorage.lambda$fixNotificationSettings$15();
+                messagesStorage.opex_lambda$fixNotificationSettings$15();
                 break;
             case 10:
-                messagesStorage.lambda$deleteAllStoryReactionPushMessages$47();
+                messagesStorage.opex_lambda$deleteAllStoryReactionPushMessages$47();
                 break;
             case 11:
-                messagesStorage.lambda$fullReset$80();
+                messagesStorage.opex_lambda$fullReset$80();
                 break;
             case 12:
-                messagesStorage.lambda$debugShowMigrationHint$7();
+                messagesStorage.opex_lambda$debugShowMigrationHint$7();
                 break;
             case 13:
-                messagesStorage.lambda$getContacts$172();
+                messagesStorage.opex_lambda$getContacts$172();
                 break;
             case 14:
-                messagesStorage.lambda$onDatabaseMigrationEnabled$3();
+                messagesStorage.opex_lambda$onDatabaseMigrationEnabled$3();
                 break;
             case 15:
-                messagesStorage.lambda$saveDialogFilter$90();
+                messagesStorage.opex_lambda$saveDialogFilter$90();
                 break;
             case 16:
-                messagesStorage.lambda$clearLocalDatabase$61();
+                messagesStorage.opex_lambda$clearLocalDatabase$61();
                 break;
             case 17:
-                messagesStorage.lambda$clearLocalDatabase$60();
+                messagesStorage.opex_lambda$clearLocalDatabase$60();
                 break;
             case Maneuver.TYPE_ON_RAMP_SHARP_RIGHT /* 18 */:
-                messagesStorage.lambda$fullReset$79();
+                messagesStorage.opex_lambda$fullReset$79();
                 break;
             case Maneuver.TYPE_ON_RAMP_U_TURN_LEFT /* 19 */:
-                messagesStorage.lambda$clearWidgetHeights$59();
+                messagesStorage.opex_lambda$clearWidgetHeights$59();
                 break;
             case 20:
-                messagesStorage.lambda$loadUnreadMessages$94();
+                messagesStorage.opex_lambda$loadUnreadMessages$94();
                 break;
             case 21:
-                messagesStorage.lambda$openDatabase$1();
+                messagesStorage.opex_lambda$openDatabase$1();
                 break;
             case 22:
-                messagesStorage.lambda$openDatabase$2();
+                messagesStorage.opex_lambda$openDatabase$2();
                 break;
             case 23:
-                messagesStorage.lambda$checkSQLException$14();
+                messagesStorage.opex_lambda$checkSQLException$14();
                 break;
             case Maneuver.TYPE_OFF_RAMP_NORMAL_RIGHT /* 24 */:
-                messagesStorage.lambda$resetAllUnreadCounters$273();
+                messagesStorage.opex_lambda$resetAllUnreadCounters$273();
                 break;
             case Maneuver.TYPE_FORK_LEFT /* 25 */:
-                messagesStorage.lambda$updateDbToLastVersion$9();
+                messagesStorage.opex_lambda$updateDbToLastVersion$9();
                 break;
             case Maneuver.TYPE_FORK_RIGHT /* 26 */:
-                messagesStorage.lambda$updateDbToLastVersion$10();
+                messagesStorage.opex_lambda$updateDbToLastVersion$10();
                 break;
             case Maneuver.TYPE_MERGE_LEFT /* 27 */:
-                messagesStorage.lambda$loadDialogFilters$84();
+                messagesStorage.opex_lambda$loadDialogFilters$84();
                 break;
             case Maneuver.TYPE_MERGE_RIGHT /* 28 */:
-                messagesStorage.lambda$getWallpapers$98();
+                messagesStorage.opex_lambda$getWallpapers$98();
                 break;
             default:
-                messagesStorage.lambda$loadPendingTasks$39();
+                messagesStorage.opex_lambda$loadPendingTasks$39();
                 break;
         }
     }

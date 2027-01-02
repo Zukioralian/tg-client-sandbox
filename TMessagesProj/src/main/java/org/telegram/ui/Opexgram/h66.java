@@ -46,7 +46,7 @@ public final /* synthetic */ class h66 implements Runnable {
         Object obj = this.b;
         switch (b) {
             case 0:
-                StickerMakerView.lambda$afterUploadingMedia$23((StickerMakerView.StickerUploader) obj);
+                StickerMakerView.opex_lambda$afterUploadingMedia$23((StickerMakerView.StickerUploader) obj);
                 break;
             case 1:
                 ((StorageDiagramView) obj).onAvatarClick();
@@ -82,7 +82,7 @@ public final /* synthetic */ class h66 implements Runnable {
                 ((OpexgramSwipeOverlay) obj).n();
                 break;
             case VoIPService.STATE_EXCHANGING_KEYS /* 12 */:
-                ((SwipeGestureSettingsView) obj).lambda$swapIcons$2();
+                ((SwipeGestureSettingsView) obj).opex_lambda$swapIcons$2();
                 break;
             case VoIPService.STATE_WAITING /* 13 */:
                 TONIntroActivity.F((TONIntroActivity) obj);
@@ -91,7 +91,7 @@ public final /* synthetic */ class h66 implements Runnable {
                 TelegramMediaSession.c((TelegramMediaSession) obj);
                 break;
             case VoIPService.STATE_WAITING_INCOMING /* 15 */:
-                ((TextPaintView) obj).lambda$beginEditing$0();
+                ((TextPaintView) obj).opex_lambda$beginEditing$0();
                 break;
             case 16:
                 TextSelectionHelper.a((TextSelectionHelper) obj);
@@ -109,25 +109,25 @@ public final /* synthetic */ class h66 implements Runnable {
                 Theme.f((Drawable) obj);
                 break;
             case 21:
-                ((ThemeSmallPreviewView) obj).lambda$playEmojiAnimation$5();
+                ((ThemeSmallPreviewView) obj).opex_lambda$playEmojiAnimation$5();
                 break;
             case 22:
-                ((Tooltip) obj).lambda$new$0();
+                ((Tooltip) obj).opex_lambda$new$0();
                 break;
             case 23:
                 TopicCreateFragment.g((TopicCreateFragment) obj);
                 break;
             case 24:
-                ((Cell) obj).lambda$new$0();
+                ((Cell) obj).opex_lambda$new$0();
                 break;
             case 25:
                 TransactionCell.a((TransactionCell) obj);
                 break;
             case 26:
-                ((TranslateAlert3.Text) obj).lambda$set$0();
+                ((TranslateAlert3.Text) obj).opex_lambda$set$0();
                 break;
             case 27:
-                ((TranslateButton) obj).lambda$onMenuClick$7();
+                ((TranslateButton) obj).opex_lambda$onMenuClick$7();
                 break;
             case 28:
                 TranslateController.c((TranslateController) obj);

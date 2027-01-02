@@ -47,13 +47,14 @@ public final class mv5 extends qb6 implements j42 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final Object invokeSuspend(Object obj) {
+        try {
         ir5 ir5Var;
         f81 f81Var;
         Object obj2;
         f81 f81Var2;
         l40 l40Var;
-        Object obj3;
-        l42 l42Var;
+        Object obj3 = null;
+        l42 l42Var = null;
         ud0 ud0Var;
         byte b = this.b;
         byte b2 = 1;
@@ -125,8 +126,8 @@ public final class mv5 extends qb6 implements j42 {
                 if (h != null) {
                     ud0Var22 = h;
                 } else {
-                    continue;
                     ir5Var2 = ir5Var;
+                    continue;
                 }
             }
             obj2 = l40Var.C(ud0Var22, i2, andIncrement, null);
@@ -218,5 +219,7 @@ public final class mv5 extends qb6 implements j42 {
         Throwable l2 = l40Var.l();
         int i4 = uy5.a;
         throw l2;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 }

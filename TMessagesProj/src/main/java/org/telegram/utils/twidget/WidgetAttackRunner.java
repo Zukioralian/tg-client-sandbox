@@ -279,7 +279,7 @@ public final class WidgetAttackRunner {
     }
 
 
-        public /* synthetic */ void lambda$line$5(String str) {
+        public /* synthetic */ void opex_lambda$line$5(String str) {
         ((o76) this.progress).c(str);
     }
 }

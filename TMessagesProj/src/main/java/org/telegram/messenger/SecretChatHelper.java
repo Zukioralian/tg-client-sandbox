@@ -2110,7 +2110,7 @@ public class SecretChatHelper extends BaseController {
     }
 
 
-        public /* synthetic */ void lambda$resendMessages$15(long j, TLRPC.EncryptedChat encryptedChat, long j2) {
+        public /* synthetic */ void opex_lambda$resendMessages$15(long j, TLRPC.EncryptedChat encryptedChat, long j2) {
         byte b = 2;
         byte b2 = 1;
         TLRPC.EncryptedChat encryptedChat2;
@@ -2221,7 +2221,7 @@ public class SecretChatHelper extends BaseController {
     }
 
 
-        public static /* synthetic */ void lambda$startSecretChat$24(Context context, AlertDialog alertDialog) {
+        public static /* synthetic */ void opex_lambda$startSecretChat$24(Context context, AlertDialog alertDialog) {
         try {
             if (((Activity) context).isFinishing()) {
                 return;
@@ -2233,7 +2233,7 @@ public class SecretChatHelper extends BaseController {
     }
 
 
-        public /* synthetic */ void lambda$processUpdateEncryption$1(TLRPC.Dialog dialog, long j) {
+        public /* synthetic */ void opex_lambda$processUpdateEncryption$1(TLRPC.Dialog dialog, long j) {
         if (dialog.folder_id == 1) {
             SharedPreferences.Editor edit = MessagesController.getNotificationsSettings(this.currentAccount).edit();
             edit.putBoolean("dialog_bar_archived" + j, true);
@@ -2242,11 +2242,11 @@ public class SecretChatHelper extends BaseController {
         getMessagesController().dialogs_dict.put(dialog.id, dialog);
         getMessagesController().allDialogs.add(dialog);
         getMessagesController().sortDialogs(null);
-        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.dialogsNeedReload, new Object[0]);
+        getNotificationCenter().opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.dialogsNeedReload, new Object[0]);
     }
 
 
-        public /* synthetic */ void lambda$declineSecretChat$20(long j, TLObject tLObject, TLRPC.TL_error tL_error) {
+        public /* synthetic */ void opex_lambda$declineSecretChat$20(long j, TLObject tLObject, TLRPC.TL_error tL_error) {
         if (j != 0) {
             getMessagesStorage().removePendingTask(j);
         }
@@ -2254,11 +2254,11 @@ public class SecretChatHelper extends BaseController {
 
 
 public static void m(org.telegram.messenger.SecretChatHelper p0) {
-        p0.lambda$startSecretChat$25();
+        p0.opex_lambda$startSecretChat$25();
     }
 
 
-    public /* synthetic */ void lambda$startSecretChat$25() {
+    public /* synthetic */ void opex_lambda$startSecretChat$25() {
         if (this.delayedEncryptedChatUpdates.isEmpty()) {
             return;
         }
@@ -2267,7 +2267,7 @@ public static void m(org.telegram.messenger.SecretChatHelper p0) {
     }
 
 
-    public /* synthetic */ void lambda$performSendEncryptedRequest$7(TLRPC.DecryptedMessage decryptedMessage, TLRPC.EncryptedChat encryptedChat, TLRPC.Message message, MessageObject messageObject, String str, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$performSendEncryptedRequest$7(TLRPC.DecryptedMessage decryptedMessage, TLRPC.EncryptedChat encryptedChat, TLRPC.Message message, MessageObject messageObject, String str, TLObject tLObject, TLRPC.TL_error tL_error) {
         int i = 0;
         if (tL_error == null && (decryptedMessage.action instanceof TLRPC.TL_decryptedMessageActionNotifyLayer)) {
             TLRPC.EncryptedChat encryptedChat2 = getMessagesController().getEncryptedChat(Integer.valueOf(encryptedChat.id));
@@ -2315,11 +2315,11 @@ public static void m(org.telegram.messenger.SecretChatHelper p0) {
 
 
 public static void o(org.telegram.messenger.SecretChatHelper p0, org.telegram.tgnet.TLRPC.Message p1, int p2) {
-        p0.lambda$performSendEncryptedRequest$4(p1, p2);
+        p0.opex_lambda$performSendEncryptedRequest$4(p1, p2);
     }
 
 
-    public /* synthetic */ void lambda$performSendEncryptedRequest$4(TLRPC.Message message, int i) {
+    public /* synthetic */ void opex_lambda$performSendEncryptedRequest$4(TLRPC.Message message, int i) {
         message.send_state = 0;
         NotificationCenter notificationCenter = getNotificationCenter();
         int i2 = NotificationCenter.messageReceivedByServer;
@@ -2328,14 +2328,14 @@ public static void o(org.telegram.messenger.SecretChatHelper p0, org.telegram.tg
         Long valueOf3 = Long.valueOf(message.dialog_id);
         Integer valueOf4 = Integer.valueOf(i);
         Boolean bool = Boolean.FALSE;
-        notificationCenter.lambda$postNotificationNameOnUIThread$1(i2, valueOf, valueOf2, message, valueOf3, 0L, valueOf4, bool);
-        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.messageReceivedByServer2, Integer.valueOf(message.id), Integer.valueOf(message.id), message, Long.valueOf(message.dialog_id), 0L, Integer.valueOf(i), bool);
+        notificationCenter.opex_lambda$postNotificationNameOnUIThread$1(i2, valueOf, valueOf2, message, valueOf3, 0L, valueOf4, bool);
+        getNotificationCenter().opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.messageReceivedByServer2, Integer.valueOf(message.id), Integer.valueOf(message.id), message, Long.valueOf(message.dialog_id), 0L, Integer.valueOf(i), bool);
         getSendMessagesHelper().processSentMessage(message.id);
         getSendMessagesHelper().removeFromSendingMessages(message.id, false);
     }
 
 
-    public /* synthetic */ void lambda$startSecretChat$30(Context context, AlertDialog alertDialog, TLRPC.User user, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$startSecretChat$30(Context context, AlertDialog alertDialog, TLRPC.User user, TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = 0;
         if (tL_error != null) {
             this.delayedEncryptedChatUpdates.clear();
@@ -2371,7 +2371,7 @@ public static void o(org.telegram.messenger.SecretChatHelper p0, org.telegram.tg
     }
 
 
-    public /* synthetic */ void lambda$resendMessages$14(ArrayList arrayList) {
+    public /* synthetic */ void opex_lambda$resendMessages$14(ArrayList arrayList) {
         for (int i = 0; i < arrayList.size(); i++) {
             MessageObject messageObject = new MessageObject(this.currentAccount, (TLRPC.Message) arrayList.get(i), false, true);
             messageObject.resendAsIs = true;
@@ -2380,7 +2380,7 @@ public static void o(org.telegram.messenger.SecretChatHelper p0, org.telegram.tg
     }
 
 
-    public /* synthetic */ void lambda$processPendingEncMessages$0(ArrayList arrayList) {
+    public /* synthetic */ void opex_lambda$processPendingEncMessages$0(ArrayList arrayList) {
         for (int i = 0; i < arrayList.size(); i++) {
             MessageObject messageObject = getMessagesController().dialogMessagesByRandomIds.get(((Long) arrayList.get(i)).longValue());
             if (messageObject != null) {
@@ -2390,7 +2390,7 @@ public static void o(org.telegram.messenger.SecretChatHelper p0, org.telegram.tg
     }
 
 
-    public /* synthetic */ void lambda$startSecretChat$28(Context context, AlertDialog alertDialog, byte[] bArr, TLRPC.User user, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$startSecretChat$28(Context context, AlertDialog alertDialog, byte[] bArr, TLRPC.User user, TLObject tLObject, TLRPC.TL_error tL_error) {
         if (tL_error == null) {
             AndroidUtilities.runOnUIThread(new dw(this, context, alertDialog, tLObject, bArr, user, (byte) 22));
         } else {
@@ -2401,11 +2401,11 @@ public static void o(org.telegram.messenger.SecretChatHelper p0, org.telegram.tg
 
 
 public static void C(org.telegram.messenger.SecretChatHelper p0, org.telegram.tgnet.TLRPC.EncryptedChat p1, org.telegram.tgnet.TLRPC.DecryptedMessage p2, org.telegram.tgnet.TLRPC.Message p3, org.telegram.tgnet.TLRPC.InputEncryptedFile p4, org.telegram.messenger.MessageObject p5, java.lang.String p6) {
-        p0.lambda$performSendEncryptedRequest$8(p1, p2, p3, p4, p5, p6);
+        p0.opex_lambda$performSendEncryptedRequest$8(p1, p2, p3, p4, p5, p6);
     }
 
 
-    public /* synthetic */ void lambda$startSecretChat$29(Context context, AlertDialog alertDialog) {
+    public /* synthetic */ void opex_lambda$startSecretChat$29(Context context, AlertDialog alertDialog) {
         this.startingSecretChat = false;
         if (((Activity) context).isFinishing()) {
             return;
@@ -2418,7 +2418,7 @@ public static void C(org.telegram.messenger.SecretChatHelper p0, org.telegram.tg
     }
 
 
-    public /* synthetic */ void lambda$startSecretChat$27(Context context, AlertDialog alertDialog) {
+    public /* synthetic */ void opex_lambda$startSecretChat$27(Context context, AlertDialog alertDialog) {
         if (((Activity) context).isFinishing()) {
             return;
         }
@@ -2436,7 +2436,7 @@ public static void C(org.telegram.messenger.SecretChatHelper p0, org.telegram.tg
     }
 
 
-    public /* synthetic */ void lambda$performSendEncryptedRequest$8(TLRPC.EncryptedChat encryptedChat, TLRPC.DecryptedMessage decryptedMessage, TLRPC.Message message, TLRPC.InputEncryptedFile inputEncryptedFile, MessageObject messageObject, String str) {
+    public /* synthetic */ void opex_lambda$performSendEncryptedRequest$8(TLRPC.EncryptedChat encryptedChat, TLRPC.DecryptedMessage decryptedMessage, TLRPC.Message message, TLRPC.InputEncryptedFile inputEncryptedFile, MessageObject messageObject, String str) {
         TLObject tL_messages_sendEncryptedFile;
         TLObject tL_messages_sendEncryptedFile2;
         try {
@@ -2559,14 +2559,14 @@ public static void C(org.telegram.messenger.SecretChatHelper p0, org.telegram.tg
 
 
 public static void z(org.telegram.messenger.SecretChatHelper p0, org.telegram.tgnet.TLRPC.Message p1, org.telegram.tgnet.TLRPC.messages_SentEncryptedMessage p2, int p3) {
-        p0.lambda$performSendEncryptedRequest$5(p1, p2, p3);
+        p0.opex_lambda$performSendEncryptedRequest$5(p1, p2, p3);
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$performSendEncryptedRequest$5(TLRPC.Message message, TLRPC.messages_SentEncryptedMessage messages_sentencryptedmessage, int i) {
+    public /* synthetic */ void opex_lambda$performSendEncryptedRequest$5(TLRPC.Message message, TLRPC.messages_SentEncryptedMessage messages_sentencryptedmessage, int i) {
         if (isSecretInvisibleMessage(message)) {
             messages_sentencryptedmessage.date = 0;
         }

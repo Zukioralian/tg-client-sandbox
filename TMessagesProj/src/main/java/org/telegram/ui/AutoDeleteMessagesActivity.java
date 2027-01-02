@@ -362,7 +362,7 @@ public class AutoDeleteMessagesActivity extends BaseFragment implements Notifica
     }
 
 
-        public /* synthetic */ void lambda$updateItems$2(View view) {
+        public /* synthetic */ void opex_lambda$updateItems$2(View view) {
         if (view == this.customTimeButton) {
             AlertsCreator.createAutoDeleteDatePickerDialog(getContext(), 1, null, new AlertsCreator.ScheduleDatePickerDelegate() {
                 @Override

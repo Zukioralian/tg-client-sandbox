@@ -290,7 +290,7 @@ public class LocationController extends BaseController implements NotificationCe
         }
     }
 
-    public void lambda$onConnected$4(Integer status) {
+    public void opex_lambda$onConnected$4(Integer status) {
         switch (status) {
             case ILocationServiceProvider.STATUS_SUCCESS:
                 startFusedLocationRequest(true);
@@ -1482,11 +1482,11 @@ public class LocationController extends BaseController implements NotificationCe
     }
 
 
-    public static /* synthetic */ void lambda$setLastKnownLocation$10() {
-        NotificationCenter.getGlobalInstance().lambda$postNotificationNameOnUIThread$1(NotificationCenter.newLocationAvailable, new Object[0]);
+    public static /* synthetic */ void opex_lambda$setLastKnownLocation$10() {
+        NotificationCenter.getGlobalInstance().opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.newLocationAvailable, new Object[0]);
     }
 
-    public void lambda$loadSharingLocations$14(ArrayList<SharingLocationInfo> result) {
+    public void opex_lambda$loadSharingLocations$14(ArrayList<SharingLocationInfo> result) {
         sharingLocationsUI.addAll(result);
         for (int i = 0; i < result.size(); i++) {
             SharingLocationInfo info = result.get(i);
@@ -1496,7 +1496,7 @@ public class LocationController extends BaseController implements NotificationCe
         NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.liveLocationsChanged);
     }
 
-    public void lambda$loadSharingLocations$15(ArrayList<SharingLocationInfo> result) {
+    public void opex_lambda$loadSharingLocations$15(ArrayList<SharingLocationInfo> result) {
         sharingLocations.addAll(result);
         for (int i = 0; i < sharingLocations.size(); i++) {
             SharingLocationInfo info = sharingLocations.get(i);
@@ -1505,21 +1505,21 @@ public class LocationController extends BaseController implements NotificationCe
         AndroidUtilities.runOnUIThread(new c03(this, result, (byte) 1));
     }
 
-    public void lambda$removeSharingLocation$19(TLObject response, TLRPC.TL_error error) {
+    public void opex_lambda$removeSharingLocation$19(TLObject response, TLRPC.TL_error error) {
         if (error != null) {
             return;
         }
         getMessagesController().processUpdates((TLRPC.Updates) response, false);
     }
 
-    public void lambda$removeAllLocationSharings$22(TLObject response, TLRPC.TL_error error) {
+    public void opex_lambda$removeAllLocationSharings$22(TLObject response, TLRPC.TL_error error) {
         if (error != null) {
             return;
         }
         getMessagesController().processUpdates((TLRPC.Updates) response, false);
     }
 
-    public void lambda$markLiveLoactionsAsRead$27(TLObject response, TLRPC.TL_error error) {
+    public void opex_lambda$markLiveLoactionsAsRead$27(TLObject response, TLRPC.TL_error error) {
         if (response instanceof TLRPC.TL_messages_affectedMessages) {
             TLRPC.TL_messages_affectedMessages result = (TLRPC.TL_messages_affectedMessages) response;
             getMessagesController().processNewDifferenceParams(-1, result.pts, -1, result.pts_count);
@@ -1527,19 +1527,19 @@ public class LocationController extends BaseController implements NotificationCe
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$broadcastLastKnownLocation$6(SharingLocationInfo sharingLocationInfo) {
+    public /* synthetic */ void opex_lambda$broadcastLastKnownLocation$6(SharingLocationInfo sharingLocationInfo) {
         this.sharingLocationsUI.remove(sharingLocationInfo);
         this.sharingLocationsMapUI.remove(sharingLocationInfo.did);
         if (this.sharingLocationsUI.isEmpty()) {
             stopService();
         }
-        NotificationCenter.getGlobalInstance().lambda$postNotificationNameOnUIThread$1(NotificationCenter.liveLocationsChanged, new Object[0]);
+        NotificationCenter.getGlobalInstance().opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.liveLocationsChanged, new Object[0]);
     }
 
 
 
 
-        public /* synthetic */ void lambda$loadLiveLocations$26(long j, TLObject tLObject, TLRPC.TL_error tL_error) {
+        public /* synthetic */ void opex_lambda$loadLiveLocations$26(long j, TLObject tLObject, TLRPC.TL_error tL_error) {
         if (tL_error != null) {
             return;
         }
@@ -1547,7 +1547,7 @@ public class LocationController extends BaseController implements NotificationCe
     }
 
 
-        public /* synthetic */ void lambda$removeSharingLocation$21(long j) {
+        public /* synthetic */ void opex_lambda$removeSharingLocation$21(long j) {
         SharingLocationInfo sharingLocationInfo = (SharingLocationInfo) this.sharingLocationsMap.get(j);
         this.sharingLocationsMap.remove(j);
         if (sharingLocationInfo != null) {
@@ -1570,28 +1570,28 @@ public class LocationController extends BaseController implements NotificationCe
     }
 
 
-        public /* synthetic */ void lambda$addSharingLocation$11(SharingLocationInfo sharingLocationInfo, SharingLocationInfo sharingLocationInfo2) {
+        public /* synthetic */ void opex_lambda$addSharingLocation$11(SharingLocationInfo sharingLocationInfo, SharingLocationInfo sharingLocationInfo2) {
         if (sharingLocationInfo != null) {
             this.sharingLocationsUI.remove(sharingLocationInfo);
         }
         this.sharingLocationsUI.add(sharingLocationInfo2);
         this.sharingLocationsMapUI.put(sharingLocationInfo2.did, sharingLocationInfo2);
         startService();
-        NotificationCenter.getGlobalInstance().lambda$postNotificationNameOnUIThread$1(NotificationCenter.liveLocationsChanged, new Object[0]);
+        NotificationCenter.getGlobalInstance().opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.liveLocationsChanged, new Object[0]);
     }
 
 
-    public /* synthetic */ void lambda$update$8(SharingLocationInfo sharingLocationInfo) {
+    public /* synthetic */ void opex_lambda$update$8(SharingLocationInfo sharingLocationInfo) {
         this.sharingLocationsUI.remove(sharingLocationInfo);
         this.sharingLocationsMapUI.remove(sharingLocationInfo.did);
         if (this.sharingLocationsUI.isEmpty()) {
             stopService();
         }
-        NotificationCenter.getGlobalInstance().lambda$postNotificationNameOnUIThread$1(NotificationCenter.liveLocationsChanged, new Object[0]);
+        NotificationCenter.getGlobalInstance().opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.liveLocationsChanged, new Object[0]);
     }
 
 
-    public /* synthetic */ void lambda$loadLiveLocations$25(long j, TLObject tLObject) {
+    public /* synthetic */ void opex_lambda$loadLiveLocations$25(long j, TLObject tLObject) {
         this.cacheRequests.delete(j);
         TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
         int i = 0;
@@ -1606,11 +1606,11 @@ public class LocationController extends BaseController implements NotificationCe
         getMessagesController().putUsers(messages_messages.users, false);
         getMessagesController().putChats(messages_messages.chats, false);
         this.locationsCache.put(j, messages_messages.messages);
-        NotificationCenter.getGlobalInstance().lambda$postNotificationNameOnUIThread$1(NotificationCenter.liveLocationsCacheChanged, Long.valueOf(j), Integer.valueOf(this.currentAccount));
+        NotificationCenter.getGlobalInstance().opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.liveLocationsCacheChanged, Long.valueOf(j), Integer.valueOf(this.currentAccount));
     }
 
 
-    public /* synthetic */ void lambda$broadcastLastKnownLocation$7(SharingLocationInfo sharingLocationInfo, int[] iArr, TLRPC.TL_messages_editMessage tL_messages_editMessage, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$broadcastLastKnownLocation$7(SharingLocationInfo sharingLocationInfo, int[] iArr, TLRPC.TL_messages_editMessage tL_messages_editMessage, TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = 1;
         if (tL_error != null) {
             if (tL_error.text.equals("MESSAGE_ID_INVALID")) {
@@ -1640,21 +1640,21 @@ public class LocationController extends BaseController implements NotificationCe
         if (z) {
             saveSharingLocation(sharingLocationInfo, 0);
         }
-        getMessagesController().lambda$processUpdates$396(updates, false);
+        getMessagesController().opex_lambda$processUpdates$396(updates, false);
     }
 
 
-    public /* synthetic */ void lambda$removeSharingLocation$20(SharingLocationInfo sharingLocationInfo) {
+    public /* synthetic */ void opex_lambda$removeSharingLocation$20(SharingLocationInfo sharingLocationInfo) {
         this.sharingLocationsUI.remove(sharingLocationInfo);
         this.sharingLocationsMapUI.remove(sharingLocationInfo.did);
         if (this.sharingLocationsUI.isEmpty()) {
             stopService();
         }
-        NotificationCenter.getGlobalInstance().lambda$postNotificationNameOnUIThread$1(NotificationCenter.liveLocationsChanged, new Object[0]);
+        NotificationCenter.getGlobalInstance().opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.liveLocationsChanged, new Object[0]);
     }
 
 
-    public /* synthetic */ void lambda$setProximityLocation$12(int i, long j) {
+    public /* synthetic */ void opex_lambda$setProximityLocation$12(int i, long j) {
         try {
             SQLitePreparedStatement executeFast = getMessagesStorage().getDatabase().executeFast("UPDATE sharing_locations SET proximity = ? WHERE uid = ?");
             executeFast.requery();
@@ -1669,11 +1669,11 @@ public class LocationController extends BaseController implements NotificationCe
 
 
 public static void z(org.telegram.messenger.LocationController p0, boolean p1) {
-        p0.lambda$startFusedLocationRequest$5(p1);
+        p0.opex_lambda$startFusedLocationRequest$5(p1);
     }
 
 
-    public /* synthetic */ void lambda$startFusedLocationRequest$5(boolean z) {
+    public /* synthetic */ void opex_lambda$startFusedLocationRequest$5(boolean z) {
         if (!z) {
             this.servicesAvailable = Boolean.FALSE;
         }
@@ -1694,11 +1694,11 @@ public static void z(org.telegram.messenger.LocationController p0, boolean p1) {
 
 
 public static void q(org.telegram.messenger.LocationController p0, java.util.ArrayList p1, java.util.ArrayList p2, java.util.ArrayList p3) {
-        p0.lambda$loadSharingLocations$16(p1, p2, p3);
+        p0.opex_lambda$loadSharingLocations$16(p1, p2, p3);
     }
 
 
-    public /* synthetic */ void lambda$loadSharingLocations$16(ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3) {
+    public /* synthetic */ void opex_lambda$loadSharingLocations$16(ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3) {
         getMessagesController().putUsers(arrayList, true);
         getMessagesController().putChats(arrayList2, true);
         Utilities.stageQueue.postRunnable(new c03(this, arrayList3, (byte) 0));

@@ -1010,11 +1010,11 @@ public class Browser {
 
 
 public static void a(org.telegram.ui.ActionBar.AlertDialog[] p0, int p1) {
-        org.telegram.messenger.browser.Browser.lambda$openUrl$3(p0, p1);
+        org.telegram.messenger.browser.Browser.opex_lambda$openUrl$3(p0, p1);
     }
 
 
-    public static /* synthetic */ void lambda$openUrl$3(AlertDialog[] alertDialogArr, int i) {
+    public static /* synthetic */ void opex_lambda$openUrl$3(AlertDialog[] alertDialogArr, int i) {
         byte b = 0;
         AlertDialog alertDialog = alertDialogArr[0];
         if (alertDialog != null) {
@@ -1030,7 +1030,7 @@ public static void a(org.telegram.ui.ActionBar.AlertDialog[] p0, int p1) {
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$openUrl$2(int i, DialogInterface dialogInterface) {
+    public static /* synthetic */ void opex_lambda$openUrl$2(int i, DialogInterface dialogInterface) {
         ConnectionsManager.getInstance(UserConfig.selectedAccount).cancelRequest(i, true);
     }
 }

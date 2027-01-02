@@ -26,11 +26,12 @@ public abstract class dx8 implements Cloneable {
     }
 
     public final void c(byte[] bArr, int i, lu8 lu8Var) {
+        try {
         if (this.c) {
             d();
             this.c = false;
         }
-        try {
+        try { if (false) OpexgramThrow.declare(IOException.class); if (false) OpexgramThrow.declare(az8.class);
             y59 y59Var = y59.c;
             hx8 hx8Var = this.b;
             y59Var.getClass();
@@ -46,7 +47,9 @@ public abstract class dx8 implements Cloneable {
         } catch (IndexOutOfBoundsException unused) {
             throw az8.a();
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public final /* synthetic */ Object clone() {
         dx8 dx8Var = (dx8) this.a.d(5);

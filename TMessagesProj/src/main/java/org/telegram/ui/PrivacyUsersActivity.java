@@ -636,7 +636,7 @@ public class PrivacyUsersActivity extends BaseFragment implements NotificationCe
     }
 
 
-    public /* synthetic */ void lambda$createView$1() {
+    public /* synthetic */ void opex_lambda$createView$1() {
         this.uidArray.clear();
         updateRows();
         finishFragment();
@@ -644,10 +644,10 @@ public class PrivacyUsersActivity extends BaseFragment implements NotificationCe
 
 
 public static void i(org.telegram.ui.PrivacyUsersActivity p0, android.view.View p1, int p2) {
-        p0.lambda$createView$3(p1, p2);
+        p0.opex_lambda$createView$3(p1, p2);
     }
 
-    private void lambda$createView$3(View view, int position) {
+    private void opex_lambda$createView$3(View view, int position) {
         if (position == deleteAllRow) {
             AlertDialog alert = AlertsCreator.createSimpleAlert(getContext(),
                     LocaleController.getString(R.string.NotificationsDeleteAllExceptionTitle),

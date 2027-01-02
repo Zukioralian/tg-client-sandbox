@@ -1300,17 +1300,17 @@ public class NotificationsSettingsActivity extends BaseFragment implements Notif
     }
 
 
-        public /* synthetic */ void lambda$createView$5(TLObject tLObject, TLRPC.TL_error tL_error) {
+        public /* synthetic */ void opex_lambda$createView$5(TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new j43(this, (byte) 25));
     }
 
 
 public static void e(org.telegram.ui.NotificationsSettingsActivity p0, java.util.ArrayList p1, java.lang.Runnable p2) {
-        p0.lambda$loadExceptions$2(p1, p2);
+        p0.opex_lambda$loadExceptions$2(p1, p2);
     }
 
 
-    public /* synthetic */ void lambda$loadExceptions$2(java.util.ArrayList r29, java.lang.Runnable r30) {
+    public /* synthetic */ void opex_lambda$loadExceptions$2(java.util.ArrayList r29, java.lang.Runnable r30) {
         /*
             Method dump skipped, instructions count: 1003
             To view this dump add '--comments-level debug' option

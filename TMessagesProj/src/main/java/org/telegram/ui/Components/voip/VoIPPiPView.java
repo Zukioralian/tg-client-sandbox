@@ -912,7 +912,7 @@ public class VoIPPiPView implements VoIPService.StateListener, NotificationCente
     };
 
 
-        public static /* synthetic */ void lambda$new$1(View view) {
+        public static /* synthetic */ void opex_lambda$new$1(View view) {
         VoIPService sharedInstance = VoIPService.getSharedInstance();
         if (sharedInstance != null) {
             sharedInstance.hangUp();

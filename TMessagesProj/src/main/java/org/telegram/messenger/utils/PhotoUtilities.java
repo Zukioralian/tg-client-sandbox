@@ -244,11 +244,11 @@ public class PhotoUtilities {
 
 
 public static void i(org.telegram.tgnet.TLObject p0, int p1, org.telegram.tgnet.TLRPC.PhotoSize p2, org.telegram.tgnet.TLRPC.PhotoSize p3, java.lang.Runnable p4, org.telegram.ui.ActionBar.INavigationLayout p5) {
-        org.telegram.messenger.utils.PhotoUtilities.lambda$setImageAsAvatar$1(p0, p1, p2, p3, p4, p5);
+        org.telegram.messenger.utils.PhotoUtilities.opex_lambda$setImageAsAvatar$1(p0, p1, p2, p3, p4, p5);
     }
 
 
-    public static /* synthetic */ void lambda$setImageAsAvatar$1(TLObject tLObject, int i, TLRPC.PhotoSize photoSize, TLRPC.PhotoSize photoSize2, Runnable runnable, INavigationLayout iNavigationLayout) {
+    public static /* synthetic */ void opex_lambda$setImageAsAvatar$1(TLObject tLObject, int i, TLRPC.PhotoSize photoSize, TLRPC.PhotoSize photoSize2, Runnable runnable, INavigationLayout iNavigationLayout) {
         if (tLObject instanceof TLRPC.TL_photos_photo) {
             TLRPC.TL_photos_photo tL_photos_photo = (TLRPC.TL_photos_photo) tLObject;
             MessagesController.getInstance(i).putUsers(tL_photos_photo.users, false);
@@ -285,19 +285,19 @@ public static void i(org.telegram.tgnet.TLObject p0, int p1, org.telegram.tgnet.
 
 
 public static void g(int p0, org.telegram.ui.ActionBar.INavigationLayout p1) {
-        org.telegram.messenger.utils.PhotoUtilities.lambda$setImageAsAvatar$0(p0, p1);
+        org.telegram.messenger.utils.PhotoUtilities.opex_lambda$setImageAsAvatar$0(p0, p1);
     }
 
 
 public static void b(org.telegram.ui.ChatActivity p0, org.telegram.tgnet.TLRPC.FileLocation[] p1, org.telegram.tgnet.TLRPC.FileLocation[] p2, long p3, org.telegram.tgnet.TLRPC.InputFile p4, org.telegram.tgnet.TLRPC.InputFile p5, double p6, java.lang.String p7, org.telegram.tgnet.TLRPC.PhotoSize p8, org.telegram.tgnet.TLRPC.PhotoSize p9, boolean p10, org.telegram.tgnet.TLRPC.VideoSize p11) {
-        org.telegram.messenger.utils.PhotoUtilities.lambda$showAvatartConstructorForUpdateUserPhoto$8(p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11);
+        org.telegram.messenger.utils.PhotoUtilities.opex_lambda$showAvatartConstructorForUpdateUserPhoto$8(p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11);
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$showAvatartConstructorForUpdateUserPhoto$8(ChatActivity chatActivity, TLRPC.FileLocation[] fileLocationArr, TLRPC.FileLocation[] fileLocationArr2, long j, TLRPC.InputFile inputFile, TLRPC.InputFile inputFile2, double d, String str, TLRPC.PhotoSize photoSize, TLRPC.PhotoSize photoSize2, boolean z, TLRPC.VideoSize videoSize) {
+    public static /* synthetic */ void opex_lambda$showAvatartConstructorForUpdateUserPhoto$8(ChatActivity chatActivity, TLRPC.FileLocation[] fileLocationArr, TLRPC.FileLocation[] fileLocationArr2, long j, TLRPC.InputFile inputFile, TLRPC.InputFile inputFile2, double d, String str, TLRPC.PhotoSize photoSize, TLRPC.PhotoSize photoSize2, boolean z, TLRPC.VideoSize videoSize) {
         if (inputFile == null && inputFile2 == null && videoSize == null) {
             fileLocationArr[0] = photoSize2.location;
             fileLocationArr2[0] = photoSize.location;
@@ -373,7 +373,7 @@ public static void b(org.telegram.ui.ChatActivity p0, org.telegram.tgnet.TLRPC.F
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$setImageAsAvatar$0(int i, INavigationLayout iNavigationLayout) {
+    public static /* synthetic */ void opex_lambda$setImageAsAvatar$0(int i, INavigationLayout iNavigationLayout) {
         Bundle bundle = new Bundle();
         bundle.putLong("user_id", UserConfig.getInstance(i).clientUserId);
         iNavigationLayout.getLastFragment().presentFragment(new ProfileActivity(bundle));

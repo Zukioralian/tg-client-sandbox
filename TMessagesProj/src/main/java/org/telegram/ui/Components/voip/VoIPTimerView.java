@@ -129,7 +129,7 @@ public class VoIPTimerView extends View {
     }
 
 
-        public /* synthetic */ void lambda$new$0() {
+        public /* synthetic */ void opex_lambda$new$0() {
         if (getVisibility() == 0) {
             updateTimer();
         }

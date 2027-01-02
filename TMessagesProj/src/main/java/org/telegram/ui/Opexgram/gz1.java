@@ -42,6 +42,7 @@ public final class gz1 implements bz1 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final Object g(cz1 cz1Var, j21 j21Var) {
+        try {
         fz1 fz1Var;
         if (j21Var instanceof fz1) {
             fz1Var = (fz1) j21Var;
@@ -126,5 +127,7 @@ public final class gz1 implements bz1 {
             pi5Var2.releaseIntercepted();
             throw th5;
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 }

@@ -19,13 +19,13 @@ public final /* synthetic */ class mr0 implements PopupSwipeBackLayout.OnSwipeBa
         ViewGroup viewGroup = this.b;
         switch (b) {
             case 0:
-                ((ChatScrimPopupContainerLayout) viewGroup).lambda$setPopupWindowLayout$1(popupSwipeBackLayout, f, f2);
+                ((ChatScrimPopupContainerLayout) viewGroup).opex_lambda$setPopupWindowLayout$1(popupSwipeBackLayout, f, f2);
                 break;
             case 1:
                 ((tz1) viewGroup).f();
                 break;
             default:
-                ((SimpleActionBarMenuOverlay) viewGroup).lambda$prepareContent$0(popupSwipeBackLayout, f, f2);
+                ((SimpleActionBarMenuOverlay) viewGroup).opex_lambda$prepareContent$0(popupSwipeBackLayout, f, f2);
                 break;
         }
     }

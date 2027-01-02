@@ -65,13 +65,13 @@ public final /* synthetic */ class or6 implements RecyclerListView.OnItemLongCli
                 VoIPHelper.r((Context) obj2, (File) obj, alertDialog, i);
                 break;
             case 5:
-                ((WalletKeysBackupFragment) obj2).lambda$onClick$26((Boolean) obj, alertDialog, i);
+                ((WalletKeysBackupFragment) obj2).opex_lambda$onClick$26((Boolean) obj, alertDialog, i);
                 break;
             case 6:
-                WalletKeysBackupFragment.lambda$showRecoveryPhraseAlert$4((Runnable) obj2, (BottomSheet) obj, alertDialog, i);
+                WalletKeysBackupFragment.opex_lambda$showRecoveryPhraseAlert$4((Runnable) obj2, (BottomSheet) obj, alertDialog, i);
                 break;
             case 7:
-                ((WalletKeysBackupFragment) obj2).lambda$onClick$11((GramWallet) obj, alertDialog, i);
+                ((WalletKeysBackupFragment) obj2).opex_lambda$onClick$11((GramWallet) obj, alertDialog, i);
                 break;
             default:
                 Browser.openUrl((Activity) obj2, (String) obj, true, false);

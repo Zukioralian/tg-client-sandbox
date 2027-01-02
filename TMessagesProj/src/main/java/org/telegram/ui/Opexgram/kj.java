@@ -53,8 +53,9 @@ public final /* synthetic */ class kj implements Runnable {
     /* JADX WARN: Multi-variable type inference failed */
     @Override // java.lang.Runnable
     public final void run() {
+        try {
         va0 c;
-        FileOutputStream fileOutputStream;
+        FileOutputStream fileOutputStream = null;
         byte[] bArr;
         byte[] bArr2;
         byte b = this.a;
@@ -91,7 +92,7 @@ public final /* synthetic */ class kj implements Runnable {
                 CommunityUtils.PendingRequests.f((CommunityUtils.PendingRequests) obj, j);
                 return;
             case 8:
-                ConnectionsManager.lambda$getHostByName$21((String) obj, j);
+                ConnectionsManager.opex_lambda$getHostByName$21((String) obj, j);
                 return;
             case 9:
                 DialogStoriesCell.j((DialogStoriesCell) obj, j);
@@ -106,7 +107,7 @@ public final /* synthetic */ class kj implements Runnable {
                 GroupCallMessagesController.a((GroupCallMessagesController) obj, j);
                 return;
             case 13:
-                ((LocationController) obj).lambda$removeSharingLocation$21(j);
+                ((LocationController) obj).opex_lambda$removeSharingLocation$21(j);
                 return;
             case Maneuver.TYPE_ON_RAMP_SLIGHT_RIGHT /* 14 */:
                 MessageAuthorView.b((MessageAuthorView) obj, j);
@@ -285,7 +286,9 @@ public final /* synthetic */ class kj implements Runnable {
                 TimelineView.h((TimelineView) obj, j);
                 return;
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public /* synthetic */ kj(Object obj, long j, byte b) {
         this.a = b;

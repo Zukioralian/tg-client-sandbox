@@ -1224,21 +1224,21 @@ public class BotStarsActivity extends BaseFragment implements NotificationCenter
 
 
 public static void E(org.telegram.ui.Stars.BotStarsActivity p0, android.content.Context p1, org.telegram.tgnet.TLObject p2, org.telegram.tgnet.TLRPC.TL_error p3) {
-        p0.lambda$createView$6(p1, p2, p3);
+        p0.opex_lambda$createView$6(p1, p2, p3);
     }
 
 
-    public /* synthetic */ void lambda$createView$6(Context context, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$createView$6(Context context, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new org.telegram.ui.Opexgram.o(this, tLObject, context));
     }
 
 
-        public /* synthetic */ void lambda$createView$1(View view, boolean z) {
+        public /* synthetic */ void opex_lambda$createView$1(View view, boolean z) {
         this.balanceEditTextContainer.animateSelection(z ? 1.0f : 0.0f);
     }
 
 
-        public /* synthetic */ boolean lambda$createView$2(TextView textView, int i, KeyEvent keyEvent) {
+        public /* synthetic */ boolean opex_lambda$createView$2(TextView textView, int i, KeyEvent keyEvent) {
         if (i != 5) {
             return false;
         }
@@ -1247,7 +1247,7 @@ public static void E(org.telegram.ui.Stars.BotStarsActivity p0, android.content.
     }
 
 
-        public /* synthetic */ void lambda$createView$5(TLObject tLObject, Context context) {
+        public /* synthetic */ void opex_lambda$createView$5(TLObject tLObject, Context context) {
         if (tLObject instanceof TLRPC.TL_payments_starsRevenueAdsAccountUrl) {
             Browser.openUrl(context, ((TLRPC.TL_payments_starsRevenueAdsAccountUrl) tLObject).url);
         }
@@ -1255,22 +1255,22 @@ public static void E(org.telegram.ui.Stars.BotStarsActivity p0, android.content.
     }
 
 
-    public /* synthetic */ void lambda$new$0() {
+    public /* synthetic */ void opex_lambda$new$0() {
         Browser.openUrl(getContext(), LocaleController.getString(R.string.BotStarsWithdrawInfoLink));
     }
 
 
-    public /* synthetic */ void lambda$fillItems$19() {
+    public /* synthetic */ void opex_lambda$fillItems$19() {
         showDialog(ChannelMonetizationLayout.makeLearnSheet(getContext(), true, this.resourceProvider));
     }
 
 
-    public /* synthetic */ void lambda$fillItems$21() {
+    public /* synthetic */ void opex_lambda$fillItems$21() {
         Browser.openUrl(getContext(), LocaleController.getString(R.string.BotMonetizationBalanceInfoLink));
     }
 
 
-    public /* synthetic */ void lambda$new$22() {
+    public /* synthetic */ void opex_lambda$new$22() {
         int currentTime = getConnectionsManager().getCurrentTime();
         this.balanceButton.setEnabled(this.balanceEditTextValue > 0 || this.balanceBlockedUntil > currentTime);
         int i = this.balanceBlockedUntil;
@@ -1299,12 +1299,12 @@ public static void E(org.telegram.ui.Stars.BotStarsActivity p0, android.content.
     }
 
 
-    public /* synthetic */ void lambda$createView$4() {
+    public /* synthetic */ void opex_lambda$createView$4() {
         this.adsButton.setLoading(false);
     }
 
 
-    public /* synthetic */ void lambda$withdraw$16() {
+    public /* synthetic */ void opex_lambda$withdraw$16() {
         Bulletin.hideVisible();
         long availableBalance = BotStarsController.getInstance(this.currentAccount).getAvailableBalance(this.bot_id);
         if (availableBalance < getMessagesController().config.starsRevenueWithdrawalMin.get()) {
@@ -1326,21 +1326,21 @@ public static void E(org.telegram.ui.Stars.BotStarsActivity p0, android.content.
 
 
 public static void s(org.telegram.ui.Stars.BotStarsActivity p0, int p1) {
-        p0.lambda$fillItems$20(p1);
+        p0.opex_lambda$fillItems$20(p1);
     }
 
 
-    public /* synthetic */ void lambda$fillItems$20(int i) {
+    public /* synthetic */ void opex_lambda$fillItems$20(int i) {
         Browser.openUrl(getContext(), LocaleController.getString(i));
     }
 
 
 public static void y(org.telegram.ui.Stars.BotStarsActivity p0, android.content.Context p1, android.view.View p2) {
-        p0.lambda$createView$7(p1, p2);
+        p0.opex_lambda$createView$7(p1, p2);
     }
 
 
-    public /* synthetic */ void lambda$createView$7(Context context, View view) {
+    public /* synthetic */ void opex_lambda$createView$7(Context context, View view) {
         if (!view.isEnabled() || this.adsButton.isLoading()) {
             return;
         }

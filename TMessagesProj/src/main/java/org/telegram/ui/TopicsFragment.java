@@ -4335,18 +4335,18 @@ public class TopicsFragment extends BaseFragment implements NotificationCenter.N
 
 
 public static void C(org.telegram.ui.TopicsFragment p0, java.util.ArrayList p1, java.lang.Runnable p2) {
-        p0.lambda$deleteTopics$13(p1, p2);
+        p0.opex_lambda$deleteTopics$13(p1, p2);
     }
 
 public static void n(TopicsFragment p0, HashSet<Integer> p1, ArrayList<Integer> p2, Runnable p3, AlertDialog p4, int p5) {
-        p0.lambda$deleteTopics$14(p1, p2, p3, p4, p5);
+        p0.opex_lambda$deleteTopics$14(p1, p2, p3, p4, p5);
     }
 public static void v(org.telegram.ui.ActionBar.AlertDialog p0, int p1) {
-        org.telegram.ui.TopicsFragment.lambda$deleteTopics$15(p0, p1);
+        org.telegram.ui.TopicsFragment.opex_lambda$deleteTopics$15(p0, p1);
     }
 
 
-public static void lambda$deleteTopics$15(org.telegram.ui.ActionBar.AlertDialog p0, int p1) {
+public static void opex_lambda$deleteTopics$15(org.telegram.ui.ActionBar.AlertDialog p0, int p1) {
         p0.dismiss();
     }
 
@@ -4354,7 +4354,7 @@ public static void lambda$deleteTopics$15(org.telegram.ui.ActionBar.AlertDialog 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$showChatPreview$17(TLRPC.TL_forumTopic tL_forumTopic, ActionBarPopupWindow.ActionBarPopupWindowLayout[] actionBarPopupWindowLayoutArr, int i, View view) {
+    public /* synthetic */ void opex_lambda$showChatPreview$17(TLRPC.TL_forumTopic tL_forumTopic, ActionBarPopupWindow.ActionBarPopupWindowLayout[] actionBarPopupWindowLayoutArr, int i, View view) {
         if (!getMessagesController().isDialogMuted(-this.chatId, tL_forumTopic.id)) {
             actionBarPopupWindowLayoutArr[0].getSwipeBack().openForeground(i);
             return;
@@ -4370,7 +4370,7 @@ public static void lambda$deleteTopics$15(org.telegram.ui.ActionBar.AlertDialog 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$deleteTopics$14(HashSet hashSet, ArrayList arrayList, Runnable runnable, AlertDialog alertDialog, int i) {
+    public /* synthetic */ void opex_lambda$deleteTopics$14(HashSet hashSet, ArrayList arrayList, Runnable runnable, AlertDialog alertDialog, int i) {
         HashSet<Integer> hashSet2 = new HashSet<>();
         this.excludeTopics = hashSet2;
         hashSet2.addAll(hashSet);
@@ -4387,7 +4387,7 @@ public static void lambda$deleteTopics$15(org.telegram.ui.ActionBar.AlertDialog 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$deleteTopics$13(ArrayList arrayList, Runnable runnable) {
+    public /* synthetic */ void opex_lambda$deleteTopics$13(ArrayList arrayList, Runnable runnable) {
         this.topicsController.deleteTopics(this.chatId, arrayList);
         runnable.run();
     }

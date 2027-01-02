@@ -6,8 +6,8 @@ import com.google.android.gms.tasks.TaskCompletionSource;
 
 public final class fc7 extends pb7 {
     public final TaskCompletionSource b;
-    public final /* synthetic */ byte c;
-    public final Object d;
+    public /* synthetic */ byte c;
+    public Object d;
 
     /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
     public fc7(ix2 ix2Var, TaskCompletionSource taskCompletionSource) {
@@ -33,7 +33,7 @@ public final class fc7 extends pb7 {
 
     @Override // mc7
     public final void d(hb7 hb7Var) {
-        try {
+        try { if (false) OpexgramThrow.declare(RemoteException.class); if (false) OpexgramThrow.declare(DeadObjectException.class);
             k(hb7Var);
         } catch (DeadObjectException e) {
             a(mc7.e(e));

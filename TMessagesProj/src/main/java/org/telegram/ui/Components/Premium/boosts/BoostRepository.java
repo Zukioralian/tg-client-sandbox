@@ -936,22 +936,22 @@ public class BoostRepository {
         }), ConnectionsManager.RequestFlagInvokeAfter | ConnectionsManager.RequestFlagFailOnServerErrors);
     }
 
-    public static /* synthetic */ void lambda$loadChatParticipants$41(MessagesController messagesController, Utilities.Callback callback, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public static /* synthetic */ void opex_lambda$loadChatParticipants$41(MessagesController messagesController, Utilities.Callback callback, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new o(tLObject, messagesController, callback, (byte) 11));
     }
 
     public static void p(TLRPC.Chat chat, int account, Utilities.Callback callback, TLObject response, TLRPC.TL_error error) {
-        lambda$loadGiftOptions$34(chat, account, callback, response, error);
+        opex_lambda$loadGiftOptions$34(chat, account, callback, response, error);
     }
 
-    public static /* synthetic */ void lambda$loadGiftOptions$32(TLRPC.Chat chat, int account, List options, Utilities.Callback callback) {
+    public static /* synthetic */ void opex_lambda$loadGiftOptions$32(TLRPC.Chat chat, int account, List options, Utilities.Callback callback) {
         if (chat == null) {
             saveGiftOptionsToCache(account, options);
         }
         callback.run(options);
     }
 
-    private static void lambda$loadGiftOptions$34(TLRPC.Chat chat, int account, Utilities.Callback callback, TLObject response, TLRPC.TL_error error) {
+    private static void opex_lambda$loadGiftOptions$34(TLRPC.Chat chat, int account, Utilities.Callback callback, TLObject response, TLRPC.TL_error error) {
         if (!(response instanceof Vector)) {
             return;
         }
@@ -979,58 +979,58 @@ public class BoostRepository {
                         }
                     }
                 }
-                AndroidUtilities.runOnUIThread(() -> lambda$loadGiftOptions$32(chat, account, result, callback));
+                AndroidUtilities.runOnUIThread(() -> opex_lambda$loadGiftOptions$32(chat, account, result, callback));
             });
         } else {
-            AndroidUtilities.runOnUIThread(() -> lambda$loadGiftOptions$32(chat, account, result, callback));
+            AndroidUtilities.runOnUIThread(() -> opex_lambda$loadGiftOptions$32(chat, account, result, callback));
         }
     }
 
-    public static void lambda$payGiftCodeByGoogle$6(kw billingResult, Utilities.Callback callback, kw ignored) {
+    public static void opex_lambda$payGiftCodeByGoogle$6(kw billingResult, Utilities.Callback callback, kw ignored) {
         if (billingResult.a == 0) {
             AndroidUtilities.runOnUIThread(new dz(callback, (byte) 1));
         }
     }
 
-    public static void lambda$payGiveAwayByGoogle$19(kw billingResult, Utilities.Callback callback, kw ignored) {
+    public static void opex_lambda$payGiveAwayByGoogle$19(kw billingResult, Utilities.Callback callback, kw ignored) {
         if (billingResult.a == 0) {
             AndroidUtilities.runOnUIThread(new dz(callback, (byte) 3));
         }
     }
 
-    private static /* synthetic */ void lambda$payGiveAwayByGoogle$21(Utilities.Callback callback) {
+    private static /* synthetic */ void opex_lambda$payGiveAwayByGoogle$21(Utilities.Callback callback) {
         AndroidUtilities.runOnUIThread(new dz(callback, (byte) 0));
     }
 
-    private static /* synthetic */ void lambda$payGiftCodeByGoogle$8(Utilities.Callback callback) {
+    private static /* synthetic */ void opex_lambda$payGiftCodeByGoogle$8(Utilities.Callback callback) {
         AndroidUtilities.runOnUIThread(new dz(callback, (byte) 2));
     }
 
-    private static /* synthetic */ void lambda$searchContacts$35(Utilities.Callback callback) {
+    private static /* synthetic */ void opex_lambda$searchContacts$35(Utilities.Callback callback) {
         callback.run(Collections.emptyList());
     }
 
-    private static /* synthetic */ void lambda$launchPreparedGiveaway$13(Utilities.Callback callback) {
+    private static /* synthetic */ void opex_lambda$launchPreparedGiveaway$13(Utilities.Callback callback) {
         callback.run(null);
     }
 
-    private static /* synthetic */ void lambda$payGiveAwayByGoogle$18(Utilities.Callback callback) {
+    private static /* synthetic */ void opex_lambda$payGiveAwayByGoogle$18(Utilities.Callback callback) {
         callback.run(null);
     }
 
-    private static /* synthetic */ void lambda$payGiftCodeByGoogle$7(Utilities.Callback callback) {
+    private static /* synthetic */ void opex_lambda$payGiftCodeByGoogle$7(Utilities.Callback callback) {
         callback.run(null);
     }
 
-    private static /* synthetic */ void lambda$payGiftCodeByGoogle$5(Utilities.Callback callback) {
+    private static /* synthetic */ void opex_lambda$payGiftCodeByGoogle$5(Utilities.Callback callback) {
         callback.run(null);
     }
 
-    private static /* synthetic */ void lambda$payGiveAwayByGoogle$20(Utilities.Callback callback) {
+    private static /* synthetic */ void opex_lambda$payGiveAwayByGoogle$20(Utilities.Callback callback) {
         callback.run(null);
     }
 
-        public static /* synthetic */ void lambda$getGiveawayInfo$46(TLRPC.TL_error tL_error, Utilities.Callback callback, TLObject tLObject, Utilities.Callback callback2) {
+        public static /* synthetic */ void opex_lambda$getGiveawayInfo$46(TLRPC.TL_error tL_error, Utilities.Callback callback, TLObject tLObject, Utilities.Callback callback2) {
         if (tL_error != null) {
             callback.run(tL_error);
         } else if (tLObject instanceof TLRPC.payments_GiveawayInfo) {
@@ -1040,26 +1040,26 @@ public class BoostRepository {
 
 
 public static void J(org.telegram.tgnet.TLRPC.Chat p0, int p1, java.util.List p2, org.telegram.messenger.Utilities.Callback p3) {
-        org.telegram.ui.Components.Premium.boosts.BoostRepository.lambda$loadGiftOptions$32(p0, p1, p2, p3);
+        org.telegram.ui.Components.Premium.boosts.BoostRepository.opex_lambda$loadGiftOptions$32(p0, p1, p2, p3);
     }
 
 
-    public static /* synthetic */ void lambda$payGiveAwayByGoogle$23(Utilities.Callback callback, List list, kw kwVar, Utilities.Callback callback2, BaseFragment baseFragment, TLRPC.TL_inputStorePaymentPremiumGiveaway tL_inputStorePaymentPremiumGiveaway, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public static /* synthetic */ void opex_lambda$payGiveAwayByGoogle$23(Utilities.Callback callback, List list, kw kwVar, Utilities.Callback callback2, BaseFragment baseFragment, TLRPC.TL_inputStorePaymentPremiumGiveaway tL_inputStorePaymentPremiumGiveaway, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new tz(tL_error, callback, tLObject, list, kwVar, callback2, baseFragment, (TLRPC.InputStorePaymentPurpose) tL_inputStorePaymentPremiumGiveaway, (byte) 0));
     }
 
 
-    public static /* synthetic */ void lambda$payGiftCodeByGoogle$10(Utilities.Callback callback, List list, kw kwVar, Utilities.Callback callback2, BaseFragment baseFragment, TLRPC.TL_inputStorePaymentPremiumGiftCode tL_inputStorePaymentPremiumGiftCode, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public static /* synthetic */ void opex_lambda$payGiftCodeByGoogle$10(Utilities.Callback callback, List list, kw kwVar, Utilities.Callback callback2, BaseFragment baseFragment, TLRPC.TL_inputStorePaymentPremiumGiftCode tL_inputStorePaymentPremiumGiftCode, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new tz(tL_error, callback, tLObject, list, kwVar, callback2, baseFragment, (TLRPC.InputStorePaymentPurpose) tL_inputStorePaymentPremiumGiftCode, (byte) 1));
     }
 
 
 public static void l(org.telegram.tgnet.TLRPC.Chat p0, int p1, java.util.ArrayList p2, org.telegram.messenger.Utilities.Callback p3) {
-        org.telegram.ui.Components.Premium.boosts.BoostRepository.lambda$loadGiftOptions$31(p0, p1, p2, p3);
+        org.telegram.ui.Components.Premium.boosts.BoostRepository.opex_lambda$loadGiftOptions$31(p0, p1, p2, p3);
     }
 
 
-    public static /* synthetic */ void lambda$loadGiftOptions$31(TLRPC.Chat chat, int i, List list, Utilities.Callback callback) {
+    public static /* synthetic */ void opex_lambda$loadGiftOptions$31(TLRPC.Chat chat, int i, List list, Utilities.Callback callback) {
         if (chat == null) {
             saveGiftOptionsToCache(i, list);
         }
@@ -1067,17 +1067,17 @@ public static void l(org.telegram.tgnet.TLRPC.Chat p0, int p1, java.util.ArrayLi
     }
 
 
-    public static /* synthetic */ void lambda$loadCountries$29(Utilities.Callback callback, Map map, List list) {
+    public static /* synthetic */ void opex_lambda$loadCountries$29(Utilities.Callback callback, Map map, List list) {
         callback.run(new Pair(map, list));
     }
 
 
-    public static /* synthetic */ void lambda$loadCountriesForPolls$26(Utilities.Callback callback, Map map, List list) {
+    public static /* synthetic */ void opex_lambda$loadCountriesForPolls$26(Utilities.Callback callback, Map map, List list) {
         callback.run(new Pair(map, list));
     }
 
 
-    public static void lambda$payGiftCodeByGoogle$9(TLRPC.TL_error tL_error, Utilities.Callback callback, TLObject tLObject, List list, kw kwVar, Utilities.Callback callback2, BaseFragment baseFragment, TLRPC.TL_inputStorePaymentPremiumGiftCode tL_inputStorePaymentPremiumGiftCode) {
+    public static void opex_lambda$payGiftCodeByGoogle$9(TLRPC.TL_error tL_error, Utilities.Callback callback, TLObject tLObject, List list, kw kwVar, Utilities.Callback callback2, BaseFragment baseFragment, TLRPC.TL_inputStorePaymentPremiumGiftCode tL_inputStorePaymentPremiumGiftCode) {
         if (tL_error != null) {
             callback.run(tL_error);
             return;
@@ -1096,16 +1096,16 @@ public static void l(org.telegram.tgnet.TLRPC.Chat p0, int p1, java.util.ArrayLi
 
 
 public static void y(org.telegram.tgnet.TLRPC.TL_error p0, org.telegram.messenger.Utilities.Callback p1, org.telegram.messenger.Utilities.Callback p2) {
-        org.telegram.ui.Components.Premium.boosts.BoostRepository.lambda$applyGiftCode$44(p0, p1, p2);
+        org.telegram.ui.Components.Premium.boosts.BoostRepository.opex_lambda$applyGiftCode$44(p0, p1, p2);
     }
 
 
 public static void D(org.telegram.tgnet.TLObject p0, org.telegram.messenger.MessagesController p1, org.telegram.messenger.Utilities.Callback p2) {
-        org.telegram.ui.Components.Premium.boosts.BoostRepository.lambda$loadChatParticipants$40(p0, p1, p2);
+        org.telegram.ui.Components.Premium.boosts.BoostRepository.opex_lambda$loadChatParticipants$40(p0, p1, p2);
     }
 
 
-    public static void lambda$payGiveAwayByGoogle$22(TLRPC.TL_error tL_error, Utilities.Callback callback, TLObject tLObject, List list, kw kwVar, Utilities.Callback callback2, BaseFragment baseFragment, TLRPC.TL_inputStorePaymentPremiumGiveaway tL_inputStorePaymentPremiumGiveaway) {
+    public static void opex_lambda$payGiveAwayByGoogle$22(TLRPC.TL_error tL_error, Utilities.Callback callback, TLObject tLObject, List list, kw kwVar, Utilities.Callback callback2, BaseFragment baseFragment, TLRPC.TL_inputStorePaymentPremiumGiveaway tL_inputStorePaymentPremiumGiveaway) {
         if (tL_error != null) {
             callback.run(tL_error);
             return;
@@ -1123,7 +1123,7 @@ public static void D(org.telegram.tgnet.TLObject p0, org.telegram.messenger.Mess
     }
 
 
-    public static /* synthetic */ void lambda$applyGiftCode$44(TLRPC.TL_error tL_error, Utilities.Callback callback, Utilities.Callback callback2) {
+    public static /* synthetic */ void opex_lambda$applyGiftCode$44(TLRPC.TL_error tL_error, Utilities.Callback callback, Utilities.Callback callback2) {
         if (tL_error != null) {
             callback.run(tL_error);
         } else {
@@ -1132,7 +1132,7 @@ public static void D(org.telegram.tgnet.TLObject p0, org.telegram.messenger.Mess
     }
 
 
-    public static /* synthetic */ void lambda$loadChatParticipants$40(TLObject tLObject, MessagesController messagesController, Utilities.Callback callback) {
+    public static /* synthetic */ void opex_lambda$loadChatParticipants$40(TLObject tLObject, MessagesController messagesController, Utilities.Callback callback) {
         TLRPC.User user;
         if (tLObject instanceof TLRPC.TL_channels_channelParticipants) {
             TLRPC.TL_channels_channelParticipants tL_channels_channelParticipants = (TLRPC.TL_channels_channelParticipants) tLObject;
@@ -1152,41 +1152,41 @@ public static void D(org.telegram.tgnet.TLObject p0, org.telegram.messenger.Mess
 
 
 public static void s(org.telegram.messenger.Utilities.Callback p0) {
-        org.telegram.ui.Components.Premium.boosts.BoostRepository.lambda$payGiveAwayByGoogle$21(p0);
+        org.telegram.ui.Components.Premium.boosts.BoostRepository.opex_lambda$payGiveAwayByGoogle$21(p0);
     }
 
 
 public static void u(org.telegram.messenger.Utilities.Callback p0) {
-        org.telegram.ui.Components.Premium.boosts.BoostRepository.lambda$payGiftCodeByGoogle$8(p0);
+        org.telegram.ui.Components.Premium.boosts.BoostRepository.opex_lambda$payGiftCodeByGoogle$8(p0);
     }
 
 
 public static void S(org.telegram.messenger.Utilities.Callback p0) {
-        org.telegram.ui.Components.Premium.boosts.BoostRepository.lambda$searchContacts$35(p0);
+        org.telegram.ui.Components.Premium.boosts.BoostRepository.opex_lambda$searchContacts$35(p0);
     }
 
 
 public static void h(org.telegram.messenger.Utilities.Callback p0) {
-        org.telegram.ui.Components.Premium.boosts.BoostRepository.lambda$launchPreparedGiveaway$13(p0);
+        org.telegram.ui.Components.Premium.boosts.BoostRepository.opex_lambda$launchPreparedGiveaway$13(p0);
     }
 
 
 public static void V(org.telegram.messenger.Utilities.Callback p0) {
-        org.telegram.ui.Components.Premium.boosts.BoostRepository.lambda$payGiveAwayByGoogle$18(p0);
+        org.telegram.ui.Components.Premium.boosts.BoostRepository.opex_lambda$payGiveAwayByGoogle$18(p0);
     }
 
 
 public static void R(org.telegram.messenger.Utilities.Callback p0) {
-        org.telegram.ui.Components.Premium.boosts.BoostRepository.lambda$payGiftCodeByGoogle$7(p0);
+        org.telegram.ui.Components.Premium.boosts.BoostRepository.opex_lambda$payGiftCodeByGoogle$7(p0);
     }
 
 
 public static void t(org.telegram.messenger.Utilities.Callback p0) {
-        org.telegram.ui.Components.Premium.boosts.BoostRepository.lambda$payGiftCodeByGoogle$5(p0);
+        org.telegram.ui.Components.Premium.boosts.BoostRepository.opex_lambda$payGiftCodeByGoogle$5(p0);
     }
 
 
 public static void C(org.telegram.messenger.Utilities.Callback p0) {
-        org.telegram.ui.Components.Premium.boosts.BoostRepository.lambda$payGiveAwayByGoogle$20(p0);
+        org.telegram.ui.Components.Premium.boosts.BoostRepository.opex_lambda$payGiveAwayByGoogle$20(p0);
     }
 }

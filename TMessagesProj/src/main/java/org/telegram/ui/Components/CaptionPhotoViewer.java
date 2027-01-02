@@ -597,7 +597,7 @@ public class CaptionPhotoViewer extends CaptionContainerView {
     }
 
 
-        public /* synthetic */ void lambda$new$4(FrameLayout frameLayout, View view) {
+        public /* synthetic */ void opex_lambda$new$4(FrameLayout frameLayout, View view) {
         ItemOptions itemOptions = this.timerPopup;
         if (itemOptions != null && itemOptions.isShown()) {
             this.timerPopup.dismiss();
@@ -624,11 +624,11 @@ public class CaptionPhotoViewer extends CaptionContainerView {
 
 
 public static void w(org.telegram.ui.Components.CaptionPhotoViewer p0, java.lang.CharSequence p1) {
-        p0.lambda$new$0(p1);
+        p0.opex_lambda$new$0(p1);
     }
 
 
-    public /* synthetic */ void lambda$new$5() {
+    public /* synthetic */ void opex_lambda$new$5() {
         if (this.moveButtonExpanded) {
             this.moveButtonExpanded = false;
             invalidate();
@@ -636,18 +636,18 @@ public static void w(org.telegram.ui.Components.CaptionPhotoViewer p0, java.lang
     }
 
 
-    public /* synthetic */ void lambda$new$0(CharSequence charSequence) {
+    public /* synthetic */ void opex_lambda$new$0(CharSequence charSequence) {
         this.editText.setText(charSequence);
         this.editText.setSelection(charSequence.length(), charSequence.length());
     }
 
 
 public static void D(org.telegram.ui.Components.CaptionPhotoViewer p0, int p1) {
-        p0.lambda$new$3(p1);
+        p0.opex_lambda$new$3(p1);
     }
 
 
-    public void lambda$new$3(int i) {
+    public void opex_lambda$new$3(int i) {
         CharSequence replaceTags;
         if (this.timer != i) {
             setTimer(i);
@@ -695,11 +695,11 @@ public static void D(org.telegram.ui.Components.CaptionPhotoViewer p0, int p1) {
 
 
 public static void y(org.telegram.ui.Components.CaptionPhotoViewer p0, android.view.View p1) {
-        p0.lambda$new$2(p1);
+        p0.opex_lambda$new$2(p1);
     }
 
 
-    public /* synthetic */ void lambda$new$2(View view) {
+    public /* synthetic */ void opex_lambda$new$2(View view) {
         MessagesController.getGlobalMainSettings().edit().putInt("aihintshown", 3).apply();
         new AIEditorAlert(getContext(), new DarkThemeResourceProvider()).setText(this.editText.getText()).setOnUse(new z4(this, (byte) 11)).setOnSend(0L, true, new nk0(this, (byte) 2)).show();
     }
@@ -708,7 +708,7 @@ public static void y(org.telegram.ui.Components.CaptionPhotoViewer p0, android.v
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$new$1(CharSequence charSequence, Integer num, Integer num2, Boolean bool) {
+    public /* synthetic */ void opex_lambda$new$1(CharSequence charSequence, Integer num, Integer num2, Boolean bool) {
         ((CaptionContainerView) this).editText.setText(charSequence);
         done();
     }

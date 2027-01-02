@@ -240,15 +240,15 @@ public class BotAdView extends FrameLayout {
 
 
 public static void c(android.view.View p0) {
-        org.telegram.ui.bots.BotAdView.lambda$new$0(p0);
+        org.telegram.ui.bots.BotAdView.opex_lambda$new$0(p0);
     }
 
 
-    public static /* synthetic */ void lambda$new$0(View view) {
+    public static /* synthetic */ void opex_lambda$new$0(View view) {
     }
 
 
-    public /* synthetic */ void lambda$set$3(ChatActivity chatActivity, MessageObject messageObject, String str, View view) {
+    public /* synthetic */ void opex_lambda$set$3(ChatActivity chatActivity, MessageObject messageObject, String str, View view) {
         if (chatActivity != null) {
             chatActivity.logSponsoredClicked(messageObject, false, false);
         }

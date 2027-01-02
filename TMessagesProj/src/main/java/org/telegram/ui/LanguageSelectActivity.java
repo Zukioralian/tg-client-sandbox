@@ -397,9 +397,9 @@ public class LanguageSelectActivity extends BaseFragment implements Notification
                 }
                 getMessagesController().getTranslateController().reset();
                 int reqId = LocaleController.getInstance().applyLanguage(localeInfo, true, false, false, true, currentAccount,
-                        () -> lambda$createView$1(progressDialog, sameLang));
+                        () -> opex_lambda$createView$1(progressDialog, sameLang));
                 if (reqId != 0) {
-                    progressDialog.setOnCancelListener(di -> lambda$createView$2(reqId, di));
+                    progressDialog.setOnCancelListener(di -> opex_lambda$createView$2(reqId, di));
                 }
 
                 String langCode = localeInfo.pluralLangCode,
@@ -930,10 +930,10 @@ public class LanguageSelectActivity extends BaseFragment implements Notification
     }
 
     public static void n(LanguageSelectActivity activity, AlertDialog progressDialog, boolean sameLang) {
-        activity.lambda$createView$1(progressDialog, sameLang);
+        activity.opex_lambda$createView$1(progressDialog, sameLang);
     }
 
-    public void lambda$createView$1(AlertDialog progressDialog, boolean sameLang) {
+    public void opex_lambda$createView$1(AlertDialog progressDialog, boolean sameLang) {
         progressDialog.dismiss();
         if (!sameLang) {
             AndroidUtilities.runOnUIThread(() -> {
@@ -943,7 +943,7 @@ public class LanguageSelectActivity extends BaseFragment implements Notification
         }
     }
 
-    public static void lambda$createView$2(int requestId, DialogInterface dialog) {
+    public static void opex_lambda$createView$2(int requestId, DialogInterface dialog) {
         LocaleController.getInstance().cancelRemoteLanguageRequest(requestId);
     }
 

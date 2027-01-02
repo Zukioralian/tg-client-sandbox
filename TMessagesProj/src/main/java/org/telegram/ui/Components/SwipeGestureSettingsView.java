@@ -385,7 +385,7 @@ public class SwipeGestureSettingsView extends FrameLayout implements Theme.Color
     }
 
 
-    public /* synthetic */ void lambda$swapIcons$2() {
+    public /* synthetic */ void opex_lambda$swapIcons$2() {
         this.swapIconRunnable = null;
         swapIcons();
     }

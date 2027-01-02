@@ -715,50 +715,50 @@ public class SelectorBottomSheet extends BottomSheetWithRecyclerListView {
 
 
 public static void m0(org.telegram.ui.Components.Premium.boosts.SelectorBottomSheet p0, long p1) {
-        p0.lambda$new$3(p1);
+        p0.opex_lambda$new$3(p1);
     }
 
 
-    public /* synthetic */ void lambda$new$3(long j) {
+    public /* synthetic */ void opex_lambda$new$3(long j) {
         this.selectedIds.remove(Long.valueOf(j));
         this.searchField.updateSpans(true, this.selectedIds, new xn5(this, (byte) 4), null);
         updateList(true, false);
     }
 
 
-    public /* synthetic */ void lambda$new$4() {
+    public /* synthetic */ void opex_lambda$new$4() {
         updateList(true, false);
     }
 
 
-    public /* synthetic */ void lambda$new$1() {
+    public /* synthetic */ void opex_lambda$new$1() {
         updateList(true, false);
     }
 
 
-    public /* synthetic */ void lambda$hasChanges$10() {
+    public /* synthetic */ void opex_lambda$hasChanges$10() {
         save(true);
     }
 
 
-    public /* synthetic */ void lambda$new$2() {
+    public /* synthetic */ void opex_lambda$new$2() {
         updateList(true, false);
     }
 
 
-    public /* synthetic */ void lambda$hasChanges$11() {
+    public /* synthetic */ void opex_lambda$hasChanges$11() {
         this.selectedIds.clear();
         this.openedIds.clear();
-        lambda$new$0();
+        opex_lambda$new$0();
     }
 
 
-    public /* synthetic */ void lambda$prepare$12() {
+    public /* synthetic */ void opex_lambda$prepare$12() {
         updateList(true, false);
     }
 
 
-    public void lambda$new$0() {
+    public void opex_lambda$new$0() {
         Runnable runnable = this.onCloseClick;
         if (runnable != null) {
             runnable.run();

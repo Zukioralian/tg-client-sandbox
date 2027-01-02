@@ -1703,7 +1703,7 @@ public class StatisticActivity extends BaseFragment implements NotificationCente
 
 
         /* JADX INFO: Access modifiers changed from: private */
-        public /* synthetic */ void lambda$onZoomed$1(String str, ZoomCancelable zoomCancelable, TLObject tLObject, TLRPC.TL_error tL_error) {
+        public /* synthetic */ void opex_lambda$onZoomed$1(String str, ZoomCancelable zoomCancelable, TLObject tLObject, TLRPC.TL_error tL_error) {
             ChartData chartData = null;
             if (tLObject instanceof TL_stats.TL_statsGraph) {
                 try {
@@ -3573,7 +3573,7 @@ public class StatisticActivity extends BaseFragment implements NotificationCente
             super.onThemeColorsChanged();
             if (avatarContainer != null) avatarContainer.setTitleColors(Theme.getColor(Theme.key_player_actionBarTitle), Theme.getColor(Theme.key_player_actionBarSubtitle));
             themeDelegateThemeColors();
-    
+
         } catch (Exception e) {
             FileLog.e(e);
         }
@@ -3629,7 +3629,7 @@ public class StatisticActivity extends BaseFragment implements NotificationCente
     }
 
 
-        public /* synthetic */ void lambda$createView$6(int i, View view) {
+        public /* synthetic */ void opex_lambda$createView$6(int i, View view) {
         this.viewPagerFixed.scrollToPosition(i);
         selectTab(i, true);
     }

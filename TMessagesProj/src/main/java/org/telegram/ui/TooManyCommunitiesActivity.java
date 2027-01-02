@@ -699,7 +699,7 @@ public class TooManyCommunitiesActivity extends BaseFragment {
             super.onThemeColorsChanged();
             cellDelegateThemeColors();
             updateShadowSectionColors();
-    
+
         } catch (Exception e) {
             FileLog.e(e);
         }
@@ -783,7 +783,7 @@ public class TooManyCommunitiesActivity extends BaseFragment {
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$loadInactiveChannels$5(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$loadInactiveChannels$5(TLObject tLObject, TLRPC.TL_error tL_error) {
         if (tL_error == null) {
             TLRPC.TL_messages_inactiveChats tL_messages_inactiveChats = (TLRPC.TL_messages_inactiveChats) tLObject;
             ArrayList arrayList = new ArrayList();

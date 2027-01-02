@@ -26,10 +26,10 @@ public final /* synthetic */ class am5 implements Runnable {
         SecretChatHelper secretChatHelper = this.b;
         switch (b) {
             case 0:
-                secretChatHelper.lambda$startSecretChat$29(context, alertDialog);
+                secretChatHelper.opex_lambda$startSecretChat$29(context, alertDialog);
                 break;
             default:
-                secretChatHelper.lambda$startSecretChat$27(context, alertDialog);
+                secretChatHelper.opex_lambda$startSecretChat$27(context, alertDialog);
                 break;
         }
     }

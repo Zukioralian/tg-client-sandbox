@@ -104,6 +104,7 @@ public abstract class wl7 {
     }
 
     public static wf1[] d(FileInputStream fileInputStream, byte[] bArr, byte[] bArr2, wf1[] wf1VarArr) {
+        try {
         byte[] bArr3 = yl7.f;
         if (!Arrays.equals(bArr, bArr3)) {
             if (!Arrays.equals(bArr, yl7.g)) {
@@ -157,7 +158,9 @@ public abstract class wl7 {
             }
             throw th3;
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public static wf1[] e(ByteArrayInputStream byteArrayInputStream, int i, wf1[] wf1VarArr) {
         if (byteArrayInputStream.available() == 0) {
@@ -230,6 +233,7 @@ public abstract class wl7 {
     }
 
     public static wf1[] g(FileInputStream fileInputStream, byte[] bArr, String str) {
+        try {
         if (!Arrays.equals(bArr, yl7.b)) {
             le6.f("Unsupported version");
             return null;
@@ -253,7 +257,9 @@ public abstract class wl7 {
             }
             throw th;
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public static wf1[] h(ByteArrayInputStream byteArrayInputStream, String str, int i) {
         int i2 = 0;

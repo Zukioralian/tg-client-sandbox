@@ -495,11 +495,11 @@ public class FiltersListBottomSheet extends BottomSheet implements NotificationC
 
 
 public static void k0(android.view.View p0) {
-        org.telegram.ui.Components.FiltersListBottomSheet.lambda$didReceivedNotification$1(p0);
+        org.telegram.ui.Components.FiltersListBottomSheet.opex_lambda$didReceivedNotification$1(p0);
     }
 
 
-    public static /* synthetic */ void lambda$didReceivedNotification$1(View view) {
+    public static /* synthetic */ void opex_lambda$didReceivedNotification$1(View view) {
         if (view instanceof BottomSheet.BottomSheetCell) {
             ((BottomSheet.BottomSheetCell) view).getTextView().invalidate();
         } else {
@@ -508,7 +508,7 @@ public static void k0(android.view.View p0) {
     }
 
 
-        public /* synthetic */ void lambda$new$0(View view, int i) {
+        public /* synthetic */ void opex_lambda$new$0(View view, int i) {
         this.delegate.didSelectFilter(this.adapter.getItem(i), view instanceof BottomSheet.BottomSheetCell && ((BottomSheet.BottomSheetCell) view).isChecked());
         dismiss();
     }

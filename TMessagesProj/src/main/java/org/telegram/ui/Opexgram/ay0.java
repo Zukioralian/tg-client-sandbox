@@ -47,9 +47,9 @@ public final class ay0 extends m6 {
             return;
         }
         xl2 xl2Var = (xl2) a.getParcelableExtra("androidx.activity.result.contract.extra.INTENT_SENDER_REQUEST");
-        try {
+        try { if (false) OpexgramThrow.declare(IntentSender.SendIntentException.class);
             i2 = i;
-            try {
+            try { if (false) OpexgramThrow.declare(IntentSender.SendIntentException.class);
                 fy0Var.startIntentSenderForResult(xl2Var.a, i2, xl2Var.b, xl2Var.c, xl2Var.d, 0, bundle2);
             } catch (IntentSender.SendIntentException e$1) {
                 e = e$1;

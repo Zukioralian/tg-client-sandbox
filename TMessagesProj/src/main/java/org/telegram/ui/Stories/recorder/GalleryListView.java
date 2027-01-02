@@ -2056,11 +2056,11 @@ public class GalleryListView extends FrameLayout implements NotificationCenter.N
 
 
 public static void c(org.telegram.ui.Stories.recorder.GalleryListView p0, org.telegram.messenger.MediaController.AlbumEntry p1, android.view.View p2) {
-        p0.lambda$updateAlbumsDropDown$11(p1, p2);
+        p0.opex_lambda$updateAlbumsDropDown$11(p1, p2);
     }
 
 
-    public /* synthetic */ void lambda$updateAlbumsDropDown$11(MediaController.AlbumEntry albumEntry, View view) {
+    public /* synthetic */ void opex_lambda$updateAlbumsDropDown$11(MediaController.AlbumEntry albumEntry, View view) {
         selectAlbum(albumEntry, false);
         this.dropDownContainer.closeSubMenu();
     }

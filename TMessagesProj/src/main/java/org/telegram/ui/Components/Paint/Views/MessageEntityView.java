@@ -1501,11 +1501,11 @@ public class MessageEntityView extends EntityView {
 
 
 public static void Q(org.telegram.ui.Components.Paint.Views.MessageEntityView p0, java.lang.Integer p1, java.lang.Integer p2) {
-        p0.lambda$new$2(p1, p2);
+        p0.opex_lambda$new$2(p1, p2);
     }
 
 
-    public /* synthetic */ void lambda$new$2(Integer num, Integer num2) {
+    public /* synthetic */ void opex_lambda$new$2(Integer num, Integer num2) {
         this.videoWidth = num.intValue();
         this.videoHeight = num2.intValue();
         AndroidUtilities.runOnUIThread(new j43(this, (byte) 10), 60L);

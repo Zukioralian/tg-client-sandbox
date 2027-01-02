@@ -665,7 +665,7 @@ public class BillingController implements PurchasesUpdatedListener, BillingClien
     }
 
 
-    public static void lambda$consumeGiftPurchase$12(TLRPC.InputStorePaymentPurpose inputStorePaymentPurpose, Purchase purchase, Runnable runnable, kw kwVar, String str) {
+    public static void opex_lambda$consumeGiftPurchase$12(TLRPC.InputStorePaymentPurpose inputStorePaymentPurpose, Purchase purchase, Runnable runnable, kw kwVar, String str) {
         StringBuilder sb = new StringBuilder("BillingController consumeGiftPurchase ");
         sb.append(inputStorePaymentPurpose);
         sb.append(" ");
@@ -683,14 +683,14 @@ public class BillingController implements PurchasesUpdatedListener, BillingClien
     }
 
 
-    public static /* synthetic */ void lambda$onPurchasesUpdatedInternal$5(AlertDialog[] alertDialogArr) {
+    public static /* synthetic */ void opex_lambda$onPurchasesUpdatedInternal$5(AlertDialog[] alertDialogArr) {
         AlertDialog alertDialog = new AlertDialog(ApplicationLoader.applicationContext, 3);
         alertDialogArr[0] = alertDialog;
         alertDialog.showDelayed(500L);
     }
 
 
-    public static /* synthetic */ void lambda$onPurchasesUpdatedInternal$6(AlertDialog[] alertDialogArr) {
+    public static /* synthetic */ void opex_lambda$onPurchasesUpdatedInternal$6(AlertDialog[] alertDialogArr) {
         AlertDialog alertDialog = alertDialogArr[0];
         if (alertDialog != null) {
             alertDialog.dismiss();
@@ -699,16 +699,16 @@ public class BillingController implements PurchasesUpdatedListener, BillingClien
 
 
 public static void l(java.util.ArrayList p0, java.util.concurrent.atomic.AtomicInteger p1, org.telegram.ui.Opexgram.dw p2) {
-        org.telegram.messenger.BillingController.lambda$launchBillingFlow$3(p0, p1, p2);
+        org.telegram.messenger.BillingController.opex_lambda$launchBillingFlow$3(p0, p1, p2);
     }
 
 
 public static void a(org.telegram.messenger.AccountInstance p0, org.telegram.tgnet.TLRPC.TL_payments_assignPlayMarketTransaction p1, org.telegram.tgnet.tl.TL_update.TL_updateSentPhoneCode p2) {
-        org.telegram.messenger.BillingController.lambda$onPurchasesUpdatedInternal$7(p0, p1, p2);
+        org.telegram.messenger.BillingController.opex_lambda$onPurchasesUpdatedInternal$7(p0, p1, p2);
     }
 
 
-    public static /* synthetic */ void lambda$launchBillingFlow$3(List list, AtomicInteger atomicInteger, Runnable runnable) {
+    public static /* synthetic */ void opex_lambda$launchBillingFlow$3(List list, AtomicInteger atomicInteger, Runnable runnable) {
         list.add(null);
         if (atomicInteger.get() == list.size()) {
             runnable.run();
@@ -716,7 +716,7 @@ public static void a(org.telegram.messenger.AccountInstance p0, org.telegram.tgn
     }
 
 
-    public static /* synthetic */ void lambda$onPurchasesUpdatedInternal$7(AccountInstance accountInstance, TLRPC.TL_payments_assignPlayMarketTransaction tL_payments_assignPlayMarketTransaction, TL_update.TL_updateSentPhoneCode tL_updateSentPhoneCode) {
+    public static /* synthetic */ void opex_lambda$onPurchasesUpdatedInternal$7(AccountInstance accountInstance, TLRPC.TL_payments_assignPlayMarketTransaction tL_payments_assignPlayMarketTransaction, TL_update.TL_updateSentPhoneCode tL_updateSentPhoneCode) {
         LoginActivity loginActivity = (LoginActivity) LaunchActivity.findFragment(LoginActivity.class);
         if (loginActivity == null) {
             loginActivity = new LoginActivity(accountInstance.getCurrentAccount());
@@ -725,7 +725,7 @@ public static void a(org.telegram.messenger.AccountInstance p0, org.telegram.tgn
                 safeLastFragment.presentFragment(loginActivity);
             }
         }
-        loginActivity.lambda$open$22(((TLRPC.TL_inputStorePaymentAuthCode) tL_payments_assignPlayMarketTransaction.purpose).phone_number, tL_updateSentPhoneCode.sent_code);
+        loginActivity.opex_lambda$open$22(((TLRPC.TL_inputStorePaymentAuthCode) tL_payments_assignPlayMarketTransaction.purpose).phone_number, tL_updateSentPhoneCode.sent_code);
     }
 
 

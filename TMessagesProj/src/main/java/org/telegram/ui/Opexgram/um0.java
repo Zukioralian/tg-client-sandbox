@@ -32,7 +32,7 @@ public final /* synthetic */ class um0 implements RecyclerListView.OnItemClickLi
         Object obj3 = this.c;
         switch (b) {
             case 0:
-                ((ChatAttachAlertPollLayout) obj3).lambda$new$4(this.b, (ChatAttachAlert) obj2, (Context) obj, view, i);
+                ((ChatAttachAlertPollLayout) obj3).opex_lambda$new$4(this.b, (ChatAttachAlert) obj2, (Context) obj, view, i);
                 break;
             default:
                 EmojiPacksAlert.s0((EmojiPacksAlert) obj3, (ArrayList) obj2, (BaseFragment) obj, this.b, view, i);

@@ -71,13 +71,13 @@ public final /* synthetic */ class wl implements View.OnClickListener {
                 AuctionWearingSheet.s0(view);
                 break;
             case VoIPService.STATE_WAITING /* 13 */:
-                AudioPlayerAlert.lambda$new$7(view);
+                AudioPlayerAlert.opex_lambda$new$7(view);
                 break;
             case VoIPService.STATE_REQUESTING /* 14 */:
                 AudioPlayerCell.a(view);
                 break;
             case VoIPService.STATE_WAITING_INCOMING /* 15 */:
-                BackSpaceButtonView.lambda$new$0(view);
+                BackSpaceButtonView.opex_lambda$new$0(view);
                 break;
             case 16:
                 BotAdView.c(view);
@@ -86,19 +86,19 @@ public final /* synthetic */ class wl implements View.OnClickListener {
                 ChatActivity.W0(view);
                 break;
             case 18:
-                ChatActivityActionsButtonsLayout.lambda$new$0(view);
+                ChatActivityActionsButtonsLayout.opex_lambda$new$0(view);
                 break;
             case 19:
-                ChatActivityActionsButtonsLayout.lambda$new$1(view);
+                ChatActivityActionsButtonsLayout.opex_lambda$new$1(view);
                 break;
             case 20:
-                ChatActivityActionsButtonsLayout.lambda$new$2(view);
+                ChatActivityActionsButtonsLayout.opex_lambda$new$2(view);
                 break;
             case 21:
-                ColorPicker.lambda$new$4(view);
+                ColorPicker.opex_lambda$new$4(view);
                 break;
             case 22:
-                CustomPhoneKeyboardView.lambda$new$3(view);
+                CustomPhoneKeyboardView.opex_lambda$new$3(view);
                 break;
             case 23:
                 DialogsActivity.A2(view);
@@ -116,10 +116,10 @@ public final /* synthetic */ class wl implements View.OnClickListener {
                 }
                 break;
             case 27:
-                FragmentContextView.lambda$checkCreateView$2(view);
+                FragmentContextView.opex_lambda$checkCreateView$2(view);
                 break;
             case 28:
-                LPhotoPaintView.lambda$new$4(view);
+                LPhotoPaintView.opex_lambda$new$4(view);
                 break;
             default:
                 LaunchActivity.A(view);

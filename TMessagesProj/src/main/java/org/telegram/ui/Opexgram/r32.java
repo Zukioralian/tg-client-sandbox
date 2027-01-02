@@ -72,8 +72,11 @@ public final class r32 implements fr1 {
 
     @Override // fr1
     public final byte[] f() {
+        try {
         return this.b.openSession();
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // fr1
     public final void h(byte[] bArr, byte[] bArr2) {
@@ -87,6 +90,7 @@ public final class r32 implements fr1 {
 
     @Override // fr1
     public final byte[] j(byte[] bArr, byte[] bArr2) {
+        try {
         if (u60.d.equals(this.a) && Build.VERSION.SDK_INT < 27) {
             try {
                 JSONObject jSONObject = new JSONObject(et6.r(bArr2));
@@ -112,12 +116,17 @@ public final class r32 implements fr1 {
             }
         }
         return this.b.provideKeyResponse(bArr, bArr2);
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // fr1
     public final void k(byte[] bArr) {
+        try {
         this.b.provideProvisionResponse(bArr);
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     /* JADX WARN: Code restructure failed: missing block: B:40:0x019e, code lost:
 
@@ -137,6 +146,7 @@ public final class r32 implements fr1 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final dr1 l(byte[] bArr, List list, int i, HashMap hashMap) {
+        try {
         byte[] bArr2;
         String str;
         String str2;
@@ -279,7 +289,9 @@ public final class r32 implements fr1 {
         }
         keyRequest.getRequestType();
         return new dr1(defaultUrl, data);
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // fr1
     public final int m() {
@@ -299,8 +311,9 @@ public final class r32 implements fr1 {
 
     @Override // fr1
     public final boolean o(String str, byte[] bArr) {
+        try {
         Throwable th = null;
-        MediaCrypto mediaCrypto;
+        MediaCrypto mediaCrypto = null;
         boolean equals;
         int i = Build.VERSION.SDK_INT;
         UUID uuid = this.a;
@@ -323,7 +336,7 @@ public final class r32 implements fr1 {
             }
         }
         MediaCrypto mediaCrypto2 = null;
-        try {
+        try { if (false) OpexgramThrow.declare(MediaCryptoException.class);
             try {
                 mediaCrypto = new MediaCrypto((i >= 27 || !Objects.equals(uuid, u60.d)) ? uuid : u60.c, bArr);
             } catch (Throwable th$1) {
@@ -331,7 +344,7 @@ public final class r32 implements fr1 {
             }
         } catch (MediaCryptoException unused) {
         }
-        try {
+        try { if (false) OpexgramThrow.declare(MediaCryptoException.class);
             boolean requiresSecureDecoderComponent = mediaCrypto.requiresSecureDecoderComponent(str);
             mediaCrypto.release();
             return requiresSecureDecoderComponent;
@@ -350,7 +363,9 @@ public final class r32 implements fr1 {
             }
             throw th;
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // fr1
     public final synchronized void release() {

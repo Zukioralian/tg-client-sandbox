@@ -22,31 +22,31 @@ public final /* synthetic */ class js3 implements Runnable {
         MessagesStorage messagesStorage = this.b;
         switch (b) {
             case 0:
-                messagesStorage.lambda$putMessagesInternal$217(i);
+                messagesStorage.opex_lambda$putMessagesInternal$217(i);
                 break;
             case 1:
-                messagesStorage.lambda$checkIfFolderEmpty$269(i);
+                messagesStorage.opex_lambda$checkIfFolderEmpty$269(i);
                 break;
             case 2:
-                messagesStorage.lambda$clearWidgetDialogs$188(i);
+                messagesStorage.opex_lambda$clearWidgetDialogs$188(i);
                 break;
             case 3:
-                messagesStorage.lambda$readAllDialogs$82(i);
+                messagesStorage.opex_lambda$readAllDialogs$82(i);
                 break;
             case 4:
-                messagesStorage.lambda$checkIfFolderEmptyInternal$268(i);
+                messagesStorage.opex_lambda$checkIfFolderEmptyInternal$268(i);
                 break;
             case 5:
-                messagesStorage.lambda$getUnsentMessages$173(i);
+                messagesStorage.opex_lambda$getUnsentMessages$173(i);
                 break;
             case 6:
-                messagesStorage.lambda$clearDownloadQueue$205(i);
+                messagesStorage.opex_lambda$clearDownloadQueue$205(i);
                 break;
             case 7:
-                messagesStorage.lambda$getDownloadQueue$207(i);
+                messagesStorage.opex_lambda$getDownloadQueue$207(i);
                 break;
             default:
-                QuickRepliesController.lambda$processUpdate$20(messagesStorage, i);
+                QuickRepliesController.opex_lambda$processUpdate$20(messagesStorage, i);
                 break;
         }
     }

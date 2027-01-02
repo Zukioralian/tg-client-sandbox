@@ -21,10 +21,10 @@ public final /* synthetic */ class x implements View.OnClickListener {
     public final void onClick(View view) {
         switch (this.a) {
             case 0:
-                AIEditorAlert.lambda$addChecked$37(this.b, this.c, this.d, view);
+                AIEditorAlert.opex_lambda$addChecked$37(this.b, this.c, this.d, view);
                 break;
             default:
-                TranslateAlert3.lambda$addChecked$7(this.b, this.c, this.d, view);
+                TranslateAlert3.opex_lambda$addChecked$7(this.b, this.c, this.d, view);
                 break;
         }
     }

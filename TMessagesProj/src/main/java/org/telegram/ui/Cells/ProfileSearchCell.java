@@ -1294,7 +1294,7 @@ public class ProfileSearchCell extends BaseCell implements NotificationCenter.No
     }
 
 
-    public /* synthetic */ void lambda$buildLayout$0() {
+    public /* synthetic */ void opex_lambda$buildLayout$0() {
         if (!(getParent() instanceof RecyclerListView)) {
             callOnClick();
         } else {

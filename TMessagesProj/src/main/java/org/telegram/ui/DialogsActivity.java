@@ -590,7 +590,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
             AndroidUtilities.runOnUIThread(updateListRunnable, 36);
         }
 
-        public /* synthetic */ void lambda$new$0() {
+        public /* synthetic */ void opex_lambda$new$0() {
             DialogsRecyclerView dialogsRecyclerView = this.listView;
             if (dialogsRecyclerView == null || dialogsRecyclerView.getScrollState() != 0 || this.listView.getChildCount() <= 0 || this.listView.getLayoutManager() == null) {
                 return;
@@ -14898,11 +14898,11 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
 
 
 public static void S2(org.telegram.ui.DialogsActivity p0, android.app.Activity p1, java.lang.Boolean p2) {
-        p0.lambda$onResume$85(p1, p2);
+        p0.opex_lambda$onResume$85(p1, p2);
     }
 
 
-    public /* synthetic */ void lambda$onResume$85(Activity activity, Boolean bool) {
+    public /* synthetic */ void opex_lambda$onResume$85(Activity activity, Boolean bool) {
         if (bool.booleanValue()) {
             return;
         }
@@ -14910,18 +14910,18 @@ public static void S2(org.telegram.ui.DialogsActivity p0, android.app.Activity p
     }
 
 
-        public /* synthetic */ void lambda$showItemOptions$180() {
+        public /* synthetic */ void opex_lambda$showItemOptions$180() {
         presentFragment(new WalletActivity());
     }
 
 
-        public /* synthetic */ void lambda$showItemOptions$187(ItemOptions itemOptions, View view) {
+        public /* synthetic */ void opex_lambda$showItemOptions$187(ItemOptions itemOptions, View view) {
         itemOptions.dismiss();
         presentFragment(new ProxyListActivity());
     }
 
 
-        public /* synthetic */ void lambda$onResume$88(AlertDialog alertDialog, int i) {
+        public /* synthetic */ void opex_lambda$onResume$88(AlertDialog alertDialog, int i) {
         Intent permissionManagerIntent = XiaomiUtilities.getPermissionManagerIntent();
         if (permissionManagerIntent != null) {
             try {
@@ -14939,20 +14939,20 @@ public static void S2(org.telegram.ui.DialogsActivity p0, android.app.Activity p
     }
 
 
-        public /* synthetic */ void lambda$createView$18() {
+        public /* synthetic */ void opex_lambda$createView$18() {
         this.invalidateScrollY = true;
         this.fragmentView.invalidate();
     }
 
 
-        public /* synthetic */ void lambda$showItemOptions$170() {
+        public /* synthetic */ void opex_lambda$showItemOptions$170() {
         Bundle bundle = new Bundle();
         bundle.putLong("community_id", this.communityId);
         presentFragment(new CommunityEditActivity(bundle));
     }
 
 
-        public /* synthetic */ void lambda$showItemOptions$172() {
+        public /* synthetic */ void opex_lambda$showItemOptions$172() {
         if (this.community.collapsed_in_dialogs) {
             getMessagesController().toggleCommunityCollapsedInDialogs(this.communityId, false);
             finishFragment();
@@ -14960,13 +14960,13 @@ public static void S2(org.telegram.ui.DialogsActivity p0, android.app.Activity p
     }
 
 
-        public /* synthetic */ void lambda$showChatPreview$110(ArrayList arrayList, View view) {
+        public /* synthetic */ void opex_lambda$showChatPreview$110(ArrayList arrayList, View view) {
         performSelectedDialogsAction(arrayList, 102, false, false);
         finishPreviewFragment();
     }
 
 
-        public /* synthetic */ void lambda$onSendLongClick$152() {
+        public /* synthetic */ void opex_lambda$onSendLongClick$152() {
         this.notify = false;
         this.forceDocument = false;
         if (this.delegate == null || this.selectedDialogs.isEmpty()) {
@@ -14980,7 +14980,7 @@ public static void S2(org.telegram.ui.DialogsActivity p0, android.app.Activity p
     }
 
 
-        public /* synthetic */ void lambda$createSearchViewPager$163(View view, int i, float f, float f2) {
+        public /* synthetic */ void opex_lambda$createSearchViewPager$163(View view, int i, float f, float f2) {
         Object item = this.searchViewPager.dialogsSearchAdapter.getItem(i);
         if (item instanceof TLRPC.TL_sponsoredPeer) {
             TLRPC.TL_sponsoredPeer tL_sponsoredPeer = (TLRPC.TL_sponsoredPeer) item;
@@ -15005,25 +15005,25 @@ public static void S2(org.telegram.ui.DialogsActivity p0, android.app.Activity p
     }
 
 
-        public /* synthetic */ void lambda$showItemOptions$179() {
+        public /* synthetic */ void opex_lambda$showItemOptions$179() {
         Bundle bundle = new Bundle();
         bundle.putLong("user_id", UserConfig.getInstance(this.currentAccount).getClientUserId());
         presentFragment(new ChatActivity(bundle));
     }
 
 
-        public static /* synthetic */ void lambda$showChatPreview$102(ActionBarPopupWindow.ActionBarPopupWindowLayout[] actionBarPopupWindowLayoutArr, int[] iArr, View view) {
+        public static /* synthetic */ void opex_lambda$showChatPreview$102(ActionBarPopupWindow.ActionBarPopupWindowLayout[] actionBarPopupWindowLayoutArr, int[] iArr, View view) {
         actionBarPopupWindowLayoutArr[0].getSwipeBack().openForeground(iArr[0]);
     }
 
 
-        public /* synthetic */ void lambda$createView$5() {
+        public /* synthetic */ void opex_lambda$createView$5() {
         this.fragmentSearchField.editText.requestFocus();
         AndroidUtilities.showKeyboard(this.fragmentSearchField.editText);
     }
 
 
-        public /* synthetic */ void lambda$createGroupForThis$74(AlertDialog alertDialog, Long l, Runnable runnable) {
+        public /* synthetic */ void opex_lambda$createGroupForThis$74(AlertDialog alertDialog, Long l, Runnable runnable) {
         alertDialog.showDelayed(150L);
         Boolean bool = this.requestPeerType.bot_participant;
         if (bool == null || !bool.booleanValue()) {
@@ -15034,7 +15034,7 @@ public static void S2(org.telegram.ui.DialogsActivity p0, android.app.Activity p
     }
 
 
-        public /* synthetic */ void lambda$createSearchViewPager$158(View view, int i, float f, float f2) {
+        public /* synthetic */ void opex_lambda$createSearchViewPager$158(View view, int i, float f, float f2) {
         Object object = this.searchViewPager.channelsSearchAdapter.getObject(i);
         if (object instanceof TLRPC.Chat) {
             Bundle bundle = new Bundle();
@@ -15058,12 +15058,12 @@ public static void S2(org.telegram.ui.DialogsActivity p0, android.app.Activity p
     }
 
 
-        public /* synthetic */ void lambda$checkEmailConfig$169() {
+        public /* synthetic */ void opex_lambda$checkEmailConfig$169() {
         getMessagesController().removeSuggestion(0L, "SETUP_LOGIN_EMAIL");
     }
 
 
-        public /* synthetic */ void lambda$createView$17(ViewPage viewPage, View view, int i, float f, float f2) {
+        public /* synthetic */ void opex_lambda$createView$17(ViewPage viewPage, View view, int i, float f, float f2) {
         if (view instanceof GraySectionCell) {
             return;
         }
@@ -15135,24 +15135,24 @@ public static void S2(org.telegram.ui.DialogsActivity p0, android.app.Activity p
     }
 
 
-        public /* synthetic */ void lambda$updateDialogsHint$59() {
+        public /* synthetic */ void opex_lambda$updateDialogsHint$59() {
         MessagesController.getInstance(this.currentAccount).removeSuggestion(0L, "PREMIUM_RESTORE");
-        lambda$updateDialogsHint$45();
+        opex_lambda$updateDialogsHint$45();
     }
 
 
-        public /* synthetic */ void lambda$openSetAvatar$165() {
+        public /* synthetic */ void opex_lambda$openSetAvatar$165() {
         MessagesController.getInstance(this.currentAccount).deleteUserPhoto(null);
     }
 
 
-        public /* synthetic */ void lambda$checkAnimationFinished$111() {
+        public /* synthetic */ void opex_lambda$checkAnimationFinished$111() {
         setDialogsListFrozen(false);
         updateDialogIndices();
     }
 
 
-        public /* synthetic */ void lambda$showItemOptions$175() {
+        public /* synthetic */ void opex_lambda$showItemOptions$175() {
         /*
             r6 = this;
             boolean r0 = org.telegram.ui.DialogsActivity.switchingTheme
@@ -15227,17 +15227,17 @@ public static void S2(org.telegram.ui.DialogsActivity p0, android.app.Activity p
     }
 
 
-        public /* synthetic */ void lambda$createView$22() {
+        public /* synthetic */ void opex_lambda$createView$22() {
         MessagesController.getInstance(this.currentAccount).getMainSettings().edit().putBoolean("storyhint", false).commit();
     }
 
 
-        public /* synthetic */ void lambda$showItemOptions$178() {
+        public /* synthetic */ void opex_lambda$showItemOptions$178() {
         presentFragment(new GroupCreateActivity(new Bundle()));
     }
 
 
-        public /* synthetic */ void lambda$showItemOptions$183(TLRPC.TL_attachMenuBot tL_attachMenuBot, LaunchActivity launchActivity, Boolean bool) {
+        public /* synthetic */ void opex_lambda$showItemOptions$183(TLRPC.TL_attachMenuBot tL_attachMenuBot, LaunchActivity launchActivity, Boolean bool) {
         TLRPC.TL_messages_toggleBotInAttachMenu tL_messages_toggleBotInAttachMenu = new TLRPC.TL_messages_toggleBotInAttachMenu();
         tL_messages_toggleBotInAttachMenu.bot = MessagesController.getInstance(this.currentAccount).getInputUser(tL_attachMenuBot.bot_id);
         tL_messages_toggleBotInAttachMenu.enabled = true;
@@ -15246,13 +15246,13 @@ public static void S2(org.telegram.ui.DialogsActivity p0, android.app.Activity p
     }
 
 
-        public /* synthetic */ void lambda$performSelectedDialogsAction$120(AlertDialog alertDialog, int i) {
+        public /* synthetic */ void opex_lambda$performSelectedDialogsAction$120(AlertDialog alertDialog, int i) {
         getMessagesController().hidePromoDialog();
         hideActionMode(false);
     }
 
 
-        public /* synthetic */ void lambda$onSendLongClick$151() {
+        public /* synthetic */ void opex_lambda$onSendLongClick$151() {
         this.forceDocument = true;
         if (this.delegate == null || this.selectedDialogs.isEmpty()) {
             return;
@@ -15265,17 +15265,17 @@ public static void S2(org.telegram.ui.DialogsActivity p0, android.app.Activity p
     }
 
 
-        public /* synthetic */ void lambda$createSearchViewPager$164(boolean z, ArrayList arrayList, ArrayList arrayList2, boolean z2) {
+        public /* synthetic */ void opex_lambda$createSearchViewPager$164(boolean z, ArrayList arrayList, ArrayList arrayList2, boolean z2) {
         updateFiltersView(z, arrayList, arrayList2, z2, true);
     }
 
 
-        public /* synthetic */ void lambda$showItemOptions$173() {
+        public /* synthetic */ void opex_lambda$showItemOptions$173() {
         presentFragment(new ArchiveSettingsActivity());
     }
 
 
-        public /* synthetic */ void lambda$createGroupForThis$79(AlertDialog alertDialog, Long l, ChannelCreateActivity channelCreateActivity, BaseFragment baseFragment, Runnable runnable) {
+        public /* synthetic */ void opex_lambda$createGroupForThis$79(AlertDialog alertDialog, Long l, ChannelCreateActivity channelCreateActivity, BaseFragment baseFragment, Runnable runnable) {
         alertDialog.dismiss();
         getMessagesController().loadChannelParticipants(l);
         DialogsActivityDelegate dialogsActivityDelegate = this.delegate;
@@ -15290,18 +15290,18 @@ public static void S2(org.telegram.ui.DialogsActivity p0, android.app.Activity p
     }
 
 
-        public /* synthetic */ void lambda$showItemOptions$176() {
+        public /* synthetic */ void opex_lambda$showItemOptions$176() {
         presentFragment(new ContactsActivity(null));
     }
 
 
-        public /* synthetic */ void lambda$updateDialogsHint$61() {
+        public /* synthetic */ void opex_lambda$updateDialogsHint$61() {
         MessagesController.getInstance(this.currentAccount).removeSuggestion(0L, this.isPremiumHintUpgrade ? "PREMIUM_UPGRADE" : "PREMIUM_ANNUAL");
-        lambda$updateDialogsHint$45();
+        opex_lambda$updateDialogsHint$45();
     }
 
 
-        public /* synthetic */ void lambda$showFiltersHint$135() {
+        public /* synthetic */ void opex_lambda$showFiltersHint$135() {
         UndoView undoView = getUndoView();
         if (undoView != null) {
             undoView.showWithAction(0L, 15, null, new xg1(this, (byte) 3));
@@ -15309,7 +15309,7 @@ public static void S2(org.telegram.ui.DialogsActivity p0, android.app.Activity p
     }
 
 
-        public /* synthetic */ void lambda$updateDialogsHint$50(TLObject tLObject, TLRPC.UserFull userFull, TL_account.TL_birthday tL_birthday, TLRPC.TL_error tL_error) {
+        public /* synthetic */ void opex_lambda$updateDialogsHint$50(TLObject tLObject, TLRPC.UserFull userFull, TL_account.TL_birthday tL_birthday, TLRPC.TL_error tL_error) {
         String str;
         if (tLObject instanceof TLRPC.TL_boolTrue) {
             BulletinFactory.of(this).createSimpleBulletin(R.raw.gift, LocaleController.getString(R.string.PrivacyBirthdaySetDone), LocaleController.getString(R.string.PrivacyBirthdaySetDoneInfo)).setDuration(5000).show();
@@ -15333,18 +15333,18 @@ public static void S2(org.telegram.ui.DialogsActivity p0, android.app.Activity p
     }
 
 
-        public /* synthetic */ void lambda$updateDialogsHint$63() {
+        public /* synthetic */ void opex_lambda$updateDialogsHint$63() {
         resetCacheHintVisible();
-        lambda$updateDialogsHint$45();
+        opex_lambda$updateDialogsHint$45();
     }
 
 
-        public /* synthetic */ void lambda$updateDialogsHint$69(String str, View view) {
+        public /* synthetic */ void opex_lambda$updateDialogsHint$69(String str, View view) {
         AndroidUtilities.runOnUIThread(new i51(this, str, (byte) 13), 250L);
     }
 
 
-        public /* synthetic */ void lambda$updateDialogsHint$53() {
+        public /* synthetic */ void opex_lambda$updateDialogsHint$53() {
         BaseFragment.BottomSheetParams bottomSheetParams = new BaseFragment.BottomSheetParams();
         bottomSheetParams.transitionFromLeft = true;
         bottomSheetParams.allowNestedScroll = false;
@@ -15352,7 +15352,7 @@ public static void S2(org.telegram.ui.DialogsActivity p0, android.app.Activity p
     }
 
 
-        public /* synthetic */ boolean lambda$createSearchViewPager$162(View view, int i) {
+        public /* synthetic */ boolean opex_lambda$createSearchViewPager$162(View view, int i) {
         Object topPeerObject = this.searchViewPager.botsSearchAdapter.getTopPeerObject(i);
         if (topPeerObject instanceof TLRPC.User) {
             TLRPC.User user = (TLRPC.User) topPeerObject;
@@ -15362,7 +15362,7 @@ public static void S2(org.telegram.ui.DialogsActivity p0, android.app.Activity p
     }
 
 
-        public /* synthetic */ void lambda$createView$23() {
+        public /* synthetic */ void opex_lambda$createView$23() {
         this.viewPages[0].listView.requestLayout();
         RightSlidingDialogContainer rightSlidingDialogContainer = this.rightSlidingDialogContainer;
         TopicsFragment topicsFragment = (rightSlidingDialogContainer == null || !(rightSlidingDialogContainer.getFragment() instanceof TopicsFragment)) ? null : (TopicsFragment) this.rightSlidingDialogContainer.getFragment();
@@ -15378,14 +15378,14 @@ public static void S2(org.telegram.ui.DialogsActivity p0, android.app.Activity p
     }
 
 
-        public /* synthetic */ void lambda$createView$10(View view, boolean z) {
+        public /* synthetic */ void opex_lambda$createView$10(View view, boolean z) {
         if (z) {
             this.fragmentSearchFieldWatcher.toggleSearch(true);
         }
     }
 
 
-        public boolean lambda$opexgramBackTarget$92() {
+        public boolean opex_lambda$opexgramBackTarget$92() {
         if (hasShownSheet() || this.searchViewPager == null || this.rightSlidingDialogContainer.hasFragment() || this.filterOptions != null) {
             return false;
         }
@@ -15398,7 +15398,7 @@ public static void S2(org.telegram.ui.DialogsActivity p0, android.app.Activity p
     }
 
 
-        public /* synthetic */ void lambda$createSearchViewPager$159(View view, int i, float f, float f2) {
+        public /* synthetic */ void opex_lambda$createSearchViewPager$159(View view, int i, float f, float f2) {
         Object object = this.searchViewPager.botsSearchAdapter.getObject(i);
         if (object instanceof TLRPC.User) {
             presentFragment(BotProfileWidgetActivity.profileOf(this.currentAccount, ((TLRPC.User) object).id));
@@ -15418,12 +15418,12 @@ public static void S2(org.telegram.ui.DialogsActivity p0, android.app.Activity p
     }
 
 
-        public /* synthetic */ void lambda$createView$32(AlertDialog[] alertDialogArr, View view) {
+        public /* synthetic */ void opex_lambda$createView$32(AlertDialog[] alertDialogArr, View view) {
         CommunityUtils.showChatsToAddToCommunity(alertDialogArr, this, this.currentAccount, this.community);
     }
 
 
-        public /* synthetic */ void lambda$onResume$90(AlertDialog alertDialog, int i) {
+        public /* synthetic */ void opex_lambda$onResume$90(AlertDialog alertDialog, int i) {
         Intent intent = new Intent("android.settings.MANAGE_APP_USE_FULL_SCREEN_INTENT");
         intent.setData(Uri.parse("package:" + ApplicationLoader.applicationContext.getPackageName()));
         try {
@@ -15434,13 +15434,13 @@ public static void S2(org.telegram.ui.DialogsActivity p0, android.app.Activity p
     }
 
 
-        public /* synthetic */ void lambda$showSuggestion$132(AlertDialog alertDialog, int i) {
+        public /* synthetic */ void opex_lambda$showSuggestion$132(AlertDialog alertDialog, int i) {
         presentFragment(new PrivacySettingsActivity());
         AndroidUtilities.scrollToFragmentRow(this.parentLayout, "newChatsRow");
     }
 
 
-        public /* synthetic */ void lambda$attachShareTopView$139(int i, int i2) {
+        public /* synthetic */ void opex_lambda$attachShareTopView$139(int i, int i2) {
         ChatActivityEnterView chatActivityEnterView = this.commentView;
         if (chatActivityEnterView == null) {
             return;
@@ -15453,7 +15453,7 @@ public static void S2(org.telegram.ui.DialogsActivity p0, android.app.Activity p
     }
 
 
-        public /* synthetic */ void lambda$updateDialogsHint$48(BirthdayController.BirthdayState birthdayState, View view) {
+        public /* synthetic */ void opex_lambda$updateDialogsHint$48(BirthdayController.BirthdayState birthdayState, View view) {
         if (birthdayState == null || birthdayState.today.size() != 1) {
             GiftRecipientSheet.open(birthdayState);
         } else {
@@ -15462,7 +15462,7 @@ public static void S2(org.telegram.ui.DialogsActivity p0, android.app.Activity p
     }
 
 
-        public /* synthetic */ void lambda$openStoriesRecorder$167() {
+        public /* synthetic */ void opex_lambda$openStoriesRecorder$167() {
         HintView2 hintView2 = this.storyPremiumHint;
         if (hintView2 != null) {
             hintView2.hide();
@@ -15471,22 +15471,22 @@ public static void S2(org.telegram.ui.DialogsActivity p0, android.app.Activity p
     }
 
 
-        public /* synthetic */ void lambda$showItemOptions$177() {
+        public /* synthetic */ void opex_lambda$showItemOptions$177() {
         presentFragment(new CallLogActivity());
     }
 
 
-        public /* synthetic */ void lambda$showItemOptions$186() {
+        public /* synthetic */ void opex_lambda$showItemOptions$186() {
         presentFragment(new SettingsActivity());
     }
 
 
-        public /* synthetic */ void lambda$showChatPreview$108() {
+        public /* synthetic */ void opex_lambda$showChatPreview$108() {
         updateVisibleRows(0);
     }
 
 
-        public /* synthetic */ void lambda$showItemOptions$171() {
+        public /* synthetic */ void opex_lambda$showItemOptions$171() {
         if (this.community.collapsed_in_dialogs) {
             return;
         }
@@ -15495,17 +15495,17 @@ public static void S2(org.telegram.ui.DialogsActivity p0, android.app.Activity p
     }
 
 
-        public /* synthetic */ void lambda$setDialogsListFrozen$136() {
+        public /* synthetic */ void opex_lambda$setDialogsListFrozen$136() {
         this.viewPages[0].dialogsAdapter.notifyDataSetChanged();
     }
 
 
-        public /* synthetic */ void lambda$createGroupForThis$72(Long l, ChannelCreateActivity channelCreateActivity, BaseFragment baseFragment, Runnable runnable) {
+        public /* synthetic */ void opex_lambda$createGroupForThis$72(Long l, ChannelCreateActivity channelCreateActivity, BaseFragment baseFragment, Runnable runnable) {
         showSendToBotAlert(getMessagesController().getChat(l), runnable, new oz0((Object) this, (Object) channelCreateActivity, (Object) baseFragment, (byte) 7));
     }
 
 
-        public /* synthetic */ void lambda$checkEmailConfig$168() {
+        public /* synthetic */ void opex_lambda$checkEmailConfig$168() {
         Bulletin.LottieLayout lottieLayout = new Bulletin.LottieLayout(getContext(), this.resourceProvider);
         lottieLayout.setAnimation(R.raw.email_check_inbox, new String[0]);
         lottieLayout.textView.setText(LocaleController.getString(R.string.YourLoginEmailChangedSuccess));
@@ -15517,7 +15517,7 @@ public static void S2(org.telegram.ui.DialogsActivity p0, android.app.Activity p
     }
 
 
-        public void lambda$updateDialogsHint$45() {
+        public void opex_lambda$updateDialogsHint$45() {
         /*
             Method dump skipped, instructions count: 1532
             To view this dump add '--comments-level debug' option
@@ -15526,7 +15526,7 @@ public static void S2(org.telegram.ui.DialogsActivity p0, android.app.Activity p
     }
 
 
-        public static /* synthetic */ void lambda$askForPermissons$127(Activity activity, Boolean bool) {
+        public static /* synthetic */ void opex_lambda$askForPermissons$127(Activity activity, Boolean bool) {
         if (bool.booleanValue()) {
             if (PermissionRequest.canAskPermission("android.permission.POST_NOTIFICATIONS")) {
                 activity.requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 1);
@@ -15537,7 +15537,7 @@ public static void S2(org.telegram.ui.DialogsActivity p0, android.app.Activity p
     }
 
 
-        public static /* synthetic */ void lambda$onResume$84(Activity activity, Boolean bool) {
+        public static /* synthetic */ void opex_lambda$onResume$84(Activity activity, Boolean bool) {
         if (bool.booleanValue()) {
             if (PermissionRequest.canAskPermission("android.permission.POST_NOTIFICATIONS")) {
                 activity.requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 1);
@@ -15549,127 +15549,127 @@ public static void S2(org.telegram.ui.DialogsActivity p0, android.app.Activity p
 
 
 public static void Z(org.telegram.messenger.AccountInstance p0) {
-        org.telegram.ui.DialogsActivity.lambda$loadDialogs$1(p0);
+        org.telegram.ui.DialogsActivity.opex_lambda$loadDialogs$1(p0);
     }
 
 
 public static void u0(org.telegram.ui.DialogsActivity p0, org.telegram.tgnet.TLRPC.User p1, org.telegram.ui.ActionBar.AlertDialog p2, int p3) {
-        p0.lambda$createSearchViewPager$161(p1, p2, p3);
+        p0.opex_lambda$createSearchViewPager$161(p1, p2, p3);
     }
 
 
-    public /* synthetic */ void lambda$showItemOptions$182(TLRPC.TL_attachMenuBot tL_attachMenuBot, LaunchActivity launchActivity, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$showItemOptions$182(TLRPC.TL_attachMenuBot tL_attachMenuBot, LaunchActivity launchActivity, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new vg1(this, tL_attachMenuBot, launchActivity, (byte) 1));
     }
 
 
 public static void Q1(org.telegram.ui.DialogsActivity p0, java.util.ArrayList p1) {
-        p0.lambda$performSelectedDialogsAction$115(p1);
+        p0.opex_lambda$performSelectedDialogsAction$115(p1);
     }
 
 
-    public /* synthetic */ void lambda$updateDialogsHint$51(TLRPC.UserFull userFull, TL_account.TL_birthday tL_birthday, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$updateDialogsHint$51(TLRPC.UserFull userFull, TL_account.TL_birthday tL_birthday, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new o20((NotificationCenter.NotificationCenterDelegate) this, tLObject, (Object) userFull, (Object) tL_birthday, tL_error, (byte) 14));
     }
 
 
 public static void n0(org.telegram.ui.DialogsActivity p0, org.telegram.tgnet.TLRPC.TL_attachMenuBot p1) {
-        p0.lambda$showItemOptions$185(p1);
+        p0.opex_lambda$showItemOptions$185(p1);
     }
 
 
 public static void M1(org.telegram.ui.DialogsActivity p0, org.telegram.ui.ChannelCreateActivity p1, org.telegram.ui.ActionBar.BaseFragment p2) {
-        p0.lambda$createGroupForThis$71(p1, p2);
+        p0.opex_lambda$createGroupForThis$71(p1, p2);
     }
 
 
-    public /* synthetic */ void lambda$createSearchViewPager$161(TLRPC.User user, AlertDialog alertDialog, int i) {
+    public /* synthetic */ void opex_lambda$createSearchViewPager$161(TLRPC.User user, AlertDialog alertDialog, int i) {
         getMediaDataController().removeWebapp(user.id);
     }
 
 
 public static void G(org.telegram.ui.DialogsActivity p0, java.lang.String p1) {
-        p0.lambda$updateDialogsHint$68(p1);
+        p0.opex_lambda$updateDialogsHint$68(p1);
     }
 
 
-    public static /* synthetic */ void lambda$loadDialogs$1(AccountInstance accountInstance) {
+    public static /* synthetic */ void opex_lambda$loadDialogs$1(AccountInstance accountInstance) {
         accountInstance.getDownloadController().loadDownloadingFiles();
     }
 
 
-    public /* synthetic */ void lambda$performSelectedDialogsAction$115(ArrayList arrayList) {
+    public /* synthetic */ void opex_lambda$performSelectedDialogsAction$115(ArrayList arrayList) {
         getMessagesController().addDialogToFolder(arrayList, (this.folderId == 0 && this.communityId == 0) ? 0 : 1, -1, null, 0L);
     }
 
 
-    public /* synthetic */ void lambda$showItemOptions$185(TLRPC.TL_attachMenuBot tL_attachMenuBot) {
+    public /* synthetic */ void opex_lambda$showItemOptions$185(TLRPC.TL_attachMenuBot tL_attachMenuBot) {
         BotWebViewSheet.deleteBot(this.currentAccount, tL_attachMenuBot.bot_id, null);
     }
 
 
-    public /* synthetic */ void lambda$createGroupForThis$71(ChannelCreateActivity channelCreateActivity, BaseFragment baseFragment) {
+    public /* synthetic */ void opex_lambda$createGroupForThis$71(ChannelCreateActivity channelCreateActivity, BaseFragment baseFragment) {
         removeSelfFromStack();
         channelCreateActivity.removeSelfFromStack();
         baseFragment.finishFragment();
     }
 
 
-    public /* synthetic */ void lambda$updateDialogsHint$68(String str) {
+    public /* synthetic */ void opex_lambda$updateDialogsHint$68(String str) {
         MessagesController.getInstance(this.currentAccount).removeSuggestion(0L, str);
-        lambda$updateDialogsHint$45();
+        opex_lambda$updateDialogsHint$45();
     }
 
 
 
-    public /* synthetic */ void lambda$showItemOptions$174() {
+    public /* synthetic */ void opex_lambda$showItemOptions$174() {
         presentFragment(new ThemeActivity(1));
     }
 
 
-    public /* synthetic */ void lambda$setStoriesOvercroll$33() {
+    public /* synthetic */ void opex_lambda$setStoriesOvercroll$33() {
         this.fragmentView.dispatchTouchEvent(AndroidUtilities.emptyMotionEvent());
     }
 
 
-    public /* synthetic */ void lambda$updateDialogsHint$55() {
+    public /* synthetic */ void opex_lambda$updateDialogsHint$55() {
         presentFragment(new UserInfoActivity());
     }
 
 
-    public /* synthetic */ void lambda$showFiltersHint$134() {
+    public /* synthetic */ void opex_lambda$showFiltersHint$134() {
         presentFragment(new FiltersSetupActivity());
     }
 
 
-    public /* synthetic */ void lambda$pinDialog$125() {
+    public /* synthetic */ void opex_lambda$pinDialog$125() {
         setDialogsListFrozen(false);
     }
 
 
-    public /* synthetic */ void lambda$showPremiumBlockedToast$37() {
+    public /* synthetic */ void opex_lambda$showPremiumBlockedToast$37() {
         if (LaunchActivity.getLastFragment() != null) {
             presentFragment(new PremiumPreviewFragment("noncontacts"));
         }
     }
 
 
-    public /* synthetic */ void lambda$createView$29() {
+    public /* synthetic */ void opex_lambda$createView$29() {
         getMessagesController().setFilterUnreadOnly(getUnreadOnlyBannerFilter(), false);
     }
 
 
-    public /* synthetic */ void lambda$onRequestPermissionsResultFragment$129() {
-        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.forceImportContactsStart, new Object[0]);
+    public /* synthetic */ void opex_lambda$onRequestPermissionsResultFragment$129() {
+        getNotificationCenter().opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.forceImportContactsStart, new Object[0]);
     }
 
 
-    public /* synthetic */ void lambda$onGetDebugItems$157() {
+    public /* synthetic */ void opex_lambda$onGetDebugItems$157() {
         getMessagesController().clearSendAsPeers();
     }
 
 
-    public /* synthetic */ void lambda$didSelectResult$146(long j, Runnable runnable) {
+    public /* synthetic */ void opex_lambda$didSelectResult$146(long j, Runnable runnable) {
         if (this.requestPeerType.bot_admin_rights == null) {
             runnable.run();
         } else {
@@ -15678,7 +15678,7 @@ public static void G(org.telegram.ui.DialogsActivity p0, java.lang.String p1) {
     }
 
 
-    public /* synthetic */ void lambda$new$113() {
+    public /* synthetic */ void opex_lambda$new$113() {
         if (this.viewPages == null) {
             return;
         }
@@ -15692,7 +15692,7 @@ public static void G(org.telegram.ui.DialogsActivity p0, java.lang.String p1) {
     }
 
 
-    public /* synthetic */ void lambda$createView$13() {
+    public /* synthetic */ void opex_lambda$createView$13() {
         if (this.initialDialogsType != 10) {
             hideFloatingButton(false);
         }
@@ -15704,12 +15704,12 @@ public static void G(org.telegram.ui.DialogsActivity p0, java.lang.String p1) {
     }
 
 
-    public /* synthetic */ void lambda$showArchiveHelp$93() {
+    public /* synthetic */ void opex_lambda$showArchiveHelp$93() {
         presentFragment(new ArchiveSettingsActivity());
     }
 
 
-    public /* synthetic */ void lambda$createView$9() {
+    public /* synthetic */ void opex_lambda$createView$9() {
         SearchViewPager searchViewPager = this.searchViewPager;
         if (searchViewPager != null && searchViewPager.actionModeShowing()) {
             this.searchViewPager.hideActionMode();
@@ -15722,7 +15722,7 @@ public static void G(org.telegram.ui.DialogsActivity p0, java.lang.String p1) {
     }
 
 
-    public /* synthetic */ void lambda$createView$30() {
+    public /* synthetic */ void opex_lambda$createView$30() {
         ViewPage[] viewPageArr = this.viewPages;
         if (viewPageArr != null) {
             for (ViewPage viewPage : viewPageArr) {
@@ -15737,32 +15737,32 @@ public static void G(org.telegram.ui.DialogsActivity p0, java.lang.String p1) {
     }
 
 
-    public /* synthetic */ void lambda$onGetDebugItems$156() {
+    public /* synthetic */ void opex_lambda$onGetDebugItems$156() {
         getMessagesStorage().clearLocalDatabase();
         Toast.makeText(getContext(), LocaleController.getString(R.string.DebugClearLocalDatabaseSuccess), 0).show();
     }
 
 
 public static void h1(org.telegram.ui.ActionBar.BottomSheet[] p0) {
-        org.telegram.ui.DialogsActivity.lambda$showArchiveHelp$95(p0);
+        org.telegram.ui.DialogsActivity.opex_lambda$showArchiveHelp$95(p0);
     }
 
 
 public static void e1(org.telegram.ui.DialogsActivity p0, org.telegram.ui.DialogsActivity.ViewPage p1, java.lang.Object[] p2) {
-        p0.lambda$didReceivedNotification$130(p1, p2);
+        p0.opex_lambda$didReceivedNotification$130(p1, p2);
     }
 
 
-    public static /* synthetic */ void lambda$showArchiveHelp$95(BottomSheet[] bottomSheetArr) {
+    public static /* synthetic */ void opex_lambda$showArchiveHelp$95(BottomSheet[] bottomSheetArr) {
         BottomSheet bottomSheet = bottomSheetArr[0];
         if (bottomSheet != null) {
-            bottomSheet.lambda$new$0();
+            bottomSheet.opex_lambda$new$0();
             bottomSheetArr[0] = null;
         }
     }
 
 
-    public /* synthetic */ void lambda$didReceivedNotification$130(ViewPage viewPage, Object[] objArr) {
+    public /* synthetic */ void opex_lambda$didReceivedNotification$130(ViewPage viewPage, Object[] objArr) {
         reloadViewPageDialogs(viewPage, objArr.length > 0);
         FilterTabsView filterTabsView = this.filterTabsView;
         if (filterTabsView == null || filterTabsView.getVisibility() != 0) {
@@ -15773,21 +15773,21 @@ public static void e1(org.telegram.ui.DialogsActivity p0, org.telegram.ui.Dialog
 
 
 public static void A2(android.view.View p0) {
-        org.telegram.ui.DialogsActivity.lambda$updateOpexgramUpdateHint$70(p0);
+        org.telegram.ui.DialogsActivity.opex_lambda$updateOpexgramUpdateHint$70(p0);
     }
 
 
 public static void C(android.view.View p0) {
-        org.telegram.ui.DialogsActivity.lambda$updateDialogsHint$57(p0);
+        org.telegram.ui.DialogsActivity.opex_lambda$updateDialogsHint$57(p0);
     }
 
 
 public static int h(java.lang.Integer p0, java.lang.Integer p1) {
-        return org.telegram.ui.DialogsActivity.lambda$openAccountSelector$188(p0, p1);
+        return org.telegram.ui.DialogsActivity.opex_lambda$openAccountSelector$188(p0, p1);
     }
 
 
-    public static void lambda$updateOpexgramUpdateHint$70(View view) {
+    public static void opex_lambda$updateOpexgramUpdateHint$70(View view) {
         if (up4.h == null) {
             return;
         }
@@ -15802,7 +15802,7 @@ public static int h(java.lang.Integer p0, java.lang.Integer p1) {
     }
 
 
-    public static /* synthetic */ int lambda$openAccountSelector$188(Integer num, Integer num2) {
+    public static /* synthetic */ int opex_lambda$openAccountSelector$188(Integer num, Integer num2) {
         long j = UserConfig.getInstance(num.intValue()).loginTime;
         long j2 = UserConfig.getInstance(num2.intValue()).loginTime;
         if (j > j2) {
@@ -15812,17 +15812,17 @@ public static int h(java.lang.Integer p0, java.lang.Integer p1) {
     }
 
 
-public static void lambda$updateDialogsHint$57(android.view.View p0) {
+public static void opex_lambda$updateDialogsHint$57(android.view.View p0) {
         org.telegram.ui.Gifts.GiftRecipientSheet.open();
     }
 
 
 public static void N0(org.telegram.ui.DialogsActivity p0, long p1, org.telegram.ui.ActionBar.AlertDialog p2, int p3) {
-        p0.lambda$onItemLongClick$98(p1, p2, p3);
+        p0.opex_lambda$onItemLongClick$98(p1, p2, p3);
     }
 
 
-    public /* synthetic */ void lambda$onItemLongClick$98(long j, AlertDialog alertDialog, int i) {
+    public /* synthetic */ void opex_lambda$onItemLongClick$98(long j, AlertDialog alertDialog, int i) {
         this.searchViewPager.dialogsSearchAdapter.removeRecentSearch(j);
     }
 
@@ -15894,11 +15894,11 @@ public static void N0(org.telegram.ui.DialogsActivity p0, long p1, org.telegram.
 
 
 public static void y1(org.telegram.ui.DialogsActivity p0, boolean p1) {
-        p0.lambda$onSendLongClick$153(p1);
+        p0.opex_lambda$onSendLongClick$153(p1);
     }
 
 
-    public /* synthetic */ void lambda$onSendLongClick$153(boolean z) {
+    public /* synthetic */ void opex_lambda$onSendLongClick$153(boolean z) {
         AlertsCreator.createScheduleDatePickerDialog(getParentActivity(), z ? getUserConfig().getClientUserId() : -1L, new AlertsCreator.ScheduleDatePickerDelegate() { // from class: org.telegram.ui.DialogsActivity.39
             @Override // org.telegram.ui.Components.AlertsCreator.ScheduleDatePickerDelegate
             public void didSelectDate(boolean z2, int i, int i2) {
@@ -15933,7 +15933,7 @@ public static void y1(org.telegram.ui.DialogsActivity p0, boolean p1) {
     }
 
 
-    public /* synthetic */ void lambda$didSelectResult$144(long j, long j2, boolean z, TopicsFragment topicsFragment) {
+    public /* synthetic */ void opex_lambda$didSelectResult$144(long j, long j2, boolean z, TopicsFragment topicsFragment) {
         if (this.delegate == null) {
             finishFragment();
             return;
@@ -15950,7 +15950,7 @@ public static void y1(org.telegram.ui.DialogsActivity p0, boolean p1) {
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$showItemOptions$181(TLRPC.TL_attachMenuBot tL_attachMenuBot, LaunchActivity launchActivity) {
+    public /* synthetic */ void opex_lambda$showItemOptions$181(TLRPC.TL_attachMenuBot tL_attachMenuBot, LaunchActivity launchActivity) {
         tL_attachMenuBot.side_menu_disclaimer_needed = false;
         tL_attachMenuBot.inactive = false;
         LaunchActivity.showAttachMenuBot(launchActivity, this.currentAccount, tL_attachMenuBot, null, true);
@@ -15961,7 +15961,7 @@ public static void y1(org.telegram.ui.DialogsActivity p0, boolean p1) {
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$showItemOptions$184(TLRPC.TL_attachMenuBot tL_attachMenuBot, LaunchActivity launchActivity) {
+    public /* synthetic */ void opex_lambda$showItemOptions$184(TLRPC.TL_attachMenuBot tL_attachMenuBot, LaunchActivity launchActivity) {
         if (tL_attachMenuBot.inactive || tL_attachMenuBot.side_menu_disclaimer_needed) {
             WebAppDisclaimerAlert.show(getContext(), new gj(this, tL_attachMenuBot, launchActivity, (byte) 10), (TLRPC.User) null, (Runnable) null);
         } else {

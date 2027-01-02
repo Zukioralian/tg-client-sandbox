@@ -54,7 +54,7 @@ public final /* synthetic */ class os6 implements Runnable {
                 UserInfoActivity.AdminedChannelsFetcher.b((UserInfoActivity.AdminedChannelsFetcher) this.c, (TLObject) this.b);
                 break;
             case 2:
-                ((UserSelectorBottomSheet) this.c).lambda$search$0((TLObject) this.b);
+                ((UserSelectorBottomSheet) this.c).opex_lambda$search$0((TLObject) this.b);
                 break;
             case 3:
                 gs5 gs5Var = (gs5) this.c;
@@ -65,13 +65,13 @@ public final /* synthetic */ class os6 implements Runnable {
                 }
                 break;
             case 4:
-                ((VideoAds) this.c).lambda$showPremium$19((PremiumFeatureBottomSheet) this.b);
+                ((VideoAds) this.c).opex_lambda$showPremium$19((PremiumFeatureBottomSheet) this.b);
                 break;
             case 5:
-                ((VideoAds) this.c).lambda$load$0((TLObject) this.b);
+                ((VideoAds) this.c).opex_lambda$load$0((TLObject) this.b);
                 break;
             case 6:
-                ((VideoAds) this.c).lambda$show$16((Utilities.Callback) this.b);
+                ((VideoAds) this.c).opex_lambda$show$16((Utilities.Callback) this.b);
                 break;
             case Instance.NET_TYPE_ETHERNET /* 7 */:
                 RevenueSharingAdsInfoBottomSheet.showAlert((Context) this.c, null, false, (DarkBlueThemeResourcesProvider) this.b);
@@ -89,10 +89,10 @@ public final /* synthetic */ class os6 implements Runnable {
                 VideoPlayer.t((VideoPlayer) this.c, (hx4) this.b);
                 break;
             case VoIPService.STATE_EXCHANGING_KEYS /* 12 */:
-                ((VideoPlayerCaptions) this.c).lambda$setVideo$0((StoryCaptions[]) this.b);
+                ((VideoPlayerCaptions) this.c).opex_lambda$setVideo$0((StoryCaptions[]) this.b);
                 break;
             case VoIPService.STATE_WAITING /* 13 */:
-                ((VideoPlayerCaptions) this.c).lambda$start$2((StoryCaptions) this.b);
+                ((VideoPlayerCaptions) this.c).opex_lambda$start$2((StoryCaptions) this.b);
                 break;
             case VoIPService.STATE_REQUESTING /* 14 */:
                 nv6 nv6Var = (nv6) this.c;
@@ -129,13 +129,13 @@ public final /* synthetic */ class os6 implements Runnable {
                 xa1Var2.L(K2, 1019, new bw0(K2, str4, (byte) 23));
                 break;
             case 18:
-                ((VideoScreenPreview) this.c).lambda$setVideo$1((TLRPC.Document) this.b);
+                ((VideoScreenPreview) this.c).opex_lambda$setVideo$1((TLRPC.Document) this.b);
                 break;
             case 19:
-                ((VideoScreenPreview) this.c).lambda$setVideo$0((File) this.b);
+                ((VideoScreenPreview) this.c).opex_lambda$setVideo$0((File) this.b);
                 break;
             case 20:
-                ((VideoSeekPreviewImage) this.c).lambda$setProgress$1((Bitmap) this.b);
+                ((VideoSeekPreviewImage) this.c).opex_lambda$setProgress$1((Bitmap) this.b);
                 break;
             case 21:
                 VideoSource.d((VideoSource) this.c, (VideoFrame) this.b);
@@ -156,13 +156,13 @@ public final /* synthetic */ class os6 implements Runnable {
                 VoIPFragment.k((VoIPFragment) this.c, (Animator) this.b);
                 break;
             case 27:
-                ((VoIPService) this.c).lambda$startScreenCapture$61((TLRPC.Updates) this.b);
+                ((VoIPService) this.c).opex_lambda$startScreenCapture$61((TLRPC.Updates) this.b);
                 break;
             case 28:
-                ((VoIPService) this.c).lambda$startGroupCall$24((TL_update.TL_updateGroupCall) this.b);
+                ((VoIPService) this.c).opex_lambda$startGroupCall$24((TL_update.TL_updateGroupCall) this.b);
                 break;
             default:
-                ((VoIPService) this.c).lambda$startConferenceGroupCall$59((rk0) this.b);
+                ((VoIPService) this.c).opex_lambda$startConferenceGroupCall$59((rk0) this.b);
                 break;
         }
     }

@@ -76,10 +76,10 @@ public final /* synthetic */ class v92 implements Runnable {
             case 8:
                 throw new UnsupportedOperationException();
             case 9:
-                MediaController.lambda$saveFile$46((AlertDialog) obj, i);
+                MediaController.opex_lambda$saveFile$46((AlertDialog) obj, i);
                 break;
             case 10:
-                ((MenuToItemOptions) obj).lambda$add$0(i);
+                ((MenuToItemOptions) obj).opex_lambda$add$0(i);
                 break;
             case 11:
                 NewsSettings.c(i, (TL_feed.FeedSettings) obj);
@@ -171,7 +171,7 @@ public final /* synthetic */ class v92 implements Runnable {
                 RLottieDiceDrawable.l((RLottieDiceDrawable) obj, i);
                 break;
             case Maneuver.TYPE_FORK_LEFT /* 25 */:
-                SendMessagesHelper.lambda$handleError$124(i, (AccountInstance) obj);
+                SendMessagesHelper.opex_lambda$handleError$124(i, (AccountInstance) obj);
                 break;
             case Maneuver.TYPE_FORK_RIGHT /* 26 */:
                 SessionsActivity.C((SessionsActivity) obj, i);

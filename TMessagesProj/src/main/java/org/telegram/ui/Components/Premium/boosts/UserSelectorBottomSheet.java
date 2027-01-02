@@ -1017,12 +1017,12 @@ public class UserSelectorBottomSheet extends BottomSheetWithRecyclerListView imp
             }
         }
         checkEditTextHint();
-        this.searchField.updateSpans(false, this.selectedIds, this::lambda$preselectUsers$23, null);
+        this.searchField.updateSpans(false, this.selectedIds, this::opex_lambda$preselectUsers$23, null);
         updateList(false, true);
         return this;
     }
 
-    public void lambda$preselectUsers$23() {
+    public void opex_lambda$preselectUsers$23() {
         checkEditTextHint();
         updateList(true, false);
     }
@@ -1171,7 +1171,7 @@ public class UserSelectorBottomSheet extends BottomSheetWithRecyclerListView imp
     }
 
 
-        public /* synthetic */ void lambda$search$0(TLObject tLObject) {
+        public /* synthetic */ void opex_lambda$search$0(TLObject tLObject) {
         TLObject userOrChat;
         TLObject userOrChat2;
         this.searchResult.clear();
@@ -1212,16 +1212,16 @@ public class UserSelectorBottomSheet extends BottomSheetWithRecyclerListView imp
 
 
 public static boolean z0(org.telegram.ui.Components.Premium.boosts.UserSelectorBottomSheet p0, int p1, android.view.View p2, int p3, float p4, float p5) {
-        return p0.lambda$new$11(p1, p2, p3, p4, p5);
+        return p0.opex_lambda$new$11(p1, p2, p3, p4, p5);
     }
 
 
-    public /* synthetic */ void lambda$openBirthdaySetup$28(TLRPC.UserFull userFull, TL_account.TL_birthday tL_birthday, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$openBirthdaySetup$28(TLRPC.UserFull userFull, TL_account.TL_birthday tL_birthday, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new v65(this, tLObject, userFull, tL_birthday, tL_error, (byte) 17));
     }
 
 
-    public /* synthetic */ boolean lambda$new$11(int i, View view, int i2, float f, float f2) {
+    public /* synthetic */ boolean opex_lambda$new$11(int i, View view, int i2, float f, float f2) {
         if (!(view instanceof SelectorUserCell)) {
             return false;
         }
@@ -1263,7 +1263,7 @@ public static boolean z0(org.telegram.ui.Components.Premium.boosts.UserSelectorB
     }
 
 
-    public /* synthetic */ void lambda$openBirthdaySetup$27(TLObject tLObject, TLRPC.UserFull userFull, TL_account.TL_birthday tL_birthday, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$openBirthdaySetup$27(TLObject tLObject, TLRPC.UserFull userFull, TL_account.TL_birthday tL_birthday, TLRPC.TL_error tL_error) {
         String str;
         if (tLObject instanceof TLRPC.TL_boolTrue) {
             BulletinFactory.of(this.bulletinContainer, this.resourcesProvider).createSimpleBulletin(R.raw.contact_check, LocaleController.getString(R.string.PrivacyBirthdaySetDone)).setDuration(5000).show();
@@ -1288,7 +1288,7 @@ public static boolean z0(org.telegram.ui.Components.Premium.boosts.UserSelectorB
 
 
 public static void n0(org.telegram.ui.Components.Premium.boosts.UserSelectorBottomSheet p0, int p1, org.telegram.ui.ActionBar.Theme.ResourcesProvider p2, int p3, android.view.View p4, int p5, float p6, float p7) {
-        p0.lambda$new$8(p1, p2, p3, p4, p5, p6, p7);
+        p0.opex_lambda$new$8(p1, p2, p3, p4, p5, p6, p7);
     }
 
 
@@ -1303,7 +1303,7 @@ public static void n0(org.telegram.ui.Components.Premium.boosts.UserSelectorBott
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public /* synthetic */ void lambda$new$8(int i, Theme.ResourcesProvider resourcesProvider, int i2, View view, int i3, float f, float f2) {
+    public /* synthetic */ void opex_lambda$new$8(int i, Theme.ResourcesProvider resourcesProvider, int i2, View view, int i3, float f, float f2) {
         long j;
         boolean z;
         boolean contains;

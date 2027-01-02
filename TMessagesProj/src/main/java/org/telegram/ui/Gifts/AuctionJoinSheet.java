@@ -787,7 +787,7 @@ public static void D0(org.telegram.ui.Gifts.AuctionJoinSheet p0, java.util.Array
     }
 
 
-        public /* synthetic */ void lambda$new$2(HintView2[] hintView2Arr, FrameLayout frameLayout, View view, CharSequence charSequence) {
+        public /* synthetic */ void opex_lambda$new$2(HintView2[] hintView2Arr, FrameLayout frameLayout, View view, CharSequence charSequence) {
         ButtonSpan buttonSpan;
         HintView2 hintView2 = hintView2Arr[0];
         if (hintView2 != null) {
@@ -825,63 +825,63 @@ public static void D0(org.telegram.ui.Gifts.AuctionJoinSheet p0, java.util.Array
 
 
 public static void w0(android.view.View p0) {
-        org.telegram.ui.Gifts.AuctionJoinSheet.lambda$new$10(p0);
+        org.telegram.ui.Gifts.AuctionJoinSheet.opex_lambda$new$10(p0);
     }
 
 
 public static void A0(android.view.View p0) {
-        org.telegram.ui.Gifts.AuctionJoinSheet.lambda$new$8(p0);
+        org.telegram.ui.Gifts.AuctionJoinSheet.opex_lambda$new$8(p0);
     }
 
 
 public static void l0(android.view.View p0) {
-        org.telegram.ui.Gifts.AuctionJoinSheet.lambda$new$7(p0);
+        org.telegram.ui.Gifts.AuctionJoinSheet.opex_lambda$new$7(p0);
     }
 
 
 public static void C0(android.view.View p0) {
-        org.telegram.ui.Gifts.AuctionJoinSheet.lambda$new$9(p0);
+        org.telegram.ui.Gifts.AuctionJoinSheet.opex_lambda$new$9(p0);
     }
 
 
 public static void n0(android.view.View p0) {
-        org.telegram.ui.Gifts.AuctionJoinSheet.lambda$new$11(p0);
+        org.telegram.ui.Gifts.AuctionJoinSheet.opex_lambda$new$11(p0);
     }
 
 
 public static void v0(android.view.View p0) {
-        org.telegram.ui.Gifts.AuctionJoinSheet.lambda$new$12(p0);
+        org.telegram.ui.Gifts.AuctionJoinSheet.opex_lambda$new$12(p0);
     }
 
 
-    public static /* synthetic */ void lambda$new$10(View view) {
+    public static /* synthetic */ void opex_lambda$new$10(View view) {
     }
 
 
-    public static /* synthetic */ void lambda$new$8(View view) {
+    public static /* synthetic */ void opex_lambda$new$8(View view) {
     }
 
 
-    public static /* synthetic */ void lambda$new$7(View view) {
+    public static /* synthetic */ void opex_lambda$new$7(View view) {
     }
 
 
-    public static /* synthetic */ void lambda$new$9(View view) {
+    public static /* synthetic */ void opex_lambda$new$9(View view) {
     }
 
 
-    public static /* synthetic */ void lambda$new$11(View view) {
+    public static /* synthetic */ void opex_lambda$new$11(View view) {
     }
 
 
-    public static /* synthetic */ void lambda$new$12(View view) {
+    public static /* synthetic */ void opex_lambda$new$12(View view) {
     }
 
 
-    public static void lambda$openAuctionTransferAlert$18(Runnable onConfirmed, AlertDialog dialog, int which) {
+    public static void opex_lambda$openAuctionTransferAlert$18(Runnable onConfirmed, AlertDialog dialog, int which) {
         onConfirmed.run();
     }
 public static void o0(java.lang.Runnable p0, org.telegram.ui.ActionBar.AlertDialog p1, int p2) {
-        org.telegram.ui.Gifts.AuctionJoinSheet.lambda$openAuctionTransferAlert$18(p0, p1, p2);
+        org.telegram.ui.Gifts.AuctionJoinSheet.opex_lambda$openAuctionTransferAlert$18(p0, p1, p2);
     }
 }

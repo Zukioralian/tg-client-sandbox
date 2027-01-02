@@ -21,10 +21,10 @@ public final /* synthetic */ class zg1 implements Utilities.Callback {
         Boolean bool = (Boolean) obj;
         switch (b) {
             case 0:
-                DialogsActivity.lambda$onResume$84(activity, bool);
+                DialogsActivity.opex_lambda$onResume$84(activity, bool);
                 break;
             default:
-                DialogsActivity.lambda$askForPermissons$127(activity, bool);
+                DialogsActivity.opex_lambda$askForPermissons$127(activity, bool);
                 break;
         }
     }

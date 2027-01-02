@@ -1076,12 +1076,12 @@ public class StarGiftPreviewSheet extends BottomSheetWithRecyclerListView {
     }
 
 
-        public /* synthetic */ void lambda$new$6(View view) {
-        lambda$new$0();
+        public /* synthetic */ void opex_lambda$new$6(View view) {
+        opex_lambda$new$0();
     }
 
 
-        public /* synthetic */ void lambda$updateTranslationHeader$10(boolean z) {
+        public /* synthetic */ void opex_lambda$updateTranslationHeader$10(boolean z) {
         if (z) {
             return;
         }
@@ -1089,7 +1089,7 @@ public class StarGiftPreviewSheet extends BottomSheetWithRecyclerListView {
     }
 
 
-        public static /* synthetic */ void lambda$new$3(View view) {
+        public static /* synthetic */ void opex_lambda$new$3(View view) {
     }
 
 
@@ -1098,18 +1098,18 @@ public class StarGiftPreviewSheet extends BottomSheetWithRecyclerListView {
     }
 
 
-        public static /* synthetic */ void lambda$new$1(View view) {
+        public static /* synthetic */ void opex_lambda$new$1(View view) {
     }
 
 
-        public static /* synthetic */ void lambda$new$5(View view) {
+        public static /* synthetic */ void opex_lambda$new$5(View view) {
     }
 
 
-        public static /* synthetic */ void lambda$new$4(View view) {
+        public static /* synthetic */ void opex_lambda$new$4(View view) {
     }
 
 
-        public static /* synthetic */ void lambda$new$2(View view) {
+        public static /* synthetic */ void opex_lambda$new$2(View view) {
     }
 }

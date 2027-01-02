@@ -9508,17 +9508,17 @@ public class ChatAttachAlert extends AttachSheetDialog implements NotificationCe
     }
 
 
-    public /* synthetic */ void lambda$onLongClickBotButton$43(TLRPC.TL_attachMenuBot tL_attachMenuBot, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$onLongClickBotButton$43(TLRPC.TL_attachMenuBot tL_attachMenuBot, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new tk0(this, tL_attachMenuBot, (byte) 0));
     }
 
 
 public static void I0(org.telegram.ui.Components.ChatAttachAlert p0, org.telegram.tgnet.TLRPC.TL_attachMenuBot p1, org.telegram.tgnet.TLRPC.User p2, org.telegram.ui.ActionBar.AlertDialog p3, int p4) {
-        p0.lambda$onLongClickBotButton$44(p1, p2, p3, p4);
+        p0.opex_lambda$onLongClickBotButton$44(p1, p2, p3, p4);
     }
 
 
-    public /* synthetic */ void lambda$new$28(ChatActivity chatActivity, MessageSuggestionParams messageSuggestionParams) {
+    public /* synthetic */ void opex_lambda$new$28(ChatActivity chatActivity, MessageSuggestionParams messageSuggestionParams) {
         applyMessageSuggestionOffer(chatActivity, messageSuggestionParams);
     }
 
@@ -9533,7 +9533,7 @@ public static void I0(org.telegram.ui.Components.ChatAttachAlert p0, org.telegra
     }
 
 
-    public /* synthetic */ void lambda$onLongClickBotButton$44(TLRPC.TL_attachMenuBot tL_attachMenuBot, TLRPC.User user, AlertDialog alertDialog, int i) {
+    public /* synthetic */ void opex_lambda$onLongClickBotButton$44(TLRPC.TL_attachMenuBot tL_attachMenuBot, TLRPC.User user, AlertDialog alertDialog, int i) {
         if (tL_attachMenuBot == null) {
             MediaDataController.getInstance(this.currentAccount).removeInline(user.id);
             return;
@@ -9545,7 +9545,7 @@ public static void I0(org.telegram.ui.Components.ChatAttachAlert p0, org.telegra
     }
 
 
-        public /* synthetic */ void lambda$new$24(BaseFragment baseFragment, Theme.ResourcesProvider resourcesProvider, View view) {
+        public /* synthetic */ void opex_lambda$new$24(BaseFragment baseFragment, Theme.ResourcesProvider resourcesProvider, View view) {
         ChatAttachAlert chatAttachAlert;
         boolean sendPressed;
         MessageSendPreview messageSendPreview = this.messageSendPreview;
@@ -9601,7 +9601,7 @@ public static void I0(org.telegram.ui.Components.ChatAttachAlert p0, org.telegra
     }
 
 
-        public /* synthetic */ void lambda$new$10(Theme.ResourcesProvider resourcesProvider, View view, int i) {
+        public /* synthetic */ void opex_lambda$new$10(Theme.ResourcesProvider resourcesProvider, View view, int i) {
         BaseFragment baseFragment = this.baseFragment;
         if (baseFragment == null) {
             baseFragment = LaunchActivity.getLastFragment();
@@ -9770,7 +9770,7 @@ public static void I0(org.telegram.ui.Components.ChatAttachAlert p0, org.telegra
                 this.delegate.didSelectBot(attachBotButton.currentUser);
                 dismiss();
             } else if (attachBotButton.attachMenuBot.inactive) {
-                WebAppDisclaimerAlert.show(getContext(), obj -> lambda$new$9(attachBotButton, (Boolean) obj), null, null);
+                WebAppDisclaimerAlert.show(getContext(), obj -> opex_lambda$new$9(attachBotButton, (Boolean) obj), null, null);
             } else {
                 showBotLayout(attachBotButton.attachMenuBot.bot_id, true);
             }
@@ -9792,27 +9792,27 @@ public static void I0(org.telegram.ui.Components.ChatAttachAlert p0, org.telegra
     }
 
 
-        public /* synthetic */ void lambda$focusWhenShown$62(EditTextBoldCursor editTextBoldCursor, boolean z, int i) {
+        public /* synthetic */ void opex_lambda$focusWhenShown$62(EditTextBoldCursor editTextBoldCursor, boolean z, int i) {
         focusWhenShown(editTextBoldCursor, z, i - 1);
     }
 
 
-        public /* synthetic */ void lambda$new$7(AttachBotButton attachBotButton) {
+        public /* synthetic */ void opex_lambda$new$7(AttachBotButton attachBotButton) {
         attachBotButton.attachMenuBot.side_menu_disclaimer_needed = false;
         attachBotButton.attachMenuBot.inactive = false;
         showBotLayout(attachBotButton.attachMenuBot.bot_id, true);
         MediaDataController.getInstance(currentAccount).updateAttachMenuBotsInCache();
     }
 
-    public /* synthetic */ void lambda$new$9(AttachBotButton attachBotButton, Boolean bool) {
+    public /* synthetic */ void opex_lambda$new$9(AttachBotButton attachBotButton, Boolean bool) {
         TLRPC.TL_messages_toggleBotInAttachMenu req = new TLRPC.TL_messages_toggleBotInAttachMenu();
         req.bot = MessagesController.getInstance(currentAccount).getInputUser(attachBotButton.attachMenuBot.bot_id);
         req.enabled = true;
         req.write_allowed = true;
-        ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> lambda$new$7(attachBotButton)), 0x42);
+        ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> opex_lambda$new$7(attachBotButton)), 0x42);
     }
 
-        public /* synthetic */ boolean lambda$new$64() {
+        public /* synthetic */ boolean opex_lambda$new$64() {
         computeSheetMetrics();
         if (this.currentAttachLayout != null) {
             if (this.sheetMetrics.headerOffset != this.pinTestHeaderOffset) {
@@ -9825,7 +9825,7 @@ public static void I0(org.telegram.ui.Components.ChatAttachAlert p0, org.telegra
     }
 
 
-        public /* synthetic */ void lambda$onCustomOpenAnimation$59(Object im1Var, boolean z, float f, float f2) {
+        public /* synthetic */ void opex_lambda$onCustomOpenAnimation$59(Object im1Var, boolean z, float f, float f2) {
         AnimatorSet animatorSet;
         if (this.appearSpringAnimation != im1Var || (animatorSet = this.currentSheetAnimation) == null || animatorSet.isRunning()) {
             return;
@@ -9834,7 +9834,7 @@ public static void I0(org.telegram.ui.Components.ChatAttachAlert p0, org.telegra
     }
 
 
-        public /* synthetic */ Long lambda$new$31() {
+        public /* synthetic */ Long opex_lambda$new$31() {
         MessageSendPreview messageSendPreview = this.messageSendPreview;
         long selectedEffect = messageSendPreview != null ? messageSendPreview.getSelectedEffect() : 0L;
         MessageSendPreview messageSendPreview2 = this.messageSendPreview;
@@ -9846,7 +9846,7 @@ public static void I0(org.telegram.ui.Components.ChatAttachAlert p0, org.telegra
     }
 
 
-        public /* synthetic */ void lambda$new$25(MessageObject messageObject, MessagePreviewView.ToggleButton toggleButton, View view) {
+        public /* synthetic */ void opex_lambda$new$25(MessageObject messageObject, MessagePreviewView.ToggleButton toggleButton, View view) {
         MessagePreviewView.ToggleButton toggleButton2;
         setCaptionAbove(!this.captionAbove);
         TLRPC.Message message = messageObject.messageOwner;
@@ -9862,7 +9862,7 @@ public static void I0(org.telegram.ui.Components.ChatAttachAlert p0, org.telegra
     }
 
 
-        public /* synthetic */ void lambda$new$32(ActionBarMenuSubItem actionBarMenuSubItem, Long l, Runnable runnable) {
+        public /* synthetic */ void opex_lambda$new$32(ActionBarMenuSubItem actionBarMenuSubItem, Long l, Runnable runnable) {
         runnable.run();
         this.photoLayout.setStarsPrice(l.longValue());
         if (l.longValue() > 0) {
@@ -9878,33 +9878,33 @@ public static void I0(org.telegram.ui.Components.ChatAttachAlert p0, org.telegra
 
 
 public static void z0(org.telegram.ui.Components.ChatAttachAlert p0, org.telegram.ui.ChatActivity p1) {
-        p0.lambda$showCaptionLimitBulletin$41(p1);
+        p0.opex_lambda$showCaptionLimitBulletin$41(p1);
     }
 
 
 public static void l1(org.telegram.ui.Components.ChatAttachAlert p0, org.telegram.ui.Components.EditTextBoldCursor p1) {
-        p0.lambda$focusWhenShown$63(p1);
+        p0.opex_lambda$focusWhenShown$63(p1);
     }
 
 
 public static void P0(org.telegram.ui.Components.ChatAttachAlert p0, org.telegram.ui.Stories.recorder.HintView2 p1) {
-        p0.lambda$showMotionHint$67(p1);
+        p0.opex_lambda$showMotionHint$67(p1);
     }
 
 
-    public /* synthetic */ void lambda$focusWhenShown$63(EditTextBoldCursor editTextBoldCursor) {
+    public /* synthetic */ void opex_lambda$focusWhenShown$63(EditTextBoldCursor editTextBoldCursor) {
         if (!isDismissed() && editTextBoldCursor.isFocusable() && editTextBoldCursor.hasFocus() && editTextBoldCursor.isShown()) {
             showSoftInput(editTextBoldCursor);
         }
     }
 
 
-    public /* synthetic */ void lambda$showMotionHint$67(HintView2 hintView2) {
+    public /* synthetic */ void opex_lambda$showMotionHint$67(HintView2 hintView2) {
         this.containerView.removeView(hintView2);
     }
 
 
-    public /* synthetic */ void lambda$showCaptionLimitBulletin$41(BaseFragment baseFragment) {
+    public /* synthetic */ void opex_lambda$showCaptionLimitBulletin$41(BaseFragment baseFragment) {
         dismiss(true);
         if (baseFragment != null) {
             baseFragment.presentFragment(new PremiumPreviewFragment("caption_limit"));
@@ -9912,22 +9912,22 @@ public static void P0(org.telegram.ui.Components.ChatAttachAlert p0, org.telegra
     }
 
 
-    public /* synthetic */ void lambda$new$27(long j, Theme.ResourcesProvider resourcesProvider) {
+    public /* synthetic */ void opex_lambda$new$27(long j, Theme.ResourcesProvider resourcesProvider) {
         trackScheduleDatePicker(AlertsCreator.createScheduleDatePickerDialog(getContext(), j, new fk0(this, (byte) 17), resourcesProvider));
     }
 
 
 public static void J(org.telegram.ui.Components.ChatAttachAlert p0, org.telegram.tgnet.TLRPC.TL_attachMenuBot p1) {
-        p0.lambda$onLongClickBotButton$42(p1);
+        p0.opex_lambda$onLongClickBotButton$42(p1);
     }
 
 
 public static void f0(org.telegram.ui.Components.ChatAttachAlert p0, org.telegram.ui.Components.EditTextBoldCursor p1, boolean p2) {
-        p0.lambda$makeFocusable$61(p1, p2);
+        p0.opex_lambda$makeFocusable$61(p1, p2);
     }
 
 
-    public /* synthetic */ void lambda$onLongClickBotButton$42(TLRPC.TL_attachMenuBot tL_attachMenuBot) {
+    public /* synthetic */ void opex_lambda$onLongClickBotButton$42(TLRPC.TL_attachMenuBot tL_attachMenuBot) {
         MediaDataController.getInstance(this.currentAccount).loadAttachMenuBots(false, true);
         if (this.currentAttachLayout == this.botAttachLayouts.get(tL_attachMenuBot.bot_id)) {
             showLayout(this.photoLayout);
@@ -9935,17 +9935,17 @@ public static void f0(org.telegram.ui.Components.ChatAttachAlert p0, org.telegra
     }
 
 
-    public /* synthetic */ void lambda$makeFocusable$61(EditTextBoldCursor editTextBoldCursor, boolean z) {
+    public /* synthetic */ void opex_lambda$makeFocusable$61(EditTextBoldCursor editTextBoldCursor, boolean z) {
         focusWhenShown(editTextBoldCursor, z, 10);
     }
 
 
 public static void e0(org.telegram.ui.Components.ChatAttachAlert p0, long p1, boolean p2, int p3, int p4) {
-        p0.lambda$new$23(p1, p2, p3, p4);
+        p0.opex_lambda$new$23(p1, p2, p3, p4);
     }
 
 
-    public /* synthetic */ void lambda$new$23(long j, boolean z, int i, int i2) {
+    public /* synthetic */ void opex_lambda$new$23(long j, boolean z, int i, int i2) {
         ChatAttachAlert chatAttachAlert;
         boolean sendPressed;
         AttachAlertLayout attachAlertLayout = this.currentAttachLayout;
@@ -9968,7 +9968,7 @@ public static void e0(org.telegram.ui.Components.ChatAttachAlert p0, long p1, bo
     }
 
 
-    public /* synthetic */ void lambda$new$33(Context context, ActionBarMenuSubItem actionBarMenuSubItem, Theme.ResourcesProvider resourcesProvider, View view) {
+    public /* synthetic */ void opex_lambda$new$33(Context context, ActionBarMenuSubItem actionBarMenuSubItem, Theme.ResourcesProvider resourcesProvider, View view) {
         ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.photoLayout;
         if (chatAttachAlertPhotoLayout == null) {
             return;
@@ -9978,7 +9978,7 @@ public static void e0(org.telegram.ui.Components.ChatAttachAlert p0, long p1, bo
 
 
 public static java.lang.Long Y0(org.telegram.ui.Components.ChatAttachAlert p0) {
-        return p0.lambda$new$31();
+        return p0.opex_lambda$new$31();
     }
 
     public static void O(ChatAttachAlert alert, View view, int left, int top, int right, int bottom, int oldLeft, int oldTop, int oldRight, int oldBottom) {
@@ -9987,23 +9987,23 @@ public static java.lang.Long Y0(org.telegram.ui.Components.ChatAttachAlert p0) {
         }
     }
 
-    public /* synthetic */ int lambda$new$0() {
+    public /* synthetic */ int opex_lambda$new$0() {
         return getThemedColor(Theme.key_windowBackgroundWhite);
     }
 
-    public /* synthetic */ void lambda$new$1(int id) {
+    public /* synthetic */ void opex_lambda$new$1(int id) {
         actionBar.getActionBarMenuOnItemClick().onItemClick(id);
     }
 
-    public /* synthetic */ void lambda$new$5(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
+    public /* synthetic */ void opex_lambda$new$5(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
         ((ChatActivity) baseFragment).didSelectLocation(messageMedia, i, z, i2, j);
     }
 
-    public /* synthetic */ void lambda$new$6(TLRPC.MessageMedia messageMedia, CharSequence charSequence, PollAttachedMediaPack pollAttachedMediaPack, ArrayList arrayList, boolean z, int i, long j) {
+    public /* synthetic */ void opex_lambda$new$6(TLRPC.MessageMedia messageMedia, CharSequence charSequence, PollAttachedMediaPack pollAttachedMediaPack, ArrayList arrayList, boolean z, int i, long j) {
         ((ChatActivity) baseFragment).sendTodo((TLRPC.TL_messageMediaToDo) messageMedia, z, i, j);
     }
 
-    public /* synthetic */ boolean lambda$new$11(View view, int i) {
+    public /* synthetic */ boolean opex_lambda$new$11(View view, int i) {
         if (!(view instanceof AttachBotButton)) {
             return false;
         }
@@ -10015,7 +10015,7 @@ public static java.lang.Long Y0(org.telegram.ui.Components.ChatAttachAlert p0) {
         return true;
     }
 
-    public /* synthetic */ void lambda$new$26(boolean z, int i, int i2) {
+    public /* synthetic */ void opex_lambda$new$26(boolean z, int i, int i2) {
         MessageSendPreview preview = messageSendPreview;
         long selectedEffect = preview != null ? preview.getSelectedEffect() : 0L;
         effectId = selectedEffect;
@@ -10036,7 +10036,7 @@ public static java.lang.Long Y0(org.telegram.ui.Components.ChatAttachAlert p0) {
         }
     }
 
-    public /* synthetic */ int lambda$new$35(Theme.ResourcesProvider resourcesProvider, boolean z) {
+    public /* synthetic */ int opex_lambda$new$35(Theme.ResourcesProvider resourcesProvider, boolean z) {
         float alpha = LiteMode.isEnabled(0x40000) ? 0.85f : 0.76f;
         int background = Theme.getColor(z ? Theme.key_windowBackgroundGray : Theme.key_dialogBackgroundGray, resourcesProvider);
         int foreground = Theme.getColor(Theme.key_windowBackgroundWhite, resourcesProvider);
@@ -10045,21 +10045,21 @@ public static java.lang.Long Y0(org.telegram.ui.Components.ChatAttachAlert p0) {
                 : BlurredBackgroundProviderImpl.solveSrcColor(background, foreground, alpha);
     }
 
-    public /* synthetic */ int lambda$new$36(Theme.ResourcesProvider resourcesProvider, boolean z) {
+    public /* synthetic */ int opex_lambda$new$36(Theme.ResourcesProvider resourcesProvider, boolean z) {
         if (hasOverridenWebviewBackgroundColor) {
             return 0;
         }
         return z ? 0x28ffffff : -1;
     }
 
-    public /* synthetic */ int lambda$new$37(Theme.ResourcesProvider resourcesProvider, boolean z) {
+    public /* synthetic */ int opex_lambda$new$37(Theme.ResourcesProvider resourcesProvider, boolean z) {
         if (hasOverridenWebviewBackgroundColor) {
             return 0;
         }
         return z ? 0x14ffffff : -1;
     }
 
-    public /* synthetic */ int lambda$new$38(Theme.ResourcesProvider resourcesProvider, boolean z) {
+    public /* synthetic */ int opex_lambda$new$38(Theme.ResourcesProvider resourcesProvider, boolean z) {
         if (hasOverridenWebviewBackgroundColor) {
             return AndroidUtilities.computePerceivedBrightness(overridenWebviewBackgroundColor) > 0.72f
                     ? 0x20000000 : 0x40ffffff;
@@ -10067,7 +10067,7 @@ public static java.lang.Long Y0(org.telegram.ui.Components.ChatAttachAlert p0) {
         return z ? 0 : 0x20000000;
     }
 
-    public /* synthetic */ void lambda$onWriteButtonPressed$39(boolean z, int i, int i2) {
+    public /* synthetic */ void opex_lambda$onWriteButtonPressed$39(boolean z, int i, int i2) {
         AttachAlertLayout layout = currentAttachLayout;
         if (layout == photoLayout || layout == photoPreviewLayout) {
             sendPressed(z, i, 0, effectId, isCaptionAbove());
@@ -10077,15 +10077,15 @@ public static java.lang.Long Y0(org.telegram.ui.Components.ChatAttachAlert p0) {
         }
     }
 
-    public /* synthetic */ void lambda$openAttachLayoutForType$46(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
+    public /* synthetic */ void opex_lambda$openAttachLayoutForType$46(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
         ((ChatActivity) baseFragment).didSelectLocation(messageMedia, i, z, i2, j);
     }
 
-    public /* synthetic */ void lambda$showPollLayout$47(TLRPC.MessageMedia messageMedia, CharSequence charSequence, PollAttachedMediaPack pollAttachedMediaPack, ArrayList arrayList, boolean z, int i, long j) {
+    public /* synthetic */ void opex_lambda$showPollLayout$47(TLRPC.MessageMedia messageMedia, CharSequence charSequence, PollAttachedMediaPack pollAttachedMediaPack, ArrayList arrayList, boolean z, int i, long j) {
         ((ChatActivity) baseFragment).sendPoll((TLRPC.TL_messageMediaPoll) messageMedia, charSequence, pollAttachedMediaPack, arrayList, z, i, j);
     }
 
-    public /* synthetic */ void lambda$openAudioLayout$54(ArrayList arrayList, CharSequence charSequence, boolean z, int i, int i2, long j, boolean z2, long j2) {
+    public /* synthetic */ void opex_lambda$openAudioLayout$54(ArrayList arrayList, CharSequence charSequence, boolean z, int i, int i2, long j, boolean z2, long j2) {
         if (audioSelectDelegate != null) {
             audioSelectDelegate.didSelectAudio(arrayList, charSequence, z, i, i2, j, z2, j2);
         } else if (baseFragment instanceof ChatActivity) {
@@ -10095,20 +10095,20 @@ public static java.lang.Long Y0(org.telegram.ui.Components.ChatAttachAlert p0) {
         }
     }
 
-    public /* synthetic */ void lambda$init$68(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
+    public /* synthetic */ void opex_lambda$init$68(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
         ((ChatActivity) baseFragment).didSelectLocation(messageMedia, i, z, i2, 0L);
     }
 
-    public /* synthetic */ void lambda$dismiss$73(AlertDialog alertDialog, int i) {
+    public /* synthetic */ void opex_lambda$dismiss$73(AlertDialog alertDialog, int i) {
         allowPassConfirmationAlert = true;
         dismiss();
     }
 
-    public /* synthetic */ void lambda$dismiss$74(AlertDialog alertDialog, int i) {
+    public /* synthetic */ void opex_lambda$dismiss$74(AlertDialog alertDialog, int i) {
         onDismissPromptCancelled();
     }
 
-    public /* synthetic */ void lambda$dismiss$77(int i) {
+    public /* synthetic */ void opex_lambda$dismiss$77(int i) {
         containerView.invalidate();
     }
 
@@ -10116,7 +10116,7 @@ public static java.lang.Long Y0(org.telegram.ui.Components.ChatAttachAlert p0) {
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$new$16(CharSequence charSequence, Integer num, Integer num2, Boolean bool) {
+    public /* synthetic */ void opex_lambda$new$16(CharSequence charSequence, Integer num, Integer num2, Boolean bool) {
         this.commentTextView.setText(charSequence);
         this.commentTextView.setSelection(charSequence.length(), charSequence.length());
         onWriteButtonPressed();
@@ -10126,7 +10126,7 @@ public static java.lang.Long Y0(org.telegram.ui.Components.ChatAttachAlert p0) {
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$new$20(CharSequence charSequence, Integer num, Integer num2, Boolean bool) {
+    public /* synthetic */ void opex_lambda$new$20(CharSequence charSequence, Integer num, Integer num2, Boolean bool) {
         this.topCommentTextView.setText(charSequence);
         this.topCommentTextView.setSelection(charSequence.length(), charSequence.length());
         onWriteButtonPressed();
@@ -10134,14 +10134,14 @@ public static java.lang.Long Y0(org.telegram.ui.Components.ChatAttachAlert p0) {
 
 
 public static void k1(org.telegram.ui.Components.ChatAttachAlert p0, boolean p1, android.view.View p2) {
-        p0.lambda$new$3(p1, p2);
+        p0.opex_lambda$new$3(p1, p2);
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$new$3(boolean z, View view) {
+    public /* synthetic */ void opex_lambda$new$3(boolean z, View view) {
         if (this.avatarPicker != 0) {
             this.delegate.openAvatarsSearch();
             dismiss();

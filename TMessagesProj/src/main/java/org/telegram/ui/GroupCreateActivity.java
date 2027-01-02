@@ -1727,14 +1727,14 @@ public class GroupCreateActivity extends BaseFragment implements NotificationCen
         private void updateSearchResults(final ArrayList<Object> users, final ArrayList<CharSequence> names) {
             AndroidUtilities.runOnUIThread(() -> applySearchResults(users, names));
         }
-    
+
 
 public static void e(org.telegram.ui.GroupCreateActivity.GroupCreateAdapter p0, android.view.View p1) {
-        p0.lambda$onBindViewHolder$1(p1);
+        p0.opex_lambda$onBindViewHolder$1(p1);
     }
 
 
-        public /* synthetic */ void lambda$onBindViewHolder$1(View view) {
+        public /* synthetic */ void opex_lambda$onBindViewHolder$1(View view) {
             GroupCreateActivity.this.selectedPremium = null;
             GroupCreateActivity.this.selectedContacts.clear();
             GroupCreateActivity.this.spansContainer.removeAllSpans(true);
@@ -1944,7 +1944,7 @@ public static void e(org.telegram.ui.GroupCreateActivity.GroupCreateAdapter p0, 
             super.onThemeColorsChanged();
             cellDelegateThemeColors();
             updateThemeColorsExtra();
-    
+
         } catch (Exception e) {
             FileLog.e(e);
         }
@@ -2008,17 +2008,17 @@ public static void e(org.telegram.ui.GroupCreateActivity.GroupCreateAdapter p0, 
     }
 
 
-        public /* synthetic */ boolean lambda$createView$2(TextView textView, int i, KeyEvent keyEvent) {
+        public /* synthetic */ boolean opex_lambda$createView$2(TextView textView, int i, KeyEvent keyEvent) {
         return i == 6 && onDonePressed(true);
     }
 
 
 public static void u(org.telegram.ui.GroupCreateActivity p0, org.telegram.tgnet.TLRPC.User p1, org.telegram.ui.ActionBar.AlertDialog p2, int p3) {
-        p0.lambda$createView$3(p1, p2, p3);
+        p0.opex_lambda$createView$3(p1, p2, p3);
     }
 
 
-    public /* synthetic */ void lambda$createView$3(TLRPC.User user, AlertDialog alertDialog, int i) {
+    public /* synthetic */ void opex_lambda$createView$3(TLRPC.User user, AlertDialog alertDialog, int i) {
         this.delegate2.needAddBot(user);
         if (this.searchField.editText.length() > 0) {
             this.searchField.editText.setText((CharSequence) null);
@@ -2027,11 +2027,11 @@ public static void u(org.telegram.ui.GroupCreateActivity p0, org.telegram.tgnet.
 
 
 public static void r(org.telegram.ui.GroupCreateActivity p0, org.telegram.ui.Cells.CheckBoxCell[] p1, org.telegram.ui.ActionBar.AlertDialog p2, int p3) {
-        p0.lambda$onDonePressed$16(p1, p2, p3);
+        p0.opex_lambda$onDonePressed$16(p1, p2, p3);
     }
 
 
-    public /* synthetic */ void lambda$onDonePressed$16(CheckBoxCell[] checkBoxCellArr, AlertDialog alertDialog, int i) {
+    public /* synthetic */ void opex_lambda$onDonePressed$16(CheckBoxCell[] checkBoxCellArr, AlertDialog alertDialog, int i) {
         int i2 = 0;
         CheckBoxCell checkBoxCell = checkBoxCellArr[0];
         if (checkBoxCell != null && checkBoxCell.isChecked()) {
@@ -2042,14 +2042,14 @@ public static void r(org.telegram.ui.GroupCreateActivity p0, org.telegram.ui.Cel
 
 
 public static void q(org.telegram.ui.GroupCreateActivity p0, int p1) {
-        p0.lambda$showItemsAnimated$11(p1);
+        p0.opex_lambda$showItemsAnimated$11(p1);
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$showItemsAnimated$11(int i) {
+    public /* synthetic */ void opex_lambda$showItemsAnimated$11(int i) {
         AnimatorSet animatorSet = new AnimatorSet();
         int childCount = this.listView.getChildCount();
         for (int i2 = 0; i2 < childCount; i2++) {

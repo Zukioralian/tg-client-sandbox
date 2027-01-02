@@ -18,10 +18,10 @@ public final /* synthetic */ class p66 implements Runnable {
         StickersActivity stickersActivity = this.b;
         switch (b) {
             case 0:
-                stickersActivity.lambda$new$4();
+                stickersActivity.opex_lambda$new$4();
                 break;
             default:
-                stickersActivity.lambda$sendReorder$5();
+                stickersActivity.opex_lambda$sendReorder$5();
                 break;
         }
     }

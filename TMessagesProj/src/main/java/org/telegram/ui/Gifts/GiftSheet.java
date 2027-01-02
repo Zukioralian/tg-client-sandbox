@@ -3799,24 +3799,24 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
     public void onThemeColorsChanged() {
         try {
             super.onThemeColorsChanged(); // background / navigation bar: setBackgroundColorKey / fixNavigationBarKey
-    
+
         } catch (Exception e) {
             FileLog.e(e);
         }
     }
 
 
-        public static /* synthetic */ void lambda$new$3(Context context) {
+        public static /* synthetic */ void opex_lambda$new$3(Context context) {
         new ExplainStarsSheet(context).show();
     }
 
 
 public static void N0(org.telegram.ui.Gifts.GiftSheet p0) {
-        p0.lambda$updatePremiumTiers$28();
+        p0.opex_lambda$updatePremiumTiers$28();
     }
 
 
-    public /* synthetic */ void lambda$updatePremiumTiers$28() {
+    public /* synthetic */ void opex_lambda$updatePremiumTiers$28() {
         UniversalAdapter universalAdapter = this.adapter;
         if (universalAdapter != null) {
             universalAdapter.update(false);
@@ -3824,12 +3824,12 @@ public static void N0(org.telegram.ui.Gifts.GiftSheet p0) {
     }
 
 
-    public /* synthetic */ void lambda$new$2(Utilities.Callback callback, long j) {
+    public /* synthetic */ void opex_lambda$new$2(Utilities.Callback callback, long j) {
         BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
         if (safeLastFragment == null) {
             return;
         }
-        lambda$new$0();
+        opex_lambda$new$0();
         if (callback != null) {
             callback.run(Boolean.FALSE);
         }
@@ -3840,13 +3840,13 @@ public static void N0(org.telegram.ui.Gifts.GiftSheet p0) {
     }
 
 
-    public /* synthetic */ void lambda$new$18(AlertDialog alertDialog, Runnable runnable, Utilities.Callback callback, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$new$18(AlertDialog alertDialog, Runnable runnable, Utilities.Callback callback, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new dw(this, alertDialog, tLObject, runnable, callback, tL_error, (byte) 7));
     }
 
 
-    public void lambda$new$0() {
-        super.lambda$new$0();
+    public void opex_lambda$new$0() {
+        super.opex_lambda$new$0();
         NotificationCenter.getInstance(this.currentAccount).removeObserver(this, NotificationCenter.billingProductDetailsUpdated);
         NotificationCenter.getInstance(this.currentAccount).removeObserver(this, NotificationCenter.starGiftsLoaded);
         NotificationCenter.getInstance(this.currentAccount).removeObserver(this, NotificationCenter.userInfoDidLoad);
@@ -3856,11 +3856,11 @@ public static void N0(org.telegram.ui.Gifts.GiftSheet p0) {
 
 
 public static void J0(org.telegram.ui.Gifts.GiftSheet p0, org.telegram.ui.Stars.StarsController.GiftsList p1, long p2, org.telegram.messenger.Utilities.Callback p3, android.content.Context p4) {
-        p0.lambda$new$4(p1, p2, p3, p4);
+        p0.opex_lambda$new$4(p1, p2, p3, p4);
     }
 
 
-    public /* synthetic */ void lambda$new$4(StarsController.GiftsList giftsList, long j, Utilities.Callback callback, Context context) {
+    public /* synthetic */ void opex_lambda$new$4(StarsController.GiftsList giftsList, long j, Utilities.Callback callback, Context context) {
         TL_stars.StarGift starGift;
         TLRPC.Document document;
         int i = 0;
@@ -3909,14 +3909,14 @@ public static void J0(org.telegram.ui.Gifts.GiftSheet p0, org.telegram.ui.Stars.
 
 
 public static void r0(org.telegram.ui.Gifts.GiftSheet p0, android.content.Context p1, int p2, org.telegram.tgnet.tl.TL_stars.StarGift p3, org.telegram.messenger.Utilities.Callback p4) {
-        p0.lambda$new$15(p1, p2, p3, p4);
+        p0.opex_lambda$new$15(p1, p2, p3, p4);
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ boolean lambda$fillItems$31(TL_stars.StarGift starGift) {
+    public /* synthetic */ boolean opex_lambda$fillItems$31(TL_stars.StarGift starGift) {
         boolean z;
         if (starGift instanceof TL_stars.TL_starGiftUnique) {
             z = this.userSettings.disallow_unique_stargifts;
@@ -3933,14 +3933,14 @@ public static void r0(org.telegram.ui.Gifts.GiftSheet p0, android.content.Contex
 
 
 public static void K0(org.telegram.ui.Gifts.GiftSheet p0, org.telegram.messenger.browser.Browser.Progress p1, org.telegram.messenger.Utilities.Callback p2, org.telegram.ui.Stars.StarGiftSheet p3, org.telegram.tgnet.TLRPC.TL_error p4) {
-        p0.lambda$new$9(p1, p2, p3, p4);
+        p0.opex_lambda$new$9(p1, p2, p3, p4);
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$new$9(Browser.Progress progress, Utilities.Callback callback, StarGiftSheet starGiftSheet, TLRPC.TL_error tLRPC$TL_error) {
+    public /* synthetic */ void opex_lambda$new$9(Browser.Progress progress, Utilities.Callback callback, StarGiftSheet starGiftSheet, TLRPC.TL_error tLRPC$TL_error) {
         progress.end();
         if (callback != null) {
             callback.run(Boolean.FALSE);
@@ -3957,7 +3957,7 @@ public static void K0(org.telegram.ui.Gifts.GiftSheet p0, org.telegram.messenger
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$new$15(Context context, int i, TL_stars.StarGift starGift, Utilities.Callback callback) {
+    public /* synthetic */ void opex_lambda$new$15(Context context, int i, TL_stars.StarGift starGift, Utilities.Callback callback) {
         boolean z;
         Context context2;
         int i2;
@@ -4000,7 +4000,7 @@ public static void K0(org.telegram.ui.Gifts.GiftSheet p0, org.telegram.messenger
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$new$10(StarGiftSheet starGiftSheet, long j, Utilities.Callback callback, Browser.Progress progress) {
+    public /* synthetic */ void opex_lambda$new$10(StarGiftSheet starGiftSheet, long j, Utilities.Callback callback, Browser.Progress progress) {
         progress.init();
         starGiftSheet.doTransfer(j, new sc0(this, progress, callback, starGiftSheet, (byte) 8));
     }

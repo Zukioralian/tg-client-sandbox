@@ -37,7 +37,7 @@ public final /* synthetic */ class ec2 implements RequestDelegate {
                 AndroidUtilities.runOnUIThread(new rk0((x46) obj, this.c, tLObject, this.b, (byte) 11));
                 break;
             default:
-                ((VoIPService) obj).lambda$startGroupCall$32(i, z, tLObject, tL_error);
+                ((VoIPService) obj).opex_lambda$startGroupCall$32(i, z, tLObject, tL_error);
                 break;
         }
     }

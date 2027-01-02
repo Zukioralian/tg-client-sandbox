@@ -28,10 +28,10 @@ public final /* synthetic */ class l13 implements RequestDelegate {
         LoginActivity.LoginActivityEmailCodeView loginActivityEmailCodeView = this.b;
         switch (b) {
             case 0:
-                loginActivityEmailCodeView.lambda$requestEmailReset$13(bundle, tL_auth_resetLoginEmail, tLObject, tL_error);
+                loginActivityEmailCodeView.opex_lambda$requestEmailReset$13(bundle, tL_auth_resetLoginEmail, tLObject, tL_error);
                 break;
             default:
-                loginActivityEmailCodeView.lambda$new$5(bundle, tL_auth_resetLoginEmail, tLObject, tL_error);
+                loginActivityEmailCodeView.opex_lambda$new$5(bundle, tL_auth_resetLoginEmail, tLObject, tL_error);
                 break;
         }
     }

@@ -32,7 +32,7 @@ public final /* synthetic */ class n10 implements DialogInterface.OnCancelListen
                 BotShareSheet.u0((HttpGetFileTask) obj, dialogInterface);
                 break;
             case 1:
-                ((ChatActivity) obj).lambda$new$1(dialogInterface);
+                ((ChatActivity) obj).opex_lambda$new$1(dialogInterface);
                 break;
             case 2:
                 ChatAttachAlert.P((ChatAttachAlert) obj, dialogInterface);
@@ -44,10 +44,10 @@ public final /* synthetic */ class n10 implements DialogInterface.OnCancelListen
                 ChatAttachAlertPollLayout.i((ChatAttachAlertPollLayout) obj, dialogInterface);
                 break;
             case 5:
-                ((ChatEditActivity) obj).lambda$processDone$68(dialogInterface);
+                ((ChatEditActivity) obj).opex_lambda$processDone$68(dialogInterface);
                 break;
             case 6:
-                ((ChatLinkActivity) obj).lambda$showLinkAlert$7(dialogInterface);
+                ((ChatLinkActivity) obj).opex_lambda$showLinkAlert$7(dialogInterface);
                 break;
             case 7:
                 throw new UnsupportedOperationException();
@@ -55,7 +55,7 @@ public final /* synthetic */ class n10 implements DialogInterface.OnCancelListen
                 CropView.b((CropView) obj, dialogInterface);
                 break;
             case 9:
-                ((LinkManager) obj).lambda$init$32(dialogInterface);
+                ((LinkManager) obj).opex_lambda$init$32(dialogInterface);
                 break;
             case 10:
                 ((CancellationTokenSource) obj).cancel();

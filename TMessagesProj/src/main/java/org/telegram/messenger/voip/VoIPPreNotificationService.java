@@ -615,7 +615,7 @@ public class VoIPPreNotificationService { // } extends Service implements AudioM
 
 
 
-    public static /* synthetic */ void lambda$decline$4(int i, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public static /* synthetic */ void opex_lambda$decline$4(int i, TLObject tLObject, TLRPC.TL_error tL_error) {
         if (tL_error != null) {
             if (BuildVars.LOGS_ENABLED) {
                 FileLog.e("(VoIPPreNotification) error on phone.discardCall: " + tL_error);
@@ -624,7 +624,7 @@ public class VoIPPreNotificationService { // } extends Service implements AudioM
             return;
         }
         if (tLObject instanceof TLRPC.TL_updates) {
-            MessagesController.getInstance(i).lambda$processUpdates$396((TLRPC.TL_updates) tLObject, false);
+            MessagesController.getInstance(i).opex_lambda$processUpdates$396((TLRPC.TL_updates) tLObject, false);
         }
         if (BuildVars.LOGS_ENABLED) {
             FileLog.d("(VoIPPreNotification) phone.discardCall " + tLObject);

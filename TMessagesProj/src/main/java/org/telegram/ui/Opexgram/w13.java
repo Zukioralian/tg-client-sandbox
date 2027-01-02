@@ -21,13 +21,13 @@ public final /* synthetic */ class w13 implements RequestDelegate {
         LoginActivity.LoginActivityPasswordView loginActivityPasswordView = this.b;
         switch (b) {
             case 0:
-                loginActivityPasswordView.lambda$onNextPressed$8(tLObject, tL_error);
+                loginActivityPasswordView.opex_lambda$onNextPressed$8(tLObject, tL_error);
                 break;
             case 1:
-                loginActivityPasswordView.lambda$new$4(tLObject, tL_error);
+                loginActivityPasswordView.opex_lambda$new$4(tLObject, tL_error);
                 break;
             default:
-                loginActivityPasswordView.lambda$onNextPressed$11(tLObject, tL_error);
+                loginActivityPasswordView.opex_lambda$onNextPressed$11(tLObject, tL_error);
                 break;
         }
     }

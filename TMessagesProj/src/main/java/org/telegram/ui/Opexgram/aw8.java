@@ -5,6 +5,7 @@ import java.nio.MappedByteBuffer;
 
 public abstract class aw8 {
     public static xu3 a(MappedByteBuffer mappedByteBuffer) {
+        try {
         long j;
         ByteBuffer duplicate = mappedByteBuffer.duplicate();
         duplicate.order(ByteOrder.BIG_ENDIAN);
@@ -54,5 +55,7 @@ public abstract class aw8 {
         }
         cn1.f("Cannot read metadata.");
         return null;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 }

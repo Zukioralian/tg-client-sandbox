@@ -37,13 +37,13 @@ public final /* synthetic */ class xb0 implements Runnable {
         Context context = this.b;
         switch (b) {
             case 0:
-                ChannelAffiliateProgramsFragment.lambda$showConnectAffiliateAlert$9(context);
+                ChannelAffiliateProgramsFragment.opex_lambda$showConnectAffiliateAlert$9(context);
                 break;
             case 1:
                 DialogsActivity.g1(context);
                 break;
             case 2:
-                GiftSheet.lambda$new$3(context);
+                GiftSheet.opex_lambda$new$3(context);
                 break;
             case 3:
                 GroupCallPipAlertView.e(context);
@@ -82,28 +82,28 @@ public final /* synthetic */ class xb0 implements Runnable {
                 ReportBottomSheet.A0(context);
                 break;
             case 15:
-                StarsIntroActivity.lambda$createView$2(context);
+                StarsIntroActivity.opex_lambda$createView$2(context);
                 break;
             case PeerConnectionFactory.Options.ADAPTER_TYPE_LOOPBACK /* 16 */:
-                StarsIntroActivity.lambda$showTransactionSheet$66(context);
+                StarsIntroActivity.opex_lambda$showTransactionSheet$66(context);
                 break;
             case 17:
-                StarsIntroActivity.lambda$showBoostsSheet$89(context);
+                StarsIntroActivity.opex_lambda$showBoostsSheet$89(context);
                 break;
             case 18:
-                StarsIntroActivity.lambda$showMediaPriceSheet$93(context);
+                StarsIntroActivity.opex_lambda$showMediaPriceSheet$93(context);
                 break;
             case 19:
-                StarsIntroActivity.lambda$showSubscriptionSheet$69(context);
+                StarsIntroActivity.opex_lambda$showSubscriptionSheet$69(context);
                 break;
             case 20:
-                StarsIntroActivity.lambda$openStarsChannelInviteSheet$25(context);
+                StarsIntroActivity.opex_lambda$openStarsChannelInviteSheet$25(context);
                 break;
             case 21:
-                StarsIntroActivity.lambda$openConfirmPurchaseSheet$19(context);
+                StarsIntroActivity.opex_lambda$openConfirmPurchaseSheet$19(context);
                 break;
             case 22:
-                StarsReactionsSheet.lambda$new$10(context);
+                StarsReactionsSheet.opex_lambda$new$10(context);
                 break;
             case 23:
                 StickerSetBulletinLayout.g(context);
@@ -112,13 +112,13 @@ public final /* synthetic */ class xb0 implements Runnable {
                 StickerSetBulletinLayout.f(context);
                 break;
             case 25:
-                TONIntroActivity.lambda$createView$1(context);
+                TONIntroActivity.opex_lambda$createView$1(context);
                 break;
             case 26:
-                WalletActivity.lambda$createView$28(context);
+                WalletActivity.opex_lambda$createView$28(context);
                 break;
             case 27:
-                WalletActivity.lambda$openWalletHowItWorksAlert$54(context);
+                WalletActivity.opex_lambda$openWalletHowItWorksAlert$54(context);
                 break;
             default:
                 WebAppDisclaimerAlert.e(context);

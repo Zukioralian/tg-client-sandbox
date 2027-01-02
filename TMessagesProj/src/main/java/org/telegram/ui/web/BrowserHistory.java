@@ -173,16 +173,16 @@ public static void a() {
 
 
 public static void c() {
-        org.telegram.ui.web.BrowserHistory.lambda$saveHistory$2();
+        org.telegram.ui.web.BrowserHistory.opex_lambda$saveHistory$2();
     }
 
 
 public static void b() {
-        org.telegram.ui.web.BrowserHistory.lambda$preloadHistory$1();
+        org.telegram.ui.web.BrowserHistory.opex_lambda$preloadHistory$1();
     }
 
 
-    public static /* synthetic */ void lambda$preloadHistory$1() {
+    public static /* synthetic */ void opex_lambda$preloadHistory$1() {
         ArrayList<Entry> arrayList = new ArrayList<>();
         LongSparseArray<Entry> longSparseArray = new LongSparseArray<>();
         try {
@@ -204,7 +204,7 @@ public static void b() {
     }
 
 
-    public static /* synthetic */ void lambda$saveHistory$2() {
+    public static /* synthetic */ void opex_lambda$saveHistory$2() {
         try {
             File historyFile = getHistoryFile();
             if (!historyFile.exists()) {

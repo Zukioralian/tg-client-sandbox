@@ -21,13 +21,13 @@ public final /* synthetic */ class b03 implements Runnable {
         LocationController locationController = this.b;
         switch (b) {
             case 0:
-                locationController.lambda$removeSharingLocation$20(sharingLocationInfo);
+                locationController.opex_lambda$removeSharingLocation$20(sharingLocationInfo);
                 break;
             case 1:
-                locationController.lambda$broadcastLastKnownLocation$6(sharingLocationInfo);
+                locationController.opex_lambda$broadcastLastKnownLocation$6(sharingLocationInfo);
                 break;
             default:
-                locationController.lambda$update$8(sharingLocationInfo);
+                locationController.opex_lambda$update$8(sharingLocationInfo);
                 break;
         }
     }

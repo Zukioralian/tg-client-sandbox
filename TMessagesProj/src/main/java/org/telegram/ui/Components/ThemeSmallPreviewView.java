@@ -828,13 +828,13 @@ public class ThemeSmallPreviewView extends FrameLayout implements NotificationCe
     }
 
 
-    public /* synthetic */ void lambda$playEmojiAnimation$5() {
+    public /* synthetic */ void opex_lambda$playEmojiAnimation$5() {
         this.animationCancelRunnable = null;
         this.backupImageView.animate().scaleX(1.0f).scaleY(1.0f).setDuration(150L).setInterpolator(CubicBezierInterpolator.DEFAULT).start();
     }
 
 
-        public /* synthetic */ void lambda$setItem$2(ChatThemeBottomSheet.ChatThemeItem chatThemeItem, int i, Bitmap bitmap) {
+        public /* synthetic */ void opex_lambda$setItem$2(ChatThemeBottomSheet.ChatThemeItem chatThemeItem, int i, Bitmap bitmap) {
         Drawable drawable = chatThemeItem.previewDrawable;
         if (drawable instanceof MotionBackgroundDrawable) {
             MotionBackgroundDrawable motionBackgroundDrawable = (MotionBackgroundDrawable) drawable;
@@ -846,16 +846,16 @@ public class ThemeSmallPreviewView extends FrameLayout implements NotificationCe
 
 
 public static void f(org.telegram.ui.Components.ThemeSmallPreviewView p0, org.telegram.ui.Components.ChatThemeBottomSheet.ChatThemeItem p1, int p2) {
-        p0.lambda$setItem$3(p1, p2);
+        p0.opex_lambda$setItem$3(p1, p2);
     }
 
 
-    public /* synthetic */ void lambda$setItem$3(ChatThemeBottomSheet.ChatThemeItem chatThemeItem, int i) {
+    public /* synthetic */ void opex_lambda$setItem$3(ChatThemeBottomSheet.ChatThemeItem chatThemeItem, int i) {
         AndroidUtilities.runOnUIThread(new x65((Object) this, (Object) chatThemeItem, i, (Object) SvgHelper.getBitmap(R.raw.default_pattern, AndroidUtilities.dp(120.0f), AndroidUtilities.dp(140.0f), -16777216, AndroidUtilities.density), (byte) 17));
     }
 
 
-    public /* synthetic */ void lambda$setItem$1(ChatThemeBottomSheet.ChatThemeItem chatThemeItem, TLRPC.WallPaper wallPaper, ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
+    public /* synthetic */ void opex_lambda$setItem$1(ChatThemeBottomSheet.ChatThemeItem chatThemeItem, TLRPC.WallPaper wallPaper, ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
         Bitmap bitmap;
         ImageReceiver.BitmapHolder bitmapSafe = imageReceiver.getBitmapSafe();
         if (!z || bitmapSafe == null || (bitmap = bitmapSafe.bitmap) == null) {
@@ -873,11 +873,11 @@ public static void f(org.telegram.ui.Components.ThemeSmallPreviewView p0, org.te
 
 
 public static void b(org.telegram.ui.Components.ThemeSmallPreviewView p0, long p1, org.telegram.ui.Components.ChatThemeBottomSheet.ChatThemeItem p2, int p3, android.util.Pair p4) {
-        p0.lambda$setItem$0(p1, p2, p3, p4);
+        p0.opex_lambda$setItem$0(p1, p2, p3, p4);
     }
 
 
-    public /* synthetic */ void lambda$setItem$0(long j, ChatThemeBottomSheet.ChatThemeItem chatThemeItem, int i, Pair pair) {
+    public /* synthetic */ void opex_lambda$setItem$0(long j, ChatThemeBottomSheet.ChatThemeItem chatThemeItem, int i, Pair pair) {
         if (pair == null || ((Long) pair.first).longValue() != j) {
             return;
         }

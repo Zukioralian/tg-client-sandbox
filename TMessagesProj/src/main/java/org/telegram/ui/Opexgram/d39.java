@@ -70,6 +70,7 @@ public abstract class d39 {
     }
 
     public static File c(Context context) {
+        try {
         File cacheDir = context.getCacheDir();
         if (cacheDir == null) {
             return null;
@@ -82,10 +83,13 @@ public abstract class d39 {
             }
         }
         return null;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public static MappedByteBuffer d(Context context, Uri uri) {
-        ParcelFileDescriptor openFileDescriptor;
+        try {
+        ParcelFileDescriptor openFileDescriptor = null;
         try {
             openFileDescriptor = context.getContentResolver().openFileDescriptor(uri, "r", null);
         } catch (IOException unused) {
@@ -109,5 +113,7 @@ public abstract class d39 {
             }
         } finally {
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 }

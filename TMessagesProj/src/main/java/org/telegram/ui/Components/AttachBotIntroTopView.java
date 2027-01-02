@@ -102,11 +102,11 @@ public class AttachBotIntroTopView extends View {
 
 
 public static void b(org.telegram.ui.Components.AttachBotIntroTopView p0, android.animation.ValueAnimator p1) {
-        p0.lambda$new$0(p1);
+        p0.opex_lambda$new$0(p1);
     }
 
 
-    public /* synthetic */ void lambda$new$0(ValueAnimator valueAnimator) {
+    public /* synthetic */ void opex_lambda$new$0(ValueAnimator valueAnimator) {
         this.imageReceiver.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
         invalidate();
     }

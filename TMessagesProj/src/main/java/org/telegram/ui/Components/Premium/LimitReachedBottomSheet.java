@@ -3074,7 +3074,7 @@ public class LimitReachedBottomSheet extends BottomSheetWithRecyclerListView imp
     }
 
 
-        public /* synthetic */ void lambda$onViewCreated$5(View view, int i) {
+        public /* synthetic */ void opex_lambda$onViewCreated$5(View view, int i) {
         int i2;
         if (view instanceof AdminedChannelCell) {
             AdminedChannelCell adminedChannelCell = (AdminedChannelCell) view;
@@ -3116,11 +3116,11 @@ public class LimitReachedBottomSheet extends BottomSheetWithRecyclerListView imp
 
 
 public static void F0(org.telegram.ui.Components.Premium.LimitReachedBottomSheet p0, android.content.Context p1, android.view.View p2) {
-        p0.lambda$onViewCreated$12(p1, p2);
+        p0.opex_lambda$onViewCreated$12(p1, p2);
     }
 
 
-    public void lambda$onViewCreated$12(Context context, View view) {
+    public void opex_lambda$onViewCreated$12(Context context, View view) {
         int i = this.type;
         if (i == 11 || i == 34) {
             return;
@@ -3129,11 +3129,11 @@ public static void F0(org.telegram.ui.Components.Premium.LimitReachedBottomSheet
             int i2 = this.type;
             if (i2 == 18 || i2 == 20 || i2 == 24 || i2 == 25 || i2 == 26 || i2 == 29 || i2 == 22 || i2 == 23 || i2 == 21 || i2 == 27 || i2 == 28 || i2 == 30 || i2 == 35) {
                 AndroidUtilities.addToClipboard(getBoostLink());
-                lambda$new$0();
+                opex_lambda$new$0();
                 return;
             }
             if (UserConfig.getInstance(this.currentAccount).isPremium() || MessagesController.getInstance(this.currentAccount).premiumFeaturesBlocked() || this.isVeryLargeFile) {
-                lambda$new$0();
+                opex_lambda$new$0();
                 return;
             }
             BaseFragment baseFragment = this.parentFragment;
@@ -3146,7 +3146,7 @@ public static void F0(org.telegram.ui.Components.Premium.LimitReachedBottomSheet
                 if (runnable != null) {
                     runnable.run();
                 }
-                lambda$new$0();
+                opex_lambda$new$0();
                 return;
             }
             return;
@@ -3161,7 +3161,7 @@ public static void F0(org.telegram.ui.Components.Premium.LimitReachedBottomSheet
             AlertDialog.Builder builder = new AlertDialog.Builder(context, this.resourcesProvider);
             builder.setTitle(LocaleController.getString(R.string.PremiumNeeded));
             builder.setMessage(AndroidUtilities.replaceTags(LocaleController.getString(isGroup() ? R.string.PremiumNeededForBoostingGroup : R.string.PremiumNeededForBoosting)));
-            builder.setPositiveButton(LocaleController.getString(R.string.CheckPhoneNumberYes), (dialog, which) -> lambda$onViewCreated$7(dialog, which));
+            builder.setPositiveButton(LocaleController.getString(R.string.CheckPhoneNumberYes), (dialog, which) -> opex_lambda$onViewCreated$7(dialog, which));
             builder.setNegativeButton(LocaleController.getString(R.string.Cancel), new bq2((byte) 6));
             builder.show();
             return;
@@ -3234,29 +3234,29 @@ public static void F0(org.telegram.ui.Components.Premium.LimitReachedBottomSheet
         AlertDialog.Builder builder2 = new AlertDialog.Builder(context);
         builder2.setView(frameLayout2);
         textView.setText(AndroidUtilities.replaceTags(LocaleController.formatString("ReplaceBoostChannelDescription", R.string.ReplaceBoostChannelDescription, chat.title, chat2.title)));
-        builder2.setPositiveButton(LocaleController.getString(R.string.Replace), (dialog, which) -> lambda$onViewCreated$10(dialog, which));
+        builder2.setPositiveButton(LocaleController.getString(R.string.Replace), (dialog, which) -> opex_lambda$onViewCreated$10(dialog, which));
         builder2.setNegativeButton(LocaleController.getString(R.string.Cancel), new bq2((byte) 7));
         builder2.show();
     }
 
-    public void lambda$onViewCreated$7(AlertDialog alertDialog, int i) {
+    public void opex_lambda$onViewCreated$7(AlertDialog alertDialog, int i) {
         this.parentFragment.presentFragment(new PremiumPreviewFragment(null));
-        lambda$new$0();
+        opex_lambda$new$0();
         alertDialog.dismiss();
     }
 
-    public void lambda$onViewCreated$10(AlertDialog alertDialog, int i) {
+    public void opex_lambda$onViewCreated$10(AlertDialog alertDialog, int i) {
         alertDialog.dismiss();
         boostChannel();
     }
 
 
 public static void y0(org.telegram.ui.Components.Premium.LimitReachedBottomSheet p0, java.util.ArrayList p1, int p2, org.telegram.tgnet.TLRPC.TL_messages_inactiveChats p3) {
-        p0.lambda$loadInactiveChannels$26(p1, p2, p3);
+        p0.opex_lambda$loadInactiveChannels$26(p1, p2, p3);
     }
 
 
-    public /* synthetic */ void lambda$loadInactiveChannels$26(ArrayList arrayList, int i, TLRPC.TL_messages_inactiveChats tL_messages_inactiveChats) {
+    public /* synthetic */ void opex_lambda$loadInactiveChannels$26(ArrayList arrayList, int i, TLRPC.TL_messages_inactiveChats tL_messages_inactiveChats) {
         int i2;
         this.inactiveChatsSignatures.clear();
         this.inactiveChats.clear();
@@ -3297,21 +3297,21 @@ public static void y0(org.telegram.ui.Components.Premium.LimitReachedBottomSheet
 
 
 public static void r0(org.telegram.ui.Components.Premium.LimitReachedBottomSheet p0, org.telegram.ui.Components.Loadable p1) {
-        p0.lambda$boostChannel$18(p1);
+        p0.opex_lambda$boostChannel$18(p1);
     }
 
 
 public static void w0(org.telegram.ui.Components.Premium.LimitReachedBottomSheet p0, org.telegram.tgnet.TLObject p1) {
-        p0.lambda$loadAdminedChannels$22(p1);
+        p0.opex_lambda$loadAdminedChannels$22(p1);
     }
 
 
-    public /* synthetic */ void lambda$boostChannel$18(Loadable loadable) {
+    public /* synthetic */ void opex_lambda$boostChannel$18(Loadable loadable) {
         boostChannel(loadable, true);
     }
 
 
-    public /* synthetic */ void lambda$loadAdminedChannels$22(TLObject tLObject) {
+    public /* synthetic */ void opex_lambda$loadAdminedChannels$22(TLObject tLObject) {
         int i;
         this.loadingAdminedChannels = false;
         if (tLObject != null) {

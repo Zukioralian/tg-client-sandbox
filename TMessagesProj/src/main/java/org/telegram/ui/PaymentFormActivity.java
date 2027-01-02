@@ -3504,7 +3504,7 @@ public class PaymentFormActivity extends BaseFragment implements NotificationCen
         }
     }
 
-    public void lambda$sendSavePassword$47(boolean clear, String email, TLObject response, TLRPC.TL_error error) {
+    public void opex_lambda$sendSavePassword$47(boolean clear, String email, TLObject response, TLRPC.TL_error error) {
         AndroidUtilities.runOnUIThread(new my(email, response, error, this, clear));
     }
 
@@ -5042,21 +5042,21 @@ public class PaymentFormActivity extends BaseFragment implements NotificationCen
 
 
 public static void B0(org.telegram.ui.PaymentFormActivity p0, org.telegram.tgnet.TLRPC.TL_payments_sendPaymentForm p1, org.telegram.tgnet.TLObject p2, org.telegram.tgnet.TLRPC.TL_error p3) {
-        p0.lambda$sendData$69(p1, p2, p3);
+        p0.opex_lambda$sendData$69(p1, p2, p3);
     }
 
 
 public static void w0(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL_error p1, org.telegram.tgnet.tl.TL_account.getTmpPassword p2, org.telegram.ui.PaymentFormActivity p3) {
-        p3.lambda$checkPassword$71(p2, p0, p1);
+        p3.opex_lambda$checkPassword$71(p2, p0, p1);
     }
 
 
 public static void j0(org.telegram.ui.PaymentFormActivity p0, org.telegram.tgnet.TLObject p1, org.telegram.tgnet.TLObject p2, org.telegram.tgnet.TLRPC.TL_error p3) {
-        p0.lambda$sendForm$55(p1, p2, p3);
+        p0.opex_lambda$sendForm$55(p1, p2, p3);
     }
 
 
-    public /* synthetic */ void lambda$sendData$69(TLRPC.TL_payments_sendPaymentForm tL_payments_sendPaymentForm, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$sendData$69(TLRPC.TL_payments_sendPaymentForm tL_payments_sendPaymentForm, TLObject tLObject, TLRPC.TL_error tL_error) {
         if (tLObject == null) {
             Utilities.CallbackReturn<TLRPC.TL_error, Boolean> callbackReturn = this.customErrorReceiver;
             if (callbackReturn == null || !callbackReturn.run(tL_error).booleanValue()) {
@@ -5098,17 +5098,17 @@ public static void j0(org.telegram.ui.PaymentFormActivity p0, org.telegram.tgnet
                 i++;
             }
         }
-        getMessagesController().lambda$processUpdates$396(updates, false);
+        getMessagesController().opex_lambda$processUpdates$396(updates, false);
         AndroidUtilities.runOnUIThread(new os4(this, messageArr, (byte) 7));
     }
 
 
-    public /* synthetic */ void lambda$checkPassword$71(TL_account.getTmpPassword gettmppassword, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$checkPassword$71(TL_account.getTmpPassword gettmppassword, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new oh4((Object) this, (Object) tLObject, (Object) tL_error, (Object) gettmppassword, (byte) 5));
     }
 
 
-    public /* synthetic */ void lambda$sendForm$55(TLObject tLObject, TLObject tLObject2, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$sendForm$55(TLObject tLObject, TLObject tLObject2, TLRPC.TL_error tL_error) {
         if (tLObject2 instanceof TLRPC.TL_payments_validatedRequestedInfo) {
             AndroidUtilities.runOnUIThread(new os4(this, (TLRPC.TL_payments_validatedRequestedInfo) tLObject2, (byte) 6));
         } else {
@@ -5119,13 +5119,13 @@ public static void j0(org.telegram.ui.PaymentFormActivity p0, org.telegram.tgnet
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$sendForm$52(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public static /* synthetic */ void opex_lambda$sendForm$52(TLObject tLObject, TLRPC.TL_error tL_error) {
     }
 
 
 
 
-        public /* synthetic */ void lambda$sendData$64(Bulletin bulletin, boolean z, TLRPC.Message message, View view) {
+        public /* synthetic */ void opex_lambda$sendData$64(Bulletin bulletin, boolean z, TLRPC.Message message, View view) {
         bulletin.hide();
         if (z) {
             BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
@@ -5146,11 +5146,11 @@ public static void j0(org.telegram.ui.PaymentFormActivity p0, org.telegram.tgnet
         if (MessageObject.getPeerId(message.peer_id) != owner.botUser.id || !(message.action instanceof TLRPC.TL_messageActionPaymentSent)) {
             return false;
         }
-        AndroidUtilities.runOnUIThread(() -> owner.lambda$sendData$65(layout, activity, message));
+        AndroidUtilities.runOnUIThread(() -> owner.opex_lambda$sendData$65(layout, activity, message));
         return true;
     }
 
-    public /* synthetic */ void lambda$sendData$65(INavigationLayout iNavigationLayout, Activity activity, TLRPC.Message message) {
+    public /* synthetic */ void opex_lambda$sendData$65(INavigationLayout iNavigationLayout, Activity activity, TLRPC.Message message) {
         boolean z;
         boolean z2;
         String str;
@@ -5220,7 +5220,7 @@ public static void j0(org.telegram.ui.PaymentFormActivity p0, org.telegram.tgnet
     }
 
 
-        public /* synthetic */ void lambda$checkPassword$73(TLRPC.TL_error tL_error, TLObject tLObject, String str, TL_account.getPassword getpassword) {
+        public /* synthetic */ void opex_lambda$checkPassword$73(TLRPC.TL_error tL_error, TLObject tLObject, String str, TL_account.getPassword getpassword) {
         if (tL_error != null) {
             AlertsCreator.processError(this.currentAccount, tL_error, this, getpassword, new Object[0]);
             showEditDoneProgress(true, false);
@@ -5239,7 +5239,7 @@ public static void j0(org.telegram.ui.PaymentFormActivity p0, org.telegram.tgnet
     }
 
 
-        public /* synthetic */ void lambda$sendSavedForm$51(Runnable runnable, TLObject tLObject, TLObject tLObject2, TLRPC.TL_error tL_error) {
+        public /* synthetic */ void opex_lambda$sendSavedForm$51(Runnable runnable, TLObject tLObject, TLObject tLObject2, TLRPC.TL_error tL_error) {
         if (tLObject2 instanceof TLRPC.TL_payments_validatedRequestedInfo) {
             AndroidUtilities.runOnUIThread(new b04((Object) this, tLObject2, (Object) runnable, (byte) 26));
         } else {
@@ -5248,7 +5248,7 @@ public static void j0(org.telegram.ui.PaymentFormActivity p0, org.telegram.tgnet
     }
 
 
-        public /* synthetic */ void lambda$checkPassword$70(TLObject tLObject, TLRPC.TL_error tL_error, TL_account.getTmpPassword gettmppassword) {
+        public /* synthetic */ void opex_lambda$checkPassword$70(TLObject tLObject, TLRPC.TL_error tL_error, TL_account.getTmpPassword gettmppassword) {
         showEditDoneProgress(true, false);
         setDonePressed(false);
         if (tLObject != null) {
@@ -5271,7 +5271,7 @@ public static void j0(org.telegram.ui.PaymentFormActivity p0, org.telegram.tgnet
     }
 
 
-        public /* synthetic */ void lambda$createView$23(java.lang.String r23, android.view.View r24) {
+        public /* synthetic */ void opex_lambda$createView$23(java.lang.String r23, android.view.View r24) {
         /*
             Method dump skipped, instructions count: 516
             To view this dump add '--comments-level debug' option
@@ -5280,7 +5280,7 @@ public static void j0(org.telegram.ui.PaymentFormActivity p0, org.telegram.tgnet
     }
 
 
-        public /* synthetic */ void lambda$sendData$59(Bulletin bulletin, boolean z, TLRPC.Message[] messageArr, View view) {
+        public /* synthetic */ void opex_lambda$sendData$59(Bulletin bulletin, boolean z, TLRPC.Message[] messageArr, View view) {
         bulletin.hide();
         byte b = 0;
         if (z) {
@@ -5298,12 +5298,12 @@ public static void j0(org.telegram.ui.PaymentFormActivity p0, org.telegram.tgnet
     }
 
 
-        public /* synthetic */ void lambda$checkPassword$74(String str, TL_account.getPassword getpassword, TLObject tLObject, TLRPC.TL_error tL_error) {
+        public /* synthetic */ void opex_lambda$checkPassword$74(String str, TL_account.getPassword getpassword, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new o13((NotificationCenter.NotificationCenterDelegate) this, tL_error, (Object) tLObject, (Object) str, (Object) getpassword, (byte) 21));
     }
 
 
-        public /* synthetic */ void lambda$sendSavePassword$41(TLRPC.TL_error tL_error) {
+        public /* synthetic */ void opex_lambda$sendSavePassword$41(TLRPC.TL_error tL_error) {
         showEditDoneProgress(true, false);
         if (tL_error == null) {
             if (getParentActivity() == null) {
@@ -5329,7 +5329,7 @@ public static void j0(org.telegram.ui.PaymentFormActivity p0, org.telegram.tgnet
     }
 
 
-        public /* synthetic */ void lambda$sendData$60(TLRPC.Message[] messageArr) {
+        public /* synthetic */ void opex_lambda$sendData$60(TLRPC.Message[] messageArr) {
         TLRPC.InputInvoice inputInvoice;
         boolean z;
         String str;
@@ -5407,7 +5407,7 @@ public static void j0(org.telegram.ui.PaymentFormActivity p0, org.telegram.tgnet
     }
 
 
-        public /* synthetic */ void lambda$loadPasswordInfo$34(TLRPC.TL_error tL_error, TLObject tLObject) {
+        public /* synthetic */ void opex_lambda$loadPasswordInfo$34(TLRPC.TL_error tL_error, TLObject tLObject) {
         this.loadingPasswordInfo = false;
         if (tL_error == null) {
             TL_account.Password password = (TL_account.Password) tLObject;
@@ -5439,7 +5439,7 @@ public static void j0(org.telegram.ui.PaymentFormActivity p0, org.telegram.tgnet
     }
 
 
-        public /* synthetic */ void lambda$sendData$67(TLObject tLObject) {
+        public /* synthetic */ void opex_lambda$sendData$67(TLObject tLObject) {
         Utilities.Callback<TLRPC.payments_PaymentResult> callback = this.customAnyResultReceiver;
         if (callback != null) {
             callback.run((TLRPC.TL_payments_paymentVerificationNeeded) tLObject);
@@ -5477,13 +5477,13 @@ public static void j0(org.telegram.ui.PaymentFormActivity p0, org.telegram.tgnet
     }
 
 
-        public /* synthetic */ void lambda$createView$21(View view) {
+        public /* synthetic */ void opex_lambda$createView$21(View view) {
         setDonePressed(false);
         view.callOnClick();
     }
 
 
-        public /* synthetic */ void lambda$sendForm$54(TLRPC.TL_error tL_error, TLObject tLObject) {
+        public /* synthetic */ void opex_lambda$sendForm$54(TLRPC.TL_error tL_error, TLObject tLObject) {
         setDonePressed(false);
         showEditDoneProgress(true, false);
         if (tL_error != null) {
@@ -5525,7 +5525,7 @@ public static void j0(org.telegram.ui.PaymentFormActivity p0, org.telegram.tgnet
     }
 
 
-        public /* synthetic */ void lambda$sendForm$53(TLObject tLObject) {
+        public /* synthetic */ void opex_lambda$sendForm$53(TLObject tLObject) {
         this.requestedInfo = (TLRPC.TL_payments_validatedRequestedInfo) tLObject;
         if (this.paymentForm.saved_info != null && !this.saveShippingInfo) {
             TLRPC.TL_payments_clearSavedInfo tL_payments_clearSavedInfo = new TLRPC.TL_payments_clearSavedInfo();
@@ -5538,7 +5538,7 @@ public static void j0(org.telegram.ui.PaymentFormActivity p0, org.telegram.tgnet
     }
 
 
-        public /* synthetic */ void lambda$sendData$57(TLObject tLObject) {
+        public /* synthetic */ void opex_lambda$sendData$57(TLObject tLObject) {
         BaseFragment lastFragment;
         if (tLObject instanceof TLRPC.TL_payments_paymentReceiptStars) {
             StarsIntroActivity.showTransactionSheet(getContext(), false, this.currentAccount, (TLRPC.TL_payments_paymentReceiptStars) tLObject, getResourceProvider());
@@ -5554,7 +5554,7 @@ public static void j0(org.telegram.ui.PaymentFormActivity p0, org.telegram.tgnet
     }
 
 
-        public /* synthetic */ void lambda$sendData$62(TLObject tLObject) {
+        public /* synthetic */ void opex_lambda$sendData$62(TLObject tLObject) {
         BaseFragment lastFragment;
         if (tLObject instanceof TLRPC.TL_payments_paymentReceiptStars) {
             StarsIntroActivity.showTransactionSheet(getContext(), false, this.currentAccount, (TLRPC.TL_payments_paymentReceiptStars) tLObject, getResourceProvider());
@@ -5570,7 +5570,7 @@ public static void j0(org.telegram.ui.PaymentFormActivity p0, org.telegram.tgnet
     }
 
 
-        public /* synthetic */ void lambda$sendSavedForm$50(TLRPC.TL_error tL_error, TLObject tLObject) {
+        public /* synthetic */ void opex_lambda$sendSavedForm$50(TLRPC.TL_error tL_error, TLObject tLObject) {
         setDonePressed(false);
         showEditDoneProgress(true, false);
         if (tL_error != null) {
@@ -5580,11 +5580,11 @@ public static void j0(org.telegram.ui.PaymentFormActivity p0, org.telegram.tgnet
 
 
 public static void O(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL_error p1, org.telegram.ui.PaymentFormActivity p2, boolean p3) {
-        p2.lambda$sendSavePassword$43(p1, p0, p3);
+        p2.opex_lambda$sendSavePassword$43(p1, p0, p3);
     }
 
 
-    public /* synthetic */ void lambda$sendSavePassword$43(TLRPC.TL_error tL_error, TLObject tLObject, boolean z) {
+    public /* synthetic */ void opex_lambda$sendSavePassword$43(TLRPC.TL_error tL_error, TLObject tLObject, boolean z) {
         if (tL_error == null) {
             TL_account.Password password = (TL_account.Password) tLObject;
             this.currentPassword = password;
@@ -5594,42 +5594,42 @@ public static void O(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL
     }
 
 
-    public /* synthetic */ void lambda$sendData$58(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$sendData$58(TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new mt4(this, tLObject, (byte) 0));
     }
 
 
-    public /* synthetic */ void lambda$sendSavePassword$42(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$sendSavePassword$42(TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new os4(this, tL_error, (byte) 5));
     }
 
 
-    public /* synthetic */ void lambda$sendData$63(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$sendData$63(TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new mt4(this, tLObject, (byte) 2));
     }
 
 
-    public /* synthetic */ void lambda$loadPasswordInfo$35(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$loadPasswordInfo$35(TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new lt4(this, tL_error, tLObject, (byte) 0));
     }
 
 
 public static void Y(org.telegram.ui.PaymentFormActivity p0, org.telegram.tgnet.TLRPC.TL_error p1, org.telegram.tgnet.TLRPC.TL_payments_sendPaymentForm p2) {
-        p0.lambda$sendData$68(p1, p2);
+        p0.opex_lambda$sendData$68(p1, p2);
     }
 
 
 public static void q0(org.telegram.ui.PaymentFormActivity p0, org.telegram.tgnet.TLRPC.TL_payments_validatedRequestedInfo p1, java.lang.Runnable p2) {
-        p0.lambda$sendSavedForm$49(p1, p2);
+        p0.opex_lambda$sendSavedForm$49(p1, p2);
     }
 
 
 public static void y0(org.telegram.ui.PaymentFormActivity p0, org.telegram.tgnet.tl.TL_account.Password p1, byte[] p2) {
-        p0.lambda$checkPassword$72(p1, p2);
+        p0.opex_lambda$checkPassword$72(p1, p2);
     }
 
 
-    public /* synthetic */ void lambda$sendData$68(TLRPC.TL_error tL_error, TLRPC.TL_payments_sendPaymentForm tL_payments_sendPaymentForm) {
+    public /* synthetic */ void opex_lambda$sendData$68(TLRPC.TL_error tL_error, TLRPC.TL_payments_sendPaymentForm tL_payments_sendPaymentForm) {
         AlertsCreator.processError(this.currentAccount, tL_error, this, tL_payments_sendPaymentForm, new Object[0]);
         setDonePressed(false);
         showEditDoneProgress(false, false);
@@ -5643,7 +5643,7 @@ public static void y0(org.telegram.ui.PaymentFormActivity p0, org.telegram.tgnet
     }
 
 
-    public /* synthetic */ void lambda$sendSavedForm$49(TLObject tLObject, Runnable runnable) {
+    public /* synthetic */ void opex_lambda$sendSavedForm$49(TLObject tLObject, Runnable runnable) {
         this.requestedInfo = (TLRPC.TL_payments_validatedRequestedInfo) tLObject;
         runnable.run();
         setDonePressed(false);
@@ -5651,7 +5651,7 @@ public static void y0(org.telegram.ui.PaymentFormActivity p0, org.telegram.tgnet
     }
 
 
-    public /* synthetic */ void lambda$checkPassword$72(TL_account.Password password, byte[] bArr) {
+    public /* synthetic */ void opex_lambda$checkPassword$72(TL_account.Password password, byte[] bArr) {
         TLRPC.PasswordKdfAlgo passwordKdfAlgo = password.current_algo;
         byte[] x = passwordKdfAlgo instanceof TLRPC.TL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow ? SRPHelper.getX(bArr, (TLRPC.TL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow) passwordKdfAlgo) : null;
         TL_account.getTmpPassword gettmppassword = new TL_account.getTmpPassword();
@@ -5677,16 +5677,16 @@ public static void y0(org.telegram.ui.PaymentFormActivity p0, org.telegram.tgnet
 
 
 public static void G(java.lang.String p0, org.telegram.tgnet.TLObject p1, org.telegram.tgnet.TLRPC.TL_error p2, org.telegram.ui.PaymentFormActivity p3, boolean p4) {
-        p3.lambda$sendSavePassword$46(p2, p4, p1, p0);
+        p3.opex_lambda$sendSavePassword$46(p2, p4, p1, p0);
     }
 
 
 public static void z0(org.telegram.ui.PaymentFormActivity p0, boolean p1, java.lang.String p2, java.lang.String p3, org.telegram.tgnet.tl.TL_account.updatePasswordSettings p4) {
-        p0.lambda$sendSavePassword$48(p1, p2, p3, p4);
+        p0.opex_lambda$sendSavePassword$48(p1, p2, p3, p4);
     }
 
 
-    public /* synthetic */ void lambda$sendSavePassword$46(TLRPC.TL_error tL_error, boolean z, TLObject tLObject, String str) {
+    public /* synthetic */ void opex_lambda$sendSavePassword$46(TLRPC.TL_error tL_error, boolean z, TLObject tLObject, String str) {
         if (tL_error != null && "SRP_ID_INVALID".equals(tL_error.text)) {
             ConnectionsManager.getInstance(this.currentAccount).sendRequest(new TL_account.getPassword(), new s70((byte) 5, this, z), 8);
             return;
@@ -5733,7 +5733,7 @@ public static void z0(org.telegram.ui.PaymentFormActivity p0, boolean p1, java.l
     }
 
 
-    public /* synthetic */ void lambda$sendSavePassword$48(boolean z, String str, String str2, TL_account.updatePasswordSettings updatepasswordsettings) {
+    public /* synthetic */ void opex_lambda$sendSavePassword$48(boolean z, String str, String str2, TL_account.updatePasswordSettings updatepasswordsettings) {
         vz vzVar = new vz((Object) this, z, (Object) str, (byte) 12);
         if (z) {
             ConnectionsManager.getInstance(this.currentAccount).sendRequest(updatepasswordsettings, vzVar, 10);
@@ -5758,21 +5758,21 @@ public static void z0(org.telegram.ui.PaymentFormActivity p0, boolean p1, java.l
 
 
 public static void P(long p0) {
-        org.telegram.ui.PaymentFormActivity.lambda$sendData$56(p0);
+        org.telegram.ui.PaymentFormActivity.opex_lambda$sendData$56(p0);
     }
 
 
-    public /* synthetic */ void lambda$sendSavePassword$44(boolean z, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$sendSavePassword$44(boolean z, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new u04((Object) this, (Object) tL_error, (Object) tLObject, z, (byte) 4));
     }
 
 
 public static void q(long p0) {
-        org.telegram.ui.PaymentFormActivity.lambda$sendData$61(p0);
+        org.telegram.ui.PaymentFormActivity.opex_lambda$sendData$61(p0);
     }
 
 
-    public static /* synthetic */ void lambda$sendData$56(long j) {
+    public static /* synthetic */ void opex_lambda$sendData$56(long j) {
         BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
         if (safeLastFragment != null) {
             safeLastFragment.presentFragment(ChatActivity.of(j));
@@ -5780,7 +5780,7 @@ public static void q(long p0) {
     }
 
 
-    public static /* synthetic */ void lambda$sendData$61(long j) {
+    public static /* synthetic */ void opex_lambda$sendData$61(long j) {
         BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
         if (safeLastFragment != null) {
             safeLastFragment.presentFragment(ChatActivity.of(j));
@@ -5796,7 +5796,7 @@ public static void q(long p0) {
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$goToNextStep$40() {
+    public /* synthetic */ void opex_lambda$goToNextStep$40() {
         getMessagesController().newMessageCallback = null;
         if (this.invoiceStatus != InvoiceStatus.PENDING || isFinishing()) {
             if (this.invoiceStatus != InvoiceStatus.PAID || isFinishing()) {
@@ -5818,7 +5818,7 @@ public static void q(long p0) {
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$loadPasswordInfo$33() {
+    public /* synthetic */ void opex_lambda$loadPasswordInfo$33() {
         if (this.shortPollRunnable == null) {
             return;
         }
@@ -5830,7 +5830,7 @@ public static void q(long p0) {
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$onTransitionAnimationEnd$38() {
+    public /* synthetic */ void opex_lambda$onTransitionAnimationEnd$38() {
         this.inputFields[0].requestFocus();
         AndroidUtilities.showKeyboard(this.inputFields[0]);
     }

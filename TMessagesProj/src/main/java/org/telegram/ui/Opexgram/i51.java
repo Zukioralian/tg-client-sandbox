@@ -166,10 +166,10 @@ public final /* synthetic */ class i51 implements Runnable {
                 DictationRecognizer.k((DictationRecognizer) obj2, (Runnable) obj);
                 return;
             case Maneuver.TYPE_MERGE_RIGHT /* 28 */:
-                ((DispatchQueuePoolBackground) obj2).lambda$execute$0((DispatchQueue) obj);
+                ((DispatchQueuePoolBackground) obj2).opex_lambda$execute$0((DispatchQueue) obj);
                 return;
             default:
-                ((DownloadController) obj2).lambda$loadAutoDownloadConfig$1((TLObject) obj);
+                ((DownloadController) obj2).opex_lambda$loadAutoDownloadConfig$1((TLObject) obj);
                 return;
         }
     }

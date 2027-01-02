@@ -488,14 +488,14 @@ public class NewsSettings {
     }
 
 
-    public static /* synthetic */ void lambda$load$1(int i, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public static /* synthetic */ void opex_lambda$load$1(int i, TLObject tLObject, TLRPC.TL_error tL_error) {
         if (tLObject instanceof TL_feed.FeedSettings) {
             apply(i, (TL_feed.FeedSettings) tLObject);
         }
     }
 
 
-    public static /* synthetic */ void lambda$setSelectedTab$6(int i, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public static /* synthetic */ void opex_lambda$setSelectedTab$6(int i, TLObject tLObject, TLRPC.TL_error tL_error) {
         if (tLObject instanceof TL_feed.FeedSettings) {
             apply(i, (TL_feed.FeedSettings) tLObject);
         }
@@ -505,7 +505,7 @@ public class NewsSettings {
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$setChannelHidden$7(TLRPC.TL_error tL_error, boolean z, int i, long j, Utilities.Callback callback) {
+    public static /* synthetic */ void opex_lambda$setChannelHidden$7(TLRPC.TL_error tL_error, boolean z, int i, long j, Utilities.Callback callback) {
         if (tL_error != null && z && "HIDDEN_CHANNELS_LIMIT".equals(tL_error.text)) {
             removeHiddenChannel(i, j);
         }

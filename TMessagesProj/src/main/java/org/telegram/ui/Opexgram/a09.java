@@ -7,8 +7,11 @@ public abstract class a09 {
     }
 
     public static final void b(Object obj) {
+        try {
         if (obj instanceof me5) {
             throw ((me5) obj).a;
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 }

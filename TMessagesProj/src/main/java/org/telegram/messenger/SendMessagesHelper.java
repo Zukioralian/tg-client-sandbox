@@ -2955,7 +2955,7 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
         }
     }
 
-    public void lambda$sendMessage$18(TLRPC.Message message, int scheduleDate) {
+    public void opex_lambda$sendMessage$18(TLRPC.Message message, int scheduleDate) {
         message.send_state = MessageObject.MESSAGE_SEND_STATE_SEND_ERROR;
         getNotificationCenter().postNotificationName(NotificationCenter.messageSendError, message.id);
         processSentMessage(message.id);
@@ -3138,7 +3138,7 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
                     newMsgObj1.errorNewPriceStars = Long.parseLong(error.text.substring("ALLOW_PAYMENT_REQUIRED_".length())) / req.id.size();
                     getMessagesStorage().updateMessageCustomParams(MessageObject.getDialogId(newMsgObj1), newMsgObj1);
                 }
-                AndroidUtilities.runOnUIThread(() -> lambda$sendMessage$18(newMsgObj1, scheduleDate));
+                AndroidUtilities.runOnUIThread(() -> opex_lambda$sendMessage$18(newMsgObj1, scheduleDate));
             }
             if (error != null && error.text != null && error.text.startsWith("ALLOW_PAYMENT_REQUIRED_")) {
                 AndroidUtilities.runOnUIThread(() -> showPriceChangedToast(newMsgArr));
@@ -3783,11 +3783,11 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
         if (error == null) {
             getMessagesController().processUpdates((TLRPC.Updates) response, false);
         } else {
-            AndroidUtilities.runOnUIThread(() -> lambda$editMessage$23(error, fragment, req));
+            AndroidUtilities.runOnUIThread(() -> opex_lambda$editMessage$23(error, fragment, req));
         }
     }
 
-    public void lambda$editMessage$23(TLRPC.TL_error error, BaseFragment fragment, TLRPC.TL_messages_editMessage request) {
+    public void opex_lambda$editMessage$23(TLRPC.TL_error error, BaseFragment fragment, TLRPC.TL_messages_editMessage request) {
         AlertsCreator.processError(currentAccount, error, fragment, request);
     }
 
@@ -3859,7 +3859,7 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
             } else {
                 AndroidUtilities.runOnUIThread(() -> onRichEditFinished(messageObject, true));
                 if (fragment != null) {
-                    AndroidUtilities.runOnUIThread(() -> lambda$sendEditRichMessageRequest$28(error, fragment, req));
+                    AndroidUtilities.runOnUIThread(() -> opex_lambda$sendEditRichMessageRequest$28(error, fragment, req));
                 }
             }
         });
@@ -3869,7 +3869,7 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
         return reqId;
     }
 
-    public void lambda$sendEditRichMessageRequest$28(TLRPC.TL_error error, BaseFragment fragment, TLRPC.TL_messages_editMessage request) {
+    public void opex_lambda$sendEditRichMessageRequest$28(TLRPC.TL_error error, BaseFragment fragment, TLRPC.TL_messages_editMessage request) {
         AlertsCreator.processError(currentAccount, error, fragment, request);
     }
 
@@ -4246,11 +4246,11 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
         }), ConnectionsManager.RequestFlagFailOnServerErrors);
     }
 
-    public static void lambda$sendCallback$42(String status) {
+    public static void opex_lambda$sendCallback$42(String status) {
         // The payment form's completion callback handles cleanup, regardless of status.
     }
 
-    public void lambda$sendCallback$43(boolean cache, MessageObject messageObject, TL_keyboard.KeyboardButtonProto button,
+    public void opex_lambda$sendCallback$43(boolean cache, MessageObject messageObject, TL_keyboard.KeyboardButtonProto button,
                                        TwoStepVerificationActivity passwordFragment, ChatActivity parentFragment, TLRPC.InputCheckPasswordSRP srp) {
         sendCallback(cache, messageObject, button, srp, passwordFragment, parentFragment);
     }
@@ -4337,7 +4337,7 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
                         StarsController.getInstance(currentAccount).openPaymentForm(messageObject, inputInvoice, (TLRPC.TL_payments_paymentFormStars) response, () -> {
                             waitingForCallback.remove(key);
                             finalKeys.remove(key);
-                        }, SendMessagesHelper::lambda$sendCallback$42);
+                        }, SendMessagesHelper::opex_lambda$sendCallback$42);
                     } else if (response instanceof TLRPC.PaymentForm) {
                         final TLRPC.PaymentForm form = (TLRPC.PaymentForm) response;
                         getMessagesController().putUsers(form.users, false);
@@ -4395,7 +4395,7 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
                         builder.setMessage(AndroidUtilities.replaceTags(LocaleController.formatString("BotOwnershipTransferReadyAlertText", R.string.BotOwnershipTransferReadyAlertText)));
                         builder.setPositiveButton(LocaleController.getString(R.string.BotOwnershipTransferChangeOwner), (dialogInterface, i) -> {
                             TwoStepVerificationActivity fragment = new TwoStepVerificationActivity();
-                            fragment.setDelegate(0, password -> lambda$sendCallback$43(cache, messageObject, button, fragment, parentFragment, password));
+                            fragment.setDelegate(0, password -> opex_lambda$sendCallback$43(cache, messageObject, button, fragment, parentFragment, password));
                             parentFragment.presentFragment(fragment);
                         });
                         builder.setNegativeButton(LocaleController.getString(R.string.Cancel), null);
@@ -7001,7 +7001,7 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
                         req.media = media;
                         final boolean spoiler = media.spoiler;
                         final int ttlSeconds = media.ttl_seconds;
-                        getConnectionsManager().sendRequest(req, (res, err) -> lambda$performSendDelayedMessage$53(message, spoiler, ttlSeconds, res, err));
+                        getConnectionsManager().sendRequest(req, (res, err) -> opex_lambda$performSendDelayedMessage$53(message, spoiler, ttlSeconds, res, err));
                     } else if (media.video_cover == null && message.coverFile != null && message.performCoverUpload) {
                         final TLRPC.TL_messages_uploadMedia req = new TLRPC.TL_messages_uploadMedia();
                         req.peer = peer;
@@ -7987,11 +7987,11 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
                     return;
                 }
             }
-            AndroidUtilities.runOnUIThread(() -> lambda$performSendMessageRequestMulti$77(error, response, scheduled, msgObjs, originalPaths, request));
+            AndroidUtilities.runOnUIThread(() -> opex_lambda$performSendMessageRequestMulti$77(error, response, scheduled, msgObjs, originalPaths, request));
         }, null, ConnectionsManager.RequestFlagCanCompress | ConnectionsManager.RequestFlagInvokeAfter);
     }
 
-    public void lambda$performSendMessageRequestMulti$77(TLRPC.TL_error error, TLObject response, boolean scheduled,
+    public void opex_lambda$performSendMessageRequestMulti$77(TLRPC.TL_error error, TLObject response, boolean scheduled,
                                                         ArrayList<MessageObject> msgObjs, ArrayList<String> originalPaths, TLObject request) {
         boolean isSentError = false;
         if (error == null) {
@@ -8747,7 +8747,7 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
             }
         }, () -> {
             final int msg_id = newMsgObj.id;
-            AndroidUtilities.runOnUIThread(() -> lambda$performSendMessageRequest$107(newMsgObj, msg_id));
+            AndroidUtilities.runOnUIThread(() -> opex_lambda$performSendMessageRequest$107(newMsgObj, msg_id));
         }, ConnectionsManager.RequestFlagCanCompress | ConnectionsManager.RequestFlagInvokeAfter | (req instanceof TLRPC.TL_messages_sendMessage ? ConnectionsManager.RequestFlagNeedQuickAck : 0));
         if (parentMessage != null) {
             parentMessage.sendDelayedRequests();
@@ -12774,11 +12774,11 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
     }
 
 
-    public void lambda$performSendDelayedMessage$53(DelayedMessage message, boolean spoiler, int ttlSeconds, TLObject response, TLRPC.TL_error error) {
+    public void opex_lambda$performSendDelayedMessage$53(DelayedMessage message, boolean spoiler, int ttlSeconds, TLObject response, TLRPC.TL_error error) {
         AndroidUtilities.runOnUIThread(new rh1(this, response, message, spoiler, ttlSeconds));
     }
 
-    public /* synthetic */ void lambda$performSendDelayedMessage$52(TLObject tLObject, DelayedMessage delayedMessage, boolean z, int i) {
+    public /* synthetic */ void opex_lambda$performSendDelayedMessage$52(TLObject tLObject, DelayedMessage delayedMessage, boolean z, int i) {
         if (!(tLObject instanceof TLRPC.TL_messageMediaDocument)) {
             delayedMessage.markAsError();
             return;
@@ -12812,7 +12812,7 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
     }
 
 
-        public /* synthetic */ void lambda$performSendMessageRequest$85(TLRPC.Message message, boolean z, TLObject tLObject, DelayedMessage delayedMessage) {
+        public /* synthetic */ void opex_lambda$performSendMessageRequest$85(TLRPC.Message message, boolean z, TLObject tLObject, DelayedMessage delayedMessage) {
         removeFromSendingMessages(message.id, z);
         if (tLObject instanceof TLRPC.TL_messages_addPollAnswer) {
             TLRPC.PollAnswer pollAnswer = ((TLRPC.TL_messages_addPollAnswer) tLObject).answer;
@@ -12862,24 +12862,24 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
     }
 
 
-        public /* synthetic */ void lambda$sendCallback$44(boolean z, MessageObject messageObject, TL_keyboard.KeyboardButtonProto keyboardButtonProto, ChatActivity chatActivity, AlertDialog alertDialog, int i) {
+        public /* synthetic */ void opex_lambda$sendCallback$44(boolean z, MessageObject messageObject, TL_keyboard.KeyboardButtonProto keyboardButtonProto, ChatActivity chatActivity, AlertDialog alertDialog, int i) {
         TwoStepVerificationActivity twoStepVerificationActivity = new TwoStepVerificationActivity();
         twoStepVerificationActivity.setDelegate(0, new zj0(messageObject, this, keyboardButtonProto, chatActivity, twoStepVerificationActivity, z));
         chatActivity.presentFragment(twoStepVerificationActivity);
     }
 
 
-    public void lambda$performSendMessageRequest$107(TLRPC.Message message, int messageId) {
+    public void opex_lambda$performSendMessageRequest$107(TLRPC.Message message, int messageId) {
         message.send_state = MessageObject.MESSAGE_SEND_STATE_SENT;
         getNotificationCenter().postNotificationName(NotificationCenter.messageReceivedByAck, messageId);
     }
 
-        public /* synthetic */ void lambda$performSendMessageRequest$108(TLRPC.Message message) {
+        public /* synthetic */ void opex_lambda$performSendMessageRequest$108(TLRPC.Message message) {
         AndroidUtilities.runOnUIThread(new jp5(this, message, message.id, (byte) 1));
     }
 
 
-        public int lambda$sendEditRichMessageRequest$26(TLRPC.TL_messages_editMessage tL_messages_editMessage, MessageObject messageObject, BaseFragment baseFragment, boolean z) {
+        public int opex_lambda$sendEditRichMessageRequest$26(TLRPC.TL_messages_editMessage tL_messages_editMessage, MessageObject messageObject, BaseFragment baseFragment, boolean z) {
         TLRPC.Message message;
         int sendRequest = getConnectionsManager().sendRequest(tL_messages_editMessage, new ms0(this, messageObject, tL_messages_editMessage, baseFragment, z, (byte) 4));
         if (messageObject != null && (message = messageObject.messageOwner) != null) {
@@ -12889,7 +12889,7 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
     }
 
 
-        public /* synthetic */ void lambda$prepareImportHistory$115(ArrayList arrayList, long j, Uri uri, final MessagesStorage.LongCallback longCallback) {
+        public /* synthetic */ void opex_lambda$prepareImportHistory$115(ArrayList arrayList, long j, Uri uri, final MessagesStorage.LongCallback longCallback) {
         int i;
         ZipInputStream zipInputStream = null;
         ArrayList arrayList2 = arrayList != null ? arrayList : new ArrayList();
@@ -12925,7 +12925,7 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
                                     longCallback2.run(0L);
                                     break;
                                 default:
-                                    SendMessagesHelper.lambda$prepareImportHistory$113(longCallback2);
+                                    SendMessagesHelper.opex_lambda$prepareImportHistory$113(longCallback2);
                                     break;
                             }
                         }
@@ -13021,7 +13021,7 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
                                                     longCallback2.run(0L);
                                                     break;
                                                 default:
-                                                    SendMessagesHelper.lambda$prepareImportHistory$113(longCallback2);
+                                                    SendMessagesHelper.opex_lambda$prepareImportHistory$113(longCallback2);
                                                     break;
                                             }
                                         }
@@ -13049,7 +13049,7 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
                                         longCallback2.run(0L);
                                         break;
                                     default:
-                                        SendMessagesHelper.lambda$prepareImportHistory$113(longCallback2);
+                                        SendMessagesHelper.opex_lambda$prepareImportHistory$113(longCallback2);
                                         break;
                                 }
                             }
@@ -13064,7 +13064,7 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
     }
 
 
-        public /* synthetic */ void lambda$prepareImportHistory$110(Uri uri, ArrayList arrayList, MessagesStorage.LongCallback longCallback, long j) {
+        public /* synthetic */ void opex_lambda$prepareImportHistory$110(Uri uri, ArrayList arrayList, MessagesStorage.LongCallback longCallback, long j) {
         if (j != 0) {
             prepareImportHistory(-j, uri, arrayList, longCallback);
         } else {
@@ -13073,7 +13073,7 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
     }
 
 
-        public /* synthetic */ void lambda$requestUrlAuth$39(TLObject tLObject, TLRPC.TL_messages_requestUrlAuth tL_messages_requestUrlAuth, ChatActivity chatActivity, String str, boolean z) {
+        public /* synthetic */ void opex_lambda$requestUrlAuth$39(TLObject tLObject, TLRPC.TL_messages_requestUrlAuth tL_messages_requestUrlAuth, ChatActivity chatActivity, String str, boolean z) {
         if (tLObject == null) {
             AlertsCreator.showOpenUrlAlert(chatActivity, str, false, z);
             return;
@@ -13088,9 +13088,9 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
     }
 
 
-        public /* synthetic */ void lambda$sendGame$50(long j, TLObject tLObject, TLRPC.TL_error tL_error) {
+        public /* synthetic */ void opex_lambda$sendGame$50(long j, TLObject tLObject, TLRPC.TL_error tL_error) {
         if (tL_error == null) {
-            getMessagesController().lambda$processUpdates$396((TLRPC.Updates) tLObject, false);
+            getMessagesController().opex_lambda$processUpdates$396((TLRPC.Updates) tLObject, false);
         }
         if (j != 0) {
             getMessagesStorage().removePendingTask(j);
@@ -13098,12 +13098,12 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
     }
 
 
-        public static /* synthetic */ void lambda$handleError$124(int i, AccountInstance accountInstance) {
+        public static /* synthetic */ void opex_lambda$handleError$124(int i, AccountInstance accountInstance) {
         try {
             if (i == 1) {
-                NotificationCenter.getGlobalInstance().lambda$postNotificationNameOnUIThread$1(NotificationCenter.showBulletin, 1, LocaleController.getString(R.string.UnsupportedAttachment));
+                NotificationCenter.getGlobalInstance().opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.showBulletin, 1, LocaleController.getString(R.string.UnsupportedAttachment));
             } else if (i == 2) {
-                NotificationCenter.getInstance(accountInstance.getCurrentAccount()).lambda$postNotificationNameOnUIThread$1(NotificationCenter.currentUserShowLimitReachedDialog, 6);
+                NotificationCenter.getInstance(accountInstance.getCurrentAccount()).opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.currentUserShowLimitReachedDialog, 6);
             }
         } catch (Exception e) {
             FileLog.e(e);
@@ -13111,11 +13111,11 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
     }
 
 
-        public /* synthetic */ void lambda$prepareImportHistory$114(HashMap hashMap, long j, ImportingHistory importingHistory, MessagesStorage.LongCallback longCallback) {
+        public /* synthetic */ void opex_lambda$prepareImportHistory$114(HashMap hashMap, long j, ImportingHistory importingHistory, MessagesStorage.LongCallback longCallback) {
         this.importingHistoryFiles.putAll(hashMap);
         this.importingHistoryMap.put(j, importingHistory);
         getFileLoader().uploadFile(importingHistory.historyPath, false, true, 0L, 67108864, true);
-        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.historyImportProgressChanged, Long.valueOf(j));
+        getNotificationCenter().opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.historyImportProgressChanged, Long.valueOf(j));
         longCallback.run(j);
         try {
             ApplicationLoader.applicationContext.startService(new Intent(ApplicationLoader.applicationContext, (Class<?>) ImportingService.class));
@@ -13125,7 +13125,7 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
     }
 
 
-        public /* synthetic */ void lambda$performSendMessageRequestMulti$69(org.telegram.tgnet.TLObject r9, int r10, org.telegram.messenger.SendMessagesHelper.DelayedMessage r11, java.util.ArrayList r12, boolean r13) {
+        public /* synthetic */ void opex_lambda$performSendMessageRequestMulti$69(org.telegram.tgnet.TLObject r9, int r10, org.telegram.messenger.SendMessagesHelper.DelayedMessage r11, java.util.ArrayList r12, boolean r13) {
         /*
             Method dump skipped, instructions count: 333
             To view this dump add '--comments-level debug' option
@@ -13134,20 +13134,20 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
     }
 
 
-        public static /* synthetic */ void lambda$prepareImportHistory$113(MessagesStorage.LongCallback longCallback) {
+        public static /* synthetic */ void opex_lambda$prepareImportHistory$113(MessagesStorage.LongCallback longCallback) {
         Toast.makeText(ApplicationLoader.applicationContext, LocaleController.getString(R.string.ImportFileTooLarge), 0).show();
         longCallback.run(0L);
     }
 
 
-    public /* synthetic */ void lambda$prepareImportStickers$117(ImportingStickers importingStickers, HashMap hashMap, String str, MessagesStorage.StringCallback stringCallback) {
+    public /* synthetic */ void opex_lambda$prepareImportStickers$117(ImportingStickers importingStickers, HashMap hashMap, String str, MessagesStorage.StringCallback stringCallback) {
         if (importingStickers.uploadMedia.get(0).item != null) {
             importingStickers.startImport();
         } else {
             this.importingStickersFiles.putAll(hashMap);
             this.importingStickersMap.put(str, importingStickers);
             importingStickers.initImport();
-            getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.historyImportProgressChanged, str);
+            getNotificationCenter().opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.historyImportProgressChanged, str);
             stringCallback.run(str);
         }
         try {
@@ -13158,12 +13158,12 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
     }
 
 
-    public /* synthetic */ void lambda$didReceivedNotification$2(File file, MessageObject messageObject, DelayedMessage delayedMessage, String str) {
+    public /* synthetic */ void opex_lambda$didReceivedNotification$2(File file, MessageObject messageObject, DelayedMessage delayedMessage, String str) {
         AndroidUtilities.runOnUIThread(new dw(this, generatePhotoSizes(file.toString(), null), messageObject, file, delayedMessage, str, (byte) 25));
     }
 
 
-    public /* synthetic */ void lambda$didReceivedNotification$3(DelayedMessage delayedMessage, File file, TLRPC.Document document, MessageObject messageObject) {
+    public /* synthetic */ void opex_lambda$didReceivedNotification$3(DelayedMessage delayedMessage, File file, TLRPC.Document document, MessageObject messageObject) {
         delayedMessage.httpLocation = null;
         delayedMessage.obj.messageOwner.attachPath = file.toString();
         if (!document.thumbs.isEmpty()) {
@@ -13178,33 +13178,33 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
         getMessagesStorage().putMessages(arrayList, false, true, false, 0, messageObject.scheduled ? 1 : 0, 0L);
         delayedMessage.performMediaUpload = true;
         performSendDelayedMessage(delayedMessage);
-        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.updateMessageMedia, delayedMessage.obj.messageOwner);
+        getNotificationCenter().opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.updateMessageMedia, delayedMessage.obj.messageOwner);
     }
 
 
-    public /* synthetic */ void lambda$sendVote$35(MessageObject messageObject, String str, Runnable runnable, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$sendVote$35(MessageObject messageObject, String str, Runnable runnable, TLObject tLObject, TLRPC.TL_error tL_error) {
         if (tL_error == null) {
             this.voteSendTime.put(messageObject.getPollId(), 0L);
-            getMessagesController().lambda$processUpdates$396((TLRPC.Updates) tLObject, false);
+            getMessagesController().opex_lambda$processUpdates$396((TLRPC.Updates) tLObject, false);
             this.voteSendTime.put(messageObject.getPollId(), Long.valueOf(SystemClock.elapsedRealtime()));
         }
         AndroidUtilities.runOnUIThread(new fl5(this, str, runnable, (byte) 5));
     }
 
 
-    public /* synthetic */ void lambda$requestUrlAuth$40(TLRPC.TL_messages_requestUrlAuth tL_messages_requestUrlAuth, ChatActivity chatActivity, String str, boolean z, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$requestUrlAuth$40(TLRPC.TL_messages_requestUrlAuth tL_messages_requestUrlAuth, ChatActivity chatActivity, String str, boolean z, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new i80((Object) this, (Object) tLObject, (Object) tL_messages_requestUrlAuth, (Object) chatActivity, (Object) str, z, (byte) 12));
     }
 
 
-    public /* synthetic */ void lambda$sendEditRichMessageRequest$29(boolean z, final MessageObject messageObject, TLRPC.TL_messages_editMessage tL_messages_editMessage, BaseFragment baseFragment, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$sendEditRichMessageRequest$29(boolean z, final MessageObject messageObject, TLRPC.TL_messages_editMessage tL_messages_editMessage, BaseFragment baseFragment, TLObject tLObject, TLRPC.TL_error tL_error) {
         final byte b = 1;
         if (tL_error == null) {
             if (z && messageObject != null) {
                 messageObject.richCheckboxEcho = true;
             }
             final byte b2 = 0;
-            getMessagesController().lambda$processUpdates$396((TLRPC.Updates) tLObject, false);
+            getMessagesController().opex_lambda$processUpdates$396((TLRPC.Updates) tLObject, false);
             final SendMessagesHelper self$2 = this;
             AndroidUtilities.runOnUIThread(new Runnable() { // from class: qq5
 
@@ -13216,10 +13216,10 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
                     SendMessagesHelper sendMessagesHelper = self$2;
                     switch (b3) {
                         case 0:
-                            sendMessagesHelper.lambda$sendEditRichMessageRequest$25(messageObject2);
+                            sendMessagesHelper.opex_lambda$sendEditRichMessageRequest$25(messageObject2);
                             break;
                         default:
-                            sendMessagesHelper.lambda$sendEditRichMessageRequest$27(messageObject2);
+                            sendMessagesHelper.opex_lambda$sendEditRichMessageRequest$27(messageObject2);
                             break;
                     }
                 }
@@ -13240,10 +13240,10 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
                 SendMessagesHelper sendMessagesHelper = self$1;
                 switch (b3) {
                     case 0:
-                        sendMessagesHelper.lambda$sendEditRichMessageRequest$25(messageObject2);
+                        sendMessagesHelper.opex_lambda$sendEditRichMessageRequest$25(messageObject2);
                         break;
                     default:
-                        sendMessagesHelper.lambda$sendEditRichMessageRequest$27(messageObject2);
+                        sendMessagesHelper.opex_lambda$sendEditRichMessageRequest$27(messageObject2);
                         break;
                 }
             }
@@ -13254,22 +13254,22 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
     }
 
 
-    public /* synthetic */ void lambda$sendEditRichMessageRequest$27(MessageObject messageObject) {
+    public /* synthetic */ void opex_lambda$sendEditRichMessageRequest$27(MessageObject messageObject) {
         onRichEditFinished(messageObject, true);
     }
 
 
-    public /* synthetic */ void lambda$sendEditRichMessageRequest$25(MessageObject messageObject) {
+    public /* synthetic */ void opex_lambda$sendEditRichMessageRequest$25(MessageObject messageObject) {
         onRichEditFinished(messageObject, false);
     }
 
 
 public static void N0(org.telegram.messenger.SendMessagesHelper p0, int p1, boolean p2, java.lang.Runnable p3) {
-        p0.lambda$toggleTodo$36(p1, p2, p3);
+        p0.opex_lambda$toggleTodo$36(p1, p2, p3);
     }
 
 
-    public static /* synthetic */ void lambda$finishGroup$122(AccountInstance accountInstance, long j, int i) {
+    public static /* synthetic */ void opex_lambda$finishGroup$122(AccountInstance accountInstance, long j, int i) {
         SendMessagesHelper sendMessagesHelper = accountInstance.getSendMessagesHelper();
         ArrayList<DelayedMessage> arrayList = sendMessagesHelper.delayedMessages.get("group_" + j);
         if (arrayList == null || arrayList.isEmpty()) {
@@ -13288,7 +13288,7 @@ public static void N0(org.telegram.messenger.SendMessagesHelper p0, int p1, bool
     }
 
 
-    public /* synthetic */ void lambda$toggleTodo$36(int i, boolean z, Runnable runnable) {
+    public /* synthetic */ void opex_lambda$toggleTodo$36(int i, boolean z, Runnable runnable) {
         Boolean bool = this.waitingForTodoUpdate.get(Integer.valueOf(i));
         if (bool != null && bool.booleanValue() == z) {
             this.waitingForTodoUpdate.remove(Integer.valueOf(i));
@@ -13300,11 +13300,11 @@ public static void N0(org.telegram.messenger.SendMessagesHelper p0, int p1, bool
 
 
 public static void o0(org.telegram.messenger.SendMessagesHelper p0, org.telegram.tgnet.TLObject p1, org.telegram.tgnet.TLRPC.InputFile p2, org.telegram.tgnet.TLRPC.InputMedia p3, org.telegram.messenger.SendMessagesHelper.DelayedMessage p4, int p5, java.lang.String p6) {
-        p0.lambda$performSendDelayedMessage$56(p1, p2, p3, p4, p5, p6);
+        p0.opex_lambda$performSendDelayedMessage$56(p1, p2, p3, p4, p5, p6);
     }
 
 
-    public /* synthetic */ void lambda$performSendDelayedMessage$56(TLObject tLObject, TLRPC.InputFile inputFile, TLRPC.InputMedia inputMedia, DelayedMessage delayedMessage, int i, String str) {
+    public /* synthetic */ void opex_lambda$performSendDelayedMessage$56(TLObject tLObject, TLRPC.InputFile inputFile, TLRPC.InputMedia inputMedia, DelayedMessage delayedMessage, int i, String str) {
         if (!(tLObject instanceof TLRPC.TL_messageMediaDocument)) {
             delayedMessage.markAsError();
             return;
@@ -13342,21 +13342,21 @@ public static void o0(org.telegram.messenger.SendMessagesHelper p0, org.telegram
 
 
 public static void x1(org.telegram.messenger.SendMessagesHelper p0, org.telegram.tgnet.TLObject p1, org.telegram.messenger.SendMessagesHelper.DelayedMessage p2, java.lang.String p3) {
-        p0.lambda$performSendDelayedMessage$60(p1, p2, p3);
+        p0.opex_lambda$performSendDelayedMessage$60(p1, p2, p3);
     }
 
 
-    public /* synthetic */ void lambda$performSendDelayedMessage$59(TLRPC.InputMedia inputMedia, DelayedMessage delayedMessage, String str, MessageObject messageObject, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$performSendDelayedMessage$59(TLRPC.InputMedia inputMedia, DelayedMessage delayedMessage, String str, MessageObject messageObject, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new dw(this, tLObject, inputMedia, delayedMessage, str, messageObject, (byte) 27));
     }
 
 
 public static void e0(org.telegram.messenger.SendMessagesHelper p0, org.telegram.messenger.SendMessagesHelper.DelayedMessage p1, java.io.File p2, org.telegram.messenger.MessageObject p3) {
-        p0.lambda$didReceivedNotification$4(p1, p2, p3);
+        p0.opex_lambda$didReceivedNotification$4(p1, p2, p3);
     }
 
 
-    public /* synthetic */ void lambda$performSendDelayedMessage$60(TLObject tLObject, DelayedMessage delayedMessage, String str) {
+    public /* synthetic */ void opex_lambda$performSendDelayedMessage$60(TLObject tLObject, DelayedMessage delayedMessage, String str) {
         boolean z;
         if (tLObject != null) {
             TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) tLObject;
@@ -13383,7 +13383,7 @@ public static void e0(org.telegram.messenger.SendMessagesHelper p0, org.telegram
     }
 
 
-    public /* synthetic */ void lambda$didReceivedNotification$4(DelayedMessage delayedMessage, File file, MessageObject messageObject) {
+    public /* synthetic */ void opex_lambda$didReceivedNotification$4(DelayedMessage delayedMessage, File file, MessageObject messageObject) {
         TLRPC.Document document = delayedMessage.obj.getDocument();
         if (document.thumbs.isEmpty() || (document.thumbs.get(0).location instanceof TLRPC.TL_fileLocationUnavailable)) {
             try {

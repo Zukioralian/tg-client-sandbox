@@ -274,7 +274,7 @@ public final class WalletSendTransition {
     }
 
 
-        public /* synthetic */ void lambda$finish$2(ViewGroup viewGroup) {
+        public /* synthetic */ void opex_lambda$finish$2(ViewGroup viewGroup) {
         viewGroup.removeView(this.overlay);
     }
 }

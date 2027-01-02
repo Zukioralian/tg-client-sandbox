@@ -20,6 +20,7 @@ public final class ed extends a1 implements r21 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void c(Throwable th) {
+        try {
         Method method;
         int i = Build.VERSION.SDK_INT;
         if (26 > i || i >= 28) {
@@ -43,5 +44,7 @@ public final class ed extends a1 implements r21 {
         if (uncaughtExceptionHandler != null) {
             uncaughtExceptionHandler.uncaughtException(Thread.currentThread(), th);
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 }

@@ -75,7 +75,7 @@ public final /* synthetic */ class b25 implements Runnable {
                 ProfileActivity.A1((ProfileActivity) obj2, (String) obj, i);
                 break;
             case 1:
-                ((ProfileGiftsContainer) obj2).lambda$new$6(i, (TL_stars.TL_starGiftCollection) obj);
+                ((ProfileGiftsContainer) obj2).opex_lambda$new$6(i, (TL_stars.TL_starGiftCollection) obj);
                 break;
             case 2:
                 AndroidUtilities.runOnUIThread(new b25(obj2, i, (Object) a75.e((Bitmap) obj), (byte) 3));
@@ -122,13 +122,13 @@ public final /* synthetic */ class b25 implements Runnable {
                 ReportBottomSheet.M0((Runnable) obj2, (BulletinFactory) obj, i);
                 break;
             case 6:
-                RichEditorListView.lambda$applyEditInsideTable$91((RichTableCell) obj2, (TL_iv.pageTableCell) obj, i);
+                RichEditorListView.opex_lambda$applyEditInsideTable$91((RichTableCell) obj2, (TL_iv.pageTableCell) obj, i);
                 break;
             case 7:
                 SecretChatHelper.o((SecretChatHelper) obj2, (TLRPC.Message) obj, i);
                 break;
             case 8:
-                ((SendGiftSheet) obj2).lambda$scheduleStarGift$7((Integer) obj, i);
+                ((SendGiftSheet) obj2).opex_lambda$scheduleStarGift$7((Integer) obj, i);
                 break;
             case 9:
                 ShareAlert.ShareSearchAdapter.a((ShareAlert.ShareSearchAdapter) obj2, i, (ArrayList) obj);
@@ -143,16 +143,16 @@ public final /* synthetic */ class b25 implements Runnable {
                 SlotsDrawable.s((SlotsDrawable) obj2, i, (ChatMessageCell) obj);
                 break;
             case 13:
-                ((StarGiftSheet.CraftTopView) obj2).lambda$playAnimation$9(i, (TL_stars.StarGift) obj);
+                ((StarGiftSheet.CraftTopView) obj2).opex_lambda$playAnimation$9(i, (TL_stars.StarGift) obj);
                 break;
             case 14:
                 StarsController.M0((StarsController) obj2, i, (TLObject) obj);
                 break;
             case 15:
-                StarsIntroActivity.lambda$showTransactionSheet$41((Context) obj2, i, (String) obj);
+                StarsIntroActivity.opex_lambda$showTransactionSheet$41((Context) obj2, i, (String) obj);
                 break;
             case PeerConnectionFactory.Options.ADAPTER_TYPE_LOOPBACK /* 16 */:
-                StoryPrivacySelector.lambda$getSaved$5((MessagesStorage) obj2, (HashSet) obj, i);
+                StoryPrivacySelector.opex_lambda$getSaved$5((MessagesStorage) obj2, (HashSet) obj, i);
                 break;
             case 17:
                 SuggestEmojiView.f((SuggestEmojiView) obj2, (String) obj, i);
@@ -176,19 +176,19 @@ public final /* synthetic */ class b25 implements Runnable {
                 UserNameResolver.a((UserNameResolver) obj2, (String) obj, i);
                 break;
             case 24:
-                WalletActivity.lambda$openOnramp$49(i, (Utilities.Callback) obj2, (GramWallet) obj);
+                WalletActivity.opex_lambda$openOnramp$49(i, (Utilities.Callback) obj2, (GramWallet) obj);
                 break;
             case 25:
-                WalletActivity.lambda$createTransactionSheetContent$95((Context) obj2, i, (TL_wallet.walletTransaction[]) obj);
+                WalletActivity.opex_lambda$createTransactionSheetContent$95((Context) obj2, i, (TL_wallet.walletTransaction[]) obj);
                 break;
             case 26:
-                ((WalletImportFragment) obj2).lambda$rebuildCells$6(i, (WalletWordCell) obj);
+                ((WalletImportFragment) obj2).opex_lambda$rebuildCells$6(i, (WalletWordCell) obj);
                 break;
             case 27:
-                ((WalletTestPhraseFragment) obj2).lambda$createView$2(i, (WalletWordCell) obj);
+                ((WalletTestPhraseFragment) obj2).opex_lambda$createView$2(i, (WalletWordCell) obj);
                 break;
             default:
-                ((WidgetSandboxSession) obj2).lambda$onWorkerSignal$8(i, (String) obj);
+                ((WidgetSandboxSession) obj2).opex_lambda$onWorkerSignal$8(i, (String) obj);
                 break;
         }
     }

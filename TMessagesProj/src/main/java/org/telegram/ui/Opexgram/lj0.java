@@ -22,10 +22,10 @@ public final /* synthetic */ class lj0 implements Runnable {
         ChatActivityEnterView chatActivityEnterView = this.b;
         switch (b) {
             case 0:
-                chatActivityEnterView.lambda$showAutoRewriteHint$73(hintView2);
+                chatActivityEnterView.opex_lambda$showAutoRewriteHint$73(hintView2);
                 break;
             default:
-                chatActivityEnterView.lambda$showAiButton$71(hintView2);
+                chatActivityEnterView.opex_lambda$showAiButton$71(hintView2);
                 break;
         }
     }

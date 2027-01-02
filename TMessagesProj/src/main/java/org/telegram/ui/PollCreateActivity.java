@@ -2126,7 +2126,7 @@ public class PollCreateActivity extends BaseFragment implements NotificationCent
     }
 
 
-    public static /* synthetic */ void lambda$onBecomeFullyVisible$0(EditTextBoldCursor editTextBoldCursor) {
+    public static /* synthetic */ void opex_lambda$onBecomeFullyVisible$0(EditTextBoldCursor editTextBoldCursor) {
         editTextBoldCursor.requestFocus();
         AndroidUtilities.showKeyboard(editTextBoldCursor);
     }

@@ -475,12 +475,12 @@ public class SessionBottomSheet extends BottomSheet {
     }
 
 
-        public /* synthetic */ void lambda$copyText$1(String str, DialogInterface dialogInterface, int i) {
+        public /* synthetic */ void opex_lambda$copyText$1(String str, DialogInterface dialogInterface, int i) {
         ((ClipboardManager) ApplicationLoader.applicationContext.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", str));
         of4.w(BulletinFactory.of(getContainer(), null), R.string.TextCopied);
     }
 
 
-    public static /* synthetic */ void lambda$uploadSessionSettings$0(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public static /* synthetic */ void opex_lambda$uploadSessionSettings$0(TLObject tLObject, TLRPC.TL_error tL_error) {
     }
 }

@@ -55,16 +55,16 @@ public final /* synthetic */ class jb2 implements Utilities.Callback {
                 GramWalletTonConnect.h((ButtonWithCounterView) obj7, (ButtonWithCounterView) obj6, (NavBottomSheet) obj5, (Theme.ResourcesProvider) obj3, (Runnable) obj2, (GramWalletTonConnect.Pending) obj4, (String) obj);
                 break;
             case 2:
-                ((LaunchActivity) obj7).lambda$processBoostDialog$130((Browser.Progress) obj6, (Runnable) obj2, (ChannelBoostsController) obj5, (Long) obj4, (ChatMessageCell) obj3, (TL_stories.TL_premium_boostsStatus) obj);
+                ((LaunchActivity) obj7).opex_lambda$processBoostDialog$130((Browser.Progress) obj6, (Runnable) obj2, (ChannelBoostsController) obj5, (Long) obj4, (ChatMessageCell) obj3, (TL_stories.TL_premium_boostsStatus) obj);
                 break;
             case 3:
-                ((LaunchActivity) obj7).lambda$processBoostDialog$129((Browser.Progress) obj6, (Long) obj5, (TL_stories.TL_premium_boostsStatus) obj4, (ChatMessageCell) obj3, (Runnable) obj2, (ChannelBoostsController.CanApplyBoost) obj);
+                ((LaunchActivity) obj7).opex_lambda$processBoostDialog$129((Browser.Progress) obj6, (Long) obj5, (TL_stories.TL_premium_boostsStatus) obj4, (ChatMessageCell) obj3, (Runnable) obj2, (ChannelBoostsController.CanApplyBoost) obj);
                 break;
             case 4:
-                ((NewsLinks) obj7).lambda$showPhoneMenu$49((LinkSpanDrawable.LinksTextView) obj6, (String) obj5, (TLRPC.TL_contact) obj4, (ContactsController) obj3, (CharacterStyle) obj2, (TLRPC.User) obj);
+                ((NewsLinks) obj7).opex_lambda$showPhoneMenu$49((LinkSpanDrawable.LinksTextView) obj6, (String) obj5, (TLRPC.TL_contact) obj4, (ContactsController) obj3, (CharacterStyle) obj2, (TLRPC.User) obj);
                 break;
             default:
-                OAuthSheet.lambda$handle$19((BottomSheet[]) obj7, (boolean[]) obj6, (TL_wallet.inputTonConnectOauthSession[]) obj5, (TLRPC.TL_urlAuthResultRequest) obj4, (BottomSheet) obj3, (Runnable) obj2, (TL_wallet.inputTonConnectOauthSession) obj);
+                OAuthSheet.opex_lambda$handle$19((BottomSheet[]) obj7, (boolean[]) obj6, (TL_wallet.inputTonConnectOauthSession[]) obj5, (TLRPC.TL_urlAuthResultRequest) obj4, (BottomSheet) obj3, (Runnable) obj2, (TL_wallet.inputTonConnectOauthSession) obj);
                 break;
         }
     }

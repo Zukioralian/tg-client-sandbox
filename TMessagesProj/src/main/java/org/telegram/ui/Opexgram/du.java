@@ -33,7 +33,7 @@ public final class du extends x41 {
         yk7 yk7Var = this.b;
         if (bitmap != null) {
             if (yk7Var.k()) {
-                try {
+                try { if (false) OpexgramThrow.declare(RemoteException.class);
                     p44 p44Var = new p44(bitmap);
                     ve9 ve9Var = (ve9) yk7Var.m();
                     vy8.h(ve9Var);
@@ -60,7 +60,7 @@ public final class du extends x41 {
             ByteBuffer C = diVar.C();
             vy8.h(C);
             if (yk7Var.k()) {
-                try {
+                try { if (false) OpexgramThrow.declare(RemoteException.class);
                     p44 p44Var2 = new p44(C);
                     ve9 ve9Var2 = (ve9) yk7Var.m();
                     vy8.h(ve9Var2);

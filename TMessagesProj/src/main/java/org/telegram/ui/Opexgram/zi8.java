@@ -99,7 +99,7 @@ public abstract class zi8 {
     public static void c(wb8 wb8Var, StringBuilder sb, int i) {
         int i2;
         int i3;
-        boolean equals;
+        boolean equals = false;
         Method method;
         Method method2;
         HashSet hashSet = new HashSet();

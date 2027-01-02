@@ -2777,7 +2777,7 @@ public class FileLoadOperation {
     }
 
 
-        public /* synthetic */ void lambda$onFinishLoadingFile$21(java.io.File r5, java.io.File r6, java.io.File r7, java.io.File r8, boolean r9) {
+        public /* synthetic */ void opex_lambda$onFinishLoadingFile$21(java.io.File r5, java.io.File r6, java.io.File r7, java.io.File r8, boolean r9) {
         /*
             Method dump skipped, instructions count: 403
             To view this dump add '--comments-level debug' option
@@ -2786,7 +2786,7 @@ public class FileLoadOperation {
     }
 
 
-        public /* synthetic */ void lambda$start$12(boolean[] zArr) {
+        public /* synthetic */ void opex_lambda$start$12(boolean[] zArr) {
         boolean z = this.isPreloadVideoOperation && zArr[0];
         int i = this.preloadPrefixSize;
         boolean z2 = i > 0 && this.downloadedBytes >= ((long) i) && canFinishPreload();
@@ -2803,7 +2803,7 @@ public class FileLoadOperation {
     }
 
 
-        public /* synthetic */ void lambda$addPart$3(ArrayList arrayList) {
+        public /* synthetic */ void opex_lambda$addPart$3(ArrayList arrayList) {
         long currentTimeMillis = System.currentTimeMillis();
         try {
         } catch (Exception e) {
@@ -2857,7 +2857,7 @@ public class FileLoadOperation {
     }
 
 
-        public /* synthetic */ void lambda$getCurrentFile$4(File[] fileArr, CountDownLatch countDownLatch) {
+        public /* synthetic */ void opex_lambda$getCurrentFile$4(File[] fileArr, CountDownLatch countDownLatch) {
         if (this.state != 3 || this.preloadFinished) {
             fileArr[0] = this.cacheFileTemp;
         } else {
@@ -2867,7 +2867,7 @@ public class FileLoadOperation {
     }
 
 
-        public static /* synthetic */ int lambda$removePart$2(Range range, Range range2) {
+        public static /* synthetic */ int opex_lambda$removePart$2(Range range, Range range2) {
         if (range.start > range2.start) {
             return 1;
         }
@@ -2875,7 +2875,7 @@ public class FileLoadOperation {
     }
 
 
-    public static /* synthetic */ void lambda$cancelRequests$16(RequestInfo requestInfo, int[] iArr, Runnable runnable) {
+    public static /* synthetic */ void opex_lambda$cancelRequests$16(RequestInfo requestInfo, int[] iArr, Runnable runnable) {
         requestInfo.whenCancelled = null;
         requestInfo.cancelled = true;
         int i = iArr[0] - 1;
@@ -2889,7 +2889,7 @@ public class FileLoadOperation {
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$startDownloadRequest$29(int i, RequestInfo requestInfo, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$startDownloadRequest$29(int i, RequestInfo requestInfo, TLObject tLObject, TLRPC.TL_error tL_error) {
         this.reuploadingCdn = false;
         if (tLObject instanceof Vector) {
             Vector vector = (Vector) tLObject;

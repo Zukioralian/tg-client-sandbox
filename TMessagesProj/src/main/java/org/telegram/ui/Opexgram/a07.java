@@ -51,6 +51,7 @@ public final class a07 extends d96 {
 
     @Override // d96
     public final boolean c(sr4 sr4Var, long j, by5 by5Var) {
+        try {
         ir5 ir5Var;
         c07 c07Var;
         long j2;
@@ -314,7 +315,9 @@ public final class a07 extends d96 {
         s02Var.l = a;
         by5Var.b = new t02(s02Var);
         return true;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // d96
     public final void d(boolean z) {

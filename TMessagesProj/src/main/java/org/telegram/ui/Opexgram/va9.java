@@ -141,6 +141,8 @@ public final class va9 {
                         ca9.e(bArr, j4, (byte) charAt2);
                         i13++;
                         j4 = 1 + j4;
+                    } else {
+                        break;
                     }
                 }
                 if (i13 != length2) {
@@ -207,7 +209,9 @@ public final class va9 {
                 }
                 return (int) j4;
         }
-    }
+
+        return 0;
+}
 
     /* JADX WARN: Code restructure failed: missing block: B:28:0x00a8, code lost:
 
@@ -325,7 +329,10 @@ public final class va9 {
                                     break;
                                 }
                             }
+                            break;
                         }
+                    } else {
+                        break;
                     }
                 }
                 i5 = 0;
@@ -351,9 +358,12 @@ public final class va9 {
                             if (ca9.a(j3, bArr) >= 0) {
                                 i3++;
                                 j3 = j4;
+                            } else {
+                                break;
                             }
                         } else {
                             i3 = i10;
+                            break;
                         }
                     }
                 }
@@ -370,7 +380,10 @@ public final class va9 {
                                 j5 = j6;
                             } else {
                                 j5 = j6;
+                                break;
                             }
+                        } else {
+                            break;
                         }
                     }
                     if (i11 != 0) {

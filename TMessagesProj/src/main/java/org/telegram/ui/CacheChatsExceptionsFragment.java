@@ -357,7 +357,7 @@ public class CacheChatsExceptionsFragment extends BaseFragment {
     }
 
 
-    public /* synthetic */ void lambda$createView$2() {
+    public /* synthetic */ void opex_lambda$createView$2() {
         this.exceptionsDialogs.clear();
         getMessagesController().getCacheByChatsController().saveKeepMediaExceptions(this.currentType, this.exceptionsDialogs);
         updateRows();

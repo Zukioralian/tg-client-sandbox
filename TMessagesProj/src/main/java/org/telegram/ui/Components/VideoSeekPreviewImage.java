@@ -701,7 +701,7 @@ public class VideoSeekPreviewImage extends View implements NotificationCenter.No
     }
 
 
-        public /* synthetic */ void lambda$setProgress$1(Bitmap bitmap) {
+        public /* synthetic */ void opex_lambda$setProgress$1(Bitmap bitmap) {
         int i;
         if (bitmap != null) {
             if (this.bitmapToDraw != null) {
@@ -740,19 +740,19 @@ public class VideoSeekPreviewImage extends View implements NotificationCenter.No
 
 
 public static void c(org.telegram.ui.Components.VideoSeekPreviewImage p0, org.telegram.ui.Components.VideoPlayer.VideoUri p1, org.telegram.messenger.MessageObject p2) {
-        p0.lambda$open$5(p1, p2);
+        p0.opex_lambda$open$5(p1, p2);
     }
 
 
 public static void h(org.telegram.ui.Components.VideoSeekPreviewImage p0, android.net.Uri p1, org.telegram.messenger.MessageObject p2) {
-        p0.lambda$open$7(p1, p2);
+        p0.opex_lambda$open$7(p1, p2);
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$open$7(Uri uri, MessageObject messageObject) {
+    public /* synthetic */ void opex_lambda$open$7(Uri uri, MessageObject messageObject) {
         AnimatedFileDrawable animatedFileDrawable;
         String absolutePath;
         if ("tg".equals(uri.getScheme())) {
@@ -805,7 +805,7 @@ public static void h(org.telegram.ui.Components.VideoSeekPreviewImage p0, androi
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$open$5(VideoPlayer.VideoUri videoUri, MessageObject messageObject) {
+    public /* synthetic */ void opex_lambda$open$5(VideoPlayer.VideoUri videoUri, MessageObject messageObject) {
         Object obj;
         String absolutePath;
         AnimatedFileDrawable animatedFileDrawable;

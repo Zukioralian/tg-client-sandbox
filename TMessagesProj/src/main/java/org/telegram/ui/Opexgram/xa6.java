@@ -64,6 +64,7 @@ public final class xa6 implements fm6 {
 
     @Override // fm6
     public final int sampleData(j81 j81Var, int i, boolean z, int i2) {
+        try {
         if (this.g == null) {
             return this.a.sampleData(j81Var, i, z, i2);
         }
@@ -77,7 +78,9 @@ public final class xa6 implements fm6 {
             return -1;
         }
         throw new EOFException();
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override
     public final void sampleMetadata(long j, int i, int i2, int i3, em6 em6Var) {
@@ -109,8 +112,11 @@ public final class xa6 implements fm6 {
 
     @Override // fm6
     public final /* synthetic */ int sampleData(j81 j81Var, int i, boolean z) {
+        try {
         return rq5.f(this, j81Var, i, z);
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // fm6
     public final void sampleData(sr4 sr4Var, int i, int i2) {

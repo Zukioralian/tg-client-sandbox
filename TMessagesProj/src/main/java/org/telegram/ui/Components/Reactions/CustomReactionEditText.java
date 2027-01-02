@@ -194,11 +194,11 @@ public class CustomReactionEditText extends EditTextCaption implements Theme.Col
 
 
 public static void D(org.telegram.ui.Components.Reactions.CustomReactionEditText p0, org.telegram.ui.Components.Reactions.AddReactionsSpan p1) {
-        p0.lambda$removeReactionsSpan$1(p1);
+        p0.opex_lambda$removeReactionsSpan$1(p1);
     }
 
 
-    public /* synthetic */ void lambda$removeReactionsSpan$1(AddReactionsSpan addReactionsSpan) {
+    public /* synthetic */ void opex_lambda$removeReactionsSpan$1(AddReactionsSpan addReactionsSpan) {
         getText().delete(getText().getSpanStart(addReactionsSpan), getText().getSpanEnd(addReactionsSpan));
         setCursorVisible(true);
         setLongClickable(true);
@@ -206,11 +206,11 @@ public static void D(org.telegram.ui.Components.Reactions.CustomReactionEditText
 
 
 public static void C(org.telegram.ui.Components.Reactions.CustomReactionEditText p0, android.view.View p1, boolean p2) {
-        p0.lambda$new$0(p1, p2);
+        p0.opex_lambda$new$0(p1, p2);
     }
 
 
-    public /* synthetic */ void lambda$new$0(View view, boolean z) {
+    public /* synthetic */ void opex_lambda$new$0(View view, boolean z) {
         if (!z) {
             addReactionsSpan();
             return;

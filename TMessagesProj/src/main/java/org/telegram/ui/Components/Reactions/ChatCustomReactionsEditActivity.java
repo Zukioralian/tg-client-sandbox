@@ -1099,7 +1099,7 @@ public class ChatCustomReactionsEditActivity extends BaseFragment implements Not
     }
 
 
-        public /* synthetic */ void lambda$initSelectAnimatedEmojiDialog$10(AnimatedEmojiSpan animatedEmojiSpan, int i) {
+        public /* synthetic */ void opex_lambda$initSelectAnimatedEmojiDialog$10(AnimatedEmojiSpan animatedEmojiSpan, int i) {
         Editable text = this.editText.getText();
         int spanStart = text.getSpanStart(animatedEmojiSpan);
         int spanEnd = text.getSpanEnd(animatedEmojiSpan);
@@ -1119,16 +1119,16 @@ public static void j() {
 
 
 public static void i(org.telegram.ui.Components.Reactions.ChatCustomReactionsEditActivity p0, org.telegram.tgnet.TLRPC.TL_error p1) {
-        p0.lambda$createView$7(p1);
+        p0.opex_lambda$createView$7(p1);
     }
 
 
 public static void p(org.telegram.ui.Components.Reactions.ChatCustomReactionsEditActivity p0, org.telegram.ui.Components.AnimatedEmojiSpan p1) {
-        p0.lambda$toggleStarsEnabled$17(p1);
+        p0.opex_lambda$toggleStarsEnabled$17(p1);
     }
 
 
-    public /* synthetic */ void lambda$createView$7(TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$createView$7(TLRPC.TL_error tL_error) {
         if (this.boostsStatus != null && tL_error.text.equals("BOOSTS_REQUIRED")) {
             ReactionsUtils.showLimitReachedDialogForReactions(-this.chatId, this.selectedCustomReactions, this.boostsStatus);
             return;
@@ -1141,7 +1141,7 @@ public static void p(org.telegram.ui.Components.Reactions.ChatCustomReactionsEdi
     }
 
 
-    public /* synthetic */ void lambda$toggleStarsEnabled$17(AnimatedEmojiSpan animatedEmojiSpan) {
+    public /* synthetic */ void opex_lambda$toggleStarsEnabled$17(AnimatedEmojiSpan animatedEmojiSpan) {
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(this.editText.getText());
         for (AnimatedEmojiSpan animatedEmojiSpan2 : (AnimatedEmojiSpan[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), AnimatedEmojiSpan.class)) {
             if (animatedEmojiSpan2 == animatedEmojiSpan) {

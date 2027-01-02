@@ -54,7 +54,7 @@ public final /* synthetic */ class fa implements Runnable {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void run() {
-        boolean z;
+        boolean z = false;
         byte b = this.a;
         Object obj = this.e;
         Object obj2 = this.h;

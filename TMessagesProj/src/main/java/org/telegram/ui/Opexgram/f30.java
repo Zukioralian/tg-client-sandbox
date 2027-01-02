@@ -28,34 +28,34 @@ public final /* synthetic */ class f30 implements RequestDelegate {
         int i = this.b;
         switch (b) {
             case 0:
-                BotWebViewSheet.lambda$deleteBot$46(i, tLObject, tL_error);
+                BotWebViewSheet.opex_lambda$deleteBot$46(i, tLObject, tL_error);
                 break;
             case 1:
-                LaunchActivity.lambda$runLinkRequest$70(i, tLObject, tL_error);
+                LaunchActivity.opex_lambda$runLinkRequest$70(i, tLObject, tL_error);
                 break;
             case 2:
-                LaunchActivity.lambda$runLinkRequest$73(i, tLObject, tL_error);
+                LaunchActivity.opex_lambda$runLinkRequest$73(i, tLObject, tL_error);
                 break;
             case 3:
-                NewsSettings.lambda$load$1(i, tLObject, tL_error);
+                NewsSettings.opex_lambda$load$1(i, tLObject, tL_error);
                 break;
             case 4:
-                NewsSettings.lambda$setSelectedTab$6(i, tLObject, tL_error);
+                NewsSettings.opex_lambda$setSelectedTab$6(i, tLObject, tL_error);
                 break;
             case 5:
-                OpusDred.lambda$download$8(i, tLObject, tL_error);
+                OpusDred.opex_lambda$download$8(i, tLObject, tL_error);
                 break;
             case 6:
                 Theme.e(i, tLObject, tL_error);
                 break;
             case 7:
-                VoIPGroupNotification.lambda$decline$3(i, tLObject, tL_error);
+                VoIPGroupNotification.opex_lambda$decline$3(i, tLObject, tL_error);
                 break;
             case 8:
-                VoIPHelper.lambda$sendCallRating$10(i, tLObject, tL_error);
+                VoIPHelper.opex_lambda$sendCallRating$10(i, tLObject, tL_error);
                 break;
             default:
-                VoIPPreNotificationService.lambda$decline$4(i, tLObject, tL_error);
+                VoIPPreNotificationService.opex_lambda$decline$4(i, tLObject, tL_error);
                 break;
         }
     }

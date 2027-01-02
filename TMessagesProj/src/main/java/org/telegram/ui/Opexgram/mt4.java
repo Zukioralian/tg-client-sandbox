@@ -22,13 +22,13 @@ public final /* synthetic */ class mt4 implements Runnable {
         PaymentFormActivity paymentFormActivity = this.b;
         switch (b) {
             case 0:
-                paymentFormActivity.lambda$sendData$57(tLObject);
+                paymentFormActivity.opex_lambda$sendData$57(tLObject);
                 break;
             case 1:
-                paymentFormActivity.lambda$sendData$67(tLObject);
+                paymentFormActivity.opex_lambda$sendData$67(tLObject);
                 break;
             default:
-                paymentFormActivity.lambda$sendData$62(tLObject);
+                paymentFormActivity.opex_lambda$sendData$62(tLObject);
                 break;
         }
     }

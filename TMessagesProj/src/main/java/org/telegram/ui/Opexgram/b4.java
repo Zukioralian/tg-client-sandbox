@@ -43,22 +43,22 @@ public final /* synthetic */ class b4 implements View.OnClickListener {
                 SpeechPrivacySheet.a(bottomSheetArr, view);
                 break;
             case 5:
-                StarsIntroActivity.lambda$showTransactionSheet$68(bottomSheetArr, view);
+                StarsIntroActivity.opex_lambda$showTransactionSheet$68(bottomSheetArr, view);
                 break;
             case 6:
-                StarsIntroActivity.lambda$showBoostsSheet$90(bottomSheetArr, view);
+                StarsIntroActivity.opex_lambda$showBoostsSheet$90(bottomSheetArr, view);
                 break;
             case 7:
-                StarsIntroActivity.lambda$showSoldOutGiftSheet$105(bottomSheetArr, view);
+                StarsIntroActivity.opex_lambda$showSoldOutGiftSheet$105(bottomSheetArr, view);
                 break;
             case 8:
                 TranslateButton.p(bottomSheetArr, view);
                 break;
             case 9:
-                WalletActivity.lambda$openWalletFirstGramsAlert$56(bottomSheetArr, view);
+                WalletActivity.opex_lambda$openWalletFirstGramsAlert$56(bottomSheetArr, view);
                 break;
             default:
-                WalletActivity.lambda$openWalletHowItWorksAlert$55(bottomSheetArr, view);
+                WalletActivity.opex_lambda$openWalletHowItWorksAlert$55(bottomSheetArr, view);
                 break;
         }
     }

@@ -16,11 +16,11 @@ public final /* synthetic */ class o35 implements AlertDialog.OnButtonClickListe
 
     @Override // org.telegram.ui.ActionBar.AlertDialog.OnButtonClickListener
     public final void onClick(AlertDialog alertDialog, int i) {
-        this.a.lambda$createView$0(this.b, alertDialog, i);
+        this.a.opex_lambda$createView$0(this.b, alertDialog, i);
     }
 
     @Override
     public void didSelectValues(int time, int minute) {
-        this.a.lambda$createView$4(this.b, time, minute);
+        this.a.opex_lambda$createView$4(this.b, time, minute);
     }
 }

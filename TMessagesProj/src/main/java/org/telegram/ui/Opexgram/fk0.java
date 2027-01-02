@@ -34,12 +34,12 @@ public final /* synthetic */ class fk0 implements AlertDialog.OnButtonClickListe
 
     @Override // org.telegram.messenger.AndroidUtilities.IntColorCallback
     public final void run(int i) {
-        this.b.lambda$dismiss$77(i);
+        this.b.opex_lambda$dismiss$77(i);
     }
 
     @Override // org.telegram.ui.Components.ChatAttachAlertAudioLayout.AudioSelectDelegate
     public final void didSelectAudio(ArrayList arrayList, CharSequence charSequence, boolean z, int i, int i2, long j, boolean z2, long j2) {
-        this.b.lambda$openAudioLayout$54(arrayList, charSequence, z, i, i2, j, z2, j2);
+        this.b.opex_lambda$openAudioLayout$54(arrayList, charSequence, z, i, i2, j, z2, j2);
     }
 
     @Override // org.telegram.ui.Components.AlertsCreator.ScheduleDatePickerDelegate
@@ -48,10 +48,10 @@ public final /* synthetic */ class fk0 implements AlertDialog.OnButtonClickListe
         ChatAttachAlert chatAttachAlert = this.b;
         switch (b) {
             case 13:
-                chatAttachAlert.lambda$onWriteButtonPressed$39(z, i, i2);
+                chatAttachAlert.opex_lambda$onWriteButtonPressed$39(z, i, i2);
                 break;
             default:
-                chatAttachAlert.lambda$new$26(z, i, i2);
+                chatAttachAlert.opex_lambda$new$26(z, i, i2);
                 break;
         }
     }
@@ -60,46 +60,46 @@ public final /* synthetic */ class fk0 implements AlertDialog.OnButtonClickListe
     public final void didSelectLocation(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
         switch (this.a) {
             case 12:
-                this.b.lambda$init$68(messageMedia, i, z, i2, j);
+                this.b.opex_lambda$init$68(messageMedia, i, z, i2, j);
                 break;
             case 15:
-                this.b.lambda$new$5(messageMedia, i, z, i2, j);
+                this.b.opex_lambda$new$5(messageMedia, i, z, i2, j);
                 break;
             default:
-                this.b.lambda$openAttachLayoutForType$46(messageMedia, i, z, i2, j);
+                this.b.opex_lambda$openAttachLayoutForType$46(messageMedia, i, z, i2, j);
                 break;
         }
     }
 
     @Override // org.telegram.ui.Components.blur3.drawable.color.BlurredBackgroundProviderBuilder.ColorProvider
     public final int getColor(Theme.ResourcesProvider resourcesProvider, boolean z) {
-        int lambda$new$35;
-        int lambda$new$36;
-        int lambda$new$37;
-        int lambda$new$38;
+        int opex_lambda$new$35;
+        int opex_lambda$new$36;
+        int opex_lambda$new$37;
+        int opex_lambda$new$38;
         byte b = this.a;
         ChatAttachAlert chatAttachAlert = this.b;
         switch (b) {
             case 4:
-                lambda$new$35 = chatAttachAlert.lambda$new$35(resourcesProvider, z);
-                return lambda$new$35;
+                opex_lambda$new$35 = chatAttachAlert.opex_lambda$new$35(resourcesProvider, z);
+                return opex_lambda$new$35;
             case 5:
-                lambda$new$36 = chatAttachAlert.lambda$new$36(resourcesProvider, z);
-                return lambda$new$36;
+                opex_lambda$new$36 = chatAttachAlert.opex_lambda$new$36(resourcesProvider, z);
+                return opex_lambda$new$36;
             case 6:
-                lambda$new$37 = chatAttachAlert.lambda$new$37(resourcesProvider, z);
-                return lambda$new$37;
+                opex_lambda$new$37 = chatAttachAlert.opex_lambda$new$37(resourcesProvider, z);
+                return opex_lambda$new$37;
             default:
-                lambda$new$38 = chatAttachAlert.lambda$new$38(resourcesProvider, z);
-                return lambda$new$38;
+                opex_lambda$new$38 = chatAttachAlert.opex_lambda$new$38(resourcesProvider, z);
+                return opex_lambda$new$38;
         }
     }
 
     @Override // org.telegram.utils.glass.GlassEngine.ThemedColorDelegate
     public final int getThemedColor() {
-        int lambda$new$0;
-        lambda$new$0 = this.b.lambda$new$0();
-        return lambda$new$0;
+        int opex_lambda$new$0;
+        opex_lambda$new$0 = this.b.opex_lambda$new$0();
+        return opex_lambda$new$0;
     }
 
     @Override // org.telegram.ui.ActionBar.AlertDialog.OnButtonClickListener
@@ -108,10 +108,10 @@ public final /* synthetic */ class fk0 implements AlertDialog.OnButtonClickListe
         ChatAttachAlert chatAttachAlert = this.b;
         switch (b) {
             case 0:
-                chatAttachAlert.lambda$dismiss$73(alertDialog, i);
+                chatAttachAlert.opex_lambda$dismiss$73(alertDialog, i);
                 break;
             default:
-                chatAttachAlert.lambda$dismiss$74(alertDialog, i);
+                chatAttachAlert.opex_lambda$dismiss$74(alertDialog, i);
                 break;
         }
     }
@@ -132,25 +132,25 @@ public final /* synthetic */ class fk0 implements AlertDialog.OnButtonClickListe
 
     @Override // org.telegram.ui.Components.RecyclerListView.OnItemLongClickListener
     public final boolean onItemClick(View view, int i) {
-        boolean lambda$new$11;
-        lambda$new$11 = this.b.lambda$new$11(view, i);
-        return lambda$new$11;
+        boolean opex_lambda$new$11;
+        opex_lambda$new$11 = this.b.opex_lambda$new$11(view, i);
+        return opex_lambda$new$11;
     }
 
     @Override // org.telegram.ui.Components.ChatAttachAlertPollLayout.PollCreateActivityDelegate
     public final void sendPoll(TLRPC.MessageMedia messageMedia, CharSequence charSequence, PollAttachedMediaPack pollAttachedMediaPack, ArrayList arrayList, boolean z, int i, long j) {
         switch (this.a) {
             case 16:
-                this.b.lambda$new$6(messageMedia, charSequence, pollAttachedMediaPack, arrayList, z, i, j);
+                this.b.opex_lambda$new$6(messageMedia, charSequence, pollAttachedMediaPack, arrayList, z, i, j);
                 break;
             default:
-                this.b.lambda$showPollLayout$47(messageMedia, charSequence, pollAttachedMediaPack, arrayList, z, i, j);
+                this.b.opex_lambda$showPollLayout$47(messageMedia, charSequence, pollAttachedMediaPack, arrayList, z, i, j);
                 break;
         }
     }
 
     @Override // org.telegram.ui.ActionBar.ActionBarMenuItem.ActionBarMenuItemDelegate
     public final void onItemClick(int i) {
-        this.b.lambda$new$1(i);
+        this.b.opex_lambda$new$1(i);
     }
 }

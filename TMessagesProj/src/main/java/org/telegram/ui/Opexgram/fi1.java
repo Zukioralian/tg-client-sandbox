@@ -53,7 +53,7 @@ public final /* synthetic */ class fi1 implements Runnable {
                 DialogsSearchAdapter.k((DialogsSearchAdapter) obj5, this.c, this.d, (TLRPC.TL_error) obj4, (String) obj3, (TLObject) obj2, (TLRPC.TL_messages_searchGlobal) obj, (ArrayList) obj6);
                 break;
             case 2:
-                ((MediaDataController) obj5).lambda$processLoadStickersResponse$73((TLObject) obj2, (ArrayList) obj6, this.c, (m33) obj4, (TLRPC.StickerSet) obj3, (TLRPC.TL_messages_allStickers) obj, this.d);
+                ((MediaDataController) obj5).opex_lambda$processLoadStickersResponse$73((TLObject) obj2, (ArrayList) obj6, this.c, (m33) obj4, (TLRPC.StickerSet) obj3, (TLRPC.TL_messages_allStickers) obj, this.d);
                 break;
             case 3:
                 TLRPC.TL_messageMediaPoll tL_messageMediaPoll = (TLRPC.TL_messageMediaPoll) obj5;

@@ -18,28 +18,28 @@ public final /* synthetic */ class dy2 implements Runnable {
         LivePlayer livePlayer = this.b;
         switch (b) {
             case 0:
-                livePlayer.lambda$joinCall$2();
+                livePlayer.opex_lambda$joinCall$2();
                 break;
             case 1:
-                livePlayer.lambda$setPolling$6();
+                livePlayer.opex_lambda$setPolling$6();
                 break;
             case 2:
-                livePlayer.lambda$setPolling$7();
+                livePlayer.opex_lambda$setPolling$7();
                 break;
             case 3:
-                livePlayer.lambda$setConnected$4();
+                livePlayer.opex_lambda$setConnected$4();
                 break;
             case 4:
                 livePlayer.storyDeleted();
                 break;
             case 5:
-                livePlayer.lambda$poll2$8();
+                livePlayer.opex_lambda$poll2$8();
                 break;
             case 6:
-                livePlayer.lambda$poll$11();
+                livePlayer.opex_lambda$poll$11();
                 break;
             case 7:
-                livePlayer.lambda$poll$12();
+                livePlayer.opex_lambda$poll$12();
                 break;
             default:
                 livePlayer.continueStreaming();

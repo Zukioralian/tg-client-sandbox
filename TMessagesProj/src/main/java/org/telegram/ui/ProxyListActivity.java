@@ -360,7 +360,7 @@ public class ProxyListActivity extends BaseFragment implements NotificationCente
 
 
         /* JADX INFO: Access modifiers changed from: private */
-        public /* synthetic */ void lambda$setSelectionEnabled$1(float f, float f2, ValueAnimator valueAnimator) {
+        public /* synthetic */ void opex_lambda$setSelectionEnabled$1(float f, float f2, ValueAnimator valueAnimator) {
             float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
             float lerp = AndroidUtilities.lerp(f, f2, floatValue);
             this.textView.setTranslationX(lerp);
@@ -1127,16 +1127,16 @@ public class ProxyListActivity extends BaseFragment implements NotificationCente
     }
 
 
-        public static /* synthetic */ void lambda$checkProxyList$5(SharedConfig.ProxyInfo proxyInfo, long j) {
+        public static /* synthetic */ void opex_lambda$checkProxyList$5(SharedConfig.ProxyInfo proxyInfo, long j) {
         AndroidUtilities.runOnUIThread(new f55(proxyInfo, j, (byte) 0));
     }
 
 
 public static void e(org.telegram.ui.ProxyListActivity p0, android.view.View p1, int p2) {
-        p0.lambda$createView$1(p1, p2);
+        p0.opex_lambda$createView$1(p1, p2);
     }
 
-    private void lambda$createView$1(View view, int position) {
+    private void opex_lambda$createView$1(View view, int position) {
         if (position == useProxyRow) {
             if (SharedConfig.currentProxy == null) {
                 if (!proxyList.isEmpty()) {
@@ -1220,7 +1220,7 @@ public static void e(org.telegram.ui.ProxyListActivity p0, android.view.View p1,
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$checkProxyList$4(SharedConfig.ProxyInfo proxyInfo, long j) {
+    public static /* synthetic */ void opex_lambda$checkProxyList$4(SharedConfig.ProxyInfo proxyInfo, long j) {
         proxyInfo.availableCheckTime = SystemClock.elapsedRealtime();
         proxyInfo.checking = false;
         if (j == -1) {
@@ -1230,6 +1230,6 @@ public static void e(org.telegram.ui.ProxyListActivity p0, android.view.View p1,
             proxyInfo.ping = j;
             proxyInfo.available = true;
         }
-        NotificationCenter.getGlobalInstance().lambda$postNotificationNameOnUIThread$1(NotificationCenter.proxyCheckDone, proxyInfo);
+        NotificationCenter.getGlobalInstance().opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.proxyCheckDone, proxyInfo);
     }
 }

@@ -65,16 +65,16 @@ public class nd1 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public void buildAudioRenderers(Context context, int i, w83 w83Var, boolean z, yo yoVar, Handler handler, qo qoVar, ArrayList<cc5> arrayList) {
-        int i2;
-        int i3;
-        int i4;
+        int i2 = 0;
+        int i3 = 0;
+        int i4 = 0;
         arrayList.add(new p83(context, getCodecAdapterFactory(), w83Var, z, handler, qoVar, yoVar));
         if (i != 0) {
             int size = arrayList.size();
             if (i == 2) {
                 size--;
             }
-            try {
+            try { if (false) OpexgramThrow.declare(ClassNotFoundException.class);
                 try {
                     i2 = size + 1;
                     try {
@@ -83,7 +83,7 @@ public class nd1 {
                     } catch (ClassNotFoundException unused) {
                         size = i2;
                         i2 = size;
-                        try {
+                        try { if (false) OpexgramThrow.declare(ClassNotFoundException.class);
                             i3 = i2 + 1;
                         } catch (ClassNotFoundException unused2) {
                         }
@@ -99,7 +99,7 @@ public class nd1 {
                                     arrayList.add(i3, (cc5) Class.forName("androidx.media3.decoder.flac.LibflacAudioRenderer").getConstructor(Handler.class, qo.class, yo.class).newInstance(handler, qoVar, yoVar));
                                     ak7.e("DefaultRenderersFactory", "Loaded LibflacAudioRenderer.");
                                     int i5 = i4 + 1;
-                                    try {
+                                    try { if (false) OpexgramThrow.declare(ClassNotFoundException.class);
                                         arrayList.add(i4, (cc5) OpexgramFfmpegAudioRenderer.class.getConstructor(Handler.class, qo.class, yo.class).newInstance(handler, qoVar, yoVar));
                                         ak7.e("DefaultRenderersFactory", "Loaded FfmpegAudioRenderer.");
                                     } catch (ClassNotFoundException unused4) {
@@ -145,7 +145,7 @@ public class nd1 {
                             i4 = i3 + 1;
                             arrayList.add(i3, (cc5) Class.forName("androidx.media3.decoder.flac.LibflacAudioRenderer").getConstructor(Handler.class, qo.class, yo.class).newInstance(handler, qoVar, yoVar));
                             ak7.e("DefaultRenderersFactory", "Loaded LibflacAudioRenderer.");
-                            try {
+                            try { if (false) OpexgramThrow.declare(ClassNotFoundException.class);
                                 int i52 = i4 + 1;
                                 arrayList.add(i4, (cc5) OpexgramFfmpegAudioRenderer.class.getConstructor(Handler.class, qo.class, yo.class).newInstance(handler, qoVar, yoVar));
                                 ak7.e("DefaultRenderersFactory", "Loaded FfmpegAudioRenderer.");
@@ -262,7 +262,7 @@ public class nd1 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public void buildVideoRenderers(Context context, int i, w83 w83Var, boolean z, Handler handler, ov6 ov6Var, long j, ArrayList<cc5> arrayList) {
-        int i2;
+        int i2 = 0;
         Class<?> cls = Integer.TYPE;
         Class<?> cls2 = Long.TYPE;
         arrayList.add(a(context, w83Var, z, handler, ov6Var, j));
@@ -271,7 +271,7 @@ public class nd1 {
             if (i == 2) {
                 size--;
             }
-            try {
+            try { if (false) OpexgramThrow.declare(ClassNotFoundException.class);
                 try {
                     i2 = size + 1;
                 } catch (Exception e) {
@@ -296,7 +296,7 @@ public class nd1 {
                 int i32 = i2 + 1;
                 arrayList.add(i2, (cc5) Class.forName("androidx.media3.decoder.av1.Libdav1dVideoRenderer").getConstructor(cls2, Handler.class, ov6.class, cls).newInstance(Long.valueOf(j), handler, ov6Var, 50));
                 ak7.e("DefaultRenderersFactory", "Loaded Libdav1dVideoRenderer.");
-                try {
+                try { if (false) OpexgramThrow.declare(ClassNotFoundException.class);
                     arrayList.add(i32, (cc5) (Object) ExperimentalFfmpegVideoRenderer.class.getConstructor(cls2, Handler.class, ov6.class, cls).newInstance(Long.valueOf(j), handler, ov6Var, 50));
                     ak7.e("DefaultRenderersFactory", "Loaded FfmpegVideoRenderer.");
                 } catch (ClassNotFoundException unused3) {

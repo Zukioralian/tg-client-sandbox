@@ -243,7 +243,7 @@ public class LocationSharingService extends Service implements NotificationCente
     }
 
 
-    public static /* synthetic */ void lambda$onCreate$0() {
+    public static /* synthetic */ void opex_lambda$onCreate$0() {
         for (int i = 0; i < 5; i++) {
             LocationController.getInstance(i).update();
         }

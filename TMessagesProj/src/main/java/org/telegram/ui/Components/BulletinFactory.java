@@ -1703,7 +1703,7 @@ public final class BulletinFactory {
     }
 
 
-        public static /* synthetic */ void lambda$createForwardedBulletin$6(boolean[] zArr, Runnable runnable) {
+        public static /* synthetic */ void opex_lambda$createForwardedBulletin$6(boolean[] zArr, Runnable runnable) {
         if (zArr[0]) {
             return;
         }
@@ -1713,11 +1713,11 @@ public final class BulletinFactory {
 
 
 public static void b() {
-        org.telegram.ui.Components.BulletinFactory.lambda$createDownloadBulletin$4();
+        org.telegram.ui.Components.BulletinFactory.opex_lambda$createDownloadBulletin$4();
     }
 
 
-    public static /* synthetic */ void lambda$createDownloadBulletin$4() {
+    public static /* synthetic */ void opex_lambda$createDownloadBulletin$4() {
         LaunchActivity launchActivity = LaunchActivity.instance;
         if (launchActivity == null || launchActivity.isFinishing()) {
             return;
@@ -1728,7 +1728,7 @@ public static void b() {
     }
 
 
-    public static /* synthetic */ void lambda$createForwardedBulletin$7(Runnable runnable, BaseFragment baseFragment, long j) {
+    public static /* synthetic */ void opex_lambda$createForwardedBulletin$7(Runnable runnable, BaseFragment baseFragment, long j) {
         if (runnable != null) {
             runnable.run();
         }

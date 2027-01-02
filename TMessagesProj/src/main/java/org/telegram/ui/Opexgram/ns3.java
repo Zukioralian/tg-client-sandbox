@@ -21,16 +21,16 @@ public final /* synthetic */ class ns3 implements Runnable {
         MessagesStorage messagesStorage = this.b;
         switch (b) {
             case 0:
-                messagesStorage.lambda$putWebPages$209(m33Var);
+                messagesStorage.opex_lambda$putWebPages$209(m33Var);
                 break;
             case 1:
-                messagesStorage.lambda$deleteEphemeralMessages$226(m33Var);
+                messagesStorage.opex_lambda$deleteEphemeralMessages$226(m33Var);
                 break;
             case 2:
-                messagesStorage.lambda$markMessagesAsDeletedInternal$246(m33Var);
+                messagesStorage.opex_lambda$markMessagesAsDeletedInternal$246(m33Var);
                 break;
             default:
-                messagesStorage.lambda$getDialogs$260(m33Var);
+                messagesStorage.opex_lambda$getDialogs$260(m33Var);
                 break;
         }
     }

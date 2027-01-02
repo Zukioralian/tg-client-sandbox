@@ -32,11 +32,11 @@ public final class wc4 extends SlideView {
     public final vc4 a;
     public final FrameLayout b;
     public final ImageView c;
-    public final TextView d;
-    public final TextView e;
-    public final OutlineTextContainerView f;
-    public final EditTextBoldCursor h;
-    public final TextView l;
+    public TextView d;
+    public TextView e;
+    public OutlineTextContainerView f;
+    public EditTextBoldCursor h;
+    public TextView l;
     public boolean n;
 
     /* JADX WARN: Removed duplicated region for block: B:10:0x0106  */
@@ -169,7 +169,7 @@ public final class wc4 extends SlideView {
     public final void a() {
         boolean z;
         ViewGroup.MarginLayoutParams marginLayoutParams;
-        ClipboardManager clipboardManager;
+        ClipboardManager clipboardManager = null;
         ClipDescription primaryClipDescription;
         EditTextBoldCursor editTextBoldCursor = this.h;
         if (editTextBoldCursor.length() == 0) {

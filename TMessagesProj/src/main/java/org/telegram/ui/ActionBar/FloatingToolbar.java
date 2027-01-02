@@ -160,7 +160,7 @@ public final class FloatingToolbar {
     };
 
     private final Comparator<MenuItem> mMenuItemComparator = (menuItem1, menuItem2) -> menuItem1.getOrder() - menuItem2.getOrder();
-    
+
     private final Theme.ResourcesProvider resourcesProvider;
 
     BlurredBackgroundDrawableViewFactory blurredBackgroundDrawableViewFactory;
@@ -1644,11 +1644,11 @@ public final class FloatingToolbar {
 
 
 public static int b(android.view.MenuItem p0, android.view.MenuItem p1) {
-        return org.telegram.ui.ActionBar.FloatingToolbar.lambda$new$1(p0, p1);
+        return org.telegram.ui.ActionBar.FloatingToolbar.opex_lambda$new$1(p0, p1);
     }
 
 
-    public static /* synthetic */ int lambda$new$1(MenuItem menuItem, MenuItem menuItem2) {
+    public static /* synthetic */ int opex_lambda$new$1(MenuItem menuItem, MenuItem menuItem2) {
         return menuItem.getOrder() - menuItem2.getOrder();
     }
 }

@@ -576,7 +576,7 @@ public class SenderSelectPopup extends ActionBarPopupWindow {
     }
 
 
-        public /* synthetic */ void lambda$startDismissAnimation$9(im1 im1Var, boolean z, float f, float f2) {
+        public /* synthetic */ void opex_lambda$startDismissAnimation$9(im1 im1Var, boolean z, float f, float f2) {
         this.runningCustomSprings = false;
         dismiss();
     }

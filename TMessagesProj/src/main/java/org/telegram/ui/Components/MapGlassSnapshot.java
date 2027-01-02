@@ -204,7 +204,7 @@ public class MapGlassSnapshot {
     }
 
 
-    public /* synthetic */ void lambda$new$0(long j) {
+    public /* synthetic */ void opex_lambda$new$0(long j) {
         this.scheduledFrame = false;
         tick();
     }

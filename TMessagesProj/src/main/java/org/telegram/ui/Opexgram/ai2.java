@@ -11,6 +11,7 @@ public final class ai2 implements ci2, IInterface {
     }
 
     public final Parcel a(Parcel parcel, int i) {
+        try {
         Parcel obtain = Parcel.obtain();
         try {
             try {
@@ -24,7 +25,9 @@ public final class ai2 implements ci2, IInterface {
         } finally {
             parcel.recycle();
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // android.os.IInterface
     public final IBinder asBinder() {

@@ -1079,11 +1079,11 @@ public class DraftsController {
 
 
 public static void a(org.telegram.messenger.MessagesStorage p0, boolean p1, org.telegram.messenger.Utilities.Callback p2) {
-        org.telegram.ui.Stories.recorder.DraftsController.lambda$loadInternal$1(p0, p1, p2);
+        org.telegram.ui.Stories.recorder.DraftsController.opex_lambda$loadInternal$1(p0, p1, p2);
     }
 
 
-    public static /* synthetic */ void lambda$loadInternal$1(org.telegram.messenger.MessagesStorage r8, boolean r9, org.telegram.messenger.Utilities.Callback r10) {
+    public static /* synthetic */ void opex_lambda$loadInternal$1(org.telegram.messenger.MessagesStorage r8, boolean r9, org.telegram.messenger.Utilities.Callback r10) {
         /*
             java.lang.String r0 = "SELECT id, data, type FROM story_drafts WHERE type = "
             java.util.ArrayList r1 = new java.util.ArrayList

@@ -13,7 +13,7 @@ public final class lw6 {
     public WeakReference c;
 
     public final View a(View view) {
-        int size;
+        int size = 0;
         WeakHashMap weakHashMap = this.a;
         if (weakHashMap != null && weakHashMap.containsKey(view)) {
             if (view instanceof ViewGroup) {

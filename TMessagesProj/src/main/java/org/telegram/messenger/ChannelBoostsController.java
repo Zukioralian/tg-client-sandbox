@@ -197,7 +197,7 @@ public class ChannelBoostsController {
     }
 
 
-    public static /* synthetic */ void lambda$userCanBoostChannel$3(CanApplyBoost canApplyBoost, Utilities.Callback callback, TLRPC.TL_error tL_error) {
+    public static /* synthetic */ void opex_lambda$userCanBoostChannel$3(CanApplyBoost canApplyBoost, Utilities.Callback callback, TLRPC.TL_error tL_error) {
         boolean startsWith = tL_error.text.startsWith("FLOOD_WAIT");
         String str = tL_error.text;
         if (startsWith) {

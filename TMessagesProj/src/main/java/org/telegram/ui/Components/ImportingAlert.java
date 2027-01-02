@@ -317,12 +317,12 @@ public class ImportingAlert extends BottomSheet implements NotificationCenter.No
     }
 
 
-        public /* synthetic */ void lambda$new$1(View view) {
-        lambda$new$0();
+        public /* synthetic */ void opex_lambda$new$1(View view) {
+        opex_lambda$new$0();
     }
 
 
-        public /* synthetic */ void lambda$new$0() {
+        public /* synthetic */ void opex_lambda$new$0() {
         if (this.completed) {
             this.imageView.getAnimatedDrawable().setAutoRepeat(0);
             this.imageView.setAnimation(this.completedDrawable);

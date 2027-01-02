@@ -705,11 +705,11 @@ public class BitmapsCache {
 
 
 public static void b() {
-        org.telegram.messenger.utils.BitmapsCache.lambda$decrementTaskCounter$0();
+        org.telegram.messenger.utils.BitmapsCache.opex_lambda$decrementTaskCounter$0();
     }
 
 
-    public static /* synthetic */ void lambda$decrementTaskCounter$0() {
+    public static /* synthetic */ void opex_lambda$decrementTaskCounter$0() {
         CacheGeneratorSharedTools cacheGeneratorSharedTools = sharedTools;
         if (cacheGeneratorSharedTools != null) {
             cacheGeneratorSharedTools.release();
@@ -721,7 +721,7 @@ public static void b() {
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$createCache$1(AtomicBoolean atomicBoolean, Bitmap bitmap, ImmutableByteArrayOutputStream immutableByteArrayOutputStream, int i, RandomAccessFile randomAccessFile, ArrayList arrayList, CountDownLatch countDownLatch) {
+    public /* synthetic */ void opex_lambda$createCache$1(AtomicBoolean atomicBoolean, Bitmap bitmap, ImmutableByteArrayOutputStream immutableByteArrayOutputStream, int i, RandomAccessFile randomAccessFile, ArrayList arrayList, CountDownLatch countDownLatch) {
         try {
             if (!this.cancelled.get() && !atomicBoolean.get()) {
                 if (bitmap.isRecycled()) {

@@ -504,7 +504,7 @@ public class TextPaintView extends EntityView {
     }
 
 
-    public /* synthetic */ void lambda$beginEditing$0() {
+    public /* synthetic */ void opex_lambda$beginEditing$0() {
         AndroidUtilities.showKeyboard(this.editText);
     }
 }

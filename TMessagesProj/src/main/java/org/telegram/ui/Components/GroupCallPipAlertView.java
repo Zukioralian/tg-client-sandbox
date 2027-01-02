@@ -437,7 +437,7 @@ public class GroupCallPipAlertView extends LinearLayout implements VoIPService.S
     }
 
 
-        public /* synthetic */ void lambda$new$0(View view) {
+        public /* synthetic */ void opex_lambda$new$0(View view) {
         if (VoIPService.getSharedInstance() != null) {
             Intent action = new Intent(getContext(), (Class<?>) LaunchActivity.class).setAction("voip_chat");
             action.putExtra("currentAccount", VoIPService.getSharedInstance().getAccount());

@@ -425,10 +425,10 @@ public class ReactionsDoubleTapManageActivity extends BaseFragment implements No
 
 
 public static void f(org.telegram.ui.ReactionsDoubleTapManageActivity p0, android.view.View p1, int p2) {
-        p0.lambda$createView$0(p1, p2);
+        p0.opex_lambda$createView$0(p1, p2);
     }
 
-    private void lambda$createView$0(View view, int position) {
+    private void opex_lambda$createView$0(View view, int position) {
         if (view instanceof AvailableReactionCell) {
             AvailableReactionCell reactionCell = (AvailableReactionCell) view;
             if (reactionCell.locked && !getUserConfig().isPremium()) {

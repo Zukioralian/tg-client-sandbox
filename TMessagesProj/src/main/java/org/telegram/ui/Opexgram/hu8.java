@@ -26,11 +26,11 @@ public abstract class hu8 {
         int indexOf;
         int i5;
         long[] jArr2;
-        int i6;
+        int i6 = 0;
         ArrayList arrayList2;
         int[] iArr;
         int indexOf2;
-        Long l;
+        Long l = null;
         if (TextUtils.isEmpty(str)) {
             return null;
         }

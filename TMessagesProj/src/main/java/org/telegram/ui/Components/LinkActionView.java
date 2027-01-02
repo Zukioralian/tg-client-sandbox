@@ -219,7 +219,7 @@ public class LinkActionView extends LinearLayout {
             fragment.showDialog(builder.create());
         });
 
-        optionsView.setOnClickListener(view -> lambda$new$9(context, bottomSheet, fragment, view));
+        optionsView.setOnClickListener(view -> opex_lambda$new$9(context, bottomSheet, fragment, view));
 
         frameLayout.setOnClickListener(new OnClickListener() {
             @Override
@@ -231,10 +231,10 @@ public class LinkActionView extends LinearLayout {
     }
 
     public static /* synthetic */ void i(LinkActionView linkActionView, BottomSheet bottomSheet, BaseFragment fragment, View view) {
-        linkActionView.lambda$new$0(bottomSheet, fragment, view);
+        linkActionView.opex_lambda$new$0(bottomSheet, fragment, view);
     }
 
-    private /* synthetic */ void lambda$new$0(BottomSheet bottomSheet, BaseFragment fragment, View view) {
+    private /* synthetic */ void opex_lambda$new$0(BottomSheet bottomSheet, BaseFragment fragment, View view) {
         try {
             if (link == null) {
                 return;
@@ -251,35 +251,35 @@ public class LinkActionView extends LinearLayout {
         }
     }
 
-    public /* synthetic */ void lambda$new$1(View view) {
+    public /* synthetic */ void opex_lambda$new$1(View view) {
         delegate.showUsersForPermanentLink();
     }
 
-    public /* synthetic */ void lambda$new$3(AlertDialog dialog, int which) {
+    public /* synthetic */ void opex_lambda$new$3(AlertDialog dialog, int which) {
         if (delegate != null) {
             delegate.removeLink();
         }
     }
 
-    public /* synthetic */ void lambda$new$5(View view) {
+    public /* synthetic */ void opex_lambda$new$5(View view) {
         if (actionBarPopupWindow != null) {
             actionBarPopupWindow.dismiss();
         }
         delegate.editLink();
     }
 
-    public /* synthetic */ void lambda$new$6(View view) {
+    public /* synthetic */ void opex_lambda$new$6(View view) {
         showQrCode();
     }
 
-    public /* synthetic */ void lambda$new$7(View view) {
+    public /* synthetic */ void opex_lambda$new$7(View view) {
         if (actionBarPopupWindow != null) {
             actionBarPopupWindow.dismiss();
         }
         revokeLink();
     }
 
-    public /* synthetic */ void lambda$new$8(KeyEvent keyEvent) {
+    public /* synthetic */ void opex_lambda$new$8(KeyEvent keyEvent) {
         if (keyEvent.getKeyCode() == KeyEvent.KEYCODE_BACK && keyEvent.getRepeatCount() == 0 && actionBarPopupWindow.isShowing()) {
             actionBarPopupWindow.dismiss(true);
         }
@@ -470,7 +470,7 @@ public class LinkActionView extends LinearLayout {
         builder.show();
     }
 
-    public /* synthetic */ void lambda$revokeLink$10(AlertDialog dialog, int which) {
+    public /* synthetic */ void opex_lambda$revokeLink$10(AlertDialog dialog, int which) {
         if (delegate != null) {
             delegate.revokeLink();
         }
@@ -575,21 +575,21 @@ public class LinkActionView extends LinearLayout {
 
 
 public static void l(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL_chatInviteExported p1, org.telegram.tgnet.TLRPC.TL_error p2, org.telegram.ui.Components.LinkActionView p3) {
-        p3.lambda$loadUsers$12(p1, p0, p2);
+        p3.opex_lambda$loadUsers$12(p1, p0, p2);
     }
 
 
-    public /* synthetic */ void lambda$loadUsers$12(TLRPC.TL_chatInviteExported tL_chatInviteExported, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$loadUsers$12(TLRPC.TL_chatInviteExported tL_chatInviteExported, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new ui1((Object) this, (Object) tL_chatInviteExported, (Object) tL_error, (Object) tLObject, (byte) 21));
     }
 
 
 public static void c(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL_chatInviteExported p1, org.telegram.tgnet.TLRPC.TL_error p2, org.telegram.ui.Components.LinkActionView p3) {
-        p3.lambda$loadUsers$11(p1, p2, p0);
+        p3.opex_lambda$loadUsers$11(p1, p2, p0);
     }
 
 
-    public /* synthetic */ void lambda$loadUsers$11(TLRPC.TL_chatInviteExported tL_chatInviteExported, TLRPC.TL_error tL_error, TLObject tLObject) {
+    public /* synthetic */ void opex_lambda$loadUsers$11(TLRPC.TL_chatInviteExported tL_chatInviteExported, TLRPC.TL_error tL_error, TLObject tLObject) {
         this.loadingImporters = false;
         this.loadedInviteLink = tL_chatInviteExported.link;
         if (tL_error == null) {
@@ -608,7 +608,7 @@ public static void c(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL
     }
 
 
-    public /* synthetic */ void lambda$new$9(Context context, BottomSheet bottomSheet, BaseFragment baseFragment, View view) {
+    public /* synthetic */ void opex_lambda$new$9(Context context, BottomSheet bottomSheet, BaseFragment baseFragment, View view) {
         if (this.actionBarPopupWindow == null) {
             ActionBarPopupWindow.ActionBarPopupWindowLayout actionBarPopupWindowLayout = new ActionBarPopupWindow.ActionBarPopupWindowLayout(context);
             byte b = 1;

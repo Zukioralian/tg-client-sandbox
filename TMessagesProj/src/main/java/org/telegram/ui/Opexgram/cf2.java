@@ -18,6 +18,7 @@ public final class cf2 extends bt0 {
     @Override // qy2
     public final void load() {
         try {
+        try {
             this.n.open(this.b);
             int i = 0;
             int i2 = 0;
@@ -38,5 +39,7 @@ public final class cf2 extends bt0 {
         } finally {
             q38.a(this.n);
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 }

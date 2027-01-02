@@ -1897,7 +1897,7 @@ public class ReactionsLayoutInBubble {
     }
 
 
-        public /* synthetic */ void lambda$checkTouchEvent$1(ReactionButton reactionButton) {
+        public /* synthetic */ void opex_lambda$checkTouchEvent$1(ReactionButton reactionButton) {
         didPressReaction(reactionButton.reactionCount, true, 0.0f, 0.0f);
         reactionButton.bounce.setPressed(false);
         this.lastSelectedButton = null;

@@ -2181,7 +2181,7 @@ public class LiveCommentsView extends FrameLayout implements NotificationCenter.
 
 
 
-        public /* synthetic */ void lambda$pollStars$10(TL_phone.getGroupCallStars getgroupcallstars, TL_phone.groupCallStars groupcallstars, TLRPC.TL_error tL_error) {
+        public /* synthetic */ void opex_lambda$pollStars$10(TL_phone.getGroupCallStars getgroupcallstars, TL_phone.groupCallStars groupcallstars, TLRPC.TL_error tL_error) {
         boolean z;
         this.polling = false;
         TLRPC.InputGroupCall inputGroupCall = this.inputCall;
@@ -2220,13 +2220,13 @@ public class LiveCommentsView extends FrameLayout implements NotificationCenter.
     }
 
 
-        public static /* synthetic */ void lambda$openDeleteMessage$22(CheckBoxCell checkBoxCell, CheckBoxCell checkBoxCell2, CheckBoxCell checkBoxCell3, Utilities.Callback3 callback3, BottomSheet bottomSheet, View view) {
+        public static /* synthetic */ void opex_lambda$openDeleteMessage$22(CheckBoxCell checkBoxCell, CheckBoxCell checkBoxCell2, CheckBoxCell checkBoxCell3, Utilities.Callback3 callback3, BottomSheet bottomSheet, View view) {
         callback3.run(Boolean.valueOf(checkBoxCell.isChecked()), Boolean.valueOf(checkBoxCell2.isChecked()), Boolean.valueOf(checkBoxCell3.isChecked()));
-        bottomSheet.lambda$new$0();
+        bottomSheet.opex_lambda$new$0();
     }
 
 
-    public /* synthetic */ void lambda$new$3(Message message, Boolean bool, Boolean bool2, Boolean bool3) {
+    public /* synthetic */ void opex_lambda$new$3(Message message, Boolean bool, Boolean bool2, Boolean bool3) {
         if (bool2.booleanValue()) {
             TL_phone.deleteGroupCallParticipantMessages deletegroupcallparticipantmessages = new TL_phone.deleteGroupCallParticipantMessages();
             deletegroupcallparticipantmessages.call = this.inputCall;
@@ -2254,36 +2254,36 @@ public class LiveCommentsView extends FrameLayout implements NotificationCenter.
 
 
 public static void z(org.telegram.ui.Stories.StoryViewer p0, org.telegram.ui.Stories.LiveCommentsView.Message p1) {
-        org.telegram.ui.Stories.LiveCommentsView.lambda$new$1(p0, p1);
+        org.telegram.ui.Stories.LiveCommentsView.opex_lambda$new$1(p0, p1);
     }
 
 
 public static void x(org.telegram.ui.Stories.LiveCommentsView p0, org.telegram.ui.Stories.LiveCommentsView.Message p1) {
-        p0.lambda$new$4(p1);
+        p0.opex_lambda$new$4(p1);
     }
 
 
 public static void u(org.telegram.ui.Stories.LiveCommentsView p0, android.view.View p1) {
-        p0.lambda$new$6(p1);
+        p0.opex_lambda$new$6(p1);
     }
 
 
 public static int y(org.telegram.tgnet.tl.TL_phone.groupCallDonor p0, org.telegram.tgnet.tl.TL_phone.groupCallDonor p1) {
-        return org.telegram.ui.Stories.LiveCommentsView.lambda$updateMessagesPlaces$18(p0, p1);
+        return org.telegram.ui.Stories.LiveCommentsView.opex_lambda$updateMessagesPlaces$18(p0, p1);
     }
 
 
 public static void f(org.telegram.ui.Stories.LiveCommentsView p0, org.telegram.ui.Stories.LiveCommentsView.LiveCommentView p1) {
-        p0.lambda$new$2(p1);
+        p0.opex_lambda$new$2(p1);
     }
 
 
-    public static /* synthetic */ void lambda$new$1(StoryViewer storyViewer, Message message) {
+    public static /* synthetic */ void opex_lambda$new$1(StoryViewer storyViewer, Message message) {
         storyViewer.presentFragment(ProfileActivity.of(message.dialogId));
     }
 
 
-    public /* synthetic */ void lambda$new$4(Message message) {
+    public /* synthetic */ void opex_lambda$new$4(Message message) {
         if (!isMe(message.dialogId)) {
             openDeleteMessage(getContext(), message.dialogId, new m00(this, message, (byte) 3));
             return;
@@ -2296,17 +2296,17 @@ public static void f(org.telegram.ui.Stories.LiveCommentsView p0, org.telegram.u
     }
 
 
-    public /* synthetic */ void lambda$new$6(View view) {
+    public /* synthetic */ void opex_lambda$new$6(View view) {
         setCollapsed(!this.collapsed, true);
     }
 
 
-    public static /* synthetic */ int lambda$updateMessagesPlaces$18(TL_phone.groupCallDonor groupcalldonor, TL_phone.groupCallDonor groupcalldonor2) {
+    public static /* synthetic */ int opex_lambda$updateMessagesPlaces$18(TL_phone.groupCallDonor groupcalldonor, TL_phone.groupCallDonor groupcalldonor2) {
         return (int) (groupcalldonor2.stars - groupcalldonor.stars);
     }
 
 
-    public /* synthetic */ void lambda$new$2(LiveCommentView liveCommentView) {
+    public /* synthetic */ void opex_lambda$new$2(LiveCommentView liveCommentView) {
         AndroidUtilities.addToClipboard(liveCommentView.text);
         if (AndroidUtilities.shouldShowClipboardToast()) {
             Toast.makeText(getContext(), LocaleController.getString(R.string.TextCopied), 0).show();

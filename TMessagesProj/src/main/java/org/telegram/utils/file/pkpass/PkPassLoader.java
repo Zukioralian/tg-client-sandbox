@@ -194,7 +194,7 @@ public class PkPassLoader {
     }
 
 
-    public static /* synthetic */ void lambda$load$0(long j, int i, MessageObject messageObject) {
+    public static /* synthetic */ void opex_lambda$load$0(long j, int i, MessageObject messageObject) {
         ArrayList<Runnable> remove = pending.remove(Long.valueOf(j));
         if (recheck.remove(Long.valueOf(j))) {
             if (remove == null || remove.isEmpty()) {
@@ -213,11 +213,11 @@ public class PkPassLoader {
 
 
 public static void a(org.telegram.utils.file.pkpass.PkPass p0, long p1) {
-        org.telegram.utils.file.pkpass.PkPassLoader.lambda$load$1(p0, p1);
+        org.telegram.utils.file.pkpass.PkPassLoader.opex_lambda$load$1(p0, p1);
     }
 
 
-    public static /* synthetic */ void lambda$load$1(PkPass pkPass, long j) {
+    public static /* synthetic */ void opex_lambda$load$1(PkPass pkPass, long j) {
         if (pkPass != null) {
             cache.put(Long.valueOf(j), pkPass);
         }

@@ -40,18 +40,18 @@ public final /* synthetic */ class fj1 implements Runnable {
                 DictationLid.c((DictationLid.Result) obj2, this.d, (float[]) obj, this.c, this.b);
                 break;
             case 1:
-                ((LaunchActivity) obj2).lambda$openStory$185((TLObject) obj, this.b, this.c, this.d);
+                ((LaunchActivity) obj2).opex_lambda$openStory$185((TLObject) obj, this.b, this.c, this.d);
                 break;
             case 2:
-                ((MessagesStorage) obj2).lambda$saveTopics$64(this.c, (List) obj, this.d, this.b);
+                ((MessagesStorage) obj2).opex_lambda$saveTopics$64(this.c, (List) obj, this.d, this.b);
                 break;
             case 3:
-                NewsSettings.lambda$setChannelHidden$7((TLRPC.TL_error) obj2, this.d, this.b, this.c, (Utilities.Callback) obj);
+                NewsSettings.opex_lambda$setChannelHidden$7((TLRPC.TL_error) obj2, this.d, this.b, this.c, (Utilities.Callback) obj);
                 break;
             default:
                 boolean z = this.d;
                 int i = this.b;
-                ((TopicsController) obj2).lambda$loadTopics$0(this.c, (ArrayList) obj, z, i);
+                ((TopicsController) obj2).opex_lambda$loadTopics$0(this.c, (ArrayList) obj, z, i);
                 break;
         }
     }

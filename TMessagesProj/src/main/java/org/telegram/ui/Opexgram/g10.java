@@ -51,22 +51,22 @@ public final /* synthetic */ class g10 implements RequestDelegate {
         Object obj5 = this.g;
         switch (b) {
             case 0:
-                BotShareSheet.lambda$share$6(this.b, (AlertDialog) obj3, (Context) obj5, this.e, (Theme.ResourcesProvider) obj4, (Runnable) obj2, (Utilities.Callback2) obj, tLObject, tL_error);
+                BotShareSheet.opex_lambda$share$6(this.b, (AlertDialog) obj3, (Context) obj5, this.e, (Theme.ResourcesProvider) obj4, (Runnable) obj2, (Utilities.Callback2) obj, tLObject, tL_error);
                 break;
             case 1:
                 long j = this.e;
-                GramEarningsWithdraw.lambda$doWithdraw$18(this.b, (Utilities.Callback2) obj, (TLRPC.InputCheckPasswordSRP) obj3, (TwoStepVerificationActivity) obj5, (Runnable) obj2, (BaseFragment) obj4, j, tLObject, tL_error);
+                GramEarningsWithdraw.opex_lambda$doWithdraw$18(this.b, (Utilities.Callback2) obj, (TLRPC.InputCheckPasswordSRP) obj3, (TwoStepVerificationActivity) obj5, (Runnable) obj2, (BaseFragment) obj4, j, tLObject, tL_error);
                 break;
             case 2:
-                ((GroupCallActivity) obj3).lambda$new$22(this.e, (HashSet) obj5, (AtomicInteger) obj4, this.b, (ChatObject.Call) obj2, (String) obj, tLObject, tL_error);
+                ((GroupCallActivity) obj3).opex_lambda$new$22(this.e, (HashSet) obj5, (AtomicInteger) obj4, this.b, (ChatObject.Call) obj2, (String) obj, tLObject, tL_error);
                 break;
             case 3:
                 long j2 = this.e;
-                ((LaunchActivity) obj3).lambda$processAttachMenuBot$137(this.b, (String) obj5, (String) obj4, (TLRPC.User) obj2, (String) obj, j2, tLObject, tL_error);
+                ((LaunchActivity) obj3).opex_lambda$processAttachMenuBot$137(this.b, (String) obj5, (String) obj4, (TLRPC.User) obj2, (String) obj, j2, tLObject, tL_error);
                 break;
             default:
                 int i = this.b;
-                ReportBottomSheet.lambda$openSponsored$15((Context) obj5, (Theme.ResourcesProvider) obj4, this.e, (byte[]) obj3, (ChatActivity) obj2, (MessageObject) obj, i, tLObject, tL_error);
+                ReportBottomSheet.opex_lambda$openSponsored$15((Context) obj5, (Theme.ResourcesProvider) obj4, this.e, (byte[]) obj3, (ChatActivity) obj2, (MessageObject) obj, i, tLObject, tL_error);
                 break;
         }
     }

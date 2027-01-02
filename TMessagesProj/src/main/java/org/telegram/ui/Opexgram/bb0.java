@@ -68,7 +68,7 @@ public final class bb0 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public static int c(int i, int i2, int i3, int i4) {
-        int i5;
+        int i5 = 0;
         wy8.j(i, 4);
         wy8.j(i2, 4);
         wy8.j(i3, 4);

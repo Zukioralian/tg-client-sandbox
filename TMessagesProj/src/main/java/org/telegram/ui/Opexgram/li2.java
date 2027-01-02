@@ -469,7 +469,6 @@ public final class li2 extends v09 {
                             }
                             if (D2 < i4 || sr4Var.a() < D2) {
                                 break;
-                                break;
                             }
                             sr4Var.O((int) D2);
                         }
@@ -582,5 +581,7 @@ public final class li2 extends v09 {
         ki2Var = null;
         if (ki2Var != null) {
         }
-    }
+
+        return null;
+}
 }

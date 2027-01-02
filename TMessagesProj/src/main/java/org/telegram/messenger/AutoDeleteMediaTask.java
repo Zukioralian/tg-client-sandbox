@@ -276,7 +276,7 @@ public class AutoDeleteMediaTask {
 
 
 
-        public static /* synthetic */ void lambda$run$1(int r29, java.io.File r30) {
+        public static /* synthetic */ void opex_lambda$run$1(int r29, java.io.File r30) {
         /*
             Method dump skipped, instructions count: 787
             To view this dump add '--comments-level debug' option

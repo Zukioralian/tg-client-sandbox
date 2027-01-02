@@ -591,11 +591,11 @@ public abstract class RightSlidingDialogContainer extends FrameLayout {
 
 
 public static void b(org.telegram.ui.RightSlidingDialogContainer p0, org.telegram.ui.Opexgram.im1 p1, float p2, float p3) {
-        p0.lambda$animateReplace$2(p1, p2, p3);
+        p0.opex_lambda$animateReplace$2(p1, p2, p3);
     }
 
 
-    public /* synthetic */ void lambda$animateReplace$2(im1 im1Var, float f, float f2) {
+    public /* synthetic */ void opex_lambda$animateReplace$2(im1 im1Var, float f, float f2) {
         this.replaceProgress = f / 1000.0f;
         invalidate();
     }

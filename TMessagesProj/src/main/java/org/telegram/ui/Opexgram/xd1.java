@@ -458,9 +458,14 @@ public final class xd1 {
                                                             if (targets.get(i31) != childAt) {
                                                                 i31++;
                                                                 size11 = i7;
+                                                            } else {
+                                                                break;
                                                             }
-                                                        } else if (ew6.f(childAt) != null) {
-                                                            targets.add(childAt);
+                                                        } else {
+                                                            if (ew6.f(childAt) != null) {
+                                                                targets.add(childAt);
+                                                            }
+                                                            break;
                                                         }
                                                     }
                                                     i28 = i30 + 1;
@@ -473,9 +478,12 @@ public final class xd1 {
                                             i27 = i6 + 1;
                                             size11 = size11;
                                         }
+                                        break;
                                     } else if (targets.get(i26) != view9) {
                                         i26++;
                                         c32Var2 = c32Var3;
+                                    } else {
+                                        break;
                                     }
                                 }
                                 i24++;

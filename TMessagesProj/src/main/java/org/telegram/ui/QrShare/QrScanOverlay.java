@@ -1087,29 +1087,29 @@ public final class QrScanOverlay extends FrameLayout {
     }
 
 
-        public /* synthetic */ void lambda$animate$5(ValueAnimator valueAnimator) {
+        public /* synthetic */ void opex_lambda$animate$5(ValueAnimator valueAnimator) {
         this.progress = ((Float) valueAnimator.getAnimatedValue()).floatValue();
         applyProgress();
     }
 
 
 public static void e(org.telegram.ui.QrShare.QrScanOverlay p0, org.telegram.messenger.camera.CameraView p1) {
-        p0.lambda$startCamera$6(p1);
+        p0.opex_lambda$startCamera$6(p1);
     }
 
 
-    public /* synthetic */ void lambda$startCamera$6(CameraView cameraView) {
+    public /* synthetic */ void opex_lambda$startCamera$6(CameraView cameraView) {
         cameraView.animate().alpha(1.0f).setDuration(180L).start();
         startScanning();
     }
 
 
 public static void b(org.telegram.ui.ActionBar.BaseFragment p0, org.telegram.ui.QrShare.QrScanOverlay p1, org.telegram.messenger.Utilities.CallbackReturn p2, org.telegram.messenger.Utilities.Callback p3) {
-        org.telegram.ui.QrShare.QrScanOverlay.lambda$open$0(p0, p1, p2, p3);
+        org.telegram.ui.QrShare.QrScanOverlay.opex_lambda$open$0(p0, p1, p2, p3);
     }
 
 
-    public static /* synthetic */ void lambda$open$0(BaseFragment baseFragment, QrScanOverlay qrScanOverlay, Utilities.CallbackReturn callbackReturn, Utilities.Callback callback) {
+    public static /* synthetic */ void opex_lambda$open$0(BaseFragment baseFragment, QrScanOverlay qrScanOverlay, Utilities.CallbackReturn callbackReturn, Utilities.Callback callback) {
         if (checkGalleryPermission(baseFragment.getParentActivity())) {
             qrScanOverlay.close();
             pickFromGallery(baseFragment, callbackReturn, callback);

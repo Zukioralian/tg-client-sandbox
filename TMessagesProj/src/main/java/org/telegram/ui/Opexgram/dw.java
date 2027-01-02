@@ -109,13 +109,13 @@ public final /* synthetic */ class dw implements Runnable {
                 Utilities.globalQueue.postRunnable(new o(file, videoInfo, onVideoInfo, (byte) 14));
                 break;
             case 3:
-                CallLogActivity.lambda$showCallLinkSheet$21((TLObject) obj6, (String[]) obj5, (FrameLayout) obj4, (LinkSpanDrawable.LinksTextView) obj3, (BottomSheet) obj2, (Theme.ResourcesProvider) obj);
+                CallLogActivity.opex_lambda$showCallLinkSheet$21((TLObject) obj6, (String[]) obj5, (FrameLayout) obj4, (LinkSpanDrawable.LinksTextView) obj3, (BottomSheet) obj2, (Theme.ResourcesProvider) obj);
                 break;
             case 4:
-                ((ChannelAdminLogActivity) obj6).lambda$createMenu$15((TLRPC.ChannelParticipant) obj5, (ArrayList) obj4, (ArrayList) obj3, (ArrayList) obj2, (Runnable) obj);
+                ((ChannelAdminLogActivity) obj6).opex_lambda$createMenu$15((TLRPC.ChannelParticipant) obj5, (ArrayList) obj4, (ArrayList) obj3, (ArrayList) obj2, (Runnable) obj);
                 break;
             case 5:
-                ((ChatActivity) obj6).lambda$didLongPressCard$477((Browser.Progress) obj5, (ChatMessageCell) obj4, (String) obj3, (TLObject) obj2, (CharacterStyle) obj);
+                ((ChatActivity) obj6).opex_lambda$didLongPressCard$477((Browser.Progress) obj5, (ChatMessageCell) obj4, (String) obj3, (TLObject) obj2, (CharacterStyle) obj);
                 break;
             case 6:
                 DictationAsr.f((Runnable[]) obj6, (boolean[]) obj5, (DictationAsr.Route) obj4, (DictationAsr.FileListener) obj3, (String) obj2, (long[]) obj);
@@ -147,10 +147,10 @@ public final /* synthetic */ class dw implements Runnable {
                 MessagesController.g4((MessagesController) obj6, (TLRPC.WallPaper) obj5, (TLRPC.TL_wallPaperSettings) obj4, (Theme.OverrideWallpaperInfo) obj3, (File) obj2, (String) obj);
                 break;
             case 15:
-                ((NewsLinks) obj6).lambda$showDateMenu$20((ItemOptions) obj5, (MessageObject) obj4, (String) obj3, (TLRPC.TL_messageEntityFormattedDate) obj2, (ScrimOptions) obj);
+                ((NewsLinks) obj6).opex_lambda$showDateMenu$20((ItemOptions) obj5, (MessageObject) obj4, (String) obj3, (TLRPC.TL_messageEntityFormattedDate) obj2, (ScrimOptions) obj);
                 break;
             case 16:
-                ((NewsLinks) obj6).lambda$showCardMenu$33((Browser.Progress) obj5, (LinkSpanDrawable.LinksTextView) obj4, (String) obj3, (TLObject) obj2, (CharacterStyle) obj);
+                ((NewsLinks) obj6).opex_lambda$showCardMenu$33((Browser.Progress) obj5, (LinkSpanDrawable.LinksTextView) obj4, (String) obj3, (TLObject) obj2, (CharacterStyle) obj);
                 break;
             case 17:
                 ChatActivity chatActivity = (ChatActivity) obj4;
@@ -164,10 +164,10 @@ public final /* synthetic */ class dw implements Runnable {
                 AlertsCreator.ensurePaidMessageConfirmation(currentAccount, chatActivity.getDialogId(), 1, new ul4(currentAccount, str6, (VideoEditedInfo) obj2, chatActivity, i, 0L, (SpannableStringBuilder) obj));
                 break;
             case 18:
-                ((ReportBottomSheet) obj6).lambda$submitOption$3((TLObject) obj5, (CharSequence) obj4, (TLRPC.TL_error) obj3, (byte[]) obj2, (String) obj);
+                ((ReportBottomSheet) obj6).opex_lambda$submitOption$3((TLObject) obj5, (CharSequence) obj4, (TLRPC.TL_error) obj3, (byte[]) obj2, (String) obj);
                 break;
             case 19:
-                ReportBottomSheet.lambda$openSponsoredPeer$23((TLObject) obj6, (Context) obj5, (Theme.ResourcesProvider) obj4, (byte[]) obj3, (BaseFragment) obj2, (Runnable) obj);
+                ReportBottomSheet.opex_lambda$openSponsoredPeer$23((TLObject) obj6, (Context) obj5, (Theme.ResourcesProvider) obj4, (byte[]) obj3, (BaseFragment) obj2, (Runnable) obj);
                 break;
             case 20:
                 SavedMessagesController.m((SavedMessagesController) obj6, (ArrayList) obj5, (ArrayList) obj4, (ArrayList) obj3, (ArrayList) obj2, (Runnable) obj);
@@ -179,7 +179,7 @@ public final /* synthetic */ class dw implements Runnable {
                 SecretChatHelper.p((SecretChatHelper) obj6, (Context) obj5, (AlertDialog) obj4, (TLObject) obj3, (byte[]) obj2, (TLRPC.User) obj);
                 break;
             case 23:
-                ((SelectChatUserSheet) obj6).lambda$initTransfer$12((TLRPC.TL_error) obj5, (TLRPC.InputCheckPasswordSRP) obj4, (TLRPC.User) obj3, (TwoStepVerificationActivity) obj2, (TLRPC.TL_channels_editCreator) obj);
+                ((SelectChatUserSheet) obj6).opex_lambda$initTransfer$12((TLRPC.TL_error) obj5, (TLRPC.InputCheckPasswordSRP) obj4, (TLRPC.User) obj3, (TwoStepVerificationActivity) obj2, (TLRPC.TL_channels_editCreator) obj);
                 break;
             case 24:
                 SendMessagesHelper.w0((SendMessagesHelper) obj6, (String) obj5, (String) obj4, (String) obj3, (ArrayList) obj2, (MessagesStorage.StringCallback) obj);

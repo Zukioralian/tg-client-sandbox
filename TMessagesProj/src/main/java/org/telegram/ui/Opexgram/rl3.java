@@ -33,10 +33,10 @@ public final /* synthetic */ class rl3 implements RequestDelegate {
         switch (b) {
             case 0:
                 boolean z = this.c;
-                ((MemberRequestsDelegate) obj3).lambda$loadMembers$4(this.b, (ql3) obj2, (String) obj, z, tLObject, tL_error);
+                ((MemberRequestsDelegate) obj3).opex_lambda$loadMembers$4(this.b, (ql3) obj2, (String) obj, z, tLObject, tL_error);
                 break;
             default:
-                ((StarGiftSheet) obj3).lambda$toggleShow$124(this.b, (TLRPC.Document) obj2, this.c, (TL_stars.saveStarGift) obj, tLObject, tL_error);
+                ((StarGiftSheet) obj3).opex_lambda$toggleShow$124(this.b, (TLRPC.Document) obj2, this.c, (TL_stars.saveStarGift) obj, tLObject, tL_error);
                 break;
         }
     }

@@ -21,16 +21,16 @@ public final /* synthetic */ class ft4 implements RequestDelegate {
         PaymentFormActivity paymentFormActivity = this.b;
         switch (b) {
             case 0:
-                paymentFormActivity.lambda$sendData$58(tLObject, tL_error);
+                paymentFormActivity.opex_lambda$sendData$58(tLObject, tL_error);
                 break;
             case 1:
-                paymentFormActivity.lambda$loadPasswordInfo$35(tLObject, tL_error);
+                paymentFormActivity.opex_lambda$loadPasswordInfo$35(tLObject, tL_error);
                 break;
             case 2:
-                paymentFormActivity.lambda$sendSavePassword$42(tLObject, tL_error);
+                paymentFormActivity.opex_lambda$sendSavePassword$42(tLObject, tL_error);
                 break;
             default:
-                paymentFormActivity.lambda$sendData$63(tLObject, tL_error);
+                paymentFormActivity.opex_lambda$sendData$63(tLObject, tL_error);
                 break;
         }
     }

@@ -40,39 +40,39 @@ public final /* synthetic */ class am0 implements View.OnTouchListener {
 
     @Override // android.view.View.OnTouchListener
     public final boolean onTouch(View view, MotionEvent motionEvent) {
-        boolean lambda$new$3;
-        boolean lambda$setupLightDarkTheme$11;
-        boolean lambda$new$1;
-        boolean lambda$new$2;
-        boolean lambda$new$0;
-        boolean lambda$onShow$17;
-        boolean lambda$new$02;
-        boolean lambda$showActionMode$1;
-        boolean lambda$new$17;
-        boolean lambda$new$28;
-        boolean lambda$init$12;
+        boolean opex_lambda$new$3;
+        boolean opex_lambda$setupLightDarkTheme$11;
+        boolean opex_lambda$new$1;
+        boolean opex_lambda$new$2;
+        boolean opex_lambda$new$0;
+        boolean opex_lambda$onShow$17;
+        boolean opex_lambda$new$02;
+        boolean opex_lambda$showActionMode$1;
+        boolean opex_lambda$new$17;
+        boolean opex_lambda$new$28;
+        boolean opex_lambda$init$12;
         switch (this.a) {
             case 0:
-                lambda$new$3 = ChatAttachAlertLocationLayout.lambda$new$3(view, motionEvent);
-                return lambda$new$3;
+                opex_lambda$new$3 = ChatAttachAlertLocationLayout.opex_lambda$new$3(view, motionEvent);
+                return opex_lambda$new$3;
             case 1:
                 return ChatEditActivity.o0(view, motionEvent);
             case 2:
-                lambda$setupLightDarkTheme$11 = ChatThemeBottomSheet.lambda$setupLightDarkTheme$11(view, motionEvent);
-                return lambda$setupLightDarkTheme$11;
+                opex_lambda$setupLightDarkTheme$11 = ChatThemeBottomSheet.opex_lambda$setupLightDarkTheme$11(view, motionEvent);
+                return opex_lambda$setupLightDarkTheme$11;
             case 3:
                 return DialogsActivity.Q(view, motionEvent);
             case 4:
                 return DialogsEmptyCell.e(view, motionEvent);
             case 5:
-                lambda$new$1 = EmbedBottomSheet.lambda$new$1(view, motionEvent);
-                return lambda$new$1;
+                opex_lambda$new$1 = EmbedBottomSheet.opex_lambda$new$1(view, motionEvent);
+                return opex_lambda$new$1;
             case 6:
-                lambda$new$2 = EmbedBottomSheet.lambda$new$2(view, motionEvent);
-                return lambda$new$2;
+                opex_lambda$new$2 = EmbedBottomSheet.opex_lambda$new$2(view, motionEvent);
+                return opex_lambda$new$2;
             case Instance.NET_TYPE_ETHERNET /* 7 */:
-                lambda$new$0 = EmptyTextProgressView.lambda$new$0(view, motionEvent);
-                return lambda$new$0;
+                opex_lambda$new$0 = EmptyTextProgressView.opex_lambda$new$0(view, motionEvent);
+                return opex_lambda$new$0;
             case 8:
                 return GroupCreateFinalActivity.f(view, motionEvent);
             case Instance.NET_TYPE_OTHER_LOW_SPEED /* 9 */:
@@ -120,8 +120,8 @@ public final /* synthetic */ class am0 implements View.OnTouchListener {
                 }
                 return true;
             case VoIPService.STATE_REQUESTING /* 14 */:
-                lambda$onShow$17 = PasscodeView.lambda$onShow$17(view, motionEvent);
-                return lambda$onShow$17;
+                opex_lambda$onShow$17 = PasscodeView.opex_lambda$onShow$17(view, motionEvent);
+                return opex_lambda$onShow$17;
             case VoIPService.STATE_WAITING_INCOMING /* 15 */:
                 return PaymentFormActivity.f0(view, motionEvent);
             case 16:
@@ -135,25 +135,25 @@ public final /* synthetic */ class am0 implements View.OnTouchListener {
             case 20:
                 return PopupNotificationActivity.f(view, motionEvent);
             case 21:
-                lambda$new$02 = ProximitySheet.lambda$new$0(view, motionEvent);
-                return lambda$new$02;
+                opex_lambda$new$02 = ProximitySheet.opex_lambda$new$0(view, motionEvent);
+                return opex_lambda$new$02;
             case 22:
                 if (motionEvent.getActionMasked() == 0 && (view.canScrollVertically(1) || view.canScrollVertically(-1))) {
                     view.getParent().requestDisallowInterceptTouchEvent(true);
                 }
                 return false;
             case 23:
-                lambda$showActionMode$1 = SearchViewPager.lambda$showActionMode$1(view, motionEvent);
-                return lambda$showActionMode$1;
+                opex_lambda$showActionMode$1 = SearchViewPager.opex_lambda$showActionMode$1(view, motionEvent);
+                return opex_lambda$showActionMode$1;
             case 24:
-                lambda$new$17 = ShareAlert.lambda$new$17(view, motionEvent);
-                return lambda$new$17;
+                opex_lambda$new$17 = ShareAlert.opex_lambda$new$17(view, motionEvent);
+                return opex_lambda$new$17;
             case 25:
-                lambda$new$28 = SharedMediaLayout.lambda$new$28(view, motionEvent);
-                return lambda$new$28;
+                opex_lambda$new$28 = SharedMediaLayout.opex_lambda$new$28(view, motionEvent);
+                return opex_lambda$new$28;
             case 26:
-                lambda$init$12 = StickersAlert.lambda$init$12(view, motionEvent);
-                return lambda$init$12;
+                opex_lambda$init$12 = StickersAlert.opex_lambda$init$12(view, motionEvent);
+                return opex_lambda$init$12;
             case 27:
                 return StoryRecorder.a1(view, motionEvent);
             case 28:

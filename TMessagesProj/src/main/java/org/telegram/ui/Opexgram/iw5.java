@@ -18,16 +18,16 @@ public final /* synthetic */ class iw5 implements Runnable {
         SlotsDrawable slotsDrawable = this.b;
         switch (b) {
             case 0:
-                slotsDrawable.lambda$setDiceNumber$5();
+                slotsDrawable.opex_lambda$setDiceNumber$5();
                 break;
             case 1:
-                slotsDrawable.lambda$setDiceNumber$7();
+                slotsDrawable.opex_lambda$setDiceNumber$7();
                 break;
             case 2:
-                slotsDrawable.lambda$setBaseDice$0();
+                slotsDrawable.opex_lambda$setBaseDice$0();
                 break;
             default:
-                slotsDrawable.lambda$setBaseDice$2();
+                slotsDrawable.opex_lambda$setBaseDice$2();
                 break;
         }
     }

@@ -69,7 +69,7 @@ public final class ContactsLoadingObserver {
     }
 
 
-        public /* synthetic */ void lambda$new$1() {
+        public /* synthetic */ void opex_lambda$new$1() {
         onContactsLoadingStateUpdated(this.currentAccount, true);
     }
 }

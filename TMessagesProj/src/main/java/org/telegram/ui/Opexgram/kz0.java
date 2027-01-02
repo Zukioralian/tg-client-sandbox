@@ -83,15 +83,20 @@ public final class kz0 extends l40 {
                 f((ud0Var.d * j2) + i2);
             }
         }
-    }
+
+        return null;
+}
 
     @Override // l40, jo5
     public final Object a(j21 j21Var, Object obj) {
+        try {
         if (G(obj, true) instanceof sd0) {
             throw n();
         }
         return kr6.a;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // l40, jo5
     public final Object d(Object obj) {

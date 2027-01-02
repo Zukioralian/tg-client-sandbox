@@ -8,11 +8,12 @@ public final class zv1 extends fv1 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final Object b(Object obj, k21 k21Var) {
+        try {
         Throwable th = null;
         yv1 yv1Var;
         int i;
-        FileOutputStream fileOutputStream;
-        FileOutputStream fileOutputStream2;
+        FileOutputStream fileOutputStream = null;
+        FileOutputStream fileOutputStream2 = null;
         if (k21Var instanceof yv1) {
             yv1Var = (yv1) k21Var;
             int i2 = yv1Var.e;
@@ -78,7 +79,9 @@ public final class zv1 extends fv1 {
         fileOutputStream2.getFD().sync();
         oz7.a(fileOutputStream, null);
         return kr6Var2;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
     public zv1(java.io.File file) {
         super(file);
     }

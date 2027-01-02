@@ -20,16 +20,16 @@ public final /* synthetic */ class m25 implements Runnable {
         TLRPC.User user = this.b;
         switch (b) {
             case 0:
-                ProfileActivity.lambda$createView$17(user);
+                ProfileActivity.opex_lambda$createView$17(user);
                 break;
             case 1:
-                SendGiftSheet.lambda$buyPremiumTier$15(user);
+                SendGiftSheet.opex_lambda$buyPremiumTier$15(user);
                 break;
             case 2:
-                SendGiftSheet.lambda$buyPremiumTier$10(user);
+                SendGiftSheet.opex_lambda$buyPremiumTier$10(user);
                 break;
             default:
-                SendGiftSheet.lambda$buyPremiumTier$12(user);
+                SendGiftSheet.opex_lambda$buyPremiumTier$12(user);
                 break;
         }
     }

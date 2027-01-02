@@ -156,18 +156,24 @@ public final class f73 implements xs1 {
     }
 
     public final void a(int i) {
+        try {
         if (this.G) {
             return;
         }
         throw wr4.a("Element " + i + " must be in a Cues", null);
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public final void b(int i) {
+        try {
         if (this.B != null) {
             return;
         }
         throw wr4.a("Element " + i + " must be in a TrackEntry", null);
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     /* JADX WARN: Removed duplicated region for block: B:18:0x00e4  */
     /*
@@ -217,9 +223,12 @@ public final class f73 implements xs1 {
                             if (i6 < sr4Var.c) {
                                 if (sr4Var.a[i6] == 0) {
                                     sr4Var.M(i6);
+                                    break;
                                 } else {
                                     i6++;
                                 }
+                            } else {
+                                break;
                             }
                         }
                         e73Var.d0.sampleData(sr4Var, sr4Var.c);
@@ -248,12 +257,15 @@ public final class f73 implements xs1 {
     }
 
     public final b73 e(int i) {
+        try {
         b73 b73Var = this.A;
         if (b73Var != null) {
             return b73Var;
         }
         throw wr4.a("Element " + i + " must be in an EditionEntry", null);
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public final void f() {
         if (!this.z) {
@@ -306,6 +318,7 @@ public final class f73 implements xs1 {
     }
 
     public final void h(ys1 ys1Var, int i) {
+        try {
         sr4 sr4Var = this.k;
         if (sr4Var.c >= i) {
             return;
@@ -318,7 +331,9 @@ public final class f73 implements xs1 {
         int i2 = sr4Var.c;
         ys1Var.readFully(bArr2, i2, i - i2);
         sr4Var.M(i);
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public final void i() {
         this.h0 = 0;
@@ -342,13 +357,16 @@ public final class f73 implements xs1 {
     }
 
     public final long j(long j) {
+        try {
         long j2 = this.v;
         if (j2 == -9223372036854775807L) {
             throw wr4.a("Can't scale timecode prior to timecodeScale being set.", null);
         }
         String str = et6.a;
         return et6.b0(j, j2, 1000L, RoundingMode.DOWN);
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     /* JADX WARN: Multi-variable type inference failed */
     /* JADX WARN: Removed duplicated region for block: B:52:0x0166  */
@@ -504,6 +522,7 @@ public final class f73 implements xs1 {
 
     /* JADX WARN: Type inference failed for: r6v64, types: [int, short] */
     public final int l(ys1 ys1Var, e73 e73Var, int i, boolean z) {
+        try {
         int sampleData;
         int sampleData2;
         int i2;
@@ -725,9 +744,12 @@ public final class f73 implements xs1 {
         int i24 = this.i0;
         i();
         return i24;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public final void m(ys1 ys1Var, byte[] bArr, int i) {
+        try {
         int length = bArr.length + i;
         sr4 sr4Var = this.o;
         byte[] bArr2 = sr4Var.a;
@@ -741,10 +763,13 @@ public final class f73 implements xs1 {
         ys1Var.readFully(sr4Var.a, bArr.length, i);
         sr4Var.N(0);
         sr4Var.M(length);
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // xs1
     public final int read(ys1 ys1Var, zy4 zy4Var) {
+        try {
         int i = 0;
         this.U = false;
         boolean z = true;
@@ -801,7 +826,9 @@ public final class f73 implements xs1 {
             }
             i++;
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // xs1
     public final void seek(long j, long j2) {
@@ -842,6 +869,7 @@ public final class f73 implements xs1 {
 
     @Override // xs1
     public final boolean sniff(ys1 ys1Var) {
+        try {
         i8 i8Var = new i8((byte) 11);
         sr4 sr4Var = (sr4) i8Var.c;
         long length = ys1Var.getLength();
@@ -890,7 +918,9 @@ public final class f73 implements xs1 {
             }
         }
         return false;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // xs1
     public final void release() {

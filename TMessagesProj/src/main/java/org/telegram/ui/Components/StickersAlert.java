@@ -618,7 +618,7 @@ public class StickersAlert extends BottomSheet implements NotificationCenter.Not
         alert.requestShortNameCheck(message, text);
     }
 
-    public void lambda$showNameEnterAlert$41(TLObject response, EditTextBoldCursor editText, TextView message, TextView prefix, int[] state) {
+    public void opex_lambda$showNameEnterAlert$41(TLObject response, EditTextBoldCursor editText, TextView message, TextView prefix, int[] state) {
         applySuggestedShortName(response, editText, message, prefix, state);
     }
 
@@ -2858,18 +2858,18 @@ public class StickersAlert extends BottomSheet implements NotificationCenter.Not
     }
 
 
-        public /* synthetic */ void lambda$disableEditMode$52() {
+        public /* synthetic */ void opex_lambda$disableEditMode$52() {
         this.adapter.notifyDataSetChanged();
     }
 
 
-        public static /* synthetic */ void lambda$showNameEnterAlert$39(EditTextBoldCursor editTextBoldCursor) {
+        public static /* synthetic */ void opex_lambda$showNameEnterAlert$39(EditTextBoldCursor editTextBoldCursor) {
         editTextBoldCursor.requestFocus();
         AndroidUtilities.showKeyboard(editTextBoldCursor);
     }
 
 
-        public /* synthetic */ void lambda$init$11(View view, int i) {
+        public /* synthetic */ void opex_lambda$init$11(View view, int i) {
         TLRPC.StickerSet stickerSet;
         if (view instanceof AddStickerBtnView) {
             StickersDialogs.showAddStickerDialog(this.stickerSet, view, this.parentFragment, this.resourcesProvider);
@@ -2882,7 +2882,7 @@ public class StickersAlert extends BottomSheet implements NotificationCenter.Not
             TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) this.adapter.positionsToSets.get(i);
             if (stickerSetCovered != null) {
                 this.ignoreMasterDismiss = true;
-                lambda$new$0();
+                opex_lambda$new$0();
                 TLRPC.TL_inputStickerSetID tL_inputStickerSetID = new TLRPC.TL_inputStickerSetID();
                 TLRPC.StickerSet stickerSet2 = stickerSetCovered.set;
                 tL_inputStickerSetID.access_hash = stickerSet2.access_hash;
@@ -2956,40 +2956,40 @@ public class StickersAlert extends BottomSheet implements NotificationCenter.Not
     }
 
 
-        public /* synthetic */ void lambda$checkOptions$20() {
+        public /* synthetic */ void opex_lambda$checkOptions$20() {
         MessagesController.getInstance(this.currentAccount).openByUserName("stickers", this.parentFragment, 1);
     }
 
 
-        public static /* synthetic */ void lambda$showNameEnterAlert$36(AlertDialog alertDialog, int i) {
+        public static /* synthetic */ void opex_lambda$showNameEnterAlert$36(AlertDialog alertDialog, int i) {
     }
 
 
-        public /* synthetic */ void lambda$checkOptions$18() {
-        lambda$new$0();
+        public /* synthetic */ void opex_lambda$checkOptions$18() {
+        opex_lambda$new$0();
         MediaDataController.getInstance(this.currentAccount).toggleStickerSet(getContext(), this.stickerSet, 1, this.parentFragment, false, false);
     }
 
 
-        public /* synthetic */ void lambda$enableEditMode$50() {
+        public /* synthetic */ void opex_lambda$enableEditMode$50() {
         this.adapter.notifyDataSetChanged();
     }
 
 
-        public static /* synthetic */ boolean lambda$init$12(View view, MotionEvent motionEvent) {
+        public static /* synthetic */ boolean opex_lambda$init$12(View view, MotionEvent motionEvent) {
         return true;
     }
 
 
-        public /* synthetic */ void lambda$onSubItemClick$25() {
-        lambda$new$0();
+        public /* synthetic */ void opex_lambda$onSubItemClick$25() {
+        opex_lambda$new$0();
         MediaDataController.getInstance(this.currentAccount).toggleStickerSet(getContext(), this.stickerSet, 1, this.parentFragment, false, false);
     }
 
 
-        public void lambda$new$0() {
+        public void opex_lambda$new$0() {
         Runnable runnable;
-        super.lambda$new$0();
+        super.opex_lambda$new$0();
         this.stickersShaker.stopShake(false);
         if (!this.ignoreMasterDismiss && (runnable = this.masterDismissListener) != null) {
             runnable.run();
@@ -3021,16 +3021,16 @@ public class StickersAlert extends BottomSheet implements NotificationCenter.Not
             NotificationCenter.getInstance(this.currentAccount).removeObserver(this, NotificationCenter.fileUploadFailed);
         }
         NotificationCenter.getInstance(this.currentAccount).removeObserver(this, NotificationCenter.stickersDidLoad);
-        NotificationCenter.getGlobalInstance().lambda$postNotificationNameOnUIThread$1(NotificationCenter.startAllHeavyOperations, 4);
+        NotificationCenter.getGlobalInstance().opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.startAllHeavyOperations, 4);
     }
 
 
 public static boolean N0(org.telegram.ui.ActionBar.AlertDialog.Builder p0, android.widget.TextView p1, int p2, android.view.KeyEvent p3) {
-        return org.telegram.ui.Components.StickersAlert.lambda$showNameEnterAlert$37(p0, p1, p2, p3);
+        return org.telegram.ui.Components.StickersAlert.opex_lambda$showNameEnterAlert$37(p0, p1, p2, p3);
     }
 
 
-    public static /* synthetic */ boolean lambda$showNameEnterAlert$37(AlertDialog.Builder builder, TextView textView, int i, KeyEvent keyEvent) {
+    public static /* synthetic */ boolean opex_lambda$showNameEnterAlert$37(AlertDialog.Builder builder, TextView textView, int i, KeyEvent keyEvent) {
         if (i != 5) {
             return false;
         }
@@ -3039,7 +3039,7 @@ public static boolean N0(org.telegram.ui.ActionBar.AlertDialog.Builder p0, andro
     }
 
 
-    public /* synthetic */ void lambda$checkUrlAvailable$45(String str, TLRPC.TL_error tL_error, TLObject tLObject, TextView textView) {
+    public /* synthetic */ void opex_lambda$checkUrlAvailable$45(String str, TLRPC.TL_error tL_error, TLObject tLObject, TextView textView) {
         this.checkReqId = 0;
         String str2 = this.lastCheckName;
         if (str2 == null || !str2.equals(str)) {
@@ -3057,12 +3057,12 @@ public static boolean N0(org.telegram.ui.ActionBar.AlertDialog.Builder p0, andro
     }
 
 
-    public /* synthetic */ void lambda$checkUrlAvailable$46(String str, TextView textView, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$checkUrlAvailable$46(String str, TextView textView, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new v65(this, str, tL_error, tLObject, textView, (byte) 13));
     }
 
 
-    public /* synthetic */ void lambda$new$4(Object obj, TLRPC.TL_messages_getAttachedStickers tL_messages_getAttachedStickers, RequestDelegate requestDelegate, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$new$4(Object obj, TLRPC.TL_messages_getAttachedStickers tL_messages_getAttachedStickers, RequestDelegate requestDelegate, TLObject tLObject, TLRPC.TL_error tL_error) {
         if (tL_error == null || !FileRefController.isFileRefError(tL_error.text) || obj == null) {
             requestDelegate.run(tLObject, tL_error);
         } else {
@@ -3072,11 +3072,11 @@ public static boolean N0(org.telegram.ui.ActionBar.AlertDialog.Builder p0, andro
 
 
 public static void q0(org.telegram.ui.ActionBar.BaseFragment p0, org.telegram.tgnet.TLRPC.TL_messages_stickerSet p1, org.telegram.tgnet.TLRPC.Document p2, org.telegram.ui.ChatActivity p3, boolean p4) {
-        org.telegram.ui.Components.StickersAlert.lambda$editSticker$1(p0, p1, p2, p3, p4);
+        org.telegram.ui.Components.StickersAlert.opex_lambda$editSticker$1(p0, p1, p2, p3, p4);
     }
 
 
-    public static /* synthetic */ void lambda$editSticker$1(BaseFragment baseFragment, TLRPC.TL_messages_stickerSet tL_messages_stickerSet, TLRPC.Document document, ChatActivity chatActivity, boolean z) {
+    public static /* synthetic */ void opex_lambda$editSticker$1(BaseFragment baseFragment, TLRPC.TL_messages_stickerSet tL_messages_stickerSet, TLRPC.Document document, ChatActivity chatActivity, boolean z) {
         File makeCacheFile = StoryEntry.makeCacheFile(baseFragment.getCurrentAccount(), "webp");
         int devicePerformanceClass = SharedConfig.getDevicePerformanceClass();
         int i = devicePerformanceClass != 0 ? devicePerformanceClass != 2 ? 2560 : 3840 : 1280;
@@ -3148,7 +3148,7 @@ public static void q0(org.telegram.ui.ActionBar.BaseFragment p0, org.telegram.tg
     }
 
 
-    public /* synthetic */ void lambda$showNameEnterAlert$42(EditTextBoldCursor editTextBoldCursor, TextView textView, TextView textView2, int[] iArr, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$showNameEnterAlert$42(EditTextBoldCursor editTextBoldCursor, TextView textView, TextView textView2, int[] iArr, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new s16((Object) this, (Object) tLObject, (Object) editTextBoldCursor, (Object) textView, (Object) textView2, (Object) iArr, (byte) 5));
     }
 
@@ -3156,7 +3156,7 @@ public static void q0(org.telegram.ui.ActionBar.BaseFragment p0, org.telegram.tg
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$editSticker$0(File file, ArrayList arrayList, BaseFragment baseFragment, ChatActivity chatActivity, TLRPC.Document document, boolean z, TLRPC.TL_messages_stickerSet tL_messages_stickerSet) {
+    public static /* synthetic */ void opex_lambda$editSticker$0(File file, ArrayList arrayList, BaseFragment baseFragment, ChatActivity chatActivity, TLRPC.Document document, boolean z, TLRPC.TL_messages_stickerSet tL_messages_stickerSet) {
         arrayList.add(new MediaController.PhotoEntry(0, 0, 0L, file.getAbsolutePath(), 0, false, 0, 0, 0L));
         PhotoViewer.getInstance().setParentActivity(baseFragment.getParentActivity(), baseFragment.getResourceProvider());
         PhotoViewer.getInstance().openPhotoForSelect(arrayList, 0, 11, false, new PhotoViewer.EmptyPhotoViewerProvider() { // from class: org.telegram.ui.Components.StickersAlert.2

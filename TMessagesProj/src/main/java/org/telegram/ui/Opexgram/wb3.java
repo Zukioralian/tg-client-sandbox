@@ -132,16 +132,16 @@ public final /* synthetic */ class wb3 implements GenericProvider, vi3, ok3, m01
 
     @Override // org.telegram.messenger.GenericProvider
     public final Object provide(Object obj) {
-        TLRPC.MessageEntity lambda$getEntities$184;
-        TLRPC.MessageEntity lambda$getEntities$185;
+        TLRPC.MessageEntity opex_lambda$getEntities$184;
+        TLRPC.MessageEntity opex_lambda$getEntities$185;
         Void r1 = (Void) obj;
         switch (this.a) {
             case 0:
-                lambda$getEntities$184 = MediaDataController.j3(r1);
-                return lambda$getEntities$184;
+                opex_lambda$getEntities$184 = MediaDataController.j3(r1);
+                return opex_lambda$getEntities$184;
             default:
-                lambda$getEntities$185 = MediaDataController.lambda$getEntities$185(r1);
-                return lambda$getEntities$185;
+                opex_lambda$getEntities$185 = MediaDataController.opex_lambda$getEntities$185(r1);
+                return opex_lambda$getEntities$185;
         }
     }
 

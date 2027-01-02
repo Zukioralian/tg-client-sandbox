@@ -304,7 +304,7 @@ public class QuickRepliesActivity extends BaseFragment implements NotificationCe
     }
 
     private static AlertDialog currentDialog;
-    private static /* synthetic */ void lambda$openRenameReplyAlert$6(AlertDialog alertDialog, int which) {
+    private static /* synthetic */ void opex_lambda$openRenameReplyAlert$6(AlertDialog alertDialog, int which) {
         alertDialog.dismiss();
     }
 
@@ -900,12 +900,12 @@ public class QuickRepliesActivity extends BaseFragment implements NotificationCe
     }
 
 
-    public static /* synthetic */ void lambda$openRenameReplyAlert$4(Utilities.Callback callback) {
+    public static /* synthetic */ void opex_lambda$openRenameReplyAlert$4(Utilities.Callback callback) {
         callback.run(Boolean.FALSE);
     }
 
 
-        public static /* synthetic */ void lambda$openRenameReplyAlert$3(Runnable[] runnableArr, ValueAnimator[] valueAnimatorArr, TextView textView, TextView textView2, Boolean bool) {
+        public static /* synthetic */ void opex_lambda$openRenameReplyAlert$3(Runnable[] runnableArr, ValueAnimator[] valueAnimatorArr, TextView textView, TextView textView2, Boolean bool) {
         AndroidUtilities.cancelRunOnUIThread(runnableArr[0]);
         ValueAnimator valueAnimator = valueAnimatorArr[0];
         if (valueAnimator != null) {
@@ -923,13 +923,13 @@ public class QuickRepliesActivity extends BaseFragment implements NotificationCe
     }
 
 
-        public static /* synthetic */ void lambda$openRenameReplyAlert$2(TextView textView, TextView textView2, ValueAnimator valueAnimator) {
+        public static /* synthetic */ void opex_lambda$openRenameReplyAlert$2(TextView textView, TextView textView2, ValueAnimator valueAnimator) {
         textView.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
         textView2.setAlpha(1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue());
     }
 
 
 public static void p(org.telegram.ui.ActionBar.AlertDialog p0, int p1) {
-        org.telegram.ui.Business.QuickRepliesActivity.lambda$openRenameReplyAlert$6(p0, p1);
+        org.telegram.ui.Business.QuickRepliesActivity.opex_lambda$openRenameReplyAlert$6(p0, p1);
     }
 }

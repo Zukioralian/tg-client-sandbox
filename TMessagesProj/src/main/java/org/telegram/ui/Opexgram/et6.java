@@ -244,7 +244,9 @@ public abstract class et6 {
         z = true;
         if (zx4Var.f0(1)) {
         }
-    }
+
+        return false;
+}
 
     /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue
     java.lang.NullPointerException: Cannot invoke "java.util.List.iterator()" because the return value of "jadx.core.dex.visitors.regions.SwitchOverStringVisitor$SwitchData.getNewCases()" is null
@@ -756,7 +758,9 @@ public abstract class et6 {
                 h12.d();
                 return 0L;
         }
-    }
+
+        return 0L;
+}
 
     public static int d(sj2 sj2Var, Long l2, boolean z) {
         int i2;
@@ -905,7 +909,7 @@ public abstract class et6 {
         int i8 = muVar3.f;
         RoundingMode roundingMode = RoundingMode.CEILING;
         StringBuilder sb = new StringBuilder(fr8.b(length, i8) * i7);
-        try {
+        try { if (false) OpexgramThrow.declare(IOException.class);
             puVar.b(sb, bArr, length);
             return sb.toString();
         } catch (IOException e2) {
@@ -1175,7 +1179,7 @@ public abstract class et6 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public static xv0 x(String str, String str2, String str3) {
-        int i2;
+        int i2 = 0;
         int i3;
         int i4;
         int i5;
@@ -1210,7 +1214,9 @@ public abstract class et6 {
         i3 = 6;
         if (i5 == -1) {
         }
-    }
+
+        return null;
+}
 
     public static Point y(Context context) {
         DisplayManager displayManager = (DisplayManager) context.getSystemService("display");

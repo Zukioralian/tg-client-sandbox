@@ -76,93 +76,93 @@ public final /* synthetic */ class ij implements Utilities.Callback2 {
         Object obj4 = this.b;
         switch (b) {
             case 0:
-                ArticleViewer.lambda$setParentActivity$37((gj) obj4, (fj) obj3, (Boolean) obj, (Boolean) obj2);
+                ArticleViewer.opex_lambda$setParentActivity$37((gj) obj4, (fj) obj3, (Boolean) obj, (Boolean) obj2);
                 break;
             case 1:
-                ((BoostViaGiftsBottomSheet) obj4).lambda$new$12((TL_stars.TL_starsGiveawayOption) obj3, (Boolean) obj, (String) obj2);
+                ((BoostViaGiftsBottomSheet) obj4).opex_lambda$new$12((TL_stars.TL_starsGiveawayOption) obj3, (Boolean) obj, (String) obj2);
                 break;
             case 2:
                 ((Utilities.Callback3) obj4).run((Boolean) obj, (ix) obj2, (jx) obj3);
                 break;
             case 3:
-                ((ChatActionCell) obj4).lambda$didPressCustomBotButton$11((BaseFragment) obj3, (TLRPC.Updates) obj, (TLRPC.TL_error) obj2);
+                ((ChatActionCell) obj4).opex_lambda$didPressCustomBotButton$11((BaseFragment) obj3, (TLRPC.Updates) obj, (TLRPC.TL_error) obj2);
                 break;
             case 4:
-                ((ChatActivity) obj4).lambda$processSelectedOption$369((MessageObject) obj3, (Long) obj, (Runnable) obj2);
+                ((ChatActivity) obj4).opex_lambda$processSelectedOption$369((MessageObject) obj3, (Long) obj, (Runnable) obj2);
                 break;
             case 5:
-                ((ChatActivity) obj4).lambda$requestLinkPreview$168((Utilities.Callback2) obj3, (TL_account.webPagePreview) obj, (TLRPC.TL_error) obj2);
+                ((ChatActivity) obj4).opex_lambda$requestLinkPreview$168((Utilities.Callback2) obj3, (TL_account.webPagePreview) obj, (TLRPC.TL_error) obj2);
                 break;
             case 6:
-                ((ChatActivityEnterView) obj4).lambda$aiAlwaysIntercept$77((String) obj3, (CharSequence) obj, (TLRPC.TL_error) obj2);
+                ((ChatActivityEnterView) obj4).opex_lambda$aiAlwaysIntercept$77((String) obj3, (CharSequence) obj, (TLRPC.TL_error) obj2);
                 break;
             case 7:
-                ((ChatAttachAlert) obj4).lambda$new$32((ActionBarMenuSubItem) obj3, (Long) obj, (Runnable) obj2);
+                ((ChatAttachAlert) obj4).opex_lambda$new$32((ActionBarMenuSubItem) obj3, (Long) obj, (Runnable) obj2);
                 break;
             case 8:
-                ((ChatAttachAlertPollLayout) obj4).lambda$setAttachedMedia$28((PollAttachedMediaLink) obj3, (TLRPC.WebPage) obj, (TLObject) obj2);
+                ((ChatAttachAlertPollLayout) obj4).opex_lambda$setAttachedMedia$28((PollAttachedMediaLink) obj3, (TLRPC.WebPage) obj, (TLObject) obj2);
                 break;
             case 9:
-                ((ChatThemeController) obj4).lambda$requestNextChatThemes$17((ResultCallback) obj3, (TL_account.ChatThemes) obj, (TLRPC.TL_error) obj2);
+                ((ChatThemeController) obj4).opex_lambda$requestNextChatThemes$17((ResultCallback) obj3, (TL_account.ChatThemes) obj, (TLRPC.TL_error) obj2);
                 break;
             case 10:
-                ((DialogsBotsAdapter) obj4).lambda$searchMessages$6((TLRPC.TL_contacts_search) obj3, (TLRPC.TL_contacts_found) obj, (TLRPC.TL_error) obj2);
+                ((DialogsBotsAdapter) obj4).opex_lambda$searchMessages$6((TLRPC.TL_contacts_search) obj3, (TLRPC.TL_contacts_found) obj, (TLRPC.TL_error) obj2);
                 break;
             case 11:
-                ((DialogsChannelsAdapter) obj4).lambda$searchMessages$3((TLRPC.TL_contacts_search) obj3, (TLRPC.TL_contacts_found) obj, (TLRPC.TL_error) obj2);
+                ((DialogsChannelsAdapter) obj4).opex_lambda$searchMessages$3((TLRPC.TL_contacts_search) obj3, (TLRPC.TL_contacts_found) obj, (TLRPC.TL_error) obj2);
                 break;
             case 12:
-                ((GiftAuctionController) obj4).lambda$requestGiftAuctionInternal$4((Utilities.Callback2) obj3, (TL_payments.TL_StarGiftAuctionState) obj, (TLRPC.TL_error) obj2);
+                ((GiftAuctionController) obj4).opex_lambda$requestGiftAuctionInternal$4((Utilities.Callback2) obj3, (TL_payments.TL_StarGiftAuctionState) obj, (TLRPC.TL_error) obj2);
                 break;
             case 13:
-                GramEarningsWithdraw.lambda$showAvailable$0((ButtonWithCounterView) obj4, (BaseFragment) obj3, (TLRPC.TL_starsRevenueStatus) obj, (TLRPC.TL_error) obj2);
+                GramEarningsWithdraw.opex_lambda$showAvailable$0((ButtonWithCounterView) obj4, (BaseFragment) obj3, (TLRPC.TL_starsRevenueStatus) obj, (TLRPC.TL_error) obj2);
                 break;
             case 14:
-                GramWalletTonConnect.lambda$showConnectSheet$76((TL_wallet.inputTonConnectOauthSession[]) obj4, (jb2) obj3, (TL_wallet.inputTonConnectOauthSession) obj, (String) obj2);
+                GramWalletTonConnect.opex_lambda$showConnectSheet$76((TL_wallet.inputTonConnectOauthSession[]) obj4, (jb2) obj3, (TL_wallet.inputTonConnectOauthSession) obj, (String) obj2);
                 break;
             case 15:
-                ((GroupCallActivity) obj4).lambda$new$23((ChatObject.Call) obj3, (Boolean) obj, (HashSet) obj2);
+                ((GroupCallActivity) obj4).opex_lambda$new$23((ChatObject.Call) obj3, (Boolean) obj, (HashSet) obj2);
                 break;
             case 16:
-                ((LinkManager) obj4).lambda$handleOAuth$18((TLRPC.TL_messages_requestUrlAuth) obj3, (TLRPC.UrlAuthResult) obj, (TLRPC.TL_error) obj2);
+                ((LinkManager) obj4).opex_lambda$handleOAuth$18((TLRPC.TL_messages_requestUrlAuth) obj3, (TLRPC.UrlAuthResult) obj, (TLRPC.TL_error) obj2);
                 break;
             case 17:
-                ((LiveCommentsView) obj4).lambda$pollStars$10((TL_phone.getGroupCallStars) obj3, (TL_phone.groupCallStars) obj, (TLRPC.TL_error) obj2);
+                ((LiveCommentsView) obj4).opex_lambda$pollStars$10((TL_phone.getGroupCallStars) obj3, (TL_phone.groupCallStars) obj, (TLRPC.TL_error) obj2);
                 break;
             case Maneuver.TYPE_ON_RAMP_SHARP_RIGHT /* 18 */:
-                ((MessagesController) obj4).lambda$fetchJoinedCommunities$265((Utilities.Callback) obj3, (TLRPC.messages_Chats) obj, (TLRPC.TL_error) obj2);
+                ((MessagesController) obj4).opex_lambda$fetchJoinedCommunities$265((Utilities.Callback) obj3, (TLRPC.messages_Chats) obj, (TLRPC.TL_error) obj2);
                 break;
             case Maneuver.TYPE_ON_RAMP_U_TURN_LEFT /* 19 */:
                 throw new UnsupportedOperationException();
             case 20:
-                OAuthSheet.lambda$handle$7((boolean[]) obj4, (BottomSheet) obj3, (TLRPC.Bool) obj, (TLRPC.TL_error) obj2);
+                OAuthSheet.opex_lambda$handle$7((boolean[]) obj4, (BottomSheet) obj3, (TLRPC.Bool) obj, (TLRPC.TL_error) obj2);
                 break;
             case 21:
-                ((PaintView) obj4).lambda$showMenuForEntity$50((EntityView) obj3, (TLRPC.MessageMedia) obj, (TL_stories.MediaArea) obj2);
+                ((PaintView) obj4).opex_lambda$showMenuForEntity$50((EntityView) obj3, (TLRPC.MessageMedia) obj, (TL_stories.MediaArea) obj2);
                 break;
             case 22:
-                PasskeysController.lambda$create$4((AlertDialog) obj4, (Utilities.Callback2) obj3, (TL_account.Passkey) obj, (TLRPC.TL_error) obj2);
+                PasskeysController.opex_lambda$create$4((AlertDialog) obj4, (Utilities.Callback2) obj3, (TL_account.Passkey) obj, (TLRPC.TL_error) obj2);
                 break;
             case 23:
-                PeerColorActivity.lambda$buy$7((Browser.Progress) obj4, (Utilities.Callback) obj3, (Boolean) obj, (String) obj2);
+                PeerColorActivity.opex_lambda$buy$7((Browser.Progress) obj4, (Utilities.Callback) obj3, (Boolean) obj, (String) obj2);
                 break;
             case Maneuver.TYPE_OFF_RAMP_NORMAL_RIGHT /* 24 */:
-                ((PollItemMenu) obj4).lambda$prepareBlur$14((View) obj3, (Bitmap) obj, (Bitmap) obj2);
+                ((PollItemMenu) obj4).opex_lambda$prepareBlur$14((View) obj3, (Bitmap) obj, (Bitmap) obj2);
                 break;
             case Maneuver.TYPE_FORK_LEFT /* 25 */:
-                ((PremiumPreviewFragment) obj4).lambda$createView$4((PremiumFeatureCell) obj3, (Long) obj, (Integer) obj2);
+                ((PremiumPreviewFragment) obj4).opex_lambda$createView$4((PremiumFeatureCell) obj3, (Long) obj, (Integer) obj2);
                 break;
             case Maneuver.TYPE_FORK_RIGHT /* 26 */:
-                ((ProfileGiftsContainer.UnpinSheet) obj4).lambda$new$0((StarsController.GiftsList) obj3, (ArrayList) obj, (UniversalAdapter) obj2);
+                ((ProfileGiftsContainer.UnpinSheet) obj4).opex_lambda$new$0((StarsController.GiftsList) obj3, (ArrayList) obj, (UniversalAdapter) obj2);
                 break;
             case Maneuver.TYPE_MERGE_LEFT /* 27 */:
-                ((ScrimOptions) obj4).lambda$prepareBlur$6((View) obj3, (Bitmap) obj, (Bitmap) obj2);
+                ((ScrimOptions) obj4).opex_lambda$prepareBlur$6((View) obj3, (Bitmap) obj, (Bitmap) obj2);
                 break;
             case Maneuver.TYPE_MERGE_RIGHT /* 28 */:
-                StarGiftSheet.lambda$openWalletTransferAlert$179((dl5) obj4, (Utilities.Callback) obj3, (TL_wallet.walletTransaction) obj, (String) obj2);
+                StarGiftSheet.opex_lambda$openWalletTransferAlert$179((dl5) obj4, (Utilities.Callback) obj3, (TL_wallet.walletTransaction) obj, (String) obj2);
                 break;
             default:
-                StarGiftSheet.lambda$openMoveToMyGiftsAlert$181((TextView) obj4, (long[]) obj3, (TL_wallet.walletTransaction) obj, (String) obj2);
+                StarGiftSheet.opex_lambda$openMoveToMyGiftsAlert$181((TextView) obj4, (long[]) obj3, (TL_wallet.walletTransaction) obj, (String) obj2);
                 break;
         }
     }

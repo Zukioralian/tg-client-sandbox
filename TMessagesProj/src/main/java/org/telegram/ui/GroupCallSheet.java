@@ -317,17 +317,17 @@ public class GroupCallSheet {
 
 
 
-        public static /* synthetic */ Long lambda$show$3(TLRPC.GroupCallParticipant groupCallParticipant) {
+        public static /* synthetic */ Long opex_lambda$show$3(TLRPC.GroupCallParticipant groupCallParticipant) {
         return Long.valueOf(DialogObject.getPeerDialogId(groupCallParticipant.peer));
     }
 
 
 public static void g(org.telegram.ui.Components.CheckBox2 p0, android.view.View p1) {
-        org.telegram.ui.GroupCallSheet.lambda$show$5(p0, p1);
+        org.telegram.ui.GroupCallSheet.opex_lambda$show$5(p0, p1);
     }
 
 
-    public static /* synthetic */ void lambda$show$5(CheckBox2 checkBox2, View view) {
+    public static /* synthetic */ void opex_lambda$show$5(CheckBox2 checkBox2, View view) {
         checkBox2.setChecked(!checkBox2.isChecked(), true);
         MessagesController.getGlobalMainSettings().edit().putBoolean("callmiconstart", checkBox2.isChecked()).apply();
     }
@@ -335,7 +335,7 @@ public static void g(org.telegram.ui.Components.CheckBox2 p0, android.view.View 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$show$0(AlertDialog alertDialog, Browser.Progress progress, TLObject tLObject, int i, Context context, long j, TLRPC.InputGroupCall inputGroupCall, TLRPC.TL_error tL_error) {
+    public static /* synthetic */ void opex_lambda$show$0(AlertDialog alertDialog, Browser.Progress progress, TLObject tLObject, int i, Context context, long j, TLRPC.InputGroupCall inputGroupCall, TLRPC.TL_error tL_error) {
         int i2;
         ConferenceCall conferenceCall;
         TLRPC.GroupCall groupCall;

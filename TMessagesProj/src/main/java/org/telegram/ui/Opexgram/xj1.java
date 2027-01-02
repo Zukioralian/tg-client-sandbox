@@ -16,17 +16,17 @@ public final /* synthetic */ class xj1 implements Handler.Callback {
 
     @Override // android.os.Handler.Callback
     public final boolean handleMessage(Message message) {
-        boolean lambda$run$0;
-        boolean lambda$run$02;
+        boolean opex_lambda$run$0;
+        boolean opex_lambda$run$02;
         byte b = this.a;
         Object obj = this.b;
         switch (b) {
             case 0:
-                lambda$run$0 = ((DispatchQueue) obj).lambda$run$0(message);
-                return lambda$run$0;
+                opex_lambda$run$0 = ((DispatchQueue) obj).opex_lambda$run$0(message);
+                return opex_lambda$run$0;
             case 1:
-                lambda$run$02 = ((DispatchQueue2) obj).lambda$run$0(message);
-                return lambda$run$02;
+                opex_lambda$run$02 = ((DispatchQueue2) obj).opex_lambda$run$0(message);
+                return opex_lambda$run$02;
             case 2:
                 ox2 ox2Var = (ox2) obj;
                 mx2 mx2Var = ox2Var.c;

@@ -45,6 +45,7 @@ public final class zv5 implements xs1 {
 
     @Override // xs1
     public final int read(ys1 ys1Var, zy4 zy4Var) {
+        try {
         byte b = this.e;
         if (b != 1) {
             if (b == 2) {
@@ -64,7 +65,9 @@ public final class zv5 implements xs1 {
         this.g.sampleMetadata(0L, 1, this.d, 0, null);
         this.d = 0;
         return 0;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // xs1
     public final void seek(long j, long j2) {
@@ -76,13 +79,16 @@ public final class zv5 implements xs1 {
 
     @Override // xs1
     public final boolean sniff(ys1 ys1Var) {
+        try {
         int i = this.b;
         int i2 = this.a;
         wy8.p((i2 == -1 || i == -1) ? false : true);
         sr4 sr4Var = new sr4(i);
         ys1Var.a(0, i, sr4Var.a);
         return sr4Var.H() == i2;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // xs1
     public final void release() {

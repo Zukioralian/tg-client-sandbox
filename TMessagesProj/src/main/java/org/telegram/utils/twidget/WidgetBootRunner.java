@@ -160,14 +160,14 @@ public final class WidgetBootRunner {
     }
 
 
-        public static /* synthetic */ void lambda$run$1(WidgetSandboxSession[] widgetSandboxSessionArr) {
+        public static /* synthetic */ void opex_lambda$run$1(WidgetSandboxSession[] widgetSandboxSessionArr) {
         for (WidgetSandboxSession widgetSandboxSession : widgetSandboxSessionArr) {
             widgetSandboxSession.close();
         }
     }
 
 
-        public /* synthetic */ void lambda$line$2(String str) {
+        public /* synthetic */ void opex_lambda$line$2(String str) {
         ((o76) this.progress).c(str);
     }
 }

@@ -27,13 +27,13 @@ public final /* synthetic */ class mi1 implements Runnable {
         float[] fArr = this.b;
         switch (b) {
             case 0:
-                DictationAsr.lambda$transcribeFile$14(zArr, route, fileListener, fArr);
+                DictationAsr.opex_lambda$transcribeFile$14(zArr, route, fileListener, fArr);
                 break;
             case 1:
-                DictationAsr.lambda$transcribeFile$12(fArr, route, fileListener, zArr);
+                DictationAsr.opex_lambda$transcribeFile$12(fArr, route, fileListener, zArr);
                 break;
             default:
-                DictationAsr.lambda$transcribe$18(fArr, route, fileListener, zArr);
+                DictationAsr.opex_lambda$transcribe$18(fArr, route, fileListener, zArr);
                 break;
         }
     }

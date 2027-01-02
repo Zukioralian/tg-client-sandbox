@@ -54,7 +54,7 @@ final class GramWalletDns {
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$resolve$0(String str, Utilities.Callback callback, TL_toncenter.apiResponse tL_toncenter$apiResponse, TLRPC.TL_error tLRPC$TL_error) {
+    public static /* synthetic */ void opex_lambda$resolve$0(String str, Utilities.Callback callback, TL_toncenter.apiResponse tL_toncenter$apiResponse, TLRPC.TL_error tLRPC$TL_error) {
         String str2 = null;
         if (tLRPC$TL_error == null && tL_toncenter$apiResponse != null && tL_toncenter$apiResponse.response != null) {
             try {

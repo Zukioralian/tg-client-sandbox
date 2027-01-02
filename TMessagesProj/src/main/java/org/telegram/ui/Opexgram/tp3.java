@@ -20,7 +20,7 @@ public final /* synthetic */ class tp3 implements Runnable {
         TLObject tLObject = this.b;
         switch (b) {
             case 0:
-                MessagesController.lambda$performLogout$338(tLObject);
+                MessagesController.opex_lambda$performLogout$338(tLObject);
                 break;
             default:
                 PassportActivity.y0(tLObject);

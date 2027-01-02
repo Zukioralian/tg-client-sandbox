@@ -185,7 +185,7 @@ public class FragmentUsernameBottomSheet {
 
 
 
-        public static /* synthetic */ void lambda$open$0(String str, int i, BottomSheet bottomSheet, Theme.ResourcesProvider resourcesProvider) {
+        public static /* synthetic */ void opex_lambda$open$0(String str, int i, BottomSheet bottomSheet, Theme.ResourcesProvider resourcesProvider) {
         AndroidUtilities.addToClipboard(str);
         if (i == 1) {
             of4.w(BulletinFactory.of(bottomSheet.getContainer(), resourcesProvider), R.string.PhoneCopied);
@@ -195,13 +195,13 @@ public class FragmentUsernameBottomSheet {
     }
 
 
-        public static /* synthetic */ void lambda$open$2(Runnable runnable, BottomSheet bottomSheet, View view) {
+        public static /* synthetic */ void opex_lambda$open$2(Runnable runnable, BottomSheet bottomSheet, View view) {
         runnable.run();
-        bottomSheet.lambda$new$0();
+        bottomSheet.opex_lambda$new$0();
     }
 
 
-        public static /* synthetic */ void lambda$open$1(Context context, TL_fragment.TL_collectibleInfo tL_collectibleInfo, View view) {
+        public static /* synthetic */ void opex_lambda$open$1(Context context, TL_fragment.TL_collectibleInfo tL_collectibleInfo, View view) {
         Browser.openUrl(context, tL_collectibleInfo.url);
     }
 }

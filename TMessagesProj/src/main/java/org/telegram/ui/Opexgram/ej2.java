@@ -290,6 +290,7 @@ public final class ej2 extends dv {
     }
 
     public final void f() {
+        try {
         if (this.F) {
             t02 t02Var = this.r;
             t02Var.getClass();
@@ -305,7 +306,9 @@ public final class ej2 extends dv {
             this.s = new wx(vxVar.a);
             this.F = false;
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public final void g() {
         this.t = null;
@@ -413,6 +416,7 @@ public final class ej2 extends dv {
 
     @Override // cc5
     public final void render(long j, long j2) {
+        try {
         if (this.e) {
             return;
         }
@@ -438,7 +442,7 @@ public final class ej2 extends dv {
         if (this.s == null) {
             f();
         }
-        try {
+        try { if (false) OpexgramThrow.declare(si2.class);
             Trace.beginSection("drainAndFeedDecoder");
             while (d(j)) {
             }
@@ -448,7 +452,9 @@ public final class ej2 extends dv {
         } catch (si2 e) {
             throw createRendererException(e, null, 4003);
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // ec5
     public final int supportsFormat(t02 t02Var) {

@@ -358,11 +358,11 @@ public class PaintTypeface {
 
 
 public static void i() {
-        org.telegram.ui.Components.Paint.PaintTypeface.lambda$load$8();
+        org.telegram.ui.Components.Paint.PaintTypeface.opex_lambda$load$8();
     }
 
 
-    public static /* synthetic */ void lambda$load$8() {
+    public static /* synthetic */ void opex_lambda$load$8() {
         FontData parseFont;
         ArrayList arrayList = new ArrayList(BUILT_IN_FONTS);
         if (Build.VERSION.SDK_INT >= 29) {

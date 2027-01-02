@@ -113,11 +113,11 @@ public static void f(org.telegram.ui.bots.BotBiometrySettings p0, java.util.Arra
 
 
 public static void e(org.telegram.ui.bots.BotBiometrySettings p0, java.util.ArrayList p1) {
-        p0.lambda$createView$0(p1);
+        p0.opex_lambda$createView$0(p1);
     }
 
 
-    public /* synthetic */ void lambda$createView$0(ArrayList arrayList) {
+    public /* synthetic */ void opex_lambda$createView$0(ArrayList arrayList) {
         UniversalAdapter universalAdapter;
         this.biometryBots.clear();
         this.biometryBots.addAll(arrayList);

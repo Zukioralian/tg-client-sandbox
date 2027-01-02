@@ -833,13 +833,13 @@ public class WalletKeysBackupFragment extends UniversalFragment implements Notif
     }
 
 
-        public /* synthetic */ void lambda$onClick$26(Boolean bool, AlertDialog alertDialog, int i) {
+        public /* synthetic */ void opex_lambda$onClick$26(Boolean bool, AlertDialog alertDialog, int i) {
         alertDialog.dismiss();
         presentFragment(new WalletImportFragment().setWipe(!bool.booleanValue()));
     }
 
 
-        public /* synthetic */ void lambda$onClick$21(AlertDialog alertDialog, GramWallet gramWallet, Long l, String str) {
+        public /* synthetic */ void opex_lambda$onClick$21(AlertDialog alertDialog, GramWallet gramWallet, Long l, String str) {
         GramWallet gramWallet2;
         CharSequence string;
         alertDialog.dismiss();
@@ -888,50 +888,50 @@ public class WalletKeysBackupFragment extends UniversalFragment implements Notif
     }
 
 
-        public static /* synthetic */ void lambda$showRecoveryPhraseAlert$4(Runnable runnable, BottomSheet bottomSheet, AlertDialog alertDialog, int i) {
+        public static /* synthetic */ void opex_lambda$showRecoveryPhraseAlert$4(Runnable runnable, BottomSheet bottomSheet, AlertDialog alertDialog, int i) {
         runnable.run();
-        bottomSheet.lambda$new$0();
+        bottomSheet.opex_lambda$new$0();
     }
 
 
-        public /* synthetic */ void lambda$onClick$33(GramWalletStorage gramWalletStorage) {
+        public /* synthetic */ void opex_lambda$onClick$33(GramWalletStorage gramWalletStorage) {
         gramWalletStorage.wipe();
         this.listView.adapter.update(true);
     }
 
 
-        public /* synthetic */ void lambda$onClick$12(GramWallet gramWallet) {
+        public /* synthetic */ void opex_lambda$onClick$12(GramWallet gramWallet) {
         new AlertDialog.Builder(getContext(), getResourceProvider()).setTitle(LocaleController.getString(R.string.WalletDisableBackupTitle)).setMessage(LocaleController.getString(R.string.WalletDisableBackupExistingPhraseInfo)).setNegativeButton(LocaleController.getString(R.string.Cancel), null).setPositiveButton(LocaleController.getString(R.string.WalletDisable), new or6(this, gramWallet, (byte) 7)).makeRed(-1).show();
     }
 
 
-        public /* synthetic */ void lambda$onClick$15(AlertDialog alertDialog, int i) {
+        public /* synthetic */ void opex_lambda$onClick$15(AlertDialog alertDialog, int i) {
         WalletActivity.openWalletQRAlert(getContext(), this.currentAccount, getResourceProvider());
     }
 
 
-        public /* synthetic */ void lambda$onClick$11(GramWallet gramWallet, AlertDialog alertDialog, int i) {
+        public /* synthetic */ void opex_lambda$onClick$11(GramWallet gramWallet, AlertDialog alertDialog, int i) {
         Browser.Progress makeButtonLoading = alertDialog.makeButtonLoading(i);
         makeButtonLoading.init();
         gramWallet.disableBackupWithoutUpdatingPhrase(new e27(this, makeButtonLoading, (byte) 1));
     }
 
 
-        public /* synthetic */ void lambda$onClick$32(GramWallet gramWallet, ArrayList arrayList, Utilities.Callback callback) {
+        public /* synthetic */ void opex_lambda$onClick$32(GramWallet gramWallet, ArrayList arrayList, Utilities.Callback callback) {
         gramWallet.makeSureSecretPhraseBackedUpLocally(true, false, new sc0(this, callback, arrayList, gramWallet, (byte) 18));
     }
 
 
 public static void P(org.telegram.ui.ActionBar.AlertDialog p0, int p1) {
-        org.telegram.ui.Wallet.WalletKeysBackupFragment.lambda$onClick$14(p0, p1);
+        org.telegram.ui.Wallet.WalletKeysBackupFragment.opex_lambda$onClick$14(p0, p1);
     }
 
 
-    public static /* synthetic */ void lambda$onClick$14(AlertDialog alertDialog, int i) {
+    public static /* synthetic */ void opex_lambda$onClick$14(AlertDialog alertDialog, int i) {
     }
 
 
-    public /* synthetic */ void lambda$onClick$25(Boolean bool, GramWallet gramWallet, AlertDialog alertDialog, int i) {
+    public /* synthetic */ void opex_lambda$onClick$25(Boolean bool, GramWallet gramWallet, AlertDialog alertDialog, int i) {
         if (!bool.booleanValue()) {
             gramWallet.storage.wipe();
         }
@@ -939,14 +939,14 @@ public static void P(org.telegram.ui.ActionBar.AlertDialog p0, int p1) {
     }
 
 
-    public /* synthetic */ void lambda$onClick$17(GramWallet gramWallet, GramWallet.PreparedDisableBackup preparedDisableBackup, AlertDialog alertDialog, int i) {
+    public /* synthetic */ void opex_lambda$onClick$17(GramWallet gramWallet, GramWallet.PreparedDisableBackup preparedDisableBackup, AlertDialog alertDialog, int i) {
         Browser.Progress makeButtonLoading = alertDialog.makeButtonLoading(i);
         makeButtonLoading.init();
         gramWallet.disableBackup(preparedDisableBackup, new e27(this, makeButtonLoading, (byte) 0));
     }
 
 
-    public /* synthetic */ void lambda$onClick$10(Browser.Progress progress, String str) {
+    public /* synthetic */ void opex_lambda$onClick$10(Browser.Progress progress, String str) {
         progress.end();
         returnToWalletKeys();
         if (str != null) {
@@ -957,7 +957,7 @@ public static void P(org.telegram.ui.ActionBar.AlertDialog p0, int p1) {
     }
 
 
-    public /* synthetic */ void lambda$onClick$16(Browser.Progress progress, String str) {
+    public /* synthetic */ void opex_lambda$onClick$16(Browser.Progress progress, String str) {
         progress.end();
         if (str != null) {
             BulletinFactory.of(this).showForError(str);
@@ -967,7 +967,7 @@ public static void P(org.telegram.ui.ActionBar.AlertDialog p0, int p1) {
     }
 
 
-    public static /* synthetic */ void lambda$showRecoveryPhraseAlert$5(Context context, Theme.ResourcesProvider resourcesProvider, Runnable runnable, BottomSheet bottomSheet, View view) {
+    public static /* synthetic */ void opex_lambda$showRecoveryPhraseAlert$5(Context context, Theme.ResourcesProvider resourcesProvider, Runnable runnable, BottomSheet bottomSheet, View view) {
         new AlertDialog.Builder(context, resourcesProvider).setTitle(LocaleController.getString(R.string.WalletDeleteWalletTitle)).setMessage(LocaleController.getString(R.string.WalletDeleteWalletInfo)).setNegativeButton(LocaleController.getString(R.string.Cancel), null).setPositiveButton(LocaleController.getString(R.string.Delete), new or6(runnable, bottomSheet, (byte) 6)).makeRed(-1).show();
     }
 
@@ -975,7 +975,7 @@ public static void P(org.telegram.ui.ActionBar.AlertDialog p0, int p1) {
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$onClick$9(CheckBoxCell checkBoxCell, TextView textView, View view) {
+    public static /* synthetic */ void opex_lambda$onClick$9(CheckBoxCell checkBoxCell, TextView textView, View view) {
         checkBoxCell.setChecked(!checkBoxCell.isChecked(), true);
         textView.setVisibility(checkBoxCell.isChecked() ? 0 : 8);
     }
@@ -1033,14 +1033,14 @@ public static void P(org.telegram.ui.ActionBar.AlertDialog p0, int p1) {
 
 
 public static void i(org.telegram.ui.Wallet.WalletKeysBackupFragment p0, org.telegram.ui.Cells.CheckBoxCell p1, org.telegram.ui.Wallet.GramWallet p2, java.lang.Long p3, org.telegram.ui.ActionBar.AlertDialog p4, int p5) {
-        p0.lambda$onClick$20(p1, p2, p3, p4, p5);
+        p0.opex_lambda$onClick$20(p1, p2, p3, p4, p5);
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$onClick$20(CheckBoxCell checkBoxCell, final GramWallet gramWallet, Long l, AlertDialog alertDialog, int i) {
+    public /* synthetic */ void opex_lambda$onClick$20(CheckBoxCell checkBoxCell, final GramWallet gramWallet, Long l, AlertDialog alertDialog, int i) {
         if (checkBoxCell.isEnabled()) {
             boolean isChecked = checkBoxCell.isChecked();
             final byte b = 0;
@@ -1059,10 +1059,10 @@ public static void i(org.telegram.ui.Wallet.WalletKeysBackupFragment p0, org.tel
                         WalletKeysBackupFragment walletKeysBackupFragment = this._self;
                         switch (b2) {
                             case 0:
-                                walletKeysBackupFragment.lambda$onClick$13(progress, gramWallet2, (GramWallet.SecretPhrase) obj, (String) obj2);
+                                walletKeysBackupFragment.opex_lambda$onClick$13(progress, gramWallet2, (GramWallet.SecretPhrase) obj, (String) obj2);
                                 break;
                             default:
-                                walletKeysBackupFragment.lambda$onClick$19(progress, gramWallet2, (GramWallet.PreparedDisableBackup) obj, (String) obj2);
+                                walletKeysBackupFragment.opex_lambda$onClick$19(progress, gramWallet2, (GramWallet.PreparedDisableBackup) obj, (String) obj2);
                                 break;
                         }
                     }
@@ -1084,10 +1084,10 @@ public static void i(org.telegram.ui.Wallet.WalletKeysBackupFragment p0, org.tel
                         WalletKeysBackupFragment walletKeysBackupFragment = this._self;
                         switch (b22) {
                             case 0:
-                                walletKeysBackupFragment.lambda$onClick$13(progress, gramWallet2, (GramWallet.SecretPhrase) obj, (String) obj2);
+                                walletKeysBackupFragment.opex_lambda$onClick$13(progress, gramWallet2, (GramWallet.SecretPhrase) obj, (String) obj2);
                                 break;
                             default:
-                                walletKeysBackupFragment.lambda$onClick$19(progress, gramWallet2, (GramWallet.PreparedDisableBackup) obj, (String) obj2);
+                                walletKeysBackupFragment.opex_lambda$onClick$19(progress, gramWallet2, (GramWallet.PreparedDisableBackup) obj, (String) obj2);
                                 break;
                         }
                     }
@@ -1100,7 +1100,7 @@ public static void i(org.telegram.ui.Wallet.WalletKeysBackupFragment p0, org.tel
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$onClick$19(Browser.Progress progress, GramWallet gramWallet, GramWallet.PreparedDisableBackup preparedDisableBackup, String str) {
+    public /* synthetic */ void opex_lambda$onClick$19(Browser.Progress progress, GramWallet gramWallet, GramWallet.PreparedDisableBackup preparedDisableBackup, String str) {
         progress.end();
         if (preparedDisableBackup == null) {
             BulletinFactory of = BulletinFactory.of(this);
@@ -1122,7 +1122,7 @@ public static void i(org.telegram.ui.Wallet.WalletKeysBackupFragment p0, org.tel
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$onClick$13(Browser.Progress progress, GramWallet gramWallet, GramWallet.SecretPhrase secretPhrase, String str) {
+    public /* synthetic */ void opex_lambda$onClick$13(Browser.Progress progress, GramWallet gramWallet, GramWallet.SecretPhrase secretPhrase, String str) {
         progress.end();
         if (secretPhrase != null) {
             presentFragment(new WalletSecretPhraseFragment().setCurrent().setPhrase(secretPhrase).onTested(new pz6(this, gramWallet, (byte) 15)));

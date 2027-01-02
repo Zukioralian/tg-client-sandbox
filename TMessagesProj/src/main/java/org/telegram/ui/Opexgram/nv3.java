@@ -19,6 +19,7 @@ public abstract class nv3 {
     }
 
     public static String b(InputStream inputStream) {
+        try {
         ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
         while (true) {
             int read = inputStream.read();
@@ -47,5 +48,7 @@ public abstract class nv3 {
             }
         }
         return byteArrayOutputStream.toString("UTF-8");
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 }

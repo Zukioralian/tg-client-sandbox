@@ -24,6 +24,7 @@ public final class ov1 extends fr2 implements v32 {
 
     @Override // v32
     public final Object invoke(Object obj) {
+        try {
         String valueOf;
         int i;
         switch (this.b) {
@@ -89,5 +90,7 @@ public final class ov1 extends fr2 implements v32 {
                 }
                 return arrayList2;
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 }

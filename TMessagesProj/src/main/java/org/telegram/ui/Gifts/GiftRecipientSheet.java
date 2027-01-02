@@ -420,7 +420,7 @@ public static void l0(org.telegram.ui.Gifts.GiftRecipientSheet p0, android.view.
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$openOptions$9(TLRPC.User user) {
+    public /* synthetic */ void opex_lambda$openOptions$9(TLRPC.User user) {
         openFragment(new ChatActivity(userArgs(user)));
     }
 
@@ -1227,31 +1227,31 @@ public static void l0(org.telegram.ui.Gifts.GiftRecipientSheet p0, android.view.
 
 
 public static void o0(org.telegram.ui.Gifts.GiftRecipientSheet p0, java.lang.String p1, org.telegram.tgnet.TLObject p2, org.telegram.tgnet.TLRPC.TL_error p3) {
-        p0.lambda$search$8(p1, p2, p3);
+        p0.opex_lambda$search$8(p1, p2, p3);
     }
 
 
-    public /* synthetic */ void lambda$search$8(String str, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$search$8(String str, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new nu1(this, str, tLObject, (byte) 9));
     }
 
 
 public static void v0(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL_error p1, org.telegram.tgnet.TLRPC.UserFull p2, org.telegram.tgnet.tl.TL_account.TL_birthday p3, org.telegram.ui.Gifts.GiftRecipientSheet p4) {
-        p4.lambda$openBirthdaySetup$12(p0, p2, p3, p1);
+        p4.opex_lambda$openBirthdaySetup$12(p0, p2, p3, p1);
     }
 
 
 public static void t0(org.telegram.ui.Gifts.GiftRecipientSheet p0, org.telegram.tgnet.TLRPC.User p1, android.view.View p2) {
-        p0.lambda$openOptions$11(p1, p2);
+        p0.opex_lambda$openOptions$11(p1, p2);
     }
 
 
-    public /* synthetic */ void lambda$openBirthdaySetup$13(TLRPC.UserFull userFull, TL_account.TL_birthday tL_birthday, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$openBirthdaySetup$13(TLRPC.UserFull userFull, TL_account.TL_birthday tL_birthday, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new o20((NotificationCenter.NotificationCenterDelegate) this, tLObject, (Object) userFull, (Object) tL_birthday, tL_error, (byte) 17));
     }
 
 
-    public /* synthetic */ void lambda$openBirthdaySetup$12(TLObject tLObject, TLRPC.UserFull userFull, TL_account.TL_birthday tL_birthday, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$openBirthdaySetup$12(TLObject tLObject, TLRPC.UserFull userFull, TL_account.TL_birthday tL_birthday, TLRPC.TL_error tL_error) {
         String str;
         if (tLObject instanceof TLRPC.TL_boolTrue) {
             BulletinFactory.of(this.container, this.resourcesProvider).createSimpleBulletin(R.raw.contact_check, LocaleController.getString(R.string.PrivacyBirthdaySetDone)).setDuration(5000).show();
@@ -1276,7 +1276,7 @@ public static void t0(org.telegram.ui.Gifts.GiftRecipientSheet p0, org.telegram.
     }
 
 
-    public /* synthetic */ void lambda$openOptions$11(final TLRPC.User user, View view) {
+    public /* synthetic */ void opex_lambda$openOptions$11(final TLRPC.User user, View view) {
         final byte b = 0;
         final byte b2 = 1;
         final GiftRecipientSheet self = this;
@@ -1290,10 +1290,10 @@ public static void t0(org.telegram.ui.Gifts.GiftRecipientSheet p0, org.telegram.
                 GiftRecipientSheet giftRecipientSheet = self;
                 switch (b3) {
                     case 0:
-                        giftRecipientSheet.lambda$openOptions$9(user2);
+                        giftRecipientSheet.opex_lambda$openOptions$9(user2);
                         break;
                     default:
-                        giftRecipientSheet.lambda$openOptions$10(user2);
+                        giftRecipientSheet.opex_lambda$openOptions$10(user2);
                         break;
                 }
             }
@@ -1307,10 +1307,10 @@ public static void t0(org.telegram.ui.Gifts.GiftRecipientSheet p0, org.telegram.
                 GiftRecipientSheet giftRecipientSheet = self;
                 switch (b3) {
                     case 0:
-                        giftRecipientSheet.lambda$openOptions$9(user2);
+                        giftRecipientSheet.opex_lambda$openOptions$9(user2);
                         break;
                     default:
-                        giftRecipientSheet.lambda$openOptions$10(user2);
+                        giftRecipientSheet.opex_lambda$openOptions$10(user2);
                         break;
                 }
             }
@@ -1318,20 +1318,20 @@ public static void t0(org.telegram.ui.Gifts.GiftRecipientSheet p0, org.telegram.
     }
 
 
-    public /* synthetic */ void lambda$openOptions$10(TLRPC.User user) {
+    public /* synthetic */ void opex_lambda$openOptions$10(TLRPC.User user) {
         openFragment(new ProfileActivity(userArgs(user)));
     }
 
 
 public static void y0(org.telegram.ui.Gifts.GiftRecipientSheet p0, android.view.View p1) {
-        p0.lambda$new$5(p1);
+        p0.opex_lambda$new$5(p1);
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$new$5(View view) {
+    public /* synthetic */ void opex_lambda$new$5(View view) {
         done();
     }
 }

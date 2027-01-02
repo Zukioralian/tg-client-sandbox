@@ -159,7 +159,7 @@ public class ReactedUsersListView extends FrameLayout {
                 return CUSTOM_EMOJI_VIEW_TYPE;
             }
         });
-        listView.setOnItemClickListener(this::lambda$new$0);
+        listView.setOnItemClickListener(this::opex_lambda$new$0);
         listView.setOnItemLongClickListener((view, position) -> {
             int itemViewType = adapter.getItemViewType(position);
             if (itemViewType == USER_VIEW_TYPE) {
@@ -500,7 +500,7 @@ public class ReactedUsersListView extends FrameLayout {
     }
 
 
-        public /* synthetic */ void lambda$new$0(View view, int i) {
+        public /* synthetic */ void opex_lambda$new$0(View view, int i) {
         OnCustomEmojiSelectedListener onCustomEmojiSelectedListener;
         int itemViewType = this.adapter.getItemViewType(i);
         if (itemViewType == 0) {
@@ -519,11 +519,11 @@ public class ReactedUsersListView extends FrameLayout {
 
 
 public static void b(org.telegram.ui.Components.ReactedUsersListView p0, org.telegram.tgnet.TLObject p1, org.telegram.tgnet.TLRPC.TL_error p2) {
-        p0.lambda$load$7(p1, p2);
+        p0.opex_lambda$load$7(p1, p2);
     }
 
 
-    public /* synthetic */ void lambda$load$7(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$load$7(TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new o85(this, tLObject, (byte) 0));
     }
 
@@ -531,7 +531,7 @@ public static void b(org.telegram.ui.Components.ReactedUsersListView p0, org.tel
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$load$5(TLObject tLObject) {
+    public /* synthetic */ void opex_lambda$load$5(TLObject tLObject) {
         byte b;
         if (!(tLObject instanceof TLRPC.TL_messages_messageReactionsList)) {
             this.isLoading = false;
@@ -606,7 +606,7 @@ public static void b(org.telegram.ui.Components.ReactedUsersListView p0, org.tel
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$load$6(TLObject tLObject) {
+    public /* synthetic */ void opex_lambda$load$6(TLObject tLObject) {
         NotificationCenter.getInstance(this.currentAccount).doOnIdle(new o85(this, tLObject, (byte) 1));
     }
 
@@ -614,7 +614,7 @@ public static void b(org.telegram.ui.Components.ReactedUsersListView p0, org.tel
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$load$4(ValueAnimator valueAnimator) {
+    public /* synthetic */ void opex_lambda$load$4(ValueAnimator valueAnimator) {
         float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
         this.listView.setAlpha(floatValue);
         this.loadingView.setAlpha(1.0f - floatValue);

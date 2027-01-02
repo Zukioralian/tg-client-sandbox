@@ -255,7 +255,7 @@ public class GramWallet implements GramWalletStreaming.IGramWalletStreamingSubsc
 
 
         /* JADX INFO: Access modifiers changed from: private */
-        public static /* synthetic */ void lambda$disableBackup$0() {
+        public static /* synthetic */ void opex_lambda$disableBackup$0() {
             BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
             if (safeLastFragment == null) {
                 return;
@@ -267,7 +267,7 @@ public class GramWallet implements GramWalletStreaming.IGramWalletStreamingSubsc
 
 
         /* JADX INFO: Access modifiers changed from: private */
-        public /* synthetic */ void lambda$disableBackup$1(TL_wallet.WalletState walletState, TLRPC.TL_error tLRPC$TL_error) {
+        public /* synthetic */ void opex_lambda$disableBackup$1(TL_wallet.WalletState walletState, TLRPC.TL_error tLRPC$TL_error) {
             GramWallet gramWallet = GramWallet.this;
             if (walletState != null) {
                 gramWallet.updateState(walletState);
@@ -288,7 +288,7 @@ public class GramWallet implements GramWalletStreaming.IGramWalletStreamingSubsc
 
 
         /* JADX INFO: Access modifiers changed from: private */
-        public /* synthetic */ void lambda$disableBackup$2(WalletEngine2.ImportedWalletProof importedWalletProof, String str) {
+        public /* synthetic */ void opex_lambda$disableBackup$2(WalletEngine2.ImportedWalletProof importedWalletProof, String str) {
             if (importedWalletProof == null) {
                 GramWallet gramWallet = GramWallet.this;
                 if (str == null) {
@@ -303,7 +303,7 @@ public class GramWallet implements GramWalletStreaming.IGramWalletStreamingSubsc
             disablebackup.proof = walletownershipproof;
             walletownershipproof.signature = importedWalletProof.signature;
             walletownershipproof.timestamp = importedWalletProof.timestamp;
-            GramWallet.this.getConnectionsManager().sendRequestTyped(disablebackup, new p7((byte) 0), (res, err) -> this.lambda$disableBackup$1((TL_wallet.WalletState) res, (TLRPC.TL_error) err));
+            GramWallet.this.getConnectionsManager().sendRequestTyped(disablebackup, new p7((byte) 0), (res, err) -> this.opex_lambda$disableBackup$1((TL_wallet.WalletState) res, (TLRPC.TL_error) err));
         }
 }
 
@@ -4010,11 +4010,11 @@ public class GramWallet implements GramWalletStreaming.IGramWalletStreamingSubsc
 
 
 public static int c(org.telegram.tgnet.tl.TL_wallet.walletTransaction p0, org.telegram.tgnet.tl.TL_wallet.walletTransaction p1) {
-        return org.telegram.ui.Wallet.GramWallet.TransactionsList.lambda$updatedTransactions$2(p0, p1);
+        return org.telegram.ui.Wallet.GramWallet.TransactionsList.opex_lambda$updatedTransactions$2(p0, p1);
     }
 
 
-        public static /* synthetic */ int lambda$updatedTransactions$2(TL_wallet.walletTransaction wallettransaction, TL_wallet.walletTransaction wallettransaction2) {
+        public static /* synthetic */ int opex_lambda$updatedTransactions$2(TL_wallet.walletTransaction wallettransaction, TL_wallet.walletTransaction wallettransaction2) {
             return Integer.compare(wallettransaction2.date, wallettransaction.date);
         }
 }
@@ -4319,27 +4319,27 @@ public static int c(org.telegram.tgnet.tl.TL_wallet.walletTransaction p0, org.te
     }
 
 public static org.telegram.tgnet.TLMethod I0(org.telegram.tgnet.TLRPC.InputCheckPasswordSRP p0) {
-        return org.telegram.ui.Wallet.GramWallet.lambda$disableBackupWithoutUpdatingPhrase$20(p0);
+        return org.telegram.ui.Wallet.GramWallet.opex_lambda$disableBackupWithoutUpdatingPhrase$20(p0);
     }
 
 public static org.telegram.tgnet.TLMethod a(org.telegram.tgnet.TLRPC.InputCheckPasswordSRP p0) {
-        return org.telegram.ui.Wallet.GramWallet.lambda$createNewWallet$69(p0);
+        return org.telegram.ui.Wallet.GramWallet.opex_lambda$createNewWallet$69(p0);
     }
 
-    public static /* synthetic */ TLMethod lambda$disableBackupWithoutUpdatingPhrase$20(TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP) {
+    public static /* synthetic */ TLMethod opex_lambda$disableBackupWithoutUpdatingPhrase$20(TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP) {
         TL_wallet.disableBackup disablebackup = new TL_wallet.disableBackup();
         disablebackup.password = inputCheckPasswordSRP;
         return disablebackup;
     }
 
-    public static /* synthetic */ TLMethod lambda$createNewWallet$69(TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP) {
+    public static /* synthetic */ TLMethod opex_lambda$createNewWallet$69(TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP) {
         TL_wallet.replaceWallet replacewallet = new TL_wallet.replaceWallet();
         replacewallet.wallet = new TL_wallet.inputWalletNew();
         replacewallet.password = inputCheckPasswordSRP;
         return replacewallet;
     }
 
-        public /* synthetic */ void lambda$enableBackup$25(Utilities.Callback callback, TL_wallet.enableBackup enablebackup, WalletEngine2.ImportedWalletProof importedWalletProof, String str) {
+        public /* synthetic */ void opex_lambda$enableBackup$25(Utilities.Callback callback, TL_wallet.enableBackup enablebackup, WalletEngine2.ImportedWalletProof importedWalletProof, String str) {
         if (importedWalletProof == null) {
             if (str == null) {
                 str = "NULL_ERROR";
@@ -4354,13 +4354,13 @@ public static org.telegram.tgnet.TLMethod a(org.telegram.tgnet.TLRPC.InputCheckP
         }
     }
 
-        public /* synthetic */ void lambda$send$48(final String str, final Utilities.Callback callback, final TL_wallet.nftItem nftitem, final String str2, final String str3, final byte[] bArr, final long j, final PreparedMessage preparedMessage, final GramWalletTonConnect.Transaction transaction, final TLRPC.User user, final String str4, final Utilities.Callback callback2, final GramWalletTonConnect.Transaction transaction2) {
+        public /* synthetic */ void opex_lambda$send$48(final String str, final Utilities.Callback callback, final TL_wallet.nftItem nftitem, final String str2, final String str3, final byte[] bArr, final long j, final PreparedMessage preparedMessage, final GramWalletTonConnect.Transaction transaction, final TLRPC.User user, final String str4, final Utilities.Callback callback2, final GramWalletTonConnect.Transaction transaction2) {
         log(x93.j("send ", str, ": ready, get secret phrase"));
         getSecretPhrase(false, true, true, (phrase, error) -> onSendPhrase(callback, nftitem, str2, str3, bArr, j,
                 preparedMessage, str, transaction, user, str4, callback2, transaction2, phrase, error));
     }
 
-        public /* synthetic */ void lambda$resolveWallet$78(Utilities.Callback2 callback2, TLRPC.User user, TL_wallet.userAddresses useraddresses, TLRPC.TL_error tL_error) {
+        public /* synthetic */ void opex_lambda$resolveWallet$78(Utilities.Callback2 callback2, TLRPC.User user, TL_wallet.userAddresses useraddresses, TLRPC.TL_error tL_error) {
         if (useraddresses == null || useraddresses.addresses.size() <= 0) {
             callback2.run(null, tL_error == null ? null : tL_error.text);
             return;
@@ -4380,12 +4380,12 @@ public static org.telegram.tgnet.TLMethod a(org.telegram.tgnet.TLRPC.InputCheckP
         callback2.run(null, tL_error == null ? null : tL_error.text);
     }
 
-        public static /* synthetic */ void lambda$enableBackup$23(SecretPhrase secretPhrase, Utilities.Callback callback, String str) {
+        public static /* synthetic */ void opex_lambda$enableBackup$23(SecretPhrase secretPhrase, Utilities.Callback callback, String str) {
         secretPhrase.close();
         callback.run(str);
     }
 
-        public /* synthetic */ void lambda$send$50(String str, final Utilities.Callback callback, TL_wallet.nftItem nftitem, String str2, String str3, byte[] bArr, long j, PreparedMessage preparedMessage, GramWalletTonConnect.Transaction transaction, TLRPC.User user, String str4, Utilities.Callback callback2, GramWalletTonConnect.Transaction transaction2) {
+        public /* synthetic */ void opex_lambda$send$50(String str, final Utilities.Callback callback, TL_wallet.nftItem nftitem, String str2, String str3, byte[] bArr, long j, PreparedMessage preparedMessage, GramWalletTonConnect.Transaction transaction, TLRPC.User user, String str4, Utilities.Callback callback2, GramWalletTonConnect.Transaction transaction2) {
         m92 m92Var = new m92(this, str, callback, nftitem, str2, str3, bArr, j, preparedMessage, transaction, user, str4, callback2, transaction2, (byte) 1);
         if (!needsPasscode() || needsFingerprint()) {
             m92Var.run();
@@ -4419,7 +4419,7 @@ public static org.telegram.tgnet.TLMethod a(org.telegram.tgnet.TLRPC.InputCheckP
         safeLastFragment.showAsSheet(passcodeActivity, bottomSheetParams);
     }
 
-        public /* synthetic */ void lambda$disableBackup$19(Utilities.Callback callback, PreparedDisableBackup preparedDisableBackup, SecretPhrase secretPhrase, String str) {
+        public /* synthetic */ void opex_lambda$disableBackup$19(Utilities.Callback callback, PreparedDisableBackup preparedDisableBackup, SecretPhrase secretPhrase, String str) {
         if (secretPhrase == null) {
             err("disable backup: no current phrase ".concat(str == null ? "NULL_ERROR" : str));
             if (str == null) {
@@ -4481,7 +4481,7 @@ public static org.telegram.tgnet.TLMethod a(org.telegram.tgnet.TLRPC.InputCheckP
         }
     }
 
-        public /* synthetic */ void lambda$resolveWallet$80(String str, Utilities.Callback2 callback2, TL_wallet.userAddresses useraddresses, TLRPC.TL_error tL_error) {
+        public /* synthetic */ void opex_lambda$resolveWallet$80(String str, Utilities.Callback2 callback2, TL_wallet.userAddresses useraddresses, TLRPC.TL_error tL_error) {
         if (useraddresses == null || useraddresses.addresses.size() <= 0) {
             resolveWalletPublicKey(str, new gj(this, callback2, str, (byte) 13));
             return;
@@ -4497,7 +4497,7 @@ public static org.telegram.tgnet.TLMethod a(org.telegram.tgnet.TLRPC.InputCheckP
         callback2.run(walletuseraddress, tL_error != null ? tL_error.text : null);
     }
 
-        public /* synthetic */ void lambda$makeSureSecretPhraseBackedUpLocally$67(Utilities.Callback callback, TL_wallet.TL_walletState tL_walletState, SecretPhrase secretPhrase, String str) {
+        public /* synthetic */ void opex_lambda$makeSureSecretPhraseBackedUpLocally$67(Utilities.Callback callback, TL_wallet.TL_walletState tL_walletState, SecretPhrase secretPhrase, String str) {
         if (str == null) {
             if (secretPhrase != null) {
                 GramWalletStorage gramWalletStorage = this.storage;
@@ -4517,7 +4517,7 @@ public static org.telegram.tgnet.TLMethod a(org.telegram.tgnet.TLRPC.InputCheckP
         callback.run(str);
     }
 
-        public /* synthetic */ void lambda$importWallet$73(Utilities.Callback callback, byte[] bArr, SecretPhrase secretPhrase, TL_wallet.WalletState walletState, TLRPC.TL_error tL_error, TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP) {
+        public /* synthetic */ void opex_lambda$importWallet$73(Utilities.Callback callback, byte[] bArr, SecretPhrase secretPhrase, TL_wallet.WalletState walletState, TLRPC.TL_error tL_error, TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP) {
         if (tL_error == null) {
             updateState(walletState);
             new GramWalletStorage(getContext(), this.currentAccount, getAddress()).init(UserConfig.getInstance(this.currentAccount).getClientUserId(), bArr, secretPhrase, callback);
@@ -4534,11 +4534,11 @@ public static org.telegram.tgnet.TLMethod a(org.telegram.tgnet.TLRPC.InputCheckP
         }
     }
 
-        public /* synthetic */ void lambda$completeFetchingSecretPhrase$63(AlertDialog alertDialog, Utilities.Callback2 callback2, SecretPhrase secretPhrase, String str) {
+        public /* synthetic */ void opex_lambda$completeFetchingSecretPhrase$63(AlertDialog alertDialog, Utilities.Callback2 callback2, SecretPhrase secretPhrase, String str) {
         AndroidUtilities.runOnUIThread(new o20((Object) this, (Object) secretPhrase, (Object) alertDialog, (Object) callback2, str, (byte) 18));
     }
 
-        public static /* synthetic */ void lambda$makeSureSecretPhraseBackedUpLocally$66(SecretPhrase secretPhrase, Utilities.Callback callback, String str) {
+        public static /* synthetic */ void opex_lambda$makeSureSecretPhraseBackedUpLocally$66(SecretPhrase secretPhrase, Utilities.Callback callback, String str) {
         SecretPhrase.deliver(secretPhrase, new k72(callback, str, (byte) 1));
     }
 
@@ -4710,16 +4710,16 @@ public static org.telegram.tgnet.TLMethod a(org.telegram.tgnet.TLRPC.InputCheckP
 
 
 public static void D(java.lang.String p0, org.telegram.messenger.Utilities.Callback2 p1, org.telegram.ui.ActionBar.AlertDialog p2, org.telegram.ui.Wallet.GramWallet.SecretPhrase p3, org.telegram.ui.Wallet.GramWallet p4) {
-        p4.lambda$completeFetchingSecretPhrase$62(p3, p2, p1, p0);
+        p4.opex_lambda$completeFetchingSecretPhrase$62(p3, p2, p1, p0);
     }
 
 
-    public /* synthetic */ void lambda$completeFetchingSecretPhrase$62(SecretPhrase secretPhrase, AlertDialog alertDialog, Utilities.Callback2 callback2, String str) {
+    public /* synthetic */ void opex_lambda$completeFetchingSecretPhrase$62(SecretPhrase secretPhrase, AlertDialog alertDialog, Utilities.Callback2 callback2, String str) {
         SecretPhrase.deliver(secretPhrase, new q20(str, callback2, alertDialog, secretPhrase, this));
     }
 
 
-    public /* synthetic */ void lambda$enableBackup$27(Utilities.Callback callback, SecretPhrase secretPhrase, String str) {
+    public /* synthetic */ void opex_lambda$enableBackup$27(Utilities.Callback callback, SecretPhrase secretPhrase, String str) {
         if (secretPhrase == null) {
             err("enable backup: didnt get secret phrase: ".concat(str == null ? "NULL_ERROR" : str));
             if (str == null) {
@@ -4740,7 +4740,7 @@ public static void D(java.lang.String p0, org.telegram.messenger.Utilities.Callb
     }
 
 
-    public /* synthetic */ void lambda$enableBackup$24(Utilities.Callback callback, TL_wallet.WalletState walletState, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$enableBackup$24(Utilities.Callback callback, TL_wallet.WalletState walletState, TLRPC.TL_error tL_error) {
         if (tL_error == null) {
             log("enable backup: server accepted request");
             updateState(walletState);
@@ -4757,11 +4757,11 @@ public static void D(java.lang.String p0, org.telegram.messenger.Utilities.Callb
 
 
 public static void X(org.telegram.ui.Wallet.GramWallet p0, boolean p1, org.telegram.ui.Wallet.GramWallet.SecretPhrase p2, org.telegram.tgnet.tl.TL_wallet.proofChallenge p3, int p4, org.telegram.messenger.Utilities.Callback2 p5) {
-        p0.lambda$proveChallenge$75(p1, p2, p3, p4, p5);
+        p0.opex_lambda$proveChallenge$75(p1, p2, p3, p4, p5);
     }
 
 
-    public /* synthetic */ void lambda$proveChallenge$75(boolean z, SecretPhrase secretPhrase, TL_wallet.proofChallenge proofchallenge, int i, Utilities.Callback2 callback2) {
+    public /* synthetic */ void opex_lambda$proveChallenge$75(boolean z, SecretPhrase secretPhrase, TL_wallet.proofChallenge proofchallenge, int i, Utilities.Callback2 callback2) {
         Exception exc;
         WalletEngine2.ImportedWalletProof importedWalletProof;
         try {
@@ -4784,7 +4784,7 @@ public static void X(org.telegram.ui.Wallet.GramWallet p0, boolean p1, org.teleg
     }
 
 
-    public /* synthetic */ void lambda$getSecretPhrase$57(Utilities.Callback2 callback2, TL_wallet.secretPhraseParts secretphraseparts, TLRPC.TL_error tL_error, TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP) {
+    public /* synthetic */ void opex_lambda$getSecretPhrase$57(Utilities.Callback2 callback2, TL_wallet.secretPhraseParts secretphraseparts, TLRPC.TL_error tL_error, TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP) {
         String str;
         String str2;
         if (secretphraseparts != null) {
@@ -4804,11 +4804,11 @@ public static void X(org.telegram.ui.Wallet.GramWallet p0, boolean p1, org.teleg
 
 
 public static org.telegram.tgnet.TLMethod p(org.telegram.tgnet.TLRPC.InputCheckPasswordSRP p0) {
-        return org.telegram.ui.Wallet.GramWallet.lambda$getSecretPhrase$55(p0);
+        return org.telegram.ui.Wallet.GramWallet.opex_lambda$getSecretPhrase$55(p0);
     }
 
 
-    public static /* synthetic */ TLMethod lambda$getSecretPhrase$55(TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP) {
+    public static /* synthetic */ TLMethod opex_lambda$getSecretPhrase$55(TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP) {
         TL_wallet.exportSecretPhrase exportsecretphrase = new TL_wallet.exportSecretPhrase();
         exportsecretphrase.password = inputCheckPasswordSRP;
         return exportsecretphrase;
@@ -4816,31 +4816,31 @@ public static org.telegram.tgnet.TLMethod p(org.telegram.tgnet.TLRPC.InputCheckP
 
 
 public static int G0(org.telegram.ui.Wallet.GramWallet.PreviousWallet p0, org.telegram.ui.Wallet.GramWallet.PreviousWallet p1) {
-        return org.telegram.ui.Wallet.GramWallet.lambda$refreshPreviousWallets$53(p0, p1);
+        return org.telegram.ui.Wallet.GramWallet.opex_lambda$refreshPreviousWallets$53(p0, p1);
     }
 
 
-    public static /* synthetic */ int lambda$refreshPreviousWallets$53(PreviousWallet previousWallet, PreviousWallet previousWallet2) {
+    public static /* synthetic */ int opex_lambda$refreshPreviousWallets$53(PreviousWallet previousWallet, PreviousWallet previousWallet2) {
         return Integer.compare(previousWallet2.lastUsage, previousWallet.lastUsage);
     }
 
 
 public static void o0(org.telegram.ui.Wallet.GramWallet p0, org.telegram.ui.Wallet.WalletEngine2.ImportedWalletProof p1, java.lang.Exception p2, org.telegram.messenger.Utilities.Callback2 p3) {
-        p0.lambda$proveChallenge$74(p1, p2, p3);
+        p0.opex_lambda$proveChallenge$74(p1, p2, p3);
     }
 
 
 public static void O(org.telegram.ui.Wallet.GramWallet p0, org.telegram.tgnet.tl.TL_wallet.walletTransaction p1, org.telegram.tgnet.tl.TL_wallet.nftItem p2, org.telegram.ui.Wallet.GramWallet.TransactionsList p3) {
-        p0.lambda$send$41(p1, p2, p3);
+        p0.opex_lambda$send$41(p1, p2, p3);
     }
 
 
 public static void n(org.telegram.ui.Wallet.GramWallet p0, org.telegram.ui.Wallet.GramWallet.SecretPhrase p1, org.telegram.tgnet.tl.TL_wallet.walletTransaction p2, org.telegram.ui.Wallet.GramWallet.TransactionsList p3) {
-        p0.lambda$disableBackup$17(p1, p2, p3);
+        p0.opex_lambda$disableBackup$17(p1, p2, p3);
     }
 
 
-    public /* synthetic */ void lambda$proveChallenge$74(WalletEngine2.ImportedWalletProof importedWalletProof, Exception exc, Utilities.Callback2 callback2) {
+    public /* synthetic */ void opex_lambda$proveChallenge$74(WalletEngine2.ImportedWalletProof importedWalletProof, Exception exc, Utilities.Callback2 callback2) {
         if (importedWalletProof != null) {
             log("proof done");
             callback2.run(importedWalletProof, null);
@@ -4857,7 +4857,7 @@ public static void n(org.telegram.ui.Wallet.GramWallet p0, org.telegram.ui.Walle
     }
 
 
-    public /* synthetic */ void lambda$send$41(TL_wallet.walletTransaction wallettransaction, TL_wallet.nftItem nftitem, TransactionsList transactionsList) {
+    public /* synthetic */ void opex_lambda$send$41(TL_wallet.walletTransaction wallettransaction, TL_wallet.nftItem nftitem, TransactionsList transactionsList) {
         CollectiblesList collectiblesList;
         if (wallettransaction.pending || wallettransaction.failed || TextUtils.isEmpty(wallettransaction.id)) {
             wallettransaction.pending = false;
@@ -4878,7 +4878,7 @@ public static void n(org.telegram.ui.Wallet.GramWallet p0, org.telegram.ui.Walle
     }
 
 
-    public /* synthetic */ void lambda$disableBackup$17(SecretPhrase secretPhrase, TL_wallet.walletTransaction wallettransaction, TransactionsList transactionsList) {
+    public /* synthetic */ void opex_lambda$disableBackup$17(SecretPhrase secretPhrase, TL_wallet.walletTransaction wallettransaction, TransactionsList transactionsList) {
         secretPhrase.close();
         log("disable backup: fail!");
         wallettransaction.pending = false;
@@ -4891,14 +4891,14 @@ public static void n(org.telegram.ui.Wallet.GramWallet p0, org.telegram.ui.Walle
 
 
 public static void Y(org.telegram.ui.Wallet.GramWallet p0, org.telegram.messenger.Utilities.Callback p1, boolean p2, boolean p3) {
-        p0.lambda$makeSureSecretPhraseBackedUpLocally$68(p1, p2, p3);
+        p0.opex_lambda$makeSureSecretPhraseBackedUpLocally$68(p1, p2, p3);
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$getSecretPhrase$54(Utilities.Callback2 callback2, boolean z, SecretPhrase secretPhrase) {
+    public /* synthetic */ void opex_lambda$getSecretPhrase$54(Utilities.Callback2 callback2, boolean z, SecretPhrase secretPhrase) {
         if (secretPhrase != null) {
             callback2.run(secretPhrase, (Object) null);
             return;
@@ -4920,7 +4920,7 @@ public static void Y(org.telegram.ui.Wallet.GramWallet p0, org.telegram.messenge
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$prepareDisableBackup$15(Utilities.Callback2 callback2, TL_wallet.sendTransfer sendtransfer, SecretPhrase secretPhrase, byte[] bArr, String str) {
+    public /* synthetic */ void opex_lambda$prepareDisableBackup$15(Utilities.Callback2 callback2, TL_wallet.sendTransfer sendtransfer, SecretPhrase secretPhrase, byte[] bArr, String str) {
         if (sendtransfer == null || secretPhrase == null || bArr == null) {
             err("prepare disable backup, failed to prepare transfer: ".concat(str == null ? "NULL_ERROR" : str));
             if (str == null) {
@@ -4939,14 +4939,14 @@ public static void Y(org.telegram.ui.Wallet.GramWallet p0, org.telegram.messenge
 
 
 public static void h(org.telegram.ui.Wallet.GramWallet p0, org.telegram.ui.ActionBar.AlertDialog p1, org.telegram.ui.Wallet.GramWallet.SecretPhrase p2, org.telegram.messenger.Utilities.Callback2 p3, java.lang.String p4, org.telegram.ui.Wallet.GramWallet.SecretPhrase p5) {
-        p0.lambda$completeFetchingSecretPhrase$61(p1, p2, p3, p4, p5);
+        p0.opex_lambda$completeFetchingSecretPhrase$61(p1, p2, p3, p4, p5);
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$completeFetchingSecretPhrase$61(AlertDialog alertDialog, SecretPhrase secretPhrase, Utilities.Callback2 callback2, String str, SecretPhrase secretPhrase2) {
+    public /* synthetic */ void opex_lambda$completeFetchingSecretPhrase$61(AlertDialog alertDialog, SecretPhrase secretPhrase, Utilities.Callback2 callback2, String str, SecretPhrase secretPhrase2) {
         GramWalletStorage gramWalletStorage;
         alertDialog.dismiss();
         if (secretPhrase != null && !secretPhrase.isEmpty()) {
@@ -4962,7 +4962,7 @@ public static void h(org.telegram.ui.Wallet.GramWallet p0, org.telegram.ui.Actio
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$makeSureSecretPhraseBackedUpLocally$68(Utilities.Callback callback, boolean z, boolean z2) {
+    public /* synthetic */ void opex_lambda$makeSureSecretPhraseBackedUpLocally$68(Utilities.Callback callback, boolean z, boolean z2) {
         TL_wallet.TL_walletState tL_walletState = (TL_wallet.TL_walletState) this.state;
         GramWalletStorage gramWalletStorage = this.storage;
         if (gramWalletStorage != null && TextUtils.equals(gramWalletStorage.getAddress(), tL_walletState.address) && this.storage.containsSecretPhrase(tL_walletState.public_key)) {

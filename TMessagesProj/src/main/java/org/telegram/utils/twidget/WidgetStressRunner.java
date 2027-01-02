@@ -692,7 +692,7 @@ public final class WidgetStressRunner {
     }
 
 
-        public static /* synthetic */ Object lambda$uiRun$6(Runnable runnable) {
+        public static /* synthetic */ Object opex_lambda$uiRun$6(Runnable runnable) {
         runnable.run();
         return null;
     }

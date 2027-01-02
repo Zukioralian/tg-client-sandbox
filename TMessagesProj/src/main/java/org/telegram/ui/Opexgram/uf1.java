@@ -37,7 +37,7 @@ public final /* synthetic */ class uf1 implements Runnable {
                 ((fl3) obj2).b.i.k(((Integer) pair.first).intValue(), (uk3) pair.second, b2);
                 break;
             default:
-                ((MessagesController) obj2).lambda$toggleChatNoForwards$290((Utilities.Callback2) obj, b2);
+                ((MessagesController) obj2).opex_lambda$toggleChatNoForwards$290((Utilities.Callback2) obj, b2);
                 break;
         }
     }

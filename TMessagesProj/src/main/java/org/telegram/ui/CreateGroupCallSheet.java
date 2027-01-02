@@ -194,14 +194,14 @@ public class CreateGroupCallSheet extends BottomSheetWithRecyclerListView {
         final TL_phone.createConferenceCall req = new TL_phone.createConferenceCall();
         req.random_id = Utilities.random.nextInt();
         ConnectionsManager.getInstance(currentAccount).sendRequest(req,
-            (res, err) -> lambda$createCall$6(button, video, inviteUsers, res, err));
+            (res, err) -> opex_lambda$createCall$6(button, video, inviteUsers, res, err));
     }
 
-    public void lambda$createCall$6(ButtonWithCounterView button, boolean video, HashSet<Long> inviteUsers, TLObject response, TLRPC.TL_error error) {
-        AndroidUtilities.runOnUIThread(() -> lambda$createCall$5(response, button, video, inviteUsers, error));
+    public void opex_lambda$createCall$6(ButtonWithCounterView button, boolean video, HashSet<Long> inviteUsers, TLObject response, TLRPC.TL_error error) {
+        AndroidUtilities.runOnUIThread(() -> opex_lambda$createCall$5(response, button, video, inviteUsers, error));
     }
 
-    public void lambda$createCall$5(TLObject res, ButtonWithCounterView button, boolean video, HashSet<Long> inviteUsers, TLRPC.TL_error err) {
+    public void opex_lambda$createCall$5(TLObject res, ButtonWithCounterView button, boolean video, HashSet<Long> inviteUsers, TLRPC.TL_error err) {
         final TLRPC.GroupCall groupCall;
         if (res instanceof TLRPC.Updates) {
             final TLRPC.Updates updates = (TLRPC.Updates) res;
@@ -277,6 +277,6 @@ public class CreateGroupCallSheet extends BottomSheetWithRecyclerListView {
     }
 
     public static void q0(HashSet<Long> inviteUsers, TLObject response, TLRPC.TL_error error, CreateGroupCallSheet sheet, ButtonWithCounterView button, boolean video) {
-        sheet.lambda$createCall$5(response, button, video, inviteUsers, error);
+        sheet.opex_lambda$createCall$5(response, button, video, inviteUsers, error);
     }
 }

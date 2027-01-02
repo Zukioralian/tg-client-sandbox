@@ -281,6 +281,7 @@ public abstract class y69 {
     }
 
     public static void e(int i, List list, vn5 vn5Var) {
+        try {
         if (list == null || list.isEmpty()) {
             return;
         }
@@ -311,7 +312,7 @@ public abstract class y69 {
                     ft8Var.d = i3;
                     ft8.e.logp(Level.WARNING, "com.google.protobuf.CodedOutputStream", "inefficientWriteStringNoTag", "Converting ill-formed UTF-16. Your Protocol Buffer will not round trip correctly!", (Throwable) e2);
                     byte[] bytes = str.getBytes(ay8.a);
-                    try {
+                    try { if (false) OpexgramThrow.declare(gt8.class);
                         ft8Var.g(bytes.length);
                         ft8Var.k(bytes, 0, bytes.length);
                     } catch (gt8 e3) {
@@ -350,7 +351,7 @@ public abstract class y69 {
                     ft8Var.d = i6;
                     ft8.e.logp(Level.WARNING, "com.google.protobuf.CodedOutputStream", "inefficientWriteStringNoTag", "Converting ill-formed UTF-16. Your Protocol Buffer will not round trip correctly!", (Throwable) e6);
                     byte[] bytes2 = str2.getBytes(ay8.a);
-                    try {
+                    try { if (false) OpexgramThrow.declare(gt8.class);
                         ft8Var.g(bytes2.length);
                         ft8Var.k(bytes2, 0, bytes2.length);
                     } catch (gt8 e7) {
@@ -366,7 +367,9 @@ public abstract class y69 {
                 ft8Var.k(ms8Var.b, ms8Var.m(), ms8Var.i());
             }
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public static void f(int i, List list, vn5 vn5Var, q69 q69Var) {
         if (list == null || list.isEmpty()) {

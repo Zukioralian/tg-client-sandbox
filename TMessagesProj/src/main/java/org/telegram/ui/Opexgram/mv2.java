@@ -21,16 +21,16 @@ public final /* synthetic */ class mv2 implements AlertDialog.OnButtonClickListe
         LinkActionView linkActionView = this.b;
         switch (b) {
             case 0:
-                linkActionView.lambda$new$3(alertDialog, i);
+                linkActionView.opex_lambda$new$3(alertDialog, i);
                 break;
             default:
-                linkActionView.lambda$revokeLink$10(alertDialog, i);
+                linkActionView.opex_lambda$revokeLink$10(alertDialog, i);
                 break;
         }
     }
 
     @Override // org.telegram.ui.ActionBar.ActionBarPopupWindow.OnDispatchKeyEventListener
     public final void onDispatchKeyEvent(KeyEvent keyEvent) {
-        this.b.lambda$new$8(keyEvent);
+        this.b.opex_lambda$new$8(keyEvent);
     }
 }

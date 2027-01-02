@@ -24,7 +24,7 @@ public abstract class vy4 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public static ty4 a(View view, uy4 uy4Var, Theme.ResourcesProvider resourcesProvider) {
-        GlassSourceBitmap glassSourceBitmap;
+        GlassSourceBitmap glassSourceBitmap = null;
         int i;
         int i2;
         Bitmap bitmap;

@@ -379,12 +379,12 @@ public static void a() {
 
 
 public static void k(int p0) {
-        org.telegram.messenger.voip.OpusDred.lambda$prefetch$6(p0);
+        org.telegram.messenger.voip.OpusDred.opex_lambda$prefetch$6(p0);
     }
 
 
 public static void b(int p0) {
-        org.telegram.messenger.voip.OpusDred.lambda$prefetch$3(p0);
+        org.telegram.messenger.voip.OpusDred.opex_lambda$prefetch$3(p0);
     }
 
 
@@ -392,11 +392,11 @@ public static void b(int p0) {
 
 
 public static void m(int p0) {
-        org.telegram.messenger.voip.OpusDred.lambda$prefetch$5(p0);
+        org.telegram.messenger.voip.OpusDred.opex_lambda$prefetch$5(p0);
     }
 
 
-    public static /* synthetic */ void lambda$prefetch$6(int i) {
+    public static /* synthetic */ void opex_lambda$prefetch$6(int i) {
         if (verifiedPath != null || downloading) {
             return;
         }
@@ -410,14 +410,14 @@ public static void m(int p0) {
     }
 
 
-    public static /* synthetic */ void lambda$prefetch$3(int i) {
+    public static /* synthetic */ void opex_lambda$prefetch$3(int i) {
         if (downloading && downloadGeneration == i) {
             failed("timed out");
         }
     }
 
 
-    public static /* synthetic */ void lambda$prefetch$5(int i) {
+    public static /* synthetic */ void opex_lambda$prefetch$5(int i) {
         if (!checkedOnDisk) {
             checkedOnDisk = true;
             File weightsFile = weightsFile();
@@ -432,11 +432,11 @@ public static void m(int p0) {
 
 
 public static void n(java.lang.Runnable p0) {
-        org.telegram.messenger.voip.OpusDred.lambda$whenReadyForGroupCall$2(p0);
+        org.telegram.messenger.voip.OpusDred.opex_lambda$whenReadyForGroupCall$2(p0);
     }
 
 
-    public static /* synthetic */ void lambda$whenReadyForGroupCall$2(Runnable runnable) {
+    public static /* synthetic */ void opex_lambda$whenReadyForGroupCall$2(Runnable runnable) {
         if (verifiedPath != null || !downloading) {
             runnable.run();
             return;
@@ -452,26 +452,26 @@ public static void n(java.lang.Runnable p0) {
 
 
 public static void e(int p0) {
-        org.telegram.messenger.voip.OpusDred.lambda$prefetch$4(p0);
+        org.telegram.messenger.voip.OpusDred.opex_lambda$prefetch$4(p0);
     }
 
 
-    public static /* synthetic */ void lambda$download$8(int i, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public static /* synthetic */ void opex_lambda$download$8(int i, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new ua3((Object) tLObject, (Object) tL_error, i, (byte) 24));
     }
 
 
-public static void lambda$prefetch$4(int p0) {
+public static void opex_lambda$prefetch$4(int p0) {
         org.telegram.messenger.voip.OpusDred.download(p0);
     }
 
 
 public static void h(boolean[] p0, java.lang.Runnable[] p1, java.lang.Runnable[] p2, java.lang.Runnable p3) {
-        org.telegram.messenger.voip.OpusDred.lambda$whenReadyForGroupCall$0(p0, p1, p2, p3);
+        org.telegram.messenger.voip.OpusDred.opex_lambda$whenReadyForGroupCall$0(p0, p1, p2, p3);
     }
 
 
-    public static /* synthetic */ void lambda$whenReadyForGroupCall$1(boolean[] zArr, Runnable[] runnableArr) {
+    public static /* synthetic */ void opex_lambda$whenReadyForGroupCall$1(boolean[] zArr, Runnable[] runnableArr) {
         if (zArr[0]) {
             return;
         }
@@ -481,7 +481,7 @@ public static void h(boolean[] p0, java.lang.Runnable[] p1, java.lang.Runnable[]
     }
 
 
-    public static /* synthetic */ void lambda$whenReadyForGroupCall$0(boolean[] zArr, Runnable[] runnableArr, Runnable[] runnableArr2, Runnable runnable) {
+    public static /* synthetic */ void opex_lambda$whenReadyForGroupCall$0(boolean[] zArr, Runnable[] runnableArr, Runnable[] runnableArr2, Runnable runnable) {
         if (zArr[0]) {
             return;
         }
@@ -493,14 +493,14 @@ public static void h(boolean[] p0, java.lang.Runnable[] p1, java.lang.Runnable[]
 
 
 public static void i(boolean p0) {
-        org.telegram.messenger.voip.OpusDred.lambda$loadDocument$9(p0);
+        org.telegram.messenger.voip.OpusDred.opex_lambda$loadDocument$9(p0);
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$loadDocument$9(boolean z) {
+    public static /* synthetic */ void opex_lambda$loadDocument$9(boolean z) {
         if (!z) {
             failed("the downloaded file is not the blob");
             return;

@@ -18,25 +18,25 @@ public final /* synthetic */ class hd0 implements Runnable {
         ChannelMonetizationLayout channelMonetizationLayout = this.b;
         switch (b) {
             case 0:
-                channelMonetizationLayout.lambda$new$1();
+                channelMonetizationLayout.opex_lambda$new$1();
                 break;
             case 1:
-                channelMonetizationLayout.lambda$new$3();
+                channelMonetizationLayout.opex_lambda$new$3();
                 break;
             case 2:
                 channelMonetizationLayout.updateList();
                 break;
             case 3:
-                channelMonetizationLayout.lambda$sendCpmUpdate$38();
+                channelMonetizationLayout.opex_lambda$sendCpmUpdate$38();
                 break;
             case 4:
-                channelMonetizationLayout.lambda$new$12();
+                channelMonetizationLayout.opex_lambda$new$12();
                 break;
             case 5:
-                channelMonetizationLayout.lambda$initLevel$33();
+                channelMonetizationLayout.opex_lambda$initLevel$33();
                 break;
             case 6:
-                channelMonetizationLayout.lambda$applyStarsStats$30();
+                channelMonetizationLayout.opex_lambda$applyStarsStats$30();
                 break;
             default:
                 channelMonetizationLayout.sendCpmUpdate();

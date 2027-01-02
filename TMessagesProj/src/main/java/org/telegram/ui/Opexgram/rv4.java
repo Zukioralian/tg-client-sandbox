@@ -48,12 +48,12 @@ public final /* synthetic */ class rv4 implements SpeedButtonsLayout.Callback, A
     }
 
     public final void didSelectDate(boolean z, int i, int i2) {
-        this.a.lambda$showScheduleDatePickerDialog$89(z, i, i2);
+        this.a.opex_lambda$showScheduleDatePickerDialog$89(z, i, i2);
     }
 
     @Override // org.telegram.messenger.ImageReceiver.ImageReceiverDelegate
     public final void didSetImage(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
-        this.a.lambda$setParentActivity$81(imageReceiver, z, z2, z3);
+        this.a.opex_lambda$setParentActivity$81(imageReceiver, z, z2, z3);
     }
 
     @Override // org.telegram.messenger.ImageReceiver.ImageReceiverDelegate
@@ -65,13 +65,13 @@ public final /* synthetic */ class rv4 implements SpeedButtonsLayout.Callback, A
     }
 
     public final l77 onApplyWindowInsets(View view, l77 l77Var) {
-        l77 lambda$setParentActivity$7;
-        lambda$setParentActivity$7 = this.a.lambda$setParentActivity$7(view, l77Var);
-        return lambda$setParentActivity$7;
+        l77 opex_lambda$setParentActivity$7;
+        opex_lambda$setParentActivity$7 = this.a.opex_lambda$setParentActivity$7(view, l77Var);
+        return opex_lambda$setParentActivity$7;
     }
 
     @Override // org.telegram.ui.ActionBar.AlertDialog.OnButtonClickListener
     public final void onClick(AlertDialog alertDialog, int i) {
-        this.a.lambda$switchToEditMode$118(alertDialog, i);
+        this.a.opex_lambda$switchToEditMode$118(alertDialog, i);
     }
 }

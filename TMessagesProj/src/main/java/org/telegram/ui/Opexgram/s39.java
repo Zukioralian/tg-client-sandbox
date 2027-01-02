@@ -7,6 +7,7 @@ import java.lang.reflect.Method;
 
 public abstract class s39 {
     public static InvocationHandler a() {
+        try {
         ClassLoader classLoader;
         if (Build.VERSION.SDK_INT >= 28) {
             classLoader = bf.q();
@@ -21,5 +22,7 @@ public abstract class s39 {
             }
         }
         return (InvocationHandler) Class.forName("org.chromium.support_lib_glue.SupportLibReflectionUtil", false, classLoader).getDeclaredMethod("createWebViewProviderFactory", null).invoke(null, null);
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 }

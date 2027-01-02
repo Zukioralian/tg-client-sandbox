@@ -22,7 +22,7 @@ public final /* synthetic */ class br9 implements Callable {
     @Override
     public final Object call() {
         uh7 service;
-        try {
+        try { if (false) OpexgramThrow.declare(DeadObjectException.class);
             synchronized (this.a.a) {
                 service = this.a.i;
             }

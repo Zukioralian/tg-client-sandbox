@@ -56,15 +56,15 @@ public final /* synthetic */ class s80 implements xb5, SiblingRecyclerPagerLayou
     }
 
     public final boolean keep(MediaController.PhotoEntry photoEntry) {
-        boolean lambda$new$1;
-        boolean lambda$applyGallery$18;
+        boolean opex_lambda$new$1;
+        boolean opex_lambda$applyGallery$18;
         switch (this.a) {
             case VoIPService.STATE_WAITING /* 13 */:
-                lambda$new$1 = false;
-                return lambda$new$1;
+                opex_lambda$new$1 = false;
+                return opex_lambda$new$1;
             default:
-                lambda$applyGallery$18 = ChatAttachAlertPhotoLayout.selectedPhotos.containsValue(photoEntry);
-                return lambda$applyGallery$18;
+                opex_lambda$applyGallery$18 = ChatAttachAlertPhotoLayout.selectedPhotos.containsValue(photoEntry);
+                return opex_lambda$applyGallery$18;
         }
     }
 
@@ -78,14 +78,14 @@ public final /* synthetic */ class s80 implements xb5, SiblingRecyclerPagerLayou
     }
 
     public final Object provide(Object obj) {
-        Paint lambda$new$0;
+        Paint opex_lambda$new$0;
         Void r1 = (Void) obj;
         switch (this.a) {
             case VoIPService.STATE_EXCHANGING_KEYS /* 12 */:
                 return Boolean.FALSE;
             default:
-                lambda$new$0 = CheckBoxBase.opexCirclePaint(r1);
-                return lambda$new$0;
+                opex_lambda$new$0 = CheckBoxBase.opexCirclePaint(r1);
+                return opex_lambda$new$0;
         }
     }
 

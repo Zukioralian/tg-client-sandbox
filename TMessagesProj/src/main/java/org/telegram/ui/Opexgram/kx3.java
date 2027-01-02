@@ -32,6 +32,7 @@ public final class kx3 implements in1 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void a(sr4 sr4Var) {
+        try {
         int i;
         byte b;
         int i2;
@@ -479,7 +480,9 @@ public final class kx3 implements in1 {
                 }
             }
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // in1
     public final void c() {

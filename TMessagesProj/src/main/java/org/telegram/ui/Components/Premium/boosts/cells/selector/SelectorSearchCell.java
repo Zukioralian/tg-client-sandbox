@@ -703,7 +703,7 @@ public class SelectorSearchCell extends ScrollView implements Theme.Colorable {
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$getContainerHeightAnimator$1(ValueAnimator valueAnimator) {
+    public /* synthetic */ void opex_lambda$getContainerHeightAnimator$1(ValueAnimator valueAnimator) {
         setContainerHeight(((Float) valueAnimator.getAnimatedValue()).floatValue());
     }
 }

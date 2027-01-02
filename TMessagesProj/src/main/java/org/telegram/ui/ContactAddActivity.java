@@ -1072,7 +1072,7 @@ public class ContactAddActivity extends BaseFragment implements NotificationCent
         try {
             super.onThemeColorsChanged();
             cellDelegateThemeColors();
-    
+
         } catch (Exception e) {
             FileLog.e(e);
         }
@@ -1109,7 +1109,7 @@ public class ContactAddActivity extends BaseFragment implements NotificationCent
     }
 
 
-        public /* synthetic */ void lambda$createView$13(TL_account.TL_birthday tL_birthday) {
+        public /* synthetic */ void opex_lambda$createView$13(TL_account.TL_birthday tL_birthday) {
         TLRPC.TL_users_suggestBirthday tL_users_suggestBirthday = new TLRPC.TL_users_suggestBirthday();
         tL_users_suggestBirthday.id = getMessagesController().getInputUser(this.user_id);
         tL_users_suggestBirthday.birthday = tL_birthday;
@@ -1117,17 +1117,17 @@ public class ContactAddActivity extends BaseFragment implements NotificationCent
     }
 
 
-        public /* synthetic */ void lambda$createView$14(TLRPC.User user, View view) {
+        public /* synthetic */ void opex_lambda$createView$14(TLRPC.User user, View view) {
         showDialog(AlertsCreator.createBirthdayPickerDialog(getContext(), LocaleController.formatString(R.string.UserSuggestBirthdayTitle, UserObject.getForcedFirstName(user)), LocaleController.getString(R.string.UserSuggestBirthdayButton), null, new org.telegram.ui.Opexgram.z4(this, (byte) 21), null, false, false, this.resourcesProvider).create());
     }
 
 
 public static void r(org.telegram.ui.ContactAddActivity p0, org.telegram.tgnet.TLRPC.FileLocation p1, org.telegram.tgnet.TLRPC.InputFile p2, org.telegram.tgnet.TLObject p3, org.telegram.tgnet.TLRPC.FileLocation p4, int p5) {
-        p0.lambda$sendPhotoChangedRequest$21(p1, p2, p3, p4, p5);
+        p0.opex_lambda$sendPhotoChangedRequest$21(p1, p2, p3, p4, p5);
     }
 
 
-    public /* synthetic */ void lambda$sendPhotoChangedRequest$21(TLRPC.FileLocation fileLocation, TLRPC.InputFile inputFile, TLObject tLObject, TLRPC.FileLocation fileLocation2, int i) {
+    public /* synthetic */ void opex_lambda$sendPhotoChangedRequest$21(TLRPC.FileLocation fileLocation, TLRPC.InputFile inputFile, TLObject tLObject, TLRPC.FileLocation fileLocation2, int i) {
         if (this.suggestPhotoMessageFinal == null) {
             if ((fileLocation == null && inputFile == null) || tLObject == null) {
                 return;
@@ -1163,8 +1163,8 @@ public static void r(org.telegram.ui.ContactAddActivity p0, org.telegram.tgnet.T
                 arrayList2.add(user);
                 getMessagesStorage().putUsersAndChats(arrayList2, null, false, true);
                 getMessagesController().getDialogPhotos(this.user_id).addPhotoAtStart(tL_photos_photo.photo);
-                getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.reloadDialogPhotos, new Object[0]);
-                getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.updateInterfaces, Integer.valueOf(MessagesController.UPDATE_MASK_AVATAR));
+                getNotificationCenter().opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.reloadDialogPhotos, new Object[0]);
+                getNotificationCenter().opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.updateInterfaces, Integer.valueOf(MessagesController.UPDATE_MASK_AVATAR));
                 if (getParentActivity() != null) {
                     if (i == 2) {
                         BulletinFactory.of(this).createUsersBulletin(arrayList2, AndroidUtilities.replaceTags(LocaleController.formatString("UserCustomPhotoSeted", R.string.UserCustomPhotoSeted, user.first_name))).show();

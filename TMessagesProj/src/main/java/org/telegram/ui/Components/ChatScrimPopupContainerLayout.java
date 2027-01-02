@@ -219,7 +219,7 @@ public class ChatScrimPopupContainerLayout extends LinearLayout {
     }
 
 
-        public /* synthetic */ void lambda$setPopupWindowLayout$1(PopupSwipeBackLayout popupSwipeBackLayout, float f, float f2) {
+        public /* synthetic */ void opex_lambda$setPopupWindowLayout$1(PopupSwipeBackLayout popupSwipeBackLayout, float f, float f2) {
         View view = this.bottomView;
         if (view != null) {
             view.setAlpha(1.0f - f2);

@@ -10,7 +10,7 @@ public final class bq extends cq {
     public final int c;
 
     public bq(int i, int i2, String str) {
-        try {
+        try { if (false) OpexgramThrow.declare(vp1.class);
             this.a = wp1.a(i);
             this.b = str;
             this.c = i2;

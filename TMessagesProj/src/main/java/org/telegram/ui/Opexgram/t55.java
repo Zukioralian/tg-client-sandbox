@@ -8,6 +8,7 @@ public enum t55 implements Parcelable {
     public static final Parcelable.Creator<t55> CREATOR = new yi7((byte) 1);
 
     public static t55 a(String str) {
+        try {
         for (t55 t55Var : values()) {
             t55Var.getClass();
             if (str.equals("public-key")) {
@@ -15,7 +16,9 @@ public enum t55 implements Parcelable {
             }
         }
         throw new s55(x93.j("PublicKeyCredentialType ", str, " not supported"));
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override
     public final int describeContents() {

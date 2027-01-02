@@ -279,7 +279,7 @@ public final class xe9 {
             }
             if (component != null) {
                 int size = arrayList.size();
-                try { if (false) OpexgramThrow.declare(NameNotFoundException.class);
+                try { if (false) OpexgramThrow.declare(PackageManager.NameNotFoundException.class);
                     for (Intent a2 = fx8.a(context, component); a2 != null; a2 = fx8.a(context, a2.getComponent())) {
                         arrayList.add(size, a2);
                     }

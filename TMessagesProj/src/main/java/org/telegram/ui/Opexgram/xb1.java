@@ -25,11 +25,11 @@ public final class xb1 {
 
     /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
     /* JADX WARN: Code restructure failed: missing block: B:453:0x063d, code lost:
-    
+
         if (r4 == 0) goto L432;
      */
     /* JADX WARN: Code restructure failed: missing block: B:454:0x0672, code lost:
-    
+
         r23 = r0;
         r17 = r3;
         r5 = r4;
@@ -40,11 +40,11 @@ public final class xb1 {
         r4 = -1;
      */
     /* JADX WARN: Code restructure failed: missing block: B:465:0x0670, code lost:
-    
+
         if (r4 != 0) goto L401;
      */
     /* JADX WARN: Code restructure failed: missing block: B:617:0x0a4b, code lost:
-    
+
         if (r3.u() == r6.getLeastSignificantBits()) goto L544;
      */
     /* JADX WARN: Multi-variable type inference failed */
@@ -87,7 +87,7 @@ public final class xb1 {
         f73 f73Var;
         List singletonList;
         int i5;
-        int r5;
+        int r5 = 0;
         String str4;
         int i6;
         String str5;
@@ -111,13 +111,13 @@ public final class xb1 {
         List u;
         int C;
         int F;
-        int i16;
+        int i16 = 0;
         String str11;
         s02 s02Var;
         int i17;
         int i18;
         byte[] bArr;
-        int i19;
+        int i19 = 0;
         int i20;
         String str12;
         int i21;
@@ -321,7 +321,12 @@ public final class xb1 {
                                                 Collections.sort((List) sparseArray2.valueAt(i38));
                                             }
                                             f73Var2.q0.seekMap(new d73(sparseArray2, f73Var2.x, f73Var2.L, f73Var2.u, f73Var2.t));
+                                            break;
+                                        } else {
+                                            break;
                                         }
+                                    } else {
+                                        break;
                                     }
                                 }
                                 f73Var2.q0.seekMap(new ks(f73Var2.x));
@@ -1080,7 +1085,6 @@ public final class xb1 {
                                     } catch (ArrayIndexOutOfBoundsException unused3) {
                                         throw wr4.a("Error parsing vorbis codec private", null);
                                     }
-                                    break;
                                 case 5:
                                     str3 = "video/webm";
                                     str5 = "audio/mpeg-L2";
@@ -2467,15 +2471,19 @@ public final class xb1 {
                                 i3++;
                                 if (j5 == 0) {
                                     i70 = 8;
+                                } else {
+                                    break;
                                 }
                             } else {
                                 i3 = -1;
+                                break;
                             }
                         }
                         if (i3 != -1 && i3 <= 4) {
                             a = (int) mt6.a(i3, false, bArr11);
                             Object obj = this.d.a;
                             if (a == 357149030 || a == 272869232 || a == 524531317 || a == 475249515 || a == 374648427) {
+                                break;
                             }
                         }
                         ys1Var.k(1);
@@ -2754,11 +2762,14 @@ public final class xb1 {
     }
 
     public final long b(ys1 ys1Var, int i) {
+        try {
         ys1Var.readFully(this.a, 0, i);
         long j = 0;
         for (int i2 = 0; i2 < i; i2++) {
             j = (j << 8) | (this.a[i2] & 255);
         }
         return j;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 }

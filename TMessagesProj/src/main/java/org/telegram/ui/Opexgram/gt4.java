@@ -18,16 +18,16 @@ public final /* synthetic */ class gt4 implements Runnable {
         PaymentFormActivity paymentFormActivity = this.b;
         switch (b) {
             case 0:
-                paymentFormActivity.lambda$onTransitionAnimationEnd$38();
+                paymentFormActivity.opex_lambda$onTransitionAnimationEnd$38();
                 break;
             case 1:
-                paymentFormActivity.lambda$loadPasswordInfo$33();
+                paymentFormActivity.opex_lambda$loadPasswordInfo$33();
                 break;
             case 2:
                 paymentFormActivity.goToNextStep();
                 break;
             default:
-                paymentFormActivity.lambda$goToNextStep$40();
+                paymentFormActivity.opex_lambda$goToNextStep$40();
                 break;
         }
     }

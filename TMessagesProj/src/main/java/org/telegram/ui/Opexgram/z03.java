@@ -18,13 +18,13 @@ public final /* synthetic */ class z03 implements Runnable {
         LoginActivity loginActivity = this.b;
         switch (b) {
             case 0:
-                loginActivity.lambda$onDialogDismiss$9();
+                loginActivity.opex_lambda$onDialogDismiss$9();
                 break;
             case 1:
-                loginActivity.lambda$showProxyButtonDelayed$35();
+                loginActivity.opex_lambda$showProxyButtonDelayed$35();
                 break;
             default:
-                loginActivity.lambda$resendCodeFromSafetyNet$20();
+                loginActivity.opex_lambda$resendCodeFromSafetyNet$20();
                 break;
         }
     }

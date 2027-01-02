@@ -884,7 +884,7 @@ public class ChatbotsActivity extends BaseFragment {
     }
 
 
-        public /* synthetic */ void lambda$setValue$21(TL_account.connectedBots connectedbots) {
+        public /* synthetic */ void opex_lambda$setValue$21(TL_account.connectedBots connectedbots) {
         UniversalAdapter universalAdapter;
         this.currentValue = connectedbots;
         TL_account.TL_connectedBot tL_connectedBot = (connectedbots == null || connectedbots.connected_bots.isEmpty()) ? null : this.currentValue.connected_bots.get(0);
@@ -907,7 +907,7 @@ public class ChatbotsActivity extends BaseFragment {
     }
 
 
-        public /* synthetic */ boolean lambda$createView$0(TextView textView, int i, KeyEvent keyEvent) {
+        public /* synthetic */ boolean opex_lambda$createView$0(TextView textView, int i, KeyEvent keyEvent) {
         if (i != 6) {
             return false;
         }
@@ -926,16 +926,16 @@ public class ChatbotsActivity extends BaseFragment {
 
 
 public static void l(org.telegram.ui.Business.ChatbotsActivity p0, org.telegram.tgnet.TLRPC.Updates p1) {
-        p0.lambda$processDone$18(p1);
+        p0.opex_lambda$processDone$18(p1);
     }
 
 
-    public /* synthetic */ void lambda$processDone$18(TLObject tLObject) {
-        MessagesController.getInstance(this.currentAccount).lambda$processUpdates$396((TLRPC.Updates) tLObject, false);
+    public /* synthetic */ void opex_lambda$processDone$18(TLObject tLObject) {
+        MessagesController.getInstance(this.currentAccount).opex_lambda$processUpdates$396((TLRPC.Updates) tLObject, false);
     }
 
 
-    public /* synthetic */ void lambda$processDone$20(int[] iArr, ArrayList arrayList, boolean z, TLRPC.User user, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$processDone$20(int[] iArr, ArrayList arrayList, boolean z, TLRPC.User user, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new ps0(arrayList, tLObject, tL_error, user, this, z, iArr));
     }
 
@@ -943,7 +943,7 @@ public static void l(org.telegram.ui.Business.ChatbotsActivity p0, org.telegram.
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$processDone$19(TLRPC.TL_error tL_error, TLObject tLObject, int[] iArr, ArrayList arrayList, boolean z, TLRPC.User user) {
+    public /* synthetic */ void opex_lambda$processDone$19(TLRPC.TL_error tL_error, TLObject tLObject, int[] iArr, ArrayList arrayList, boolean z, TLRPC.User user) {
         BaseFragment safeLastFragment;
         if (tL_error != null) {
             this.doneButton.setLoading(false, true);

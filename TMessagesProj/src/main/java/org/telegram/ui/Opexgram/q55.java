@@ -10,9 +10,9 @@ public final class q55 extends x2 {
 
     public q55(String str, int i) {
         vy8.h(str);
-        try {
+        try { if (false) OpexgramThrow.declare(s55.class);
             this.a = t55.a(str);
-            try {
+            try { if (false) OpexgramThrow.declare(x60.class);
                 this.b = y60.a(i);
             } catch (x60 e) {
                 throw new IllegalArgumentException(e);

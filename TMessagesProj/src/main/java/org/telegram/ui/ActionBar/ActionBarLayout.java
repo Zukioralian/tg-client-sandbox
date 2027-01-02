@@ -3851,7 +3851,7 @@ public class ActionBarLayout extends FrameLayout implements INavigationLayout, F
     }
 
 
-        public /* synthetic */ void lambda$closeLastFragment$3(BaseFragment baseFragment, BaseFragment baseFragment2) {
+        public /* synthetic */ void opex_lambda$closeLastFragment$3(BaseFragment baseFragment, BaseFragment baseFragment2) {
         ActionBarPopupWindow.ActionBarPopupWindowLayout actionBarPopupWindowLayout = this.previewMenu;
         if (actionBarPopupWindowLayout != null) {
             vy4.e(actionBarPopupWindowLayout);
@@ -3877,7 +3877,7 @@ public class ActionBarLayout extends FrameLayout implements INavigationLayout, F
     }
 
 
-        public /* synthetic */ void lambda$animateThemedValues$7(int i, final INavigationLayout.ThemeAnimationSettings themeAnimationSettings, Runnable runnable) {
+        public /* synthetic */ void opex_lambda$animateThemedValues$7(int i, final INavigationLayout.ThemeAnimationSettings themeAnimationSettings, Runnable runnable) {
         BaseFragment baseFragment = null;
         boolean z = false;
         for (int i2 = 0; i2 < i; i2++) {

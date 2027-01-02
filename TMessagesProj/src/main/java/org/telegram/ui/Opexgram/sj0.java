@@ -17,21 +17,21 @@ public final /* synthetic */ class sj0 implements BotKeyboardView.BotKeyboardVie
 
     @Override // org.telegram.ui.ActionBar.AlertDialog.OnButtonClickListener
     public final void onClick(AlertDialog alertDialog, int i) {
-        this.a.lambda$new$3(alertDialog, i);
+        this.a.opex_lambda$new$3(alertDialog, i);
     }
 
     @Override // org.telegram.ui.ActionBar.ActionBarPopupWindow.OnDispatchKeyEventListener
     public final void onDispatchKeyEvent(KeyEvent keyEvent) {
-        this.a.lambda$onSendLongClick$44(keyEvent);
+        this.a.opex_lambda$onSendLongClick$44(keyEvent);
     }
 
     @Override // org.telegram.ui.Components.EditTextCaption.EditTextCaptionDelegate
     public final void onSpansChanged() {
-        this.a.lambda$createMessageEditText$62();
+        this.a.opex_lambda$createMessageEditText$62();
     }
 
     @Override // org.telegram.ui.bots.BotKeyboardView.BotKeyboardViewDelegate
     public final void didPressedButton(org.telegram.tgnet.tl.TL_keyboard.KeyboardButton button) {
-        this.a.lambda$setButtons$130(button);
+        this.a.opex_lambda$setButtons$130(button);
     }
 }

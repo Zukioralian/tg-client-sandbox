@@ -526,7 +526,7 @@ public class SetupEmojiStatusSheet {
 
 
 
-        public static /* synthetic */ void lambda$askPermission$10(TLObject tLObject, boolean[] zArr, Utilities.Callback2 callback2, TLRPC.UserFull userFull) {
+        public static /* synthetic */ void opex_lambda$askPermission$10(TLObject tLObject, boolean[] zArr, Utilities.Callback2 callback2, TLRPC.UserFull userFull) {
         if (!(tLObject instanceof TLRPC.TL_boolTrue)) {
             if (zArr[0]) {
                 return;
@@ -545,11 +545,11 @@ public class SetupEmojiStatusSheet {
 
 
 public static void f(boolean[] p0, boolean[] p1, org.telegram.messenger.Utilities.Callback p2, android.content.DialogInterface p3) {
-        org.telegram.ui.bots.SetupEmojiStatusSheet.lambda$show$7(p0, p1, p2, p3);
+        org.telegram.ui.bots.SetupEmojiStatusSheet.opex_lambda$show$7(p0, p1, p2, p3);
     }
 
 
-    public static /* synthetic */ void lambda$show$7(boolean[] zArr, boolean[] zArr2, Utilities.Callback callback, DialogInterface dialogInterface) {
+    public static /* synthetic */ void opex_lambda$show$7(boolean[] zArr, boolean[] zArr2, Utilities.Callback callback, DialogInterface dialogInterface) {
         if (zArr[0] || zArr2[0]) {
             return;
         }
@@ -559,24 +559,24 @@ public static void f(boolean[] p0, boolean[] p1, org.telegram.messenger.Utilitie
 
 
 public static void g(int p0, org.telegram.tgnet.TLRPC.User p1, org.telegram.tgnet.TLRPC.UserFull p2, org.telegram.messenger.Utilities.Callback2 p3) {
-        org.telegram.ui.bots.SetupEmojiStatusSheet.lambda$askPermission$9(p3, p0, p1, p2);
+        org.telegram.ui.bots.SetupEmojiStatusSheet.opex_lambda$askPermission$9(p3, p0, p1, p2);
     }
 
 
 public static void l(org.telegram.tgnet.TLObject p0, boolean[] p1, org.telegram.messenger.Utilities.Callback p2, int p3, org.telegram.tgnet.tl.TL_account.updateEmojiStatus p4) {
-        org.telegram.ui.bots.SetupEmojiStatusSheet.lambda$show$4(p0, p1, p2, p3, p4);
+        org.telegram.ui.bots.SetupEmojiStatusSheet.opex_lambda$show$4(p0, p1, p2, p3, p4);
     }
 
 
 public static void b(int p0, org.telegram.tgnet.TLRPC.User p1, org.telegram.tgnet.TLRPC.UserFull p2, org.telegram.messenger.Utilities.Callback2 p3) {
-        org.telegram.ui.bots.SetupEmojiStatusSheet.lambda$askPermission$8(p2, p3, p0, p1);
+        org.telegram.ui.bots.SetupEmojiStatusSheet.opex_lambda$askPermission$8(p2, p3, p0, p1);
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$askPermission$8(TLRPC.UserFull userFull, Utilities.Callback2 callback2, int i, TLRPC.User user) {
+    public static /* synthetic */ void opex_lambda$askPermission$8(TLRPC.UserFull userFull, Utilities.Callback2 callback2, int i, TLRPC.User user) {
         if (userFull == null) {
             callback2.run(Boolean.FALSE, "cancelled");
         } else {
@@ -588,7 +588,7 @@ public static void b(int p0, org.telegram.tgnet.TLRPC.User p1, org.telegram.tgne
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$show$4(TLObject tLObject, boolean[] zArr, Utilities.Callback callback, int i, TL_account.updateEmojiStatus updateemojistatus) {
+    public static /* synthetic */ void opex_lambda$show$4(TLObject tLObject, boolean[] zArr, Utilities.Callback callback, int i, TL_account.updateEmojiStatus updateemojistatus) {
         if (!(tLObject instanceof TLRPC.TL_boolTrue)) {
             if (zArr[0]) {
                 return;
@@ -614,7 +614,7 @@ public static void b(int p0, org.telegram.tgnet.TLRPC.User p1, org.telegram.tgne
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$askPermission$9(Utilities.Callback2 callback2, int i, TLRPC.User user, TLRPC.UserFull userFull) {
+    public static /* synthetic */ void opex_lambda$askPermission$9(Utilities.Callback2 callback2, int i, TLRPC.User user, TLRPC.UserFull userFull) {
         AndroidUtilities.runOnUIThread(new x65(userFull, callback2, i, user, (byte) 3));
     }
 }

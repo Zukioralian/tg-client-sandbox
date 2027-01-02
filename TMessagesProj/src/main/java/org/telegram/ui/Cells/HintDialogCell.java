@@ -333,7 +333,7 @@ public class HintDialogCell extends FrameLayout implements Theme.Colorable {
     }
 
 
-        public /* synthetic */ void lambda$showPremiumBlocked$1(Object[] objArr) {
+        public /* synthetic */ void opex_lambda$showPremiumBlocked$1(Object[] objArr) {
         updatePremiumBlocked(true);
     }
 }

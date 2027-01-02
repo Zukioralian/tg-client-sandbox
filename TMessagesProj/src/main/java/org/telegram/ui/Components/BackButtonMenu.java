@@ -470,7 +470,7 @@ public class BackButtonMenu {
     }
 
 
-        public static /* synthetic */ void lambda$show$0(java.util.concurrent.atomic.AtomicReference r4, org.telegram.ui.Components.BackButtonMenu.PulledDialog r5, org.telegram.ui.ActionBar.INavigationLayout r6, org.telegram.tgnet.TLRPC.TL_forumTopic r7, org.telegram.ui.ActionBar.BaseFragment r8, android.view.View r9) {
+        public static /* synthetic */ void opex_lambda$show$0(java.util.concurrent.atomic.AtomicReference r4, org.telegram.ui.Components.BackButtonMenu.PulledDialog r5, org.telegram.ui.ActionBar.INavigationLayout r6, org.telegram.tgnet.TLRPC.TL_forumTopic r7, org.telegram.ui.ActionBar.BaseFragment r8, android.view.View r9) {
         /*
             java.lang.Object r9 = r4.get()
             r0 = 0
@@ -568,21 +568,21 @@ public class BackButtonMenu {
 
 
 public static int c(org.telegram.ui.Components.BackButtonMenu.PulledDialog p0, org.telegram.ui.Components.BackButtonMenu.PulledDialog p1) {
-        return org.telegram.ui.Components.BackButtonMenu.lambda$getStackedHistoryForTopic$1(p0, p1);
+        return org.telegram.ui.Components.BackButtonMenu.opex_lambda$getStackedHistoryForTopic$1(p0, p1);
     }
 
 
 public static int b(org.telegram.ui.Components.BackButtonMenu.PulledDialog p0, org.telegram.ui.Components.BackButtonMenu.PulledDialog p1) {
-        return org.telegram.ui.Components.BackButtonMenu.lambda$getStackedHistoryDialogs$2(p0, p1);
+        return org.telegram.ui.Components.BackButtonMenu.opex_lambda$getStackedHistoryDialogs$2(p0, p1);
     }
 
 
-    public static /* synthetic */ int lambda$getStackedHistoryForTopic$1(PulledDialog pulledDialog, PulledDialog pulledDialog2) {
+    public static /* synthetic */ int opex_lambda$getStackedHistoryForTopic$1(PulledDialog pulledDialog, PulledDialog pulledDialog2) {
         return pulledDialog2.stackIndex - pulledDialog.stackIndex;
     }
 
 
-    public static /* synthetic */ int lambda$getStackedHistoryDialogs$2(PulledDialog pulledDialog, PulledDialog pulledDialog2) {
+    public static /* synthetic */ int opex_lambda$getStackedHistoryDialogs$2(PulledDialog pulledDialog, PulledDialog pulledDialog2) {
         return pulledDialog2.stackIndex - pulledDialog.stackIndex;
     }
 }

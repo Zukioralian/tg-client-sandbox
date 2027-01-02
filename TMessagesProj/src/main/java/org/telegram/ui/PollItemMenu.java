@@ -538,7 +538,7 @@ public class PollItemMenu extends Dialog {
                 swb.add(R.drawable.ic_ab_back, getString(R.string.Back), taskOptions::closeSwipeback);
                 swb.addGap();
                 swb.addView(item.createListView(fragment, messageObject.getDialogId(), messageObject.getId(), taskId, voters.voters, did -> openPollAnswerProfile(fragment, did)));
-                
+
                 item.setMinimumHeight(dp(48));
                 item.setText(LocaleController.formatPluralString("PollVotesCount", voters.voters));
                 item.setRecentVoters(voters.recent_voters, false);
@@ -1096,12 +1096,12 @@ public class PollItemMenu extends Dialog {
     }
 
 
-        public /* synthetic */ void lambda$new$0(View view) {
+        public /* synthetic */ void opex_lambda$new$0(View view) {
         dismiss();
     }
 
 
-        public /* synthetic */ void lambda$prepareBlur$14(View view, Bitmap bitmap, Bitmap bitmap2) {
+        public /* synthetic */ void opex_lambda$prepareBlur$14(View view, Bitmap bitmap, Bitmap bitmap2) {
         if (view != null) {
             view.setVisibility(0);
         }
@@ -1123,30 +1123,30 @@ public class PollItemMenu extends Dialog {
     }
 
 
-        public /* synthetic */ void lambda$setCell$8(byte[] bArr) {
+        public /* synthetic */ void opex_lambda$setCell$8(byte[] bArr) {
         SendMessagesHelper.getInstance(this.messageObject.currentAccount).deletePollOption(this.messageObject, bArr);
         dismiss(true);
     }
 
 
-        public /* synthetic */ void lambda$setCell$7(TLRPC.PollAnswer pollAnswer) {
+        public /* synthetic */ void opex_lambda$setCell$7(TLRPC.PollAnswer pollAnswer) {
         AndroidUtilities.addToClipboard(MessageObject.formatTextWithEntities(pollAnswer.text, false));
         dismiss(true);
     }
 
 
-        public /* synthetic */ void lambda$setCell$6(String str) {
+        public /* synthetic */ void opex_lambda$setCell$6(String str) {
         AndroidUtilities.addToClipboard(str);
         dismiss(true);
     }
 
 
 public static void f(org.telegram.ui.PollItemMenu p0, long p1, org.telegram.ui.ActionBar.BaseFragment p2) {
-        p0.lambda$setCell$9(p1, p2);
+        p0.opex_lambda$setCell$9(p1, p2);
     }
 
 
-    public /* synthetic */ void lambda$setCell$9(long j, BaseFragment baseFragment) {
+    public /* synthetic */ void opex_lambda$setCell$9(long j, BaseFragment baseFragment) {
         Bundle bundle = new Bundle();
         if (j > 0) {
             bundle.putLong("user_id", j);
@@ -1159,11 +1159,11 @@ public static void f(org.telegram.ui.PollItemMenu p0, long p1, org.telegram.ui.A
 
 
 public static void o(org.telegram.ui.PollItemMenu p0, boolean p1) {
-        p0.lambda$dismiss$16(p1);
+        p0.opex_lambda$dismiss$16(p1);
     }
 
 
-    public /* synthetic */ void lambda$dismiss$16(boolean z) {
+    public /* synthetic */ void opex_lambda$dismiss$16(boolean z) {
         AndroidUtilities.runOnUIThread(super::dismiss);
         ChatMessageCell chatMessageCell = this.cell;
         if (chatMessageCell != null) {

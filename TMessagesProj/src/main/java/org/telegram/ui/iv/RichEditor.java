@@ -2720,7 +2720,7 @@ public class RichEditor extends BaseFragment implements NotificationCenter.Notif
             if (formattingLayout3 != null) formattingLayout3.setBackground(withShadow(Theme.createRoundRectDrawable(dp(22), getThemedColor(Theme.key_windowBackgroundWhite))));
             if (formattingLayout1 != null) formattingLayout1.setBackground(withShadow(Theme.createRoundRectDrawable(dp(22), getThemedColor(Theme.key_windowBackgroundWhite))));
             if (sendButton != null) sendButton.setBackground(withShadow(Theme.createRoundRectDrawable(dp(22), getThemedColor(Theme.key_chat_messagePanelSend))));
-    
+
         } catch (Exception e) {
             FileLog.e(e);
         }
@@ -2728,10 +2728,10 @@ public class RichEditor extends BaseFragment implements NotificationCenter.Notif
 
 
 public static void Y(org.telegram.ui.iv.RichEditor p0, long p1) {
-        p0.lambda$onSendLongClick$52(p1);
+        p0.opex_lambda$onSendLongClick$52(p1);
     }
 
-    public /* synthetic */ void lambda$onSendLongClick$52(long j) {
+    public /* synthetic */ void opex_lambda$onSendLongClick$52(long j) {
         AlertsCreator.createScheduleDatePickerDialog(getParentActivity(), j, new AlertsCreator.ScheduleDatePickerDelegate() { // from class: org.telegram.ui.iv.RichEditor.14
             @Override // org.telegram.ui.Components.AlertsCreator.ScheduleDatePickerDelegate
             public void didSelectDate(boolean z, int i, int i2) {
@@ -2746,14 +2746,14 @@ public static void Y(org.telegram.ui.iv.RichEditor p0, long p1) {
 
 
 public static void p(org.telegram.ui.iv.RichEditor p0, org.telegram.ui.iv.BlockRow p1, org.telegram.ui.Components.ChatAttachAlert p2, org.telegram.tgnet.TLRPC.MessageMedia p3, int p4, boolean p5, int p6, long p7) {
-        p0.lambda$openLocationPicker$48(p1, p2, p3, p4, p5, p6, p7);
+        p0.opex_lambda$openLocationPicker$48(p1, p2, p3, p4, p5, p6, p7);
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$openLocationPicker$48(BlockRow blockRow, ChatAttachAlert chatAttachAlert, TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
+    public /* synthetic */ void opex_lambda$openLocationPicker$48(BlockRow blockRow, ChatAttachAlert chatAttachAlert, TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
         if (messageMedia == null || messageMedia.geo == null) {
             return;
         }

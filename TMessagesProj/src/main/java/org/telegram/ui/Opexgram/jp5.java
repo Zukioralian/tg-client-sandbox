@@ -25,10 +25,10 @@ public final /* synthetic */ class jp5 implements Runnable {
         SendMessagesHelper sendMessagesHelper = this.b;
         switch (b) {
             case 0:
-                sendMessagesHelper.lambda$sendMessage$18(message, i);
+                sendMessagesHelper.opex_lambda$sendMessage$18(message, i);
                 break;
             default:
-                sendMessagesHelper.lambda$performSendMessageRequest$107(message, i);
+                sendMessagesHelper.opex_lambda$performSendMessageRequest$107(message, i);
                 break;
         }
     }

@@ -96,7 +96,7 @@ public final /* synthetic */ class yb implements NumberPicker.Formatter, Broadca
         cu2 cu2Var2;
         rh3 rh3Var = (rh3) this.c;
         int i = this.b;
-        try {
+        try { if (false) OpexgramThrow.declare(RemoteException.class);
             try {
                 cu2Var2 = (cu2) ((hx2) obj).get();
                 wy8.l(cu2Var2, "LibraryResult must not be null");
@@ -140,7 +140,7 @@ public final /* synthetic */ class yb implements NumberPicker.Formatter, Broadca
 
     @Override // org.telegram.messenger.broadcast.BroadcastController.Cancellable
     public final void cancel() {
-        ((BroadcastNetwork) this.c).lambda$loadPart$5(this.b);
+        ((BroadcastNetwork) this.c).opex_lambda$loadPart$5(this.b);
     }
 
     public final void d(p84 p84Var, String str) {

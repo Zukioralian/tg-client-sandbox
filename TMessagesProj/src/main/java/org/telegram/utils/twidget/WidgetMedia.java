@@ -1498,14 +1498,14 @@ public final class WidgetMedia {
 
 
 public static void k(int p0) {
-        org.telegram.utils.twidget.WidgetMedia.lambda$onHeightsCleared$6(p0);
+        org.telegram.utils.twidget.WidgetMedia.opex_lambda$onHeightsCleared$6(p0);
     }
 
 
 
 
 
-    public static /* synthetic */ void lambda$onHeightsCleared$6(int i) {
+    public static /* synthetic */ void opex_lambda$onHeightsCleared$6(int i) {
         WidgetSandboxMessage widgetSandboxMessage;
         removeAccount(heights.keySet(), xu0.q(i, "/"));
         for (Entry entry : entries.values()) {
@@ -1517,11 +1517,11 @@ public static void k(int p0) {
 
 
 public static void e(int p0) {
-        org.telegram.utils.twidget.WidgetMedia.lambda$onStateCleared$5(p0);
+        org.telegram.utils.twidget.WidgetMedia.opex_lambda$onStateCleared$5(p0);
     }
 
 
-    public static /* synthetic */ void lambda$onStateCleared$5(int i) {
+    public static /* synthetic */ void opex_lambda$onStateCleared$5(int i) {
         String q = xu0.q(i, "/");
         removeAccount(heights.keySet(), q);
         removeAccount(storages.keySet(), q);
@@ -1530,11 +1530,11 @@ public static void e(int p0) {
 
 
 public static void f(boolean[] p0, org.telegram.tgnet.ConnectionsManager p1, int[] p2, org.telegram.utils.twidget.WidgetSandboxMessage p3, long p4) {
-        org.telegram.utils.twidget.WidgetMedia.lambda$query$8(p0, p1, p2, p3, p4);
+        org.telegram.utils.twidget.WidgetMedia.opex_lambda$query$8(p0, p1, p2, p3, p4);
     }
 
 
-    public static /* synthetic */ void lambda$query$8(boolean[] zArr, ConnectionsManager connectionsManager, int[] iArr, WidgetSandboxMessage widgetSandboxMessage, long j) {
+    public static /* synthetic */ void opex_lambda$query$8(boolean[] zArr, ConnectionsManager connectionsManager, int[] iArr, WidgetSandboxMessage widgetSandboxMessage, long j) {
         if (zArr[0]) {
             return;
         }

@@ -28,13 +28,13 @@ public final /* synthetic */ class pz implements Runnable {
         ArrayList arrayList = this.d;
         switch (b) {
             case 0:
-                BoostRepository.lambda$loadCountries$29(callback, hashMap, arrayList);
+                BoostRepository.opex_lambda$loadCountries$29(callback, hashMap, arrayList);
                 break;
             case 1:
-                BoostRepository.lambda$loadCountriesForPolls$26(callback, hashMap, arrayList);
+                BoostRepository.opex_lambda$loadCountriesForPolls$26(callback, hashMap, arrayList);
                 break;
             default:
-                BotBiometry.lambda$getBots$3(arrayList, hashMap, callback);
+                BotBiometry.opex_lambda$getBots$3(arrayList, hashMap, callback);
                 break;
         }
     }

@@ -57,28 +57,28 @@ public final /* synthetic */ class dt3 implements Runnable {
         Object obj2 = this.b;
         switch (b) {
             case 0:
-                ((MessagesStorage) obj2).lambda$loadPendingTasks$18((TLRPC.Chat) obj, j);
+                ((MessagesStorage) obj2).opex_lambda$loadPendingTasks$18((TLRPC.Chat) obj, j);
                 break;
             case 1:
-                ((MessagesStorage) obj2).lambda$createPendingTask$16(j, (NativeByteBuffer) obj);
+                ((MessagesStorage) obj2).opex_lambda$createPendingTask$16(j, (NativeByteBuffer) obj);
                 break;
             case 2:
-                ((MessagesStorage) obj2).lambda$saveStoryAlbumsCache$292(j, (List) obj);
+                ((MessagesStorage) obj2).opex_lambda$saveStoryAlbumsCache$292(j, (List) obj);
                 break;
             case 3:
-                ((MessagesStorage) obj2).lambda$updateMessageCustomParams$130((TLRPC.Message) obj, j);
+                ((MessagesStorage) obj2).opex_lambda$updateMessageCustomParams$130((TLRPC.Message) obj, j);
                 break;
             case 4:
-                ((MessagesStorage) obj2).lambda$prewarmForDeferredIndex$5((File) obj, j);
+                ((MessagesStorage) obj2).opex_lambda$prewarmForDeferredIndex$5((File) obj, j);
                 break;
             case 5:
-                ((MessagesStorage) obj2).lambda$overwriteChannel$210(j, (TLRPC.TL_updates_channelDifferenceTooLong) obj);
+                ((MessagesStorage) obj2).opex_lambda$overwriteChannel$210(j, (TLRPC.TL_updates_channelDifferenceTooLong) obj);
                 break;
             case 6:
-                ((MessagesStorage) obj2).lambda$isDialogHasTopMessage$196(j, (Runnable) obj);
+                ((MessagesStorage) obj2).opex_lambda$isDialogHasTopMessage$196(j, (Runnable) obj);
                 break;
             case 7:
-                ((MessagesStorage) obj2).lambda$deleteAllReactionsFromChat$100((SparseArray) obj, j);
+                ((MessagesStorage) obj2).opex_lambda$deleteAllReactionsFromChat$100((SparseArray) obj, j);
                 break;
             case 8:
                 NativeInstance.e((NativeInstance) obj2, j, (int[]) obj);
@@ -111,10 +111,10 @@ public final /* synthetic */ class dt3 implements Runnable {
                 PollItemMenu.f((PollItemMenu) obj2, j, (BaseFragment) obj);
                 break;
             case Maneuver.TYPE_ON_RAMP_SLIGHT_RIGHT /* 14 */:
-                ((SavedMessagesController) obj2).lambda$hasSavedMessages$14((TLObject) obj, j);
+                ((SavedMessagesController) obj2).opex_lambda$hasSavedMessages$14((TLObject) obj, j);
                 break;
             case Maneuver.TYPE_ON_RAMP_NORMAL_LEFT /* 15 */:
-                ((SecretChatHelper) obj2).lambda$processUpdateEncryption$1((TLRPC.TL_dialog) obj, j);
+                ((SecretChatHelper) obj2).opex_lambda$processUpdateEncryption$1((TLRPC.TL_dialog) obj, j);
                 break;
             case 16:
                 SharedMediaLayout.K((SharedMediaLayout) obj2, j, (MessageObject) obj);
@@ -144,13 +144,13 @@ public final /* synthetic */ class dt3 implements Runnable {
                 StoriesUtilities.UserStoriesLoadOperation.c((StoriesUtilities.UserStoriesLoadOperation) obj2, (View) obj, j);
                 break;
             case Maneuver.TYPE_FORK_LEFT /* 25 */:
-                ((TopicsController) obj2).lambda$loadTopics$4(j, (TLRPC.TL_messages_savedDialogsNotModified) obj);
+                ((TopicsController) obj2).opex_lambda$loadTopics$4(j, (TLRPC.TL_messages_savedDialogsNotModified) obj);
                 break;
             case Maneuver.TYPE_FORK_RIGHT /* 26 */:
-                ((TopicsController) obj2).lambda$loadTopIcons$19(j, (TLObject) obj);
+                ((TopicsController) obj2).opex_lambda$loadTopIcons$19(j, (TLObject) obj);
                 break;
             case Maneuver.TYPE_MERGE_LEFT /* 27 */:
-                ((TopicsController) obj2).lambda$updateTopicsWithDeletedMessages$10((ArrayList) obj, j);
+                ((TopicsController) obj2).opex_lambda$updateTopicsWithDeletedMessages$10((ArrayList) obj, j);
                 break;
             case Maneuver.TYPE_MERGE_RIGHT /* 28 */:
                 ((TranslateController) obj2).notifyTranslationInvalidated((MessageObject) obj, j);

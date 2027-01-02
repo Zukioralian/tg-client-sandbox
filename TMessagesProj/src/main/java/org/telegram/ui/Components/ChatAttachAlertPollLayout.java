@@ -3408,38 +3408,38 @@ public class ChatAttachAlertPollLayout extends ChatAttachAlert.AttachAlertLayout
 
 
 public static void A(org.telegram.ui.Components.ChatAttachAlertPollLayout p0, org.telegram.tgnet.TLRPC.TL_messageMediaToDo p1, java.lang.Long p2, boolean p3, int p4, int p5) {
-        p0.lambda$onTodoDoneButtonClick$5(p1, p2, p3, p4, p5);
+        p0.opex_lambda$onTodoDoneButtonClick$5(p1, p2, p3, p4, p5);
     }
 
 
 public static void o(org.telegram.ui.Components.ChatAttachAlertPollLayout p0, android.view.View p1, org.telegram.ui.Cells.PollEditTextCell p2, org.telegram.ui.ActionBar.AlertDialog p3, int p4) {
-        p0.lambda$deletePollAnswerView$16(p1, p2, p3, p4);
+        p0.opex_lambda$deletePollAnswerView$16(p1, p2, p3, p4);
     }
 
 
-    public /* synthetic */ void lambda$onTodoDoneButtonClick$5(TLRPC.TL_messageMediaToDo tL_messageMediaToDo, Long l, boolean z, int i, int i2) {
+    public /* synthetic */ void opex_lambda$onTodoDoneButtonClick$5(TLRPC.TL_messageMediaToDo tL_messageMediaToDo, Long l, boolean z, int i, int i2) {
         this.delegate.sendPoll(tL_messageMediaToDo, null, null, null, z, i, l.longValue());
         this.parentAlert.dismiss(true);
     }
 
 
-    public /* synthetic */ void lambda$deletePollAnswerView$16(View view, PollEditTextCell pollEditTextCell, AlertDialog alertDialog, int i) {
+    public /* synthetic */ void opex_lambda$deletePollAnswerView$16(View view, PollEditTextCell pollEditTextCell, AlertDialog alertDialog, int i) {
         view.setTag(null);
         deletePollAnswerView(view, pollEditTextCell, false);
     }
 
 
-        public static /* synthetic */ Drawable lambda$openEditOrReplaceMenu$19(String str, String str2, PollAttachedMediaMusic pollAttachedMediaMusic, View view) {
+        public static /* synthetic */ Drawable opex_lambda$openEditOrReplaceMenu$19(String str, String str2, PollAttachedMediaMusic pollAttachedMediaMusic, View view) {
         return PollAttachedMediaFile.createMessagePreviewDrawable(view, str, str2, pollAttachedMediaMusic.messageObject.getDocument(), pollAttachedMediaMusic.messageObject);
     }
 
 
-        public /* synthetic */ void lambda$new$3(Context context, View view, Theme.ResourcesProvider resourcesProvider) {
+        public /* synthetic */ void opex_lambda$new$3(Context context, View view, Theme.ResourcesProvider resourcesProvider) {
         AlertsCreator.createPollCloseDatePickerDialog(context, this.pollLimitDeadline, new ub0(this, view, (byte) 15), new q7((byte) 28), new AlertsCreator.ScheduleDatePickerColors(resourcesProvider), resourcesProvider);
     }
 
 
-        public /* synthetic */ void lambda$new$0(int i, View view) {
+        public /* synthetic */ void opex_lambda$new$0(int i, View view) {
         this.pollLimitDeadline = 0;
         this.pollLimitDuration = i;
         if (view instanceof TextCell) {
@@ -3450,7 +3450,7 @@ public static void o(org.telegram.ui.Components.ChatAttachAlertPollLayout p0, an
     }
 
 
-        public /* synthetic */ void lambda$new$4(Theme.ResourcesProvider resourcesProvider, ChatAttachAlert chatAttachAlert, Context context, View view, int i) {
+        public /* synthetic */ void opex_lambda$new$4(Theme.ResourcesProvider resourcesProvider, ChatAttachAlert chatAttachAlert, Context context, View view, int i) {
         boolean z;
         boolean z2;
         if (i == this.poll2vLimitByCountryListRow) {
@@ -3717,31 +3717,31 @@ public static void o(org.telegram.ui.Components.ChatAttachAlertPollLayout p0, an
     }
 
 
-        public static /* synthetic */ void lambda$openPollAttachMenu$24(Utilities.Callback callback, TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
+        public static /* synthetic */ void opex_lambda$openPollAttachMenu$24(Utilities.Callback callback, TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
         callback.run(new PollAttachedMediaLocation(messageMedia));
     }
 
 
-        public /* synthetic */ void lambda$setAttachedMedia$28(PollAttachedMedia pollAttachedMedia, TLRPC.WebPage webPage, TLObject tLObject) {
+        public /* synthetic */ void opex_lambda$setAttachedMedia$28(PollAttachedMedia pollAttachedMedia, TLRPC.WebPage webPage, TLObject tLObject) {
         checkPollLinkMedia((PollAttachedMediaLink) pollAttachedMedia, true);
     }
 
 
 public static void f() {
-        org.telegram.ui.Components.ChatAttachAlertPollLayout.lambda$new$2();
+        org.telegram.ui.Components.ChatAttachAlertPollLayout.opex_lambda$new$2();
     }
 
 
-    public static /* synthetic */ void lambda$new$2() {
+    public static /* synthetic */ void opex_lambda$new$2() {
     }
 
 
 public static void D(org.telegram.ui.Components.ChatAttachAlertPollLayout p0) {
-        p0.lambda$openAttachMenuForOptions$27();
+        p0.opex_lambda$openAttachMenuForOptions$27();
     }
 
 
-    public /* synthetic */ void lambda$openAttachMenuForOptions$27() {
+    public /* synthetic */ void opex_lambda$openAttachMenuForOptions$27() {
         this.currentAttachAlertIndex = -1;
         this.currentAttachAlert = null;
     }
@@ -3752,14 +3752,14 @@ public static void D(org.telegram.ui.Components.ChatAttachAlertPollLayout p0) {
 
 
 public static void h(org.telegram.ui.Components.ChatAttachAlertPollLayout p0, org.telegram.tgnet.TLRPC.TL_messageMediaPoll p1, java.util.ArrayList p2, java.lang.Long p3, boolean p4, int p5, int p6) {
-        p0.lambda$onPollDoneButtonClick$7(p1, p2, p3, p4, p5, p6);
+        p0.opex_lambda$onPollDoneButtonClick$7(p1, p2, p3, p4, p5, p6);
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$onPollDoneButtonClick$7(TLRPC.TL_messageMediaPoll tL_messageMediaPoll, ArrayList arrayList, Long l, boolean z, int i, int i2) {
+    public /* synthetic */ void opex_lambda$onPollDoneButtonClick$7(TLRPC.TL_messageMediaPoll tL_messageMediaPoll, ArrayList arrayList, Long l, boolean z, int i, int i2) {
         this.delegate.sendPoll(tL_messageMediaPoll, this.descriptionString, this.attachedMedia, arrayList, z, i, l.longValue());
         this.parentAlert.dismiss(true);
     }

@@ -28,8 +28,8 @@ public final /* synthetic */ class nm implements Function {
 
     @Override // java.util.function.Function
     public final Object apply(Object obj) {
-        Long lambda$new$16;
-        Long lambda$show$3;
+        Long opex_lambda$new$16;
+        Long opex_lambda$show$3;
         String str;
         String str2;
         switch (this.a) {
@@ -46,11 +46,11 @@ public final /* synthetic */ class nm implements Function {
             case 5:
                 return DeleteMessagesBottomSheet.v0((TLRPC.ChannelParticipant) obj);
             case 6:
-                lambda$new$16 = GroupCallActivity.lambda$new$16((TLRPC.GroupCallParticipant) obj);
-                return lambda$new$16;
+                opex_lambda$new$16 = GroupCallActivity.opex_lambda$new$16((TLRPC.GroupCallParticipant) obj);
+                return opex_lambda$new$16;
             case 7:
-                lambda$show$3 = GroupCallSheet.lambda$show$3((TLRPC.GroupCallParticipant) obj);
-                return lambda$show$3;
+                opex_lambda$show$3 = GroupCallSheet.opex_lambda$show$3((TLRPC.GroupCallParticipant) obj);
+                return opex_lambda$show$3;
             case 8:
                 str = ((CountrySelectActivity.Country) obj).name;
                 return str;

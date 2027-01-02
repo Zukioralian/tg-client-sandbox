@@ -13,6 +13,7 @@ public abstract class rk {
     }
 
     public static void a(File file, File file2) {
+        try {
         new FileOutputStream(new File(file, ".ok")).close();
         b(file2);
         File parentFile = file2.getParentFile();
@@ -25,7 +26,9 @@ public abstract class rk {
             }
             a.put(file2.getAbsolutePath(), Boolean.TRUE);
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public static void b(File file) {
         if (file == null || !file.exists()) {

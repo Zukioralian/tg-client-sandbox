@@ -228,12 +228,12 @@ public class SelectStoriesBottomSheet extends BottomSheetWithRecyclerListView im
     }
 
 
-        public /* synthetic */ void lambda$new$0(Utilities.Callback callback, View view) {
+        public /* synthetic */ void opex_lambda$new$0(Utilities.Callback callback, View view) {
         if (this.storiesList.getCount() == 0) {
             return;
         }
         callback.run(new ArrayList(this.selectedStoriesIds.values()));
-        lambda$new$0();
+        opex_lambda$new$0();
     }
 
 

@@ -10473,7 +10473,7 @@ public class MediaDataController extends BaseController {
         processLoadedPremiumPromo(premiumPromo, date, true);
     }
 
-    public /* synthetic */ void lambda$saveToRingtones$206(TLRPC.Document document, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$saveToRingtones$206(TLRPC.Document document, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new wr2(this, tLObject, document, false, (byte) 29));
     }
 
@@ -10490,7 +10490,7 @@ public class MediaDataController extends BaseController {
     }
 
 
-    public /* synthetic */ void lambda$loadAttachMenuBots$4(Runnable runnable, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$loadAttachMenuBots$4(Runnable runnable, TLObject tLObject, TLRPC.TL_error tL_error) {
         int currentTimeMillis = (int) (System.currentTimeMillis() / 1000);
         if (tLObject instanceof TLRPC.TL_attachMenuBotsNotModified) {
             processLoadedMenuBots(null, 0L, currentTimeMillis, false);
@@ -10504,7 +10504,7 @@ public class MediaDataController extends BaseController {
     }
 
 
-    public static /* synthetic */ void lambda$cleanup$1() {
+    public static /* synthetic */ void opex_lambda$cleanup$1() {
         try {
             vu5.n(ApplicationLoader.applicationContext);
         } catch (Exception e) {
@@ -10550,7 +10550,7 @@ public class MediaDataController extends BaseController {
     }
 
 
-        public /* synthetic */ void lambda$fillWithAnimatedEmoji$227(java.lang.Integer r24, java.util.ArrayList r25, boolean r26, boolean r27, java.util.ArrayList[] r28, java.lang.Runnable r29) {
+        public /* synthetic */ void opex_lambda$fillWithAnimatedEmoji$227(java.lang.Integer r24, java.util.ArrayList r25, boolean r26, boolean r27, java.util.ArrayList[] r28, java.lang.Runnable r29) {
         /*
             Method dump skipped, instructions count: 972
             To view this dump add '--comments-level debug' option
@@ -10559,7 +10559,7 @@ public class MediaDataController extends BaseController {
     }
 
 
-        public /* synthetic */ void lambda$loadHints$147(TLRPC.TL_contacts_topPeers tL_contacts_topPeers) {
+        public /* synthetic */ void opex_lambda$loadHints$147(TLRPC.TL_contacts_topPeers tL_contacts_topPeers) {
         try {
             getMessagesStorage().getDatabase().executeFast("DELETE FROM chat_hints WHERE 1").stepThis().dispose();
             getMessagesStorage().getDatabase().beginTransaction();
@@ -10588,7 +10588,7 @@ public class MediaDataController extends BaseController {
     }
 
 
-        public static /* synthetic */ void lambda$removePeer$154(TLObject tLObject, TLRPC.TL_error tL_error) {
+        public static /* synthetic */ void opex_lambda$removePeer$154(TLObject tLObject, TLRPC.TL_error tL_error) {
     }
 
 
@@ -10605,19 +10605,19 @@ public class MediaDataController extends BaseController {
     }
 
 
-        public static /* synthetic */ int lambda$getTextStyleRunsLegacy$181(TLRPC.MessageEntity messageEntity, TLRPC.MessageEntity messageEntity2) {
+        public static /* synthetic */ int opex_lambda$getTextStyleRunsLegacy$181(TLRPC.MessageEntity messageEntity, TLRPC.MessageEntity messageEntity2) {
         return Integer.compare(messageEntity.offset, messageEntity2.offset);
     }
 
 
-        public static /* synthetic */ void lambda$loadBotInfo$200(Utilities.Callback callback) {
+        public static /* synthetic */ void opex_lambda$loadBotInfo$200(Utilities.Callback callback) {
         if (callback != null) {
             callback.run(null);
         }
     }
 
 
-        public static /* synthetic */ void lambda$removeWebapp$153(TLObject tLObject, TLRPC.TL_error tL_error) {
+        public static /* synthetic */ void opex_lambda$removeWebapp$153(TLObject tLObject, TLRPC.TL_error tL_error) {
     }
 
 
@@ -10995,7 +10995,7 @@ public class MediaDataController extends BaseController {
     }
 
 
-        public /* synthetic */ void lambda$saveDraftReplyMessage$194(long j, long j2, TLRPC.Message message) {
+        public /* synthetic */ void opex_lambda$saveDraftReplyMessage$194(long j, long j2, TLRPC.Message message) {
         TLRPC.InputReplyTo inputReplyTo;
         String sb;
         LongSparseArray<TLRPC.DraftMessage> m33Var = this.drafts.get(j);
@@ -11020,18 +11020,18 @@ public class MediaDataController extends BaseController {
             sb = k.toString();
         }
         edit.putString(sb, Utilities.bytesToHex(serializedData.toByteArray())).commit();
-        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.newDraftReceived, Long.valueOf(j));
+        getNotificationCenter().opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.newDraftReceived, Long.valueOf(j));
         serializedData.cleanup();
     }
 
 
-        public /* synthetic */ void lambda$broadcastPinnedMessage$167(ArrayList arrayList, boolean z, ArrayList arrayList2) {
+        public /* synthetic */ void opex_lambda$broadcastPinnedMessage$167(ArrayList arrayList, boolean z, ArrayList arrayList2) {
         getMessagesController().putUsers(arrayList, z);
         getMessagesController().putChats(arrayList2, z);
     }
 
 
-        public static /* synthetic */ int lambda$increaseInlineRating$150(TLRPC.TL_topPeer tL_topPeer, TLRPC.TL_topPeer tL_topPeer2) {
+        public static /* synthetic */ int opex_lambda$increaseInlineRating$150(TLRPC.TL_topPeer tL_topPeer, TLRPC.TL_topPeer tL_topPeer2) {
         double d = tL_topPeer.rating;
         double d2 = tL_topPeer2.rating;
         if (d > d2) {
@@ -11050,24 +11050,24 @@ public class MediaDataController extends BaseController {
     }
 
 
-        public /* synthetic */ void lambda$loadPinnedMessages$163(long j, long j2, ArrayList arrayList) {
+        public /* synthetic */ void opex_lambda$loadPinnedMessages$163(long j, long j2, ArrayList arrayList) {
         loadPinnedMessageInternal(j, j2, arrayList, false);
     }
 
 
-        public /* synthetic */ void lambda$loadSavedReactions$241(TLRPC.TL_error tL_error, TLObject tLObject, SharedPreferences sharedPreferences) {
+        public /* synthetic */ void opex_lambda$loadSavedReactions$241(TLRPC.TL_error tL_error, TLObject tLObject, SharedPreferences sharedPreferences) {
         if (tL_error == null && (tLObject instanceof TLRPC.TL_messages_reactions)) {
             TLRPC.TL_messages_reactions tL_messages_reactions = (TLRPC.TL_messages_reactions) tLObject;
             this.savedReactions.clear();
             this.savedReactions.addAll(tL_messages_reactions.reactions);
             saveReactionsToPref(sharedPreferences, tL_messages_reactions.hash, tL_messages_reactions.reactions);
-            getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.savedReactionTagsUpdate, 0L);
+            getNotificationCenter().opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.savedReactionTagsUpdate, 0L);
         }
         this.loadingSavedReactions = false;
     }
 
 
-        public /* synthetic */ void lambda$processLoadStickersResponse$73(TLObject tLObject, ArrayList arrayList, int i, m33 m33Var, TLRPC.StickerSet stickerSet, TLRPC.TL_messages_allStickers tL_messages_allStickers, int i2) {
+        public /* synthetic */ void opex_lambda$processLoadStickersResponse$73(TLObject tLObject, ArrayList arrayList, int i, m33 m33Var, TLRPC.StickerSet stickerSet, TLRPC.TL_messages_allStickers tL_messages_allStickers, int i2) {
         TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) tLObject;
         arrayList.set(i, tL_messages_stickerSet);
         m33Var.k(stickerSet.id, tL_messages_stickerSet);
@@ -11089,7 +11089,7 @@ public class MediaDataController extends BaseController {
     }
 
 
-        public /* synthetic */ void lambda$loadBotKeyboard$198(MessagesStorage.TopicKey topicKey, boolean z) {
+        public /* synthetic */ void opex_lambda$loadBotKeyboard$198(MessagesStorage.TopicKey topicKey, boolean z) {
         SQLiteCursor queryFinalized;
         TLRPC.Message message;
         NativeByteBuffer byteBufferValue;
@@ -11119,7 +11119,7 @@ public class MediaDataController extends BaseController {
     }
 
 
-        public static /* synthetic */ int lambda$static$160(TLRPC.MessageEntity messageEntity, TLRPC.MessageEntity messageEntity2) {
+        public static /* synthetic */ int opex_lambda$static$160(TLRPC.MessageEntity messageEntity, TLRPC.MessageEntity messageEntity2) {
         int i = messageEntity.offset;
         int i2 = messageEntity2.offset;
         if (i > i2) {
@@ -11129,7 +11129,7 @@ public class MediaDataController extends BaseController {
     }
 
 
-        public static /* synthetic */ int lambda$increaseWebappRating$151(TLRPC.TL_topPeer tL_topPeer, TLRPC.TL_topPeer tL_topPeer2) {
+        public static /* synthetic */ int opex_lambda$increaseWebappRating$151(TLRPC.TL_topPeer tL_topPeer, TLRPC.TL_topPeer tL_topPeer2) {
         double d = tL_topPeer.rating;
         double d2 = tL_topPeer2.rating;
         if (d > d2) {
@@ -11159,7 +11159,7 @@ public class MediaDataController extends BaseController {
     }
 
 
-        public static /* synthetic */ void lambda$removeInline$152(TLObject tLObject, TLRPC.TL_error tL_error) {
+        public static /* synthetic */ void opex_lambda$removeInline$152(TLObject tLObject, TLRPC.TL_error tL_error) {
     }
 
 
@@ -11168,7 +11168,7 @@ public class MediaDataController extends BaseController {
     }
 
 
-        public static /* synthetic */ int lambda$increasePeerRaiting$155(TLRPC.TL_topPeer tL_topPeer, TLRPC.TL_topPeer tL_topPeer2) {
+        public static /* synthetic */ int opex_lambda$increasePeerRaiting$155(TLRPC.TL_topPeer tL_topPeer, TLRPC.TL_topPeer tL_topPeer2) {
         double d = tL_topPeer.rating;
         double d2 = tL_topPeer2.rating;
         if (d > d2) {
@@ -11178,7 +11178,7 @@ public class MediaDataController extends BaseController {
     }
 
 
-        public /* synthetic */ void lambda$updateEmojiStatuses$236(int i, TL_account.TL_emojiStatuses tL_emojiStatuses) {
+        public /* synthetic */ void opex_lambda$updateEmojiStatuses$236(int i, TL_account.TL_emojiStatuses tL_emojiStatuses) {
         try {
             getMessagesStorage().getDatabase().executeFast("DELETE FROM emoji_statuses WHERE type = " + i).stepThis().dispose();
             SQLitePreparedStatement executeFast = getMessagesStorage().getDatabase().executeFast("INSERT INTO emoji_statuses VALUES(?, ?)");
@@ -11197,7 +11197,7 @@ public class MediaDataController extends BaseController {
     }
 
 
-        public static /* synthetic */ int lambda$getTextStyleRunsSafe$180(TLRPC.MessageEntity messageEntity, TLRPC.MessageEntity messageEntity2) {
+        public static /* synthetic */ int opex_lambda$getTextStyleRunsSafe$180(TLRPC.MessageEntity messageEntity, TLRPC.MessageEntity messageEntity2) {
         int i = messageEntity.offset;
         int i2 = messageEntity2.offset;
         if (i > i2) {
@@ -11214,7 +11214,7 @@ public class MediaDataController extends BaseController {
     }
 
 
-        public /* synthetic */ void lambda$loadHints$148(TLRPC.contacts_TopPeers contacts_toppeers, TLRPC.TL_error tL_error) {
+        public /* synthetic */ void opex_lambda$loadHints$148(TLRPC.contacts_TopPeers contacts_toppeers, TLRPC.TL_error tL_error) {
         if (!(contacts_toppeers instanceof TLRPC.TL_contacts_topPeers)) {
             if (contacts_toppeers instanceof TLRPC.TL_contacts_topPeersDisabled) {
                 getUserConfig().suggestContacts = false;
@@ -11264,15 +11264,15 @@ public class MediaDataController extends BaseController {
         }
         getUserConfig().saveConfig(false);
         buildShortcuts();
-        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.reloadHints, new Object[0]);
-        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.reloadInlineHints, new Object[0]);
-        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.reloadGuestBotHints, new Object[0]);
-        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.reloadWebappsHints, new Object[0]);
+        getNotificationCenter().opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.reloadHints, new Object[0]);
+        getNotificationCenter().opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.reloadInlineHints, new Object[0]);
+        getNotificationCenter().opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.reloadGuestBotHints, new Object[0]);
+        getNotificationCenter().opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.reloadWebappsHints, new Object[0]);
         getMessagesStorage().getStorageQueue().postRunnable(new s23((Object) this, (Object) tL_contacts_topPeers, (byte) 15));
     }
 
 
-        public static /* synthetic */ void lambda$getAnimatedEmojiByKeywords$218(String str, ArrayList arrayList, ArrayList arrayList2, Utilities.Callback callback) {
+        public static /* synthetic */ void opex_lambda$getAnimatedEmojiByKeywords$218(String str, ArrayList arrayList, ArrayList arrayList2, Utilities.Callback callback) {
         ArrayList arrayList3 = new ArrayList();
         ArrayList arrayList4 = new ArrayList();
         String lowerCase = str.toLowerCase();
@@ -11313,7 +11313,7 @@ public class MediaDataController extends BaseController {
     }
 
 
-        public /* synthetic */ void lambda$saveReplyMessages$178(boolean z, ArrayList arrayList, m33 m33Var) {
+        public /* synthetic */ void opex_lambda$saveReplyMessages$178(boolean z, ArrayList arrayList, m33 m33Var) {
         SQLitePreparedStatement executeFast;
         SQLitePreparedStatement executeFast2;
         ArrayList arrayList2;
@@ -11363,7 +11363,7 @@ public class MediaDataController extends BaseController {
     }
 
 
-        public static /* synthetic */ void lambda$fillWithAnimatedEmoji$230(boolean[] zArr, Runnable runnable) {
+        public static /* synthetic */ void opex_lambda$fillWithAnimatedEmoji$230(boolean[] zArr, Runnable runnable) {
         if (zArr[0]) {
             return;
         }
@@ -11381,17 +11381,17 @@ public class MediaDataController extends BaseController {
             TLRPC.TL_messages_archivedStickers tL_messages_archivedStickers = (TLRPC.TL_messages_archivedStickers) tLObject;
             this.archivedStickersCount[i] = tL_messages_archivedStickers.count;
             MessagesController.getNotificationsSettings(this.currentAccount).edit().putInt(rq5.o(i, "archivedStickersCount"), tL_messages_archivedStickers.count).commit();
-            getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.archivedStickersCountDidLoad, Integer.valueOf(i));
+            getNotificationCenter().opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.archivedStickersCountDidLoad, Integer.valueOf(i));
         }
     }
 
 
-        public /* synthetic */ void lambda$fillWithAnimatedEmoji$229(boolean[] zArr, ArrayList[] arrayListArr, Runnable runnable) {
+        public /* synthetic */ void opex_lambda$fillWithAnimatedEmoji$229(boolean[] zArr, ArrayList[] arrayListArr, Runnable runnable) {
         loadStickers(5, true, false, false, new gj(zArr, arrayListArr, runnable, (byte) 22));
     }
 
 
-        public static /* synthetic */ void lambda$getEmojiSuggestions$224(CountDownLatch countDownLatch, KeywordResultCallback keywordResultCallback, ArrayList arrayList, String str) {
+        public static /* synthetic */ void opex_lambda$getEmojiSuggestions$224(CountDownLatch countDownLatch, KeywordResultCallback keywordResultCallback, ArrayList arrayList, String str) {
         if (countDownLatch == null) {
             AndroidUtilities.runOnUIThread(new kc3(keywordResultCallback, arrayList, str, (byte) 1));
         } else {
@@ -11401,7 +11401,7 @@ public class MediaDataController extends BaseController {
     }
 
 
-        public /* synthetic */ void lambda$putPremiumPromoToCache$10(TLRPC.TL_help_premiumPromo tL_help_premiumPromo, int i) {
+        public /* synthetic */ void opex_lambda$putPremiumPromoToCache$10(TLRPC.TL_help_premiumPromo tL_help_premiumPromo, int i) {
         try {
             if (tL_help_premiumPromo == null) {
                 SQLitePreparedStatement executeFast = getMessagesStorage().getDatabase().executeFast("UPDATE premium_promo SET date = ?");
@@ -11465,7 +11465,7 @@ public class MediaDataController extends BaseController {
     }
 
 
-        public static /* synthetic */ TLRPC.MessageEntity lambda$getEntities$185(Void r0) {
+        public static /* synthetic */ TLRPC.MessageEntity opex_lambda$getEntities$185(Void r0) {
         return new TLRPC.TL_messageEntityStrike();
     }
 
@@ -11485,7 +11485,7 @@ public class MediaDataController extends BaseController {
     }
 
 
-        public /* synthetic */ void lambda$getEmojiSuggestions$221(String[] strArr, KeywordResultCallback keywordResultCallback, ArrayList arrayList) {
+        public /* synthetic */ void opex_lambda$getEmojiSuggestions$221(String[] strArr, KeywordResultCallback keywordResultCallback, ArrayList arrayList) {
         for (String str : strArr) {
             if (this.currentFetchingEmoji.get(str) != null) {
                 return;
@@ -11519,7 +11519,7 @@ public class MediaDataController extends BaseController {
         long calcStickersHash = calcStickersHash(arrayList2);
         jArr[i] = calcStickersHash;
         putStickersToCache(i, arrayList2, i3, calcStickersHash);
-        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.stickersDidLoad, Integer.valueOf(i), Boolean.TRUE);
+        getNotificationCenter().opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.stickersDidLoad, Integer.valueOf(i), Boolean.TRUE);
     }
 
 
@@ -11530,13 +11530,13 @@ public class MediaDataController extends BaseController {
     }
 
 
-        public /* synthetic */ void lambda$loadReplyMessagesForMessages$170(Timer.Task task, long j, ArrayList arrayList) {
+        public /* synthetic */ void opex_lambda$loadReplyMessagesForMessages$170(Timer.Task task, long j, ArrayList arrayList) {
         Timer.done(task);
-        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.replyMessagesDidLoad, Long.valueOf(j), arrayList, null);
+        getNotificationCenter().opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.replyMessagesDidLoad, Long.valueOf(j), arrayList, null);
     }
 
 
-        public /* synthetic */ void lambda$loadAvatarConstructor$243(TLObject tLObject, SharedPreferences sharedPreferences, boolean z) {
+        public /* synthetic */ void opex_lambda$loadAvatarConstructor$243(TLObject tLObject, SharedPreferences sharedPreferences, boolean z) {
         if (tLObject instanceof TLRPC.TL_emojiList) {
             SerializedData serializedData = new SerializedData(tLObject.getObjectSize());
             tLObject.serializeToStream(serializedData);
@@ -11555,7 +11555,7 @@ public class MediaDataController extends BaseController {
     }
 
 
-        public static /* synthetic */ void lambda$loadReplyMessagesForMessages$172(AtomicInteger atomicInteger, Runnable runnable) {
+        public static /* synthetic */ void opex_lambda$loadReplyMessagesForMessages$172(AtomicInteger atomicInteger, Runnable runnable) {
         if (atomicInteger.decrementAndGet() != 0 || runnable == null) {
             return;
         }
@@ -11563,16 +11563,16 @@ public class MediaDataController extends BaseController {
     }
 
 
-        public static /* synthetic */ void lambda$saveDraft$190(TLObject tLObject, TLRPC.TL_error tL_error) {
+        public static /* synthetic */ void opex_lambda$saveDraft$190(TLObject tLObject, TLRPC.TL_error tL_error) {
     }
 
 
-        public /* synthetic */ void lambda$clearBotKeyboard$195(ArrayList arrayList, MessagesStorage.TopicKey topicKey) {
+        public /* synthetic */ void opex_lambda$clearBotKeyboard$195(ArrayList arrayList, MessagesStorage.TopicKey topicKey) {
         if (arrayList == null) {
             if (topicKey != null) {
                 this.botKeyboards.remove(topicKey);
                 this.botDialogKeyboards.remove(topicKey.dialogId);
-                getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.botKeyboardDidLoad, null, topicKey);
+                getNotificationCenter().opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.botKeyboardDidLoad, null, topicKey);
                 return;
             }
             return;
@@ -11599,13 +11599,13 @@ public class MediaDataController extends BaseController {
                     }
                 }
                 this.botKeyboardsByMids.remove(j);
-                getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.botKeyboardDidLoad, null, topicKey2);
+                getNotificationCenter().opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.botKeyboardDidLoad, null, topicKey2);
             }
         }
     }
 
 
-        public /* synthetic */ void lambda$saveToRingtones$205(TLObject tLObject, TLRPC.Document document) {
+        public /* synthetic */ void opex_lambda$saveToRingtones$205(TLObject tLObject, TLRPC.Document document) {
         if (tLObject != null) {
             boolean z = tLObject instanceof TL_account.TL_savedRingtoneConverted;
             RingtoneDataStore ringtoneDataStore = this.ringtoneDataStore;
@@ -11625,7 +11625,7 @@ public class MediaDataController extends BaseController {
     private void dispatchProcessLoadedDiceStickersz(String str, TLRPC.TL_messages_stickerSet tL_messages_stickerSet) {
         this.diceStickerSetsByEmoji.put(str, tL_messages_stickerSet);
         this.diceEmojiStickerSetsById.put(tL_messages_stickerSet.set.id, str);
-        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.diceStickersDidLoad, str);
+        getNotificationCenter().opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.diceStickersDidLoad, str);
     }
 
 
@@ -11666,7 +11666,7 @@ public class MediaDataController extends BaseController {
     }
 
 
-    public /* synthetic */ void lambda$updateBotInfo$204(TL_update.TL_updateBotCommands tL_updateBotCommands, long j) {
+    public /* synthetic */ void opex_lambda$updateBotInfo$204(TL_update.TL_updateBotCommands tL_updateBotCommands, long j) {
         try {
             TL_bots.BotInfo loadBotInfoInternal = loadBotInfoInternal(tL_updateBotCommands.bot_id, j);
             if (loadBotInfoInternal != null) {
@@ -11688,7 +11688,7 @@ public class MediaDataController extends BaseController {
     }
 
 
-    public /* synthetic */ void lambda$savePinnedMessages$166(ArrayList arrayList, long j) {
+    public /* synthetic */ void opex_lambda$savePinnedMessages$166(ArrayList arrayList, long j) {
         try {
             getMessagesStorage().getDatabase().beginTransaction();
             SQLitePreparedStatement executeFast = getMessagesStorage().getDatabase().executeFast("REPLACE INTO chat_pinned_v2 VALUES(?, ?, ?)");
@@ -11713,7 +11713,7 @@ public class MediaDataController extends BaseController {
     }
 
 
-    public /* synthetic */ void lambda$putBotInfo$203(TL_bots.BotInfo botInfo, long j) {
+    public /* synthetic */ void opex_lambda$putBotInfo$203(TL_bots.BotInfo botInfo, long j) {
         try {
             SQLitePreparedStatement executeFast = getMessagesStorage().getDatabase().executeFast("REPLACE INTO bot_info_v2 VALUES(?, ?, ?)");
             executeFast.requery();
@@ -11731,7 +11731,7 @@ public class MediaDataController extends BaseController {
     }
 
 
-    public /* synthetic */ void lambda$deletePeer$159(long j, int i) {
+    public /* synthetic */ void opex_lambda$deletePeer$159(long j, int i) {
         try {
             SQLiteDatabase database = getMessagesStorage().getDatabase();
             Locale locale = Locale.US;
@@ -11798,7 +11798,7 @@ public class MediaDataController extends BaseController {
     }
 
 
-    public /* synthetic */ void lambda$loadPinnedMessageInternal$164(long j, long j2, TLRPC.TL_channels_getMessages tL_channels_getMessages, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$loadPinnedMessageInternal$164(long j, long j2, TLRPC.TL_channels_getMessages tL_channels_getMessages, TLObject tLObject, TLRPC.TL_error tL_error) {
         if (tL_error == null) {
             TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
             removeEmptyMessages(messages_messages.messages);
@@ -11815,7 +11815,7 @@ public class MediaDataController extends BaseController {
     }
 
 
-    public static /* synthetic */ void lambda$searchStickerSets$251(Utilities.Callback callback, TLRPC.messages_FoundStickerSets messages_foundstickersets, TLRPC.TL_error tL_error) {
+    public static /* synthetic */ void opex_lambda$searchStickerSets$251(Utilities.Callback callback, TLRPC.messages_FoundStickerSets messages_foundstickersets, TLRPC.TL_error tL_error) {
         if (messages_foundstickersets instanceof TLRPC.TL_messages_foundStickerSets) {
             callback.run(((TLRPC.TL_messages_foundStickerSets) messages_foundstickersets).sets);
         } else {
@@ -11824,11 +11824,11 @@ public class MediaDataController extends BaseController {
     }
 
 
-    public /* synthetic */ void lambda$toggleStickerSetInternal$112(TLRPC.StickerSet stickerSet, ArrayList arrayList) {
+    public /* synthetic */ void opex_lambda$toggleStickerSetInternal$112(TLRPC.StickerSet stickerSet, ArrayList arrayList) {
         markSetInstalling(stickerSet.id, false);
     }
 
-    public /* synthetic */ void lambda$toggleStickerSetInternal$115(TLRPC.StickerSet stickerSet, ArrayList arrayList) {
+    public /* synthetic */ void opex_lambda$toggleStickerSetInternal$115(TLRPC.StickerSet stickerSet, ArrayList arrayList) {
         markSetUninstalling(stickerSet.id, false);
     }
 
@@ -11949,11 +11949,11 @@ public class MediaDataController extends BaseController {
         owner.getNotificationCenter().postNotificationName(NotificationCenter.mediaCountsDidLoad, dialogId, topicId, counts);
     }
 
-    public /* synthetic */ void lambda$loadBotKeyboard$197(TLRPC.Message message, MessagesStorage.TopicKey topicKey) {
+    public /* synthetic */ void opex_lambda$loadBotKeyboard$197(TLRPC.Message message, MessagesStorage.TopicKey topicKey) {
         getNotificationCenter().postNotificationName(NotificationCenter.botKeyboardDidLoad, message, topicKey);
     }
 
-    public /* synthetic */ void lambda$putBotKeyboard$202(MessagesStorage.TopicKey topicKey, TLRPC.Message message) {
+    public /* synthetic */ void opex_lambda$putBotKeyboard$202(MessagesStorage.TopicKey topicKey, TLRPC.Message message) {
         TLRPC.Message old = botKeyboards.get(topicKey);
         botKeyboards.put(topicKey, message);
         ArrayList<TLRPC.Message> messages = botDialogKeyboards.get(topicKey.dialogId);
@@ -11972,11 +11972,11 @@ public class MediaDataController extends BaseController {
     }
 
 public static void d3(org.telegram.messenger.MediaDataController p0, java.util.ArrayList p1, java.util.ArrayList p2, java.util.ArrayList p3, java.util.ArrayList p4, java.util.ArrayList p5, java.util.ArrayList p6) {
-        p0.lambda$loadHints$144(p1, p2, p3, p4, p5, p6);
+        p0.opex_lambda$loadHints$144(p1, p2, p3, p4, p5, p6);
     }
 
 
-    public /* synthetic */ void lambda$loadHints$144(ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, ArrayList arrayList4, ArrayList arrayList5, ArrayList arrayList6) {
+    public /* synthetic */ void opex_lambda$loadHints$144(ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, ArrayList arrayList4, ArrayList arrayList5, ArrayList arrayList6) {
         getMessagesController().putUsers(arrayList, true);
         getMessagesController().putChats(arrayList2, true);
         this.loading = false;
@@ -11986,10 +11986,10 @@ public static void d3(org.telegram.messenger.MediaDataController p0, java.util.A
         this.guestBots = arrayList5;
         this.webapps = arrayList6;
         buildShortcuts();
-        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.reloadHints, new Object[0]);
-        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.reloadInlineHints, new Object[0]);
-        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.reloadGuestBotHints, new Object[0]);
-        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.reloadWebappsHints, new Object[0]);
+        getNotificationCenter().opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.reloadHints, new Object[0]);
+        getNotificationCenter().opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.reloadInlineHints, new Object[0]);
+        getNotificationCenter().opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.reloadGuestBotHints, new Object[0]);
+        getNotificationCenter().opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.reloadWebappsHints, new Object[0]);
         if (Math.abs(getUserConfig().lastHintsSyncTime - ((int) (System.currentTimeMillis() / 1000))) >= 86400 || BuildVars.DEBUG_PRIVATE_VERSION) {
             loadHints(false);
         }
@@ -11999,7 +11999,7 @@ public static void d3(org.telegram.messenger.MediaDataController p0, java.util.A
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$processLoadedMedia$135(ArrayList arrayList, Runnable runnable) {
+    public /* synthetic */ void opex_lambda$processLoadedMedia$135(ArrayList arrayList, Runnable runnable) {
         for (int i = 0; i < arrayList.size(); i++) {
             MessageObject messageObject = (MessageObject) arrayList.get(i);
             TLRPC.Message messageWithCustomParamsOnlyInternal = getMessagesStorage().getMessageWithCustomParamsOnlyInternal(messageObject.getId(), messageObject.getDialogId());
@@ -12015,7 +12015,7 @@ public static void d3(org.telegram.messenger.MediaDataController p0, java.util.A
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$processLoadedMedia$133(TLRPC.messages_Messages messages_messages, int i, long j, ArrayList arrayList, int i2, int i3, boolean z, int i4, int i5) {
+    public /* synthetic */ void opex_lambda$processLoadedMedia$133(TLRPC.messages_Messages messages_messages, int i, long j, ArrayList arrayList, int i2, int i3, boolean z, int i4, int i5) {
         int i6 = messages_messages.count;
         getMessagesController().putUsers(messages_messages.users, i != 0);
         getMessagesController().putChats(messages_messages.chats, i != 0);
@@ -12026,7 +12026,7 @@ public static void d3(org.telegram.messenger.MediaDataController p0, java.util.A
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$processLoadedMedia$134(TLRPC.messages_Messages messages_messages, int i, long j, ArrayList arrayList, int i2, int i3, boolean z, int i4, int i5) {
+    public /* synthetic */ void opex_lambda$processLoadedMedia$134(TLRPC.messages_Messages messages_messages, int i, long j, ArrayList arrayList, int i2, int i3, boolean z, int i4, int i5) {
         AndroidUtilities.runOnUIThread(new pb3(this, messages_messages, i, j, arrayList, i2, i3, z, i4, i5, (byte) 1));
     }
 }

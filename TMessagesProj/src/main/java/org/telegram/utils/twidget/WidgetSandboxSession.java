@@ -1116,7 +1116,7 @@ public final class WidgetSandboxSession {
     }
 
 
-        public /* synthetic */ void lambda$onWorkerSignal$8(int i, String str) {
+        public /* synthetic */ void opex_lambda$onWorkerSignal$8(int i, String str) {
         Listener listener;
         if (this.closed || (listener = this.listener) == null) {
             return;
@@ -1129,7 +1129,7 @@ public final class WidgetSandboxSession {
     }
 
 
-        public /* synthetic */ void lambda$engineGone$14(boolean z) {
+        public /* synthetic */ void opex_lambda$engineGone$14(boolean z) {
         if (this.closed || this.session == 0) {
             return;
         }
@@ -1148,11 +1148,11 @@ public final class WidgetSandboxSession {
 
 
 public static void q(org.telegram.utils.twidget.WidgetSandboxSession p0, long p1) {
-        p0.lambda$new$1(p1);
+        p0.opex_lambda$new$1(p1);
     }
 
 
-    public /* synthetic */ void lambda$new$1(long j) {
+    public /* synthetic */ void opex_lambda$new$1(long j) {
         this.frameScheduled = false;
         long j2 = this.session;
         if (this.closed || j2 == 0 || !this.tickInFlight.compareAndSet(false, true)) {

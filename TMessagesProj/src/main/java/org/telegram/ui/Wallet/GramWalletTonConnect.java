@@ -1078,10 +1078,10 @@ public class GramWalletTonConnect {
 
     private void signData(Pending request, SecretPhrase phrase, Utilities.Callback<String> callback) {
         if (!sameWallet(request) || expired(request)) { respond(request, phrase, null, 0, "Request expired or wallet changed", callback); return; }
-        Utilities.globalQueue.postRunnable(() -> lambda$signData$59(phrase, request, callback));
+        Utilities.globalQueue.postRunnable(() -> opex_lambda$signData$59(phrase, request, callback));
     }
 
-    public /* synthetic */ void lambda$signData$59(SecretPhrase phrase, Pending request, Utilities.Callback<String> callback) {
+    public /* synthetic */ void opex_lambda$signData$59(SecretPhrase phrase, Pending request, Utilities.Callback<String> callback) {
         JSONObject signed = null;
         String error = null;
         try {
@@ -1093,7 +1093,7 @@ public class GramWalletTonConnect {
         AndroidUtilities.runOnUIThread(new dw(this, request, phrase, callback, signed, error, (byte) 9));
     }
 
-    private void lambda$signData$58(Pending request, SecretPhrase phrase, Utilities.Callback<String> callback, JSONObject result, String failure) {
+    private void opex_lambda$signData$58(Pending request, SecretPhrase phrase, Utilities.Callback<String> callback, JSONObject result, String failure) {
         if (!sameWallet(request) || expired(request)) {
             respond(request, phrase, null, 0, "Request expired or wallet changed", callback);
         } else {
@@ -1139,11 +1139,11 @@ public class GramWalletTonConnect {
             if (transfer == null || error != null || !sameWallet(request) || expired(request)) {
                 respond(request, phrase, null, 0, error != null ? error : "Transfer unavailable or request expired", callback); return;
             }
-            Utilities.globalQueue.postRunnable(() -> lambda$sendTransaction$62(transfer, request, callback, phrase));
+            Utilities.globalQueue.postRunnable(() -> opex_lambda$sendTransaction$62(transfer, request, callback, phrase));
         });
     }
 
-    public /* synthetic */ void lambda$sendTransaction$62(TL_wallet.sendTransfer transfer, Pending request, Utilities.Callback<String> callback, SecretPhrase phrase) {
+    public /* synthetic */ void opex_lambda$sendTransaction$62(TL_wallet.sendTransfer transfer, Pending request, Utilities.Callback<String> callback, SecretPhrase phrase) {
         String saveError = null;
         try {
             // Retry exactly these signed bytes and this MTProto random ID after a restart.
@@ -1158,7 +1158,7 @@ public class GramWalletTonConnect {
         AndroidUtilities.runOnUIThread(new dw(this, saveError, callback, request, phrase, transfer, (byte) 8));
     }
 
-    private void lambda$sendTransaction$61(String saveError, Utilities.Callback<String> callback, Pending request, SecretPhrase phrase, TL_wallet.sendTransfer transfer) {
+    private void opex_lambda$sendTransaction$61(String saveError, Utilities.Callback<String> callback, Pending request, SecretPhrase phrase, TL_wallet.sendTransfer transfer) {
         if (saveError != null) {
             callback.run(saveError);
         } else if (!sameWallet(request) || expired(request)) {
@@ -1224,11 +1224,11 @@ public class GramWalletTonConnect {
 
 
     public static void X(GramWalletTonConnect owner, Pending request, SecretPhrase phrase, Utilities.Callback<String> callback, JSONObject result, String failure) {
-        owner.lambda$signData$58(request, phrase, callback, result, failure);
+        owner.opex_lambda$signData$58(request, phrase, callback, result, failure);
     }
 
     public static void t0(String saveError, Utilities.Callback<String> callback, TL_wallet.sendTransfer transfer, SecretPhrase phrase, Pending request, GramWalletTonConnect owner) {
-        owner.lambda$sendTransaction$61(saveError, callback, request, phrase, transfer);
+        owner.opex_lambda$sendTransaction$61(saveError, callback, request, phrase, transfer);
     }
 
     private void retryResponse(long sessionId, int messageId, String saved, Utilities.Callback<String> callback) {
@@ -2073,25 +2073,25 @@ public class GramWalletTonConnect {
 
 
 
-        public static /* synthetic */ void lambda$disconnectSessionOnUIThread$10(GramWallet.SecretPhrase secretPhrase, Utilities.Callback callback, String str) {
+        public static /* synthetic */ void opex_lambda$disconnectSessionOnUIThread$10(GramWallet.SecretPhrase secretPhrase, Utilities.Callback callback, String str) {
         secretPhrase.close();
         callback.run(str);
     }
 
 
-        public static /* synthetic */ void lambda$load$40(GramWallet.SecretPhrase secretPhrase, Utilities.Callback2 callback2, Pending pending, String str) {
+        public static /* synthetic */ void opex_lambda$load$40(GramWallet.SecretPhrase secretPhrase, Utilities.Callback2 callback2, Pending pending, String str) {
         secretPhrase.close();
         callback2.run(pending, str);
     }
 
 
-        public /* synthetic */ void lambda$preview$49(Pending pending, Utilities.Callback2 callback2, TL_wallet.walletTransaction wallettransaction, String str) {
+        public /* synthetic */ void opex_lambda$preview$49(Pending pending, Utilities.Callback2 callback2, TL_wallet.walletTransaction wallettransaction, String str) {
         pending.previewReady = (pending.processed || expired(pending) || !sameWallet(pending) || wallettransaction == null || !wallettransaction.traceSucceeded || wallettransaction.traceIncomplete) ? false : true;
         callback2.run(wallettransaction, str);
     }
 
 
-        public /* synthetic */ void lambda$disconnectSessionOnUIThread$13(GramWallet.SecretPhrase secretPhrase, TL_wallet.tonConnectSession tonconnectsession, String str, byte[] bArr, TL_wallet.tonConnectNextEventId tonconnectnexteventid, Utilities.Callback callback) {
+        public /* synthetic */ void opex_lambda$disconnectSessionOnUIThread$13(GramWallet.SecretPhrase secretPhrase, TL_wallet.tonConnectSession tonconnectsession, String str, byte[] bArr, TL_wallet.tonConnectNextEventId tonconnectnexteventid, Utilities.Callback callback) {
         try {
             AndroidUtilities.runOnUIThread(new g(this, str, bArr, callback, tonconnectsession, prepareDisconnect(secretPhrase, tonconnectsession, str, bArr, tonconnectnexteventid.event_id)));
         } catch (Exception e) {
@@ -2100,19 +2100,19 @@ public class GramWalletTonConnect {
     }
 
 
-        public static /* synthetic */ void lambda$prepareOauthSession$31(GramWallet.SecretPhrase secretPhrase, Utilities.Callback2 callback2, TL_wallet.inputTonConnectOauthSession inputtonconnectoauthsession, String str) {
+        public static /* synthetic */ void opex_lambda$prepareOauthSession$31(GramWallet.SecretPhrase secretPhrase, Utilities.Callback2 callback2, TL_wallet.inputTonConnectOauthSession inputtonconnectoauthsession, String str) {
         secretPhrase.close();
         AndroidUtilities.runOnUIThread(new nu1(callback2, inputtonconnectoauthsession, str, (byte) 14));
     }
 
 
-        public /* synthetic */ void lambda$approveSessionOnUIThread$27(final GramWallet.SecretPhrase secretPhrase, final TL_wallet.tonConnectSession tonconnectsession, final String str, final byte[] bArr, final ConnectRequest connectRequest, final Utilities.Callback callback) {
+        public /* synthetic */ void opex_lambda$approveSessionOnUIThread$27(final GramWallet.SecretPhrase secretPhrase, final TL_wallet.tonConnectSession tonconnectsession, final String str, final byte[] bArr, final ConnectRequest connectRequest, final Utilities.Callback callback) {
         try {
             final Prepared prepareConnect = prepareConnect(secretPhrase, tonconnectsession, str, bArr, connectRequest.json, connectRequest.manifestUrl, connectRequest.embedded, (TL_wallet.tonConnectChallenge) null, this.connections.getCurrentTime());
             AndroidUtilities.runOnUIThread(new Runnable() { // from class: org.telegram.ui.Wallet.q
                 @Override // java.lang.Runnable
                 public final void run() {
-                    GramWalletTonConnect.this.lambda$approveSessionOnUIThread$26(connectRequest, tonconnectsession, str, bArr, prepareConnect, callback, secretPhrase);
+                    GramWalletTonConnect.this.opex_lambda$approveSessionOnUIThread$26(connectRequest, tonconnectsession, str, bArr, prepareConnect, callback, secretPhrase);
                 }
             });
         } catch (Exception e) {
@@ -2121,19 +2121,19 @@ public class GramWalletTonConnect {
     }
 
 
-        public static /* synthetic */ void lambda$decide$51(GramWallet.SecretPhrase secretPhrase, Utilities.Callback callback, String str) {
+        public static /* synthetic */ void opex_lambda$decide$51(GramWallet.SecretPhrase secretPhrase, Utilities.Callback callback, String str) {
         secretPhrase.close();
         callback.run(str);
     }
 
 
-        public static /* synthetic */ void lambda$approveSessionOnUIThread$19(GramWallet.SecretPhrase secretPhrase, Utilities.Callback callback, String str) {
+        public static /* synthetic */ void opex_lambda$approveSessionOnUIThread$19(GramWallet.SecretPhrase secretPhrase, Utilities.Callback callback, String str) {
         secretPhrase.close();
         callback.run(str);
     }
 
 
-        public /* synthetic */ void lambda$approveSessionOnUIThread$26(ConnectRequest connectRequest, TL_wallet.tonConnectSession tonconnectsession, String str, byte[] bArr, Prepared prepared, Utilities.Callback callback, GramWallet.SecretPhrase secretPhrase) {
+        public /* synthetic */ void opex_lambda$approveSessionOnUIThread$26(ConnectRequest connectRequest, TL_wallet.tonConnectSession tonconnectsession, String str, byte[] bArr, Prepared prepared, Utilities.Callback callback, GramWallet.SecretPhrase secretPhrase) {
         String str2;
         if (!canSubmit(connectRequest, tonconnectsession, str, bArr) || ((str2 = connectRequest.session.client_id) != null && !prepared.clientId.equalsIgnoreCase(str2))) {
             callback.run("Wallet or TON Connect session changed. Open the request again.");
@@ -2146,7 +2146,7 @@ public class GramWalletTonConnect {
     }
 
 
-        public static /* synthetic */ void lambda$showConnectSheet$76(TL_wallet.inputTonConnectOauthSession[] inputtonconnectoauthsessionArr, Utilities.Callback callback, TL_wallet.inputTonConnectOauthSession inputtonconnectoauthsession, String str) {
+        public static /* synthetic */ void opex_lambda$showConnectSheet$76(TL_wallet.inputTonConnectOauthSession[] inputtonconnectoauthsessionArr, Utilities.Callback callback, TL_wallet.inputTonConnectOauthSession inputtonconnectoauthsession, String str) {
         if (str == null) {
             inputtonconnectoauthsessionArr[0] = inputtonconnectoauthsession;
         }
@@ -2155,34 +2155,34 @@ public class GramWalletTonConnect {
 
 
 public static void M0(org.telegram.ui.Wallet.GramWalletTonConnect p0, org.json.JSONObject p1, org.telegram.messenger.Utilities.Callback p2, java.lang.String p3, org.telegram.ui.Wallet.GramWalletTonConnect.Pending p4) {
-        p0.lambda$respond$66(p1, p2, p3, p4);
+        p0.opex_lambda$respond$66(p1, p2, p3, p4);
     }
 
 
 public static void u(org.telegram.ui.Wallet.GramWalletTonConnect.Pending p0, org.telegram.ui.Wallet.NavBottomSheet p1, android.view.View p2) {
-        org.telegram.ui.Wallet.GramWalletTonConnect.lambda$showSignDataSheet$79(p0, p1, p2);
+        org.telegram.ui.Wallet.GramWalletTonConnect.opex_lambda$showSignDataSheet$79(p0, p1, p2);
     }
 
 
 public static void H0(org.telegram.ui.Wallet.GramWallet.SecretPhrase p0, org.telegram.ui.Wallet.GramWalletTonConnect.Pending p1, org.telegram.tgnet.tl.TL_wallet.tonConnectChallenge p2, org.telegram.messenger.Utilities.Callback p3, org.telegram.messenger.Utilities.Callback p4) {
-        org.telegram.ui.Wallet.GramWalletTonConnect.lambda$decide$55(p0, p1, p2, p3, p4);
+        org.telegram.ui.Wallet.GramWalletTonConnect.opex_lambda$decide$55(p0, p1, p2, p3, p4);
     }
 
 
 public static void K0(org.telegram.ui.Wallet.GramWalletTonConnect p0, org.telegram.tgnet.tl.TL_wallet.sendTransfer p1, org.telegram.ui.Wallet.GramWalletTonConnect.Pending p2, org.telegram.messenger.Utilities.Callback p3, org.telegram.ui.Wallet.GramWallet.SecretPhrase p4) {
-        p0.lambda$sendTransaction$62(p1, p2, p3, p4);
+        p0.opex_lambda$sendTransaction$62(p1, p2, p3, p4);
     }
 
 
-    public static /* synthetic */ void lambda$showSignDataSheet$79(Pending pending, NavBottomSheet navBottomSheet, View view) {
+    public static /* synthetic */ void opex_lambda$showSignDataSheet$79(Pending pending, NavBottomSheet navBottomSheet, View view) {
         if (pending.isBusy()) {
             return;
         }
-        navBottomSheet.lambda$new$0();
+        navBottomSheet.opex_lambda$new$0();
     }
 
 
-    public static /* synthetic */ void lambda$decide$55(GramWallet.SecretPhrase secretPhrase, Pending pending, TL_wallet.tonConnectChallenge tonconnectchallenge, Utilities.Callback callback, Utilities.Callback callback2) {
+    public static /* synthetic */ void opex_lambda$decide$55(GramWallet.SecretPhrase secretPhrase, Pending pending, TL_wallet.tonConnectChallenge tonconnectchallenge, Utilities.Callback callback, Utilities.Callback callback2) {
         String exception;
         byte[] bArr;
         try {
@@ -2196,7 +2196,7 @@ public static void K0(org.telegram.ui.Wallet.GramWalletTonConnect p0, org.telegr
     }
 
 
-    public /* synthetic */ void lambda$respond$66(JSONObject jSONObject, Utilities.Callback callback, String str, Pending pending) {
+    public /* synthetic */ void opex_lambda$respond$66(JSONObject jSONObject, Utilities.Callback callback, String str, Pending pending) {
         if (jSONObject == null) {
             callback.run(str);
         } else {
@@ -2206,21 +2206,21 @@ public static void K0(org.telegram.ui.Wallet.GramWalletTonConnect p0, org.telegr
 
 
 public static void g0(org.telegram.ui.Stories.recorder.ButtonWithCounterView p0, org.telegram.ui.Stories.recorder.ButtonWithCounterView p1, android.widget.ImageView p2, org.telegram.ui.Wallet.NewBottomSheet p3, org.telegram.ui.ActionBar.Theme.ResourcesProvider p4, java.lang.Runnable p5, java.lang.String p6) {
-        org.telegram.ui.Wallet.GramWalletTonConnect.lambda$showConnectSheet$75(p0, p1, p2, p3, p4, p5, p6);
+        org.telegram.ui.Wallet.GramWalletTonConnect.opex_lambda$showConnectSheet$75(p0, p1, p2, p3, p4, p5, p6);
     }
 
 
 public static void h(org.telegram.ui.Stories.recorder.ButtonWithCounterView p0, org.telegram.ui.Stories.recorder.ButtonWithCounterView p1, org.telegram.ui.Wallet.NavBottomSheet p2, org.telegram.ui.ActionBar.Theme.ResourcesProvider p3, java.lang.Runnable p4, org.telegram.ui.Wallet.GramWalletTonConnect.Pending p5, java.lang.String p6) {
-        org.telegram.ui.Wallet.GramWalletTonConnect.lambda$showSignDataSheet$82(p0, p1, p2, p3, p4, p5, p6);
+        org.telegram.ui.Wallet.GramWalletTonConnect.opex_lambda$showSignDataSheet$82(p0, p1, p2, p3, p4, p5, p6);
     }
 
 
-    public static /* synthetic */ void lambda$showConnectSheet$75(ButtonWithCounterView buttonWithCounterView, ButtonWithCounterView buttonWithCounterView2, ImageView imageView, NewBottomSheet newBottomSheet, Theme.ResourcesProvider resourcesProvider, Runnable runnable, String str) {
+    public static /* synthetic */ void opex_lambda$showConnectSheet$75(ButtonWithCounterView buttonWithCounterView, ButtonWithCounterView buttonWithCounterView2, ImageView imageView, NewBottomSheet newBottomSheet, Theme.ResourcesProvider resourcesProvider, Runnable runnable, String str) {
         buttonWithCounterView.setLoading(false);
         buttonWithCounterView2.setEnabled(true);
         imageView.setEnabled(true);
         if (str == null) {
-            newBottomSheet.lambda$new$0();
+            newBottomSheet.opex_lambda$new$0();
         } else {
             BulletinFactory.showError(str, newBottomSheet.topBulletinContainer, resourcesProvider);
             runnable.run();
@@ -2228,12 +2228,12 @@ public static void h(org.telegram.ui.Stories.recorder.ButtonWithCounterView p0, 
     }
 
 
-    public static /* synthetic */ void lambda$showSignDataSheet$82(ButtonWithCounterView buttonWithCounterView, ButtonWithCounterView buttonWithCounterView2, NavBottomSheet navBottomSheet, Theme.ResourcesProvider resourcesProvider, Runnable runnable, Pending pending, String str) {
+    public static /* synthetic */ void opex_lambda$showSignDataSheet$82(ButtonWithCounterView buttonWithCounterView, ButtonWithCounterView buttonWithCounterView2, NavBottomSheet navBottomSheet, Theme.ResourcesProvider resourcesProvider, Runnable runnable, Pending pending, String str) {
         boolean z = false;
         buttonWithCounterView.setLoading(false);
         buttonWithCounterView2.setLoading(false);
         if (str == null) {
-            navBottomSheet.lambda$new$0();
+            navBottomSheet.opex_lambda$new$0();
             return;
         }
         BulletinFactory.showError(str, navBottomSheet.topBulletinContainer, resourcesProvider);
@@ -2246,24 +2246,24 @@ public static void h(org.telegram.ui.Stories.recorder.ButtonWithCounterView p0, 
 
 
 public static void g(org.telegram.ui.Stories.recorder.ButtonWithCounterView p0, org.telegram.ui.Wallet.NewBottomSheet p1, android.view.View p2) {
-        org.telegram.ui.Wallet.GramWalletTonConnect.lambda$showConnectSheet$74(p0, p1, p2);
+        org.telegram.ui.Wallet.GramWalletTonConnect.opex_lambda$showConnectSheet$74(p0, p1, p2);
     }
 
 
-    public static /* synthetic */ void lambda$showConnectSheet$74(ButtonWithCounterView buttonWithCounterView, NewBottomSheet newBottomSheet, View view) {
+    public static /* synthetic */ void opex_lambda$showConnectSheet$74(ButtonWithCounterView buttonWithCounterView, NewBottomSheet newBottomSheet, View view) {
         if (buttonWithCounterView.isLoading()) {
             return;
         }
-        newBottomSheet.lambda$new$0();
+        newBottomSheet.opex_lambda$new$0();
     }
 
 
 public static void V(org.telegram.ui.Wallet.GramWalletTonConnect p0, org.telegram.ui.Wallet.GramWallet.SecretPhrase p1, org.telegram.tgnet.tl.TL_wallet.tonConnectSession p2, java.lang.String p3, byte[] p4, org.json.JSONArray p5, org.telegram.tgnet.TLRPC.TL_urlAuthResultRequest p6, org.telegram.tgnet.tl.TL_wallet.tonConnectChallenge p7, org.telegram.messenger.Utilities.Callback2 p8) {
-        p0.lambda$prepareOauthSession$33(p1, p2, p3, p4, p5, p6, p7, p8);
+        p0.opex_lambda$prepareOauthSession$33(p1, p2, p3, p4, p5, p6, p7, p8);
     }
 
 
-    public /* synthetic */ void lambda$prepareOauthSession$33(GramWallet.SecretPhrase secretPhrase, TL_wallet.tonConnectSession tonconnectsession, String str, byte[] bArr, JSONArray jSONArray, TLRPC.TL_urlAuthResultRequest tL_urlAuthResultRequest, TL_wallet.tonConnectChallenge tonconnectchallenge, Utilities.Callback2 callback2) {
+    public /* synthetic */ void opex_lambda$prepareOauthSession$33(GramWallet.SecretPhrase secretPhrase, TL_wallet.tonConnectSession tonconnectsession, String str, byte[] bArr, JSONArray jSONArray, TLRPC.TL_urlAuthResultRequest tL_urlAuthResultRequest, TL_wallet.tonConnectChallenge tonconnectchallenge, Utilities.Callback2 callback2) {
         try {
             AndroidUtilities.runOnUIThread(new g(this, str, bArr, prepareConnect(secretPhrase, tonconnectsession, str, bArr, jSONArray, tL_urlAuthResultRequest.domain, (String) null, tonconnectchallenge, this.connections.getCurrentTime()), callback2, tonconnectsession, (byte) 2));
         } catch (Exception e) {
@@ -2273,36 +2273,36 @@ public static void V(org.telegram.ui.Wallet.GramWalletTonConnect p0, org.telegra
 
 
 public static void l0(byte[] p0, org.telegram.messenger.Utilities.Callback p1, java.lang.String p2, org.telegram.messenger.Utilities.Callback p3) {
-        org.telegram.ui.Wallet.GramWalletTonConnect.lambda$decide$54(p0, p1, p2, p3);
+        org.telegram.ui.Wallet.GramWalletTonConnect.opex_lambda$decide$54(p0, p1, p2, p3);
     }
 
 
 public static void c0(java.lang.String p0, org.telegram.messenger.Utilities.Callback p1, org.telegram.tgnet.tl.TL_wallet.tonConnectSession p2, org.telegram.ui.Wallet.GramWalletTonConnect p3) {
-        p3.lambda$disconnectSessionOnUIThread$8(p2, p0, p1);
+        p3.opex_lambda$disconnectSessionOnUIThread$8(p2, p0, p1);
     }
 
 
 public static void d(org.telegram.ui.Wallet.GramWalletTonConnect p0, org.telegram.ui.Wallet.GramWalletTonConnect.ConnectRequest p1, org.telegram.messenger.Utilities.Callback p2, org.telegram.tgnet.tl.TL_wallet.tonConnectSession p3) {
-        p0.lambda$approveSessionOnUIThread$29(p1, p2, p3);
+        p0.opex_lambda$approveSessionOnUIThread$29(p1, p2, p3);
     }
 
 
 public static void O(org.telegram.ui.Wallet.GramWalletTonConnect p0, org.telegram.ui.Wallet.GramWalletTonConnect.Pending p1, int p2, java.lang.Object p3, java.lang.String p4, org.telegram.ui.Wallet.GramWallet.SecretPhrase p5, org.telegram.messenger.Utilities.Callback p6) {
-        p0.lambda$respond$67(p1, p2, p3, p4, p5, p6);
+        p0.opex_lambda$respond$67(p1, p2, p3, p4, p5, p6);
     }
 
 
 public static void D(org.telegram.ui.Wallet.GramWalletTonConnect p0, org.telegram.ui.Wallet.GramWallet.SecretPhrase p1, org.telegram.ui.Wallet.GramWalletTonConnect.Pending p2, org.telegram.messenger.Utilities.Callback p3) {
-        p0.lambda$signData$59(p1, p2, p3);
+        p0.opex_lambda$signData$59(p1, p2, p3);
     }
 
 
-    public static /* synthetic */ void lambda$disconnectSessionOnUIThread$11(Utilities.Callback callback, TLRPC.Bool bool, TLRPC.TL_error tL_error) {
+    public static /* synthetic */ void opex_lambda$disconnectSessionOnUIThread$11(Utilities.Callback callback, TLRPC.Bool bool, TLRPC.TL_error tL_error) {
         callback.run((tL_error == null && (bool instanceof TLRPC.TL_boolTrue)) ? null : rpc("closeSession", tL_error));
     }
 
 
-    public static /* synthetic */ void lambda$decide$54(byte[] bArr, Utilities.Callback callback, String str, Utilities.Callback callback2) {
+    public static /* synthetic */ void opex_lambda$decide$54(byte[] bArr, Utilities.Callback callback, String str, Utilities.Callback callback2) {
         if (bArr == null) {
             callback.run(str);
         } else {
@@ -2311,7 +2311,7 @@ public static void D(org.telegram.ui.Wallet.GramWalletTonConnect p0, org.telegra
     }
 
 
-    public /* synthetic */ void lambda$disconnectSessionOnUIThread$8(TL_wallet.tonConnectSession tonconnectsession, String str, Utilities.Callback callback) {
+    public /* synthetic */ void opex_lambda$disconnectSessionOnUIThread$8(TL_wallet.tonConnectSession tonconnectsession, String str, Utilities.Callback callback) {
         if (this.disconnecting.remove(Long.valueOf(tonconnectsession.id))) {
             if (str == null) {
                 this.sessions.removeIf(s -> s.id == tonconnectsession.id);
@@ -2322,7 +2322,7 @@ public static void D(org.telegram.ui.Wallet.GramWalletTonConnect p0, org.telegra
     }
 
 
-    public /* synthetic */ void lambda$approveSessionOnUIThread$29(ConnectRequest connectRequest, Utilities.Callback callback, TL_wallet.tonConnectSession tonconnectsession) {
+    public /* synthetic */ void opex_lambda$approveSessionOnUIThread$29(ConnectRequest connectRequest, Utilities.Callback callback, TL_wallet.tonConnectSession tonconnectsession) {
         String address = this.wallet.getAddress();
         byte[] publicKey = this.wallet.getPublicKey();
         byte[] bArr = publicKey == null ? null : (byte[]) publicKey.clone();
@@ -2335,7 +2335,7 @@ public static void D(org.telegram.ui.Wallet.GramWalletTonConnect p0, org.telegra
     }
 
 
-    public /* synthetic */ void lambda$respond$67(Pending pending, int i, Object obj, String str, GramWallet.SecretPhrase secretPhrase, Utilities.Callback callback) {
+    public /* synthetic */ void opex_lambda$respond$67(Pending pending, int i, Object obj, String str, GramWallet.SecretPhrase secretPhrase, Utilities.Callback callback) {
         String exception;
         JSONObject jSONObject;
         try {
@@ -2361,7 +2361,7 @@ public static void D(org.telegram.ui.Wallet.GramWalletTonConnect p0, org.telegra
     }
 
 
-    public /* synthetic */ void lambda$approveSessionOnUIThread$24(GramWallet.SecretPhrase secretPhrase, TL_wallet.tonConnectSession tonconnectsession, String str, byte[] bArr, ConnectRequest connectRequest, TL_wallet.tonConnectChallenge tonconnectchallenge, Utilities.Callback callback) {
+    public /* synthetic */ void opex_lambda$approveSessionOnUIThread$24(GramWallet.SecretPhrase secretPhrase, TL_wallet.tonConnectSession tonconnectsession, String str, byte[] bArr, ConnectRequest connectRequest, TL_wallet.tonConnectChallenge tonconnectchallenge, Utilities.Callback callback) {
         try {
             AndroidUtilities.runOnUIThread(new r(this, connectRequest, tonconnectsession, str, bArr, prepareConnect(secretPhrase, tonconnectsession, str, bArr, connectRequest.json, connectRequest.manifestUrl, connectRequest.embedded, tonconnectchallenge, this.connections.getCurrentTime()), callback));
         } catch (Exception e) {
@@ -2370,7 +2370,7 @@ public static void D(org.telegram.ui.Wallet.GramWalletTonConnect p0, org.telegra
     }
 
 
-    public /* synthetic */ void lambda$prepareOauthSession$38(Utilities.Callback2 callback2, TLRPC.TL_urlAuthResultRequest tL_urlAuthResultRequest, String str, byte[] bArr, JSONArray jSONArray, TL_wallet.tonConnectSession tonconnectsession, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$prepareOauthSession$38(Utilities.Callback2 callback2, TLRPC.TL_urlAuthResultRequest tL_urlAuthResultRequest, String str, byte[] bArr, JSONArray jSONArray, TL_wallet.tonConnectSession tonconnectsession, TLRPC.TL_error tL_error) {
         if (tL_error != null || tonconnectsession == null) {
             callback2.run(null, rpc("createSession", tL_error));
             return;
@@ -2383,7 +2383,7 @@ public static void D(org.telegram.ui.Wallet.GramWalletTonConnect p0, org.telegra
     }
 
 
-    public /* synthetic */ void lambda$disconnectSessionOnUIThread$14(Utilities.Callback callback, GramWallet.SecretPhrase secretPhrase, TL_wallet.tonConnectSession tonconnectsession, String str, byte[] bArr, TL_wallet.tonConnectNextEventId tonconnectnexteventid, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$disconnectSessionOnUIThread$14(Utilities.Callback callback, GramWallet.SecretPhrase secretPhrase, TL_wallet.tonConnectSession tonconnectsession, String str, byte[] bArr, TL_wallet.tonConnectNextEventId tonconnectnexteventid, TLRPC.TL_error tL_error) {
         if (tL_error != null || tonconnectnexteventid == null) {
             callback.run(rpc("getNextEventId", tL_error));
         } else {
@@ -2392,7 +2392,7 @@ public static void D(org.telegram.ui.Wallet.GramWalletTonConnect p0, org.telegra
     }
 
 
-    public /* synthetic */ void lambda$createSession$1(Utilities.Callback2 callback2, String str, String str2, String str3, String str4, TL_wallet.tonConnectSession tonconnectsession, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$createSession$1(Utilities.Callback2 callback2, String str, String str2, String str3, String str4, TL_wallet.tonConnectSession tonconnectsession, TLRPC.TL_error tL_error) {
         TL_wallet.tonConnectSession tonconnectsession2;
         if (tL_error != null || tonconnectsession == null) {
             callback2.run(null, rpc("createSession", tL_error));
@@ -2416,7 +2416,7 @@ public static void D(org.telegram.ui.Wallet.GramWalletTonConnect p0, org.telegra
     }
 
 
-    public /* synthetic */ void lambda$approveSessionOnUIThread$28(Utilities.Callback callback, TL_wallet.tonConnectSession tonconnectsession, String str, byte[] bArr, ConnectRequest connectRequest, GramWallet.SecretPhrase secretPhrase, String str2) {
+    public /* synthetic */ void opex_lambda$approveSessionOnUIThread$28(Utilities.Callback callback, TL_wallet.tonConnectSession tonconnectsession, String str, byte[] bArr, ConnectRequest connectRequest, GramWallet.SecretPhrase secretPhrase, String str2) {
         String str3;
         if (str2 != null) {
             str3 = str2;
@@ -2432,13 +2432,13 @@ public static void D(org.telegram.ui.Wallet.GramWalletTonConnect p0, org.telegra
     }
 
 
-    public /* synthetic */ void lambda$prepareOauthSession$36(final GramWallet.SecretPhrase secretPhrase, final TL_wallet.tonConnectSession tonconnectsession, final String str, final byte[] bArr, final JSONArray jSONArray, final TLRPC.TL_urlAuthResultRequest tL_urlAuthResultRequest, final Utilities.Callback2 callback2) {
+    public /* synthetic */ void opex_lambda$prepareOauthSession$36(final GramWallet.SecretPhrase secretPhrase, final TL_wallet.tonConnectSession tonconnectsession, final String str, final byte[] bArr, final JSONArray jSONArray, final TLRPC.TL_urlAuthResultRequest tL_urlAuthResultRequest, final Utilities.Callback2 callback2) {
         try {
             final Prepared prepareConnect = prepareConnect(secretPhrase, tonconnectsession, str, bArr, jSONArray, tL_urlAuthResultRequest.domain, (String) null, (TL_wallet.tonConnectChallenge) null, this.connections.getCurrentTime());
             AndroidUtilities.runOnUIThread(new Runnable() { // from class: org.telegram.ui.Wallet.t
                 @Override // java.lang.Runnable
                 public final void run() {
-                    GramWalletTonConnect.this.lambda$prepareOauthSession$35(str, bArr, tonconnectsession, prepareConnect, callback2, secretPhrase, jSONArray, tL_urlAuthResultRequest);
+                    GramWalletTonConnect.this.opex_lambda$prepareOauthSession$35(str, bArr, tonconnectsession, prepareConnect, callback2, secretPhrase, jSONArray, tL_urlAuthResultRequest);
                 }
             });
         } catch (Exception e) {
@@ -2447,7 +2447,7 @@ public static void D(org.telegram.ui.Wallet.GramWalletTonConnect p0, org.telegra
     }
 
 
-    public /* synthetic */ void lambda$prepareOauthSession$35(final String str, final byte[] bArr, final TL_wallet.tonConnectSession tonconnectsession, Prepared prepared, final Utilities.Callback2 callback2, final GramWallet.SecretPhrase secretPhrase, final JSONArray jSONArray, final TLRPC.TL_urlAuthResultRequest tL_urlAuthResultRequest) {
+    public /* synthetic */ void opex_lambda$prepareOauthSession$35(final String str, final byte[] bArr, final TL_wallet.tonConnectSession tonconnectsession, Prepared prepared, final Utilities.Callback2 callback2, final GramWallet.SecretPhrase secretPhrase, final JSONArray jSONArray, final TLRPC.TL_urlAuthResultRequest tL_urlAuthResultRequest) {
         String str2;
         if (!TextUtils.equals(str, this.wallet.getAddress()) || !Arrays.equals(bArr, this.wallet.getPublicKey()) || ((str2 = tonconnectsession.client_id) != null && !prepared.clientId.equalsIgnoreCase(str2))) {
             callback2.run(null, "Wallet or TON Connect session changed. Open the request again.");
@@ -2459,13 +2459,13 @@ public static void D(org.telegram.ui.Wallet.GramWalletTonConnect p0, org.telegra
         this.connections.sendRequestTyped(tonconnectregisterkey, new p7((byte) 0), new Utilities.Callback2() { // from class: ra2
             @Override // org.telegram.messenger.Utilities.Callback2
             public final void run(Object obj, Object obj2) {
-                GramWalletTonConnect.this.lambda$prepareOauthSession$34(callback2, secretPhrase, tonconnectsession, str, bArr, jSONArray, tL_urlAuthResultRequest, (TL_wallet.tonConnectChallenge) obj, (TLRPC.TL_error) obj2);
+                GramWalletTonConnect.this.opex_lambda$prepareOauthSession$34(callback2, secretPhrase, tonconnectsession, str, bArr, jSONArray, tL_urlAuthResultRequest, (TL_wallet.tonConnectChallenge) obj, (TLRPC.TL_error) obj2);
             }
         });
     }
 
 
-    public /* synthetic */ void lambda$prepareOauthSession$34(Utilities.Callback2 callback2, GramWallet.SecretPhrase secretPhrase, TL_wallet.tonConnectSession tonconnectsession, String str, byte[] bArr, JSONArray jSONArray, TLRPC.TL_urlAuthResultRequest tL_urlAuthResultRequest, TL_wallet.tonConnectChallenge tonconnectchallenge, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$prepareOauthSession$34(Utilities.Callback2 callback2, GramWallet.SecretPhrase secretPhrase, TL_wallet.tonConnectSession tonconnectsession, String str, byte[] bArr, JSONArray jSONArray, TLRPC.TL_urlAuthResultRequest tL_urlAuthResultRequest, TL_wallet.tonConnectChallenge tonconnectchallenge, TLRPC.TL_error tL_error) {
         if (tL_error != null || tonconnectchallenge == null) {
             callback2.run(null, rpc("registerKey", tL_error));
         } else {
@@ -2477,7 +2477,7 @@ public static void D(org.telegram.ui.Wallet.GramWalletTonConnect p0, org.telegra
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$approveSessionOnUIThread$23(ConnectRequest connectRequest, TL_wallet.tonConnectSession tonconnectsession, String str, byte[] bArr, final Prepared prepared, final Utilities.Callback callback) {
+    public /* synthetic */ void opex_lambda$approveSessionOnUIThread$23(ConnectRequest connectRequest, TL_wallet.tonConnectSession tonconnectsession, String str, byte[] bArr, final Prepared prepared, final Utilities.Callback callback) {
         if (!canSubmit(connectRequest, tonconnectsession, str, bArr)) {
             Arrays.fill(prepared.challengeAnswer, (byte) 0);
             callback.run("Wallet or TON Connect session changed. Open the request again.");
@@ -2499,7 +2499,7 @@ public static void D(org.telegram.ui.Wallet.GramWalletTonConnect p0, org.telegra
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$prepareOauthSession$32(String str, byte[] bArr, Prepared prepared, Utilities.Callback2 callback2, TL_wallet.tonConnectSession tonconnectsession) {
+    public /* synthetic */ void opex_lambda$prepareOauthSession$32(String str, byte[] bArr, Prepared prepared, Utilities.Callback2 callback2, TL_wallet.tonConnectSession tonconnectsession) {
         if (!TextUtils.equals(str, this.wallet.getAddress()) || !Arrays.equals(bArr, this.wallet.getPublicKey())) {
             Arrays.fill(prepared.challengeAnswer, (byte) 0);
             callback2.run((Object) null, "Wallet changed. Open the request again.");
@@ -2517,7 +2517,7 @@ public static void D(org.telegram.ui.Wallet.GramWalletTonConnect p0, org.telegra
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$disconnectSessionOnUIThread$12(String str, byte[] bArr, Utilities.Callback callback, TL_wallet.tonConnectSession tonconnectsession, Prepared prepared) {
+    public /* synthetic */ void opex_lambda$disconnectSessionOnUIThread$12(String str, byte[] bArr, Utilities.Callback callback, TL_wallet.tonConnectSession tonconnectsession, Prepared prepared) {
         if (!TextUtils.equals(str, this.wallet.getAddress()) || !Arrays.equals(bArr, this.wallet.getPublicKey())) {
             callback.run("Wallet or TON Connect session changed. Open the request again.");
             return;

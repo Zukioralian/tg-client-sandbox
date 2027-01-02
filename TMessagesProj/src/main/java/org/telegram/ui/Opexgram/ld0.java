@@ -26,13 +26,13 @@ public final /* synthetic */ class ld0 implements Runnable {
         ChannelMonetizationLayout channelMonetizationLayout = this.b;
         switch (b) {
             case 0:
-                channelMonetizationLayout.lambda$new$5(baseFragment, twoStepVerificationActivity);
+                channelMonetizationLayout.opex_lambda$new$5(baseFragment, twoStepVerificationActivity);
                 break;
             case 1:
-                channelMonetizationLayout.lambda$new$17(baseFragment, twoStepVerificationActivity);
+                channelMonetizationLayout.opex_lambda$new$17(baseFragment, twoStepVerificationActivity);
                 break;
             default:
-                channelMonetizationLayout.lambda$new$10(baseFragment, twoStepVerificationActivity);
+                channelMonetizationLayout.opex_lambda$new$10(baseFragment, twoStepVerificationActivity);
                 break;
         }
     }

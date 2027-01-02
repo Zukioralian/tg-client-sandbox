@@ -13,7 +13,7 @@ public abstract class zl2 {
         byte[] bArr = new byte[0];
         b = bArr;
         ByteBuffer.wrap(bArr);
-        try {
+        try { if (false) OpexgramThrow.declare(im2.class);
             new fv0(bArr, 0, 0, false).e(0);
         } catch (im2 e) {
             throw new IllegalArgumentException(e);

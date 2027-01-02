@@ -191,7 +191,7 @@ public class JoinToSendSettingsView extends LinearLayout {
         toggleAnimator = ValueAnimator.ofFloat(toggleValue, isJoinToSend ? 1 : 0);
         toggleAnimator.setDuration(200);
         toggleAnimator.setInterpolator(CubicBezierInterpolator.DEFAULT);
-        toggleAnimator.addUpdateListener(this::lambda$setJoinToSend$7);
+        toggleAnimator.addUpdateListener(this::opex_lambda$setJoinToSend$7);
         toggleAnimator.addListener(new AnimatorListenerAdapter() {
             @Override
             public void onAnimationEnd(Animator animation) {
@@ -205,10 +205,10 @@ public class JoinToSendSettingsView extends LinearLayout {
     }
 
     public static void a(JoinToSendSettingsView view, ValueAnimator animation) {
-        view.lambda$setJoinToSend$7(animation);
+        view.opex_lambda$setJoinToSend$7(animation);
     }
 
-    private void lambda$setJoinToSend$7(ValueAnimator animation) {
+    private void opex_lambda$setJoinToSend$7(ValueAnimator animation) {
         toggleValue = (float) animation.getAnimatedValue();
         updateToggleValue(toggleValue);
     }

@@ -46,6 +46,7 @@ public abstract class e02 {
     }
 
     public static ProviderInfo b(PackageManager packageManager, f02 f02Var, Resources resources) {
+        try {
         me1 me1Var = b;
         y33 y33Var = a;
         q29.a("FontProvider.getProvider");
@@ -94,7 +95,9 @@ public abstract class e02 {
         } finally {
             Trace.endSection();
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     /* JADX WARN: Finally extract failed */
     public static r02[] c(Context context, f02 f02Var, String str) {

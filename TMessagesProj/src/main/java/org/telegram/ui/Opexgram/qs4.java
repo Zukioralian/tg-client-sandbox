@@ -18,22 +18,22 @@ public final /* synthetic */ class qs4 implements Runnable {
         PassportActivity passportActivity = this.b;
         switch (b) {
             case 0:
-                passportActivity.lambda$onResume$2();
+                passportActivity.opex_lambda$onResume$2();
                 break;
             case 1:
-                passportActivity.lambda$onTransitionAnimationEnd$67();
+                passportActivity.opex_lambda$onTransitionAnimationEnd$67();
                 break;
             case 2:
-                passportActivity.lambda$checkNativeFields$58();
+                passportActivity.opex_lambda$checkNativeFields$58();
                 break;
             case 3:
-                passportActivity.lambda$createPhoneInterface$27();
+                passportActivity.opex_lambda$createPhoneInterface$27();
                 break;
             case 4:
                 passportActivity.needHideProgress();
                 break;
             case 5:
-                passportActivity.lambda$createManageInterface$18();
+                passportActivity.opex_lambda$createManageInterface$18();
                 break;
             default:
                 passportActivity.finishFragment();

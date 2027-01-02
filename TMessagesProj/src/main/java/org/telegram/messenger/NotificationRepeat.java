@@ -31,7 +31,7 @@ public class NotificationRepeat extends IntentService {
     }
 
 
-    public static /* synthetic */ void lambda$onHandleIntent$0(int i) {
+    public static /* synthetic */ void opex_lambda$onHandleIntent$0(int i) {
         NotificationsController.getInstance(i).repeatNotificationMaybe();
     }
 }

@@ -2949,7 +2949,7 @@ public class ActionBarMenuItem extends FrameLayout {
     }
 
 
-        public /* synthetic */ boolean lambda$checkCreateSearchField$13(TextView textView, int i, KeyEvent keyEvent) {
+        public /* synthetic */ boolean opex_lambda$checkCreateSearchField$13(TextView textView, int i, KeyEvent keyEvent) {
         if (keyEvent == null) {
             return false;
         }
@@ -2966,7 +2966,7 @@ public class ActionBarMenuItem extends FrameLayout {
     }
 
 
-        public /* synthetic */ void lambda$addSubItem$5(boolean z, View view) {
+        public /* synthetic */ void opex_lambda$addSubItem$5(boolean z, View view) {
         if (isSubMenuShowing() && z) {
             if (this.processedPopupClick) {
                 return;
@@ -2992,7 +2992,7 @@ public static void n(org.telegram.ui.ActionBar.ActionBarMenuItem p0, boolean p1)
 
 
 public static void d(org.telegram.ui.ActionBar.ActionBarMenuItem p0, org.telegram.ui.ActionBar.ActionBarMenuItem.SearchFilterView p1, android.view.View p2) {
-        p0.lambda$onFiltersChanged$12(p1, p2);
+        p0.opex_lambda$onFiltersChanged$12(p1, p2);
     }
 
 
@@ -3009,7 +3009,7 @@ public static void d(org.telegram.ui.ActionBar.ActionBarMenuItem p0, org.telegra
     }
 
 
-    public /* synthetic */ void lambda$onFiltersChanged$12(SearchFilterView searchFilterView, View view) {
+    public /* synthetic */ void opex_lambda$onFiltersChanged$12(SearchFilterView searchFilterView, View view) {
         int indexOf = this.currentSearchFilters.indexOf(searchFilterView.getFilter());
         if (this.selectedFilterIndex != indexOf) {
             this.selectedFilterIndex = indexOf;

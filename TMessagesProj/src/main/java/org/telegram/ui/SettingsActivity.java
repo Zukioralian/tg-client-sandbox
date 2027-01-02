@@ -1834,7 +1834,7 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
     }
 
 
-        public /* synthetic */ void lambda$didUploadPhoto$19(String str, TLObject tLObject, TLRPC.TL_error tL_error) {
+        public /* synthetic */ void opex_lambda$didUploadPhoto$19(String str, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new js5((Object) this, (Object) tL_error, (Object) tLObject, (Object) str, (byte) 0));
     }
 
@@ -1851,12 +1851,12 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
         MediaDataController.getInstance(currentAccount).updateAttachMenuBotsInCache();
     }
 
-        public /* synthetic */ void lambda$onClick$14(TLRPC.TL_attachMenuBot tL_attachMenuBot, TLObject tLObject, TLRPC.TL_error tL_error) {
+        public /* synthetic */ void opex_lambda$onClick$14(TLRPC.TL_attachMenuBot tL_attachMenuBot, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new dl5(this, tL_attachMenuBot, (byte) 12));
     }
 
 
-        public /* synthetic */ void lambda$createView$3(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+        public /* synthetic */ void opex_lambda$createView$3(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
         updateAvatarHide();
     }
 

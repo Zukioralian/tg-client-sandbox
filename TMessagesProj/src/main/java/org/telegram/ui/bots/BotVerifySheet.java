@@ -431,7 +431,7 @@ public class BotVerifySheet {
 
 
 
-        public static /* synthetic */ void lambda$openRemoveVerify$6(boolean[] zArr, TLObject tLObject, Utilities.Callback callback) {
+        public static /* synthetic */ void opex_lambda$openRemoveVerify$6(boolean[] zArr, TLObject tLObject, Utilities.Callback callback) {
         zArr[0] = false;
         if (tLObject instanceof TLRPC.TL_boolTrue) {
             callback.run(Boolean.TRUE);
@@ -440,45 +440,45 @@ public class BotVerifySheet {
 
 
 public static void b(org.telegram.ui.Stories.recorder.ButtonWithCounterView p0, org.telegram.tgnet.TLObject p1, org.telegram.ui.ActionBar.BottomSheet p2, org.telegram.messenger.Utilities.Callback p3) {
-        org.telegram.ui.bots.BotVerifySheet.lambda$openSheet$3(p0, p1, p2, p3);
+        org.telegram.ui.bots.BotVerifySheet.opex_lambda$openSheet$3(p0, p1, p2, p3);
     }
 
 
-    public static /* synthetic */ void lambda$openSheet$4(ButtonWithCounterView buttonWithCounterView, BottomSheet bottomSheet, Utilities.Callback callback, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public static /* synthetic */ void opex_lambda$openSheet$4(ButtonWithCounterView buttonWithCounterView, BottomSheet bottomSheet, Utilities.Callback callback, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new l((Object) buttonWithCounterView, (Object) tLObject, (Object) bottomSheet, (Object) callback, (byte) 6));
     }
 
 
-    public static /* synthetic */ void lambda$openSheet$3(ButtonWithCounterView buttonWithCounterView, TLObject tLObject, BottomSheet bottomSheet, Utilities.Callback callback) {
+    public static /* synthetic */ void opex_lambda$openSheet$3(ButtonWithCounterView buttonWithCounterView, TLObject tLObject, BottomSheet bottomSheet, Utilities.Callback callback) {
         buttonWithCounterView.setLoading(false);
         if (tLObject instanceof TLRPC.TL_boolTrue) {
-            bottomSheet.lambda$new$0();
+            bottomSheet.opex_lambda$new$0();
             callback.run(Boolean.FALSE);
         }
     }
 
 
 public static void c(boolean[] p0, org.telegram.messenger.Utilities.Callback p1, org.telegram.tgnet.TLObject p2, org.telegram.tgnet.TLRPC.TL_error p3) {
-        org.telegram.ui.bots.BotVerifySheet.lambda$openRemoveVerify$7(p0, p1, p2, p3);
+        org.telegram.ui.bots.BotVerifySheet.opex_lambda$openRemoveVerify$7(p0, p1, p2, p3);
     }
 
 
-    public static /* synthetic */ void lambda$openRemoveVerify$7(boolean[] zArr, Utilities.Callback callback, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public static /* synthetic */ void opex_lambda$openRemoveVerify$7(boolean[] zArr, Utilities.Callback callback, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new o(zArr, tLObject, callback, (byte) 13));
     }
 
 
 public static boolean d(org.telegram.ui.DialogsActivity p0, int p1, long p2, org.telegram.tgnet.tl.TL_bots.BotVerifierSettings p3, org.telegram.ui.DialogsActivity p4, java.util.ArrayList p5, java.lang.CharSequence p6, boolean p7, boolean p8, int p9, int p10, org.telegram.ui.TopicsFragment p11) {
-        return org.telegram.ui.bots.BotVerifySheet.lambda$openVerify$1(p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11);
+        return org.telegram.ui.bots.BotVerifySheet.opex_lambda$openVerify$1(p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11);
     }
 
 
-    public static /* synthetic */ boolean lambda$openVerify$1(DialogsActivity dialogsActivity, int i, long j, TL_bots.BotVerifierSettings botVerifierSettings, DialogsActivity dialogsActivity2, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i2, int i3, TopicsFragment topicsFragment) {
+    public static /* synthetic */ boolean opex_lambda$openVerify$1(DialogsActivity dialogsActivity, int i, long j, TL_bots.BotVerifierSettings botVerifierSettings, DialogsActivity dialogsActivity2, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i2, int i3, TopicsFragment topicsFragment) {
         if (arrayList.isEmpty()) {
             return false;
         }
         long j2 = ((MessagesStorage.TopicKey) arrayList.get(0)).dialogId;
-        openSheet(dialogsActivity.getContext(), i, j, j2, botVerifierSettings, bool -> lambda$openVerify$0(topicsFragment, dialogsActivity, j2, i, bool));
+        openSheet(dialogsActivity.getContext(), i, j, j2, botVerifierSettings, bool -> opex_lambda$openVerify$0(topicsFragment, dialogsActivity, j2, i, bool));
         return true;
     }
 
@@ -486,7 +486,7 @@ public static boolean d(org.telegram.ui.DialogsActivity p0, int p1, long p2, org
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$openVerify$0(TopicsFragment topicsFragment, DialogsActivity dialogsActivity, long j, int i, Boolean bool) {
+    public static /* synthetic */ void opex_lambda$openVerify$0(TopicsFragment topicsFragment, DialogsActivity dialogsActivity, long j, int i, Boolean bool) {
         TLObject chat;
         String str;
         if (topicsFragment != null) {

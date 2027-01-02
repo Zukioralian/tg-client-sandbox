@@ -193,7 +193,7 @@ public final /* synthetic */ class b01 implements Runnable {
         Object obj2 = this.d;
         switch (b) {
             case 0:
-                ConnectionsManager.lambda$onIntegrityCheckClassic$28(i2, (String) obj2, (String) obj, i);
+                ConnectionsManager.opex_lambda$onIntegrityCheckClassic$28(i2, (String) obj2, (String) obj, i);
                 break;
             case 1:
                 xr1 xr1Var = ((sr1) obj2).a;
@@ -209,7 +209,7 @@ public final /* synthetic */ class b01 implements Runnable {
                 ((View) obj).setLayoutParams(layoutParams);
                 break;
             case 3:
-                ((MessagesController) obj2).lambda$getDifference$368((TLRPC.updates_Difference) obj, i2, i);
+                ((MessagesController) obj2).opex_lambda$getDifference$368((TLRPC.updates_Difference) obj, i2, i);
                 break;
             case 4:
                 MessagesController.DialogPhotos.d((MessagesController.DialogPhotos) obj2, (TLRPC.photos_Photos) obj, i2, i);
@@ -218,7 +218,7 @@ public final /* synthetic */ class b01 implements Runnable {
                 MessagesController.DialogPhotos.b((MessagesController.DialogPhotos) obj2, (TLRPC.messages_Messages) obj, i2, i);
                 break;
             case 6:
-                ((MessagesStorage) obj2).lambda$saveSecretParams$13(i2, i, (byte[]) obj);
+                ((MessagesStorage) obj2).opex_lambda$saveSecretParams$13(i2, i, (byte[]) obj);
                 break;
             case 7:
                 NotificationCenter.e((NotificationCenter) obj2, i2, (Object[]) obj, i);

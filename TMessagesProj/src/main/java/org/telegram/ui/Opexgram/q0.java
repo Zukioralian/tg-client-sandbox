@@ -45,7 +45,7 @@ public final /* synthetic */ class q0 implements View.OnClickListener {
         Object obj = this.b;
         switch (b) {
             case 0:
-                ((AboutLinkCell) obj).lambda$new$0(view);
+                ((AboutLinkCell) obj).opex_lambda$new$0(view);
                 break;
             case 1:
                 ((a4) obj).run();
@@ -66,22 +66,22 @@ public final /* synthetic */ class q0 implements View.OnClickListener {
                 AdminLogFilterAlert2.n0((AdminLogFilterAlert2) obj, view);
                 break;
             case 7:
-                ((AlertDialogDecor) obj).lambda$show$1(view);
+                ((AlertDialogDecor) obj).opex_lambda$show$1(view);
                 break;
             case 8:
                 AlertsCreator.R3((AtomicBoolean) obj, view);
                 break;
             case 9:
-                ((ArchivedStickerSetCell) obj).lambda$new$0(view);
+                ((ArchivedStickerSetCell) obj).opex_lambda$new$0(view);
                 break;
             case 10:
-                ((ArticleViewer.PageLayout) obj).lambda$createErrorContainer$5(view);
+                ((ArticleViewer.PageLayout) obj).opex_lambda$createErrorContainer$5(view);
                 break;
             case 11:
                 AuctionWearingSheet.u0((AuctionWearingSheet) obj, view);
                 break;
             case 12:
-                ((AutoDeleteMessagesActivity) obj).lambda$updateItems$2(view);
+                ((AutoDeleteMessagesActivity) obj).opex_lambda$updateItems$2(view);
                 break;
             case PushListenerController.PUSH_TYPE_HUAWEI /* 13 */:
                 AvatarConstructorFragment.k((AvatarConstructorFragment) obj, view);
@@ -99,7 +99,7 @@ public final /* synthetic */ class q0 implements View.OnClickListener {
                 Bulletin.UndoButton.a((Bulletin.UndoButton) obj, view);
                 break;
             case 18:
-                ((BusinessBotButton) obj).lambda$new$0(view);
+                ((BusinessBotButton) obj).opex_lambda$new$0(view);
                 break;
             case 19:
                 BusinessLinksActivity.BusinessLinkView.a((BusinessLinksActivity.BusinessLinkView) obj, view);
@@ -120,7 +120,7 @@ public final /* synthetic */ class q0 implements View.OnClickListener {
                 ChannelAffiliateProgramsFragment.x((l) obj, view);
                 break;
             case 25:
-                ((ChannelColorActivity) obj).lambda$createView$5(view);
+                ((ChannelColorActivity) obj).opex_lambda$createView$5(view);
                 break;
             case 26:
                 ChatActivityEnterView.r0((pj0) obj, view);

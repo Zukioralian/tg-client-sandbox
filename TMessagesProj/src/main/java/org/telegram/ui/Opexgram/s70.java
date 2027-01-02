@@ -34,37 +34,37 @@ public final /* synthetic */ class s70 implements RequestDelegate {
         Object obj = this.c;
         switch (b) {
             case 0:
-                ((CallLogActivity) obj).lambda$deleteAllMessages$11(z, tLObject, tL_error);
+                ((CallLogActivity) obj).opex_lambda$deleteAllMessages$11(z, tLObject, tL_error);
                 break;
             case 1:
-                ((ChatEditActivity) obj).lambda$createView$18(z, tLObject, tL_error);
+                ((ChatEditActivity) obj).opex_lambda$createView$18(z, tLObject, tL_error);
                 break;
             case 2:
-                ((ChatEditTypeActivity) obj).lambda$generateLink$26(z, tLObject, tL_error);
+                ((ChatEditTypeActivity) obj).opex_lambda$generateLink$26(z, tLObject, tL_error);
                 break;
             case 3:
-                ((GroupInviteActivity) obj).lambda$generateLink$3(z, tLObject, tL_error);
+                ((GroupInviteActivity) obj).opex_lambda$generateLink$3(z, tLObject, tL_error);
                 break;
             case 4:
-                ((MessagesController) obj).lambda$updateTimerProc$167(z, tLObject, tL_error);
+                ((MessagesController) obj).opex_lambda$updateTimerProc$167(z, tLObject, tL_error);
                 break;
             case 5:
-                ((PaymentFormActivity) obj).lambda$sendSavePassword$44(z, tLObject, tL_error);
+                ((PaymentFormActivity) obj).opex_lambda$sendSavePassword$44(z, tLObject, tL_error);
                 break;
             case 6:
-                ((PermanentLinkBottomSheet) obj).lambda$generateLink$4(z, tLObject, tL_error);
+                ((PermanentLinkBottomSheet) obj).opex_lambda$generateLink$4(z, tLObject, tL_error);
                 break;
             case 7:
-                ((PhotoPickerActivity) obj).lambda$searchBotUser$11(z, tLObject, tL_error);
+                ((PhotoPickerActivity) obj).opex_lambda$searchBotUser$11(z, tLObject, tL_error);
                 break;
             case 8:
-                ((TwoStepVerificationSetupActivity) obj).lambda$setNewPassword$46(z, tLObject, tL_error);
+                ((TwoStepVerificationSetupActivity) obj).opex_lambda$setNewPassword$46(z, tLObject, tL_error);
                 break;
             case 9:
-                ((VoIPService) obj).lambda$acknowledgeCall$13(z, tLObject, tL_error);
+                ((VoIPService) obj).opex_lambda$acknowledgeCall$13(z, tLObject, tL_error);
                 break;
             default:
-                ((WallpapersListActivity) obj).lambda$loadWallpapers$7(z, tLObject, tL_error);
+                ((WallpapersListActivity) obj).opex_lambda$loadWallpapers$7(z, tLObject, tL_error);
                 break;
         }
     }

@@ -1250,7 +1250,7 @@ public class BlurringShader {
     }
 
 
-    public /* synthetic */ void lambda$new$0() {
+    public /* synthetic */ void opex_lambda$new$0() {
         BlurManager blurManager = this.currentManager;
         if (blurManager != null) {
             blurManager.invalidate();

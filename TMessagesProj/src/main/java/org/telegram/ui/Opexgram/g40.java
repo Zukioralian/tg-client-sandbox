@@ -56,7 +56,7 @@ public final /* synthetic */ class g40 implements Runnable {
         Object obj3 = this.c;
         switch (b) {
             case 0:
-                ((BroadcastNetwork) obj3).lambda$requestLiveEdge$1((ArrayList) obj2, (BroadcastController.LiveEdgeCallback) obj, j);
+                ((BroadcastNetwork) obj3).opex_lambda$requestLiveEdge$1((ArrayList) obj2, (BroadcastController.LiveEdgeCallback) obj, j);
                 break;
             case 1:
                 CameraController.i((CameraController) obj3, (File) obj2, (Bitmap) obj, j);
@@ -65,7 +65,7 @@ public final /* synthetic */ class g40 implements Runnable {
                 ChatAttachAlert.C0((ChatAttachAlert) obj3, j, (ChatActivity) obj2, (Theme.ResourcesProvider) obj);
                 break;
             case 3:
-                ((ChatMessagesMetadataController) obj3).lambda$loadStoriesForMessages$1((MessageObject) obj2, j, (TL_stories.StoryItem) obj);
+                ((ChatMessagesMetadataController) obj3).opex_lambda$loadStoriesForMessages$1((MessageObject) obj2, j, (TL_stories.StoryItem) obj);
                 break;
             case 4:
                 DialogsActivity.l2((DialogsActivity) obj3, (MessagesController.DialogFilter) obj2, (TLRPC.Dialog) obj, j);
@@ -84,49 +84,49 @@ public final /* synthetic */ class g40 implements Runnable {
                 GroupCallActivity.S0((GroupCallActivity) obj3, j, (AlertDialog[]) obj2, (TLRPC.User) obj);
                 break;
             case 9:
-                ((MediaDataController) obj3).lambda$loadReplyMessagesForMessages$170((Timer.Task) obj, j, (ArrayList) obj2);
+                ((MediaDataController) obj3).opex_lambda$loadReplyMessagesForMessages$170((Timer.Task) obj, j, (ArrayList) obj2);
                 break;
             case 10:
-                ((MessagesController) obj3).lambda$checkChatInviter$392(j, (ArrayList) obj2, (TLRPC.TL_channels_channelParticipant) obj);
+                ((MessagesController) obj3).opex_lambda$checkChatInviter$392(j, (ArrayList) obj2, (TLRPC.TL_channels_channelParticipant) obj);
                 break;
             case 11:
-                ((MessagesController) obj3).lambda$addUserToChat$315((Utilities.Callback) obj2, (TLRPC.TL_messages_invitedUsers) obj, j);
+                ((MessagesController) obj3).opex_lambda$addUserToChat$315((Utilities.Callback) obj2, (TLRPC.TL_messages_invitedUsers) obj, j);
                 break;
             case 12:
-                ((MessagesController) obj3).lambda$updateChannelUserName$305(j, (String) obj2, (Runnable) obj);
+                ((MessagesController) obj3).opex_lambda$updateChannelUserName$305(j, (String) obj2, (Runnable) obj);
                 break;
             case 13:
-                ((MessagesController) obj3).lambda$checkPromoInfoInternal$178((TLRPC.TL_help_promoData) obj2, (TLRPC.TL_messages_peerDialogs) obj, j);
+                ((MessagesController) obj3).opex_lambda$checkPromoInfoInternal$178((TLRPC.TL_help_promoData) obj2, (TLRPC.TL_messages_peerDialogs) obj, j);
                 break;
             case Maneuver.TYPE_ON_RAMP_SLIGHT_RIGHT /* 14 */:
-                ((MessagesController) obj3).lambda$reloadMessages$80(j, (ArrayList) obj2, (ArrayList) obj);
+                ((MessagesController) obj3).opex_lambda$reloadMessages$80(j, (ArrayList) obj2, (ArrayList) obj);
                 break;
             case Maneuver.TYPE_ON_RAMP_NORMAL_LEFT /* 15 */:
-                ((MessagesStorage) obj3).lambda$loadPendingTasks$20((TLRPC.TL_dialog) obj2, (TLRPC.InputPeer) obj, j);
+                ((MessagesStorage) obj3).opex_lambda$loadPendingTasks$20((TLRPC.TL_dialog) obj2, (TLRPC.InputPeer) obj, j);
                 break;
             case 16:
-                ((MessagesStorage) obj3).lambda$onReactionsUpdate$124((TLRPC.TL_messageReactions) obj2, (TLRPC.TL_messageReactions) obj, j);
+                ((MessagesStorage) obj3).opex_lambda$onReactionsUpdate$124((TLRPC.TL_messageReactions) obj2, (TLRPC.TL_messageReactions) obj, j);
                 break;
             case Maneuver.TYPE_ON_RAMP_SHARP_LEFT /* 17 */:
-                ((MessagesStorage) obj3).lambda$getUserSync$281((TLRPC.User[]) obj2, j, (CountDownLatch) obj);
+                ((MessagesStorage) obj3).opex_lambda$getUserSync$281((TLRPC.User[]) obj2, j, (CountDownLatch) obj);
                 break;
             case Maneuver.TYPE_ON_RAMP_SHARP_RIGHT /* 18 */:
-                ((MessagesStorage) obj3).lambda$deleteUserChatHistory$102((ArrayList) obj2, j, (ArrayList) obj);
+                ((MessagesStorage) obj3).opex_lambda$deleteUserChatHistory$102((ArrayList) obj2, j, (ArrayList) obj);
                 break;
             case Maneuver.TYPE_ON_RAMP_U_TURN_LEFT /* 19 */:
-                ((MessagesStorage) obj3).lambda$containsLocalDialog$200(j, (Boolean[]) obj2, (CountDownLatch) obj);
+                ((MessagesStorage) obj3).opex_lambda$containsLocalDialog$200(j, (Boolean[]) obj2, (CountDownLatch) obj);
                 break;
             case 20:
-                ((MessagesStorage) obj3).lambda$getChannelPtsSync$280(j, (Integer[]) obj2, (CountDownLatch) obj);
+                ((MessagesStorage) obj3).opex_lambda$getChannelPtsSync$280(j, (Integer[]) obj2, (CountDownLatch) obj);
                 break;
             case 21:
-                ((MessagesStorage) obj3).lambda$getChatSync$282((TLRPC.Chat[]) obj2, j, (CountDownLatch) obj);
+                ((MessagesStorage) obj3).opex_lambda$getChatSync$282((TLRPC.Chat[]) obj2, j, (CountDownLatch) obj);
                 break;
             case 22:
-                ((MessagesStorage) obj3).lambda$getEncryptedChat$198(j, (ArrayList) obj2, (CountDownLatch) obj);
+                ((MessagesStorage) obj3).opex_lambda$getEncryptedChat$198(j, (ArrayList) obj2, (CountDownLatch) obj);
                 break;
             case 23:
-                ((MessagesStorage) obj3).lambda$updateMessagePollResults$118(j, (TLRPC.Poll) obj2, (TLRPC.PollResults) obj);
+                ((MessagesStorage) obj3).opex_lambda$updateMessagePollResults$118(j, (TLRPC.Poll) obj2, (TLRPC.PollResults) obj);
                 break;
             case Maneuver.TYPE_OFF_RAMP_NORMAL_RIGHT /* 24 */:
                 ((od4) obj3).h(j, (TLObject) obj, (TLRPC.TL_error) obj2);
@@ -141,10 +141,10 @@ public final /* synthetic */ class g40 implements Runnable {
                 QuickRepliesController.a((QuickRepliesController) obj3, (MessagesStorage) obj2, (QuickRepliesController.QuickReply) obj, j);
                 break;
             case Maneuver.TYPE_MERGE_RIGHT /* 28 */:
-                ((SavedMessagesController) obj3).lambda$updateDialogsLastMessage$9((MessagesStorage) obj, (ArrayList) obj2, j);
+                ((SavedMessagesController) obj3).opex_lambda$updateDialogsLastMessage$9((MessagesStorage) obj, (ArrayList) obj2, j);
                 break;
             default:
-                ((SavedMessagesController) obj3).lambda$loadCache$7((MessagesStorage) obj2, j, (Runnable) obj);
+                ((SavedMessagesController) obj3).opex_lambda$loadCache$7((MessagesStorage) obj2, j, (Runnable) obj);
                 break;
         }
     }

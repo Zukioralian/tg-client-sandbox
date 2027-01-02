@@ -218,7 +218,7 @@ public class ChannelMembershipMenu implements MenuOverlayHost {
     }
 
 
-        public /* synthetic */ void lambda$add$0(Runnable runnable, View view) {
+        public /* synthetic */ void opex_lambda$add$0(Runnable runnable, View view) {
         if (this.overlay.isOpened()) {
             this.pendingAction = runnable;
             this.overlay.close(true);
@@ -226,7 +226,7 @@ public class ChannelMembershipMenu implements MenuOverlayHost {
     }
 
 
-    public /* synthetic */ void lambda$show$1() {
+    public /* synthetic */ void opex_lambda$show$1() {
         Runnable runnable = this.pendingAction;
         this.pendingAction = null;
         if (runnable != null) {

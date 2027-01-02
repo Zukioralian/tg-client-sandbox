@@ -73,7 +73,7 @@ public final class ww3 implements xs1 {
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:6:0x0018, code lost:
-    
+
         if (r9.g() > (r2 - 4)) goto L11;
      */
     /*
@@ -186,15 +186,15 @@ public final class ww3 implements xs1 {
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:13:0x0074, code lost:
-    
+
         if (r3 != 1231971951) goto L21;
      */
     /* JADX WARN: Code restructure failed: missing block: B:27:0x034e, code lost:
-    
+
         if (mz4.a.apply(r9) == false) goto L141;
      */
     /* JADX WARN: Code restructure failed: missing block: B:38:0x0385, code lost:
-    
+
         if (((ie6) r10).a.equals("TLEN") == false) goto L154;
      */
     /* JADX WARN: Removed duplicated region for block: B:11:0x006b  */
@@ -238,17 +238,17 @@ public final class ww3 implements xs1 {
         int i5;
         int m;
         long[] jArr;
-        int i6;
-        int i7;
-        yw3 yw3Var;
-        int i8;
+        int i6 = 0;
+        int i7 = 0;
+        yw3 yw3Var = null;
+        int i8 = 0;
         pm5 g01Var;
         long j6;
         tu3 tu3Var;
         pm5 pm5Var;
         boolean z;
-        pm5 pm5Var2;
-        pm5 g01Var2;
+        pm5 pm5Var2 = null;
+        pm5 g01Var2 = null;
         tu3 tu3Var2;
         su3 su3Var;
         su3 su3Var2;

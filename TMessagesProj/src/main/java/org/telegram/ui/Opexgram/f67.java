@@ -43,8 +43,11 @@ public final /* synthetic */ class f67 {
     }
 
     public static /* synthetic */ void n(String str) {
+        try {
         throw new nd8(str);
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
 
     public static /* synthetic */ void f(int i, Object obj) {

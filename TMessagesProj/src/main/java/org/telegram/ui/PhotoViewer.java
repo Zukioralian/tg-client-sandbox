@@ -11394,7 +11394,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
     }
 
 
-    public /* synthetic */ void lambda$showAlertDialog$108(DialogInterface dialogInterface) {
+    public /* synthetic */ void opex_lambda$showAlertDialog$108(DialogInterface dialogInterface) {
         this.visibleDialog = null;
     }
     private static final int thumbSize = 512;
@@ -24512,17 +24512,17 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
 
 
 
-    public /* synthetic */ void lambda$sendPressed$92() {
+    public /* synthetic */ void opex_lambda$sendPressed$92() {
         closePhoto(true, false);
     }
 
 
-    public /* synthetic */ void lambda$showCaptionLimitBulletin$87() {
+    public /* synthetic */ void opex_lambda$showCaptionLimitBulletin$87() {
         this.limitBulletin = null;
     }
 
 
-    public /* synthetic */ void lambda$openPhoto$148() {
+    public /* synthetic */ void opex_lambda$openPhoto$148() {
         Activity activity = this.parentActivity;
         if (activity instanceof LaunchActivity) {
             ((LaunchActivity) activity).onBackPressed();
@@ -24532,13 +24532,13 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
     }
 
 
-    public /* synthetic */ void lambda$new$172() {
+    public /* synthetic */ void opex_lambda$new$172() {
         this.pipVideoRectUpdateScheduled = false;
         invalidatePipSession();
     }
 
 
-    public /* synthetic */ void lambda$showCaptionLimitBulletin$86() {
+    public /* synthetic */ void opex_lambda$showCaptionLimitBulletin$86() {
         closePhoto(false, false);
         ChatAttachAlert chatAttachAlert = this.parentAlert;
         if (chatAttachAlert != null) {
@@ -24551,33 +24551,33 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
     }
 
 
-        public /* synthetic */ void lambda$setParentActivity$65() {
-        lambda$showScheduleDatePickerDialog$89(false, 0, 0);
+        public /* synthetic */ void opex_lambda$setParentActivity$65() {
+        opex_lambda$showScheduleDatePickerDialog$89(false, 0, 0);
     }
 
 
-        public /* synthetic */ void lambda$setParentActivity$63() {
+        public /* synthetic */ void opex_lambda$setParentActivity$63() {
         sendPressed(true, 0, 0, false, true, false);
     }
 
 
-            public /* synthetic */ void lambda$new$0(Utilities.Callback2 callback2, ClickableSpan clickableSpan) {
+            public /* synthetic */ void opex_lambda$new$0(Utilities.Callback2 callback2, ClickableSpan clickableSpan) {
             callback2.run(clickableSpan, this);
         }
 
 
-        public /* synthetic */ void lambda$setParentActivity$31() {
+        public /* synthetic */ void opex_lambda$setParentActivity$31() {
         this.coverEditor.button.setLoading(false);
         switchToEditMode(0);
     }
 
 
-        public /* synthetic */ void lambda$setParentActivity$76() {
+        public /* synthetic */ void opex_lambda$setParentActivity$76() {
         this.cropTransform.setViewTransform(this.previousHasTransform, this.previousCropPx, this.previousCropPy, this.previousCropRotation, this.previousCropOrientation, this.previousCropScale, scale1(), scale1(), this.previousCropPw, this.previousCropPh, 0.0f, 0.0f, this.previousCropMirrored);
         switchToEditMode(0);
     }
 
-        public l77 lambda$setParentActivity$7(View view, l77 l77Var) {
+        public l77 opex_lambda$setParentActivity$7(View view, l77 l77Var) {
         Rect rect = new Rect(this.insets);
         ml2 defaultWindowInsets = AndroidUtilities.getDefaultWindowInsets(l77Var, false);
         int i = l77Var.a.f(647).d;
@@ -24620,28 +24620,28 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
     }
 
 
-        public /* synthetic */ void lambda$onDraw$160() {
+        public /* synthetic */ void opex_lambda$onDraw$160() {
         switchToNextIndex(1, false);
     }
 
 
-        public /* synthetic */ void lambda$onDraw$161() {
+        public /* synthetic */ void opex_lambda$onDraw$161() {
         switchToNextIndex(-1, false);
     }
 
 
-        public /* synthetic */ void lambda$closePaintMode$128() {
+        public /* synthetic */ void opex_lambda$closePaintMode$128() {
         switchToEditMode(0);
     }
 
 
-        public /* synthetic */ void lambda$setParentActivity$24() {
+        public /* synthetic */ void opex_lambda$setParentActivity$24() {
         this.coverEditor.button.setLoading(false);
         switchToEditMode(0);
     }
 
 
-        public /* synthetic */ void lambda$setParentActivity$81(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
+        public /* synthetic */ void opex_lambda$setParentActivity$81(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
         PhotoViewerProvider photoViewerProvider;
         int i;
         Bitmap bitmap;
@@ -24672,12 +24672,12 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
     }
 
 
-        public /* synthetic */ void lambda$switchToEditMode$118(AlertDialog alertDialog, int i) {
+        public /* synthetic */ void opex_lambda$switchToEditMode$118(AlertDialog alertDialog, int i) {
         switchToEditMode(0);
     }
 
 
-        public /* synthetic */ void lambda$setImageIndex$141() {
+        public /* synthetic */ void opex_lambda$setImageIndex$141() {
         if (!this.ads.isPopupShown()) {
             VideoPlayer videoPlayer = this.videoPlayer;
             if (videoPlayer == null || !this.ads.videoWasPlaying) {
@@ -24696,23 +24696,23 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
     }
 
 
-        public /* synthetic */ void lambda$new$0() {
+        public /* synthetic */ void opex_lambda$new$0() {
         toggleMiniProgressInternal(true);
     }
 
-    public /* synthetic */ void lambda$new$5() {
+    public /* synthetic */ void opex_lambda$new$5() {
         if (this.isVisible && this.animationInProgress == 0) {
             updateContainerFlags(this.isActionBarVisible);
         }
     }
 
 
-        public /* synthetic */ void lambda$setParentActivity$66() {
+        public /* synthetic */ void opex_lambda$setParentActivity$66() {
         closePhoto(false, false);
     }
 
 
-        public /* synthetic */ void lambda$switchToPip$99(Bitmap bitmap, boolean[] zArr, Runnable runnable) {
+        public /* synthetic */ void opex_lambda$switchToPip$99(Bitmap bitmap, boolean[] zArr, Runnable runnable) {
         ImageView imageView = this.textureImageView;
         if (imageView != null) {
             imageView.setImageBitmap(bitmap);
@@ -24730,34 +24730,34 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
     }
 
 
-        public /* synthetic */ void lambda$createPaintView$124() {
+        public /* synthetic */ void opex_lambda$createPaintView$124() {
         this.paintingOverlay.hideBitmap();
     }
 
 
-        public /* synthetic */ void lambda$completePipExpand$176() {
+        public /* synthetic */ void opex_lambda$completePipExpand$176() {
         if (this.waitingForFirstTextureUpload == 2) {
             checkChangedTextureView(false);
         }
     }
 
 
-        public /* synthetic */ void lambda$setParentActivity$23() {
+        public /* synthetic */ void opex_lambda$setParentActivity$23() {
         switchToEditMode(0);
     }
 
 
-        public void lambda$showScheduleDatePickerDialog$89(boolean z, int i, int i2) {
+        public void opex_lambda$showScheduleDatePickerDialog$89(boolean z, int i, int i2) {
         sendPressed(z, i, i2, false, false, false);
     }
 
 
-        public /* synthetic */ void lambda$setParentActivity$79() {
+        public /* synthetic */ void opex_lambda$setParentActivity$79() {
         this.photoCropView.reset(true);
     }
 
 
-        public /* synthetic */ void lambda$openAdsMenu$163(ItemOptions itemOptions, View view) {
+        public /* synthetic */ void opex_lambda$openAdsMenu$163(ItemOptions itemOptions, View view) {
         if (this.currentMessageObject == null) {
             return;
         }
@@ -24770,13 +24770,13 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
     }
 
 
-        public /* synthetic */ void lambda$setParentActivity$32() {
+        public /* synthetic */ void opex_lambda$setParentActivity$32() {
         this.coverEditor.button.setLoading(false);
         switchToEditMode(0);
     }
 
 
-        public /* synthetic */ void lambda$setParentActivity$34(MediaController.PhotoEntry photoEntry, MediaController.PhotoEntry photoEntry2, String str) {
+        public /* synthetic */ void opex_lambda$setParentActivity$34(MediaController.PhotoEntry photoEntry, MediaController.PhotoEntry photoEntry2, String str) {
         Bitmap decodeFile = BitmapFactory.decodeFile(photoEntry.path);
         if (decodeFile == null) {
             AndroidUtilities.runOnUIThread(new lv4(this, (byte) 10));
@@ -24820,30 +24820,30 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
     }
 
 
-        public /* synthetic */ void lambda$createPaintView$125() {
+        public /* synthetic */ void opex_lambda$createPaintView$125() {
         this.savedState = null;
         applyCurrentEditMode();
         switchToEditMode(0);
     }
 
 
-        public /* synthetic */ void lambda$setParentActivity$25() {
+        public /* synthetic */ void opex_lambda$setParentActivity$25() {
         this.coverEditor.button.setLoading(false);
         switchToEditMode(0);
     }
 
 
-        public /* synthetic */ void lambda$setParentActivity$64() {
-        lambda$showScheduleDatePickerDialog$89(true, 0, 0);
+        public /* synthetic */ void opex_lambda$setParentActivity$64() {
+        opex_lambda$showScheduleDatePickerDialog$89(true, 0, 0);
     }
 
 
-        public /* synthetic */ void lambda$completePipExpand$175() {
+        public /* synthetic */ void opex_lambda$completePipExpand$175() {
         checkChangedTextureView(false);
     }
 
 
-        public /* synthetic */ void lambda$setParentActivity$33(MediaController.PhotoEntry photoEntry, String str, Bitmap bitmap) {
+        public /* synthetic */ void opex_lambda$setParentActivity$33(MediaController.PhotoEntry photoEntry, String str, Bitmap bitmap) {
         if (photoEntry.coverPath != null) {
             try {
                 new File(photoEntry.coverPath).delete();
@@ -24926,7 +24926,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
     }
 
 
-        public /* synthetic */ void lambda$checkChangedTextureView$4(View view, ValueAnimator valueAnimator) {
+        public /* synthetic */ void opex_lambda$checkChangedTextureView$4(View view, ValueAnimator valueAnimator) {
         this.inlineOutAnimationProgress = ((Float) valueAnimator.getAnimatedValue()).floatValue();
         view.invalidateOutline();
         ImageView imageView = this.textureImageView;
@@ -24940,7 +24940,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
     }
 
 
-        public /* synthetic */ void lambda$setParentActivity$74(Activity activity, View view) {
+        public /* synthetic */ void opex_lambda$setParentActivity$74(Activity activity, View view) {
         if (isCaptionOpen() || this.muteVideo) {
             return;
         }
@@ -24974,22 +24974,22 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
     }
 
 
-        public /* synthetic */ void lambda$setParentActivity$53() {
+        public /* synthetic */ void opex_lambda$setParentActivity$53() {
         this.stickerMakerView.isThanosInProgress = false;
     }
 
-    public static void lambda$showPhotoQualityHint$178(View view) {
+    public static void opex_lambda$showPhotoQualityHint$178(View view) {
         AndroidUtilities.removeFromParent(view);
     }
 
 
 
-        public /* synthetic */ void lambda$openAdsMenu$169(Theme.ResourcesProvider resourcesProvider) {
+        public /* synthetic */ void opex_lambda$openAdsMenu$169(Theme.ResourcesProvider resourcesProvider) {
         RevenueSharingAdsInfoBottomSheet.showAlert(this.activityContext, this.parentFragment, false, resourcesProvider);
     }
 
 
-        public static /* synthetic */ void lambda$switchToPip$97(AnimatedFileDrawable animatedFileDrawable, Bitmap bitmap) {
+        public static /* synthetic */ void opex_lambda$switchToPip$97(AnimatedFileDrawable animatedFileDrawable, Bitmap bitmap) {
         if (animatedFileDrawable == null) {
             return;
         }
@@ -24998,13 +24998,13 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
     }
 
 
-        public /* synthetic */ void lambda$closePhoto$149(MaskPaintView maskPaintView) {
+        public /* synthetic */ void opex_lambda$closePhoto$149(MaskPaintView maskPaintView) {
         maskPaintView.shutdown();
         this.containerView.removeView(this.maskPaintView);
     }
 
 
-        public /* synthetic */ void lambda$showShareAlert$93(ShareAlert shareAlert) {
+        public /* synthetic */ void opex_lambda$showShareAlert$93(ShareAlert shareAlert) {
         if (shareAlert == null || shareAlert.getWindow() == null) {
             return;
         }
@@ -25018,18 +25018,18 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
 
 
 public static void Y1(org.telegram.ui.PhotoViewer p0, org.telegram.messenger.ImageReceiver.BitmapHolder p1, int p2, java.lang.String p3) {
-        p0.lambda$detectFaces$113(p1, p2, p3);
+        p0.opex_lambda$detectFaces$113(p1, p2, p3);
     }
 
 
-    public void lambda$detectFaces$111(String str, boolean z) {
+    public void opex_lambda$detectFaces$111(String str, boolean z) {
         if (str.equals(this.centerImage.getImageKey())) {
             this.currentImageHasFace = z ? 1 : 0;
             this.currentImageFaceKey = str;
         }
     }
 
-    public void lambda$detectFaces$113(ImageReceiver.BitmapHolder bitmapHolder, int i, String str) {
+    public void opex_lambda$detectFaces$113(ImageReceiver.BitmapHolder bitmapHolder, int i, String str) {
         x41 x41Var = null;
         try {
             try {
@@ -25048,7 +25048,7 @@ public static void Y1(org.telegram.ui.PhotoViewer p0, org.telegram.messenger.Ima
                     lsVar.a = width;
                     lsVar.b = height;
                     lsVar.c = i;
-                    AndroidUtilities.runOnUIThread(() -> lambda$detectFaces$111(str, a.g(diVar).size() != 0));
+                    AndroidUtilities.runOnUIThread(() -> opex_lambda$detectFaces$111(str, a.g(diVar).size() != 0));
                 } else {
                     if (BuildVars.LOGS_ENABLED) {
                         FileLog.e("face detection is not operational");
@@ -25072,29 +25072,29 @@ public static void Y1(org.telegram.ui.PhotoViewer p0, org.telegram.messenger.Ima
 
 
 public static void I0(org.telegram.ui.ActionBar.AlertDialog p0, int p1) {
-        org.telegram.ui.PhotoViewer.lambda$sendPressed$90(p0, p1);
+        org.telegram.ui.PhotoViewer.opex_lambda$sendPressed$90(p0, p1);
     }
 
 
-    public static /* synthetic */ void lambda$sendPressed$90(AlertDialog alertDialog, int i) {
+    public static /* synthetic */ void opex_lambda$sendPressed$90(AlertDialog alertDialog, int i) {
     }
 
 
 public static void o() {
-        org.telegram.ui.PhotoViewer.lambda$setParentActivity$55();
+        org.telegram.ui.PhotoViewer.opex_lambda$setParentActivity$55();
     }
 
 
-    public static /* synthetic */ void lambda$setParentActivity$55() {
+    public static /* synthetic */ void opex_lambda$setParentActivity$55() {
     }
 
 
 public static void C2(org.telegram.ui.PhotoViewer p0, android.graphics.Bitmap p1, org.telegram.ui.Opexgram.lv4 p2) {
-        p0.lambda$setParentActivity$54(p1, p2);
+        p0.opex_lambda$setParentActivity$54(p1, p2);
     }
 
 
-    public /* synthetic */ void lambda$setParentActivity$54(Bitmap bitmap, Runnable runnable) {
+    public /* synthetic */ void opex_lambda$setParentActivity$54(Bitmap bitmap, Runnable runnable) {
         this.centerImage.setImageBitmap(bitmap);
         this.cutOutBtn.setUndoCutState(true);
         showStickerMode(true, true);
@@ -25103,7 +25103,7 @@ public static void C2(org.telegram.ui.PhotoViewer p0, android.graphics.Bitmap p1
     }
 
 
-    public boolean lambda$setParentActivity$67(android.view.View r24) {
+    public boolean opex_lambda$setParentActivity$67(android.view.View r24) {
         /*
             Method dump skipped, instructions count: 604
             To view this dump add '--comments-level debug' option
@@ -25113,11 +25113,11 @@ public static void C2(org.telegram.ui.PhotoViewer p0, android.graphics.Bitmap p1
 
 
 public static void s0(org.telegram.ui.PhotoViewer p0, boolean p1) {
-        p0.lambda$updateResetButtonVisibility$110(p1);
+        p0.opex_lambda$updateResetButtonVisibility$110(p1);
     }
 
 
-    public /* synthetic */ void lambda$updateResetButtonVisibility$110(boolean z) {
+    public /* synthetic */ void opex_lambda$updateResetButtonVisibility$110(boolean z) {
         if (z) {
             return;
         }
@@ -25170,10 +25170,10 @@ public static void s0(org.telegram.ui.PhotoViewer p0, boolean p1) {
         animatorSet.start();
     }
 
-    public static void lambda$completeEmbedPipExpand$173(SurfaceTexture surfaceTexture) {
+    public static void opex_lambda$completeEmbedPipExpand$173(SurfaceTexture surfaceTexture) {
     }
 
-    public void lambda$setParentActivity$56(boolean hasFilters, MediaController.MediaEditState editState, StickerMakerView.SegmentedObject segmentedObject) {
+    public void opex_lambda$setParentActivity$56(boolean hasFilters, MediaController.MediaEditState editState, StickerMakerView.SegmentedObject segmentedObject) {
         if (!this.stickerMakerView.hasSegmentedBitmap()) {
             this.cutOutBtn.setCutOutState(true);
             showEditStickerMode(false, true);
@@ -25261,7 +25261,7 @@ public static void s0(org.telegram.ui.PhotoViewer p0, boolean p1) {
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$setParentActivity$50(Bitmap bitmap) {
+    public /* synthetic */ void opex_lambda$setParentActivity$50(Bitmap bitmap) {
         this.centerImage.setImageBitmap(bitmap);
         this.cutOutBtn.setUndoCutState(true);
         showStickerMode(true, true);
@@ -25271,7 +25271,7 @@ public static void s0(org.telegram.ui.PhotoViewer p0, boolean p1) {
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$setParentActivity$46(Bitmap bitmap) {
+    public /* synthetic */ void opex_lambda$setParentActivity$46(Bitmap bitmap) {
         this.centerImage.setImageBitmap(bitmap);
         this.cutOutBtn.setUndoCutState(true);
         showStickerMode(true, true);
@@ -25281,7 +25281,7 @@ public static void s0(org.telegram.ui.PhotoViewer p0, boolean p1) {
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$setParentActivity$48(Bitmap bitmap) {
+    public /* synthetic */ void opex_lambda$setParentActivity$48(Bitmap bitmap) {
         this.centerImage.setImageBitmap(bitmap);
         this.cutOutBtn.setUndoCutState(true);
         showStickerMode(true, true);
@@ -25297,7 +25297,7 @@ public static void s0(org.telegram.ui.PhotoViewer p0, boolean p1) {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public void lambda$setParentActivity$52(Bitmap bitmap) {
+    public void opex_lambda$setParentActivity$52(Bitmap bitmap) {
         Bitmap bitmap2;
         boolean z;
         Bitmap createBitmap;
@@ -25411,8 +25411,8 @@ public static void s0(org.telegram.ui.PhotoViewer p0, boolean p1) {
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$setParentActivity$51(Bitmap bitmap) {
-        lambda$setParentActivity$52(bitmap);
+    public /* synthetic */ void opex_lambda$setParentActivity$51(Bitmap bitmap) {
+        opex_lambda$setParentActivity$52(bitmap);
         AndroidUtilities.runOnUIThread(new vv4(this, bitmap, (byte) 6));
     }
 
@@ -25420,8 +25420,8 @@ public static void s0(org.telegram.ui.PhotoViewer p0, boolean p1) {
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$setParentActivity$49(Bitmap bitmap) {
-        lambda$setParentActivity$52(bitmap);
+    public /* synthetic */ void opex_lambda$setParentActivity$49(Bitmap bitmap) {
+        opex_lambda$setParentActivity$52(bitmap);
         AndroidUtilities.runOnUIThread(new vv4(this, bitmap, (byte) 4));
     }
 
@@ -25429,8 +25429,8 @@ public static void s0(org.telegram.ui.PhotoViewer p0, boolean p1) {
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$setParentActivity$47(Bitmap bitmap) {
-        lambda$setParentActivity$52(bitmap);
+    public /* synthetic */ void opex_lambda$setParentActivity$47(Bitmap bitmap) {
+        opex_lambda$setParentActivity$52(bitmap);
         AndroidUtilities.runOnUIThread(new vv4(this, bitmap, (byte) 5));
     }
 }

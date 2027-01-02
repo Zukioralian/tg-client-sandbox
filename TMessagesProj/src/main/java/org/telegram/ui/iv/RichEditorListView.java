@@ -7950,7 +7950,7 @@ public class RichEditorListView extends UniversalRecyclerView {
     }
 
 
-        public static /* synthetic */ void lambda$applyEditInsideTable$91(RichTableCell richTableCell, TL_iv.pageTableCell pagetablecell, int i) {
+        public static /* synthetic */ void opex_lambda$applyEditInsideTable$91(RichTableCell richTableCell, TL_iv.pageTableCell pagetablecell, int i) {
         RichTableCellHost hostForAnchor = richTableCell.getGrid().hostForAnchor(pagetablecell);
         if (hostForAnchor == null) {
             return;
@@ -7960,7 +7960,7 @@ public class RichEditorListView extends UniversalRecyclerView {
     }
 
 
-        public static /* synthetic */ void lambda$new$0(RichEditorListView[] richEditorListViewArr, ArrayList arrayList, UniversalAdapter universalAdapter) {
+        public static /* synthetic */ void opex_lambda$new$0(RichEditorListView[] richEditorListViewArr, ArrayList arrayList, UniversalAdapter universalAdapter) {
         RichEditorListView richEditorListView = richEditorListViewArr[0];
         if (richEditorListView != null) {
             richEditorListView.fillItems(arrayList, universalAdapter);
@@ -7969,11 +7969,11 @@ public class RichEditorListView extends UniversalRecyclerView {
 
 
 public static void Z0(org.telegram.ui.iv.RichEditorListView p0, android.net.Uri p1, boolean p2, java.lang.String p3, int p4, org.telegram.ui.iv.BlockRow p5) {
-        p0.lambda$attachExternalMedia$46(p1, p2, p3, p4, p5);
+        p0.opex_lambda$attachExternalMedia$46(p1, p2, p3, p4, p5);
     }
 
 
-    public /* synthetic */ void lambda$attachExternalMedia$46(android.net.Uri r15, final boolean r16, java.lang.String r17, final int r18, final org.telegram.ui.iv.BlockRow r19) {
+    public /* synthetic */ void opex_lambda$attachExternalMedia$46(android.net.Uri r15, final boolean r16, java.lang.String r17, final int r18, final org.telegram.ui.iv.BlockRow r19) {
         /*
             Method dump skipped, instructions count: 234
             To view this dump add '--comments-level debug' option

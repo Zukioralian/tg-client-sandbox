@@ -1433,7 +1433,7 @@ public class RLottieDrawable extends BitmapDrawable implements Animatable, Bitma
     }
 
 
-    public /* synthetic */ void lambda$uiRunnableGenerateCacheImpl$2() {
+    public /* synthetic */ void opex_lambda$uiRunnableGenerateCacheImpl$2() {
         try {
             BitmapsCache bitmapsCache = this.bitmapsCache;
             if (bitmapsCache != null) {

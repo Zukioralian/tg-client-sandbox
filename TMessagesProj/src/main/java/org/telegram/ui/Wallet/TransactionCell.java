@@ -969,11 +969,11 @@ public static void b(org.telegram.ui.Wallet.TransactionCell p0, int p1) {
 
 
 public static void d(org.telegram.ui.Wallet.TransactionCell p0, org.telegram.ui.Opexgram.im1 p1, float p2, float p3) {
-        p0.lambda$playLanding$1(p1, p2, p3);
+        p0.opex_lambda$playLanding$1(p1, p2, p3);
     }
 
 
-    public /* synthetic */ void lambda$playLanding$1(im1 im1Var, float f, float f2) {
+    public /* synthetic */ void opex_lambda$playLanding$1(im1 im1Var, float f, float f2) {
         this.landingPress = f;
         applyLandingPress();
     }

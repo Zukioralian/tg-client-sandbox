@@ -75,7 +75,7 @@ public final /* synthetic */ class v8 implements Runnable {
                 gfVar.n(Integer.valueOf(i));
                 break;
             case 5:
-                AutoDeleteMediaTask.lambda$run$1(i, (File) obj);
+                AutoDeleteMediaTask.opex_lambda$run$1(i, (File) obj);
                 break;
             case 6:
                 AutoDeletePopupWrapper.j((AutoDeletePopupWrapper) obj, i);
@@ -111,7 +111,7 @@ public final /* synthetic */ class v8 implements Runnable {
                 ChatListViewPaddingsAnimator.a((ChatListViewPaddingsAnimator) obj, i);
                 break;
             case Maneuver.TYPE_ON_RAMP_SHARP_LEFT /* 17 */:
-                ConnectionsManager.lambda$onUpdateConfig$22(i, (TLRPC.TL_config) obj);
+                ConnectionsManager.opex_lambda$onUpdateConfig$22(i, (TLRPC.TL_config) obj);
                 break;
             case Maneuver.TYPE_ON_RAMP_SHARP_RIGHT /* 18 */:
                 CreateBotAlert.n((BottomSheet) obj, i);
@@ -140,10 +140,10 @@ public final /* synthetic */ class v8 implements Runnable {
                 xa1Var.L(G, 1034, new bw0(G, i, (byte) 29));
                 break;
             case Maneuver.TYPE_FORK_RIGHT /* 26 */:
-                FeedReports.lambda$sendAs$4(i, (int[]) obj);
+                FeedReports.opex_lambda$sendAs$4(i, (int[]) obj);
                 break;
             case Maneuver.TYPE_MERGE_LEFT /* 27 */:
-                ((FilesMigrationService) obj).lambda$updateProgress$1(i);
+                ((FilesMigrationService) obj).opex_lambda$updateProgress$1(i);
                 break;
             case Maneuver.TYPE_MERGE_RIGHT /* 28 */:
                 FoundEmojiPacksRecyclerView.t0((FoundEmojiPacksRecyclerView) obj, i);

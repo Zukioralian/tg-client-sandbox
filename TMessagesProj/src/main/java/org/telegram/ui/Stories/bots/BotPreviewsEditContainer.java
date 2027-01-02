@@ -1904,14 +1904,14 @@ public class BotPreviewsEditContainer extends FrameLayout implements Theme.Color
             }
         }
 
-    
+
 
 public static void d(org.telegram.ui.Stories.bots.BotPreviewsEditContainer.BotPreviewsEditLangContainer p0, boolean p1) {
-        p0.lambda$updateFooter$1(p1);
+        p0.opex_lambda$updateFooter$1(p1);
     }
 
 
-        public /* synthetic */ void lambda$updateFooter$1(boolean z) {
+        public /* synthetic */ void opex_lambda$updateFooter$1(boolean z) {
             BotPreviewsEditContainer botPreviewsEditContainer = BotPreviewsEditContainer.this;
             if (z) {
                 botPreviewsEditContainer.addTranslation();
@@ -1924,7 +1924,7 @@ public static void d(org.telegram.ui.Stories.bots.BotPreviewsEditContainer.BotPr
 
 
         /* JADX INFO: Access modifiers changed from: private */
-        public /* synthetic */ void lambda$updateFooter$0() {
+        public /* synthetic */ void opex_lambda$updateFooter$0() {
             BotPreviewsEditContainer botPreviewsEditContainer = BotPreviewsEditContainer.this;
             StoriesController.BotPreviewsList botPreviewsList = this.list;
             botPreviewsEditContainer.createStory(botPreviewsList == null ? "" : botPreviewsList.lang_code);
@@ -2067,10 +2067,10 @@ public static void d(org.telegram.ui.Stories.bots.BotPreviewsEditContainer.BotPr
     }
 
 public static void a(org.telegram.ui.Stories.bots.BotPreviewsEditContainer p0, android.animation.ValueAnimator p1) {
-        p0.lambda$updateTabs$3(p1);
+        p0.opex_lambda$updateTabs$3(p1);
     }
 
-    public /* synthetic */ void lambda$updateTabs$3(ValueAnimator valueAnimator) {
+    public /* synthetic */ void opex_lambda$updateTabs$3(ValueAnimator valueAnimator) {
         this.tabsAlpha = ((Float) valueAnimator.getAnimatedValue()).floatValue();
         this.tabsView.setTranslationY(AndroidUtilities.lerp(-AndroidUtilities.dp(42.0f), 0, this.tabsAlpha));
         this.viewPager.setTranslationY(AndroidUtilities.lerp(0, AndroidUtilities.dp(42.0f), this.tabsAlpha));
@@ -2078,11 +2078,11 @@ public static void a(org.telegram.ui.Stories.bots.BotPreviewsEditContainer p0, a
 
 
 public static void b(org.telegram.ui.Stories.bots.BotPreviewsEditContainer p0, java.lang.String p1) {
-        p0.lambda$addTranslation$2(p1);
+        p0.opex_lambda$addTranslation$2(p1);
     }
 
 
-    public /* synthetic */ void lambda$addTranslation$2(String str) {
+    public /* synthetic */ void opex_lambda$addTranslation$2(String str) {
         if (!this.localLangs.contains(str)) {
             this.localLangs.add(str);
             updateLangs(true);

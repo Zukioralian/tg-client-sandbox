@@ -623,7 +623,7 @@ public class ChangeUsernameActivity extends BaseFragment {
         }
     }
 
-    private /* synthetic */ void lambda$saveName$7(AlertDialog alertDialog) {
+    private /* synthetic */ void opex_lambda$saveName$7(AlertDialog alertDialog) {
         try {
             alertDialog.dismiss();
         } catch (Exception e) {
@@ -632,7 +632,7 @@ public class ChangeUsernameActivity extends BaseFragment {
         finishFragment();
     }
 
-    private /* synthetic */ void lambda$saveName$8(AlertDialog alertDialog) {
+    private /* synthetic */ void opex_lambda$saveName$8(AlertDialog alertDialog) {
         try {
             alertDialog.dismiss();
         } catch (Exception e) {
@@ -641,7 +641,7 @@ public class ChangeUsernameActivity extends BaseFragment {
         shakeIfOff();
     }
 
-    private static /* synthetic */ void lambda$sendReorder$2(TLObject response, TLRPC.TL_error error) {
+    private static /* synthetic */ void opex_lambda$sendReorder$2(TLObject response, TLRPC.TL_error error) {
     }
 
     private void sendReorder() {
@@ -915,13 +915,13 @@ public class ChangeUsernameActivity extends BaseFragment {
                 MeasureSpec.makeMeasureSpec(dp(50), MeasureSpec.EXACTLY)
             );
         }
-    
+
         @Override
         public void updateColors() {
             try {
                 field.setCursorColor(Theme.getColor(Theme.key_windowBackgroundWhiteBlackText));
                 invalidate();
-        
+
             } catch (Exception e) {
                 FileLog.e(e);
             }
@@ -1578,7 +1578,7 @@ public class ChangeUsernameActivity extends BaseFragment {
     }
 
 
-        public /* synthetic */ void lambda$checkUserName$3(String str, TLRPC.TL_error tL_error, TLObject tLObject, TL_account.checkUsername checkusername) {
+        public /* synthetic */ void opex_lambda$checkUserName$3(String str, TLRPC.TL_error tL_error, TLObject tLObject, TL_account.checkUsername checkusername) {
         this.checkReqId = 0;
         String str2 = this.lastCheckName;
         if (str2 == null || !str2.equals(str)) {
@@ -1635,7 +1635,7 @@ public class ChangeUsernameActivity extends BaseFragment {
     }
 
 
-        public /* synthetic */ void lambda$saveName$6(AlertDialog alertDialog, TLRPC.User user) {
+        public /* synthetic */ void opex_lambda$saveName$6(AlertDialog alertDialog, TLRPC.User user) {
         try {
             alertDialog.dismiss();
         } catch (Exception e) {
@@ -1650,19 +1650,19 @@ public class ChangeUsernameActivity extends BaseFragment {
     }
 
 
-        public /* synthetic */ void lambda$checkUserName$5(String str) {
+        public /* synthetic */ void opex_lambda$checkUserName$5(String str) {
         TL_account.checkUsername checkusername = new TL_account.checkUsername();
         checkusername.username = str;
         this.checkReqId = ConnectionsManager.getInstance(this.currentAccount).sendRequest(checkusername, new j20(this, str, checkusername, (byte) 4), 2);
     }
 
 
-    public /* synthetic */ void lambda$checkUserName$4(String str, TL_account.checkUsername checkusername, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$checkUserName$4(String str, TL_account.checkUsername checkusername, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new o20((BaseFragment) this, str, tL_error, tLObject, (TLObject) checkusername, (byte) 5));
     }
 
 
-    public /* synthetic */ void lambda$saveName$10(final AlertDialog alertDialog, TL_account.updateUsername updateusername, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$saveName$10(final AlertDialog alertDialog, TL_account.updateUsername updateusername, TLObject tLObject, TLRPC.TL_error tL_error) {
         if (tL_error == null) {
             AndroidUtilities.runOnUIThread(new org.telegram.ui.Opexgram.o(this, alertDialog, (TLRPC.User) tLObject, (byte) 28));
             return;
@@ -1680,10 +1680,10 @@ public class ChangeUsernameActivity extends BaseFragment {
                     ChangeUsernameActivity changeUsernameActivity = self$2;
                     switch (b2) {
                         case 0:
-                            changeUsernameActivity.lambda$saveName$7(alertDialog2);
+                            changeUsernameActivity.opex_lambda$saveName$7(alertDialog2);
                             break;
                         default:
-                            changeUsernameActivity.lambda$saveName$8(alertDialog2);
+                            changeUsernameActivity.opex_lambda$saveName$8(alertDialog2);
                             break;
                     }
                 }
@@ -1703,10 +1703,10 @@ public class ChangeUsernameActivity extends BaseFragment {
                     ChangeUsernameActivity changeUsernameActivity = self$1;
                     switch (b22) {
                         case 0:
-                            changeUsernameActivity.lambda$saveName$7(alertDialog2);
+                            changeUsernameActivity.opex_lambda$saveName$7(alertDialog2);
                             break;
                         default:
-                            changeUsernameActivity.lambda$saveName$8(alertDialog2);
+                            changeUsernameActivity.opex_lambda$saveName$8(alertDialog2);
                             break;
                     }
                 }
@@ -1715,7 +1715,7 @@ public class ChangeUsernameActivity extends BaseFragment {
     }
 
 
-    public /* synthetic */ void lambda$createView$1() {
+    public /* synthetic */ void opex_lambda$createView$1() {
         String str = this.username;
         if (str == null || str.length() > 0) {
             this.ignoreCheck = true;
@@ -1726,11 +1726,11 @@ public class ChangeUsernameActivity extends BaseFragment {
 
 
 public static void n(org.telegram.ui.ChangeUsernameActivity p0, org.telegram.ui.ActionBar.AlertDialog p1, org.telegram.tgnet.TLRPC.TL_error p2, org.telegram.tgnet.tl.TL_account.updateUsername p3) {
-        p0.lambda$saveName$9(p1, p2, p3);
+        p0.opex_lambda$saveName$9(p1, p2, p3);
     }
 
 
-    public /* synthetic */ void lambda$saveName$9(AlertDialog alertDialog, TLRPC.TL_error tL_error, TL_account.updateUsername updateusername) {
+    public /* synthetic */ void opex_lambda$saveName$9(AlertDialog alertDialog, TLRPC.TL_error tL_error, TL_account.updateUsername updateusername) {
         try {
             alertDialog.dismiss();
         } catch (Exception e) {
@@ -1742,6 +1742,6 @@ public static void n(org.telegram.ui.ChangeUsernameActivity p0, org.telegram.ui.
 
 
 public static void p(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL_error p1) {
-        org.telegram.ui.ChangeUsernameActivity.lambda$sendReorder$2(p0, p1);
+        org.telegram.ui.ChangeUsernameActivity.opex_lambda$sendReorder$2(p0, p1);
     }
 }

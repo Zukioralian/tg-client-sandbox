@@ -85,7 +85,7 @@ public class ArchiveSettingsActivity extends BaseFragment implements Notificatio
 
     private boolean changed = false;
     private TLRPC.GlobalPrivacySettings settings;
-    
+
     private int shiftDp = -3;
 
     @Override
@@ -328,10 +328,10 @@ public class ArchiveSettingsActivity extends BaseFragment implements Notificatio
     }
 
 
-private static void lambda$onFragmentDestroy$2(TLObject response, TLRPC.TL_error error) {
+private static void opex_lambda$onFragmentDestroy$2(TLObject response, TLRPC.TL_error error) {
     }
 
     public static void g(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL_error p1) {
-        org.telegram.ui.ArchiveSettingsActivity.lambda$onFragmentDestroy$2(p0, p1);
+        org.telegram.ui.ArchiveSettingsActivity.opex_lambda$onFragmentDestroy$2(p0, p1);
     }
 }

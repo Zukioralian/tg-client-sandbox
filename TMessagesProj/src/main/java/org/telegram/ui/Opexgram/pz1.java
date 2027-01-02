@@ -32,6 +32,7 @@ public final class pz1 implements xs1 {
     }
 
     public final sr4 a(ys1 ys1Var) {
+        try {
         int i = this.l;
         sr4 sr4Var = this.d;
         byte[] bArr = sr4Var.a;
@@ -43,7 +44,9 @@ public final class pz1 implements xs1 {
         sr4Var.M(this.l);
         ys1Var.readFully(sr4Var.a, 0, this.l);
         return sr4Var;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // xs1
     public final List getSniffFailureDetails() {
@@ -72,12 +75,13 @@ public final class pz1 implements xs1 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final int read(ys1 ys1Var, zy4 zy4Var) {
-        long j;
+        try {
+        long j = 0L;
         long j2;
         short s;
         boolean z;
         boolean z2;
-        String str;
+        String str = null;
         byte b;
         this.f.getClass();
         while (true) {
@@ -367,7 +371,9 @@ public final class pz1 implements xs1 {
                 }
             }
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // xs1
     public final void seek(long j, long j2) {
@@ -382,6 +388,7 @@ public final class pz1 implements xs1 {
 
     @Override // xs1
     public final boolean sniff(ys1 ys1Var) {
+        try {
         sr4 sr4Var = this.a;
         ys1Var.a(0, 3, sr4Var.a);
         sr4Var.N(0);
@@ -402,7 +409,9 @@ public final class pz1 implements xs1 {
             }
         }
         return false;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // xs1
     public final void release() {

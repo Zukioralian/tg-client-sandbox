@@ -25,22 +25,22 @@ public final /* synthetic */ class ap3 implements Runnable {
         MessagesController messagesController = this.b;
         switch (b) {
             case 0:
-                messagesController.lambda$processUpdateArray$442(j, arrayList);
+                messagesController.opex_lambda$processUpdateArray$442(j, arrayList);
                 break;
             case 1:
-                messagesController.lambda$deleteMessagesByPush$387(arrayList, j);
+                messagesController.opex_lambda$deleteMessagesByPush$387(arrayList, j);
                 break;
             case 2:
-                messagesController.lambda$markAllTopicsAsRead$7(arrayList, j);
+                messagesController.opex_lambda$markAllTopicsAsRead$7(arrayList, j);
                 break;
             case 3:
-                messagesController.lambda$generateJoinMessage$386(j, arrayList);
+                messagesController.opex_lambda$generateJoinMessage$386(j, arrayList);
                 break;
             case 4:
-                messagesController.lambda$getDifference$373(j, arrayList);
+                messagesController.opex_lambda$getDifference$373(j, arrayList);
                 break;
             default:
-                messagesController.lambda$getDifference$372(j, arrayList);
+                messagesController.opex_lambda$getDifference$372(j, arrayList);
                 break;
         }
     }

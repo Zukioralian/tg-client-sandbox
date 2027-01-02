@@ -26,13 +26,13 @@ public final /* synthetic */ class x13 implements Runnable {
         LoginActivity.LoginActivityPasswordView loginActivityPasswordView = this.b;
         switch (b) {
             case 0:
-                loginActivityPasswordView.lambda$onNextPressed$7(tL_error, tLObject);
+                loginActivityPasswordView.opex_lambda$onNextPressed$7(tL_error, tLObject);
                 break;
             case 1:
-                loginActivityPasswordView.lambda$new$3(tL_error, tLObject);
+                loginActivityPasswordView.opex_lambda$new$3(tL_error, tLObject);
                 break;
             default:
-                loginActivityPasswordView.lambda$onNextPressed$10(tL_error, tLObject);
+                loginActivityPasswordView.opex_lambda$onNextPressed$10(tL_error, tLObject);
                 break;
         }
     }

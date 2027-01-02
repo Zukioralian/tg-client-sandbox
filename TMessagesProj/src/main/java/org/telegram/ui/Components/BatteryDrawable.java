@@ -194,11 +194,11 @@ public class BatteryDrawable extends Drawable {
 
 
 public static void a(org.telegram.ui.Components.BatteryDrawable p0, android.animation.ValueAnimator p1) {
-        p0.lambda$setFillValue$0(p1);
+        p0.opex_lambda$setFillValue$0(p1);
     }
 
 
-    public /* synthetic */ void lambda$setFillValue$0(ValueAnimator valueAnimator) {
+    public /* synthetic */ void opex_lambda$setFillValue$0(ValueAnimator valueAnimator) {
         this.fillValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
         invalidateSelf();
     }

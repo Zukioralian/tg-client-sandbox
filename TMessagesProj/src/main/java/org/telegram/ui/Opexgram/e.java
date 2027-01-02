@@ -18,16 +18,16 @@ public final /* synthetic */ class e implements View.OnClickListener {
         AIEditorAlert aIEditorAlert = this.b;
         switch (b) {
             case 0:
-                aIEditorAlert.lambda$updateButton$16(view);
+                aIEditorAlert.opex_lambda$updateButton$16(view);
                 break;
             case 1:
-                aIEditorAlert.lambda$updateButton$17(view);
+                aIEditorAlert.opex_lambda$updateButton$17(view);
                 break;
             case 2:
-                aIEditorAlert.lambda$updateButton$18(view);
+                aIEditorAlert.opex_lambda$updateButton$18(view);
                 break;
             case 3:
-                aIEditorAlert.lambda$updateButton$19(view);
+                aIEditorAlert.opex_lambda$updateButton$19(view);
                 break;
             case 4:
                 aIEditorAlert.collapse(view);
@@ -42,13 +42,13 @@ public final /* synthetic */ class e implements View.OnClickListener {
                 aIEditorAlert.copyResult(view);
                 break;
             case 8:
-                aIEditorAlert.lambda$ensureAlwaysCell$29(view);
+                aIEditorAlert.opex_lambda$ensureAlwaysCell$29(view);
                 break;
             case Instance.NET_TYPE_OTHER_LOW_SPEED /* 9 */:
-                aIEditorAlert.lambda$new$0(view);
+                aIEditorAlert.opex_lambda$new$0(view);
                 break;
             default:
-                aIEditorAlert.lambda$new$9(view);
+                aIEditorAlert.opex_lambda$new$9(view);
                 break;
         }
     }

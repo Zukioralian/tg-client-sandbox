@@ -25,13 +25,13 @@ public final /* synthetic */ class ar0 implements Runnable {
                 callback.run(Integer.valueOf(i));
                 break;
             case 1:
-                DictationLid.lambda$measureSpeech$10(callback, i);
+                DictationLid.opex_lambda$measureSpeech$10(callback, i);
                 break;
             case 2:
-                MessagesStorage.lambda$deleteLocalVoiceTranscriptions$128(callback, i);
+                MessagesStorage.opex_lambda$deleteLocalVoiceTranscriptions$128(callback, i);
                 break;
             case 3:
-                OAuthSheet.lambda$handle$5(callback, i);
+                OAuthSheet.opex_lambda$handle$5(callback, i);
                 break;
             default:
                 callback.run(Integer.valueOf(i));

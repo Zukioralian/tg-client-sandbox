@@ -368,11 +368,11 @@ public final class RichInlineButtonEditor {
 
 
 public static void i(boolean p0, org.telegram.ui.Opexgram.u04 p1, org.telegram.ui.Components.EditTextBoldCursor p2, org.telegram.ui.iv.RichEditorListView.BlockButtonEdit p3, org.telegram.ui.ActionBar.AlertDialog p4, int p5) {
-        org.telegram.ui.iv.RichInlineButtonEditor.lambda$showBlockProfileDialog$14(p0, p1, p2, p3, p4, p5);
+        org.telegram.ui.iv.RichInlineButtonEditor.opex_lambda$showBlockProfileDialog$14(p0, p1, p2, p3, p4, p5);
     }
 
 
-    public static /* synthetic */ void lambda$showBlockProfileDialog$14(boolean z, Runnable runnable, EditTextBoldCursor editTextBoldCursor, RichEditorListView.BlockButtonEdit blockButtonEdit, AlertDialog alertDialog, int i) {
+    public static /* synthetic */ void opex_lambda$showBlockProfileDialog$14(boolean z, Runnable runnable, EditTextBoldCursor editTextBoldCursor, RichEditorListView.BlockButtonEdit blockButtonEdit, AlertDialog alertDialog, int i) {
         if (!z) {
             runnable.run();
             return;
@@ -388,11 +388,11 @@ public static void i(boolean p0, org.telegram.ui.Opexgram.u04 p1, org.telegram.u
 
 
 public static void h(org.telegram.ui.Components.EditTextBoldCursor p0, org.telegram.ui.ActionBar.BaseFragment p1, boolean p2, org.telegram.ui.iv.RichEditorListView.BlockButtonEdit p3) {
-        org.telegram.ui.iv.RichInlineButtonEditor.lambda$showBlockProfileDialog$13(p0, p1, p2, p3);
+        org.telegram.ui.iv.RichInlineButtonEditor.opex_lambda$showBlockProfileDialog$13(p0, p1, p2, p3);
     }
 
 
-    public static /* synthetic */ void lambda$showBlockProfileDialog$13(EditTextBoldCursor editTextBoldCursor, BaseFragment baseFragment, boolean z, RichEditorListView.BlockButtonEdit blockButtonEdit) {
+    public static /* synthetic */ void opex_lambda$showBlockProfileDialog$13(EditTextBoldCursor editTextBoldCursor, BaseFragment baseFragment, boolean z, RichEditorListView.BlockButtonEdit blockButtonEdit) {
         String trim = editTextBoldCursor.getText().toString().trim();
         if (TextUtils.isEmpty(trim)) {
             return;

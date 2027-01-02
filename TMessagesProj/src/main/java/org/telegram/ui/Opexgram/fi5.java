@@ -62,37 +62,37 @@ public final /* synthetic */ class fi5 implements NativeLifecycleLock.NativePoin
 
     @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
     public final Object call(long j) {
-        RtpParameters lambda$getParameters$5;
-        List lambda$getStreams$3;
-        RtpTransceiver.RtpTransceiverDirection lambda$getCurrentDirection$4;
-        String lambda$getMid$1;
-        Boolean lambda$isStopped$2;
-        RtpTransceiver.RtpTransceiverDirection lambda$getDirection$3;
-        MediaStreamTrack.MediaType lambda$getMediaType$0;
+        RtpParameters opex_lambda$getParameters$5;
+        List opex_lambda$getStreams$3;
+        RtpTransceiver.RtpTransceiverDirection opex_lambda$getCurrentDirection$4;
+        String opex_lambda$getMid$1;
+        Boolean opex_lambda$isStopped$2;
+        RtpTransceiver.RtpTransceiverDirection opex_lambda$getDirection$3;
+        MediaStreamTrack.MediaType opex_lambda$getMediaType$0;
         switch (this.a) {
             case 0:
-                lambda$getParameters$5 = RtpSender.opexGetParameters(j);
-                return lambda$getParameters$5;
+                opex_lambda$getParameters$5 = RtpSender.opexGetParameters(j);
+                return opex_lambda$getParameters$5;
             case 1:
-                lambda$getStreams$3 = RtpSender.opexGetStreams(j);
-                return lambda$getStreams$3;
+                opex_lambda$getStreams$3 = RtpSender.opexGetStreams(j);
+                return opex_lambda$getStreams$3;
             case 2:
-                lambda$getCurrentDirection$4 = RtpTransceiver.opexGetCurrentDirection(j);
-                return lambda$getCurrentDirection$4;
+                opex_lambda$getCurrentDirection$4 = RtpTransceiver.opexGetCurrentDirection(j);
+                return opex_lambda$getCurrentDirection$4;
             case 3:
             case 6:
             default:
-                lambda$getMediaType$0 = RtpTransceiver.opexGetMediaType(j);
-                return lambda$getMediaType$0;
+                opex_lambda$getMediaType$0 = RtpTransceiver.opexGetMediaType(j);
+                return opex_lambda$getMediaType$0;
             case 4:
-                lambda$getMid$1 = RtpTransceiver.opexGetMid(j);
-                return lambda$getMid$1;
+                opex_lambda$getMid$1 = RtpTransceiver.opexGetMid(j);
+                return opex_lambda$getMid$1;
             case 5:
-                lambda$isStopped$2 = RtpTransceiver.opexIsStopped(j);
-                return lambda$isStopped$2;
+                opex_lambda$isStopped$2 = RtpTransceiver.opexIsStopped(j);
+                return opex_lambda$isStopped$2;
             case 7:
-                lambda$getDirection$3 = RtpTransceiver.opexGetDirection(j);
-                return lambda$getDirection$3;
+                opex_lambda$getDirection$3 = RtpTransceiver.opexGetDirection(j);
+                return opex_lambda$getDirection$3;
         }
     }
 

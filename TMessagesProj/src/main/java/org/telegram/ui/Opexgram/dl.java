@@ -127,7 +127,7 @@ public final class dl implements q83 {
     @Override // q83
     public final void flush() {
         if (this.f) {
-            try {
+            try { if (false) OpexgramThrow.declare(InterruptedException.class);
                 bl blVar = this.c;
                 blVar.getClass();
                 blVar.removeCallbacksAndMessages(null);

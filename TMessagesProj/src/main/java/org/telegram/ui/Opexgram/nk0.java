@@ -21,13 +21,13 @@ public final /* synthetic */ class nk0 implements Utilities.Callback4 {
         KeyEvent.Callback callback = this.b;
         switch (b) {
             case 0:
-                ((ChatAttachAlert) callback).lambda$new$20((CharSequence) obj, (Integer) obj2, (Integer) obj3, (Boolean) obj4);
+                ((ChatAttachAlert) callback).opex_lambda$new$20((CharSequence) obj, (Integer) obj2, (Integer) obj3, (Boolean) obj4);
                 break;
             case 1:
-                ((ChatAttachAlert) callback).lambda$new$16((CharSequence) obj, (Integer) obj2, (Integer) obj3, (Boolean) obj4);
+                ((ChatAttachAlert) callback).opex_lambda$new$16((CharSequence) obj, (Integer) obj2, (Integer) obj3, (Boolean) obj4);
                 break;
             default:
-                ((CaptionPhotoViewer) callback).lambda$new$1((CharSequence) obj, (Integer) obj2, (Integer) obj3, (Boolean) obj4);
+                ((CaptionPhotoViewer) callback).opex_lambda$new$1((CharSequence) obj, (Integer) obj2, (Integer) obj3, (Boolean) obj4);
                 break;
         }
     }

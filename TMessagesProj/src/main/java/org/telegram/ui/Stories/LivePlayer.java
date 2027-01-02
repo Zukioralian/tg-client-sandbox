@@ -589,7 +589,7 @@ public abstract class LivePlayer implements NotificationCenter.NotificationCente
 
 
 
-        public /* synthetic */ void lambda$poll2$9(TLObject tLObject, TLRPC.TL_error tL_error) {
+        public /* synthetic */ void opex_lambda$poll2$9(TLObject tLObject, TLRPC.TL_error tL_error) {
         if (this.destroyed) {
             return;
         }
@@ -598,7 +598,7 @@ public abstract class LivePlayer implements NotificationCenter.NotificationCente
             MessagesController.getInstance(this.currentAccount).putUsers(groupcall.users, false);
             MessagesController.getInstance(this.currentAccount).putChats(groupcall.chats, false);
             this.call = groupcall.call;
-            NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.liveStoryUpdated, Long.valueOf(this.call.id));
+            NotificationCenter.getInstance(this.currentAccount).opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.liveStoryUpdated, Long.valueOf(this.call.id));
         } else if (tL_error != null && "GROUPCALL_INVALID".equalsIgnoreCase(tL_error.text)) {
             AndroidUtilities.runOnUIThread(new dy2(this, (byte) 4));
         }
@@ -615,43 +615,43 @@ public abstract class LivePlayer implements NotificationCenter.NotificationCente
 
 
 public static void n(org.telegram.ui.Stories.LivePlayer p0, int p1, org.telegram.tgnet.TLObject p2, org.telegram.tgnet.TLRPC.TL_error p3) {
-        p0.lambda$poll$13(p1, p2, p3);
+        p0.opex_lambda$poll$13(p1, p2, p3);
     }
 
 
-    public /* synthetic */ void lambda$joinCall$2() {
+    public /* synthetic */ void opex_lambda$joinCall$2() {
         onJoinCompleted();
         NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.liveStoryUpdated, call.id);
         setPolling(true);
     }
 
-    public /* synthetic */ void lambda$setConnected$4() {
+    public /* synthetic */ void opex_lambda$setConnected$4() {
         NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.liveStoryUpdated, getCallId());
     }
 
-    public /* synthetic */ void lambda$setPolling$6() {
+    public /* synthetic */ void opex_lambda$setPolling$6() {
         poll();
     }
 
-    public /* synthetic */ void lambda$setPolling$7() {
+    public /* synthetic */ void opex_lambda$setPolling$7() {
         poll2();
     }
 
-    public /* synthetic */ void lambda$poll2$8() {
+    public /* synthetic */ void opex_lambda$poll2$8() {
         poll2();
     }
 
-    public /* synthetic */ void lambda$poll$11() {
+    public /* synthetic */ void opex_lambda$poll$11() {
         if (!destroyed) {
             onJoinMissing();
         }
     }
 
-    public /* synthetic */ void lambda$poll$12() {
+    public /* synthetic */ void opex_lambda$poll$12() {
         poll();
     }
 
-    public /* synthetic */ void lambda$poll$13(int i, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$poll$13(int i, TLObject tLObject, TLRPC.TL_error tL_error) {
         if (this.destroyed) {
             return;
         }
@@ -667,7 +667,7 @@ public static void n(org.telegram.ui.Stories.LivePlayer p0, int p1, org.telegram
                 MessagesController.getInstance(this.currentAccount).putUsers(groupcall.users, false);
                 MessagesController.getInstance(this.currentAccount).putChats(groupcall.chats, false);
                 this.call = groupcall.call;
-                NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.liveStoryUpdated, Long.valueOf(this.call.id));
+                NotificationCenter.getInstance(this.currentAccount).opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.liveStoryUpdated, Long.valueOf(this.call.id));
             } else if (tL_error != null) {
                 if ("GROUPCALL_JOIN_MISSING".equals(tL_error.text)) {
                     FileLog.d("[LivePlayer] received GROUPCALL_JOIN_MISSING on checkGroupCall => rejoining");
@@ -690,18 +690,18 @@ public static void n(org.telegram.ui.Stories.LivePlayer p0, int p1, org.telegram
 
 
 public static void l(org.telegram.ui.Stories.LivePlayer p0, java.util.ArrayList p1) {
-        p0.lambda$joinCall$0(p1);
+        p0.opex_lambda$joinCall$0(p1);
     }
 
 
-    public /* synthetic */ void lambda$joinCall$0(ArrayList arrayList) {
+    public /* synthetic */ void opex_lambda$joinCall$0(ArrayList arrayList) {
         int size = arrayList.size();
         int i = 0;
         while (i < size) {
             Object obj = arrayList.get(i);
             i++;
             TL_update.TL_updateGroupCallMessage tL_updateGroupCallMessage = (TL_update.TL_updateGroupCallMessage) obj;
-            NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.liveStoryMessageUpdate, Long.valueOf(tL_updateGroupCallMessage.call.id), tL_updateGroupCallMessage, Boolean.TRUE);
+            NotificationCenter.getInstance(this.currentAccount).opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.liveStoryMessageUpdate, Long.valueOf(tL_updateGroupCallMessage.call.id), tL_updateGroupCallMessage, Boolean.TRUE);
         }
     }
 }

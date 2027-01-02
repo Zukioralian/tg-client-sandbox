@@ -672,7 +672,7 @@ public class FilePathDatabase {
     }
 
 
-        public /* synthetic */ void lambda$removeFiles$6(java.util.List r5) {
+        public /* synthetic */ void opex_lambda$removeFiles$6(java.util.List r5) {
         /*
             r4 = this;
             r0 = 0
@@ -723,7 +723,7 @@ public class FilePathDatabase {
     }
 
 
-        public /* synthetic */ void lambda$clear$3() {
+        public /* synthetic */ void opex_lambda$clear$3() {
         ensureDatabaseCreated();
         try {
             this.database.executeFast("DELETE FROM paths WHERE 1").stepThis().dispose();
@@ -735,16 +735,16 @@ public class FilePathDatabase {
 
 
 public static void i(org.telegram.messenger.FilePathDatabase p0, java.util.ArrayList p1, long[] p2, java.util.concurrent.CountDownLatch p3) {
-        p0.lambda$checkMediaExistance$2(p1, p2, p3);
+        p0.opex_lambda$checkMediaExistance$2(p1, p2, p3);
     }
 
 
 public static void b(org.telegram.messenger.FilePathDatabase p0, java.util.ArrayList p1, android.util.LongSparseArray p2, java.util.concurrent.CountDownLatch p3) {
-        p0.lambda$lookupFiles$7(p1, p2, p3);
+        p0.opex_lambda$lookupFiles$7(p1, p2, p3);
     }
 
 
-    public /* synthetic */ void lambda$checkMediaExistance$2(java.util.ArrayList r6, long[] r7, java.util.concurrent.CountDownLatch r8) {
+    public /* synthetic */ void opex_lambda$checkMediaExistance$2(java.util.ArrayList r6, long[] r7, java.util.concurrent.CountDownLatch r8) {
         /*
             r5 = this;
             long r0 = java.lang.System.currentTimeMillis()
@@ -799,7 +799,7 @@ public static void b(org.telegram.messenger.FilePathDatabase p0, java.util.Array
     }
 
 
-    public /* synthetic */ void lambda$lookupFiles$7(ArrayList arrayList, LongSparseArray longSparseArray, CountDownLatch countDownLatch) {
+    public /* synthetic */ void opex_lambda$lookupFiles$7(ArrayList arrayList, LongSparseArray longSparseArray, CountDownLatch countDownLatch) {
         try {
             ensureDatabaseCreated();
             FileMeta fileMeta = new FileMeta();

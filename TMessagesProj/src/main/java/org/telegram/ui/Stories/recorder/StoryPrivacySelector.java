@@ -505,7 +505,7 @@ public class StoryPrivacySelector extends View {
     }
 
 
-        public static /* synthetic */ void lambda$getSaved$5(MessagesStorage messagesStorage, HashSet hashSet, int i) {
+        public static /* synthetic */ void opex_lambda$getSaved$5(MessagesStorage messagesStorage, HashSet hashSet, int i) {
         AndroidUtilities.runOnUIThread(new pu1(i, messagesStorage.getUsers(new ArrayList<>(hashSet))));
     }
 

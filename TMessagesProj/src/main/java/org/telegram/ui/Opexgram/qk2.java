@@ -18,6 +18,7 @@ public final class qk2 extends bt0 {
 
     @Override // qy2
     public final void load() {
+        try {
         if (this.s == 0) {
             this.p.b(this.r, -9223372036854775807L, -9223372036854775807L);
         }
@@ -44,5 +45,7 @@ public final class qk2 extends bt0 {
         } finally {
             q38.a(this.n);
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 }

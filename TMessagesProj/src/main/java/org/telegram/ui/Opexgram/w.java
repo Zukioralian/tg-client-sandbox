@@ -65,7 +65,7 @@ public final /* synthetic */ class w implements Utilities.Callback2 {
                 AIEditorAlert.CreateAiStyleAlert.o0((AIEditorAlert.CreateAiStyleAlert) obj5, (Browser.Progress) obj4, (AlertDialog) obj3, (TLRPC.Bool) obj, (TLRPC.TL_error) obj2);
                 break;
             case 3:
-                ((AuctionJoinSheet) obj5).lambda$new$2((HintView2[]) obj4, (FrameLayout) obj3, (View) obj, (CharSequence) obj2);
+                ((AuctionJoinSheet) obj5).opex_lambda$new$2((HintView2[]) obj4, (FrameLayout) obj3, (View) obj, (CharSequence) obj2);
                 break;
             case 4:
                 ChatActivity.S4((ChatActivity) obj5, (TL_account.getWebPagePreview) obj4, (Utilities.Callback2) obj3, (Boolean) obj, (TLRPC.WebPage) obj2);
@@ -77,34 +77,34 @@ public final /* synthetic */ class w implements Utilities.Callback2 {
                 DialogsActivity.e2((DialogsActivity) obj5, (ChannelCreateActivity) obj4, (AlertDialog) obj3, (BaseFragment) obj, (Long) obj2);
                 break;
             case 7:
-                ((GiftOfferSheet) obj5).lambda$openConfirmAlert$7((Browser.Progress) obj4, (AlertDialog) obj3, (TLRPC.Updates) obj, (TLRPC.TL_error) obj2);
+                ((GiftOfferSheet) obj5).opex_lambda$openConfirmAlert$7((Browser.Progress) obj4, (AlertDialog) obj3, (TLRPC.Updates) obj, (TLRPC.TL_error) obj2);
                 break;
             case 8:
-                ((GramWallet) obj5).lambda$resolveWallet$80((String) obj4, (Utilities.Callback2) obj3, (TL_wallet.userAddresses) obj, (TLRPC.TL_error) obj2);
+                ((GramWallet) obj5).opex_lambda$resolveWallet$80((String) obj4, (Utilities.Callback2) obj3, (TL_wallet.userAddresses) obj, (TLRPC.TL_error) obj2);
                 break;
             case 9:
-                ((GramWallet) obj5).lambda$resolveWallet$78((Utilities.Callback2) obj4, (TLRPC.User) obj3, (TL_wallet.userAddresses) obj, (TLRPC.TL_error) obj2);
+                ((GramWallet) obj5).opex_lambda$resolveWallet$78((Utilities.Callback2) obj4, (TLRPC.User) obj3, (TL_wallet.userAddresses) obj, (TLRPC.TL_error) obj2);
                 break;
             case 10:
-                ((GramWallet) obj5).lambda$makeSureSecretPhraseBackedUpLocally$67((Utilities.Callback) obj4, (TL_wallet.TL_walletState) obj3, (GramWallet.SecretPhrase) obj, (String) obj2);
+                ((GramWallet) obj5).opex_lambda$makeSureSecretPhraseBackedUpLocally$67((Utilities.Callback) obj4, (TL_wallet.TL_walletState) obj3, (GramWallet.SecretPhrase) obj, (String) obj2);
                 break;
             case 11:
-                ((GramWallet) obj5).lambda$enableBackup$25((Utilities.Callback) obj4, (TL_wallet.enableBackup) obj3, (WalletEngine2.ImportedWalletProof) obj, (String) obj2);
+                ((GramWallet) obj5).opex_lambda$enableBackup$25((Utilities.Callback) obj4, (TL_wallet.enableBackup) obj3, (WalletEngine2.ImportedWalletProof) obj, (String) obj2);
                 break;
             case 12:
-                ((GramWallet) obj5).lambda$disableBackup$19((Utilities.Callback) obj4, (GramWallet.PreparedDisableBackup) obj3, (GramWallet.SecretPhrase) obj, (String) obj2);
+                ((GramWallet) obj5).opex_lambda$disableBackup$19((Utilities.Callback) obj4, (GramWallet.PreparedDisableBackup) obj3, (GramWallet.SecretPhrase) obj, (String) obj2);
                 break;
             case 13:
-                ((GramWallet) obj5).lambda$completeFetchingSecretPhrase$63((AlertDialog) obj4, (Utilities.Callback2) obj3, (GramWallet.SecretPhrase) obj, (String) obj2);
+                ((GramWallet) obj5).opex_lambda$completeFetchingSecretPhrase$63((AlertDialog) obj4, (Utilities.Callback2) obj3, (GramWallet.SecretPhrase) obj, (String) obj2);
                 break;
             case 14:
-                ((GramWalletTonConnect) obj5).lambda$preview$49((GramWalletTonConnect.Pending) obj4, (Utilities.Callback2) obj3, (TL_wallet.walletTransaction) obj, (String) obj2);
+                ((GramWalletTonConnect) obj5).opex_lambda$preview$49((GramWalletTonConnect.Pending) obj4, (Utilities.Callback2) obj3, (TL_wallet.walletTransaction) obj, (String) obj2);
                 break;
             case 15:
-                OnchainGiftConfirmSheet.lambda$estimateFee$10((boolean[]) obj5, (b04) obj4, (Utilities.Callback) obj3, (TL_wallet.walletTransaction) obj, (String) obj2);
+                OnchainGiftConfirmSheet.opex_lambda$estimateFee$10((boolean[]) obj5, (b04) obj4, (Utilities.Callback) obj3, (TL_wallet.walletTransaction) obj, (String) obj2);
                 break;
             case PeerConnectionFactory.Options.ADAPTER_TYPE_LOOPBACK /* 16 */:
-                OnchainGiftSale.lambda$quoteStarsLot$14((Utilities.Callback) obj5, (Utilities.Callback2) obj4, (TL_stars.TL_starGiftUnique) obj3, (TL_stars.StarGiftOnchainSalePayload) obj, (TLRPC.TL_error) obj2);
+                OnchainGiftSale.opex_lambda$quoteStarsLot$14((Utilities.Callback) obj5, (Utilities.Callback2) obj4, (TL_stars.TL_starGiftUnique) obj3, (TL_stars.StarGiftOnchainSalePayload) obj, (TLRPC.TL_error) obj2);
                 break;
             case 17:
                 PasskeysActivity.n((BottomSheet) obj5, (TL_account.Passkey) obj4, (String) obj3, (TL_account.Passkeys) obj, (TLRPC.TL_error) obj2);
@@ -113,13 +113,13 @@ public final /* synthetic */ class w implements Utilities.Callback2 {
                 ResaleGiftsFragment.SelectGiftSheet.q0((ResaleGiftsFragment.SelectGiftSheet) obj5, (Browser.Progress) obj4, (TL_stars.TL_starGiftUnique) obj3, (Boolean) obj, (String) obj2);
                 break;
             case 19:
-                ((StarGiftSheet) obj5).lambda$openValueStats$233((HintView2[]) obj4, (FrameLayout) obj3, (View) obj, (CharSequence) obj2);
+                ((StarGiftSheet) obj5).opex_lambda$openValueStats$233((HintView2[]) obj4, (FrameLayout) obj3, (View) obj, (CharSequence) obj2);
                 break;
             case 20:
-                WalletActivity.lambda$openOnramp$48((Utilities.Callback) obj5, (GramWallet) obj4, (ConnectionsManager) obj3, (Vector) obj, (TLRPC.TL_error) obj2);
+                WalletActivity.opex_lambda$openOnramp$48((Utilities.Callback) obj5, (GramWallet) obj4, (ConnectionsManager) obj3, (Vector) obj, (TLRPC.TL_error) obj2);
                 break;
             default:
-                ((WalletKeysBackupFragment) obj5).lambda$onClick$21((AlertDialog) obj4, (GramWallet) obj3, (Long) obj, (String) obj2);
+                ((WalletKeysBackupFragment) obj5).opex_lambda$onClick$21((AlertDialog) obj4, (GramWallet) obj3, (Long) obj, (String) obj2);
                 break;
         }
     }

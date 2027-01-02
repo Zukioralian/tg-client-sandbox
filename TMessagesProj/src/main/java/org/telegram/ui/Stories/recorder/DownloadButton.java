@@ -108,10 +108,10 @@ public class DownloadButton extends ImageView {
     }
 
     public static /* synthetic */ void c(DownloadButton button, View view) {
-        button.lambda$new$0(view);
+        button.opex_lambda$new$0(view);
     }
 
-    private /* synthetic */ void lambda$new$0(View view) {
+    private /* synthetic */ void opex_lambda$new$0(View view) {
         onClick();
     }
 

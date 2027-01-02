@@ -1,11 +1,11 @@
 package org.telegram.ui.Opexgram;
 
 public abstract class sn2 {
-    public static final Integer a;
+    public static Integer a;
 
     static {
         Integer num;
-        Object obj;
+        Object obj = null;
         Integer num2 = null;
         try {
             obj = Class.forName("android.os.Build$VERSION").getField("SDK_INT").get(null);

@@ -22,10 +22,10 @@ public final /* synthetic */ class vs3 implements Runnable {
         MessagesStorage messagesStorage = this.b;
         switch (b) {
             case 0:
-                messagesStorage.lambda$updateChatInfo$160(tL_chatFull);
+                messagesStorage.opex_lambda$updateChatInfo$160(tL_chatFull);
                 break;
             default:
-                messagesStorage.lambda$updateChatParticipants$141(tL_chatFull);
+                messagesStorage.opex_lambda$updateChatParticipants$141(tL_chatFull);
                 break;
         }
     }

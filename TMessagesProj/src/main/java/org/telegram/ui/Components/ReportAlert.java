@@ -160,7 +160,7 @@ public class ReportAlert extends BottomSheet {
         smoothKeyboardAnimationEnabled = true;
     }
 
-    public boolean lambda$new$0(TextView textView, int i, KeyEvent keyEvent) {
+    public boolean opex_lambda$new$0(TextView textView, int i, KeyEvent keyEvent) {
         if (i != 6) {
             return false;
         }
@@ -174,6 +174,6 @@ public class ReportAlert extends BottomSheet {
 
 
 public static boolean k0(org.telegram.ui.Components.ReportAlert p0, android.widget.TextView p1, int p2, android.view.KeyEvent p3) {
-        return p0.lambda$new$0(p1, p2, p3);
+        return p0.opex_lambda$new$0(p1, p2, p3);
     }
 }

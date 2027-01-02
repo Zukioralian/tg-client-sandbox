@@ -17,19 +17,19 @@ public final /* synthetic */ class w92 implements Utilities.Callback {
     public final void run(Object obj) {
         switch (this.a) {
             case 0:
-                GramWallet.lambda$makeSureSecretPhraseBackedUpLocally$66(this.b, this.c, (String) obj);
+                GramWallet.opex_lambda$makeSureSecretPhraseBackedUpLocally$66(this.b, this.c, (String) obj);
                 break;
             case 1:
-                GramWallet.lambda$enableBackup$23(this.b, this.c, (String) obj);
+                GramWallet.opex_lambda$enableBackup$23(this.b, this.c, (String) obj);
                 break;
             case 2:
-                GramWalletTonConnect.lambda$approveSessionOnUIThread$19(this.b, this.c, (String) obj);
+                GramWalletTonConnect.opex_lambda$approveSessionOnUIThread$19(this.b, this.c, (String) obj);
                 break;
             case 3:
-                GramWalletTonConnect.lambda$disconnectSessionOnUIThread$10(this.b, this.c, (String) obj);
+                GramWalletTonConnect.opex_lambda$disconnectSessionOnUIThread$10(this.b, this.c, (String) obj);
                 break;
             default:
-                GramWalletTonConnect.lambda$decide$51(this.b, this.c, (String) obj);
+                GramWalletTonConnect.opex_lambda$decide$51(this.b, this.c, (String) obj);
                 break;
         }
     }

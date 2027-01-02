@@ -24,10 +24,10 @@ public final /* synthetic */ class s92 implements Utilities.Callback2 {
         GramWallet gramWallet = this.b;
         switch (b) {
             case 0:
-                gramWallet.lambda$enableBackup$27(callback, (GramWallet.SecretPhrase) obj, (String) obj2);
+                gramWallet.opex_lambda$enableBackup$27(callback, (GramWallet.SecretPhrase) obj, (String) obj2);
                 break;
             default:
-                gramWallet.lambda$enableBackup$24(callback, (TL_wallet.WalletState) obj, (TLRPC.TL_error) obj2);
+                gramWallet.opex_lambda$enableBackup$24(callback, (TL_wallet.WalletState) obj, (TLRPC.TL_error) obj2);
                 break;
         }
     }

@@ -344,19 +344,19 @@ public class PasskeysController {
     }
 
 
-        public static /* synthetic */ void lambda$create$6(Context context, int i, TL_account.registerPasskey registerpasskey, Utilities.Callback2 callback2) {
+        public static /* synthetic */ void opex_lambda$create$6(Context context, int i, TL_account.registerPasskey registerpasskey, Utilities.Callback2 callback2) {
         AlertDialog alertDialog = new AlertDialog(context, 3);
         alertDialog.showDelayed(500L);
         alertDialog.setOnCancelListener(new zw0(i, ConnectionsManager.getInstance(i).sendRequestTyped(registerpasskey, new p7((byte) 0), new ij(alertDialog, callback2, (byte) 22)), callback2, (byte) 1));
     }
 
 
-        public static /* synthetic */ void lambda$create$2(Utilities.Callback2 callback2, Throwable th) {
+        public static /* synthetic */ void opex_lambda$create$2(Utilities.Callback2 callback2, Throwable th) {
         callback2.run(null, th.getMessage());
     }
 
 
-        public static /* synthetic */ void lambda$create$4(AlertDialog alertDialog, Utilities.Callback2 callback2, TL_account.Passkey passkey, TLRPC.TL_error tL_error) {
+        public static /* synthetic */ void opex_lambda$create$4(AlertDialog alertDialog, Utilities.Callback2 callback2, TL_account.Passkey passkey, TLRPC.TL_error tL_error) {
         alertDialog.dismiss();
         if (tL_error != null) {
             callback2.run(null, tL_error.text);
@@ -366,7 +366,7 @@ public class PasskeysController {
     }
 
 
-    public static /* synthetic */ void lambda$login$12(boolean[] zArr, Runnable[] runnableArr) {
+    public static /* synthetic */ void opex_lambda$login$12(boolean[] zArr, Runnable[] runnableArr) {
         zArr[0] = true;
         Runnable runnable = runnableArr[0];
         if (runnable != null) {
@@ -378,7 +378,7 @@ public class PasskeysController {
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$create$5(int i, int i2, Utilities.Callback2 callback2, DialogInterface dialogInterface) {
+    public static /* synthetic */ void opex_lambda$create$5(int i, int i2, Utilities.Callback2 callback2, DialogInterface dialogInterface) {
         ConnectionsManager.getInstance(i).cancelRequest(i2, true);
         callback2.run(null, "CANCELLED");
     }

@@ -79,7 +79,7 @@ public final /* synthetic */ class i80 implements Runnable {
                 ChatActivity.U1((ChatActivity) obj5, (AlertDialog) obj, (boolean[]) obj4, this.b, (MessageObject) obj3, webPage);
                 break;
             case 4:
-                ((ContactsController) obj5).lambda$mergePhonebookAndTelegramContacts$42(this.b, (ArrayList) obj, (HashMap) obj4, (HashMap) obj3, (ArrayList) obj2);
+                ((ContactsController) obj5).opex_lambda$mergePhonebookAndTelegramContacts$42(this.b, (ArrayList) obj, (HashMap) obj4, (HashMap) obj3, (ArrayList) obj2);
                 break;
             case 5:
                 HashSet hashSet = (HashSet) obj3;
@@ -89,14 +89,14 @@ public final /* synthetic */ class i80 implements Runnable {
                 EmojiView.y((EmojiView) obj5, (FoundStickerPackButton) obj, (TLObject) obj4, (TLRPC.StickerSet) obj3, (TLRPC.Document) obj2, this.b);
                 break;
             case 7:
-                ((FileLoadOperation) obj5).lambda$onFinishLoadingFile$21((File) obj3, (File) obj, (File) obj4, (File) obj2, this.b);
+                ((FileLoadOperation) obj5).opex_lambda$onFinishLoadingFile$21((File) obj3, (File) obj, (File) obj4, (File) obj2, this.b);
                 break;
             case 8:
                 Pair pair = (Pair) obj;
                 ((fl3) obj5).b.i.t(((Integer) pair.first).intValue(), (uk3) pair.second, (my2) obj4, (de3) obj3, (IOException) obj2, this.b);
                 break;
             case 9:
-                ((MessagesController) obj5).lambda$processDialogsUpdate$242((TLRPC.messages_Dialogs) obj, (m33) obj4, (m33) obj3, this.b, (LongSparseIntArray) obj2);
+                ((MessagesController) obj5).opex_lambda$processDialogsUpdate$242((TLRPC.messages_Dialogs) obj, (m33) obj4, (m33) obj3, this.b, (LongSparseIntArray) obj2);
                 break;
             case 10:
                 NewsLanguageMenu.g((String) obj5, (String) obj, this.b, (HashSet) obj4, (ActionBarMenuSubItem) obj3, (Theme.ResourcesProvider) obj2);
@@ -105,7 +105,7 @@ public final /* synthetic */ class i80 implements Runnable {
                 NewsLinks.F((NewsLinks) obj5, (LinkSpanDrawable.LinksTextView) obj, this.b, (String) obj4, (TLRPC.User[]) obj3, (CharacterStyle) obj2);
                 break;
             case 12:
-                ((SendMessagesHelper) obj5).lambda$requestUrlAuth$39((TLObject) obj, (TLRPC.TL_messages_requestUrlAuth) obj4, (ChatActivity) obj3, (String) obj2, this.b);
+                ((SendMessagesHelper) obj5).opex_lambda$requestUrlAuth$39((TLObject) obj, (TLRPC.TL_messages_requestUrlAuth) obj4, (ChatActivity) obj3, (String) obj2, this.b);
                 break;
             default:
                 Utilities.Callback callback = (Utilities.Callback) obj4;

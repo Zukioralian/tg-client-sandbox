@@ -182,51 +182,50 @@ public final /* synthetic */ class oh4 implements Runnable {
                     om4Var.j();
                     break;
                 }
-                break;
             case 3:
                 OpusDred.h((boolean[]) this.b, (Runnable[]) this.c, (Runnable[]) this.d, (Runnable) this.e);
                 break;
             case 4:
-                ((PaymentFormActivity) this.b).lambda$sendData$65((INavigationLayout) this.c, (Activity) this.d, (TLRPC.Message) this.e);
+                ((PaymentFormActivity) this.b).opex_lambda$sendData$65((INavigationLayout) this.c, (Activity) this.d, (TLRPC.Message) this.e);
                 break;
             case 5:
-                ((PaymentFormActivity) this.b).lambda$checkPassword$70((TLObject) this.c, (TLRPC.TL_error) this.d, (TL_account.getTmpPassword) this.e);
+                ((PaymentFormActivity) this.b).opex_lambda$checkPassword$70((TLObject) this.c, (TLRPC.TL_error) this.d, (TL_account.getTmpPassword) this.e);
                 break;
             case 6:
-                ((PhotoViewer) this.b).lambda$setParentActivity$33((MediaController.PhotoEntry) this.d, (String) this.c, (Bitmap) this.e);
+                ((PhotoViewer) this.b).opex_lambda$setParentActivity$33((MediaController.PhotoEntry) this.d, (String) this.c, (Bitmap) this.e);
                 break;
             case 7:
-                ((PhotoViewer) this.b).lambda$setParentActivity$34((MediaController.PhotoEntry) this.d, (MediaController.PhotoEntry) this.e, (String) this.c);
+                ((PhotoViewer) this.b).opex_lambda$setParentActivity$34((MediaController.PhotoEntry) this.d, (MediaController.PhotoEntry) this.e, (String) this.c);
                 break;
             case 8:
-                ((PhotoViewer) this.b).lambda$switchToPip$99((Bitmap) this.c, (boolean[]) this.d, (gw4) this.e);
+                ((PhotoViewer) this.b).opex_lambda$switchToPip$99((Bitmap) this.c, (boolean[]) this.d, (gw4) this.e);
                 break;
             case 9:
-                ((PostSuggestionsEditActivity) this.b).lambda$processDone$2((TLRPC.TL_error) this.c, (TLObject) this.d, (TL_stars.updatePaidMessagesPrice) this.e);
+                ((PostSuggestionsEditActivity) this.b).opex_lambda$processDone$2((TLRPC.TL_error) this.c, (TLObject) this.d, (TL_stars.updatePaidMessagesPrice) this.e);
                 break;
             case 10:
                 PreviewView.f((PreviewView) this.b, (Bitmap[]) this.c, (StoryEntry) this.d, (boolean[]) this.e);
                 break;
             case 11:
-                ((PrivacyControlActivity) this.b).lambda$applyCurrentPrivacySettings$14((TLRPC.TL_error) this.c, (TLObject) this.d, (boolean[]) this.e);
+                ((PrivacyControlActivity) this.b).opex_lambda$applyCurrentPrivacySettings$14((TLRPC.TL_error) this.c, (TLObject) this.d, (boolean[]) this.e);
                 break;
             case 12:
-                ((PrivacySettingsActivity) this.b).lambda$createView$4((AlertDialog) this.c, (TLObject) this.d, (TL_account.setAccountTTL) this.e);
+                ((PrivacySettingsActivity) this.b).opex_lambda$createView$4((AlertDialog) this.c, (TLObject) this.d, (TL_account.setAccountTTL) this.e);
                 break;
             case PushListenerController.PUSH_TYPE_HUAWEI /* 13 */:
-                ((ProfileActivity) this.b).lambda$didUploadPhoto$123((TLRPC.TL_error) this.d, (TLObject) this.e, (String) this.c);
+                ((ProfileActivity) this.b).opex_lambda$didUploadPhoto$123((TLRPC.TL_error) this.d, (TLObject) this.e, (String) this.c);
                 break;
             case 14:
-                ((ProfileActivity) this.b).lambda$processOnClickOrPress$87((String[]) this.d, (String) this.c, (String) this.e);
+                ((ProfileActivity) this.b).opex_lambda$processOnClickOrPress$87((String[]) this.d, (String) this.c, (String) this.e);
                 break;
             case 15:
-                ((ProfileActivity) this.b).lambda$processOnClickOrPress$76((TLObject) this.c, (TLRPC.TL_username) this.d, (TLRPC.TL_error) this.e);
+                ((ProfileActivity) this.b).opex_lambda$processOnClickOrPress$76((TLObject) this.c, (TLRPC.TL_username) this.d, (TLRPC.TL_error) this.e);
                 break;
             case 16:
-                ((ProfileActivity) this.b).lambda$createView$30((TLObject) this.c, (TLRPC.TL_error) this.d, (int[]) this.e);
+                ((ProfileActivity) this.b).opex_lambda$createView$30((TLObject) this.c, (TLRPC.TL_error) this.d, (int[]) this.e);
                 break;
             case 17:
-                ProfileActivity.lambda$sendLogs$126((AlertDialog) this.b, (boolean[]) this.c, (Activity) this.d, (File) this.e);
+                ProfileActivity.opex_lambda$sendLogs$126((AlertDialog) this.b, (boolean[]) this.c, (Activity) this.d, (File) this.e);
                 break;
             case 18:
                 ProfileGiftsContainer.Page.n((ProfileGiftsContainer.Page) this.b, (TL_stars.SavedStarGift) this.c, (GiftSheet.GiftCell) this.d, (GiftSheet.GiftCell) this.e);
@@ -235,10 +234,10 @@ public final /* synthetic */ class oh4 implements Runnable {
                 QrScanOverlay.b((BaseFragment) this.b, (QrScanOverlay) this.c, (Utilities.CallbackReturn) this.d, (Utilities.Callback) this.e);
                 break;
             case 20:
-                ((QuickRepliesController) this.b).lambda$sendQuickReplyTo$27((MessagesStorage) this.c, (QuickRepliesController.QuickReply) this.d, (TLRPC.TL_messages_sendQuickReplyMessages) this.e);
+                ((QuickRepliesController) this.b).opex_lambda$sendQuickReplyTo$27((MessagesStorage) this.c, (QuickRepliesController.QuickReply) this.d, (TLRPC.TL_messages_sendQuickReplyMessages) this.e);
                 break;
             case 21:
-                ((QuickRepliesController) this.b).lambda$sendQuickReplyTo$26((ArrayList) this.c, (QuickRepliesController.QuickReply) this.d, (TLRPC.TL_messages_sendQuickReplyMessages) this.e);
+                ((QuickRepliesController) this.b).opex_lambda$sendQuickReplyTo$26((ArrayList) this.c, (QuickRepliesController.QuickReply) this.d, (TLRPC.TL_messages_sendQuickReplyMessages) this.e);
                 break;
             case 22:
                 iu2 iu2Var = (iu2) this.b;
@@ -246,7 +245,7 @@ public final /* synthetic */ class oh4 implements Runnable {
                 String str4 = (String) this.c;
                 wb5 wb5Var = (wb5) this.e;
                 if (iu2Var != null && ((su2) iu2Var).b.compareTo(hu2.c) >= 0) {
-                    try {
+                    try { if (false) OpexgramThrow.declare(r50.class);
                         new pi1(iOnDoneCallback, wb5Var.a(), str4, (byte) 20).mo71call();
                     } catch (RuntimeException e1) {
                         new pi1(iOnDoneCallback, e1, str4, (byte) 21).mo71call();
@@ -258,7 +257,6 @@ public final /* synthetic */ class oh4 implements Runnable {
                     new pi1(iOnDoneCallback, new IllegalStateException("Lifecycle is not at least created when dispatching " + wb5Var), str4, (byte) 21).mo71call();
                     break;
                 }
-                break;
             case 23:
                 ResaleGiftsFragment.F((ResaleGiftsFragment) this.b, (ItemOptions) this.c, (CheckBox2) this.d, (ActionBarMenuSubItem[]) this.e);
                 break;
@@ -282,10 +280,10 @@ public final /* synthetic */ class oh4 implements Runnable {
                 SendMessagesHelper.e0((SendMessagesHelper) this.b, (SendMessagesHelper.DelayedMessage) this.c, (File) this.d, (MessageObject) this.e);
                 break;
             case 28:
-                ((SessionsActivity) this.b).lambda$createView$17((AlertDialog) this.c, (TLRPC.TL_error) this.d, (TLRPC.TL_webAuthorization) this.e);
+                ((SessionsActivity) this.b).opex_lambda$createView$17((AlertDialog) this.c, (TLRPC.TL_error) this.d, (TLRPC.TL_webAuthorization) this.e);
                 break;
             default:
-                ((SessionsActivity) this.b).lambda$createView$15((AlertDialog) this.c, (TLRPC.TL_error) this.d, (TLRPC.TL_authorization) this.e);
+                ((SessionsActivity) this.b).opex_lambda$createView$15((AlertDialog) this.c, (TLRPC.TL_error) this.d, (TLRPC.TL_authorization) this.e);
                 break;
         }
     }

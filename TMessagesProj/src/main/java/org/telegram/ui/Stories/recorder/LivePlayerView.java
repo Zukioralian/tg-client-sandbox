@@ -757,11 +757,11 @@ public class LivePlayerView extends FrameLayout implements RendererCommon.Render
 
 
 public static void b(org.telegram.ui.Stories.recorder.LivePlayerView p0, boolean p1) {
-        p0.lambda$setIsEmpty$0(p1);
+        p0.opex_lambda$setIsEmpty$0(p1);
     }
 
 
-    public /* synthetic */ void lambda$setIsEmpty$0(boolean z) {
+    public /* synthetic */ void opex_lambda$setIsEmpty$0(boolean z) {
         this.emptyView.setVisibility(z ? 0 : 8);
     }
 }

@@ -356,7 +356,7 @@ public class NativeInstance {
     public static native String[] getAllVersions();
 
 
-        public /* synthetic */ void lambda$onNetworkStateUpdated$0(boolean z, boolean z2) {
+        public /* synthetic */ void opex_lambda$onNetworkStateUpdated$0(boolean z, boolean z2) {
         this.onStateUpdatedListener.onStateUpdated(z ? 1 : 0, z2);
     }
 
@@ -367,21 +367,21 @@ public static void b(int p0, int p1, byte[] p2) {
 
 
 public static void c(org.telegram.messenger.voip.NativeInstance p0, int[] p1, float[] p2, boolean[] p3) {
-        p0.lambda$onAudioLevelsUpdated$1(p1, p2, p3);
+        p0.opex_lambda$onAudioLevelsUpdated$1(p1, p2, p3);
     }
 
 
-    public /* synthetic */ void lambda$onAudioLevelsUpdated$1(int[] iArr, float[] fArr, boolean[] zArr) {
+    public /* synthetic */ void opex_lambda$onAudioLevelsUpdated$1(int[] iArr, float[] fArr, boolean[] zArr) {
         this.audioLevelsCallback.run(iArr, fArr, zArr);
     }
 
 
 public static void e(org.telegram.messenger.voip.NativeInstance p0, long p1, int[] p2) {
-        p0.lambda$onParticipantDescriptionsRequired$2(p1, p2);
+        p0.opex_lambda$onParticipantDescriptionsRequired$2(p1, p2);
     }
 
 
-    public /* synthetic */ void lambda$onParticipantDescriptionsRequired$2(long j, int[] iArr) {
+    public /* synthetic */ void opex_lambda$onParticipantDescriptionsRequired$2(long j, int[] iArr) {
         this.unknownParticipantsCallback.run(j, iArr);
     }
 }

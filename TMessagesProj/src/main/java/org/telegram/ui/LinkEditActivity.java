@@ -993,20 +993,20 @@ public class LinkEditActivity extends BaseFragment {
 
 
 public static void j(java.lang.Integer p0) {
-        org.telegram.ui.LinkEditActivity.lambda$createView$11(p0);
+        org.telegram.ui.LinkEditActivity.opex_lambda$createView$11(p0);
     }
 
 
-    public static /* synthetic */ void lambda$createView$11(Integer num) {
+    public static /* synthetic */ void opex_lambda$createView$11(Integer num) {
     }
 
 
-        public /* synthetic */ void lambda$createView$1(Context context, View view) {
+        public /* synthetic */ void opex_lambda$createView$1(Context context, View view) {
         AlertsCreator.createDatePickerDialog(context, LocaleController.getString(R.string.ExpireAfter), LocaleController.getString(R.string.SetTimeLimit), -1L, new qv2(this, (byte) 0));
     }
 
 
-        public /* synthetic */ void lambda$createView$4(boolean z, View view) {
+        public /* synthetic */ void opex_lambda$createView$4(boolean z, View view) {
         if (z) {
             return;
         }
@@ -1035,7 +1035,7 @@ public static void j(java.lang.Integer p0) {
     }
 
 
-        public /* synthetic */ void lambda$createView$7(Runnable[] runnableArr, View view) {
+        public /* synthetic */ void opex_lambda$createView$7(Runnable[] runnableArr, View view) {
         if (this.inviteToEdit != null) {
             return;
         }
@@ -1071,11 +1071,11 @@ public static void j(java.lang.Integer p0) {
 
 
 public static void g(org.telegram.ui.LinkEditActivity p0, android.view.View p1) {
-        p0.lambda$createView$10(p1);
+        p0.opex_lambda$createView$10(p1);
     }
 
 
-    public /* synthetic */ void lambda$createView$10(View view) {
+    public /* synthetic */ void opex_lambda$createView$10(View view) {
         AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
         builder.setMessage(LocaleController.getString(R.string.RevokeAlert));
         builder.setTitle(LocaleController.getString(R.string.RevokeLink));

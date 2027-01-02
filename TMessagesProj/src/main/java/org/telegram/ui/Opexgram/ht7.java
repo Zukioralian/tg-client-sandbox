@@ -4,12 +4,12 @@ import java.security.PrivilegedActionException;
 import sun.misc.Unsafe;
 
 public final class ht7 extends s59 {
-    public static final Unsafe a;
-    public static final long b;
-    public static final long c;
-    public static final long d;
-    public static final long e;
-    public static final long f;
+    public static Unsafe a;
+    public static long b;
+    public static long c;
+    public static long d;
+    public static long e;
+    public static long f;
 
     static {
         Unsafe unsafe;

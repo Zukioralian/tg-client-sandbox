@@ -638,13 +638,13 @@ public class VideoScreenPreview extends FrameLayout implements PagerHeaderView, 
     }
 
 
-        public /* synthetic */ void lambda$setVideo$0(File file) {
+        public /* synthetic */ void opex_lambda$setVideo$0(File file) {
         this.file = file;
         checkVideo();
     }
 
 
-        public /* synthetic */ void lambda$setVideo$1(TLRPC.Document document) {
+        public /* synthetic */ void opex_lambda$setVideo$1(TLRPC.Document document) {
         AndroidUtilities.runOnUIThread(new os6(this, FileLoader.getInstance(this.currentAccount).getPathToAttach(document), (byte) 19));
     }
 

@@ -214,7 +214,7 @@ public final class BroadcastListenerSession implements BroadcastController.Host 
     }
 
 
-        public static /* synthetic */ void lambda$loadPart$4(BroadcastController.PartRequest partRequest, BroadcastController.PartCallback partCallback, BroadcastController.PartAnswer partAnswer) {
+        public static /* synthetic */ void opex_lambda$loadPart$4(BroadcastController.PartRequest partRequest, BroadcastController.PartCallback partCallback, BroadcastController.PartAnswer partAnswer) {
         if (partAnswer.type == 0 && partRequest.videoChannel == 0) {
             partCallback.onAnswer(withAudioInfo(partAnswer));
         } else {
@@ -223,23 +223,23 @@ public final class BroadcastListenerSession implements BroadcastController.Host 
     }
 
 
-        public /* synthetic */ void lambda$schedule$3(Runnable runnable) {
+        public /* synthetic */ void opex_lambda$schedule$3(Runnable runnable) {
         this.handler.removeCallbacks(runnable);
     }
 
 
-    public /* synthetic */ void lambda$stop$1() {
+    public /* synthetic */ void opex_lambda$stop$1() {
         this.controller.stop();
         this.thread.quitSafely();
     }
 
 
 public static void c(org.telegram.messenger.voip.broadcast.BroadcastListenerSession p0, boolean p1) {
-        p0.lambda$setNetworkClass$0(p1);
+        p0.opex_lambda$setNetworkClass$0(p1);
     }
 
 
-    public /* synthetic */ void lambda$setNetworkClass$0(boolean z) {
+    public /* synthetic */ void opex_lambda$setNetworkClass$0(boolean z) {
         this.controller.setNetworkClass(!z ? 1 : 0);
     }
 }

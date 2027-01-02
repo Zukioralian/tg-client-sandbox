@@ -916,7 +916,7 @@ public class SpeechSettingsActivity extends UniversalFragment {
     }
 
 
-        public /* synthetic */ void lambda$showVariants$8(Canvas canvas) {
+        public /* synthetic */ void opex_lambda$showVariants$8(Canvas canvas) {
         canvas.save();
         canvas.translate(this.listView.getX(), this.listView.getY());
         this.listView.draw(canvas);
@@ -925,14 +925,14 @@ public class SpeechSettingsActivity extends UniversalFragment {
 
 
 public static void g(org.telegram.ui.Dictation.SpeechSettingsActivity p0, boolean p1, java.lang.Integer p2) {
-        p0.lambda$onClick$13(p1, p2);
+        p0.opex_lambda$onClick$13(p1, p2);
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$onClick$13(boolean z, Integer num) {
+    public /* synthetic */ void opex_lambda$onClick$13(boolean z, Integer num) {
         if (z) {
             BulletinFactory.of(this).createSimpleBulletin(R.raw.ic_delete, LocaleController.formatPluralString("SpeechToTextTranscriptionsDeleted", num.intValue(), new Object[0])).show();
         }

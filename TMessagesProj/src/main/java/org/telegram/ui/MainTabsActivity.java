@@ -1540,7 +1540,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
     }
 
 
-        public /* synthetic */ void lambda$openFoldersSelector$8(ItemOptions itemOptions, MessagesController.DialogFilter dialogFilter, View view) {
+        public /* synthetic */ void opex_lambda$openFoldersSelector$8(ItemOptions itemOptions, MessagesController.DialogFilter dialogFilter, View view) {
         itemOptions.dismiss();
         openFolder(dialogFilter.id);
     }
@@ -1550,11 +1550,11 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
     }
 
 public static int m(java.lang.Integer p0, java.lang.Integer p1) {
-        return org.telegram.ui.MainTabsActivity.lambda$openAccountSelector$9(p0, p1);
+        return org.telegram.ui.MainTabsActivity.opex_lambda$openAccountSelector$9(p0, p1);
     }
 
 
-    public static /* synthetic */ int lambda$openAccountSelector$9(Integer num, Integer num2) {
+    public static /* synthetic */ int opex_lambda$openAccountSelector$9(Integer num, Integer num2) {
         long j = UserConfig.getInstance(num.intValue()).loginTime;
         long j2 = UserConfig.getInstance(num2.intValue()).loginTime;
         if (j > j2) {

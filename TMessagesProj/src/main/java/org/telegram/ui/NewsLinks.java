@@ -115,19 +115,19 @@ public class NewsLinks {
     }
 
     public static void B(NewsLinks owner, TLRPC.TL_bankCardOpenUrl url) {
-        owner.lambda$showCardMenu$32(url);
+        owner.opex_lambda$showCardMenu$32(url);
     }
 
     public static void c0(NewsLinks owner, boolean isMail, String text, boolean isHashtag) {
-        owner.lambda$showLinkMenu$6(isMail, text, isHashtag);
+        owner.opex_lambda$showLinkMenu$6(isMail, text, isHashtag);
     }
 
     public static void K(NewsLinks owner, ItemOptions options, long dialogId, TLRPC.TL_messageEntityFormattedDate date, ArrayList<MessageObject> messages, ScrimOptions dialog) {
-        owner.lambda$showDateMenu$23(options, dialogId, date, messages, dialog);
+        owner.opex_lambda$showDateMenu$23(options, dialogId, date, messages, dialog);
     }
 
     public static void m(NewsLinks owner, ArrayList<MessageObject> messages, long dialogId, ScrimOptions dialog, boolean notify, int scheduleDate, int repeatPeriod) {
-        owner.lambda$showDateMenu$22(messages, dialogId, dialog, notify, scheduleDate, repeatPeriod);
+        owner.opex_lambda$showDateMenu$22(messages, dialogId, dialog, notify, scheduleDate, repeatPeriod);
     }
 
     public static void addToExistingContact(Utilities.Callback<Boolean> callback) {
@@ -251,7 +251,7 @@ public class NewsLinks {
         BulletinFactory.of(fragment).createCopyBulletin(getString(R.string.TextCopied)).show();
     }
 
-    private /* synthetic */ void lambda$showLinkMenu$6(boolean isMail, String text, boolean isHashtag) {
+    private /* synthetic */ void opex_lambda$showLinkMenu$6(boolean isMail, String text, boolean isHashtag) {
         AndroidUtilities.addToClipboard(isMail ? text.substring(7) : text);
         if (text.startsWith("@")) {
             of4.w(BulletinFactory.of(fragment), R.string.UsernameCopied);
@@ -416,7 +416,7 @@ public class NewsLinks {
         show(dialog, options, view, span, replaceText);
     }
 
-    public /* synthetic */ void lambda$showUsernameMenu$12(Browser.Progress progress, LinkSpanDrawable.LinksTextView view, String username, CharacterStyle span, TLObject obj, Boolean selling) {
+    public /* synthetic */ void opex_lambda$showUsernameMenu$12(Browser.Progress progress, LinkSpanDrawable.LinksTextView view, String username, CharacterStyle span, TLObject obj, Boolean selling) {
         progress.end();
         if (fragment.getParentActivity() == null) return;
 
@@ -463,7 +463,7 @@ public class NewsLinks {
         final Browser.Progress progress = makeProgress(view, span);
         final TLObject cachedObject = controller().getUserOrChat(username);
         final Utilities.Callback2<TLObject, Boolean> open = (obj, selling) ->
-                lambda$showUsernameMenu$12(progress, view, username, span, obj, selling);
+                opex_lambda$showUsernameMenu$12(progress, view, username, span, obj, selling);
         final ConnectionsManager connections = ConnectionsManager.getInstance(currentAccount());
         TL_account.checkUsername req2 = new TL_account.checkUsername();
         req2.username = username;
@@ -497,21 +497,21 @@ public class NewsLinks {
         progress.init();
     }
 
-    private /* synthetic */ void lambda$showDateMenu$21(long dialogId) {
+    private /* synthetic */ void opex_lambda$showDateMenu$21(long dialogId) {
         BulletinFactory.createForwardedBulletin(fragment.getContext(), fragment, null, 1, dialogId, 1,
                 Theme.getColor(Theme.key_undo_background, resourcesProvider), Theme.getColor(Theme.key_undo_infoColor, resourcesProvider),
                 Bulletin.DURATION_PROLONG, true, null, null).allowBlur().show(true);
     }
 
-    private /* synthetic */ void lambda$showDateMenu$22(ArrayList<MessageObject> messages, long dialogId, ScrimOptions dialog, boolean notify, int scheduleDate, int repeatPeriod) {
+    private /* synthetic */ void opex_lambda$showDateMenu$22(ArrayList<MessageObject> messages, long dialogId, ScrimOptions dialog, boolean notify, int scheduleDate, int repeatPeriod) {
         if (notify) {
             SendMessagesHelper.getInstance(currentAccount()).sendMessage(messages, dialogId, false, false, true, scheduleDate, 0, null, -1, 0L, 0L, null);
-            AndroidUtilities.runOnUIThread(() -> lambda$showDateMenu$21(dialogId), 400L);
+            AndroidUtilities.runOnUIThread(() -> opex_lambda$showDateMenu$21(dialogId), 400L);
             dialog.dismiss();
         }
     }
 
-    private /* synthetic */ void lambda$showDateMenu$23(ItemOptions options, long dialogId, TLRPC.TL_messageEntityFormattedDate date, ArrayList<MessageObject> messages, ScrimOptions dialog) {
+    private /* synthetic */ void opex_lambda$showDateMenu$23(ItemOptions options, long dialogId, TLRPC.TL_messageEntityFormattedDate date, ArrayList<MessageObject> messages, ScrimOptions dialog) {
         options.dontDismiss();
         AlertsCreator.createScheduleDatePickerDialog(fragment.getContext(), null, dialogId, date.date, true,
                 new tb(this, messages, dialogId, dialog, (byte) 6), dialog::dismiss);
@@ -598,20 +598,20 @@ public class NewsLinks {
                 progress.onCancel(() -> cancelled[0] = true);
                 progress.init();
             }
-            wallet.resolveWallet(address, (w, error) -> lambda$showTonAddressMenu$30(cancelled, progress, user, show, w, error));
+            wallet.resolveWallet(address, (w, error) -> opex_lambda$showTonAddressMenu$30(cancelled, progress, user, show, w, error));
         } else {
             show.run();
         }
     }
 
-    public /* synthetic */ void lambda$showTonAddressMenu$30(boolean[] cancelled, Browser.Progress progress, TLRPC.User[] user, Runnable show, TL_wallet.walletUserAddress w, String error) {
+    public /* synthetic */ void opex_lambda$showTonAddressMenu$30(boolean[] cancelled, Browser.Progress progress, TLRPC.User[] user, Runnable show, TL_wallet.walletUserAddress w, String error) {
         if (cancelled[0]) return;
         if (progress != null) progress.end();
         user[0] = w != null && w.user_id != 0 ? controller().getUser(w.user_id) : null;
         show.run();
     }
 
-    private /* synthetic */ void lambda$showCardMenu$32(TLRPC.TL_bankCardOpenUrl url) {
+    private /* synthetic */ void opex_lambda$showCardMenu$32(TLRPC.TL_bankCardOpenUrl url) {
         Browser.openUrl(fragment.getContext(), url.url, true, false);
     }
 
@@ -832,7 +832,7 @@ public class NewsLinks {
     }
 
 
-        public /* synthetic */ void lambda$showPhoneMenu$49(LinkSpanDrawable.LinksTextView linksTextView, String str, TLRPC.TL_contact tL_contact, ContactsController contactsController, CharacterStyle characterStyle, final TLRPC.User user) {
+        public /* synthetic */ void opex_lambda$showPhoneMenu$49(LinkSpanDrawable.LinksTextView linksTextView, String str, TLRPC.TL_contact tL_contact, ContactsController contactsController, CharacterStyle characterStyle, final TLRPC.User user) {
         SpannableString spannableString;
         if (this.fragment.getParentActivity() == null) {
             return;
@@ -862,9 +862,9 @@ public class NewsLinks {
         } else {
             makeOptions.add(R.drawable.msg_discussion, LocaleController.getString(R.string.SendMessage), new xt3(this, user, (byte) 15));
             if (!UserObject.isUserSelf(user)) {
-                makeOptions.add(R.drawable.msg_calls, LocaleController.getString(R.string.VoiceCallViaTelegram), () -> lambda$showPhoneMenu$44(user, userFull));
+                makeOptions.add(R.drawable.msg_calls, LocaleController.getString(R.string.VoiceCallViaTelegram), () -> opex_lambda$showPhoneMenu$44(user, userFull));
                 final byte b3 = 1;
-                makeOptions.add(R.drawable.msg_videocall, LocaleController.getString(R.string.VideoCallViaTelegram), () -> lambda$showPhoneMenu$45(user, userFull));
+                makeOptions.add(R.drawable.msg_videocall, LocaleController.getString(R.string.VideoCallViaTelegram), () -> opex_lambda$showPhoneMenu$45(user, userFull));
             }
             makeOptions.add(R.drawable.msg_calls_regular, LocaleController.getString(R.string.VoiceCallViaCarrier), new w04(this, str, b));
             makeOptions.add(R.drawable.msg_copy, LocaleController.getString(R.string.CopyNumber), new w04(this, str, (byte) 1));
@@ -893,12 +893,12 @@ public class NewsLinks {
     }
 
 
-        public /* synthetic */ void lambda$showPhoneMenu$53(Browser.Progress progress, Utilities.Callback callback, TLObject tLObject, TLRPC.TL_error tL_error) {
+        public /* synthetic */ void opex_lambda$showPhoneMenu$53(Browser.Progress progress, Utilities.Callback callback, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new g33((Object) this, (Object) progress, (Object) tLObject, (Object) callback, (byte) 27));
     }
 
 
-        public /* synthetic */ void lambda$showPhoneMenu$36(TLRPC.User user, String str, Boolean bool) {
+        public /* synthetic */ void opex_lambda$showPhoneMenu$36(TLRPC.User user, String str, Boolean bool) {
         Intent intent;
         if (this.fragment.getParentActivity() == null) {
             return;
@@ -925,7 +925,7 @@ public class NewsLinks {
     }
 
 
-        public /* synthetic */ void lambda$showDateMenu$20(ItemOptions itemOptions, MessageObject messageObject, String str, TLRPC.TL_messageEntityFormattedDate tL_messageEntityFormattedDate, ScrimOptions scrimOptions) {
+        public /* synthetic */ void opex_lambda$showDateMenu$20(ItemOptions itemOptions, MessageObject messageObject, String str, TLRPC.TL_messageEntityFormattedDate tL_messageEntityFormattedDate, ScrimOptions scrimOptions) {
         itemOptions.dontDismiss();
         if (!TextUtils.isEmpty(messageObject.caption)) {
             str = messageObject.caption.toString();
@@ -945,7 +945,7 @@ public class NewsLinks {
     }
 
 
-        public /* synthetic */ void lambda$showCardMenu$33(Browser.Progress progress, LinkSpanDrawable.LinksTextView linksTextView, String str, TLObject tLObject, CharacterStyle characterStyle) {
+        public /* synthetic */ void opex_lambda$showCardMenu$33(Browser.Progress progress, LinkSpanDrawable.LinksTextView linksTextView, String str, TLObject tLObject, CharacterStyle characterStyle) {
         progress.end();
         if (this.fragment.getParentActivity() == null) {
             return;
@@ -973,22 +973,22 @@ public class NewsLinks {
     }
 
 
-        public /* synthetic */ void lambda$showPhoneMenu$44(TLRPC.User user, TLRPC.UserFull userFull) {
+        public /* synthetic */ void opex_lambda$showPhoneMenu$44(TLRPC.User user, TLRPC.UserFull userFull) {
         VoIPHelper.startCall(user, false, userFull != null && userFull.video_calls_available, this.fragment.getParentActivity(), userFull, this.fragment.getAccountInstance());
     }
 
 
-        public /* synthetic */ void lambda$showPhoneMenu$45(TLRPC.User user, TLRPC.UserFull userFull) {
+        public /* synthetic */ void opex_lambda$showPhoneMenu$45(TLRPC.User user, TLRPC.UserFull userFull) {
         VoIPHelper.startCall(user, true, userFull != null && userFull.video_calls_available, this.fragment.getParentActivity(), userFull, this.fragment.getAccountInstance());
     }
 
 
 public static void A(org.telegram.ui.NewsLinks p0, org.telegram.tgnet.TLObject p1, org.telegram.messenger.Utilities.Callback2 p2, boolean p3) {
-        p0.lambda$showUsernameMenu$13(p1, p2, p3);
+        p0.opex_lambda$showUsernameMenu$13(p1, p2, p3);
     }
 
 
-    public /* synthetic */ void lambda$showTonAddressMenu$26(String str) {
+    public /* synthetic */ void opex_lambda$showTonAddressMenu$26(String str) {
         String str2 = controller().config.tonBlockchainExplorerUrl.get();
         if (TextUtils.isEmpty(str2)) {
             str2 = "https://tonviewer.com/";
@@ -999,77 +999,77 @@ public static void A(org.telegram.ui.NewsLinks p0, org.telegram.tgnet.TLObject p
     }
 
 
-    public /* synthetic */ void lambda$showUsernameMenu$17(TLObject tLObject, Utilities.Callback2 callback2, String str, ConnectionsManager connectionsManager, Browser.Progress progress, TLObject tLObject2, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$showUsernameMenu$17(TLObject tLObject, Utilities.Callback2 callback2, String str, ConnectionsManager connectionsManager, Browser.Progress progress, TLObject tLObject2, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new tz((Object) this, tL_error, tLObject, tLObject2, (Object) callback2, (Object) str, (Object) connectionsManager, (Object) progress, (byte) 7));
     }
 
 
-    public /* synthetic */ void lambda$showDateMenu$19(ScrimOptions scrimOptions, String str) {
+    public /* synthetic */ void opex_lambda$showDateMenu$19(ScrimOptions scrimOptions, String str) {
         scrimOptions.dismiss();
         AndroidUtilities.addToClipboard(str);
         of4.w(BulletinFactory.of(this.fragment), R.string.RelativeDateCopied);
     }
 
 
-    public /* synthetic */ void lambda$showPhoneMenu$42(String str) {
+    public /* synthetic */ void opex_lambda$showPhoneMenu$42(String str) {
         AndroidUtilities.addToClipboard(str);
         of4.w(BulletinFactory.of(this.fragment), R.string.PhoneCopied);
     }
 
 
-    public /* synthetic */ void lambda$showCardMenu$31(ScrimOptions scrimOptions, String str) {
+    public /* synthetic */ void opex_lambda$showCardMenu$31(ScrimOptions scrimOptions, String str) {
         scrimOptions.dismiss();
         AndroidUtilities.addToClipboard(str);
         of4.w(BulletinFactory.of(this.fragment), R.string.CardNumberCopied);
     }
 
 
-    public /* synthetic */ void lambda$showLinkMenu$7(String str) {
+    public /* synthetic */ void opex_lambda$showLinkMenu$7(String str) {
         ArticleViewer.addBookmark(str, currentAccount(), (FrameLayout) this.fragment.getFragmentView(), null, this.resourcesProvider);
     }
 
 
-    public /* synthetic */ void lambda$showTonAddressMenu$25(ScrimOptions scrimOptions, String str) {
+    public /* synthetic */ void opex_lambda$showTonAddressMenu$25(ScrimOptions scrimOptions, String str) {
         scrimOptions.dismiss();
         AndroidUtilities.addToClipboard(str);
         of4.w(BulletinFactory.of(this.fragment), R.string.WalletAddressCopiedBulletin);
     }
 
 
-    public /* synthetic */ void lambda$showUsernameMenu$10(String str) {
+    public /* synthetic */ void opex_lambda$showUsernameMenu$10(String str) {
         Browser.openUrl(this.fragment.getContext(), "https://fragment.com/username/" + str);
     }
 
 
-    public /* synthetic */ void lambda$showUsernameMenu$9(ScrimOptions scrimOptions, String str) {
+    public /* synthetic */ void opex_lambda$showUsernameMenu$9(ScrimOptions scrimOptions, String str) {
         scrimOptions.dismiss();
         AndroidUtilities.addToClipboard("@" + str);
         of4.w(BulletinFactory.of(this.fragment), R.string.UsernameCopied);
     }
 
 
-    public /* synthetic */ void lambda$showPhoneMenu$47(String str) {
+    public /* synthetic */ void opex_lambda$showPhoneMenu$47(String str) {
         AndroidUtilities.addToClipboard(str);
         of4.w(BulletinFactory.of(this.fragment), R.string.PhoneCopied);
     }
 
 
-    public /* synthetic */ void lambda$showTonAddressMenu$24(String str) {
+    public /* synthetic */ void opex_lambda$showTonAddressMenu$24(String str) {
         this.fragment.presentFragment(new WalletSendEnterAmount(str));
     }
 
 
-    public /* synthetic */ void lambda$showPhoneMenu$46(String str) {
+    public /* synthetic */ void opex_lambda$showPhoneMenu$46(String str) {
         Browser.openUrl(this.fragment.getContext(), "tel:" + str);
     }
 
 
-    public /* synthetic */ void lambda$showPhoneMenu$41(String str) {
+    public /* synthetic */ void opex_lambda$showPhoneMenu$41(String str) {
         Browser.openUrl(this.fragment.getContext(), "tel:" + str);
     }
 
 
-    public /* synthetic */ void lambda$showUsernameMenu$13(TLObject tLObject, Utilities.Callback2 callback2, boolean z) {
+    public /* synthetic */ void opex_lambda$showUsernameMenu$13(TLObject tLObject, Utilities.Callback2 callback2, boolean z) {
         TLObject tLObject2;
         if (tLObject instanceof TLRPC.TL_contacts_resolvedPeer) {
             TLRPC.TL_contacts_resolvedPeer tL_contacts_resolvedPeer = (TLRPC.TL_contacts_resolvedPeer) tLObject;
@@ -1085,36 +1085,36 @@ public static void A(org.telegram.ui.NewsLinks p0, org.telegram.tgnet.TLObject p
 
 
 public static void n(org.telegram.ui.NewsLinks p0, java.lang.String p1, org.telegram.messenger.ContactsController p2) {
-        p0.lambda$showPhoneMenu$40(p1, p2);
+        p0.opex_lambda$showPhoneMenu$40(p1, p2);
     }
 
 
 public static void C(org.telegram.ui.NewsLinks p0, org.telegram.tgnet.TLRPC.TL_contact p1, org.telegram.ui.Opexgram.jb2 p2) {
-        p0.lambda$showPhoneMenu$51(p1, p2);
+        p0.opex_lambda$showPhoneMenu$51(p1, p2);
     }
 
 
 public static void U(org.telegram.ui.NewsLinks p0, org.telegram.ui.Components.ItemOptions p1, java.lang.String p2) {
-        p0.lambda$showPhoneMenu$37(p1, p2);
+        p0.opex_lambda$showPhoneMenu$37(p1, p2);
     }
 
 
 public static void W(org.telegram.ui.NewsLinks p0, org.telegram.messenger.browser.Browser.Progress p1, org.telegram.tgnet.TLObject p2, org.telegram.messenger.Utilities.Callback p3) {
-        p0.lambda$showPhoneMenu$52(p1, p2, p3);
+        p0.opex_lambda$showPhoneMenu$52(p1, p2, p3);
     }
 
 
 public static void P(org.telegram.ui.NewsLinks p0, org.telegram.ui.Components.ScrimOptions p1, org.telegram.tgnet.TLRPC.User p2) {
-        p0.lambda$showPhoneMenu$48(p1, p2);
+        p0.opex_lambda$showPhoneMenu$48(p1, p2);
     }
 
 
 public static void L(org.telegram.ui.NewsLinks p0, org.telegram.messenger.MessageObject p1, android.text.style.CharacterStyle p2) {
-        p0.lambda$showLinkMenu$0(p1, p2);
+        p0.opex_lambda$showLinkMenu$0(p1, p2);
     }
 
 
-    public /* synthetic */ void lambda$showPhoneMenu$40(String str, ContactsController contactsController) {
+    public /* synthetic */ void opex_lambda$showPhoneMenu$40(String str, ContactsController contactsController) {
         if (this.fragment.getParentActivity() == null) {
             return;
         }
@@ -1128,19 +1128,19 @@ public static void L(org.telegram.ui.NewsLinks p0, org.telegram.messenger.Messag
     }
 
 
-    public /* synthetic */ void lambda$showPhoneMenu$51(TLRPC.TL_contact tL_contact, Utilities.Callback callback) {
+    public /* synthetic */ void opex_lambda$showPhoneMenu$51(TLRPC.TL_contact tL_contact, Utilities.Callback callback) {
         AndroidUtilities.runOnUIThread(new ph0(callback, this.fragment.getMessagesStorage().getUser(tL_contact.user_id), (byte) 3));
     }
 
 
-    public /* synthetic */ void lambda$showPhoneMenu$37(ItemOptions itemOptions, String str) {
+    public /* synthetic */ void opex_lambda$showPhoneMenu$37(ItemOptions itemOptions, String str) {
         itemOptions.dismiss();
         BaseFragment baseFragment = this.fragment;
         new NewContactBottomSheet(baseFragment, baseFragment.getContext()).setInitialPhoneNumber(str, false).show();
     }
 
 
-    public /* synthetic */ void lambda$showPhoneMenu$52(Browser.Progress progress, TLObject tLObject, Utilities.Callback callback) {
+    public /* synthetic */ void opex_lambda$showPhoneMenu$52(Browser.Progress progress, TLObject tLObject, Utilities.Callback callback) {
         TLRPC.User user;
         progress.end();
         if (tLObject instanceof TLRPC.TL_contacts_resolvedPeer) {
@@ -1158,23 +1158,23 @@ public static void L(org.telegram.ui.NewsLinks p0, org.telegram.messenger.Messag
     }
 
 
-    public /* synthetic */ void lambda$showPhoneMenu$48(ScrimOptions scrimOptions, TLRPC.User user) {
+    public /* synthetic */ void opex_lambda$showPhoneMenu$48(ScrimOptions scrimOptions, TLRPC.User user) {
         scrimOptions.dismiss();
         this.fragment.presentFragment(ProfileActivity.of(user.id));
     }
 
 
-    public boolean lambda$showLinkMenu$0(MessageObject messageObject, CharacterStyle characterStyle) {
+    public boolean opex_lambda$showLinkMenu$0(MessageObject messageObject, CharacterStyle characterStyle) {
         return hostOpens(messageObject, characterStyle);
     }
 
 
 public static void F(org.telegram.ui.NewsLinks p0, org.telegram.ui.Components.LinkSpanDrawable.LinksTextView p1, boolean p2, java.lang.String p3, org.telegram.tgnet.TLRPC.User[] p4, android.text.style.CharacterStyle p5) {
-        p0.lambda$showTonAddressMenu$28(p1, p2, p3, p4, p5);
+        p0.opex_lambda$showTonAddressMenu$28(p1, p2, p3, p4, p5);
     }
 
 
-    public /* synthetic */ void lambda$showTonAddressMenu$28(LinkSpanDrawable.LinksTextView linksTextView, boolean z, String str, TLRPC.User[] userArr, CharacterStyle characterStyle) {
+    public /* synthetic */ void opex_lambda$showTonAddressMenu$28(LinkSpanDrawable.LinksTextView linksTextView, boolean z, String str, TLRPC.User[] userArr, CharacterStyle characterStyle) {
         if (this.fragment.getParentActivity() == null) {
             return;
         }
@@ -1197,12 +1197,12 @@ public static void F(org.telegram.ui.NewsLinks p0, org.telegram.ui.Components.Li
     }
 
 
-    public /* synthetic */ void lambda$showCardMenu$34(Browser.Progress progress, LinkSpanDrawable.LinksTextView linksTextView, String str, CharacterStyle characterStyle, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$showCardMenu$34(Browser.Progress progress, LinkSpanDrawable.LinksTextView linksTextView, String str, CharacterStyle characterStyle, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new dw(this, progress, linksTextView, str, tLObject, characterStyle, (byte) 16));
     }
 
 
-    public /* synthetic */ void lambda$showUsernameMenu$16(TLRPC.TL_error tL_error, TLObject tLObject, TLObject tLObject2, Utilities.Callback2 callback2, String str, ConnectionsManager connectionsManager, Browser.Progress progress) {
+    public /* synthetic */ void opex_lambda$showUsernameMenu$16(TLRPC.TL_error tL_error, TLObject tLObject, TLObject tLObject2, Utilities.Callback2 callback2, String str, ConnectionsManager connectionsManager, Browser.Progress progress) {
         boolean z = tL_error != null && "USERNAME_PURCHASE_AVAILABLE".equals(tL_error.text);
         if (tLObject != null || (tL_error == null && (tLObject2 instanceof TLRPC.TL_boolTrue))) {
             callback2.run(tLObject, Boolean.valueOf(z));

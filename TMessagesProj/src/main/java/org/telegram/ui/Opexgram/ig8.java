@@ -19,7 +19,7 @@ public final class ig8 {
     */
     public ig8(String str, char[] cArr, byte[] bArr, boolean z) {
         int numberOfLeadingZeros;
-        int i;
+        int i = 0;
         this.a = str;
         cArr.getClass();
         this.b = cArr;

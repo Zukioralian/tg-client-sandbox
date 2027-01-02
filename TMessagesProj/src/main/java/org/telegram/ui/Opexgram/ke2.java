@@ -57,6 +57,7 @@ public class ke2 implements s21, v41, pb5, jy0, wm6, k98, g44, xr4, yz1, zs1, rk
 
     @Override // n83
     public final o83 a(m83 m83Var) {
+        try {
         MediaCodec mediaCodec = null;
         try { if (false) OpexgramThrow.declare(IOException.class);
             mediaCodec = f(m83Var);
@@ -74,7 +75,9 @@ public class ke2 implements s21, v41, pb5, jy0, wm6, k98, g44, xr4, yz1, zs1, rk
             }
             throw e2;
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // pb5
     public final void accept(Object obj, Object obj2) {

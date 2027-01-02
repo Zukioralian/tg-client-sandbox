@@ -239,17 +239,17 @@ public class SearchAdsInfoBottomSheet extends BottomSheetWithRecyclerListView {
 
 
 public static void m0(org.telegram.ui.SearchAdsInfoBottomSheet p0) {
-        p0.lambda$new$1();
+        p0.opex_lambda$new$1();
     }
 
 
-    public /* synthetic */ void lambda$new$1() {
-        lambda$new$0();
+    public /* synthetic */ void opex_lambda$new$1() {
+        opex_lambda$new$0();
         Browser.openUrl(getContext(), LocaleController.getString(R.string.PromoteUrl));
     }
 
 
-    public /* synthetic */ void lambda$new$0(boolean z, Runnable runnable) {
+    public /* synthetic */ void opex_lambda$new$0(boolean z, Runnable runnable) {
         if (z) {
             MessagesController.getInstance(this.currentAccount).disableAds(true);
             runnable.run();
@@ -261,6 +261,6 @@ public static void m0(org.telegram.ui.SearchAdsInfoBottomSheet p0) {
                 safeLastFragment.presentFragment(new PremiumPreviewFragment(PremiumPreviewFragment.featureTypeToServerString(3)));
             }
         }
-        lambda$new$0();
+        opex_lambda$new$0();
     }
 }

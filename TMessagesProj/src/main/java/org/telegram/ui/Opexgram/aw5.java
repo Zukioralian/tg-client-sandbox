@@ -20,6 +20,7 @@ public final class aw5 extends zu {
 
     @Override // qy2
     public final void load() {
+        try {
         y56 y56Var = this.n;
         ni3 ni3Var = this.t;
         ni3Var.getClass();
@@ -53,7 +54,9 @@ public final class aw5 extends zu {
             q38.a(y56Var);
             throw th;
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // qy2
     public final void j() {

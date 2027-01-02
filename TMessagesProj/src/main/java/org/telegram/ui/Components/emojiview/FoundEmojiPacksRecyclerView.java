@@ -56,17 +56,17 @@ public class FoundEmojiPacksRecyclerView extends UniversalRecyclerView {
     }
 
 
-        public /* synthetic */ void lambda$scrollOnSelect$1(View view, int i) {
+        public /* synthetic */ void opex_lambda$scrollOnSelect$1(View view, int i) {
         view.postOnAnimation(new v8((Object) this, i, (byte) 28));
     }
 
 
 public static void t0(org.telegram.ui.Components.emojiview.FoundEmojiPacksRecyclerView p0, int p1) {
-        p0.lambda$scrollOnSelect$0(p1);
+        p0.opex_lambda$scrollOnSelect$0(p1);
     }
 
 
-    public /* synthetic */ void lambda$scrollOnSelect$0(int i) {
+    public /* synthetic */ void opex_lambda$scrollOnSelect$0(int i) {
         smoothScrollBy(i, 0);
     }
 }

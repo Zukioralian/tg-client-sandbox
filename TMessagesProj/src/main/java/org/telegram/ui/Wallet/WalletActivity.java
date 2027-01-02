@@ -425,21 +425,21 @@ public class WalletActivity extends UniversalFragment implements NotificationCen
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$createTransactionSheetContent$92(Runnable runnable, NewBottomSheet[] newBottomSheetArr, View view) {
+    public static /* synthetic */ void opex_lambda$createTransactionSheetContent$92(Runnable runnable, NewBottomSheet[] newBottomSheetArr, View view) {
         runnable.run();
-        newBottomSheetArr[0].lambda$new$0();
+        newBottomSheetArr[0].opex_lambda$new$0();
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$openCollectibleSheet$57(BottomSheet bottomSheet, TL_wallet.nftItem nftitem, View view) {
+    public static /* synthetic */ void opex_lambda$openCollectibleSheet$57(BottomSheet bottomSheet, TL_wallet.nftItem nftitem, View view) {
         BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
         if (safeLastFragment == null) {
             return;
         }
-        bottomSheet.lambda$new$0();
+        bottomSheet.opex_lambda$new$0();
         safeLastFragment.presentFragment(new WalletSendSelectSender().setCollectible(nftitem));
     }
 
@@ -447,11 +447,11 @@ public class WalletActivity extends UniversalFragment implements NotificationCen
 
 
     public static void f1(boolean[] loading, NewBottomSheet[] sheet, Theme.ResourcesProvider resourcesProvider, SpoilersTextView commentView, String text, String error) {
-        lambda$createTransactionSheetContent$61(loading, sheet, resourcesProvider, commentView, text, error);
+        opex_lambda$createTransactionSheetContent$61(loading, sheet, resourcesProvider, commentView, text, error);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$createTransactionSheetContent$61(boolean[] zArr, NewBottomSheet[] newBottomSheetArr, Theme.ResourcesProvider resourcesProvider, SpoilersTextView spoilersTextView, String str, String str2) {
+    public static /* synthetic */ void opex_lambda$createTransactionSheetContent$61(boolean[] zArr, NewBottomSheet[] newBottomSheetArr, Theme.ResourcesProvider resourcesProvider, SpoilersTextView spoilersTextView, String str, String str2) {
         zArr[0] = false;
         if (str2 != null) {
             BulletinFactory.of(newBottomSheetArr[0].topBulletinContainer, resourcesProvider).showForError(str2);
@@ -1789,7 +1789,7 @@ public class WalletActivity extends UniversalFragment implements NotificationCen
 
 
         /* JADX INFO: Access modifiers changed from: private */
-        public /* synthetic */ void lambda$new$0() {
+        public /* synthetic */ void opex_lambda$new$0() {
             View findSnapView;
             int i;
             if (!isIdle() || (findSnapView = findSnapView(this.recyclerView.layoutManager)) == null || (i = calculateDistanceToFinalSnap(this.recyclerView.layoutManager, findSnapView)[1]) == 0) {
@@ -5157,7 +5157,7 @@ public class WalletActivity extends UniversalFragment implements NotificationCen
             return tabs[index].getVisibility() == View.VISIBLE;
         }
 
-        public /* synthetic */ void lambda$new$0() {
+        public /* synthetic */ void opex_lambda$new$0() {
             AndroidUtilities.runOnUIThread(new e17(this, (byte) 1));
         }
     }
@@ -5182,38 +5182,38 @@ public class WalletActivity extends UniversalFragment implements NotificationCen
     }
 
 
-    public static /* synthetic */ void lambda$openWalletFirstGramsAlert$56(BottomSheet[] bottomSheetArr, View view) {
-        bottomSheetArr[0].lambda$new$0();
+    public static /* synthetic */ void opex_lambda$openWalletFirstGramsAlert$56(BottomSheet[] bottomSheetArr, View view) {
+        bottomSheetArr[0].opex_lambda$new$0();
     }
 
 
-    public static /* synthetic */ void lambda$openWalletHowItWorksAlert$55(BottomSheet[] bottomSheetArr, View view) {
-        bottomSheetArr[0].lambda$new$0();
+    public static /* synthetic */ void opex_lambda$openWalletHowItWorksAlert$55(BottomSheet[] bottomSheetArr, View view) {
+        bottomSheetArr[0].opex_lambda$new$0();
     }
 
 
-        public static /* synthetic */ void lambda$openTransactionSheet$60(Utilities.Callback2 callback2, TL_wallet.walletTransaction wallettransaction) {
+        public static /* synthetic */ void opex_lambda$openTransactionSheet$60(Utilities.Callback2 callback2, TL_wallet.walletTransaction wallettransaction) {
         callback2.run(wallettransaction.comment, Boolean.valueOf(wallettransaction.comment_encrypted));
     }
 
 
-        public static /* synthetic */ void lambda$createTransactionSheetContent$71(NewBottomSheet[] newBottomSheetArr, TLRPC.User user) {
+        public static /* synthetic */ void opex_lambda$createTransactionSheetContent$71(NewBottomSheet[] newBottomSheetArr, TLRPC.User user) {
         newBottomSheetArr[0].setOnDismissListener(new ay6(user, (byte) 1));
-        newBottomSheetArr[0].lambda$new$0();
+        newBottomSheetArr[0].opex_lambda$new$0();
     }
 
 
-        public static /* synthetic */ void lambda$createTransactionSheetContent$95(Context context, int i, TL_wallet.walletTransaction[] wallettransactionArr) {
+        public static /* synthetic */ void opex_lambda$createTransactionSheetContent$95(Context context, int i, TL_wallet.walletTransaction[] wallettransactionArr) {
         openTransactionInExplorer(context, i, wallettransactionArr[0].tx_hash);
     }
 
 
-        public static /* synthetic */ void lambda$openWalletHowItWorksAlert$54(Context context) {
+        public static /* synthetic */ void opex_lambda$openWalletHowItWorksAlert$54(Context context) {
         Browser.openUrlInSystemBrowser(context, LocaleController.getString(R.string.TermsOfServiceUrl));
     }
 
 
-        public static /* synthetic */ void lambda$createTransactionSheetContent$64(Runnable[] runnableArr, TextView[] textViewArr, int i, Theme.ResourcesProvider resourcesProvider, TL_wallet.walletTransaction wallettransaction, String str) {
+        public static /* synthetic */ void opex_lambda$createTransactionSheetContent$64(Runnable[] runnableArr, TextView[] textViewArr, int i, Theme.ResourcesProvider resourcesProvider, TL_wallet.walletTransaction wallettransaction, String str) {
         runnableArr[0] = null;
         TextView textView = textViewArr[0];
         if (textView == null || wallettransaction == null) {
@@ -5226,7 +5226,7 @@ public class WalletActivity extends UniversalFragment implements NotificationCen
     }
 
 
-        public static /* synthetic */ void lambda$openOnramp$48(Utilities.Callback callback, GramWallet gramWallet, ConnectionsManager connectionsManager, Vector vector, TLRPC.TL_error tL_error) {
+        public static /* synthetic */ void opex_lambda$openOnramp$48(Utilities.Callback callback, GramWallet gramWallet, ConnectionsManager connectionsManager, Vector vector, TLRPC.TL_error tL_error) {
         TL_toncenter.onrampProviderInfo onrampproviderinfo;
         String str;
         String str2;
@@ -5277,7 +5277,7 @@ public class WalletActivity extends UniversalFragment implements NotificationCen
     }
 
 
-        public static /* synthetic */ void lambda$createTransactionSheetContent$63(TextView[] textViewArr, SpannableString[] spannableStringArr) {
+        public static /* synthetic */ void opex_lambda$createTransactionSheetContent$63(TextView[] textViewArr, SpannableString[] spannableStringArr) {
         if (textViewArr[0] == null) {
             return;
         }
@@ -5290,36 +5290,36 @@ public class WalletActivity extends UniversalFragment implements NotificationCen
     }
 
 
-        public static /* synthetic */ void lambda$createTransactionSheetContent$88(Utilities.Callback callback, TL_wallet.walletTransaction[] wallettransactionArr) {
+        public static /* synthetic */ void opex_lambda$createTransactionSheetContent$88(Utilities.Callback callback, TL_wallet.walletTransaction[] wallettransactionArr) {
         callback.run(wallettransactionArr[0]);
     }
 
 
-        public static /* synthetic */ void lambda$createView$28(Context context) {
+        public static /* synthetic */ void opex_lambda$createView$28(Context context) {
         Browser.openUrlInSystemBrowser(context, LocaleController.getString(R.string.TermsOfServiceUrl));
     }
 
 
-        public static /* synthetic */ void lambda$openOnramp$49(int i, Utilities.Callback callback, GramWallet gramWallet) {
+        public static /* synthetic */ void opex_lambda$openOnramp$49(int i, Utilities.Callback callback, GramWallet gramWallet) {
         ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i);
         connectionsManager.sendRequestTyped(new TL_toncenter.getOnrampProviders(), new p7((byte) 0), new org.telegram.ui.Opexgram.w(callback, gramWallet, connectionsManager, (byte) 20));
     }
 
 
-        public static /* synthetic */ void lambda$createTransactionSheetContent$90(ButtonWithCounterView buttonWithCounterView, NewBottomSheet[] newBottomSheetArr, Theme.ResourcesProvider resourcesProvider, String str) {
+        public static /* synthetic */ void opex_lambda$createTransactionSheetContent$90(ButtonWithCounterView buttonWithCounterView, NewBottomSheet[] newBottomSheetArr, Theme.ResourcesProvider resourcesProvider, String str) {
         buttonWithCounterView.setLoading(false);
         if (GramWallet.isCancelled(str)) {
             return;
         }
         if (TextUtils.isEmpty(str)) {
-            newBottomSheetArr[0].lambda$new$0();
+            newBottomSheetArr[0].opex_lambda$new$0();
         } else {
             BulletinFactory.of(newBottomSheetArr[0].topBulletinContainer, resourcesProvider).showForError(str);
         }
     }
 
 
-        public static /* synthetic */ void lambda$createTransactionSheetContent$89(TL_wallet.walletTransaction wallettransaction, Utilities.Callback callback, TL_wallet.walletTransaction[] wallettransactionArr, TL_wallet.walletTransaction wallettransaction2) {
+        public static /* synthetic */ void opex_lambda$createTransactionSheetContent$89(TL_wallet.walletTransaction wallettransaction, Utilities.Callback callback, TL_wallet.walletTransaction[] wallettransactionArr, TL_wallet.walletTransaction wallettransaction2) {
         if (wallettransaction2 == null) {
             return;
         }
@@ -5331,11 +5331,11 @@ public class WalletActivity extends UniversalFragment implements NotificationCen
 
 
 public static void H(org.telegram.tgnet.TLRPC.User p0, org.telegram.tgnet.tl.TL_wallet.walletTransactionPeerUser p1, android.content.DialogInterface p2) {
-        org.telegram.ui.Wallet.WalletActivity.lambda$createTransactionSheetContent$72(p0, p1, p2);
+        org.telegram.ui.Wallet.WalletActivity.opex_lambda$createTransactionSheetContent$72(p0, p1, p2);
     }
 
 
-    public static /* synthetic */ void lambda$createTransactionSheetContent$72(TLRPC.User user, TL_wallet.walletTransactionPeerUser wallettransactionpeeruser, DialogInterface dialogInterface) {
+    public static /* synthetic */ void opex_lambda$createTransactionSheetContent$72(TLRPC.User user, TL_wallet.walletTransactionPeerUser wallettransactionpeeruser, DialogInterface dialogInterface) {
         BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
         if (safeLastFragment == null) {
             return;
@@ -5344,7 +5344,7 @@ public static void H(org.telegram.tgnet.TLRPC.User p0, org.telegram.tgnet.tl.TL_
     }
 
 
-    public static /* synthetic */ void lambda$openOnramp$47(Utilities.Callback callback, TL_toncenter.onrampSession onrampsession, TLRPC.TL_error tL_error) {
+    public static /* synthetic */ void opex_lambda$openOnramp$47(Utilities.Callback callback, TL_toncenter.onrampSession onrampsession, TLRPC.TL_error tL_error) {
         String str;
         if (onrampsession == null || TextUtils.isEmpty(onrampsession.url)) {
             if (tL_error == null || (str = tL_error.text) == null) {
@@ -5370,7 +5370,7 @@ public static void H(org.telegram.tgnet.TLRPC.User p0, org.telegram.tgnet.tl.TL_
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$createTransactionSheetContent$66(ImageView imageView, AtomicBoolean atomicBoolean, boolean[] zArr, Theme.ResourcesProvider resourcesProvider, ValueAnimator valueAnimator) {
+    public static /* synthetic */ void opex_lambda$createTransactionSheetContent$66(ImageView imageView, AtomicBoolean atomicBoolean, boolean[] zArr, Theme.ResourcesProvider resourcesProvider, ValueAnimator valueAnimator) {
         float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
         float abs = ((Math.abs(floatValue - 0.5f) / 0.5f) * 0.25f) + 0.75f;
         imageView.setScaleX(abs);
@@ -5387,7 +5387,7 @@ public static void H(org.telegram.tgnet.TLRPC.User p0, org.telegram.tgnet.tl.TL_
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$createTransactionSheetContent$70(TLRPC.User user, DialogInterface dialogInterface) {
+    public static /* synthetic */ void opex_lambda$createTransactionSheetContent$70(TLRPC.User user, DialogInterface dialogInterface) {
         BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
         if (safeLastFragment == null) {
             return;
@@ -5397,7 +5397,7 @@ public static void H(org.telegram.tgnet.TLRPC.User p0, org.telegram.tgnet.tl.TL_
 
 
 public static void r0(org.telegram.ui.Wallet.WalletActivity p0, android.content.Context p1, org.telegram.ui.ActionBar.SimpleActionBarMenuItem p2, android.view.View p3) {
-        p0.lambda$createView$16(p1, p2, p3);
+        p0.opex_lambda$createView$16(p1, p2, p3);
     }
 
 
@@ -5407,7 +5407,7 @@ public static void r0(org.telegram.ui.Wallet.WalletActivity p0, android.content.
 
     /* JADX INFO: Access modifiers changed from: private */
     /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ void lambda$createView$16(Context context, SimpleActionBarMenuItem simpleActionBarMenuItem, View view) {
+    public /* synthetic */ void opex_lambda$createView$16(Context context, SimpleActionBarMenuItem simpleActionBarMenuItem, View view) {
         GramWallet gramWallet = GramWallet.getInstance(this.currentAccount);
         final byte b = 1;
         final ItemOptions makeOptions = ItemOptions.makeOptions(this, view, true);
@@ -5451,16 +5451,16 @@ public static void r0(org.telegram.ui.Wallet.WalletActivity p0, android.content.
                 WalletActivity walletActivity = this._self;
                 switch (b5) {
                     case 0:
-                        walletActivity.lambda$createView$9(itemOptions);
+                        walletActivity.opex_lambda$createView$9(itemOptions);
                         break;
                     case 1:
-                        walletActivity.lambda$createView$10(itemOptions);
+                        walletActivity.opex_lambda$createView$10(itemOptions);
                         break;
                     case 2:
-                        walletActivity.lambda$createView$11(itemOptions);
+                        walletActivity.opex_lambda$createView$11(itemOptions);
                         break;
                     default:
-                        walletActivity.lambda$createView$12(itemOptions);
+                        walletActivity.opex_lambda$createView$12(itemOptions);
                         break;
                 }
             }
@@ -5475,16 +5475,16 @@ public static void r0(org.telegram.ui.Wallet.WalletActivity p0, android.content.
                 WalletActivity walletActivity = this._self;
                 switch (b5) {
                     case 0:
-                        walletActivity.lambda$createView$9(itemOptions);
+                        walletActivity.opex_lambda$createView$9(itemOptions);
                         break;
                     case 1:
-                        walletActivity.lambda$createView$10(itemOptions);
+                        walletActivity.opex_lambda$createView$10(itemOptions);
                         break;
                     case 2:
-                        walletActivity.lambda$createView$11(itemOptions);
+                        walletActivity.opex_lambda$createView$11(itemOptions);
                         break;
                     default:
-                        walletActivity.lambda$createView$12(itemOptions);
+                        walletActivity.opex_lambda$createView$12(itemOptions);
                         break;
                 }
             }
@@ -5499,16 +5499,16 @@ public static void r0(org.telegram.ui.Wallet.WalletActivity p0, android.content.
                 WalletActivity walletActivity = this._self;
                 switch (b5) {
                     case 0:
-                        walletActivity.lambda$createView$9(itemOptions);
+                        walletActivity.opex_lambda$createView$9(itemOptions);
                         break;
                     case 1:
-                        walletActivity.lambda$createView$10(itemOptions);
+                        walletActivity.opex_lambda$createView$10(itemOptions);
                         break;
                     case 2:
-                        walletActivity.lambda$createView$11(itemOptions);
+                        walletActivity.opex_lambda$createView$11(itemOptions);
                         break;
                     default:
-                        walletActivity.lambda$createView$12(itemOptions);
+                        walletActivity.opex_lambda$createView$12(itemOptions);
                         break;
                 }
             }
@@ -5523,16 +5523,16 @@ public static void r0(org.telegram.ui.Wallet.WalletActivity p0, android.content.
                 WalletActivity walletActivity = this._self;
                 switch (b5) {
                     case 0:
-                        walletActivity.lambda$createView$9(itemOptions);
+                        walletActivity.opex_lambda$createView$9(itemOptions);
                         break;
                     case 1:
-                        walletActivity.lambda$createView$10(itemOptions);
+                        walletActivity.opex_lambda$createView$10(itemOptions);
                         break;
                     case 2:
-                        walletActivity.lambda$createView$11(itemOptions);
+                        walletActivity.opex_lambda$createView$11(itemOptions);
                         break;
                     default:
-                        walletActivity.lambda$createView$12(itemOptions);
+                        walletActivity.opex_lambda$createView$12(itemOptions);
                         break;
                 }
             }
@@ -5554,10 +5554,10 @@ public static void r0(org.telegram.ui.Wallet.WalletActivity p0, android.content.
                         WalletActivity walletActivity = this._self;
                         switch (b5) {
                             case 0:
-                                walletActivity.lambda$createView$15(ky6Var3);
+                                walletActivity.opex_lambda$createView$15(ky6Var3);
                                 break;
                             default:
-                                walletActivity.lambda$createView$14(ky6Var3);
+                                walletActivity.opex_lambda$createView$14(ky6Var3);
                                 break;
                         }
                     }
@@ -5576,10 +5576,10 @@ public static void r0(org.telegram.ui.Wallet.WalletActivity p0, android.content.
                 WalletActivity walletActivity = this._self;
                 switch (b5) {
                     case 0:
-                        walletActivity.lambda$createView$15(ky6Var3);
+                        walletActivity.opex_lambda$createView$15(ky6Var3);
                         break;
                     default:
-                        walletActivity.lambda$createView$14(ky6Var3);
+                        walletActivity.opex_lambda$createView$14(ky6Var3);
                         break;
                 }
             }
@@ -5593,7 +5593,7 @@ public static void r0(org.telegram.ui.Wallet.WalletActivity p0, android.content.
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$createView$14(Runnable runnable) {
+    public /* synthetic */ void opex_lambda$createView$14(Runnable runnable) {
         this.updateRunnables.remove(runnable);
     }
 
@@ -5601,7 +5601,7 @@ public static void r0(org.telegram.ui.Wallet.WalletActivity p0, android.content.
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$createView$15(Runnable runnable) {
+    public /* synthetic */ void opex_lambda$createView$15(Runnable runnable) {
         this.updateRunnables.remove(runnable);
     }
 
@@ -5609,7 +5609,7 @@ public static void r0(org.telegram.ui.Wallet.WalletActivity p0, android.content.
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$createView$12(ItemOptions itemOptions) {
+    public /* synthetic */ void opex_lambda$createView$12(ItemOptions itemOptions) {
         itemOptions.dismiss();
         openWalletHowItWorksAlert(getContext(), getResourceProvider());
     }
@@ -5618,7 +5618,7 @@ public static void r0(org.telegram.ui.Wallet.WalletActivity p0, android.content.
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$createView$11(ItemOptions itemOptions) {
+    public /* synthetic */ void opex_lambda$createView$11(ItemOptions itemOptions) {
         itemOptions.dismiss();
         presentFragment(new WalletTonConnectSessionsFragment());
     }
@@ -5627,7 +5627,7 @@ public static void r0(org.telegram.ui.Wallet.WalletActivity p0, android.content.
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$createView$10(ItemOptions itemOptions) {
+    public /* synthetic */ void opex_lambda$createView$10(ItemOptions itemOptions) {
         itemOptions.dismiss();
         presentFragment(new WalletKeysBackupFragment());
     }
@@ -5636,7 +5636,7 @@ public static void r0(org.telegram.ui.Wallet.WalletActivity p0, android.content.
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$createView$9(ItemOptions itemOptions) {
+    public /* synthetic */ void opex_lambda$createView$9(ItemOptions itemOptions) {
         itemOptions.dismiss();
         presentFragment(PasscodeActivity.determineOpenFragment());
     }

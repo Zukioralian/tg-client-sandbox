@@ -1072,7 +1072,7 @@ public class SiblingRecyclerPagerLayout extends FrameLayout implements NestedScr
     }
 
 
-        public /* synthetic */ boolean lambda$new$0() {
+        public /* synthetic */ boolean opex_lambda$new$0() {
         SiblingRecyclerPagerLayout siblingRecyclerPagerLayout;
         RecyclerView recyclerView;
         if (!this.debugLoggingEnabled || this.debugTraceFrames <= 0) {

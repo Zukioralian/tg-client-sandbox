@@ -12,7 +12,7 @@ public final class pv5 extends Thread {
     @Override // java.lang.Thread, java.lang.Runnable
     public final void run() {
         do {
-            try {
+            try { if (false) OpexgramThrow.declare(InterruptedException.class);
             } catch (InterruptedException e) {
                 fi5.e(e);
                 return;

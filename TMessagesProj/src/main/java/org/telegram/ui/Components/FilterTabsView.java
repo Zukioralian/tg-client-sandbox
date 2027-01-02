@@ -2191,14 +2191,14 @@ public class FilterTabsView extends FrameLayout {
             viewHolder.itemView.setBackground(null);
             viewHolder.itemView.setTag(R.id.dragging, null);
         }
-    
+
 
 public static void a(org.telegram.ui.Components.FilterTabsView.TouchHelperCallback p0) {
-        p0.lambda$new$0();
+        p0.opex_lambda$new$0();
     }
 
 
-        public /* synthetic */ void lambda$new$0() {
+        public /* synthetic */ void opex_lambda$new$0() {
             if (UserConfig.getInstance(UserConfig.selectedAccount).isPremium()) {
                 return;
             }

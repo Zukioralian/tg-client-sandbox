@@ -551,7 +551,7 @@ public class Weather {
 
 
 
-        public static /* synthetic */ void lambda$fetch$8(int[] iArr, ConnectionsManager connectionsManager) {
+        public static /* synthetic */ void opex_lambda$fetch$8(int[] iArr, ConnectionsManager connectionsManager) {
         int i = iArr[0];
         if (i != 0) {
             connectionsManager.cancelRequest(i, true);
@@ -563,7 +563,7 @@ public class Weather {
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$fetch$0(boolean z, AlertDialog alertDialog, Utilities.Callback callback, State state) {
+    public static /* synthetic */ void opex_lambda$fetch$0(boolean z, AlertDialog alertDialog, Utilities.Callback callback, State state) {
         if (z) {
             alertDialog.dismissUnless(350L);
         }

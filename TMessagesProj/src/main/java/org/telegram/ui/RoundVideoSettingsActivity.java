@@ -102,7 +102,7 @@ public class RoundVideoSettingsActivity extends BaseFragment {
         return listView;
     }
 
-    public /* synthetic */ void lambda$createView$0(View view, int position) {
+    public /* synthetic */ void opex_lambda$createView$0(View view, int position) {
         onRowClicked(position);
     }
 
@@ -294,6 +294,6 @@ public class RoundVideoSettingsActivity extends BaseFragment {
 
 
 public static void g(org.telegram.ui.RoundVideoSettingsActivity p0, android.view.View p1, int p2) {
-        p0.lambda$createView$0(p1, p2);
+        p0.opex_lambda$createView$0(p1, p2);
     }
 }

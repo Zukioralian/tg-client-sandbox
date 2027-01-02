@@ -149,24 +149,24 @@ public class PhotoViewerCoverEditor extends FrameLayout {
 
 
 public static void b(org.telegram.ui.Components.PhotoViewerCoverEditor p0) {
-        p0.lambda$new$0();
+        p0.opex_lambda$new$0();
     }
 
 
-    public /* synthetic */ void lambda$new$0() {
+    public /* synthetic */ void opex_lambda$new$0() {
         this.gallerySheet = null;
     }
 
 
 public static void a(org.telegram.ui.Components.PhotoViewerCoverEditor p0, android.content.Context p1, org.telegram.ui.ActionBar.Theme.ResourcesProvider p2, android.view.View p3) {
-        p0.lambda$new$1(p1, p2, p3);
+        p0.opex_lambda$new$1(p1, p2, p3);
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$new$1(Context context, Theme.ResourcesProvider resourcesProvider, View view) {
+    public /* synthetic */ void opex_lambda$new$1(Context context, Theme.ResourcesProvider resourcesProvider, View view) {
         if (this.gallerySheet == null) {
             GallerySheet gallerySheet = new GallerySheet(context, resourcesProvider, LocaleController.getString(R.string.VideoChooseCover), true, this.aspectRatio);
             this.gallerySheet = gallerySheet;

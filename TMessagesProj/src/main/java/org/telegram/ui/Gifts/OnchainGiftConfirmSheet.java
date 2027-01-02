@@ -483,7 +483,7 @@ public class OnchainGiftConfirmSheet extends BottomSheetLayouted {
     }
 
 
-        public static /* synthetic */ void lambda$estimateFee$10(boolean[] zArr, Runnable runnable, Utilities.Callback callback, TL_wallet.walletTransaction wallettransaction, String str) {
+        public static /* synthetic */ void opex_lambda$estimateFee$10(boolean[] zArr, Runnable runnable, Utilities.Callback callback, TL_wallet.walletTransaction wallettransaction, String str) {
         if (zArr[0]) {
             return;
         }
@@ -501,16 +501,16 @@ public class OnchainGiftConfirmSheet extends BottomSheetLayouted {
 
 
 public static void w0(org.telegram.ui.Gifts.OnchainGiftConfirmSheet p0, java.lang.Runnable p1, android.view.View p2) {
-        p0.lambda$setNegativeAction$3(p1, p2);
+        p0.opex_lambda$setNegativeAction$3(p1, p2);
     }
 
 
 public static void q0(org.telegram.ui.Gifts.OnchainGiftConfirmSheet p0, org.telegram.tgnet.tl.TL_wallet.walletTransaction p1, java.lang.String p2) {
-        p0.lambda$setMessage$4(p1, p2);
+        p0.opex_lambda$setMessage$4(p1, p2);
     }
 
 
-    public /* synthetic */ void lambda$setNegativeAction$3(Runnable runnable, View view) {
+    public /* synthetic */ void opex_lambda$setNegativeAction$3(Runnable runnable, View view) {
         if (this.sending) {
             return;
         }
@@ -518,7 +518,7 @@ public static void q0(org.telegram.ui.Gifts.OnchainGiftConfirmSheet p0, org.tele
     }
 
 
-    public /* synthetic */ void lambda$setMessage$4(org.telegram.tgnet.tl.TL_wallet.walletTransaction r5, java.lang.String r6) {
+    public /* synthetic */ void opex_lambda$setMessage$4(org.telegram.tgnet.tl.TL_wallet.walletTransaction r5, java.lang.String r6) {
         /*
             r4 = this;
             r6 = 0
@@ -560,11 +560,11 @@ public static void q0(org.telegram.ui.Gifts.OnchainGiftConfirmSheet p0, org.tele
 
 
 public static void v0(boolean[] p0, java.lang.Runnable[] p1, org.telegram.messenger.Utilities.Callback p2) {
-        org.telegram.ui.Gifts.OnchainGiftConfirmSheet.lambda$estimateFee$9(p0, p1, p2);
+        org.telegram.ui.Gifts.OnchainGiftConfirmSheet.opex_lambda$estimateFee$9(p0, p1, p2);
     }
 
 
-    public static /* synthetic */ void lambda$estimateFee$9(boolean[] zArr, Runnable[] runnableArr, Utilities.Callback callback) {
+    public static /* synthetic */ void opex_lambda$estimateFee$9(boolean[] zArr, Runnable[] runnableArr, Utilities.Callback callback) {
         if (zArr[0]) {
             return;
         }

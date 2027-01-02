@@ -47,19 +47,19 @@ public final /* synthetic */ class as4 implements Runnable {
                 }
                 break;
             case 1:
-                ((PasskeysActivity) obj).lambda$fillItems$0();
+                ((PasskeysActivity) obj).opex_lambda$fillItems$0();
                 break;
             case 2:
-                ((PeerColorActivity) obj).lambda$toggleTheme$14();
+                ((PeerColorActivity) obj).opex_lambda$toggleTheme$14();
                 break;
             case 3:
-                ((PeerColorActivity.Page.EmptyView) obj).lambda$new$1();
+                ((PeerColorActivity.Page.EmptyView) obj).opex_lambda$new$1();
                 break;
             case 4:
                 PermanentLinkBottomSheet.m0((PermanentLinkBottomSheet) obj);
                 break;
             case 5:
-                ((PhotoAttachPhotoCell) obj).lambda$new$0();
+                ((PhotoAttachPhotoCell) obj).opex_lambda$new$0();
                 break;
             case 6:
                 PhotoFilterView.EnhanceView.a((PhotoFilterView.EnhanceView) obj);
@@ -95,7 +95,7 @@ public final /* synthetic */ class as4 implements Runnable {
                 PremiumStickersPreviewRecycler.j0((PremiumStickersPreviewRecycler) obj);
                 break;
             case 17:
-                ((PrivacyUsersActivity) obj).lambda$createView$1();
+                ((PrivacyUsersActivity) obj).opex_lambda$createView$1();
                 break;
             case 18:
                 i15 i15Var = (i15) obj;
@@ -111,10 +111,10 @@ public final /* synthetic */ class as4 implements Runnable {
                 }
                 break;
             case 19:
-                ProfileActivity.lambda$onMemberClick$68((t15) obj);
+                ProfileActivity.opex_lambda$onMemberClick$68((t15) obj);
                 break;
             case 20:
-                ((ProfileBirthdayEffect) obj).lambda$onDraw$0();
+                ((ProfileBirthdayEffect) obj).opex_lambda$onDraw$0();
                 break;
             case 21:
                 ProfileBirthdayEffect.BirthdayEffectFetcher.a((ProfileBirthdayEffect.BirthdayEffectFetcher) obj);
@@ -123,13 +123,13 @@ public final /* synthetic */ class as4 implements Runnable {
                 ((ProfilePremiumCell) obj).invalidate();
                 break;
             case 23:
-                ((ProfileSearchCell) obj).lambda$buildLayout$0();
+                ((ProfileSearchCell) obj).opex_lambda$buildLayout$0();
                 break;
             case 24:
                 ((StoriesController.StoriesCollections) obj).sendOrder();
                 break;
             case 25:
-                ((ProxyRotationController) obj).lambda$new$2();
+                ((ProxyRotationController) obj).opex_lambda$new$2();
                 break;
             case 26:
                 PushListenerController.GooglePushListenerServiceProvider.b((PushListenerController.GooglePushListenerServiceProvider) obj);
@@ -138,10 +138,10 @@ public final /* synthetic */ class as4 implements Runnable {
                 QrEmojiPanel.a((QrEmojiPanel) obj);
                 break;
             case 28:
-                QuickRepliesActivity.lambda$openRenameReplyAlert$4((sc0) obj);
+                QuickRepliesActivity.opex_lambda$openRenameReplyAlert$4((sc0) obj);
                 break;
             default:
-                ((QuickRepliesController) obj).lambda$checkLocalMessages$23();
+                ((QuickRepliesController) obj).opex_lambda$checkLocalMessages$23();
                 break;
         }
     }

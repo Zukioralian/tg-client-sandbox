@@ -120,25 +120,25 @@ public final /* synthetic */ class js0 implements Runnable {
                 ((di) this.b).v((qz0) this.c);
                 return;
             case 10:
-                ConnectionsManager.lambda$sendRequestInternal$7((RequestDelegate) this.b, (RequestDelegateTimestamp) this.c);
+                ConnectionsManager.opex_lambda$sendRequestInternal$7((RequestDelegate) this.b, (RequestDelegateTimestamp) this.c);
                 return;
             case 11:
-                ((ContactsController) this.b).lambda$applyContactsUpdates$47((Long) this.c);
+                ((ContactsController) this.b).opex_lambda$applyContactsUpdates$47((Long) this.c);
                 return;
             case 12:
-                ((ContactsController) this.b).lambda$deleteContactsUndoable$54((HashMap) this.c);
+                ((ContactsController) this.b).opex_lambda$deleteContactsUndoable$54((HashMap) this.c);
                 return;
             case 13:
-                ((ContactsController) this.b).lambda$deleteAllContacts$8((Runnable) this.c);
+                ((ContactsController) this.b).opex_lambda$deleteAllContacts$8((Runnable) this.c);
                 return;
             case Maneuver.TYPE_ON_RAMP_SLIGHT_RIGHT /* 14 */:
-                ((ContactsController) this.b).lambda$addContact$51((TLRPC.User) this.c);
+                ((ContactsController) this.b).opex_lambda$addContact$51((TLRPC.User) this.c);
                 return;
             case Maneuver.TYPE_ON_RAMP_NORMAL_LEFT /* 15 */:
-                ((ContactsController) this.b).lambda$migratePhoneBookToV7$12((SparseArray) this.c);
+                ((ContactsController) this.b).opex_lambda$migratePhoneBookToV7$12((SparseArray) this.c);
                 return;
             case 16:
-                ((ContactsController) this.b).lambda$checkInviteText$2((TLRPC.TL_help_inviteText) this.c);
+                ((ContactsController) this.b).opex_lambda$checkInviteText$2((TLRPC.TL_help_inviteText) this.c);
                 return;
             case Maneuver.TYPE_ON_RAMP_SHARP_LEFT /* 17 */:
                 ContentPreviewViewer.d((RecyclerListView) this.b, this.c);

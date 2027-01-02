@@ -818,11 +818,11 @@ public class RichEditText extends EditTextCaption implements Theme.Colorable {
 
 
 public static boolean F(org.telegram.ui.iv.RichEditText p0, android.widget.TextView p1, int p2, android.view.KeyEvent p3) {
-        return p0.lambda$new$2(p1, p2, p3);
+        return p0.opex_lambda$new$2(p1, p2, p3);
     }
 
 
-    public /* synthetic */ boolean lambda$new$2(TextView textView, int i, KeyEvent keyEvent) {
+    public /* synthetic */ boolean opex_lambda$new$2(TextView textView, int i, KeyEvent keyEvent) {
         Listener listener;
         if (i != 5 || (listener = this.listener) == null || this.allowNewlines) {
             return false;
@@ -836,7 +836,7 @@ public static boolean F(org.telegram.ui.iv.RichEditText p0, android.widget.TextV
     }
 
 
-    public /* synthetic */ boolean lambda$new$1(View view) {
+    public /* synthetic */ boolean opex_lambda$new$1(View view) {
         return length() != 0;
     }
 }

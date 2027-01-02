@@ -72,10 +72,11 @@ public final class l41 extends ResultReceiver {
                     if (i == 0) {
                         ca5Var.a = new s31("activity is cancelled by the user.");
                     }
+                    final byte b2Copy = b2;
                     t32 t32Var = new t32() { // from class: k51
                         @Override // t32
                         public final Object invoke() {
-                            byte b4 = b2;
+                            byte b4 = b2Copy;
                             kr6 kr6Var = kr6.a;
                             ca5 ca5Var2 = ca5Var;
                             v32 v32Var = x0Var;
@@ -212,7 +213,7 @@ public final class l41 extends ResultReceiver {
                     t32Var2.invoke();
                     return;
                 }
-                try {
+                try { if (false) OpexgramThrow.declare(f62.class);
                     pq8.a(j51Var.e);
                     i62 d = j51Var.d(hd7.f(intent2));
                     CancellationSignal cancellationSignal6 = j51Var.h;
@@ -287,10 +288,11 @@ public final class l41 extends ResultReceiver {
                     if (i == 0) {
                         ca5Var4.a = new s31("activity is cancelled by the user.");
                     }
+                    final byte b2Copy3 = b2;
                     t32 t32Var3 = new t32() { // from class: k51
                         @Override // t32
                         public final Object invoke() {
-                            byte b4 = b2;
+                            byte b4 = b2Copy3;
                             kr6 kr6Var = kr6.a;
                             ca5 ca5Var22 = ca5Var4;
                             v32 v32Var = x0Var3;
@@ -374,7 +376,7 @@ public final class l41 extends ResultReceiver {
                         throw null;
                     }
                 }
-                try {
+                try { if (false) OpexgramThrow.declare(JSONException.class);
                     p41 e3 = q51.e(m55Var);
                     CancellationSignal cancellationSignal13 = q51Var.h;
                     CredentialProviderPlayServicesImpl.Companion.getClass();

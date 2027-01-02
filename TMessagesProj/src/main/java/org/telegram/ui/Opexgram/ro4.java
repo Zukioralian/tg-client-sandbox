@@ -50,6 +50,7 @@ public abstract class ro4 {
     }
 
     public static void c(File file, OutputStream outputStream) {
+        try {
         FileInputStream fileInputStream = new FileInputStream(file);
         try {
             byte[] bArr = new byte[16384];
@@ -69,7 +70,9 @@ public abstract class ro4 {
             }
             throw th;
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public static oo4 d(int i, TLRPC.Document document, Object obj, Utilities.Callback callback) {
         File a2 = a(i, document);

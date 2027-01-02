@@ -56,12 +56,15 @@ public final class cn3 extends ry0 {
 
     @Override // ry0, wk3
     public final void c() {
+        try {
         iv0 iv0Var = this.r;
         if (iv0Var != null) {
             throw iv0Var;
         }
         super.c();
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // wk3
     public final void f(zd3 zd3Var) {

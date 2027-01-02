@@ -181,7 +181,7 @@ public class GoogleLocationProvider implements ILocationServiceProvider {
     }
 
 
-        public static /* synthetic */ void lambda$getLastLocation$0(n01 n01Var, Task task) {
+        public static /* synthetic */ void opex_lambda$getLastLocation$0(n01 n01Var, Task task) {
         if (task.getException() != null) {
             return;
         }
@@ -189,7 +189,7 @@ public class GoogleLocationProvider implements ILocationServiceProvider {
     }
 
 
-        public static /* synthetic */ void lambda$checkLocationSettings$1(n01 n01Var, Task task) {
+        public static /* synthetic */ void opex_lambda$checkLocationSettings$1(n01 n01Var, Task task) {
         try {
             ((Task<?>) task).getResult(we.class);
             n01Var.accept(0);

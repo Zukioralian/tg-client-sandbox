@@ -18,22 +18,22 @@ public final /* synthetic */ class o10 implements Runnable {
         BotStarsActivity botStarsActivity = this.b;
         switch (b) {
             case 0:
-                botStarsActivity.lambda$new$22();
+                botStarsActivity.opex_lambda$new$22();
                 break;
             case 1:
-                botStarsActivity.lambda$withdraw$16();
+                botStarsActivity.opex_lambda$withdraw$16();
                 break;
             case 2:
-                botStarsActivity.lambda$new$0();
+                botStarsActivity.opex_lambda$new$0();
                 break;
             case 3:
-                botStarsActivity.lambda$fillItems$19();
+                botStarsActivity.opex_lambda$fillItems$19();
                 break;
             case 4:
-                botStarsActivity.lambda$fillItems$21();
+                botStarsActivity.opex_lambda$fillItems$21();
                 break;
             default:
-                botStarsActivity.lambda$createView$4();
+                botStarsActivity.opex_lambda$createView$4();
                 break;
         }
     }

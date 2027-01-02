@@ -1711,7 +1711,7 @@ public class WalletEngine2 implements AutoCloseable {
 
 
 
-        public /* synthetic */ void lambda$close$56() {
+        public /* synthetic */ void opex_lambda$close$56() {
         ScheduledFuture<?> scheduledFuture = this.resolutionTask;
         if (scheduledFuture != null) {
             scheduledFuture.cancel(false);
@@ -1725,12 +1725,12 @@ public class WalletEngine2 implements AutoCloseable {
     }
 
 
-        public static /* synthetic */ Thread lambda$new$0(Runnable runnable) {
+        public static /* synthetic */ Thread opex_lambda$new$0(Runnable runnable) {
         return new Thread(runnable, "WalletEngine2");
     }
 
 
-    public /* synthetic */ void lambda$prepareSend$52(Utilities.Callback3 callback3, TL_wallet.sendTransfer sendtransfer, String str, String str2) {
+    public /* synthetic */ void opex_lambda$prepareSend$52(Utilities.Callback3 callback3, TL_wallet.sendTransfer sendtransfer, String str, String str2) {
         if (this.closed) {
             sendtransfer = null;
         }
@@ -1744,7 +1744,7 @@ public class WalletEngine2 implements AutoCloseable {
     }
 
 
-    public /* synthetic */ void lambda$emulateSendNFT$22(AtomicBoolean atomicBoolean, Utilities.Callback2 callback2, TL_wallet.walletTransaction wallettransaction, String str) {
+    public /* synthetic */ void opex_lambda$emulateSendNFT$22(AtomicBoolean atomicBoolean, Utilities.Callback2 callback2, TL_wallet.walletTransaction wallettransaction, String str) {
         if (atomicBoolean.get()) {
             return;
         }
@@ -1761,7 +1761,7 @@ public class WalletEngine2 implements AutoCloseable {
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$rotateKey$55(RotationCallbacks rotationCallbacks, byte[] bArr, String str) {
+    public /* synthetic */ void opex_lambda$rotateKey$55(RotationCallbacks rotationCallbacks, byte[] bArr, String str) {
         try {
             try {
                 resolveBeforeNewSend();
@@ -1779,7 +1779,7 @@ public class WalletEngine2 implements AutoCloseable {
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$prepareRotateKey$37(Utilities.Callback4 callback4, PreparedRotation preparedRotation, String str) {
+    public /* synthetic */ void opex_lambda$prepareRotateKey$37(Utilities.Callback4 callback4, PreparedRotation preparedRotation, String str) {
         try {
             if (this.closed) {
                 callback4.run((Object) null, (Object) null, (Object) null, "NO_WALLET_ENGINE");

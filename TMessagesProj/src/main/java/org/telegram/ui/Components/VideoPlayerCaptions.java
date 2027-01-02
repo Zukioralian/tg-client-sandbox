@@ -276,7 +276,7 @@ public class VideoPlayerCaptions {
     }
 
 
-        public /* synthetic */ void lambda$setVideo$0(StoryCaptions[] storyCaptionsArr) {
+        public /* synthetic */ void opex_lambda$setVideo$0(StoryCaptions[] storyCaptionsArr) {
         if (this.captions != storyCaptionsArr[0]) {
             return;
         }
@@ -287,7 +287,7 @@ public class VideoPlayerCaptions {
     }
 
 
-        public /* synthetic */ void lambda$start$2(StoryCaptions storyCaptions) {
+        public /* synthetic */ void opex_lambda$start$2(StoryCaptions storyCaptions) {
         if (this.captions == storyCaptions && this.active) {
             toggle();
         }

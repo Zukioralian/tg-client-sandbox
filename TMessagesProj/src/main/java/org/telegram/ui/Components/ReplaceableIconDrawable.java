@@ -234,7 +234,7 @@ public class ReplaceableIconDrawable extends Drawable implements Animator.Animat
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$setIcon$0(ValueAnimator valueAnimator) {
+    public /* synthetic */ void opex_lambda$setIcon$0(ValueAnimator valueAnimator) {
         this.progress = ((Float) valueAnimator.getAnimatedValue()).floatValue();
         invalidateSelf();
     }

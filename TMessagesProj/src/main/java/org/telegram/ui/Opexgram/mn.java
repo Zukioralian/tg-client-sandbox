@@ -16,16 +16,16 @@ public final /* synthetic */ class mn implements Runnable {
         AudioPlayerAlert audioPlayerAlert = this.b;
         switch (b) {
             case 0:
-                audioPlayerAlert.lambda$onSubItemClick$18();
+                audioPlayerAlert.opex_lambda$onSubItemClick$18();
                 break;
             case 1:
-                audioPlayerAlert.lambda$toggleLyrics$15();
+                audioPlayerAlert.opex_lambda$toggleLyrics$15();
                 break;
             case 2:
-                audioPlayerAlert.lambda$saveToProfile$27();
+                audioPlayerAlert.opex_lambda$saveToProfile$27();
                 break;
             default:
-                audioPlayerAlert.lambda$saveToProfile$30();
+                audioPlayerAlert.opex_lambda$saveToProfile$30();
                 break;
         }
     }

@@ -388,11 +388,11 @@ public class ChatActivityMessageMetricsView extends View implements ViewTreeObse
 
 
 public static int c(org.telegram.ui.Components.chat.ChatActivityMessageMetricsView p0, org.telegram.messenger.MessageObject.GroupedMessages p1, org.telegram.messenger.MessageObject.GroupedMessages p2) {
-        return p0.lambda$albumLayout$3(p1, p2);
+        return p0.opex_lambda$albumLayout$3(p1, p2);
     }
 
 
-    public /* synthetic */ int lambda$albumLayout$3(MessageObject.GroupedMessages groupedMessages, MessageObject.GroupedMessages groupedMessages2) {
+    public /* synthetic */ int opex_lambda$albumLayout$3(MessageObject.GroupedMessages groupedMessages, MessageObject.GroupedMessages groupedMessages2) {
         return Integer.compare(lowestId(groupedMessages), lowestId(groupedMessages2));
     }
 

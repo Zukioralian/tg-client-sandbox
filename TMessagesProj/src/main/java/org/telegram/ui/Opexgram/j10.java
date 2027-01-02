@@ -47,26 +47,26 @@ public final /* synthetic */ class j10 implements Runnable {
         Object obj5 = this.h;
         switch (b) {
             case 0:
-                BotShareSheet.lambda$share$5(this.b, this.f, (AlertDialog) obj5, (Context) obj4, this.c, (Theme.ResourcesProvider) obj3, (Runnable) obj2, (Utilities.Callback2) obj);
+                BotShareSheet.opex_lambda$share$5(this.b, this.f, (AlertDialog) obj5, (Context) obj4, this.c, (Theme.ResourcesProvider) obj3, (Runnable) obj2, (Utilities.Callback2) obj);
                 break;
             case 1:
                 int i = this.f;
                 TLObject tLObject = this.b;
-                GramEarningsWithdraw.lambda$doWithdraw$14((TLRPC.TL_error) obj5, tLObject, (TwoStepVerificationActivity) obj4, (BaseFragment) obj3, this.c, (Utilities.Callback2) obj, (Runnable) obj2, i);
+                GramEarningsWithdraw.opex_lambda$doWithdraw$14((TLRPC.TL_error) obj5, tLObject, (TwoStepVerificationActivity) obj4, (BaseFragment) obj3, this.c, (Utilities.Callback2) obj, (Runnable) obj2, i);
                 break;
             case 2:
                 long j = this.c;
-                GramEarningsWithdraw.lambda$doWithdraw$17(this.f, (TLRPC.TL_error) this.b, (Utilities.Callback2) obj, (TLRPC.InputCheckPasswordSRP) obj5, (TwoStepVerificationActivity) obj4, (Runnable) obj2, (BaseFragment) obj3, j);
+                GramEarningsWithdraw.opex_lambda$doWithdraw$17(this.f, (TLRPC.TL_error) this.b, (Utilities.Callback2) obj, (TLRPC.InputCheckPasswordSRP) obj5, (TwoStepVerificationActivity) obj4, (Runnable) obj2, (BaseFragment) obj3, j);
                 break;
             case 3:
                 TLRPC.TL_error tL_error = (TLRPC.TL_error) obj;
                 int i2 = this.f;
                 long j2 = this.c;
-                GroupCallSheet.lambda$show$0((AlertDialog) obj5, (Browser.Progress) obj3, this.b, i2, (Context) obj4, j2, (TLRPC.InputGroupCall) obj2, tL_error);
+                GroupCallSheet.opex_lambda$show$0((AlertDialog) obj5, (Browser.Progress) obj3, this.b, i2, (Context) obj4, j2, (TLRPC.InputGroupCall) obj2, tL_error);
                 break;
             default:
                 long j3 = this.c;
-                ((LaunchActivity) obj5).lambda$processAttachMenuBot$136(this.b, this.f, (String) obj4, (String) obj3, (TLRPC.User) obj2, (String) obj, j3);
+                ((LaunchActivity) obj5).opex_lambda$processAttachMenuBot$136(this.b, this.f, (String) obj4, (String) obj3, (TLRPC.User) obj2, (String) obj, j3);
                 break;
         }
     }

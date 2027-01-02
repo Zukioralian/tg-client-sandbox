@@ -19,7 +19,7 @@ public abstract class ok4 {
     */
     public static int a() {
         int i;
-        SharedPreferences c;
+        SharedPreferences c = null;
         int i2 = b;
         if (i2 < 0) {
             i2 = 1;

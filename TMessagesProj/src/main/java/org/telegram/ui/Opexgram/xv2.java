@@ -21,7 +21,7 @@ public final /* synthetic */ class xv2 implements Runnable {
                 linkManager.cancel();
                 break;
             default:
-                linkManager.lambda$handleInvoiceSlug$13();
+                linkManager.opex_lambda$handleInvoiceSlug$13();
                 break;
         }
     }

@@ -354,7 +354,7 @@ public class WalletImportFragment extends BaseFragment {
         if (owner.wipe && !TextUtils.isEmpty(pastAddress) && !TextUtils.equals(pastAddress, wallet.getAddress())) {
             new GramWalletStorage(owner.getContext(), owner.currentAccount, pastAddress).wipe();
         }
-        AndroidUtilities.runOnUIThread(() -> owner.lambda$onImportPressed$8(previousFragment), 300);
+        AndroidUtilities.runOnUIThread(() -> owner.opex_lambda$onImportPressed$8(previousFragment), 300);
     }
 
     public static CharSequence formatAddressTwoLines(String address) {
@@ -421,7 +421,7 @@ public class WalletImportFragment extends BaseFragment {
     }
 
 
-        public /* synthetic */ void lambda$rebuildCells$6(int i, WalletWordCell walletWordCell) {
+        public /* synthetic */ void opex_lambda$rebuildCells$6(int i, WalletWordCell walletWordCell) {
         int i2 = i + 1;
         if (i2 < this.cells.size()) {
             this.cells.get(i2).requestFieldFocus();
@@ -431,7 +431,7 @@ public class WalletImportFragment extends BaseFragment {
     }
 
 
-        public /* synthetic */ void lambda$onImportPressed$8(BaseFragment baseFragment) {
+        public /* synthetic */ void opex_lambda$onImportPressed$8(BaseFragment baseFragment) {
         if ((baseFragment instanceof WalletActivity) && BulletinFactory.canShowBulletin(baseFragment)) {
             BulletinFactory.of(baseFragment).createSimpleBulletin(R.raw.contact_check, LocaleController.getString(R.string.WalletImported), LocaleController.getString(R.string.WalletImportedInfo)).show();
         }
@@ -440,14 +440,14 @@ public class WalletImportFragment extends BaseFragment {
 
 
 public static void l(org.telegram.ui.Wallet.WalletImportFragment p0, android.view.View p1, int p2, int p3, int p4, int p5, int p6, int p7, int p8, int p9) {
-        p0.lambda$createView$0(p1, p2, p3, p4, p5, p6, p7, p8, p9);
+        p0.opex_lambda$createView$0(p1, p2, p3, p4, p5, p6, p7, p8, p9);
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$createView$0(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+    public /* synthetic */ void opex_lambda$createView$0(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
         if (i4 - i2 < i8 - i6) {
             ArrayList<WalletWordCell> arrayList = this.cells;
             int size = arrayList.size();

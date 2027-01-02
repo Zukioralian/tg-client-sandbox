@@ -16,10 +16,10 @@ public final /* synthetic */ class h implements LanguageDetector.StringCallback 
         AIEditorAlert aIEditorAlert = this.b;
         switch (b) {
             case 0:
-                aIEditorAlert.lambda$setText$25(str);
+                aIEditorAlert.opex_lambda$setText$25(str);
                 break;
             default:
-                aIEditorAlert.lambda$setText$27(str);
+                aIEditorAlert.opex_lambda$setText$27(str);
                 break;
         }
     }

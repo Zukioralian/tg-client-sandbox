@@ -350,31 +350,31 @@ public class CommunityCreateActivity extends BaseFragment implements Notificatio
 
 
 public static void j(org.telegram.ui.community.CommunityCreateActivity p0, java.lang.String p1, java.lang.Boolean p2) {
-        p0.lambda$onClick$1(p1, p2);
+        p0.opex_lambda$onClick$1(p1, p2);
     }
 
 
 public static void l(org.telegram.ui.community.CommunityCreateActivity p0, org.telegram.tgnet.TLRPC.Chat p1, java.lang.Boolean p2) {
-        p0.lambda$onClick$3(p1, p2);
+        p0.opex_lambda$onClick$3(p1, p2);
     }
 
 
-    public /* synthetic */ void lambda$onClick$1(String str, Boolean bool) {
+    public /* synthetic */ void opex_lambda$onClick$1(String str, Boolean bool) {
         createNewCommunity(str, bool.booleanValue());
     }
 
 
-    public /* synthetic */ void lambda$onClick$3(TLRPC.Chat chat, Boolean bool) {
+    public /* synthetic */ void opex_lambda$onClick$3(TLRPC.Chat chat, Boolean bool) {
         linkToCommunity(chat.id, bool.booleanValue());
     }
 
 
 public static void f(org.telegram.ui.community.CommunityCreateActivity p0, java.util.ArrayList p1) {
-        p0.lambda$onFragmentCreate$0(p1);
+        p0.opex_lambda$onFragmentCreate$0(p1);
     }
 
 
-    public /* synthetic */ void lambda$onFragmentCreate$0(ArrayList arrayList) {
+    public /* synthetic */ void opex_lambda$onFragmentCreate$0(ArrayList arrayList) {
         ArrayList<TLRPC.Chat> arrayList2 = this.joinedCommunities;
         boolean z = arrayList2 == null || arrayList2.isEmpty();
         this.joinedCommunities = arrayList;
@@ -386,11 +386,11 @@ public static void f(org.telegram.ui.community.CommunityCreateActivity p0, java.
 
 
 public static void e(org.telegram.ui.community.CommunityCreateActivity p0, org.telegram.ui.ActionBar.AlertDialog p1, java.lang.String p2, boolean p3, long p4) {
-        p0.lambda$createNewCommunity$4(p1, p2, p3, p4);
+        p0.opex_lambda$createNewCommunity$4(p1, p2, p3, p4);
     }
 
 
-    public /* synthetic */ void lambda$createNewCommunity$4(AlertDialog alertDialog, String str, boolean z, long j) {
+    public /* synthetic */ void opex_lambda$createNewCommunity$4(AlertDialog alertDialog, String str, boolean z, long j) {
         alertDialog.dismiss();
         if (j == 0) {
             return;

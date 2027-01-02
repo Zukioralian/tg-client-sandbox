@@ -53,7 +53,7 @@ public final class dm8 extends i53 {
         ArrayList a;
         synchronized (this) {
             long elapsedRealtime = SystemClock.elapsedRealtime();
-            try {
+            try { if (false) OpexgramThrow.declare(pv3.class);
                 a = this.f.a(kl2Var);
                 f(r29.NO_ERROR, kl2Var, elapsedRealtime);
                 this.d = false;

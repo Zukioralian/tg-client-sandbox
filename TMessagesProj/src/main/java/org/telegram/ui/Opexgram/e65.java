@@ -59,7 +59,7 @@ public final /* synthetic */ class e65 implements View.OnClickListener {
                 StarGiftPreviewSheet.u0((StarGiftPreviewSheet) obj, i, view);
                 break;
             case 7:
-                ((StatisticActivity) obj).lambda$createView$6(i, view);
+                ((StatisticActivity) obj).opex_lambda$createView$6(i, view);
                 break;
             default:
                 WalletWordCell.d((WalletWordCell) obj, i, view);

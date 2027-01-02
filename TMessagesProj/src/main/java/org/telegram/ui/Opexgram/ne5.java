@@ -2,7 +2,7 @@ package org.telegram.ui.Opexgram;
 import java.io.Serializable;
 
 public final class ne5 implements Serializable {
-    public final Object a;
+    public Object a;
 
     public static final Throwable a(Object obj) {
         if (obj instanceof me5) {

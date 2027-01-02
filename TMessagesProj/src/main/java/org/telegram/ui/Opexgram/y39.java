@@ -13,10 +13,16 @@ public abstract class y39 {
     }
 
     public static boolean b(XmlPullParser xmlPullParser, String str) {
+        try {
         return xmlPullParser.getEventType() == 3 && xmlPullParser.getName().equals(str);
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public static boolean c(XmlPullParser xmlPullParser, String str) {
+        try {
         return xmlPullParser.getEventType() == 2 && xmlPullParser.getName().equals(str);
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 }

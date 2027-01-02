@@ -40,7 +40,7 @@ public final class mo0 extends BottomSheetWithRecyclerListView {
     public final BaseFragment a;
     public final zp0 b;
     public final LinearLayout c;
-    public final String d;
+    public String d;
     public UniversalAdapter e;
     public int f;
     public int h;
@@ -60,7 +60,7 @@ public final class mo0 extends BottomSheetWithRecyclerListView {
         TextView textView;
         String string;
         long j;
-        File filesDirFixed;
+        File filesDirFixed = null;
         this.a = baseFragment;
         this.b = zp0Var;
         int i = df4.b().getInt("format", 1) & 3;

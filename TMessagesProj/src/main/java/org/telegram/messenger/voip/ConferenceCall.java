@@ -851,24 +851,24 @@ public class ConferenceCall {
 
 
 public static void k(org.telegram.messenger.voip.ConferenceCall p0, org.telegram.tgnet.TLRPC.Updates p1) {
-        p0.lambda$processUpdates$4(p1);
+        p0.opex_lambda$processUpdates$4(p1);
     }
 
 
-    public /* synthetic */ void lambda$processUpdates$4(TLObject tLObject) {
-        MessagesController.getInstance(this.currentAccount).lambda$processUpdates$396((TLRPC.Updates) tLObject, false);
+    public /* synthetic */ void opex_lambda$processUpdates$4(TLObject tLObject) {
+        MessagesController.getInstance(this.currentAccount).opex_lambda$processUpdates$396((TLRPC.Updates) tLObject, false);
     }
 
 
 public static java.lang.String l(org.telegram.messenger.voip.ConferenceCall.CallParticipant p0) {
-        return org.telegram.messenger.voip.ConferenceCall.lambda$poll$9(p0);
+        return org.telegram.messenger.voip.ConferenceCall.opex_lambda$poll$9(p0);
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ String lambda$poll$9(CallParticipant callParticipant) {
+    public static /* synthetic */ String opex_lambda$poll$9(CallParticipant callParticipant) {
         return "[" + callParticipant.user_id + "]: " + DialogObject.getName(callParticipant.user_id);
     }
 }

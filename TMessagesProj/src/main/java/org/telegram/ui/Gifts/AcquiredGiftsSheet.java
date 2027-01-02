@@ -206,25 +206,25 @@ public static void o0(org.telegram.ui.Gifts.AcquiredGiftsSheet p0, java.util.Arr
 
 
 public static void n0(org.telegram.ui.Gifts.AcquiredGiftsSheet p0, android.view.View p1) {
-        p0.lambda$new$1(p1);
+        p0.opex_lambda$new$1(p1);
     }
 
 
-    public /* synthetic */ void lambda$new$1(View view) {
-        lambda$new$0();
+    public /* synthetic */ void opex_lambda$new$1(View view) {
+        opex_lambda$new$0();
     }
 
 
-    public static /* synthetic */ void lambda$new$0(View view, int i) {
+    public static /* synthetic */ void opex_lambda$new$0(View view, int i) {
     }
 
 
 public static void m0(org.telegram.ui.Gifts.AcquiredGiftsSheet p0, org.telegram.tgnet.tl.TL_stars.TL_StarGiftAuctionAcquiredGift p1, android.view.View p2) {
-        p0.lambda$fillItems$2(p1, p2);
+        p0.opex_lambda$fillItems$2(p1, p2);
     }
 
 
-    public /* synthetic */ void lambda$fillItems$2(TL_stars.TL_StarGiftAuctionAcquiredGift tL_StarGiftAuctionAcquiredGift, View view) {
+    public /* synthetic */ void opex_lambda$fillItems$2(TL_stars.TL_StarGiftAuctionAcquiredGift tL_StarGiftAuctionAcquiredGift, View view) {
         openProfile(DialogObject.getPeerDialogId(tL_StarGiftAuctionAcquiredGift.peer));
     }
 }

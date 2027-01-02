@@ -33,10 +33,10 @@ public final /* synthetic */ class pj0 implements Utilities.Callback3 {
                 ChatActivityEnterView.C0((ChatActivityEnterView) obj7, (boolean[]) obj6, (Runnable) obj5, (String) obj4, (Boolean) obj, (Integer) obj2, (Integer) obj3);
                 break;
             case 1:
-                ((GramWallet) obj7).lambda$importWallet$73((Utilities.Callback) obj6, (byte[]) obj5, (GramWallet.SecretPhrase) obj4, (TL_wallet.WalletState) obj, (TLRPC.TL_error) obj2, (TLRPC.InputCheckPasswordSRP) obj3);
+                ((GramWallet) obj7).opex_lambda$importWallet$73((Utilities.Callback) obj6, (byte[]) obj5, (GramWallet.SecretPhrase) obj4, (TL_wallet.WalletState) obj, (TLRPC.TL_error) obj2, (TLRPC.InputCheckPasswordSRP) obj3);
                 break;
             default:
-                ((WalletSendSelectSender) obj7).lambda$selectRecipient$1((GramWallet) obj6, (TLRPC.User) obj5, (String) obj4, (String) obj, (Boolean) obj2, (Utilities.Callback) obj3);
+                ((WalletSendSelectSender) obj7).opex_lambda$selectRecipient$1((GramWallet) obj6, (TLRPC.User) obj5, (String) obj4, (String) obj, (Boolean) obj2, (Utilities.Callback) obj3);
                 break;
         }
     }

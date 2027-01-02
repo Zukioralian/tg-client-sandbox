@@ -561,7 +561,7 @@ public class WearAuthSheet {
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static void lambda$show$5(ButtonWithCounterView buttonWithCounterView, int[] iArr, View view) {
+    public static void opex_lambda$show$5(ButtonWithCounterView buttonWithCounterView, int[] iArr, View view) {
         AuthSession authSession;
         if (buttonWithCounterView.isLoading() || (authSession = currentSession) == null) {
             return;
@@ -591,7 +591,7 @@ public class WearAuthSheet {
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$showEmojis$7(ButtonWithCounterView buttonWithCounterView, Exception exc) {
+    public static /* synthetic */ void opex_lambda$showEmojis$7(ButtonWithCounterView buttonWithCounterView, Exception exc) {
         FileLog.e("wear-auth: /token send failed: " + exc.getMessage());
         buttonWithCounterView.setLoading(false);
     }
@@ -600,7 +600,7 @@ public class WearAuthSheet {
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$show$4(ButtonWithCounterView buttonWithCounterView, Exception exc) {
+    public static /* synthetic */ void opex_lambda$show$4(ButtonWithCounterView buttonWithCounterView, Exception exc) {
         FileLog.e("wear-auth: /answer send failed: " + exc.getMessage());
         buttonWithCounterView.setLoading(false);
     }

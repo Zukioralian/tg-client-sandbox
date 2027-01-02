@@ -348,11 +348,11 @@ public class GroupCallMessagesController extends BaseController {
 
 
 public static void a(org.telegram.messenger.voip.GroupCallMessagesController p0, long p1) {
-        p0.lambda$pushMessageToList$7(p1);
+        p0.opex_lambda$pushMessageToList$7(p1);
     }
 
 
-    public void lambda$pushMessageToList$7(long j) {
+    public void opex_lambda$pushMessageToList$7(long j) {
         MessagesList messagesList = this.callMessagesList.get(j);
         if (messagesList != null) {
             messagesList.pop();
@@ -378,10 +378,10 @@ public static void a(org.telegram.messenger.voip.GroupCallMessagesController p0,
 
 
 public static void d(org.telegram.messenger.voip.GroupCallMessagesController p0, long p1, long p2, byte[] p3) {
-        p0.lambda$processUpdate$3(p1, p2, p3);
+        p0.opex_lambda$processUpdate$3(p1, p2, p3);
     }
 
-    private void lambda$processUpdate$3(long callId, long fromId, byte[] encrypted) {
+    private void opex_lambda$processUpdate$3(long callId, long fromId, byte[] encrypted) {
         TLRPC.TL_groupCallMessage result = null;
         try {
             final byte[] decrypted = groupCallMessageDecrypt(callId, fromId, encrypted);

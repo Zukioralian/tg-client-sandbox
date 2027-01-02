@@ -44,8 +44,8 @@ public final /* synthetic */ class hv4 implements AlertDialog.OnButtonClickListe
 
     @Override // org.telegram.ui.Components.RecyclerListView.OnItemLongClickListener
     public final boolean onItemClick(View view, int i) {
-        boolean lambda$createView$2;
-        lambda$createView$2 = PhotoPickerActivity.onPhotoLongClick(this.b, view, i);
-        return lambda$createView$2;
+        boolean opex_lambda$createView$2;
+        opex_lambda$createView$2 = PhotoPickerActivity.onPhotoLongClick(this.b, view, i);
+        return opex_lambda$createView$2;
     }
 }

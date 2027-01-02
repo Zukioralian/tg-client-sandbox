@@ -257,7 +257,7 @@ public class UsersAlertBase extends BottomSheet {
             AndroidUtilities.hideKeyboard(searchEditText);
         }
 
-        public /* synthetic */ boolean lambda$new$0(TextView textView, int i, KeyEvent keyEvent) {
+        public /* synthetic */ boolean opex_lambda$new$0(TextView textView, int i, KeyEvent keyEvent) {
             if (keyEvent == null) {
                 return false;
             }
@@ -267,10 +267,10 @@ public class UsersAlertBase extends BottomSheet {
             AndroidUtilities.hideKeyboard(this.searchEditText);
             return false;
         }
-    
+
 
         public static boolean m(SearchField field, TextView view, int actionId, KeyEvent event) {
-            return field.lambda$new$0(view, actionId, event);
+            return field.opex_lambda$new$0(view, actionId, event);
         }
     }
 

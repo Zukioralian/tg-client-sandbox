@@ -20,7 +20,7 @@ public abstract class pi8 {
     */
     public static h02 a(Context context) {
         ProviderInfo providerInfo;
-        f02 f02Var;
+        f02 f02Var = null;
         ApplicationInfo applicationInfo;
         b99 yb1Var = Build.VERSION.SDK_INT >= 28 ? new yb1((byte) 16) : new b99((byte) 16);
         PackageManager packageManager = context.getPackageManager();
@@ -37,7 +37,7 @@ public abstract class pi8 {
             }
         }
         if (providerInfo != null) {
-            try {
+            try { if (false) OpexgramThrow.declare(PackageManager.NameNotFoundException.class);
                 String str = providerInfo.authority;
                 String str2 = providerInfo.packageName;
                 Signature[] k = yb1Var.k(packageManager, str2);
@@ -57,5 +57,7 @@ public abstract class pi8 {
         f02Var = null;
         if (f02Var == null) {
         }
-    }
+
+        return null;
+}
 }

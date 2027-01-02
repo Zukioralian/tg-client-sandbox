@@ -25,8 +25,8 @@ public abstract class fj7 {
         int i2;
         byte b2;
         int i3;
-        int i4;
-        byte b3;
+        int i4 = 0;
+        byte b3 = (byte) 0;
         boolean z = false;
         byte b4 = bArr[0];
         if (b4 != -2) {
@@ -49,7 +49,9 @@ public abstract class fj7 {
         i3 = (i2 | ((b2 & 240) >> 4)) + 1;
         if (!z) {
         }
-    }
+
+        return 0;
+}
 
     public static int b(int i2) {
         if (i2 == 2147385345 || i2 == -25230976 || i2 == 536864768 || i2 == -14745368) {
@@ -103,6 +105,8 @@ public abstract class fj7 {
                         bArr2[i9] = (byte) (f2 >>> (i8 - 8));
                         i8 -= 8;
                         i9++;
+                    } else {
+                        break;
                     }
                 }
                 int i10 = 8 - i8;
@@ -181,6 +185,7 @@ public abstract class fj7 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public static sl1 f(byte[] bArr) {
+        try {
         int i2;
         int i3;
         int i4;
@@ -188,10 +193,10 @@ public abstract class fj7 {
         int i5;
         int i6;
         int[] iArr;
-        int i7;
-        String str;
-        int i8;
-        long j;
+        int i7 = 0;
+        String str = null;
+        int i8 = 0;
+        long j = 0L;
         int i9;
         int i10;
         int i11;
@@ -413,7 +418,9 @@ public abstract class fj7 {
         if (e2) {
         }
         return new sl1(str, i8, i352, f3, j);
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public static int g(cb0 cb0Var, int[] iArr) {
         int i2 = 0;
@@ -428,6 +435,7 @@ public abstract class fj7 {
     }
 
     public static t02 h(ys1 ys1Var, int i2, t02 t02Var) {
+        try {
         sr4 sr4Var = new sr4(i2);
         if (ys1Var.f(sr4Var.a, 0, i2, true)) {
             ys1Var.j();
@@ -468,5 +476,7 @@ public abstract class fj7 {
             }
         }
         return t02Var;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 }

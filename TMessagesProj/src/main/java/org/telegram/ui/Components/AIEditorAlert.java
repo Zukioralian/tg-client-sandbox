@@ -354,7 +354,7 @@ public class AIEditorAlert extends BottomSheetWithRecyclerListView implements No
         recyclerListView.setPadding(backgroundPaddingLeft, 0, backgroundPaddingLeft, dp(6 + 48 + 12));
         recyclerListView.setClipToPadding(false);
         recyclerListView.setSections();
-        recyclerListView.setOnItemClickListener(this::lambda$new$14);
+        recyclerListView.setOnItemClickListener(this::opex_lambda$new$14);
 
         takeTranslationIntoAccount = true;
         final DefaultItemAnimator itemAnimator = new DefaultItemAnimator() {
@@ -2178,11 +2178,11 @@ public class AIEditorAlert extends BottomSheetWithRecyclerListView implements No
             return tab;
         }
 
-        public static void lambda$addTab$0(Utilities.Callback<Integer> callback, int index, View view) {
+        public static void opex_lambda$addTab$0(Utilities.Callback<Integer> callback, int index, View view) {
             callback.run(Integer.valueOf(index));
         }
 
-        public static void lambda$addTab$1(Utilities.Callback<Integer> callback, int index, View view) {
+        public static void opex_lambda$addTab$1(Utilities.Callback<Integer> callback, int index, View view) {
             callback.run(Integer.valueOf(index));
         }
 
@@ -2456,7 +2456,7 @@ public class AIEditorAlert extends BottomSheetWithRecyclerListView implements No
             }
 
 
-                public /* synthetic */ void lambda$set$0(String str, TLRPC.TL_messages_stickerSet tL_messages_stickerSet) {
+                public /* synthetic */ void opex_lambda$set$0(String str, TLRPC.TL_messages_stickerSet tL_messages_stickerSet) {
                 TLRPC.Document document;
                 if (tL_messages_stickerSet == null || tL_messages_stickerSet.set == null) {
                     return;
@@ -2524,13 +2524,13 @@ public class AIEditorAlert extends BottomSheetWithRecyclerListView implements No
         }
     }
 
-    public /* synthetic */ void lambda$new$10() {
+    public /* synthetic */ void opex_lambda$new$10() {
         runSend(0, 0, false);
         dismiss();
     }
 
 
-    public /* synthetic */ void lambda$updateButton$20() {
+    public /* synthetic */ void opex_lambda$updateButton$20() {
     if (this.showLimit) {
         return;
     }
@@ -2539,13 +2539,13 @@ public class AIEditorAlert extends BottomSheetWithRecyclerListView implements No
 
 
 
-    public /* synthetic */ void lambda$new$13(Theme.ResourcesProvider resourcesProvider, View view) {
+    public /* synthetic */ void opex_lambda$new$13(Theme.ResourcesProvider resourcesProvider, View view) {
     new PremiumFeatureBottomSheet(getContext(), 42, true, resourcesProvider).show();
     }
 
 
 
-    public static /* synthetic */ void lambda$addChecked$37(ItemOptions itemOptions, boolean z, Runnable runnable, View view) {
+    public static /* synthetic */ void opex_lambda$addChecked$37(ItemOptions itemOptions, boolean z, Runnable runnable, View view) {
     itemOptions.dismiss();
     if (z || runnable == null) {
         return;
@@ -2555,7 +2555,7 @@ public class AIEditorAlert extends BottomSheetWithRecyclerListView implements No
 
 
 
-    public /* synthetic */ void lambda$updateButton$21() {
+    public /* synthetic */ void opex_lambda$updateButton$21() {
     if (this.showLimit) {
         this.buttonContainer.setVisibility(8);
     }
@@ -2670,7 +2670,7 @@ public class AIEditorAlert extends BottomSheetWithRecyclerListView implements No
             recyclerListView.setPadding(backgroundPaddingLeft, 0, backgroundPaddingLeft, dp(6 + 48 + 12));
             recyclerListView.setClipToPadding(false);
             recyclerListView.setSections();
-            recyclerListView.setOnItemClickListener((view, position) -> lambda$new$5(resourcesProvider, view, position));
+            recyclerListView.setOnItemClickListener((view, position) -> opex_lambda$new$5(resourcesProvider, view, position));
 
             ignoreTouchActionBar = false;
             headerMoveTop = dp(12);
@@ -2711,7 +2711,7 @@ public class AIEditorAlert extends BottomSheetWithRecyclerListView implements No
 
             button = new ButtonWithCounterView(context, resourcesProvider).setRound();
             button.setText(getString(R.string.AIEditorStyleCreate));
-            button.setOnClickListener(view -> lambda$new$8(resourcesProvider, view));
+            button.setOnClickListener(view -> opex_lambda$new$8(resourcesProvider, view));
             buttonContainer.addView(button, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 48, Gravity.FILL));
             updateButton();
 
@@ -2876,7 +2876,7 @@ public class AIEditorAlert extends BottomSheetWithRecyclerListView implements No
             }
         }
 
-        public void lambda$new$5(Theme.ResourcesProvider resourcesProvider, View view, int position) {
+        public void opex_lambda$new$5(Theme.ResourcesProvider resourcesProvider, View view, int position) {
             final UItem item = adapter.getItem(position - 1);
             if (item == null) return;
 
@@ -2891,7 +2891,7 @@ public class AIEditorAlert extends BottomSheetWithRecyclerListView implements No
             }
         }
 
-        public void lambda$new$8(Theme.ResourcesProvider resourcesProvider, View view) {
+        public void opex_lambda$new$8(Theme.ResourcesProvider resourcesProvider, View view) {
             if (button.isLoading()) return;
             if (!button.isEnabled()) {
                 if (emoji_id == null) {
@@ -2927,7 +2927,7 @@ public class AIEditorAlert extends BottomSheetWithRecyclerListView implements No
         }
 
         public static void o0(CreateAiStyleAlert owner, Browser.Progress progress, AlertDialog dialog, TLRPC.Bool result, TLRPC.TL_error error) {
-            owner.lambda$new$3(progress, dialog, result, error);
+            owner.opex_lambda$new$3(progress, dialog, result, error);
         }
 
         private void onToneEdited(Theme.ResourcesProvider resourcesProvider, TL_aicompose.AiComposeTone tone, TLRPC.TL_error error) {
@@ -2958,7 +2958,7 @@ public class AIEditorAlert extends BottomSheetWithRecyclerListView implements No
             }
         }
 
-        public /* synthetic */ void lambda$new$3(Browser.Progress progress, AlertDialog alertDialog, TLRPC.Bool bool, TLRPC.TL_error tL_error) {
+        public /* synthetic */ void opex_lambda$new$3(Browser.Progress progress, AlertDialog alertDialog, TLRPC.Bool bool, TLRPC.TL_error tL_error) {
             progress.end();
             alertDialog.dismiss();
             dismiss();
@@ -2970,7 +2970,7 @@ public class AIEditorAlert extends BottomSheetWithRecyclerListView implements No
 
     public static class AiStyleAlert extends BottomSheetWithRecyclerListView implements NotificationCenter.NotificationCenterDelegate {
 
-        public void lambda$new$1(View view, int position) {
+        public void opex_lambda$new$1(View view, int position) {
             adapter.getItem(position - 1);
         }
 
@@ -3041,7 +3041,7 @@ public class AIEditorAlert extends BottomSheetWithRecyclerListView implements No
             recyclerListView.setPadding(backgroundPaddingLeft, 0, backgroundPaddingLeft, dp(6 + 48 + 12));
             recyclerListView.setClipToPadding(false);
             recyclerListView.setSections();
-            recyclerListView.setOnItemClickListener(this::lambda$new$1);
+            recyclerListView.setOnItemClickListener(this::opex_lambda$new$1);
 
             ignoreTouchActionBar = false;
             headerMoveTop = dp(36);
@@ -3323,19 +3323,19 @@ public class AIEditorAlert extends BottomSheetWithRecyclerListView implements No
     }
 
 
-        public /* synthetic */ void lambda$setText$25(String str) {
+        public /* synthetic */ void opex_lambda$setText$25(String str) {
         this.from_lang = str;
         this.adapter.update(true);
     }
 
 
-        public /* synthetic */ void lambda$new$9(View view) {
+        public /* synthetic */ void opex_lambda$new$9(View view) {
         runSend(0, 0, true);
-        lambda$new$0();
+        opex_lambda$new$0();
     }
 
 
-        public /* synthetic */ void lambda$updateButton$18(View view) {
+        public /* synthetic */ void opex_lambda$updateButton$18(View view) {
         if (this.onUseRichListener != null) {
             TL_iv.RichMessage resultRich = getResultRich();
             if (resultRich != null) {
@@ -3344,16 +3344,16 @@ public class AIEditorAlert extends BottomSheetWithRecyclerListView implements No
         } else if (this.onUseListener != null && getResultText() != null) {
             this.onUseListener.run(getResultText());
         }
-        lambda$new$0();
+        opex_lambda$new$0();
     }
 
 
-            public /* synthetic */ void lambda$new$0(View view) {
-            lambda$new$0();
+            public /* synthetic */ void opex_lambda$new$0(View view) {
+            opex_lambda$new$0();
         }
 
 
-        public /* synthetic */ void lambda$updateButton$17(View view) {
+        public /* synthetic */ void opex_lambda$updateButton$17(View view) {
         AndroidUtilities.hideKeyboard(this.promptCell.editText);
         this.promptText = this.promptCell.getText().toString();
         updatePromptEditText();
@@ -3362,12 +3362,12 @@ public class AIEditorAlert extends BottomSheetWithRecyclerListView implements No
     }
 
 
-        public /* synthetic */ void lambda$updateButton$19(View view) {
-        lambda$new$0();
+        public /* synthetic */ void opex_lambda$updateButton$19(View view) {
+        opex_lambda$new$0();
     }
 
 
-        public /* synthetic */ void lambda$setButtonLoading$15(boolean z) {
+        public /* synthetic */ void opex_lambda$setButtonLoading$15(boolean z) {
         this.buttonLoadingRunnable = null;
         this.buttonLoadingShown = z;
         if (z) {
@@ -3377,7 +3377,7 @@ public class AIEditorAlert extends BottomSheetWithRecyclerListView implements No
     }
 
 
-        public /* synthetic */ void lambda$ensureAlwaysCell$29(View view) {
+        public /* synthetic */ void opex_lambda$ensureAlwaysCell$29(View view) {
         if (AiAlways.get(this.currentAccount, this.dialogId) != null) {
             AiAlways.set(this.currentAccount, this.dialogId, null);
         } else {
@@ -3396,25 +3396,25 @@ public class AIEditorAlert extends BottomSheetWithRecyclerListView implements No
     }
 
 
-        public /* synthetic */ void lambda$selectStyle$24(TL_aicompose.AiComposeTone aiComposeTone) {
+        public /* synthetic */ void opex_lambda$selectStyle$24(TL_aicompose.AiComposeTone aiComposeTone) {
         this.tonesController.tones.add(0, aiComposeTone);
         updateStyles();
         BulletinFactory.of(this.bulletinContainer, this.resourcesProvider).createEmojiBulletin(aiComposeTone.emoji_id, LocaleController.formatString(R.string.AIEditorToneCreatedTitle, aiComposeTone.title), LocaleController.getString(R.string.AIEditorToneCreatedText)).show();
     }
 
 
-        public /* synthetic */ void lambda$selectStyle$23() {
+        public /* synthetic */ void opex_lambda$selectStyle$23() {
         AndroidUtilities.showKeyboard(this.promptCell.editText);
     }
 
 
-        public /* synthetic */ void lambda$setText$27(String str) {
+        public /* synthetic */ void opex_lambda$setText$27(String str) {
         this.from_lang = str;
         this.adapter.update(true);
     }
 
 
-        public static /* synthetic */ boolean lambda$onToLangMenu$30(EditTextBoldCursor editTextBoldCursor, TextView textView, int i, KeyEvent keyEvent) {
+        public static /* synthetic */ boolean opex_lambda$onToLangMenu$30(EditTextBoldCursor editTextBoldCursor, TextView textView, int i, KeyEvent keyEvent) {
         if (i != 3) {
             return false;
         }
@@ -3423,7 +3423,7 @@ public class AIEditorAlert extends BottomSheetWithRecyclerListView implements No
     }
 
 
-        public /* synthetic */ boolean lambda$new$12(Theme.ResourcesProvider resourcesProvider, Context context, View view) {
+        public /* synthetic */ boolean opex_lambda$new$12(Theme.ResourcesProvider resourcesProvider, Context context, View view) {
         if (this.editing || !hasSendResult()) {
             return false;
         }
@@ -3433,29 +3433,29 @@ public class AIEditorAlert extends BottomSheetWithRecyclerListView implements No
     }
 
 
-    public void lambda$new$14(View view, int position) {
+    public void opex_lambda$new$14(View view, int position) {
         adapter.getItem(position - 1);
     }
 
 
-        public /* synthetic */ void lambda$updateButton$16(View view) {
-        lambda$new$0();
+        public /* synthetic */ void opex_lambda$updateButton$16(View view) {
+        opex_lambda$new$0();
     }
 
 
 
 
 public static void E0(org.telegram.ui.Components.AIEditorAlert p0, org.telegram.ui.ActionBar.SimpleTextView p1, int p2, org.telegram.tgnet.TLRPC.TL_messages_composeMessageWithAI p3, org.telegram.tgnet.TLRPC.TL_composedMessageWithAI p4, org.telegram.tgnet.TLRPC.TL_error p5) {
-        p0.lambda$request$38(p1, p2, p3, p4, p5);
+        p0.opex_lambda$request$38(p1, p2, p3, p4, p5);
     }
 
 
 public static void n0(org.telegram.ui.Components.AIEditorAlert p0, org.telegram.ui.ActionBar.SimpleTextView p1, int p2, org.telegram.tgnet.TLRPC.TL_messages_composeRichMessageWithAI p3, org.telegram.tgnet.TLRPC.TL_composedRichMessageWithAI p4, org.telegram.tgnet.TLRPC.TL_error p5) {
-        p0.lambda$requestRich$39(p1, p2, p3, p4, p5);
+        p0.opex_lambda$requestRich$39(p1, p2, p3, p4, p5);
     }
 
 
-    public /* synthetic */ void lambda$request$38(SimpleTextView simpleTextView, int i, TLRPC.TL_messages_composeMessageWithAI tL_messages_composeMessageWithAI, TLRPC.TL_composedMessageWithAI tL_composedMessageWithAI, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$request$38(SimpleTextView simpleTextView, int i, TLRPC.TL_messages_composeMessageWithAI tL_messages_composeMessageWithAI, TLRPC.TL_composedMessageWithAI tL_composedMessageWithAI, TLRPC.TL_error tL_error) {
         this.requestId = -1;
         this.loading = false;
         if (tL_error != null) {
@@ -3506,7 +3506,7 @@ public static void n0(org.telegram.ui.Components.AIEditorAlert p0, org.telegram.
     }
 
 
-    public /* synthetic */ void lambda$requestRich$39(SimpleTextView simpleTextView, int i, TLRPC.TL_messages_composeRichMessageWithAI tL_messages_composeRichMessageWithAI, TLRPC.TL_composedRichMessageWithAI tL_composedRichMessageWithAI, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$requestRich$39(SimpleTextView simpleTextView, int i, TLRPC.TL_messages_composeRichMessageWithAI tL_messages_composeRichMessageWithAI, TLRPC.TL_composedRichMessageWithAI tL_composedRichMessageWithAI, TLRPC.TL_error tL_error) {
         this.requestId = -1;
         this.loading = false;
         if (tL_error != null) {
@@ -3548,7 +3548,7 @@ public static void n0(org.telegram.ui.Components.AIEditorAlert p0, org.telegram.
         this.adapter.update(true);
     }
 
-    public void lambda$new$3(TL_aicompose.TL_aiComposeTone tL_aiComposeTone, Context context, Theme.ResourcesProvider resourcesProvider) {
+    public void opex_lambda$new$3(TL_aicompose.TL_aiComposeTone tL_aiComposeTone, Context context, Theme.ResourcesProvider resourcesProvider) {
         String str = "https://t.me/addstyle/" + tL_aiComposeTone.slug;
         new ShareAlert(context, null, str, false, str, false, resourcesProvider) {
             @Override
@@ -3581,19 +3581,19 @@ public static void n0(org.telegram.ui.Components.AIEditorAlert p0, org.telegram.
     }
 
     public static void e1(AIEditorAlert aIEditorAlert) {
-        aIEditorAlert.lambda$updateButton$20();
+        aIEditorAlert.opex_lambda$updateButton$20();
     }
 
     public static void J0(AIEditorAlert aIEditorAlert) {
-        aIEditorAlert.lambda$updateButton$21();
+        aIEditorAlert.opex_lambda$updateButton$21();
     }
 
     public static void F0(AIEditorAlert aIEditorAlert) {
-        aIEditorAlert.lambda$selectStyle$23();
+        aIEditorAlert.opex_lambda$selectStyle$23();
     }
 
     public static void a1(AIEditorAlert aIEditorAlert) {
-        aIEditorAlert.lambda$new$10();
+        aIEditorAlert.opex_lambda$new$10();
     }
 
     public static void R0(AIEditorAlert aIEditorAlert) {
@@ -3602,16 +3602,16 @@ public static void n0(org.telegram.ui.Components.AIEditorAlert p0, org.telegram.
 
 
 public static void q0(org.telegram.ui.Components.AIEditorAlert p0, android.content.Context p1, org.telegram.ui.ActionBar.Theme.ResourcesProvider p2) {
-        p0.lambda$new$11(p1, p2);
+        p0.opex_lambda$new$11(p1, p2);
     }
 
 
-    public /* synthetic */ void lambda$new$11(Context context, Theme.ResourcesProvider resourcesProvider) {
+    public /* synthetic */ void opex_lambda$new$11(Context context, Theme.ResourcesProvider resourcesProvider) {
         AlertsCreator.createScheduleDatePickerDialog(context, this.dialogId, new AlertsCreator.ScheduleDatePickerDelegate() { // from class: org.telegram.ui.Components.AIEditorAlert.3
             @Override // org.telegram.ui.Components.AlertsCreator.ScheduleDatePickerDelegate
             public void didSelectDate(boolean z, int i, int i2) {
                 AIEditorAlert.this.runSend(i, i2, z);
-                AIEditorAlert.this.lambda$new$0();
+                AIEditorAlert.this.opex_lambda$new$0();
             }
         }, resourcesProvider);
     }
@@ -3620,7 +3620,7 @@ public static void q0(org.telegram.ui.Components.AIEditorAlert p0, android.conte
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$new$1(TL_aicompose.AiComposeTone aiComposeTone) {
+    public /* synthetic */ void opex_lambda$new$1(TL_aicompose.AiComposeTone aiComposeTone) {
         if (aiComposeTone instanceof TL_aicompose.TL_aiComposeTone) {
             this.tonesController.edit((TL_aicompose.TL_aiComposeTone) aiComposeTone);
         }

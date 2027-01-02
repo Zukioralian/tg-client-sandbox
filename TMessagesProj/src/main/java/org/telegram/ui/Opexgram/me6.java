@@ -98,7 +98,7 @@ public final class me6 extends dv implements Handler.Callback {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void h() {
-        na6 ff1Var;
+        na6 ff1Var = null;
         char c = 1;
         this.e = true;
         t02 t02Var = this.y;
@@ -196,7 +196,7 @@ public final class me6 extends dv implements Handler.Callback {
             o61 o61Var = this.c;
             o61Var.getClass();
             if (o61Var.a(this.z) == Long.MIN_VALUE) {
-                try {
+                try { if (false) OpexgramThrow.declare(IOException.class);
                     maybeThrowStreamError();
                     return true;
                 } catch (IOException unused) {
@@ -402,7 +402,7 @@ public final class me6 extends dv implements Handler.Callback {
             na6 na6Var = this.h;
             na6Var.getClass();
             na6Var.b(j);
-            try {
+            try { if (false) OpexgramThrow.declare(oa6.class);
                 na6 na6Var2 = this.h;
                 na6Var2.getClass();
                 this.p = (ta6) na6Var2.c();
@@ -477,7 +477,7 @@ public final class me6 extends dv implements Handler.Callback {
             }
             if (this.f != 2) {
                 while (!this.w) {
-                    try {
+                    try { if (false) OpexgramThrow.declare(oa6.class);
                         sa6 sa6Var = this.l;
                         if (sa6Var == null) {
                             na6 na6Var5 = this.h;

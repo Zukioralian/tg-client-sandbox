@@ -456,7 +456,7 @@ public class StarReactionsOverlay extends View {
 
 
 
-        public /* synthetic */ void lambda$new$1(ChatActivity chatActivity) {
+        public /* synthetic */ void opex_lambda$new$1(ChatActivity chatActivity) {
         MessageObject messageObject;
         TLRPC.TL_messageReactions tL_messageReactions;
         TLRPC.TL_messageReactions tL_messageReactions2;

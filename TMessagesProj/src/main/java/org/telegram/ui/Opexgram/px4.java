@@ -119,6 +119,7 @@ public final class px4 implements tv6 {
 
     @Override // tv6
     public final boolean k(t02 t02Var) {
+        try {
         tx4 tx4Var = this.f;
         boolean z = true;
         wy8.p(tx4Var.n == 0);
@@ -128,7 +129,7 @@ public final class px4 implements tv6 {
         }
         int i = xv0Var.c;
         if (i == 7) {
-            try {
+            try { if (false) OpexgramThrow.declare(q72.class);
                 int i2 = Build.VERSION.SDK_INT;
                 if (i2 < 34) {
                     if (i2 >= 33 && qo8.b("EGL_EXT_gl_colorspace_bt2020_pq")) {
@@ -164,7 +165,9 @@ public final class px4 implements tv6 {
         tx4Var.k = ((ac6) qu0Var2).a(myLooper2, null);
         tx4Var.b.a();
         throw null;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // tv6
     public final void l(boolean z) {

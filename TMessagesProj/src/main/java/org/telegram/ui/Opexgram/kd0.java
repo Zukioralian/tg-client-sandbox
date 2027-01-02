@@ -23,13 +23,13 @@ public final /* synthetic */ class kd0 implements TwoStepVerificationActivity.Tw
         ChannelMonetizationLayout channelMonetizationLayout = this.b;
         switch (b) {
             case 0:
-                channelMonetizationLayout.lambda$new$4(twoStepVerificationActivity, inputCheckPasswordSRP);
+                channelMonetizationLayout.opex_lambda$new$4(twoStepVerificationActivity, inputCheckPasswordSRP);
                 break;
             case 1:
-                channelMonetizationLayout.lambda$new$16(twoStepVerificationActivity, inputCheckPasswordSRP);
+                channelMonetizationLayout.opex_lambda$new$16(twoStepVerificationActivity, inputCheckPasswordSRP);
                 break;
             default:
-                channelMonetizationLayout.lambda$new$9(twoStepVerificationActivity, inputCheckPasswordSRP);
+                channelMonetizationLayout.opex_lambda$new$9(twoStepVerificationActivity, inputCheckPasswordSRP);
                 break;
         }
     }

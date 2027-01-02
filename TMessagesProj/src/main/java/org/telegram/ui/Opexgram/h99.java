@@ -43,7 +43,6 @@ public abstract class h99 {
                             sb.append((char) g);
                             break;
                         }
-                        break;
                 }
             } else {
                 sb.append("\\\\");

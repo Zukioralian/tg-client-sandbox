@@ -813,12 +813,12 @@ public class AffiliateProgramFragment extends GradientHeaderActivity implements 
     }
 
 
-    public static /* synthetic */ CharSequence lambda$fillItems$11(Integer num) {
+    public static /* synthetic */ CharSequence opex_lambda$fillItems$11(Integer num) {
         return String.format(Locale.US, "%.1f%%", Float.valueOf(num.intValue() / 10.0f));
     }
 
 
-        public /* synthetic */ void lambda$new$7() {
+        public /* synthetic */ void opex_lambda$new$7() {
         this.button.setSubText(this.program.end_date == 0 ? null : SelectorUserCell.buildCountDownTime((this.program.end_date - getConnectionsManager().getCurrentTime()) * 1000), true);
         if (this.program.end_date == 0 || !this.attached) {
             return;
@@ -827,7 +827,7 @@ public class AffiliateProgramFragment extends GradientHeaderActivity implements 
     }
 
 
-        public /* synthetic */ void lambda$createView$2() {
+        public /* synthetic */ void opex_lambda$createView$2() {
         TL_bots.updateStarRefProgram updatestarrefprogram = new TL_bots.updateStarRefProgram();
         updatestarrefprogram.bot = getMessagesController().getInputUser(this.bot_id);
         TL_payments.starRefProgram starrefprogram = this.program;
@@ -849,17 +849,17 @@ public class AffiliateProgramFragment extends GradientHeaderActivity implements 
     }
 
 
-        public /* synthetic */ void lambda$update$6() {
+        public /* synthetic */ void opex_lambda$update$6() {
         Browser.openUrl(getContext(), LocaleController.getString((this.new_program || this.program.end_date != 0) ? R.string.AffiliateProgramUpdateInfoLink : R.string.AffiliateProgramStartInfoLink));
     }
 
 
 public static void C(org.telegram.ui.bots.AffiliateProgramFragment p0, android.content.Context p1, android.view.View p2) {
-        p0.lambda$createView$4(p1, p2);
+        p0.opex_lambda$createView$4(p1, p2);
     }
 
 
-    public /* synthetic */ void lambda$createView$4(Context context, View view) {
+    public /* synthetic */ void opex_lambda$createView$4(Context context, View view) {
         if (this.button.isEnabled()) {
             FrameLayout frameLayout = new FrameLayout(context);
             TableView tableView = new TableView(context, this.resourceProvider);
@@ -877,7 +877,7 @@ public static void C(org.telegram.ui.bots.AffiliateProgramFragment p0, android.c
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$createView$1(AlertDialog alertDialog, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$createView$1(AlertDialog alertDialog, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new l7(this, alertDialog, tLObject, tL_error, (byte) 0));
     }
 
@@ -885,7 +885,7 @@ public static void C(org.telegram.ui.bots.AffiliateProgramFragment p0, android.c
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$end$9(AlertDialog alertDialog, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$end$9(AlertDialog alertDialog, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new l7(this, alertDialog, tLObject, tL_error, (byte) 1));
     }
 
@@ -893,7 +893,7 @@ public static void C(org.telegram.ui.bots.AffiliateProgramFragment p0, android.c
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$end$8(AlertDialog alertDialog, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$end$8(AlertDialog alertDialog, TLObject tLObject, TLRPC.TL_error tL_error) {
         alertDialog.dismiss();
         if (!(tLObject instanceof TL_payments.starRefProgram)) {
             if (tL_error != null) {
@@ -910,7 +910,7 @@ public static void C(org.telegram.ui.bots.AffiliateProgramFragment p0, android.c
             starrefprogram2.end_date = getConnectionsManager().getCurrentTime() + (getConnectionsManager().isTestBackend() ? 300 : 86400);
             userFull.starref_program = starrefprogram;
             getMessagesStorage().updateUserInfo(userFull, false);
-            NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.userInfoDidLoad, Long.valueOf(this.bot_id), userFull);
+            NotificationCenter.getInstance(this.currentAccount).opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.userInfoDidLoad, Long.valueOf(this.bot_id), userFull);
         }
         closeToProfile(true);
     }
@@ -919,7 +919,7 @@ public static void C(org.telegram.ui.bots.AffiliateProgramFragment p0, android.c
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$createView$0(AlertDialog alertDialog, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$createView$0(AlertDialog alertDialog, TLObject tLObject, TLRPC.TL_error tL_error) {
         alertDialog.dismiss();
         if (!(tLObject instanceof TL_payments.starRefProgram)) {
             if (tL_error != null) {
@@ -933,7 +933,7 @@ public static void C(org.telegram.ui.bots.AffiliateProgramFragment p0, android.c
         if (userFull != null) {
             userFull.starref_program = starrefprogram;
             getMessagesStorage().updateUserInfo(userFull, false);
-            NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.userInfoDidLoad, Long.valueOf(this.bot_id), userFull);
+            NotificationCenter.getInstance(this.currentAccount).opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.userInfoDidLoad, Long.valueOf(this.bot_id), userFull);
         }
         closeToProfile(false);
     }

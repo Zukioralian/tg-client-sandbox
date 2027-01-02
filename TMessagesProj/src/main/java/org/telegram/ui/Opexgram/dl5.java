@@ -120,16 +120,16 @@ public final /* synthetic */ class dl5 implements Runnable {
                 ((StarGiftSheet) obj2).applyUpgradeUpdates((TLRPC.Updates) obj);
                 break;
             case Maneuver.TYPE_OFF_RAMP_NORMAL_RIGHT /* 24 */:
-                ((StarGiftSheet) obj2).lambda$doUpgrade$145((ChatActivity) obj);
+                ((StarGiftSheet) obj2).opex_lambda$doUpgrade$145((ChatActivity) obj);
                 break;
             case Maneuver.TYPE_FORK_LEFT /* 25 */:
-                ((StarGiftSheet) obj2).lambda$doUpgrade$148((boolean[]) obj);
+                ((StarGiftSheet) obj2).opex_lambda$doUpgrade$148((boolean[]) obj);
                 break;
             case Maneuver.TYPE_FORK_RIGHT /* 26 */:
-                ((StarGiftSheet) obj2).lambda$showDeleteDescriptionAlert$78((TL_stars.TL_starGiftUnique) obj);
+                ((StarGiftSheet) obj2).opex_lambda$showDeleteDescriptionAlert$78((TL_stars.TL_starGiftUnique) obj);
                 break;
             case Maneuver.TYPE_MERGE_LEFT /* 27 */:
-                ((StarGiftSheet) obj2).lambda$showDeleteDescriptionAlert$79((CharSequence) obj);
+                ((StarGiftSheet) obj2).opex_lambda$showDeleteDescriptionAlert$79((CharSequence) obj);
                 break;
             case Maneuver.TYPE_MERGE_RIGHT /* 28 */:
                 ((StarGiftSheet) obj2).showLoadedUniqueGift((TL_stars.TL_payments_uniqueStarGift) obj);

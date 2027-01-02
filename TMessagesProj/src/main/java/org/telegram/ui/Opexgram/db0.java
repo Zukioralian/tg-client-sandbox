@@ -64,7 +64,7 @@ public final class db0 extends gb0 {
 
     @Override // gb0
     public final void g(eb0 eb0Var) {
-        cb0 cb0Var;
+        cb0 cb0Var = null;
         ByteBuffer byteBuffer = eb0Var.c;
         byteBuffer.getClass();
         byte[] array = byteBuffer.array();
@@ -529,6 +529,8 @@ public final class db0 extends gb0 {
                                             while (true) {
                                                 if (arrayList.size() >= bb0Var5.j || arrayList.size() >= 15) {
                                                     arrayList.remove(0);
+                                                } else {
+                                                    break;
                                                 }
                                             }
                                         }
@@ -576,6 +578,8 @@ public final class db0 extends gb0 {
                         i4 = i2;
                     }
                 }
+            } else {
+                break;
             }
         }
         if (z2) {
@@ -596,7 +600,7 @@ public final class db0 extends gb0 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final List k() {
-        Layout.Alignment alignment;
+        Layout.Alignment alignment = null;
         boolean z;
         float f;
         float f2;

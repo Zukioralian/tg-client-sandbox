@@ -32,13 +32,13 @@ public final /* synthetic */ class ne0 implements View.OnLayoutChangeListener {
         Object obj = this.b;
         switch (b) {
             case 0:
-                ((ChartHeaderView) obj).lambda$new$0(view, i, i2, i3, i4, i5, i6, i7, i8);
+                ((ChartHeaderView) obj).opex_lambda$new$0(view, i, i2, i3, i4, i5, i6, i7, i8);
                 break;
             case 1:
                 view.post((o20) obj);
                 break;
             case 2:
-                ((ChatActivity) obj).lambda$createView$32(view, i, i2, i3, i4, i5, i6, i7, i8);
+                ((ChatActivity) obj).opex_lambda$createView$32(view, i, i2, i3, i4, i5, i6, i7, i8);
                 break;
             case 3:
                 ChatAttachAlert.O((ChatAttachAlert) obj, view, i, i2, i3, i4, i5, i6, i7, i8);
@@ -86,7 +86,7 @@ public final /* synthetic */ class ne0 implements View.OnLayoutChangeListener {
                 ((wv4) obj).run();
                 break;
             case 11:
-                ((SettingsActivity) obj).lambda$createView$3(view, i, i2, i3, i4, i5, i6, i7, i8);
+                ((SettingsActivity) obj).opex_lambda$createView$3(view, i, i2, i3, i4, i5, i6, i7, i8);
                 break;
             case 12:
                 SharedMediaLayout.I0((SharedMediaLayout) obj, view, i, i2, i3, i4, i5, i6, i7, i8);

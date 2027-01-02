@@ -36,6 +36,7 @@ public final class kd1 implements z44 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final long a(ys1 ys1Var) {
+        try {
         long j;
         long j2;
         long j3;
@@ -151,7 +152,9 @@ public final class kd1 implements z44 {
         this.f = j2;
         this.e = (byte) 4;
         return this.h;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // z44
     public final lm5 f() {

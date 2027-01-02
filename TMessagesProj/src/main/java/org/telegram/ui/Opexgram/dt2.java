@@ -20,10 +20,10 @@ public final /* synthetic */ class dt2 implements Runnable {
     public final void run() {
         switch (this.a) {
             case 0:
-                LaunchActivity.lambda$runLinkRequest$72(this.b, this.c);
+                LaunchActivity.opex_lambda$runLinkRequest$72(this.b, this.c);
                 break;
             case 1:
-                LaunchActivity.lambda$runLinkRequest$69(this.b, this.c);
+                LaunchActivity.opex_lambda$runLinkRequest$69(this.b, this.c);
                 break;
             default:
                 Theme.g(this.c, this.b);

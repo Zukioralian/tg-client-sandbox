@@ -81,10 +81,10 @@ public final /* synthetic */ class ua3 implements Runnable {
                 MediaDataController.I0((MediaDataController) obj2, i4, (Utilities.Callback) obj);
                 break;
             case 1:
-                ((MediaDataController) obj2).lambda$putPremiumPromoToCache$10((TLRPC.TL_help_premiumPromo) obj, i4);
+                ((MediaDataController) obj2).opex_lambda$putPremiumPromoToCache$10((TLRPC.TL_help_premiumPromo) obj, i4);
                 break;
             case 2:
-                ((MediaDataController) obj2).lambda$updateEmojiStatuses$236(i4, (TL_account.TL_emojiStatuses) obj);
+                ((MediaDataController) obj2).opex_lambda$updateEmojiStatuses$236(i4, (TL_account.TL_emojiStatuses) obj);
                 break;
             case 3:
                 MediaDataController.r((MediaDataController) obj2, (TLRPC.StickerSet) obj, i4);
@@ -96,28 +96,28 @@ public final /* synthetic */ class ua3 implements Runnable {
                 mn3.a((BaseFragment) obj2, i4 + 1, (List) obj);
                 break;
             case 6:
-                ((MessagesController) obj2).lambda$loadGlobalNotificationsSettings$213((TLObject) obj, i4);
+                ((MessagesController) obj2).opex_lambda$loadGlobalNotificationsSettings$213((TLObject) obj, i4);
                 break;
             case 7:
-                ((MessagesController) obj2).lambda$migrateDialogs$227((TLRPC.messages_Dialogs) obj, i4);
+                ((MessagesController) obj2).opex_lambda$migrateDialogs$227((TLRPC.messages_Dialogs) obj, i4);
                 break;
             case 8:
-                ((MessagesController) obj2).lambda$checkCanOpenChat$478(i4, (BaseFragment) obj);
+                ((MessagesController) obj2).opex_lambda$checkCanOpenChat$478(i4, (BaseFragment) obj);
                 break;
             case 9:
                 ((MessagesController.DialogPhotos) obj2).applyPhotoCache(i4, (HashMap) obj);
                 break;
             case 10:
-                ((MessagesStorage) obj2).lambda$broadcastScheduledMessagesChange$243((Long) obj, i4);
+                ((MessagesStorage) obj2).opex_lambda$broadcastScheduledMessagesChange$243((Long) obj, i4);
                 break;
             case 11:
-                ((MessagesStorage) obj2).lambda$putDialogs$276((TLRPC.messages_Dialogs) obj, i4);
+                ((MessagesStorage) obj2).opex_lambda$putDialogs$276((TLRPC.messages_Dialogs) obj, i4);
                 break;
             case 12:
-                ((MessagesStorage) obj2).lambda$getNewsFeedCache$55(i4, (Utilities.Callback) obj);
+                ((MessagesStorage) obj2).opex_lambda$getNewsFeedCache$55(i4, (Utilities.Callback) obj);
                 break;
             case 13:
-                ((MessagesStorage) obj2).lambda$markMessageAsSendError$230(i4, (TLRPC.Message) obj);
+                ((MessagesStorage) obj2).opex_lambda$markMessageAsSendError$230(i4, (TLRPC.Message) obj);
                 break;
             case Maneuver.TYPE_ON_RAMP_SLIGHT_RIGHT /* 14 */:
                 NativeInstance.d((NativeInstance) obj2, i4, (String) obj);

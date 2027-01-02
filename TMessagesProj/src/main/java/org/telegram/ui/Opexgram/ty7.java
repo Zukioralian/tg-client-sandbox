@@ -33,7 +33,7 @@ public abstract class ty7 {
         FileInputStream fileInputStream;
         boolean z;
         GZIPInputStream gZIPInputStream;
-        String str;
+        String str = null;
         try {
             fileInputStream = new FileInputStream(file);
         } catch (Throwable unused) {

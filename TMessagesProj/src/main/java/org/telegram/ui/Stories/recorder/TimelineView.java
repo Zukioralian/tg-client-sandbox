@@ -352,7 +352,7 @@ public class TimelineView extends View {
                     new SliderView(getContext(), SliderView.TYPE_VOLUME)
                         .setMinMax(0, 1.5f)
                         .setValue(audioVolume)
-                        .setOnValueChange(this::lambda$new$0);
+                        .setOnValueChange(this::opex_lambda$new$0);
                 final long videoScrollDuration = Math.min(getBaseDuration(), getMaxScrollDuration());
                 final float uiRight = Math.min(w - px - ph, px + ph + (audioOffset - scroll + lerp(audioRight, 1, audioSelectedT.get()) * audioDuration) / (float) videoScrollDuration * sw);
                 ItemOptions itemOptions = ItemOptions.makeOptions(container, resourcesProvider, this)
@@ -373,7 +373,7 @@ public class TimelineView extends View {
                     new SliderView(getContext(), SliderView.TYPE_VOLUME)
                         .setMinMax(0, 1.5f)
                         .setValue(roundVolume)
-                        .setOnValueChange(this::lambda$new$2);
+                        .setOnValueChange(this::opex_lambda$new$2);
                 final long videoScrollDuration = Math.min(getBaseDuration(), getMaxScrollDuration());
                 final float uiRight = Math.min(w - px - ph, px + ph + (roundOffset - scroll + lerp(roundRight, 1, roundSelectedT.get()) * roundDuration) / (float) videoScrollDuration * sw);
                 ItemOptions itemOptions = ItemOptions.makeOptions(container, resourcesProvider, this)
@@ -394,7 +394,7 @@ public class TimelineView extends View {
                     new SliderView(getContext(), SliderView.TYPE_VOLUME)
                         .setMinMax(0, 1.5f)
                         .setValue(videoTrack.volume)
-                        .setOnValueChange(this::lambda$new$4);
+                        .setOnValueChange(this::opex_lambda$new$4);
                 ItemOptions itemOptions = ItemOptions.makeOptions(container, resourcesProvider, this)
                     .addView(slider)
                     .setGravity(Gravity.RIGHT)
@@ -3195,7 +3195,7 @@ public class TimelineView extends View {
     }
 
 
-    public /* synthetic */ void lambda$new$6(ViewGroup viewGroup, Theme.ResourcesProvider resourcesProvider, BlurringShader.BlurManager blurManager, View view) {
+    public /* synthetic */ void opex_lambda$new$6(ViewGroup viewGroup, Theme.ResourcesProvider resourcesProvider, BlurringShader.BlurManager blurManager, View view) {
         int i;
         int i2 = this.pressType;
         final byte b = 0;
@@ -3214,13 +3214,13 @@ public class TimelineView extends View {
                         Float f = (Float) obj;
                         switch (b4) {
                             case 0:
-                                timelineView.lambda$new$0(f);
+                                timelineView.opex_lambda$new$0(f);
                                 break;
                             case 1:
-                                timelineView.lambda$new$2(f);
+                                timelineView.opex_lambda$new$2(f);
                                 break;
                             default:
-                                timelineView.lambda$new$4(f);
+                                timelineView.opex_lambda$new$4(f);
                                 break;
                         }
                     }
@@ -3243,13 +3243,13 @@ public class TimelineView extends View {
                         Float f = (Float) obj;
                         switch (b4) {
                             case 0:
-                                timelineView.lambda$new$0(f);
+                                timelineView.opex_lambda$new$0(f);
                                 break;
                             case 1:
-                                timelineView.lambda$new$2(f);
+                                timelineView.opex_lambda$new$2(f);
                                 break;
                             default:
-                                timelineView.lambda$new$4(f);
+                                timelineView.opex_lambda$new$4(f);
                                 break;
                         }
                     }
@@ -3272,13 +3272,13 @@ public class TimelineView extends View {
                         Float f = (Float) obj;
                         switch (b4) {
                             case 0:
-                                timelineView.lambda$new$0(f);
+                                timelineView.opex_lambda$new$0(f);
                                 break;
                             case 1:
-                                timelineView.lambda$new$2(f);
+                                timelineView.opex_lambda$new$2(f);
                                 break;
                             default:
-                                timelineView.lambda$new$4(f);
+                                timelineView.opex_lambda$new$4(f);
                                 break;
                         }
                     }
@@ -3293,7 +3293,7 @@ public class TimelineView extends View {
                 ItemOptions.makeOptions(viewGroup, resourcesProvider, this).addView(new SliderView(getContext(), 0).setMinMax(0.0f, 1.5f).setValue(track.volume).setOnValueChange(new Utilities.Callback() {
                     @Override
                     public final void run(Object obj) {
-                        self$0.lambda$new$4((Float) obj);
+                        self$0.opex_lambda$new$4((Float) obj);
                     }
                 })).setGravity(5).forceTop(true).translate(AndroidUtilities.dp(18.0f), track.bounds.top).show().setBlurBackground(blurManager, -view.getX(), -view.getY());
                 performHapticFeedback(0, 1);
@@ -3303,39 +3303,39 @@ public class TimelineView extends View {
     }
 
 
-    private /* synthetic */ void lambda$new$1() {
+    private /* synthetic */ void opex_lambda$new$1() {
         TimelineDelegate timelineDelegate = this.delegate;
         if (timelineDelegate != null) {
             timelineDelegate.onAudioRemove();
         }
     }
 
-    private /* synthetic */ void lambda$new$3() {
+    private /* synthetic */ void opex_lambda$new$3() {
         TimelineDelegate timelineDelegate = this.delegate;
         if (timelineDelegate != null) {
             timelineDelegate.onRoundRemove();
         }
     }
 
-    private /* synthetic */ void lambda$setupRoundThumbs$8() {
+    private /* synthetic */ void opex_lambda$setupRoundThumbs$8() {
         if (this.roundThumbs != null && this.roundThumbs.getDuration() > 0) {
             roundDuration = this.roundThumbs.getDuration();
         }
     }
 
     public static /* synthetic */ void f(TimelineView timelineView) {
-        timelineView.lambda$setupRoundThumbs$8();
+        timelineView.opex_lambda$setupRoundThumbs$8();
     }
 
     public static /* synthetic */ void g(TimelineView timelineView) {
-        timelineView.lambda$new$3();
+        timelineView.opex_lambda$new$3();
     }
 
     public static /* synthetic */ void j(TimelineView timelineView) {
-        timelineView.lambda$new$1();
+        timelineView.opex_lambda$new$1();
     }
 
-    public /* synthetic */ void lambda$new$4(Float f) {
+    public /* synthetic */ void opex_lambda$new$4(Float f) {
         this.videoTrack.volume = f.floatValue();
         TimelineDelegate timelineDelegate = this.delegate;
         if (timelineDelegate != null) {
@@ -3344,7 +3344,7 @@ public class TimelineView extends View {
     }
 
 
-    public /* synthetic */ void lambda$new$2(Float f) {
+    public /* synthetic */ void opex_lambda$new$2(Float f) {
         this.roundVolume = f.floatValue();
         TimelineDelegate timelineDelegate = this.delegate;
         if (timelineDelegate != null) {
@@ -3353,7 +3353,7 @@ public class TimelineView extends View {
     }
 
 
-    public /* synthetic */ void lambda$new$0(Float f) {
+    public /* synthetic */ void opex_lambda$new$0(Float f) {
         this.audioVolume = f.floatValue();
         TimelineDelegate timelineDelegate = this.delegate;
         if (timelineDelegate != null) {
@@ -3363,11 +3363,11 @@ public class TimelineView extends View {
 
 
 public static void h(org.telegram.ui.Stories.recorder.TimelineView p0, long p1) {
-        p0.lambda$setProgressAt$9(p1);
+        p0.opex_lambda$setProgressAt$9(p1);
     }
 
 
-    public /* synthetic */ void lambda$setProgressAt$9(long j) {
+    public /* synthetic */ void opex_lambda$setProgressAt$9(long j) {
         TimelineDelegate timelineDelegate = this.delegate;
         if (timelineDelegate != null) {
             timelineDelegate.onProgressChange(j, false);

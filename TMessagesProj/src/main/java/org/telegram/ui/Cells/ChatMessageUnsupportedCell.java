@@ -121,7 +121,7 @@ public class ChatMessageUnsupportedCell extends View implements Theme.Colorable 
     }
 
 
-        public /* synthetic */ void lambda$new$0() {
+        public /* synthetic */ void opex_lambda$new$0() {
         ChatMessageCell.ChatMessageCellDelegate chatMessageCellDelegate = this.delegate;
         if (chatMessageCellDelegate != null) {
             chatMessageCellDelegate.didPressAppUpdateButton();

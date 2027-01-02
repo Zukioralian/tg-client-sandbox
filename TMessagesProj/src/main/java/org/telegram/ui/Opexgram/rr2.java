@@ -46,6 +46,7 @@ public final class rr2 implements in1 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void a(sr4 sr4Var) {
+        try {
         int f;
         boolean e;
         this.e.getClass();
@@ -209,7 +210,9 @@ public final class rr2 implements in1 {
                 this.h = (byte) 1;
             }
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // in1
     public final void c() {

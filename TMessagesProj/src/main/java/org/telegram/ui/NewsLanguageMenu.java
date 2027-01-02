@@ -358,7 +358,7 @@ public class NewsLanguageMenu {
     }
 
 
-        public static /* synthetic */ boolean lambda$show$0(EditTextBoldCursor editTextBoldCursor, TextView textView, int i, KeyEvent keyEvent) {
+        public static /* synthetic */ boolean opex_lambda$show$0(EditTextBoldCursor editTextBoldCursor, TextView textView, int i, KeyEvent keyEvent) {
         if (i != 3) {
             return false;
         }
@@ -367,7 +367,7 @@ public class NewsLanguageMenu {
     }
 
 
-        public static /* synthetic */ void lambda$addItem$6(ItemOptions itemOptions, boolean z, Utilities.Callback callback, String str, View view) {
+        public static /* synthetic */ void opex_lambda$addItem$6(ItemOptions itemOptions, boolean z, Utilities.Callback callback, String str, View view) {
         itemOptions.dismiss();
         if (z || callback == null) {
             return;
@@ -377,11 +377,11 @@ public class NewsLanguageMenu {
 
 
 public static void d(org.telegram.ui.Components.EditTextBoldCursor p0, boolean p1, org.telegram.messenger.Utilities.Callback p2, java.util.HashSet p3) {
-        org.telegram.ui.NewsLanguageMenu.lambda$show$3(p0, p1, p2, p3);
+        org.telegram.ui.NewsLanguageMenu.opex_lambda$show$3(p0, p1, p2, p3);
     }
 
 
-    public static /* synthetic */ void lambda$show$3(EditTextBoldCursor editTextBoldCursor, boolean z, Utilities.Callback callback, HashSet hashSet) {
+    public static /* synthetic */ void opex_lambda$show$3(EditTextBoldCursor editTextBoldCursor, boolean z, Utilities.Callback callback, HashSet hashSet) {
         AndroidUtilities.hideKeyboard(editTextBoldCursor);
         if (!z || callback == null) {
             return;
@@ -391,11 +391,11 @@ public static void d(org.telegram.ui.Components.EditTextBoldCursor p0, boolean p
 
 
 public static void g(java.lang.String p0, java.lang.String p1, boolean p2, java.util.HashSet p3, org.telegram.ui.ActionBar.ActionBarMenuSubItem p4, org.telegram.ui.ActionBar.Theme.ResourcesProvider p5) {
-        org.telegram.ui.NewsLanguageMenu.lambda$addItem$4(p0, p1, p2, p3, p4, p5);
+        org.telegram.ui.NewsLanguageMenu.opex_lambda$addItem$4(p0, p1, p2, p3, p4, p5);
     }
 
 
-    public static /* synthetic */ void lambda$addItem$4(String str, String str2, boolean z, HashSet hashSet, ActionBarMenuSubItem actionBarMenuSubItem, Theme.ResourcesProvider resourcesProvider) {
+    public static /* synthetic */ void opex_lambda$addItem$4(String str, String str2, boolean z, HashSet hashSet, ActionBarMenuSubItem actionBarMenuSubItem, Theme.ResourcesProvider resourcesProvider) {
         boolean z2 = TextUtils.equals(str, str2) || (z && hashSet.contains(str));
         actionBarMenuSubItem.setRightIcon(z2 ? R.drawable.news_menu_check : 0);
         if (z2 && actionBarMenuSubItem.getRightIcon() != null) {
@@ -405,7 +405,7 @@ public static void g(java.lang.String p0, java.lang.String p1, boolean p2, java.
     }
 
 
-    public static /* synthetic */ void lambda$addItem$5(String str, String str2, HashSet hashSet, Runnable runnable, View view) {
+    public static /* synthetic */ void opex_lambda$addItem$5(String str, String str2, HashSet hashSet, Runnable runnable, View view) {
         if (TextUtils.equals(str, str2)) {
             return;
         }

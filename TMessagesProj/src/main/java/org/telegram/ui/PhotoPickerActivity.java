@@ -2031,7 +2031,7 @@ public class PhotoPickerActivity extends BaseFragment implements NotificationCen
     }
 
 
-        public /* synthetic */ void lambda$createView$5(View view) {
+        public /* synthetic */ void opex_lambda$createView$5(View view) {
         ChatActivity chatActivity = this.chatActivity;
         byte b = 1;
         if (chatActivity == null || !chatActivity.isInScheduleMode()) {
@@ -2043,11 +2043,11 @@ public class PhotoPickerActivity extends BaseFragment implements NotificationCen
 
 
 public static void i(org.telegram.ui.PhotoPickerActivity p0, java.lang.String p1, int p2, org.telegram.tgnet.TLObject p3, boolean p4, org.telegram.tgnet.TLRPC.User p5) {
-        p0.lambda$searchImages$12(p1, p2, p3, p4, p5);
+        p0.opex_lambda$searchImages$12(p1, p2, p3, p4, p5);
     }
 
 
-    public /* synthetic */ void lambda$searchImages$12(java.lang.String r10, int r11, org.telegram.tgnet.TLObject r12, boolean r13, org.telegram.tgnet.TLRPC.User r14) {
+    public /* synthetic */ void opex_lambda$searchImages$12(java.lang.String r10, int r11, org.telegram.tgnet.TLObject r12, boolean r13, org.telegram.tgnet.TLRPC.User r14) {
         /*
             Method dump skipped, instructions count: 398
             To view this dump add '--comments-level debug' option
@@ -2056,7 +2056,7 @@ public static void i(org.telegram.ui.PhotoPickerActivity p0, java.lang.String p1
     }
 
 
-    public /* synthetic */ boolean lambda$createView$9(View view) {
+    public /* synthetic */ boolean opex_lambda$createView$9(View view) {
         ChatActivity chatActivity = this.chatActivity;
         if (chatActivity != null && this.maxSelectedPhotos != 1) {
             chatActivity.getCurrentChat();
@@ -2131,7 +2131,7 @@ public static void i(org.telegram.ui.PhotoPickerActivity p0, java.lang.String p1
     }
 
 
-    public /* synthetic */ void lambda$searchBotUser$11(boolean z, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$searchBotUser$11(boolean z, TLObject tLObject, TLRPC.TL_error tL_error) {
         if (tLObject != null) {
             AndroidUtilities.runOnUIThread(new js4((Object) this, (Object) tLObject, z, (byte) 2));
         }

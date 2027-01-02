@@ -623,7 +623,7 @@ public class CreateBotAlert {
         }
         return s;
     }
-    private static /* synthetic */ boolean lambda$show$0(EditTextCell editTextCell, TextView textView, int actionId, KeyEvent event) {
+    private static /* synthetic */ boolean opex_lambda$show$0(EditTextCell editTextCell, TextView textView, int actionId, KeyEvent event) {
         if (actionId != EditorInfo.IME_ACTION_NEXT) {
             return false;
         }
@@ -632,7 +632,7 @@ public class CreateBotAlert {
         return true;
     }
 
-    private static /* synthetic */ void lambda$show$4(EditTextCell editTextCell, Set<String> allowedSuffixes) {
+    private static /* synthetic */ void opex_lambda$show$4(EditTextCell editTextCell, Set<String> allowedSuffixes) {
         final String input = editTextCell.getText().toString();
         final String suffix = getSuffixToAdd(input, allowedSuffixes);
         editTextCell.editText.setRightText(suffix);
@@ -640,12 +640,12 @@ public class CreateBotAlert {
         editTextCell.editText.setPadding(0, dp(15), horizontalPadding, dp(15));
     }
 
-    private static /* synthetic */ void lambda$show$9(BottomSheet sheet, Context context) {
+    private static /* synthetic */ void opex_lambda$show$9(BottomSheet sheet, Context context) {
         sheet.dismiss();
         Browser.openUrl(context, "https://t.me/BotFather?start=deletebot");
     }
 
-    private static /* synthetic */ boolean lambda$show$12(Runnable runnable, TextView textView, int actionId, KeyEvent event) {
+    private static /* synthetic */ boolean opex_lambda$show$12(Runnable runnable, TextView textView, int actionId, KeyEvent event) {
         if (actionId != EditorInfo.IME_ACTION_DONE) {
             return false;
         }
@@ -653,7 +653,7 @@ public class CreateBotAlert {
         return true;
     }
 
-    private static /* synthetic */ void lambda$show$11(boolean[] dismissed, int[] creatingRequestId,
+    private static /* synthetic */ void opex_lambda$show$11(boolean[] dismissed, int[] creatingRequestId,
             EditTextCell usernameEdit, Set<String> allowedSuffixes, String[] checkedUsername,
             org.telegram.ui.Opexgram.q31 checkUsername, EditTextCell nameEdit, int[] shake,
             org.telegram.ui.Opexgram.n4 cancelUsernameCheck, ButtonWithCounterView create,
@@ -772,36 +772,36 @@ public class CreateBotAlert {
 
 
 public static boolean c(org.telegram.ui.Opexgram.r31 p0, android.widget.TextView p1, int p2, android.view.KeyEvent p3) {
-        return org.telegram.ui.Components.CreateBotAlert.lambda$show$12(p0, p1, p2, p3);
+        return org.telegram.ui.Components.CreateBotAlert.opex_lambda$show$12(p0, p1, p2, p3);
     }
 
 
 public static void o(org.telegram.ui.ActionBar.BottomSheet p0, android.content.Context p1) {
-        org.telegram.ui.Components.CreateBotAlert.lambda$show$9(p0, p1);
+        org.telegram.ui.Components.CreateBotAlert.opex_lambda$show$9(p0, p1);
     }
 
 
 public static boolean i(org.telegram.ui.Cells.EditTextCell p0, android.widget.TextView p1, int p2, android.view.KeyEvent p3) {
-        return org.telegram.ui.Components.CreateBotAlert.lambda$show$0(p0, p1, p2, p3);
+        return org.telegram.ui.Components.CreateBotAlert.opex_lambda$show$0(p0, p1, p2, p3);
     }
 
 
 public static void b(org.telegram.ui.Cells.EditTextCell p0, java.util.TreeSet p1) {
-        org.telegram.ui.Components.CreateBotAlert.lambda$show$4(p0, p1);
+        org.telegram.ui.Components.CreateBotAlert.opex_lambda$show$4(p0, p1);
     }
 
 
 public static void d(boolean[] p0, int[] p1, org.telegram.ui.Opexgram.n4 p2, java.lang.String[] p3, org.telegram.ui.Stories.recorder.ButtonWithCounterView p4, org.telegram.ui.Cells.EditTextCell p5, java.util.TreeSet p6, org.telegram.ui.Opexgram.oz0 p7, org.telegram.ui.Cells.TextInfoPrivacyCell p8, org.telegram.ui.ActionBar.Theme.ResourcesProvider p9, int[] p10, java.lang.Runnable[] p11, int[] p12, int p13, org.telegram.ui.Opexgram.v8 p14, org.telegram.ui.ActionBar.BottomSheet p15) {
-        org.telegram.ui.Components.CreateBotAlert.lambda$show$7(p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15);
+        org.telegram.ui.Components.CreateBotAlert.opex_lambda$show$7(p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15);
     }
 
 
 public static void p(int[] p0, java.lang.Runnable[] p1, int[] p2, int p3) {
-        org.telegram.ui.Components.CreateBotAlert.lambda$show$3(p0, p1, p2, p3);
+        org.telegram.ui.Components.CreateBotAlert.opex_lambda$show$3(p0, p1, p2, p3);
     }
 
 
-    public static /* synthetic */ void lambda$show$7(final boolean[] zArr, int[] iArr, Runnable runnable, final String[] strArr, final ButtonWithCounterView buttonWithCounterView, EditTextCell editTextCell, final Set set, final Runnable runnable2, final TextInfoPrivacyCell textInfoPrivacyCell, final Theme.ResourcesProvider resourcesProvider, final int[] iArr2, final Runnable[] runnableArr, final int[] iArr3, final int i, final Runnable runnable3, final BottomSheet bottomSheet) {
+    public static /* synthetic */ void opex_lambda$show$7(final boolean[] zArr, int[] iArr, Runnable runnable, final String[] strArr, final ButtonWithCounterView buttonWithCounterView, EditTextCell editTextCell, final Set set, final Runnable runnable2, final TextInfoPrivacyCell textInfoPrivacyCell, final Theme.ResourcesProvider resourcesProvider, final int[] iArr2, final Runnable[] runnableArr, final int[] iArr3, final int i, final Runnable runnable3, final BottomSheet bottomSheet) {
         if (zArr[0] || iArr[0] >= 0) {
             return;
         }
@@ -828,7 +828,7 @@ public static void p(int[] p0, java.lang.Runnable[] p1, int[] p2, int p3) {
         Runnable runnable4 = new Runnable() { // from class: m31
             @Override // java.lang.Runnable
             public final void run() {
-                CreateBotAlert.lambda$show$6(runnableArr, zArr, i2, iArr2, sb, iArr3, i, strArr, buttonWithCounterView, runnable2, set, runnable3, resourcesProvider, textInfoPrivacyCell, bottomSheet);
+                CreateBotAlert.opex_lambda$show$6(runnableArr, zArr, i2, iArr2, sb, iArr3, i, strArr, buttonWithCounterView, runnable2, set, runnable3, resourcesProvider, textInfoPrivacyCell, bottomSheet);
             }
         };
         runnableArr[0] = runnable4;
@@ -836,7 +836,7 @@ public static void p(int[] p0, java.lang.Runnable[] p1, int[] p2, int p3) {
     }
 
 
-    public static /* synthetic */ void lambda$show$3(int[] iArr, Runnable[] runnableArr, int[] iArr2, int i) {
+    public static /* synthetic */ void opex_lambda$show$3(int[] iArr, Runnable[] runnableArr, int[] iArr2, int i) {
         iArr[0] = iArr[0] + 1;
         Runnable runnable = runnableArr[0];
         if (runnable != null) {
@@ -850,7 +850,7 @@ public static void p(int[] p0, java.lang.Runnable[] p1, int[] p2, int p3) {
     }
 
 
-    public static /* synthetic */ void lambda$show$6(Runnable[] runnableArr, final boolean[] zArr, final int i, final int[] iArr, final String str, final int[] iArr2, final int i2, final String[] strArr, final ButtonWithCounterView buttonWithCounterView, final Runnable runnable, final Set set, final Runnable runnable2, final Theme.ResourcesProvider resourcesProvider, final TextInfoPrivacyCell textInfoPrivacyCell, final BottomSheet bottomSheet) {
+    public static /* synthetic */ void opex_lambda$show$6(Runnable[] runnableArr, final boolean[] zArr, final int i, final int[] iArr, final String str, final int[] iArr2, final int i2, final String[] strArr, final ButtonWithCounterView buttonWithCounterView, final Runnable runnable, final Set set, final Runnable runnable2, final Theme.ResourcesProvider resourcesProvider, final TextInfoPrivacyCell textInfoPrivacyCell, final BottomSheet bottomSheet) {
         byte b = 0;
         runnableArr[0] = null;
         if (zArr[0] || i != iArr[0]) {
@@ -861,13 +861,13 @@ public static void p(int[] p0, java.lang.Runnable[] p1, int[] p2, int p3) {
         iArr2[0] = ConnectionsManager.getInstance(i2).sendRequestTyped(checkusername, new p7(b), new Utilities.Callback2() { // from class: o31
             @Override // org.telegram.messenger.Utilities.Callback2
             public final void run(Object obj, Object obj2) {
-                CreateBotAlert.lambda$show$5(zArr, i, iArr, iArr2, strArr, str, buttonWithCounterView, runnable, i2, set, runnable2, resourcesProvider, textInfoPrivacyCell, bottomSheet, (TLRPC.Bool) obj, (TLRPC.TL_error) obj2);
+                CreateBotAlert.opex_lambda$show$5(zArr, i, iArr, iArr2, strArr, str, buttonWithCounterView, runnable, i2, set, runnable2, resourcesProvider, textInfoPrivacyCell, bottomSheet, (TLRPC.Bool) obj, (TLRPC.TL_error) obj2);
             }
         });
     }
 
 
-    public static /* synthetic */ void lambda$show$5(boolean[] zArr, int i, int[] iArr, int[] iArr2, String[] strArr, String str, ButtonWithCounterView buttonWithCounterView, Runnable runnable, int i2, Set set, Runnable runnable2, Theme.ResourcesProvider resourcesProvider, TextInfoPrivacyCell textInfoPrivacyCell, BottomSheet bottomSheet, TLRPC.Bool bool, TLRPC.TL_error tL_error) {
+    public static /* synthetic */ void opex_lambda$show$5(boolean[] zArr, int i, int[] iArr, int[] iArr2, String[] strArr, String str, ButtonWithCounterView buttonWithCounterView, Runnable runnable, int i2, Set set, Runnable runnable2, Theme.ResourcesProvider resourcesProvider, TextInfoPrivacyCell textInfoPrivacyCell, BottomSheet bottomSheet, TLRPC.Bool bool, TLRPC.TL_error tL_error) {
         if (zArr[0] || i != iArr[0]) {
             return;
         }
@@ -890,25 +890,25 @@ public static void p(int[] p0, java.lang.Runnable[] p1, int[] p2, int p3) {
 
 
 public static void a(org.telegram.ui.Cells.TextInfoPrivacyCell p0, java.lang.CharSequence p1, org.telegram.ui.ActionBar.Theme.ResourcesProvider p2) {
-        org.telegram.ui.Components.CreateBotAlert.lambda$show$2(p0, p1, p2);
+        org.telegram.ui.Components.CreateBotAlert.opex_lambda$show$2(p0, p1, p2);
     }
 
 
 public static void n(org.telegram.ui.ActionBar.BottomSheet p0, int p1) {
-        org.telegram.ui.Components.CreateBotAlert.lambda$show$1(p0, p1);
+        org.telegram.ui.Components.CreateBotAlert.opex_lambda$show$1(p0, p1);
     }
 
 
-    public static /* synthetic */ void lambda$show$2(TextInfoPrivacyCell textInfoPrivacyCell, CharSequence charSequence, Theme.ResourcesProvider resourcesProvider) {
+    public static /* synthetic */ void opex_lambda$show$2(TextInfoPrivacyCell textInfoPrivacyCell, CharSequence charSequence, Theme.ResourcesProvider resourcesProvider) {
         textInfoPrivacyCell.setText(charSequence);
         ThemeBind.textColor(textInfoPrivacyCell.getTextView(), Theme.key_windowBackgroundWhiteGrayText4, resourcesProvider);
     }
 
 
-    public static /* synthetic */ void lambda$show$1(BottomSheet bottomSheet, int i) {
+    public static /* synthetic */ void opex_lambda$show$1(BottomSheet bottomSheet, int i) {
         BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
         if (safeLastFragment != null) {
-            bottomSheet.lambda$new$0();
+            bottomSheet.opex_lambda$new$0();
             PremiumPreviewFragment premiumPreviewFragment = new PremiumPreviewFragment("create_bot");
             premiumPreviewFragment.setCurrentAccount(i);
             safeLastFragment.presentFragment(premiumPreviewFragment);
@@ -917,6 +917,6 @@ public static void n(org.telegram.ui.ActionBar.BottomSheet p0, int p1) {
 
 
 public static void e(boolean[] p0, int[] p1, org.telegram.ui.Cells.EditTextCell p2, java.util.TreeSet p3, java.lang.String[] p4, org.telegram.ui.Opexgram.q31 p5, org.telegram.ui.Cells.EditTextCell p6, int[] p7, org.telegram.ui.Opexgram.n4 p8, org.telegram.ui.Stories.recorder.ButtonWithCounterView p9, boolean p10, int p11, org.telegram.tgnet.TLRPC.User p12, boolean[] p13, org.telegram.messenger.Utilities.Callback p14, org.telegram.ui.ActionBar.BottomSheet p15, org.telegram.ui.Opexgram.v8 p16, org.telegram.ui.ActionBar.Theme.ResourcesProvider p17, org.telegram.ui.Cells.TextInfoPrivacyCell p18, android.content.Context p19) {
-        org.telegram.ui.Components.CreateBotAlert.lambda$show$11(p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15, p16, p17, p18, p19);
+        org.telegram.ui.Components.CreateBotAlert.opex_lambda$show$11(p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15, p16, p17, p18, p19);
     }
 }

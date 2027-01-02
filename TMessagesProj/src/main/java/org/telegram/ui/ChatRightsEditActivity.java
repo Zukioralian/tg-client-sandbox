@@ -2763,7 +2763,7 @@ public class ChatRightsEditActivity extends BaseFragment implements Notification
     }
 
 
-    public /* synthetic */ void lambda$updateAsAdmin$31(ValueAnimator valueAnimator) {
+    public /* synthetic */ void opex_lambda$updateAsAdmin$31(ValueAnimator valueAnimator) {
         this.asAdminT = ((Float) valueAnimator.getAnimatedValue()).floatValue();
         FrameLayout frameLayout = this.addBotButton;
         if (frameLayout != null) {
@@ -2775,16 +2775,16 @@ public class ChatRightsEditActivity extends BaseFragment implements Notification
 
 
 public static void A(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL_error p1, org.telegram.ui.ChatRightsEditActivity p2, org.telegram.ui.TwoStepVerificationActivity p3) {
-        p2.lambda$initTransfer$18(p3, p0, p1);
+        p2.opex_lambda$initTransfer$18(p3, p0, p1);
     }
 
 
-    public /* synthetic */ void lambda$initTransfer$18(TwoStepVerificationActivity twoStepVerificationActivity, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$initTransfer$18(TwoStepVerificationActivity twoStepVerificationActivity, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new org.telegram.ui.Opexgram.l((Object) this, (Object) tL_error, (Object) tLObject, (Object) twoStepVerificationActivity, (byte) 26));
     }
 
 
-        public /* synthetic */ void lambda$initTransfer$19(TLRPC.TL_error tL_error, TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP, TwoStepVerificationActivity twoStepVerificationActivity, TLRPC.TL_channels_editCreator tL_channels_editCreator) {
+        public /* synthetic */ void opex_lambda$initTransfer$19(TLRPC.TL_error tL_error, TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP, TwoStepVerificationActivity twoStepVerificationActivity, TLRPC.TL_channels_editCreator tL_channels_editCreator) {
         int i;
         if (tL_error == null) {
             if (inputCheckPasswordSRP != null) {
@@ -2913,7 +2913,7 @@ public static void A(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL
     }
 
 
-        public /* synthetic */ void lambda$createView$5(BottomSheet.Builder builder, View view) {
+        public /* synthetic */ void opex_lambda$createView$5(BottomSheet.Builder builder, View view) {
         int intValue = ((Integer) view.getTag()).intValue();
         byte b = 0;
         if (intValue == 0) {
@@ -2933,7 +2933,7 @@ public static void A(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL
                     DatePickerDialog datePickerDialog = new DatePickerDialog(getParentActivity(), new DatePickerDialog.OnDateSetListener() { // from class: jr0
                         @Override // android.app.DatePickerDialog.OnDateSetListener
                         public final void onDateSet(DatePicker datePicker, int i, int i2, int i3) {
-                            ChatRightsEditActivity.this.lambda$createView$2(datePicker, i, i2, i3);
+                            ChatRightsEditActivity.this.opex_lambda$createView$2(datePicker, i, i2, i3);
                         }
                     }, calendar.get(1), calendar.get(2), calendar.get(5));
                     DatePicker datePicker = datePickerDialog.getDatePicker();
@@ -2966,7 +2966,7 @@ public static void A(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL
     }
 
 
-        public /* synthetic */ void lambda$createView$2(DatePicker datePicker, int i, int i2, int i3) {
+        public /* synthetic */ void opex_lambda$createView$2(DatePicker datePicker, int i, int i2, int i3) {
         Calendar calendar = Calendar.getInstance();
         calendar.clear();
         calendar.set(i, i2, i3);
@@ -2975,7 +2975,7 @@ public static void A(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL
             TimePickerDialog timePickerDialog = new TimePickerDialog(getParentActivity(), new TimePickerDialog.OnTimeSetListener() { // from class: lr0
                 @Override // android.app.TimePickerDialog.OnTimeSetListener
                 public final void onTimeSet(TimePicker timePicker, int i4, int i5) {
-                    ChatRightsEditActivity.this.lambda$createView$0(time, timePicker, i4, i5);
+                    ChatRightsEditActivity.this.opex_lambda$createView$0(time, timePicker, i4, i5);
                 }
             }, 0, 0, true);
             timePickerDialog.setButton(-1, LocaleController.getString(R.string.Set), timePickerDialog);
@@ -2987,28 +2987,28 @@ public static void A(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL
     }
 
 
-        public /* synthetic */ void lambda$createView$0(int i, TimePicker timePicker, int i2, int i3) {
+        public /* synthetic */ void opex_lambda$createView$0(int i, TimePicker timePicker, int i2, int i3) {
         this.bannedRights.until_date = (i3 * 60) + (i2 * 3600) + i;
         this.listViewAdapter.notifyItemChanged(this.untilDateRow);
     }
 
 
 public static void D(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL_error p1, org.telegram.ui.ChatRightsEditActivity p2, org.telegram.ui.TwoStepVerificationActivity p3) {
-        p2.lambda$initTransfer$17(p1, p0, p3);
+        p2.opex_lambda$initTransfer$17(p1, p0, p3);
     }
 
 
-    public /* synthetic */ void lambda$initTransfer$17(TLRPC.TL_error tL_error, TLObject tLObject, TwoStepVerificationActivity twoStepVerificationActivity) {
+    public /* synthetic */ void opex_lambda$initTransfer$17(TLRPC.TL_error tL_error, TLObject tLObject, TwoStepVerificationActivity twoStepVerificationActivity) {
         if (tL_error == null) {
             TL_account.Password password = (TL_account.Password) tLObject;
             twoStepVerificationActivity.setCurrentPasswordInfo(null, password);
             TwoStepVerificationActivity.initPasswordNewAlgo(password);
-            lambda$initTransfer$14(twoStepVerificationActivity.getNewSrpPassword(), twoStepVerificationActivity);
+            opex_lambda$initTransfer$14(twoStepVerificationActivity.getNewSrpPassword(), twoStepVerificationActivity);
         }
     }
 
 
-    public void lambda$initTransfer$14(TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP, TwoStepVerificationActivity twoStepVerificationActivity) {
+    public void opex_lambda$initTransfer$14(TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP, TwoStepVerificationActivity twoStepVerificationActivity) {
         if (getParentActivity() == null) {
             return;
         }
@@ -3032,41 +3032,41 @@ public static void D(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL
     }
 
 
-    public /* synthetic */ void lambda$initTransfer$20(TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP, TwoStepVerificationActivity twoStepVerificationActivity, TLRPC.TL_channels_editCreator tL_channels_editCreator, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$initTransfer$20(TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP, TwoStepVerificationActivity twoStepVerificationActivity, TLRPC.TL_channels_editCreator tL_channels_editCreator, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new o20((Object) this, (Object) tL_error, (Object) inputCheckPasswordSRP, (Object) twoStepVerificationActivity, (Object) tL_channels_editCreator, (byte) 11));
     }
 
 
-    public static /* synthetic */ void lambda$setGuardBotImpl$11(AlertDialog[] alertDialogArr) {
+    public static /* synthetic */ void opex_lambda$setGuardBotImpl$11(AlertDialog[] alertDialogArr) {
         alertDialogArr[0].dismiss();
     }
 
 
-    public static /* synthetic */ void lambda$setGuardBotImpl$10(AlertDialog[] alertDialogArr) {
+    public static /* synthetic */ void opex_lambda$setGuardBotImpl$10(AlertDialog[] alertDialogArr) {
         AndroidUtilities.runOnUIThread(new aw(alertDialogArr, (byte) 6));
     }
 
 
-    public static /* synthetic */ void lambda$setGuardBotImpl$9(AlertDialog[] alertDialogArr) {
+    public static /* synthetic */ void opex_lambda$setGuardBotImpl$9(AlertDialog[] alertDialogArr) {
         alertDialogArr[0].dismiss();
     }
 
 
-    public static /* synthetic */ void lambda$setGuardBotImpl$12(AlertDialog[] alertDialogArr) {
+    public static /* synthetic */ void opex_lambda$setGuardBotImpl$12(AlertDialog[] alertDialogArr) {
         AndroidUtilities.runOnUIThread(new aw(alertDialogArr, (byte) 7));
     }
 
 
 public static void t(org.telegram.ui.ChatRightsEditActivity p0, org.telegram.tgnet.TLRPC.InputCheckPasswordSRP p1, org.telegram.ui.TwoStepVerificationActivity p2, long p3) {
-        p0.lambda$initTransfer$13(p1, p2, p3);
+        p0.opex_lambda$initTransfer$13(p1, p2, p3);
     }
 
 
-    public /* synthetic */ void lambda$initTransfer$13(TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP, TwoStepVerificationActivity twoStepVerificationActivity, long j) {
+    public /* synthetic */ void opex_lambda$initTransfer$13(TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP, TwoStepVerificationActivity twoStepVerificationActivity, long j) {
         if (j != 0) {
             this.chatId = j;
             this.currentChat = MessagesController.getInstance(this.currentAccount).getChat(Long.valueOf(j));
-            lambda$initTransfer$14(inputCheckPasswordSRP, twoStepVerificationActivity);
+            opex_lambda$initTransfer$14(inputCheckPasswordSRP, twoStepVerificationActivity);
         }
     }
 

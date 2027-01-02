@@ -54,94 +54,94 @@ public final /* synthetic */ class os4 implements Runnable {
         Object obj2 = this.b;
         switch (b) {
             case 0:
-                PasskeysController.lambda$create$2((Utilities.Callback2) obj2, (Throwable) obj);
+                PasskeysController.opex_lambda$create$2((Utilities.Callback2) obj2, (Throwable) obj);
                 break;
             case 1:
-                ((PassportActivity) obj2).lambda$processSelectedFiles$71((MrzRecognizer.Result) obj);
+                ((PassportActivity) obj2).opex_lambda$processSelectedFiles$71((MrzRecognizer.Result) obj);
                 break;
             case 2:
-                ((PassportActivity) obj2).lambda$loadPasswordInfo$3((TLObject) obj);
+                ((PassportActivity) obj2).opex_lambda$loadPasswordInfo$3((TLObject) obj);
                 break;
             case 3:
-                ((PassportActivity) obj2).lambda$createRequestInterface$14((TLRPC.TL_error) obj);
+                ((PassportActivity) obj2).opex_lambda$createRequestInterface$14((TLRPC.TL_error) obj);
                 break;
             case 4:
-                ((PaymentFormActivity) obj2).lambda$createView$21((View) obj);
+                ((PaymentFormActivity) obj2).opex_lambda$createView$21((View) obj);
                 break;
             case 5:
-                ((PaymentFormActivity) obj2).lambda$sendSavePassword$41((TLRPC.TL_error) obj);
+                ((PaymentFormActivity) obj2).opex_lambda$sendSavePassword$41((TLRPC.TL_error) obj);
                 break;
             case 6:
-                ((PaymentFormActivity) obj2).lambda$sendForm$53((TLRPC.TL_payments_validatedRequestedInfo) obj);
+                ((PaymentFormActivity) obj2).opex_lambda$sendForm$53((TLRPC.TL_payments_validatedRequestedInfo) obj);
                 break;
             case 7:
-                ((PaymentFormActivity) obj2).lambda$sendData$60((TLRPC.Message[]) obj);
+                ((PaymentFormActivity) obj2).opex_lambda$sendData$60((TLRPC.Message[]) obj);
                 break;
             case 8:
-                ((PeerColorActivity) obj2).lambda$apply$11((ArrayList) obj);
+                ((PeerColorActivity) obj2).opex_lambda$apply$11((ArrayList) obj);
                 break;
             case 9:
-                ((PeerStoriesView) obj2).lambda$showPaidMessageHint$29((HintView2) obj);
+                ((PeerStoriesView) obj2).opex_lambda$showPaidMessageHint$29((HintView2) obj);
                 break;
             case 10:
-                ((PeerStoriesView) obj2).lambda$openRepostStory$38((Activity) obj);
+                ((PeerStoriesView) obj2).opex_lambda$openRepostStory$38((Activity) obj);
                 break;
             case 11:
-                ((PhotoView) obj2).lambda$segmentImage$2((Bitmap) obj);
+                ((PhotoView) obj2).opex_lambda$segmentImage$2((Bitmap) obj);
                 break;
             case 12:
-                ((PhotoViewer) obj2).lambda$openAdsMenu$169((DarkThemeResourceProvider) obj);
+                ((PhotoViewer) obj2).opex_lambda$openAdsMenu$169((DarkThemeResourceProvider) obj);
                 break;
             case 13:
-                ((PhotoViewer) obj2).lambda$showShareAlert$93((ShareAlert) obj);
+                ((PhotoViewer) obj2).opex_lambda$showShareAlert$93((ShareAlert) obj);
                 break;
             case 14:
                 ((org.telegram.messenger.Utilities.Callback) obj2).run((Bitmap) obj);
                 break;
             case 15:
-                ((PhotoViewer) obj2).lambda$closePhoto$149((MaskPaintView) obj);
+                ((PhotoViewer) obj2).opex_lambda$closePhoto$149((MaskPaintView) obj);
                 break;
             case 16:
-                PhotoViewer.lambda$switchToPip$97((AnimatedFileDrawable) obj2, (Bitmap) obj);
+                PhotoViewer.opex_lambda$switchToPip$97((AnimatedFileDrawable) obj2, (Bitmap) obj);
                 break;
             case 17:
-                ((PipTextureView) obj2).lambda$onSurfaceTextureDestroyed$0((SurfaceTexture) obj);
+                ((PipTextureView) obj2).opex_lambda$onSurfaceTextureDestroyed$0((SurfaceTexture) obj);
                 break;
             case Maneuver.TYPE_ON_RAMP_SHARP_RIGHT /* 18 */:
-                ((PollItemMenu) obj2).lambda$setCell$6((String) obj);
+                ((PollItemMenu) obj2).opex_lambda$setCell$6((String) obj);
                 break;
             case Maneuver.TYPE_ON_RAMP_U_TURN_LEFT /* 19 */:
-                ((PollItemMenu) obj2).lambda$setCell$7((TLRPC.PollAnswer) obj);
+                ((PollItemMenu) obj2).opex_lambda$setCell$7((TLRPC.PollAnswer) obj);
                 break;
             case 20:
-                ((PollItemMenu) obj2).lambda$setCell$8((byte[]) obj);
+                ((PollItemMenu) obj2).opex_lambda$setCell$8((byte[]) obj);
                 break;
             case 21:
-                ((PostRunnableHolder) obj2).lambda$post$0((Runnable) obj);
+                ((PostRunnableHolder) obj2).opex_lambda$post$0((Runnable) obj);
                 break;
             case 22:
-                ((PostsSearchContainer) obj2).lambda$loadFlood$5((TLObject) obj);
+                ((PostsSearchContainer) obj2).opex_lambda$loadFlood$5((TLObject) obj);
                 break;
             case 23:
-                ((PreviewView) obj2).lambda$setupImage$5((StoryEntry) obj);
+                ((PreviewView) obj2).opex_lambda$setupImage$5((StoryEntry) obj);
                 break;
             case Maneuver.TYPE_OFF_RAMP_NORMAL_RIGHT /* 24 */:
-                ((PrivacyControlActivity) obj2).lambda$didUploadPhoto$0((TLObject) obj);
+                ((PrivacyControlActivity) obj2).opex_lambda$didUploadPhoto$0((TLObject) obj);
                 break;
             case Maneuver.TYPE_FORK_LEFT /* 25 */:
-                ((PrivacyControlActivity) obj2).lambda$applyCurrentPrivacySettings$13((boolean[]) obj);
+                ((PrivacyControlActivity) obj2).opex_lambda$applyCurrentPrivacySettings$13((boolean[]) obj);
                 break;
             case Maneuver.TYPE_FORK_RIGHT /* 26 */:
-                ((PrivacySettingsActivity) obj2).lambda$loadPasswordSettings$21((TL_account.Password) obj);
+                ((PrivacySettingsActivity) obj2).opex_lambda$loadPasswordSettings$21((TL_account.Password) obj);
                 break;
             case Maneuver.TYPE_MERGE_LEFT /* 27 */:
-                ((PrivacySettingsActivity) obj2).lambda$createView$11((TextCheckCell) obj);
+                ((PrivacySettingsActivity) obj2).opex_lambda$createView$11((TextCheckCell) obj);
                 break;
             case Maneuver.TYPE_MERGE_RIGHT /* 28 */:
-                ((ProfileActionsView) obj2).lambda$applyVisibleActions$1((ArrayList) obj);
+                ((ProfileActionsView) obj2).opex_lambda$applyVisibleActions$1((ArrayList) obj);
                 break;
             default:
-                ((ProfileActivity) obj2).lambda$onMemberClick$71((TLRPC.ChatParticipant) obj);
+                ((ProfileActivity) obj2).opex_lambda$onMemberClick$71((TLRPC.ChatParticipant) obj);
                 break;
         }
     }

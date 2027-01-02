@@ -335,21 +335,21 @@ public final class jf2 implements re3, bg2 {
     public final long d(is1[] is1VarArr, boolean[] zArr, ij5[] ij5VarArr, boolean[] zArr2, long j) {
         IdentityHashMap identityHashMap;
         ij5[] ij5VarArr2;
-        int[] iArr;
+        int[] iArr = null;
         boolean z;
         int r9;
         gf2 gf2Var;
         int i;
-        int i2;
-        ij5[] ij5VarArr3;
-        int i3;
-        int[] iArr2;
-        jg2[] jg2VarArr;
-        jg2 jg2Var;
+        int i2 = 0;
+        ij5[] ij5VarArr3 = null;
+        int i3 = 0;
+        int[] iArr2 = null;
+        jg2[] jg2VarArr = null;
+        jg2 jg2Var = null;
         boolean z2;
         boolean z3;
-        int i4;
-        int i5;
+        int i4 = 0;
+        int i5 = 0;
         int i6;
         boolean z4;
         ij5[] r10;
@@ -753,13 +753,16 @@ public final class jf2 implements re3, bg2 {
 
     @Override // re3
     public final void i() {
+        try {
         for (jg2 jg2Var : this.F) {
             jg2Var.D();
             if (jg2Var.f0 && !jg2Var.P) {
                 throw wr4.a("Loading finished before preparation is complete.", null);
             }
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // ar5
     public final boolean isLoading() {

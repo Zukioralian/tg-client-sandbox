@@ -42,6 +42,7 @@ public final class h81 extends qb6 implements v32 {
 
     @Override // ju
     public final Object invokeSuspend(Object obj) {
+        try {
         byte b = this.a;
         Object obj2 = this.c;
         c31 c31Var = c31.a;
@@ -108,5 +109,7 @@ public final class h81 extends qb6 implements v32 {
                 le6.f("call to 'resume' before 'invoke' with coroutine");
                 return null;
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 }

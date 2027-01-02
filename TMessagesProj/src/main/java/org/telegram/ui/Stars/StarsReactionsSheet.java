@@ -2268,7 +2268,7 @@ public class StarsReactionsSheet extends BottomSheet implements NotificationCent
 
     }
 
-        public /* synthetic */ void lambda$animate3dIcon$14(LiveCommentsView.LiveCommentView[] liveCommentViewArr, int[] iArr, RectF rectF, View view, ReactionsLayoutInBubble reactionsLayoutInBubble, ReactionsLayoutInBubble.ReactionButton reactionButton) {
+        public /* synthetic */ void opex_lambda$animate3dIcon$14(LiveCommentsView.LiveCommentView[] liveCommentViewArr, int[] iArr, RectF rectF, View view, ReactionsLayoutInBubble reactionsLayoutInBubble, ReactionsLayoutInBubble.ReactionButton reactionButton) {
         if (this.liveStories) {
             LiveCommentsView.LiveCommentView liveCommentView = liveCommentViewArr[0];
             if (liveCommentView == null) {
@@ -2288,11 +2288,11 @@ public class StarsReactionsSheet extends BottomSheet implements NotificationCent
         rectF.set(AndroidUtilities.dp(4.0f) + iArr[0] + reactionsLayoutInBubble.x + reactionButton.x, ((reactionButton.height - AndroidUtilities.dp(22.0f)) / 2.0f) + iArr[1] + reactionsLayoutInBubble.y + reactionButton.y, AndroidUtilities.dp(26.0f) + iArr[0] + reactionsLayoutInBubble.x + reactionButton.x, ((AndroidUtilities.dp(22.0f) + reactionButton.height) / 2.0f) + iArr[1] + reactionsLayoutInBubble.y + reactionButton.y);
     }
 
-        public static /* synthetic */ void lambda$new$10(Context context) {
+        public static /* synthetic */ void opex_lambda$new$10(Context context) {
         Browser.openUrl(context, LocaleController.getString(R.string.StarsReactionTermsLink));
     }
 
-        public /* synthetic */ void lambda$new$5(StarsController.PendingPaidReactions pendingPaidReactions) {
+        public /* synthetic */ void opex_lambda$new$5(StarsController.PendingPaidReactions pendingPaidReactions) {
         this.sending = true;
         Objects.requireNonNull(pendingPaidReactions);
         animate3dIcon(new y26(pendingPaidReactions, (byte) 2));
@@ -2301,25 +2301,25 @@ public class StarsReactionsSheet extends BottomSheet implements NotificationCent
 
 
 public static void l0(org.telegram.ui.Stars.StarsReactionsSheet p0, org.telegram.tgnet.TLObject p1, org.telegram.tgnet.TLRPC.TL_error p2) {
-        p0.lambda$checkVisibility$12(p1, p2);
+        p0.opex_lambda$checkVisibility$12(p1, p2);
     }
 
 
-    public /* synthetic */ void lambda$checkVisibility$12(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$checkVisibility$12(TLObject tLObject, TLRPC.TL_error tL_error) {
         if (tLObject instanceof TLRPC.TL_boolTrue) {
             MessagesStorage.getInstance(this.currentAccount).putMessages(new ArrayList<>(Arrays.asList(this.messageObject.messageOwner)), true, true, true, 0, 0, 0L);
         }
     }
 
 
-    public /* synthetic */ void lambda$new$4() {
+    public /* synthetic */ void opex_lambda$new$4() {
         this.sending = true;
         animate3dIcon(null);
         AndroidUtilities.runOnUIThread(new i46(this, (byte) 1), 240L);
     }
 
 
-    public /* synthetic */ void lambda$animate3dIcon$13() {
+    public /* synthetic */ void opex_lambda$animate3dIcon$13() {
         StarsSlider starsSlider = this.slider;
         starsSlider.drawCounterImage = false;
         starsSlider.invalidate();
@@ -2327,11 +2327,11 @@ public static void l0(org.telegram.ui.Stars.StarsReactionsSheet p0, org.telegram
 
 
 public static void m0(org.telegram.ui.Stars.StarsReactionsSheet p0, long p1, org.telegram.ui.Stars.StarsController p2, org.telegram.messenger.MessageObject p3, org.telegram.ui.ChatActivity p4) {
-        p0.lambda$new$6(p1, p2, p3, p4);
+        p0.opex_lambda$new$6(p1, p2, p3, p4);
     }
 
 
-    public /* synthetic */ void lambda$new$6(long j, StarsController starsController, MessageObject messageObject, ChatActivity chatActivity) {
+    public /* synthetic */ void opex_lambda$new$6(long j, StarsController starsController, MessageObject messageObject, ChatActivity chatActivity) {
         Utilities.Callback2Return<Long, Long, Integer> callback2Return = this.onSendListener;
         long j2 = this.peer;
         if (callback2Return == null) {
@@ -2345,17 +2345,17 @@ public static void m0(org.telegram.ui.Stars.StarsReactionsSheet p0, long p1, org
         int intValue = callback2Return.run(Long.valueOf(j2), Long.valueOf(j)).intValue();
         this.sentMessageId = intValue;
         if (intValue == Integer.MIN_VALUE) {
-            lambda$new$0();
+            opex_lambda$new$0();
         } else {
             AndroidUtilities.runOnUIThread(new i46(this, (byte) 0));
         }
     }
 
 
-    public void lambda$new$0() {
+    public void opex_lambda$new$0() {
         if (!this.sending) {
             checkVisibility();
         }
-        super.lambda$new$0();
+        super.opex_lambda$new$0();
     }
 }

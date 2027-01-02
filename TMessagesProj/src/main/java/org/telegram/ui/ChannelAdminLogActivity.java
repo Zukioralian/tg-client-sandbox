@@ -507,7 +507,7 @@ public class ChannelAdminLogActivity extends BaseFragment implements Notificatio
         ConnectionsManager.getInstance(currentAccount).sendRequest(req, new pb0(this, (byte) 0));
     }
 
-    private void lambda$reloadLastMessages$0(TLRPC.TL_channels_adminLogResults res) {
+    private void opex_lambda$reloadLastMessages$0(TLRPC.TL_channels_adminLogResults res) {
         reloadingLastMessages = false;
         chatListItemAnimator.setShouldAnimateEnterFromBottom(false);
         saveScrollPosition(false);
@@ -591,7 +591,7 @@ public class ChannelAdminLogActivity extends BaseFragment implements Notificatio
         }
     }
 
-    private void lambda$loadMessages$3(TLRPC.TL_channels_adminLogResults res) {
+    private void opex_lambda$loadMessages$3(TLRPC.TL_channels_adminLogResults res) {
         loadsCount--;
         chatListItemAnimator.setShouldAnimateEnterFromBottom(false);
         saveScrollPosition(false);
@@ -2432,29 +2432,29 @@ public class ChannelAdminLogActivity extends BaseFragment implements Notificatio
         }
     }
 
-    public void lambda$reloadLastMessages$1(TLObject response, TLRPC.TL_error error) {
+    public void opex_lambda$reloadLastMessages$1(TLObject response, TLRPC.TL_error error) {
         if (response != null) {
             TLRPC.TL_channels_adminLogResults results = (TLRPC.TL_channels_adminLogResults) response;
-            AndroidUtilities.runOnUIThread(() -> lambda$reloadLastMessages$0(results));
+            AndroidUtilities.runOnUIThread(() -> opex_lambda$reloadLastMessages$0(results));
         }
     }
 
-    public void lambda$loadMessages$4(TLObject response, TLRPC.TL_error error) {
+    public void opex_lambda$loadMessages$4(TLObject response, TLRPC.TL_error error) {
         if (response != null) {
             TLRPC.TL_channels_adminLogResults results = (TLRPC.TL_channels_adminLogResults) response;
-            AndroidUtilities.runOnUIThread(() -> lambda$loadMessages$3(results));
+            AndroidUtilities.runOnUIThread(() -> opex_lambda$loadMessages$3(results));
         }
     }
 
-    public void lambda$processSelectedOption$18(TLObject response, TLRPC.TL_error error) {
+    public void opex_lambda$processSelectedOption$18(TLObject response, TLRPC.TL_error error) {
         AndroidUtilities.runOnUIThread(new v20(this, response, (byte) 23));
     }
 
-    public void lambda$loadAdmins$22(TLObject response, TLRPC.TL_error error) {
+    public void opex_lambda$loadAdmins$22(TLObject response, TLRPC.TL_error error) {
         AndroidUtilities.runOnUIThread(new o(this, error, response, (byte) 29));
     }
 
-    public void lambda$loadAntispamUser$23(TLObject response, TLRPC.TL_error error) {
+    public void opex_lambda$loadAntispamUser$23(TLObject response, TLRPC.TL_error error) {
         if (response instanceof Vector) {
             ArrayList<Object> objects = ((Vector) response).objects;
             ArrayList<TLRPC.User> users = new ArrayList<>();
@@ -4116,7 +4116,7 @@ public class ChannelAdminLogActivity extends BaseFragment implements Notificatio
 
 
         /* JADX INFO: Access modifiers changed from: private */
-        public /* synthetic */ void lambda$onEndAnimation$0() {
+        public /* synthetic */ void opex_lambda$onEndAnimation$0() {
             ChannelAdminLogActivity.this.getNotificationCenter().onAnimationFinish(ChannelAdminLogActivity.this.scrollCallbackAnimationIndex);
         }
 }
@@ -4474,13 +4474,13 @@ public class ChannelAdminLogActivity extends BaseFragment implements Notificatio
     }
 
 
-        public /* synthetic */ void lambda$processSelectedOption$19(TLRPC.User user) {
+        public /* synthetic */ void opex_lambda$processSelectedOption$19(TLRPC.User user) {
         BulletinFactory.of(this).createSimpleBulletin(R.raw.ic_ban, AndroidUtilities.replaceTags(LocaleController.formatString(R.string.RestrictedParticipantSending, UserObject.getFirstName(user)))).show(false);
-        lambda$processSelectedOption$20();
+        opex_lambda$processSelectedOption$20();
     }
 
 
-        public /* synthetic */ void lambda$processSelectedOption$17(TLObject tLObject) {
+        public /* synthetic */ void opex_lambda$processSelectedOption$17(TLObject tLObject) {
         if (tLObject instanceof TLRPC.TL_boolTrue) {
             x93.t(R.string.ChannelAntiSpamFalsePositiveReported, BulletinFactory.of(this), R.raw.msg_antispam);
         } else if (tLObject instanceof TLRPC.TL_boolFalse) {
@@ -4491,7 +4491,7 @@ public class ChannelAdminLogActivity extends BaseFragment implements Notificatio
     }
 
 
-        public /* synthetic */ void lambda$loadAdmins$21(TLRPC.TL_error tL_error, TLObject tLObject) {
+        public /* synthetic */ void opex_lambda$loadAdmins$21(TLRPC.TL_error tL_error, TLObject tLObject) {
         TLRPC.ChatFull chatFull;
         if (tL_error == null) {
             TLRPC.TL_channels_channelParticipants tL_channels_channelParticipants = (TLRPC.TL_channels_channelParticipants) tLObject;
@@ -4514,7 +4514,7 @@ public class ChannelAdminLogActivity extends BaseFragment implements Notificatio
     }
 
 
-        public /* synthetic */ void lambda$createMenu$15(org.telegram.tgnet.TLRPC.ChannelParticipant r9, java.util.ArrayList r10, java.util.ArrayList r11, java.util.ArrayList r12, java.lang.Runnable r13) {
+        public /* synthetic */ void opex_lambda$createMenu$15(org.telegram.tgnet.TLRPC.ChannelParticipant r9, java.util.ArrayList r10, java.util.ArrayList r11, java.util.ArrayList r12, java.lang.Runnable r13) {
         /*
             r8 = this;
             r8.selectedParticipant = r9
@@ -4603,12 +4603,12 @@ public class ChannelAdminLogActivity extends BaseFragment implements Notificatio
     }
 
 
-        public /* synthetic */ void lambda$createMenu$16(ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, Runnable runnable, TLRPC.ChannelParticipant channelParticipant) {
+        public /* synthetic */ void opex_lambda$createMenu$16(ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, Runnable runnable, TLRPC.ChannelParticipant channelParticipant) {
         AndroidUtilities.runOnUIThread(new dw(this, channelParticipant, arrayList, arrayList2, arrayList3, runnable, (byte) 4));
     }
 
 
-        public void lambda$processSelectedOption$20() {
+        public void opex_lambda$processSelectedOption$20() {
         if (this.reloadingLastMessages) {
             return;
         }
@@ -4636,11 +4636,11 @@ public class ChannelAdminLogActivity extends BaseFragment implements Notificatio
 
 
 public static void q(org.telegram.ui.ChannelAdminLogActivity p0, java.util.ArrayList p1, java.util.ArrayList p2, java.util.ArrayList p3, android.view.View p4, float p5, float p6) {
-        p0.lambda$createMenu$14(p1, p2, p3, p4, p5, p6);
+        p0.opex_lambda$createMenu$14(p1, p2, p3, p4, p5, p6);
     }
 
 
-    public /* synthetic */ void lambda$createMenu$14(ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, View view, float f, float f2) {
+    public /* synthetic */ void opex_lambda$createMenu$14(ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, View view, float f, float f2) {
         int i;
         ArrayList arrayList4 = arrayList;
         if (arrayList4.isEmpty() || getParentActivity() == null) {
@@ -4761,7 +4761,7 @@ public static void q(org.telegram.ui.ChannelAdminLogActivity p0, java.util.Array
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$createMenu$13(int i, ArrayList arrayList, Integer num, View view) {
+    public /* synthetic */ void opex_lambda$createMenu$13(int i, ArrayList arrayList, Integer num, View view) {
         if (this.selectedObject == null || i >= arrayList.size()) {
             return;
         }

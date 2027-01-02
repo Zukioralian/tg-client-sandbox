@@ -100,6 +100,7 @@ public final class su0 implements s21, i57, pb5, wm6, s60, g44, xz1, ez3, z45, v
 
     @Override // pb5
     public final void accept(Object obj, Object obj2) {
+        try {
         gx7 gx7Var = (gx7) obj;
         TaskCompletionSource taskCompletionSource = (TaskCompletionSource) obj2;
         pr2 pr2Var = new pr2(Long.MAX_VALUE, 0, false, null, null);
@@ -149,7 +150,9 @@ public final class su0 implements s21, i57, pb5, wm6, s60, g44, xz1, ez3, z45, v
             p3.recycle();
             throw th;
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // wm6
     public final Object apply(Object obj) {

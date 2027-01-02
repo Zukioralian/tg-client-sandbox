@@ -415,14 +415,14 @@ public static void f(java.lang.Runnable p0) {
 
 
 public static void a(org.telegram.ui.Components.Premium.GLIcon.DiamondSurfaceView p0, float p1, float p2, android.animation.ValueAnimator p3) {
-        p0.lambda$returnToRest$2(p1, p2, p3);
+        p0.opex_lambda$returnToRest$2(p1, p2, p3);
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$returnToRest$2(float f, float f2, ValueAnimator valueAnimator) {
+    public /* synthetic */ void opex_lambda$returnToRest$2(float f, float f2, ValueAnimator valueAnimator) {
         float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
         GLIconRenderer gLIconRenderer = this.mRenderer;
         gLIconRenderer.angleX = f * floatValue;

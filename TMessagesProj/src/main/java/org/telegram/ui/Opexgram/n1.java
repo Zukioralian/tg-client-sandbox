@@ -12,6 +12,7 @@ public final class n1 implements PrivilegedExceptionAction {
 
     @Override // java.security.PrivilegedExceptionAction
     public final Object run() {
+        try {
         int i = 0;
         switch (this.a) {
             case 0:
@@ -120,5 +121,7 @@ public final class n1 implements PrivilegedExceptionAction {
                 }
                 return null;
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 }

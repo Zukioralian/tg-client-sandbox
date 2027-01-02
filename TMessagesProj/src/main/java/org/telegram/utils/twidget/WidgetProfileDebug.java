@@ -150,7 +150,7 @@ public final class WidgetProfileDebug {
     }
 
 
-        public static /* synthetic */ void lambda$watch$0(WidgetSandboxSession widgetSandboxSession, boolean[] zArr, String str, String str2) {
+        public static /* synthetic */ void opex_lambda$watch$0(WidgetSandboxSession widgetSandboxSession, boolean[] zArr, String str, String str2) {
         try {
             JSONObject jSONObject = new JSONObject(str2);
             if ("awaiting".equals(jSONObject.optString("status"))) {

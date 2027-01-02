@@ -445,7 +445,7 @@ public class ChatNotificationsPopupWrapper {
 
 
 
-        public static /* synthetic */ void lambda$addAsItemOptions$12(ItemOptions itemOptions, int i, long j, long j2, BaseFragment baseFragment, Theme.ResourcesProvider resourcesProvider, Integer num) {
+        public static /* synthetic */ void opex_lambda$addAsItemOptions$12(ItemOptions itemOptions, int i, long j, long j2, BaseFragment baseFragment, Theme.ResourcesProvider resourcesProvider, Integer num) {
         itemOptions.dismiss();
         if (num.intValue() != 0) {
             NotificationsController.getInstance(i).muteUntil(j, j2, num.intValue());
@@ -464,7 +464,7 @@ public class ChatNotificationsPopupWrapper {
     }
 
 
-        public void lambda$update$11(long j, long j2, HashSet<Integer> hashSet) {
+        public void opex_lambda$update$11(long j, long j2, HashSet<Integer> hashSet) {
         int i;
         int i2;
         int i3;
@@ -530,31 +530,31 @@ public class ChatNotificationsPopupWrapper {
 
 
 public static void r(int p0, org.telegram.messenger.Utilities.Callback p1, boolean p2, int p3, int p4) {
-        org.telegram.ui.Components.ChatNotificationsPopupWrapper.lambda$addAsItemOptions$15(p0, p1, p2, p3, p4);
+        org.telegram.ui.Components.ChatNotificationsPopupWrapper.opex_lambda$addAsItemOptions$15(p0, p1, p2, p3, p4);
     }
 
 
 public static void s(int p0, org.telegram.ui.Components.ChatNotificationsPopupWrapper.Callback p1, boolean p2, int p3, int p4) {
-        org.telegram.ui.Components.ChatNotificationsPopupWrapper.lambda$new$5(p0, p1, p2, p3, p4);
+        org.telegram.ui.Components.ChatNotificationsPopupWrapper.opex_lambda$new$5(p0, p1, p2, p3, p4);
     }
 
 
-    public static /* synthetic */ void lambda$new$5(int i, Callback callback, boolean z, int i2, int i3) {
+    public static /* synthetic */ void opex_lambda$new$5(int i, Callback callback, boolean z, int i2, int i3) {
         AndroidUtilities.runOnUIThread(new bj(i2, i, (Object) callback, (byte) 1), 16L);
     }
 
 
-    public static /* synthetic */ void lambda$addAsItemOptions$15(int i, Utilities.Callback callback, boolean z, int i2, int i3) {
+    public static /* synthetic */ void opex_lambda$addAsItemOptions$15(int i, Utilities.Callback callback, boolean z, int i2, int i3) {
         AndroidUtilities.runOnUIThread(new bj(i2, i, (Object) callback, (byte) 2), 16L);
     }
 
 
 public static void k(org.telegram.ui.Components.ItemOptions p0, org.telegram.ui.ActionBar.Theme.ResourcesProvider p1, int p2, org.telegram.ui.Opexgram.sq0 p3) {
-        org.telegram.ui.Components.ChatNotificationsPopupWrapper.lambda$addAsItemOptions$16(p0, p1, p2, p3);
+        org.telegram.ui.Components.ChatNotificationsPopupWrapper.opex_lambda$addAsItemOptions$16(p0, p1, p2, p3);
     }
 
 
-    public static /* synthetic */ void lambda$addAsItemOptions$16(ItemOptions itemOptions, Theme.ResourcesProvider resourcesProvider, int i, Utilities.Callback callback) {
+    public static /* synthetic */ void opex_lambda$addAsItemOptions$16(ItemOptions itemOptions, Theme.ResourcesProvider resourcesProvider, int i, Utilities.Callback callback) {
         AlertsCreator.createMuteForPickerDialog(itemOptions.getContext(), resourcesProvider, new yb(i, (Object) callback, (byte) 4));
     }
 
@@ -577,16 +577,16 @@ public static void k(org.telegram.ui.Components.ItemOptions p0, org.telegram.ui.
 
 
 public static void q(int p0, int p1, org.telegram.ui.Components.ChatNotificationsPopupWrapper.Callback p2) {
-        org.telegram.ui.Components.ChatNotificationsPopupWrapper.lambda$new$4(p0, p1, p2);
+        org.telegram.ui.Components.ChatNotificationsPopupWrapper.opex_lambda$new$4(p0, p1, p2);
     }
 
 
 public static void b(int p0, int p1, org.telegram.messenger.Utilities.Callback p2) {
-        org.telegram.ui.Components.ChatNotificationsPopupWrapper.lambda$addAsItemOptions$14(p0, p1, p2);
+        org.telegram.ui.Components.ChatNotificationsPopupWrapper.opex_lambda$addAsItemOptions$14(p0, p1, p2);
     }
 
 
-    public static /* synthetic */ void lambda$new$4(int i, int i2, Callback callback) {
+    public static /* synthetic */ void opex_lambda$new$4(int i, int i2, Callback callback) {
         if (i != 0) {
             SharedPreferences notificationsSettings = MessagesController.getNotificationsSettings(i2);
             notificationsSettings.edit().putInt("last_selected_mute_until_time", i).putInt("last_selected_mute_until_time2", notificationsSettings.getInt("last_selected_mute_until_time", 0)).apply();
@@ -595,7 +595,7 @@ public static void b(int p0, int p1, org.telegram.messenger.Utilities.Callback p
     }
 
 
-    public static /* synthetic */ void lambda$addAsItemOptions$14(int i, int i2, Utilities.Callback callback) {
+    public static /* synthetic */ void opex_lambda$addAsItemOptions$14(int i, int i2, Utilities.Callback callback) {
         if (i != 0) {
             SharedPreferences notificationsSettings = MessagesController.getNotificationsSettings(i2);
             notificationsSettings.edit().putInt("last_selected_mute_until_time", i).putInt("last_selected_mute_until_time2", notificationsSettings.getInt("last_selected_mute_until_time", 0)).apply();

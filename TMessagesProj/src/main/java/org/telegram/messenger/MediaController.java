@@ -6066,7 +6066,7 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
             }
         }
 
-        public /* synthetic */ void lambda$new$0(DialogInterface dialogInterface) {
+        public /* synthetic */ void opex_lambda$new$0(DialogInterface dialogInterface) {
             this.cancelled = true;
         }
     }
@@ -6990,7 +6990,7 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
             this.val$tag = i;
         }
 
-        private void lambda$onStateChanged$0(int i, int i2) {
+        private void opex_lambda$onStateChanged$0(int i, int i2) {
             if (i == MediaController.this.emojiSoundPlayerNum && i2 == 4 && MediaController.this.emojiSoundPlayer != null) {
                 try {
                     MediaController.this.emojiSoundPlayer.releasePlayer(true);
@@ -7012,7 +7012,7 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
         @Override
         public void onStateChanged(boolean z, final int i) {
             final int i2 = this.val$tag;
-            AndroidUtilities.runOnUIThread(() -> lambda$onStateChanged$0(i2, i));
+            AndroidUtilities.runOnUIThread(() -> opex_lambda$onStateChanged$0(i2, i));
         }
 
         @Override
@@ -7480,17 +7480,17 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
     }
 
 
-    public static /* synthetic */ void lambda$loadGalleryPhotosAlbums$55(int i) {
+    public static /* synthetic */ void opex_lambda$loadGalleryPhotosAlbums$55(int i) {
         GalleryStore.getInstance().load(i);
     }
 
 
-        public static /* synthetic */ void lambda$playEmojiSound$15(AccountInstance accountInstance, TLRPC.Document document) {
+        public static /* synthetic */ void opex_lambda$playEmojiSound$15(AccountInstance accountInstance, TLRPC.Document document) {
         accountInstance.getFileLoader().loadFile(document, null, 1, 1);
     }
 
 
-        public static /* synthetic */ int lambda$sortPlaylist$12(MessageObject messageObject, MessageObject messageObject2) {
+        public static /* synthetic */ int opex_lambda$sortPlaylist$12(MessageObject messageObject, MessageObject messageObject2) {
         int compare;
         int id = messageObject.getId();
         int id2 = messageObject2.getId();
@@ -7511,12 +7511,12 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
     }
 
 
-        public boolean lambda$startAudioAgain$6(MessageObject messageObject) {
+        public boolean opex_lambda$startAudioAgain$6(MessageObject messageObject) {
         return pauseMessage(messageObject, true);
     }
 
 
-        public static /* synthetic */ void lambda$saveFile$46(AlertDialog alertDialog, int i) {
+        public static /* synthetic */ void opex_lambda$saveFile$46(AlertDialog alertDialog, int i) {
         try {
             alertDialog.setProgress(i);
         } catch (Exception e) {
@@ -7525,7 +7525,7 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
     }
 
 
-        public /* synthetic */ void lambda$playEmojiSound$16(MessagesController.EmojiSound emojiSound, AccountInstance accountInstance, boolean z) {
+        public /* synthetic */ void opex_lambda$playEmojiSound$16(MessagesController.EmojiSound emojiSound, AccountInstance accountInstance, boolean z) {
         TLRPC.TL_document tL_document = new TLRPC.TL_document();
         tL_document.access_hash = emojiSound.accessHash;
         tL_document.id = emojiSound.id;
@@ -7544,7 +7544,7 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
     }
 
 
-        public /* synthetic */ void lambda$toggleRecordingPause$25(File file, boolean z, TLRPC.TL_document tL_document) {
+        public /* synthetic */ void opex_lambda$toggleRecordingPause$25(File file, boolean z, TLRPC.TL_document tL_document) {
         boolean exists = file.exists();
         if (!exists && BuildVars.DEBUG_VERSION) {
             FileLog.e(new RuntimeException("file not found :( recordTimeCount " + this.recordTimeCount + " writedFrames" + this.writtenFrame));
@@ -7564,13 +7564,13 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
         tL_documentAttributeAudio.duration = this.recordTimeCount / 1000.0d;
         tL_document.attributes.clear();
         tL_document.attributes.add(tL_documentAttributeAudio);
-        NotificationCenter.getInstance(this.recordingCurrentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.recordPaused, new Object[0]);
-        NotificationCenter.getInstance(this.recordingCurrentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.audioDidSent, Integer.valueOf(this.recordingGuid), tL_document, file.getAbsolutePath());
+        NotificationCenter.getInstance(this.recordingCurrentAccount).opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.recordPaused, new Object[0]);
+        NotificationCenter.getInstance(this.recordingCurrentAccount).opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.audioDidSent, Integer.valueOf(this.recordingGuid), tL_document, file.getAbsolutePath());
         requestRecordAudioFocus(false);
     }
 
 
-        public /* synthetic */ void lambda$generateWaveform$38(String str, String str2, MessageObject messageObject) {
+        public /* synthetic */ void opex_lambda$generateWaveform$38(String str, String str2, MessageObject messageObject) {
         try {
             AndroidUtilities.runOnUIThread(new g33((byte) 3, (Object) getWaveform(str), (Object) messageObject, str2, (NotificationCenter.NotificationCenterDelegate) this));
         } catch (Exception e) {
@@ -7579,7 +7579,7 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
     }
 
 
-        public /* synthetic */ void lambda$generateWaveform$37(String str, byte[] bArr, MessageObject messageObject) {
+        public /* synthetic */ void opex_lambda$generateWaveform$37(String str, byte[] bArr, MessageObject messageObject) {
         MessageObject remove = this.generatingWaveform.remove(str);
         if (remove == null || bArr == null || remove.getDocument() == null) {
             return;
@@ -7600,11 +7600,11 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
         TLRPC.TL_messages_messages tL_messages_messages = new TLRPC.TL_messages_messages();
         tL_messages_messages.messages.add(remove.messageOwner);
         MessagesStorage.getInstance(remove.currentAccount).putMessages((TLRPC.messages_Messages) tL_messages_messages, remove.getDialogId(), -1, 0, false, messageObject.scheduled ? 1 : 0, 0L);
-        NotificationCenter.getInstance(remove.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.replaceMessagesObjects, Long.valueOf(remove.getDialogId()), x93.n(remove));
+        NotificationCenter.getInstance(remove.currentAccount).opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.replaceMessagesObjects, Long.valueOf(remove.getDialogId()), x93.n(remove));
     }
 
 
-        public /* synthetic */ void lambda$playEmojiSound$14(File file) {
+        public /* synthetic */ void opex_lambda$playEmojiSound$14(File file) {
         try {
             int i = this.emojiSoundPlayerNum + 1;
             this.emojiSoundPlayerNum = i;
@@ -7629,7 +7629,7 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
     }
 
 
-    public static /* synthetic */ void lambda$saveFile$45(AlertDialog alertDialog) {
+    public static /* synthetic */ void opex_lambda$saveFile$45(AlertDialog alertDialog) {
         try {
             alertDialog.dismiss();
         } catch (Exception e) {
@@ -7639,17 +7639,17 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
 
 
 public static void H(org.telegram.messenger.MediaController p0, java.io.File p1, org.telegram.tgnet.TLRPC.TL_document p2, byte[] p3, org.telegram.messenger.MediaDataController.DraftVoice p4) {
-        p0.lambda$prepareResumedRecording$22(p1, p2, p3, p4);
+        p0.opex_lambda$prepareResumedRecording$22(p1, p2, p3, p4);
     }
 
 
-    public /* synthetic */ void lambda$prepareResumedRecording$21(int i, long j) {
+    public /* synthetic */ void opex_lambda$prepareResumedRecording$21(int i, long j) {
         MediaDataController.getInstance(i).pushDraftVoiceMessage(j, this.recordTopicId, null);
         this.recordStartRunnable = null;
     }
 
 
-    public /* synthetic */ void lambda$prepareResumedRecording$22(File file, TLRPC.TL_document tL_document, byte[] bArr, MediaDataController.DraftVoice draftVoice) {
+    public /* synthetic */ void opex_lambda$prepareResumedRecording$22(File file, TLRPC.TL_document tL_document, byte[] bArr, MediaDataController.DraftVoice draftVoice) {
         if (!file.exists() && BuildVars.DEBUG_VERSION) {
             FileLog.e(new RuntimeException("file not found :( recordTimeCount " + this.recordTimeCount + " writedFrames" + this.writtenFrame));
         }
@@ -7668,19 +7668,19 @@ public static void H(org.telegram.messenger.MediaController p0, java.io.File p1,
         tL_documentAttributeAudio.duration = this.recordTimeCount / 1000.0d;
         tL_document.attributes.clear();
         tL_document.attributes.add(tL_documentAttributeAudio);
-        NotificationCenter.getInstance(this.recordingCurrentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.recordPaused, new Object[0]);
-        NotificationCenter.getInstance(this.recordingCurrentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.audioDidSent, Integer.valueOf(this.recordingGuid), tL_document, file.getAbsolutePath(), Boolean.TRUE, Float.valueOf(draftVoice.left), Float.valueOf(draftVoice.right));
+        NotificationCenter.getInstance(this.recordingCurrentAccount).opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.recordPaused, new Object[0]);
+        NotificationCenter.getInstance(this.recordingCurrentAccount).opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.audioDidSent, Integer.valueOf(this.recordingGuid), tL_document, file.getAbsolutePath(), Boolean.TRUE, Float.valueOf(draftVoice.left), Float.valueOf(draftVoice.right));
     }
 
     public static void V(AlertDialog alertDialog) {
-        lambda$saveFile$45(alertDialog);
+        opex_lambda$saveFile$45(alertDialog);
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$setPlaybackSpeed$13(MessageObject messageObject, float f) {
+    public /* synthetic */ void opex_lambda$setPlaybackSpeed$13(MessageObject messageObject, float f) {
         if (this.audioPlayer == null || this.playingMessageObject == null || this.isPaused) {
             return;
         }

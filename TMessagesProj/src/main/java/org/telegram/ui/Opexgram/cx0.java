@@ -41,7 +41,7 @@ public final /* synthetic */ class cx0 implements Runnable {
                 FilterCreateActivity.y((FilterCreateActivity) obj, z, i);
                 break;
             case 3:
-                ((MessagesController) obj).lambda$removeFolderTemporarily$503(i, z);
+                ((MessagesController) obj).opex_lambda$removeFolderTemporarily$503(i, z);
                 break;
             case 4:
                 SearchStateDrawable.a((SearchStateDrawable) obj, i, z);

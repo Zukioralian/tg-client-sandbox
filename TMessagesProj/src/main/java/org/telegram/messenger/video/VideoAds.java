@@ -923,14 +923,14 @@ public static VideoAds make(
 
 
 
-        public /* synthetic */ void lambda$show$16(Utilities.Callback callback) {
+        public /* synthetic */ void opex_lambda$show$16(Utilities.Callback callback) {
         callback.run(Boolean.FALSE);
         this.currentMenu = null;
         checkPopupShownCallback();
     }
 
 
-        public /* synthetic */ void lambda$showPremium$19(PremiumFeatureBottomSheet premiumFeatureBottomSheet) {
+        public /* synthetic */ void opex_lambda$showPremium$19(PremiumFeatureBottomSheet premiumFeatureBottomSheet) {
         if (premiumFeatureBottomSheet == this.premiumSheet) {
             this.premiumSheet = null;
             checkPopupShownCallback();
@@ -938,7 +938,7 @@ public static VideoAds make(
     }
 
 
-        public /* synthetic */ void lambda$load$0(TLObject tLObject) {
+        public /* synthetic */ void opex_lambda$load$0(TLObject tLObject) {
         if (this.loading) {
             if (tLObject instanceof TLRPC.TL_messages_sponsoredMessages) {
                 TLRPC.TL_messages_sponsoredMessages tL_messages_sponsoredMessages = (TLRPC.TL_messages_sponsoredMessages) tLObject;
@@ -962,13 +962,13 @@ public static VideoAds make(
     }
 
 
-    public static /* synthetic */ boolean lambda$show$8(TLRPC.TL_sponsoredMessage tL_sponsoredMessage, View view) {
+    public static /* synthetic */ boolean opex_lambda$show$8(TLRPC.TL_sponsoredMessage tL_sponsoredMessage, View view) {
         AndroidUtilities.addToClipboard(tL_sponsoredMessage.url);
         return true;
     }
 
 
-    public /* synthetic */ void lambda$show$7(ItemOptions itemOptions, TLRPC.TL_sponsoredMessage tL_sponsoredMessage, Context context, View view) {
+    public /* synthetic */ void opex_lambda$show$7(ItemOptions itemOptions, TLRPC.TL_sponsoredMessage tL_sponsoredMessage, Context context, View view) {
         itemOptions.dismiss();
         logSponsoredClicked(tL_sponsoredMessage);
         Browser.openUrl(context, Uri.parse(tL_sponsoredMessage.url), true, false, false, null, null, false, MessagesController.getInstance(this.currentAccount).config.sponsoredLinksInappAllow.get(), false);

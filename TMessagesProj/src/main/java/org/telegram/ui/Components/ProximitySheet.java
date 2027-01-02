@@ -655,7 +655,7 @@ public class ProximitySheet extends FrameLayout {
     }
 
 
-        public static /* synthetic */ boolean lambda$new$0(View view, MotionEvent motionEvent) {
+        public static /* synthetic */ boolean opex_lambda$new$0(View view, MotionEvent motionEvent) {
         return true;
     }
 }

@@ -35,10 +35,10 @@ public final /* synthetic */ class q70 implements ValueAnimator.AnimatorUpdateLi
         View view = this.c;
         switch (b) {
             case 0:
-                CallLogActivity.lambda$showCallLinkSheet$20((FrameLayout) view, atomicBoolean, (LinkSpanDrawable.LinksTextView) obj2, (String) obj, valueAnimator);
+                CallLogActivity.opex_lambda$showCallLinkSheet$20((FrameLayout) view, atomicBoolean, (LinkSpanDrawable.LinksTextView) obj2, (String) obj, valueAnimator);
                 break;
             default:
-                WalletActivity.lambda$createTransactionSheetContent$66((ImageView) view, atomicBoolean, (boolean[]) obj2, (Theme.ResourcesProvider) obj, valueAnimator);
+                WalletActivity.opex_lambda$createTransactionSheetContent$66((ImageView) view, atomicBoolean, (boolean[]) obj2, (Theme.ResourcesProvider) obj, valueAnimator);
                 break;
         }
     }

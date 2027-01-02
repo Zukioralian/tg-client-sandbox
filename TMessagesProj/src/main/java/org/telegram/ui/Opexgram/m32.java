@@ -20,10 +20,10 @@ public final /* synthetic */ class m32 implements Choreographer.FrameCallback {
         Object obj = this.b;
         switch (b) {
             case 0:
-                ((FrameMetricsOverlayView) obj).lambda$start$1(j);
+                ((FrameMetricsOverlayView) obj).opex_lambda$start$1(j);
                 break;
             case 1:
-                ((MapGlassSnapshot) obj).lambda$new$0(j);
+                ((MapGlassSnapshot) obj).opex_lambda$new$0(j);
                 break;
             case 2:
                 ej4 ej4Var = (ej4) obj;

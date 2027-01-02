@@ -908,7 +908,7 @@ public class StoryCaptions {
     }
 
 
-        public /* synthetic */ void lambda$new$0(DictationAsr.Route route) {
+        public /* synthetic */ void opex_lambda$new$0(DictationAsr.Route route) {
         Runnable runnable;
         if (route != null) {
             cacheKey = this.key;
@@ -926,19 +926,19 @@ public class StoryCaptions {
 
 
 public static void b(org.telegram.ui.Stories.recorder.StoryCaptions p0, org.telegram.ui.Dictation.DictationAsr.Model p1, long[] p2) {
-        p0.lambda$transcribe$4(p1, p2);
+        p0.opex_lambda$transcribe$4(p1, p2);
     }
 
 
 public static void f(org.telegram.ui.Stories.recorder.StoryCaptions p0, long p1, long p2, org.telegram.ui.Stories.recorder.StoryCaptions.Source p3) {
-        p0.lambda$new$1(p1, p2, p3);
+        p0.opex_lambda$new$1(p1, p2, p3);
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$new$1(long startMs, long endMs, Source file) {
+    public /* synthetic */ void opex_lambda$new$1(long startMs, long endMs, Source file) {
         DictationAsr.Route r = null;
         try {
             final long[] offset = {startMs};
@@ -973,7 +973,7 @@ public static void f(org.telegram.ui.Stories.recorder.StoryCaptions p0, long p1,
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$transcribe$4(DictationAsr.Model model, long[] jArr) {
+    public /* synthetic */ void opex_lambda$transcribe$4(DictationAsr.Model model, long[] jArr) {
         if (this.listener == null || this.progressListener == null) {
             return;
         }

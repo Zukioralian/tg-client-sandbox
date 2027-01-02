@@ -16,59 +16,59 @@ public final /* synthetic */ class i implements LanguageDetector.ExceptionCallba
     @Override // org.telegram.ui.Components.NumberPicker.Formatter
     public final String format(int i) {
         String valueOf;
-        String lambda$createBirthdayPickerDialog$148;
-        String lambda$createScheduleDatePickerDialog$126;
-        String lambda$createScheduleDatePickerDialog$128;
-        String lambda$createScheduleDatePickerDialog$129;
-        String lambda$createDatePickerDialog$117;
-        String lambda$createSuggestedMessageDatePickerDialog$252;
-        String lambda$createSuggestedMessageDatePickerDialog$253;
-        String lambda$createDatePickerDialog$139;
-        String lambda$createDatePickerDialog$141;
-        String lambda$createDatePickerDialog$142;
-        String lambda$createSoundFrequencyPickerDialog$183;
-        String lambda$createSoundFrequencyPickerDialog$184;
+        String opex_lambda$createBirthdayPickerDialog$148;
+        String opex_lambda$createScheduleDatePickerDialog$126;
+        String opex_lambda$createScheduleDatePickerDialog$128;
+        String opex_lambda$createScheduleDatePickerDialog$129;
+        String opex_lambda$createDatePickerDialog$117;
+        String opex_lambda$createSuggestedMessageDatePickerDialog$252;
+        String opex_lambda$createSuggestedMessageDatePickerDialog$253;
+        String opex_lambda$createDatePickerDialog$139;
+        String opex_lambda$createDatePickerDialog$141;
+        String opex_lambda$createDatePickerDialog$142;
+        String opex_lambda$createSoundFrequencyPickerDialog$183;
+        String opex_lambda$createSoundFrequencyPickerDialog$184;
         switch (this.a) {
             case 16:
                 valueOf = String.valueOf(i);
                 return valueOf;
             case VoIPService.STATE_BUSY /* 17 */:
-                lambda$createBirthdayPickerDialog$148 = AlertsCreator.lambda$createBirthdayPickerDialog$148(i);
-                return lambda$createBirthdayPickerDialog$148;
+                opex_lambda$createBirthdayPickerDialog$148 = AlertsCreator.opex_lambda$createBirthdayPickerDialog$148(i);
+                return opex_lambda$createBirthdayPickerDialog$148;
             case 18:
-                lambda$createScheduleDatePickerDialog$126 = AlertsCreator.lambda$createScheduleDatePickerDialog$126(i);
-                return lambda$createScheduleDatePickerDialog$126;
+                opex_lambda$createScheduleDatePickerDialog$126 = AlertsCreator.opex_lambda$createScheduleDatePickerDialog$126(i);
+                return opex_lambda$createScheduleDatePickerDialog$126;
             case 19:
             default:
-                lambda$createSoundFrequencyPickerDialog$184 = AlertsCreator.lambda$createSoundFrequencyPickerDialog$184(i);
-                return lambda$createSoundFrequencyPickerDialog$184;
+                opex_lambda$createSoundFrequencyPickerDialog$184 = AlertsCreator.opex_lambda$createSoundFrequencyPickerDialog$184(i);
+                return opex_lambda$createSoundFrequencyPickerDialog$184;
             case 20:
-                lambda$createScheduleDatePickerDialog$128 = AlertsCreator.lambda$createScheduleDatePickerDialog$128(i);
-                return lambda$createScheduleDatePickerDialog$128;
+                opex_lambda$createScheduleDatePickerDialog$128 = AlertsCreator.opex_lambda$createScheduleDatePickerDialog$128(i);
+                return opex_lambda$createScheduleDatePickerDialog$128;
             case 21:
-                lambda$createScheduleDatePickerDialog$129 = AlertsCreator.lambda$createScheduleDatePickerDialog$129(i);
-                return lambda$createScheduleDatePickerDialog$129;
+                opex_lambda$createScheduleDatePickerDialog$129 = AlertsCreator.opex_lambda$createScheduleDatePickerDialog$129(i);
+                return opex_lambda$createScheduleDatePickerDialog$129;
             case 22:
-                lambda$createDatePickerDialog$117 = AlertsCreator.lambda$createDatePickerDialog$117(i);
-                return lambda$createDatePickerDialog$117;
+                opex_lambda$createDatePickerDialog$117 = AlertsCreator.opex_lambda$createDatePickerDialog$117(i);
+                return opex_lambda$createDatePickerDialog$117;
             case 23:
-                lambda$createSuggestedMessageDatePickerDialog$252 = AlertsCreator.lambda$createSuggestedMessageDatePickerDialog$252(i);
-                return lambda$createSuggestedMessageDatePickerDialog$252;
+                opex_lambda$createSuggestedMessageDatePickerDialog$252 = AlertsCreator.opex_lambda$createSuggestedMessageDatePickerDialog$252(i);
+                return opex_lambda$createSuggestedMessageDatePickerDialog$252;
             case 24:
-                lambda$createSuggestedMessageDatePickerDialog$253 = AlertsCreator.lambda$createSuggestedMessageDatePickerDialog$253(i);
-                return lambda$createSuggestedMessageDatePickerDialog$253;
+                opex_lambda$createSuggestedMessageDatePickerDialog$253 = AlertsCreator.opex_lambda$createSuggestedMessageDatePickerDialog$253(i);
+                return opex_lambda$createSuggestedMessageDatePickerDialog$253;
             case 25:
-                lambda$createDatePickerDialog$139 = AlertsCreator.lambda$createDatePickerDialog$139(i);
-                return lambda$createDatePickerDialog$139;
+                opex_lambda$createDatePickerDialog$139 = AlertsCreator.opex_lambda$createDatePickerDialog$139(i);
+                return opex_lambda$createDatePickerDialog$139;
             case 26:
-                lambda$createDatePickerDialog$141 = AlertsCreator.lambda$createDatePickerDialog$141(i);
-                return lambda$createDatePickerDialog$141;
+                opex_lambda$createDatePickerDialog$141 = AlertsCreator.opex_lambda$createDatePickerDialog$141(i);
+                return opex_lambda$createDatePickerDialog$141;
             case 27:
-                lambda$createDatePickerDialog$142 = AlertsCreator.lambda$createDatePickerDialog$142(i);
-                return lambda$createDatePickerDialog$142;
+                opex_lambda$createDatePickerDialog$142 = AlertsCreator.opex_lambda$createDatePickerDialog$142(i);
+                return opex_lambda$createDatePickerDialog$142;
             case 28:
-                lambda$createSoundFrequencyPickerDialog$183 = AlertsCreator.lambda$createSoundFrequencyPickerDialog$183(i);
-                return lambda$createSoundFrequencyPickerDialog$183;
+                opex_lambda$createSoundFrequencyPickerDialog$183 = AlertsCreator.opex_lambda$createSoundFrequencyPickerDialog$183(i);
+                return opex_lambda$createSoundFrequencyPickerDialog$183;
         }
     }
 

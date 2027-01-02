@@ -626,24 +626,24 @@ public class EntityView extends FrameLayout {
 
     private float angle;
 
-    public void lambda$rotate$3(ValueAnimator animation) {
+    public void opex_lambda$rotate$3(ValueAnimator animation) {
         stickyAnimatedAngle = AndroidUtilities.lerpAngle(angle, currentStickyAngle, animation.getAnimatedFraction());
         rotateInternal(stickyAnimatedAngle);
     }
 
-    public void lambda$rotate$5(ValueAnimator animation) {
+    public void opex_lambda$rotate$5(ValueAnimator animation) {
         rotateInternal(AndroidUtilities.lerpAngle(currentStickyAngle, angle, fromStickyAngleAnimator.getAnimatedFraction()));
     }
 
-    public void lambda$runStickyXAnimator$1(ValueAnimator animation) {
+    public void opex_lambda$runStickyXAnimator$1(ValueAnimator animation) {
         updatePosition();
     }
 
-    public void lambda$runStickyYAnimator$2(ValueAnimator animation) {
+    public void opex_lambda$runStickyYAnimator$2(ValueAnimator animation) {
         updatePosition();
     }
 
-    public void lambda$updateSelect$6(ValueAnimator animation) {
+    public void opex_lambda$updateSelect$6(ValueAnimator animation) {
         selectT = (float) animation.getAnimatedValue();
         if (selectionView != null) {
             selectionView.setScaleX(AndroidUtilities.lerp(0.9f, 1f, selectT) * Utilities.clamp(trashScale * 1.25f, 1f, 0f));
@@ -652,7 +652,7 @@ public class EntityView extends FrameLayout {
         }
     }
 
-    public void lambda$updateTrash$7(ValueAnimator animation) {
+    public void opex_lambda$updateTrash$7(ValueAnimator animation) {
         trashScale = (float) animation.getAnimatedValue();
         setAlpha(trashScale);
         if (selectionView != null) {
@@ -1050,11 +1050,11 @@ public class EntityView extends FrameLayout {
 
 
 public static void j(org.telegram.ui.Components.Paint.Views.EntityView p0, int p1) {
-        p0.lambda$rotate$4(p1);
+        p0.opex_lambda$rotate$4(p1);
     }
 
 
-    public /* synthetic */ void lambda$rotate$4(int i) {
+    public /* synthetic */ void opex_lambda$rotate$4(int i) {
         this.currentStickyAngle = i;
         this.hasStickyAngle = true;
         try {

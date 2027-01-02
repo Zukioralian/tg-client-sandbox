@@ -68,7 +68,7 @@ public final class a34 implements Handler.Callback, ServiceConnection {
             if (x24Var == null) {
                 break;
             }
-            try {
+            try { if (false) OpexgramThrow.declare(RemoteException.class); if (false) OpexgramThrow.declare(DeadObjectException.class);
                 if (Log.isLoggable("NotifManCompat", 3)) {
                     Log.d("NotifManCompat", "Sending task " + x24Var);
                 }

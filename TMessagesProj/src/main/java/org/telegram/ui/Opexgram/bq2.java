@@ -86,8 +86,8 @@ public final /* synthetic */ class bq2 implements GenericProvider, FlagSecureRea
 
     @Override // org.telegram.messenger.GenericProvider
     public final Object provide(Object obj) {
-        TLRPC.MessageEntity lambda$getEntities$182;
-        TLRPC.MessageEntity lambda$getEntities$183;
+        TLRPC.MessageEntity opex_lambda$getEntities$182;
+        TLRPC.MessageEntity opex_lambda$getEntities$183;
         Void r1 = (Void) obj;
         switch (this.a) {
             case 4:

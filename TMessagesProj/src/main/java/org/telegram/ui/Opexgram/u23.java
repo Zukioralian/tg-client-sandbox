@@ -19,10 +19,10 @@ public final /* synthetic */ class u23 implements DialogInterface.OnDismissListe
         LoginActivity.LoginActivitySmsView loginActivitySmsView = this.b;
         switch (b) {
             case 0:
-                loginActivitySmsView.lambda$onNextPressed$26(dialogInterface);
+                loginActivitySmsView.opex_lambda$onNextPressed$26(dialogInterface);
                 break;
             default:
-                loginActivitySmsView.lambda$onNextPressed$22(dialogInterface);
+                loginActivitySmsView.opex_lambda$onNextPressed$22(dialogInterface);
                 break;
         }
     }

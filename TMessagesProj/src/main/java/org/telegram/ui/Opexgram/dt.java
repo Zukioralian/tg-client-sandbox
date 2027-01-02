@@ -23,6 +23,7 @@ public abstract class dt {
     }
 
     public static int b(cb0 cb0Var) {
+        try {
         int f = cb0Var.f(4);
         if (f == 15) {
             if (cb0Var.b() >= 24) {
@@ -34,9 +35,12 @@ public abstract class dt {
             return b[f];
         }
         throw wr4.a("AAC header wrong Sampling Frequency Index", null);
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public static n0 c(cb0 cb0Var, boolean z) {
+        try {
         int f = cb0Var.f(5);
         if (f == 31) {
             f = cb0Var.f(6) + 32;
@@ -113,5 +117,7 @@ public abstract class dt {
         n0Var.b = i;
         n0Var.c = o;
         return n0Var;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 }

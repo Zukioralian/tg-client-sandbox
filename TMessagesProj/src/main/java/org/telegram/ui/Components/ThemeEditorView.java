@@ -1233,7 +1233,7 @@ public class ThemeEditorView {
                 return builder;
             }
 
-            public void lambda$searchDialogs$1(String query, int searchId) {
+            public void opex_lambda$searchDialogs$1(String query, int searchId) {
                 try {
                     String lower = query.trim().toLowerCase();
                     if (lower.length() == 0) {
@@ -1303,10 +1303,10 @@ public class ThemeEditorView {
             }
 
             public static void a(SearchAdapter owner, String query, int id) {
-                owner.lambda$searchDialogs$1(query, id);
+                owner.opex_lambda$searchDialogs$1(query, id);
             }
 
-            public void lambda$updateSearchResults$0(int id, ArrayList result, ArrayList names) {
+            public void opex_lambda$updateSearchResults$0(int id, ArrayList result, ArrayList names) {
                 if (id != this.lastSearchId) return;
                 if (ThemeEditorView.EditorAlert.this.listView.getAdapter() != ThemeEditorView.EditorAlert.this.searchAdapter) {
                     ThemeEditorView.EditorAlert.this.topBeforeSwitch = ThemeEditorView.EditorAlert.this.getCurrentTop();

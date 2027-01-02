@@ -973,20 +973,20 @@ public class SearchTagsList extends FrameLayout implements NotificationCenter.No
     }
 
 
-        public /* synthetic */ void lambda$updateTags$12() {
+        public /* synthetic */ void opex_lambda$updateTags$12() {
         this.premiumLayout.setVisibility(8);
     }
 
 
 public static void b(org.telegram.ui.Components.EditTextBoldCursor p0, int p1, org.telegram.tgnet.TLRPC.Reaction p2, org.telegram.ui.ActionBar.AlertDialog p3, int p4) {
-        org.telegram.ui.Components.SearchTagsList.lambda$openRenameTagAlert$5(p0, p1, p2, p3, p4);
+        org.telegram.ui.Components.SearchTagsList.opex_lambda$openRenameTagAlert$5(p0, p1, p2, p3, p4);
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$openRenameTagAlert$5(EditTextBoldCursor editTextBoldCursor, int i, TLRPC.Reaction reaction, AlertDialog alertDialog, int i2) {
+    public static /* synthetic */ void opex_lambda$openRenameTagAlert$5(EditTextBoldCursor editTextBoldCursor, int i, TLRPC.Reaction reaction, AlertDialog alertDialog, int i2) {
         String obj = editTextBoldCursor.getText().toString();
         if (obj.length() > 12) {
             AndroidUtilities.shakeView(editTextBoldCursor);
@@ -1000,7 +1000,7 @@ public static void b(org.telegram.ui.Components.EditTextBoldCursor p0, int p1, o
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$show$13(ValueAnimator valueAnimator) {
+    public /* synthetic */ void opex_lambda$show$13(ValueAnimator valueAnimator) {
         float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
         this.actionBarTagsT = floatValue;
         setShown(floatValue);

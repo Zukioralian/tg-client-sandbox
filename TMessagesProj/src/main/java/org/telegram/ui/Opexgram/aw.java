@@ -23,37 +23,37 @@ public final /* synthetic */ class aw implements Runnable {
         AlertDialog[] alertDialogArr = this.b;
         switch (b) {
             case 0:
-                BillingController.lambda$onPurchasesUpdatedInternal$5(alertDialogArr);
+                BillingController.opex_lambda$onPurchasesUpdatedInternal$5(alertDialogArr);
                 break;
             case 1:
-                BillingController.lambda$onPurchasesUpdatedInternal$6(alertDialogArr);
+                BillingController.opex_lambda$onPurchasesUpdatedInternal$6(alertDialogArr);
                 break;
             case 2:
-                ChatActivity.lambda$processSelectedOption$382(alertDialogArr);
+                ChatActivity.opex_lambda$processSelectedOption$382(alertDialogArr);
                 break;
             case 3:
-                ChatActivity.lambda$processSelectedOption$387(alertDialogArr);
+                ChatActivity.opex_lambda$processSelectedOption$387(alertDialogArr);
                 break;
             case 4:
-                ChatRightsEditActivity.lambda$setGuardBotImpl$10(alertDialogArr);
+                ChatRightsEditActivity.opex_lambda$setGuardBotImpl$10(alertDialogArr);
                 break;
             case 5:
-                ChatRightsEditActivity.lambda$setGuardBotImpl$12(alertDialogArr);
+                ChatRightsEditActivity.opex_lambda$setGuardBotImpl$12(alertDialogArr);
                 break;
             case 6:
-                ChatRightsEditActivity.lambda$setGuardBotImpl$9(alertDialogArr);
+                ChatRightsEditActivity.opex_lambda$setGuardBotImpl$9(alertDialogArr);
                 break;
             case 7:
-                ChatRightsEditActivity.lambda$setGuardBotImpl$11(alertDialogArr);
+                ChatRightsEditActivity.opex_lambda$setGuardBotImpl$11(alertDialogArr);
                 break;
             case 8:
-                DialogsBotsAdapter.lambda$new$1(alertDialogArr);
+                DialogsBotsAdapter.opex_lambda$new$1(alertDialogArr);
                 break;
             case 9:
-                SharedMediaLayout.lambda$new$18(alertDialogArr);
+                SharedMediaLayout.opex_lambda$new$18(alertDialogArr);
                 break;
             default:
-                SharedMediaLayout.lambda$new$14(alertDialogArr);
+                SharedMediaLayout.opex_lambda$new$14(alertDialogArr);
                 break;
         }
     }

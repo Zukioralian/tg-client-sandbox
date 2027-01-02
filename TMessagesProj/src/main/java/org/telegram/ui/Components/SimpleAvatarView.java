@@ -142,7 +142,7 @@ public class SimpleAvatarView extends View {
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$setSelected$0(ValueAnimator valueAnimator) {
+    public /* synthetic */ void opex_lambda$setSelected$0(ValueAnimator valueAnimator) {
         this.selectProgress = ((Float) valueAnimator.getAnimatedValue()).floatValue();
         invalidate();
     }

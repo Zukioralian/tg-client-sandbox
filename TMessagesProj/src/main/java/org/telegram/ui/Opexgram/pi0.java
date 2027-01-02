@@ -27,10 +27,10 @@ public final /* synthetic */ class pi0 implements Runnable {
         ChatActivity chatActivity = this.b;
         switch (b) {
             case 0:
-                chatActivity.lambda$openAttachBotLayout$246(tL_error, tL_attachMenuBot, user);
+                chatActivity.opex_lambda$openAttachBotLayout$246(tL_error, tL_attachMenuBot, user);
                 break;
             default:
-                chatActivity.lambda$openAttachBotLayout$243(tL_attachMenuBot, tL_error, user);
+                chatActivity.opex_lambda$openAttachBotLayout$243(tL_attachMenuBot, tL_error, user);
                 break;
         }
     }

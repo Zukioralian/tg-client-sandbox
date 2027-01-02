@@ -128,10 +128,10 @@ public abstract class my8 {
         float f2;
         at4 at4Var2;
         boolean z;
-        float f3;
-        float f4;
-        float f5;
-        float f6;
+        float f3 = 0.0f;
+        float f4 = 0.0f;
+        float f5 = 0.0f;
+        float f6 = 0.0f;
         float f7;
         float f8;
         float f9;

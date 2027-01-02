@@ -54,7 +54,7 @@ public final class d91 extends qb6 implements v32 {
         ca5 ca5Var4;
         z95 z95Var3;
         Object obj2;
-        int hashCode;
+        int hashCode = 0;
         Object a;
         Object obj3;
         byte b = this.h;

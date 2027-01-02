@@ -48,6 +48,7 @@ public abstract class z30 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public static void b(sr4 sr4Var, int i, int i2, int i3, int i4, String str, boolean z, bl1 bl1Var, v30 v30Var, int i5) {
+        try {
         int i6;
         int i7;
         int i8;
@@ -61,8 +62,8 @@ public abstract class z30 {
         String str3;
         int i13;
         int i14;
-        int i15;
-        int i16;
+        int i15 = 0;
+        int i16 = 0;
         String str4;
         int i17;
         t30 t30Var;
@@ -75,15 +76,15 @@ public abstract class z30 {
         int i21;
         int i22;
         int i23;
-        int i24;
+        int i24 = 0;
         int i25;
         int i26;
-        boolean e;
-        int f;
-        int f2;
-        int i27;
-        int i28;
-        boolean z2;
+        boolean e = false;
+        int f = 0;
+        int f2 = 0;
+        int i27 = 0;
+        int i28 = 0;
+        boolean z2 = false;
         int i29;
         boolean e2;
         int i30;
@@ -253,10 +254,13 @@ public abstract class z30 {
                                 if (sr4Var.m() != 1702061171) {
                                     i15 += m4;
                                     m2 = i13;
+                                } else {
+                                    break;
                                 }
                             } else {
                                 i13 = m2;
                                 i15 = -1;
+                                break;
                             }
                         }
                         i14 = i33;
@@ -1027,7 +1031,9 @@ public abstract class z30 {
             }
         }
         v30Var.d = new t02(s02Var5);
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public static t30 c(sr4 sr4Var, int i) {
         sr4Var.N(i + 12);
@@ -1274,11 +1280,12 @@ public abstract class z30 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public static v30 i(sr4 sr4Var, x30 x30Var, String str, bl1 bl1Var, boolean z) {
+        try {
         int i;
         bl1 bl1Var2;
         int i2;
-        String str2;
-        String str3;
+        String str2 = null;
+        String str3 = null;
         int i3;
         int i4;
         int i5;
@@ -1286,13 +1293,13 @@ public abstract class z30 {
         i01 i01Var;
         int i7;
         String str4;
-        String str5;
-        x30 x30Var2;
+        String str5 = null;
+        x30 x30Var2 = null;
         int i8;
         ir5 ir5Var;
         String str6;
         int i9;
-        String str7;
+        String str7 = null;
         int i10;
         int i11;
         int i12;
@@ -1309,10 +1316,10 @@ public abstract class z30 {
         int i20;
         int i21;
         bl1 bl1Var3;
-        int i22;
-        int i23;
-        String str9;
-        gb5 gb5Var;
+        int i22 = 0;
+        int i23 = 0;
+        String str9 = null;
+        gb5 gb5Var = null;
         sr4 sr4Var2 = sr4Var;
         x30 x30Var3 = x30Var;
         String str10 = str;
@@ -2271,7 +2278,9 @@ public abstract class z30 {
             z2 = false;
         }
         return v30Var;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     /* JADX WARN: Code restructure failed: missing block: B:357:0x00ea, code lost:
 
@@ -2309,17 +2318,18 @@ public abstract class z30 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public static ArrayList j(ax3 ax3Var, r52 r52Var, long j, bl1 bl1Var, boolean z, boolean z2, f42 f42Var, boolean z3) {
+        try {
         int i;
         long j2;
         long j3;
-        long j4;
-        int i2;
+        long j4 = 0L;
+        int i2 = 0;
         int i3;
-        long j5;
+        long j5 = 0L;
         long b0;
         long j6;
         int e;
-        int i4;
+        int i4 = 0;
         ArrayList arrayList;
         int i5;
         ArrayList arrayList2;
@@ -2346,15 +2356,15 @@ public abstract class z30 {
         int i10;
         long m;
         bx3 e3;
-        int i11;
-        int i12;
+        int i11 = 0;
+        int i12 = 0;
         u30 w30Var;
         boolean z4;
         int i13;
         sr4 sr4Var;
         int i14;
         int i15;
-        boolean z5;
+        boolean z5 = false;
         sr4 sr4Var2;
         u30 u30Var;
         long[] jArr2;
@@ -2366,12 +2376,12 @@ public abstract class z30 {
         String str3;
         long[] jArr4;
         int i18;
-        int[] iArr3;
-        long[] jArr5;
+        int[] iArr3 = null;
+        long[] jArr5 = null;
         boolean z6;
-        ArrayList arrayList4;
+        ArrayList arrayList4 = null;
         int[] iArr4;
-        long j10;
+        long j10 = 0L;
         int i19;
         int[] iArr5;
         long j11;
@@ -2387,7 +2397,7 @@ public abstract class z30 {
         ArrayList arrayList5;
         int i23;
         int[] iArr7;
-        gm6 gm6Var;
+        gm6 gm6Var = null;
         long[] jArr8;
         long[] jArr9;
         int[] iArr8;
@@ -2745,7 +2755,8 @@ public abstract class z30 {
                     arrayList = arrayList7;
                     i5 = 0;
                     while (true) {
-                        if (i5 < i4) {
+                        if (i5 >= i4) {
+                            break;
                         }
                         arrayList8 = arrayList8;
                         i5 = i11 + 1;
@@ -3362,7 +3373,9 @@ public abstract class z30 {
             arrayList7 = arrayList;
         }
         return arrayList8;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     /* JADX WARN: Code restructure failed: missing block: B:100:0x01af, code lost:
 
@@ -3831,7 +3844,7 @@ public abstract class z30 {
     public static tu3 k(bx3 bx3Var, boolean z) {
         int i;
         tu3 tu3Var;
-        tu3 b;
+        tu3 b = null;
         tu3 tu3Var2;
         tu3 tu3Var3;
         int i2;

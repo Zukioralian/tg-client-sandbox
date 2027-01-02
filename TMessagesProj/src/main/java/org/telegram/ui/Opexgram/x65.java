@@ -91,45 +91,45 @@ public final /* synthetic */ class x65 implements Runnable {
                 SetupEmojiStatusSheet.b(i, (TLRPC.User) obj, (TLRPC.UserFull) obj3, (Utilities.Callback2) obj2);
                 return;
             case 4:
-                ((ShapeDetector) obj3).lambda$new$1((Shape) obj2, i, (ArrayList) obj);
+                ((ShapeDetector) obj3).opex_lambda$new$1((Shape) obj2, i, (ArrayList) obj);
                 return;
             case 5:
-                ((ShareTopView) obj3).lambda$requestLinkPreview$1(i, (TLObject) obj2, (String) obj);
+                ((ShareTopView) obj3).opex_lambda$requestLinkPreview$1(i, (TLObject) obj2, (String) obj);
                 return;
             case 6:
-                ((SharedMediaLayout) obj3).lambda$new$19(i, (TLRPC.TL_error) obj2, (TLRPC.TL_messages_editMessage) obj);
+                ((SharedMediaLayout) obj3).opex_lambda$new$19(i, (TLRPC.TL_error) obj2, (TLRPC.TL_messages_editMessage) obj);
                 return;
             case Instance.NET_TYPE_ETHERNET /* 7 */:
-                ((SharedMediaLayout) obj3).lambda$onItemLongClick$57((MessageObject) obj2, (View) obj, i);
+                ((SharedMediaLayout) obj3).opex_lambda$onItemLongClick$57((MessageObject) obj2, (View) obj, i);
                 return;
             case 8:
-                ((SharedMediaLayout) obj3).lambda$onItemLongClick$60(i, (TL_stories.StoryItem) obj2, (String) obj);
+                ((SharedMediaLayout) obj3).opex_lambda$onItemLongClick$60(i, (TL_stories.StoryItem) obj2, (String) obj);
                 return;
             case Instance.NET_TYPE_OTHER_LOW_SPEED /* 9 */:
-                ((SharedMediaLayout.MediaSearchAdapter) obj3).lambda$queryServerSearch$0(i, (ArrayList) obj2, (String) obj);
+                ((SharedMediaLayout.MediaSearchAdapter) obj3).opex_lambda$queryServerSearch$0(i, (ArrayList) obj2, (String) obj);
                 return;
             case 10:
                 StarsIntroActivity.I0(i, (Context) obj3, (Theme.ResourcesProvider) obj2, (TL_stars.SavedStarGift) obj);
                 return;
             case 11:
-                ((StickerMakerView) obj3).lambda$segment$8((Bitmap) obj2, i, (Utilities.Callback) obj);
+                ((StickerMakerView) obj3).opex_lambda$segment$8((Bitmap) obj2, i, (Utilities.Callback) obj);
                 return;
             case VoIPService.STATE_EXCHANGING_KEYS /* 12 */:
                 throw new UnsupportedOperationException();
             case VoIPService.STATE_WAITING /* 13 */:
-                ((SuggestEmojiView) obj3).lambda$searchKeywords$4((String[]) obj2, (String) obj, i);
+                ((SuggestEmojiView) obj3).opex_lambda$searchKeywords$4((String[]) obj2, (String) obj, i);
                 return;
             case VoIPService.STATE_REQUESTING /* 14 */:
-                ((SuggestEmojiView) obj3).lambda$searchAnimated$5(i, (String) obj, (ArrayList) obj2);
+                ((SuggestEmojiView) obj3).opex_lambda$searchAnimated$5(i, (String) obj, (ArrayList) obj2);
                 return;
             case VoIPService.STATE_WAITING_INCOMING /* 15 */:
                 Theme.q(i, (Runnable) obj3, (SparseIntArray) obj2, (Runnable) obj);
                 return;
             case 16:
-                ((ThemeEditorView.EditorAlert.SearchAdapter) obj3).lambda$updateSearchResults$0(i, (ArrayList) obj2, (ArrayList) obj);
+                ((ThemeEditorView.EditorAlert.SearchAdapter) obj3).opex_lambda$updateSearchResults$0(i, (ArrayList) obj2, (ArrayList) obj);
                 return;
             case VoIPService.STATE_BUSY /* 17 */:
-                ((ThemeSmallPreviewView) obj3).lambda$setItem$2((ChatThemeBottomSheet.ChatThemeItem) obj2, i, (Bitmap) obj);
+                ((ThemeSmallPreviewView) obj3).opex_lambda$setItem$2((ChatThemeBottomSheet.ChatThemeItem) obj2, i, (Bitmap) obj);
                 return;
             case 18:
                 TodoItemMenu.i((TodoItemMenu) obj3, (TLRPC.TL_messageMediaToDo) obj2, i, (ChatActivity) obj);

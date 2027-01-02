@@ -5,10 +5,10 @@ import android.widget.AdapterView;
 import java.lang.reflect.Method;
 
 public abstract class ll1 {
-    public static final Method a;
-    public static final Method b;
-    public static final Method c;
-    public static final boolean d;
+    public static Method a;
+    public static Method b;
+    public static Method c;
+    public static boolean d;
 
     static {
         try {

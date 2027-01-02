@@ -28,7 +28,7 @@ public abstract /* synthetic */ class w1 {
             qv3Var.shutdown();
             boolean z = false;
             while (!isTerminated) {
-                try {
+                try { if (false) OpexgramThrow.declare(InterruptedException.class);
                     isTerminated = qv3Var.awaitTermination(1L, TimeUnit.DAYS);
                 } catch (InterruptedException unused) {
                     if (!z) {

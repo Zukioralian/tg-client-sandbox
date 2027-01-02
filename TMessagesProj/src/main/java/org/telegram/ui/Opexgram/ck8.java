@@ -52,7 +52,7 @@ public final class ck8 {
         int i15;
         int i16;
         int i17;
-        int i18;
+        int i18 = 0;
         int objectFieldOffset;
         int i19;
         int i20;
@@ -64,13 +64,13 @@ public final class ck8 {
         int i25;
         Field z;
         char charAt12;
-        int i26;
+        int i26 = 0;
         int i27;
-        int i28;
+        int i28 = 0;
         Object obj;
-        Field z2;
+        Field z2 = null;
         Object obj2;
-        Field z3;
+        Field z3 = null;
         int i29;
         char charAt13;
         int i30;

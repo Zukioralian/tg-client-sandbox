@@ -1232,7 +1232,7 @@ public class ChannelAffiliateProgramsFragment extends GradientHeaderActivity imp
 
 
 public static void Q(org.telegram.ui.bots.ChannelAffiliateProgramsFragment p0, org.telegram.ui.ActionBar.AlertDialog p1, org.telegram.tgnet.TLObject p2, org.telegram.tgnet.TLRPC.TL_error p3) {
-        p0.lambda$createView$5(p1, p2, p3);
+        p0.opex_lambda$createView$5(p1, p2, p3);
     }
 
 
@@ -1255,38 +1255,38 @@ public static void Q(org.telegram.ui.bots.ChannelAffiliateProgramsFragment p0, o
         progressDialog.dismiss();
     }
 
-    public /* synthetic */ void lambda$createView$5(AlertDialog alertDialog, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$createView$5(AlertDialog alertDialog, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new wb0(this, tLObject, alertDialog, (byte) 1));
     }
 
 
-        public static /* synthetic */ void lambda$showConnectAffiliateAlert$9(Context context) {
+        public static /* synthetic */ void opex_lambda$showConnectAffiliateAlert$9(Context context) {
         Browser.openUrl(context, LocaleController.getString(R.string.ChannelAffiliateProgramJoinButtonInfoLink));
     }
 
 
 public static void M(org.telegram.tgnet.tl.TL_payments.connectedBotStarRef p0, org.telegram.ui.ActionBar.BottomSheet p1, org.telegram.ui.ActionBar.Theme.ResourcesProvider p2, org.telegram.tgnet.TLRPC.User p3) {
-        org.telegram.ui.bots.ChannelAffiliateProgramsFragment.lambda$showShareAffiliateAlert$19(p0, p1, p2, p3);
+        org.telegram.ui.bots.ChannelAffiliateProgramsFragment.opex_lambda$showShareAffiliateAlert$19(p0, p1, p2, p3);
     }
 
 
 public static void H(org.telegram.ui.bots.ChannelAffiliateProgramsFragment p0, android.content.Context p1, org.telegram.tgnet.TLRPC.User p2, org.telegram.tgnet.tl.TL_payments.connectedBotStarRef p3) {
-        p0.lambda$createView$7(p1, p2, p3);
+        p0.opex_lambda$createView$7(p1, p2, p3);
     }
 
 
-    public static /* synthetic */ void lambda$showShareAffiliateAlert$19(TL_payments.connectedBotStarRef connectedbotstarref, BottomSheet bottomSheet, Theme.ResourcesProvider resourcesProvider, TLRPC.User user) {
+    public static /* synthetic */ void opex_lambda$showShareAffiliateAlert$19(TL_payments.connectedBotStarRef connectedbotstarref, BottomSheet bottomSheet, Theme.ResourcesProvider resourcesProvider, TLRPC.User user) {
         AndroidUtilities.addToClipboard(connectedbotstarref.url);
         BulletinFactory.of(bottomSheet.topBulletinContainer, resourcesProvider).createSimpleBulletin(R.raw.copy, LocaleController.getString(R.string.AffiliateProgramLinkCopiedTitle), AndroidUtilities.replaceTags(LocaleController.formatString(R.string.AffiliateProgramLinkCopiedText, AffiliateProgramFragment.percents(connectedbotstarref.commission_permille), UserObject.getUserName(user)))).show();
     }
 
 
-    public /* synthetic */ void lambda$createView$7(Context context, TLRPC.User user, TL_payments.connectedBotStarRef connectedbotstarref) {
+    public /* synthetic */ void opex_lambda$createView$7(Context context, TLRPC.User user, TL_payments.connectedBotStarRef connectedbotstarref) {
         new AlertDialog.Builder(context, this.resourceProvider).setTitle(LocaleController.getString(R.string.LeaveAffiliateLink)).setMessage(AndroidUtilities.replaceTags(LocaleController.formatString(R.string.LeaveAffiliateLinkAlert, UserObject.getUserName(user)))).setPositiveButton(LocaleController.getString(R.string.LeaveAffiliateLinkButton), new ub0(this, connectedbotstarref, (byte) 2)).setNegativeButton(LocaleController.getString(R.string.Cancel), null).makeRed(-1).show();
     }
 
 
-    public static /* synthetic */ void lambda$showConnectAffiliateAlert$16(long[] jArr, long j, Runnable runnable) {
+    public static /* synthetic */ void opex_lambda$showConnectAffiliateAlert$16(long[] jArr, long j, Runnable runnable) {
         jArr[0] = j;
         runnable.run();
     }
@@ -1298,12 +1298,12 @@ public static void H(org.telegram.ui.bots.ChannelAffiliateProgramsFragment p0, a
 
 
 public static void C(org.telegram.ui.ActionBar.BottomSheet p0, org.telegram.tgnet.tl.TL_payments.connectedBotStarRef p1, android.view.View p2) {
-        org.telegram.ui.bots.ChannelAffiliateProgramsFragment.lambda$showShareAffiliateAlert$30(p0, p1, p2);
+        org.telegram.ui.bots.ChannelAffiliateProgramsFragment.opex_lambda$showShareAffiliateAlert$30(p0, p1, p2);
     }
 
 
-    public static /* synthetic */ void lambda$showShareAffiliateAlert$30(BottomSheet bottomSheet, TL_payments.connectedBotStarRef connectedbotstarref, View view) {
-        bottomSheet.lambda$new$0();
+    public static /* synthetic */ void opex_lambda$showShareAffiliateAlert$30(BottomSheet bottomSheet, TL_payments.connectedBotStarRef connectedbotstarref, View view) {
+        bottomSheet.opex_lambda$new$0();
         BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
         if (safeLastFragment != null) {
             safeLastFragment.presentFragment(ProfileActivity.of(connectedbotstarref.bot_id));
@@ -1312,14 +1312,14 @@ public static void C(org.telegram.ui.ActionBar.BottomSheet p0, org.telegram.tgne
 
 
 public static void W(long[] p0, int p1, org.telegram.ui.Components.BackupImageView p2, org.telegram.ui.Components.BackupImageView p3, android.widget.TextView p4) {
-        org.telegram.ui.bots.ChannelAffiliateProgramsFragment.lambda$showConnectAffiliateAlert$15(p0, p1, p2, p3, p4);
+        org.telegram.ui.bots.ChannelAffiliateProgramsFragment.opex_lambda$showConnectAffiliateAlert$15(p0, p1, p2, p3, p4);
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$showConnectAffiliateAlert$15(long[] jArr, int i, BackupImageView backupImageView, BackupImageView backupImageView2, TextView textView) {
+    public static /* synthetic */ void opex_lambda$showConnectAffiliateAlert$15(long[] jArr, int i, BackupImageView backupImageView, BackupImageView backupImageView2, TextView textView) {
         if (jArr[0] >= 0) {
             TLRPC.User user = MessagesController.getInstance(i).getUser(Long.valueOf(jArr[0]));
             AvatarDrawable avatarDrawable = new AvatarDrawable();

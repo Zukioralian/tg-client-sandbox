@@ -1754,11 +1754,11 @@ public static void d(org.telegram.ui.Stories.recorder.CaptionContainerView p0, a
 
 
 public static void b(org.telegram.ui.Stories.recorder.CaptionContainerView p0, android.animation.ValueAnimator p1) {
-        p0.lambda$updateShowKeyboard$3(p1);
+        p0.opex_lambda$updateShowKeyboard$3(p1);
     }
 
 
-    public /* synthetic */ void lambda$updateShowKeyboard$3(ValueAnimator valueAnimator) {
+    public /* synthetic */ void opex_lambda$updateShowKeyboard$3(ValueAnimator valueAnimator) {
         this.keyboardT = ((Float) valueAnimator.getAnimatedValue()).floatValue();
         this.editText.getEditText().setTranslationX(AndroidUtilities.lerp(getEditTextLeft() + AndroidUtilities.dp(-26.0f), AndroidUtilities.dp(2.0f), this.keyboardT));
         this.limitTextContainer.setTranslationX(AndroidUtilities.lerp(-AndroidUtilities.dp(8.0f), AndroidUtilities.dp(2.0f), this.keyboardT));
@@ -1776,11 +1776,11 @@ public static void b(org.telegram.ui.Stories.recorder.CaptionContainerView p0, a
 
 
 public static void a(org.telegram.ui.Stories.recorder.CaptionContainerView p0, android.view.View p1) {
-        p0.lambda$new$0(p1);
+        p0.opex_lambda$new$0(p1);
     }
 
 
-    public /* synthetic */ void lambda$new$0(View view) {
+    public /* synthetic */ void opex_lambda$new$0(View view) {
         done();
     }
 }

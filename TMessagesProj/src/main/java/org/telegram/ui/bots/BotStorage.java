@@ -608,16 +608,16 @@ public class BotStorage {
 
 
 
-    public static /* synthetic */ void lambda$showChooseStorage$3(boolean[] zArr, Utilities.Callback callback, String[] strArr, BottomSheet bottomSheet, View view) {
+    public static /* synthetic */ void opex_lambda$showChooseStorage$3(boolean[] zArr, Utilities.Callback callback, String[] strArr, BottomSheet bottomSheet, View view) {
         if (!zArr[0] && callback != null) {
             zArr[0] = true;
             callback.run(strArr[0]);
         }
-        bottomSheet.lambda$new$0();
+        bottomSheet.opex_lambda$new$0();
     }
 
 
-    public static /* synthetic */ void lambda$showChooseStorage$2(String[] strArr, StorageConfig storageConfig, ArrayList arrayList, ButtonWithCounterView buttonWithCounterView, View view) {
+    public static /* synthetic */ void opex_lambda$showChooseStorage$2(String[] strArr, StorageConfig storageConfig, ArrayList arrayList, ButtonWithCounterView buttonWithCounterView, View view) {
         strArr[0] = storageConfig.storage_id;
         int size = arrayList.size();
         int i = 0;

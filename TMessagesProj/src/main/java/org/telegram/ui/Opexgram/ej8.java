@@ -91,7 +91,7 @@ public final class ej8 implements uk8 {
 
     @Override // uk8
     public final boolean b(wb8 wb8Var, wb8 wb8Var2) {
-        boolean e;
+        boolean e = false;
         int i = 0;
         while (true) {
             int[] iArr = this.a;
@@ -107,8 +107,8 @@ public final class ej8 implements uk8 {
                             if (Double.doubleToLongBits(es6Var.k(wb8Var, j2)) != Double.doubleToLongBits(es6Var.k(wb8Var2, j2))) {
                                 break;
                             } else {
-                                continue;
                                 i += 3;
+                                continue;
                             }
                         }
                     case 1:
@@ -119,38 +119,38 @@ public final class ej8 implements uk8 {
                             if (Float.floatToIntBits(es6Var2.p(wb8Var, j2)) != Float.floatToIntBits(es6Var2.p(wb8Var2, j2))) {
                                 break;
                             } else {
-                                continue;
                                 i += 3;
+                                continue;
                             }
                         }
                     case 2:
                         if (j(wb8Var, wb8Var2, i) && hp8.f(wb8Var, j2) == hp8.f(wb8Var2, j2)) {
-                            continue;
                             i += 3;
+                            continue;
                         }
                         break;
                     case 3:
                         if (j(wb8Var, wb8Var2, i) && hp8.f(wb8Var, j2) == hp8.f(wb8Var2, j2)) {
-                            continue;
                             i += 3;
+                            continue;
                         }
                         break;
                     case 4:
                         if (j(wb8Var, wb8Var2, i) && hp8.e(wb8Var, j2) == hp8.e(wb8Var2, j2)) {
-                            continue;
                             i += 3;
+                            continue;
                         }
                         break;
                     case 5:
                         if (j(wb8Var, wb8Var2, i) && hp8.f(wb8Var, j2) == hp8.f(wb8Var2, j2)) {
-                            continue;
                             i += 3;
+                            continue;
                         }
                         break;
                     case 6:
                         if (j(wb8Var, wb8Var2, i) && hp8.e(wb8Var, j2) == hp8.e(wb8Var2, j2)) {
-                            continue;
                             i += 3;
+                            continue;
                         }
                         break;
                     case 7:
@@ -161,68 +161,68 @@ public final class ej8 implements uk8 {
                             if (es6Var3.x(wb8Var, j2) != es6Var3.x(wb8Var2, j2)) {
                                 break;
                             } else {
-                                continue;
                                 i += 3;
+                                continue;
                             }
                         }
                     case 8:
                         if (j(wb8Var, wb8Var2, i) && il8.e(hp8.g(wb8Var, j2), hp8.g(wb8Var2, j2))) {
-                            continue;
                             i += 3;
+                            continue;
                         }
                         break;
                     case 9:
                         if (j(wb8Var, wb8Var2, i) && il8.e(hp8.g(wb8Var, j2), hp8.g(wb8Var2, j2))) {
-                            continue;
                             i += 3;
+                            continue;
                         }
                         break;
                     case 10:
                         if (j(wb8Var, wb8Var2, i) && il8.e(hp8.g(wb8Var, j2), hp8.g(wb8Var2, j2))) {
-                            continue;
                             i += 3;
+                            continue;
                         }
                         break;
                     case 11:
                         if (j(wb8Var, wb8Var2, i) && hp8.e(wb8Var, j2) == hp8.e(wb8Var2, j2)) {
-                            continue;
                             i += 3;
+                            continue;
                         }
                         break;
                     case 12:
                         if (j(wb8Var, wb8Var2, i) && hp8.e(wb8Var, j2) == hp8.e(wb8Var2, j2)) {
-                            continue;
                             i += 3;
+                            continue;
                         }
                         break;
                     case 13:
                         if (j(wb8Var, wb8Var2, i) && hp8.e(wb8Var, j2) == hp8.e(wb8Var2, j2)) {
-                            continue;
                             i += 3;
+                            continue;
                         }
                         break;
                     case Maneuver.TYPE_ON_RAMP_SLIGHT_RIGHT /* 14 */:
                         if (j(wb8Var, wb8Var2, i) && hp8.f(wb8Var, j2) == hp8.f(wb8Var2, j2)) {
-                            continue;
                             i += 3;
+                            continue;
                         }
                         break;
                     case Maneuver.TYPE_ON_RAMP_NORMAL_LEFT /* 15 */:
                         if (j(wb8Var, wb8Var2, i) && hp8.e(wb8Var, j2) == hp8.e(wb8Var2, j2)) {
-                            continue;
                             i += 3;
+                            continue;
                         }
                         break;
                     case 16:
                         if (j(wb8Var, wb8Var2, i) && hp8.f(wb8Var, j2) == hp8.f(wb8Var2, j2)) {
-                            continue;
                             i += 3;
+                            continue;
                         }
                         break;
                     case Maneuver.TYPE_ON_RAMP_SHARP_LEFT /* 17 */:
                         if (j(wb8Var, wb8Var2, i) && il8.e(hp8.g(wb8Var, j2), hp8.g(wb8Var2, j2))) {
-                            continue;
                             i += 3;
+                            continue;
                         }
                         break;
                     case Maneuver.TYPE_ON_RAMP_SHARP_RIGHT /* 18 */:
@@ -282,8 +282,8 @@ public final class ej8 implements uk8 {
                     case 68:
                         long j3 = iArr[i + 2] & 1048575;
                         if (hp8.e(wb8Var, j3) == hp8.e(wb8Var2, j3) && il8.e(hp8.g(wb8Var, j2), hp8.g(wb8Var2, j2))) {
-                            continue;
                             i += 3;
+                            continue;
                         }
                         break;
                     default:
@@ -291,9 +291,13 @@ public final class ej8 implements uk8 {
                 }
                 if (e) {
                     i += 3;
+                } else {
+                    break;
                 }
             } else if (wb8Var.zzc.equals(wb8Var2.zzc)) {
                 return true;
+            } else {
+                break;
             }
         }
         return false;
@@ -2452,20 +2456,20 @@ public final class ej8 implements uk8 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final int o(Object obj, byte[] bArr, int i, int i2, int i3, j87 j87Var) {
-        int i4;
+        int i4 = 0;
         Unsafe unsafe;
         int[] iArr;
-        Object obj2;
+        Object obj2 = null;
         int i5;
         int q;
-        int i6;
-        int i7;
-        co8 co8Var;
-        j87 j87Var2;
-        int i8;
-        byte[] bArr2;
-        int i9;
-        int i10;
+        int i6 = 0;
+        int i7 = 0;
+        co8 co8Var = null;
+        j87 j87Var2 = null;
+        int i8 = 0;
+        byte[] bArr2 = null;
+        int i9 = 0;
+        int i10 = 0;
         int i11;
         int i12;
         byte[] bArr3;
@@ -2489,7 +2493,7 @@ public final class ej8 implements uk8 {
         int f;
         int i20;
         int i22;
-        int i23;
+        int i23 = 0;
         kh8 kh8Var;
         int i24;
         int i25;
@@ -2501,14 +2505,14 @@ public final class ej8 implements uk8 {
         int a2;
         int f2;
         int i29;
-        int i30;
+        int i30 = 0;
         int i31;
         int d;
         int f3;
         int f4;
-        int h;
-        uc8 uc8Var;
-        int i32;
+        int h = 0;
+        uc8 uc8Var = null;
+        int i32 = 0;
         int i33;
         q08 q08Var;
         int i34;

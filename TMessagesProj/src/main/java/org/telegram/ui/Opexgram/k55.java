@@ -51,6 +51,7 @@ public final class k55 implements xs1 {
     /* JADX WARN: Type inference failed for: r4v4 */
     @Override // xs1
     public final int read(ys1 ys1Var, zy4 zy4Var) {
+        try {
         int i;
         long j;
         int i2;
@@ -286,7 +287,9 @@ public final class k55 implements xs1 {
         in1Var2.d();
         sr4Var2.M(sr4Var2.a.length);
         return i3;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // xs1
     public final void seek(long j, long j2) {
@@ -318,6 +321,7 @@ public final class k55 implements xs1 {
 
     @Override // xs1
     public final boolean sniff(ys1 ys1Var) {
+        try {
         byte[] bArr = new byte[14];
         ys1Var.a(0, 14, bArr);
         if (442 != (((bArr[0] & 255) << 24) | ((bArr[1] & 255) << 16) | ((bArr[2] & 255) << 8) | (bArr[3] & 255)) || (bArr[4] & 196) != 68 || (bArr[6] & 4) != 4 || (bArr[8] & 4) != 4 || (bArr[9] & 1) != 1 || (bArr[12] & 3) != 3) {
@@ -326,7 +330,9 @@ public final class k55 implements xs1 {
         ys1Var.h(bArr[13] & 7);
         ys1Var.a(0, 3, bArr);
         return 1 == ((((bArr[0] & 255) << 16) | ((bArr[1] & 255) << 8)) | (bArr[2] & 255));
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // xs1
     public final void release() {

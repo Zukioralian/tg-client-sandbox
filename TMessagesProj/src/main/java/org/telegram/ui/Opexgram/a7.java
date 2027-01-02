@@ -35,7 +35,7 @@ public final /* synthetic */ class a7 implements Utilities.Callback {
                 AddressBarList.h((String) obj, (AddressBarList) obj2, z);
                 break;
             case 1:
-                ((ChatActivity) obj2).lambda$toggleIsAllChats$112(z, (View) obj);
+                ((ChatActivity) obj2).opex_lambda$toggleIsAllChats$112(z, (View) obj);
                 break;
             case 2:
                 we4 we4Var = (we4) obj2;
@@ -47,7 +47,7 @@ public final /* synthetic */ class a7 implements Utilities.Callback {
                 }
                 break;
             case 3:
-                PasscodeActivity.lambda$createView$5((View) obj2, z, (Boolean) obj);
+                PasscodeActivity.opex_lambda$createView$5((View) obj2, z, (Boolean) obj);
                 break;
             case 4:
                 PeerStoriesView.b0((PeerStoriesView) obj2, z, (Uri) obj);
@@ -64,7 +64,7 @@ public final /* synthetic */ class a7 implements Utilities.Callback {
             case 8:
                 throw new UnsupportedOperationException();
             default:
-                ((WebBrowserSettings) obj2).lambda$onClick$10(z, (String) obj);
+                ((WebBrowserSettings) obj2).opex_lambda$onClick$10(z, (String) obj);
                 break;
         }
     }

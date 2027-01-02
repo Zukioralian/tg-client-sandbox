@@ -19,10 +19,10 @@ public final /* synthetic */ class y16 implements n01 {
     public final void accept(Object obj) {
         switch (this.a) {
             case 0:
-                StarsController.lambda$buyGift$43(this.b, this.c, (kw) obj);
+                StarsController.opex_lambda$buyGift$43(this.b, this.c, (kw) obj);
                 break;
             default:
-                StarsController.lambda$buyGiveaway$56(this.b, this.c, (kw) obj);
+                StarsController.opex_lambda$buyGiveaway$56(this.b, this.c, (kw) obj);
                 break;
         }
     }

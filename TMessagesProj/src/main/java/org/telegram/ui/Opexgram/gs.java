@@ -31,6 +31,7 @@ public final class gs {
     }
 
     public static gs a(sr4 sr4Var) {
+        try {
         String str;
         int i;
         int i2;
@@ -111,5 +112,7 @@ public final class gs {
         } catch (ArrayIndexOutOfBoundsException e) {
             throw wr4.a("Error parsing AVC config", e);
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 }

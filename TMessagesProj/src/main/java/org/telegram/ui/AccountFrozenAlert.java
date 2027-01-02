@@ -146,11 +146,11 @@ public class AccountFrozenAlert {
 
 
 public static void d(org.telegram.ui.ActionBar.BottomSheet[] p0, android.view.View p1) {
-        org.telegram.ui.AccountFrozenAlert.lambda$show$2(p0, p1);
+        org.telegram.ui.AccountFrozenAlert.opex_lambda$show$2(p0, p1);
     }
 
 
-    public static /* synthetic */ void lambda$show$2(BottomSheet[] bottomSheetArr, View view) {
-        bottomSheetArr[0].lambda$new$0();
+    public static /* synthetic */ void opex_lambda$show$2(BottomSheet[] bottomSheetArr, View view) {
+        bottomSheetArr[0].opex_lambda$new$0();
     }
 }

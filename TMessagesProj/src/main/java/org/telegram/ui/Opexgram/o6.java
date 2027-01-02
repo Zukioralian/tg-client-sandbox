@@ -17,13 +17,13 @@ public final class o6 extends x2 {
     public final String d;
     public final String e;
     public final String f;
-    public final String h;
+    public String h;
     public final String l;
     public final String n;
     public final long p;
     public final String r;
     public final nt6 s;
-    public final JSONObject t;
+    public JSONObject t;
 
     public o6(String str, String str2, long j, String str3, String str4, String str5, String str6, String str7, String str8, long j2, String str9, nt6 nt6Var) {
         this.a = str;

@@ -272,7 +272,7 @@ public class CountrySelectBottomSheet extends BottomSheetWithRecyclerListView im
             adapter.update(true);
             checkUi_buttonCounter();
         });
-        
+
         searchContainer.addView(graySectionCell, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 32, Gravity.TOP));
         containerView.addView(searchContainer, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 40 + 144 + 32, Gravity.TOP));
 
@@ -547,11 +547,11 @@ public class CountrySelectBottomSheet extends BottomSheetWithRecyclerListView im
 
 
 public static void o0(org.telegram.ui.Components.poll.sheets.CountrySelectBottomSheet p0, android.util.Pair p1) {
-        p0.lambda$loadCountries$6(p1);
+        p0.opex_lambda$loadCountries$6(p1);
     }
 
 
-    public /* synthetic */ void lambda$loadCountries$6(Pair pair) {
+    public /* synthetic */ void opex_lambda$loadCountries$6(Pair pair) {
         this.countriesMap.putAll((Map) pair.first);
         this.countriesLetters.addAll((Collection) pair.second);
         this.countriesMap.forEach((letter, countries) -> this.countriesList.addAll(countries));

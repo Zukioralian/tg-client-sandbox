@@ -411,7 +411,7 @@ public class MessagePrivateSeenView extends FrameLayout {
     }
 
 
-        public /* synthetic */ void lambda$request$0(View view) {
+        public /* synthetic */ void opex_lambda$request$0(View view) {
         showSheet(getContext(), this.currentAccount, this.dialogId, false, this.dismiss, new j43(this, (byte) 11), this.resourcesProvider);
     }
 
@@ -422,17 +422,17 @@ public class MessagePrivateSeenView extends FrameLayout {
 
 
 public static void g(org.telegram.tgnet.TLRPC.TL_error p0, org.telegram.ui.Stories.recorder.ButtonWithCounterView p1, org.telegram.ui.ActionBar.BottomSheet p2, java.lang.Runnable p3) {
-        org.telegram.ui.Components.MessagePrivateSeenView.lambda$showSheet$3(p0, p1, p2, p3);
+        org.telegram.ui.Components.MessagePrivateSeenView.opex_lambda$showSheet$3(p0, p1, p2, p3);
     }
 
 
-    public static /* synthetic */ void lambda$showSheet$3(TLRPC.TL_error tL_error, ButtonWithCounterView buttonWithCounterView, BottomSheet bottomSheet, Runnable runnable) {
+    public static /* synthetic */ void opex_lambda$showSheet$3(TLRPC.TL_error tL_error, ButtonWithCounterView buttonWithCounterView, BottomSheet bottomSheet, Runnable runnable) {
         if (tL_error != null) {
             BulletinFactory.global().showForError(tL_error);
             return;
         }
         buttonWithCounterView.setLoading(false);
-        bottomSheet.lambda$new$0();
+        bottomSheet.opex_lambda$new$0();
         x93.t(R.string.PremiumLastSeenSet, BulletinFactory.global(), R.raw.chats_infotip);
         if (runnable != null) {
             runnable.run();
@@ -440,7 +440,7 @@ public static void g(org.telegram.tgnet.TLRPC.TL_error p0, org.telegram.ui.Stori
     }
 
 
-    public static /* synthetic */ void lambda$showSheet$6(Context context, Theme.ResourcesProvider resourcesProvider, ButtonWithCounterView buttonWithCounterView, BottomSheet bottomSheet, Runnable runnable, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public static /* synthetic */ void opex_lambda$showSheet$6(Context context, Theme.ResourcesProvider resourcesProvider, ButtonWithCounterView buttonWithCounterView, BottomSheet bottomSheet, Runnable runnable, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new dw(tL_error, context, resourcesProvider, buttonWithCounterView, bottomSheet, runnable, (byte) 12));
     }
 

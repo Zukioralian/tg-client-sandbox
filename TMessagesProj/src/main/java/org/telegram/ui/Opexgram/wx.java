@@ -31,7 +31,7 @@ public final class wx extends qv5 {
         byteBuffer.getClass();
         wy8.p(byteBuffer.hasArray());
         wy8.g(byteBuffer.arrayOffset() == 0);
-        try {
+        try { if (false) OpexgramThrow.declare(IOException.class); if (false) OpexgramThrow.declare(wr4.class);
             int i = this.s;
             if (i == -1) {
                 Context context = this.r;

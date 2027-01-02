@@ -82,40 +82,40 @@ public final /* synthetic */ class o20 implements Runnable {
                 BotWebViewContainer.WebViewProxy.c((BotWebViewContainer.WebViewProxy) obj5, (String) obj3, (byte[]) obj4, (String) obj2, (String) obj);
                 break;
             case 3:
-                ((CachedMediaLayout) obj5).lambda$checkMessageObjectForAudio$2((CacheModel.FileInfo) obj4, (TLRPC.TL_documentAttributeAudio) obj2, (String) obj3, (String) obj);
+                ((CachedMediaLayout) obj5).opex_lambda$checkMessageObjectForAudio$2((CacheModel.FileInfo) obj4, (TLRPC.TL_documentAttributeAudio) obj2, (String) obj3, (String) obj);
                 break;
             case 4:
                 CameraController.r((CameraController) obj5, (CameraSession) obj4, (Runnable) obj3, (SurfaceTexture) obj2, (Runnable) obj);
                 break;
             case 5:
-                ((ChangeUsernameActivity) obj5).lambda$checkUserName$3((String) obj3, (TLRPC.TL_error) obj4, (TLObject) obj, (TL_account.checkUsername) obj2);
+                ((ChangeUsernameActivity) obj5).opex_lambda$checkUserName$3((String) obj3, (TLRPC.TL_error) obj4, (TLObject) obj, (TL_account.checkUsername) obj2);
                 break;
             case 6:
-                ((ChannelColorActivity) obj5).lambda$buttonClick$6((boolean[]) obj3, (int[]) obj2, (int[]) obj, (TLRPC.TL_error) obj4);
+                ((ChannelColorActivity) obj5).opex_lambda$buttonClick$6((boolean[]) obj3, (int[]) obj2, (int[]) obj, (TLRPC.TL_error) obj4);
                 break;
             case 7:
-                ((ChannelCreateActivity) obj5).lambda$checkUserName$22((String) obj3, (TLRPC.TL_error) obj4, (TLObject) obj, (TLRPC.TL_channels_checkUsername) obj2);
+                ((ChannelCreateActivity) obj5).opex_lambda$checkUserName$22((String) obj3, (TLRPC.TL_error) obj4, (TLObject) obj, (TLRPC.TL_channels_checkUsername) obj2);
                 break;
             case 8:
-                ((ChatActivity) obj5).lambda$keepScrimPopupAboveKeyboard$285((View) obj4, (boolean[]) obj3, (ActionBarPopupWindow) obj2, (View) obj);
+                ((ChatActivity) obj5).opex_lambda$keepScrimPopupAboveKeyboard$285((View) obj4, (boolean[]) obj3, (ActionBarPopupWindow) obj2, (View) obj);
                 break;
             case 9:
-                ((ChatActivity) obj5).lambda$createMenu$313((boolean[]) obj4, (boolean[]) obj3, (ImageView) obj2, (ImageView) obj);
+                ((ChatActivity) obj5).opex_lambda$createMenu$313((boolean[]) obj4, (boolean[]) obj3, (ImageView) obj2, (ImageView) obj);
                 break;
             case 10:
-                ((ChatEditTypeActivity) obj5).lambda$checkUserName$22((String) obj3, (TLRPC.TL_error) obj4, (TLObject) obj, (TLRPC.TL_channels_checkUsername) obj2);
+                ((ChatEditTypeActivity) obj5).opex_lambda$checkUserName$22((String) obj3, (TLRPC.TL_error) obj4, (TLObject) obj, (TLRPC.TL_channels_checkUsername) obj2);
                 break;
             case 11:
-                ((ChatRightsEditActivity) obj5).lambda$initTransfer$19((TLRPC.TL_error) obj4, (TLRPC.InputCheckPasswordSRP) obj3, (TwoStepVerificationActivity) obj2, (TLRPC.TL_channels_editCreator) obj);
+                ((ChatRightsEditActivity) obj5).opex_lambda$initTransfer$19((TLRPC.TL_error) obj4, (TLRPC.InputCheckPasswordSRP) obj3, (TwoStepVerificationActivity) obj2, (TLRPC.TL_channels_editCreator) obj);
                 break;
             case 12:
-                ((ChatThemeController) obj5).lambda$requestNextChatThemes$15((TL_account.Tl_chatThemes) obj4, (ArrayList) obj3, (ArrayList) obj2, (ResultCallback) obj);
+                ((ChatThemeController) obj5).opex_lambda$requestNextChatThemes$15((TL_account.Tl_chatThemes) obj4, (ArrayList) obj3, (ArrayList) obj2, (ResultCallback) obj);
                 break;
             case PushListenerController.PUSH_TYPE_HUAWEI /* 13 */:
-                ((ContentPreviewViewer) obj5).lambda$getMyStickersRemote$16((TLRPC.TL_error) obj4, (TLObject) obj, (List) obj3, (TLRPC.TL_messages_getMyStickers) obj2);
+                ((ContentPreviewViewer) obj5).opex_lambda$getMyStickersRemote$16((TLRPC.TL_error) obj4, (TLObject) obj, (List) obj3, (TLRPC.TL_messages_getMyStickers) obj2);
                 break;
             case 14:
-                ((DialogsActivity) obj5).lambda$updateDialogsHint$50((TLObject) obj, (TLRPC.UserFull) obj3, (TL_account.TL_birthday) obj2, (TLRPC.TL_error) obj4);
+                ((DialogsActivity) obj5).opex_lambda$updateDialogsHint$50((TLObject) obj, (TLRPC.UserFull) obj3, (TL_account.TL_birthday) obj2, (TLRPC.TL_error) obj4);
                 break;
             case 15:
                 FactCheckController.q((FactCheckController) obj5, (TLObject) obj, (TLRPC.TL_getFactCheck) obj4, (ArrayList) obj3, (HashMap) obj2);
@@ -143,28 +143,28 @@ public final /* synthetic */ class o20 implements Runnable {
                 GramWalletTonConnect.M0((GramWalletTonConnect) obj5, (JSONObject) obj4, (Utilities.Callback) obj2, (String) obj3, (GramWalletTonConnect.Pending) obj);
                 break;
             case 22:
-                ((GroupCallActivity) obj5).lambda$openShareConferenceLink$80((AlertDialog) obj3, (TLObject) obj, (TL_phone.exportGroupCallInvite) obj2, (TLRPC.TL_error) obj4);
+                ((GroupCallActivity) obj5).opex_lambda$openShareConferenceLink$80((AlertDialog) obj3, (TLObject) obj, (TL_phone.exportGroupCallInvite) obj2, (TLRPC.TL_error) obj4);
                 break;
             case 23:
-                ((GroupCallActivity) obj5).lambda$new$18((ArrayList) obj4, (ArrayList) obj2, (ArrayList) obj, (String) obj3);
+                ((GroupCallActivity) obj5).opex_lambda$new$18((ArrayList) obj4, (ArrayList) obj2, (ArrayList) obj, (String) obj3);
                 break;
             case 24:
-                ((LaunchActivity) obj5).lambda$runLinkRequest$106((Runnable) obj3, (TLObject) obj, (TLRPC.TL_wallPaper) obj2, (TLRPC.TL_error) obj4);
+                ((LaunchActivity) obj5).opex_lambda$runLinkRequest$106((Runnable) obj3, (TLObject) obj, (TLRPC.TL_wallPaper) obj2, (TLRPC.TL_error) obj4);
                 break;
             case 25:
-                ((LaunchActivity) obj5).lambda$processAttachMenuBot$132((DialogsActivity) obj4, (BaseFragment) obj2, (TLRPC.User) obj, (String) obj3);
+                ((LaunchActivity) obj5).opex_lambda$processAttachMenuBot$132((DialogsActivity) obj4, (BaseFragment) obj2, (TLRPC.User) obj, (String) obj3);
                 break;
             case 26:
-                ((LaunchActivity) obj5).lambda$handleIntent$13((TLObject) obj, (TLRPC.TL_messages_requestUrlAuth) obj2, (String) obj3, (TLRPC.TL_error) obj4);
+                ((LaunchActivity) obj5).opex_lambda$handleIntent$13((TLObject) obj, (TLRPC.TL_messages_requestUrlAuth) obj2, (String) obj3, (TLRPC.TL_error) obj4);
                 break;
             case 27:
-                ((LaunchActivity) obj5).lambda$runLinkRequest$109((TLObject) obj, (AlertDialog) obj3, (Runnable) obj2, (TLRPC.TL_error) obj4);
+                ((LaunchActivity) obj5).opex_lambda$runLinkRequest$109((TLObject) obj, (AlertDialog) obj3, (Runnable) obj2, (TLRPC.TL_error) obj4);
                 break;
             case 28:
-                ((LinkManager) obj5).lambda$handleInvoiceSlug$16((TLRPC.TL_error) obj4, (TLObject) obj, (TLRPC.TL_inputInvoiceSlug) obj2, (String) obj3);
+                ((LinkManager) obj5).opex_lambda$handleInvoiceSlug$16((TLRPC.TL_error) obj4, (TLObject) obj, (TLRPC.TL_inputInvoiceSlug) obj2, (String) obj3);
                 break;
             default:
-                ((LoginActivity) obj5).lambda$tryResetAccount$32((TLRPC.TL_error) obj4, (String) obj3, (String) obj2, (String) obj);
+                ((LoginActivity) obj5).opex_lambda$tryResetAccount$32((TLRPC.TL_error) obj4, (String) obj3, (String) obj2, (String) obj);
                 break;
         }
     }

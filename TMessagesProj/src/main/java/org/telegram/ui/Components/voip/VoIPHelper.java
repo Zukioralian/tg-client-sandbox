@@ -840,46 +840,46 @@ public class VoIPHelper {
 
 
 public static void w(org.telegram.ui.ActionBar.AlertDialog p0, int p1) {
-        org.telegram.ui.Components.voip.VoIPHelper.lambda$showRateAlert$13(p0, p1);
+        org.telegram.ui.Components.voip.VoIPHelper.opex_lambda$showRateAlert$13(p0, p1);
     }
 
 
-    public static /* synthetic */ void lambda$showRateAlert$13(AlertDialog alertDialog, int i) {
+    public static /* synthetic */ void opex_lambda$showRateAlert$13(AlertDialog alertDialog, int i) {
     }
 
 
-    public static /* synthetic */ void lambda$sendCallRating$10(int i, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public static /* synthetic */ void opex_lambda$sendCallRating$10(int i, TLObject tLObject, TLRPC.TL_error tL_error) {
         if (tLObject instanceof TLRPC.TL_updates) {
-            MessagesController.getInstance(i).lambda$processUpdates$396((TLRPC.TL_updates) tLObject, false);
+            MessagesController.getInstance(i).opex_lambda$processUpdates$396((TLRPC.TL_updates) tLObject, false);
         }
     }
 
 
 public static void n(android.app.Activity p0, int p1, org.telegram.tgnet.TLRPC.InputGroupCall p2, boolean p3, org.telegram.tgnet.TLRPC.GroupCall p4, java.util.HashSet p5) {
-        org.telegram.ui.Components.voip.VoIPHelper.lambda$joinConference$4(p0, p1, p2, p3, p4, p5);
+        org.telegram.ui.Components.voip.VoIPHelper.opex_lambda$joinConference$4(p0, p1, p2, p3, p4, p5);
     }
 
 
-    public static /* synthetic */ void lambda$joinConference$4(Activity activity, int i, TLRPC.InputGroupCall inputGroupCall, boolean z, TLRPC.GroupCall groupCall, HashSet hashSet) {
+    public static /* synthetic */ void opex_lambda$joinConference$4(Activity activity, int i, TLRPC.InputGroupCall inputGroupCall, boolean z, TLRPC.GroupCall groupCall, HashSet hashSet) {
         lastCallTime = 0L;
         joinConference(activity, i, inputGroupCall, z, groupCall, hashSet);
     }
 
 
 public static void p(org.telegram.tgnet.TLRPC.Chat p0, org.telegram.tgnet.TLRPC.InputPeer p1, org.telegram.ui.ActionBar.BaseFragment p2, org.telegram.messenger.AccountInstance p3, boolean p4) {
-        org.telegram.ui.Components.voip.VoIPHelper.lambda$showGroupCallAlert$22(p0, p1, p2, p3, p4);
+        org.telegram.ui.Components.voip.VoIPHelper.opex_lambda$showGroupCallAlert$22(p0, p1, p2, p3, p4);
     }
 
 
 public static void r(android.content.Context p0, java.io.File p1, org.telegram.ui.ActionBar.AlertDialog p2, int p3) {
-        org.telegram.ui.Components.voip.VoIPHelper.lambda$showRateAlert$15(p0, p1, p2, p3);
+        org.telegram.ui.Components.voip.VoIPHelper.opex_lambda$showRateAlert$15(p0, p1, p2, p3);
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$showRateAlert$15(Context context, File file, AlertDialog alertDialog, int i) {
+    public static /* synthetic */ void opex_lambda$showRateAlert$15(Context context, File file, AlertDialog alertDialog, int i) {
         Intent intent = new Intent(context, (Class<?>) LaunchActivity.class);
         intent.setAction("android.intent.action.SEND");
         intent.putExtra("android.intent.extra.STREAM", Uri.fromFile(file));
@@ -890,7 +890,7 @@ public static void r(android.content.Context p0, java.io.File p1, org.telegram.u
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$showGroupCallAlert$22(TLRPC.Chat chat, TLRPC.InputPeer inputPeer, BaseFragment baseFragment, AccountInstance accountInstance, boolean z) {
+    public static /* synthetic */ void opex_lambda$showGroupCallAlert$22(TLRPC.Chat chat, TLRPC.InputPeer inputPeer, BaseFragment baseFragment, AccountInstance accountInstance, boolean z) {
         startCall(chat, inputPeer, null, true, baseFragment.getParentActivity(), baseFragment, accountInstance);
     }
 }

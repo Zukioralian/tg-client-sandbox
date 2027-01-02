@@ -44,7 +44,7 @@ public class a {
             ba3 ba3Var = new ba3(rf3Var);
             this.d.put(rf3Var, ba3Var);
             rf3Var.c = ba3Var;
-            try {
+            try { if (false) OpexgramThrow.declare(RemoteException.class);
                 mediaSessionCompat$Token.a().l(ba3Var);
                 rf3Var.e(13, null, null);
             } catch (RemoteException e) {
@@ -58,7 +58,7 @@ public class a {
         this.a.unregisterCallback(rf3Var.a);
         synchronized (this.b) {
             if (this.e.a() != null) {
-                try {
+                try { if (false) OpexgramThrow.declare(RemoteException.class);
                     ba3 ba3Var = (ba3) this.d.remove(rf3Var);
                     if (ba3Var != null) {
                         rf3Var.c = null;

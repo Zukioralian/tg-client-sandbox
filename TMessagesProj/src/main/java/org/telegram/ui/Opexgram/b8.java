@@ -47,16 +47,16 @@ public final /* synthetic */ class b8 implements DialogInterface.OnDismissListen
         Object obj = this.b;
         switch (b) {
             case 0:
-                ((AlertDialog) obj).lambda$showCancelAlert$13(dialogInterface);
+                ((AlertDialog) obj).opex_lambda$showCancelAlert$13(dialogInterface);
                 break;
             case 1:
                 BotWebViewContainer.k((Runnable[]) obj, dialogInterface);
                 break;
             case 2:
-                ((ChannelCreateActivity) obj).lambda$createView$7(dialogInterface);
+                ((ChannelCreateActivity) obj).opex_lambda$createView$7(dialogInterface);
                 break;
             case 3:
-                ChatActivity.lambda$openClickableLink$437((ChatMessageCell) obj, dialogInterface);
+                ChatActivity.opex_lambda$openClickableLink$437((ChatMessageCell) obj, dialogInterface);
                 break;
             case 4:
                 ChatAttachAlert.j1((ChatAttachAlert) obj, dialogInterface);
@@ -71,13 +71,13 @@ public final /* synthetic */ class b8 implements DialogInterface.OnDismissListen
                 ChatAttachAlertRichLayout.B((ChatAttachAlertRichLayout) obj, dialogInterface);
                 break;
             case 8:
-                ((ChatEditActivity) obj).lambda$openSetPhotoAlert$56(dialogInterface);
+                ((ChatEditActivity) obj).opex_lambda$openSetPhotoAlert$56(dialogInterface);
                 break;
             case 9:
                 ((yp0) obj).e();
                 break;
             case 10:
-                ((ExternalActionActivity) obj).lambda$handleIntent$4(dialogInterface);
+                ((ExternalActionActivity) obj).opex_lambda$handleIntent$4(dialogInterface);
                 break;
             case 11:
                 FragmentContextView.c((FragmentContextView) obj, dialogInterface);
@@ -86,13 +86,13 @@ public final /* synthetic */ class b8 implements DialogInterface.OnDismissListen
                 GiftSheet.y0((GiftSheet) obj, dialogInterface);
                 break;
             case PushListenerController.PUSH_TYPE_HUAWEI /* 13 */:
-                ((GroupCreateFinalActivity) obj).lambda$createView$3(dialogInterface);
+                ((GroupCreateFinalActivity) obj).opex_lambda$createView$3(dialogInterface);
                 break;
             case 14:
                 LimitReachedBottomSheet.D0((LimitReachedBottomSheet) obj, dialogInterface);
                 break;
             case 15:
-                ((LoginActivity.LoginActivityRegisterView) obj).lambda$new$6(dialogInterface);
+                ((LoginActivity.LoginActivityRegisterView) obj).opex_lambda$new$6(dialogInterface);
                 break;
             case 16:
                 MemberRequestsDelegate.e((MemberRequestsDelegate) obj, dialogInterface);
@@ -106,25 +106,25 @@ public final /* synthetic */ class b8 implements DialogInterface.OnDismissListen
                 ((BottomSheet) obj).dismiss();
                 break;
             case 19:
-                ((PhotoViewer) obj).lambda$showAlertDialog$108(dialogInterface);
+                ((PhotoViewer) obj).opex_lambda$showAlertDialog$108(dialogInterface);
                 break;
             case 20:
                 PremiumPreviewBottomSheet.o0((PremiumPreviewBottomSheet) obj, dialogInterface);
                 break;
             case 21:
-                ((PrivacyControlActivity) obj).lambda$createView$5(dialogInterface);
+                ((PrivacyControlActivity) obj).opex_lambda$createView$5(dialogInterface);
                 break;
             case 22:
-                ((ProfileActivity) obj).lambda$onWriteButtonClick$64(dialogInterface);
+                ((ProfileActivity) obj).opex_lambda$onWriteButtonClick$64(dialogInterface);
                 break;
             case 23:
                 RichEditor.m((RichEditor) obj, dialogInterface);
                 break;
             case 24:
-                ((SelectAnimatedEmojiDialog) obj).lambda$onRecentLongClick$6(dialogInterface);
+                ((SelectAnimatedEmojiDialog) obj).opex_lambda$onRecentLongClick$6(dialogInterface);
                 break;
             case 25:
-                ((ShareActivity) obj).lambda$onCreate$0(dialogInterface);
+                ((ShareActivity) obj).opex_lambda$onCreate$0(dialogInterface);
                 break;
             case 26:
                 StickersAlert.h1((StickersAlert) obj, dialogInterface);
@@ -133,10 +133,10 @@ public final /* synthetic */ class b8 implements DialogInterface.OnDismissListen
                 StoryViewer.k((StoryViewer) obj, dialogInterface);
                 break;
             case 28:
-                ((ThemeActivity) obj).lambda$didReceivedNotification$1(dialogInterface);
+                ((ThemeActivity) obj).opex_lambda$didReceivedNotification$1(dialogInterface);
                 break;
             default:
-                ((TwoStepVerificationActivity) obj).lambda$resetPassword$11(dialogInterface);
+                ((TwoStepVerificationActivity) obj).opex_lambda$resetPassword$11(dialogInterface);
                 break;
         }
     }

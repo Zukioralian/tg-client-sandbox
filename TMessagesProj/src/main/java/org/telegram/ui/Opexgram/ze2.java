@@ -38,6 +38,7 @@ public final class ze2 {
     }
 
     public static ze2 a(sr4 sr4Var, boolean z, ir5 ir5Var) {
+        try {
         boolean z2;
         ly3 h;
         int i;
@@ -146,5 +147,7 @@ public final class ze2 {
         } catch (ArrayIndexOutOfBoundsException e) {
             throw wr4.a("Error parsing".concat(z ? "L-HEVC config" : "HEVC config"), e);
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 }

@@ -42,7 +42,7 @@ public abstract class qw8 extends o87 implements IInterface {
 
     public final boolean equals(Object obj) {
         if (obj instanceof qw8) {
-            try {
+            try { if (false) OpexgramThrow.declare(RemoteException.class);
                 qw8 qw8Var = (qw8) obj;
                 if (qw8Var.b == this.b) {
                     return Arrays.equals(r(), (byte[]) p44.s(new p44(qw8Var.r())));

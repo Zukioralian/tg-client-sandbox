@@ -647,7 +647,7 @@ public class RenderView extends TextureView {
     protected void selectBrush(Brush brush) {}
 
 
-        public /* synthetic */ void lambda$performInContext$3(Runnable runnable) {
+        public /* synthetic */ void opex_lambda$performInContext$3(Runnable runnable) {
         CanvasInternal canvasInternal = this.internal;
         if (canvasInternal == null || !canvasInternal.initialized) {
             return;

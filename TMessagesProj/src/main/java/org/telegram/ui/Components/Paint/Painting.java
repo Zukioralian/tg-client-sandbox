@@ -1270,16 +1270,16 @@ public class Painting {
 
 
 public static void j(org.telegram.ui.Components.Paint.Painting p0) {
-        p0.lambda$clearShape$10();
+        p0.opex_lambda$clearShape$10();
     }
 
 
 public static void m(org.telegram.ui.Components.Paint.Painting p0, org.telegram.ui.Components.Paint.Path p1, int p2, boolean p3, java.lang.Runnable p4) {
-        p0.lambda$commitPath$8(p1, p2, p3, p4);
+        p0.opex_lambda$commitPath$8(p1, p2, p3, p4);
     }
 
 
-    public /* synthetic */ void lambda$clearShape$10() {
+    public /* synthetic */ void opex_lambda$clearShape$10() {
         this.activeShape = null;
         PaintingDelegate paintingDelegate = this.delegate;
         if (paintingDelegate != null) {
@@ -1288,7 +1288,7 @@ public static void m(org.telegram.ui.Components.Paint.Painting p0, org.telegram.
     }
 
 
-    public /* synthetic */ void lambda$commitPath$8(Path path, int i, boolean z, Runnable runnable) {
+    public /* synthetic */ void opex_lambda$commitPath$8(Path path, int i, boolean z, Runnable runnable) {
         commitPathInternal(path, i, z ? this.activeStrokeBounds : null);
         if (z) {
             this.activeStrokeBounds = null;
@@ -1299,24 +1299,24 @@ public static void m(org.telegram.ui.Components.Paint.Painting p0, org.telegram.
     }
 
 
-        public /* synthetic */ void lambda$registerDoubleUndo$12(Slice slice, Slice slice2, boolean z) {
-        lambda$registerUndo$11(slice);
-        lambda$registerUndo$11(slice2);
+        public /* synthetic */ void opex_lambda$registerDoubleUndo$12(Slice slice, Slice slice2, boolean z) {
+        opex_lambda$registerUndo$11(slice);
+        opex_lambda$registerUndo$11(slice2);
         this.hasBlur = z;
     }
 
 
-        public void lambda$registerUndo$11(Slice slice) {
+        public void opex_lambda$registerUndo$11(Slice slice) {
         this.renderView.performInContext(new er4(this, slice, (byte) 0));
     }
 
 
 public static void i(org.telegram.ui.Components.Paint.Painting p0, org.telegram.ui.Components.Paint.Path p1, boolean p2, boolean p3, java.lang.Runnable p4) {
-        p0.lambda$paintStroke$6(p1, p2, p3, p4);
+        p0.opex_lambda$paintStroke$6(p1, p2, p3, p4);
     }
 
 
-    public /* synthetic */ void lambda$paintStroke$6(Path path, boolean z, boolean z2, Runnable runnable) {
+    public /* synthetic */ void opex_lambda$paintStroke$6(Path path, boolean z, boolean z2, Runnable runnable) {
         paintStrokeInternal(path, z, z2);
         if (runnable != null) {
             runnable.run();
@@ -1325,11 +1325,11 @@ public static void i(org.telegram.ui.Components.Paint.Painting p0, org.telegram.
 
 
 public static void f(org.telegram.ui.Components.Paint.Painting p0, org.telegram.ui.Components.Paint.Shape p1, java.lang.Runnable p2) {
-        p0.lambda$paintShape$5(p1, p2);
+        p0.opex_lambda$paintShape$5(p1, p2);
     }
 
 
-    public /* synthetic */ void lambda$paintShape$5(Shape shape, Runnable runnable) {
+    public /* synthetic */ void opex_lambda$paintShape$5(Shape shape, Runnable runnable) {
         this.activeShape = shape;
         RectF rectF = this.activeStrokeBounds;
         if (rectF == null) {

@@ -17,10 +17,10 @@ public final /* synthetic */ class i5 implements AlertDialog.OnButtonClickListen
         ActionIntroActivity actionIntroActivity = this.b;
         switch (b) {
             case 0:
-                actionIntroActivity.lambda$onRequestPermissionsResultFragment$6(alertDialog, i);
+                actionIntroActivity.opex_lambda$onRequestPermissionsResultFragment$6(alertDialog, i);
                 break;
             default:
-                actionIntroActivity.lambda$createView$1(alertDialog, i);
+                actionIntroActivity.opex_lambda$createView$1(alertDialog, i);
                 break;
         }
     }

@@ -79,7 +79,7 @@ public final /* synthetic */ class v implements AlertDialog.OnButtonClickListene
 
     @Override // org.telegram.messenger.broadcast.BroadcastController.Cancellable
     public final void cancel() {
-        ((BroadcastListenerSession) this.b).lambda$schedule$3((v20) this.c);
+        ((BroadcastListenerSession) this.b).opex_lambda$schedule$3((v20) this.c);
     }
 
     public final void didEnterPassword(TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP) {
@@ -122,7 +122,7 @@ public final /* synthetic */ class v implements AlertDialog.OnButtonClickListene
 
     @Override // org.telegram.messenger.broadcast.BroadcastController.PartCallback
     public final void onAnswer(BroadcastController.PartAnswer partAnswer) {
-        BroadcastListenerSession.lambda$loadPart$4((BroadcastController.PartRequest) this.b, (BroadcastController.PartCallback) this.c, partAnswer);
+        BroadcastListenerSession.opex_lambda$loadPart$4((BroadcastController.PartRequest) this.b, (BroadcastController.PartCallback) this.c, partAnswer);
     }
 
     public final void onClick(AlertDialog alertDialog, int i) {
@@ -207,10 +207,10 @@ public final /* synthetic */ class v implements AlertDialog.OnButtonClickListene
         Object obj2 = this.b;
         switch (b) {
             case 23:
-                ((BroadcastNetwork) obj2).lambda$requestLiveEdge$2((BroadcastController.LiveEdgeCallback) obj, tLObject, tL_error, j);
+                ((BroadcastNetwork) obj2).opex_lambda$requestLiveEdge$2((BroadcastController.LiveEdgeCallback) obj, tLObject, tL_error, j);
                 break;
             default:
-                ((BroadcastNetwork) obj2).lambda$loadPart$4((BroadcastController.PartCallback) obj, tLObject, tL_error, j);
+                ((BroadcastNetwork) obj2).opex_lambda$loadPart$4((BroadcastController.PartCallback) obj, tLObject, tL_error, j);
                 break;
         }
     }

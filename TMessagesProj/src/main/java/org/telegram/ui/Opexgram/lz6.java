@@ -69,11 +69,11 @@ public final class lz6 implements wa6 {
         boolean z;
         long j;
         boolean z2;
-        boolean z3;
+        boolean z3 = false;
         m61 m61Var;
         long j2;
-        long j3;
-        gb5 gb5Var;
+        long j3 = 0L;
+        gb5 gb5Var = null;
         Rect rect;
         sr4 sr4Var = this.a;
         sr4Var.L(i + i2, bArr);

@@ -20,10 +20,10 @@ public final /* synthetic */ class h40 implements DialogInterface.OnCancelListen
         int i = this.b;
         switch (b) {
             case 0:
-                Browser.lambda$openUrl$2(i, dialogInterface);
+                Browser.opex_lambda$openUrl$2(i, dialogInterface);
                 break;
             default:
-                LanguageSelectActivity.lambda$createView$2(i, dialogInterface);
+                LanguageSelectActivity.opex_lambda$createView$2(i, dialogInterface);
                 break;
         }
     }

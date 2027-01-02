@@ -606,7 +606,7 @@ public class OpeningHoursActivity extends BaseFragment implements NotificationCe
         }
     }
 
-    private /* synthetic */ void lambda$onClick$5(UItem item) {
+    private /* synthetic */ void opex_lambda$onClick$5(UItem item) {
         adaptPrevDay(item.id);
     }
 
@@ -643,17 +643,17 @@ public class OpeningHoursActivity extends BaseFragment implements NotificationCe
 
 
 public static void f(org.telegram.ui.Business.OpeningHoursActivity p0) {
-        p0.lambda$onClick$4();
+        p0.opex_lambda$onClick$4();
     }
 
 
-    public /* synthetic */ void lambda$onClick$4() {
+    public /* synthetic */ void opex_lambda$onClick$4() {
         this.listView.adapter.update(true);
         checkDone(true);
     }
 
 
-        public /* synthetic */ void lambda$processDone$2(TLObject tLObject, TLRPC.TL_error tL_error) {
+        public /* synthetic */ void opex_lambda$processDone$2(TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new b04((BaseFragment) this, tL_error, tLObject, (byte) 11));
     }
 
@@ -664,7 +664,7 @@ public static void h(org.telegram.ui.Business.OpeningHoursActivity p0, java.util
 
 
 public static void j(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL_error p1, org.telegram.ui.Business.OpeningHoursActivity p2) {
-        p2.lambda$processDone$1(p1, p0);
+        p2.opex_lambda$processDone$1(p1, p0);
     }
 
 
@@ -673,7 +673,7 @@ public static void e(org.telegram.ui.Business.OpeningHoursActivity p0, org.teleg
     }
 
 
-    public /* synthetic */ void lambda$processDone$1(TLRPC.TL_error tL_error, TLObject tLObject) {
+    public /* synthetic */ void opex_lambda$processDone$1(TLRPC.TL_error tL_error, TLObject tLObject) {
         if (tL_error != null) {
             this.doneButton.setLoading(false, true);
             BulletinFactory.showError(tL_error);
@@ -695,6 +695,6 @@ public static void e(org.telegram.ui.Business.OpeningHoursActivity p0, org.teleg
 
 
 public static void g(org.telegram.ui.Business.OpeningHoursActivity p0, org.telegram.ui.Components.UItem p1) {
-        p0.lambda$onClick$5(p1);
+        p0.opex_lambda$onClick$5(p1);
     }
 }

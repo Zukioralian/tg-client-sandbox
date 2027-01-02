@@ -73,7 +73,7 @@ public final /* synthetic */ class p20 implements Runnable {
         Object obj7 = this.c;
         switch (b) {
             case 0:
-                ((BotWebViewContainer) obj7).lambda$onEventReceived$35((int[]) obj5, (File) obj6, (AlertDialog) obj4, (String) obj3, (String) obj2, (String) obj);
+                ((BotWebViewContainer) obj7).opex_lambda$onEventReceived$35((int[]) obj5, (File) obj6, (AlertDialog) obj4, (String) obj3, (String) obj2, (String) obj);
                 break;
             case 1:
                 ChatActivity.X2((ChatActivity) obj7, (ItemOptions) obj5, (MessageObject) obj6, (ChatMessageCell) obj4, (String) obj3, (TLRPC.TL_messageEntityFormattedDate) obj2, (ScrimOptions) obj);
@@ -82,10 +82,10 @@ public final /* synthetic */ class p20 implements Runnable {
                 ChatActivity.q9((ChatActivity) obj7, (TLRPC.TL_error) obj5, (TLObject) obj6, (TLObject) obj4, (Utilities.Callback2) obj2, (String) obj3, (Browser.Progress) obj);
                 break;
             case 3:
-                ((GramWalletTonConnect) obj7).lambda$approveSessionOnUIThread$27((GramWallet.SecretPhrase) obj5, (TL_wallet.tonConnectSession) obj6, (String) obj3, (byte[]) obj4, (GramWalletTonConnect.ConnectRequest) obj2, (w92) obj);
+                ((GramWalletTonConnect) obj7).opex_lambda$approveSessionOnUIThread$27((GramWallet.SecretPhrase) obj5, (TL_wallet.tonConnectSession) obj6, (String) obj3, (byte[]) obj4, (GramWalletTonConnect.ConnectRequest) obj2, (w92) obj);
                 break;
             case 4:
-                ((GramWalletTonConnect) obj7).lambda$disconnectSessionOnUIThread$13((GramWallet.SecretPhrase) obj5, (TL_wallet.tonConnectSession) obj6, (String) obj3, (byte[]) obj4, (TL_wallet.tonConnectNextEventId) obj2, (Utilities.Callback) obj);
+                ((GramWalletTonConnect) obj7).opex_lambda$disconnectSessionOnUIThread$13((GramWallet.SecretPhrase) obj5, (TL_wallet.tonConnectSession) obj6, (String) obj3, (byte[]) obj4, (TL_wallet.tonConnectNextEventId) obj2, (Utilities.Callback) obj);
                 break;
             case 5:
                 TLRPC.TL_error tLRPC$TL_error = (TLRPC.TL_error) obj5;
@@ -114,13 +114,13 @@ public final /* synthetic */ class p20 implements Runnable {
                 StarsController.N0((StarsController) obj7, (boolean[]) obj5, (String) obj3, (TLRPC.ChatInvite) obj6, (boolean[]) obj4, (Utilities.Callback2) obj2, (Utilities.Callback) obj);
                 break;
             case 12:
-                ((StarsController) obj7).lambda$buyGift$48((List) obj5, (Utilities.Callback2) obj6, (TLRPC.TL_inputStorePaymentStarsGift) obj4, (TL_stars.TL_starsGiftOption) obj3, (kw) obj2, (Activity) obj);
+                ((StarsController) obj7).opex_lambda$buyGift$48((List) obj5, (Utilities.Callback2) obj6, (TLRPC.TL_inputStorePaymentStarsGift) obj4, (TL_stars.TL_starsGiftOption) obj3, (kw) obj2, (Activity) obj);
                 break;
             case 13:
                 StarsController.o1((StarsController) obj7, (TLObject) obj5, (MessageObject) obj6, (TLRPC.InputInvoice) obj4, (Utilities.Callback) obj3, (BulletinFactory) obj2, (TLRPC.TL_error) obj);
                 break;
             default:
-                ((StarsReactionsSheet) obj7).lambda$animate3dIcon$14((LiveCommentsView.LiveCommentView[]) obj6, (int[]) obj5, (RectF) obj4, (View) obj3, (ReactionsLayoutInBubble) obj2, (ReactionsLayoutInBubble.ReactionButton) obj);
+                ((StarsReactionsSheet) obj7).opex_lambda$animate3dIcon$14((LiveCommentsView.LiveCommentView[]) obj6, (int[]) obj5, (RectF) obj4, (View) obj3, (ReactionsLayoutInBubble) obj2, (ReactionsLayoutInBubble.ReactionButton) obj);
                 break;
         }
     }

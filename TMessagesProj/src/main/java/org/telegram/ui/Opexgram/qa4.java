@@ -30,6 +30,7 @@ public abstract class qa4 {
     }
 
     public static JSONObject a() {
+        try {
         String a2;
         boolean z;
         uf4.e();
@@ -106,9 +107,12 @@ public abstract class qa4 {
         jSONObject2.put(a4, b(hashMap, true));
         jSONObject.put("prefs", jSONObject2);
         return jSONObject;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public static JSONObject b(Map map, boolean z) {
+        try {
         JSONObject jSONObject = new JSONObject();
         JSONObject jSONObject2 = new JSONObject();
         JSONObject jSONObject3 = new JSONObject();
@@ -148,7 +152,9 @@ public abstract class qa4 {
         jSONObject7.put("string", jSONObject5);
         jSONObject7.put("set", jSONObject6);
         return jSONObject7;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public static boolean c(String str) {
         for (String str2 : c) {

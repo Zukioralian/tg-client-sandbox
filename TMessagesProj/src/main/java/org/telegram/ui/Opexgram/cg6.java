@@ -80,8 +80,11 @@ public final class cg6 implements re3, qe3 {
 
     @Override // re3
     public final void i() {
+        try {
         this.a.i();
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // ar5
     public final boolean isLoading() {

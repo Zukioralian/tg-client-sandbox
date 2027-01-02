@@ -231,7 +231,7 @@ public class HorizontalRoundTabsLayout extends HorizontalScrollView {
     }
 
 
-        public /* synthetic */ void lambda$setTabs$2(int i, MessagesStorage.IntCallback intCallback, View view) {
+        public /* synthetic */ void opex_lambda$setTabs$2(int i, MessagesStorage.IntCallback intCallback, View view) {
         this.selectedIndex = i;
         this.selectorStartX.set(view.getLeft(), false);
         this.selectorEndX.set(view.getRight(), false);

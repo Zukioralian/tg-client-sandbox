@@ -421,7 +421,7 @@ public class HashtagActivity extends BaseFragment implements NotificationCenter.
     }
 
 
-        public /* synthetic */ void lambda$updateStoriesVisible$2(boolean z) {
+        public /* synthetic */ void opex_lambda$updateStoriesVisible$2(boolean z) {
         if (z) {
             return;
         }
@@ -429,7 +429,7 @@ public class HashtagActivity extends BaseFragment implements NotificationCenter.
     }
 
 
-        public /* synthetic */ void lambda$createView$0(View view) {
+        public /* synthetic */ void opex_lambda$createView$0(View view) {
         transit(!this.storiesVisible, true);
         this.storiesView.transition(this.storiesVisible);
     }

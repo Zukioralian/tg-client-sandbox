@@ -159,11 +159,11 @@ public class UserNameResolver {
 
 
 public static void a(org.telegram.messenger.UserNameResolver p0, java.lang.String p1, int p2) {
-        p0.lambda$resolve$2(p1, p2);
+        p0.opex_lambda$resolve$2(p1, p2);
     }
 
 
-    public /* synthetic */ void lambda$resolve$2(String str, int i) {
+    public /* synthetic */ void opex_lambda$resolve$2(String str, int i) {
         this.resolvingConsumers.remove(str);
         ConnectionsManager.getInstance(this.currentAccount).cancelRequest(i, true);
     }

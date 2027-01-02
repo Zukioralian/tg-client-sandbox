@@ -53,7 +53,7 @@ public final /* synthetic */ class d44 implements View.OnClickListener {
         Object obj = this.b;
         switch (b) {
             case 0:
-                OAuthSheet.lambda$handle$2((TextCheckCell) obj, view);
+                OAuthSheet.opex_lambda$handle$2((TextCheckCell) obj, view);
                 break;
             case 1:
                 f84 f84Var = (f84) obj;
@@ -123,13 +123,13 @@ public final /* synthetic */ class d44 implements View.OnClickListener {
                 OverlayActionBarLayoutDialog.b((OverlayActionBarLayoutDialog) obj, view);
                 break;
             case 9:
-                ((PasscodeActivity) obj).lambda$createView$13(view);
+                ((PasscodeActivity) obj).opex_lambda$createView$13(view);
                 break;
             case 10:
                 ((PasskeysActivity) obj).openMenu(view);
                 break;
             case 11:
-                ((PassportActivity.PhoneConfirmationView) obj).lambda$new$0(view);
+                ((PassportActivity.PhoneConfirmationView) obj).opex_lambda$new$0(view);
                 break;
             case 12:
                 PeerStoriesView.M0((StoryViewer) obj, view);
@@ -138,7 +138,7 @@ public final /* synthetic */ class d44 implements View.OnClickListener {
                 PermanentLinkBottomSheet.o0((PermanentLinkBottomSheet) obj, view);
                 break;
             case 14:
-                ((PhotoAlbumPickerActivity) obj).lambda$createView$4(view);
+                ((PhotoAlbumPickerActivity) obj).opex_lambda$createView$4(view);
                 break;
             case 15:
                 PhotoEditRadioCell.a((PhotoEditRadioCell) obj, view);
@@ -147,10 +147,10 @@ public final /* synthetic */ class d44 implements View.OnClickListener {
                 PhotoFilterView.ToolsAdapter.a((PhotoFilterView.ToolsAdapter) obj, view);
                 break;
             case 17:
-                ((PhotoPickerActivity) obj).lambda$createView$5(view);
+                ((PhotoPickerActivity) obj).opex_lambda$createView$5(view);
                 break;
             case 18:
-                ((PhotoPickerAlbumsCell) obj).lambda$new$0(view);
+                ((PhotoPickerAlbumsCell) obj).opex_lambda$new$0(view);
                 break;
             case 19:
                 throw new UnsupportedOperationException();
@@ -161,7 +161,7 @@ public final /* synthetic */ class d44 implements View.OnClickListener {
                 ((PollCreateActivity) obj).deleteItem(view);
                 break;
             case 22:
-                ((PollItemMenu) obj).lambda$new$0(view);
+                ((PollItemMenu) obj).opex_lambda$new$0(view);
                 break;
             case 23:
                 PollVotesAlert.SectionCell.a((PollVotesAlert.SectionCell) obj, view);
@@ -176,7 +176,7 @@ public final /* synthetic */ class d44 implements View.OnClickListener {
                 PremiumPreviewGiftSentBottomSheet.w0((PremiumPreviewGiftSentBottomSheet) obj, view);
                 break;
             case 27:
-                ((PrivacySettingsActivity) obj).lambda$createView$15(view);
+                ((PrivacySettingsActivity) obj).opex_lambda$createView$15(view);
                 break;
             case 28:
                 PrivateVideoPreviewDialog.b((PrivateVideoPreviewDialog) obj, view);

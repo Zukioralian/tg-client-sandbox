@@ -1155,13 +1155,13 @@ public class BottomSheetTabs extends FrameLayout {
 
 
 public static void a(java.lang.Boolean p0) {
-        org.telegram.ui.ActionBar.BottomSheetTabs.lambda$touchEvent$6(p0);
+        org.telegram.ui.ActionBar.BottomSheetTabs.opex_lambda$touchEvent$6(p0);
     }
 
 
 
 
-    public /* synthetic */ void lambda$updateVisibility$7(ValueAnimator valueAnimator) {
+    public /* synthetic */ void opex_lambda$updateVisibility$7(ValueAnimator valueAnimator) {
         this.bottomTabsProgress = ((Float) valueAnimator.getAnimatedValue()).floatValue();
         Iterator<Runnable> it = this.invalidateListeners.iterator();
         while (it.hasNext()) {
@@ -1171,17 +1171,17 @@ public static void a(java.lang.Boolean p0) {
     }
 
 
-    public static /* synthetic */ void lambda$touchEvent$6(Boolean bool) {
+    public static /* synthetic */ void opex_lambda$touchEvent$6(Boolean bool) {
     }
 
 
-        public /* synthetic */ void lambda$openTab$1(BaseFragment baseFragment, BaseFragment baseFragment2) {
+        public /* synthetic */ void opex_lambda$openTab$1(BaseFragment baseFragment, BaseFragment baseFragment2) {
         baseFragment.presentFragment(baseFragment2);
         this.doNotDismiss = false;
     }
 
 
-        public /* synthetic */ void lambda$removeTab$5(ArrayList arrayList, WebTabData webTabData) {
+        public /* synthetic */ void opex_lambda$removeTab$5(ArrayList arrayList, WebTabData webTabData) {
         int i = 0;
         while (i < arrayList.size()) {
             if (((TabDrawable) arrayList.get(i)).tab == webTabData) {
@@ -1195,11 +1195,11 @@ public static void a(java.lang.Boolean p0) {
 
 
 public static void f(boolean[] p0, org.telegram.messenger.Utilities.Callback p1, org.telegram.ui.ActionBar.AlertDialog[] p2, org.telegram.ui.ActionBar.AlertDialog p3, int p4) {
-        org.telegram.ui.ActionBar.BottomSheetTabs.lambda$removeTab$3(p0, p1, p2, p3, p4);
+        org.telegram.ui.ActionBar.BottomSheetTabs.opex_lambda$removeTab$3(p0, p1, p2, p3, p4);
     }
 
 
-    public static /* synthetic */ void lambda$removeTab$3(boolean[] zArr, Utilities.Callback callback, AlertDialog[] alertDialogArr, AlertDialog alertDialog, int i) {
+    public static /* synthetic */ void opex_lambda$removeTab$3(boolean[] zArr, Utilities.Callback callback, AlertDialog[] alertDialogArr, AlertDialog alertDialog, int i) {
         zArr[0] = true;
         callback.run(Boolean.FALSE);
         alertDialogArr[0].dismiss();

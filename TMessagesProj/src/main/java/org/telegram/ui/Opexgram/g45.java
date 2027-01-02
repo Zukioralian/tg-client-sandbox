@@ -19,6 +19,7 @@ public final class g45 implements ij5 {
 
     @Override // ij5
     public final void b() {
+        try {
         int i = this.a;
         i45 i45Var = this.c;
         i45Var.H[i].v();
@@ -38,7 +39,9 @@ public final class g45 implements ij5 {
                 throw iOException2;
             }
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // ij5
     public final boolean isReady() {

@@ -816,10 +816,10 @@ public class BotForumHelper extends BaseController {
 
 
 public static void b(org.telegram.tgnet.TLRPC.Bool p0, org.telegram.tgnet.TLRPC.TL_error p1) {
-        org.telegram.messenger.BotForumHelper.lambda$stopStreaming$2(p0, p1);
+        org.telegram.messenger.BotForumHelper.opex_lambda$stopStreaming$2(p0, p1);
     }
 
 
-    public static /* synthetic */ void lambda$stopStreaming$2(TLRPC.Bool bool, TLRPC.TL_error tL_error) {
+    public static /* synthetic */ void opex_lambda$stopStreaming$2(TLRPC.Bool bool, TLRPC.TL_error tL_error) {
     }
 }

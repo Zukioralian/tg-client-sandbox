@@ -18,28 +18,28 @@ public final /* synthetic */ class uq4 implements Runnable {
         PaintView paintView = this.b;
         switch (b) {
             case 0:
-                paintView.lambda$new$0();
+                paintView.opex_lambda$new$0();
                 break;
             case 1:
-                paintView.lambda$createText$17();
+                paintView.opex_lambda$createText$17();
                 break;
             case 2:
-                paintView.lambda$openStickersView$28();
+                paintView.opex_lambda$openStickersView$28();
                 break;
             case 3:
-                paintView.lambda$detectFaces$34();
+                paintView.opex_lambda$detectFaces$34();
                 break;
             case 4:
-                paintView.lambda$openStickersView$23();
+                paintView.opex_lambda$openStickersView$23();
                 break;
             case 5:
-                paintView.lambda$createCaptions$16();
+                paintView.opex_lambda$createCaptions$16();
                 break;
             case 6:
-                paintView.lambda$showAudioAlert$33();
+                paintView.opex_lambda$showAudioAlert$33();
                 break;
             default:
-                paintView.lambda$onAddButtonPressed$46();
+                paintView.opex_lambda$onAddButtonPressed$46();
                 break;
         }
     }

@@ -1768,13 +1768,13 @@ public class GroupCallMiniTextureView extends FrameLayout implements GroupCallSt
             avatarImageReceiver.onDetachedFromWindow();
             backgroundImageReceiver.onDetachedFromWindow();
         }
-    
+
         @Override
         public void updateColors() {
             try {
                 paint.setColor(ColorUtils.blendARGB(Theme.getColor(Theme.key_voipgroup_listeningText), Theme.getColor(Theme.key_voipgroup_speakingText), speakingProgress));
                 invalidate();
-        
+
             } catch (Exception e) {
                 FileLog.e(e);
             }
@@ -1879,16 +1879,16 @@ public class GroupCallMiniTextureView extends FrameLayout implements GroupCallSt
 
 
 public static void f(org.telegram.ui.Components.voip.GroupCallMiniTextureView p0, org.telegram.ui.Components.voip.GroupCallMiniTextureView p1, boolean p2) {
-        p0.lambda$updateAttachState$1(p2, p1);
+        p0.opex_lambda$updateAttachState$1(p2, p1);
     }
 
 
 public static void b(org.telegram.ui.Components.voip.GroupCallMiniTextureView p0, android.view.View p1) {
-        p0.lambda$new$0(p1);
+        p0.opex_lambda$new$0(p1);
     }
 
 
-    public /* synthetic */ void lambda$updateAttachState$1(boolean z, View view) {
+    public /* synthetic */ void opex_lambda$updateAttachState$1(boolean z, View view) {
         if (z) {
             this.parentContainer.removeView(view);
         }
@@ -1897,7 +1897,7 @@ public static void b(org.telegram.ui.Components.voip.GroupCallMiniTextureView p0
     }
 
 
-    public /* synthetic */ void lambda$new$0(View view) {
+    public /* synthetic */ void opex_lambda$new$0(View view) {
         if (VoIPService.getSharedInstance() != null) {
             VoIPService.getSharedInstance().stopScreenCapture();
         }

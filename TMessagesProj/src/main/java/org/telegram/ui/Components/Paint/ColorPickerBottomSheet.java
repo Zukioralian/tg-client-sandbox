@@ -1105,7 +1105,7 @@ public class ColorPickerBottomSheet extends BottomSheet {
     }
 
 
-            public static /* synthetic */ boolean lambda$new$1(TextView textView, int i, KeyEvent keyEvent) {
+            public static /* synthetic */ boolean opex_lambda$new$1(TextView textView, int i, KeyEvent keyEvent) {
             if (i != 6) {
                 return false;
             }

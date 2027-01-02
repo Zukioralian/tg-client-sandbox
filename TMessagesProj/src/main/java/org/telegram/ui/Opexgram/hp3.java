@@ -23,13 +23,13 @@ public final /* synthetic */ class hp3 implements Runnable {
         boolean[] zArr = this.b;
         switch (b) {
             case 0:
-                MessagesController.lambda$ensureMessagesLoaded$485(zArr, runnableArr);
+                MessagesController.opex_lambda$ensureMessagesLoaded$485(zArr, runnableArr);
                 break;
             case 1:
-                OpusDred.lambda$whenReadyForGroupCall$1(zArr, runnableArr);
+                OpusDred.opex_lambda$whenReadyForGroupCall$1(zArr, runnableArr);
                 break;
             default:
-                PasskeysController.lambda$login$12(zArr, runnableArr);
+                PasskeysController.opex_lambda$login$12(zArr, runnableArr);
                 break;
         }
     }

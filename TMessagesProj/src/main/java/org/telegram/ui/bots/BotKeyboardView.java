@@ -356,12 +356,12 @@ public class BotKeyboardView extends LinearLayout implements InAppKeyboardInsetV
 
 
 public static void a(org.telegram.ui.bots.BotKeyboardView p0, android.view.View p1) {
-        p0.lambda$setButtons$0(p1);
+        p0.opex_lambda$setButtons$0(p1);
     }
 
 
-    public void lambda$setButtons$0(View view) {
+    public void opex_lambda$setButtons$0(View view) {
         BotKeyboardViewDelegate botKeyboardViewDelegate = this.delegate;
-        ((sj0) botKeyboardViewDelegate).a.lambda$setButtons$130((TL_keyboard.KeyboardButton) view.getTag());
+        ((sj0) botKeyboardViewDelegate).a.opex_lambda$setButtons$130((TL_keyboard.KeyboardButton) view.getTag());
     }
 }

@@ -2098,7 +2098,7 @@ public class ItemOptions {
             }
         }
     }
-    
+
     private Integer gapBackgroundColor;
     public ItemOptions setGapBackgroundColor(int color) {
         gapBackgroundColor = color;
@@ -2895,14 +2895,14 @@ public class ItemOptions {
                 if (occlusionLayer >= 0) eraseOccluders(canvas, occlusionLayer, occlusion);
             }
         }
-    
+
 
 public static void a(org.telegram.ui.Components.ItemOptions.DimView p0, android.graphics.Bitmap p1, android.graphics.Bitmap p2) {
-        p0.lambda$new$0(p1, p2);
+        p0.opex_lambda$new$0(p1, p2);
     }
 
 
-        public /* synthetic */ void lambda$new$0(Bitmap bitmap, Bitmap bitmap2) {
+        public /* synthetic */ void opex_lambda$new$0(Bitmap bitmap, Bitmap bitmap2) {
             ItemOptions.this.scrimView.setAlpha(1.0f);
             if (ItemOptions.this.blur) {
                 this.blurBitmap = bitmap;
@@ -3056,7 +3056,7 @@ public static void a(org.telegram.ui.Components.ItemOptions.DimView p0, android.
     }
 
 
-        public static /* synthetic */ boolean lambda$show$14(DimView dimView) {
+        public static /* synthetic */ boolean opex_lambda$show$14(DimView dimView) {
         dimView.invalidate();
         return true;
     }
@@ -3069,7 +3069,7 @@ public static void a(org.telegram.ui.Components.ItemOptions.DimView p0, android.
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$showInMenuOverlay$20() {
+    public /* synthetic */ void opex_lambda$showInMenuOverlay$20() {
         this.menuOverlayShown = false;
         Runnable runnable = this.dismissListener;
         if (runnable != null) {

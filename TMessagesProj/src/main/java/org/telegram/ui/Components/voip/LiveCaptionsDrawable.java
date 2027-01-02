@@ -144,7 +144,7 @@ public class LiveCaptionsDrawable extends Drawable {
     }
 
 
-        public /* synthetic */ void lambda$setOn$0(ValueAnimator valueAnimator) {
+        public /* synthetic */ void opex_lambda$setOn$0(ValueAnimator valueAnimator) {
         this.progress = ((Float) valueAnimator.getAnimatedValue()).floatValue();
         invalidateSelf();
     }

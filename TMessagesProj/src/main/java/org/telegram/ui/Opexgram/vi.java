@@ -20,10 +20,10 @@ public final /* synthetic */ class vi implements Utilities.Callback {
         ArticleViewer articleViewer = this.b;
         switch (b) {
             case 0:
-                articleViewer.lambda$setParentActivity$42((Integer) obj);
+                articleViewer.opex_lambda$setParentActivity$42((Integer) obj);
                 break;
             case 1:
-                articleViewer.lambda$setParentActivity$21((String) obj);
+                articleViewer.opex_lambda$setParentActivity$21((String) obj);
                 break;
             case 2:
                 articleViewer.openBookmark((String) obj);

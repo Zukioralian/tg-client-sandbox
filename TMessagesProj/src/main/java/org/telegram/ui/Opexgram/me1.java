@@ -35,17 +35,17 @@ public final /* synthetic */ class me1 implements Comparator {
     public final int compare(Object obj, Object obj2) {
         cq4 cq4Var;
         cq4 a;
-        int lambda$sortEmoji$3;
-        int lambda$removePart$2;
-        int lambda$sortPlaylist$12;
-        int lambda$increaseInlineRating$150;
-        int lambda$increaseWebappRating$151;
-        int lambda$increasePeerRaiting$155;
-        int lambda$getTextStyleRunsSafe$180;
-        int lambda$getTextStyleRunsLegacy$181;
-        int lambda$static$160;
-        int lambda$addEntitiesToText$2;
-        int lambda$handleFoundWords$3;
+        int opex_lambda$sortEmoji$3;
+        int opex_lambda$removePart$2;
+        int opex_lambda$sortPlaylist$12;
+        int opex_lambda$increaseInlineRating$150;
+        int opex_lambda$increaseWebappRating$151;
+        int opex_lambda$increasePeerRaiting$155;
+        int opex_lambda$getTextStyleRunsSafe$180;
+        int opex_lambda$getTextStyleRunsLegacy$181;
+        int opex_lambda$static$160;
+        int opex_lambda$addEntitiesToText$2;
+        int opex_lambda$handleFoundWords$3;
         switch (this.a) {
             case 0:
                 ne1 ne1Var = (ne1) obj;
@@ -77,13 +77,13 @@ public final /* synthetic */ class me1 implements Comparator {
             case 3:
                 return DialogsSearchAdapter.C((DialogsSearchAdapter.RecentSearchObject) obj, (DialogsSearchAdapter.RecentSearchObject) obj2);
             case 4:
-                lambda$sortEmoji$3 = Emoji.lambda$sortEmoji$3((String) obj, (String) obj2);
-                return lambda$sortEmoji$3;
+                opex_lambda$sortEmoji$3 = Emoji.opex_lambda$sortEmoji$3((String) obj, (String) obj2);
+                return opex_lambda$sortEmoji$3;
             case 5:
                 return Float.compare(((float[]) obj)[0], ((float[]) obj2)[0]);
             case 6:
-                lambda$removePart$2 = FileLoadOperation.lambda$removePart$2((FileLoadOperation.Range) obj, (FileLoadOperation.Range) obj2);
-                return lambda$removePart$2;
+                opex_lambda$removePart$2 = FileLoadOperation.opex_lambda$removePart$2((FileLoadOperation.Range) obj, (FileLoadOperation.Range) obj2);
+                return opex_lambda$removePart$2;
             case 7:
                 return FloatingToolbar.b((MenuItem) obj, (MenuItem) obj2);
             case 8:
@@ -124,34 +124,34 @@ public final /* synthetic */ class me1 implements Comparator {
                 int order = Integer.compare(first.b, second.b);
                 return order != 0 ? order : Integer.compare(second.d, first.d);
             case Maneuver.TYPE_ON_RAMP_U_TURN_LEFT /* 19 */:
-                lambda$sortPlaylist$12 = MediaController.lambda$sortPlaylist$12((MessageObject) obj, (MessageObject) obj2);
-                return lambda$sortPlaylist$12;
+                opex_lambda$sortPlaylist$12 = MediaController.opex_lambda$sortPlaylist$12((MessageObject) obj, (MessageObject) obj2);
+                return opex_lambda$sortPlaylist$12;
             case 20:
-                lambda$increaseInlineRating$150 = MediaDataController.lambda$increaseInlineRating$150((TLRPC.TL_topPeer) obj, (TLRPC.TL_topPeer) obj2);
-                return lambda$increaseInlineRating$150;
+                opex_lambda$increaseInlineRating$150 = MediaDataController.opex_lambda$increaseInlineRating$150((TLRPC.TL_topPeer) obj, (TLRPC.TL_topPeer) obj2);
+                return opex_lambda$increaseInlineRating$150;
             case 21:
-                lambda$increaseWebappRating$151 = MediaDataController.lambda$increaseWebappRating$151((TLRPC.TL_topPeer) obj, (TLRPC.TL_topPeer) obj2);
-                return lambda$increaseWebappRating$151;
+                opex_lambda$increaseWebappRating$151 = MediaDataController.opex_lambda$increaseWebappRating$151((TLRPC.TL_topPeer) obj, (TLRPC.TL_topPeer) obj2);
+                return opex_lambda$increaseWebappRating$151;
             case 22:
-                lambda$increasePeerRaiting$155 = MediaDataController.lambda$increasePeerRaiting$155((TLRPC.TL_topPeer) obj, (TLRPC.TL_topPeer) obj2);
-                return lambda$increasePeerRaiting$155;
+                opex_lambda$increasePeerRaiting$155 = MediaDataController.opex_lambda$increasePeerRaiting$155((TLRPC.TL_topPeer) obj, (TLRPC.TL_topPeer) obj2);
+                return opex_lambda$increasePeerRaiting$155;
             case 23:
-                lambda$getTextStyleRunsSafe$180 = MediaDataController.lambda$getTextStyleRunsSafe$180((TLRPC.MessageEntity) obj, (TLRPC.MessageEntity) obj2);
-                return lambda$getTextStyleRunsSafe$180;
+                opex_lambda$getTextStyleRunsSafe$180 = MediaDataController.opex_lambda$getTextStyleRunsSafe$180((TLRPC.MessageEntity) obj, (TLRPC.MessageEntity) obj2);
+                return opex_lambda$getTextStyleRunsSafe$180;
             case Maneuver.TYPE_OFF_RAMP_NORMAL_RIGHT /* 24 */:
-                lambda$getTextStyleRunsLegacy$181 = MediaDataController.lambda$getTextStyleRunsLegacy$181((TLRPC.MessageEntity) obj, (TLRPC.MessageEntity) obj2);
-                return lambda$getTextStyleRunsLegacy$181;
+                opex_lambda$getTextStyleRunsLegacy$181 = MediaDataController.opex_lambda$getTextStyleRunsLegacy$181((TLRPC.MessageEntity) obj, (TLRPC.MessageEntity) obj2);
+                return opex_lambda$getTextStyleRunsLegacy$181;
             case Maneuver.TYPE_FORK_LEFT /* 25 */:
-                lambda$static$160 = MediaDataController.lambda$static$160((TLRPC.MessageEntity) obj, (TLRPC.MessageEntity) obj2);
-                return lambda$static$160;
+                opex_lambda$static$160 = MediaDataController.opex_lambda$static$160((TLRPC.MessageEntity) obj, (TLRPC.MessageEntity) obj2);
+                return opex_lambda$static$160;
             case Maneuver.TYPE_FORK_RIGHT /* 26 */:
                 return MentionsAdapter.e((TLRPC.TL_topPeer) obj, (TLRPC.TL_topPeer) obj2);
             case Maneuver.TYPE_MERGE_LEFT /* 27 */:
-                lambda$addEntitiesToText$2 = MessageObject.lambda$addEntitiesToText$2((TLRPC.MessageEntity) obj, (TLRPC.MessageEntity) obj2);
-                return lambda$addEntitiesToText$2;
+                opex_lambda$addEntitiesToText$2 = MessageObject.opex_lambda$addEntitiesToText$2((TLRPC.MessageEntity) obj, (TLRPC.MessageEntity) obj2);
+                return opex_lambda$addEntitiesToText$2;
             case Maneuver.TYPE_MERGE_RIGHT /* 28 */:
-                lambda$handleFoundWords$3 = MessageObject.lambda$handleFoundWords$3((String) obj, (String) obj2);
-                return lambda$handleFoundWords$3;
+                opex_lambda$handleFoundWords$3 = MessageObject.opex_lambda$handleFoundWords$3((String) obj, (String) obj2);
+                return opex_lambda$handleFoundWords$3;
             default:
                 return MessageObject.GroupedMessages.a((MessageObject.GroupedMessagePosition) obj, (MessageObject.GroupedMessagePosition) obj2);
         }

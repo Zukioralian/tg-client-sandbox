@@ -65,12 +65,12 @@ public class NewsHints {
 
 
 public static void a(int p0) {
-        org.telegram.ui.NewsHints.lambda$resetAll$0(p0);
+        org.telegram.ui.NewsHints.opex_lambda$resetAll$0(p0);
     }
 
 
-    public static /* synthetic */ void lambda$resetAll$0(int i) {
-        NotificationCenter.getInstance(i).lambda$postNotificationNameOnUIThread$1(NotificationCenter.newsSettingsUpdated, new Object[0]);
+    public static /* synthetic */ void opex_lambda$resetAll$0(int i) {
+        NotificationCenter.getInstance(i).opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.newsSettingsUpdated, new Object[0]);
     }
 
 

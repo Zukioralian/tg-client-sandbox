@@ -15,6 +15,7 @@ public final class kk3 implements qh3 {
 
     @Override // qh3
     public final void a(int i, lr5 lr5Var) {
+        try {
         Bundle bundle = Bundle.EMPTY;
         Bundle a = lr5Var.a();
         kh2 kh2Var = (kh2) this.a;
@@ -28,10 +29,13 @@ public final class kk3 implements qh3 {
         } finally {
             obtain.recycle();
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // qh3
     public final void b(int i) {
+        try {
         kh2 kh2Var = (kh2) this.a;
         Parcel obtain = Parcel.obtain();
         try {
@@ -41,10 +45,13 @@ public final class kk3 implements qh3 {
         } finally {
             obtain.recycle();
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // qh3
     public final void c(int i, int i2, int i3) {
+        try {
         kh2 kh2Var = (kh2) this.a;
         Parcel obtain = Parcel.obtain();
         try {
@@ -56,10 +63,13 @@ public final class kk3 implements qh3 {
         } finally {
             obtain.recycle();
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // qh3
     public final void d(int i, cu2 cu2Var) {
+        try {
         Bundle bundle = new Bundle();
         bundle.putInt(cu2.d, cu2Var.a);
         bundle.putLong(cu2.e, cu2Var.b);
@@ -75,7 +85,9 @@ public final class kk3 implements qh3 {
         } finally {
             obtain.recycle();
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // qh3
     public final void e() {
@@ -94,6 +106,7 @@ public final class kk3 implements qh3 {
 
     @Override // qh3
     public final void f(int i, vx4 vx4Var) {
+        try {
         Bundle b = vx4Var.b();
         kh2 kh2Var = (kh2) this.a;
         Parcel obtain = Parcel.obtain();
@@ -105,10 +118,13 @@ public final class kk3 implements qh3 {
         } finally {
             obtain.recycle();
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // qh3
     public final void g(int i, rr5 rr5Var) {
+        try {
         Bundle bundle = new Bundle();
         bundle.putInt(rr5.e, rr5Var.a);
         bundle.putBundle(rr5.f, rr5Var.b);
@@ -127,7 +143,9 @@ public final class kk3 implements qh3 {
         } finally {
             obtain.recycle();
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // qh3
     public final void h(int i, gy4 gy4Var, vx4 vx4Var, boolean z, boolean z2) throws RemoteException {

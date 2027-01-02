@@ -252,10 +252,10 @@ public class TopicSeparator {
             super(context);
             this.resourceProvider = resourcesProvider;
             separator = new TopicSeparator(currentAccount, this, resourcesProvider, false);
-            separator.setOnClickListener(this::lambda$new$0);
+            separator.setOnClickListener(this::opex_lambda$new$0);
         }
 
-        public final /* synthetic */ void lambda$new$0() {
+        public final /* synthetic */ void opex_lambda$new$0() {
             if (onClickListener != null) {
                 onClickListener.run(separator.topicId);
             }

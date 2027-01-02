@@ -247,14 +247,14 @@ public class TextureViewRenderer extends TextureView
 
         @Override
         protected void onFirstFrameRendered() {
-            AndroidUtilities.runOnUIThread(this::lambda$onFirstFrameRendered$0);
+            AndroidUtilities.runOnUIThread(this::opex_lambda$onFirstFrameRendered$0);
         }
 
         public static /* synthetic */ void k(TextureEglRenderer renderer) {
-            renderer.lambda$onFirstFrameRendered$0();
+            renderer.opex_lambda$onFirstFrameRendered$0();
         }
 
-        private void lambda$onFirstFrameRendered$0() {
+        private void opex_lambda$onFirstFrameRendered$0() {
             isFirstFrameRendered = true;
             rendererEvents.onFirstFrameRendered();
         }
@@ -736,11 +736,11 @@ public class TextureViewRenderer extends TextureView
 
 
 public static void a(org.telegram.messenger.voip.render.TextureViewRenderer p0, int p1, int p2) {
-        p0.lambda$updateVideoSizes$1(p1, p2);
+        p0.opex_lambda$updateVideoSizes$1(p1, p2);
     }
 
 
-    public /* synthetic */ void lambda$updateVideoSizes$1(int i, int i2) {
+    public /* synthetic */ void opex_lambda$updateVideoSizes$1(int i, int i2) {
         this.updateScreenRunnable = null;
         this.rotatedFrameWidth = i;
         this.rotatedFrameHeight = i2;

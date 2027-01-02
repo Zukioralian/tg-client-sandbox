@@ -63,8 +63,8 @@ public final class hd2 implements in1 {
         boolean z3;
         long j3;
         int i2;
-        float f;
-        int i3;
+        float f = 0.0f;
+        int i3 = 0;
         float f2;
         int i4;
         long j4;

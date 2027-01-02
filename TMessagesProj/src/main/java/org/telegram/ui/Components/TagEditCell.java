@@ -572,7 +572,7 @@ public class TagEditCell extends LinearLayout {
 
 
 
-        public static /* synthetic */ void lambda$showSheet$5(EditTextBoldCursor editTextBoldCursor) {
+        public static /* synthetic */ void opex_lambda$showSheet$5(EditTextBoldCursor editTextBoldCursor) {
         editTextBoldCursor.requestFocus();
         editTextBoldCursor.setSelection(0, editTextBoldCursor.length());
         AndroidUtilities.showKeyboard(editTextBoldCursor);

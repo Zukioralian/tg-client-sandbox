@@ -79,16 +79,16 @@ public final /* synthetic */ class dz implements Runnable {
                 MediaDataController.N2(callback);
                 break;
             case Maneuver.TYPE_ON_RAMP_SHARP_LEFT /* 17 */:
-                MediaDataController.lambda$loadBotInfo$200(callback);
+                MediaDataController.opex_lambda$loadBotInfo$200(callback);
                 break;
             case Maneuver.TYPE_ON_RAMP_SHARP_RIGHT /* 18 */:
                 callback.run(null);
                 break;
             case Maneuver.TYPE_ON_RAMP_U_TURN_LEFT /* 19 */:
-                MessagesController.lambda$addUserToChat$316(callback);
+                MessagesController.opex_lambda$addUserToChat$316(callback);
                 break;
             case 20:
-                MessagesController.lambda$addUserToChat$320(callback);
+                MessagesController.opex_lambda$addUserToChat$320(callback);
                 break;
             case 21:
                 callback.run(null);
@@ -109,7 +109,7 @@ public final /* synthetic */ class dz implements Runnable {
             case Maneuver.TYPE_FORK_RIGHT /* 26 */:
                 throw new UnsupportedOperationException();
             case Maneuver.TYPE_MERGE_LEFT /* 27 */:
-                ShortcutResultReceiver.lambda$onReceive$0(callback);
+                ShortcutResultReceiver.opex_lambda$onReceive$0(callback);
                 break;
             case Maneuver.TYPE_MERGE_RIGHT /* 28 */:
                 StoriesStorage.c(callback);

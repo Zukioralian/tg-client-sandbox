@@ -331,7 +331,7 @@ public class KeepMediaPopupView extends ActionBarPopupWindow.ActionBarPopupWindo
     }
 
 
-        public /* synthetic */ void lambda$new$2(BaseFragment baseFragment, View view) {
+        public /* synthetic */ void opex_lambda$new$2(BaseFragment baseFragment, View view) {
         this.window.dismiss();
         if (!this.exceptions.isEmpty()) {
             Bundle bundle = new Bundle();
@@ -361,11 +361,11 @@ public class KeepMediaPopupView extends ActionBarPopupWindow.ActionBarPopupWindo
 
 
 public static boolean j(org.telegram.ui.KeepMediaPopupView p0, org.telegram.ui.DialogsActivity p1, org.telegram.ui.DialogsActivity p2, java.util.ArrayList p3, java.lang.CharSequence p4, boolean p5, boolean p6, int p7, int p8, org.telegram.ui.TopicsFragment p9) {
-        return p0.lambda$new$1(p1, p2, p3, p4, p5, p6, p7, p8, p9);
+        return p0.opex_lambda$new$1(p1, p2, p3, p4, p5, p6, p7, p8, p9);
     }
 
 
-    public /* synthetic */ boolean lambda$new$1(final DialogsActivity dialogsActivity, DialogsActivity dialogsActivity2, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, TopicsFragment topicsFragment) {
+    public /* synthetic */ boolean opex_lambda$new$1(final DialogsActivity dialogsActivity, DialogsActivity dialogsActivity2, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, TopicsFragment topicsFragment) {
         CacheByChatsController.KeepMediaException keepMediaException = null;
         int i3 = 0;
         while (i3 < arrayList.size()) {

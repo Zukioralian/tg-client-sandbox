@@ -447,11 +447,11 @@ public class ManageChatUserCell extends FrameLayout implements Theme.Colorable {
 
 
 public static void a(org.telegram.ui.Cells.ManageChatUserCell p0, android.view.View p1) {
-        p0.lambda$new$0(p1);
+        p0.opex_lambda$new$0(p1);
     }
 
 
-    public /* synthetic */ void lambda$new$0(View view) {
+    public /* synthetic */ void opex_lambda$new$0(View view) {
         this.delegate.onOptionsButtonCheck(this, true);
     }
 }

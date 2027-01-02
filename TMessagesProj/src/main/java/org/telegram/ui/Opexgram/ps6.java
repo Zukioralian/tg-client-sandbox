@@ -16,16 +16,16 @@ public final /* synthetic */ class ps6 implements Runnable {
         UserInfoActivity userInfoActivity = this.b;
         switch (b) {
             case 0:
-                userInfoActivity.lambda$createView$0();
+                userInfoActivity.opex_lambda$createView$0();
                 break;
             case 1:
                 userInfoActivity.openBioSettings();
                 break;
             case 2:
-                userInfoActivity.lambda$onResume$5();
+                userInfoActivity.opex_lambda$onResume$5();
                 break;
             default:
-                userInfoActivity.lambda$fillItems$2();
+                userInfoActivity.opex_lambda$fillItems$2();
                 break;
         }
     }

@@ -382,7 +382,7 @@ public class PreviewButtons extends FrameLayout {
     }
 
 
-        public /* synthetic */ void lambda$appear$0(ValueAnimator valueAnimator) {
+        public /* synthetic */ void opex_lambda$appear$0(ValueAnimator valueAnimator) {
         this.appearT = ((Float) valueAnimator.getAnimatedValue()).floatValue();
         updateAppearT();
     }

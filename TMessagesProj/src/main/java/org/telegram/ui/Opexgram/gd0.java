@@ -17,14 +17,14 @@ public final /* synthetic */ class gd0 implements SiblingRecyclerPagerLayout.Com
 
     @Override // org.telegram.ui.Components.SiblingRecyclerPagerLayout.CommonContent
     public final int boundaryPosition() {
-        int lambda$new$20;
-        lambda$new$20 = this.a.lambda$new$20();
-        return lambda$new$20;
+        int opex_lambda$new$20;
+        opex_lambda$new$20 = this.a.opex_lambda$new$20();
+        return opex_lambda$new$20;
     }
 
     @Override // org.telegram.ui.ActionBar.AlertDialog.OnButtonClickListener
     public final void onClick(AlertDialog alertDialog, int i) {
-        this.a.lambda$initWithdraw$22(alertDialog, i);
+        this.a.opex_lambda$initWithdraw$22(alertDialog, i);
     }
 
 }

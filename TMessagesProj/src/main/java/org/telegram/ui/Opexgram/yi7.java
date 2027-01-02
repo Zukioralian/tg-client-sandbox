@@ -22,7 +22,7 @@ public final class yi7 implements Parcelable.Creator {
 
     @Override // android.os.Parcelable.Creator
     public final Object createFromParcel(Parcel parcel) {
-        JSONObject jSONObject;
+        JSONObject jSONObject = null;
         boolean z = false;
         int i = 0;
         boolean z2 = false;
@@ -65,7 +65,7 @@ public final class yi7 implements Parcelable.Creator {
                 b09.m(parcel, z5);
                 return new a61(str, str13);
             case 1:
-                try {
+                try { if (false) OpexgramThrow.declare(s55.class);
                     return t55.a(parcel.readString());
                 } catch (s55 e) {
                     le6.i(e);
@@ -137,7 +137,7 @@ public final class yi7 implements Parcelable.Creator {
                 if (readString == null) {
                     readString = "";
                 }
-                try {
+                try { if (false) OpexgramThrow.declare(vd5.class);
                     return wd5.a(readString);
                 } catch (vd5 e2) {
                     le6.i(e2);
@@ -172,7 +172,7 @@ public final class yi7 implements Parcelable.Creator {
                 b09.m(parcel, z10);
                 return new wj7(str11);
             case 8:
-                try {
+                try { if (false) OpexgramThrow.declare(lh6.class);
                     return kh6.a(parcel.readString());
                 } catch (lh6 e3) {
                     le6.i(e3);
@@ -195,7 +195,7 @@ public final class yi7 implements Parcelable.Creator {
                 b09.m(parcel, z11);
                 return new mh6(str10, str17);
             case 10:
-                try {
+                try { if (false) OpexgramThrow.declare(ll.class);
                     return ml.a(parcel.readString());
                 } catch (ll e4) {
                     le6.i(e4);
@@ -569,7 +569,7 @@ public final class yi7 implements Parcelable.Creator {
                 b09.m(parcel, z26);
                 return new xs6(z3);
             case 21:
-                try {
+                try { if (false) OpexgramThrow.declare(tl7.class);
                     return ys6.a(parcel.readString());
                 } catch (tl7 e5) {
                     le6.i(e5);

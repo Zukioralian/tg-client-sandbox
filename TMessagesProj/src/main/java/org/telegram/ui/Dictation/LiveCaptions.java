@@ -409,11 +409,11 @@ public final class LiveCaptions {
 
 
 public static void a(org.telegram.ui.Dictation.LiveCaptions p0, org.telegram.ui.Dictation.DictationAsr.Route p1) {
-        p0.lambda$start$0(p1);
+        p0.opex_lambda$start$0(p1);
     }
 
 
-    public void lambda$start$0(org.telegram.ui.Dictation.DictationAsr.Route r20) {
+    public void opex_lambda$start$0(org.telegram.ui.Dictation.DictationAsr.Route r20) {
         /*
             Method dump skipped, instructions count: 440
             To view this dump add '--comments-level debug' option

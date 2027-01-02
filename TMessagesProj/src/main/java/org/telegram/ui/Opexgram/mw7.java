@@ -3,6 +3,7 @@ import java.util.concurrent.locks.LockSupport;
 
 public abstract class mw7 {
     public static Object a(j42 j42Var) {
+        try {
         Thread currentThread = Thread.currentThread();
         su0 su0Var = su0.b;
         dq1 a = rf6.a();
@@ -40,5 +41,7 @@ public abstract class mw7 {
         InterruptedException interruptedException = new InterruptedException();
         gyVar.i(interruptedException);
         throw interruptedException;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 }

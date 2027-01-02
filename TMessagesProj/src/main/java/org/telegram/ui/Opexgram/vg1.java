@@ -26,10 +26,10 @@ public final /* synthetic */ class vg1 implements Runnable {
         DialogsActivity dialogsActivity = this.b;
         switch (b) {
             case 0:
-                dialogsActivity.lambda$showItemOptions$184(tL_attachMenuBot, launchActivity);
+                dialogsActivity.opex_lambda$showItemOptions$184(tL_attachMenuBot, launchActivity);
                 break;
             default:
-                dialogsActivity.lambda$showItemOptions$181(tL_attachMenuBot, launchActivity);
+                dialogsActivity.opex_lambda$showItemOptions$181(tL_attachMenuBot, launchActivity);
                 break;
         }
     }

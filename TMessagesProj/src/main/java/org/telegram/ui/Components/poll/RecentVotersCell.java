@@ -295,7 +295,7 @@ public class RecentVotersCell extends FrameLayout {
 
 
 
-        public /* synthetic */ void lambda$createListView$0() {
+        public /* synthetic */ void opex_lambda$createListView$0() {
         this.listView.adapter.update(true);
     }
 }

@@ -18,6 +18,7 @@ public final class c87 {
     private volatile /* synthetic */ int producerIndex$volatile;
 
     static {
+        try {
         Unsafe unsafe = ak.a;
         f = unsafe.objectFieldOffset(c87.class.getDeclaredField("lastScheduledTask$volatile"));
         b = AtomicIntegerFieldUpdater.newUpdater(c87.class, "producerIndex$volatile");
@@ -25,7 +26,9 @@ public final class c87 {
         e = unsafe.objectFieldOffset(c87.class.getDeclaredField("consumerIndex$volatile"));
         c = AtomicIntegerFieldUpdater.newUpdater(c87.class, "blockingTasksInBuffer$volatile");
         d = unsafe.objectFieldOffset(c87.class.getDeclaredField("blockingTasksInBuffer$volatile"));
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public final int a() {
         return ak.a.getIntVolatile(this, g) - ak.a.getIntVolatile(this, e);

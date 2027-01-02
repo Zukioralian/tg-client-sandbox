@@ -3,6 +3,7 @@ import java.lang.reflect.Method;
 
 public abstract class bn8 {
     public static void a(Throwable th, Throwable th2) {
+        try {
         th.getClass();
         th2.getClass();
         if (th != th2) {
@@ -16,5 +17,7 @@ public abstract class bn8 {
                 method.invoke(th, th2);
             }
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 }

@@ -20,37 +20,37 @@ public final /* synthetic */ class v15 implements View.OnClickListener {
                 profileActivity.showStarRatingBottomSheet(view);
                 break;
             case 1:
-                profileActivity.lambda$createView$43(view);
+                profileActivity.opex_lambda$createView$43(view);
                 break;
             case 2:
-                profileActivity.lambda$createView$45(view);
+                profileActivity.opex_lambda$createView$45(view);
                 break;
             case 3:
-                profileActivity.lambda$createView$13(view);
+                profileActivity.opex_lambda$createView$13(view);
                 break;
             case 4:
-                profileActivity.lambda$createView$46(view);
+                profileActivity.opex_lambda$createView$46(view);
                 break;
             case 5:
-                profileActivity.lambda$createView$14(view);
+                profileActivity.opex_lambda$createView$14(view);
                 break;
             case 6:
-                profileActivity.lambda$createActionBar$4(view);
+                profileActivity.opex_lambda$createActionBar$4(view);
                 break;
             case 7:
-                profileActivity.lambda$updateProfileData$115(view);
+                profileActivity.opex_lambda$updateProfileData$115(view);
                 break;
             case 8:
-                profileActivity.lambda$updateProfileData$116(view);
+                profileActivity.opex_lambda$updateProfileData$116(view);
                 break;
             case 9:
-                profileActivity.lambda$updateProfileData$118(view);
+                profileActivity.opex_lambda$updateProfileData$118(view);
                 break;
             case 10:
-                profileActivity.lambda$updateProfileData$120(view);
+                profileActivity.opex_lambda$updateProfileData$120(view);
                 break;
             case 11:
-                profileActivity.lambda$createView$40(view);
+                profileActivity.opex_lambda$createView$40(view);
                 break;
             case 12:
                 profileActivity.showAccountAgeCredits(view);

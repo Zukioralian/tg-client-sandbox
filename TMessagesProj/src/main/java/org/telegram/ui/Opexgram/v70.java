@@ -47,16 +47,16 @@ public final /* synthetic */ class v70 implements RequestDelegate {
         Object obj6 = this.c;
         switch (b) {
             case 0:
-                CallLogActivity.lambda$showCallLinkSheet$23(this.b, (TLRPC.InputGroupCall) obj6, (String[]) obj5, (FrameLayout) obj4, (LinkSpanDrawable.LinksTextView) obj3, (BottomSheet) obj2, (Theme.ResourcesProvider) obj, tLObject, tL_error);
+                CallLogActivity.opex_lambda$showCallLinkSheet$23(this.b, (TLRPC.InputGroupCall) obj6, (String[]) obj5, (FrameLayout) obj4, (LinkSpanDrawable.LinksTextView) obj3, (BottomSheet) obj2, (Theme.ResourcesProvider) obj, tLObject, tL_error);
                 break;
             case 1:
-                ((ExternalActionActivity) obj6).lambda$handleIntent$10((int[]) obj5, this.b, (AlertDialog) obj4, (TL_account.getAuthorizationForm) obj3, (String) obj2, (String) obj, tLObject, tL_error);
+                ((ExternalActionActivity) obj6).opex_lambda$handleIntent$10((int[]) obj5, this.b, (AlertDialog) obj4, (TL_account.getAuthorizationForm) obj3, (String) obj2, (String) obj, tLObject, tL_error);
                 break;
             case 2:
-                ((ExternalActionActivity) obj6).lambda$handleIntent$7((AlertDialog) obj5, this.b, (TL_account.authorizationForm) obj4, (TL_account.getAuthorizationForm) obj3, (String) obj2, (String) obj, tLObject, tL_error);
+                ((ExternalActionActivity) obj6).opex_lambda$handleIntent$7((AlertDialog) obj5, this.b, (TL_account.authorizationForm) obj4, (TL_account.getAuthorizationForm) obj3, (String) obj2, (String) obj, tLObject, tL_error);
                 break;
             default:
-                ((LoginActivity.LoginPayView) obj6).lambda$setParams$27((k15) obj5, this.b, (n15) obj4, (TLRPC.TL_inputStorePaymentAuthCode) obj3, (String) obj2, (TLRPC.TL_payments_canPurchaseStore) obj, tLObject, tL_error);
+                ((LoginActivity.LoginPayView) obj6).opex_lambda$setParams$27((k15) obj5, this.b, (n15) obj4, (TLRPC.TL_inputStorePaymentAuthCode) obj3, (String) obj2, (TLRPC.TL_payments_canPurchaseStore) obj, tLObject, tL_error);
                 break;
         }
     }

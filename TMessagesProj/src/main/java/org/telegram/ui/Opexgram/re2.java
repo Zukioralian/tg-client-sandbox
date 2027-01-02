@@ -64,6 +64,7 @@ public final class re2 implements xs1 {
 
     @Override // xs1
     public final int read(ys1 ys1Var, zy4 zy4Var) {
+        try {
         byte b = this.a;
         xs1 xs1Var = this.b;
         xs1 xs1Var2 = this.f;
@@ -114,7 +115,9 @@ public final class re2 implements xs1 {
                 break;
         }
         return this.d.read(ys1Var, zy4Var);
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // xs1
     public final void release() {

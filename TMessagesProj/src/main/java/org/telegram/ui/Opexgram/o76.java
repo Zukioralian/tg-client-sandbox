@@ -95,7 +95,7 @@ public final /* synthetic */ class o76 implements StoryViewer.HolderClip, cx6, S
     }
 
     public final void c(String str) {
-        ((WidgetConformanceActivity) this.b).lambda$start$3(str);
+        ((WidgetConformanceActivity) this.b).opex_lambda$start$3(str);
     }
 
     @Override
@@ -164,20 +164,20 @@ public final /* synthetic */ class o76 implements StoryViewer.HolderClip, cx6, S
     }
 
     public final l77 onApplyWindowInsets(View view, l77 l77Var) {
-        l77 lambda$open$1;
+        l77 opex_lambda$open$1;
         byte b = this.a;
         Object obj = this.b;
         switch (b) {
             case 3:
-                lambda$open$1 = ((StoryViewer) obj).lambda$open$1(view, l77Var);
-                return lambda$open$1;
+                opex_lambda$open$1 = ((StoryViewer) obj).opex_lambda$open$1(view, l77Var);
+                return opex_lambda$open$1;
             default:
                 return ((ViewPagerActivity) obj).onApplyWindowInsets(view, l77Var);
         }
     }
 
     public final void onClick(AlertDialog alertDialog, int i) {
-        ((WalletKeysBackupFragment) this.b).lambda$onClick$15(alertDialog, i);
+        ((WalletKeysBackupFragment) this.b).opex_lambda$onClick$15(alertDialog, i);
     }
 
     public final void onComplete(Task task) {

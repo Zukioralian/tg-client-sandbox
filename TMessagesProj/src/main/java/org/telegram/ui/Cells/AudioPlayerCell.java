@@ -532,10 +532,10 @@ public class AudioPlayerCell extends FrameLayout implements DownloadController.F
 
 
 public static void a(android.view.View p0) {
-        org.telegram.ui.Cells.AudioPlayerCell.lambda$new$0(p0);
+        org.telegram.ui.Cells.AudioPlayerCell.opex_lambda$new$0(p0);
     }
 
 
-    public static /* synthetic */ void lambda$new$0(View view) {
+    public static /* synthetic */ void opex_lambda$new$0(View view) {
     }
 }

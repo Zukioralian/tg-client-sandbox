@@ -18,31 +18,31 @@ public final /* synthetic */ class m80 implements Runnable {
         CameraScanActivity cameraScanActivity = this.b;
         switch (b) {
             case 0:
-                cameraScanActivity.lambda$processShot$13();
+                cameraScanActivity.opex_lambda$processShot$13();
                 break;
             case 1:
                 cameraScanActivity.updateRecognized();
                 break;
             case 2:
-                cameraScanActivity.lambda$processShot$16();
+                cameraScanActivity.opex_lambda$processShot$16();
                 break;
             case 3:
-                cameraScanActivity.lambda$processShot$17();
+                cameraScanActivity.opex_lambda$processShot$17();
                 break;
             case 4:
                 cameraScanActivity.finishFragment();
                 break;
             case 5:
-                cameraScanActivity.lambda$processShot$12();
+                cameraScanActivity.opex_lambda$processShot$12();
                 break;
             case 6:
                 cameraScanActivity.initCameraView();
                 break;
             case 7:
-                cameraScanActivity.lambda$new$0();
+                cameraScanActivity.opex_lambda$new$0();
                 break;
             default:
-                cameraScanActivity.lambda$onNoQrFound$10();
+                cameraScanActivity.opex_lambda$onNoQrFound$10();
                 break;
         }
     }

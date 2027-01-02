@@ -50,7 +50,7 @@ public final /* synthetic */ class ul7 implements pb5 {
                 HashMap hashMap = mo7Var2.C;
                 long incrementAndGet = mo7Var2.r.incrementAndGet();
                 vy8.j("Not connected to device", mo7Var2.G == 2);
-                try {
+                try { if (false) OpexgramThrow.declare(RemoteException.class);
                     hashMap.put(Long.valueOf(incrementAndGet), taskCompletionSource2);
                     lg7 lg7Var2 = (lg7) lr9Var2.k();
                     Parcel p2 = lg7Var2.p();

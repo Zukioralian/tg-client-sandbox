@@ -16,13 +16,13 @@ public final /* synthetic */ class j7 implements Runnable {
         AffiliateProgramFragment affiliateProgramFragment = this.b;
         switch (b) {
             case 0:
-                affiliateProgramFragment.lambda$update$6();
+                affiliateProgramFragment.opex_lambda$update$6();
                 break;
             case 1:
-                affiliateProgramFragment.lambda$new$7();
+                affiliateProgramFragment.opex_lambda$new$7();
                 break;
             default:
-                affiliateProgramFragment.lambda$createView$2();
+                affiliateProgramFragment.opex_lambda$createView$2();
                 break;
         }
     }

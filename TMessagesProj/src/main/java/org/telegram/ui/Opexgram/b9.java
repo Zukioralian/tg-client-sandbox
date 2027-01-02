@@ -100,7 +100,7 @@ public final /* synthetic */ class b9 implements Runnable {
                 ChatThemeController.j((ChatThemeController) this.c, (List) this.d, (ResultCallback) this.e, this.b);
                 return;
             case 12:
-                ((ContactsController) this.c).lambda$deleteContact$57((ArrayList) this.d, this.b, (String) this.e);
+                ((ContactsController) this.c).opex_lambda$deleteContact$57((ArrayList) this.d, this.b, (String) this.e);
                 return;
             case 13:
                 DialogsSearchAdapter.e((DialogsSearchAdapter) this.c, this.b, (GraySectionCell) this.d, (DialogsSearchAdapter.Filter) this.e);
@@ -144,31 +144,31 @@ public final /* synthetic */ class b9 implements Runnable {
                 LaunchActivity.g0((LaunchActivity) this.c, (Browser.Progress) this.d, this.b, (BetaUpdate) this.e);
                 return;
             case 20:
-                ((MediaController) this.c).lambda$playEmojiSound$16((MessagesController.EmojiSound) this.d, (AccountInstance) this.e, this.b);
+                ((MediaController) this.c).opex_lambda$playEmojiSound$16((MessagesController.EmojiSound) this.d, (AccountInstance) this.e, this.b);
                 return;
             case 21:
-                ((MediaController) this.c).lambda$toggleRecordingPause$25((File) this.d, this.b, (TLRPC.TL_document) this.e);
+                ((MediaController) this.c).opex_lambda$toggleRecordingPause$25((File) this.d, this.b, (TLRPC.TL_document) this.e);
                 return;
             case 22:
-                ((MediaDataController) this.c).lambda$broadcastPinnedMessage$167((ArrayList) this.d, this.b, (ArrayList) this.e);
+                ((MediaDataController) this.c).opex_lambda$broadcastPinnedMessage$167((ArrayList) this.d, this.b, (ArrayList) this.e);
                 return;
             case 23:
-                ((MediaDataController) this.c).lambda$saveReplyMessages$178(this.b, (ArrayList) this.d, (m33) this.e);
+                ((MediaDataController) this.c).opex_lambda$saveReplyMessages$178(this.b, (ArrayList) this.d, (m33) this.e);
                 return;
             case Maneuver.TYPE_OFF_RAMP_NORMAL_RIGHT /* 24 */:
-                ((MediaDataController) this.c).lambda$loadAvatarConstructor$243((TLObject) this.d, (SharedPreferences) this.e, this.b);
+                ((MediaDataController) this.c).opex_lambda$loadAvatarConstructor$243((TLObject) this.d, (SharedPreferences) this.e, this.b);
                 return;
             case Maneuver.TYPE_FORK_LEFT /* 25 */:
-                ((MessagesController) this.c).lambda$getBlockedPeers$123((TLObject) this.d, this.b, (TLRPC.TL_contacts_getBlocked) this.e);
+                ((MessagesController) this.c).opex_lambda$getBlockedPeers$123((TLObject) this.d, this.b, (TLRPC.TL_contacts_getBlocked) this.e);
                 return;
             case Maneuver.TYPE_FORK_RIGHT /* 26 */:
-                ((MessagesController) this.c).lambda$processUpdates$399(this.b, (TLRPC.Updates) this.d, (ArrayList) this.e);
+                ((MessagesController) this.c).opex_lambda$processUpdates$399(this.b, (TLRPC.Updates) this.d, (ArrayList) this.e);
                 return;
             case Maneuver.TYPE_MERGE_LEFT /* 27 */:
                 MessagesController.CommonChatsList.a((MessagesController.CommonChatsList) this.c, (int[]) this.d, (TLObject) this.e, this.b);
                 return;
             case Maneuver.TYPE_MERGE_RIGHT /* 28 */:
-                ((MessagesStorage) this.c).lambda$putUsersAndChats$202((List) this.d, (List) this.e, this.b);
+                ((MessagesStorage) this.c).opex_lambda$putUsersAndChats$202((List) this.d, (List) this.e, this.b);
                 return;
             default:
                 NewsHiddenChannelsActivity.m((NewsHiddenChannelsActivity) this.c, (String) this.d, (TLObject) this.e, this.b);

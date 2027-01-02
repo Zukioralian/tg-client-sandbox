@@ -22,13 +22,13 @@ public final /* synthetic */ class py6 implements Runnable {
         VoIPService voIPService = this.b;
         switch (b) {
             case 0:
-                voIPService.lambda$startGroupCall$31(tL_error);
+                voIPService.opex_lambda$startGroupCall$31(tL_error);
                 break;
             case 1:
-                voIPService.lambda$startScreenCapture$62(tL_error);
+                voIPService.opex_lambda$startScreenCapture$62(tL_error);
                 break;
             default:
-                voIPService.lambda$startGroupCall$25(tL_error);
+                voIPService.opex_lambda$startGroupCall$25(tL_error);
                 break;
         }
     }

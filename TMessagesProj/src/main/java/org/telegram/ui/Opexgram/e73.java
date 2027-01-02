@@ -61,10 +61,13 @@ public final class e73 {
     public int z;
 
     public final byte[] a(String str) {
+        try {
         byte[] bArr = this.m;
         if (bArr != null) {
             return bArr;
         }
         throw wr4.a("Missing CodecPrivate for codec " + str, null);
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 }

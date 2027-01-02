@@ -28,7 +28,7 @@ public class AppStartReceiver extends BroadcastReceiver {
     }
 
 
-        public static /* synthetic */ void lambda$onReceive$0() {
+        public static /* synthetic */ void opex_lambda$onReceive$0() {
         SharedConfig.loadConfig();
         if (SharedConfig.passcodeHash.length() > 0) {
             SharedConfig.appLocked = true;

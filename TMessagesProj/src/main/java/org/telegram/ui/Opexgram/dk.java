@@ -17,10 +17,14 @@ public final class dk implements Closeable {
     public float[] f = new float[8192];
 
     public dk(File file) {
+        try {
         this.a = new BufferedOutputStream(new FileOutputStream(file), 8192);
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public final void a(float f) {
+        try {
         if (f > 1.0f || f < -1.0f) {
             f = f > 1.0f ? 1.0f : -1.0f;
         }
@@ -54,10 +58,15 @@ public final class dk implements Closeable {
             this.e = 0;
         }
         this.l++;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override
     public final void close() {
+        try {
         this.a.close();
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 }

@@ -87,19 +87,19 @@ public final /* synthetic */ class my implements Runnable {
                 EditTextCaption.x((EditTextCaption) obj4, z, (EditTextBoldCursor) obj2, (String) obj3, (TextView) obj);
                 break;
             case 7:
-                ((FactCheckController) obj4).lambda$applyFactCheck$15((TLObject) obj3, (TLRPC.TL_textWithEntities) obj2, z, (AlertDialog) obj);
+                ((FactCheckController) obj4).opex_lambda$applyFactCheck$15((TLObject) obj3, (TLRPC.TL_textWithEntities) obj2, z, (AlertDialog) obj);
                 break;
             case 8:
                 MediaDataController.I((String) obj3, (MediaDataController) obj4, (TLObject) obj, (TLRPC.TL_error) obj2, z);
                 break;
             case 9:
-                ((MessagesController) obj4).lambda$setParticipantBannedRole$102((TLRPC.TL_error) obj3, (BaseFragment) obj2, (TLRPC.TL_channels_editBanned) obj, z);
+                ((MessagesController) obj4).opex_lambda$setParticipantBannedRole$102((TLRPC.TL_error) obj3, (BaseFragment) obj2, (TLRPC.TL_channels_editBanned) obj, z);
                 break;
             case 10:
-                ((MessagesStorage) obj4).lambda$replaceMessageIfExists$255((TLRPC.Message) obj3, z, (ArrayList) obj2, (ArrayList) obj);
+                ((MessagesStorage) obj4).opex_lambda$replaceMessageIfExists$255((TLRPC.Message) obj3, z, (ArrayList) obj2, (ArrayList) obj);
                 break;
             case 11:
-                ((MessagesStorage) obj4).lambda$putChannelViews$212((m33) obj3, (m33) obj2, (m33) obj, z);
+                ((MessagesStorage) obj4).opex_lambda$putChannelViews$212((m33) obj3, (m33) obj2, (m33) obj, z);
                 break;
             case 12:
                 PaymentFormActivity.z0((PaymentFormActivity) obj4, z, (String) obj3, (String) obj2, (TL_account.updatePasswordSettings) obj);
@@ -113,10 +113,10 @@ public final /* synthetic */ class my implements Runnable {
                 RichInlineButtonEditor.t((BaseFragment) obj4, (Context) obj3, (Theme.ResourcesProvider) obj2, (RichEditorListView.BlockButtonEdit) obj, z);
                 break;
             case Maneuver.TYPE_ON_RAMP_NORMAL_LEFT /* 15 */:
-                ((SendMessagesHelper) obj4).lambda$performSendMessageRequest$85((TLRPC.Message) obj3, z, (TLObject) obj2, (SendMessagesHelper.DelayedMessage) obj);
+                ((SendMessagesHelper) obj4).opex_lambda$performSendMessageRequest$85((TLRPC.Message) obj3, z, (TLObject) obj2, (SendMessagesHelper.DelayedMessage) obj);
                 break;
             case 16:
-                ((SendMessagesHelper) obj4).lambda$sendEditRichMessageRequest$26((TLRPC.TL_messages_editMessage) obj3, (MessageObject) obj2, (BaseFragment) obj, z);
+                ((SendMessagesHelper) obj4).opex_lambda$sendEditRichMessageRequest$26((TLRPC.TL_messages_editMessage) obj3, (MessageObject) obj2, (BaseFragment) obj, z);
                 break;
             case Maneuver.TYPE_ON_RAMP_SHARP_LEFT /* 17 */:
                 StickersAlert.q0((BaseFragment) obj4, (TLRPC.TL_messages_stickerSet) obj3, (TLRPC.Document) obj2, (ChatActivity) obj, z);
@@ -128,7 +128,7 @@ public final /* synthetic */ class my implements Runnable {
                 TwoStepVerificationSetupActivity.Y((TwoStepVerificationSetupActivity) obj4, (TLObject) obj2, z, (String) obj3, (TL_account.passwordInputSettings) obj);
                 break;
             default:
-                ((UnconfirmedAuthController) obj4).lambda$updateList$7((boolean[]) obj3, (ArrayList) obj2, z, (Utilities.Callback) obj);
+                ((UnconfirmedAuthController) obj4).opex_lambda$updateList$7((boolean[]) obj3, (ArrayList) obj2, z, (Utilities.Callback) obj);
                 break;
         }
     }

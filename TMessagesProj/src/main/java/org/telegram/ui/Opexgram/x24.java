@@ -16,6 +16,7 @@ public final class x24 {
     }
 
     public final void a(wh2 wh2Var) {
+        try {
         String str = this.a;
         int i = this.b;
         String str2 = this.c;
@@ -38,7 +39,9 @@ public final class x24 {
         } finally {
             obtain.recycle();
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public final String toString() {
         StringBuilder sb = new StringBuilder("NotifyTask[packageName:");

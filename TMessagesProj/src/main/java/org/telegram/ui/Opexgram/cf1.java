@@ -19,8 +19,11 @@ public final class cf1 implements ScheduledExecutorService, AutoCloseable {
 
     @Override // java.util.concurrent.ExecutorService
     public final boolean awaitTermination(long j, TimeUnit timeUnit) {
+        try {
         return this.a.awaitTermination(j, timeUnit);
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // java.lang.AutoCloseable
     public final /* synthetic */ void close() {
@@ -34,13 +37,19 @@ public final class cf1 implements ScheduledExecutorService, AutoCloseable {
 
     @Override // java.util.concurrent.ExecutorService
     public final List invokeAll(Collection collection) {
+        try {
         return this.a.invokeAll(collection);
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // java.util.concurrent.ExecutorService
     public final Object invokeAny(Collection collection) {
+        try {
         return this.a.invokeAny(collection);
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // java.util.concurrent.ExecutorService
     public final boolean isShutdown() {
@@ -84,13 +93,19 @@ public final class cf1 implements ScheduledExecutorService, AutoCloseable {
 
     @Override // java.util.concurrent.ExecutorService
     public final List invokeAll(Collection collection, long j, TimeUnit timeUnit) {
+        try {
         return this.a.invokeAll(collection, j, timeUnit);
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // java.util.concurrent.ExecutorService
     public final Object invokeAny(Collection collection, long j, TimeUnit timeUnit) {
+        try {
         return this.a.invokeAny(collection, j, timeUnit);
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // java.util.concurrent.ExecutorService
     public final Future submit(Runnable runnable, Object obj) {

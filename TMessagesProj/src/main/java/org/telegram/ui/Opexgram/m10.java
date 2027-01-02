@@ -57,7 +57,7 @@ public final /* synthetic */ class m10 implements Runnable {
                 GramWalletTonConnect.p0((GramWalletTonConnect) obj6, (TL_wallet.tonConnectPending) obj3, (TL_wallet.tonConnectRequest) payload, (GramWallet.SecretPhrase) obj5, (String) obj4, (byte[]) obj2, (mb2) obj, this.b, this.c);
                 break;
             default:
-                JoinCallAlert.lambda$open$3((AlertDialog) obj6, this.f, (AccountInstance) obj5, (JoinCallAlert.JoinCallAlertDelegate) obj4, this.b, (Context) obj3, (BaseFragment) obj2, this.c, (TLRPC.Peer) obj);
+                JoinCallAlert.opex_lambda$open$3((AlertDialog) obj6, this.f, (AccountInstance) obj5, (JoinCallAlert.JoinCallAlertDelegate) obj4, this.b, (Context) obj3, (BaseFragment) obj2, this.c, (TLRPC.Peer) obj);
                 break;
         }
     }

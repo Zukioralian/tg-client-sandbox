@@ -395,11 +395,11 @@ public class CacheModel {
 
 
 public static int a(org.telegram.ui.Storage.CacheModel.FileInfo p0, org.telegram.ui.Storage.CacheModel.FileInfo p1) {
-        return org.telegram.ui.Storage.CacheModel.lambda$sort$0(p0, p1);
+        return org.telegram.ui.Storage.CacheModel.opex_lambda$sort$0(p0, p1);
     }
 
 
-    public static /* synthetic */ int lambda$sort$0(FileInfo fileInfo, FileInfo fileInfo2) {
+    public static /* synthetic */ int opex_lambda$sort$0(FileInfo fileInfo, FileInfo fileInfo2) {
         long j = fileInfo2.size;
         long j2 = fileInfo.size;
         if (j > j2) {

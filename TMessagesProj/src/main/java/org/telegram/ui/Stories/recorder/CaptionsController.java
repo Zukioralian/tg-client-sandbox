@@ -329,10 +329,10 @@ public class CaptionsController {
     }
 
 public static void a(org.telegram.ui.Stories.recorder.CaptionsController p0, org.telegram.ui.Components.Paint.Views.CaptionsView p1, java.lang.Boolean p2) {
-        p0.lambda$attach$1(p1, p2);
+        p0.opex_lambda$attach$1(p1, p2);
     }
 
-    public /* synthetic */ void lambda$attach$1(CaptionsView captionsView, Boolean bool) {
+    public /* synthetic */ void opex_lambda$attach$1(CaptionsView captionsView, Boolean bool) {
         this.host.pauseVideo(bool.booleanValue());
         if (!bool.booleanValue()) {
             captionsView = null;
@@ -341,7 +341,7 @@ public static void a(org.telegram.ui.Stories.recorder.CaptionsController p0, org
     }
 
 
-    public /* synthetic */ void lambda$new$0() {
+    public /* synthetic */ void opex_lambda$new$0() {
         Runnable runnable = this.onAvailable;
         if (runnable != null) {
             runnable.run();

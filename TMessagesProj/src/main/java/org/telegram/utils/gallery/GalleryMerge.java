@@ -93,11 +93,11 @@ public final class GalleryMerge {
 
 
 public static int a(org.telegram.utils.gallery.GalleryItem p0, org.telegram.utils.gallery.GalleryItem p1) {
-        return org.telegram.utils.gallery.GalleryMerge.lambda$apply$0(p0, p1);
+        return org.telegram.utils.gallery.GalleryMerge.opex_lambda$apply$0(p0, p1);
     }
 
 
-    public static /* synthetic */ int lambda$apply$0(GalleryItem galleryItem, GalleryItem galleryItem2) {
+    public static /* synthetic */ int opex_lambda$apply$0(GalleryItem galleryItem, GalleryItem galleryItem2) {
         return Long.compare(galleryItem.key(), galleryItem2.key());
     }
 }

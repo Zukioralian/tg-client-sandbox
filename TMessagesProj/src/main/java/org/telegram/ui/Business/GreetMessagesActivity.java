@@ -353,7 +353,7 @@ public class GreetMessagesActivity extends BaseFragment implements NotificationC
     }
 
 
-        public /* synthetic */ void lambda$processDone$1(TLRPC.TL_error tL_error, TLObject tLObject) {
+        public /* synthetic */ void opex_lambda$processDone$1(TLRPC.TL_error tL_error, TLObject tLObject) {
         if (tL_error != null) {
             this.doneButton.setLoading(false, true);
             BulletinFactory.showError(tL_error);

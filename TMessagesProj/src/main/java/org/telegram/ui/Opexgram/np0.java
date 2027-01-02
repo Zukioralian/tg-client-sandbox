@@ -219,15 +219,18 @@ public final class np0 implements cq0 {
 
     @Override // cq0
     public final void c(aq0 aq0Var, File file) {
+        try {
         this.b = new File(file, "result.json");
         this.c = new BufferedOutputStream(new FileOutputStream(this.b), ConnectionsManager.RequestFlagFailOnServerErrorsExceptFloodWait);
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // cq0
     public final void d(ArrayList arrayList) {
         int i;
         String j;
-        String j2;
+        String j2 = null;
         StringBuilder sb = new StringBuilder();
         int size = arrayList.size();
         int i2 = 0;
@@ -462,6 +465,7 @@ public final class np0 implements cq0 {
 
     @Override // cq0
     public final void finish() {
+        try {
         BufferedOutputStream bufferedOutputStream;
         if (this.f || (bufferedOutputStream = this.c) == null) {
             return;
@@ -482,7 +486,9 @@ public final class np0 implements cq0 {
             }
             throw th2;
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public final String j(ArrayList arrayList) {
         String h = h(this.d);
@@ -605,9 +611,12 @@ public final class np0 implements cq0 {
     }
 
     public final void p(String str) {
+        try {
         if (str.isEmpty()) {
             return;
         }
         this.c.write(str.getBytes(StandardCharsets.UTF_8));
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 }

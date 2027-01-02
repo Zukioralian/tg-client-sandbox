@@ -57,7 +57,7 @@ public final /* synthetic */ class uk1 implements Runnable {
         int i2 = 0;
         switch (this.a) {
             case 0:
-                ((DownloadController) this.b).lambda$deleteRecentFiles$13((ArrayList) this.c);
+                ((DownloadController) this.b).opex_lambda$deleteRecentFiles$13((ArrayList) this.c);
                 break;
             case 1:
                 EditCoverButton.b((EditCoverButton) this.b, (String) this.c);
@@ -151,10 +151,10 @@ public final /* synthetic */ class uk1 implements Runnable {
                 }
                 break;
             case 10:
-                ((FactCheckController) this.b).lambda$applyFactCheck$14((TLRPC.Updates) this.c);
+                ((FactCheckController) this.b).opex_lambda$applyFactCheck$14((TLRPC.Updates) this.c);
                 break;
             case 11:
-                FactCheckController.lambda$saveToDatabase$6((MessagesStorage) this.b, (TLRPC.TL_factCheck) this.c);
+                FactCheckController.opex_lambda$saveToDatabase$6((MessagesStorage) this.b, (TLRPC.TL_factCheck) this.c);
                 break;
             case 12:
                 ((mt1) this.b).a((Intent) this.c);
@@ -163,28 +163,28 @@ public final /* synthetic */ class uk1 implements Runnable {
                 FeedPromptCell.d((FeedPromptCell) this.b, (CharSequence) this.c);
                 break;
             case Maneuver.TYPE_ON_RAMP_SLIGHT_RIGHT /* 14 */:
-                ((FileLoadOperation) this.b).lambda$addPart$3((ArrayList) this.c);
+                ((FileLoadOperation) this.b).opex_lambda$addPart$3((ArrayList) this.c);
                 break;
             case Maneuver.TYPE_ON_RAMP_NORMAL_LEFT /* 15 */:
-                ((FileLoadOperation) this.b).lambda$start$12((boolean[]) this.c);
+                ((FileLoadOperation) this.b).opex_lambda$start$12((boolean[]) this.c);
                 break;
             case 16:
-                ((FileLoader) this.b).lambda$uploadFile$21((NotificationCenter.NotificationCenterDelegate[]) this.c);
+                ((FileLoader) this.b).opex_lambda$uploadFile$21((NotificationCenter.NotificationCenterDelegate[]) this.c);
                 break;
             case Maneuver.TYPE_ON_RAMP_SHARP_LEFT /* 17 */:
-                ((FileLoader) this.b).lambda$checkCurrentDownloadsFiles$19((ArrayList) this.c);
+                ((FileLoader) this.b).opex_lambda$checkCurrentDownloadsFiles$19((ArrayList) this.c);
                 break;
             case Maneuver.TYPE_ON_RAMP_SHARP_RIGHT /* 18 */:
-                FileLog.lambda$e$3((String) this.b, (Throwable) this.c);
+                FileLog.opex_lambda$e$3((String) this.b, (Throwable) this.c);
                 break;
             case Maneuver.TYPE_ON_RAMP_U_TURN_LEFT /* 19 */:
-                ((FilePathDatabase) this.b).lambda$removeFiles$6((List) this.c);
+                ((FilePathDatabase) this.b).opex_lambda$removeFiles$6((List) this.c);
                 break;
             case 20:
-                ((FileRefController) this.b).lambda$onRequestComplete$48((TLRPC.User) this.c);
+                ((FileRefController) this.b).opex_lambda$onRequestComplete$48((TLRPC.User) this.c);
                 break;
             case 21:
-                ((FileRefController) this.b).lambda$onRequestComplete$51((TLRPC.TL_messages_stickerSet) this.c);
+                ((FileRefController) this.b).opex_lambda$onRequestComplete$51((TLRPC.TL_messages_stickerSet) this.c);
                 break;
             case 22:
                 FilterCreateActivity.u((FilterCreateActivity) this.b, (Runnable) this.c);

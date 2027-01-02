@@ -12,6 +12,7 @@ public abstract class r39 {
     }
 
     public static b07 b(sr4 sr4Var, boolean z, boolean z2) {
+        try {
         if (z) {
             c(3, sr4Var, false);
         }
@@ -25,9 +26,12 @@ public abstract class r39 {
             throw wr4.a("framing bit expected to be set", null);
         }
         return new b07(strArr);
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public static boolean c(int i, sr4 sr4Var, boolean z) {
+        try {
         if (sr4Var.a() < 7) {
             if (z) {
                 return false;
@@ -47,5 +51,7 @@ public abstract class r39 {
             return false;
         }
         throw wr4.a("expected characters 'vorbis'", null);
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 }

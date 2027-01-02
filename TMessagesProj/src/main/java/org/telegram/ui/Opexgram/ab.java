@@ -52,10 +52,10 @@ public final /* synthetic */ class ab implements RequestDelegate {
                 ChatUsersActivity.j(tLObject, tL_error);
                 break;
             case 8:
-                ContactsController.lambda$resetImportedContacts$10(tLObject, tL_error);
+                ContactsController.opex_lambda$resetImportedContacts$10(tLObject, tL_error);
                 break;
             case 9:
-                DownloadController.lambda$savePresetToServer$3(tLObject, tL_error);
+                DownloadController.opex_lambda$savePresetToServer$3(tLObject, tL_error);
                 break;
             case 10:
                 DualCameraView.g0(tLObject, tL_error);
@@ -64,16 +64,16 @@ public final /* synthetic */ class ab implements RequestDelegate {
                 // Feed read report completion is intentionally ignored.
                 break;
             case 12:
-                FileRefController.lambda$onUpdateObjectReference$41(tLObject, tL_error);
+                FileRefController.opex_lambda$onUpdateObjectReference$41(tLObject, tL_error);
                 break;
             case 13:
-                FileRefController.lambda$onUpdateObjectReference$38(tLObject, tL_error);
+                FileRefController.opex_lambda$onUpdateObjectReference$38(tLObject, tL_error);
                 break;
             case Maneuver.TYPE_ON_RAMP_SLIGHT_RIGHT /* 14 */:
-                FileRefController.lambda$onUpdateObjectReference$39(tLObject, tL_error);
+                FileRefController.opex_lambda$onUpdateObjectReference$39(tLObject, tL_error);
                 break;
             case Maneuver.TYPE_ON_RAMP_NORMAL_LEFT /* 15 */:
-                FileRefController.lambda$onUpdateObjectReference$40(tLObject, tL_error);
+                FileRefController.opex_lambda$onUpdateObjectReference$40(tLObject, tL_error);
                 break;
             case 16:
                 FilterTabsView.d(tLObject, tL_error);
@@ -85,37 +85,37 @@ public final /* synthetic */ class ab implements RequestDelegate {
                 MediaDataController.o2(tLObject, tL_error);
                 break;
             case Maneuver.TYPE_ON_RAMP_U_TURN_LEFT /* 19 */:
-                MediaDataController.lambda$removePeer$154(tLObject, tL_error);
+                MediaDataController.opex_lambda$removePeer$154(tLObject, tL_error);
                 break;
             case 20:
-                MediaDataController.lambda$removeInline$152(tLObject, tL_error);
+                MediaDataController.opex_lambda$removeInline$152(tLObject, tL_error);
                 break;
             case 21:
-                MediaDataController.lambda$removeWebapp$153(tLObject, tL_error);
+                MediaDataController.opex_lambda$removeWebapp$153(tLObject, tL_error);
                 break;
             case 22:
-                MediaDataController.lambda$saveDraft$190(tLObject, tL_error);
+                MediaDataController.opex_lambda$saveDraft$190(tLObject, tL_error);
                 break;
             case 23:
                 MediaDataController.h2(tLObject, tL_error);
                 break;
             case Maneuver.TYPE_OFF_RAMP_NORMAL_RIGHT /* 24 */:
-                MessagesController.lambda$unregistedPush$337(tLObject, tL_error);
+                MessagesController.opex_lambda$unregistedPush$337(tLObject, tL_error);
                 break;
             case Maneuver.TYPE_FORK_LEFT /* 25 */:
-                MessagesController.lambda$completeReadTask$251(tLObject, tL_error);
+                MessagesController.opex_lambda$completeReadTask$251(tLObject, tL_error);
                 break;
             case Maneuver.TYPE_FORK_RIGHT /* 26 */:
-                MessagesController.lambda$completeReadTask$253(tLObject, tL_error);
+                MessagesController.opex_lambda$completeReadTask$253(tLObject, tL_error);
                 break;
             case Maneuver.TYPE_MERGE_LEFT /* 27 */:
-                MessagesController.lambda$markMessageContentAsRead$245(tLObject, tL_error);
+                MessagesController.opex_lambda$markMessageContentAsRead$245(tLObject, tL_error);
                 break;
             case Maneuver.TYPE_MERGE_RIGHT /* 28 */:
-                MessagesController.lambda$saveTheme$127(tLObject, tL_error);
+                MessagesController.opex_lambda$saveTheme$127(tLObject, tL_error);
                 break;
             default:
-                MessagesController.lambda$markReactionsAsRead$460(tLObject, tL_error);
+                MessagesController.opex_lambda$markReactionsAsRead$460(tLObject, tL_error);
                 break;
         }
     }

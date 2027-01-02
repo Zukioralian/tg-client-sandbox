@@ -27,10 +27,10 @@ public final /* synthetic */ class hi0 implements RequestDelegate {
         ChatActivity chatActivity = this.b;
         switch (b) {
             case 0:
-                chatActivity.lambda$openAttachBotLayout$247(tL_attachMenuBot, user, tLObject, tL_error);
+                chatActivity.opex_lambda$openAttachBotLayout$247(tL_attachMenuBot, user, tLObject, tL_error);
                 break;
             default:
-                chatActivity.lambda$openAttachBotLayout$244(tL_attachMenuBot, user, tLObject, tL_error);
+                chatActivity.opex_lambda$openAttachBotLayout$244(tL_attachMenuBot, user, tLObject, tL_error);
                 break;
         }
     }

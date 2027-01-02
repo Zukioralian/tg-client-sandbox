@@ -19,8 +19,8 @@ public final /* synthetic */ class kd implements Callable {
 
     @Override // java.util.concurrent.Callable
     public final Object call() {
-        VideoFrame.I420Buffer lambda$toI420$1;
-        Object lambda$uiRun$6;
+        VideoFrame.I420Buffer opex_lambda$toI420$1;
+        Object opex_lambda$uiRun$6;
         byte b = this.a;
         Object obj = this.b;
         switch (b) {
@@ -33,8 +33,8 @@ public final /* synthetic */ class kd implements Callable {
             case 3:
                 return ((WidgetSandboxSession) obj).frame();
             default:
-                lambda$uiRun$6 = WidgetStressRunner.lambda$uiRun$6((Runnable) obj);
-                return lambda$uiRun$6;
+                opex_lambda$uiRun$6 = WidgetStressRunner.opex_lambda$uiRun$6((Runnable) obj);
+                return opex_lambda$uiRun$6;
         }
     }
 }

@@ -347,11 +347,11 @@ public class EditEmojiTextCell extends FrameLayout implements Theme.Colorable {
 
 
 public static void a(org.telegram.ui.Cells.EditEmojiTextCell p0) {
-        p0.lambda$hideKeyboardOnEnter$0();
+        p0.opex_lambda$hideKeyboardOnEnter$0();
     }
 
 
-    public /* synthetic */ void lambda$hideKeyboardOnEnter$0() {
+    public /* synthetic */ void opex_lambda$hideKeyboardOnEnter$0() {
         AndroidUtilities.hideKeyboard(this.editTextEmoji.getEditText());
     }
 }

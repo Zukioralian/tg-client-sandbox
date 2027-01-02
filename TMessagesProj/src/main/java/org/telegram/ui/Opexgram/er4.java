@@ -25,7 +25,7 @@ public final /* synthetic */ class er4 implements Runnable {
                 Painting.h(painting, slice);
                 break;
             default:
-                painting.lambda$registerUndo$11(slice);
+                painting.opex_lambda$registerUndo$11(slice);
                 break;
         }
     }

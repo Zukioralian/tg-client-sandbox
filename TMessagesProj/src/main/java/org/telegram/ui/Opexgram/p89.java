@@ -21,6 +21,7 @@ public abstract class p89 {
     }
 
     public static int c(int i, byte[] bArr, int i2, int i3, i99 i99Var, hk7 hk7Var) {
+        try {
         if ((i >>> 3) == 0) {
             throw new az8("Protocol message contained an invalid tag (zero).");
         }
@@ -79,7 +80,9 @@ public abstract class p89 {
         }
         i99Var.a(i, b);
         return i2;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public static int d(int i, byte[] bArr, int i2, hk7 hk7Var) {
         int i3 = i & 127;
@@ -145,6 +148,7 @@ public abstract class p89 {
     }
 
     public static int g(q69 q69Var, byte[] bArr, int i, int i2, hk7 hk7Var) {
+        try {
         int i3 = i + 1;
         int i4 = bArr[i];
         if (i4 < 0) {
@@ -161,7 +165,9 @@ public abstract class p89 {
         q69Var.b(zza);
         hk7Var.c = zza;
         return i6;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public static int h(byte[] bArr, int i, hk7 hk7Var) {
         int i2 = i + 1;
@@ -201,6 +207,7 @@ public abstract class p89 {
     }
 
     public static int k(byte[] bArr, int i, hk7 hk7Var) {
+        try {
         int h = h(bArr, i, hk7Var);
         int i2 = hk7Var.a;
         if (i2 < 0) {
@@ -212,7 +219,9 @@ public abstract class p89 {
         }
         hk7Var.c = new String(bArr, h, i2, ay8.a);
         return h + i2;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     /* JADX WARN: Removed duplicated region for block: B:19:0x0046  */
     /* JADX WARN: Removed duplicated region for block: B:75:0x0115  */
@@ -220,6 +229,7 @@ public abstract class p89 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public static int l(byte[] bArr, int i, hk7 hk7Var) {
+        try {
         String str;
         int h = h(bArr, i, hk7Var);
         int i2 = hk7Var.a;
@@ -376,9 +386,12 @@ public abstract class p89 {
         }
         hk7Var.c = str;
         return h + i2;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public static int m(byte[] bArr, int i, hk7 hk7Var) {
+        try {
         int h = h(bArr, i, hk7Var);
         int i2 = hk7Var.a;
         if (i2 < 0) {
@@ -393,5 +406,7 @@ public abstract class p89 {
         }
         hk7Var.c = ms8.j(h, i2, bArr);
         return h + i2;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 }

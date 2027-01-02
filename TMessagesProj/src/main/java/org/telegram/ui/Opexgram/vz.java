@@ -56,7 +56,7 @@ public final /* synthetic */ class vz implements RequestDelegate {
                 }
                 break;
             case 1:
-                ((ChannelMonetizationLayout) obj2).lambda$initWithdraw$24((TwoStepVerificationActivity) obj, z, tLObject, tL_error);
+                ((ChannelMonetizationLayout) obj2).opex_lambda$initWithdraw$24((TwoStepVerificationActivity) obj, z, tLObject, tL_error);
                 break;
             case 2:
                 AndroidUtilities.runOnUIThread(new b9((ChatObject.Call) obj2, z, tLObject, (TL_phone.getGroupParticipants) obj, (byte) 10));
@@ -89,7 +89,7 @@ public final /* synthetic */ class vz implements RequestDelegate {
                 AndroidUtilities.runOnUIThread(new u04((NewsLinks) obj2, tLObject, (Utilities.Callback2) obj, z, (byte) 1));
                 break;
             case 12:
-                ((PaymentFormActivity) obj2).lambda$sendSavePassword$47(z, (String) obj, tLObject, tL_error);
+                ((PaymentFormActivity) obj2).opex_lambda$sendSavePassword$47(z, (String) obj, tLObject, tL_error);
                 break;
             default:
                 SearchAdapterHelper.d((SearchAdapterHelper) obj2, (String) obj, z, tLObject, tL_error);

@@ -1158,7 +1158,7 @@ public class DialogsSearchAdapter extends RecyclerListView.SelectionAdapter {
         req.limit = 3;
         req.offset_peer = new TLRPC.TL_inputPeerEmpty();
         searchHashtagRequest = ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) ->
-            AndroidUtilities.runOnUIThread(() -> lambda$searchDialogs$21(searchId, res, hashtag)));
+            AndroidUtilities.runOnUIThread(() -> opex_lambda$searchDialogs$21(searchId, res, hashtag)));
     }
 
 
@@ -2583,11 +2583,11 @@ public class DialogsSearchAdapter extends RecyclerListView.SelectionAdapter {
 
 
 public static void a(int p0) {
-        org.telegram.ui.Adapters.DialogsSearchAdapter.lambda$clearRecentSearch$10(p0);
+        org.telegram.ui.Adapters.DialogsSearchAdapter.opex_lambda$clearRecentSearch$10(p0);
     }
 
 
-    public static /* synthetic */ void lambda$clearRecentSearch$10(int i) {
+    public static /* synthetic */ void opex_lambda$clearRecentSearch$10(int i) {
         try {
             MessagesStorage.getInstance(i).getDatabase().executeFast("DELETE FROM search_recent WHERE 1").stepThis().dispose();
         } catch (Exception e) {
@@ -2596,7 +2596,7 @@ public static void a(int p0) {
     }
 
 
-        public /* synthetic */ void lambda$onBindViewHolder$34(ArrayList arrayList, int i, GraySectionCell graySectionCell) {
+        public /* synthetic */ void opex_lambda$onBindViewHolder$34(ArrayList arrayList, int i, GraySectionCell graySectionCell) {
         long elapsedRealtime = SystemClock.elapsedRealtime();
         if (elapsedRealtime - this.lastShowMoreUpdate < 300) {
             return;
@@ -2663,7 +2663,7 @@ public static void a(int p0) {
     }
 
 
-        public /* synthetic */ void lambda$searchDialogs$21(int i, TLObject tLObject, String str) {
+        public /* synthetic */ void opex_lambda$searchDialogs$21(int i, TLObject tLObject, String str) {
         if (i == this.lastSearchId && (tLObject instanceof TLRPC.messages_Messages)) {
             TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
             this.publicPostsTotalCount = messages_messages instanceof TLRPC.TL_messages_messages ? ((TLRPC.TL_messages_messages) messages_messages).messages.size() : messages_messages instanceof TLRPC.TL_messages_messagesSlice ? ((TLRPC.TL_messages_messagesSlice) messages_messages).count : 0;
@@ -2684,7 +2684,7 @@ public static void a(int p0) {
 
 
 public static void G(org.telegram.ui.Adapters.DialogsSearchAdapter p0, java.util.HashSet p1, org.telegram.ui.Opexgram.fi1 p2) {
-        p0.lambda$searchMessagesInternal$3(p1, p2);
+        p0.opex_lambda$searchMessagesInternal$3(p1, p2);
     }
 
 
@@ -2698,21 +2698,21 @@ public static void G(org.telegram.ui.Adapters.DialogsSearchAdapter p0, java.util
 
 
 public static void j(org.telegram.ui.Adapters.DialogsSearchAdapter p0, java.lang.StringBuilder p1) {
-        p0.lambda$clearRecentSearch$11(p1);
+        p0.opex_lambda$clearRecentSearch$11(p1);
     }
 
 
 public static void v(org.telegram.ui.Adapters.DialogsSearchAdapter p0, org.telegram.tgnet.TLObject p1) {
-        p0.lambda$searchDialogs$17(p1);
+        p0.opex_lambda$searchDialogs$17(p1);
     }
 
 
 public static void n(org.telegram.ui.Adapters.DialogsSearchAdapter p0, android.view.View p1) {
-        p0.lambda$onBindViewHolder$33(p1);
+        p0.opex_lambda$onBindViewHolder$33(p1);
     }
 
 
-    public /* synthetic */ void lambda$searchMessagesInternal$3(HashSet hashSet, Runnable runnable) {
+    public /* synthetic */ void opex_lambda$searchMessagesInternal$3(HashSet hashSet, Runnable runnable) {
         MessagesController messagesController = MessagesController.getInstance(this.currentAccount);
         Iterator it = hashSet.iterator();
         while (it.hasNext()) {
@@ -2725,7 +2725,7 @@ public static void n(org.telegram.ui.Adapters.DialogsSearchAdapter p0, android.v
     }
 
 
-    public /* synthetic */ void lambda$clearRecentSearch$11(StringBuilder sb) {
+    public /* synthetic */ void opex_lambda$clearRecentSearch$11(StringBuilder sb) {
         try {
             sb.insert(0, "DELETE FROM search_recent WHERE ");
             MessagesStorage.getInstance(this.currentAccount).getDatabase().executeFast(sb.toString()).stepThis().dispose();
@@ -2735,7 +2735,7 @@ public static void n(org.telegram.ui.Adapters.DialogsSearchAdapter p0, android.v
     }
 
 
-    public /* synthetic */ void lambda$searchDialogs$17(TLObject tLObject) {
+    public /* synthetic */ void opex_lambda$searchDialogs$17(TLObject tLObject) {
         this.sponsoredReqId = 0;
         if (tLObject instanceof TLRPC.TL_contacts_sponsoredPeersEmpty) {
             if (this.sponsoredPeers.isEmpty()) {
@@ -2755,7 +2755,7 @@ public static void n(org.telegram.ui.Adapters.DialogsSearchAdapter p0, android.v
     }
 
 
-    public /* synthetic */ void lambda$onBindViewHolder$33(View view) {
+    public /* synthetic */ void opex_lambda$onBindViewHolder$33(View view) {
         this.showMoreAnimation = false;
         this.showMoreHeader = null;
         if (view != null) {
@@ -2765,16 +2765,16 @@ public static void n(org.telegram.ui.Adapters.DialogsSearchAdapter p0, android.v
 
 
 public static void p(org.telegram.ui.Adapters.DialogsSearchAdapter p0, int p1, int p2, org.telegram.tgnet.TLRPC.TL_error p3, java.lang.String p4, org.telegram.tgnet.TLObject p5, org.telegram.tgnet.TLRPC.TL_messages_search p6, java.util.ArrayList p7) {
-        p0.lambda$searchForumMessagesInternal$0(p1, p2, p3, p4, p5, p6, p7);
+        p0.opex_lambda$searchForumMessagesInternal$0(p1, p2, p3, p4, p5, p6, p7);
     }
 
 
 public static void K(org.telegram.ui.Adapters.DialogsSearchAdapter p0, int p1) {
-        p0.lambda$onBindViewHolder$32(p1);
+        p0.opex_lambda$onBindViewHolder$32(p1);
     }
 
 
-    public /* synthetic */ void lambda$searchForumMessagesInternal$0(int i, int i2, TLRPC.TL_error tL_error, String str, TLObject tLObject, TLRPC.TL_messages_search tL_messages_search, ArrayList arrayList) {
+    public /* synthetic */ void opex_lambda$searchForumMessagesInternal$0(int i, int i2, TLRPC.TL_error tL_error, String str, TLObject tLObject, TLRPC.TL_messages_search tL_messages_search, ArrayList arrayList) {
         if (i == this.lastForumReqId && (i2 <= 0 || i2 == this.lastSearchId)) {
             this.waitingResponseCount--;
             if (tL_error == null) {
@@ -2818,17 +2818,17 @@ public static void K(org.telegram.ui.Adapters.DialogsSearchAdapter p0, int p1) {
     }
 
 
-    public /* synthetic */ void lambda$onBindViewHolder$32(int i) {
+    public /* synthetic */ void opex_lambda$onBindViewHolder$32(int i) {
         notifyItemChanged(i);
     }
 
 
 public static void k(org.telegram.ui.Adapters.DialogsSearchAdapter p0, int p1, int p2, org.telegram.tgnet.TLRPC.TL_error p3, java.lang.String p4, org.telegram.tgnet.TLObject p5, org.telegram.tgnet.TLRPC.TL_messages_searchGlobal p6, java.util.ArrayList p7) {
-        p0.lambda$searchMessagesInternal$2(p1, p2, p3, p4, p5, p6, p7);
+        p0.opex_lambda$searchMessagesInternal$2(p1, p2, p3, p4, p5, p6, p7);
     }
 
 
-    public /* synthetic */ void lambda$searchMessagesInternal$2(int i, int i2, TLRPC.TL_error tL_error, String str, TLObject tLObject, TLRPC.TL_messages_searchGlobal tL_messages_searchGlobal, ArrayList arrayList) {
+    public /* synthetic */ void opex_lambda$searchMessagesInternal$2(int i, int i2, TLRPC.TL_error tL_error, String str, TLObject tLObject, TLRPC.TL_messages_searchGlobal tL_messages_searchGlobal, ArrayList arrayList) {
         int i3;
         if (i == this.lastReqId && (i2 <= 0 || i2 == this.lastSearchId)) {
             this.waitingResponseCount--;
@@ -2901,11 +2901,11 @@ public static void k(org.telegram.ui.Adapters.DialogsSearchAdapter p0, int p1, i
 
 
 public static int C(org.telegram.ui.Adapters.DialogsSearchAdapter.RecentSearchObject p0, org.telegram.ui.Adapters.DialogsSearchAdapter.RecentSearchObject p1) {
-        return org.telegram.ui.Adapters.DialogsSearchAdapter.lambda$loadRecentSearch$6(p0, p1);
+        return org.telegram.ui.Adapters.DialogsSearchAdapter.opex_lambda$loadRecentSearch$6(p0, p1);
     }
 
 
-    public static /* synthetic */ int lambda$loadRecentSearch$6(RecentSearchObject recentSearchObject, RecentSearchObject recentSearchObject2) {
+    public static /* synthetic */ int opex_lambda$loadRecentSearch$6(RecentSearchObject recentSearchObject, RecentSearchObject recentSearchObject2) {
         int i = recentSearchObject.date;
         int i2 = recentSearchObject2.date;
         if (i < i2) {
@@ -2916,16 +2916,16 @@ public static int C(org.telegram.ui.Adapters.DialogsSearchAdapter.RecentSearchOb
 
 
 public static void m(int p0, int p1, org.telegram.ui.Adapters.DialogsSearchAdapter.OnRecentSearchLoaded p2) {
-        org.telegram.ui.Adapters.DialogsSearchAdapter.lambda$loadRecentSearch$8(p0, p1, p2);
+        org.telegram.ui.Adapters.DialogsSearchAdapter.opex_lambda$loadRecentSearch$8(p0, p1, p2);
     }
 
 
 public static void z(org.telegram.ui.Adapters.DialogsSearchAdapter p0, long p1) {
-        p0.lambda$removeRecentSearch$12(p1);
+        p0.opex_lambda$removeRecentSearch$12(p1);
     }
 
 
-    public static /* synthetic */ void lambda$loadRecentSearch$8(int i, int i2, OnRecentSearchLoaded onRecentSearchLoaded) {
+    public static /* synthetic */ void opex_lambda$loadRecentSearch$8(int i, int i2, OnRecentSearchLoaded onRecentSearchLoaded) {
         byte b;
         try {
             SQLiteCursor queryFinalized = MessagesStorage.getInstance(i).getDatabase().queryFinalized("SELECT did, date FROM search_recent WHERE 1", new Object[0]);
@@ -3021,7 +3021,7 @@ public static void z(org.telegram.ui.Adapters.DialogsSearchAdapter p0, long p1) 
     }
 
 
-    public /* synthetic */ void lambda$removeRecentSearch$12(long j) {
+    public /* synthetic */ void opex_lambda$removeRecentSearch$12(long j) {
         try {
             MessagesStorage.getInstance(this.currentAccount).getDatabase().executeFast("DELETE FROM search_recent WHERE did = " + j).stepThis().dispose();
         } catch (Exception e) {
@@ -3031,11 +3031,11 @@ public static void z(org.telegram.ui.Adapters.DialogsSearchAdapter p0, long p1) 
 
 
 public static void e(org.telegram.ui.Adapters.DialogsSearchAdapter p0, boolean p1, org.telegram.ui.Cells.GraySectionCell p2, org.telegram.ui.Adapters.DialogsSearchAdapter.Filter p3) {
-        p0.lambda$onBindViewHolder$35(p1, p2, p3);
+        p0.opex_lambda$onBindViewHolder$35(p1, p2, p3);
     }
 
 
-    public /* synthetic */ void lambda$onBindViewHolder$35(boolean z, GraySectionCell graySectionCell, Filter filter) {
+    public /* synthetic */ void opex_lambda$onBindViewHolder$35(boolean z, GraySectionCell graySectionCell, Filter filter) {
         if (z) {
             return;
         }

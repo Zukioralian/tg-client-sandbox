@@ -21,28 +21,28 @@ public final /* synthetic */ class w04 implements Runnable {
         NewsLinks newsLinks = this.b;
         switch (b) {
             case 0:
-                newsLinks.lambda$showPhoneMenu$46(str);
+                newsLinks.opex_lambda$showPhoneMenu$46(str);
                 break;
             case 1:
-                newsLinks.lambda$showPhoneMenu$47(str);
+                newsLinks.opex_lambda$showPhoneMenu$47(str);
                 break;
             case 2:
-                newsLinks.lambda$showPhoneMenu$41(str);
+                newsLinks.opex_lambda$showPhoneMenu$41(str);
                 break;
             case 3:
-                newsLinks.lambda$showPhoneMenu$42(str);
+                newsLinks.opex_lambda$showPhoneMenu$42(str);
                 break;
             case 4:
-                newsLinks.lambda$showTonAddressMenu$24(str);
+                newsLinks.opex_lambda$showTonAddressMenu$24(str);
                 break;
             case 5:
-                newsLinks.lambda$showTonAddressMenu$26(str);
+                newsLinks.opex_lambda$showTonAddressMenu$26(str);
                 break;
             case 6:
-                newsLinks.lambda$showUsernameMenu$10(str);
+                newsLinks.opex_lambda$showUsernameMenu$10(str);
                 break;
             default:
-                newsLinks.lambda$showLinkMenu$7(str);
+                newsLinks.opex_lambda$showLinkMenu$7(str);
                 break;
         }
     }

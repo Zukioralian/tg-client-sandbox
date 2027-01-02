@@ -15,6 +15,7 @@ public final class bt6 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final String a(int i, int i2, byte[] bArr) {
+        try {
         switch (this.a) {
             case 0:
                 if ((i | i2 | ((bArr.length - i) - i2)) < 0) {
@@ -107,7 +108,9 @@ public final class bt6 {
                 }
                 throw im2.a();
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     /* JADX WARN: Removed duplicated region for block: B:79:0x017f  */
     /* JADX WARN: Removed duplicated region for block: B:81:0x0183  */
@@ -256,5 +259,7 @@ public final class bt6 {
                 }
                 return (int) j;
         }
-    }
+
+        return 0;
+}
 }

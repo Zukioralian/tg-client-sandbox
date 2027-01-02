@@ -314,6 +314,7 @@ public final class jg2 implements ny2, ry2, ar5, zs1, fj5 {
     }
 
     public final void D() {
+        try {
         this.p.b();
         gf2 gf2Var = this.d;
         rv rvVar = gf2Var.o;
@@ -325,7 +326,9 @@ public final class jg2 implements ny2, ry2, ar5, zs1, fj5 {
             return;
         }
         gf2Var.g.k(gf2Var.p);
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public final void E(bm6[] bm6VarArr, int... iArr) {
         this.U = v(bm6VarArr);

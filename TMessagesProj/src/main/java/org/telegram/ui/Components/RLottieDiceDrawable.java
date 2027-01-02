@@ -270,7 +270,7 @@ public class RLottieDiceDrawable extends RLottieDrawable {
     }
 
 
-        public static /* synthetic */ void lambda$recycleNativePtr$5(RLottieNative rLottieNative, RLottieNative rLottieNative2) {
+        public static /* synthetic */ void opex_lambda$recycleNativePtr$5(RLottieNative rLottieNative, RLottieNative rLottieNative2) {
         if (rLottieNative != null) {
             rLottieNative.recycle();
         }
@@ -281,14 +281,14 @@ public class RLottieDiceDrawable extends RLottieDrawable {
 
 
 public static void l(org.telegram.ui.Components.RLottieDiceDrawable p0, int p1) {
-        p0.lambda$setDiceNumber$1(p1);
+        p0.opex_lambda$setDiceNumber$1(p1);
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$setDiceNumber$1(int i) {
+    public /* synthetic */ void opex_lambda$setDiceNumber$1(int i) {
         this.secondLoadingInBackground = false;
         if (this.destroyAfterLoading) {
             recycle(true);

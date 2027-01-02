@@ -25,16 +25,16 @@ public final /* synthetic */ class x04 implements Runnable {
         NewsLinks newsLinks = this.b;
         switch (b) {
             case 0:
-                newsLinks.lambda$showTonAddressMenu$25(scrimOptions, str);
+                newsLinks.opex_lambda$showTonAddressMenu$25(scrimOptions, str);
                 break;
             case 1:
-                newsLinks.lambda$showUsernameMenu$9(scrimOptions, str);
+                newsLinks.opex_lambda$showUsernameMenu$9(scrimOptions, str);
                 break;
             case 2:
-                newsLinks.lambda$showCardMenu$31(scrimOptions, str);
+                newsLinks.opex_lambda$showCardMenu$31(scrimOptions, str);
                 break;
             default:
-                newsLinks.lambda$showDateMenu$19(scrimOptions, str);
+                newsLinks.opex_lambda$showDateMenu$19(scrimOptions, str);
                 break;
         }
     }

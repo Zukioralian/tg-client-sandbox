@@ -2473,7 +2473,7 @@ public class SimpleActionBar extends FrameLayout implements FactorAnimator.Targe
     }
 
 
-        public /* synthetic */ boolean lambda$createSearchLayout$1(TextView textView, int i, KeyEvent keyEvent) {
+        public /* synthetic */ boolean opex_lambda$createSearchLayout$1(TextView textView, int i, KeyEvent keyEvent) {
         if (i != 3) {
             if (keyEvent == null) {
                 return false;

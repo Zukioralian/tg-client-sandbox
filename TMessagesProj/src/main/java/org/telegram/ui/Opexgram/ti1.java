@@ -26,7 +26,7 @@ public final /* synthetic */ class ti1 implements Runnable {
                 FingerprintController.generateNewKey(z);
                 break;
             case 2:
-                FingerprintController.lambda$generateNewKey$0(z);
+                FingerprintController.opex_lambda$generateNewKey$0(z);
                 break;
             case 3:
                 LiteMode.b(z);

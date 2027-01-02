@@ -163,7 +163,7 @@ public class DispatchQueuePoolBackground {
     }
 
 
-        public /* synthetic */ void lambda$execute$0(DispatchQueue dispatchQueue) {
+        public /* synthetic */ void opex_lambda$execute$0(DispatchQueue dispatchQueue) {
         this.totalTasksCount--;
         int i = this.busyQueuesMap.get(dispatchQueue.index) - 1;
         SparseIntArray sparseIntArray = this.busyQueuesMap;
@@ -177,18 +177,18 @@ public class DispatchQueuePoolBackground {
     }
 
 
-        public static /* synthetic */ void lambda$finishCollectUpdateRunnables$2(ArrayList arrayList) {
+        public static /* synthetic */ void opex_lambda$finishCollectUpdateRunnables$2(ArrayList arrayList) {
         freeCollections.add(arrayList);
     }
 
 
-        public /* synthetic */ void lambda$execute$1(Runnable runnable, DispatchQueue dispatchQueue) {
+        public /* synthetic */ void opex_lambda$execute$1(Runnable runnable, DispatchQueue dispatchQueue) {
         runnable.run();
         Utilities.globalQueue.postRunnable(new i51(this, dispatchQueue, (byte) 28));
     }
 
 
-        public static /* synthetic */ void lambda$finishCollectUpdateRunnables$3(ArrayList arrayList) {
+        public static /* synthetic */ void opex_lambda$finishCollectUpdateRunnables$3(ArrayList arrayList) {
         backgroundQueue.execute((ArrayList<Runnable>) arrayList);
         arrayList.clear();
         AndroidUtilities.runOnUIThread(new o9(arrayList, (byte) 4));

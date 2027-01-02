@@ -53,7 +53,7 @@ public final /* synthetic */ class n implements Runnable {
         Object obj = this.c;
         switch (b) {
             case 0:
-                ((AIEditorAlert) obj).lambda$setButtonLoading$15(z2);
+                ((AIEditorAlert) obj).opex_lambda$setButtonLoading$15(z2);
                 break;
             case 1:
                 ActionBarMenuItem.n((ActionBarMenuItem) obj, z2);
@@ -81,7 +81,7 @@ public final /* synthetic */ class n implements Runnable {
                 BroadcastListenerSession.c((BroadcastListenerSession) obj, z2);
                 break;
             case Instance.NET_TYPE_ETHERNET /* 7 */:
-                ((CameraController) obj).lambda$recordVideo$11(z2);
+                ((CameraController) obj).opex_lambda$recordVideo$11(z2);
                 break;
             case 8:
                 ChannelMonetizationLayout.R((Context) obj, z2);
@@ -90,7 +90,7 @@ public final /* synthetic */ class n implements Runnable {
                 ChatEditActivity.K((ChatEditActivity) obj, z2);
                 break;
             case 10:
-                ((ChatThemeBottomSheet) obj).lambda$setupLightDarkTheme$12(z2);
+                ((ChatThemeBottomSheet) obj).opex_lambda$setupLightDarkTheme$12(z2);
                 break;
             case 11:
                 CommunityUtils.PendingRequests.g((CommunityUtils.PendingRequests) obj, z2);
@@ -102,7 +102,7 @@ public final /* synthetic */ class n implements Runnable {
                 DialogsActivity.y1((DialogsActivity) obj, z2);
                 break;
             case VoIPService.STATE_REQUESTING /* 14 */:
-                ((EmojiTabsStrip) obj).lambda$showGifts$0(z2);
+                ((EmojiTabsStrip) obj).opex_lambda$showGifts$0(z2);
                 break;
             case VoIPService.STATE_WAITING_INCOMING /* 15 */:
                 FileLoader.e((FileLoader) obj, z2);
@@ -114,10 +114,10 @@ public final /* synthetic */ class n implements Runnable {
                 FilterChatlistActivity.e((FilterChatlistActivity) obj, z2);
                 break;
             case 18:
-                ((FolderBottomSheet) obj).lambda$updateHeaderCell$20(z2);
+                ((FolderBottomSheet) obj).opex_lambda$updateHeaderCell$20(z2);
                 break;
             case 19:
-                ((HashtagActivity) obj).lambda$updateStoriesVisible$2(z2);
+                ((HashtagActivity) obj).opex_lambda$updateStoriesVisible$2(z2);
                 break;
             case 20:
                 LivePlayerView.b((LivePlayerView) obj, z2);
@@ -160,7 +160,7 @@ public final /* synthetic */ class n implements Runnable {
                 ((jn4) obj).run(Boolean.valueOf(z2));
                 break;
             case 27:
-                ((PaintView) obj).lambda$updateTextDim$67(z2);
+                ((PaintView) obj).opex_lambda$updateTextDim$67(z2);
                 break;
             case 28:
                 PhotoViewer.s0((PhotoViewer) obj, z2);

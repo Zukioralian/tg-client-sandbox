@@ -83,11 +83,11 @@ public class UndoStore {
 
 
 public static void a(org.telegram.ui.Components.Paint.UndoStore p0) {
-        p0.lambda$notifyOfHistoryChanges$0();
+        p0.opex_lambda$notifyOfHistoryChanges$0();
     }
 
 
-    public /* synthetic */ void lambda$notifyOfHistoryChanges$0() {
+    public /* synthetic */ void opex_lambda$notifyOfHistoryChanges$0() {
         UndoStoreDelegate undoStoreDelegate = this.delegate;
         if (undoStoreDelegate != null) {
             undoStoreDelegate.historyChanged();

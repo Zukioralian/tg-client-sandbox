@@ -382,7 +382,7 @@ public abstract class BaseLocationAdapter extends AdapterWithDiffUtils {
     }
 
 
-        public /* synthetic */ void lambda$searchLocations$2(int i, String str, ArrayList arrayList) {
+        public /* synthetic */ void opex_lambda$searchLocations$2(int i, String str, ArrayList arrayList) {
         if (i != this.searchId) {
             return;
         }

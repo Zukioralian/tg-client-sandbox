@@ -1165,7 +1165,7 @@ public class PhonebookShareAlert extends BottomSheet {
     }
 
 
-        public /* synthetic */ void lambda$new$2(int i, View view, View view2) {
+        public /* synthetic */ void opex_lambda$new$2(int i, View view, View view2) {
         AndroidUtilities.VcardItem vcardItem;
         int i2 = this.phoneStartRow;
         if (i < i2 || i >= this.phoneEndRow) {
@@ -1229,14 +1229,14 @@ public class PhonebookShareAlert extends BottomSheet {
 
 
 public static void o0(org.telegram.ui.Components.PhonebookShareAlert p0, org.telegram.messenger.AndroidUtilities.VcardItem p1, android.content.DialogInterface p2, int p3) {
-        p0.lambda$new$1(p1, p2, p3);
+        p0.opex_lambda$new$1(p1, p2, p3);
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$new$1(AndroidUtilities.VcardItem vcardItem, DialogInterface dialogInterface, int i) {
+    public /* synthetic */ void opex_lambda$new$1(AndroidUtilities.VcardItem vcardItem, DialogInterface dialogInterface, int i) {
         if (i == 0) {
             try {
                 ((ClipboardManager) ApplicationLoader.applicationContext.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", vcardItem.getValue(false)));

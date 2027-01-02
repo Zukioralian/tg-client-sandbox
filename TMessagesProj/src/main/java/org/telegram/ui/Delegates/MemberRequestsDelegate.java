@@ -1114,20 +1114,20 @@ public class MemberRequestsDelegate implements MemberRequestCell.OnClickListener
     }
 
 
-    public /* synthetic */ void lambda$hideChatJoinRequest$7(TLRPC.TL_chatInviteImporter tL_chatInviteImporter, boolean z, TLRPC.User user, TLRPC.TL_messages_hideChatJoinRequest tL_messages_hideChatJoinRequest, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$hideChatJoinRequest$7(TLRPC.TL_chatInviteImporter tL_chatInviteImporter, boolean z, TLRPC.User user, TLRPC.TL_messages_hideChatJoinRequest tL_messages_hideChatJoinRequest, TLObject tLObject, TLRPC.TL_error tL_error) {
         if (tL_error == null) {
-            MessagesController.getInstance(this.currentAccount).lambda$processUpdates$396((TLRPC.TL_updates) tLObject, false);
+            MessagesController.getInstance(this.currentAccount).opex_lambda$processUpdates$396((TLRPC.TL_updates) tLObject, false);
         }
         AndroidUtilities.runOnUIThread(new ps0(tLObject, tL_chatInviteImporter, tL_error, tL_messages_hideChatJoinRequest, user, this, z));
     }
 
 
 public static void f(org.telegram.ui.Delegates.MemberRequestsDelegate p0, boolean p1) {
-        p0.lambda$loadMembers$5(p1);
+        p0.opex_lambda$loadMembers$5(p1);
     }
 
 
-    public /* synthetic */ void lambda$loadMembers$5(boolean z) {
+    public /* synthetic */ void opex_lambda$loadMembers$5(boolean z) {
         boolean isEmpty = TextUtils.isEmpty(this.query);
         String str = this.query;
         this.isLoading = true;
@@ -1146,7 +1146,7 @@ public static void f(org.telegram.ui.Delegates.MemberRequestsDelegate p0, boolea
     }
 
 
-    public void lambda$new$8() {
+    public void opex_lambda$new$8() {
         TLRPC.TL_messages_chatInviteImporters cachedImporters;
         boolean z = true;
         if (this.isFirstLoading && (cachedImporters = this.controller.getCachedImporters(this.chatId)) != null) {
@@ -1158,7 +1158,7 @@ public static void f(org.telegram.ui.Delegates.MemberRequestsDelegate p0, boolea
     }
 
 
-    public /* synthetic */ void lambda$loadMembers$2() {
+    public /* synthetic */ void opex_lambda$loadMembers$2() {
         setViewVisible(this.loadingView, true, true);
     }
 
@@ -1195,14 +1195,14 @@ public static void f(org.telegram.ui.Delegates.MemberRequestsDelegate p0, boolea
 
 
 public static void h(org.telegram.ui.Delegates.MemberRequestsDelegate p0, boolean p1, java.lang.Runnable p2, java.lang.String p3, org.telegram.tgnet.TLRPC.TL_error p4, org.telegram.tgnet.TLObject p5, boolean p6) {
-        p0.lambda$loadMembers$3(p1, p2, p3, p4, p5, p6);
+        p0.opex_lambda$loadMembers$3(p1, p2, p3, p4, p5, p6);
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$hideChatJoinRequest$6(TLRPC.TL_error tLRPC$TL_error, TLObject tLObject, TLRPC.TL_chatInviteImporter tL_chatInviteImporter, boolean z, TLRPC.User user, TLRPC.TL_messages_hideChatJoinRequest tLRPC$TL_messages_hideChatJoinRequest) {
+    public /* synthetic */ void opex_lambda$hideChatJoinRequest$6(TLRPC.TL_error tLRPC$TL_error, TLObject tLObject, TLRPC.TL_chatInviteImporter tL_chatInviteImporter, boolean z, TLRPC.User user, TLRPC.TL_messages_hideChatJoinRequest tLRPC$TL_messages_hideChatJoinRequest) {
         BaseFragment baseFragment = this.fragment;
         if (baseFragment == null || baseFragment.getParentActivity() == null) {
             return;
@@ -1254,7 +1254,7 @@ public static void h(org.telegram.ui.Delegates.MemberRequestsDelegate p0, boolea
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$loadMembers$4(boolean z, Runnable runnable, String str, boolean z2, TLObject tLObject, TLRPC.TL_error tLRPC$TL_error) {
+    public /* synthetic */ void opex_lambda$loadMembers$4(boolean z, Runnable runnable, String str, boolean z2, TLObject tLObject, TLRPC.TL_error tLRPC$TL_error) {
         AndroidUtilities.runOnUIThread(new ic3(this, z, runnable, str, tLRPC$TL_error, tLObject, z2));
     }
 
@@ -1262,7 +1262,7 @@ public static void h(org.telegram.ui.Delegates.MemberRequestsDelegate p0, boolea
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$loadMembers$3(boolean z, Runnable runnable, String str, TLRPC.TL_error tLRPC$TL_error, TLObject tLObject, boolean z2) {
+    public /* synthetic */ void opex_lambda$loadMembers$3(boolean z, Runnable runnable, String str, TLRPC.TL_error tLRPC$TL_error, TLObject tLObject, boolean z2) {
         this.isLoading = false;
         this.isDataLoaded = true;
         if (z) {

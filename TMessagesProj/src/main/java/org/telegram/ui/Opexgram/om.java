@@ -20,6 +20,7 @@ import java.util.concurrent.Executor;
 
 public abstract class om {
     public static Bitmap a(int i, int i2, byte[] bArr) {
+        try {
         BitmapFactory.Options options;
         int i3 = 0;
         if (i2 != -1) {
@@ -67,7 +68,9 @@ public abstract class om {
             return Bitmap.createBitmap(decodeByteArray, 0, 0, decodeByteArray.getWidth(), decodeByteArray.getHeight(), matrix, false);
         } finally {
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public static void b(Context context, z11 z11Var) {
         try {

@@ -816,7 +816,7 @@ public class BotProfileWidgetActivity extends BaseFragment implements Notificati
     }
 
 
-    public /* synthetic */ void lambda$onCustomTransitionAnimation$6(ValueAnimator valueAnimator) {
+    public /* synthetic */ void opex_lambda$onCustomTransitionAnimation$6(ValueAnimator valueAnimator) {
         setProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
     }
 

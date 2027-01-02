@@ -33,10 +33,10 @@ public final /* synthetic */ class jw5 implements Runnable {
         TLRPC.Document document = this.b;
         switch (b) {
             case 0:
-                SlotsDrawable.lambda$setDiceNumber$6(document, i, messageObject, chatMessageCell, tL_messages_stickerSet);
+                SlotsDrawable.opex_lambda$setDiceNumber$6(document, i, messageObject, chatMessageCell, tL_messages_stickerSet);
                 break;
             default:
-                SlotsDrawable.lambda$setBaseDice$1(document, i, messageObject, chatMessageCell, tL_messages_stickerSet);
+                SlotsDrawable.opex_lambda$setBaseDice$1(document, i, messageObject, chatMessageCell, tL_messages_stickerSet);
                 break;
         }
     }

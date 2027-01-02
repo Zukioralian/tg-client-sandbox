@@ -42,7 +42,7 @@ public final /* synthetic */ class w35 implements View.OnClickListener {
         Object obj = this.b;
         switch (b) {
             case 0:
-                ((ProfileWalletCardDialog) obj).lambda$new$0(view);
+                ((ProfileWalletCardDialog) obj).opex_lambda$new$0(view);
                 break;
             case 1:
                 ProxyListActivity.TextDetailProxyCell.b((ProxyListActivity.TextDetailProxyCell) obj, view);
@@ -58,10 +58,10 @@ public final /* synthetic */ class w35 implements View.OnClickListener {
                 ((ResaleGiftsFragment.Filter) obj).performClick();
                 break;
             case 4:
-                ((RichDetailsCell) obj).lambda$new$0(view);
+                ((RichDetailsCell) obj).opex_lambda$new$0(view);
                 break;
             case 5:
-                ((RichMapCell) obj).lambda$new$0(view);
+                ((RichMapCell) obj).opex_lambda$new$0(view);
                 break;
             case 6:
                 SaveToGallerySettingsActivity.h((SaveToGallerySettingsActivity) obj, view);
@@ -91,10 +91,10 @@ public final /* synthetic */ class w35 implements View.OnClickListener {
                 SelectorHeaderCell.a((SelectorHeaderCell) obj, view);
                 break;
             case 15:
-                ((SellGiftEnterPriceSheet) obj).lambda$new$1(view);
+                ((SellGiftEnterPriceSheet) obj).opex_lambda$new$1(view);
                 break;
             case PeerConnectionFactory.Options.ADAPTER_TYPE_LOOPBACK /* 16 */:
-                ((SendGiftSheet) obj).lambda$new$0(view);
+                ((SendGiftSheet) obj).opex_lambda$new$0(view);
                 break;
             case 17:
                 ShareTopView.Layout.a((ShareTopView.Layout) obj, view);
@@ -106,7 +106,7 @@ public final /* synthetic */ class w35 implements View.OnClickListener {
                 SimpleActionBarDoneButton.a((SimpleActionBarDoneButton) obj, view);
                 break;
             case 20:
-                ((StarGiftPreviewSheet) obj).lambda$new$6(view);
+                ((StarGiftPreviewSheet) obj).opex_lambda$new$6(view);
                 break;
             case 21:
                 ((j06) obj).run();

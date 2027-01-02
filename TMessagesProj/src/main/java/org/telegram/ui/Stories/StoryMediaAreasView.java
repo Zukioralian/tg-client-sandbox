@@ -837,10 +837,10 @@ public class StoryMediaAreasView extends FrameLayout implements View.OnClickList
     }
 
 public static void a(org.telegram.ui.Stories.StoryMediaAreasView p0) {
-        p0.lambda$onClick$0();
+        p0.opex_lambda$onClick$0();
     }
 
-    public /* synthetic */ void lambda$onClick$0() {
+    public /* synthetic */ void opex_lambda$onClick$0() {
         HintView2 hintView2 = this.hintView;
         if (hintView2 != null) {
             hintView2.hide();

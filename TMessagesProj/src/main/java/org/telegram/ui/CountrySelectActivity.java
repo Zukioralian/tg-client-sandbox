@@ -559,19 +559,19 @@ public class CountrySelectActivity extends BaseFragment {
         public int getItemViewType(int i) {
             return 0;
         }
-    
+
 
 public static void b(org.telegram.ui.CountrySelectActivity.CountrySearchAdapter p0, java.lang.String p1) {
-        p0.lambda$processSearch$0(p1);
+        p0.opex_lambda$processSearch$0(p1);
     }
 
 
 public static void a(org.telegram.ui.CountrySelectActivity.CountrySearchAdapter p0, java.util.ArrayList p1) {
-        p0.lambda$updateSearchResults$1(p1);
+        p0.opex_lambda$updateSearchResults$1(p1);
     }
 
 
-        public /* synthetic */ void lambda$processSearch$0(String str) {
+        public /* synthetic */ void opex_lambda$processSearch$0(String str) {
             String lowerCase = str.trim().toLowerCase();
             if (lowerCase.length() == 0) {
                 updateSearchResults(new ArrayList<>());
@@ -605,7 +605,7 @@ public static void a(org.telegram.ui.CountrySelectActivity.CountrySearchAdapter 
         }
 
 
-        public /* synthetic */ void lambda$updateSearchResults$1(ArrayList arrayList) {
+        public /* synthetic */ void opex_lambda$updateSearchResults$1(ArrayList arrayList) {
             if (CountrySelectActivity.this.searching) {
                 this.searchResult = arrayList;
                 if (CountrySelectActivity.this.searchWas && CountrySelectActivity.this.listView != null && CountrySelectActivity.this.listView.getAdapter() != CountrySelectActivity.this.searchListViewAdapter) {
@@ -695,7 +695,7 @@ public static void a(org.telegram.ui.CountrySelectActivity.CountrySearchAdapter 
                     listView.getFastScroll().invalidate();
                 }
             }
-    
+
         } catch (Exception e) {
             FileLog.e(e);
         }

@@ -522,7 +522,7 @@ public class NotificationsSoundActivity extends BaseFragment implements ChatAtta
         getMediaDataController().ringtoneDataStore.loadUserRingtones(false);
         serverTones.clear();
         systemTones.clear();
-        
+
         for (int i = 0; i < getMediaDataController().ringtoneDataStore.userRingtones.size(); i++) {
             RingtoneDataStore.CachedTone cachedTone = getMediaDataController().ringtoneDataStore.userRingtones.get(i);
             Tone tone = new Tone();
@@ -1103,11 +1103,11 @@ public class NotificationsSoundActivity extends BaseFragment implements ChatAtta
 
 
 public static boolean f(org.telegram.ui.NotificationsSoundActivity p0, android.view.View p1, int p2) {
-        return p0.lambda$createView$1(p1, p2);
+        return p0.opex_lambda$createView$1(p1, p2);
     }
 
 
-    public /* synthetic */ boolean lambda$createView$1(View view, int i) {
+    public /* synthetic */ boolean opex_lambda$createView$1(View view, int i) {
         if (view instanceof ToneCell) {
             ToneCell toneCell = (ToneCell) view;
             checkSelection(toneCell.tone);

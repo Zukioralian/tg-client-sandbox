@@ -541,18 +541,18 @@ public class TranslateButton extends FrameLayout implements Theme.Colorable {
     }
 
 
-    public /* synthetic */ void lambda$onMenuClick$7() {
+    public /* synthetic */ void opex_lambda$onMenuClick$7() {
         this.fragment.presentFragment(new RestrictedLanguagesSelectActivity());
     }
 
 
-        public static /* synthetic */ void lambda$onMenuClick$6(Runnable runnable, ActionBarPopupWindow.ActionBarPopupWindowLayout actionBarPopupWindowLayout, int i, View view) {
+        public static /* synthetic */ void opex_lambda$onMenuClick$6(Runnable runnable, ActionBarPopupWindow.ActionBarPopupWindowLayout actionBarPopupWindowLayout, int i, View view) {
         runnable.run();
         actionBarPopupWindowLayout.getSwipeBack().openForeground(i);
     }
 
 
-        public /* synthetic */ void lambda$onMenuClick$8(String str, TranslateController translateController, String str2, ActionBarPopupWindow actionBarPopupWindow, View view) {
+        public /* synthetic */ void opex_lambda$onMenuClick$8(String str, TranslateController translateController, String str2, ActionBarPopupWindow actionBarPopupWindow, View view) {
         RestrictedLanguagesSelectActivity.toggleLanguage(str, true);
         translateController.checkRestrictedLanguagesUpdate();
         translateController.setHideTranslateDialog(this.dialogId, true);
@@ -562,26 +562,26 @@ public class TranslateButton extends FrameLayout implements Theme.Colorable {
 
 
 public static void p(org.telegram.ui.ActionBar.BottomSheet[] p0, android.view.View p1) {
-        org.telegram.ui.Components.TranslateButton.lambda$showCocoonAlert$16(p0, p1);
+        org.telegram.ui.Components.TranslateButton.opex_lambda$showCocoonAlert$16(p0, p1);
     }
 
 
-    public static /* synthetic */ void lambda$showCocoonAlert$16(BottomSheet[] bottomSheetArr, View view) {
-        bottomSheetArr[0].lambda$new$0();
+    public static /* synthetic */ void opex_lambda$showCocoonAlert$16(BottomSheet[] bottomSheetArr, View view) {
+        bottomSheetArr[0].opex_lambda$new$0();
     }
 
 
-    public /* synthetic */ void lambda$new$0(View view) {
+    public /* synthetic */ void opex_lambda$new$0(View view) {
         onButtonClick();
     }
 
 
 public static void k(org.telegram.ui.Components.TranslateButton p0, boolean[] p1, java.lang.String p2, android.widget.LinearLayout p3, java.util.ArrayList p4, java.lang.String p5, org.telegram.messenger.TranslateController p6, org.telegram.ui.ActionBar.ActionBarPopupWindow p7, java.util.ArrayList p8) {
-        p0.lambda$onMenuClick$5(p1, p2, p3, p4, p5, p6, p7, p8);
+        p0.opex_lambda$onMenuClick$5(p1, p2, p3, p4, p5, p6, p7, p8);
     }
 
 
-    public /* synthetic */ void lambda$onMenuClick$5(boolean[] zArr, String str, LinearLayout linearLayout, ArrayList arrayList, String str2, final TranslateController translateController, final ActionBarPopupWindow actionBarPopupWindow, ArrayList arrayList2) {
+    public /* synthetic */ void opex_lambda$onMenuClick$5(boolean[] zArr, String str, LinearLayout linearLayout, ArrayList arrayList, String str2, final TranslateController translateController, final ActionBarPopupWindow actionBarPopupWindow, ArrayList arrayList2) {
         String capitalFirst;
         final TranslateButton translateButton = this;
         if (zArr[0]) {
@@ -619,10 +619,10 @@ public static void k(org.telegram.ui.Components.TranslateButton p0, boolean[] p1
                             TranslateButton translateButton2 = self$2;
                             switch (b2) {
                                 case 0:
-                                    translateButton2.lambda$onMenuClick$3(translateController2, str4, actionBarPopupWindow2, view);
+                                    translateButton2.opex_lambda$onMenuClick$3(translateController2, str4, actionBarPopupWindow2, view);
                                     break;
                                 default:
-                                    translateButton2.lambda$onMenuClick$4(translateController2, str4, actionBarPopupWindow2, view);
+                                    translateButton2.opex_lambda$onMenuClick$4(translateController2, str4, actionBarPopupWindow2, view);
                                     break;
                             }
                         }
@@ -659,10 +659,10 @@ public static void k(org.telegram.ui.Components.TranslateButton p0, boolean[] p1
                             TranslateButton translateButton2 = self$1;
                             switch (b22) {
                                 case 0:
-                                    translateButton2.lambda$onMenuClick$3(translateController2, str42, actionBarPopupWindow2, view);
+                                    translateButton2.opex_lambda$onMenuClick$3(translateController2, str42, actionBarPopupWindow2, view);
                                     break;
                                 default:
-                                    translateButton2.lambda$onMenuClick$4(translateController2, str42, actionBarPopupWindow2, view);
+                                    translateButton2.opex_lambda$onMenuClick$4(translateController2, str42, actionBarPopupWindow2, view);
                                     break;
                             }
                         }
@@ -676,14 +676,14 @@ public static void k(org.telegram.ui.Components.TranslateButton p0, boolean[] p1
     }
 
 
-    public /* synthetic */ void lambda$onMenuClick$3(TranslateController translateController, String str, ActionBarPopupWindow actionBarPopupWindow, View view) {
+    public /* synthetic */ void opex_lambda$onMenuClick$3(TranslateController translateController, String str, ActionBarPopupWindow actionBarPopupWindow, View view) {
         translateController.setDialogTranslateTo(this.dialogId, str);
         actionBarPopupWindow.dismiss();
         updateText();
     }
 
 
-    public /* synthetic */ void lambda$onMenuClick$4(TranslateController translateController, String str, ActionBarPopupWindow actionBarPopupWindow, View view) {
+    public /* synthetic */ void opex_lambda$onMenuClick$4(TranslateController translateController, String str, ActionBarPopupWindow actionBarPopupWindow, View view) {
         translateController.setDialogTranslateTo(this.dialogId, str);
         actionBarPopupWindow.dismiss();
         updateText();
@@ -691,14 +691,14 @@ public static void k(org.telegram.ui.Components.TranslateButton p0, boolean[] p1
 
 
 public static void n(org.telegram.ui.Components.TranslateButton p0, org.telegram.messenger.TranslateController p1, org.telegram.ui.ActionBar.ActionBarPopupWindow p2, android.view.View p3) {
-        p0.lambda$onMenuClick$10(p1, p2, p3);
+        p0.opex_lambda$onMenuClick$10(p1, p2, p3);
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$onMenuClick$10(TranslateController translateController, ActionBarPopupWindow actionBarPopupWindow, View view) {
+    public /* synthetic */ void opex_lambda$onMenuClick$10(TranslateController translateController, ActionBarPopupWindow actionBarPopupWindow, View view) {
         translateController.setHideTranslateDialog(this.dialogId, true);
         TLRPC.Chat chat = MessagesController.getInstance(this.currentAccount).getChat(Long.valueOf(-this.dialogId));
         BulletinFactory.of(this.fragment).createSimpleBulletin(R.raw.msg_translate, (CharSequence) AndroidUtilities.replaceTags(chat != null ? ChatObject.isChannelAndNotMegaGroup(chat) ? LocaleController.getString(R.string.TranslationBarHiddenForChannel) : LocaleController.getString(R.string.TranslationBarHiddenForGroup) : LocaleController.getString(R.string.TranslationBarHiddenForChat)), (CharSequence) LocaleController.getString(R.string.UndoNoCaps), (Runnable) new d86(this, translateController, (byte) 22)).show();

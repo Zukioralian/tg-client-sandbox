@@ -32,54 +32,54 @@ public final /* synthetic */ class oo3 implements Comparator {
 
     @Override // java.util.Comparator
     public final int compare(Object obj, Object obj2) {
-        int lambda$processChannelsUpdatesQueue$344;
-        int lambda$processLoadedMessages$203;
-        int lambda$processLoadedMessages$204;
-        int lambda$processLoadedMessages$205;
-        int lambda$processLoadedDialogFilters$26;
-        int lambda$processUpdatesQueue$346;
-        int lambda$processUpdatesQueue$347;
-        int lambda$loadDialogFilters$83;
-        int lambda$processLoadedFilterPeersInternal$87;
-        int lambda$localSearch$283;
-        int lambda$getMessagesInternal$180;
-        int lambda$quotesFor$0;
-        int lambda$updatePinnedOrder$4;
-        int lambda$updatePinnedOrder$5;
+        int opex_lambda$processChannelsUpdatesQueue$344;
+        int opex_lambda$processLoadedMessages$203;
+        int opex_lambda$processLoadedMessages$204;
+        int opex_lambda$processLoadedMessages$205;
+        int opex_lambda$processLoadedDialogFilters$26;
+        int opex_lambda$processUpdatesQueue$346;
+        int opex_lambda$processUpdatesQueue$347;
+        int opex_lambda$loadDialogFilters$83;
+        int opex_lambda$processLoadedFilterPeersInternal$87;
+        int opex_lambda$localSearch$283;
+        int opex_lambda$getMessagesInternal$180;
+        int opex_lambda$quotesFor$0;
+        int opex_lambda$updatePinnedOrder$4;
+        int opex_lambda$updatePinnedOrder$5;
         switch (this.a) {
             case 0:
-                lambda$processChannelsUpdatesQueue$344 = MessagesController.lambda$processChannelsUpdatesQueue$344((TLRPC.Updates) obj, (TLRPC.Updates) obj2);
-                return lambda$processChannelsUpdatesQueue$344;
+                opex_lambda$processChannelsUpdatesQueue$344 = MessagesController.opex_lambda$processChannelsUpdatesQueue$344((TLRPC.Updates) obj, (TLRPC.Updates) obj2);
+                return opex_lambda$processChannelsUpdatesQueue$344;
             case 1:
-                lambda$processLoadedMessages$203 = MessagesController.lambda$processLoadedMessages$203((MessageObject) obj, (MessageObject) obj2);
-                return lambda$processLoadedMessages$203;
+                opex_lambda$processLoadedMessages$203 = MessagesController.opex_lambda$processLoadedMessages$203((MessageObject) obj, (MessageObject) obj2);
+                return opex_lambda$processLoadedMessages$203;
             case 2:
-                lambda$processLoadedMessages$204 = MessagesController.lambda$processLoadedMessages$204((MessageObject) obj, (MessageObject) obj2);
-                return lambda$processLoadedMessages$204;
+                opex_lambda$processLoadedMessages$204 = MessagesController.opex_lambda$processLoadedMessages$204((MessageObject) obj, (MessageObject) obj2);
+                return opex_lambda$processLoadedMessages$204;
             case 3:
-                lambda$processLoadedMessages$205 = MessagesController.lambda$processLoadedMessages$205((MessageObject) obj, (MessageObject) obj2);
-                return lambda$processLoadedMessages$205;
+                opex_lambda$processLoadedMessages$205 = MessagesController.opex_lambda$processLoadedMessages$205((MessageObject) obj, (MessageObject) obj2);
+                return opex_lambda$processLoadedMessages$205;
             case 4:
-                lambda$processLoadedDialogFilters$26 = MessagesController.lambda$processLoadedDialogFilters$26((MessagesController.DialogFilter) obj, (MessagesController.DialogFilter) obj2);
-                return lambda$processLoadedDialogFilters$26;
+                opex_lambda$processLoadedDialogFilters$26 = MessagesController.opex_lambda$processLoadedDialogFilters$26((MessagesController.DialogFilter) obj, (MessagesController.DialogFilter) obj2);
+                return opex_lambda$processLoadedDialogFilters$26;
             case 5:
-                lambda$processUpdatesQueue$346 = MessagesController.lambda$processUpdatesQueue$346((TLRPC.Updates) obj, (TLRPC.Updates) obj2);
-                return lambda$processUpdatesQueue$346;
+                opex_lambda$processUpdatesQueue$346 = MessagesController.opex_lambda$processUpdatesQueue$346((TLRPC.Updates) obj, (TLRPC.Updates) obj2);
+                return opex_lambda$processUpdatesQueue$346;
             case 6:
-                lambda$processUpdatesQueue$347 = MessagesController.lambda$processUpdatesQueue$347((TLRPC.Updates) obj, (TLRPC.Updates) obj2);
-                return lambda$processUpdatesQueue$347;
+                opex_lambda$processUpdatesQueue$347 = MessagesController.opex_lambda$processUpdatesQueue$347((TLRPC.Updates) obj, (TLRPC.Updates) obj2);
+                return opex_lambda$processUpdatesQueue$347;
             case 7:
-                lambda$loadDialogFilters$83 = MessagesStorage.lambda$loadDialogFilters$83((MessagesController.DialogFilter) obj, (MessagesController.DialogFilter) obj2);
-                return lambda$loadDialogFilters$83;
+                opex_lambda$loadDialogFilters$83 = MessagesStorage.opex_lambda$loadDialogFilters$83((MessagesController.DialogFilter) obj, (MessagesController.DialogFilter) obj2);
+                return opex_lambda$loadDialogFilters$83;
             case 8:
-                lambda$processLoadedFilterPeersInternal$87 = MessagesStorage.lambda$processLoadedFilterPeersInternal$87((MessagesController.DialogFilter) obj, (MessagesController.DialogFilter) obj2);
-                return lambda$processLoadedFilterPeersInternal$87;
+                opex_lambda$processLoadedFilterPeersInternal$87 = MessagesStorage.opex_lambda$processLoadedFilterPeersInternal$87((MessagesController.DialogFilter) obj, (MessagesController.DialogFilter) obj2);
+                return opex_lambda$processLoadedFilterPeersInternal$87;
             case 9:
-                lambda$localSearch$283 = MessagesStorage.lambda$localSearch$283((DialogsSearchAdapter.DialogSearchResult) obj, (DialogsSearchAdapter.DialogSearchResult) obj2);
-                return lambda$localSearch$283;
+                opex_lambda$localSearch$283 = MessagesStorage.opex_lambda$localSearch$283((DialogsSearchAdapter.DialogSearchResult) obj, (DialogsSearchAdapter.DialogSearchResult) obj2);
+                return opex_lambda$localSearch$283;
             case 10:
-                lambda$getMessagesInternal$180 = MessagesStorage.lambda$getMessagesInternal$180((TLRPC.Message) obj, (TLRPC.Message) obj2);
-                return lambda$getMessagesInternal$180;
+                opex_lambda$getMessagesInternal$180 = MessagesStorage.opex_lambda$getMessagesInternal$180((TLRPC.Message) obj, (TLRPC.Message) obj2);
+                return opex_lambda$getMessagesInternal$180;
             case 11:
                 return NewsActivity.compareAlbumMessages((MessageObject) obj, (MessageObject) obj2);
             case 12:
@@ -130,14 +130,14 @@ public final /* synthetic */ class oo3 implements Comparator {
             case Maneuver.TYPE_FORK_RIGHT /* 26 */:
                 return RecyclerListView.SectionsDrawer.compareSectionStart((RecyclerListView.SectionsDrawer.Section) obj, (RecyclerListView.SectionsDrawer.Section) obj2);
             case Maneuver.TYPE_MERGE_LEFT /* 27 */:
-                lambda$quotesFor$0 = RichMessageLayout.lambda$quotesFor$0((RichMessageLayout.QuoteBackground) obj, (RichMessageLayout.QuoteBackground) obj2);
-                return lambda$quotesFor$0;
+                opex_lambda$quotesFor$0 = RichMessageLayout.opex_lambda$quotesFor$0((RichMessageLayout.QuoteBackground) obj, (RichMessageLayout.QuoteBackground) obj2);
+                return opex_lambda$quotesFor$0;
             case Maneuver.TYPE_MERGE_RIGHT /* 28 */:
-                lambda$updatePinnedOrder$4 = SavedMessagesController.lambda$updatePinnedOrder$4((SavedMessagesController.SavedDialog) obj, (SavedMessagesController.SavedDialog) obj2);
-                return lambda$updatePinnedOrder$4;
+                opex_lambda$updatePinnedOrder$4 = SavedMessagesController.opex_lambda$updatePinnedOrder$4((SavedMessagesController.SavedDialog) obj, (SavedMessagesController.SavedDialog) obj2);
+                return opex_lambda$updatePinnedOrder$4;
             default:
-                lambda$updatePinnedOrder$5 = SavedMessagesController.lambda$updatePinnedOrder$5((SavedMessagesController.SavedDialog) obj, (SavedMessagesController.SavedDialog) obj2);
-                return lambda$updatePinnedOrder$5;
+                opex_lambda$updatePinnedOrder$5 = SavedMessagesController.opex_lambda$updatePinnedOrder$5((SavedMessagesController.SavedDialog) obj, (SavedMessagesController.SavedDialog) obj2);
+                return opex_lambda$updatePinnedOrder$5;
         }
     }
 }

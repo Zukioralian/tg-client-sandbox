@@ -24,14 +24,18 @@ public final class cg2 {
     }
 
     public static void e(String str, String str2, HashMap hashMap) {
+        try {
         if (!hashMap.containsKey(str) || str2.equals(hashMap.get(str))) {
             hashMap.put(str, str2);
             return;
         }
         throw wr4.b("The group ID " + str + " is associated with more than one pathway from variants", null);
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public final sj2 a(List list, HashMap hashMap) {
+        try {
         boolean z;
         cg2 cg2Var;
         ArrayList arrayList = new ArrayList();
@@ -69,7 +73,9 @@ public final class cg2 {
             }
         }
         return sj2.q(arrayList);
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public final sj2 b(int i) {
         c();
@@ -106,6 +112,7 @@ public final class cg2 {
     }
 
     public final void c() {
+        try {
         boolean z;
         if (this.f == null) {
             ArrayList arrayList = new ArrayList();
@@ -152,9 +159,12 @@ public final class cg2 {
                 }
             }
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public final String d(Uri uri, String str, int i, ArrayList arrayList, dg2 dg2Var, HashMap hashMap, HashMap hashMap2) {
+        try {
         int i2;
         String str2;
         Integer num = (Integer) hashMap.get(dg2Var);
@@ -214,5 +224,7 @@ public final class cg2 {
             return str;
         }
         throw wr4.b("Different playlist URLs are found for pathway ID " + str + " within the HlsRedundantGroup", null);
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 }

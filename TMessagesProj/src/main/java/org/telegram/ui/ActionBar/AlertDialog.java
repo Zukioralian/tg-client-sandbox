@@ -381,7 +381,7 @@ public class AlertDialog extends Dialog implements Drawable.Callback, Notificati
     public AlertDialog(Context context, int progressStyle) {
         this(context, progressStyle, null);
     }
-    
+
     public AlertDialog(Context context, int progressStyle, Theme.ResourcesProvider resourcesProvider) {
         super(context, R.style.TransparentDialog);
         this.resourcesProvider = resourcesProvider = Theme.getWindowsProvider(resourcesProvider);
@@ -749,7 +749,7 @@ public class AlertDialog extends Dialog implements Drawable.Callback, Notificati
 
 
 public static int c(org.telegram.ui.ActionBar.AlertDialog p0, org.telegram.ui.ActionBar.Theme.ResourcesProvider p1, boolean p2) {
-        return p0.lambda$prepareBlurSnapshot$8(p1, p2);
+        return p0.opex_lambda$prepareBlurSnapshot$8(p1, p2);
     }
 }
 
@@ -2535,7 +2535,7 @@ public static int c(org.telegram.ui.ActionBar.AlertDialog p0, org.telegram.ui.Ac
     }
 
 
-        public /* synthetic */ void lambda$prepareBlurSnapshot$9(Bitmap bitmap) {
+        public /* synthetic */ void opex_lambda$prepareBlurSnapshot$9(Bitmap bitmap) {
         if (bitmap == null) {
             return;
         }
@@ -2550,19 +2550,19 @@ public static int c(org.telegram.ui.ActionBar.AlertDialog p0, org.telegram.ui.Ac
     }
 
 
-        public static /* synthetic */ void lambda$makeButtonLoading$10(View view) {
+        public static /* synthetic */ void opex_lambda$makeButtonLoading$10(View view) {
         if (view instanceof TextViewWithLoading) {
             ((TextViewWithLoading) view).setLoading(true, true);
         }
     }
 
 
-        public /* synthetic */ void lambda$showCancelAlert$13(DialogInterface dialogInterface) {
+        public /* synthetic */ void opex_lambda$showCancelAlert$13(DialogInterface dialogInterface) {
         this.cancelDialog = null;
     }
 
 
-    public /* synthetic */ void lambda$new$0() {
+    public /* synthetic */ void opex_lambda$new$0() {
         if (isShowing()) {
             return;
         }
@@ -2573,14 +2573,14 @@ public static int c(org.telegram.ui.ActionBar.AlertDialog p0, org.telegram.ui.Ac
     }
 
 
-    public /* synthetic */ void lambda$startExitAnimation$15() {
+    public /* synthetic */ void opex_lambda$startExitAnimation$15() {
         this.exitKeyboardHidden = true;
         finishExitIfDone();
     }
 
 
 public static void o(org.telegram.ui.ActionBar.AlertDialog p0, android.view.View p1, boolean p2) {
-        p0.lambda$makeButtonLoading$11(p1, p2);
+        p0.opex_lambda$makeButtonLoading$11(p1, p2);
     }
 
     public static /* synthetic */ int c(AlertDialog alertDialog, Theme.ResourcesProvider resourcesProvider, boolean isDark) {
@@ -2595,7 +2595,7 @@ public static void o(org.telegram.ui.ActionBar.AlertDialog p0, android.view.View
     }
 
 
-    public /* synthetic */ void lambda$makeButtonLoading$11(View view, boolean z) {
+    public /* synthetic */ void opex_lambda$makeButtonLoading$11(View view, boolean z) {
         if (view instanceof TextViewWithLoading) {
             ((TextViewWithLoading) view).setLoading(false, true);
         }
@@ -2613,18 +2613,18 @@ public static void o(org.telegram.ui.ActionBar.AlertDialog p0, android.view.View
     }
 
     public static void l(AlertDialog alertDialog) {
-        alertDialog.lambda$new$0();
+        alertDialog.opex_lambda$new$0();
     }
 
     public static void p(AlertDialog alertDialog) {
-        alertDialog.lambda$startExitAnimation$15();
+        alertDialog.opex_lambda$startExitAnimation$15();
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ int lambda$prepareBlurSnapshot$8(Theme.ResourcesProvider resourcesProvider, boolean z) {
+    public /* synthetic */ int opex_lambda$prepareBlurSnapshot$8(Theme.ResourcesProvider resourcesProvider, boolean z) {
         return getBlurTint();
     }
 }

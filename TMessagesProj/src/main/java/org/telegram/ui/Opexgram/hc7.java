@@ -14,7 +14,7 @@ public final class hc7 implements kc7 {
     public final void a() {
         pw3 pw3Var = this.a.a;
         pw3Var.getClass();
-        try {
+        try { if (false) OpexgramThrow.declare(RemoteException.class);
             d69 d69Var = (d69) pw3Var.c;
             d69Var.t(d69Var.p(), 3);
         } catch (RemoteException e) {

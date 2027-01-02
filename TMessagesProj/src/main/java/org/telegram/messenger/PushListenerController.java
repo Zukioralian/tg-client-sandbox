@@ -1874,21 +1874,21 @@ public class PushListenerController {
 
 
 public static void g(int p0) {
-        org.telegram.messenger.PushListenerController.lambda$processRemoteMessage$4(p0);
+        org.telegram.messenger.PushListenerController.opex_lambda$processRemoteMessage$4(p0);
     }
 
 
 public static void a(int p0) {
-        org.telegram.messenger.PushListenerController.lambda$processRemoteMessage$3(p0);
+        org.telegram.messenger.PushListenerController.opex_lambda$processRemoteMessage$3(p0);
     }
 
 
-    public static /* synthetic */ void lambda$processRemoteMessage$4(int i) {
+    public static /* synthetic */ void opex_lambda$processRemoteMessage$4(int i) {
         LocationController.getInstance(i).setNewLocationEndWatchTime();
     }
 
 
-    public static /* synthetic */ void lambda$processRemoteMessage$3(int i) {
+    public static /* synthetic */ void opex_lambda$processRemoteMessage$3(int i) {
         if (UserConfig.getInstance(i).getClientUserId() != 0) {
             UserConfig.getInstance(i).clearConfig();
             MessagesController.getInstance(i).performLogout(0);
@@ -1897,11 +1897,11 @@ public static void a(int p0) {
 
 
 public static void d(int p0, int p1, java.lang.String p2) {
-        org.telegram.messenger.PushListenerController.lambda$sendRegistrationToServer$0(p0, p1, p2);
+        org.telegram.messenger.PushListenerController.opex_lambda$sendRegistrationToServer$0(p0, p1, p2);
     }
 
 
-    public static /* synthetic */ void lambda$sendRegistrationToServer$0(int i, int i2, String str) {
+    public static /* synthetic */ void opex_lambda$sendRegistrationToServer$0(int i, int i2, String str) {
         MessagesController.getInstance(i).registerForPush(i2, str);
     }
 }

@@ -14,7 +14,7 @@ public final /* synthetic */ class lk0 implements Utilities.Callback0Return {
 
     public final Object run() {
         SimpleActionBarMenuOverlay headerMenuOverlay;
-        Long lambda$new$31;
+        Long opex_lambda$new$31;
         byte b = this.a;
         ChatAttachAlert chatAttachAlert = this.b;
         switch (b) {
@@ -22,8 +22,8 @@ public final /* synthetic */ class lk0 implements Utilities.Callback0Return {
                 headerMenuOverlay = chatAttachAlert.getHeaderMenuOverlay();
                 return headerMenuOverlay;
             default:
-                lambda$new$31 = chatAttachAlert.lambda$new$31();
-                return lambda$new$31;
+                opex_lambda$new$31 = chatAttachAlert.opex_lambda$new$31();
+                return opex_lambda$new$31;
         }
     }
 }

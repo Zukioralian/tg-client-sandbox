@@ -1334,7 +1334,7 @@ public class InviteLinkBottomSheet extends BottomSheet {
             }
         }
 
-    
+
         private int lastImageColor1, lastImageColor2;
 
         @Override
@@ -1517,21 +1517,21 @@ public class InviteLinkBottomSheet extends BottomSheet {
 
 
 public static void p0(org.telegram.ui.ActionBar.BottomSheet[] p0, android.view.View p1) {
-        org.telegram.ui.Components.InviteLinkBottomSheet.lambda$showSubscriptionSheet$9(p0, p1);
+        org.telegram.ui.Components.InviteLinkBottomSheet.opex_lambda$showSubscriptionSheet$9(p0, p1);
     }
 
 
-    public static /* synthetic */ void lambda$showSubscriptionSheet$9(BottomSheet[] bottomSheetArr, View view) {
-        bottomSheetArr[0].lambda$new$0();
+    public static /* synthetic */ void opex_lambda$showSubscriptionSheet$9(BottomSheet[] bottomSheetArr, View view) {
+        bottomSheetArr[0].opex_lambda$new$0();
     }
 
 
 public static void s0(android.content.Context p0) {
-        org.telegram.ui.Components.InviteLinkBottomSheet.lambda$showSubscriptionSheet$8(p0);
+        org.telegram.ui.Components.InviteLinkBottomSheet.opex_lambda$showSubscriptionSheet$8(p0);
     }
 
 
-    public static /* synthetic */ void lambda$showSubscriptionSheet$8(Context context) {
+    public static /* synthetic */ void opex_lambda$showSubscriptionSheet$8(Context context) {
         Browser.openUrl(context, LocaleController.getString(R.string.StarsTOSLink));
     }
 
@@ -1539,7 +1539,7 @@ public static void s0(android.content.Context p0) {
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$new$1(AlertDialog alertDialog, Context context, long j, TLRPC.TL_chatInviteExported tL_chatInviteExported, TLRPC.TL_chatInviteImporter tL_chatInviteImporter, TLRPC.ChannelParticipant channelParticipant) {
+    public /* synthetic */ void opex_lambda$new$1(AlertDialog alertDialog, Context context, long j, TLRPC.TL_chatInviteExported tL_chatInviteExported, TLRPC.TL_chatInviteImporter tL_chatInviteImporter, TLRPC.ChannelParticipant channelParticipant) {
         AndroidUtilities.runOnUIThread(() -> {
             alertDialog.dismissUnless(400L);
             showSubscriptionSheet(context, this.currentAccount, -j, tL_chatInviteExported.subscription_pricing, tL_chatInviteImporter, channelParticipant, this.resourcesProvider);

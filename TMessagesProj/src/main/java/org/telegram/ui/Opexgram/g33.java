@@ -103,25 +103,25 @@ public final /* synthetic */ class g33 implements Runnable {
                 MediaActivity.p((MediaActivity) this.b, (boolean[]) this.c, (ArrayList) this.d, (boolean[]) this.e);
                 return;
             case 2:
-                ((MediaController) this.b).lambda$generateWaveform$38((String) this.e, (String) this.c, (MessageObject) this.d);
+                ((MediaController) this.b).opex_lambda$generateWaveform$38((String) this.e, (String) this.c, (MessageObject) this.d);
                 return;
             case 3:
-                ((MediaController) this.b).lambda$generateWaveform$37((String) this.e, (byte[]) this.c, (MessageObject) this.d);
+                ((MediaController) this.b).opex_lambda$generateWaveform$37((String) this.e, (byte[]) this.c, (MessageObject) this.d);
                 return;
             case 4:
-                ((MediaDataController) this.b).lambda$loadSavedReactions$241((TLRPC.TL_error) this.c, (TLObject) this.d, (SharedPreferences) this.e);
+                ((MediaDataController) this.b).opex_lambda$loadSavedReactions$241((TLRPC.TL_error) this.c, (TLObject) this.d, (SharedPreferences) this.e);
                 return;
             case 5:
-                ((MediaDataController) this.b).lambda$fillWithAnimatedEmoji$229((boolean[]) this.c, (ArrayList[]) this.d, (ic3) this.e);
+                ((MediaDataController) this.b).opex_lambda$fillWithAnimatedEmoji$229((boolean[]) this.c, (ArrayList[]) this.d, (ic3) this.e);
                 return;
             case 6:
-                ((MediaDataController) this.b).lambda$getEmojiSuggestions$221((String[]) this.c, (MediaDataController.KeywordResultCallback) this.d, (ArrayList) this.e);
+                ((MediaDataController) this.b).opex_lambda$getEmojiSuggestions$221((String[]) this.c, (MediaDataController.KeywordResultCallback) this.d, (ArrayList) this.e);
                 return;
             case 7:
-                MediaDataController.lambda$getEmojiSuggestions$224((CountDownLatch) this.b, (MediaDataController.KeywordResultCallback) this.c, (ArrayList) this.d, (String) this.e);
+                MediaDataController.opex_lambda$getEmojiSuggestions$224((CountDownLatch) this.b, (MediaDataController.KeywordResultCallback) this.c, (ArrayList) this.d, (String) this.e);
                 return;
             case 8:
-                MediaDataController.lambda$getAnimatedEmojiByKeywords$218((String) this.e, (ArrayList) this.b, (ArrayList) this.c, (Utilities.Callback) this.d);
+                MediaDataController.opex_lambda$getAnimatedEmojiByKeywords$218((String) this.e, (ArrayList) this.b, (ArrayList) this.c, (Utilities.Callback) this.d);
                 return;
             case 9:
                 wi3 wi3Var = (wi3) this.b;
@@ -322,6 +322,7 @@ public final /* synthetic */ class g33 implements Runnable {
                                         }
                                     } else {
                                         bundle4 = bundle3;
+                                        break;
                                     }
                                 }
                                 charSequence = charSequenceArr[i6];
@@ -384,37 +385,37 @@ public final /* synthetic */ class g33 implements Runnable {
                 MessagePrivateSeenView.g((TLRPC.TL_error) this.c, (ButtonWithCounterView) this.b, (BottomSheet) this.d, (Runnable) this.e);
                 return;
             case Maneuver.TYPE_ON_RAMP_NORMAL_LEFT /* 15 */:
-                ((MessagesController) this.b).lambda$getDifference$375((TLRPC.updates_Difference) this.c, (m33) this.d, (m33) this.e);
+                ((MessagesController) this.b).opex_lambda$getDifference$375((TLRPC.updates_Difference) this.c, (m33) this.d, (m33) this.e);
                 return;
             case 16:
-                ((MessagesController) this.b).lambda$getDifference$374((ArrayList) this.c, (TLRPC.updates_Difference) this.d, (m33) this.e);
+                ((MessagesController) this.b).opex_lambda$getDifference$374((ArrayList) this.c, (TLRPC.updates_Difference) this.d, (m33) this.e);
                 return;
             case Maneuver.TYPE_ON_RAMP_SHARP_LEFT /* 17 */:
-                ((MessagesController) this.b).lambda$createChat$273((TLRPC.TL_error) this.c, (BaseFragment) this.d, (TLRPC.TL_channels_createChannel) this.e);
+                ((MessagesController) this.b).opex_lambda$createChat$273((TLRPC.TL_error) this.c, (BaseFragment) this.d, (TLRPC.TL_channels_createChannel) this.e);
                 return;
             case Maneuver.TYPE_ON_RAMP_SHARP_RIGHT /* 18 */:
-                ((MessagesController) this.b).lambda$createChat$270((TLRPC.TL_error) this.c, (BaseFragment) this.d, (TLRPC.TL_messages_createChat) this.e);
+                ((MessagesController) this.b).opex_lambda$createChat$270((TLRPC.TL_error) this.c, (BaseFragment) this.d, (TLRPC.TL_messages_createChat) this.e);
                 return;
             case Maneuver.TYPE_ON_RAMP_U_TURN_LEFT /* 19 */:
-                ((MessagesController) this.b).lambda$setUserAdminRole$117((TLRPC.TL_error) this.c, (BaseFragment) this.d, (TLRPC.TL_messages_editChatAdmin) this.e);
+                ((MessagesController) this.b).opex_lambda$setUserAdminRole$117((TLRPC.TL_error) this.c, (BaseFragment) this.d, (TLRPC.TL_messages_editChatAdmin) this.e);
                 return;
             case 20:
-                ((MessagesController) this.b).lambda$addUsersToChannel$286((TLRPC.TL_error) this.c, (BaseFragment) this.d, (TLRPC.TL_channels_inviteToChannel) this.e);
+                ((MessagesController) this.b).opex_lambda$addUsersToChannel$286((TLRPC.TL_error) this.c, (BaseFragment) this.d, (TLRPC.TL_channels_inviteToChannel) this.e);
                 return;
             case 21:
-                ((MessagesController) this.b).lambda$completeDialogsReset$224((TLRPC.messages_Dialogs) this.c, (m33) this.d, (m33) this.e);
+                ((MessagesController) this.b).opex_lambda$completeDialogsReset$224((TLRPC.messages_Dialogs) this.c, (m33) this.d, (m33) this.e);
                 return;
             case 22:
-                ((MessagesController) this.b).lambda$saveThemeToServer$131((String) this.e, (Theme.ThemeAccent) this.c, (Theme.ThemeInfo) this.d);
+                ((MessagesController) this.b).opex_lambda$saveThemeToServer$131((String) this.e, (Theme.ThemeAccent) this.c, (Theme.ThemeInfo) this.d);
                 return;
             case 23:
-                ((MessagesStorage) this.b).lambda$markMessagesAsRead$240((LongSparseIntArray) this.c, (LongSparseIntArray) this.d, (SparseIntArray) this.e);
+                ((MessagesStorage) this.b).opex_lambda$markMessagesAsRead$240((LongSparseIntArray) this.c, (LongSparseIntArray) this.d, (SparseIntArray) this.e);
                 return;
             case Maneuver.TYPE_OFF_RAMP_NORMAL_RIGHT /* 24 */:
-                ((MessagesStorage) this.b).lambda$putEncryptedChat$199((TLRPC.EncryptedChat) this.c, (TLRPC.User) this.d, (TLRPC.Dialog) this.e);
+                ((MessagesStorage) this.b).opex_lambda$putEncryptedChat$199((TLRPC.EncryptedChat) this.c, (TLRPC.User) this.d, (TLRPC.Dialog) this.e);
                 return;
             case Maneuver.TYPE_FORK_LEFT /* 25 */:
-                ((MessagesStorage) this.b).lambda$addRecentLocalFile$99((TLRPC.Document) this.c, (String) this.e, (String) this.d);
+                ((MessagesStorage) this.b).opex_lambda$addRecentLocalFile$99((TLRPC.Document) this.c, (String) this.e, (String) this.d);
                 return;
             case Maneuver.TYPE_FORK_RIGHT /* 26 */:
                 NativeInstance.c((NativeInstance) this.b, (int[]) this.c, (float[]) this.d, (boolean[]) this.e);

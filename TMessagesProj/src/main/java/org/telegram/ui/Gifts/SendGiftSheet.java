@@ -1082,7 +1082,7 @@ public class SendGiftSheet extends BottomSheetWithRecyclerListView implements No
     }
 
 
-        public void lambda$scheduleStarGift$7(Integer num, int i) {
+        public void opex_lambda$scheduleStarGift$7(Integer num, int i) {
         SpannableStringBuilder replaceTags;
         BulletinFactory parentBulletinFactory = getParentBulletinFactory();
         if (parentBulletinFactory == null) {
@@ -1098,7 +1098,7 @@ public class SendGiftSheet extends BottomSheetWithRecyclerListView implements No
     }
 
 
-        public /* synthetic */ void lambda$new$0(View view) {
+        public /* synthetic */ void opex_lambda$new$0(View view) {
         openRecipientsPicker();
     }
 
@@ -1107,11 +1107,11 @@ public class SendGiftSheet extends BottomSheetWithRecyclerListView implements No
         UserSelectorBottomSheet userSelectorBottomSheet = new UserSelectorBottomSheet(getContext(), this.currentAccount, 0L, null, 5, true, this.resourcesProvider);
         userSelectorBottomSheet.exceptUsers(this.dialogId);
         userSelectorBottomSheet.preselectUsers(this.extraRecipients);
-        userSelectorBottomSheet.setOnUsersSelector((obj, obj2) -> lambda$openRecipientsPicker$4((Boolean) obj, (HashSet) obj2));
+        userSelectorBottomSheet.setOnUsersSelector((obj, obj2) -> opex_lambda$openRecipientsPicker$4((Boolean) obj, (HashSet) obj2));
         userSelectorBottomSheet.show();
     }
 
-    public void lambda$openRecipientsPicker$4(Boolean bool, HashSet hashSet) {
+    public void opex_lambda$openRecipientsPicker$4(Boolean bool, HashSet hashSet) {
         this.extraRecipients.clear();
         if (hashSet != null) {
             this.extraRecipients.addAll(hashSet);
@@ -1202,21 +1202,21 @@ public class SendGiftSheet extends BottomSheetWithRecyclerListView implements No
     }
 
 
-    public static /* synthetic */ void lambda$buyPremiumTier$12(TLRPC.User user) {
+    public static /* synthetic */ void opex_lambda$buyPremiumTier$12(TLRPC.User user) {
         PremiumPreviewGiftSentBottomSheet.show(new ArrayList(Arrays.asList(user)));
     }
 
 
-    public static /* synthetic */ void lambda$buyPremiumTier$15(TLRPC.User user) {
+    public static /* synthetic */ void opex_lambda$buyPremiumTier$15(TLRPC.User user) {
         PremiumPreviewGiftSentBottomSheet.show(new ArrayList(Arrays.asList(user)));
     }
 
 
     public static void D0(TLObject response, TLRPC.TL_error error, TLRPC.TL_inputStorePaymentGiftPremium purpose, TLRPC.TL_payments_canPurchaseStore request, SendGiftSheet sheet) {
-        AndroidUtilities.runOnUIThread(() -> sheet.lambda$buyPremiumTier$20(response, purpose, error, request));
+        AndroidUtilities.runOnUIThread(() -> sheet.opex_lambda$buyPremiumTier$20(response, purpose, error, request));
     }
 
-    public void lambda$buyPremiumTier$20(TLObject response, TLRPC.TL_inputStorePaymentGiftPremium giftPremium, TLRPC.TL_error error, TLRPC.TL_payments_canPurchaseStore req) {
+    public void opex_lambda$buyPremiumTier$20(TLObject response, TLRPC.TL_inputStorePaymentGiftPremium giftPremium, TLRPC.TL_error error, TLRPC.TL_payments_canPurchaseStore req) {
         if (response instanceof TLRPC.TL_boolTrue) {
             BillingController.getInstance().launchBillingFlow(getBaseFragment().getParentActivity(), AccountInstance.getInstance(currentAccount), giftPremium, Collections.singletonList(BillingFlowParams.ProductDetailsParams.newBuilder()
                     .setProductDetails(premiumTier.googlePlayProductDetails)
@@ -1227,17 +1227,17 @@ public class SendGiftSheet extends BottomSheetWithRecyclerListView implements No
     }
 
 
-    public static /* synthetic */ void lambda$buyPremiumTier$10(TLRPC.User user) {
+    public static /* synthetic */ void opex_lambda$buyPremiumTier$10(TLRPC.User user) {
         PremiumPreviewGiftSentBottomSheet.show(new ArrayList(Arrays.asList(user)));
     }
 
 
 public static void B0(org.telegram.ui.Gifts.SendGiftSheet p0, int p1, int p2) {
-        p0.lambda$onBulkGiftsSent$6(p1, p2);
+        p0.opex_lambda$onBulkGiftsSent$6(p1, p2);
     }
 
 
-    public /* synthetic */ void lambda$onBulkGiftsSent$6(int i, int i2) {
+    public /* synthetic */ void opex_lambda$onBulkGiftsSent$6(int i, int i2) {
         BulletinFactory parentBulletinFactory = getParentBulletinFactory();
         if (parentBulletinFactory != null) {
             parentBulletinFactory.createEmojiBulletin(this.starGift.getDocument(), LocaleController.formatPluralString("OpexgramGiftsSent", i, new Object[0]), i < i2 ? AndroidUtilities.replaceTags(LocaleController.formatString(R.string.OpexgramGiftsSentPartial, Integer.valueOf(i), Integer.valueOf(i2))) : AndroidUtilities.replaceTags(LocaleController.formatPluralString("OpexgramGiftsSentInfo", i, new Object[0]))).show();

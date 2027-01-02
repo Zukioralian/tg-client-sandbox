@@ -7,6 +7,7 @@ public final class kh2 implements lh2 {
     public IBinder a;
 
     public final void a(int i, Bundle bundle) {
+        try {
         Parcel obtain = Parcel.obtain();
         try {
             obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
@@ -16,7 +17,9 @@ public final class kh2 implements lh2 {
         } finally {
             obtain.recycle();
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // android.os.IInterface
     public final IBinder asBinder() {

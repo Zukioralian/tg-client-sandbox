@@ -1740,21 +1740,21 @@ public class StickerMakerView extends FrameLayout implements NotificationCenter.
     }
 
 
-    public static /* synthetic */ void lambda$afterUploadingMedia$23(StickerUploader stickerUploader) {
+    public static /* synthetic */ void opex_lambda$afterUploadingMedia$23(StickerUploader stickerUploader) {
         MediaDataController.getInstance(UserConfig.selectedAccount).addRecentSticker(2, null, stickerUploader.mediaDocument.document, (int) (System.currentTimeMillis() / 1000), false);
     }
 
 
-        public /* synthetic */ void lambda$segment$8(Bitmap bitmap, int i, Utilities.Callback callback) {
+        public /* synthetic */ void opex_lambda$segment$8(Bitmap bitmap, int i, Utilities.Callback callback) {
         segmentImage(bitmap, i, this.containerWidth, this.containerHeight, callback);
     }
 
 
-        public static /* synthetic */ void lambda$segment$11(Exception exc) {
+        public static /* synthetic */ void opex_lambda$segment$11(Exception exc) {
     }
 
 
-        public static void lambda$segment$7(Utilities.Callback callback, ha6 ha6Var) {
+        public static void opex_lambda$segment$7(Utilities.Callback callback, ha6 ha6Var) {
         ArrayList arrayList = new ArrayList();
         for (int i = 0; i < ha6Var.a.size(); i++) {
             arrayList.add(SubjectMock.of((ga6) ha6Var.a.get(i)));
@@ -1774,14 +1774,14 @@ public class StickerMakerView extends FrameLayout implements NotificationCenter.
 
 
 public static void k(org.telegram.ui.Components.Paint.Views.StickerMakerView p0, int p1, org.telegram.messenger.Utilities.Callback p2, java.util.List p3) {
-        p0.lambda$segmentImage$6(p1, p2, p3);
+        p0.opex_lambda$segmentImage$6(p1, p2, p3);
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$segment$9(Bitmap bitmap, int i, Utilities.Callback utilities$Callback, Utilities.Callback utilities$Callback2, Exception exc) {
+    public /* synthetic */ void opex_lambda$segment$9(Bitmap bitmap, int i, Utilities.Callback utilities$Callback, Utilities.Callback utilities$Callback2, Exception exc) {
         this.segmentingLoading = false;
         FileLog.e(exc);
         if (isWaitingMlKitError(exc) && isAttachedToWindow()) {
@@ -1795,7 +1795,7 @@ public static void k(org.telegram.ui.Components.Paint.Views.StickerMakerView p0,
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$segmentImage$6(int orientation, Utilities.Callback whenEmpty, List subjects) {
+    public /* synthetic */ void opex_lambda$segmentImage$6(int orientation, Utilities.Callback whenEmpty, List subjects) {
         final ArrayList<SegmentedObject> finalObjects = new ArrayList<>();
         Utilities.themeQueue.postRunnable(() -> {
             if (sourceBitmap == null || segmentingLoaded) return;

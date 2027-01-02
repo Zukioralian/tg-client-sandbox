@@ -128,7 +128,7 @@ public class ProxyRotationController implements NotificationCenter.NotificationC
     }
 
 
-    public /* synthetic */ void lambda$new$2() {
+    public /* synthetic */ void opex_lambda$new$2() {
         byte b = 1;
         this.isCurrentlyChecking = true;
         int i = UserConfig.selectedAccount;
@@ -149,7 +149,7 @@ public class ProxyRotationController implements NotificationCenter.NotificationC
     }
 
 
-        public static /* synthetic */ void lambda$new$1(SharedConfig.ProxyInfo proxyInfo, long j) {
+        public static /* synthetic */ void opex_lambda$new$1(SharedConfig.ProxyInfo proxyInfo, long j) {
         AndroidUtilities.runOnUIThread(new f55(proxyInfo, j, (byte) 1));
     }
 
@@ -157,7 +157,7 @@ public class ProxyRotationController implements NotificationCenter.NotificationC
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$new$0(SharedConfig.ProxyInfo proxyInfo, long j) {
+    public static /* synthetic */ void opex_lambda$new$0(SharedConfig.ProxyInfo proxyInfo, long j) {
         proxyInfo.availableCheckTime = SystemClock.elapsedRealtime();
         proxyInfo.checking = false;
         if (j == -1) {
@@ -167,6 +167,6 @@ public class ProxyRotationController implements NotificationCenter.NotificationC
             proxyInfo.ping = j;
             proxyInfo.available = true;
         }
-        NotificationCenter.getGlobalInstance().lambda$postNotificationNameOnUIThread$1(NotificationCenter.proxyCheckDone, proxyInfo);
+        NotificationCenter.getGlobalInstance().opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.proxyCheckDone, proxyInfo);
     }
 }

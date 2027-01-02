@@ -496,39 +496,39 @@ public class MessageSuggestionOfferSheet extends BottomSheet {
 
 
 public static void n0(org.telegram.ui.Stars.MessageSuggestionOfferSheet p0, android.view.View p1) {
-        p0.lambda$new$1(p1);
+        p0.opex_lambda$new$1(p1);
     }
 
 
-    public /* synthetic */ void lambda$new$1(View view) {
-        lambda$new$0();
+    public /* synthetic */ void opex_lambda$new$1(View view) {
+        opex_lambda$new$0();
     }
 
 
-    public static /* synthetic */ void lambda$new$0(Context context, Theme.ResourcesProvider resourcesProvider, View view) {
+    public static /* synthetic */ void opex_lambda$new$0(Context context, Theme.ResourcesProvider resourcesProvider, View view) {
         new StarsIntroActivity.StarsOptionsSheet(context, resourcesProvider).show();
     }
 
 
 public static void q0(org.telegram.ui.Stars.MessageSuggestionOfferSheet p0, android.view.View p1, boolean p2) {
-        p0.lambda$new$2(p1, p2);
+        p0.opex_lambda$new$2(p1, p2);
     }
 
 
-    public /* synthetic */ void lambda$new$2(View view, boolean z) {
+    public /* synthetic */ void opex_lambda$new$2(View view, boolean z) {
         this.starsCountEditOutline.animateSelection(z, !TextUtils.isEmpty(this.starsCountEditField.getText()));
     }
 
 
 public static void l0(org.telegram.ui.Stars.MessageSuggestionOfferSheet p0, android.content.Context p1, org.telegram.ui.ActionBar.Theme.ResourcesProvider p2, android.view.View p3) {
-        p0.lambda$new$4(p1, p2, p3);
+        p0.opex_lambda$new$4(p1, p2, p3);
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$new$4(Context context, Theme.ResourcesProvider resourcesProvider, View view) {
+    public /* synthetic */ void opex_lambda$new$4(Context context, Theme.ResourcesProvider resourcesProvider, View view) {
         AlertsCreator.createSuggestedMessageDatePickerDialog(context, this.selectedTime, new hr2(this, (byte) 24), resourcesProvider, 0).show();
     }
 }

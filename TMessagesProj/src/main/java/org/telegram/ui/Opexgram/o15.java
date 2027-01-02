@@ -24,12 +24,12 @@ public final /* synthetic */ class o15 implements FlagSecureReason.FlagSecureCon
     }
 
     public final void a(float f, float f2, int i) {
-        this.b.lambda$createView$19(i, f, f2);
+        this.b.opex_lambda$createView$19(i, f, f2);
     }
 
     @Override // org.telegram.ui.GroupCreateActivity.ContactsAddActivityDelegate
     public final void didSelectUsers(ArrayList arrayList, int i) {
-        this.b.lambda$openAddMember$103(arrayList, i);
+        this.b.opex_lambda$openAddMember$103(arrayList, i);
     }
 
     @Override // org.telegram.ui.GroupCreateActivity.ContactsAddActivityDelegate
@@ -48,16 +48,16 @@ public final /* synthetic */ class o15 implements FlagSecureReason.FlagSecureCon
         ProfileActivity profileActivity = this.b;
         switch (b) {
             case 1:
-                profileActivity.lambda$createView$34(alertDialog, i);
+                profileActivity.opex_lambda$createView$34(alertDialog, i);
                 break;
             case 2:
-                profileActivity.lambda$createView$28(alertDialog, i);
+                profileActivity.opex_lambda$createView$28(alertDialog, i);
                 break;
             case 7:
-                profileActivity.lambda$showDiscardReorderAlert$108(alertDialog, i);
+                profileActivity.opex_lambda$showDiscardReorderAlert$108(alertDialog, i);
                 break;
             default:
-                profileActivity.lambda$onBlockContactClicked$55(alertDialog, i);
+                profileActivity.opex_lambda$onBlockContactClicked$55(alertDialog, i);
                 break;
         }
     }
@@ -66,28 +66,28 @@ public final /* synthetic */ class o15 implements FlagSecureReason.FlagSecureCon
     }
 
     public final void onFactorChanged(int i, float f, float f2, ht1 ht1Var) {
-        this.b.lambda$new$52(i, f, f2, ht1Var);
+        this.b.opex_lambda$new$52(i, f, f2, ht1Var);
     }
 
     public final boolean onItemClick(View view, int i) {
-        boolean lambda$createView$35;
-        lambda$createView$35 = this.b.lambda$createView$35(view, i);
-        return lambda$createView$35;
+        boolean opex_lambda$createView$35;
+        opex_lambda$createView$35 = this.b.opex_lambda$createView$35(view, i);
+        return opex_lambda$createView$35;
     }
 
     public final void run(Object obj, Object obj2, Object obj3, Object obj4, Object obj5) {
-        this.b.lambda$createView$20((Canvas) obj, (RectF) obj2, (Float) obj3, (Float) obj4, (Float) obj5);
+        this.b.opex_lambda$createView$20((Canvas) obj, (RectF) obj2, (Float) obj3, (Float) obj4, (Float) obj5);
     }
 
     public final void run(boolean z) {
-        this.b.lambda$leaveChatPressed$92(z);
+        this.b.opex_lambda$leaveChatPressed$92(z);
     }
 
     @Override // org.telegram.messenger.FlagSecureReason.FlagSecureCondition
     public final boolean run() {
-        boolean lambda$setParentLayout$7;
-        lambda$setParentLayout$7 = this.b.lambda$setParentLayout$7();
-        return lambda$setParentLayout$7;
+        boolean opex_lambda$setParentLayout$7;
+        opex_lambda$setParentLayout$7 = this.b.opex_lambda$setParentLayout$7();
+        return opex_lambda$setParentLayout$7;
     }
 
     @Override // org.telegram.ui.Components.ProfileActionsView.OnActionClickListener
@@ -97,6 +97,6 @@ public final /* synthetic */ class o15 implements FlagSecureReason.FlagSecureCon
 
     @Override // org.telegram.ui.Components.StarRatingView.Delegate
     public final void onUpdateState(float f) {
-        this.b.lambda$createView$42(f);
+        this.b.opex_lambda$createView$42(f);
     }
 }

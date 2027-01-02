@@ -61,52 +61,52 @@ public final /* synthetic */ class n20 implements RequestDelegate {
         Object obj4 = this.b;
         switch (b) {
             case 0:
-                ((BotWebViewContainer) obj4).lambda$onWebEventReceived$6((TLRPC.TL_messages_requestUrlAuth) obj, (String) obj3, (String) obj2, tLObject, tL_error);
+                ((BotWebViewContainer) obj4).opex_lambda$onWebEventReceived$6((TLRPC.TL_messages_requestUrlAuth) obj, (String) obj3, (String) obj2, tLObject, tL_error);
                 break;
             case 1:
-                ((ChatLinkActivity) obj4).lambda$linkChat$13((AlertDialog[]) obj, (TLRPC.Chat) obj3, (BaseFragment) obj2, tLObject, tL_error);
+                ((ChatLinkActivity) obj4).opex_lambda$linkChat$13((AlertDialog[]) obj, (TLRPC.Chat) obj3, (BaseFragment) obj2, tLObject, tL_error);
                 break;
             case 2:
-                ((ChatRightsEditActivity) obj4).lambda$initTransfer$20((TLRPC.InputCheckPasswordSRP) obj, (TwoStepVerificationActivity) obj3, (TLRPC.TL_channels_editCreator) obj2, tLObject, tL_error);
+                ((ChatRightsEditActivity) obj4).opex_lambda$initTransfer$20((TLRPC.InputCheckPasswordSRP) obj, (TwoStepVerificationActivity) obj3, (TLRPC.TL_channels_editCreator) obj2, tLObject, tL_error);
                 break;
             case 3:
-                ((FactCheckController) obj4).lambda$loadMissing$2((TLRPC.TL_getFactCheck) obj, (ArrayList) obj3, (HashMap) obj2, tLObject, tL_error);
+                ((FactCheckController) obj4).opex_lambda$loadMissing$2((TLRPC.TL_getFactCheck) obj, (ArrayList) obj3, (HashMap) obj2, tLObject, tL_error);
                 break;
             case 4:
-                ((GiftSheet) obj4).lambda$new$18((AlertDialog) obj, (r9) obj3, (Utilities.Callback) obj2, tLObject, tL_error);
+                ((GiftSheet) obj4).opex_lambda$new$18((AlertDialog) obj, (r9) obj3, (Utilities.Callback) obj2, tLObject, tL_error);
                 break;
             case 5:
-                ((LocationController) obj4).lambda$broadcastLastKnownLocation$7((LocationController.SharingLocationInfo) obj, (int[]) obj3, (TLRPC.TL_messages_editMessage) obj2, tLObject, tL_error);
+                ((LocationController) obj4).opex_lambda$broadcastLastKnownLocation$7((LocationController.SharingLocationInfo) obj, (int[]) obj3, (TLRPC.TL_messages_editMessage) obj2, tLObject, tL_error);
                 break;
             case 6:
-                ((LoginActivity) obj4).lambda$tryResetAccount$33((String) obj3, (String) obj2, (String) obj, tLObject, tL_error);
+                ((LoginActivity) obj4).opex_lambda$tryResetAccount$33((String) obj3, (String) obj2, (String) obj, tLObject, tL_error);
                 break;
             case 7:
-                ((MessagesController) obj4).lambda$didReceivedNotification$51((Theme.OverrideWallpaperInfo) obj, (TLRPC.TL_wallPaperSettings) obj2, (String) obj3, tLObject, tL_error);
+                ((MessagesController) obj4).opex_lambda$didReceivedNotification$51((Theme.OverrideWallpaperInfo) obj, (TLRPC.TL_wallPaperSettings) obj2, (String) obj3, tLObject, tL_error);
                 break;
             case 8:
-                ((MessagesController) obj4).lambda$deleteUserChannelHistory$144((TLRPC.Chat) obj, (TLRPC.User) obj3, (TLRPC.Chat) obj2, tLObject, tL_error);
+                ((MessagesController) obj4).opex_lambda$deleteUserChannelHistory$144((TLRPC.Chat) obj, (TLRPC.User) obj3, (TLRPC.Chat) obj2, tLObject, tL_error);
                 break;
             case 9:
-                ((PeerStoriesView) obj4).lambda$editPrivacy$56((Runnable) obj, (TL_stories.StoryItem) obj3, (StoryPrivacyBottomSheet.StoryPrivacy) obj2, tLObject, tL_error);
+                ((PeerStoriesView) obj4).opex_lambda$editPrivacy$56((Runnable) obj, (TL_stories.StoryItem) obj3, (StoryPrivacyBottomSheet.StoryPrivacy) obj2, tLObject, tL_error);
                 break;
             case 10:
-                ((PrivacyControlActivity) obj4).lambda$applyCurrentPrivacySettings$17((boolean[]) obj, (TLRPC.GlobalPrivacySettings) obj3, (TL_account.setGlobalPrivacySettings) obj2, tLObject, tL_error);
+                ((PrivacyControlActivity) obj4).opex_lambda$applyCurrentPrivacySettings$17((boolean[]) obj, (TLRPC.GlobalPrivacySettings) obj3, (TL_account.setGlobalPrivacySettings) obj2, tLObject, tL_error);
                 break;
             case 11:
-                ((ReportBottomSheet) obj4).lambda$submitOption$4((CharSequence) obj, (byte[]) obj2, (String) obj3, tLObject, tL_error);
+                ((ReportBottomSheet) obj4).opex_lambda$submitOption$4((CharSequence) obj, (byte[]) obj2, (String) obj3, tLObject, tL_error);
                 break;
             case 12:
-                ((SecretChatHelper) obj4).lambda$startSecretChat$30((Context) obj, (AlertDialog) obj3, (TLRPC.User) obj2, tLObject, tL_error);
+                ((SecretChatHelper) obj4).opex_lambda$startSecretChat$30((Context) obj, (AlertDialog) obj3, (TLRPC.User) obj2, tLObject, tL_error);
                 break;
             case 13:
-                ((SendMessagesHelper) obj4).lambda$sendVote$35((MessageObject) obj, (String) obj3, (Runnable) obj2, tLObject, tL_error);
+                ((SendMessagesHelper) obj4).opex_lambda$sendVote$35((MessageObject) obj, (String) obj3, (Runnable) obj2, tLObject, tL_error);
                 break;
             case 14:
-                ((StarGiftSheet) obj4).lambda$openTransfer$164((GiftRecipientSheet[]) obj, (Long) obj3, (fl5) obj2, tLObject, tL_error);
+                ((StarGiftSheet) obj4).opex_lambda$openTransfer$164((GiftRecipientSheet[]) obj, (Long) obj3, (fl5) obj2, tLObject, tL_error);
                 break;
             case 15:
-                ((StarGiftSheet) obj4).lambda$showDeleteDescriptionAlert$84((CharSequence) obj, (TL_stars.TL_starGiftUnique) obj3, (TLRPC.TL_inputInvoiceStarGiftDropOriginalDetails) obj2, tLObject, tL_error);
+                ((StarGiftSheet) obj4).opex_lambda$showDeleteDescriptionAlert$84((CharSequence) obj, (TL_stars.TL_starGiftUnique) obj3, (TLRPC.TL_inputInvoiceStarGiftDropOriginalDetails) obj2, tLObject, tL_error);
                 break;
             case 16:
                 StarsController.y1((StarsController) obj4, (AlertDialog) obj, (TL_stars.InputSavedStarGift) obj3, (Utilities.Callback) obj2, tLObject, tL_error);
@@ -118,10 +118,10 @@ public final /* synthetic */ class n20 implements RequestDelegate {
                 StarsController.GiftsCollections.d((Utilities.Callback) obj2, tLObject, tL_error, (TL_stars.TL_starGiftCollection) obj, (StarsController.GiftsCollections) obj4, (StarsController.GiftsList) obj3);
                 break;
             case Maneuver.TYPE_ON_RAMP_U_TURN_LEFT /* 19 */:
-                ((StickersAlert) obj4).lambda$new$4(this.c, (TLRPC.TL_messages_getAttachedStickers) obj3, (w15) obj2, tLObject, tL_error);
+                ((StickersAlert) obj4).opex_lambda$new$4(this.c, (TLRPC.TL_messages_getAttachedStickers) obj3, (w15) obj2, tLObject, tL_error);
                 break;
             default:
-                ((StoryEntry) obj4).lambda$checkStickers$16((TL_stories.StoryItem) obj, (TLRPC.TL_messages_getAttachedStickers) obj3, (w66) obj2, tLObject, tL_error);
+                ((StoryEntry) obj4).opex_lambda$checkStickers$16((TL_stories.StoryItem) obj, (TLRPC.TL_messages_getAttachedStickers) obj3, (w66) obj2, tLObject, tL_error);
                 break;
         }
     }

@@ -125,7 +125,7 @@ public class ViewsForPeerStoriesRequester {
     }
 
 
-        public void lambda$new$0() {
+        public void opex_lambda$new$0() {
         if (this.isRunning) {
             long currentTimeMillis = 10000 - (System.currentTimeMillis() - lastRequestTime);
             if (currentTimeMillis > 0) {
@@ -143,14 +143,14 @@ public class ViewsForPeerStoriesRequester {
 
 
 public static void a(org.telegram.ui.Stories.ViewsForPeerStoriesRequester p0, org.telegram.tgnet.TLObject p1, org.telegram.tgnet.tl.TL_stories.TL_stories_getStoriesViews p2) {
-        p0.lambda$requestInternal$1(p1, p2);
+        p0.opex_lambda$requestInternal$1(p1, p2);
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$requestInternal$1(TLObject tLObject, TL_stories.TL_stories_getStoriesViews tL_stories$TL_stories_getStoriesViews) {
+    public /* synthetic */ void opex_lambda$requestInternal$1(TLObject tLObject, TL_stories.TL_stories_getStoriesViews tL_stories$TL_stories_getStoriesViews) {
         lastRequestTime = System.currentTimeMillis();
         if (tLObject != null) {
             TL_stories.TL_stories_storyViews tL_stories$TL_stories_storyViews = (TL_stories.TL_stories_storyViews) tLObject;

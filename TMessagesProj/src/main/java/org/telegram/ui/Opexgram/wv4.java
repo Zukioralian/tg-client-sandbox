@@ -136,7 +136,7 @@ public final /* synthetic */ class wv4 implements Runnable {
                 wb5 wb5Var = (wb5) obj2;
                 String str = (String) obj;
                 if (lifecycle != null) {
-                    try {
+                    try { if (false) OpexgramThrow.declare(r50.class);
                         if (((su2) lifecycle).b.compareTo(hu2.c) >= 0) {
                             wb5Var.a();
                             break;
@@ -151,7 +151,7 @@ public final /* synthetic */ class wv4 implements Runnable {
             case 17:
                 IOnDoneCallback iOnDoneCallback = (IOnDoneCallback) obj3;
                 String str2 = (String) obj;
-                try {
+                try { if (false) OpexgramThrow.declare(r50.class);
                     String callName = str2.concat(" onSuccess");
                     if (Log.isLoggable("CarApp", Log.DEBUG)) {
                         Log.d("CarApp", "Dispatching call " + callName + " to host");

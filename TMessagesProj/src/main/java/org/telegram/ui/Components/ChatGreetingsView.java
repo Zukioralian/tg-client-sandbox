@@ -585,10 +585,10 @@ public class ChatGreetingsView extends LinearLayout implements Theme.Colorable {
 
 
         public static /* synthetic */ void b(ChatGreetingsView chatGreetingsView, View view) {
-        chatGreetingsView.lambda$setPremiumLock$0(view);
+        chatGreetingsView.opex_lambda$setPremiumLock$0(view);
     }
 
-    public /* synthetic */ void lambda$setPremiumLock$0(View view) {
+    public /* synthetic */ void opex_lambda$setPremiumLock$0(View view) {
         this.premiumIconView.setProgress(0.0f);
         this.premiumIconView.playAnimation();
     }

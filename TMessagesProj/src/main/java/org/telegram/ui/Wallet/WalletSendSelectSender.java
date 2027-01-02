@@ -141,7 +141,7 @@ public class WalletSendSelectSender extends UniversalFragment {
                 return;
             }
             cancelEmulation = wallet.emulateSendNFT(recipient, collectible, (transaction, error) ->
-                    lambda$selectRecipient$3(wallet, user, recipient, transaction, error));
+                    opex_lambda$selectRecipient$3(wallet, user, recipient, transaction, error));
         };
         if (user != null) {
             wallet.resolveWallet(user, true, (resolved, error) -> {
@@ -912,12 +912,12 @@ public class WalletSendSelectSender extends UniversalFragment {
     }
 
 
-        public static /* synthetic */ void lambda$animateRecipientButton$11(View view, boolean z) {
+        public static /* synthetic */ void opex_lambda$animateRecipientButton$11(View view, boolean z) {
         view.setVisibility(z ? 0 : 8);
     }
 
 
-        public /* synthetic */ void lambda$selectRecipient$1(GramWallet gramWallet, TLRPC.User user, String str, String str2, Boolean bool, Utilities.Callback callback) {
+        public /* synthetic */ void opex_lambda$selectRecipient$1(GramWallet gramWallet, TLRPC.User user, String str, String str2, Boolean bool, Utilities.Callback callback) {
         if (GramWallet.addressEquals(this.sourceAddress, gramWallet.getAddress())) {
             gramWallet.sendNFT(user, str, this.collectible, str2, new bf5(this, callback, (byte) 27));
         } else {
@@ -926,7 +926,7 @@ public class WalletSendSelectSender extends UniversalFragment {
     }
 
 
-        public /* synthetic */ void lambda$selectRecipient$4(GramWallet gramWallet, TLRPC.User user, String str) {
+        public /* synthetic */ void opex_lambda$selectRecipient$4(GramWallet gramWallet, TLRPC.User user, String str) {
         if (this.destroyed) {
             return;
         }
@@ -940,7 +940,7 @@ public class WalletSendSelectSender extends UniversalFragment {
     }
 
 
-        public static /* synthetic */ void lambda$fillItems$23(TLRPC.User user, CharSequence charSequence, CharSequence charSequence2, View view) {
+        public static /* synthetic */ void opex_lambda$fillItems$23(TLRPC.User user, CharSequence charSequence, CharSequence charSequence2, View view) {
         ((ProfileSearchCell) view).setData(user, null, charSequence, charSequence2, false, false);
     }
 
@@ -949,10 +949,10 @@ public class WalletSendSelectSender extends UniversalFragment {
 
     public static void k(WalletSendSelectSender owner, GramWallet wallet, TLRPC.User user, String recipient,
             TL_wallet.walletTransaction transaction, String error) {
-        owner.lambda$selectRecipient$3(wallet, user, recipient, transaction, error);
+        owner.opex_lambda$selectRecipient$3(wallet, user, recipient, transaction, error);
     }
 
-    public void lambda$selectRecipient$3(GramWallet wallet, TLRPC.User user, String recipient, TL_wallet.walletTransaction transaction, String error) {
+    public void opex_lambda$selectRecipient$3(GramWallet wallet, TLRPC.User user, String recipient, TL_wallet.walletTransaction transaction, String error) {
         cancelEmulation = null;
         if (destroyed) return;
         continueButton.setLoading(false);

@@ -61,7 +61,7 @@ public final /* synthetic */ class py1 implements Runnable {
                 FolderBottomSheet.C0((FolderBottomSheet) obj2, (Pair) obj);
                 break;
             case 2:
-                ((GiftAuctionController) obj2).lambda$sendBid$7((TLRPC.TL_payments_paymentResult) obj);
+                ((GiftAuctionController) obj2).opex_lambda$sendBid$7((TLRPC.TL_payments_paymentResult) obj);
                 break;
             case 3:
                 GiftSheet.GiftCell.b((TL_stars.SavedStarGift) obj, (GiftSheet.GiftCell) obj2);
@@ -127,10 +127,10 @@ public final /* synthetic */ class py1 implements Runnable {
                     return;
                 }
             case Maneuver.TYPE_ON_RAMP_SHARP_RIGHT /* 18 */:
-                ((ImageLoader) obj2).lambda$checkMediaPaths$1((Runnable) obj);
+                ((ImageLoader) obj2).opex_lambda$checkMediaPaths$1((Runnable) obj);
                 break;
             case Maneuver.TYPE_ON_RAMP_U_TURN_LEFT /* 19 */:
-                ImageLoader.lambda$checkMediaPaths$0((SparseArray) obj2, (Runnable) obj);
+                ImageLoader.opex_lambda$checkMediaPaths$0((SparseArray) obj2, (Runnable) obj);
                 break;
             case 20:
                 InviteLinkBottomSheet.m0((InviteLinkBottomSheet) obj2, (TLObject) obj);

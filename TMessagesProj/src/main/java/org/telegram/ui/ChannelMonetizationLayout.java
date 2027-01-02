@@ -2124,7 +2124,7 @@ public class ChannelMonetizationLayout extends SiblingRecyclerPagerLayout implem
                 page.onClick(item, view, position, x, y);
             }
 
-        
+
 
 public static void a(org.telegram.ui.ChannelMonetizationLayout.ChannelTransactionsView.Page p0, java.util.ArrayList p1, org.telegram.ui.Components.UniversalAdapter p2) {
         p0.fillItems(p1, p2);
@@ -2187,7 +2187,7 @@ public static void a(org.telegram.ui.ChannelMonetizationLayout.ChannelTransactio
 
 
 public static void W(org.telegram.ui.ChannelMonetizationLayout p0, org.telegram.ui.Components.Premium.LimitReachedBottomSheet p1, org.telegram.messenger.ChannelBoostsController.CanApplyBoost p2) {
-        p0.lambda$onClick$36(p1, p2);
+        p0.opex_lambda$onClick$36(p1, p2);
     }
 
 
@@ -2198,18 +2198,18 @@ public static void Z(org.telegram.ui.ChannelMonetizationLayout p0, java.util.Arr
 
 
 
-    public /* synthetic */ void lambda$onClick$36(LimitReachedBottomSheet limitReachedBottomSheet, ChannelBoostsController.CanApplyBoost canApplyBoost) {
+    public /* synthetic */ void opex_lambda$onClick$36(LimitReachedBottomSheet limitReachedBottomSheet, ChannelBoostsController.CanApplyBoost canApplyBoost) {
         limitReachedBottomSheet.setCanApplyBoost(canApplyBoost);
         this.fragment.showDialog(limitReachedBottomSheet);
     }
 
 
-        public /* synthetic */ void lambda$initLevel$32(TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus) {
+        public /* synthetic */ void opex_lambda$initLevel$32(TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus) {
         AndroidUtilities.runOnUIThread(new zc0(this, tL_premium_boostsStatus, (byte) 1));
     }
 
 
-        public /* synthetic */ void lambda$initLevel$31(TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus) {
+        public /* synthetic */ void opex_lambda$initLevel$31(TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus) {
         UniversalAdapter universalAdapter;
         this.boostsStatus = tL_premium_boostsStatus;
         if (tL_premium_boostsStatus != null) {
@@ -2223,17 +2223,17 @@ public static void Z(org.telegram.ui.ChannelMonetizationLayout p0, java.util.Arr
     }
 
 
-        public static /* synthetic */ void lambda$new$0(BaseFragment baseFragment, Context context, Theme.ResourcesProvider resourcesProvider) {
+        public static /* synthetic */ void opex_lambda$new$0(BaseFragment baseFragment, Context context, Theme.ResourcesProvider resourcesProvider) {
         baseFragment.showDialog(makeLearnSheet(context, false, resourcesProvider));
     }
 
 
-        public /* synthetic */ void lambda$new$7(View view, boolean z) {
+        public /* synthetic */ void opex_lambda$new$7(View view, boolean z) {
         this.starsBalanceEditTextContainer.animateSelection(z ? 1.0f : 0.0f);
     }
 
 
-        public void lambda$loadStarsStats$27(TLRPC.TL_payments_starsRevenueStats tL_payments_starsRevenueStats) {
+        public void opex_lambda$loadStarsStats$27(TLRPC.TL_payments_starsRevenueStats tL_payments_starsRevenueStats) {
         FrameLayout frameLayout;
         ChartData chartData;
         ArrayList<ChartData.Line> arrayList;
@@ -2259,7 +2259,7 @@ public static void Z(org.telegram.ui.ChannelMonetizationLayout p0, java.util.Arr
     }
 
 
-        public /* synthetic */ void lambda$new$13(TLObject tLObject, Context context) {
+        public /* synthetic */ void opex_lambda$new$13(TLObject tLObject, Context context) {
         if (tLObject instanceof TLRPC.TL_payments_starsRevenueAdsAccountUrl) {
             Browser.openUrl(context, ((TLRPC.TL_payments_starsRevenueAdsAccountUrl) tLObject).url);
         }
@@ -2267,76 +2267,76 @@ public static void Z(org.telegram.ui.ChannelMonetizationLayout p0, java.util.Arr
     }
 
 
-    public /* synthetic */ void lambda$new$12() {
+    public /* synthetic */ void opex_lambda$new$12() {
         this.starsAdsButton.setLoading(false);
     }
 
 
-    public /* synthetic */ void lambda$applyStarsStats$30() {
+    public /* synthetic */ void opex_lambda$applyStarsStats$30() {
         this.progress.setVisibility(8);
     }
 
 
-    public /* synthetic */ void lambda$sendCpmUpdate$38() {
+    public /* synthetic */ void opex_lambda$sendCpmUpdate$38() {
         this.initialSwitchOffValue = this.switchOffValue;
     }
 
 
-    public /* synthetic */ void lambda$initLevel$33() {
+    public /* synthetic */ void opex_lambda$initLevel$33() {
         this.progress.setVisibility(8);
     }
 
 
-    public /* synthetic */ void lambda$new$1() {
+    public /* synthetic */ void opex_lambda$new$1() {
         Browser.openUrl(getContext(), LocaleController.getString(R.string.MonetizationBalanceInfoLink));
     }
 
 
-    public /* synthetic */ void lambda$new$3() {
+    public /* synthetic */ void opex_lambda$new$3() {
         Browser.openUrl(getContext(), LocaleController.getString(R.string.MonetizationStarsInfoLink));
     }
 
 
 public static void t(org.telegram.ui.ChannelMonetizationLayout p0, android.content.Context p1, org.telegram.tgnet.TLObject p2, org.telegram.tgnet.TLRPC.TL_error p3) {
-        p0.lambda$new$14(p1, p2, p3);
+        p0.opex_lambda$new$14(p1, p2, p3);
     }
 
 
-    public /* synthetic */ void lambda$new$14(Context context, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$new$14(Context context, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new wb0(this, tLObject, context, (byte) 6));
     }
 
 
 public static void n0(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL_error p1, org.telegram.ui.ChannelMonetizationLayout p2, org.telegram.ui.TwoStepVerificationActivity p3, boolean p4) {
-        p2.lambda$initWithdraw$23(p1, p0, p3, p4);
+        p2.opex_lambda$initWithdraw$23(p1, p0, p3, p4);
     }
 
 
 public static void B(android.app.Activity p0, org.telegram.tgnet.TLObject p1, org.telegram.tgnet.TLRPC.TL_error p2, org.telegram.ui.ChannelMonetizationLayout p3, org.telegram.ui.TwoStepVerificationActivity p4, boolean p5) {
-        p3.lambda$initWithdraw$25(p2, p4, p0, p5, p1);
+        p3.opex_lambda$initWithdraw$25(p2, p4, p0, p5, p1);
     }
 
 
 public static void b0(android.content.Context p0, org.telegram.tgnet.tl.TL_stats.TL_broadcastRevenueTransactionWithdrawal p1, android.view.View p2) {
-        org.telegram.ui.ChannelMonetizationLayout.lambda$showTransactionSheet$40(p0, p1, p2);
+        org.telegram.ui.ChannelMonetizationLayout.opex_lambda$showTransactionSheet$40(p0, p1, p2);
     }
 
 
 public static void R(android.content.Context p0, boolean p1) {
-        org.telegram.ui.ChannelMonetizationLayout.lambda$makeLearnSheet$42(p0, p1);
+        org.telegram.ui.ChannelMonetizationLayout.opex_lambda$makeLearnSheet$42(p0, p1);
     }
 
 
 public static void K(org.telegram.ui.ChannelMonetizationLayout p0, org.telegram.ui.ActionBar.BaseFragment p1, android.view.View p2) {
-        p0.lambda$new$6(p1, p2);
+        p0.opex_lambda$new$6(p1, p2);
     }
 
 
-    public /* synthetic */ void lambda$initWithdraw$24(TwoStepVerificationActivity passwordFragment, boolean stars, TLObject response, TLRPC.TL_error error) {
-        AndroidUtilities.runOnUIThread(() -> lambda$initWithdraw$23(error, response, passwordFragment, stars));
+    public /* synthetic */ void opex_lambda$initWithdraw$24(TwoStepVerificationActivity passwordFragment, boolean stars, TLObject response, TLRPC.TL_error error) {
+        AndroidUtilities.runOnUIThread(() -> opex_lambda$initWithdraw$23(error, response, passwordFragment, stars));
     }
 
-    public /* synthetic */ void lambda$initWithdraw$23(TLRPC.TL_error tL_error, TLObject tLObject, TwoStepVerificationActivity twoStepVerificationActivity, boolean z) {
+    public /* synthetic */ void opex_lambda$initWithdraw$23(TLRPC.TL_error tL_error, TLObject tLObject, TwoStepVerificationActivity twoStepVerificationActivity, boolean z) {
         if (tL_error == null) {
             TL_account.Password password = (TL_account.Password) tLObject;
             twoStepVerificationActivity.setCurrentPasswordInfo(null, password);
@@ -2346,7 +2346,7 @@ public static void K(org.telegram.ui.ChannelMonetizationLayout p0, org.telegram.
     }
 
 
-    public /* synthetic */ void lambda$initWithdraw$25(TLRPC.TL_error tL_error, TwoStepVerificationActivity twoStepVerificationActivity, Activity activity, boolean z, TLObject tLObject) {
+    public /* synthetic */ void opex_lambda$initWithdraw$25(TLRPC.TL_error tL_error, TwoStepVerificationActivity twoStepVerificationActivity, Activity activity, boolean z, TLObject tLObject) {
         int i;
         byte b = 1;
         if (tL_error == null) {
@@ -2450,17 +2450,17 @@ public static void K(org.telegram.ui.ChannelMonetizationLayout p0, org.telegram.
     }
 
 
-    public static /* synthetic */ void lambda$showTransactionSheet$40(Context context, TL_stats.TL_broadcastRevenueTransactionWithdrawal tL_broadcastRevenueTransactionWithdrawal, View view) {
+    public static /* synthetic */ void opex_lambda$showTransactionSheet$40(Context context, TL_stats.TL_broadcastRevenueTransactionWithdrawal tL_broadcastRevenueTransactionWithdrawal, View view) {
         Browser.openUrl(context, tL_broadcastRevenueTransactionWithdrawal.transaction_url);
     }
 
 
-    public static /* synthetic */ void lambda$makeLearnSheet$42(Context context, boolean z) {
+    public static /* synthetic */ void opex_lambda$makeLearnSheet$42(Context context, boolean z) {
         Browser.openUrl(context, LocaleController.getString(z ? R.string.BotMonetizationInfoTONLink : R.string.MonetizationInfoTONLink));
     }
 
 
-    public /* synthetic */ void lambda$new$6(BaseFragment baseFragment, View view) {
+    public /* synthetic */ void opex_lambda$new$6(BaseFragment baseFragment, View view) {
         if (!view.isEnabled() || this.balanceButton.isLoading()) {
             return;
         }
@@ -2475,47 +2475,47 @@ public static void K(org.telegram.ui.ChannelMonetizationLayout p0, org.telegram.
     }
 
 
-    public /* synthetic */ void lambda$new$10(BaseFragment baseFragment, TwoStepVerificationActivity twoStepVerificationActivity) {
+    public /* synthetic */ void opex_lambda$new$10(BaseFragment baseFragment, TwoStepVerificationActivity twoStepVerificationActivity) {
         this.starsBalanceButton.setLoading(false);
         baseFragment.presentFragment(twoStepVerificationActivity);
     }
 
 
-    public /* synthetic */ void lambda$new$9(TwoStepVerificationActivity twoStepVerificationActivity, TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP) {
+    public /* synthetic */ void opex_lambda$new$9(TwoStepVerificationActivity twoStepVerificationActivity, TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP) {
         initWithdraw(true, inputCheckPasswordSRP, twoStepVerificationActivity);
     }
 
 
-    public /* synthetic */ void lambda$new$17(BaseFragment baseFragment, TwoStepVerificationActivity twoStepVerificationActivity) {
+    public /* synthetic */ void opex_lambda$new$17(BaseFragment baseFragment, TwoStepVerificationActivity twoStepVerificationActivity) {
         this.starsBalanceButton.setLoading(false);
         baseFragment.presentFragment(twoStepVerificationActivity);
     }
 
 
-    public /* synthetic */ void lambda$new$16(TwoStepVerificationActivity twoStepVerificationActivity, TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP) {
+    public /* synthetic */ void opex_lambda$new$16(TwoStepVerificationActivity twoStepVerificationActivity, TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP) {
         initWithdraw(true, inputCheckPasswordSRP, twoStepVerificationActivity);
     }
 
 
-    public /* synthetic */ void lambda$new$5(BaseFragment baseFragment, TwoStepVerificationActivity twoStepVerificationActivity) {
+    public /* synthetic */ void opex_lambda$new$5(BaseFragment baseFragment, TwoStepVerificationActivity twoStepVerificationActivity) {
         this.balanceButton.setLoading(false);
         baseFragment.presentFragment(twoStepVerificationActivity);
     }
 
 
-    public /* synthetic */ void lambda$new$4(TwoStepVerificationActivity twoStepVerificationActivity, TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP) {
+    public /* synthetic */ void opex_lambda$new$4(TwoStepVerificationActivity twoStepVerificationActivity, TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP) {
         initWithdraw(false, inputCheckPasswordSRP, twoStepVerificationActivity);
     }
 
-    public /* synthetic */ void lambda$initWithdraw$22(AlertDialog alertDialog, int i) {
+    public /* synthetic */ void opex_lambda$initWithdraw$22(AlertDialog alertDialog, int i) {
         this.fragment.presentFragment(new TwoStepVerificationSetupActivity(6, null));
     }
 
-    public /* synthetic */ void lambda$initWithdraw$26(TwoStepVerificationActivity twoStepVerificationActivity, Activity activity, boolean z, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$initWithdraw$26(TwoStepVerificationActivity twoStepVerificationActivity, Activity activity, boolean z, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new i80((Object) this, (Object) tL_error, (Object) twoStepVerificationActivity, (Object) activity, z, (Object) tLObject, (byte) 1));
     }
 
-    public /* synthetic */ int lambda$new$20() {
+    public /* synthetic */ int opex_lambda$new$20() {
         return this.transactionsRow;
     }
 }

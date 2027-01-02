@@ -283,17 +283,17 @@ public class PollVotesAlert extends BottomSheet {
                 righTextView.setText(LocaleController.getString(R.string.PollCollapse), animated);
             }
         }
-    
+
 
 public static void a(org.telegram.ui.Components.PollVotesAlert.SectionCell p0, android.view.View p1) {
-        p0.lambda$new$0(p1);
+        p0.opex_lambda$new$0(p1);
     }
 
 
 
 
         /* JADX INFO: Access modifiers changed from: private */
-        public /* synthetic */ void lambda$new$0(View view) {
+        public /* synthetic */ void opex_lambda$new$0(View view) {
             onCollapseClick();
         }
 }
@@ -1550,7 +1550,7 @@ public static void a(org.telegram.ui.Components.PollVotesAlert.SectionCell p0, a
     }
 
 
-        public /* synthetic */ void lambda$new$4(Context context, View view, int i) {
+        public /* synthetic */ void opex_lambda$new$4(Context context, View view, int i) {
             if (!AndroidUtilities.isContextSafe(context) || (queries != null && !queries.isEmpty())) {
                 return;
             }
@@ -1626,7 +1626,7 @@ public static void a(org.telegram.ui.Components.PollVotesAlert.SectionCell p0, a
             }
         }
 
-    private void lambda$new$0(Integer[] reqIds, int index, TLObject response, ArrayList<VotesList> loadedVoters, TLRPC.PollAnswerVoters answerVoters) {
+    private void opex_lambda$new$0(Integer[] reqIds, int index, TLObject response, ArrayList<VotesList> loadedVoters, TLRPC.PollAnswerVoters answerVoters) {
         queries.remove(reqIds[index]);
         if (response == null) {
             dismiss();
@@ -1695,6 +1695,6 @@ public static void a(org.telegram.ui.Components.PollVotesAlert.SectionCell p0, a
     }
 
     public static void q0(PollVotesAlert alert, Integer[] reqIds, int index, TLObject response, ArrayList<VotesList> loadedVoters, TLRPC.PollAnswerVoters answerVoters) {
-        alert.lambda$new$0(reqIds, index, response, loadedVoters, answerVoters);
+        alert.opex_lambda$new$0(reqIds, index, response, loadedVoters, answerVoters);
     }
 }

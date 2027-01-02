@@ -1,9 +1,9 @@
 package org.telegram.ui.Opexgram;
 
 public final class pc4 {
-    public final String a;
-    public final String b;
-    public final String c;
+    public String a;
+    public String b;
+    public String c;
 
     public pc4(String str, String str2, String str3) {
         this.a = "";

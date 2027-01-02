@@ -18,19 +18,19 @@ public final /* synthetic */ class wn0 implements Runnable {
         ChatEditActivity chatEditActivity = this.b;
         switch (b) {
             case 0:
-                chatEditActivity.lambda$openSetPhotoAlert$55();
+                chatEditActivity.opex_lambda$openSetPhotoAlert$55();
                 break;
             case 1:
-                chatEditActivity.lambda$didUploadPhoto$57();
+                chatEditActivity.opex_lambda$didUploadPhoto$57();
                 break;
             case 2:
-                chatEditActivity.lambda$processDone$64();
+                chatEditActivity.opex_lambda$processDone$64();
                 break;
             case 3:
-                chatEditActivity.lambda$createView$17();
+                chatEditActivity.opex_lambda$createView$17();
                 break;
             default:
-                chatEditActivity.lambda$openSetPhotoAlert$53();
+                chatEditActivity.opex_lambda$openSetPhotoAlert$53();
                 break;
         }
     }

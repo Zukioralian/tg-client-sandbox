@@ -158,20 +158,20 @@ public class GuardBotReplaceSheet extends BottomSheetWithRecyclerListView {
     }
 
 
-        public /* synthetic */ void lambda$new$1(View view) {
-        lambda$new$0();
+        public /* synthetic */ void opex_lambda$new$1(View view) {
+        opex_lambda$new$0();
     }
 
 
-        public /* synthetic */ void lambda$new$0(Runnable runnable, View view) {
+        public /* synthetic */ void opex_lambda$new$0(Runnable runnable, View view) {
         if (runnable != null) {
             runnable.run();
         }
-        lambda$new$0();
+        opex_lambda$new$0();
     }
 
 
 public static void l0(org.telegram.ui.Components.GuardBotReplaceSheet p0, java.lang.Runnable p1, android.view.View p2) {
-        p0.lambda$new$0(p1, p2);
+        p0.opex_lambda$new$0(p1, p2);
     }
 }

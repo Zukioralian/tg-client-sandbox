@@ -268,7 +268,7 @@ public class CustomEmojiReactionsWindow {
         if (reactionsContainerLayout != null) {
             selectAnimatedEmojiDialog.setPaused(reactionsContainerLayout.paused, reactionsContainerLayout.pausedExceptSelected);
         }
-        
+
         selectAnimatedEmojiDialog.setOnLongPressedListener(new SelectAnimatedEmojiDialog.onLongPressedListener() {
             @Override
             public void onLongPressed(SelectAnimatedEmojiDialog.ImageViewEmoji view) {
@@ -1164,7 +1164,7 @@ public class CustomEmojiReactionsWindow {
     }
 
 
-        public /* synthetic */ void lambda$new$0(View view) {
+        public /* synthetic */ void opex_lambda$new$0(View view) {
         if (this.enterTransitionFinished) {
             dismiss();
         }

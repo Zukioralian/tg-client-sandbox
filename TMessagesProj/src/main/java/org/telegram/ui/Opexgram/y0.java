@@ -36,9 +36,12 @@ public abstract class y0 extends hv implements q30 {
     }
 
     public void getBox(WritableByteChannel writableByteChannel) {
+        try {
         writableByteChannel.write(d());
         c(writableByteChannel);
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // q30
     public final r11 getParent() {

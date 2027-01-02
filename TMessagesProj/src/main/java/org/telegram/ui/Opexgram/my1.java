@@ -45,7 +45,7 @@ public final class my1 implements o61 {
     */
     public final boolean b(p61 p61Var, long j) {
         boolean z;
-        int size;
+        int size = 0;
         long j2 = p61Var.b;
         wy8.g(j2 != -9223372036854775807L);
         if (j2 <= j) {

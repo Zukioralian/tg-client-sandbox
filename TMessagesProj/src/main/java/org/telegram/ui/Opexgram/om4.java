@@ -92,8 +92,8 @@ public final class om4 {
     }
 
     public static mm4 c(JSONObject jSONObject) {
-        TL_stars.StarGift starGift;
-        TLRPC.TL_textWithEntities tL_textWithEntities;
+        TL_stars.StarGift starGift = null;
+        TLRPC.TL_textWithEntities tL_textWithEntities = null;
         if (jSONObject == null) {
             return null;
         }

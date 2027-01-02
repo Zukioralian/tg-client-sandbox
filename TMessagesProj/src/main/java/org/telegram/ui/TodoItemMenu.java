@@ -1046,24 +1046,24 @@ public class TodoItemMenu extends Dialog {
     }
 
 
-        public /* synthetic */ void lambda$setCell$4(String str) {
+        public /* synthetic */ void opex_lambda$setCell$4(String str) {
         AndroidUtilities.addToClipboard(str);
         dismiss(true);
     }
 
 
-        public /* synthetic */ void lambda$setCell$5(TLRPC.TodoItem todoItem) {
+        public /* synthetic */ void opex_lambda$setCell$5(TLRPC.TodoItem todoItem) {
         AndroidUtilities.addToClipboard(MessageObject.formatTextWithEntities(todoItem.title, false));
         dismiss(true);
     }
 
 
 public static void n(org.telegram.ui.TodoItemMenu p0, org.telegram.messenger.Utilities.Callback p1, int p2) {
-        p0.lambda$setupMessageOptions$11(p1, p2);
+        p0.opex_lambda$setupMessageOptions$11(p1, p2);
     }
 
 
-    public /* synthetic */ void lambda$setupMessageOptions$11(Utilities.Callback callback, int i) {
+    public /* synthetic */ void opex_lambda$setupMessageOptions$11(Utilities.Callback callback, int i) {
         callback.run(Integer.valueOf(i));
         boolean z = true;
         if (i != 1 && i != 13) {
@@ -1074,11 +1074,11 @@ public static void n(org.telegram.ui.TodoItemMenu p0, org.telegram.messenger.Uti
 
 
 public static void k(org.telegram.ui.TodoItemMenu p0, org.telegram.ui.ChatActivity p1, org.telegram.tgnet.TLRPC.MessageMedia p2, java.util.ArrayList p3, boolean p4, int p5) {
-        p0.lambda$setCell$6(p1, p2, p3, p4, p5);
+        p0.opex_lambda$setCell$6(p1, p2, p3, p4, p5);
     }
 
 
-    public /* synthetic */ void lambda$setCell$6(ChatActivity chatActivity, TLRPC.MessageMedia messageMedia, ArrayList arrayList, boolean z, int i) {
+    public /* synthetic */ void opex_lambda$setCell$6(ChatActivity chatActivity, TLRPC.MessageMedia messageMedia, ArrayList arrayList, boolean z, int i) {
         if (messageMedia instanceof TLRPC.TL_messageMediaToDo) {
             TLRPC.MessageMedia messageMedia2 = this.messageObject.messageOwner.media;
             if (messageMedia2 instanceof TLRPC.TL_messageMediaToDo) {
@@ -1091,24 +1091,24 @@ public static void k(org.telegram.ui.TodoItemMenu p0, org.telegram.ui.ChatActivi
 
 
 public static void h(org.telegram.ui.TodoItemMenu p0, org.telegram.ui.ChatActivity p1, org.telegram.tgnet.TLRPC.TodoItem p2) {
-        p0.lambda$setCell$3(p1, p2);
+        p0.opex_lambda$setCell$3(p1, p2);
     }
 
 
 public static void i(org.telegram.ui.TodoItemMenu p0, org.telegram.tgnet.TLRPC.TL_messageMediaToDo p1, int p2, org.telegram.ui.ChatActivity p3) {
-        p0.lambda$setCell$8(p1, p2, p3);
+        p0.opex_lambda$setCell$8(p1, p2, p3);
     }
 
 
 public static void d(org.telegram.ui.TodoItemMenu p0, boolean p1) {
-        p0.lambda$dismiss$15(p1);
+        p0.opex_lambda$dismiss$15(p1);
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$dismiss$15(boolean z) {
+    public /* synthetic */ void opex_lambda$dismiss$15(boolean z) {
         AndroidUtilities.runOnUIThread(() -> super.dismiss());
         ChatMessageCell chatMessageCell = this.cell;
         if (chatMessageCell != null) {
@@ -1132,7 +1132,7 @@ public static void d(org.telegram.ui.TodoItemMenu p0, boolean p1) {
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$setCell$8(TLRPC.TL_messageMediaToDo tL_messageMediaToDo, int i, ChatActivity chatActivity) {
+    public /* synthetic */ void opex_lambda$setCell$8(TLRPC.TL_messageMediaToDo tL_messageMediaToDo, int i, ChatActivity chatActivity) {
         int i2 = 0;
         while (i2 < tL_messageMediaToDo.todo.list.size()) {
             if (((TLRPC.TodoItem) tL_messageMediaToDo.todo.list.get(i2)).id == i) {
@@ -1162,7 +1162,7 @@ public static void d(org.telegram.ui.TodoItemMenu p0, boolean p1) {
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$setCell$3(ChatActivity chatActivity, TLRPC.TodoItem todoItem) {
+    public /* synthetic */ void opex_lambda$setCell$3(ChatActivity chatActivity, TLRPC.TodoItem todoItem) {
         MessageObject messageObject = this.messageObject;
         chatActivity.showFieldPanelForReplyQuote(messageObject, ChatActivity.ReplyQuote.from(messageObject, todoItem.id));
         dismiss(false);

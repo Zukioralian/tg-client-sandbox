@@ -66,19 +66,19 @@ public final /* synthetic */ class n4 implements Runnable {
         Object obj3 = this.c;
         switch (b) {
             case 0:
-                ((ActionBarLayout) obj3).lambda$animateThemedValues$7(i, (INavigationLayout.ThemeAnimationSettings) obj2, (Runnable) obj);
+                ((ActionBarLayout) obj3).opex_lambda$animateThemedValues$7(i, (INavigationLayout.ThemeAnimationSettings) obj2, (Runnable) obj);
                 break;
             case 1:
-                ArticleViewer.lambda$joinChannel$61((ArticleViewer.BlockChannelCell) obj3, i, (TLRPC.TL_error) obj2, (TLRPC.TL_channels_joinChannel) obj);
+                ArticleViewer.opex_lambda$joinChannel$61((ArticleViewer.BlockChannelCell) obj3, i, (TLRPC.TL_error) obj2, (TLRPC.TL_channels_joinChannel) obj);
                 break;
             case 2:
-                ((ArticleViewer) obj3).lambda$processSearch$48(i, (ArrayList) obj2, (String) obj);
+                ((ArticleViewer) obj3).opex_lambda$processSearch$48(i, (ArrayList) obj2, (String) obj);
                 break;
             case 3:
-                ((ArticleViewer.WebpageAdapter) obj3).lambda$new$0(i, (int[]) obj2, (int[]) obj);
+                ((ArticleViewer.WebpageAdapter) obj3).opex_lambda$new$0(i, (int[]) obj2, (int[]) obj);
                 break;
             case 4:
-                ((BaseLocationAdapter) obj3).lambda$searchLocations$2(i, (String) obj2, (ArrayList) obj);
+                ((BaseLocationAdapter) obj3).opex_lambda$searchLocations$2(i, (String) obj2, (ArrayList) obj);
                 break;
             case 5:
                 BoostRepository.J((TLRPC.Chat) obj3, i, (List) obj2, (Utilities.Callback) obj);
@@ -93,13 +93,13 @@ public final /* synthetic */ class n4 implements Runnable {
                 CameraView.d((CameraView) obj3, i, (CameraSession) obj2, (CameraView.CameraGLThread) obj);
                 break;
             case 9:
-                ((ChatActivity) obj3).lambda$unpinMessage$352((ArrayList) obj2, (ArrayList) obj, i);
+                ((ChatActivity) obj3).opex_lambda$unpinMessage$352((ArrayList) obj2, (ArrayList) obj, i);
                 break;
             case 10:
-                ((ChatActivity) obj3).lambda$processLoadedDiscussionMessage$421((boolean[]) obj2, i, (ChatActivity) obj);
+                ((ChatActivity) obj3).opex_lambda$processLoadedDiscussionMessage$421((boolean[]) obj2, i, (ChatActivity) obj);
                 break;
             case 11:
-                ((ChatActivity) obj3).lambda$onFragmentCreate$13((MessagesStorage) obj2, i, (CountDownLatch) obj);
+                ((ChatActivity) obj3).opex_lambda$onFragmentCreate$13((MessagesStorage) obj2, i, (CountDownLatch) obj);
                 break;
             case 12:
                 ChatAttachAlertContactsLayout.ShareSearchAdapter.a((ChatAttachAlertContactsLayout.ShareSearchAdapter) obj3, i, (ArrayList) obj2, (ArrayList) obj);
@@ -114,16 +114,16 @@ public final /* synthetic */ class n4 implements Runnable {
                 ContactsController.K((ContactsController) obj3, (ArrayList) obj2, i, (ArrayList) obj);
                 break;
             case 16:
-                ((ContentPreviewViewer) obj3).lambda$onInterceptTouchEvent$10((RecyclerListView) obj2, i, (Theme.ResourcesProvider) obj);
+                ((ContentPreviewViewer) obj3).opex_lambda$onInterceptTouchEvent$10((RecyclerListView) obj2, i, (Theme.ResourcesProvider) obj);
                 break;
             case 17:
                 CreateBotAlert.p((int[]) obj3, (Runnable[]) obj2, (int[]) obj, i);
                 break;
             case 18:
-                ((DialogsSearchAdapter) obj3).lambda$onBindViewHolder$34((ArrayList) obj2, i, (GraySectionCell) obj);
+                ((DialogsSearchAdapter) obj3).opex_lambda$onBindViewHolder$34((ArrayList) obj2, i, (GraySectionCell) obj);
                 break;
             case 19:
-                ((DialogsSearchAdapter) obj3).lambda$searchDialogs$21(i, (TLObject) obj2, (String) obj);
+                ((DialogsSearchAdapter) obj3).opex_lambda$searchDialogs$21(i, (TLObject) obj2, (String) obj);
                 break;
             case 20:
                 DictationLid.k((byte[]) obj3, i, (DictationLid.Result) obj2, (String) obj);
@@ -135,7 +135,7 @@ public final /* synthetic */ class n4 implements Runnable {
                 FolderBottomSheet.u0((BaseFragment) obj3, (TLObject) obj2, i, (Utilities.Callback) obj);
                 break;
             case 23:
-                FragmentUsernameBottomSheet.lambda$open$0((String) obj3, i, (BottomSheet) obj2, (Theme.ResourcesProvider) obj);
+                FragmentUsernameBottomSheet.opex_lambda$open$0((String) obj3, i, (BottomSheet) obj2, (Theme.ResourcesProvider) obj);
                 break;
             case 24:
                 GramWalletStreaming.a((GramWalletStreaming) obj3, (com.neovisionaries.ws.client.WebSocket) obj2, i, (String) obj);
@@ -148,10 +148,10 @@ public final /* synthetic */ class n4 implements Runnable {
                 ImageLoader.m(i, file, (String) obj2, (ImageLoader) obj3);
                 break;
             case 27:
-                ((LaunchActivity) obj3).lambda$checkAppUpdate$141((TLRPC.TL_help_appUpdate) obj2, i, (Browser.Progress) obj);
+                ((LaunchActivity) obj3).opex_lambda$checkAppUpdate$141((TLRPC.TL_help_appUpdate) obj2, i, (Browser.Progress) obj);
                 break;
             case 28:
-                ((LaunchActivity) obj3).lambda$runLinkRequest$78(i, (TLRPC.Chat) obj2, (DialogsActivity) obj);
+                ((LaunchActivity) obj3).opex_lambda$runLinkRequest$78(i, (TLRPC.Chat) obj2, (DialogsActivity) obj);
                 break;
             default:
                 LimitReachedBottomSheet.y0((LimitReachedBottomSheet) obj3, (ArrayList) obj2, i, (TLRPC.TL_messages_inactiveChats) obj);

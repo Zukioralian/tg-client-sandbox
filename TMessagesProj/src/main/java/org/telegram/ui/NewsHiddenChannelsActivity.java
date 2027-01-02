@@ -385,11 +385,11 @@ public class NewsHiddenChannelsActivity extends UniversalFragment {
 
 
 public static void g(org.telegram.ui.NewsHiddenChannelsActivity p0, org.telegram.ui.ActionBar.BaseFragment p1, android.text.SpannableStringBuilder p2) {
-        p0.lambda$unhide$7(p1, p2);
+        p0.opex_lambda$unhide$7(p1, p2);
     }
 
 
-    public /* synthetic */ void lambda$unhide$7(BaseFragment baseFragment, CharSequence charSequence) {
+    public /* synthetic */ void opex_lambda$unhide$7(BaseFragment baseFragment, CharSequence charSequence) {
         if (isFinishing()) {
             return;
         }
@@ -407,11 +407,11 @@ public static void n(org.telegram.ui.NewsHiddenChannelsActivity p0, long p1, and
 
 
 public static void m(org.telegram.ui.NewsHiddenChannelsActivity p0, java.lang.String p1, org.telegram.tgnet.TLObject p2, boolean p3) {
-        p0.lambda$load$0(p1, p2, p3);
+        p0.opex_lambda$load$0(p1, p2, p3);
     }
 
 
-    public /* synthetic */ void lambda$load$0(String str, TLObject tLObject, boolean z) {
+    public /* synthetic */ void opex_lambda$load$0(String str, TLObject tLObject, boolean z) {
         int i = 0;
         this.requestId = 0;
         this.loading = false;

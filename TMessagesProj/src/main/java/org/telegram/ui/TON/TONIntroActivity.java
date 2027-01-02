@@ -925,14 +925,14 @@ public class TONIntroActivity extends GradientHeaderActivity implements Notifica
 
 
 public static void F(org.telegram.ui.TON.TONIntroActivity p0) {
-        p0.lambda$new$0();
+        p0.opex_lambda$new$0();
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$createView$1(Context context) {
+    public static /* synthetic */ void opex_lambda$createView$1(Context context) {
         new ExplainStarsSheet(context).show();
     }
 
@@ -940,7 +940,7 @@ public static void F(org.telegram.ui.TON.TONIntroActivity p0) {
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$new$0() {
+    public /* synthetic */ void opex_lambda$new$0() {
         SiblingRecyclerPagerLayout siblingRecyclerPagerLayout = this.scrollCoordinator;
         if (siblingRecyclerPagerLayout == null || this.transactionsRow == -1) {
             return;

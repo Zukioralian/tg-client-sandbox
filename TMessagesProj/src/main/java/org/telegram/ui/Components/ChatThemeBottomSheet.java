@@ -1254,7 +1254,7 @@ public class ChatThemeBottomSheet extends BottomSheet implements NotificationCen
             }
         }
 
-        public void lambda$parseTheme$0(TLObject tLObject, Theme.ThemeInfo themeInfo) {
+        public void opex_lambda$parseTheme$0(TLObject tLObject, Theme.ThemeInfo themeInfo) {
             if (!(tLObject instanceof TLRPC.TL_wallPaper)) {
                 themeInfo.badWallpaper = true;
                 return;
@@ -1268,12 +1268,12 @@ public class ChatThemeBottomSheet extends BottomSheet implements NotificationCen
             FileLoader.getInstance(themeInfo.account).loadFile(wallPaper.document, wallPaper, 1, 1);
         }
 
-        public void lambda$parseTheme$1(Theme.ThemeInfo themeInfo, TLObject tLObject, TLRPC.TL_error tL_error) {
+        public void opex_lambda$parseTheme$1(Theme.ThemeInfo themeInfo, TLObject tLObject, TLRPC.TL_error tL_error) {
             AndroidUtilities.runOnUIThread(new wb0(this, tLObject, themeInfo, (byte) 25));
         }
 
         public static void a(Adapter adapter, TLObject tLObject, Theme.ThemeInfo themeInfo) {
-            adapter.lambda$parseTheme$0(tLObject, themeInfo);
+            adapter.opex_lambda$parseTheme$0(tLObject, themeInfo);
         }
 
         private boolean parseTheme(Theme.ThemeInfo themeInfo) {
@@ -1837,12 +1837,12 @@ public class ChatThemeBottomSheet extends BottomSheet implements NotificationCen
     }
 
 
-        public static /* synthetic */ boolean lambda$setupLightDarkTheme$11(View view, MotionEvent motionEvent) {
+        public static /* synthetic */ boolean opex_lambda$setupLightDarkTheme$11(View view, MotionEvent motionEvent) {
         return true;
     }
 
 
-        public /* synthetic */ void lambda$new$2(View view, final int i) {
+        public /* synthetic */ void opex_lambda$new$2(View view, final int i) {
         if (this.adapter.items.get(i) == this.selectedItem || this.changeDayNightView != null) {
             return;
         }
@@ -1876,7 +1876,7 @@ public class ChatThemeBottomSheet extends BottomSheet implements NotificationCen
     }
 
 
-        public /* synthetic */ void lambda$setupLightDarkTheme$12(boolean z) {
+        public /* synthetic */ void opex_lambda$setupLightDarkTheme$12(boolean z) {
         Theme.ThemeInfo appThemeFor;
         Adapter adapter = this.adapter;
         if (adapter == null || adapter.items == null || isDismissed()) {

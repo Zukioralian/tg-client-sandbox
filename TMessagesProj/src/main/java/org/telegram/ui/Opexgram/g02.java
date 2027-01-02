@@ -67,7 +67,7 @@ public final class g02 implements rn1 {
     }
 
     public final r02 d() {
-        try {
+        try { if (false) OpexgramThrow.declare(PackageManager.NameNotFoundException.class);
             Context context = this.a;
             Object[] objArr = {this.b};
             ArrayList arrayList = new ArrayList(1);

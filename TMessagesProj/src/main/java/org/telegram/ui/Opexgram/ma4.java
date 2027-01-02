@@ -26,7 +26,7 @@ public final class ma4 extends View {
     public final TextPaint h;
     public final RectF l;
     private final Path n;
-    public final String p;
+    public String p;
 
     public ma4(Context context, int i, Theme.ResourcesProvider resourcesProvider) {
         super(context);

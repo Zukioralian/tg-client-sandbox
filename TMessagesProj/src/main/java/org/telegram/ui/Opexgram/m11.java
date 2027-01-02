@@ -50,7 +50,7 @@ public final /* synthetic */ class m11 implements Runnable {
         Object obj4 = this.d;
         switch (b) {
             case 0:
-                ((ContactsController) obj4).lambda$processLoadedContacts$37(this.c, (ArrayList) obj3, (ArrayList) obj2, (m33) obj, this.b);
+                ((ContactsController) obj4).opex_lambda$processLoadedContacts$37(this.c, (ArrayList) obj3, (ArrayList) obj2, (m33) obj, this.b);
                 break;
             case 1:
                 GramWallet.X((GramWallet) obj4, this.b, (GramWallet.SecretPhrase) obj3, (TL_wallet.proofChallenge) obj2, this.c, (Utilities.Callback2) obj);
@@ -137,7 +137,7 @@ public final /* synthetic */ class m11 implements Runnable {
                 RichEditorListView.Z0((RichEditorListView) obj4, (Uri) obj3, this.b, (String) obj2, this.c, (BlockRow) obj);
                 break;
             case 5:
-                ((SendMessagesHelper) obj4).lambda$performSendMessageRequestMulti$69((TLObject) obj2, this.c, (SendMessagesHelper.DelayedMessage) obj, (ArrayList) obj3, this.b);
+                ((SendMessagesHelper) obj4).opex_lambda$performSendMessageRequestMulti$69((TLObject) obj2, this.c, (SendMessagesHelper.DelayedMessage) obj, (ArrayList) obj3, this.b);
                 break;
             case 6:
                 SlotsDrawable.x((SlotsDrawable) obj4, (TLRPC.TL_messages_stickerSet) obj3, this.c, (MessageObject) obj2, (ChatMessageCell) obj, this.b);

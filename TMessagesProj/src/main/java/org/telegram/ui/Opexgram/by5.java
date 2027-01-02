@@ -111,7 +111,7 @@ public final class by5 implements hm5, b54, wa6, OnCompleteListener, wh7, pb5, r
     public final void C(byte[] bArr, int i, int i2, va6 va6Var, m01 m01Var) {
         l57 l57Var;
         String str;
-        int r0;
+        int r0 = 0;
         String sb;
         int i3;
         char c;
@@ -562,7 +562,7 @@ public final class by5 implements hm5, b54, wa6, OnCompleteListener, wh7, pb5, r
                 qw7 qw7Var = (qw7) obj;
                 o88 o88Var = new o88(wt1Var, (TaskCompletionSource) obj2);
                 Context context = wt1Var.a;
-                try { if (false) OpexgramThrow.declare(NameNotFoundException.class);
+                try { if (false) OpexgramThrow.declare(PackageManager.NameNotFoundException.class);
                     i = e87.a(context).a(0, context.getPackageName()).versionCode;
                 } catch (PackageManager.NameNotFoundException unused) {
                     i = 0;

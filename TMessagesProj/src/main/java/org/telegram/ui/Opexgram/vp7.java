@@ -29,7 +29,7 @@ public final class vp7 implements Parcelable.Creator {
 
     @Override // android.os.Parcelable.Creator
     public final Object createFromParcel(Parcel parcel) {
-        JSONObject jSONObject;
+        JSONObject jSONObject = null;
         float f = 0.0f;
         double d = 0.0d;
         long j = 0;

@@ -35,12 +35,13 @@ public final class rl1 implements in1 {
 
     @Override // in1
     public final void a(sr4 sr4Var) {
+        try {
         char c;
         char c2;
         int i;
         byte b;
         int i2;
-        byte b2;
+        byte b2 = (byte) 0;
         long j;
         int i3;
         int i4;
@@ -373,7 +374,9 @@ public final class rl1 implements in1 {
                     return;
             }
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public final boolean b(sr4 sr4Var, byte[] bArr, int i) {
         int min = Math.min(sr4Var.a(), i - this.h);

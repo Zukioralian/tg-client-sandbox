@@ -336,14 +336,14 @@ public class SimBindController extends BaseController {
 
 
 public static void i(org.telegram.messenger.simbinding.SimBindController p0, int p1) {
-        p0.lambda$onForeground$4(p1);
+        p0.opex_lambda$onForeground$4(p1);
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$onForeground$4(int i) {
+    public /* synthetic */ void opex_lambda$onForeground$4(int i) {
         if (getUserConfig().isClientActivated() && this.diagnostics.isEnabled()) {
             TL_account.inputSimBindDiagnosticEvent diagEvent = diagEvent(i < 0 ? "foreground" : "resume");
             if (i >= 0) {

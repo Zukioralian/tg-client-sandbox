@@ -22,7 +22,7 @@ import javax.crypto.SecretKey;
 
 public abstract class a28 {
     public static jx a() {
-        try {
+        try { if (false) OpexgramThrow.declare(InvalidAlgorithmParameterException.class);
             KeyStore keyStore = KeyStore.getInstance("AndroidKeyStore");
             keyStore.load(null);
             KeyGenParameterSpec.Builder b = i61.b("androidxBiometric", 3);

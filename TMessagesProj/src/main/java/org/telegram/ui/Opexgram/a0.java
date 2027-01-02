@@ -59,10 +59,10 @@ public final /* synthetic */ class a0 implements View.OnClickListener {
         Object obj2 = this.c;
         switch (b) {
             case 0:
-                ((AIEditorAlert) obj2).lambda$new$13((Theme.ResourcesProvider) obj, view);
+                ((AIEditorAlert) obj2).opex_lambda$new$13((Theme.ResourcesProvider) obj, view);
                 break;
             case 1:
-                ((AIEditorAlert.CreateAiStyleAlert) obj2).lambda$new$8((Theme.ResourcesProvider) obj, view);
+                ((AIEditorAlert.CreateAiStyleAlert) obj2).opex_lambda$new$8((Theme.ResourcesProvider) obj, view);
                 break;
             case 2:
                 ((Utilities.Callback) obj2).run((TL_aicompose.AiComposeTone) obj);
@@ -83,19 +83,19 @@ public final /* synthetic */ class a0 implements View.OnClickListener {
                 AffiliateProgramFragment.C((AffiliateProgramFragment) obj2, (Context) obj, view);
                 break;
             case 8:
-                AlertsCreator.lambda$createBirthdayPickerDialog$155((BottomSheet.Builder) obj2, (Utilities.Callback) obj, view);
+                AlertsCreator.opex_lambda$createBirthdayPickerDialog$155((BottomSheet.Builder) obj2, (Utilities.Callback) obj, view);
                 break;
             case Instance.NET_TYPE_OTHER_LOW_SPEED /* 9 */:
-                AlertsCreator.lambda$createScheduleDatePickerDialog$124((ActionBarMenuItem) obj2, (AlertsCreator.ScheduleDatePickerColors) obj, view);
+                AlertsCreator.opex_lambda$createScheduleDatePickerDialog$124((ActionBarMenuItem) obj2, (AlertsCreator.ScheduleDatePickerColors) obj, view);
                 break;
             case 10:
-                AlertsCreator.lambda$createClearOrDeleteDialogAlertImpl$73((boolean[]) obj2, (b9) obj, view);
+                AlertsCreator.opex_lambda$createClearOrDeleteDialogAlertImpl$73((boolean[]) obj2, (b9) obj, view);
                 break;
             case 11:
-                AlertsCreator.lambda$createSingleChoiceDialog$217((AlertDialog.Builder) obj2, (DialogInterface.OnClickListener) obj, view);
+                AlertsCreator.opex_lambda$createSingleChoiceDialog$217((AlertDialog.Builder) obj2, (DialogInterface.OnClickListener) obj, view);
                 break;
             case VoIPService.STATE_EXCHANGING_KEYS /* 12 */:
-                AlertsCreator.lambda$showDisableSharingInfo$266((boolean[]) obj2, (Runnable) obj, view);
+                AlertsCreator.opex_lambda$showDisableSharingInfo$266((boolean[]) obj2, (Runnable) obj, view);
                 break;
             case VoIPService.STATE_WAITING /* 13 */:
                 ArticleViewer.y((ArticleViewer) obj2, (Activity) obj, view);
@@ -104,16 +104,16 @@ public final /* synthetic */ class a0 implements View.OnClickListener {
                 ArticleViewer.BlockChannelCell.a((ArticleViewer.BlockChannelCell) obj2, (IArticleViewer) obj, view);
                 break;
             case VoIPService.STATE_WAITING_INCOMING /* 15 */:
-                ((AudioPlayerAlert) obj2).lambda$new$3((float[]) obj, view);
+                ((AudioPlayerAlert) obj2).opex_lambda$new$3((float[]) obj, view);
                 break;
             case 16:
-                ((AudioPlayerAlert) obj2).lambda$showMenuOptions$41((ItemOptions) obj, view);
+                ((AudioPlayerAlert) obj2).opex_lambda$showMenuOptions$41((ItemOptions) obj, view);
                 break;
             case VoIPService.STATE_BUSY /* 17 */:
-                ((AvatarConstructorFragment) obj2).lambda$showColorPicker$6((boolean[]) obj, view);
+                ((AvatarConstructorFragment) obj2).opex_lambda$showColorPicker$6((boolean[]) obj, view);
                 break;
             case 18:
-                ((BlockingUpdateView) obj2).lambda$new$1((Context) obj, view);
+                ((BlockingUpdateView) obj2).opex_lambda$new$1((Context) obj, view);
                 break;
             case 19:
                 BotStarsActivity.y((BotStarsActivity) obj2, (Context) obj, view);
@@ -125,13 +125,13 @@ public final /* synthetic */ class a0 implements View.OnClickListener {
                 BusinessLinksEmptyView.a((TL_account.TL_businessChatLink) obj2, (BaseFragment) obj, view);
                 break;
             case 22:
-                ((CaptionPhotoViewer) obj2).lambda$new$4((FrameLayout) obj, view);
+                ((CaptionPhotoViewer) obj2).opex_lambda$new$4((FrameLayout) obj, view);
                 break;
             case 23:
                 ChannelAffiliateProgramsFragment.C((BottomSheet) obj2, (TL_payments.connectedBotStarRef) obj, view);
                 break;
             case 24:
-                ((ChannelMembershipMenu) obj2).lambda$add$0((Runnable) obj, view);
+                ((ChannelMembershipMenu) obj2).opex_lambda$add$0((Runnable) obj, view);
                 break;
             case 25:
                 ChannelMonetizationLayout.K((ChannelMonetizationLayout) obj2, (BaseFragment) obj, view);

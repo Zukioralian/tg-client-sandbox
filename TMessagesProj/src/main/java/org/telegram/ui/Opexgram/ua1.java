@@ -29,6 +29,6 @@ public final /* synthetic */ class ua1 implements lx2, VoIpSwitchLayout.VoIpButt
     }
 
     public final void onClicked(View view) {
-        ((VoIPFragment) this.b).lambda$setSpeakerPhoneAction$38(this.a, (VoIpSwitchLayout) this.c, (VoIPService) this.d, view);
+        ((VoIPFragment) this.b).opex_lambda$setSpeakerPhoneAction$38(this.a, (VoIpSwitchLayout) this.c, (VoIPService) this.d, view);
     }
 }

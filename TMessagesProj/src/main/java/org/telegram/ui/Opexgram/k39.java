@@ -44,7 +44,7 @@ public abstract class k39 {
     }
 
     public static String b(StringBuilder sb, int i, int i2) {
-        int i3;
+        int i3 = 0;
         int i4;
         if (i >= i2) {
             return sb.toString();

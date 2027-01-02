@@ -97,15 +97,15 @@ public final class mq9 implements uq9 {
         Field p;
         int i21;
         char charAt9;
-        int i22;
-        int i23;
+        int i22 = 0;
+        int i23 = 0;
         int i24;
         int i25;
-        int i26;
+        int i26 = 0;
         Object obj;
-        Field p2;
+        Field p2 = null;
         Object obj2;
-        Field p3;
+        Field p3 = null;
         int i27;
         char charAt10;
         int i28;
@@ -641,7 +641,7 @@ public final class mq9 implements uq9 {
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:26:0x0070, code lost:
-    
+
         continue;
      */
     @Override // defpackage.uq9
@@ -734,7 +734,7 @@ public final class mq9 implements uq9 {
 
     @Override // defpackage.uq9
     public final boolean b(vo9 vo9Var, vo9 vo9Var2) {
-        boolean e;
+        boolean e = false;
         int i2 = 0;
         while (true) {
             int[] iArr = this.a;
@@ -750,8 +750,8 @@ public final class mq9 implements uq9 {
                             if (Double.doubleToLongBits(es6Var.k(vo9Var, j)) != Double.doubleToLongBits(es6Var.k(vo9Var2, j))) {
                                 break;
                             } else {
-                                continue;
                                 i2 += 3;
+                                continue;
                             }
                         }
                     case 1:
@@ -762,38 +762,38 @@ public final class mq9 implements uq9 {
                             if (Float.floatToIntBits(es6Var2.p(vo9Var, j)) != Float.floatToIntBits(es6Var2.p(vo9Var2, j))) {
                                 break;
                             } else {
-                                continue;
                                 i2 += 3;
+                                continue;
                             }
                         }
                     case 2:
                         if (t(vo9Var, vo9Var2, i2) && gr9.f(vo9Var, j) == gr9.f(vo9Var2, j)) {
-                            continue;
                             i2 += 3;
+                            continue;
                         }
                         break;
                     case 3:
                         if (t(vo9Var, vo9Var2, i2) && gr9.f(vo9Var, j) == gr9.f(vo9Var2, j)) {
-                            continue;
                             i2 += 3;
+                            continue;
                         }
                         break;
                     case 4:
                         if (t(vo9Var, vo9Var2, i2) && gr9.e(vo9Var, j) == gr9.e(vo9Var2, j)) {
-                            continue;
                             i2 += 3;
+                            continue;
                         }
                         break;
                     case 5:
                         if (t(vo9Var, vo9Var2, i2) && gr9.f(vo9Var, j) == gr9.f(vo9Var2, j)) {
-                            continue;
                             i2 += 3;
+                            continue;
                         }
                         break;
                     case 6:
                         if (t(vo9Var, vo9Var2, i2) && gr9.e(vo9Var, j) == gr9.e(vo9Var2, j)) {
-                            continue;
                             i2 += 3;
+                            continue;
                         }
                         break;
                     case 7:
@@ -804,68 +804,68 @@ public final class mq9 implements uq9 {
                             if (es6Var3.x(vo9Var, j) != es6Var3.x(vo9Var2, j)) {
                                 break;
                             } else {
-                                continue;
                                 i2 += 3;
+                                continue;
                             }
                         }
                     case 8:
                         if (t(vo9Var, vo9Var2, i2) && vq9.e(gr9.g(vo9Var, j), gr9.g(vo9Var2, j))) {
-                            continue;
                             i2 += 3;
+                            continue;
                         }
                         break;
                     case 9:
                         if (t(vo9Var, vo9Var2, i2) && vq9.e(gr9.g(vo9Var, j), gr9.g(vo9Var2, j))) {
-                            continue;
                             i2 += 3;
+                            continue;
                         }
                         break;
                     case 10:
                         if (t(vo9Var, vo9Var2, i2) && vq9.e(gr9.g(vo9Var, j), gr9.g(vo9Var2, j))) {
-                            continue;
                             i2 += 3;
+                            continue;
                         }
                         break;
                     case 11:
                         if (t(vo9Var, vo9Var2, i2) && gr9.e(vo9Var, j) == gr9.e(vo9Var2, j)) {
-                            continue;
                             i2 += 3;
+                            continue;
                         }
                         break;
                     case 12:
                         if (t(vo9Var, vo9Var2, i2) && gr9.e(vo9Var, j) == gr9.e(vo9Var2, j)) {
-                            continue;
                             i2 += 3;
+                            continue;
                         }
                         break;
                     case 13:
                         if (t(vo9Var, vo9Var2, i2) && gr9.e(vo9Var, j) == gr9.e(vo9Var2, j)) {
-                            continue;
                             i2 += 3;
+                            continue;
                         }
                         break;
                     case Maneuver.TYPE_ON_RAMP_SLIGHT_RIGHT /* 14 */:
                         if (t(vo9Var, vo9Var2, i2) && gr9.f(vo9Var, j) == gr9.f(vo9Var2, j)) {
-                            continue;
                             i2 += 3;
+                            continue;
                         }
                         break;
                     case Maneuver.TYPE_ON_RAMP_NORMAL_LEFT /* 15 */:
                         if (t(vo9Var, vo9Var2, i2) && gr9.e(vo9Var, j) == gr9.e(vo9Var2, j)) {
-                            continue;
                             i2 += 3;
+                            continue;
                         }
                         break;
                     case 16:
                         if (t(vo9Var, vo9Var2, i2) && gr9.f(vo9Var, j) == gr9.f(vo9Var2, j)) {
-                            continue;
                             i2 += 3;
+                            continue;
                         }
                         break;
                     case Maneuver.TYPE_ON_RAMP_SHARP_LEFT /* 17 */:
                         if (t(vo9Var, vo9Var2, i2) && vq9.e(gr9.g(vo9Var, j), gr9.g(vo9Var2, j))) {
-                            continue;
                             i2 += 3;
+                            continue;
                         }
                         break;
                     case Maneuver.TYPE_ON_RAMP_SHARP_RIGHT /* 18 */:
@@ -925,8 +925,8 @@ public final class mq9 implements uq9 {
                     case 68:
                         long j2 = iArr[i2 + 2] & 1048575;
                         if (gr9.e(vo9Var, j2) == gr9.e(vo9Var2, j2) && vq9.e(gr9.g(vo9Var, j), gr9.g(vo9Var2, j))) {
-                            continue;
                             i2 += 3;
+                            continue;
                         }
                         break;
                     default:
@@ -934,12 +934,15 @@ public final class mq9 implements uq9 {
                 }
                 if (e) {
                     i2 += 3;
+                } else {
+                    break;
                 }
             } else {
                 this.g.getClass();
                 if (vo9Var.zzc.equals(vo9Var2.zzc)) {
                     return true;
                 }
+                break;
             }
         }
         return false;
@@ -1061,8 +1064,8 @@ public final class mq9 implements uq9 {
                 case 9:
                     obj3 = obj;
                     q(i2, obj3, obj2);
-                    continue;
                     i2 += 3;
+                    continue;
                     obj = obj3;
                 case 10:
                     obj3 = obj;
@@ -1224,31 +1227,31 @@ public final class mq9 implements uq9 {
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:258:0x05a3, code lost:
-    
+
         if (r0.v(r1, r2, r3, r4, r5) != false) goto L248;
      */
     /* JADX WARN: Code restructure failed: missing block: B:261:0x0655, code lost:
-    
+
         r8 = defpackage.s47.w(r12 << 3, 8, r8);
      */
     /* JADX WARN: Code restructure failed: missing block: B:263:0x05ab, code lost:
-    
+
         if (r0.v(r1, r2, r3, r4, r5) != false) goto L260;
      */
     /* JADX WARN: Code restructure failed: missing block: B:264:0x0698, code lost:
-    
+
         r8 = defpackage.s47.w(r12 << 3, 4, r8);
      */
     /* JADX WARN: Code restructure failed: missing block: B:290:0x064c, code lost:
-    
+
         if (r0.v(r1, r2, r3, r4, r5) != false) goto L260;
      */
     /* JADX WARN: Code restructure failed: missing block: B:292:0x0653, code lost:
-    
+
         if (r0.v(r1, r2, r3, r4, r5) != false) goto L248;
      */
     /* JADX WARN: Code restructure failed: missing block: B:303:0x0696, code lost:
-    
+
         if (r0.v(r1, r2, r3, r4, r5) != false) goto L260;
      */
     @Override // defpackage.uq9
@@ -2098,19 +2101,19 @@ public final class mq9 implements uq9 {
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:106:0x01e6, code lost:
-    
+
         if (r2 != false) goto L85;
      */
     /* JADX WARN: Code restructure failed: missing block: B:54:0x00d9, code lost:
-    
+
         if (r2 != false) goto L85;
      */
     /* JADX WARN: Code restructure failed: missing block: B:55:0x01e9, code lost:
-    
+
         r1 = r6 + r1;
      */
     /* JADX WARN: Code restructure failed: missing block: B:57:0x01e8, code lost:
-    
+
         r6 = 1231;
      */
     @Override // defpackage.uq9
@@ -2710,43 +2713,43 @@ public final class mq9 implements uq9 {
                     i3 = 1048575;
                 case Maneuver.TYPE_ON_RAMP_SHARP_RIGHT /* 18 */:
                     vq9.q(iArr[i4], (List) unsafe.getObject(obj, j), vn5Var, false);
-                    continue;
                     i4 += 3;
+                    continue;
                     i3 = 1048575;
                 case Maneuver.TYPE_ON_RAMP_U_TURN_LEFT /* 19 */:
                     vq9.u(iArr[i4], (List) unsafe.getObject(obj, j), vn5Var, false);
-                    continue;
                     i4 += 3;
+                    continue;
                     i3 = 1048575;
                 case 20:
                     vq9.w(iArr[i4], (List) unsafe.getObject(obj, j), vn5Var, false);
-                    continue;
                     i4 += 3;
+                    continue;
                     i3 = 1048575;
                 case 21:
                     vq9.d(iArr[i4], (List) unsafe.getObject(obj, j), vn5Var, false);
-                    continue;
                     i4 += 3;
+                    continue;
                     i3 = 1048575;
                 case 22:
                     vq9.v(iArr[i4], (List) unsafe.getObject(obj, j), vn5Var, false);
-                    continue;
                     i4 += 3;
+                    continue;
                     i3 = 1048575;
                 case 23:
                     vq9.t(iArr[i4], (List) unsafe.getObject(obj, j), vn5Var, false);
-                    continue;
                     i4 += 3;
+                    continue;
                     i3 = 1048575;
                 case Maneuver.TYPE_OFF_RAMP_NORMAL_RIGHT /* 24 */:
                     vq9.s(iArr[i4], (List) unsafe.getObject(obj, j), vn5Var, false);
-                    continue;
                     i4 += 3;
+                    continue;
                     i3 = 1048575;
                 case Maneuver.TYPE_FORK_LEFT /* 25 */:
                     vq9.p(iArr[i4], (List) unsafe.getObject(obj, j), vn5Var, false);
-                    continue;
                     i4 += 3;
+                    continue;
                     i3 = 1048575;
                 case Maneuver.TYPE_FORK_RIGHT /* 26 */:
                     int i15 = iArr[i4];
@@ -2804,103 +2807,103 @@ public final class mq9 implements uq9 {
                     i3 = 1048575;
                 case Maneuver.TYPE_MERGE_SIDE_UNSPECIFIED /* 29 */:
                     vq9.c(iArr[i4], (List) unsafe.getObject(obj, j), vn5Var, false);
-                    continue;
                     i4 += 3;
+                    continue;
                     i3 = 1048575;
                 case 30:
                     vq9.r(iArr[i4], (List) unsafe.getObject(obj, j), vn5Var, false);
-                    continue;
                     i4 += 3;
+                    continue;
                     i3 = 1048575;
                 case 31:
                     vq9.x(iArr[i4], (List) unsafe.getObject(obj, j), vn5Var, false);
-                    continue;
                     i4 += 3;
+                    continue;
                     i3 = 1048575;
                 case 32:
                     vq9.y(iArr[i4], (List) unsafe.getObject(obj, j), vn5Var, false);
-                    continue;
                     i4 += 3;
+                    continue;
                     i3 = 1048575;
                 case Maneuver.TYPE_ROUNDABOUT_ENTER_AND_EXIT_CW_WITH_ANGLE /* 33 */:
                     vq9.a(iArr[i4], (List) unsafe.getObject(obj, j), vn5Var, false);
-                    continue;
                     i4 += 3;
+                    continue;
                     i3 = 1048575;
                 case Maneuver.TYPE_ROUNDABOUT_ENTER_AND_EXIT_CCW /* 34 */:
                     vq9.b(iArr[i4], (List) unsafe.getObject(obj, j), vn5Var, false);
-                    continue;
                     i4 += 3;
+                    continue;
                     i3 = 1048575;
                 case Maneuver.TYPE_ROUNDABOUT_ENTER_AND_EXIT_CCW_WITH_ANGLE /* 35 */:
                     vq9.q(iArr[i4], (List) unsafe.getObject(obj, j), vn5Var, true);
-                    continue;
                     i4 += 3;
+                    continue;
                     i3 = 1048575;
                 case Maneuver.TYPE_STRAIGHT /* 36 */:
                     vq9.u(iArr[i4], (List) unsafe.getObject(obj, j), vn5Var, true);
-                    continue;
                     i4 += 3;
+                    continue;
                     i3 = 1048575;
                 case Maneuver.TYPE_FERRY_BOAT /* 37 */:
                     vq9.w(iArr[i4], (List) unsafe.getObject(obj, j), vn5Var, true);
-                    continue;
                     i4 += 3;
+                    continue;
                     i3 = 1048575;
                 case Maneuver.TYPE_FERRY_TRAIN /* 38 */:
                     vq9.d(iArr[i4], (List) unsafe.getObject(obj, j), vn5Var, true);
-                    continue;
                     i4 += 3;
+                    continue;
                     i3 = 1048575;
                 case Maneuver.TYPE_DESTINATION /* 39 */:
                     vq9.v(iArr[i4], (List) unsafe.getObject(obj, j), vn5Var, true);
-                    continue;
                     i4 += 3;
+                    continue;
                     i3 = 1048575;
                 case Maneuver.TYPE_DESTINATION_STRAIGHT /* 40 */:
                     vq9.t(iArr[i4], (List) unsafe.getObject(obj, j), vn5Var, true);
-                    continue;
                     i4 += 3;
+                    continue;
                     i3 = 1048575;
                 case Maneuver.TYPE_DESTINATION_LEFT /* 41 */:
                     vq9.s(iArr[i4], (List) unsafe.getObject(obj, j), vn5Var, true);
-                    continue;
                     i4 += 3;
+                    continue;
                     i3 = 1048575;
                 case Maneuver.TYPE_DESTINATION_RIGHT /* 42 */:
                     vq9.p(iArr[i4], (List) unsafe.getObject(obj, j), vn5Var, true);
-                    continue;
                     i4 += 3;
+                    continue;
                     i3 = 1048575;
                 case Maneuver.TYPE_ROUNDABOUT_ENTER_CW /* 43 */:
                     vq9.c(iArr[i4], (List) unsafe.getObject(obj, j), vn5Var, true);
-                    continue;
                     i4 += 3;
+                    continue;
                     i3 = 1048575;
                 case Maneuver.TYPE_ROUNDABOUT_EXIT_CW /* 44 */:
                     vq9.r(iArr[i4], (List) unsafe.getObject(obj, j), vn5Var, true);
-                    continue;
                     i4 += 3;
+                    continue;
                     i3 = 1048575;
                 case Maneuver.TYPE_ROUNDABOUT_ENTER_CCW /* 45 */:
                     vq9.x(iArr[i4], (List) unsafe.getObject(obj, j), vn5Var, true);
-                    continue;
                     i4 += 3;
+                    continue;
                     i3 = 1048575;
                 case Maneuver.TYPE_ROUNDABOUT_EXIT_CCW /* 46 */:
                     vq9.y(iArr[i4], (List) unsafe.getObject(obj, j), vn5Var, true);
-                    continue;
                     i4 += 3;
+                    continue;
                     i3 = 1048575;
                 case Maneuver.TYPE_FERRY_BOAT_LEFT /* 47 */:
                     vq9.a(iArr[i4], (List) unsafe.getObject(obj, j), vn5Var, true);
-                    continue;
                     i4 += 3;
+                    continue;
                     i3 = 1048575;
                 case 48:
                     vq9.b(iArr[i4], (List) unsafe.getObject(obj, j), vn5Var, true);
-                    continue;
                     i4 += 3;
+                    continue;
                     i3 = 1048575;
                 case Maneuver.TYPE_FERRY_TRAIN_LEFT /* 49 */:
                     int i22 = iArr[i4];
@@ -2922,8 +2925,8 @@ public final class mq9 implements uq9 {
                         be4.c();
                         return;
                     } else {
-                        continue;
                         i4 += 3;
+                        continue;
                         i3 = 1048575;
                     }
                 case 51:

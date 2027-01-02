@@ -24,10 +24,10 @@ public final /* synthetic */ class k13 implements RequestDelegate {
         LoginActivity.LoginActivityEmailCodeView loginActivityEmailCodeView = this.b;
         switch (b) {
             case 0:
-                loginActivityEmailCodeView.lambda$onNextPressed$23(str, tLObject, tL_error);
+                loginActivityEmailCodeView.opex_lambda$onNextPressed$23(str, tLObject, tL_error);
                 break;
             default:
-                loginActivityEmailCodeView.lambda$onNextPressed$21(str, tLObject, tL_error);
+                loginActivityEmailCodeView.opex_lambda$onNextPressed$21(str, tLObject, tL_error);
                 break;
         }
     }

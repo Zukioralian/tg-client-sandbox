@@ -4,15 +4,20 @@ import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 
 public final class ja5 extends wz8 {
-    public final Method a = Class.class.getMethod("isRecord", null);
-    public final Method b = Class.class.getMethod("getRecordComponents", null);
+    public final Method a;
+    public final Method b;
     public final Method c;
     public final Method d;
 
     public ja5() {
+        try {
+        this.a = Class.class.getMethod("isRecord", null);
+        this.b = Class.class.getMethod("getRecordComponents", null);
         Class<?> cls = Class.forName("java.lang.reflect.RecordComponent");
         this.c = cls.getMethod("getName", null);
         this.d = cls.getMethod("getType", null);
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     @Override // wz8

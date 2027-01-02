@@ -26,7 +26,7 @@ public final /* synthetic */ class r4 implements View.OnClickListener {
         Object obj = this.c;
         switch (b) {
             case 0:
-                ((ActionBarMenuItem) obj).lambda$addSubItem$5(z, view);
+                ((ActionBarMenuItem) obj).opex_lambda$addSubItem$5(z, view);
                 break;
             case 1:
                 ChatActivityEnterView.f0((ChatActivityEnterView) obj, z, view);
@@ -35,13 +35,13 @@ public final /* synthetic */ class r4 implements View.OnClickListener {
                 ChatAttachAlert.k1((ChatAttachAlert) obj, z, view);
                 break;
             case 3:
-                ((ChatListCell) obj).lambda$new$0(z, view);
+                ((ChatListCell) obj).opex_lambda$new$0(z, view);
                 break;
             case 4:
-                ((LinkEditActivity) obj).lambda$createView$4(z, view);
+                ((LinkEditActivity) obj).opex_lambda$createView$4(z, view);
                 break;
             case 5:
-                ((LoginActivity.PhoneView) obj).lambda$new$11(z, view);
+                ((LoginActivity.PhoneView) obj).opex_lambda$new$11(z, view);
                 break;
             default:
                 PeerStoriesView.U((PeerStoriesView) obj, z, view);

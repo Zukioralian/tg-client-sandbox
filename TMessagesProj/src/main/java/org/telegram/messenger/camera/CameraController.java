@@ -988,7 +988,7 @@ public class CameraController implements MediaRecorder.OnInfoListener {
     }
 
 
-        public static /* synthetic */ void lambda$close$5(Runnable runnable, CameraSession cameraSession, CountDownLatch countDownLatch, Runnable runnable2) {
+        public static /* synthetic */ void opex_lambda$close$5(Runnable runnable, CameraSession cameraSession, CountDownLatch countDownLatch, Runnable runnable2) {
         if (runnable != null) {
             runnable.run();
         }
@@ -1016,7 +1016,7 @@ public class CameraController implements MediaRecorder.OnInfoListener {
     }
 
 
-        public void lambda$recordVideo$11(boolean r12) {
+        public void opex_lambda$recordVideo$11(boolean r12) {
         /*
             Method dump skipped, instructions count: 212
             To view this dump add '--comments-level debug' option
@@ -1025,7 +1025,7 @@ public class CameraController implements MediaRecorder.OnInfoListener {
     }
 
 
-        public static /* synthetic */ void lambda$openRound$9(CameraSession cameraSession, Runnable runnable, SurfaceTexture surfaceTexture, Runnable runnable2) {
+        public static /* synthetic */ void opex_lambda$openRound$9(CameraSession cameraSession, Runnable runnable, SurfaceTexture surfaceTexture, Runnable runnable2) {
         Camera camera = cameraSession.cameraInfo.camera;
         try {
             if (BuildVars.LOGS_ENABLED) {
@@ -1076,16 +1076,16 @@ public class CameraController implements MediaRecorder.OnInfoListener {
 
 
 public static void r(org.telegram.messenger.camera.CameraController p0, org.telegram.messenger.camera.CameraSession p1, java.lang.Runnable p2, android.graphics.SurfaceTexture p3, java.lang.Runnable p4) {
-        p0.lambda$open$10(p1, p2, p3, p4);
+        p0.opex_lambda$open$10(p1, p2, p3, p4);
     }
 
 
 public static int h(org.telegram.messenger.camera.Size p0, org.telegram.messenger.camera.Size p1) {
-        return org.telegram.messenger.camera.CameraController.lambda$initCamera$0(p0, p1);
+        return org.telegram.messenger.camera.CameraController.opex_lambda$initCamera$0(p0, p1);
     }
 
 
-    public /* synthetic */ void lambda$open$10(CameraSession cameraSession, Runnable runnable, SurfaceTexture surfaceTexture, Runnable runnable2) {
+    public /* synthetic */ void opex_lambda$open$10(CameraSession cameraSession, Runnable runnable, SurfaceTexture surfaceTexture, Runnable runnable2) {
         CameraInfo cameraInfo = cameraSession.cameraInfo;
         Camera camera = cameraInfo.camera;
         if (camera == null) {
@@ -1135,7 +1135,7 @@ public static int h(org.telegram.messenger.camera.Size p0, org.telegram.messenge
     }
 
 
-    public /* synthetic */ void lambda$initCamera$1() {
+    public /* synthetic */ void opex_lambda$initCamera$1() {
         ArrayList<Runnable> arrayList;
         this.loadingCameras = false;
         this.cameraInitied = true;
@@ -1152,11 +1152,11 @@ public static int h(org.telegram.messenger.camera.Size p0, org.telegram.messenge
             }
             arrayList.clear();
         }
-        NotificationCenter.getGlobalInstance().lambda$postNotificationNameOnUIThread$1(NotificationCenter.cameraInitied, new Object[0]);
+        NotificationCenter.getGlobalInstance().opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.cameraInitied, new Object[0]);
     }
 
 
-    public static /* synthetic */ int lambda$initCamera$0(Size size, Size size2) {
+    public static /* synthetic */ int opex_lambda$initCamera$0(Size size, Size size2) {
         int i = size.mWidth;
         int i2 = size2.mWidth;
         if (i < i2) {
@@ -1175,11 +1175,11 @@ public static int h(org.telegram.messenger.camera.Size p0, org.telegram.messenge
 
 
 public static void j(org.telegram.messenger.camera.CameraController p0, boolean p1, java.lang.Runnable p2) {
-        p0.lambda$initCamera$4(p1, p2);
+        p0.opex_lambda$initCamera$4(p1, p2);
     }
 
 
-    public /* synthetic */ void lambda$initCamera$4(boolean z, Runnable runnable) {
+    public /* synthetic */ void opex_lambda$initCamera$4(boolean z, Runnable runnable) {
         SharedPreferences sharedPreferences;
         Camera camera;
         Camera.Parameters parameters;
@@ -1318,16 +1318,16 @@ public static void j(org.telegram.messenger.camera.CameraController p0, boolean 
 
 
 public static void f(org.telegram.messenger.camera.CameraController p0, java.lang.Object p1, org.telegram.messenger.camera.CameraController.ICameraView p2, java.io.File p3, boolean p4, java.lang.Runnable p5) {
-        p0.lambda$recordVideo$13(p1, p2, p3, p4, p5);
+        p0.opex_lambda$recordVideo$13(p1, p2, p3, p4, p5);
     }
 
 
 public static void q(org.telegram.messenger.camera.CameraController p0, org.telegram.messenger.camera.CameraController.ICameraView p1, java.io.File p2, boolean p3, java.lang.Runnable p4) {
-        p0.lambda$recordVideo$12(p1, p2, p3, p4);
+        p0.opex_lambda$recordVideo$12(p1, p2, p3, p4);
     }
 
 
-    public /* synthetic */ void lambda$recordVideo$13(Object obj, ICameraView iCameraView, File file, boolean z, Runnable runnable) {
+    public /* synthetic */ void opex_lambda$recordVideo$13(Object obj, ICameraView iCameraView, File file, boolean z, Runnable runnable) {
         try {
             if (obj instanceof CameraSession) {
                 CameraSession cameraSession = (CameraSession) obj;
@@ -1350,7 +1350,7 @@ public static void q(org.telegram.messenger.camera.CameraController p0, org.tele
     }
 
 
-    public /* synthetic */ void lambda$recordVideo$12(ICameraView iCameraView, File file, boolean z, Runnable runnable) {
+    public /* synthetic */ void opex_lambda$recordVideo$12(ICameraView iCameraView, File file, boolean z, Runnable runnable) {
         iCameraView.startRecording(file, new n((byte) 7, this, z));
         if (runnable != null) {
             runnable.run();
@@ -1359,11 +1359,11 @@ public static void q(org.telegram.messenger.camera.CameraController p0, org.tele
 
 
 public static void p(org.telegram.messenger.camera.CameraController p0, boolean p1, java.lang.Exception p2, java.lang.Runnable p3) {
-        p0.lambda$initCamera$3(p1, p2, p3);
+        p0.opex_lambda$initCamera$3(p1, p2, p3);
     }
 
 
-    public /* synthetic */ void lambda$initCamera$3(boolean z, Exception exc, Runnable runnable) {
+    public /* synthetic */ void opex_lambda$initCamera$3(boolean z, Exception exc, Runnable runnable) {
         this.onFinishCameraInitRunnables.clear();
         this.loadingCameras = false;
         this.cameraInitied = false;
@@ -1375,14 +1375,14 @@ public static void p(org.telegram.messenger.camera.CameraController p0, boolean 
 
 
 public static void c(org.telegram.messenger.camera.CameraController p0, java.lang.Object p1, boolean p2, boolean p3) {
-        p0.lambda$stopVideoRecording$17(p1, p2, p3);
+        p0.opex_lambda$stopVideoRecording$17(p1, p2, p3);
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$stopVideoRecording$17(Object obj, boolean z, boolean z2) {
+    public /* synthetic */ void opex_lambda$stopVideoRecording$17(Object obj, boolean z, boolean z2) {
         try {
             MediaRecorder mediaRecorder = this.recorder;
             if (mediaRecorder != null) {
@@ -1426,7 +1426,7 @@ public static void c(org.telegram.messenger.camera.CameraController p0, java.lan
             if (z || this.onVideoTakeCallback == null) {
                 this.onVideoTakeCallback = null;
             } else {
-                lambda$recordVideo$11(z2);
+                opex_lambda$recordVideo$11(z2);
             }
         } catch (Exception unused) {
         }

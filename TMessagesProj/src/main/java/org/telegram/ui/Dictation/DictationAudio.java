@@ -173,11 +173,11 @@ public class DictationAudio {
 
 
 public static void a(org.telegram.ui.Dictation.DictationAudio p0, org.telegram.ui.Dictation.DictationAudio.LevelListener p1) {
-        p0.lambda$start$0(p1);
+        p0.opex_lambda$start$0(p1);
     }
 
 
-    public /* synthetic */ void lambda$start$0(LevelListener levelListener) {
+    public /* synthetic */ void opex_lambda$start$0(LevelListener levelListener) {
         byte[] bArr = new byte[3200];
         while (!this.stopped) {
             int read = this.record.read(bArr, 0, 3200);

@@ -35,38 +35,38 @@ public final /* synthetic */ class pq0 implements Runnable {
         Object obj = this.d;
         switch (b) {
             case 0:
-                ((ChatMessageCell) obj).lambda$setMessageContent$6(j, i);
+                ((ChatMessageCell) obj).opex_lambda$setMessageContent$6(j, i);
                 break;
             case 1:
-                ((LocationController) obj).lambda$setProximityLocation$12(i, j);
+                ((LocationController) obj).opex_lambda$setProximityLocation$12(i, j);
                 break;
             case 2:
-                ((MediaController) obj).lambda$prepareResumedRecording$21(i, j);
+                ((MediaController) obj).opex_lambda$prepareResumedRecording$21(i, j);
                 break;
             case 3:
-                ((MediaDataController) obj).lambda$deletePeer$159(j, i);
+                ((MediaDataController) obj).opex_lambda$deletePeer$159(j, i);
                 break;
             case 4:
-                ((MessagesController) obj).lambda$processUpdateArray$444(j, i);
+                ((MessagesController) obj).opex_lambda$processUpdateArray$444(j, i);
                 break;
             case 5:
                 ai4.d(i, j, false);
                 ((ng1) obj).run();
                 break;
             case 6:
-                PkPassLoader.lambda$load$0(j, i, (MessageObject) obj);
+                PkPassLoader.opex_lambda$load$0(j, i, (MessageObject) obj);
                 break;
             case 7:
-                SendMessagesHelper.lambda$finishGroup$122((AccountInstance) obj, j, i);
+                SendMessagesHelper.opex_lambda$finishGroup$122((AccountInstance) obj, j, i);
                 break;
             case 8:
-                ((SharedMediaLayout) obj).lambda$openDeleteStoriesAlbumAlert$73(j, i);
+                ((SharedMediaLayout) obj).opex_lambda$openDeleteStoriesAlbumAlert$73(j, i);
                 break;
             case 9:
-                StarsIntroActivity.lambda$showSubscriptionSheet$81((Long) obj, i, j);
+                StarsIntroActivity.opex_lambda$showSubscriptionSheet$81((Long) obj, i, j);
                 break;
             default:
-                ((StoriesController) obj).lambda$markStoriesAsReadFromServer$17(j, i);
+                ((StoriesController) obj).opex_lambda$markStoriesAsReadFromServer$17(j, i);
                 break;
         }
     }

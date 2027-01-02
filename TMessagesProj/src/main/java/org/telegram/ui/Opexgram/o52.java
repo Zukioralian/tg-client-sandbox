@@ -78,7 +78,7 @@ public final /* synthetic */ class o52 implements Utilities.Callback {
                 ((GroupCallActivity.EmojiSlot) obj2).onStickerSetLoaded((TLRPC.TL_messages_stickerSet) obj);
                 break;
             case 7:
-                ((HintDialogCell) obj2).lambda$showPremiumBlocked$1((Object[]) obj);
+                ((HintDialogCell) obj2).opex_lambda$showPremiumBlocked$1((Object[]) obj);
                 break;
             case 8:
                 ((HintView2) obj2).onBlurBitmapReady((Bitmap) obj);
@@ -96,10 +96,10 @@ public final /* synthetic */ class o52 implements Utilities.Callback {
                 LimitReachedBottomSheet.N0((LimitReachedBottomSheet) obj2, (HashMap) obj);
                 break;
             case PushListenerController.PUSH_TYPE_HUAWEI /* 13 */:
-                ((LinkManager) obj2).lambda$handleBotInvite$22((Long) obj);
+                ((LinkManager) obj2).opex_lambda$handleBotInvite$22((Long) obj);
                 break;
             case 14:
-                ((LiteModeSettingsActivity) obj2).lambda$new$1((Boolean) obj);
+                ((LiteModeSettingsActivity) obj2).opex_lambda$new$1((Boolean) obj);
                 break;
             case 15:
                 ((LoginActivity.LoginPayView) obj2).onPurchaseFinished((String) obj);
@@ -117,7 +117,7 @@ public final /* synthetic */ class o52 implements Utilities.Callback {
                 ((MessagePreviewView) obj2).onTabSelected((Integer) obj);
                 break;
             case 20:
-                ((MessageSendPreview) obj2).lambda$allowEffectSelector$6((Integer) obj);
+                ((MessageSendPreview) obj2).opex_lambda$allowEffectSelector$6((Integer) obj);
                 break;
             case 21:
                 ((jv3) obj2).f(true);
@@ -129,7 +129,7 @@ public final /* synthetic */ class o52 implements Utilities.Callback {
                 ((MultipleStoriesSelector) obj2).updateStoryView((View) obj);
                 break;
             case 24:
-                ((NewContactBottomSheet) obj2).lambda$doOnDone$21((Boolean) obj);
+                ((NewContactBottomSheet) obj2).opex_lambda$doOnDone$21((Boolean) obj);
                 break;
             case 25:
                 ((View) obj2).invalidate();

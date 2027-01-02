@@ -433,7 +433,7 @@ final class WalletGiftStickers extends View {
 
 
         /* JADX INFO: Access modifiers changed from: private */
-        public /* synthetic */ void lambda$outline$1(int[] iArr, Bitmap bitmap) {
+        public /* synthetic */ void opex_lambda$outline$1(int[] iArr, Bitmap bitmap) {
             this.outlining = false;
             if (WalletGiftStickers.this.disposed) {
                 return;
@@ -458,7 +458,7 @@ final class WalletGiftStickers extends View {
 
 
         /* JADX INFO: Access modifiers changed from: private */
-        public /* synthetic */ void lambda$new$0(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
+        public /* synthetic */ void opex_lambda$new$0(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
             WalletGiftStickers.this.wake();
         }
 }
@@ -2391,7 +2391,7 @@ final class WalletGiftStickers extends View {
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$toss$6(WalletGiftCell walletGiftCell) {
+    public static /* synthetic */ void opex_lambda$toss$6(WalletGiftCell walletGiftCell) {
         walletGiftCell.animate().rotation(0.0f).setDuration(120L).start();
     }
 
@@ -2399,7 +2399,7 @@ final class WalletGiftStickers extends View {
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$loadCard$8(TLRPC.UserFull userFull) {
+    public /* synthetic */ void opex_lambda$loadCard$8(TLRPC.UserFull userFull) {
         if (this.disposed || userFull == null) {
             return;
         }
@@ -2415,7 +2415,7 @@ final class WalletGiftStickers extends View {
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$new$1() {
+    public /* synthetic */ void opex_lambda$new$1() {
         if (!this.pending || this.touched == null) {
             return;
         }
@@ -2433,7 +2433,7 @@ final class WalletGiftStickers extends View {
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$new$0() {
+    public /* synthetic */ void opex_lambda$new$0() {
         WalletGiftCell cell;
         Sticker sticker = this.touched;
         if (sticker == null || this.dragging) {
@@ -2469,7 +2469,7 @@ final class WalletGiftStickers extends View {
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$showMenu$5() {
+    public /* synthetic */ void opex_lambda$showMenu$5() {
         this.menuOpen = false;
         this.touched = null;
         wake();

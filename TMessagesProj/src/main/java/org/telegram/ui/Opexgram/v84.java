@@ -97,10 +97,10 @@ public final /* synthetic */ class v84 implements View.OnClickListener {
                 PaintView.q0((PaintView) obj2, (PhotoView) obj, view);
                 break;
             case 5:
-                ((PasscodeActivity) obj2).lambda$createView$10((AtomicBoolean) obj, view);
+                ((PasscodeActivity) obj2).opex_lambda$createView$10((AtomicBoolean) obj, view);
                 break;
             case 6:
-                ((PaymentFormActivity) obj2).lambda$createView$23((String) obj, view);
+                ((PaymentFormActivity) obj2).opex_lambda$createView$23((String) obj, view);
                 break;
             case 7:
                 PeerStoriesView.T((PeerStoriesView) obj2, (BottomSheet) obj, view);
@@ -112,10 +112,10 @@ public final /* synthetic */ class v84 implements View.OnClickListener {
                 PhonebookShareAlert.n0((PhonebookShareAlert) obj2, (Theme.ResourcesProvider) obj, view);
                 break;
             case 10:
-                ((PhotoViewer) obj2).lambda$openAdsMenu$163((ItemOptions) obj, view);
+                ((PhotoViewer) obj2).opex_lambda$openAdsMenu$163((ItemOptions) obj, view);
                 break;
             case 11:
-                ((PhotoViewer) obj2).lambda$setParentActivity$74((Activity) obj, view);
+                ((PhotoViewer) obj2).opex_lambda$setParentActivity$74((Activity) obj, view);
                 break;
             case 12:
                 PollAddOptionFieldLayout.c((PollAddOptionFieldLayout) obj2, (BaseFragment) obj, view);
@@ -124,22 +124,22 @@ public final /* synthetic */ class v84 implements View.OnClickListener {
                 ((ItemOptions) obj2).openSwipeback((ItemOptions) obj);
                 break;
             case 14:
-                ((PrivacySettingsActivity) obj2).lambda$createView$6((AlertDialog.Builder) obj, view);
+                ((PrivacySettingsActivity) obj2).opex_lambda$createView$6((AlertDialog.Builder) obj, view);
                 break;
             case 15:
                 PrivateVideoPreviewDialog.a((PrivateVideoPreviewDialog) obj2, (RLottieDrawable) obj, view);
                 break;
             case 16:
-                ((ProfileActivity) obj2).lambda$processOnClickOrPress$73((TL_fragment.TL_collectibleInfo) obj, view);
+                ((ProfileActivity) obj2).opex_lambda$processOnClickOrPress$73((TL_fragment.TL_collectibleInfo) obj, view);
                 break;
             case 17:
-                ((ProfileActivity) obj2).lambda$createView$38((TLRPC.Chat) obj, view);
+                ((ProfileActivity) obj2).opex_lambda$createView$38((TLRPC.Chat) obj, view);
                 break;
             case 18:
                 ProximitySheet.b((ProximitySheet) obj2, (ProximitySheet.onRadiusPickerChange) obj, view);
                 break;
             case 19:
-                ((ProxySettingsActivity) obj2).lambda$createView$4((Context) obj, view);
+                ((ProxySettingsActivity) obj2).opex_lambda$createView$4((Context) obj, view);
                 break;
             case 20:
                 QRCodeBottomSheet.k0((QRCodeBottomSheet) obj2, (Context) obj, view);
@@ -163,13 +163,13 @@ public final /* synthetic */ class v84 implements View.OnClickListener {
                 SelectGiftsBottomSheet.m0((SelectGiftsBottomSheet) obj2, (Utilities.Callback) obj, view);
                 break;
             case 27:
-                ((SelectStoriesBottomSheet) obj2).lambda$new$0((Utilities.Callback) obj, view);
+                ((SelectStoriesBottomSheet) obj2).opex_lambda$new$0((Utilities.Callback) obj, view);
                 break;
             case 28:
                 SellGiftEnterPriceSheet.m0((SellGiftEnterPriceSheet) obj2, (Utilities.Callback) obj, view);
                 break;
             default:
-                ((SessionsActivity) obj2).lambda$createView$2((AlertDialog.Builder) obj, view);
+                ((SessionsActivity) obj2).opex_lambda$createView$2((AlertDialog.Builder) obj, view);
                 break;
         }
     }

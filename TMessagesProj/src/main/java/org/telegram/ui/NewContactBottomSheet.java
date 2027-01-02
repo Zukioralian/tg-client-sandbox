@@ -1565,16 +1565,16 @@ public class NewContactBottomSheet extends BottomSheet implements AdapterView.On
 
 
 public static void p0(org.telegram.ui.NewContactBottomSheet p0, org.telegram.ui.Opexgram.k72 p1, org.telegram.tgnet.TLObject p2, org.telegram.tgnet.TLRPC.TL_error p3) {
-        p0.lambda$updatedPhone$20(p1, p2, p3);
+        p0.opex_lambda$updatedPhone$20(p1, p2, p3);
     }
 
 
-    public /* synthetic */ void lambda$updatedPhone$20(Utilities.Callback callback, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$updatedPhone$20(Utilities.Callback callback, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new b04((Object) this, (Object) tLObject, (Object) callback, (byte) 0));
     }
 
 
-        public /* synthetic */ void lambda$done$22(TLRPC.TL_contacts_importedContacts tL_contacts_importedContacts, TLRPC.TL_inputPhoneContact tL_inputPhoneContact, TLRPC.TL_error tL_error, TLRPC.TL_contacts_importContacts tL_contacts_importContacts) {
+        public /* synthetic */ void opex_lambda$done$22(TLRPC.TL_contacts_importedContacts tL_contacts_importedContacts, TLRPC.TL_inputPhoneContact tL_inputPhoneContact, TLRPC.TL_error tL_error, TLRPC.TL_contacts_importContacts tL_contacts_importContacts) {
         this.donePressed = false;
         if (tL_contacts_importedContacts == null) {
             showEditDoneProgress(false, true);
@@ -1582,7 +1582,7 @@ public static void p0(org.telegram.ui.NewContactBottomSheet p0, org.telegram.ui.
         } else if (!tL_contacts_importedContacts.users.isEmpty()) {
             MessagesController.getInstance(this.currentAccount).putUsers(tL_contacts_importedContacts.users, false);
             MessagesController.getInstance(this.currentAccount).openChatOrProfileWith(tL_contacts_importedContacts.users.get(0), null, this.parentFragment, 1, false);
-            lambda$new$0();
+            opex_lambda$new$0();
         } else {
             if (this.parentFragment.getParentActivity() == null) {
                 return;
@@ -1593,40 +1593,40 @@ public static void p0(org.telegram.ui.NewContactBottomSheet p0, org.telegram.ui.
     }
 
 
-        public /* synthetic */ void lambda$doOnDone$21(Boolean bool) {
+        public /* synthetic */ void opex_lambda$doOnDone$21(Boolean bool) {
         if (bool.booleanValue()) {
             done();
         }
     }
 
 
-        public /* synthetic */ void lambda$done$23(TLRPC.TL_inputPhoneContact tL_inputPhoneContact, TLRPC.TL_contacts_importContacts tL_contacts_importContacts, TLObject tLObject, TLRPC.TL_error tL_error) {
+        public /* synthetic */ void opex_lambda$done$23(TLRPC.TL_inputPhoneContact tL_inputPhoneContact, TLRPC.TL_contacts_importContacts tL_contacts_importContacts, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new o13((Object) this, tLObject, (Object) tL_inputPhoneContact, (Object) tL_error, (Object) tL_contacts_importContacts, (byte) 15));
     }
 
 
-        public void lambda$new$0() {
-        super.lambda$new$0();
+        public void opex_lambda$new$0() {
+        super.opex_lambda$new$0();
         AndroidUtilities.runOnUIThread(new xz3(this, (byte) 0), 50L);
     }
 
 
-    public /* synthetic */ void lambda$show$24() {
+    public /* synthetic */ void opex_lambda$show$24() {
         AndroidUtilities.showKeyboard(this.firstNameField.getEditText());
     }
 
 
-    public /* synthetic */ void lambda$dismiss$25() {
+    public /* synthetic */ void opex_lambda$dismiss$25() {
         AndroidUtilities.hideKeyboard(this.contentLayout);
     }
 
 
 public static void C0(org.telegram.ui.NewContactBottomSheet p0, org.telegram.tgnet.TLObject p1, org.telegram.messenger.Utilities.Callback p2) {
-        p0.lambda$updatedPhone$19(p1, p2);
+        p0.opex_lambda$updatedPhone$19(p1, p2);
     }
 
 
-    public /* synthetic */ void lambda$updatedPhone$19(TLObject tLObject, Utilities.Callback callback) {
+    public /* synthetic */ void opex_lambda$updatedPhone$19(TLObject tLObject, Utilities.Callback callback) {
         TLRPC.User user;
         if (tLObject instanceof TLRPC.TL_contacts_resolvedPeer) {
             TLRPC.TL_contacts_resolvedPeer tL_contacts_resolvedPeer = (TLRPC.TL_contacts_resolvedPeer) tLObject;

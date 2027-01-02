@@ -285,7 +285,7 @@ public class CropRotationWheel extends FrameLayout {
     }
 
 
-    public /* synthetic */ boolean lambda$new$1(View view) {
+    public /* synthetic */ boolean opex_lambda$new$1(View view) {
         this.aspectRatioButton.callOnClick();
         return true;
     }

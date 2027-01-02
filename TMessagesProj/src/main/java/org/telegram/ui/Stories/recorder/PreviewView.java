@@ -2041,7 +2041,7 @@ public class PreviewView extends FrameLayout {
     }
 
 
-        public /* synthetic */ Bitmap lambda$setupImage$3(StoryEntry storyEntry, long j, String str, BitmapFactory.Options options) {
+        public /* synthetic */ Bitmap opex_lambda$setupImage$3(StoryEntry storyEntry, long j, String str, BitmapFactory.Options options) {
         if (!storyEntry.isVideo) {
             return BitmapFactory.decodeFile(str, options);
         }
@@ -2058,7 +2058,7 @@ public class PreviewView extends FrameLayout {
     }
 
 
-        public /* synthetic */ void lambda$setupImage$5(org.telegram.ui.Stories.recorder.StoryEntry r14) {
+        public /* synthetic */ void opex_lambda$setupImage$5(org.telegram.ui.Stories.recorder.StoryEntry r14) {
         /*
             Method dump skipped, instructions count: 204
             To view this dump add '--comments-level debug' option
@@ -2068,11 +2068,11 @@ public class PreviewView extends FrameLayout {
 
 
 public static void f(org.telegram.ui.Stories.recorder.PreviewView p0, android.graphics.Bitmap[] p1, org.telegram.ui.Stories.recorder.StoryEntry p2, boolean[] p3) {
-        p0.lambda$setupImage$4(p1, p2, p3);
+        p0.opex_lambda$setupImage$4(p1, p2, p3);
     }
 
 
-    public /* synthetic */ void lambda$setupImage$4(Bitmap[] bitmapArr, StoryEntry storyEntry, boolean[] zArr) {
+    public /* synthetic */ void opex_lambda$setupImage$4(Bitmap[] bitmapArr, StoryEntry storyEntry, boolean[] zArr) {
         BlurringShader.BlurManager blurManager;
         Bitmap bitmap = this.bitmap;
         if (bitmap != null && !bitmap.isRecycled()) {

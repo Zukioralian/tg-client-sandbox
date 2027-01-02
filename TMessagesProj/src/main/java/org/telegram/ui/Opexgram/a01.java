@@ -25,13 +25,13 @@ public final /* synthetic */ class a01 implements Runnable {
         Runnable runnable = this.b;
         switch (b) {
             case 0:
-                ConnectionsManager.lambda$cancelRequest$10(runnable);
+                ConnectionsManager.opex_lambda$cancelRequest$10(runnable);
                 break;
             case 1:
                 DiamondSurfaceView.f(runnable);
                 break;
             case 2:
-                FileLog.lambda$postProtocolDump$0(runnable);
+                FileLog.opex_lambda$postProtocolDump$0(runnable);
                 break;
             case 3:
                 LaunchActivity.M(runnable);
@@ -43,10 +43,10 @@ public final /* synthetic */ class a01 implements Runnable {
                 runnable.run();
                 break;
             case 6:
-                MessagesController.lambda$unblockPeer$121(runnable);
+                MessagesController.opex_lambda$unblockPeer$121(runnable);
                 break;
             case 7:
-                MessagesController.lambda$deleteMessagesRange$489(runnable);
+                MessagesController.opex_lambda$deleteMessagesRange$489(runnable);
                 break;
             case 8:
                 OnchainGiftOffers.u(runnable);

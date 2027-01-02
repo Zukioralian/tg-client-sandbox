@@ -26,13 +26,13 @@ public final /* synthetic */ class lt4 implements Runnable {
         PaymentFormActivity paymentFormActivity = this.b;
         switch (b) {
             case 0:
-                paymentFormActivity.lambda$loadPasswordInfo$34(tL_error, tLObject);
+                paymentFormActivity.opex_lambda$loadPasswordInfo$34(tL_error, tLObject);
                 break;
             case 1:
-                paymentFormActivity.lambda$sendForm$54(tL_error, tLObject);
+                paymentFormActivity.opex_lambda$sendForm$54(tL_error, tLObject);
                 break;
             default:
-                paymentFormActivity.lambda$sendSavedForm$50(tL_error, tLObject);
+                paymentFormActivity.opex_lambda$sendSavedForm$50(tL_error, tLObject);
                 break;
         }
     }

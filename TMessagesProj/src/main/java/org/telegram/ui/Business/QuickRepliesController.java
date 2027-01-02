@@ -858,51 +858,51 @@ public class QuickRepliesController {
 
 
 public static void o() {
-        org.telegram.ui.Business.QuickRepliesController.lambda$deleteReplies$12();
+        org.telegram.ui.Business.QuickRepliesController.opex_lambda$deleteReplies$12();
     }
 
 
-    public /* synthetic */ void lambda$checkLocalMessages$23() {
-        NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.quickRepliesUpdated, new Object[0]);
+    public /* synthetic */ void opex_lambda$checkLocalMessages$23() {
+        NotificationCenter.getInstance(this.currentAccount).opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.quickRepliesUpdated, new Object[0]);
     }
 
 
 public static void z() {
-        org.telegram.ui.Business.QuickRepliesController.lambda$renameReply$10();
+        org.telegram.ui.Business.QuickRepliesController.opex_lambda$renameReply$10();
     }
 
 
 public static void r() {
-        org.telegram.ui.Business.QuickRepliesController.lambda$reorder$8();
+        org.telegram.ui.Business.QuickRepliesController.opex_lambda$reorder$8();
     }
 
 
-    public static /* synthetic */ void lambda$deleteReplies$12() {
+    public static /* synthetic */ void opex_lambda$deleteReplies$12() {
     }
 
 
 
 
 
-    public static /* synthetic */ void lambda$renameReply$10() {
+    public static /* synthetic */ void opex_lambda$renameReply$10() {
     }
 
 
-    public static /* synthetic */ void lambda$reorder$8() {
+    public static /* synthetic */ void opex_lambda$reorder$8() {
     }
 
 
-        public /* synthetic */ void lambda$sendQuickReplyTo$25(ArrayList arrayList, TLRPC.TL_messages_sendQuickReplyMessages tL_messages_sendQuickReplyMessages, TLObject tLObject, TLRPC.TL_error tL_error) {
+        public /* synthetic */ void opex_lambda$sendQuickReplyTo$25(ArrayList arrayList, TLRPC.TL_messages_sendQuickReplyMessages tL_messages_sendQuickReplyMessages, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new v65(arrayList, tLObject, tL_error, tL_messages_sendQuickReplyMessages, this));
     }
 
 
-        public /* synthetic */ void lambda$load$3(TLObject tLObject, TLRPC.TL_error tL_error) {
+        public /* synthetic */ void opex_lambda$load$3(TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new y15(this, tLObject, (byte) 29));
     }
 
 
-        public /* synthetic */ void lambda$processUpdate$21(TLRPC.Update update) {
+        public /* synthetic */ void opex_lambda$processUpdate$21(TLRPC.Update update) {
         QuickReply findReply = findReply(((TL_update.TL_updateDeleteQuickReply) update).shortcut_id);
         if (findReply != null) {
             this.replies.remove(findReply);
@@ -911,12 +911,12 @@ public static void r() {
             MessagesStorage messagesStorage = MessagesStorage.getInstance(this.currentAccount);
             messagesStorage.getStorageQueue().postRunnable(new js3(messagesStorage, i, (byte) 8));
             saveToCache();
-            NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.quickRepliesUpdated, new Object[0]);
+            NotificationCenter.getInstance(this.currentAccount).opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.quickRepliesUpdated, new Object[0]);
         }
     }
 
 
-        public static /* synthetic */ void lambda$addReply$5(MessagesStorage messagesStorage, QuickReply quickReply) {
+        public static /* synthetic */ void opex_lambda$addReply$5(MessagesStorage messagesStorage, QuickReply quickReply) {
         SQLitePreparedStatement sQLitePreparedStatement = null;
         try {
             try {
@@ -943,7 +943,7 @@ public static void r() {
     }
 
 
-        public /* synthetic */ void lambda$processUpdate$19(TLRPC.Update update) {
+        public /* synthetic */ void opex_lambda$processUpdate$19(TLRPC.Update update) {
         TLRPC.TL_quickReply tL_quickReply = ((TL_update.TL_updateNewQuickReply) update).quick_reply;
         QuickReply findReply = findReply(tL_quickReply.shortcut_id);
         if (findReply != null) {
@@ -967,11 +967,11 @@ public static void r() {
             deleteLocalReply(quickReply.name);
         }
         saveToCache();
-        NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.quickRepliesUpdated, new Object[0]);
+        NotificationCenter.getInstance(this.currentAccount).opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.quickRepliesUpdated, new Object[0]);
     }
 
 
-        public /* synthetic */ void lambda$sendQuickReplyTo$27(org.telegram.messenger.MessagesStorage r7, org.telegram.ui.Business.QuickRepliesController.QuickReply r8, org.telegram.tgnet.TLRPC.TL_messages_sendQuickReplyMessages r9) {
+        public /* synthetic */ void opex_lambda$sendQuickReplyTo$27(org.telegram.messenger.MessagesStorage r7, org.telegram.ui.Business.QuickRepliesController.QuickReply r8, org.telegram.tgnet.TLRPC.TL_messages_sendQuickReplyMessages r9) {
         /*
             r6 = this;
             java.util.ArrayList r2 = new java.util.ArrayList
@@ -1021,7 +1021,7 @@ public static void r() {
     }
 
 
-        public /* synthetic */ void lambda$processUpdate$22(TLRPC.Update update) {
+        public /* synthetic */ void opex_lambda$processUpdate$22(TLRPC.Update update) {
         TL_update.TL_updateDeleteQuickReplyMessages tL_updateDeleteQuickReplyMessages = (TL_update.TL_updateDeleteQuickReplyMessages) update;
         QuickReply findReply = findReply(tL_updateDeleteQuickReplyMessages.shortcut_id);
         if (findReply != null) {
@@ -1035,13 +1035,13 @@ public static void r() {
                 updateTopMessage(findReply);
             } else {
                 saveToCache();
-                NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.quickRepliesUpdated, new Object[0]);
+                NotificationCenter.getInstance(this.currentAccount).opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.quickRepliesUpdated, new Object[0]);
             }
         }
     }
 
 
-        public /* synthetic */ void lambda$sendQuickReplyTo$26(ArrayList arrayList, QuickReply quickReply, TLRPC.TL_messages_sendQuickReplyMessages tL_messages_sendQuickReplyMessages) {
+        public /* synthetic */ void opex_lambda$sendQuickReplyTo$26(ArrayList arrayList, QuickReply quickReply, TLRPC.TL_messages_sendQuickReplyMessages tL_messages_sendQuickReplyMessages) {
         if (arrayList.isEmpty() || arrayList.size() < quickReply.getMessagesCount()) {
             TLRPC.TL_messages_getQuickReplyMessages tL_messages_getQuickReplyMessages = new TLRPC.TL_messages_getQuickReplyMessages();
             tL_messages_getQuickReplyMessages.shortcut_id = quickReply.id;
@@ -1056,7 +1056,7 @@ public static void r() {
     }
 
 
-        public /* synthetic */ void lambda$load$2(TLObject tLObject) {
+        public /* synthetic */ void opex_lambda$load$2(TLObject tLObject) {
         TLRPC.Message message;
         ArrayList arrayList = null;
         if (tLObject instanceof TLRPC.TL_messages_quickReplies) {
@@ -1103,11 +1103,11 @@ public static void r() {
         }
         this.loaded = true;
         saveToCache();
-        NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.quickRepliesUpdated, new Object[0]);
+        NotificationCenter.getInstance(this.currentAccount).opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.quickRepliesUpdated, new Object[0]);
     }
 
 
-    public /* synthetic */ void lambda$updateTopMessage$15(ArrayList arrayList, ArrayList arrayList2, QuickReply quickReply, MessageObject messageObject) {
+    public /* synthetic */ void opex_lambda$updateTopMessage$15(ArrayList arrayList, ArrayList arrayList2, QuickReply quickReply, MessageObject messageObject) {
         MessagesController.getInstance(this.currentAccount).putUsers(arrayList, true);
         MessagesController.getInstance(this.currentAccount).putChats(arrayList2, true);
         quickReply.topMessage = messageObject;
@@ -1115,11 +1115,11 @@ public static void r() {
             messageObject.applyQuickReply(quickReply.name, quickReply.id);
         }
         saveToCache();
-        NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.quickRepliesUpdated, new Object[0]);
+        NotificationCenter.getInstance(this.currentAccount).opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.quickRepliesUpdated, new Object[0]);
     }
 
 
-    public /* synthetic */ void lambda$load$0(ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, Runnable runnable) {
+    public /* synthetic */ void opex_lambda$load$0(ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, Runnable runnable) {
         this.loading = false;
         MessagesController.getInstance(this.currentAccount).putUsers(arrayList, true);
         MessagesController.getInstance(this.currentAccount).putChats(arrayList2, true);
@@ -1130,11 +1130,11 @@ public static void r() {
         } else {
             load(false);
         }
-        NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.quickRepliesUpdated, new Object[0]);
+        NotificationCenter.getInstance(this.currentAccount).opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.quickRepliesUpdated, new Object[0]);
     }
 
 
-    public /* synthetic */ void lambda$sendQuickReplyTo$24(TLObject tLObject, ArrayList arrayList, TLRPC.TL_messages_sendQuickReplyMessages tL_messages_sendQuickReplyMessages, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$sendQuickReplyTo$24(TLObject tLObject, ArrayList arrayList, TLRPC.TL_messages_sendQuickReplyMessages tL_messages_sendQuickReplyMessages, TLRPC.TL_error tL_error) {
         if (!(tLObject instanceof TLRPC.TL_messages_messages)) {
             FileLog.e("received " + tLObject + " " + tL_error + " on getQuickReplyMessages when trying to send quick reply");
             return;
@@ -1156,7 +1156,7 @@ public static void r() {
     }
 
 
-    public static /* synthetic */ void lambda$processUpdate$20(MessagesStorage messagesStorage, int i) {
+    public static /* synthetic */ void opex_lambda$processUpdate$20(MessagesStorage messagesStorage, int i) {
         try {
             SQLiteDatabase database = messagesStorage.getDatabase();
             database.executeFast("DELETE FROM business_replies WHERE topic_id = " + i).stepThis().dispose();
@@ -1167,30 +1167,30 @@ public static void r() {
     }
 
 
-    public static /* synthetic */ void lambda$reorder$9(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public static /* synthetic */ void opex_lambda$reorder$9(TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new tf4((byte) 25));
     }
 
 
-    public static /* synthetic */ void lambda$deleteReplies$13(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public static /* synthetic */ void opex_lambda$deleteReplies$13(TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new tf4((byte) 26));
     }
 
 
-    public static /* synthetic */ void lambda$renameReply$11(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public static /* synthetic */ void opex_lambda$renameReply$11(TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new tf4((byte) 27));
     }
 
 
 public static void c(org.telegram.ui.Business.QuickRepliesController p0, org.telegram.tgnet.TLRPC.Message p1, java.lang.String p2, int p3) {
-        p0.lambda$processUpdate$17(p1, p2, p3);
+        p0.opex_lambda$processUpdate$17(p1, p2, p3);
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$processUpdate$17(TLRPC.Message message, String str, int i) {
+    public /* synthetic */ void opex_lambda$processUpdate$17(TLRPC.Message message, String str, int i) {
         if ((message.flags & 1073741824) != 0) {
             QuickReply findReply = findReply(message.quick_reply_shortcut_id);
             if (findReply == null) {
@@ -1218,11 +1218,11 @@ public static void c(org.telegram.ui.Business.QuickRepliesController p0, org.tel
                     findReply.topMessage = messageObject2;
                     messageObject2.generateThumbs(false);
                     saveToCache();
-                    NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.quickRepliesUpdated, new Object[0]);
+                    NotificationCenter.getInstance(this.currentAccount).opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.quickRepliesUpdated, new Object[0]);
                 } else if ((message.flags & 32768) == 0) {
                     findReply.messagesCount++;
                     saveToCache();
-                    NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.quickRepliesUpdated, new Object[0]);
+                    NotificationCenter.getInstance(this.currentAccount).opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.quickRepliesUpdated, new Object[0]);
                 }
             }
         }

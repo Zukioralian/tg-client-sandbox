@@ -55,14 +55,14 @@ public final /* synthetic */ class u04 implements Runnable {
                 NotificationsController.E((NotificationsController) obj3, (m33) obj2, z, (ArrayList) obj);
                 break;
             case 3:
-                ((Painting) obj3).lambda$registerDoubleUndo$12((Slice) obj2, (Slice) obj, z);
+                ((Painting) obj3).opex_lambda$registerDoubleUndo$12((Slice) obj2, (Slice) obj, z);
                 break;
             case 4:
                 TLObject tLObject = (TLObject) obj;
                 PaymentFormActivity.O(tLObject, (TLRPC.TL_error) obj2, (PaymentFormActivity) obj3, z);
                 break;
             case 5:
-                ((PermanentLinkBottomSheet) obj3).lambda$generateLink$3((TLRPC.TL_error) obj2, (TLObject) obj, z);
+                ((PermanentLinkBottomSheet) obj3).opex_lambda$generateLink$3((TLRPC.TL_error) obj2, (TLObject) obj, z);
                 break;
             case 6:
                 RichInlineButtonEditor.h((EditTextBoldCursor) obj3, (BaseFragment) obj2, z, (RichEditorListView.BlockButtonEdit) obj);
@@ -75,7 +75,7 @@ public final /* synthetic */ class u04 implements Runnable {
                 TwoStepVerificationSetupActivity.L(tLObject2, (TLRPC.TL_error) obj2, (TwoStepVerificationSetupActivity) obj3, z);
                 break;
             default:
-                ((VoIPService) obj3).lambda$acknowledgeCall$12((TLObject) obj2, (TLRPC.TL_error) obj, z);
+                ((VoIPService) obj3).opex_lambda$acknowledgeCall$12((TLObject) obj2, (TLRPC.TL_error) obj, z);
                 break;
         }
     }

@@ -69,6 +69,7 @@ public final class fo6 implements wa6 {
     }
 
     public static void d(String str, ho6 ho6Var) {
+        try {
         Matcher matcher;
         String group;
         String str2 = et6.a;
@@ -105,7 +106,9 @@ public final class fo6 implements wa6 {
         String group2 = matcher.group(1);
         group2.getClass();
         ho6Var.k = Float.parseFloat(group2);
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public static eo6 e(XmlPullParser xmlPullParser) {
         float f2;
@@ -140,24 +143,25 @@ public final class fo6 implements wa6 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public static void f(XmlPullParser xmlPullParser, HashMap hashMap, int i, oe3 oe3Var, HashMap hashMap2, HashMap hashMap3) {
+        try {
         String a;
-        float f2;
-        float f3;
-        float f4;
+        float f2 = 0.0f;
+        float f3 = 0.0f;
+        float f4 = 0.0f;
         float f5;
         float f6;
         float f7;
-        int i2;
-        float f8;
-        int i3;
+        int i2 = 0;
+        float f8 = 0.0f;
+        int i3 = 0;
         String a2;
-        int i4;
+        int i4 = 0;
         go6 go6Var;
         char c2;
         String a3;
         ho6 ho6Var;
-        float parseFloat;
-        float parseFloat2;
+        float parseFloat = 0.0f;
+        float parseFloat2 = 0.0f;
         String a4;
         ho6 ho6Var2;
         String a5;
@@ -366,7 +370,9 @@ public final class fo6 implements wa6 {
                 } while (!y39.b(xmlPullParser, "metadata"));
             }
         } while (!y39.b(xmlPullParser, "head"));
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
     public static do6 g(XmlPullParser xmlPullParser, do6 do6Var, HashMap hashMap, eo6 eo6Var) {
@@ -517,7 +523,7 @@ public final class fo6 implements wa6 {
         int r9;
         int z;
         char c3;
-        ge6 ge6Var;
+        ge6 ge6Var = null;
         int i;
         cs5 d2;
         int i2;
@@ -918,7 +924,7 @@ public final class fo6 implements wa6 {
                         break;
                     }
                 case '\f':
-                    try {
+                    try { if (false) OpexgramThrow.declare(oa6.class);
                         ho6Var2 = a(ho6Var2);
                         d(attributeValue, ho6Var2);
                         break;
@@ -1113,6 +1119,7 @@ public final class fo6 implements wa6 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public static long i(String str, eo6 eo6Var) {
+        try {
         double d2;
         double d3;
         Matcher matcher = b.matcher(str);
@@ -1199,7 +1206,9 @@ public final class fo6 implements wa6 {
                 break;
         }
         return (long) (parseDouble * 1000000.0d);
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public static oe3 j(XmlPullParser xmlPullParser) {
         String a = y39.a(xmlPullParser, "extent");
@@ -1263,7 +1272,7 @@ public final class fo6 implements wa6 {
                     String name = newPullParser.getName();
                     ma6Var = ma6Var2;
                     if (eventType == 2) {
-                        try {
+                        try { if (false) OpexgramThrow.declare(XmlPullParserException.class); if (false) OpexgramThrow.declare(IOException.class);
                             if ("tt".equals(name)) {
                                 eo6Var = e(newPullParser);
                                 i3 = c(newPullParser);
@@ -1276,7 +1285,7 @@ public final class fo6 implements wa6 {
                                 if ("head".equals(name)) {
                                     f(newPullParser, hashMap, i5, oe3Var2, hashMap2, hashMap3);
                                 } else {
-                                    try {
+                                    try { if (false) OpexgramThrow.declare(oa6.class);
                                         do6 g = g(newPullParser, do6Var, hashMap2, eo6Var2);
                                         arrayDeque.push(g);
                                         if (do6Var != null) {
@@ -1349,5 +1358,7 @@ public final class fo6 implements wa6 {
             e = e6;
             ma6Var = ma6Var2;
         }
-    }
+
+        return null;
+}
 }

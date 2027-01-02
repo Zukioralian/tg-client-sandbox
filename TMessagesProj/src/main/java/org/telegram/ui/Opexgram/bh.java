@@ -32,7 +32,7 @@ public final class bh extends Spinner {
     public pg c;
     public SpinnerAdapter d;
     public final boolean e;
-    public final ah f;
+    public ah f;
     public int h;
     public final Rect l;
 

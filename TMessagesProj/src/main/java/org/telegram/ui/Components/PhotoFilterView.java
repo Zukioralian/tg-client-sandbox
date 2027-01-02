@@ -1366,14 +1366,14 @@ public class PhotoFilterView extends FrameLayout implements FilterShaders.Filter
             }
             return 0;
         }
-    
+
 
 public static void a(org.telegram.ui.Components.PhotoFilterView.ToolsAdapter p0, android.view.View p1) {
-        p0.lambda$onCreateViewHolder$1(p1);
+        p0.opex_lambda$onCreateViewHolder$1(p1);
     }
 
 
-        public /* synthetic */ void lambda$onCreateViewHolder$1(View view) {
+        public /* synthetic */ void opex_lambda$onCreateViewHolder$1(View view) {
             PhotoEditRadioCell photoEditRadioCell = (PhotoEditRadioCell) view;
             int intValue = ((Integer) photoEditRadioCell.getTag()).intValue();
             int i = PhotoFilterView.this.tintShadowsTool;

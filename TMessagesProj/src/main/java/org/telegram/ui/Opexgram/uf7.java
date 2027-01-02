@@ -131,7 +131,9 @@ public abstract class uf7 {
         obj = null;
         if (obj == null) {
         }
-    }
+
+        return null;
+}
 
     public abstract Object d(String str);
 }

@@ -1092,7 +1092,7 @@ public class GroupCallPip implements NotificationCenter.NotificationCenterDelega
     }
 
 
-        public /* synthetic */ void lambda$new$1(View view) {
+        public /* synthetic */ void opex_lambda$new$1(View view) {
         showAlert(false);
     }
 }

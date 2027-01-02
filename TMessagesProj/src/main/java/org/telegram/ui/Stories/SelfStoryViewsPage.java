@@ -1804,7 +1804,7 @@ public class SelfStoryViewsPage extends FrameLayout implements Theme.Colorable, 
     }
 
 
-            public /* synthetic */ void lambda$new$0(View view) {
+            public /* synthetic */ void opex_lambda$new$0(View view) {
             SelfStoryViewsPage selfStoryViewsPage = SelfStoryViewsPage.this;
             FiltersState filtersState = selfStoryViewsPage.state;
             if (filtersState.contactsOnly) {

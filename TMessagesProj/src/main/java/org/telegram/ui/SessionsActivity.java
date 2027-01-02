@@ -1290,7 +1290,7 @@ public class SessionsActivity extends BaseFragment implements NotificationCenter
                 MediaDataController.getInstance(currentAccount).loadStickersByEmojiOrName(AndroidUtilities.STICKERS_PLACEHOLDER_PACK_NAME, false, set == null);
             }
         }
-    
+
         private int lastButtonColor, lastButtonPressedColor;
 
         @Override
@@ -1304,7 +1304,7 @@ public class SessionsActivity extends BaseFragment implements NotificationCenter
                     buttonTextView.setBackground(Theme.createSimpleSelectorRoundRectDrawable(dp(24), color, pressedColor));
                 }
                 invalidate();
-        
+
             } catch (Exception e) {
                 FileLog.e(e);
             }
@@ -1473,12 +1473,12 @@ public class SessionsActivity extends BaseFragment implements NotificationCenter
     }
 
 
-        public /* synthetic */ void lambda$createView$18(AlertDialog alertDialog, TLRPC.TL_webAuthorization tL_webAuthorization, TLObject tLObject, TLRPC.TL_error tL_error) {
+        public /* synthetic */ void opex_lambda$createView$18(AlertDialog alertDialog, TLRPC.TL_webAuthorization tL_webAuthorization, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new oh4((Object) this, (Object) alertDialog, (Object) tL_error, (Object) tL_webAuthorization, (byte) 28));
     }
 
 
-        public /* synthetic */ void lambda$createView$17(AlertDialog alertDialog, TLRPC.TL_error tL_error, TLRPC.TL_webAuthorization tL_webAuthorization) {
+        public /* synthetic */ void opex_lambda$createView$17(AlertDialog alertDialog, TLRPC.TL_error tL_error, TLRPC.TL_webAuthorization tL_webAuthorization) {
         try {
             alertDialog.dismiss();
         } catch (Exception e) {
@@ -1495,12 +1495,12 @@ public class SessionsActivity extends BaseFragment implements NotificationCenter
     }
 
 
-        public /* synthetic */ void lambda$createView$16(AlertDialog alertDialog, TLRPC.TL_authorization tL_authorization, TLObject tLObject, TLRPC.TL_error tL_error) {
+        public /* synthetic */ void opex_lambda$createView$16(AlertDialog alertDialog, TLRPC.TL_authorization tL_authorization, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new oh4((Object) this, (Object) alertDialog, (Object) tL_error, (Object) tL_authorization, (byte) 29));
     }
 
 
-        public /* synthetic */ void lambda$createView$2(AlertDialog.Builder builder, View view) {
+        public /* synthetic */ void opex_lambda$createView$2(AlertDialog.Builder builder, View view) {
         builder.getDismissRunnable().run();
         Integer num = (Integer) view.getTag();
         int i = num.intValue() == 0 ? 7 : num.intValue() == 1 ? 90 : num.intValue() == 2 ? 183 : num.intValue() == 3 ? 365 : 0;
@@ -1515,7 +1515,7 @@ public class SessionsActivity extends BaseFragment implements NotificationCenter
     }
 
 
-        public /* synthetic */ void lambda$createView$15(AlertDialog alertDialog, TLRPC.TL_error tL_error, TLRPC.TL_authorization tL_authorization) {
+        public /* synthetic */ void opex_lambda$createView$15(AlertDialog alertDialog, TLRPC.TL_error tL_error, TLRPC.TL_authorization tL_authorization) {
         try {
             alertDialog.dismiss();
         } catch (Exception e) {
@@ -1533,7 +1533,7 @@ public class SessionsActivity extends BaseFragment implements NotificationCenter
     }
 
 
-    public static /* synthetic */ void lambda$createView$1(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public static /* synthetic */ void opex_lambda$createView$1(TLObject tLObject, TLRPC.TL_error tL_error) {
     }
 
     public static void v(SessionsActivity activity, View view, int position) {

@@ -483,7 +483,7 @@ public final class na7 implements Parcelable.Creator {
             case Maneuver.TYPE_FORK_LEFT /* 25 */:
                 try { return Transport.fromString(parcel.readString()); } catch (Exception e) { le6.i(e); return null; }
             case Maneuver.TYPE_FORK_RIGHT /* 26 */:
-                try {
+                try { if (false) OpexgramThrow.declare(jl.class);
                     return kl.a(parcel.readString());
                 } catch (jl e2) {
                     le6.i(e2);

@@ -3248,21 +3248,21 @@ public class ContactsController extends BaseController {
 
 
 public static void A(org.telegram.messenger.ContactsController p0, java.lang.Runnable p1, org.telegram.tgnet.TLObject p2, org.telegram.tgnet.TLRPC.TL_error p3) {
-        p0.lambda$deleteAllContacts$9(p1, p2, p3);
+        p0.opex_lambda$deleteAllContacts$9(p1, p2, p3);
     }
 
 
 public static void O(org.telegram.messenger.ContactsController p0, org.telegram.tgnet.TLRPC.User p1, org.telegram.tgnet.TLObject p2, org.telegram.tgnet.TLRPC.TL_error p3) {
-        p0.lambda$addContact$53(p1, p2, p3);
+        p0.opex_lambda$addContact$53(p1, p2, p3);
     }
 
 
 public static void q(org.telegram.messenger.ContactsController p0, android.content.SharedPreferences.Editor p1, org.telegram.tgnet.TLObject p2, org.telegram.tgnet.TLRPC.TL_error p3) {
-        p0.lambda$reloadContactsStatuses$60(p1, p2, p3);
+        p0.opex_lambda$reloadContactsStatuses$60(p1, p2, p3);
     }
 
 
-    public /* synthetic */ void lambda$deleteAllContacts$9(Runnable runnable, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$deleteAllContacts$9(Runnable runnable, TLObject tLObject, TLRPC.TL_error tL_error) {
         if (tL_error != null) {
             AndroidUtilities.runOnUIThread(runnable);
             return;
@@ -3280,7 +3280,7 @@ public static void q(org.telegram.messenger.ContactsController p0, android.conte
     }
 
 
-    public /* synthetic */ void lambda$addContact$53(TLRPC.User user, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$addContact$53(TLRPC.User user, TLObject tLObject, TLRPC.TL_error tL_error) {
         int indexOf;
         if (tL_error != null) {
             return;
@@ -3294,7 +3294,7 @@ public static void q(org.telegram.messenger.ContactsController p0, android.conte
                 }
             }
         }
-        getMessagesController().lambda$processUpdates$396(updates, false);
+        getMessagesController().opex_lambda$processUpdates$396(updates, false);
         for (int i2 = 0; i2 < updates.users.size(); i2++) {
             TLRPC.User user2 = updates.users.get(i2);
             if (user2.id == user.id) {
@@ -3318,7 +3318,7 @@ public static void q(org.telegram.messenger.ContactsController p0, android.conte
     }
 
 
-    public /* synthetic */ void lambda$reloadContactsStatuses$60(SharedPreferences.Editor editor, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$reloadContactsStatuses$60(SharedPreferences.Editor editor, TLObject tLObject, TLRPC.TL_error tL_error) {
         if (tLObject instanceof Vector) {
             AndroidUtilities.runOnUIThread(new oz0((Object) this, (Object) editor, tLObject, (byte) 2));
         }
@@ -3327,16 +3327,16 @@ public static void q(org.telegram.messenger.ContactsController p0, android.conte
 
 
 
-        public static /* synthetic */ void lambda$resetImportedContacts$10(TLObject tLObject, TLRPC.TL_error tL_error) {
+        public static /* synthetic */ void opex_lambda$resetImportedContacts$10(TLObject tLObject, TLRPC.TL_error tL_error) {
     }
 
 
-        public /* synthetic */ void lambda$loadPrivacySettings$64(TLObject tLObject, TLRPC.TL_error tL_error) {
+        public /* synthetic */ void opex_lambda$loadPrivacySettings$64(TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new b11(this, tL_error, tLObject, (byte) 0));
     }
 
 
-        public /* synthetic */ void lambda$deleteAllContacts$8(Runnable runnable) {
+        public /* synthetic */ void opex_lambda$deleteAllContacts$8(Runnable runnable) {
         AccountManager accountManager = AccountManager.get(ApplicationLoader.applicationContext);
         try {
             Account[] accountsByType = accountManager.getAccountsByType("com.opexgram.messenger");
@@ -3380,13 +3380,13 @@ public static void q(org.telegram.messenger.ContactsController p0, android.conte
         this.sortedUsersMutualSectionsArray.clear();
         this.contactsByPhone.clear();
         this.contactsByShortPhone.clear();
-        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.contactsDidLoad, new Object[0]);
+        getNotificationCenter().opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.contactsDidLoad, new Object[0]);
         loadContacts(false, 0L);
         runnable.run();
     }
 
 
-        public /* synthetic */ void lambda$deleteContact$57(ArrayList arrayList, boolean z, String str) {
+        public /* synthetic */ void opex_lambda$deleteContact$57(ArrayList arrayList, boolean z, String str) {
         int size = arrayList.size();
         boolean z2 = false;
         int i = 0;
@@ -3404,15 +3404,15 @@ public static void q(org.telegram.messenger.ContactsController p0, android.conte
         if (z2) {
             buildContactsSectionsArrays(false);
         }
-        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.updateInterfaces, Integer.valueOf(MessagesController.UPDATE_MASK_NAME));
-        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.contactsDidLoad, new Object[0]);
+        getNotificationCenter().opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.updateInterfaces, Integer.valueOf(MessagesController.UPDATE_MASK_NAME));
+        getNotificationCenter().opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.contactsDidLoad, new Object[0]);
         if (z) {
-            NotificationCenter.getGlobalInstance().lambda$postNotificationNameOnUIThread$1(NotificationCenter.showBulletin, 1, LocaleController.formatString("DeletedFromYourContacts", R.string.DeletedFromYourContacts, str));
+            NotificationCenter.getGlobalInstance().opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.showBulletin, 1, LocaleController.formatString("DeletedFromYourContacts", R.string.DeletedFromYourContacts, str));
         }
     }
 
 
-        public static /* synthetic */ int lambda$getContactsHash$26(TLRPC.TL_contact tL_contact, TLRPC.TL_contact tL_contact2) {
+        public static /* synthetic */ int opex_lambda$getContactsHash$26(TLRPC.TL_contact tL_contact, TLRPC.TL_contact tL_contact2) {
         long j = tL_contact.user_id;
         long j2 = tL_contact2.user_id;
         if (j > j2) {
@@ -3422,7 +3422,7 @@ public static void q(org.telegram.messenger.ContactsController p0, android.conte
     }
 
 
-        public /* synthetic */ void lambda$mergePhonebookAndTelegramContacts$42(boolean z, ArrayList arrayList, HashMap hashMap, HashMap hashMap2, ArrayList arrayList2) {
+        public /* synthetic */ void opex_lambda$mergePhonebookAndTelegramContacts$42(boolean z, ArrayList arrayList, HashMap hashMap, HashMap hashMap2, ArrayList arrayList2) {
         if (z) {
             int size = arrayList.size();
             for (int i = 0; i < size; i++) {
@@ -3454,7 +3454,7 @@ public static void q(org.telegram.messenger.ContactsController p0, android.conte
     }
 
 
-        public /* synthetic */ void lambda$reloadContactsStatuses$59(SharedPreferences.Editor editor, TLObject tLObject) {
+        public /* synthetic */ void opex_lambda$reloadContactsStatuses$59(SharedPreferences.Editor editor, TLObject tLObject) {
         editor.remove("needGetStatuses").commit();
         Vector vector = (Vector) tLObject;
         if (!vector.objects.isEmpty()) {
@@ -3486,11 +3486,11 @@ public static void q(org.telegram.messenger.ContactsController p0, android.conte
             }
             getMessagesStorage().updateUsers(arrayList, true, true, true);
         }
-        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.updateInterfaces, Integer.valueOf(MessagesController.UPDATE_MASK_STATUS));
+        getNotificationCenter().opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.updateInterfaces, Integer.valueOf(MessagesController.UPDATE_MASK_STATUS));
     }
 
 
-        public /* synthetic */ void lambda$migratePhoneBookToV7$12(SparseArray sparseArray) {
+        public /* synthetic */ void opex_lambda$migratePhoneBookToV7$12(SparseArray sparseArray) {
         if (this.migratingContacts) {
             return;
         }
@@ -3531,7 +3531,7 @@ public static void q(org.telegram.messenger.ContactsController p0, android.conte
     }
 
 
-        public /* synthetic */ void lambda$checkInviteText$3(TLObject tLObject, TLRPC.TL_error tL_error) {
+        public /* synthetic */ void opex_lambda$checkInviteText$3(TLObject tLObject, TLRPC.TL_error tL_error) {
         if (tLObject != null) {
             TLRPC.TL_help_inviteText tL_help_inviteText = (TLRPC.TL_help_inviteText) tLObject;
             if (tL_help_inviteText.message.length() != 0) {
@@ -3541,7 +3541,7 @@ public static void q(org.telegram.messenger.ContactsController p0, android.conte
     }
 
 
-        public /* synthetic */ void lambda$applyContactsUpdates$49(ArrayList arrayList, ArrayList arrayList2) {
+        public /* synthetic */ void opex_lambda$applyContactsUpdates$49(ArrayList arrayList, ArrayList arrayList2) {
         for (int i = 0; i < arrayList.size(); i++) {
             TLRPC.TL_contact tL_contact = (TLRPC.TL_contact) arrayList.get(i);
             if (this.contactsDict.get(Long.valueOf(tL_contact.user_id)) == null) {
@@ -3563,11 +3563,11 @@ public static void q(org.telegram.messenger.ContactsController p0, android.conte
         }
         performSyncPhoneBook(getContactsCopy(this.contactsBook), false, false, false, false, true, false);
         buildContactsSectionsArrays(!arrayList.isEmpty());
-        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.contactsDidLoad, new Object[0]);
+        getNotificationCenter().opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.contactsDidLoad, new Object[0]);
     }
 
 
-        public /* synthetic */ void lambda$addContact$52(TLRPC.Updates updates, TLRPC.User user) {
+        public /* synthetic */ void opex_lambda$addContact$52(TLRPC.Updates updates, TLRPC.User user) {
         Contact contact;
         boolean z = false;
         for (int i = 0; i < updates.users.size(); i++) {
@@ -3621,11 +3621,11 @@ public static void q(org.telegram.messenger.ContactsController p0, android.conte
         if (z) {
             mergePhonebookAndTelegramContacts(this.phoneBookSectionsDict, this.phoneBookSectionsArray, this.phoneBookByShortPhones, false);
         }
-        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.contactsDidLoad, new Object[0]);
+        getNotificationCenter().opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.contactsDidLoad, new Object[0]);
     }
 
 
-        public /* synthetic */ void lambda$deleteContactsUndoable$54(HashMap hashMap) {
+        public /* synthetic */ void opex_lambda$deleteContactsUndoable$54(HashMap hashMap) {
         for (Map.Entry entry : ((Map<?, ?>) hashMap).entrySet()) {
             TLRPC.User user = (TLRPC.User) entry.getKey();
             TLRPC.TL_contact tL_contact = (TLRPC.TL_contact) entry.getValue();
@@ -3634,12 +3634,12 @@ public static void q(org.telegram.messenger.ContactsController p0, android.conte
             this.contactsDict.put(Long.valueOf(user.id), tL_contact);
         }
         buildContactsSectionsArrays(true);
-        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.updateInterfaces, Integer.valueOf(MessagesController.UPDATE_MASK_NAME));
-        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.contactsDidLoad, new Object[0]);
+        getNotificationCenter().opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.updateInterfaces, Integer.valueOf(MessagesController.UPDATE_MASK_NAME));
+        getNotificationCenter().opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.contactsDidLoad, new Object[0]);
     }
 
 
-        public /* synthetic */ void lambda$loadContacts$29(long j, TLObject tLObject, TLRPC.TL_error tL_error) {
+        public /* synthetic */ void opex_lambda$loadContacts$29(long j, TLObject tLObject, TLRPC.TL_error tL_error) {
         if (tL_error == null) {
             TLRPC.contacts_Contacts contacts_contacts = (TLRPC.contacts_Contacts) tLObject;
             if (j == 0 || !(contacts_contacts instanceof TLRPC.TL_contacts_contactsNotModified)) {
@@ -3663,12 +3663,12 @@ public static void q(org.telegram.messenger.ContactsController p0, android.conte
     }
 
 
-        public /* synthetic */ void lambda$addContact$51(TLRPC.User user) {
+        public /* synthetic */ void opex_lambda$addContact$51(TLRPC.User user) {
         addContactToPhoneBook(user, true);
     }
 
 
-        public /* synthetic */ void lambda$checkInviteText$2(TLRPC.TL_help_inviteText tL_help_inviteText) {
+        public /* synthetic */ void opex_lambda$checkInviteText$2(TLRPC.TL_help_inviteText tL_help_inviteText) {
         this.updatingInviteLink = false;
         SharedPreferences.Editor edit = MessagesController.getMainSettings(this.currentAccount).edit();
         String str = tL_help_inviteText.message;
@@ -3679,7 +3679,7 @@ public static void q(org.telegram.messenger.ContactsController p0, android.conte
     }
 
 
-        public /* synthetic */ void lambda$processLoadedContacts$37(final int i, final ArrayList arrayList, ArrayList arrayList2, m33 m33Var, final boolean z) {
+        public /* synthetic */ void opex_lambda$processLoadedContacts$37(final int i, final ArrayList arrayList, ArrayList arrayList2, m33 m33Var, final boolean z) {
         HashMap hashMap;
         HashMap hashMap2;
         boolean z2;
@@ -3785,7 +3785,7 @@ public static void q(org.telegram.messenger.ContactsController p0, android.conte
         AndroidUtilities.runOnUIThread(new Runnable() { // from class: n11
             @Override // java.lang.Runnable
             public final void run() {
-                ContactsController.this.lambda$processLoadedContacts$34(arrayList, concurrentHashMap, hashMap3, hashMap4, arrayList3, arrayList8, i, z, z3[0]);
+                ContactsController.this.opex_lambda$processLoadedContacts$34(arrayList, concurrentHashMap, hashMap3, hashMap4, arrayList3, arrayList8, i, z, z3[0]);
             }
         });
         if (!this.delayedContactsUpdate.isEmpty() && this.contactsLoaded && this.contactsBookLoaded) {
@@ -3800,17 +3800,17 @@ public static void q(org.telegram.messenger.ContactsController p0, android.conte
     }
 
 
-        public /* synthetic */ void lambda$loadGlobalPrivacySetting$62(TLObject tLObject, TLRPC.TL_error tL_error) {
+        public /* synthetic */ void opex_lambda$loadGlobalPrivacySetting$62(TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new b11(this, tL_error, tLObject, (byte) 1));
     }
 
 
-        public /* synthetic */ void lambda$applyContactsUpdates$47(Long l) {
+        public /* synthetic */ void opex_lambda$applyContactsUpdates$47(Long l) {
         deleteContactFromPhoneBook(l.longValue());
     }
 
 
-        public /* synthetic */ void lambda$processLoadedContacts$34(ArrayList arrayList, ConcurrentHashMap concurrentHashMap, HashMap hashMap, HashMap hashMap2, ArrayList arrayList2, ArrayList arrayList3, int i, boolean z, boolean z2) {
+        public /* synthetic */ void opex_lambda$processLoadedContacts$34(ArrayList arrayList, ConcurrentHashMap concurrentHashMap, HashMap hashMap, HashMap hashMap2, ArrayList arrayList2, ArrayList arrayList3, int i, boolean z, boolean z2) {
         this.contacts = arrayList;
         this.contactsDict = concurrentHashMap;
         this.usersSectionsDict = hashMap;
@@ -3825,7 +3825,7 @@ public static void q(org.telegram.messenger.ContactsController p0, android.conte
         }
         performWriteContactsToPhoneBook();
         updateUnregisteredContacts();
-        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.contactsDidLoad, new Object[0]);
+        getNotificationCenter().opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.contactsDidLoad, new Object[0]);
         if (i == 1 || z) {
             reloadContactsStatusesMaybe(false);
         } else {
@@ -3837,12 +3837,12 @@ public static void q(org.telegram.messenger.ContactsController p0, android.conte
     }
 
 
-    public /* synthetic */ void lambda$applyContactsUpdates$48() {
+    public /* synthetic */ void opex_lambda$applyContactsUpdates$48() {
         loadContacts(false, 0L);
     }
 
 
-        public static /* synthetic */ void lambda$new$0() {
+        public static /* synthetic */ void opex_lambda$new$0() {
             for (int i = 0; i < 5; i++) {
                 if (UserConfig.getInstance(i).isClientActivated()) {
                     ConnectionsManager.getInstance(i).resumeNetworkMaybe();
@@ -3852,18 +3852,18 @@ public static void q(org.telegram.messenger.ContactsController p0, android.conte
         }
 
 
-    public /* synthetic */ void lambda$cleanup$1() {
+    public /* synthetic */ void opex_lambda$cleanup$1() {
         this.migratingContacts = false;
         this.completedRequestsCount = 0;
     }
 
 
 public static void K(org.telegram.messenger.ContactsController p0, java.util.ArrayList p1, int p2, java.util.ArrayList p3) {
-        p0.lambda$processLoadedContacts$38(p1, p2, p3);
+        p0.opex_lambda$processLoadedContacts$38(p1, p2, p3);
     }
 
 
-    public /* synthetic */ void lambda$checkContacts$5() {
+    public /* synthetic */ void opex_lambda$checkContacts$5() {
         if (checkContactsInternal()) {
             if (BuildVars.LOGS_ENABLED) {
                 FileLog.d("detected contacts change");
@@ -3873,7 +3873,7 @@ public static void K(org.telegram.messenger.ContactsController p0, java.util.Arr
     }
 
 
-    public /* synthetic */ void lambda$checkAppAccount$4() {
+    public /* synthetic */ void opex_lambda$checkAppAccount$4() {
         AccountManager accountManager = AccountManager.get(ApplicationLoader.applicationContext);
         try {
             Account[] accountsByType = accountManager.getAccountsByType("com.opexgram.messenger");
@@ -3916,7 +3916,7 @@ public static void K(org.telegram.messenger.ContactsController p0, java.util.Arr
     }
 
 
-    public /* synthetic */ void lambda$forceImportContacts$6() {
+    public /* synthetic */ void opex_lambda$forceImportContacts$6() {
         if (BuildVars.LOGS_ENABLED) {
             FileLog.d("force import contacts");
         }
@@ -3924,7 +3924,7 @@ public static void K(org.telegram.messenger.ContactsController p0, java.util.Arr
     }
 
 
-    public /* synthetic */ void lambda$readContacts$11() {
+    public /* synthetic */ void opex_lambda$readContacts$11() {
         if (this.contacts.isEmpty() && !this.contactsLoaded) {
             loadContacts(true, 0L);
             return;
@@ -3935,35 +3935,35 @@ public static void K(org.telegram.messenger.ContactsController p0, java.util.Arr
     }
 
 
-    public /* synthetic */ void lambda$processLoadedContacts$30() {
+    public /* synthetic */ void opex_lambda$processLoadedContacts$30() {
         this.doneLoadingContacts = true;
-        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.contactsDidLoad, new Object[0]);
+        getNotificationCenter().opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.contactsDidLoad, new Object[0]);
     }
 
 
-    public /* synthetic */ void lambda$loadContacts$28() {
+    public /* synthetic */ void opex_lambda$loadContacts$28() {
         synchronized (this.loadContactsSync) {
             this.loadingContacts = false;
         }
-        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.contactsDidLoad, new Object[0]);
+        getNotificationCenter().opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.contactsDidLoad, new Object[0]);
     }
 
 
-    public /* synthetic */ void lambda$performSyncPhoneBook$18() {
+    public /* synthetic */ void opex_lambda$performSyncPhoneBook$18() {
         getMessagesStorage().getCachedPhoneBook(true);
     }
 
 
-    public /* synthetic */ void lambda$loadContacts$27() {
+    public /* synthetic */ void opex_lambda$loadContacts$27() {
         synchronized (this.loadContactsSync) {
             this.loadingContacts = false;
         }
         this.doneLoadingContacts = true;
-        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.contactsDidLoad, new Object[0]);
+        getNotificationCenter().opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.contactsDidLoad, new Object[0]);
     }
 
 
-    public /* synthetic */ void lambda$processLoadedContacts$38(ArrayList arrayList, int i, ArrayList arrayList2) {
+    public /* synthetic */ void opex_lambda$processLoadedContacts$38(ArrayList arrayList, int i, ArrayList arrayList2) {
         getMessagesController().putUsers(arrayList, i == 1);
         m33 m33Var = new m33();
         boolean isEmpty = arrayList2.isEmpty();
@@ -3989,11 +3989,11 @@ public static void K(org.telegram.messenger.ContactsController p0, java.util.Arr
 
 
 public static void k(int p0, org.telegram.messenger.ContactsController p1, org.telegram.tgnet.TLObject p2, org.telegram.tgnet.TLRPC.TL_error p3) {
-        p1.lambda$loadPrivacySettings$65(p3, p2, p0);
+        p1.opex_lambda$loadPrivacySettings$65(p3, p2, p0);
     }
 
 
-    public /* synthetic */ void lambda$loadPrivacySettings$65(TLRPC.TL_error tL_error, TLObject tLObject, int i) {
+    public /* synthetic */ void opex_lambda$loadPrivacySettings$65(TLRPC.TL_error tL_error, TLObject tLObject, int i) {
         if (tL_error == null) {
             TL_account.privacyRules privacyrules = (TL_account.privacyRules) tLObject;
             getMessagesController().putUsers(privacyrules.users, false);
@@ -4048,16 +4048,16 @@ public static void k(int p0, org.telegram.messenger.ContactsController p1, org.t
         } else {
             this.loadingPrivacyInfo[i] = 0;
         }
-        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.privacyRulesUpdated, new Object[0]);
+        getNotificationCenter().opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.privacyRulesUpdated, new Object[0]);
     }
 
 
-    public /* synthetic */ void lambda$deleteContact$58(ArrayList arrayList, ArrayList arrayList2, boolean z, String str, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$deleteContact$58(ArrayList arrayList, ArrayList arrayList2, boolean z, String str, TLObject tLObject, TLRPC.TL_error tL_error) {
         int indexOf;
         if (tL_error != null) {
             return;
         }
-        getMessagesController().lambda$processUpdates$396((TLRPC.Updates) tLObject, false);
+        getMessagesController().opex_lambda$processUpdates$396((TLRPC.Updates) tLObject, false);
         getMessagesStorage().deleteContacts(arrayList);
         Utilities.phoneBookQueue.postRunnable(new l11(this, arrayList2, (byte) 0));
         for (int i = 0; i < arrayList2.size(); i++) {
@@ -4077,7 +4077,7 @@ public static void k(int p0, org.telegram.messenger.ContactsController p1, org.t
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ int lambda$processLoadedContacts$31(m33 m33Var, Collator collator, TLRPC.TL_contact tLRPC$TL_contact, TLRPC.TL_contact tLRPC$TL_contact2) {
+    public static /* synthetic */ int opex_lambda$processLoadedContacts$31(m33 m33Var, Collator collator, TLRPC.TL_contact tLRPC$TL_contact, TLRPC.TL_contact tLRPC$TL_contact2) {
         return collator.compare(UserObject.getFirstName((TLRPC.User) m33Var.f(tLRPC$TL_contact.user_id)), UserObject.getFirstName((TLRPC.User) m33Var.f(tLRPC$TL_contact2.user_id)));
     }
 
@@ -4085,7 +4085,7 @@ public static void k(int p0, org.telegram.messenger.ContactsController p1, org.t
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ int lambda$buildContactsSectionsArrays$44(Collator collator, TLRPC.TL_contact tLRPC$TL_contact, TLRPC.TL_contact tLRPC$TL_contact2) {
+    public /* synthetic */ int opex_lambda$buildContactsSectionsArrays$44(Collator collator, TLRPC.TL_contact tLRPC$TL_contact, TLRPC.TL_contact tLRPC$TL_contact2) {
         return collator.compare(UserObject.getFirstName(getMessagesController().getUser(Long.valueOf(tLRPC$TL_contact.user_id))), UserObject.getFirstName(getMessagesController().getUser(Long.valueOf(tLRPC$TL_contact2.user_id))));
     }
 }

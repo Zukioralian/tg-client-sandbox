@@ -377,7 +377,7 @@ public class BlockingUpdateView extends FrameLayout implements NotificationCente
 
 
 
-        public /* synthetic */ void lambda$new$1(Context context, View view) {
+        public /* synthetic */ void opex_lambda$new$1(Context context, View view) {
         if (!ApplicationLoader.isStandaloneBuild() && !BuildVars.DEBUG_VERSION) {
             if (BuildVars.isHuaweiStoreApp()) {
                 Browser.openUrl(context, BuildVars.HUAWEI_STORE_URL);
@@ -405,11 +405,11 @@ public class BlockingUpdateView extends FrameLayout implements NotificationCente
 
 
 public static void c(org.telegram.ui.Components.BlockingUpdateView p0, android.view.View p1) {
-        p0.lambda$new$0(p1);
+        p0.opex_lambda$new$0(p1);
     }
 
 
-    public /* synthetic */ void lambda$new$0(View view) {
+    public /* synthetic */ void opex_lambda$new$0(View view) {
         int i = this.pressCount + 1;
         this.pressCount = i;
         if (i >= 10) {

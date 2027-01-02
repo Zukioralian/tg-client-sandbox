@@ -36,7 +36,7 @@ public final /* synthetic */ class rm0 implements ChatAttachAlertLocationLayout.
 
     @Override // org.telegram.ui.ChatAttachAlertLocationLayout.LocationActivityDelegate
     public final void didSelectLocation(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
-        ChatAttachAlertPollLayout.lambda$openPollAttachMenu$24(this.b, messageMedia, i, z, i2, j);
+        ChatAttachAlertPollLayout.opex_lambda$openPollAttachMenu$24(this.b, messageMedia, i, z, i2, j);
     }
 
     public final void onClick(AlertDialog alertDialog, int i) {
@@ -47,7 +47,7 @@ public final /* synthetic */ class rm0 implements ChatAttachAlertLocationLayout.
                 ChatUsersActivity.h(utilities$Callback, alertDialog, i);
                 break;
             case 4:
-                FolderBottomSheet.lambda$showForDeletion$3(utilities$Callback, alertDialog, i);
+                FolderBottomSheet.opex_lambda$showForDeletion$3(utilities$Callback, alertDialog, i);
                 break;
             case 6:
                 ProfileActivity.p2(utilities$Callback, alertDialog, i);
@@ -70,7 +70,7 @@ public final /* synthetic */ class rm0 implements ChatAttachAlertLocationLayout.
                 FirebasePhoneNumberVerificationHelper.e(utilities$Callback, (List) obj);
                 break;
             default:
-                StickerMakerView.lambda$segment$7(utilities$Callback, (ha6) obj);
+                StickerMakerView.opex_lambda$segment$7(utilities$Callback, (ha6) obj);
                 break;
         }
     }

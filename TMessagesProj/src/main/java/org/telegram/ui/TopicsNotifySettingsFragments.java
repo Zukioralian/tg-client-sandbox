@@ -310,6 +310,6 @@ public class TopicsNotifySettingsFragments extends BaseFragment {
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$removeException$0(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public static /* synthetic */ void opex_lambda$removeException$0(TLObject tLObject, TLRPC.TL_error tL_error) {
     }
 }

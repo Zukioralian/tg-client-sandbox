@@ -40,7 +40,7 @@ public final class ve7 extends o87 {
     @Override // o87
     public final boolean d(int i, Parcel parcel, Parcel parcel2) {
         m78 m78Var;
-        m78 m78Var2;
+        m78 m78Var2 = null;
         if (i == 13) {
             Object obj = (bf8) oq7.a(parcel, bf8.CREATOR);
             IBinder readStrongBinder = parcel.readStrongBinder();

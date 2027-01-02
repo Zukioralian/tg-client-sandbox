@@ -86,7 +86,7 @@ public class CaptionsDownloadToast {
     }
 
 
-    public /* synthetic */ void lambda$update$0() {
+    public /* synthetic */ void opex_lambda$update$0() {
         this.bulletin = null;
         this.layout = null;
         this.onUndo.run();

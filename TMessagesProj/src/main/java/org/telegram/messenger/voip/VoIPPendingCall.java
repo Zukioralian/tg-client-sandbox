@@ -88,11 +88,11 @@ public final class VoIPPendingCall {
 
 
 public static void a(org.telegram.messenger.voip.VoIPPendingCall p0) {
-        p0.lambda$new$1();
+        p0.opex_lambda$new$1();
     }
 
 
-    public /* synthetic */ void lambda$new$1() {
+    public /* synthetic */ void opex_lambda$new$1() {
         onConnectionStateUpdated(true);
     }
 }

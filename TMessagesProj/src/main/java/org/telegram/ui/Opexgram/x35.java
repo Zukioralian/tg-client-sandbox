@@ -18,10 +18,10 @@ public final /* synthetic */ class x35 implements Runnable {
         ProfileWalletCardDialog profileWalletCardDialog = this.b;
         switch (b) {
             case 0:
-                profileWalletCardDialog.lambda$show$11();
+                profileWalletCardDialog.opex_lambda$show$11();
                 break;
             default:
-                profileWalletCardDialog.lambda$show$10();
+                profileWalletCardDialog.opex_lambda$show$10();
                 break;
         }
     }

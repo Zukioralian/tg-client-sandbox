@@ -2952,22 +2952,22 @@ public class FragmentContextView extends FrameLayout implements NotificationCent
     }
 
 
-        public static /* synthetic */ void lambda$checkCreateView$2(View view) {
+        public static /* synthetic */ void opex_lambda$checkCreateView$2(View view) {
         MediaController.getInstance().updateSilent(false);
     }
 
 
 public static void d(org.telegram.messenger.LocationController.SharingLocationInfo p0, long p1, org.telegram.tgnet.TLRPC.MessageMedia p2, int p3, boolean p4, int p5, long p6) {
-        org.telegram.ui.Components.FragmentContextView.lambda$openSharingLocation$15(p0, p1, p2, p3, p4, p5, p6);
+        org.telegram.ui.Components.FragmentContextView.opex_lambda$openSharingLocation$15(p0, p1, p2, p3, p4, p5, p6);
     }
 
 
-    public static /* synthetic */ void lambda$openSharingLocation$15(LocationController.SharingLocationInfo sharingLocationInfo, long j, TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j2) {
+    public static /* synthetic */ void opex_lambda$openSharingLocation$15(LocationController.SharingLocationInfo sharingLocationInfo, long j, TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j2) {
         SendMessagesHelper.getInstance(sharingLocationInfo.messageObject.currentAccount).sendMessage(SendMessagesHelper.SendMessageParams.of(messageMedia, j, (MessageObject) null, (MessageObject) null, (TLRPC.ReplyMarkup) null, (HashMap<String, String>) null, z, i2, 0));
     }
 
 
-    public /* synthetic */ boolean lambda$createPlaybackSpeedButton$13(View view) {
+    public /* synthetic */ boolean opex_lambda$createPlaybackSpeedButton$13(View view) {
         final float playbackSpeed = MediaController.getInstance().getPlaybackSpeed(this.isMusic);
         this.speedSlider.setSpeed(playbackSpeed, false);
         ActionBarMenuSlider.SpeedSlider speedSlider = this.speedSlider;
@@ -2982,7 +2982,7 @@ public static void d(org.telegram.messenger.LocationController.SharingLocationIn
         this.playbackSpeedButton.setOnMenuDismiss(new Utilities.Callback() { // from class: x12
             @Override // org.telegram.messenger.Utilities.Callback
             public final void run(Object obj) {
-                FragmentContextView.this.lambda$createPlaybackSpeedButton$12(playbackSpeed, (Boolean) obj);
+                FragmentContextView.this.opex_lambda$createPlaybackSpeedButton$12(playbackSpeed, (Boolean) obj);
             }
         });
         MessagesController.getGlobalNotificationsSettings().edit().putInt("speedhint", -15).apply();
@@ -2990,7 +2990,7 @@ public static void d(org.telegram.messenger.LocationController.SharingLocationIn
     }
 
 
-    public /* synthetic */ void lambda$createPlaybackSpeedButton$12(float f, Boolean bool) {
+    public /* synthetic */ void opex_lambda$createPlaybackSpeedButton$12(float f, Boolean bool) {
         if (bool.booleanValue()) {
             return;
         }
@@ -3000,14 +3000,14 @@ public static void d(org.telegram.messenger.LocationController.SharingLocationIn
 
 
 public static void b(org.telegram.ui.Components.FragmentContextView p0, float[] p1, android.view.View p2) {
-        p0.lambda$createPlaybackSpeedButton$11(p1, p2);
+        p0.opex_lambda$createPlaybackSpeedButton$11(p1, p2);
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$createPlaybackSpeedButton$11(float[] fArr, View view) {
+    public /* synthetic */ void opex_lambda$createPlaybackSpeedButton$11(float[] fArr, View view) {
         float playbackSpeed = MediaController.getInstance().getPlaybackSpeed(this.isMusic);
         int i = 0;
         while (true) {

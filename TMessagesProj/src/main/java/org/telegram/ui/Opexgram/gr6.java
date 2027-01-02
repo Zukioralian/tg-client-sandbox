@@ -78,7 +78,7 @@ public final /* synthetic */ class gr6 implements Runnable {
                 VideoScreenPreview.b((VideoScreenPreview) obj);
                 break;
             case 10:
-                ((ViewsForPeerStoriesRequester) obj).lambda$new$0();
+                ((ViewsForPeerStoriesRequester) obj).opex_lambda$new$0();
                 break;
             case 11:
                 ((VoIPEglRenderer) obj).renderFrameOnRenderThread();
@@ -102,19 +102,19 @@ public final /* synthetic */ class gr6 implements Runnable {
                 VoIPService.c0((VoipAudioManager) obj);
                 break;
             case 18:
-                ((VoIPStatusTextView) obj).lambda$setText$0();
+                ((VoIPStatusTextView) obj).opex_lambda$setText$0();
                 break;
             case 19:
-                ((VoIPTimerView) obj).lambda$new$0();
+                ((VoIPTimerView) obj).opex_lambda$new$0();
                 break;
             case 20:
-                ((VoIpBitmapTextView) obj).lambda$onLayout$0();
+                ((VoIpBitmapTextView) obj).opex_lambda$onLayout$0();
                 break;
             case 21:
-                ((WalletEngine2) obj).lambda$close$56();
+                ((WalletEngine2) obj).opex_lambda$close$56();
                 break;
             case 22:
-                ((WalletSecretPhraseFragment) obj).lambda$onContinuePressed$2();
+                ((WalletSecretPhraseFragment) obj).opex_lambda$onContinuePressed$2();
                 break;
             case 23:
                 ((WalletTestPhraseFragment) obj).updateContinueButton();
@@ -135,7 +135,7 @@ public final /* synthetic */ class gr6 implements Runnable {
                 ((WebProxyTransport.ReadyCallback) obj).onReady();
                 break;
             default:
-                WidgetBootRunner.lambda$run$1((WidgetSandboxSession[]) obj);
+                WidgetBootRunner.opex_lambda$run$1((WidgetSandboxSession[]) obj);
                 break;
         }
     }

@@ -143,11 +143,11 @@ public class ButtonBounce {
 
 
 public static void a(org.telegram.ui.Components.ButtonBounce p0, android.animation.ValueAnimator p1) {
-        p0.lambda$setPressed$0(p1);
+        p0.opex_lambda$setPressed$0(p1);
     }
 
 
-    public /* synthetic */ void lambda$setPressed$0(ValueAnimator valueAnimator) {
+    public /* synthetic */ void opex_lambda$setPressed$0(ValueAnimator valueAnimator) {
         this.pressedT = ((Float) valueAnimator.getAnimatedValue()).floatValue();
         invalidate();
     }

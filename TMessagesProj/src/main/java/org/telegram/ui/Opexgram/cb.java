@@ -54,7 +54,7 @@ public final /* synthetic */ class cb implements NumberPicker.OnValueChangeListe
         Object obj4 = this.c;
         switch (b) {
             case 2:
-                ((PassportActivity) obj4).lambda$addDocumentView$56((SecureDocument) obj3, this.b, (PassportActivity.SecureDocumentCell) obj2, (String) obj, alertDialog, i);
+                ((PassportActivity) obj4).opex_lambda$addDocumentView$56((SecureDocument) obj3, this.b, (PassportActivity.SecureDocumentCell) obj2, (String) obj, alertDialog, i);
                 break;
             default:
                 throw new UnsupportedOperationException();
@@ -63,7 +63,7 @@ public final /* synthetic */ class cb implements NumberPicker.OnValueChangeListe
 
     @Override // com.google.android.gms.tasks.OnFailureListener
     public final void onFailure(Exception exc) {
-        ((StickerMakerView) this.c).lambda$segment$9((Bitmap) this.d, this.b, (Utilities.Callback) this.e, (Utilities.Callback) this.f, exc);
+        ((StickerMakerView) this.c).opex_lambda$segment$9((Bitmap) this.d, this.b, (Utilities.Callback) this.e, (Utilities.Callback) this.f, exc);
     }
 
     @Override // org.telegram.messenger.BillingController.ProductDetailsResponseListenerLegacy
@@ -72,19 +72,19 @@ public final /* synthetic */ class cb implements NumberPicker.OnValueChangeListe
         kwVar.a = billingResult.getResponseCode();
         kwVar.b = billingResult.getOnPurchasesUpdatedSubResponseCode();
         kwVar.c = billingResult.getDebugMessage();
-        ((LoginActivity.LoginPayView) this.c).lambda$setParams$29((String) this.d, (String) this.e, (String) this.f, this.b, kwVar, productDetails);
+        ((LoginActivity.LoginPayView) this.c).opex_lambda$setParams$29((String) this.d, (String) this.e, (String) this.f, this.b, kwVar, productDetails);
     }
 
     @Override // org.telegram.ui.Components.NumberPicker.OnValueChangeListener
     public final void onValueChange(NumberPicker numberPicker, int i, int i2) {
-        AlertsCreator.lambda$createPollCloseDatePickerDialog$168(this.b, (NumberPicker) this.c, (NumberPicker) this.d, (NumberPicker) this.e, (TextView) this.f, numberPicker, i, i2);
+        AlertsCreator.opex_lambda$createPollCloseDatePickerDialog$168(this.b, (NumberPicker) this.c, (NumberPicker) this.d, (NumberPicker) this.e, (TextView) this.f, numberPicker, i, i2);
     }
 
     @Override // org.telegram.messenger.Utilities.Callback2Return
     public final Object run(Object obj, Object obj2) {
-        Boolean lambda$new$7;
-        lambda$new$7 = ((ProfileGiftsContainer) this.c).lambda$new$7(this.b, (BaseFragment) this.d, (Context) this.e, (Theme.ResourcesProvider) this.f, (Integer) obj, (View) obj2);
-        return lambda$new$7;
+        Boolean opex_lambda$new$7;
+        opex_lambda$new$7 = ((ProfileGiftsContainer) this.c).opex_lambda$new$7(this.b, (BaseFragment) this.d, (Context) this.e, (Theme.ResourcesProvider) this.f, (Integer) obj, (View) obj2);
+        return opex_lambda$new$7;
     }
 
     public /* synthetic */ cb(Object obj, int i, Object obj2, Object obj3, Object obj4, byte b) {
@@ -98,7 +98,7 @@ public final /* synthetic */ class cb implements NumberPicker.OnValueChangeListe
 
     @Override // org.telegram.messenger.MediaDataController.KeywordResultCallback
     public final void run(ArrayList arrayList, String str) {
-        ((SuggestEmojiView) this.c).lambda$searchKeywords$3(this.b, (String) this.d, (HashSet) this.e, (ArrayList) this.f, arrayList, str);
+        ((SuggestEmojiView) this.c).opex_lambda$searchKeywords$3(this.b, (String) this.d, (HashSet) this.e, (ArrayList) this.f, arrayList, str);
     }
 
     public /* synthetic */ cb(NotificationCenter.NotificationCenterDelegate notificationCenterDelegate, Object obj, int i, Object obj2, Object obj3, byte b) {

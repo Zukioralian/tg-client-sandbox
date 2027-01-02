@@ -25,6 +25,7 @@ public abstract class go0 {
     }
 
     public static void b(AssetManager assetManager, String str, File file) {
+        try {
         Throwable th = null;
         FileOutputStream fileOutputStream;
         String[] list = assetManager.list(str);
@@ -73,5 +74,7 @@ public abstract class go0 {
                 fileOutputStream = null;
             }
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 }

@@ -530,12 +530,12 @@ public class RtmpStreamActivity extends Dialog implements NotificationCenter.Not
     }
 
 
-public static int lambda$buttonColors$27(java.util.function.IntSupplier color, org.telegram.ui.ActionBar.Theme.ResourcesProvider resourcesProvider, boolean animated) {
+public static int opex_lambda$buttonColors$27(java.util.function.IntSupplier color, org.telegram.ui.ActionBar.Theme.ResourcesProvider resourcesProvider, boolean animated) {
         return color.getAsInt();
     }
 
     public static int s(java.util.function.IntSupplier p0, org.telegram.ui.ActionBar.Theme.ResourcesProvider p1, boolean p2) {
-        return org.telegram.ui.RtmpStreamActivity.lambda$buttonColors$27(p0, p1, p2);
+        return org.telegram.ui.RtmpStreamActivity.opex_lambda$buttonColors$27(p0, p1, p2);
     }
 
     @Override
@@ -2311,12 +2311,12 @@ public static int lambda$buttonColors$27(java.util.function.IntSupplier color, o
     }
 
 
-        public /* synthetic */ void lambda$getLink$21(String str, TLObject tLObject, TLRPC.TL_error tL_error) {
+        public /* synthetic */ void opex_lambda$getLink$21(String str, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new wv4((Object) this, (Object) tLObject, (Object) str, (byte) 26));
     }
 
 
-        public /* synthetic */ void lambda$getLink$23(TLRPC.ChatFull chatFull, TLObject tLObject, TLRPC.TL_error tL_error) {
+        public /* synthetic */ void opex_lambda$getLink$23(TLRPC.ChatFull chatFull, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new wv4((Object) this, (Object) tLObject, (Object) chatFull, (byte) 27));
     }
 }

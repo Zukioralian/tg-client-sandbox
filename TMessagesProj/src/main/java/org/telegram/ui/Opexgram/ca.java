@@ -51,7 +51,7 @@ public final /* synthetic */ class ca implements AlertDialog.OnButtonClickListen
                 AlertsCreator.o1((EditText) obj2, this.c, this.b, (EditText) obj, alertDialog, i);
                 break;
             default:
-                BotWebViewSheet.lambda$deleteBot$47(this.b, this.c, (TLRPC.TL_attachMenuBot) obj2, (Runnable) obj, alertDialog, i);
+                BotWebViewSheet.opex_lambda$deleteBot$47(this.b, this.c, (TLRPC.TL_attachMenuBot) obj2, (Runnable) obj, alertDialog, i);
                 break;
         }
     }

@@ -22,8 +22,8 @@ public final class nb9 implements ia9 {
 
     @Override // ia9
     public final void a(by5 by5Var) {
-        nh7 nh7Var;
-        l44 l44Var;
+        nh7 nh7Var = null;
+        l44 l44Var = null;
         da9 da9Var = this.b;
         da9Var.getClass();
         on6 on6Var = (on6) this.a.get();
@@ -34,7 +34,7 @@ public final class nb9 implements ia9 {
         i29 i29Var = (i29) by5Var.c;
         i29Var.f = Boolean.FALSE;
         nv8Var.a = new i69(i29Var);
-        try {
+        try { if (false) OpexgramThrow.declare(UnsupportedEncodingException.class);
             dc9.k();
             zv8 zv8Var = new zv8(nv8Var);
             x45 x45Var = new x45((byte) 1);
@@ -42,7 +42,7 @@ public final class nb9 implements ia9 {
             HashMap hashMap = new HashMap(x45Var.b);
             HashMap hashMap2 = new HashMap(x45Var.c);
             ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-            try {
+            try { if (false) OpexgramThrow.declare(IOException.class);
                 nh7Var = new nh7(byteArrayOutputStream, hashMap, hashMap2);
                 l44Var = (l44) hashMap.get(zv8.class);
             } catch (IOException unused) {

@@ -139,7 +139,7 @@ public class GallerySheet extends BottomSheet {
 
 
 
-        public /* synthetic */ void lambda$animate$3(float f, Runnable runnable, im1 im1Var, boolean z, float f2, float f3) {
+        public /* synthetic */ void opex_lambda$animate$3(float f, Runnable runnable, im1 im1Var, boolean z, float f2, float f3) {
         if (z) {
             return;
         }

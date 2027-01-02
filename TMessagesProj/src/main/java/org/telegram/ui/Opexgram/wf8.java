@@ -198,7 +198,7 @@ public final class wf8 implements jy0, wm6, g44, fr1, q81, h87, ei8, zo9, pb5 {
         int i5;
         int i6;
         int i7;
-        byte[] bytes;
+        byte[] bytes = null;
         char charAt;
         int i8;
         char charAt2;

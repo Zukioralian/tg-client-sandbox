@@ -648,14 +648,14 @@ public class UserConfig extends BaseController {
 
 
 public static void b(org.telegram.messenger.UserConfig p0, boolean p1) {
-        p0.lambda$saveConfig$0(p1);
+        p0.opex_lambda$saveConfig$0(p1);
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$saveConfig$0(boolean z) {
+    public /* synthetic */ void opex_lambda$saveConfig$0(boolean z) {
         if (this.configLoaded) {
             synchronized (this.sync) {
                 try {

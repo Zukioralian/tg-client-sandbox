@@ -1728,17 +1728,17 @@ public class SearchViewPager extends ViewPagerFixed implements FilteredSearchVie
     }
 
 
-        public static /* synthetic */ boolean lambda$showActionMode$1(View view, MotionEvent motionEvent) {
+        public static /* synthetic */ boolean opex_lambda$showActionMode$1(View view, MotionEvent motionEvent) {
         return true;
     }
 
 
 public static void s(org.telegram.ui.Components.SearchViewPager p0, java.util.ArrayList p1, org.telegram.ui.ActionBar.AlertDialog p2, int p3) {
-        p0.lambda$onActionBarItemClick$3(p1, p2, p3);
+        p0.opex_lambda$onActionBarItemClick$3(p1, p2, p3);
     }
 
 
-    public /* synthetic */ void lambda$onActionBarItemClick$3(ArrayList arrayList, AlertDialog alertDialog, int i) {
+    public /* synthetic */ void opex_lambda$onActionBarItemClick$3(ArrayList arrayList, AlertDialog alertDialog, int i) {
         alertDialog.dismiss();
         this.parent.getDownloadController().deleteRecentFiles(arrayList);
         hideActionMode();

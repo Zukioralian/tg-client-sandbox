@@ -135,6 +135,7 @@ public abstract /* synthetic */ class of4 {
     }
 
     public static /* synthetic */ void t(Object obj) {
+        try {
         if (obj instanceof AutoCloseable) {
             ((AutoCloseable) obj).close();
             return;
@@ -162,7 +163,9 @@ public abstract /* synthetic */ class of4 {
         } else {
             eu4.f();
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public static void u(String str, StringBuilder sb) {
         sb.append(str);

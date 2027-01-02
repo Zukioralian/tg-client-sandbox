@@ -424,7 +424,7 @@ public final class FrameMetricsOverlayView extends View {
     }
 
 
-    public /* synthetic */ void lambda$start$1(long j) {
+    public /* synthetic */ void opex_lambda$start$1(long j) {
         if (this.running.get()) {
             long j2 = this.vsyncWindowStartNs;
             if (j2 == 0) {

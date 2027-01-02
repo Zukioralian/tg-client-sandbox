@@ -22,18 +22,18 @@ public final /* synthetic */ class h5 implements View.OnTouchListener {
 
     @Override // android.view.View.OnTouchListener
     public final boolean onTouch(View view, MotionEvent motionEvent) {
-        boolean lambda$init$1;
+        boolean opex_lambda$init$1;
         androidx.recyclerview.widget.ItemTouchHelper mn2Var;
         androidx.recyclerview.widget.ItemTouchHelper mn2Var2;
-        boolean lambda$createIdentityInterface$49;
-        boolean lambda$createView$0;
+        boolean opex_lambda$createIdentityInterface$49;
+        boolean opex_lambda$createView$0;
         byte b = this.a;
         Object obj = this.c;
         Object obj2 = this.b;
         switch (b) {
             case 0:
-                lambda$init$1 = ActionBarPopupWindow.b((ActionBarPopupWindow) obj2, (ActionBarPopupWindow.ActionBarPopupWindowLayout) obj, view, motionEvent);
-                return lambda$init$1;
+                opex_lambda$init$1 = ActionBarPopupWindow.b((ActionBarPopupWindow) obj2, (ActionBarPopupWindow.ActionBarPopupWindowLayout) obj, view, motionEvent);
+                return opex_lambda$init$1;
             case 1:
                 return EmojiPacksAlert.n0((EmojiPacksAlert) obj2, (um0) obj, view, motionEvent);
             case 2:
@@ -51,11 +51,11 @@ public final /* synthetic */ class h5 implements View.OnTouchListener {
                 }
                 return false;
             case 4:
-                lambda$createIdentityInterface$49 = ((PassportActivity) obj2).lambda$createIdentityInterface$49((Context) obj, view, motionEvent);
-                return lambda$createIdentityInterface$49;
+                opex_lambda$createIdentityInterface$49 = ((PassportActivity) obj2).opex_lambda$createIdentityInterface$49((Context) obj, view, motionEvent);
+                return opex_lambda$createIdentityInterface$49;
             case 5:
-                lambda$createView$0 = StickerSetCell.Factory.a((UniversalRecyclerView) obj2, (StickerSetCell) obj, view, motionEvent);
-                return lambda$createView$0;
+                opex_lambda$createView$0 = StickerSetCell.Factory.a((UniversalRecyclerView) obj2, (StickerSetCell) obj, view, motionEvent);
+                return opex_lambda$createView$0;
             default:
                 return SuggestEmojiView.a((SuggestEmojiView) obj2, (at5) obj, view, motionEvent);
         }

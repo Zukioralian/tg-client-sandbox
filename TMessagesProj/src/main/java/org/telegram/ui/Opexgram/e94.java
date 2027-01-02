@@ -32,7 +32,7 @@ public final /* synthetic */ class e94 implements AlertDialog.OnButtonClickListe
 
     @Override
     public final void onFailure(Exception exc) {
-        ((PhotoView) this.b).lambda$segmentImage$3((Bitmap) this.c, exc);
+        ((PhotoView) this.b).opex_lambda$segmentImage$3((Bitmap) this.c, exc);
     }
 
     @Override

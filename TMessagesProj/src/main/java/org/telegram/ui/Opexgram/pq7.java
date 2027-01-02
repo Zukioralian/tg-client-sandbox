@@ -6,6 +6,7 @@ import java.util.Objects;
 public final class pq7 extends ClassLoader {
     @Override // java.lang.ClassLoader
     public final Class loadClass(String str, boolean z) {
+        try {
         if (!Objects.equals(str, "com.google.android.gms.iid.MessengerCompat")) {
             return super.loadClass(str, z);
         }
@@ -14,5 +15,7 @@ public final class pq7 extends ClassLoader {
         }
         Log.d("CloudMessengerCompat", "Using renamed FirebaseIidMessengerCompat class");
         return xw7.class;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 }

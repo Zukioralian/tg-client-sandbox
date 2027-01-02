@@ -13,6 +13,7 @@ public final class y60 implements Parcelable {
 
     /* JADX WARN: Multi-variable type inference failed */
     public static y60 a(int i) {
+        try {
         qc qcVar;
         if (i == -262) {
             qcVar = b85.RS1;
@@ -47,7 +48,9 @@ public final class y60 implements Parcelable {
             }
         }
         return new y60(qcVar);
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // android.os.Parcelable
     public final int describeContents() {

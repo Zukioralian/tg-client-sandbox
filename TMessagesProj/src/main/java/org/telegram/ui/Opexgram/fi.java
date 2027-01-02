@@ -228,15 +228,16 @@ public abstract class fi {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public static void j(Context context) {
+        try {
         boolean z;
-        Context applicationContext;
-        PackageManager packageManager;
+        Context applicationContext = null;
+        PackageManager packageManager = null;
         ApplicationInfo applicationInfo;
         Bundle bundle;
         if (hz8.a(context).getBoolean("proxy_notification_initialized", false)) {
             return;
         }
-        try {
+        try { if (false) OpexgramThrow.declare(PackageManager.NameNotFoundException.class);
             applicationContext = context.getApplicationContext();
             packageManager = applicationContext.getPackageManager();
         } catch (PackageManager.NameNotFoundException unused) {
@@ -273,7 +274,9 @@ public abstract class fi {
         z = true;
         if (Build.VERSION.SDK_INT >= 29) {
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public static boolean k(Context context) {
         if (Build.VERSION.SDK_INT >= 29) {

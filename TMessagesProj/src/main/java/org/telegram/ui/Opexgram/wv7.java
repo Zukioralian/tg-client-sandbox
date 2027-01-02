@@ -42,7 +42,7 @@ public abstract class wv7 {
     public static final Object b(Collection collection, k21 k21Var) {
         us usVar;
         int i;
-        Iterator it;
+        Iterator it = null;
         if (k21Var instanceof us) {
             usVar = (us) k21Var;
             int i2 = usVar.c;
@@ -147,5 +147,7 @@ public abstract class wv7 {
         i = tsVar.e;
         if (i != 0) {
         }
-    }
+
+        return null;
+}
 }

@@ -654,11 +654,11 @@ public class LocationActivityAdapter extends BaseLocationAdapter implements Loca
 
 
 public static void e(org.telegram.ui.Adapters.LocationActivityAdapter p0, android.view.View p1) {
-        p0.lambda$onCreateViewHolder$0(p1);
+        p0.opex_lambda$onCreateViewHolder$0(p1);
     }
 
 
-    public /* synthetic */ void lambda$onCreateViewHolder$0(View view) {
+    public /* synthetic */ void opex_lambda$onCreateViewHolder$0(View view) {
         onDirectionClick();
     }
 }

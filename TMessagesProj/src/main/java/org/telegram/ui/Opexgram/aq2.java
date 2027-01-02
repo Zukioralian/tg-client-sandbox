@@ -31,20 +31,27 @@ public final class aq2 implements m44, jt6 {
 
     @Override // jt6
     public final jt6 add(boolean z) {
+        try {
         g();
         this.b.value(z);
         return this;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // jt6
     public final jt6 b(String str) {
+        try {
         g();
         this.b.value(str);
         return this;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // m44
     public final m44 c(zt1 zt1Var, int i) {
+        try {
         String str = zt1Var.a;
         g();
         JsonWriter jsonWriter = this.b;
@@ -52,10 +59,13 @@ public final class aq2 implements m44, jt6 {
         g();
         jsonWriter.value(i);
         return this;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // m44
     public final m44 d(zt1 zt1Var, long j) {
+        try {
         String str = zt1Var.a;
         g();
         JsonWriter jsonWriter = this.b;
@@ -63,9 +73,12 @@ public final class aq2 implements m44, jt6 {
         g();
         jsonWriter.value(j);
         return this;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public final aq2 e(Object obj) {
+        try {
         JsonWriter jsonWriter = this.b;
         if (obj == null) {
             jsonWriter.nullValue();
@@ -174,9 +187,12 @@ public final class aq2 implements m44, jt6 {
         }
         jsonWriter.endArray();
         return this;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public final aq2 f(Object obj, String str) {
+        try {
         boolean z = this.f;
         JsonWriter jsonWriter = this.b;
         if (z) {
@@ -196,7 +212,9 @@ public final class aq2 implements m44, jt6 {
         }
         e(obj);
         return this;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public final void g() {
         if (this.a) {

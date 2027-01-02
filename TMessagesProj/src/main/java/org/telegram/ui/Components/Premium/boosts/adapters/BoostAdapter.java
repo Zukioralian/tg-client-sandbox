@@ -615,11 +615,11 @@ public class BoostAdapter extends AdapterWithDiffUtils {
 
 
 public static void a(org.telegram.ui.Components.Premium.boosts.adapters.BoostAdapter p0, java.util.HashMap p1) {
-        p0.lambda$new$0(p1);
+        p0.opex_lambda$new$0(p1);
     }
 
 
-    public /* synthetic */ void lambda$new$0(HashMap hashMap) {
+    public /* synthetic */ void opex_lambda$new$0(HashMap hashMap) {
         this.chatsParticipantsCount.clear();
         this.chatsParticipantsCount.putAll(hashMap);
     }

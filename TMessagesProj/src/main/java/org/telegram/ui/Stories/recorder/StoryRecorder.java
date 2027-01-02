@@ -7978,7 +7978,7 @@ public class StoryRecorder implements NotificationCenter.NotificationCenterDeleg
     }
 
 
-        public /* synthetic */ void lambda$onNavigateStart$81(Boolean bool, Float f) {
+        public /* synthetic */ void opex_lambda$onNavigateStart$81(Boolean bool, Float f) {
         long duration = this.previewView.getDuration() < 100 ? this.outputEntry.duration : this.previewView.getDuration();
         float floatValue = ((f.floatValue() / 0.96f) * 0.04f) + f.floatValue();
         StoryEntry storyEntry = this.outputEntry;
@@ -8003,14 +8003,14 @@ public class StoryRecorder implements NotificationCenter.NotificationCenterDeleg
     }
 
 
-        public /* synthetic */ void lambda$animateContainerBack$70(float f, float f2, ValueAnimator valueAnimator) {
+        public /* synthetic */ void opex_lambda$animateContainerBack$70(float f, float f2, ValueAnimator valueAnimator) {
         float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
         this.containerView.setTranslationY(f * floatValue);
         this.containerView.setTranslationY2(f2 * floatValue);
     }
 
 
-    public /* synthetic */ boolean lambda$initViews$25(View view) {
+    public /* synthetic */ boolean opex_lambda$initViews$25(View view) {
         DualCameraView dualCameraView = this.cameraView;
         byte b = 0;
         if (dualCameraView == null || !dualCameraView.isFrontface()) {
@@ -8026,11 +8026,11 @@ public class StoryRecorder implements NotificationCenter.NotificationCenterDeleg
 
 
 public static void e0(org.telegram.ui.Stories.recorder.StoryRecorder p0, android.graphics.Bitmap p1, boolean p2, java.io.File p3, org.telegram.ui.Stories.recorder.StoryEntry p4) {
-        p0.lambda$prepareThumb$65(p1, p2, p3, p4);
+        p0.opex_lambda$prepareThumb$65(p1, p2, p3, p4);
     }
 
 
-    public /* synthetic */ void lambda$prepareThumb$65(Bitmap bitmap, boolean z, File file, StoryEntry storyEntry) {
+    public /* synthetic */ void opex_lambda$prepareThumb$65(Bitmap bitmap, boolean z, File file, StoryEntry storyEntry) {
         try {
             bitmap.compress(Bitmap.CompressFormat.JPEG, z ? 95 : 99, new FileOutputStream(file));
         } catch (Exception e) {
@@ -8040,7 +8040,7 @@ public static void e0(org.telegram.ui.Stories.recorder.StoryRecorder p0, android
     }
 
 
-    public /* synthetic */ void lambda$initViews$10(Integer num) {
+    public /* synthetic */ void opex_lambda$initViews$10(Integer num) {
         MultipleStoriesSelector multipleStoriesSelector;
         FrameLayout frameLayout = this.videoTimelineContainerView;
         if (frameLayout != null) {
@@ -8062,7 +8062,7 @@ public static void e0(org.telegram.ui.Stories.recorder.StoryRecorder p0, android
     }
 
 
-    public /* synthetic */ void lambda$initViews$13() {
+    public /* synthetic */ void opex_lambda$initViews$13() {
         if (this.currentPage != 1) {
             return;
         }
@@ -8070,7 +8070,7 @@ public static void e0(org.telegram.ui.Stories.recorder.StoryRecorder p0, android
     }
 
 
-    public /* synthetic */ void lambda$processDone$44(StoryPrivacyBottomSheet.StoryPrivacy storyPrivacy) {
+    public /* synthetic */ void opex_lambda$processDone$44(StoryPrivacyBottomSheet.StoryPrivacy storyPrivacy) {
         StoryEntry storyEntry = this.outputEntry;
         if (storyEntry != null) {
             storyEntry.privacy = storyPrivacy;
@@ -8088,7 +8088,7 @@ public static void e0(org.telegram.ui.Stories.recorder.StoryRecorder p0, android
     }
 
 
-    public /* synthetic */ void lambda$initViews$29(CollageLayout collageLayout) {
+    public /* synthetic */ void opex_lambda$initViews$29(CollageLayout collageLayout) {
         CollageLayoutView2 collageLayoutView2 = this.collageLayoutView;
         this.lastCollageLayout = collageLayout;
         collageLayoutView2.setLayout(collageLayout, true);
@@ -8108,17 +8108,17 @@ public static void e0(org.telegram.ui.Stories.recorder.StoryRecorder p0, android
     }
 
 
-    public /* synthetic */ void lambda$onNavigateStart$78() {
+    public /* synthetic */ void opex_lambda$onNavigateStart$78() {
         this.collageLayoutView.setCameraThumb(getCameraThumb());
     }
 
 
-    public /* synthetic */ void lambda$onResumeInternal$108() {
+    public /* synthetic */ void opex_lambda$onResumeInternal$108() {
         requestCameraPermission(false);
     }
 
 
-    public /* synthetic */ void lambda$initViews$40(Bitmap bitmap) {
+    public /* synthetic */ void opex_lambda$initViews$40(Bitmap bitmap) {
         StoryEntry storyEntry = this.outputEntry;
         if (storyEntry != null) {
             AndroidUtilities.recycleBitmap(storyEntry.coverBitmap);
@@ -8132,35 +8132,35 @@ public static void e0(org.telegram.ui.Stories.recorder.StoryRecorder p0, android
     }
 
 
-    public /* synthetic */ void lambda$initViews$18(Runnable runnable) {
+    public /* synthetic */ void opex_lambda$initViews$18(Runnable runnable) {
         applyPaint();
         applyPaintMessage();
         applyFilter(runnable);
     }
 
 
-    public /* synthetic */ void lambda$startLive$53(TLRPC.InputPeer inputPeer) {
+    public /* synthetic */ void opex_lambda$startLive$53(TLRPC.InputPeer inputPeer) {
         SelectPeerView selectPeerView = this.livePeerView;
         this.livePeer = inputPeer;
         selectPeerView.set(inputPeer);
     }
 
 
-    public /* synthetic */ void lambda$initViews$22(Float f) {
+    public /* synthetic */ void opex_lambda$initViews$22(Float f) {
         this.flashViews.setWarmth(f.floatValue());
     }
 
 
-    public /* synthetic */ void lambda$processDone$50() {
+    public /* synthetic */ void opex_lambda$processDone$50() {
         StoryPrivacyBottomSheet storyPrivacyBottomSheet = this.privacySheet;
         if (storyPrivacyBottomSheet != null) {
-            storyPrivacyBottomSheet.lambda$new$0();
+            storyPrivacyBottomSheet.opex_lambda$new$0();
         }
         navigateTo(2, true);
     }
 
 
-    public /* synthetic */ void lambda$destroyCameraView$105() {
+    public /* synthetic */ void opex_lambda$destroyCameraView$105() {
         this.collageLayoutView.setCameraThumb(getCameraThumb());
         DualCameraView dualCameraView = this.cameraView;
         if (dualCameraView != null) {
@@ -8175,7 +8175,7 @@ public static void e0(org.telegram.ui.Stories.recorder.StoryRecorder p0, android
     }
 
 
-    public /* synthetic */ void lambda$createCameraView$101(QRScanner.Detected detected) {
+    public /* synthetic */ void opex_lambda$createCameraView$101(QRScanner.Detected detected) {
         if (this.qrScanner != null) {
             this.qrLinkView.setLink(detected == null ? null : detected.link);
             CollageLayoutView2 collageLayoutView2 = this.collageLayoutView;
@@ -8186,7 +8186,7 @@ public static void e0(org.telegram.ui.Stories.recorder.StoryRecorder p0, android
     }
 
 
-    public /* synthetic */ void lambda$initViews$14() {
+    public /* synthetic */ void opex_lambda$initViews$14() {
         MultipleStoriesSelector multipleStoriesSelector = this.storiesSelector;
         if (multipleStoriesSelector != null) {
             int i = -(AndroidUtilities.dp(24.0f) + this.captionEdit.getEditTextHeight());
@@ -8195,12 +8195,12 @@ public static void e0(org.telegram.ui.Stories.recorder.StoryRecorder p0, android
     }
 
 
-    public /* synthetic */ void lambda$createPhotoPaintView$86() {
+    public /* synthetic */ void opex_lambda$createPhotoPaintView$86() {
         switchToEditMode(-1, true);
     }
 
 
-    public /* synthetic */ void lambda$initViews$8() {
+    public /* synthetic */ void opex_lambda$initViews$8() {
         if (this.currentEditMode == -1 && this.currentPage == 1) {
             CaptionStory captionStory = this.captionEdit;
             if (captionStory.keyboardShown) {
@@ -8219,7 +8219,7 @@ public static void e0(org.telegram.ui.Stories.recorder.StoryRecorder p0, android
     }
 
 
-    public /* synthetic */ void lambda$processDone$46(HashSet hashSet) {
+    public /* synthetic */ void opex_lambda$processDone$46(HashSet hashSet) {
         StoryEntry storyEntry = this.outputEntry;
         if (storyEntry != null) {
             storyEntry.albums = hashSet;
@@ -8237,7 +8237,7 @@ public static void e0(org.telegram.ui.Stories.recorder.StoryRecorder p0, android
     }
 
 
-    public /* synthetic */ void lambda$initViews$41() {
+    public /* synthetic */ void opex_lambda$initViews$41() {
         PreviewView previewView;
         if (!this.outputEntry.isEditingCover && this.privacySheet != null && (previewView = this.previewView) != null) {
             previewView.getCoverBitmap(new j86(this, (byte) 2), previewView, this.paintViewRenderView, this.paintViewEntitiesView);
@@ -8246,30 +8246,30 @@ public static void e0(org.telegram.ui.Stories.recorder.StoryRecorder p0, android
     }
 
 
-    public /* synthetic */ void lambda$showZoomControls$68() {
+    public /* synthetic */ void opex_lambda$showZoomControls$68() {
         showZoomControls(false, true);
         this.zoomControlHideRunnable = null;
     }
 
 
-    public /* synthetic */ void lambda$initViews$35(Utilities.Callback callback) {
+    public /* synthetic */ void opex_lambda$initViews$35(Utilities.Callback callback) {
         this.fastClose = true;
         close(true);
         AndroidUtilities.runOnUIThread(new dz(callback, (byte) 29), 210L);
     }
 
 
-    public /* synthetic */ void lambda$initViews$6() {
+    public /* synthetic */ void opex_lambda$initViews$6() {
         updateActionBarButtons(true);
     }
 
 
-    public /* synthetic */ void lambda$destroyCameraView$106() {
+    public /* synthetic */ void opex_lambda$destroyCameraView$106() {
         this.collageLayoutView.setCameraThumb(getCameraThumb());
     }
 
 
-    public /* synthetic */ void lambda$toggleTheme$118() {
+    public /* synthetic */ void opex_lambda$toggleTheme$118() {
         StoryEntry storyEntry = this.outputEntry;
         if (storyEntry == null) {
             return;
@@ -8292,23 +8292,23 @@ public static void e0(org.telegram.ui.Stories.recorder.StoryRecorder p0, android
     }
 
 
-    public /* synthetic */ void lambda$uploadInternal$62() {
+    public /* synthetic */ void opex_lambda$uploadInternal$62() {
         close(true);
     }
 
 
-    public /* synthetic */ void lambda$onNavigateStart$79() {
+    public /* synthetic */ void opex_lambda$onNavigateStart$79() {
         BulletinFactory.of(this.windowView, this.resourcesProvider).createSimpleBulletin(R.raw.voip_invite, premiumText(LocaleController.getString(R.string.StoryPremiumFormatting))).show(true);
     }
 
 
-    public /* synthetic */ void lambda$createGalleryListView$72() {
-        lambda$animateGalleryListView$75(false);
+    public /* synthetic */ void opex_lambda$createGalleryListView$72() {
+        opex_lambda$animateGalleryListView$75(false);
         this.lastGallerySelectedAlbum = null;
     }
 
 
-    public /* synthetic */ void lambda$initViews$12(Boolean bool) {
+    public /* synthetic */ void opex_lambda$initViews$12(Boolean bool) {
         TimelineView timelineView;
         if (bool.booleanValue() && (timelineView = this.timelineView) != null) {
             timelineView.onBackPressed();
@@ -8324,7 +8324,7 @@ public static void e0(org.telegram.ui.Stories.recorder.StoryRecorder p0, android
     }
 
 
-    public /* synthetic */ void lambda$initViews$11(Integer num) {
+    public /* synthetic */ void opex_lambda$initViews$11(Integer num) {
         StoryEntry storyEntry = this.outputEntry;
         if (storyEntry != null) {
             storyEntry.period = num.intValue();
@@ -8333,12 +8333,12 @@ public static void e0(org.telegram.ui.Stories.recorder.StoryRecorder p0, android
     }
 
 
-    public /* synthetic */ void lambda$initViews$23(Float f) {
+    public /* synthetic */ void opex_lambda$initViews$23(Float f) {
         this.flashViews.setIntensity(f.floatValue());
     }
 
 
-    public /* synthetic */ void lambda$initViews$37(Float f) {
+    public /* synthetic */ void opex_lambda$initViews$37(Float f) {
         this.recordControl.startAsVideoT(f.floatValue());
         this.recordControl.setVisibility(f.floatValue() <= -1.0f ? 8 : 0);
         this.recordControl.setAlpha(Utilities.clamp01(f.floatValue() + 1.0f));
@@ -8348,12 +8348,12 @@ public static void e0(org.telegram.ui.Stories.recorder.StoryRecorder p0, android
         this.startLiveButton.setScaleY(AndroidUtilities.lerp(0.8f, 1.0f, AndroidUtilities.ilerp(f.floatValue(), 0.0f, -1.0f)));
         this.startLiveButton.setTranslationY(AndroidUtilities.lerp(AndroidUtilities.dp(12.0f), 0, AndroidUtilities.ilerp(f.floatValue(), 0.0f, -1.0f)));
         if (f.floatValue() < 0.0f) {
-            lambda$animateGalleryListView$75(false);
+            opex_lambda$animateGalleryListView$75(false);
         }
     }
 
 
-    public /* synthetic */ void lambda$initViews$43(Integer num) {
+    public /* synthetic */ void opex_lambda$initViews$43(Integer num) {
         if (this.outputEntry == null || this.captionEdit.isRecording()) {
             return;
         }
@@ -8400,7 +8400,7 @@ public static void e0(org.telegram.ui.Stories.recorder.StoryRecorder p0, android
     }
 
 
-    public /* synthetic */ void lambda$getThanosEffect$115() {
+    public /* synthetic */ void opex_lambda$getThanosEffect$115() {
         ThanosEffect thanosEffect = this.thanosEffect;
         if (thanosEffect != null) {
             this.thanosEffect = null;
@@ -8409,7 +8409,7 @@ public static void e0(org.telegram.ui.Stories.recorder.StoryRecorder p0, android
     }
 
 
-    public /* synthetic */ void lambda$initViews$36(Integer num) {
+    public /* synthetic */ void opex_lambda$initViews$36(Integer num) {
         if (this.takingPhoto || this.takingVideo) {
             return;
         }
@@ -8449,7 +8449,7 @@ public static void e0(org.telegram.ui.Stories.recorder.StoryRecorder p0, android
     }
 
 
-    public /* synthetic */ void lambda$processDone$49(Bitmap bitmap) {
+    public /* synthetic */ void opex_lambda$processDone$49(Bitmap bitmap) {
         StoryEntry storyEntry = this.outputEntry;
         if (storyEntry != null) {
             Bitmap bitmap2 = storyEntry.coverBitmap;
@@ -8466,20 +8466,20 @@ public static void e0(org.telegram.ui.Stories.recorder.StoryRecorder p0, android
     }
 
 
-    public /* synthetic */ void lambda$showZoomControls$67() {
+    public /* synthetic */ void opex_lambda$showZoomControls$67() {
         showZoomControls(false, true);
         this.zoomControlHideRunnable = null;
     }
 
 
-    public /* synthetic */ void lambda$initViews$24() {
+    public /* synthetic */ void opex_lambda$initViews$24() {
         saveFrontFaceFlashMode();
         this.flashViews.previewEnd();
         this.flashButton.setSelected(false);
     }
 
 
-    public /* synthetic */ void lambda$initViews$33() {
+    public /* synthetic */ void opex_lambda$initViews$33() {
         CollageLayoutView2 collageLayoutView2 = this.collageLayoutView;
         if (collageLayoutView2 != null) {
             collageLayoutView2.qrDrawer.setQrDetected(this.qrLinkView.isResolved() ? this.qrScanner.getDetected() : null);
@@ -8487,24 +8487,24 @@ public static void e0(org.telegram.ui.Stories.recorder.StoryRecorder p0, android
     }
 
 
-    public /* synthetic */ void lambda$initViews$9() {
+    public /* synthetic */ void opex_lambda$initViews$9() {
         this.videoError = true;
         this.previewButtons.setShareEnabled(false);
         this.downloadButton.showFailedVideo();
     }
 
 
-    public /* synthetic */ void lambda$startLive$52(StoryPrivacyBottomSheet.StoryPrivacy storyPrivacy) {
+    public /* synthetic */ void opex_lambda$startLive$52(StoryPrivacyBottomSheet.StoryPrivacy storyPrivacy) {
         this.livePrivacy = storyPrivacy;
     }
 
 
-    public /* synthetic */ void lambda$createPhotoPaintView$87() {
+    public /* synthetic */ void opex_lambda$createPhotoPaintView$87() {
         switchToEditMode(-1, true);
     }
 
 
-    public /* synthetic */ void lambda$processDone$45(TLRPC.InputPeer inputPeer) {
+    public /* synthetic */ void opex_lambda$processDone$45(TLRPC.InputPeer inputPeer) {
         StoryEntry storyEntry = this.outputEntry;
         if (storyEntry != null) {
             if (inputPeer == null) {
@@ -8525,14 +8525,14 @@ public static void e0(org.telegram.ui.Stories.recorder.StoryRecorder p0, android
     }
 
 
-    public /* synthetic */ void lambda$initViews$16(TLRPC.InputPeer inputPeer) {
+    public /* synthetic */ void opex_lambda$initViews$16(TLRPC.InputPeer inputPeer) {
         SelectPeerView selectPeerView = this.livePeerView;
         this.livePeer = inputPeer;
         selectPeerView.set(inputPeer);
     }
 
 
-    public /* synthetic */ void lambda$onCloseDone$4() {
+    public /* synthetic */ void opex_lambda$onCloseDone$4() {
         WindowView windowView;
         if (this.windowManager == null || (windowView = this.windowView) == null || windowView.getParent() == null) {
             return;
@@ -8550,25 +8550,25 @@ public static boolean a1(View view, android.view.MotionEvent motionEvent) {
         return true;
     }
 
-    public void lambda$animateGalleryListView$75(boolean open) {
+    public void opex_lambda$animateGalleryListView$75(boolean open) {
         animateGalleryListView(open);
     }
 
 
 public static void U(org.telegram.ui.Stories.recorder.StoryRecorder p0, android.graphics.Bitmap p1, java.lang.Runnable p2) {
-        p0.lambda$saveLastCameraBitmap$102(p1, p2);
+        p0.opex_lambda$saveLastCameraBitmap$102(p1, p2);
     }
 
 
 public static void N(org.telegram.ui.Stories.recorder.StoryRecorder p0, org.telegram.ui.Stories.recorder.StoryEntry p1, java.io.File p2) {
-        p0.lambda$prepareThumb$64(p1, p2);
+        p0.opex_lambda$prepareThumb$64(p1, p2);
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$prepareThumb$64(StoryEntry storyEntry, File file) {
+    public /* synthetic */ void opex_lambda$prepareThumb$64(StoryEntry storyEntry, File file) {
         storyEntry.draftThumbFile = file;
         MultipleStoriesSelector multipleStoriesSelector = this.storiesSelector;
         if (multipleStoriesSelector != null) {
@@ -8580,7 +8580,7 @@ public static void N(org.telegram.ui.Stories.recorder.StoryRecorder p0, org.tele
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$saveLastCameraBitmap$102(Bitmap bitmap, Runnable runnable) {
+    public /* synthetic */ void opex_lambda$saveLastCameraBitmap$102(Bitmap bitmap, Runnable runnable) {
         if (bitmap != null) {
             try {
                 Bitmap createBitmap = Bitmap.createBitmap(bitmap, 0, 0, bitmap.getWidth(), bitmap.getHeight(), this.cameraView.getMatrix(), true);

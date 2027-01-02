@@ -133,6 +133,7 @@ public final /* synthetic */ class sp4 implements Runnable {
                             message = null;
                             document = null;
                             str = null;
+                            break;
                         }
                     }
                     i = 0;
@@ -151,11 +152,13 @@ public final /* synthetic */ class sp4 implements Runnable {
                                 int i8 = i6 < f2.length ? f2[i6] : 0;
                                 if (i7 != i8) {
                                     compare = i7 < i8 ? -1 : 1;
+                                    break;
                                 } else {
                                     i6++;
                                 }
                             } else {
                                 compare = Integer.compare(up4.j(str), up4.j(str2));
+                                break;
                             }
                         }
                         if (compare == 0) {

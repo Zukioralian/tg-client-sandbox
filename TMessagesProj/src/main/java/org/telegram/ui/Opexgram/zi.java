@@ -33,60 +33,60 @@ public final /* synthetic */ class zi implements View.OnLongClickListener {
 
     @Override // android.view.View.OnLongClickListener
     public final boolean onLongClick(View view) {
-        boolean lambda$setParentActivity$32;
-        boolean lambda$new$1;
-        boolean lambda$createPlaybackSpeedButton$13;
-        boolean lambda$onAddButtonPressed$36;
-        boolean lambda$onAddButtonPressed$45;
-        boolean lambda$new$3;
-        boolean lambda$createView$8;
-        boolean lambda$createView$9;
-        boolean lambda$setParentActivity$67;
-        boolean lambda$createView$41;
-        boolean lambda$new$12;
+        boolean opex_lambda$setParentActivity$32;
+        boolean opex_lambda$new$1;
+        boolean opex_lambda$createPlaybackSpeedButton$13;
+        boolean opex_lambda$onAddButtonPressed$36;
+        boolean opex_lambda$onAddButtonPressed$45;
+        boolean opex_lambda$new$3;
+        boolean opex_lambda$createView$8;
+        boolean opex_lambda$createView$9;
+        boolean opex_lambda$setParentActivity$67;
+        boolean opex_lambda$createView$41;
+        boolean opex_lambda$new$12;
         boolean onSendLongClick;
         boolean onSendLongClick2;
-        boolean lambda$new$2;
-        boolean lambda$new$19;
-        boolean lambda$new$13;
-        boolean lambda$initViews$25;
-        boolean lambda$show$8;
+        boolean opex_lambda$new$2;
+        boolean opex_lambda$new$19;
+        boolean opex_lambda$new$13;
+        boolean opex_lambda$initViews$25;
+        boolean opex_lambda$show$8;
         byte b = this.a;
         Object obj = this.b;
         switch (b) {
             case 0:
-                lambda$setParentActivity$32 = ((ArticleViewer) obj).lambda$setParentActivity$32(view);
-                return lambda$setParentActivity$32;
+                opex_lambda$setParentActivity$32 = ((ArticleViewer) obj).opex_lambda$setParentActivity$32(view);
+                return opex_lambda$setParentActivity$32;
             case 1:
-                lambda$new$1 = ((CropRotationWheel) obj).lambda$new$1(view);
-                return lambda$new$1;
+                opex_lambda$new$1 = ((CropRotationWheel) obj).opex_lambda$new$1(view);
+                return opex_lambda$new$1;
             case 2:
-                lambda$createPlaybackSpeedButton$13 = ((FragmentContextView) obj).lambda$createPlaybackSpeedButton$13(view);
-                return lambda$createPlaybackSpeedButton$13;
+                opex_lambda$createPlaybackSpeedButton$13 = ((FragmentContextView) obj).opex_lambda$createPlaybackSpeedButton$13(view);
+                return opex_lambda$createPlaybackSpeedButton$13;
             case 3:
-                lambda$onAddButtonPressed$36 = ((LPhotoPaintView) obj).lambda$onAddButtonPressed$36(view);
-                return lambda$onAddButtonPressed$36;
+                opex_lambda$onAddButtonPressed$36 = ((LPhotoPaintView) obj).opex_lambda$onAddButtonPressed$36(view);
+                return opex_lambda$onAddButtonPressed$36;
             case 4:
-                lambda$onAddButtonPressed$45 = ((PaintView) obj).lambda$onAddButtonPressed$45(view);
-                return lambda$onAddButtonPressed$45;
+                opex_lambda$onAddButtonPressed$45 = ((PaintView) obj).opex_lambda$onAddButtonPressed$45(view);
+                return opex_lambda$onAddButtonPressed$45;
             case 5:
-                lambda$new$3 = ((PasscodeView) obj).lambda$new$3(view);
-                return lambda$new$3;
+                opex_lambda$new$3 = ((PasscodeView) obj).opex_lambda$new$3(view);
+                return opex_lambda$new$3;
             case 6:
-                lambda$createView$8 = ((PhotoAlbumPickerActivity) obj).lambda$createView$8(view);
-                return lambda$createView$8;
+                opex_lambda$createView$8 = ((PhotoAlbumPickerActivity) obj).opex_lambda$createView$8(view);
+                return opex_lambda$createView$8;
             case 7:
-                lambda$createView$9 = ((PhotoPickerActivity) obj).lambda$createView$9(view);
-                return lambda$createView$9;
+                opex_lambda$createView$9 = ((PhotoPickerActivity) obj).opex_lambda$createView$9(view);
+                return opex_lambda$createView$9;
             case 8:
-                lambda$setParentActivity$67 = ((PhotoViewer) obj).lambda$setParentActivity$67(view);
-                return lambda$setParentActivity$67;
+                opex_lambda$setParentActivity$67 = ((PhotoViewer) obj).opex_lambda$setParentActivity$67(view);
+                return opex_lambda$setParentActivity$67;
             case 9:
-                lambda$createView$41 = ((ProfileActivity) obj).lambda$createView$41(view);
-                return lambda$createView$41;
+                opex_lambda$createView$41 = ((ProfileActivity) obj).opex_lambda$createView$41(view);
+                return opex_lambda$createView$41;
             case 10:
-                lambda$new$12 = ((RichEditText) obj).lambda$new$1(view);
-                return lambda$new$12;
+                opex_lambda$new$12 = ((RichEditText) obj).opex_lambda$new$1(view);
+                return opex_lambda$new$12;
             case 11:
                 onSendLongClick = ((RichEditor) obj).onSendLongClick(view);
                 return onSendLongClick;
@@ -94,20 +94,20 @@ public final /* synthetic */ class zi implements View.OnLongClickListener {
                 onSendLongClick2 = ((RichEditorToolbar.Delegate) obj).onSendLongClick(view);
                 return onSendLongClick2;
             case 13:
-                lambda$new$2 = ((SelectAnimatedEmojiDialog) obj).lambda$new$2(view);
-                return lambda$new$2;
+                opex_lambda$new$2 = ((SelectAnimatedEmojiDialog) obj).opex_lambda$new$2(view);
+                return opex_lambda$new$2;
             case 14:
-                lambda$new$19 = ((ShareAlert) obj).lambda$new$19(view);
-                return lambda$new$19;
+                opex_lambda$new$19 = ((ShareAlert) obj).opex_lambda$new$19(view);
+                return opex_lambda$new$19;
             case 15:
-                lambda$new$13 = ((SharedPhotoVideoCell) obj).lambda$new$1(view);
-                return lambda$new$13;
+                opex_lambda$new$13 = ((SharedPhotoVideoCell) obj).opex_lambda$new$1(view);
+                return opex_lambda$new$13;
             case 16:
-                lambda$initViews$25 = ((StoryRecorder) obj).lambda$initViews$25(view);
-                return lambda$initViews$25;
+                opex_lambda$initViews$25 = ((StoryRecorder) obj).opex_lambda$initViews$25(view);
+                return opex_lambda$initViews$25;
             default:
-                lambda$show$8 = VideoAds.lambda$show$8((TLRPC.TL_sponsoredMessage) obj, view);
-                return lambda$show$8;
+                opex_lambda$show$8 = VideoAds.opex_lambda$show$8((TLRPC.TL_sponsoredMessage) obj, view);
+                return opex_lambda$show$8;
         }
     }
 }

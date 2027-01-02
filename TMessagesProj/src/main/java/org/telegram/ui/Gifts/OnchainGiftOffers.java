@@ -763,21 +763,21 @@ public class OnchainGiftOffers {
 
 
 public static void v() {
-        org.telegram.ui.Gifts.OnchainGiftOffers.lambda$showSaleConfirm$17();
+        org.telegram.ui.Gifts.OnchainGiftOffers.opex_lambda$showSaleConfirm$17();
     }
 
 
-    public static /* synthetic */ void lambda$showSaleConfirm$17() {
+    public static /* synthetic */ void opex_lambda$showSaleConfirm$17() {
         globalBulletins().createErrorBulletin(LocaleController.getString(R.string.GiftOnchainOfferStatusExpired)).ignoreDetach().show();
     }
 
 
 public static void u(java.lang.Runnable p0) {
-        org.telegram.ui.Gifts.OnchainGiftOffers.lambda$showOfferConfirm$6(p0);
+        org.telegram.ui.Gifts.OnchainGiftOffers.opex_lambda$showOfferConfirm$6(p0);
     }
 
 
-    public static /* synthetic */ void lambda$showOfferConfirm$6(Runnable runnable) {
+    public static /* synthetic */ void opex_lambda$showOfferConfirm$6(Runnable runnable) {
         if (runnable != null) {
             runnable.run();
         }
@@ -785,11 +785,11 @@ public static void u(java.lang.Runnable p0) {
 
 
 public static void l(boolean[] p0, org.telegram.messenger.browser.Browser.Progress p1, org.telegram.ui.ActionBar.AlertDialog p2) {
-        org.telegram.ui.Gifts.OnchainGiftOffers.lambda$showWithdrawAlert$10(p0, p1, p2);
+        org.telegram.ui.Gifts.OnchainGiftOffers.opex_lambda$showWithdrawAlert$10(p0, p1, p2);
     }
 
 
-    public static /* synthetic */ void lambda$showWithdrawAlert$10(boolean[] zArr, Browser.Progress progress, AlertDialog alertDialog) {
+    public static /* synthetic */ void opex_lambda$showWithdrawAlert$10(boolean[] zArr, Browser.Progress progress, AlertDialog alertDialog) {
         if (zArr[0]) {
             return;
         }
@@ -800,11 +800,11 @@ public static void l(boolean[] p0, org.telegram.messenger.browser.Browser.Progre
 
 
 public static void i(long p0, org.telegram.ui.Opexgram.b04 p1) {
-        org.telegram.ui.Gifts.OnchainGiftOffers.lambda$showWithdrawAlert$13(p0, p1);
+        org.telegram.ui.Gifts.OnchainGiftOffers.opex_lambda$showWithdrawAlert$13(p0, p1);
     }
 
 
-    public static /* synthetic */ void lambda$showWithdrawAlert$13(long j, Runnable runnable) {
+    public static /* synthetic */ void opex_lambda$showWithdrawAlert$13(long j, Runnable runnable) {
         holdSent(j, 60000L);
         runnable.run();
         globalBulletins().createSimpleBulletin(R.raw.contact_check, LocaleController.getString(R.string.GiftOnchainOfferWithdrawSent)).ignoreDetach().show();

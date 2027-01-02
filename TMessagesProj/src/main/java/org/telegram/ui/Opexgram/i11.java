@@ -18,13 +18,13 @@ public final /* synthetic */ class i11 implements RequestDelegate {
         ContactsController contactsController = this.b;
         switch (b) {
             case 0:
-                contactsController.lambda$checkInviteText$3(tLObject, tL_error);
+                contactsController.opex_lambda$checkInviteText$3(tLObject, tL_error);
                 break;
             case 1:
-                contactsController.lambda$loadPrivacySettings$64(tLObject, tL_error);
+                contactsController.opex_lambda$loadPrivacySettings$64(tLObject, tL_error);
                 break;
             default:
-                contactsController.lambda$loadGlobalPrivacySetting$62(tLObject, tL_error);
+                contactsController.opex_lambda$loadGlobalPrivacySetting$62(tLObject, tL_error);
                 break;
         }
     }

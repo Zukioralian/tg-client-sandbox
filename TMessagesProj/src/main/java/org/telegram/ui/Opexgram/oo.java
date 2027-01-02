@@ -53,7 +53,7 @@ public final /* synthetic */ class oo implements Runnable {
                 ChatNotificationsPopupWrapper.l((ChatNotificationsPopupWrapper) obj2, this.b, this.c, (HashSet) obj);
                 break;
             case 2:
-                ((FileUploadOperation) obj2).lambda$checkNewDataAvailable$4((Float) obj, this.b, this.c);
+                ((FileUploadOperation) obj2).opex_lambda$checkNewDataAvailable$4((Float) obj, this.b, this.c);
                 break;
             case 3:
                 GroupCallMessagesController.d((GroupCallMessagesController) obj2, this.b, this.c, (byte[]) obj);
@@ -65,22 +65,22 @@ public final /* synthetic */ class oo implements Runnable {
                 LiveCommentsView.o((LiveCommentsView) obj2, this.b, (TLRPC.TL_textWithEntities) obj, this.c);
                 break;
             case 6:
-                ((MediaDataController) obj2).lambda$saveDraftReplyMessage$194(this.b, this.c, (TLRPC.Message) obj);
+                ((MediaDataController) obj2).opex_lambda$saveDraftReplyMessage$194(this.b, this.c, (TLRPC.Message) obj);
                 break;
             case 7:
-                ((MediaDataController) obj2).lambda$loadPinnedMessages$163(this.b, this.c, (ArrayList) obj);
+                ((MediaDataController) obj2).opex_lambda$loadPinnedMessages$163(this.b, this.c, (ArrayList) obj);
                 break;
             case 8:
-                ((MessagesStorage) obj2).lambda$loadPendingTasks$35(this.b, this.c, (TLRPC.TL_messages_deleteScheduledMessages) obj);
+                ((MessagesStorage) obj2).opex_lambda$loadPendingTasks$35(this.b, this.c, (TLRPC.TL_messages_deleteScheduledMessages) obj);
                 break;
             case 9:
-                ((MessagesStorage) obj2).lambda$loadPendingTasks$27(this.b, (TLRPC.InputPeer) obj, this.c);
+                ((MessagesStorage) obj2).opex_lambda$loadPendingTasks$27(this.b, (TLRPC.InputPeer) obj, this.c);
                 break;
             case 10:
-                ((MessagesStorage) obj2).lambda$getUnreadMention$177(this.b, this.c, (MessagesStorage.IntCallback) obj);
+                ((MessagesStorage) obj2).opex_lambda$getUnreadMention$177(this.b, this.c, (MessagesStorage.IntCallback) obj);
                 break;
             case 11:
-                ((NotificationsSettingsFacade) obj2).lambda$applyDialogNotificationsSettings$1(this.b, this.c, (TLRPC.PeerNotifySettings) obj);
+                ((NotificationsSettingsFacade) obj2).opex_lambda$applyDialogNotificationsSettings$1(this.b, this.c, (TLRPC.PeerNotifySettings) obj);
                 break;
             case 12:
                 xa4 xa4Var = (xa4) obj2;
@@ -89,7 +89,7 @@ public final /* synthetic */ class oo implements Runnable {
                 AndroidUtilities.runOnUIThread(new wb(b2 != null && b2.b / 100 == 2, xa4Var, ib4Var, this.c, b2));
                 break;
             case 13:
-                ((SecretChatHelper) obj2).lambda$resendMessages$15(this.b, (TLRPC.EncryptedChat) obj, this.c);
+                ((SecretChatHelper) obj2).opex_lambda$resendMessages$15(this.b, (TLRPC.EncryptedChat) obj, this.c);
                 break;
             case Maneuver.TYPE_ON_RAMP_SLIGHT_RIGHT /* 14 */:
                 StarGiftSheet.M4((StarGiftSheet) obj2, this.b, this.c, (Utilities.Callback) obj);

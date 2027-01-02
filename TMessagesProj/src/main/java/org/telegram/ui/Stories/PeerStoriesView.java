@@ -5826,7 +5826,7 @@ public class PeerStoriesView extends SizeNotifierFrameLayout implements Notifica
                 subtitleView[0].setAlpha(0f);
                 subtitleView[0].setTranslationY(-AndroidUtilities.dp(4));
                 subtitleAnimator = ValueAnimator.ofFloat(0, 1);
-                subtitleAnimator.addUpdateListener(this::lambda$setSubtitle$0);
+                subtitleAnimator.addUpdateListener(this::opex_lambda$setSubtitle$0);
                 subtitleAnimator.addListener(new AnimatorListenerAdapter() {
                     @Override
                     public void onAnimationEnd(Animator animation) {
@@ -5848,10 +5848,10 @@ public class PeerStoriesView extends SizeNotifierFrameLayout implements Notifica
         }
 
         public static void a(PeerHeaderView view, ValueAnimator animation) {
-            view.lambda$setSubtitle$0(animation);
+            view.opex_lambda$setSubtitle$0(animation);
         }
 
-        private void lambda$setSubtitle$0(ValueAnimator animation) {
+        private void opex_lambda$setSubtitle$0(ValueAnimator animation) {
             float t = (float) animation.getAnimatedValue();
             subtitleView[0].setAlpha(t);
             subtitleView[0].setTranslationY((1f - t) * -AndroidUtilities.dp(4));
@@ -7470,7 +7470,7 @@ public class PeerStoriesView extends SizeNotifierFrameLayout implements Notifica
                 builder.setMessage(getString(R.string.DiscardVoiceMessageDescription));
             }
             builder.setPositiveButton(getString(R.string.DiscardVoiceMessageAction),
-                (dialog, which) -> lambda$checkRecordLocked$58(forceCloseOnDiscard, dialog, which));
+                (dialog, which) -> opex_lambda$checkRecordLocked$58(forceCloseOnDiscard, dialog, which));
             builder.setNegativeButton(getString(R.string.Continue), null);
             delegate.showDialog(builder.create());
             return true;
@@ -7553,10 +7553,10 @@ public class PeerStoriesView extends SizeNotifierFrameLayout implements Notifica
     }
 
     public static void s0(PeerStoriesView view, boolean forceCloseOnDiscard, AlertDialog dialog, int which) {
-        view.lambda$checkRecordLocked$58(forceCloseOnDiscard, dialog, which);
+        view.opex_lambda$checkRecordLocked$58(forceCloseOnDiscard, dialog, which);
     }
 
-    private void lambda$checkRecordLocked$58(boolean forceCloseOnDiscard, AlertDialog dialog, int which) {
+    private void opex_lambda$checkRecordLocked$58(boolean forceCloseOnDiscard, AlertDialog dialog, int which) {
         if (chatActivityEnterView != null) {
             if (forceCloseOnDiscard) {
                 storyViewer.close(true);
@@ -7663,7 +7663,7 @@ public class PeerStoriesView extends SizeNotifierFrameLayout implements Notifica
     }
 
 
-        public /* synthetic */ void lambda$openRepostStory$38(Activity activity) {
+        public /* synthetic */ void opex_lambda$openRepostStory$38(Activity activity) {
         StoryViewer.VideoPlayerHolder videoPlayerHolder;
         StoryRecorder storyRecorder = StoryRecorder.getInstance(activity, this.currentAccount);
         VideoPlayerSharedScope videoPlayerSharedScope = this.playerSharedScope;
@@ -7673,7 +7673,7 @@ public class PeerStoriesView extends SizeNotifierFrameLayout implements Notifica
     }
 
 
-        public /* synthetic */ void lambda$showPaidMessageHint$29(HintView2 hintView2) {
+        public /* synthetic */ void opex_lambda$showPaidMessageHint$29(HintView2 hintView2) {
         removeView(hintView2);
         if (this.highlightMessageHintView == hintView2) {
             this.highlightMessageHintView = null;
@@ -7681,7 +7681,7 @@ public class PeerStoriesView extends SizeNotifierFrameLayout implements Notifica
     }
 
 
-    public /* synthetic */ void lambda$new$8(Theme.ResourcesProvider resourcesProvider, StoryViewer storyViewer, Context context, SharedResources sharedResources, View v) {
+    public /* synthetic */ void opex_lambda$new$8(Theme.ResourcesProvider resourcesProvider, StoryViewer storyViewer, Context context, SharedResources sharedResources, View v) {
         delegate.setPopupIsVisible(true);
         editStoryItem = null;
         final boolean[] popupStillVisible = new boolean[] { false };
@@ -8565,7 +8565,7 @@ public class PeerStoriesView extends SizeNotifierFrameLayout implements Notifica
 
 
 public static void o0(java.lang.Runnable p0) {
-        org.telegram.ui.Stories.PeerStoriesView.lambda$openRepostStory$35(p0);
+        org.telegram.ui.Stories.PeerStoriesView.opex_lambda$openRepostStory$35(p0);
     }
 
 
@@ -8597,39 +8597,39 @@ public static void o0(java.lang.Runnable p0) {
         }
     }
 
-    public static /* synthetic */ void lambda$openRepostStory$35(Runnable runnable) {
+    public static /* synthetic */ void opex_lambda$openRepostStory$35(Runnable runnable) {
         AndroidUtilities.cancelRunOnUIThread(runnable);
         AndroidUtilities.runOnUIThread(runnable);
     }
 
 
-    public /* synthetic */ void lambda$editPrivacy$56(Runnable runnable, TL_stories.StoryItem storyItem, StoryPrivacyBottomSheet.StoryPrivacy storyPrivacy, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$editPrivacy$56(Runnable runnable, TL_stories.StoryItem storyItem, StoryPrivacyBottomSheet.StoryPrivacy storyPrivacy, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new o13(this, runnable, tL_error, storyItem, storyPrivacy));
     }
 
 
 public static void L(java.lang.Runnable p0, long p1) {
-        org.telegram.ui.Stories.PeerStoriesView.lambda$openRepostStory$36(p0, p1);
+        org.telegram.ui.Stories.PeerStoriesView.opex_lambda$openRepostStory$36(p0, p1);
     }
 
 
 public static void m0(org.telegram.ui.Stories.PeerStoriesView p0, java.lang.Runnable p1, org.telegram.tgnet.TLRPC.TL_error p2, org.telegram.tgnet.tl.TL_stories.StoryItem p3, org.telegram.ui.Stories.recorder.StoryPrivacyBottomSheet.StoryPrivacy p4) {
-        p0.lambda$editPrivacy$55(p1, p2, p3, p4);
+        p0.opex_lambda$editPrivacy$55(p1, p2, p3, p4);
     }
 
 
 public static void I0(org.telegram.ui.Stories.DialogStoriesCell.StoryCell p0, org.telegram.ui.Stories.DialogStoriesCell p1, java.lang.Long p2, org.telegram.ui.Stories.recorder.StoryRecorder p3, java.lang.Runnable p4) {
-        org.telegram.ui.Stories.PeerStoriesView.lambda$openRepostStory$34(p0, p1, p2, p3, p4);
+        org.telegram.ui.Stories.PeerStoriesView.opex_lambda$openRepostStory$34(p0, p1, p2, p3, p4);
     }
 
 
-    public static /* synthetic */ void lambda$openRepostStory$36(Runnable runnable, long j) {
+    public static /* synthetic */ void opex_lambda$openRepostStory$36(Runnable runnable, long j) {
         AndroidUtilities.cancelRunOnUIThread(runnable);
         AndroidUtilities.runOnUIThread(runnable, Math.max(0L, 32 - (System.currentTimeMillis() - j)));
     }
 
 
-    public /* synthetic */ void lambda$editPrivacy$55(Runnable runnable, TLRPC.TL_error tL_error, TL_stories.StoryItem storyItem, StoryPrivacyBottomSheet.StoryPrivacy storyPrivacy) {
+    public /* synthetic */ void opex_lambda$editPrivacy$55(Runnable runnable, TLRPC.TL_error tL_error, TL_stories.StoryItem storyItem, StoryPrivacyBottomSheet.StoryPrivacy storyPrivacy) {
         if (runnable != null) {
             runnable.run();
         }
@@ -8671,7 +8671,7 @@ public static void I0(org.telegram.ui.Stories.DialogStoriesCell.StoryCell p0, or
     }
 
 
-    public static /* synthetic */ void lambda$openRepostStory$34(DialogStoriesCell.StoryCell storyCell, DialogStoriesCell dialogStoriesCell, Long l, StoryRecorder storyRecorder, Runnable runnable) {
+    public static /* synthetic */ void opex_lambda$openRepostStory$34(DialogStoriesCell.StoryCell storyCell, DialogStoriesCell dialogStoriesCell, Long l, StoryRecorder storyRecorder, Runnable runnable) {
         if (storyCell == null) {
             storyCell = dialogStoriesCell.findStoryCell(l.longValue());
         }
@@ -8681,11 +8681,11 @@ public static void I0(org.telegram.ui.Stories.DialogStoriesCell.StoryCell p0, or
 
 
 public static void M0(org.telegram.ui.Stories.StoryViewer p0, android.view.View p1) {
-        org.telegram.ui.Stories.PeerStoriesView.lambda$new$7(p0, p1);
+        org.telegram.ui.Stories.PeerStoriesView.opex_lambda$new$7(p0, p1);
     }
 
 
-    public static /* synthetic */ void lambda$new$7(StoryViewer storyViewer, View view) {
+    public static /* synthetic */ void opex_lambda$new$7(StoryViewer storyViewer, View view) {
         if (storyViewer != null) {
             storyViewer.switchToPip();
         }
@@ -8693,16 +8693,16 @@ public static void M0(org.telegram.ui.Stories.StoryViewer p0, android.view.View 
 
 
 public static void U(org.telegram.ui.Stories.PeerStoriesView p0, boolean p1, android.view.View p2) {
-        p0.lambda$createQualityItem$14(p1, p2);
+        p0.opex_lambda$createQualityItem$14(p1, p2);
     }
 
 
 public static void b0(org.telegram.ui.Stories.PeerStoriesView p0, boolean p1, android.net.Uri p2) {
-        p0.lambda$saveToGallery$32(p1, p2);
+        p0.opex_lambda$saveToGallery$32(p1, p2);
     }
 
 
-    private void lambda$createQualityItem$14(boolean z, View view) {
+    private void opex_lambda$createQualityItem$14(boolean z, View view) {
         boolean newQualityFull = !z;
         MessagesController.getInstance(this.currentAccount).setStoryQuality(newQualityFull);
         BulletinFactory.of(this.storyContainer, this.resourcesProvider)
@@ -8718,12 +8718,12 @@ public static void b0(org.telegram.ui.Stories.PeerStoriesView p0, boolean p1, an
     }
 
 
-    private void lambda$saveToGallery$32(boolean z, Uri uri) {
+    private void opex_lambda$saveToGallery$32(boolean z, Uri uri) {
         BulletinFactory.createSaveToGalleryBulletin(this.storyContainer, z, this.resourcesProvider).show();
     }
 
 
-    public /* synthetic */ void lambda$openRepostStory$37(StoryRecorder storyRecorder, Long l, Runnable runnable, Boolean bool, Long l2) {
+    public /* synthetic */ void opex_lambda$openRepostStory$37(StoryRecorder storyRecorder, Long l, Runnable runnable, Boolean bool, Long l2) {
         if (bool.booleanValue()) {
             DialogStoriesCell dialogStoriesCell = null;
             DialogStoriesCell.StoryCell storyCell = null;

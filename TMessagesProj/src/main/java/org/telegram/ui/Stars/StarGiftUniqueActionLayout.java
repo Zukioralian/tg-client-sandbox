@@ -701,7 +701,7 @@ public class StarGiftUniqueActionLayout {
     }
 
 
-        public /* synthetic */ void lambda$new$0(int i, float f, float f2, ht1 ht1Var) {
+        public /* synthetic */ void opex_lambda$new$0(int i, float f, float f2, ht1 ht1Var) {
         invalidate();
     }
 }

@@ -58,7 +58,7 @@ public final /* synthetic */ class js4 implements Runnable {
                 PhotoViewer.u2((PhotoViewer) obj2, z, (View) obj);
                 break;
             case 4:
-                ((PhotoViewer) obj2).lambda$detectFaces$111((String) obj, z);
+                ((PhotoViewer) obj2).opex_lambda$detectFaces$111((String) obj, z);
                 break;
             case 5:
                 PostsSearchContainer.g((PostsSearchContainer) obj2, z, (ArrayList) obj);
@@ -76,7 +76,7 @@ public final /* synthetic */ class js4 implements Runnable {
                 RichInlineButtonEditor.l((BaseFragment) obj2, (RichEditorListView.InlineButtonEdit) obj, z);
                 break;
             case 10:
-                ((SearchAdsInfoBottomSheet) obj2).lambda$new$0(z, (Runnable) obj);
+                ((SearchAdsInfoBottomSheet) obj2).opex_lambda$new$0(z, (Runnable) obj);
                 break;
             case 11:
                 SimBindController.a((SimBindController) obj2, z, (Runnable) obj);

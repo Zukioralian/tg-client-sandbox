@@ -205,7 +205,7 @@ public final /* synthetic */ class xx3 implements ImageReceiver.ImageReceiverDel
         Object obj = this.b;
         switch (b) {
             case 0:
-                ((MusicPlayerService) obj).lambda$onCreate$0(imageReceiver, z, z2, z3);
+                ((MusicPlayerService) obj).opex_lambda$onCreate$0(imageReceiver, z, z2, z3);
                 break;
             default:
                 ((e74) obj).run();

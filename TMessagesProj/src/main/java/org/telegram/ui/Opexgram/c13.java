@@ -19,10 +19,10 @@ public final /* synthetic */ class c13 implements AlertDialog.OnButtonClickListe
         LoginActivity loginActivity = this.b;
         switch (b) {
             case 0:
-                loginActivity.lambda$onDoneButtonPressed$13(alertDialog, i);
+                loginActivity.opex_lambda$onDoneButtonPressed$13(alertDialog, i);
                 break;
             default:
-                loginActivity.lambda$resendCodeFromSafetyNet$19(alertDialog, i);
+                loginActivity.opex_lambda$resendCodeFromSafetyNet$19(alertDialog, i);
                 break;
         }
     }

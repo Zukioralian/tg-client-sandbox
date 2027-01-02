@@ -33,6 +33,8 @@ public final class qe implements TypeEvaluator {
                 if (i2 < fArr.length) {
                     at4Var.b[i2] = (at4Var3.b[i2] * f) + ((1.0f - f) * fArr[i2]);
                     i2++;
+                } else {
+                    break;
                 }
             }
             i++;

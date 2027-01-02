@@ -58,6 +58,7 @@ public final class tq6 extends ku {
 
     @Override // s81
     public final long open(y81 y81Var) {
+        try {
         Uri uri = y81Var.a;
         this.c = uri;
         String host = uri.getHost();
@@ -84,10 +85,13 @@ public final class tq6 extends ku {
         } catch (SecurityException e2) {
             throw new sq6(e2, 2006);
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // j81
     public final int read(byte[] bArr, int i, int i2) {
+        try {
         if (i2 == 0) {
             return 0;
         }
@@ -113,5 +117,7 @@ public final class tq6 extends ku {
         System.arraycopy(this.a, length2 - i4, bArr, i, min);
         this.l -= min;
         return min;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 }

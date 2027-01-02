@@ -9,7 +9,7 @@ public final class g83 implements su3 {
     public final int d;
 
     public g83(String str, byte[] bArr, int i, int i2) {
-        boolean z;
+        boolean z = false;
         byte b;
         str.getClass();
         switch (str) {

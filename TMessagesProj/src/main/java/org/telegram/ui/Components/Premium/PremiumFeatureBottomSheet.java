@@ -1001,14 +1001,14 @@ public class PremiumFeatureBottomSheet extends BottomSheet implements Notificati
 
 
 public static void k0(org.telegram.ui.Components.Premium.PremiumFeatureBottomSheet p0, org.telegram.ui.ActionBar.BaseFragment p1, boolean p2, org.telegram.ui.PremiumPreviewFragment.PremiumFeatureData p3, android.view.View p4) {
-        p0.lambda$new$1(p1, p2, p3, p4);
+        p0.opex_lambda$new$1(p1, p2, p3, p4);
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$new$1(BaseFragment baseFragment, boolean z, PremiumPreviewFragment.PremiumFeatureData premiumFeatureData, View view) {
+    public /* synthetic */ void opex_lambda$new$1(BaseFragment baseFragment, boolean z, PremiumPreviewFragment.PremiumFeatureData premiumFeatureData, View view) {
         if (baseFragment instanceof ChatActivity) {
             ChatActivity chatActivity = (ChatActivity) baseFragment;
             chatActivity.closeMenu();

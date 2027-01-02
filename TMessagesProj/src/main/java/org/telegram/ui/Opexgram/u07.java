@@ -32,19 +32,19 @@ public final /* synthetic */ class u07 implements View.OnClickListener {
         Object obj2 = this.b;
         switch (b) {
             case 0:
-                WalletActivity.lambda$openCollectibleSheet$57((BottomSheet) obj2, (TL_wallet.nftItem) obj, view);
+                WalletActivity.opex_lambda$openCollectibleSheet$57((BottomSheet) obj2, (TL_wallet.nftItem) obj, view);
                 break;
             case 1:
-                WalletActivity.lambda$createTransactionSheetContent$92((Runnable) obj2, (NewBottomSheet[]) obj, view);
+                WalletActivity.opex_lambda$createTransactionSheetContent$92((Runnable) obj2, (NewBottomSheet[]) obj, view);
                 break;
             case 2:
-                WalletKeysBackupFragment.lambda$onClick$9((CheckBoxCell) obj2, (TextView) obj, view);
+                WalletKeysBackupFragment.opex_lambda$onClick$9((CheckBoxCell) obj2, (TextView) obj, view);
                 break;
             case 3:
-                ((WalletStakeFragment) obj2).lambda$createView$1((Context) obj, view);
+                ((WalletStakeFragment) obj2).opex_lambda$createView$1((Context) obj, view);
                 break;
             default:
-                WearAuthSheet.lambda$show$5((ButtonWithCounterView) obj2, (int[]) obj, view);
+                WearAuthSheet.opex_lambda$show$5((ButtonWithCounterView) obj2, (int[]) obj, view);
                 break;
         }
     }

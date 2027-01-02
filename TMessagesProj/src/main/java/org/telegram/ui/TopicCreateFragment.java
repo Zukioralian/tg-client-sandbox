@@ -632,11 +632,11 @@ public class TopicCreateFragment extends BaseFragment {
 
 
 public static void g(org.telegram.ui.TopicCreateFragment p0) {
-        p0.lambda$selectEmoji$2();
+        p0.opex_lambda$selectEmoji$2();
     }
 
 
-    public /* synthetic */ void lambda$selectEmoji$2() {
+    public /* synthetic */ void opex_lambda$selectEmoji$2() {
         new PremiumFeatureBottomSheet(this, 11, false).show();
     }
 }

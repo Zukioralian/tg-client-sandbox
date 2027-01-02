@@ -317,17 +317,17 @@ public class WalletTonConnectSessionsFragment extends UniversalFragment implemen
 
 
 
-        public static /* synthetic */ void lambda$openSessionSheet$2(ButtonWithCounterView buttonWithCounterView, NewBottomSheet newBottomSheet, Theme.ResourcesProvider resourcesProvider, String str) {
+        public static /* synthetic */ void opex_lambda$openSessionSheet$2(ButtonWithCounterView buttonWithCounterView, NewBottomSheet newBottomSheet, Theme.ResourcesProvider resourcesProvider, String str) {
         buttonWithCounterView.setLoading(false);
         if (str == null) {
-            newBottomSheet.lambda$new$0();
+            newBottomSheet.opex_lambda$new$0();
         } else {
             BulletinFactory.showError(str, newBottomSheet.topBulletinContainer, resourcesProvider);
         }
     }
 
 
-    public static /* synthetic */ void lambda$openSessionSheet$3(ButtonWithCounterView buttonWithCounterView, Utilities.Callback callback, NewBottomSheet newBottomSheet, Theme.ResourcesProvider resourcesProvider, View view) {
+    public static /* synthetic */ void opex_lambda$openSessionSheet$3(ButtonWithCounterView buttonWithCounterView, Utilities.Callback callback, NewBottomSheet newBottomSheet, Theme.ResourcesProvider resourcesProvider, View view) {
         if (buttonWithCounterView.isLoading()) {
             return;
         }

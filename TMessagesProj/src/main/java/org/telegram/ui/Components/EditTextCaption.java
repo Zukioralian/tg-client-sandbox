@@ -1055,14 +1055,14 @@ public class EditTextCaption extends EditTextBoldCursor implements FloatingToolb
 
 
 public static void r(org.telegram.ui.Components.EditTextCaption p0, int p1, int p2, java.lang.Runnable p3, java.lang.String p4) {
-        p0.lambda$makeSelectedUrl$3(p1, p2, p3, p4);
+        p0.opex_lambda$makeSelectedUrl$3(p1, p2, p3, p4);
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$makeSelectedUrl$3(int i, int i2, Runnable runnable, String str) {
+    public /* synthetic */ void opex_lambda$makeSelectedUrl$3(int i, int i2, Runnable runnable, String str) {
         Editable text = getText();
         CharacterStyle[] characterStyleArr = (CharacterStyle[]) text.getSpans(i, i2, CharacterStyle.class);
         if (characterStyleArr != null && characterStyleArr.length > 0) {

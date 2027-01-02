@@ -422,7 +422,7 @@ public class UnconfirmedAuthController {
     }
 
 
-        public /* synthetic */ void lambda$updateList$7(boolean[] zArr, ArrayList arrayList, boolean z, Utilities.Callback callback) {
+        public /* synthetic */ void opex_lambda$updateList$7(boolean[] zArr, ArrayList arrayList, boolean z, Utilities.Callback callback) {
         HashSet hashSet = new HashSet();
         ArrayList arrayList2 = new ArrayList();
         for (int i = 0; i < zArr.length; i++) {
@@ -443,7 +443,7 @@ public class UnconfirmedAuthController {
             }
             if (!hashSet.isEmpty()) {
                 saveCache();
-                NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.unconfirmedAuthUpdate, new Object[0]);
+                NotificationCenter.getInstance(this.currentAccount).opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.unconfirmedAuthUpdate, new Object[0]);
                 scheduleAuthExpireCheck();
             }
         }

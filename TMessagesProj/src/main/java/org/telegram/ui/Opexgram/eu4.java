@@ -104,9 +104,9 @@ public final /* synthetic */ class eu4 implements NativeLifecycleLock.NativePoin
     }
 
     public final Object provide(Object obj) {
-        Integer lambda$new$23;
-        lambda$new$23 = ResaleGiftsFragment.SelectGiftSheet.lambda$new$23((Integer) obj);
-        return lambda$new$23;
+        Integer opex_lambda$new$23;
+        opex_lambda$new$23 = ResaleGiftsFragment.SelectGiftSheet.opex_lambda$new$23((Integer) obj);
+        return opex_lambda$new$23;
     }
 
     public final Object run(Object obj, Object obj2) {

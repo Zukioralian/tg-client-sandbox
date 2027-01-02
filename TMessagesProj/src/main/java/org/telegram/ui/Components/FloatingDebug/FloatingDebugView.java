@@ -668,7 +668,7 @@ public class FloatingDebugView extends FrameLayout implements NotificationCenter
     }
 
 
-        public /* synthetic */ void lambda$new$1(View view, int i) {
+        public /* synthetic */ void opex_lambda$new$1(View view, int i) {
         Runnable runnable = this.debugItems.get(i).action;
         if (runnable != null) {
             runnable.run();
@@ -677,7 +677,7 @@ public class FloatingDebugView extends FrameLayout implements NotificationCenter
     }
 
 
-        public /* synthetic */ void lambda$showFab$9(im1 im1Var, float f, float f2) {
+        public /* synthetic */ void opex_lambda$showFab$9(im1 im1Var, float f, float f2) {
         float f3 = f / 1000.0f;
         this.floatingButtonContainer.setPivotX(AndroidUtilities.dp(28.0f));
         this.floatingButtonContainer.setPivotY(AndroidUtilities.dp(28.0f));

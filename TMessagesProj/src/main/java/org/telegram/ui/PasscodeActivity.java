@@ -1301,14 +1301,14 @@ public class PasscodeActivity extends BaseFragment implements NotificationCenter
     }
 
 
-        public static /* synthetic */ void lambda$createView$5(View view, boolean z, Boolean bool) {
+        public static /* synthetic */ void opex_lambda$createView$5(View view, boolean z, Boolean bool) {
         if (bool.booleanValue()) {
             ((TextCheckCell) view).setChecked(!z);
         }
     }
 
 
-        public /* synthetic */ boolean lambda$createView$11(TextView textView, int i, KeyEvent keyEvent) {
+        public /* synthetic */ boolean opex_lambda$createView$11(TextView textView, int i, KeyEvent keyEvent) {
         int i2 = this.passcodeSetStep;
         if (i2 == 0) {
             processNext();
@@ -1322,7 +1322,7 @@ public class PasscodeActivity extends BaseFragment implements NotificationCenter
     }
 
 
-        public /* synthetic */ void lambda$createView$10(AtomicBoolean atomicBoolean, View view) {
+        public /* synthetic */ void opex_lambda$createView$10(AtomicBoolean atomicBoolean, View view) {
         atomicBoolean.set(!atomicBoolean.get());
         int selectionStart = this.passwordEditText.getSelectionStart();
         int selectionEnd = this.passwordEditText.getSelectionEnd();
@@ -1332,12 +1332,12 @@ public class PasscodeActivity extends BaseFragment implements NotificationCenter
     }
 
 
-        public /* synthetic */ void lambda$createView$9(View view, boolean z) {
+        public /* synthetic */ void opex_lambda$createView$9(View view, boolean z) {
         this.outlinePasswordView.animateSelection(z ? 1.0f : 0.0f);
     }
 
 
-        public /* synthetic */ void lambda$createView$13(View view) {
+        public /* synthetic */ void opex_lambda$createView$13(View view) {
         int i = this.type;
         if (i != 1) {
             if (i == 2) {

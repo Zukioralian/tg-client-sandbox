@@ -66,12 +66,13 @@ public final class ms implements xs1 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final int read(ys1 ys1Var, zy4 zy4Var) {
+        try {
         boolean z;
         int i;
         ft0 ft0Var;
         long j;
         int i2;
-        int i3;
+        int i3 = 0;
         ft0 ft0Var2;
         int i4 = 0;
         if (this.j != -1) {
@@ -269,9 +270,14 @@ public final class ms implements xs1 {
                             while (true) {
                                 if (i3 < length) {
                                     ft0Var2 = ft0VarArr[i3];
-                                    i3 = (ft0Var2.c == o6 || ft0Var2.d == o6) ? 0 : i3 + 1;
+                                    if (ft0Var2.c == o6 || ft0Var2.d == o6) {
+                                        i3 = 0;
+                                        break;
+                                    }
+                                    i3++;
                                 } else {
                                     ft0Var2 = null;
+                                    break;
                                 }
                             }
                             if (ft0Var2 != null) {
@@ -388,7 +394,11 @@ public final class ms implements xs1 {
         this.j = -1L;
         if (!z) {
         }
-    }
+
+        return 0;
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // xs1
     public final void seek(long j, long j2) {
@@ -412,6 +422,7 @@ public final class ms implements xs1 {
 
     @Override // xs1
     public final boolean sniff(ys1 ys1Var) {
+        try {
         sr4 sr4Var = this.a;
         ys1Var.a(0, 12, sr4Var.a);
         sr4Var.N(0);
@@ -422,7 +433,9 @@ public final class ms implements xs1 {
             }
         }
         return false;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // xs1
     public final void release() {

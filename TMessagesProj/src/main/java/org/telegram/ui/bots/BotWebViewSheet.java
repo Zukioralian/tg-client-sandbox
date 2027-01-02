@@ -2916,10 +2916,10 @@ public class BotWebViewSheet extends Dialog implements NotificationCenter.Notifi
     }
 
 public static void O(org.telegram.ui.bots.BotWebViewSheet p0, org.telegram.tgnet.TLRPC.TL_webViewResultUrl p1, org.telegram.tgnet.TLRPC.TL_error p2) {
-        p0.lambda$requestWebView$33(p1, p2);
+        p0.opex_lambda$requestWebView$33(p1, p2);
     }
 
-    public /* synthetic */ void lambda$requestWebView$33(TLRPC.TL_webViewResultUrl tL_webViewResultUrl, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$requestWebView$33(TLRPC.TL_webViewResultUrl tL_webViewResultUrl, TLRPC.TL_error tL_error) {
         WebViewRequestProps webViewRequestProps;
         if (tL_error != null || (webViewRequestProps = this.requestProps) == null) {
             return;
@@ -2928,13 +2928,13 @@ public static void O(org.telegram.ui.bots.BotWebViewSheet p0, org.telegram.tgnet
         loadFromResponse();
     }
 
-        public static /* synthetic */ void lambda$deleteBot$47(int i, long j, TLRPC.TL_attachMenuBot tL_attachMenuBot, Runnable runnable, AlertDialog alertDialog, int i2) {
+        public static /* synthetic */ void opex_lambda$deleteBot$47(int i, long j, TLRPC.TL_attachMenuBot tL_attachMenuBot, Runnable runnable, AlertDialog alertDialog, int i2) {
         TLRPC.TL_messages_toggleBotInAttachMenu tL_messages_toggleBotInAttachMenu = new TLRPC.TL_messages_toggleBotInAttachMenu();
         tL_messages_toggleBotInAttachMenu.bot = MessagesController.getInstance(i).getInputUser(j);
         tL_messages_toggleBotInAttachMenu.enabled = false;
         ConnectionsManager.getInstance(i).sendRequest(tL_messages_toggleBotInAttachMenu, new f30(i, (byte) 0), 66);
         tL_attachMenuBot.show_in_side_menu = false;
-        NotificationCenter.getInstance(i).lambda$postNotificationNameOnUIThread$1(NotificationCenter.attachMenuBotsDidLoad, new Object[0]);
+        NotificationCenter.getInstance(i).opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.attachMenuBotsDidLoad, new Object[0]);
         MediaDataController.getInstance(i).uninstallShortcut(j, MediaDataController.SHORTCUT_TYPE_ATTACHED_BOT);
         if (runnable != null) {
             runnable.run();
@@ -2943,36 +2943,36 @@ public static void O(org.telegram.ui.bots.BotWebViewSheet p0, org.telegram.tgnet
 
 
 public static void R() {
-        org.telegram.ui.bots.BotWebViewSheet.lambda$openOptions$34();
+        org.telegram.ui.bots.BotWebViewSheet.opex_lambda$openOptions$34();
     }
 
 
 public static void f(int p0) {
-        org.telegram.ui.bots.BotWebViewSheet.lambda$deleteBot$45(p0);
+        org.telegram.ui.bots.BotWebViewSheet.opex_lambda$deleteBot$45(p0);
     }
 
 
-    public static /* synthetic */ void lambda$deleteBot$45(int i) {
+    public static /* synthetic */ void opex_lambda$deleteBot$45(int i) {
         MediaDataController.getInstance(i).loadAttachMenuBots(false, true);
     }
 
 
-    public static /* synthetic */ void lambda$deleteBot$46(int i, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public static /* synthetic */ void opex_lambda$deleteBot$46(int i, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new g30(i, (byte) 0));
     }
 
 
 public static void V(org.telegram.ui.bots.BotWebViewSheet p0, boolean p1) {
-        p0.lambda$openOptions$38(p1);
+        p0.opex_lambda$openOptions$38(p1);
     }
 
 
 public static void a(org.telegram.ui.bots.BotWebViewSheet p0, org.telegram.ui.bots.BotDownloads.FileDownload p1, android.view.View p2) {
-        p0.lambda$updateDownloadBulletin$44(p1, p2);
+        p0.opex_lambda$updateDownloadBulletin$44(p1, p2);
     }
 
 
-    public /* synthetic */ void lambda$openOptions$38(boolean z) {
+    public /* synthetic */ void opex_lambda$openOptions$38(boolean z) {
         if (this.webViewContainer.getWebView() != null) {
             this.webViewContainer.getWebView().animate().cancel();
             this.webViewContainer.getWebView().animate().alpha(0.0f).start();
@@ -2988,7 +2988,7 @@ public static void a(org.telegram.ui.bots.BotWebViewSheet p0, org.telegram.ui.bo
     }
 
 
-    public /* synthetic */ void lambda$updateDownloadBulletin$44(BotDownloads.FileDownload fileDownload, View view) {
+    public /* synthetic */ void opex_lambda$updateDownloadBulletin$44(BotDownloads.FileDownload fileDownload, View view) {
         if (fileDownload.isDownloading()) {
             fileDownload.cancel();
         } else {
@@ -3009,6 +3009,6 @@ public static void a(org.telegram.ui.bots.BotWebViewSheet p0, org.telegram.ui.bo
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$openOptions$34() {
+    public static /* synthetic */ void opex_lambda$openOptions$34() {
     }
 }

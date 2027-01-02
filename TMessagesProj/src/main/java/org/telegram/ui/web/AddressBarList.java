@@ -1187,15 +1187,15 @@ public static void g(org.telegram.ui.web.AddressBarList p0, android.view.View p1
 
 
 public static void f(java.lang.String p0, org.telegram.ui.web.AddressBarList p1, boolean p2) {
-        p1.lambda$setInput$5(p0, p2);
+        p1.opex_lambda$setInput$5(p0, p2);
     }
 
 public static void h(java.lang.String p0, org.telegram.ui.web.AddressBarList p1, boolean p2) {
-        p1.lambda$setInput$6(p2, p0);
+        p1.opex_lambda$setInput$6(p2, p0);
     }
 
 
-    public /* synthetic */ void lambda$setInput$5(String str, boolean z) {
+    public /* synthetic */ void opex_lambda$setInput$5(String str, boolean z) {
         this.suggestions.clear();
         this.suggestions.addAll(SearchEngine.getCurrent().extractSuggestions(str));
         this.listView.adapter.update(true);
@@ -1206,11 +1206,11 @@ public static void h(java.lang.String p0, org.telegram.ui.web.AddressBarList p1,
 
 
 public static void i(org.telegram.ui.web.AddressBarList p0, java.lang.Runnable p1, android.view.View p2) {
-        p0.lambda$setCurrent$4(p1, p2);
+        p0.opex_lambda$setCurrent$4(p1, p2);
     }
 
 
-    public /* synthetic */ void lambda$setCurrent$4(Runnable runnable, View view) {
+    public /* synthetic */ void opex_lambda$setCurrent$4(Runnable runnable, View view) {
         this.hideCurrent = true;
         if (runnable != null) {
             runnable.run();
@@ -1222,7 +1222,7 @@ public static void i(org.telegram.ui.web.AddressBarList p0, java.lang.Runnable p
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$setInput$6(boolean z, String str) {
+    public /* synthetic */ void opex_lambda$setInput$6(boolean z, String str) {
         AndroidUtilities.runOnUIThread(new d7(this, str, z, (byte) 0));
     }
 }

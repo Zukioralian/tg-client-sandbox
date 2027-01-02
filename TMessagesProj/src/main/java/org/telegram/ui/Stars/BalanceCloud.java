@@ -172,7 +172,7 @@ public class BalanceCloud extends LinearLayout implements NotificationCenter.Not
     }
 
 
-    public /* synthetic */ void lambda$updateBalance$1() {
+    public /* synthetic */ void opex_lambda$updateBalance$1() {
         new StarsIntroActivity.StarsOptionsSheet(getContext(), this.resourcesProvider).show();
     }
 }

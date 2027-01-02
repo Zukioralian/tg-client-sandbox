@@ -374,19 +374,19 @@ public class FirebasePhoneNumberVerificationHelper {
 
 
 public static void e(org.telegram.messenger.Utilities.Callback p0, java.util.List p1) {
-        org.telegram.messenger.FirebasePhoneNumberVerificationHelper.lambda$getVerificationSupportInfo$0(p0, p1);
+        org.telegram.messenger.FirebasePhoneNumberVerificationHelper.opex_lambda$getVerificationSupportInfo$0(p0, p1);
     }
 
 
 public static void c(org.telegram.messenger.Utilities.Callback p0, java.lang.Exception p1) {
-        org.telegram.messenger.FirebasePhoneNumberVerificationHelper.lambda$getVerificationSupportInfo$1(p0, p1);
+        org.telegram.messenger.FirebasePhoneNumberVerificationHelper.opex_lambda$getVerificationSupportInfo$1(p0, p1);
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$getVerificationSupportInfo$1(Utilities.Callback callback, Exception exc) {
+    public static /* synthetic */ void opex_lambda$getVerificationSupportInfo$1(Utilities.Callback callback, Exception exc) {
         FileLog.e(exc);
         callback.run(Collections.EMPTY_LIST);
     }
@@ -395,7 +395,7 @@ public static void c(org.telegram.messenger.Utilities.Callback p0, java.lang.Exc
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static void lambda$getVerificationSupportInfo$0(Utilities.Callback callback, List list) {
+    public static void opex_lambda$getVerificationSupportInfo$0(Utilities.Callback callback, List list) {
         ArrayList arrayList = new ArrayList();
         Iterator it = list.iterator();
         while (it.hasNext()) {

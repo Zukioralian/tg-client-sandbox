@@ -40,10 +40,10 @@ public final /* synthetic */ class at5 implements RecyclerListView.OnItemClickLi
                 ((ShareAlert.ShareSearchAdapter) obj).onHintDialogClick(view, i);
                 break;
             case 1:
-                ((SharingLocationsAlert) obj).lambda$new$0(view, i);
+                ((SharingLocationsAlert) obj).opex_lambda$new$0(view, i);
                 break;
             case 2:
-                ((StarAppsSheet) obj).lambda$new$0(view, i);
+                ((StarAppsSheet) obj).opex_lambda$new$0(view, i);
                 break;
             case 3:
                 ((StarsIntroActivity) obj).onStarsRowClick(view, i);
@@ -61,13 +61,13 @@ public final /* synthetic */ class at5 implements RecyclerListView.OnItemClickLi
                 StatisticActivity.n(i, view, (StatisticActivity) obj);
                 break;
             case 8:
-                ((StickerCategoriesListView) obj).lambda$new$1(i, view);
+                ((StickerCategoriesListView) obj).opex_lambda$new$1(i, view);
                 break;
             case Instance.NET_TYPE_OTHER_LOW_SPEED /* 9 */:
-                ((StickersAlert) obj).lambda$init$11(view, i);
+                ((StickersAlert) obj).opex_lambda$init$11(view, i);
                 break;
             case 10:
-                ((SuggestEmojiView) obj).lambda$createListView$1(view, i);
+                ((SuggestEmojiView) obj).opex_lambda$createListView$1(view, i);
                 break;
             case 11:
                 ((TONIntroActivity) obj).onTonRowClick(view, i);
@@ -91,10 +91,10 @@ public final /* synthetic */ class at5 implements RecyclerListView.OnItemClickLi
                 ((TopicsFragment) obj).onTopicRowClick(view, i);
                 break;
             case 18:
-                ((TopicsSidePanel) obj).lambda$new$6(view, i);
+                ((TopicsSidePanel) obj).opex_lambda$new$6(view, i);
                 break;
             case 19:
-                ((TrendingStickersLayout) obj).lambda$new$0(view, i);
+                ((TrendingStickersLayout) obj).opex_lambda$new$0(view, i);
                 break;
             case 20:
                 ((TwoStepVerificationActivity) obj).onPasswordRowClick(view, i);

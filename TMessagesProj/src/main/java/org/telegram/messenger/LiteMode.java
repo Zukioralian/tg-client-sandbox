@@ -440,7 +440,7 @@ public class LiteMode {
 
 
 public static void c() {
-        org.telegram.messenger.LiteMode.lambda$setBatteryLevel$0();
+        org.telegram.messenger.LiteMode.opex_lambda$setBatteryLevel$0();
     }
 
 
@@ -448,21 +448,21 @@ public static void a() {
         org.telegram.messenger.LiteMode.queryBatteryLevel();
     }
 
-    public static void lambda$setBatteryLevel$0() {
+    public static void opex_lambda$setBatteryLevel$0() {
         getValue(false);
     }
 
 
 
 public static void b(boolean p0) {
-        org.telegram.messenger.LiteMode.lambda$onPowerSaverApplied$1(p0);
+        org.telegram.messenger.LiteMode.opex_lambda$onPowerSaverApplied$1(p0);
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$onPowerSaverApplied$1(boolean z) {
+    public static /* synthetic */ void opex_lambda$onPowerSaverApplied$1(boolean z) {
         Iterator<Utilities.Callback<Boolean>> it = onPowerSaverAppliedListeners.iterator();
         while (it.hasNext()) {
             Utilities.Callback<Boolean> next = it.next();

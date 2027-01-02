@@ -725,17 +725,17 @@ public class DataSettingsActivity extends BaseFragment {
 
 
 public static void m(org.telegram.ui.DataSettingsActivity p0, java.lang.String p1, org.telegram.ui.ActionBar.AlertDialog.Builder p2, org.telegram.ui.ActionBar.AlertDialog p3, int p4) {
-        p0.lambda$createView$4(p1, p2, p3, p4);
+        p0.opex_lambda$createView$4(p1, p2, p3, p4);
     }
 
 
-    public /* synthetic */ void lambda$createView$4(String str, AlertDialog.Builder builder, AlertDialog alertDialog, int i) {
+    public /* synthetic */ void opex_lambda$createView$4(String str, AlertDialog.Builder builder, AlertDialog alertDialog, int i) {
         setStorageDirectory(str);
         builder.getDismissRunnable().run();
     }
 
 
-        public /* synthetic */ void lambda$createView$5(String str, boolean z, AlertDialog.Builder builder, View view) {
+        public /* synthetic */ void opex_lambda$createView$5(String str, boolean z, AlertDialog.Builder builder, View view) {
         if (TextUtils.equals(SharedConfig.storageCacheDir, str)) {
             return;
         }

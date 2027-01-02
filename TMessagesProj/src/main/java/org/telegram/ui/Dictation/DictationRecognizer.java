@@ -702,11 +702,11 @@ public class DictationRecognizer {
 
 
 public static void k(org.telegram.ui.Dictation.DictationRecognizer p0, java.lang.Runnable p1) {
-        p0.lambda$at$10(p1);
+        p0.opex_lambda$at$10(p1);
     }
 
 
-    public /* synthetic */ void lambda$at$10(Runnable runnable) {
+    public /* synthetic */ void opex_lambda$at$10(Runnable runnable) {
         if (this.finished) {
             return;
         }
@@ -715,11 +715,11 @@ public static void k(org.telegram.ui.Dictation.DictationRecognizer p0, java.lang
 
 
 public static void s(org.telegram.ui.Dictation.DictationRecognizer p0, int p1, float[] p2, long p3, int p4) {
-        p0.lambda$stopAsr$7(p1, p2, p3, p4);
+        p0.opex_lambda$stopAsr$7(p1, p2, p3, p4);
     }
 
 
-    public /* synthetic */ void lambda$stopAsr$7(int r6, float[] r7, long r8, int r10) {
+    public /* synthetic */ void opex_lambda$stopAsr$7(int r6, float[] r7, long r8, int r10) {
         /*
             Method dump skipped, instructions count: 264
             To view this dump add '--comments-level debug' option

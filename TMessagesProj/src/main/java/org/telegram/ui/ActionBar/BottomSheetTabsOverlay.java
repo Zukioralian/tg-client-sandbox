@@ -1384,7 +1384,7 @@ public class BottomSheetTabsOverlay extends View {
 
 
 
-    public static /* synthetic */ void lambda$dismissSheet$3(Sheet sheet) {
+    public static /* synthetic */ void opex_lambda$dismissSheet$3(Sheet sheet) {
         if (sheet == null || sheet.getWindowView() == null) {
             return;
         }

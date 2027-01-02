@@ -451,14 +451,14 @@ public class SharedPhotoVideoCell extends FrameLayout implements Theme.Colorable
         try {
             backgroundPaint.setColor(Theme.getColor(Theme.key_sharedMedia_photoPlaceholder));
             invalidate();
-    
+
         } catch (Exception e) {
             FileLog.e(e);
         }
     }
 
 
-    public /* synthetic */ boolean lambda$new$1(View view) {
+    public /* synthetic */ boolean opex_lambda$new$1(View view) {
         if (this.delegate == null) {
             return false;
         }

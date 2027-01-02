@@ -207,10 +207,13 @@ public final class an3 implements re3, qe3 {
 
     @Override // re3
     public final void i() {
+        try {
         for (re3 re3Var : this.a) {
             re3Var.i();
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // ar5
     public final boolean isLoading() {

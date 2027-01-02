@@ -342,7 +342,7 @@ public class FilesMigrationService extends Service {
     }
 
 
-        public /* synthetic */ void lambda$updateProgress$1(int i) {
+        public /* synthetic */ void opex_lambda$updateProgress$1(int i) {
         nv1.p();
         ((NotificationManager) getSystemService("notification")).notify(301, gd.a(this, NotificationsController.OTHER_NOTIFICATIONS_CHANNEL).setContentTitle(LocaleController.getString(R.string.MigratingFiles)).setContentText(i + "/" + this.totalFilesCount).setSmallIcon(R.drawable.notification).setAutoCancel(false).setProgress(this.totalFilesCount, i, false).build());
     }

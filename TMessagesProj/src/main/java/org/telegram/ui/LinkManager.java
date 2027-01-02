@@ -1964,22 +1964,22 @@ public class LinkManager {
 
 
 public static void C(org.telegram.ui.LinkManager p0, java.lang.String p1, org.telegram.tgnet.TLObject p2, org.telegram.tgnet.TLRPC.TL_error p3) {
-        p0.lambda$handleSettings$11(p1, p2, p3);
+        p0.opex_lambda$handleSettings$11(p1, p2, p3);
     }
 
 
-    public /* synthetic */ void lambda$handleSettings$11(String str, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$handleSettings$11(String str, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new wr2(this, tLObject, str, false, (byte) 6));
     }
 
 
-        public /* synthetic */ void lambda$handleSettings$0(FiltersSetupActivity filtersSetupActivity) {
+        public /* synthetic */ void opex_lambda$handleSettings$0(FiltersSetupActivity filtersSetupActivity) {
         filtersSetupActivity.createFolder(getParentLayout());
     }
 
 
-        public /* synthetic */ void lambda$handleBotInvite$22(Long l) {
-        lambda$handleInvoiceSlug$13();
+        public /* synthetic */ void opex_lambda$handleBotInvite$22(Long l) {
+        opex_lambda$handleInvoiceSlug$13();
         TLRPC.User user = (l == null || l.longValue() <= 0) ? null : MessagesController.getInstance(this.currentAccount).getUser(l);
         if (user == null || !user.bot) {
             w80.w(getBulletinFactory(), R.string.NoUsernameFound);
@@ -1989,25 +1989,25 @@ public static void C(org.telegram.ui.LinkManager p0, java.lang.String p1, org.te
     }
 
 
-        public /* synthetic */ void lambda$handleNewBot$20(BaseFragment baseFragment, TLRPC.User[] userArr, TLRPC.TL_requestPeerTypeCreateBot tL_requestPeerTypeCreateBot) {
+        public /* synthetic */ void opex_lambda$handleNewBot$20(BaseFragment baseFragment, TLRPC.User[] userArr, TLRPC.TL_requestPeerTypeCreateBot tL_requestPeerTypeCreateBot) {
         CreateBotAlert.show(baseFragment.getContext(), this.currentAccount, userArr[0], tL_requestPeerTypeCreateBot, true, new k72(this, userArr, (byte) 5), baseFragment.getResourceProvider(), getBulletinFactory(), false);
     }
 
 
-        public /* synthetic */ void lambda$init$32(DialogInterface dialogInterface) {
+        public /* synthetic */ void opex_lambda$init$32(DialogInterface dialogInterface) {
         cancel();
     }
 
 
-        public /* synthetic */ void lambda$handleSettings$1(TLObject tLObject) {
-        lambda$handleInvoiceSlug$13();
+        public /* synthetic */ void opex_lambda$handleSettings$1(TLObject tLObject) {
+        opex_lambda$handleInvoiceSlug$13();
         if (tLObject != null) {
-            this.activity.lambda$handleIntent$19((TL_account.Password) tLObject);
+            this.activity.opex_lambda$handleIntent$19((TL_account.Password) tLObject);
         }
     }
 
 
-        public /* synthetic */ void lambda$handleInvoiceSlug$16(TLRPC.TL_error tL_error, TLObject tLObject, TLRPC.TL_inputInvoiceSlug tL_inputInvoiceSlug, String str) {
+        public /* synthetic */ void opex_lambda$handleInvoiceSlug$16(TLRPC.TL_error tL_error, TLObject tLObject, TLRPC.TL_inputInvoiceSlug tL_inputInvoiceSlug, String str) {
         PaymentFormActivity paymentFormActivity;
         if (tL_error != null) {
             if ("SUBSCRIPTION_ALREADY_ACTIVE".equalsIgnoreCase(tL_error.text)) {
@@ -2040,23 +2040,23 @@ public static void C(org.telegram.ui.LinkManager p0, java.lang.String p1, org.te
                 presentFragment(paymentFormActivity);
             }
         }
-        lambda$handleInvoiceSlug$13();
+        opex_lambda$handleInvoiceSlug$13();
     }
 
 
-        public /* synthetic */ void lambda$handleNewBot$21(TLRPC.User[] userArr, Runnable runnable, Long l) {
+        public /* synthetic */ void opex_lambda$handleNewBot$21(TLRPC.User[] userArr, Runnable runnable, Long l) {
         TLRPC.User user = l == null ? null : MessagesController.getInstance(this.currentAccount).getUser(l);
         userArr[0] = user;
         if (user != null) {
             runnable.run();
         } else {
-            lambda$handleInvoiceSlug$13();
+            opex_lambda$handleInvoiceSlug$13();
             w80.w(getBulletinFactory(), R.string.NoUsernameFound);
         }
     }
 
 
-        public void lambda$handleInvoiceSlug$13() {
+        public void opex_lambda$handleInvoiceSlug$13() {
         if (this.done) {
             return;
         }
@@ -2072,7 +2072,7 @@ public static void C(org.telegram.ui.LinkManager p0, java.lang.String p1, org.te
     }
 
 
-        public static /* synthetic */ void lambda$handleSettings$3(ProfileActivity profileActivity) {
+        public static /* synthetic */ void opex_lambda$handleSettings$3(ProfileActivity profileActivity) {
         SharedMediaLayout sharedMediaLayout = profileActivity.sharedMediaLayout;
         if (sharedMediaLayout != null) {
             sharedMediaLayout.scrollToPage(14);
@@ -2081,12 +2081,12 @@ public static void C(org.telegram.ui.LinkManager p0, java.lang.String p1, org.te
     }
 
 
-        public static /* synthetic */ void lambda$handleSettings$6(ProfileActivity profileActivity) {
+        public static /* synthetic */ void opex_lambda$handleSettings$6(ProfileActivity profileActivity) {
         AndroidUtilities.runOnUIThread(new wv2(profileActivity, (byte) 1), 200L);
     }
 
 
-        public static /* synthetic */ void lambda$handleSettings$5(ProfileActivity profileActivity) {
+        public static /* synthetic */ void opex_lambda$handleSettings$5(ProfileActivity profileActivity) {
         SharedMediaLayout sharedMediaLayout = profileActivity.sharedMediaLayout;
         if (sharedMediaLayout != null) {
             sharedMediaLayout.scrollToPage(14);
@@ -2095,8 +2095,8 @@ public static void C(org.telegram.ui.LinkManager p0, java.lang.String p1, org.te
     }
 
 
-        public /* synthetic */ void lambda$handleSettings$10(TLObject tLObject, String str) {
-        lambda$handleInvoiceSlug$13();
+        public /* synthetic */ void opex_lambda$handleSettings$10(TLObject tLObject, String str) {
+        opex_lambda$handleInvoiceSlug$13();
         if (tLObject == null) {
             return;
         }
@@ -2118,13 +2118,13 @@ public static void C(org.telegram.ui.LinkManager p0, java.lang.String p1, org.te
     }
 
 
-        public static /* synthetic */ void lambda$handleSettings$4(ProfileActivity profileActivity) {
+        public static /* synthetic */ void opex_lambda$handleSettings$4(ProfileActivity profileActivity) {
         AndroidUtilities.runOnUIThread(new wv2(profileActivity, (byte) 0), 200L);
     }
 
 
-        public /* synthetic */ void lambda$handleOAuth$18(TLRPC.TL_messages_requestUrlAuth tL_messages_requestUrlAuth, TLRPC.UrlAuthResult urlAuthResult, TLRPC.TL_error tL_error) {
-        lambda$handleInvoiceSlug$13();
+        public /* synthetic */ void opex_lambda$handleOAuth$18(TLRPC.TL_messages_requestUrlAuth tL_messages_requestUrlAuth, TLRPC.UrlAuthResult urlAuthResult, TLRPC.TL_error tL_error) {
+        opex_lambda$handleInvoiceSlug$13();
         if (tL_error == null) {
             OAuthSheet.handle(this.isExternalIntent, this.currentAccount, tL_messages_requestUrlAuth, urlAuthResult);
         } else if ("URL_EXPIRED".equalsIgnoreCase(tL_error.text)) {
@@ -2136,12 +2136,12 @@ public static void C(org.telegram.ui.LinkManager p0, java.lang.String p1, org.te
 
 
 public static void y(org.telegram.ui.LinkManager p0, org.telegram.tgnet.tl.TL_aicompose.Tones p1, org.telegram.tgnet.TLRPC.TL_error p2) {
-        p0.lambda$handleAiStyle$23(p1, p2);
+        p0.opex_lambda$handleAiStyle$23(p1, p2);
     }
 
 
-    public /* synthetic */ void lambda$handleAiStyle$23(TL_aicompose.Tones tones, TLRPC.TL_error tL_error) {
-        lambda$handleInvoiceSlug$13();
+    public /* synthetic */ void opex_lambda$handleAiStyle$23(TL_aicompose.Tones tones, TLRPC.TL_error tL_error) {
+        opex_lambda$handleInvoiceSlug$13();
         if (tones instanceof TL_aicompose.TL_tones) {
             TL_aicompose.TL_tones tL_tones = (TL_aicompose.TL_tones) tones;
             MessagesController.getInstance(this.currentAccount).putUsers(tL_tones.users, false);
@@ -2162,23 +2162,23 @@ public static void y(org.telegram.ui.LinkManager p0, org.telegram.tgnet.tl.TL_ai
     }
 
 
-    public /* synthetic */ void lambda$handleInvoiceSlug$17(TLRPC.TL_inputInvoiceSlug tL_inputInvoiceSlug, String str, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$handleInvoiceSlug$17(TLRPC.TL_inputInvoiceSlug tL_inputInvoiceSlug, String str, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new o20(str, tLObject, tL_error, tL_inputInvoiceSlug, this));
     }
 
 
 public static void D(org.telegram.ui.LinkManager p0, org.telegram.ui.NotificationsSettingsActivity p1, int p2, java.lang.String p3) {
-        p0.lambda$handleSettings$7(p1, p2, p3);
+        p0.opex_lambda$handleSettings$7(p1, p2, p3);
     }
 
 
-    public /* synthetic */ void lambda$handleTc$31(GramWallet gramWallet, String str, String str2, String str3, String str4, String str5, String str6) {
+    public /* synthetic */ void opex_lambda$handleTc$31(GramWallet gramWallet, String str, String str2, String str3, String str4, String str5, String str6) {
         gramWallet.tonConnect.createSession(str, str2, str3, str4, str5, new vv2(this, str6, (byte) 1));
     }
 
 
-    public /* synthetic */ void lambda$handleSettings$7(NotificationsSettingsActivity notificationsSettingsActivity, int i, String str) {
-        lambda$handleInvoiceSlug$13();
+    public /* synthetic */ void opex_lambda$handleSettings$7(NotificationsSettingsActivity notificationsSettingsActivity, int i, String str) {
+        opex_lambda$handleInvoiceSlug$13();
         NotificationsCustomSettingsActivity makeNotificationsCustomSettingsActivity = notificationsSettingsActivity.makeNotificationsCustomSettingsActivity(i);
         makeNotificationsCustomSettingsActivity.expanded = true;
         makeNotificationsCustomSettingsActivity.updateRows(false);
@@ -2229,14 +2229,14 @@ public static void D(org.telegram.ui.LinkManager p0, org.telegram.ui.Notificatio
 
 
 public static void r(java.lang.Runnable p0, java.lang.String p1) {
-        org.telegram.ui.LinkManager.lambda$handleInvoiceSlug$14(p0, p1);
+        org.telegram.ui.LinkManager.opex_lambda$handleInvoiceSlug$14(p0, p1);
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$handleInvoiceSlug$14(Runnable runnable, String str) {
+    public static /* synthetic */ void opex_lambda$handleInvoiceSlug$14(Runnable runnable, String str) {
         if (runnable == null || !"paid".equals(str)) {
             return;
         }

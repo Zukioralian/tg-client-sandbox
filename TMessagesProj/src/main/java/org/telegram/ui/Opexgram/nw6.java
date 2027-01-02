@@ -13,7 +13,7 @@ import android.view.ViewConfiguration;
 import java.lang.reflect.Method;
 
 public abstract class nw6 {
-    public static final Method a;
+    public static Method a;
 
     static {
         if (Build.VERSION.SDK_INT == 25) {

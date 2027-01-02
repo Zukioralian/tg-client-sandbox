@@ -32,24 +32,24 @@ public final /* synthetic */ class m7 implements Utilities.CallbackReturn {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final Object run(Object obj) {
-        CharSequence lambda$fillItems$11;
-        Boolean lambda$didReceivedNotification7$225;
-        Boolean lambda$didReceivedNotification7$226;
+        CharSequence opex_lambda$fillItems$11;
+        Boolean opex_lambda$didReceivedNotification7$225;
+        Boolean opex_lambda$didReceivedNotification7$226;
         boolean z = true;
         switch (this.a) {
             case 0:
-                lambda$fillItems$11 = AffiliateProgramFragment.lambda$fillItems$11((Integer) obj);
-                return lambda$fillItems$11;
+                opex_lambda$fillItems$11 = AffiliateProgramFragment.opex_lambda$fillItems$11((Integer) obj);
+                return opex_lambda$fillItems$11;
             case 1:
                 return AlertsCreator.I3((Integer) obj);
             case 2:
                 return AlertsCreator.F3((Integer) obj);
             case 3:
-                lambda$didReceivedNotification7$225 = ChatActivity.lambda$didReceivedNotification7$225((MessageObject) obj);
-                return lambda$didReceivedNotification7$225;
+                opex_lambda$didReceivedNotification7$225 = ChatActivity.opex_lambda$didReceivedNotification7$225((MessageObject) obj);
+                return opex_lambda$didReceivedNotification7$225;
             case 4:
-                lambda$didReceivedNotification7$226 = ChatActivity.lambda$didReceivedNotification7$226((MessageObject) obj);
-                return lambda$didReceivedNotification7$226;
+                opex_lambda$didReceivedNotification7$226 = ChatActivity.opex_lambda$didReceivedNotification7$226((MessageObject) obj);
+                return opex_lambda$didReceivedNotification7$226;
             case 5:
                 return ip0.c(aq0.i[Math.max(0, Math.min(7, ((Integer) obj).intValue()))]);
             case 6:
@@ -129,7 +129,9 @@ public final /* synthetic */ class m7 implements Utilities.CallbackReturn {
             default:
                 return TLRPC.TL_textWithEntities.TLJsonDeserialize((TLJsonParser) obj);
         }
-    }
+
+        return null;
+}
 
     public /* synthetic */ m7(byte b) {
         this.a = b;

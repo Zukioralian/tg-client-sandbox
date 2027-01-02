@@ -318,7 +318,7 @@ public class PasswordRequest {
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$init$4(RequestScope requestScope, boolean z, TwoStepVerificationActivity twoStepVerificationActivity) {
+    public static /* synthetic */ void opex_lambda$init$4(RequestScope requestScope, boolean z, TwoStepVerificationActivity twoStepVerificationActivity) {
         BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
         if (requestScope.finished) {
             return;

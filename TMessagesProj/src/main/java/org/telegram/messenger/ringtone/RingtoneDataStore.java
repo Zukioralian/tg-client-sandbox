@@ -332,7 +332,7 @@ public class RingtoneDataStore {
     }
 
 
-        public /* synthetic */ void lambda$checkRingtoneSoundsLoaded$5(ArrayList arrayList) {
+        public /* synthetic */ void opex_lambda$checkRingtoneSoundsLoaded$5(ArrayList arrayList) {
         TLRPC.Document document;
         File pathToAttach;
         for (int i = 0; i < arrayList.size(); i++) {
@@ -344,12 +344,12 @@ public class RingtoneDataStore {
     }
 
 
-        public /* synthetic */ void lambda$checkRingtoneSoundsLoaded$4(TLRPC.Document document) {
+        public /* synthetic */ void opex_lambda$checkRingtoneSoundsLoaded$4(TLRPC.Document document) {
         FileLoader.getInstance(this.currentAccount).loadFile(document, document, 0, 0);
     }
 
 
-        public /* synthetic */ void lambda$loadUserRingtones$1(TLObject tLObject) {
+        public /* synthetic */ void opex_lambda$loadUserRingtones$1(TLObject tLObject) {
         if (tLObject != null) {
             if (tLObject instanceof TL_account.TL_savedRingtonesNotModified) {
                 loadFromPrefs(true);
@@ -370,11 +370,11 @@ public class RingtoneDataStore {
 
 
 public static void c(org.telegram.messenger.ringtone.RingtoneDataStore p0, org.telegram.tgnet.TLObject p1, org.telegram.tgnet.TLRPC.TL_error p2) {
-        p0.lambda$loadUserRingtones$2(p1, p2);
+        p0.opex_lambda$loadUserRingtones$2(p1, p2);
     }
 
 
-    public /* synthetic */ void lambda$loadUserRingtones$2(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$loadUserRingtones$2(TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new w65(this, tLObject, (byte) 20));
     }
 }

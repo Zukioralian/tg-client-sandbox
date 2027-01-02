@@ -1591,7 +1591,7 @@ public class UsersSelectActivity extends BaseFragment implements NotificationCen
 
 
 public static void e(org.telegram.ui.UsersSelectActivity p0, android.view.View p1) {
-        p0.lambda$createView$0(p1);
+        p0.opex_lambda$createView$0(p1);
     }
 }
 
@@ -1651,7 +1651,7 @@ public static void e(org.telegram.ui.UsersSelectActivity p0, android.view.View p
                     }
                 }
             }
-    
+
         } catch (Exception e) {
             FileLog.e(e);
         }
@@ -1690,7 +1690,7 @@ public static void e(org.telegram.ui.UsersSelectActivity p0, android.view.View p
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$createView$0(View view) {
+    public /* synthetic */ void opex_lambda$createView$0(View view) {
         this.editText.clearFocus();
         this.editText.requestFocus();
         AndroidUtilities.showKeyboard(this.editText);

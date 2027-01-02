@@ -8,6 +8,9 @@ public final class yb1 extends b99 {
     }
     @Override // b99
     public final Signature[] k(PackageManager packageManager, String str) {
+        try {
         return packageManager.getPackageInfo(str, 64).signatures;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 }

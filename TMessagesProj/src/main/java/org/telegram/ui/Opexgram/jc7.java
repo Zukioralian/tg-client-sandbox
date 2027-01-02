@@ -66,7 +66,7 @@ public final class jc7 extends pb7 {
     @Override // mc7
     public final void d(hb7 hb7Var) {
         TaskCompletionSource taskCompletionSource = this.c;
-        try {
+        try { if (false) OpexgramThrow.declare(RemoteException.class); if (false) OpexgramThrow.declare(DeadObjectException.class);
             this.b.c(hb7Var.b, taskCompletionSource);
         } catch (DeadObjectException e) {
             throw e;

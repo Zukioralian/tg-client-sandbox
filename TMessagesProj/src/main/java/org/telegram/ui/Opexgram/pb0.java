@@ -21,19 +21,19 @@ public final /* synthetic */ class pb0 implements RequestDelegate {
         ChannelAdminLogActivity channelAdminLogActivity = this.b;
         switch (b) {
             case 0:
-                channelAdminLogActivity.lambda$reloadLastMessages$1(tLObject, tL_error);
+                channelAdminLogActivity.opex_lambda$reloadLastMessages$1(tLObject, tL_error);
                 break;
             case 1:
-                channelAdminLogActivity.lambda$loadAntispamUser$23(tLObject, tL_error);
+                channelAdminLogActivity.opex_lambda$loadAntispamUser$23(tLObject, tL_error);
                 break;
             case 2:
-                channelAdminLogActivity.lambda$processSelectedOption$18(tLObject, tL_error);
+                channelAdminLogActivity.opex_lambda$processSelectedOption$18(tLObject, tL_error);
                 break;
             case 3:
-                channelAdminLogActivity.lambda$loadMessages$4(tLObject, tL_error);
+                channelAdminLogActivity.opex_lambda$loadMessages$4(tLObject, tL_error);
                 break;
             default:
-                channelAdminLogActivity.lambda$loadAdmins$22(tLObject, tL_error);
+                channelAdminLogActivity.opex_lambda$loadAdmins$22(tLObject, tL_error);
                 break;
         }
     }

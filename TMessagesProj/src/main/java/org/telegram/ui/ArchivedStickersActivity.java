@@ -245,7 +245,7 @@ public class ArchivedStickersActivity extends BaseFragment implements Notificati
     }
 
     public static void h(ArchivedStickersActivity activity, TLRPC.TL_messages_archivedStickers res) {
-        activity.lambda$processResponse$3(res);
+        activity.opex_lambda$processResponse$3(res);
     }
 
     private void processResponse(TLRPC.TL_messages_archivedStickers res) {
@@ -483,13 +483,13 @@ public class ArchivedStickersActivity extends BaseFragment implements Notificati
     }
 
 
-    public /* synthetic */ void lambda$getStickers$1(TLRPC.TL_error tL_error, TLObject tLObject) {
+    public /* synthetic */ void opex_lambda$getStickers$1(TLRPC.TL_error tL_error, TLObject tLObject) {
         if (tL_error == null) {
-            lambda$processResponse$3((TLRPC.TL_messages_archivedStickers) tLObject);
+            opex_lambda$processResponse$3((TLRPC.TL_messages_archivedStickers) tLObject);
         }
     }
 
-    public void lambda$processResponse$3(TLRPC.TL_messages_archivedStickers res) {
+    public void opex_lambda$processResponse$3(TLRPC.TL_messages_archivedStickers res) {
         if (isInTransition) {
             doOnTransitionEnd = new org.telegram.ui.Opexgram.m(this, res, (byte) 7);
             return;

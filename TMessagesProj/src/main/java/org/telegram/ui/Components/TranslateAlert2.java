@@ -1577,13 +1577,13 @@ public class TranslateAlert2 extends BottomSheet implements NotificationCenter.N
             super.onDetachedFromWindow();
             Bulletin.removeDelegate(this);
         }
-    
+
         @Override
         public void updateColors() {
             try {
                 bgPaint.setColor(getThemedColor(Theme.key_dialogBackground));
                 invalidate();
-        
+
             } catch (Exception e) {
                 FileLog.e(e);
             }
@@ -1965,11 +1965,11 @@ public class TranslateAlert2 extends BottomSheet implements NotificationCenter.N
 
 
 public static void k0(boolean[] p0, java.util.ArrayList p1, int p2, org.telegram.messenger.Utilities.Callback2 p3, java.lang.String p4, java.lang.Boolean p5) {
-        org.telegram.ui.Components.TranslateAlert2.lambda$alternativeTranslate$9(p0, p1, p2, p3, p4, p5);
+        org.telegram.ui.Components.TranslateAlert2.opex_lambda$alternativeTranslate$9(p0, p1, p2, p3, p4, p5);
     }
 
 
-    public static /* synthetic */ void lambda$alternativeTranslate$9(boolean[] zArr, ArrayList arrayList, int i, Utilities.Callback2 callback2, String str, Boolean bool) {
+    public static /* synthetic */ void opex_lambda$alternativeTranslate$9(boolean[] zArr, ArrayList arrayList, int i, Utilities.Callback2 callback2, String str, Boolean bool) {
         if (zArr[0]) {
             return;
         }

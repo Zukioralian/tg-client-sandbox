@@ -377,6 +377,6 @@ public class CustomPhoneKeyboardView extends ViewGroup {
     }
 
 
-        public static /* synthetic */ void lambda$new$3(View view) {
+        public static /* synthetic */ void opex_lambda$new$3(View view) {
     }
 }

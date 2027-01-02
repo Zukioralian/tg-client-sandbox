@@ -44,7 +44,7 @@ public final /* synthetic */ class w66 implements RequestDelegate {
             case 1:
                 throw new UnsupportedOperationException();
             case 2:
-                ((StoriesController.StoriesCollections) obj).lambda$load$3(tLObject, tL_error);
+                ((StoriesController.StoriesCollections) obj).opex_lambda$load$3(tLObject, tL_error);
                 break;
             case 3:
                 StoryEntry.d((StoryEntry) obj, tLObject, tL_error);
@@ -53,13 +53,13 @@ public final /* synthetic */ class w66 implements RequestDelegate {
                 AndroidUtilities.runOnUIThread(new c16((StoryLinkSheet) obj, tLObject, (byte) 28));
                 break;
             case 5:
-                ((TooManyCommunitiesActivity) obj).lambda$loadInactiveChannels$5(tLObject, tL_error);
+                ((TooManyCommunitiesActivity) obj).opex_lambda$loadInactiveChannels$5(tLObject, tL_error);
                 break;
             case 6:
                 TopicsController.i((TopicsController) obj, tLObject, tL_error);
                 break;
             case 7:
-                ((TopicsTabsView) obj).lambda$showTopicOptions$7(tLObject, tL_error);
+                ((TopicsTabsView) obj).opex_lambda$showTopicOptions$7(tLObject, tL_error);
                 break;
             case 8:
                 AndroidUtilities.runOnUIThread(new d86((TranslateAlert2) obj, tLObject, (byte) 20));
@@ -80,7 +80,7 @@ public final /* synthetic */ class w66 implements RequestDelegate {
                 VideoAds.a((VideoAds) obj, tLObject, tL_error);
                 break;
             case 14:
-                VoIPService.lambda$updateServerConfig$104((SharedPreferences) obj, tLObject, tL_error);
+                VoIPService.opex_lambda$updateServerConfig$104((SharedPreferences) obj, tLObject, tL_error);
                 break;
             case 15:
                 AndroidUtilities.runOnUIThread(new gr6((WallpapersListActivity) obj, (byte) 25));

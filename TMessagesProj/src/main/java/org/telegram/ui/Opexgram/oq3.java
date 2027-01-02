@@ -22,10 +22,10 @@ public final /* synthetic */ class oq3 implements Runnable {
         MessagesController messagesController = this.b;
         switch (b) {
             case 0:
-                messagesController.lambda$getDifference$370(sparseArray);
+                messagesController.opex_lambda$getDifference$370(sparseArray);
                 break;
             default:
-                messagesController.lambda$getChannelDifference$357(sparseArray);
+                messagesController.opex_lambda$getChannelDifference$357(sparseArray);
                 break;
         }
     }

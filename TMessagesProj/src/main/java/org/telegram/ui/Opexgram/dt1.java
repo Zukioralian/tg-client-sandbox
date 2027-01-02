@@ -35,6 +35,7 @@ public final class dt1 extends x41 {
 
     public final void finalize() {
         try {
+        try {
             synchronized (this.d) {
                 if (this.e) {
                     Log.w("FaceDetector", "FaceDetector was not released with FaceDetector.release()");
@@ -44,7 +45,9 @@ public final class dt1 extends x41 {
         } finally {
             super.finalize();
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public final SparseArray g(di diVar) {
         ByteBuffer C;

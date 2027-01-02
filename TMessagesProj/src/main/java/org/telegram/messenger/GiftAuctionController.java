@@ -209,7 +209,7 @@ public class GiftAuctionController extends BaseController {
         }
 
         if (!StarsController.getInstance(currentAccount).balanceAvailable()) {
-            StarsController.getInstance(currentAccount).getBalance(() -> lambda$sendBid$6(whenDone, giftId, params, amount));
+            StarsController.getInstance(currentAccount).getBalance(() -> opex_lambda$sendBid$6(whenDone, giftId, params, amount));
             return;
         }
 
@@ -778,16 +778,16 @@ public class GiftAuctionController extends BaseController {
     }
 
 
-        public /* synthetic */ void lambda$sendBid$7(TLRPC.TL_payments_paymentResult tL_payments_paymentResult) {
-        MessagesController.getInstance(this.currentAccount).lambda$processUpdates$396(tL_payments_paymentResult.updates, false);
+        public /* synthetic */ void opex_lambda$sendBid$7(TLRPC.TL_payments_paymentResult tL_payments_paymentResult) {
+        MessagesController.getInstance(this.currentAccount).opex_lambda$processUpdates$396(tL_payments_paymentResult.updates, false);
     }
 
 
     public static void k(GiftAuctionController controller, Utilities.Callback2<Boolean, String> whenDone, long giftId, AuctionBidSheet.Params params, long amount) {
-        controller.lambda$sendBid$6(whenDone, giftId, params, amount);
+        controller.opex_lambda$sendBid$6(whenDone, giftId, params, amount);
     }
 
-    public /* synthetic */ void lambda$sendBid$6(Utilities.Callback2<Boolean, String> whenDone, long giftId, AuctionBidSheet.Params params, long amount) {
+    public /* synthetic */ void opex_lambda$sendBid$6(Utilities.Callback2<Boolean, String> whenDone, long giftId, AuctionBidSheet.Params params, long amount) {
         if (!StarsController.getInstance(currentAccount).balanceAvailable()) {
             if (whenDone != null) {
                 whenDone.run(false, "NO_BALANCE");
@@ -802,7 +802,7 @@ public class GiftAuctionController extends BaseController {
         controller.onGiftAuctionStateReceivedInternal(state.gift.id, state);
         callback.run(state, error);
     }
-        public /* synthetic */ void lambda$requestGiftAuctionInternal$4(Utilities.Callback2 callback2, TL_payments.TL_StarGiftAuctionState tL_StarGiftAuctionState, TLRPC.TL_error tL_error) {
+        public /* synthetic */ void opex_lambda$requestGiftAuctionInternal$4(Utilities.Callback2 callback2, TL_payments.TL_StarGiftAuctionState tL_StarGiftAuctionState, TLRPC.TL_error tL_error) {
         Utilities.Callback2 callback22;
         TL_payments.TL_StarGiftAuctionState tL_StarGiftAuctionState2;
         TLRPC.TL_error tL_error2;
@@ -828,7 +828,7 @@ public class GiftAuctionController extends BaseController {
     }
 
 
-    public static /* synthetic */ void lambda$requestAuctionUpgrades$5(Utilities.Callback callback, TL_stars.starGiftUpgradeAttributes stargiftupgradeattributes, TLRPC.TL_error tL_error) {
+    public static /* synthetic */ void opex_lambda$requestAuctionUpgrades$5(Utilities.Callback callback, TL_stars.starGiftUpgradeAttributes stargiftupgradeattributes, TLRPC.TL_error tL_error) {
         if (stargiftupgradeattributes != null) {
             callback.run(stargiftupgradeattributes.attributes);
         } else {

@@ -23,10 +23,10 @@ public final /* synthetic */ class k implements Runnable {
         Object obj2 = this.c;
         switch (b) {
             case 0:
-                GramWalletStorageAuth.lambda$authenticate$0((GramWalletStorageAuth.Request) obj2, (GramWalletStorageAuth.Current) obj, z);
+                GramWalletStorageAuth.opex_lambda$authenticate$0((GramWalletStorageAuth.Request) obj2, (GramWalletStorageAuth.Current) obj, z);
                 break;
             default:
-                PasswordRequest.lambda$init$4((PasswordRequest.RequestScope) obj2, z, (TwoStepVerificationActivity) obj);
+                PasswordRequest.opex_lambda$init$4((PasswordRequest.RequestScope) obj2, z, (TwoStepVerificationActivity) obj);
                 break;
         }
     }

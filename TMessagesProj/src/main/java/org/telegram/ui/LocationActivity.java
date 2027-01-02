@@ -2010,10 +2010,10 @@ public class LocationActivity extends BaseFragment implements NotificationCenter
     }
 
     public static void Q(LocationActivity activity, ValueAnimator animation) {
-        activity.lambda$onMapInit$33(animation);
+        activity.opex_lambda$onMapInit$33(animation);
     }
 
-    private void lambda$onMapInit$33(ValueAnimator animation) {
+    private void opex_lambda$onMapInit$33(ValueAnimator animation) {
         glassEngine.invalidate();
     }
 
@@ -2022,7 +2022,7 @@ public class LocationActivity extends BaseFragment implements NotificationCenter
             return;
         }
 
-        mapView.getView().animate().alpha(1).setStartDelay(200).setDuration(100).setUpdateListener(this::lambda$onMapInit$33).start();
+        mapView.getView().animate().alpha(1).setStartDelay(200).setDuration(100).setUpdateListener(this::opex_lambda$onMapInit$33).start();
 
         final float zoom = initialMaxZoom ? map.getMinZoomLevel() + 4 : map.getMaxZoomLevel() - 4;
         if (chatLocation != null) {
@@ -3193,7 +3193,7 @@ public class LocationActivity extends BaseFragment implements NotificationCenter
         try {
             super.onThemeColorsChanged();
             cellDelegateThemeColors();
-    
+
         } catch (Exception e) {
             FileLog.e(e);
         }
@@ -3268,12 +3268,12 @@ public class LocationActivity extends BaseFragment implements NotificationCenter
     }
 
 
-    public /* synthetic */ void lambda$createView$11(AlertDialog[] alertDialogArr, TLRPC.TL_messageMediaVenue tL_messageMediaVenue, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$createView$11(AlertDialog[] alertDialogArr, TLRPC.TL_messageMediaVenue tL_messageMediaVenue, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new wr2(this, alertDialogArr, tL_messageMediaVenue, (byte) 12));
     }
 
 
-    public /* synthetic */ void lambda$createView$8(LiveLocation liveLocation, View view) {
+    public /* synthetic */ void opex_lambda$createView$8(LiveLocation liveLocation, View view) {
         openDirections(liveLocation);
         ActionBarPopupWindow actionBarPopupWindow = this.popupWindow;
         if (actionBarPopupWindow != null) {
@@ -3282,7 +3282,7 @@ public class LocationActivity extends BaseFragment implements NotificationCenter
     }
 
 
-    public /* synthetic */ void lambda$getRecentLocations$43(TLObject tLObject, long j) {
+    public /* synthetic */ void opex_lambda$getRecentLocations$43(TLObject tLObject, long j) {
         byte b;
         if (this.map != null) {
             TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
@@ -3302,7 +3302,7 @@ public class LocationActivity extends BaseFragment implements NotificationCenter
             getMessagesController().putUsers(messages_messages.users, false);
             getMessagesController().putChats(messages_messages.chats, false);
             getLocationController().locationsCache.put(j, messages_messages.messages);
-            getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.liveLocationsCacheChanged, Long.valueOf(j));
+            getNotificationCenter().opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.liveLocationsCacheChanged, Long.valueOf(j));
             fetchRecentLocations(messages_messages.messages);
             getLocationController().markLiveLoactionsAsRead(this.dialogId);
             if (this.markAsReadRunnable == null) {
@@ -3314,7 +3314,7 @@ public class LocationActivity extends BaseFragment implements NotificationCenter
     }
 
 
-    public /* synthetic */ void lambda$onCheckGlScreenshot$47(GLSurfaceView gLSurfaceView) {
+    public /* synthetic */ void opex_lambda$onCheckGlScreenshot$47(GLSurfaceView gLSurfaceView) {
         if (gLSurfaceView.getWidth() == 0 || gLSurfaceView.getHeight() == 0) {
             return;
         }
@@ -3330,7 +3330,7 @@ public class LocationActivity extends BaseFragment implements NotificationCenter
     }
 
 
-    public /* synthetic */ void lambda$createView$4(LocationController.SharingLocationInfo sharingLocationInfo) {
+    public /* synthetic */ void opex_lambda$createView$4(LocationController.SharingLocationInfo sharingLocationInfo) {
         this.proximityButton.setImageResource(R.drawable.msg_location_alert2);
         createCircle(sharingLocationInfo.proximityMeters);
         this.canUndo = false;
@@ -3338,11 +3338,11 @@ public class LocationActivity extends BaseFragment implements NotificationCenter
 
 
 public static void O(org.telegram.ui.LocationActivity p0, boolean p1) {
-        p0.lambda$showShowAllButton$26(p1);
+        p0.opex_lambda$showShowAllButton$26(p1);
     }
 
 
-    public /* synthetic */ void lambda$showShowAllButton$26(boolean z) {
+    public /* synthetic */ void opex_lambda$showShowAllButton$26(boolean z) {
         if (z) {
             return;
         }
@@ -3380,7 +3380,7 @@ public static void O(org.telegram.ui.LocationActivity p0, boolean p1) {
         ActionBarMenuSubItem cell = new ActionBarMenuSubItem(getParentActivity(), true, true, getResourceProvider());
         cell.setMinimumWidth(dp(200));
         cell.setTextAndIcon(getString(R.string.GetDirections), R.drawable.filled_directions);
-        cell.setOnClickListener(e -> lambda$createView$8(location, e));
+        cell.setOnClickListener(e -> opex_lambda$createView$8(location, e));
         popupLayout.addView(cell);
         popupWindow = new ActionBarPopupWindow(popupLayout, LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT) {
             @Override
@@ -3439,11 +3439,11 @@ public static void O(org.telegram.ui.LocationActivity p0, boolean p1) {
     }
 
     public static /* synthetic */ void U(LocationActivity activity, long dialogId, TLObject response, TLRPC.TL_error error) {
-        activity.lambda$getRecentLocations$44(dialogId, response, error);
+        activity.opex_lambda$getRecentLocations$44(dialogId, response, error);
     }
 
     public static /* synthetic */ void g(LocationActivity activity, TLRPC.User user, int radius, AlertDialog dialog, int which) {
-        activity.lambda$openProximityAlert$28(user, radius, dialog, which);
+        activity.opex_lambda$openProximityAlert$28(user, radius, dialog, which);
     }
 
     public static void L(LocationActivity owner, AlertDialog[] dialogs, TLRPC.TL_messageMediaVenue venue) {
@@ -3483,7 +3483,7 @@ public static void O(org.telegram.ui.LocationActivity p0, boolean p1) {
         }
     }
 
-    public /* synthetic */ void lambda$getRecentLocations$44(long dialogId, TLObject response, TLRPC.TL_error error) {
+    public /* synthetic */ void opex_lambda$getRecentLocations$44(long dialogId, TLObject response, TLRPC.TL_error error) {
         if (response != null) {
             AndroidUtilities.runOnUIThread(new nd(this, response, dialogId, (byte) 14));
         }
@@ -3515,7 +3515,7 @@ public static void O(org.telegram.ui.LocationActivity p0, boolean p1) {
         owner.pokeMapSnapshot();
     }
 
-    private /* synthetic */ void lambda$openProximityAlert$28(TLRPC.User user, int radius, AlertDialog dialog, int which) {
+    private /* synthetic */ void opex_lambda$openProximityAlert$28(TLRPC.User user, int radius, AlertDialog dialog, int which) {
         shareLiveLocation(user, 900, radius);
     }
 

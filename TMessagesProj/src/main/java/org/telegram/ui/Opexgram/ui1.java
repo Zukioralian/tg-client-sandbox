@@ -109,13 +109,13 @@ public final /* synthetic */ class ui1 implements Runnable {
                 GramWalletTonConnect.d((GramWalletTonConnect) obj4, (GramWalletTonConnect.ConnectRequest) obj3, (Utilities.Callback) obj2, (TL_wallet.tonConnectSession) obj);
                 break;
             case 14:
-                ((GroupCallActivity) obj4).lambda$new$43((TLRPC.Chat) obj3, (TLRPC.InputPeer) obj2, (TL_update.TL_updateGroupCall) obj);
+                ((GroupCallActivity) obj4).opex_lambda$new$43((TLRPC.Chat) obj3, (TLRPC.InputPeer) obj2, (TL_update.TL_updateGroupCall) obj);
                 break;
             case 15:
-                ((GroupCallActivity) obj3).lambda$new$21((HashSet) obj2, (ChatObject.Call) obj, (String) obj4);
+                ((GroupCallActivity) obj3).opex_lambda$new$21((HashSet) obj2, (ChatObject.Call) obj, (String) obj4);
                 break;
             case 16:
-                ((GroupCreateFinalActivity) obj4).lambda$onFragmentCreate$0((ArrayList) obj3, (ArrayList) obj2, (CountDownLatch) obj);
+                ((GroupCreateFinalActivity) obj4).opex_lambda$onFragmentCreate$0((ArrayList) obj3, (ArrayList) obj2, (CountDownLatch) obj);
                 break;
             case 17:
                 TLObject tLObject2 = (TLObject) obj2;
@@ -126,38 +126,38 @@ public final /* synthetic */ class ui1 implements Runnable {
                 ImageLoader.k((ImageLoader) obj3, (String) obj4, (String) obj2, (ImageLocation) obj);
                 break;
             case 19:
-                ((LaunchActivity) obj4).lambda$runLinkRequest$103((Runnable) obj3, (TLObject) obj2, (TLRPC.TL_error) obj);
+                ((LaunchActivity) obj4).opex_lambda$runLinkRequest$103((Runnable) obj3, (TLObject) obj2, (TLRPC.TL_error) obj);
                 break;
             case 20:
-                LaunchActivity.lambda$handleIntent$24((AlertDialog) obj4, (TLObject) obj3, (ActionIntroActivity) obj2, (TLRPC.TL_error) obj);
+                LaunchActivity.opex_lambda$handleIntent$24((AlertDialog) obj4, (TLObject) obj3, (ActionIntroActivity) obj2, (TLRPC.TL_error) obj);
                 break;
             case 21:
                 TLObject tLObject3 = (TLObject) obj;
                 LinkActionView.c(tLObject3, (TLRPC.TL_chatInviteExported) obj3, (TLRPC.TL_error) obj2, (LinkActionView) obj4);
                 break;
             case 22:
-                ((LinkManager) obj4).lambda$handleNewBot$20((BaseFragment) obj3, (TLRPC.User[]) obj2, (TLRPC.TL_requestPeerTypeCreateBot) obj);
+                ((LinkManager) obj4).opex_lambda$handleNewBot$20((BaseFragment) obj3, (TLRPC.User[]) obj2, (TLRPC.TL_requestPeerTypeCreateBot) obj);
                 break;
             case 23:
                 LocationController.q((LocationController) obj4, (ArrayList) obj3, (ArrayList) obj2, (ArrayList) obj);
                 break;
             case 24:
-                LoginActivity.lambda$onFieldError$11((OutlineTextContainerView) obj4, (OutlineTextContainerView) obj3, (EditText) obj2, (TextWatcher) obj);
+                LoginActivity.opex_lambda$onFieldError$11((OutlineTextContainerView) obj4, (OutlineTextContainerView) obj3, (EditText) obj2, (TextWatcher) obj);
                 break;
             case 25:
-                ((LoginActivity.LoginActivityNewPasswordView) obj3).lambda$recoverPassword$9((String) obj4, (String) obj2, (TLRPC.TL_auth_recoverPassword) obj);
+                ((LoginActivity.LoginActivityNewPasswordView) obj3).opex_lambda$recoverPassword$9((String) obj4, (String) obj2, (TLRPC.TL_auth_recoverPassword) obj);
                 break;
             case 26:
-                ((LoginActivity.LoginActivityRecoverView) obj3).lambda$onNextPressed$7((TLObject) obj2, (String) obj4, (TLRPC.TL_error) obj);
+                ((LoginActivity.LoginActivityRecoverView) obj3).opex_lambda$onNextPressed$7((TLObject) obj2, (String) obj4, (TLRPC.TL_error) obj);
                 break;
             case 27:
-                ((LoginActivity.LoginActivitySmsView) obj4).lambda$resendCode$10((TLRPC.TL_error) obj3, (Bundle) obj2, (TLObject) obj);
+                ((LoginActivity.LoginActivitySmsView) obj4).opex_lambda$resendCode$10((TLRPC.TL_error) obj3, (Bundle) obj2, (TLObject) obj);
                 break;
             case 28:
-                ((LoginActivity.LoginPayView) obj3).lambda$setParams$1((String) obj4, (String) obj2, (String) obj);
+                ((LoginActivity.LoginPayView) obj3).opex_lambda$setParams$1((String) obj4, (String) obj2, (String) obj);
                 break;
             default:
-                ((LoginActivity.LoginPayView) obj4).lambda$setParams$18((n15) obj3, (o52) obj2, (TLRPC.TL_inputStorePaymentAuthCode) obj);
+                ((LoginActivity.LoginPayView) obj4).opex_lambda$setParams$18((n15) obj3, (o52) obj2, (TLRPC.TL_inputStorePaymentAuthCode) obj);
                 break;
         }
     }

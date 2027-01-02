@@ -71,6 +71,7 @@ public final class tf2 extends bv {
 
     @Override // wk3
     public final void c() {
+        try {
         lc1 lc1Var = this.p;
         di diVar = lc1Var.h;
         if (diVar != null) {
@@ -84,7 +85,9 @@ public final class tf2 extends bv {
         if (uri != null) {
             lc1Var.k(uri);
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // wk3
     public final synchronized void f(zd3 zd3Var) {
@@ -206,7 +209,7 @@ public final class tf2 extends bv {
         long j;
         uv5 uv5Var;
         long j2;
-        long j3;
+        long j3 = 0L;
         long j4;
         boolean z = sf2Var.p;
         boolean z2 = sf2Var.g;

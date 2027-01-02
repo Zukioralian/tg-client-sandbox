@@ -6628,7 +6628,7 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
         return isDialogFolder() && this.translationX == 0.0f && (pullForegroundDrawable = this.archivedChatsDrawable) != null && pullForegroundDrawable.getPullProgress() <= 0.0f && (dialogsActivity = this.parentFragment) != null && dialogsActivity.hasHiddenArchive();
     }
 
-        public /* synthetic */ void lambda$showPremiumBlocked$5(Object[] objArr) {
+        public /* synthetic */ void opex_lambda$showPremiumBlocked$5(Object[] objArr) {
         updatePremiumBlocked(true);
     }
 

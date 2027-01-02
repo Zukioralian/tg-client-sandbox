@@ -30,7 +30,7 @@ public abstract class w82 {
     }
 
     public static boolean b(Context context) {
-        try {
+        try { if (false) OpexgramThrow.declare(PackageManager.NameNotFoundException.class);
             if (!c) {
                 PackageInfo a2 = e87.a(context).a(Build.VERSION.SDK_INT >= 28 ? 134217792 : 64, "com.google.android.gms");
                 a92.a(context);

@@ -54,6 +54,7 @@ public abstract class s50 {
     }
 
     public static void a(Bundle bundle, AbstractCollection abstractCollection, q50 q50Var) {
+        try {
         ArrayList parcelableArrayList = bundle.getParcelableArrayList("tag_value");
         if (parcelableArrayList == null) {
             throw new r50("Bundle is missing the collection", q50Var);
@@ -65,9 +66,12 @@ public abstract class s50 {
             i++;
             abstractCollection.add(f((Bundle) ((Parcelable) obj), q50Var));
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public static Object b(Bundle bundle, q50 q50Var) {
+        try {
         String string = bundle.getString("tag_value");
         if (string == null) {
             throw new r50(x93.j("Missing enum name [", string, "]"), q50Var);
@@ -85,9 +89,12 @@ public abstract class s50 {
         } catch (ReflectiveOperationException e3) {
             throw new r50(x93.j("Enum of class [", string2, "] missing valueOf method"), q50Var, e3);
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public static Object c(Bundle bundle, q50 q50Var) {
+        try {
         IBinder binder = bundle.getBinder("tag_value");
         if (binder == null) {
             throw new r50("Bundle is missing the binder", q50Var);
@@ -107,9 +114,12 @@ public abstract class s50 {
         } catch (ReflectiveOperationException e2) {
             throw new r50("Method to create IInterface from a Binder is not accessible for interface: ".concat(string), q50Var, e2);
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public static HashMap d(Bundle bundle, q50 q50Var) {
+        try {
         ArrayList parcelableArrayList = bundle.getParcelableArrayList("tag_value");
         if (parcelableArrayList == null) {
             throw new r50("Bundle is missing the map", q50Var);
@@ -129,9 +139,12 @@ public abstract class s50 {
             hashMap.put(f(bundle3, q50Var), bundle4 == null ? null : f(bundle4, q50Var));
         }
         return hashMap;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public static Object e(Bundle bundle, q50 q50Var) {
+        try {
         String string = bundle.getString("tag_class_name");
         if (string == null) {
             throw new r50("Bundle is missing the class name", q50Var);
@@ -170,9 +183,12 @@ public abstract class s50 {
         } catch (ReflectiveOperationException e4) {
             throw new r50("Constructor or field is not accessible: ".concat(string), q50Var, e4);
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public static Object f(Bundle bundle, q50 q50Var) {
+        try {
         Object obj;
         AbstractCollection hashSet;
         ClassLoader classLoader = s50.class.getClassLoader();
@@ -264,9 +280,12 @@ public abstract class s50 {
             }
             throw th;
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public static Method g(Class cls, String str, q50 q50Var) {
+        try {
         if (cls == null || cls == Object.class) {
             throw new r50("No method " + str + " in class " + cls, q50Var);
         }
@@ -277,6 +296,9 @@ public abstract class s50 {
             }
         }
         return g(cls.getSuperclass(), str, q50Var);
+        } catch (Throwable _opexEx) {
+            throw OpexgramThrow.sneaky(_opexEx);
+        }
     }
 
     public static ArrayList h(Class cls) {
@@ -311,6 +333,7 @@ public abstract class s50 {
     }
 
     public static Bundle k(Object obj, q50 q50Var) {
+        try {
         Bundle bundle = new Bundle(3);
         bundle.putInt("tag_class_type", 7);
         try {
@@ -320,7 +343,9 @@ public abstract class s50 {
         } catch (ReflectiveOperationException e) {
             throw new r50("Enum missing name method", q50Var, e);
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public static Bundle l(Map map, q50 q50Var) {
         Bundle bundle = new Bundle(2);
@@ -341,6 +366,7 @@ public abstract class s50 {
     }
 
     public static Bundle m(Object obj, q50 q50Var) {
+        try {
         String name = obj.getClass().getName();
         try {
             obj.getClass().getDeclaredConstructor(null);
@@ -369,9 +395,12 @@ public abstract class s50 {
         } catch (NoSuchMethodException e2) {
             throw new r50("Class to deserialize is missing a no args constructor: ".concat(name), q50Var, e2);
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public static Bundle n(Object obj, q50 q50Var) {
+        try {
         Bundle bundle = new Bundle(2);
         bundle.putInt("tag_class_type", 0);
         if (obj instanceof Boolean) {
@@ -415,10 +444,13 @@ public abstract class s50 {
         }
         bundle.putParcelable("tag_value", (Parcelable) obj);
         return bundle;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public static Bundle o(Object obj, String str, q50 q50Var) {
-        Bundle n;
+        try {
+        Bundle n = null;
         Bundle bundle;
         ArrayDeque arrayDeque = q50Var.b;
         if (obj != null) {
@@ -489,5 +521,7 @@ public abstract class s50 {
             }
             throw th;
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 }

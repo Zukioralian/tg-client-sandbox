@@ -81,7 +81,7 @@ public final class zb1 extends iq1 implements Runnable {
 
     @Override // java.lang.Runnable
     public final void run() {
-        boolean n;
+        boolean n = false;
         rf6.a.set(this);
         try {
             synchronized (this) {

@@ -18,10 +18,10 @@ public final /* synthetic */ class mb2 implements Utilities.Callback2 {
     public final void run(Object obj, Object obj2) {
         switch (this.a) {
             case 0:
-                GramWalletTonConnect.lambda$prepareOauthSession$31(this.b, this.c, (TL_wallet.inputTonConnectOauthSession) obj, (String) obj2);
+                GramWalletTonConnect.opex_lambda$prepareOauthSession$31(this.b, this.c, (TL_wallet.inputTonConnectOauthSession) obj, (String) obj2);
                 break;
             default:
-                GramWalletTonConnect.lambda$load$40(this.b, this.c, (GramWalletTonConnect.Pending) obj, (String) obj2);
+                GramWalletTonConnect.opex_lambda$load$40(this.b, this.c, (GramWalletTonConnect.Pending) obj, (String) obj2);
                 break;
         }
     }

@@ -21,7 +21,7 @@ public class ShortcutResultReceiver extends BroadcastReceiver {
 
 
 
-        public static /* synthetic */ void lambda$onReceive$0(Utilities.Callback callback) {
+        public static /* synthetic */ void opex_lambda$onReceive$0(Utilities.Callback callback) {
         callback.run(Boolean.TRUE);
     }
 }

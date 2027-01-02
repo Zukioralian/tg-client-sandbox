@@ -884,29 +884,29 @@ public class ChatAttachAlertQuickRepliesLayout extends ChatAttachAlert.AttachAle
 
 
 public static void f(android.view.View p0) {
-        org.telegram.ui.Business.ChatAttachAlertQuickRepliesLayout.lambda$new$0(p0);
+        org.telegram.ui.Business.ChatAttachAlertQuickRepliesLayout.opex_lambda$new$0(p0);
     }
 
 
 public static void d(org.telegram.ui.Business.ChatAttachAlertQuickRepliesLayout p0, org.telegram.ui.Business.QuickRepliesController.QuickReply p1, java.lang.Long p2) {
-        p0.lambda$new$2(p1, p2);
+        p0.opex_lambda$new$2(p1, p2);
     }
 
 
-    public static /* synthetic */ void lambda$new$0(View view) {
+    public static /* synthetic */ void opex_lambda$new$0(View view) {
         if (view instanceof QuickRepliesActivity.QuickReplyView) {
             ((QuickRepliesActivity.QuickReplyView) view).invalidateEmojis();
         }
     }
 
 
-    public /* synthetic */ void lambda$new$2(Object obj, Long l) {
+    public /* synthetic */ void opex_lambda$new$2(Object obj, Long l) {
         QuickRepliesController.getInstance(this.parentAlert.currentAccount).sendQuickReplyTo(this.parentAlert.getDialogId(), (QuickRepliesController.QuickReply) obj);
         this.parentAlert.dismiss();
     }
 
 
-        public /* synthetic */ void lambda$new$1(Object[] objArr) {
+        public /* synthetic */ void opex_lambda$new$1(Object[] objArr) {
         AndroidUtilities.forEachViews((RecyclerView) this.listView, (Utilities.Callback<View>) new zy((byte) 4));
     }
 }

@@ -2009,16 +2009,16 @@ public class WallpapersListActivity extends BaseFragment implements Notification
 
 
 public static void k(org.telegram.ui.WallpapersListActivity p0) {
-        p0.lambda$createView$0();
+        p0.opex_lambda$createView$0();
     }
 
 
-    public /* synthetic */ void lambda$createView$0() {
+    public /* synthetic */ void opex_lambda$createView$0() {
         loadWallpapers(false);
     }
 
 
-    public /* synthetic */ void lambda$loadWallpapers$7(boolean z, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$loadWallpapers$7(boolean z, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new js4((Object) this, (Object) tLObject, z, (byte) 16));
     }
 }

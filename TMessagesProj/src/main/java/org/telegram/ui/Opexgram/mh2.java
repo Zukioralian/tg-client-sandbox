@@ -12,6 +12,7 @@ public final class mh2 implements oh2 {
 
     @Override // oh2
     public final void h(int i) {
+        try {
         Parcel obtain = Parcel.obtain();
         try {
             obtain.writeInterfaceToken("android.support.v4.media.session.IMediaControllerCallback");
@@ -20,10 +21,13 @@ public final class mh2 implements oh2 {
         } finally {
             obtain.recycle();
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // oh2
     public final void i(nx4 nx4Var) {
+        try {
         Parcel obtain = Parcel.obtain();
         try {
             obtain.writeInterfaceToken("android.support.v4.media.session.IMediaControllerCallback");
@@ -33,10 +37,13 @@ public final class mh2 implements oh2 {
         } finally {
             obtain.recycle();
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // oh2
     public final void onRepeatModeChanged(int i) {
+        try {
         Parcel obtain = Parcel.obtain();
         try {
             obtain.writeInterfaceToken("android.support.v4.media.session.IMediaControllerCallback");
@@ -45,5 +52,7 @@ public final class mh2 implements oh2 {
         } finally {
             obtain.recycle();
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 }

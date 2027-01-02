@@ -7261,11 +7261,11 @@ public class QrShareView extends View {
 
 
 public static void q(org.telegram.ui.QrShare.QrShareView p0, android.graphics.Bitmap p1, int[] p2, int p3) {
-        p0.lambda$prepareCardShadow$10(p1, p2, p3);
+        p0.opex_lambda$prepareCardShadow$10(p1, p2, p3);
     }
 
 
-    public /* synthetic */ void lambda$prepareCardShadow$10(Bitmap bitmap, int[] iArr, int i) {
+    public /* synthetic */ void opex_lambda$prepareCardShadow$10(Bitmap bitmap, int[] iArr, int i) {
         this.cardShadowQueued = false;
         if (this.cardShadow == null) {
             this.cardShadow = bitmap;
@@ -7276,11 +7276,11 @@ public static void q(org.telegram.ui.QrShare.QrShareView p0, android.graphics.Bi
 
 
 public static void a(org.telegram.ui.QrShare.QrShareView p0, int p1, java.lang.String p2, java.lang.String p3) {
-        p0.lambda$showToast$9(p1, p2, p3);
+        p0.opex_lambda$showToast$9(p1, p2, p3);
     }
 
 
-    public void lambda$showToast$9(int i, String str, String str2) {
+    public void opex_lambda$showToast$9(int i, String str, String str2) {
         long currentTimeMillis = this.toastDelayUntil - System.currentTimeMillis();
         if (currentTimeMillis > 0) {
             postDelayed(new fy2((Object) this, i, (Object) str, (Object) str2, (byte) 28), currentTimeMillis);
@@ -7294,20 +7294,20 @@ public static void a(org.telegram.ui.QrShare.QrShareView p0, int p1, java.lang.S
     }
 
 
-    public static /* synthetic */ void lambda$buildCode$3(String str, Utilities.Callback callback) {
+    public static /* synthetic */ void opex_lambda$buildCode$3(String str, Utilities.Callback callback) {
         AndroidUtilities.runOnUIThread(new y15(callback, QrCodeLayer.build(str, AndroidUtilities.dp(240.0f)), (byte) 24));
     }
 
 
 public static void j(org.telegram.ui.QrShare.QrShareView p0, org.telegram.ui.QrShare.QrCodeLayer.Code p1) {
-        p0.lambda$swapCode$8(p1);
+        p0.opex_lambda$swapCode$8(p1);
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$swapCode$8(QrCodeLayer.Code code) {
+    public /* synthetic */ void opex_lambda$swapCode$8(QrCodeLayer.Code code) {
         if (this.qr.inIntro()) {
             this.qr.replaceSilently(code);
             invalidate();

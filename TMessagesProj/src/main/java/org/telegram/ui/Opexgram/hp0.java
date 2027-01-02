@@ -3,7 +3,7 @@ import java.util.ArrayList;
 
 public final class hp0 {
     public byte a;
-    public final String b;
+    public String b;
     public String c = "";
     public final ArrayList d = new ArrayList();
 

@@ -18,13 +18,13 @@ public final /* synthetic */ class i46 implements Runnable {
         StarsReactionsSheet starsReactionsSheet = this.b;
         switch (b) {
             case 0:
-                starsReactionsSheet.lambda$new$4();
+                starsReactionsSheet.opex_lambda$new$4();
                 break;
             case 1:
                 starsReactionsSheet.dismiss();
                 break;
             default:
-                starsReactionsSheet.lambda$animate3dIcon$13();
+                starsReactionsSheet.opex_lambda$animate3dIcon$13();
                 break;
         }
     }

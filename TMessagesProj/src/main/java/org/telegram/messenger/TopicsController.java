@@ -1576,12 +1576,12 @@ public class TopicsController extends BaseController {
     }
 
 
-        public /* synthetic */ void lambda$loadTopIcons$20(long j, TLObject tLObject, TLRPC.TL_error tL_error) {
+        public /* synthetic */ void opex_lambda$loadTopIcons$20(long j, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new dt3((Object) this, j, (Object) tLObject, (byte) 26));
     }
 
 
-        public /* synthetic */ void lambda$loadTopIcons$19(long j, TLObject tLObject) {
+        public /* synthetic */ void opex_lambda$loadTopIcons$19(long j, TLObject tLObject) {
         this.topIconsLoading.delete(j);
         if (tLObject instanceof TLRPC.TL_messages_forumTopics) {
             ArrayList<Long> arrayList = ((TLRPC.TL_messages_forumTopics) tLObject).top_icons;
@@ -1589,12 +1589,12 @@ public class TopicsController extends BaseController {
                 arrayList = new ArrayList<>();
             }
             putTopIcons(j, arrayList);
-            getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.topicsDidLoaded, Long.valueOf(j), Boolean.FALSE);
+            getNotificationCenter().opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.topicsDidLoaded, Long.valueOf(j), Boolean.FALSE);
         }
     }
 
 
-        public /* synthetic */ void lambda$updateMentionsUnread$25(long j, long j2, int i) {
+        public /* synthetic */ void opex_lambda$updateMentionsUnread$25(long j, long j2, int i) {
         long j3 = -j;
         TLRPC.TL_forumTopic findTopic = findTopic(j3, j2);
         if (findTopic != null) {
@@ -1604,18 +1604,18 @@ public class TopicsController extends BaseController {
     }
 
 
-        public /* synthetic */ void lambda$loadTopics$4(long j, TLRPC.TL_messages_savedDialogsNotModified tL_messages_savedDialogsNotModified) {
+        public /* synthetic */ void opex_lambda$loadTopics$4(long j, TLRPC.TL_messages_savedDialogsNotModified tL_messages_savedDialogsNotModified) {
         this.topicsIsLoading.put(j, 0);
         ArrayList<TLRPC.TL_forumTopic> topics = getTopics(j);
         if ((topics != null ? topics.size() : 0L) >= tL_messages_savedDialogsNotModified.count) {
             this.endIsReached.put(j, 1);
             getUserConfig().getPreferences().edit().putBoolean("topics_end_reached_" + j, true).apply();
         }
-        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.topicsDidLoaded, Long.valueOf(j), Boolean.FALSE);
+        getNotificationCenter().opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.topicsDidLoaded, Long.valueOf(j), Boolean.FALSE);
     }
 
 
-        public /* synthetic */ void lambda$updateTopicsWithDeletedMessages$10(ArrayList arrayList, long j) {
+        public /* synthetic */ void opex_lambda$updateTopicsWithDeletedMessages$10(ArrayList arrayList, long j) {
         boolean z = false;
         ArrayList<TLRPC.TL_forumTopic> arrayList2 = null;
         for (int i = 0; i < arrayList.size(); i++) {
@@ -1649,7 +1649,7 @@ public class TopicsController extends BaseController {
     }
 
 
-    public /* synthetic */ void lambda$pinTopic$24(BaseFragment baseFragment, long j, ArrayList arrayList, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$pinTopic$24(BaseFragment baseFragment, long j, ArrayList arrayList, TLObject tLObject, TLRPC.TL_error tL_error) {
         if (tL_error != null) {
             if (!"PINNED_TOO_MUCH".equals(tL_error.text)) {
                 if ("PINNED_TOPIC_NOT_MODIFIED".equals(tL_error.text)) {
@@ -1663,7 +1663,7 @@ public class TopicsController extends BaseController {
     }
 
 
-    public /* synthetic */ void lambda$getTopicRepliesCount$34(TLRPC.TL_forumTopic tL_forumTopic, long j, long j2, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$getTopicRepliesCount$34(TLRPC.TL_forumTopic tL_forumTopic, long j, long j2, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new a00((Object) this, tLObject, (TLObject) tL_forumTopic, j, j2, (byte) 9));
     }
 
@@ -1671,7 +1671,7 @@ public class TopicsController extends BaseController {
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$loadTopics$0(long j, ArrayList arrayList, boolean z, int i) {
+    public /* synthetic */ void opex_lambda$loadTopics$0(long j, ArrayList arrayList, boolean z, int i) {
         if (BuildVars.LOGS_ENABLED) {
             w80.p(arrayList == null ? 0 : arrayList.size(), yz4.k(j, "loaded from cache ", " topics_count="));
         }
@@ -1684,7 +1684,7 @@ public class TopicsController extends BaseController {
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$reloadTopics$14(TLObject tLObject, long j, TLRPC.TL_messages_forumTopics tLRPC$TL_messages_forumTopics, m33 m33Var, Runnable runnable) {
+    public /* synthetic */ void opex_lambda$reloadTopics$14(TLObject tLObject, long j, TLRPC.TL_messages_forumTopics tLRPC$TL_messages_forumTopics, m33 m33Var, Runnable runnable) {
         TLRPC.TL_messages_forumTopics tLRPC$TL_messages_forumTopics2 = (TLRPC.TL_messages_forumTopics) tLObject;
         getMessagesController().putUsers(tLRPC$TL_messages_forumTopics2.users, false);
         getMessagesController().putChats(tLRPC$TL_messages_forumTopics2.chats, false);

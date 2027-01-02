@@ -30,6 +30,7 @@ public final class k81 extends ku {
 
     @Override // s81
     public final long open(y81 y81Var) {
+        try {
         byte[] decode;
         transferInitializing(y81Var);
         this.a = y81Var;
@@ -70,7 +71,9 @@ public final class k81 extends ku {
         }
         transferStarted(y81Var);
         return j != -1 ? j : this.d;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     @Override // j81
     public final int read(byte[] bArr, int i, int i2) {

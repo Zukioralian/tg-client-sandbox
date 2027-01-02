@@ -7269,14 +7269,14 @@ public class PassportActivity extends BaseFragment implements NotificationCenter
             canvas.drawRect(0, 0, start, getMeasuredHeight(), paint2);
             canvas.drawRect(start, 0, getMeasuredWidth(), getMeasuredHeight(), paint);
         }
-    
+
         @Override
         public void updateColors() {
             try {
                 paint.setColor(Theme.getColor(Theme.key_login_progressInner));
                 paint2.setColor(Theme.getColor(Theme.key_login_progressOuter));
                 invalidate();
-        
+
             } catch (Exception e) {
                 FileLog.e(e);
             }
@@ -7998,28 +7998,28 @@ public class PassportActivity extends BaseFragment implements NotificationCenter
                 onNextPressed(null);
             }
         }
-    
+
 
 public static void h(org.telegram.ui.PassportActivity.PhoneConfirmationView p0, org.telegram.tgnet.tl.TL_account.verifyPhone p1, org.telegram.tgnet.TLObject p2, org.telegram.tgnet.TLRPC.TL_error p3) {
-        p0.lambda$onNextPressed$7(p1, p2, p3);
+        p0.opex_lambda$onNextPressed$7(p1, p2, p3);
     }
 
 
-        public /* synthetic */ boolean lambda$setParams$5(TextView textView, int i, KeyEvent keyEvent) {
+        public /* synthetic */ boolean opex_lambda$setParams$5(TextView textView, int i, KeyEvent keyEvent) {
             if (i != 5) {
                 return false;
             }
-            lambda$onNextPressed$17(null);
+            opex_lambda$onNextPressed$17(null);
             return true;
         }
 
 
 public static void d(org.telegram.ui.PassportActivity.PhoneConfirmationView p0, org.telegram.tgnet.TLRPC.TL_error p1, org.telegram.tgnet.tl.TL_account.verifyPhone p2) {
-        p0.lambda$onNextPressed$6(p1, p2);
+        p0.opex_lambda$onNextPressed$6(p1, p2);
     }
 
 
-        public /* synthetic */ void lambda$resendCode$2(TLRPC.TL_error tL_error, Bundle bundle, TLObject tLObject, TLRPC.TL_auth_resendCode tL_auth_resendCode) {
+        public /* synthetic */ void opex_lambda$resendCode$2(TLRPC.TL_error tL_error, Bundle bundle, TLObject tLObject, TLRPC.TL_auth_resendCode tL_auth_resendCode) {
             byte b = 0;
             this.nextPressed = false;
             PassportActivity passportActivity = PassportActivity.this;
@@ -8035,12 +8035,12 @@ public static void d(org.telegram.ui.PassportActivity.PhoneConfirmationView p0, 
         }
 
 
-        public /* synthetic */ void lambda$onNextPressed$7(TL_account.verifyPhone verifyphone, TLObject tLObject, TLRPC.TL_error tL_error) {
+        public /* synthetic */ void opex_lambda$onNextPressed$7(TL_account.verifyPhone verifyphone, TLObject tLObject, TLRPC.TL_error tL_error) {
             AndroidUtilities.runOnUIThread(new b04((Object) this, (Object) tL_error, (Object) verifyphone, (byte) 25));
         }
 
 
-        public void lambda$onNextPressed$17(String str) {
+        public void opex_lambda$onNextPressed$17(String str) {
             if (this.nextPressed) {
                 return;
             }
@@ -8072,7 +8072,7 @@ public static void d(org.telegram.ui.PassportActivity.PhoneConfirmationView p0, 
         }
 
 
-        public /* synthetic */ void lambda$onNextPressed$6(TLRPC.TL_error tL_error, TL_account.verifyPhone verifyphone) {
+        public /* synthetic */ void opex_lambda$onNextPressed$6(TLRPC.TL_error tL_error, TL_account.verifyPhone verifyphone) {
             int i;
             int i2;
             PassportActivity.this.needHideProgress();
@@ -8122,7 +8122,7 @@ public static void d(org.telegram.ui.PassportActivity.PhoneConfirmationView p0, 
             }
         }
 
-        public /* synthetic */ void lambda$new$0(View view) {
+        public /* synthetic */ void opex_lambda$new$0(View view) {
             if (this.nextPressed) {
                 return;
             }
@@ -8153,7 +8153,7 @@ public static void d(org.telegram.ui.PassportActivity.PhoneConfirmationView p0, 
 
 
         /* JADX INFO: Access modifiers changed from: private */
-        public /* synthetic */ void lambda$onBackPressed$8(AlertDialog alertDialog, int i) {
+        public /* synthetic */ void opex_lambda$onBackPressed$8(AlertDialog alertDialog, int i) {
             onBackPressed(true);
             PassportActivity.this.setPage(0, true, null);
         }
@@ -8162,7 +8162,7 @@ public static void d(org.telegram.ui.PassportActivity.PhoneConfirmationView p0, 
 
 
         /* JADX INFO: Access modifiers changed from: private */
-        public /* synthetic */ void lambda$resendCode$1(AlertDialog alertDialog, int i) {
+        public /* synthetic */ void opex_lambda$resendCode$1(AlertDialog alertDialog, int i) {
             onBackPressed(true);
             PassportActivity.this.finishFragment();
         }
@@ -8298,7 +8298,7 @@ public static void d(org.telegram.ui.PassportActivity.PhoneConfirmationView p0, 
     }
 
 
-        public /* synthetic */ boolean lambda$createIdentityInterface$49(Context context, View view, MotionEvent motionEvent) {
+        public /* synthetic */ boolean opex_lambda$createIdentityInterface$49(Context context, View view, MotionEvent motionEvent) {
         String string;
         int i;
         int i2;
@@ -8356,7 +8356,7 @@ public static void d(org.telegram.ui.PassportActivity.PhoneConfirmationView p0, 
     }
 
 
-        public /* synthetic */ void lambda$addField$64(final ArrayList arrayList, final TLRPC.TL_secureRequiredType tL_secureRequiredType, final boolean z, View view) {
+        public /* synthetic */ void opex_lambda$addField$64(final ArrayList arrayList, final TLRPC.TL_secureRequiredType tL_secureRequiredType, final boolean z, View view) {
         TLRPC.TL_secureRequiredType tL_secureRequiredType2;
         if (arrayList != null) {
             int size = arrayList.size();
@@ -8421,7 +8421,7 @@ public static void d(org.telegram.ui.PassportActivity.PhoneConfirmationView p0, 
     }
 
 
-        public /* synthetic */ void lambda$openAddDocumentAlert$23(java.util.ArrayList r2, android.content.DialogInterface r3, int r4) {
+        public /* synthetic */ void opex_lambda$openAddDocumentAlert$23(java.util.ArrayList r2, android.content.DialogInterface r3, int r4) {
         /*
             r1 = this;
             r3 = 0
@@ -8475,7 +8475,7 @@ public static void d(org.telegram.ui.PassportActivity.PhoneConfirmationView p0, 
 
 
 
-        public /* synthetic */ void lambda$loadPasswordInfo$3(TLObject tLObject) {
+        public /* synthetic */ void opex_lambda$loadPasswordInfo$3(TLObject tLObject) {
         if (tLObject != null) {
             TL_account.Password password = (TL_account.Password) tLObject;
             this.currentPassword = password;
@@ -8496,7 +8496,7 @@ public static void d(org.telegram.ui.PassportActivity.PhoneConfirmationView p0, 
     }
 
 
-        public /* synthetic */ void lambda$processSelectedFiles$71(MrzRecognizer.Result result) {
+        public /* synthetic */ void opex_lambda$processSelectedFiles$71(MrzRecognizer.Result result) {
         int i;
         int i2;
         int i3 = result.type;
@@ -8626,7 +8626,7 @@ public static void d(org.telegram.ui.PassportActivity.PhoneConfirmationView p0, 
     }
 
 
-        public /* synthetic */ void lambda$createRequestInterface$14(TLRPC.TL_error tL_error) {
+        public /* synthetic */ void opex_lambda$createRequestInterface$14(TLRPC.TL_error tL_error) {
         if (tL_error == null) {
             this.ignoreOnFailure = true;
             callCallback(true);
@@ -8643,11 +8643,11 @@ public static void d(org.telegram.ui.PassportActivity.PhoneConfirmationView p0, 
 
 
 public static void P(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL_error p1, org.telegram.ui.PassportActivity p2) {
-        p2.lambda$createPasswordInterface$9(p1, p0);
+        p2.opex_lambda$createPasswordInterface$9(p1, p0);
     }
 
 
-    public /* synthetic */ void lambda$createPasswordInterface$9(TLRPC.TL_error tL_error, TLObject tLObject) {
+    public /* synthetic */ void opex_lambda$createPasswordInterface$9(TLRPC.TL_error tL_error, TLObject tLObject) {
         needHideProgress();
         if (tL_error != null) {
             if (!tL_error.text.startsWith("FLOOD_WAIT")) {
@@ -8673,11 +8673,11 @@ public static void P(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL
 
 
 public static void v0(org.telegram.ui.PassportActivity p0, java.util.ArrayList p1, int p2, boolean p3) {
-        p0.lambda$processSelectedFiles$72(p1, p2, p3);
+        p0.opex_lambda$processSelectedFiles$72(p1, p2, p3);
     }
 
 
-    public /* synthetic */ void lambda$processSelectedFiles$72(ArrayList arrayList, int i, boolean z) {
+    public /* synthetic */ void opex_lambda$processSelectedFiles$72(ArrayList arrayList, int i, boolean z) {
         TLRPC.PhotoSize scaleAndSaveImage;
         int i2 = this.uploadingFileType;
         byte b = 1;
@@ -8716,7 +8716,7 @@ public static void v0(org.telegram.ui.PassportActivity p0, java.util.ArrayList p
     }
 
 
-    public /* synthetic */ void lambda$createIdentityInterface$47(int i, EditTextBoldCursor editTextBoldCursor, int i2, int i3, int i4) {
+    public /* synthetic */ void opex_lambda$createIdentityInterface$47(int i, EditTextBoldCursor editTextBoldCursor, int i2, int i3, int i4) {
         if (i == 8) {
             int[] iArr = this.currentExpireDate;
             iArr[0] = i2;
@@ -8727,12 +8727,12 @@ public static void v0(org.telegram.ui.PassportActivity p0, java.util.ArrayList p
     }
 
 
-    public /* synthetic */ void lambda$createPhoneInterface$27() {
+    public /* synthetic */ void opex_lambda$createPhoneInterface$27() {
         AndroidUtilities.showKeyboard(this.inputFields[2]);
     }
 
 
-    public /* synthetic */ void lambda$checkNativeFields$58() {
+    public /* synthetic */ void opex_lambda$checkNativeFields$58() {
         EditTextBoldCursor[] editTextBoldCursorArr = this.inputExtraFields;
         if (editTextBoldCursorArr != null) {
             scrollToField(editTextBoldCursorArr[0]);
@@ -8740,7 +8740,7 @@ public static void v0(org.telegram.ui.PassportActivity p0, java.util.ArrayList p
     }
 
 
-    public /* synthetic */ void lambda$createManageInterface$18() {
+    public /* synthetic */ void opex_lambda$createManageInterface$18() {
         int i = 0;
         while (i < this.linearLayout2.getChildCount()) {
             View childAt = this.linearLayout2.getChildAt(i);
@@ -8758,13 +8758,13 @@ public static void v0(org.telegram.ui.PassportActivity p0, java.util.ArrayList p
     }
 
 
-    public /* synthetic */ void lambda$onTransitionAnimationEnd$67() {
+    public /* synthetic */ void opex_lambda$onTransitionAnimationEnd$67() {
         presentFragment(this.presentAfterAnimation, true);
         this.presentAfterAnimation = null;
     }
 
 
-    public /* synthetic */ void lambda$onResume$2() {
+    public /* synthetic */ void opex_lambda$onResume$2() {
         ViewGroup viewGroup;
         ViewGroup[] viewGroupArr = this.inputFieldContainers;
         if (viewGroupArr == null || (viewGroup = viewGroupArr[0]) == null || viewGroup.getVisibility() != 0) {
@@ -8789,14 +8789,14 @@ public static void v0(org.telegram.ui.PassportActivity p0, java.util.ArrayList p
 
 
 public static void B(org.telegram.ui.PassportActivity p0, org.telegram.tgnet.TLRPC.TL_secureRequiredType p1, boolean p2, org.telegram.ui.ActionBar.AlertDialog p3, int p4) {
-        p0.lambda$addField$63(p1, p2, p3, p4);
+        p0.opex_lambda$addField$63(p1, p2, p3, p4);
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$addDocumentView$56(SecureDocument secureDocument, int i, SecureDocumentCell secureDocumentCell, String str, AlertDialog alertDialog, int i2) {
+    public /* synthetic */ void opex_lambda$addDocumentView$56(SecureDocument secureDocument, int i, SecureDocumentCell secureDocumentCell, String str, AlertDialog alertDialog, int i2) {
         this.documentsCells.remove(secureDocument);
         if (i == 1) {
             this.selfieDocument = null;
@@ -8840,7 +8840,7 @@ public static void B(org.telegram.ui.PassportActivity p0, org.telegram.tgnet.TLR
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$addField$63(TLRPC.TL_secureRequiredType tL_secureRequiredType, boolean z, AlertDialog alertDialog, int i) {
+    public /* synthetic */ void opex_lambda$addField$63(TLRPC.TL_secureRequiredType tL_secureRequiredType, boolean z, AlertDialog alertDialog, int i) {
         needShowProgress();
         deleteValueInternal(tL_secureRequiredType, null, null, true, this::needHideProgress, (error, text) -> needHideProgress(), z);
     }

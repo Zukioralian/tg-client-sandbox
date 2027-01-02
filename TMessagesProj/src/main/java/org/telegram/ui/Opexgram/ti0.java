@@ -64,7 +64,7 @@ public final /* synthetic */ class ti0 implements View.OnClickListener {
         Object obj2 = this.b;
         switch (b) {
             case 0:
-                ((ChatActivity) obj2).lambda$createView$85((Context) obj, view);
+                ((ChatActivity) obj2).opex_lambda$createView$85((Context) obj, view);
                 break;
             case 1:
                 ChatActivityEnterView.z((ChatActivityEnterView) obj2, (Theme.ResourcesProvider) obj, view);
@@ -79,32 +79,32 @@ public final /* synthetic */ class ti0 implements View.OnClickListener {
                 ChatCell.a((ChatCell) obj2, (TLRPC.Chat) obj, view);
                 break;
             case 5:
-                ((ChatEditActivity) obj2).lambda$createView$22((Context) obj, view);
+                ((ChatEditActivity) obj2).opex_lambda$createView$22((Context) obj, view);
                 break;
             case 6:
-                ((ChatEditActivity) obj2).lambda$createView$27((FrameLayout) obj, view);
+                ((ChatEditActivity) obj2).opex_lambda$createView$27((FrameLayout) obj, view);
                 break;
             case 7:
                 yp0 yp0Var = (yp0) obj2;
                 new AlertDialog.Builder((Activity) obj, yp0Var.c).setTitle(LocaleController.getString(R.string.OpexgramExportStopTitle)).setMessage(LocaleController.getString(R.string.OpexgramExportStopInfo)).setNegativeButton(LocaleController.getString(R.string.Cancel), null).setPositiveButton(LocaleController.getString(R.string.Stop), new d10(yp0Var, (byte) 26)).makeRed(-1).show();
                 break;
             case 8:
-                ((ChatRightsEditActivity) obj2).lambda$createView$5((BottomSheet.Builder) obj, view);
+                ((ChatRightsEditActivity) obj2).opex_lambda$createView$5((BottomSheet.Builder) obj, view);
                 break;
             case 9:
                 ChatThemeBottomSheet.q0((ChatThemeBottomSheet) obj, (ChatActivity) obj2, view);
                 break;
             case 10:
-                ((ChatbotSheet) obj2).lambda$new$7((TL_account.TL_connectedBot) obj, view);
+                ((ChatbotSheet) obj2).opex_lambda$new$7((TL_account.TL_connectedBot) obj, view);
                 break;
             case 11:
                 ColorPickerBottomSheet.l0((ColorPickerBottomSheet) obj2, (Context) obj, view);
                 break;
             case 12:
-                ((CommunityInviteOnlySheet) obj2).lambda$new$1((Runnable) obj, view);
+                ((CommunityInviteOnlySheet) obj2).opex_lambda$new$1((Runnable) obj, view);
                 break;
             case PushListenerController.PUSH_TYPE_HUAWEI /* 13 */:
-                ((ContactAddActivity) obj2).lambda$createView$14((TLRPC.User) obj, view);
+                ((ContactAddActivity) obj2).opex_lambda$createView$14((TLRPC.User) obj, view);
                 break;
             case 14:
                 CreateRtmpStreamBottomSheet.z0((CreateRtmpStreamBottomSheet) obj2, (TLRPC.Peer) obj, view);
@@ -116,28 +116,28 @@ public final /* synthetic */ class ti0 implements View.OnClickListener {
                 DeleteMessagesBottomSheet.s0((DeleteMessagesBottomSheet) obj2, (UniversalAdapter) obj, view);
                 break;
             case 17:
-                ((DialogCacheBottomSheet) obj2).lambda$new$0((CacheModel) obj, view);
+                ((DialogCacheBottomSheet) obj2).opex_lambda$new$0((CacheModel) obj, view);
                 break;
             case 18:
-                ((DialogsActivity) obj2).lambda$showItemOptions$187((ItemOptions) obj, view);
+                ((DialogsActivity) obj2).opex_lambda$showItemOptions$187((ItemOptions) obj, view);
                 break;
             case 19:
-                ((DialogsActivity) obj2).lambda$createView$32((AlertDialog[]) obj, view);
+                ((DialogsActivity) obj2).opex_lambda$createView$32((AlertDialog[]) obj, view);
                 break;
             case 20:
-                DialogsActivity.lambda$showChatPreview$102((ActionBarPopupWindow.ActionBarPopupWindowLayout[]) obj2, (int[]) obj, view);
+                DialogsActivity.opex_lambda$showChatPreview$102((ActionBarPopupWindow.ActionBarPopupWindowLayout[]) obj2, (int[]) obj, view);
                 break;
             case 21:
-                ((DialogsActivity) obj2).lambda$showChatPreview$110((ArrayList) obj, view);
+                ((DialogsActivity) obj2).opex_lambda$showChatPreview$110((ArrayList) obj, view);
                 break;
             case 22:
-                ((DialogsActivity) obj2).lambda$updateDialogsHint$48((BirthdayController.BirthdayState) obj, view);
+                ((DialogsActivity) obj2).opex_lambda$updateDialogsHint$48((BirthdayController.BirthdayState) obj, view);
                 break;
             case 23:
-                ((DialogsActivity) obj2).lambda$updateDialogsHint$69((String) obj, view);
+                ((DialogsActivity) obj2).opex_lambda$updateDialogsHint$69((String) obj, view);
                 break;
             case 24:
-                ((DialogsHintCell) obj2).lambda$setOnClickListener$0((View.OnClickListener) obj, view);
+                ((DialogsHintCell) obj2).opex_lambda$setOnClickListener$0((View.OnClickListener) obj, view);
                 break;
             case 25:
                 DownloadsInfoBottomSheet.k0((DownloadsInfoBottomSheet) obj2, (BaseFragment) obj, view);
@@ -146,7 +146,7 @@ public final /* synthetic */ class ti0 implements View.OnClickListener {
                 EmojiPacksAlert.k0((EmojiPacksAlert) obj2, (AnimatedEmojiSpan) obj, view);
                 break;
             case 27:
-                ((FeedPromptCell) obj2).lambda$apply$5((FeedPromptCell.ChipSpec) obj, view);
+                ((FeedPromptCell) obj2).opex_lambda$apply$5((FeedPromptCell.ChipSpec) obj, view);
                 break;
             case 28:
                 FragmentContextView.b((FragmentContextView) obj2, (float[]) obj, view);

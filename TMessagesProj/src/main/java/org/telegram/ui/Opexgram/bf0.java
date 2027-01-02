@@ -33,12 +33,12 @@ public final /* synthetic */ class bf0 implements AlertDialog.OnButtonClickListe
 
     @Override // org.telegram.ui.ContactAddActivity.ContactAddActivityDelegate
     public final void didAddToContacts() {
-        this.b.lambda$createTopPanel$99();
+        this.b.opex_lambda$createTopPanel$99();
     }
 
     @Override // org.telegram.ui.GroupCreateActivity.ContactsAddActivityDelegate
     public final void didSelectUsers(ArrayList arrayList, int i) {
-        this.b.lambda$createTopPanel$98(arrayList, i);
+        this.b.opex_lambda$createTopPanel$98(arrayList, i);
     }
 
     @Override // org.telegram.ui.GroupCreateActivity.ContactsAddActivityDelegate
@@ -47,7 +47,7 @@ public final /* synthetic */ class bf0 implements AlertDialog.OnButtonClickListe
 
     @Override // org.telegram.ui.Components.chat.layouts.ChatActivityChannelButtonsLayout.OnButtonFullyVisibleListener
     public final void onButtonFullyVisible(View view, int i, boolean z) {
-        this.b.lambda$createView$71(view, i, z);
+        this.b.opex_lambda$createView$71(view, i, z);
     }
 
     @Override // org.telegram.ui.ActionBar.AlertDialog.OnButtonClickListener
@@ -56,7 +56,7 @@ public final /* synthetic */ class bf0 implements AlertDialog.OnButtonClickListe
         ChatActivity chatActivity = this.b;
         switch (b) {
             case 0:
-                chatActivity.lambda$createView$80(alertDialog, i);
+                chatActivity.opex_lambda$createView$80(alertDialog, i);
                 break;
             case 1:
             case 2:
@@ -69,47 +69,47 @@ public final /* synthetic */ class bf0 implements AlertDialog.OnButtonClickListe
             case Maneuver.TYPE_ON_RAMP_U_TURN_LEFT /* 19 */:
             case 20:
             default:
-                chatActivity.lambda$createPinnedMessageView$135(alertDialog, i);
+                chatActivity.opex_lambda$createPinnedMessageView$135(alertDialog, i);
                 break;
             case 4:
-                chatActivity.lambda$openAnotherForward$137(alertDialog, i);
+                chatActivity.opex_lambda$openAnotherForward$137(alertDialog, i);
                 break;
             case 5:
-                chatActivity.lambda$openAnotherForward$138(alertDialog, i);
+                chatActivity.opex_lambda$openAnotherForward$138(alertDialog, i);
                 break;
             case 6:
-                chatActivity.lambda$showQuickRepliesRemoveAlert$408(alertDialog, i);
+                chatActivity.opex_lambda$showQuickRepliesRemoveAlert$408(alertDialog, i);
                 break;
             case 7:
-                chatActivity.lambda$onFragmentCreate$16(alertDialog, i);
+                chatActivity.opex_lambda$onFragmentCreate$16(alertDialog, i);
                 break;
             case 8:
-                chatActivity.lambda$onFragmentCreate$17(alertDialog, i);
+                chatActivity.opex_lambda$onFragmentCreate$17(alertDialog, i);
                 break;
             case 12:
-                chatActivity.lambda$showGigagroupConvertAlert$233(alertDialog, i);
+                chatActivity.opex_lambda$showGigagroupConvertAlert$233(alertDialog, i);
                 break;
             case 13:
-                chatActivity.lambda$showGigagroupConvertAlert$234(alertDialog, i);
+                chatActivity.opex_lambda$showGigagroupConvertAlert$234(alertDialog, i);
                 break;
             case 14:
-                chatActivity.lambda$processSelectedOption$375(alertDialog, i);
+                chatActivity.opex_lambda$processSelectedOption$375(alertDialog, i);
                 break;
             case 16:
-                chatActivity.lambda$showQuoteMessageUpdate$228(alertDialog, i);
+                chatActivity.opex_lambda$showQuoteMessageUpdate$228(alertDialog, i);
                 break;
             case 17:
-                chatActivity.lambda$showQuoteMessageUpdate$229(alertDialog, i);
+                chatActivity.opex_lambda$showQuoteMessageUpdate$229(alertDialog, i);
                 break;
             case 21:
-                chatActivity.lambda$createView$48(alertDialog, i);
+                chatActivity.opex_lambda$createView$48(alertDialog, i);
                 break;
         }
     }
 
     @Override // org.telegram.tgnet.ResultCallback
     public final void onComplete(Object obj) {
-        this.b.lambda$setChatThemeEmoticon$445((EmojiThemes) obj);
+        this.b.opex_lambda$setChatThemeEmoticon$445((EmojiThemes) obj);
     }
 
     @Override // org.telegram.tgnet.ResultCallback
@@ -127,29 +127,29 @@ public final /* synthetic */ class bf0 implements AlertDialog.OnButtonClickListe
         ChatActivity chatActivity = this.b;
         switch (b) {
             case 2:
-                chatActivity.lambda$createEmptyView$342(document);
+                chatActivity.opex_lambda$createEmptyView$342(document);
                 break;
             default:
-                chatActivity.lambda$createEmptyView$343(document);
+                chatActivity.opex_lambda$createEmptyView$343(document);
                 break;
         }
     }
 
     @Override // org.telegram.ui.Components.RecyclerListView.OnItemLongClickListener
     public final boolean onItemClick(View view, int i) {
-        boolean lambda$createView$49;
-        lambda$createView$49 = this.b.lambda$createView$49(view, i);
-        return lambda$createView$49;
+        boolean opex_lambda$createView$49;
+        opex_lambda$createView$49 = this.b.opex_lambda$createView$49(view, i);
+        return opex_lambda$createView$49;
     }
 
     @Override // org.telegram.messenger.MessagesStorage.BooleanCallback
     public final void run(boolean z) {
-        this.b.lambda$createView$84(z);
+        this.b.opex_lambda$createView$84(z);
     }
 
     @Override // org.telegram.ui.Delegates.ChatActivityMemberRequestsDelegate.ChangeVisibilityDelegate
     public final void setVisible(boolean z, boolean z2) {
-        this.b.lambda$createView$38(z, z2);
+        this.b.opex_lambda$createView$38(z, z2);
     }
 
     @Override // org.telegram.ui.Components.ReactedUsersListView.OnCustomEmojiSelectedListener
@@ -158,10 +158,10 @@ public final /* synthetic */ class bf0 implements AlertDialog.OnButtonClickListe
         ChatActivity chatActivity = this.b;
         switch (b) {
             case 11:
-                chatActivity.lambda$didPressReaction$517(reactedUsersListView, arrayList);
+                chatActivity.opex_lambda$didPressReaction$517(reactedUsersListView, arrayList);
                 break;
             default:
-                chatActivity.lambda$createMenu$296(reactedUsersListView, arrayList);
+                chatActivity.opex_lambda$createMenu$296(reactedUsersListView, arrayList);
                 break;
         }
     }

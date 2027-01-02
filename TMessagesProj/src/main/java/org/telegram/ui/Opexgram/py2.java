@@ -166,6 +166,12 @@ public final class py2 extends Handler implements Runnable {
                 return;
             }
             obtainMessage(3, e).sendToTarget();
+        } catch (OutOfMemoryError e4) {
+            if (this.n) {
+                return;
+            }
+            ak7.d("LoadTask", "OutOfMemory error loading stream", e4);
+            obtainMessage(3, new sy2(e4)).sendToTarget();
         } catch (Error e2) {
             if (!this.n) {
                 ak7.d("LoadTask", "Unexpected error loading stream", e2);
@@ -178,12 +184,6 @@ public final class py2 extends Handler implements Runnable {
             }
             ak7.d("LoadTask", "Unexpected exception loading stream", e3);
             obtainMessage(3, new sy2(e3)).sendToTarget();
-        } catch (OutOfMemoryError e4) {
-            if (this.n) {
-                return;
-            }
-            ak7.d("LoadTask", "OutOfMemory error loading stream", e4);
-            obtainMessage(3, new sy2(e4)).sendToTarget();
         }
     }
 }

@@ -340,7 +340,7 @@ public final class WallpaperMaskStore {
     }
 
 
-        public static /* synthetic */ InputStream lambda$loadBundled$0() {
+        public static /* synthetic */ InputStream opex_lambda$loadBundled$0() {
         return ApplicationLoader.applicationContext.getResources().openRawResource(R.raw.default_pattern);
     }
 }

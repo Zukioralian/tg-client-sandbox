@@ -1167,16 +1167,16 @@ public class SuggestEmojiView extends FrameLayout implements NotificationCenter.
 
 
 public static void c(int p0) {
-        org.telegram.ui.Components.SuggestEmojiView.lambda$new$0(p0);
+        org.telegram.ui.Components.SuggestEmojiView.opex_lambda$new$0(p0);
     }
 
 
-    public static /* synthetic */ void lambda$new$0(int i) {
+    public static /* synthetic */ void opex_lambda$new$0(int i) {
         MediaDataController.getInstance(i).checkStickers(5);
     }
 
 
-        public /* synthetic */ void lambda$searchAnimated$5(int i, String str, ArrayList arrayList) {
+        public /* synthetic */ void opex_lambda$searchAnimated$5(int i, String str, ArrayList arrayList) {
         if (i == this.lastQueryId) {
             this.lastQuery = str;
             this.lastQueryType = 2;
@@ -1203,21 +1203,21 @@ public static void c(int p0) {
     }
 
 
-        public /* synthetic */ void lambda$searchKeywords$4(String[] strArr, String str, int i) {
+        public /* synthetic */ void opex_lambda$searchKeywords$4(String[] strArr, String str, int i) {
         MediaDataController.getInstance(this.currentAccount).getEmojiSuggestions(strArr, str, true, new cb((Object) this, i, (Object) str, (Object) new HashSet(), (Object) new ArrayList(), (byte) 6), SharedConfig.suggestAnimatedEmoji && UserConfig.getInstance(this.currentAccount).isPremium());
     }
 
     public static void f(SuggestEmojiView owner, String emoji, int id) {
-        owner.lambda$searchAnimated$6(emoji, id);
+        owner.opex_lambda$searchAnimated$6(emoji, id);
     }
 
-    private void lambda$searchAnimated$6(String emoji, int id) {
+    private void opex_lambda$searchAnimated$6(String emoji, int id) {
         ArrayList<MediaDataController.KeywordResult> results = new ArrayList<>(1);
         results.add(new MediaDataController.KeywordResult(emoji, null));
         MediaDataController.getInstance(this.currentAccount).fillWithAnimatedEmoji(results, 15, false, false, false, new x65(this, id, emoji, results));
     }
 
-    public void lambda$searchKeywords$3(int id, String query, HashSet seen, ArrayList results, ArrayList suggestions, String ignored) {
+    public void opex_lambda$searchKeywords$3(int id, String query, HashSet seen, ArrayList results, ArrayList suggestions, String ignored) {
         if (id == this.lastQueryId) {
             this.lastQueryType = 1;
             this.lastQuery = query;
@@ -1251,7 +1251,7 @@ public static void c(int p0) {
 
 
 
-        public /* synthetic */ void lambda$createListView$1(View view, int i) {
+        public /* synthetic */ void opex_lambda$createListView$1(View view, int i) {
         onClick(((EmojiImageView) view).emoji);
     }
 }

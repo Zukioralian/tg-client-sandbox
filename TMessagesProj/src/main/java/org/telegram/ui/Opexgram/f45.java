@@ -52,6 +52,7 @@ public final class f45 implements qy2 {
 
     @Override // qy2
     public final void load() {
+        try {
         j81 j81Var;
         xs1 xs1Var;
         int i;
@@ -140,5 +141,7 @@ public final class f45 implements qy2 {
                 q38.a(this.c);
             }
         }
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 }

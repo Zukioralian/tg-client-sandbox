@@ -795,7 +795,7 @@ public class ReportBottomSheet extends BottomSheet {
                 btnBack.setImageDrawable(backDrawable = new BackDrawable(false));
                 backDrawable.setColor(0xffffffff);
                 addView(btnBack, LayoutHelper.createFrame(24, 24, Gravity.TOP | (LocaleController.isRTL ? Gravity.RIGHT : Gravity.LEFT), 16, 16, 16, 0));
-                btnBack.setOnClickListener(this::lambda$new$0);
+                btnBack.setOnClickListener(this::opex_lambda$new$0);
 
                 setCloseImageVisible(true);
                 setMinimumHeight(dp(56));
@@ -814,7 +814,7 @@ public class ReportBottomSheet extends BottomSheet {
                 textView.setLayoutParams(LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, Gravity.TOP | Gravity.FILL_HORIZONTAL, LocaleController.isRTL || !visible ? 22 : 53, 14, LocaleController.isRTL && visible ? 53 : 22, 12));
             }
 
-            private /* synthetic */ void lambda$new$0(View view) {
+            private /* synthetic */ void opex_lambda$new$0(View view) {
                 Runnable runnable = this.onBackClickListener;
                 if (runnable != null) {
                     runnable.run();
@@ -1356,12 +1356,12 @@ public class ReportBottomSheet extends BottomSheet {
 
 
 
-        public static /* synthetic */ void lambda$openSponsoredPeer$23(TLObject tLObject, Context context, Theme.ResourcesProvider resourcesProvider, byte[] bArr, BaseFragment baseFragment, Runnable runnable) {
+        public static /* synthetic */ void opex_lambda$openSponsoredPeer$23(TLObject tLObject, Context context, Theme.ResourcesProvider resourcesProvider, byte[] bArr, BaseFragment baseFragment, Runnable runnable) {
         new ReportBottomSheet(context, resourcesProvider, 0L, bArr).setReportChooseOption((TLRPC.TL_channels_sponsoredMessageReportResultChooseOption) tLObject).setListener(new AnonymousClass6(baseFragment, context, resourcesProvider, runnable)).show();
     }
 
 
-        public /* synthetic */ void lambda$submitOption$3(TLObject tLObject, CharSequence charSequence, TLRPC.TL_error tL_error, byte[] bArr, String str) {
+        public /* synthetic */ void opex_lambda$submitOption$3(TLObject tLObject, CharSequence charSequence, TLRPC.TL_error tL_error, byte[] bArr, String str) {
         Listener listener;
         Listener listener2;
         if (this.viewPager.getCurrentView() instanceof Page) {
@@ -1382,7 +1382,7 @@ public class ReportBottomSheet extends BottomSheet {
                 } else if ("AD_EXPIRED".equals(tL_error.text) && (listener = this.listener) != null) {
                     listener.onReported();
                 }
-                lambda$new$0();
+                opex_lambda$new$0();
                 return;
             }
             return;
@@ -1413,14 +1413,14 @@ public class ReportBottomSheet extends BottomSheet {
             Listener listener4 = this.listener;
             if (listener4 != null) {
                 listener4.onHidden();
-                lambda$new$0();
+                opex_lambda$new$0();
                 return;
             }
             return;
         }
         if (((tLObject instanceof TLRPC.TL_channels_sponsoredMessageReportResultReported) || (tLObject instanceof TLRPC.TL_reportResultReported)) && (listener2 = this.listener) != null) {
             listener2.onReported();
-            lambda$new$0();
+            opex_lambda$new$0();
         }
     }
 
@@ -1428,11 +1428,11 @@ public class ReportBottomSheet extends BottomSheet {
 
 
 public static void M0(java.lang.Runnable p0, org.telegram.ui.Components.BulletinFactory p1, int p2) {
-        org.telegram.ui.ReportBottomSheet.lambda$openSponsored$19(p0, p1, p2);
+        org.telegram.ui.ReportBottomSheet.opex_lambda$openSponsored$19(p0, p1, p2);
     }
 
 
-    public static /* synthetic */ void lambda$openSponsored$19(Runnable runnable, BulletinFactory bulletinFactory, int i) {
+    public static /* synthetic */ void opex_lambda$openSponsored$19(Runnable runnable, BulletinFactory bulletinFactory, int i) {
         if (runnable != null) {
             runnable.run();
         }
@@ -1441,12 +1441,12 @@ public static void M0(java.lang.Runnable p0, org.telegram.ui.Components.Bulletin
     }
 
 
-    public /* synthetic */ void lambda$submitOption$4(CharSequence charSequence, byte[] bArr, String str, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$submitOption$4(CharSequence charSequence, byte[] bArr, String str, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new dw(this, tLObject, charSequence, tL_error, bArr, str, (byte) 18));
     }
 
 
-    public static /* synthetic */ void lambda$openSponsored$15(final Context context, final Theme.ResourcesProvider resourcesProvider, long j, byte[] bArr, final ChatActivity chatActivity, final MessageObject messageObject, int i, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public static /* synthetic */ void opex_lambda$openSponsored$15(final Context context, final Theme.ResourcesProvider resourcesProvider, long j, byte[] bArr, final ChatActivity chatActivity, final MessageObject messageObject, int i, TLObject tLObject, TLRPC.TL_error tL_error) {
         if (tLObject == null) {
             if (tL_error == null || !"AD_EXPIRED".equalsIgnoreCase(tL_error.text)) {
                 return;
@@ -1457,10 +1457,10 @@ public static void M0(java.lang.Runnable p0, org.telegram.ui.Components.Bulletin
                 public final void run() {
                     switch (b) {
                         case 0:
-                            ReportBottomSheet.lambda$openSponsored$11(chatActivity, context, resourcesProvider, messageObject);
+                            ReportBottomSheet.opex_lambda$openSponsored$11(chatActivity, context, resourcesProvider, messageObject);
                             break;
                         default:
-                            ReportBottomSheet.lambda$openSponsored$14(chatActivity, context, resourcesProvider, messageObject);
+                            ReportBottomSheet.opex_lambda$openSponsored$14(chatActivity, context, resourcesProvider, messageObject);
                             break;
                     }
                 }
@@ -1478,10 +1478,10 @@ public static void M0(java.lang.Runnable p0, org.telegram.ui.Components.Bulletin
                 public final void run() {
                     switch (b2) {
                         case 0:
-                            ReportBottomSheet.lambda$openSponsored$11(chatActivity, context, resourcesProvider, messageObject);
+                            ReportBottomSheet.opex_lambda$openSponsored$11(chatActivity, context, resourcesProvider, messageObject);
                             break;
                         default:
-                            ReportBottomSheet.lambda$openSponsored$14(chatActivity, context, resourcesProvider, messageObject);
+                            ReportBottomSheet.opex_lambda$openSponsored$14(chatActivity, context, resourcesProvider, messageObject);
                             break;
                     }
                 }
@@ -1497,70 +1497,70 @@ public static void M0(java.lang.Runnable p0, org.telegram.ui.Components.Bulletin
     }
 
 
-    public static /* synthetic */ void lambda$openSponsored$14(ChatActivity chatActivity, Context context, Theme.ResourcesProvider resourcesProvider, MessageObject messageObject) {
+    public static /* synthetic */ void opex_lambda$openSponsored$14(ChatActivity chatActivity, Context context, Theme.ResourcesProvider resourcesProvider, MessageObject messageObject) {
         BulletinFactory.of(chatActivity).createAdReportedBulletin(AndroidUtilities.replaceSingleTag(LocaleController.getString(R.string.AdReported), -1, 2, new xb0(context, (byte) 12), resourcesProvider)).show();
         chatActivity.removeFromSponsored(messageObject);
         chatActivity.removeMessageWithThanos(messageObject);
     }
 
 
-    public static /* synthetic */ void lambda$openSponsored$11(ChatActivity chatActivity, Context context, Theme.ResourcesProvider resourcesProvider, MessageObject messageObject) {
+    public static /* synthetic */ void opex_lambda$openSponsored$11(ChatActivity chatActivity, Context context, Theme.ResourcesProvider resourcesProvider, MessageObject messageObject) {
         BulletinFactory.of(chatActivity).createAdReportedBulletin(AndroidUtilities.replaceSingleTag(LocaleController.getString(R.string.AdReported), -1, 2, new xb0(context, (byte) 13), resourcesProvider)).show();
         chatActivity.removeFromSponsored(messageObject);
         chatActivity.removeMessageWithThanos(messageObject);
     }
 
 
-    private static /* synthetic */ void lambda$openSponsored$10(Context context) {
+    private static /* synthetic */ void opex_lambda$openSponsored$10(Context context) {
         Browser.openUrl(context, "https://promote.telegram.org/guidelines");
     }
 
-    private static /* synthetic */ void lambda$openSponsored$13(Context context) {
+    private static /* synthetic */ void opex_lambda$openSponsored$13(Context context) {
         Browser.openUrl(context, "https://promote.telegram.org/guidelines");
     }
 
-    private static /* synthetic */ void lambda$openSponsored$17(Context context) {
+    private static /* synthetic */ void opex_lambda$openSponsored$17(Context context) {
         Browser.openUrl(context, "https://promote.telegram.org/guidelines");
     }
 
-    private static /* synthetic */ void lambda$openSponsored$20(Context context) {
+    private static /* synthetic */ void opex_lambda$openSponsored$20(Context context) {
         Browser.openUrl(context, "https://promote.telegram.org/guidelines");
     }
 
-    private static /* synthetic */ void lambda$openSponsoredPeer$24(Context context) {
+    private static /* synthetic */ void opex_lambda$openSponsoredPeer$24(Context context) {
         Browser.openUrl(context, "https://promote.telegram.org/guidelines");
     }
 
-    private static /* synthetic */ void lambda$openSponsoredPeer$27(Context context) {
+    private static /* synthetic */ void opex_lambda$openSponsoredPeer$27(Context context) {
         Browser.openUrl(context, "https://promote.telegram.org/guidelines");
     }
 
 public static void I0(android.content.Context p0) {
-        org.telegram.ui.ReportBottomSheet.lambda$openSponsored$13(p0);
+        org.telegram.ui.ReportBottomSheet.opex_lambda$openSponsored$13(p0);
     }
 
 
 public static void A0(android.content.Context p0) {
-        org.telegram.ui.ReportBottomSheet.lambda$openSponsored$20(p0);
+        org.telegram.ui.ReportBottomSheet.opex_lambda$openSponsored$20(p0);
     }
 
 
 public static void m0(android.content.Context p0) {
-        org.telegram.ui.ReportBottomSheet.lambda$openSponsoredPeer$27(p0);
+        org.telegram.ui.ReportBottomSheet.opex_lambda$openSponsoredPeer$27(p0);
     }
 
 
 public static void q0(android.content.Context p0) {
-        org.telegram.ui.ReportBottomSheet.lambda$openSponsored$10(p0);
+        org.telegram.ui.ReportBottomSheet.opex_lambda$openSponsored$10(p0);
     }
 
 
 public static void w0(android.content.Context p0) {
-        org.telegram.ui.ReportBottomSheet.lambda$openSponsored$17(p0);
+        org.telegram.ui.ReportBottomSheet.opex_lambda$openSponsored$17(p0);
     }
 
 
 public static void J0(android.content.Context p0) {
-        org.telegram.ui.ReportBottomSheet.lambda$openSponsoredPeer$24(p0);
+        org.telegram.ui.ReportBottomSheet.opex_lambda$openSponsoredPeer$24(p0);
     }
 }

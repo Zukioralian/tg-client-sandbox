@@ -29,10 +29,10 @@ public final /* synthetic */ class qo5 implements Runnable {
         SendMessagesHelper sendMessagesHelper = this.b;
         switch (b) {
             case 0:
-                sendMessagesHelper.lambda$editMessage$23(tL_error, baseFragment, tL_messages_editMessage);
+                sendMessagesHelper.opex_lambda$editMessage$23(tL_error, baseFragment, tL_messages_editMessage);
                 break;
             default:
-                sendMessagesHelper.lambda$sendEditRichMessageRequest$28(tL_error, baseFragment, tL_messages_editMessage);
+                sendMessagesHelper.opex_lambda$sendEditRichMessageRequest$28(tL_error, baseFragment, tL_messages_editMessage);
                 break;
         }
     }

@@ -7,7 +7,7 @@ import java.util.ServiceConfigurationError;
 
 /* loaded from: /home/loth/projects/opexgram-foss/work/scratch/dex/classes.dex */
 public abstract class k53 {
-    public static final td2 a;
+    public static td2 a;
 
     static {
         Object obj;

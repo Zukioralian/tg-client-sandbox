@@ -899,7 +899,7 @@ public class ChatThemeController extends BaseController {
     }
 
 
-        public /* synthetic */ void lambda$requestNextChatThemes$15(TL_account.Tl_chatThemes tl_chatThemes, List list, List list2, ResultCallback resultCallback) {
+        public /* synthetic */ void opex_lambda$requestNextChatThemes$15(TL_account.Tl_chatThemes tl_chatThemes, List list, List list2, ResultCallback resultCallback) {
         this.giftsThemeList.offset = tl_chatThemes.next_offset;
         this.giftsThemeList.hash = tl_chatThemes.hash;
         this.giftsThemeList.lastReloadTimeMs = System.currentTimeMillis();
@@ -927,7 +927,7 @@ public class ChatThemeController extends BaseController {
     }
 
 
-        public /* synthetic */ void lambda$init$0(List list) {
+        public /* synthetic */ void opex_lambda$init$0(List list) {
         if (list != null) {
             Iterator it = list.iterator();
             while (it.hasNext()) {
@@ -938,7 +938,7 @@ public class ChatThemeController extends BaseController {
     }
 
 
-        public /* synthetic */ void lambda$requestNextChatThemes$17(ResultCallback resultCallback, TL_account.ChatThemes chatThemes, TLRPC.TL_error tL_error) {
+        public /* synthetic */ void opex_lambda$requestNextChatThemes$17(ResultCallback resultCallback, TL_account.ChatThemes chatThemes, TLRPC.TL_error tL_error) {
         byte b = 1;
         if (tL_error != null) {
             AndroidUtilities.runOnUIThread(new wr0(resultCallback, tL_error, b));
@@ -978,42 +978,42 @@ public class ChatThemeController extends BaseController {
     }
 
 
-    public /* synthetic */ void lambda$processUpdate$9(long j, TLRPC.UserFull userFull) {
-        NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.userInfoDidLoad, Long.valueOf(j), userFull);
+    public /* synthetic */ void opex_lambda$processUpdate$9(long j, TLRPC.UserFull userFull) {
+        NotificationCenter.getInstance(this.currentAccount).opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.userInfoDidLoad, Long.valueOf(j), userFull);
     }
 
 
 public static void g(org.telegram.messenger.ChatThemeController p0, org.telegram.tgnet.ResultCallback p1) {
-        p0.lambda$requestNextChatThemes$16(p1);
+        p0.opex_lambda$requestNextChatThemes$16(p1);
     }
 
 
 public static void l(org.telegram.messenger.ChatThemeController p0, org.telegram.tgnet.TLRPC.ChatFull p1) {
-        p0.lambda$processUpdate$10(p1);
+        p0.opex_lambda$processUpdate$10(p1);
     }
 
 
-    public /* synthetic */ void lambda$requestNextChatThemes$16(ResultCallback resultCallback) {
+    public /* synthetic */ void opex_lambda$requestNextChatThemes$16(ResultCallback resultCallback) {
         this.giftsThemeList.lastReloadTimeMs = System.currentTimeMillis();
         this.giftsThemeList.completed = true;
         resultCallback.onComplete(null);
     }
 
 
-    public /* synthetic */ void lambda$processUpdate$10(TLRPC.ChatFull chatFull) {
+    public /* synthetic */ void opex_lambda$processUpdate$10(TLRPC.ChatFull chatFull) {
         NotificationCenter notificationCenter = NotificationCenter.getInstance(this.currentAccount);
         int i = NotificationCenter.chatInfoDidLoad;
         Boolean bool = Boolean.FALSE;
-        notificationCenter.lambda$postNotificationNameOnUIThread$1(i, chatFull, 0, bool, bool);
+        notificationCenter.opex_lambda$postNotificationNameOnUIThread$1(i, chatFull, 0, bool, bool);
     }
 
 
 public static void j(org.telegram.messenger.ChatThemeController p0, java.util.List p1, org.telegram.tgnet.ResultCallback p2, boolean p3) {
-        p0.lambda$requestAllChatThemes$2(p1, p2, p3);
+        p0.opex_lambda$requestAllChatThemes$2(p1, p2, p3);
     }
 
 
-    public /* synthetic */ void lambda$requestAllChatThemes$2(List list, ResultCallback resultCallback, boolean z) {
+    public /* synthetic */ void opex_lambda$requestAllChatThemes$2(List list, ResultCallback resultCallback, boolean z) {
         this.allChatThemes = new ArrayList(list);
         resultCallback.onComplete(getEmojiThemes((z ? 1 : 0) | 2));
     }

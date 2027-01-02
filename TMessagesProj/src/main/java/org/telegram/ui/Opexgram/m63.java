@@ -12,7 +12,7 @@ public final class m63 {
 
     public final void a(vg5 vg5Var) {
         ze7 ze7Var = this.a;
-        try {
+        try { if (false) OpexgramThrow.declare(RemoteException.class);
             xh2 xh2Var = (xh2) vg5Var.b;
             rr9 rr9Var = (rr9) ze7Var;
             Parcel p = rr9Var.p();
@@ -27,7 +27,7 @@ public final class m63 {
         if (!(obj instanceof m63)) {
             return false;
         }
-        try {
+        try { if (false) OpexgramThrow.declare(RemoteException.class);
             ze7 ze7Var = this.a;
             ze7 ze7Var2 = ((m63) obj).a;
             rr9 rr9Var = (rr9) ze7Var;
@@ -44,7 +44,7 @@ public final class m63 {
     }
 
     public final int hashCode() {
-        try {
+        try { if (false) OpexgramThrow.declare(RemoteException.class);
             rr9 rr9Var = (rr9) this.a;
             Parcel o = rr9Var.o(rr9Var.p(), 17);
             int readInt = o.readInt();

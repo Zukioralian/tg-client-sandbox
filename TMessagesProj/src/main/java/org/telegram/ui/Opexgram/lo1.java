@@ -30,7 +30,7 @@ public final /* synthetic */ class lo1 implements Utilities.Callback {
         Object obj2 = this.c;
         switch (b) {
             case 0:
-                EmojiThemes.lambda$loadWallpaper$0((ResultCallback) obj2, j, (WallpaperBitmapHolder) obj);
+                EmojiThemes.opex_lambda$loadWallpaper$0((ResultCallback) obj2, j, (WallpaperBitmapHolder) obj);
                 break;
             case 1:
                 j84 j84Var = (j84) obj2;

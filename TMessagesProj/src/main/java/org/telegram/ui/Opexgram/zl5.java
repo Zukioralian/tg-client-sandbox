@@ -22,10 +22,10 @@ public final /* synthetic */ class zl5 implements Runnable {
         SecretChatHelper secretChatHelper = this.b;
         switch (b) {
             case 0:
-                secretChatHelper.lambda$processPendingEncMessages$0(arrayList);
+                secretChatHelper.opex_lambda$processPendingEncMessages$0(arrayList);
                 break;
             default:
-                secretChatHelper.lambda$resendMessages$14(arrayList);
+                secretChatHelper.opex_lambda$resendMessages$14(arrayList);
                 break;
         }
     }

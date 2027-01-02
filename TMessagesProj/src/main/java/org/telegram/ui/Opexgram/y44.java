@@ -14,6 +14,7 @@ public final class y44 {
     /* JADX WARN: Type inference failed for: r2v7, types: [int, short] */
     /* JADX WARN: Type inference failed for: r2v9, types: [int, short] */
     public final boolean a(ys1 ys1Var, boolean z) {
+        try {
         boolean z2;
         boolean z3;
         this.a = (short) 0;
@@ -63,9 +64,12 @@ public final class y44 {
             }
         }
         return false;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 
     public final boolean b(ys1 ys1Var, long j) {
+        try {
         boolean z;
         wy8.g(ys1Var.getPosition() == ys1Var.g());
         sr4 sr4Var = this.g;
@@ -95,5 +99,7 @@ public final class y44 {
             }
         } while (ys1Var.skip(1) != -1);
         return false;
-    }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
+}
 }

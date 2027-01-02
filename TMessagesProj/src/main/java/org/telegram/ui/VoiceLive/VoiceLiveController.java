@@ -1533,7 +1533,7 @@ public class VoiceLiveController implements DictationRecognizer.Listener, VoiceL
     }
 
 
-        public /* synthetic */ void lambda$fieldRestyle$4(String str) {
+        public /* synthetic */ void opex_lambda$fieldRestyle$4(String str) {
         this.styling = false;
         if (this.state == 0) {
             VoiceFieldOverlay voiceFieldOverlay = this.fieldOverlay;
@@ -1568,14 +1568,14 @@ public class VoiceLiveController implements DictationRecognizer.Listener, VoiceL
     }
 
 
-        public /* synthetic */ void lambda$handOff$1(VoiceFieldOverlay voiceFieldOverlay) {
+        public /* synthetic */ void opex_lambda$handOff$1(VoiceFieldOverlay voiceFieldOverlay) {
         if (this.state == 0 && this.fieldOverlay == voiceFieldOverlay) {
             voiceFieldOverlay.hide();
         }
     }
 
 
-        public /* synthetic */ void lambda$startEditing$3(EditTextBoldCursor editTextBoldCursor) {
+        public /* synthetic */ void opex_lambda$startEditing$3(EditTextBoldCursor editTextBoldCursor) {
         if (this.editView == editTextBoldCursor) {
             AndroidUtilities.showKeyboard(editTextBoldCursor);
         }
@@ -1583,11 +1583,11 @@ public class VoiceLiveController implements DictationRecognizer.Listener, VoiceL
 
 
 public static void b(org.telegram.ui.VoiceLive.VoiceLiveController p0, long p1, java.lang.String p2) {
-        p0.lambda$fieldRestyle$5(p1, p2);
+        p0.opex_lambda$fieldRestyle$5(p1, p2);
     }
 
 
-    public /* synthetic */ void lambda$fieldRestyle$5(long j, String str) {
+    public /* synthetic */ void opex_lambda$fieldRestyle$5(long j, String str) {
         AndroidUtilities.runOnUIThread(new pz6(this, str, (byte) 2), Math.max(0L, (j + 1200) - SystemClock.uptimeMillis()));
     }
 }

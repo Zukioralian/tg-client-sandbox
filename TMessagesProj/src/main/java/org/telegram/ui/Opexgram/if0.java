@@ -22,13 +22,13 @@ public final /* synthetic */ class if0 implements Runnable {
         ChatActivity chatActivity = this.b;
         switch (b) {
             case 0:
-                chatActivity.lambda$createView$70(view);
+                chatActivity.opex_lambda$createView$70(view);
                 break;
             case 1:
-                chatActivity.lambda$createView$73(view);
+                chatActivity.opex_lambda$createView$73(view);
                 break;
             default:
-                chatActivity.lambda$updateMessagesVisiblePart$180(view);
+                chatActivity.opex_lambda$updateMessagesVisiblePart$180(view);
                 break;
         }
     }

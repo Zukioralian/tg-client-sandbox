@@ -23,10 +23,10 @@ public final class cq3 implements RequestDelegate {
     public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         switch (this.a) {
             case 0:
-                this.b.lambda$didReceivedNotification$53(this.c, this.d, tLObject, tL_error);
+                this.b.opex_lambda$didReceivedNotification$53(this.c, this.d, tLObject, tL_error);
                 break;
             default:
-                this.b.lambda$didReceivedNotification$55(this.c, this.d, tLObject, tL_error);
+                this.b.opex_lambda$didReceivedNotification$55(this.c, this.d, tLObject, tL_error);
                 break;
         }
     }

@@ -22,19 +22,19 @@ public final /* synthetic */ class n7 implements Utilities.Callback2 {
     public final void run(Object obj, Object obj2) {
         switch (this.a) {
             case 0:
-                AiAlways.lambda$request$0(this.b, (TLRPC.TL_composedMessageWithAI) obj, (TLRPC.TL_error) obj2);
+                AiAlways.opex_lambda$request$0(this.b, (TLRPC.TL_composedMessageWithAI) obj, (TLRPC.TL_error) obj2);
                 break;
             case 1:
-                GramEarningsWithdraw.lambda$loadAvailable$1(this.b, (TLRPC.TL_starsRevenueStatus) obj, (TLRPC.TL_error) obj2);
+                GramEarningsWithdraw.opex_lambda$loadAvailable$1(this.b, (TLRPC.TL_starsRevenueStatus) obj, (TLRPC.TL_error) obj2);
                 break;
             case 2:
-                GramEarningsWithdraw.lambda$loadBalance$2(this.b, (TLRPC.TL_starsRevenueStatus) obj, (TLRPC.TL_error) obj2);
+                GramEarningsWithdraw.opex_lambda$loadBalance$2(this.b, (TLRPC.TL_starsRevenueStatus) obj, (TLRPC.TL_error) obj2);
                 break;
             case 3:
                 this.b.run((GramWallet.SecretPhrase) obj, (String) obj2);
                 break;
             case 4:
-                MessagesController.lambda$createCommunity$269(this.b, (TLRPC.Updates) obj, (TLRPC.TL_error) obj2);
+                MessagesController.opex_lambda$createCommunity$269(this.b, (TLRPC.Updates) obj, (TLRPC.TL_error) obj2);
                 break;
             case 5:
                 StarsController.M1(this.b, (Long) obj, (Boolean) obj2);
