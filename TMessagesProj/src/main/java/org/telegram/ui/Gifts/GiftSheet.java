@@ -92,6 +92,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tlgen.*;
 import org.telegram.ui.AccountFrozenAlert;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
@@ -211,9 +212,9 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
 
     private final int currentAccount;
     private UniversalAdapter adapter;
-    private List<TLRPC.TL_premiumGiftCodeOption> options;
+    private List<TLGen_PremiumGiftCodeOption> options;
     private final Utilities.Callback<Boolean> closeParentSheet;
-    private TLRPC.DisallowedGiftsSettings userSettings;
+    private TLGen_DisallowedGiftsSettings userSettings;
 
     private final long dialogId;
     private final boolean self;
@@ -251,7 +252,7 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
         this(context, currentAccount, userId, null, closeParentSheet);
     }
 
-    public GiftSheet(Context context, int currentAccount, long dialogId, List<TLRPC.TL_premiumGiftCodeOption> options, Utilities.Callback<Boolean> closeParentSheet) {
+    public GiftSheet(Context context, int currentAccount, long dialogId, List<TLGen_PremiumGiftCodeOption> options, Utilities.Callback<Boolean> closeParentSheet) {
         super(context, null, false, false, false, null);
 
         this.currentAccount = currentAccount;
@@ -270,18 +271,18 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
         final AvatarDrawable avatarDrawable = new AvatarDrawable();
 
         if (dialogId > 0) {
-            final TLRPC.User user = MessagesController.getInstance(currentAccount).getUser(dialogId);
+            final TLGen_User user = MessagesController.getInstance(currentAccount).getUser(dialogId);
             this.name = UserObject.getForcedFirstName(user);
             avatarDrawable.setInfo(user);
             avatarImageView.setForUserOrChat(user, avatarDrawable);
 
-            final TLRPC.UserFull userFull = MessagesController.getInstance(currentAccount).getUserFull(dialogId);
+            final TLGen_UserFull userFull = MessagesController.getInstance(currentAccount).getUserFull(dialogId);
             userSettings = dialogId != UserConfig.getInstance(currentAccount).getClientUserId() && userFull != null ? userFull.disallowed_stargifts : null;
             if (userFull == null) {
                 MessagesController.getInstance(currentAccount).loadFullUser(user, 0, true);
             }
         } else {
-            final TLRPC.Chat chat = MessagesController.getInstance(currentAccount).getChat(-dialogId);
+            final TLGen_Chat chat = MessagesController.getInstance(currentAccount).getChat(-dialogId);
             this.name = chat == null ? "" : chat.title;
             avatarDrawable.setInfo(chat);
             avatarImageView.setForUserOrChat(chat, avatarDrawable);
@@ -426,7 +427,7 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
                     final HashSet<Long> emojiDocumentIds = new HashSet<>();
                     final HashSet<TLRPC.Document> emojiDocuments = new HashSet<>();
                     for (int i = 0; i < list.gifts.size() && emojiDocumentIds.size() < 3; ++i) {
-                        final TL_stars.SavedStarGift savedStarGift = list.gifts.get(i);
+                        final TLGen_SavedStarGift savedStarGift = list.gifts.get(i);
                         if (savedStarGift != null && savedStarGift.gift != null) {
                             final TLRPC.Document document = savedStarGift.gift.getDocument();
                             if (document != null && !emojiDocumentIds.contains(document.id)) {
@@ -535,8 +536,8 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
                 } else if (item.object instanceof TL_stars.StarGift) {
                     final TL_stars.StarGift gift = (TL_stars.StarGift) item.object;
                     if (myGifts != null && selectedTab == TAB_MY_GIFTS) {
-                        TL_stars.SavedStarGift savedStarGift = null;
-                        for (TL_stars.SavedStarGift g : myGifts.gifts) {
+                        TLGen_SavedStarGift savedStarGift = null;
+                        for (TLGen_SavedStarGift g : myGifts.gifts) {
                             if (g.gift.id == gift.id) {
                                 savedStarGift = g;
                                 break;
@@ -643,7 +644,7 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
                         final AlertDialog progressDialog = new AlertDialog(getContext(), AlertDialog.ALERT_TYPE_SPINNER);
                         progressDialog.showDelayed(500);
 
-                        final TL_stars.checkCanSendGift req = new TL_stars.checkCanSendGift();
+                        final TLMethod_payments_checkCanSendGift req = new TLMethod_payments_checkCanSendGift();
                         req.gift_id = gift.id;
                         ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(
                             () -> onCheckCanSendGiftResult(progressDialog, res, openSendSheet, closeParentSheet, err)
@@ -707,10 +708,10 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
                                           Utilities.Callback<Boolean> closeParentSheet, TLRPC.TL_error err) {
         progressDialog.dismiss();
 
-        if (res instanceof TL_stars.checkCanSendGiftResultOk) {
+        if (res instanceof TLGen_payments_CheckCanSendGiftResult_checkCanSendGiftResultOk) {
             openSendSheet.run();
-        } else if (res instanceof TL_stars.checkCanSendGiftResultFail) {
-            final TL_stars.checkCanSendGiftResultFail fail = (TL_stars.checkCanSendGiftResultFail) res;
+        } else if (res instanceof TLGen_payments_CheckCanSendGiftResult_checkCanSendGiftResultFail) {
+            final TLGen_payments_CheckCanSendGiftResult_checkCanSendGiftResultFail fail = (TLGen_payments_CheckCanSendGiftResult_checkCanSendGiftResultFail) res;
             final AlertDialog dialog = new AlertDialog.Builder(getContext(), resourcesProvider)
                 .setTitle(getString(R.string.GiftLocked))
                 .setMessage(MessageObject.formatTextWithEntities(fail.reason, false))
@@ -1031,13 +1032,13 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
     }
 
     private void onGiftSuccess(boolean fromGooglePlay) {
-        TLRPC.UserFull full = MessagesController.getInstance(currentAccount).getUserFull(dialogId);
+        TLGen_UserFull full = MessagesController.getInstance(currentAccount).getUserFull(dialogId);
         final TLObject user = MessagesController.getInstance(currentAccount).getUserOrChat(dialogId);
         if (full != null) {
-            if (user instanceof TLRPC.User) {
-                ((TLRPC.User) user).premium = true;
-                MessagesController.getInstance(currentAccount).putUser((TLRPC.User) user, true);
-                NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.userInfoDidLoad, ((TLRPC.User) user).id, full);
+            if (user instanceof TLGen_User) {
+                ((TLGen_User) user).premium = true;
+                MessagesController.getInstance(currentAccount).putUser((TLGen_User) user, true);
+                NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.userInfoDidLoad, ((TLGen_User) user).id, full);
             }
         }
 
@@ -1098,7 +1099,7 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
             if (!isShown()) return;
             if ((long) args[0] == dialogId) {
                 if (dialogId > 0) {
-                    final TLRPC.UserFull userFull = MessagesController.getInstance(currentAccount).getUserFull(dialogId);
+                    final TLGen_UserFull userFull = MessagesController.getInstance(currentAccount).getUserFull(dialogId);
                     userSettings = dialogId != UserConfig.getInstance(currentAccount).getClientUserId() && userFull != null ? userFull.disallowed_stargifts : null;
                     if (userSettings != null && userSettings.disallow_premium_gifts && userSettings.disallow_unique_stargifts && userSettings.disallow_limited_stargifts && userSettings.disallow_unlimited_stargifts) {
                         dismiss();
@@ -1143,10 +1144,10 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
             List<QueryProductDetailsParams.Product> products = new ArrayList<>();
             long pricePerMonthMax = 0;
             for (int i = options.size() - 1; i >= 0; i--) {
-                final TLRPC.TL_premiumGiftCodeOption option = options.get(i);
+                final TLGen_PremiumGiftCodeOption option = options.get(i);
                 if ("XTR".equalsIgnoreCase(option.currency)) continue;
                 Object starsOption = null;
-                for (TLRPC.TL_premiumGiftCodeOption o : options) {
+                for (TLGen_PremiumGiftCodeOption o : options) {
                     if (o != option && "XTR".equalsIgnoreCase(o.currency) && o.months == option.months) {
                         starsOption = o;
                         break;
@@ -1279,7 +1280,7 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
         boolean myGiftsHaveUnique = false;
         if (dialogId != UserConfig.getInstance(currentAccount).getClientUserId()) {
             if (myGifts != null) {
-                for (TL_stars.SavedStarGift savedStarGift : myGifts.gifts) {
+                for (TLGen_SavedStarGift savedStarGift : myGifts.gifts) {
                     // only the gifts the tab shows: no tab for on-chain lots alone
                     if (savedStarGift.gift instanceof TL_stars.TL_starGiftUnique && !OnchainGiftSale.isOnchainLot(savedStarGift.gift)) {
                         myGiftsHaveUnique = true;
@@ -1333,7 +1334,7 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
             final ArrayList<TL_stars.StarGift> finalGifts;
             if (myGifts != null && selectedTab == TAB_MY_GIFTS) {
                 finalGifts = new ArrayList<>();
-                for (TL_stars.SavedStarGift savedStarGift : myGifts.gifts) {
+                for (TLGen_SavedStarGift savedStarGift : myGifts.gifts) {
                     // an on-chain lot's NFT is in the sale contract: the server refuses to transfer it
                     if (savedStarGift.gift instanceof TL_stars.TL_starGiftUnique && !OnchainGiftSale.isOnchainLot(savedStarGift.gift)) {
                         finalGifts.add(savedStarGift.gift);
@@ -1401,7 +1402,7 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
     }
 
     public static class GiftCell extends FrameLayout implements Theme.Colorable {
-        public static void b(TL_stars.SavedStarGift gift, GiftCell cell) {
+        public static void b(TLGen_SavedStarGift gift, GiftCell cell) {
             if (!gift.unsaved) {
                 cell.lockView.setVisibility(View.GONE);
             }
@@ -1610,12 +1611,12 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
                     if (fromDialogId != 0) {
                         CharSequence fromName = null;
                         if (fromDialogId > 0) {
-                            final TLRPC.User user = MessagesController.getInstance(currentAccount).getUser(fromDialogId);
+                            final TLGen_User user = MessagesController.getInstance(currentAccount).getUser(fromDialogId);
                             if (user != null) {
                                 fromName = UserObject.getUserName(user);
                             }
                         } else {
-                            final TLRPC.Chat chat = MessagesController.getInstance(currentAccount).getChat(-fromDialogId);
+                            final TLGen_Chat chat = MessagesController.getInstance(currentAccount).getChat(-fromDialogId);
                             if (chat != null) {
                                 fromName = chat.title;
                             }
@@ -1644,8 +1645,8 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
             if (walletSilhouette != silhouette) {
                 walletSilhouette = silhouette;
                 final TL_stars.TL_starGiftUnique gift = getUniqueStarGift();
-                final TL_stars.starGiftAttributeBackdrop backdrop = gift == null ? null
-                        : findAttribute(gift.attributes, TL_stars.starGiftAttributeBackdrop.class);
+                final TLGen_StarGiftAttribute_starGiftAttributeBackdrop backdrop = gift == null ? null
+                        : findAttribute(gift.attributes, TLGen_StarGiftAttribute_starGiftAttributeBackdrop.class);
                 int color = backdrop == null ? 0xFF555555 : backdrop.pattern_color | 0xFF000000;
                 float k = 1 - silhouette;
                 imageView.setColorFilter(silhouette <= 0 ? null : new android.graphics.ColorMatrixColorFilter(new float[]{
@@ -1903,7 +1904,7 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
         private TL_stars.StarGift gift;
         private boolean priotityAuction;
         private boolean giftMine;
-        private TL_stars.SavedStarGift userGift;
+        private TLGen_SavedStarGift userGift;
         public boolean allowResaleInGifts, inResalePage;
         public boolean inCollection;
         public boolean inCrafting;
@@ -1914,7 +1915,7 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
         public TL_stars.StarGift getGift() {
             return gift;
         }
-        public TL_stars.SavedStarGift getSavedGift() {
+        public TLGen_SavedStarGift getSavedGift() {
             return userGift;
         }
 
@@ -2027,9 +2028,9 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
             }
 
             setSticker(gift.getDocument(), gift);
-            final TL_stars.starGiftAttributeBackdrop backdrop = findAttribute(gift.attributes, TL_stars.starGiftAttributeBackdrop.class);
+            final TLGen_StarGiftAttribute_starGiftAttributeBackdrop backdrop = findAttribute(gift.attributes, TLGen_StarGiftAttribute_starGiftAttributeBackdrop.class);
             cardBackground.setBackdrop(backdrop);
-            cardBackground.setPattern(findAttribute(gift.attributes, TL_stars.starGiftAttributePattern.class));
+            cardBackground.setPattern(findAttribute(gift.attributes, TLGen_StarGiftAttribute_starGiftAttributePattern.class));
             if (gift.auction && (!gift.sold_out || priotityAuction) && !(allowResaleInGifts && gift.availability_resale > 0)) {
                 if (gift.sold_out) {
                     cardBackground.setStrokeColors(soldOutStrokeColors = new int[] {
@@ -2168,18 +2169,18 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
             return 0;
         }
 
-        private TL_stars.SavedStarGift lastUserGift;
+        private TLGen_SavedStarGift lastUserGift;
 
-        public boolean setStarsGift(TL_stars.SavedStarGift userGift, boolean noprice, boolean inCollection) {
+        public boolean setStarsGift(TLGen_SavedStarGift userGift, boolean noprice, boolean inCollection) {
             if (cancel != null) {
                 cancel.run();
                 cancel = null;
             }
 
             setSticker(userGift.gift.getDocument(), userGift);
-            final TL_stars.starGiftAttributeBackdrop backdrop = findAttribute(userGift.gift.attributes, TL_stars.starGiftAttributeBackdrop.class);
+            final TLGen_StarGiftAttribute_starGiftAttributeBackdrop backdrop = findAttribute(userGift.gift.attributes, TLGen_StarGiftAttribute_starGiftAttributeBackdrop.class);
             cardBackground.setBackdrop(backdrop);
-            cardBackground.setPattern(findAttribute(userGift.gift.attributes, TL_stars.starGiftAttributePattern.class));
+            cardBackground.setPattern(findAttribute(userGift.gift.attributes, TLGen_StarGiftAttribute_starGiftAttributePattern.class));
             cardBackground.setStrokeColors(null);
             titleView.setVisibility(View.GONE);
             subtitleView.setVisibility(View.GONE);
@@ -2233,7 +2234,7 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
             } else {
                 final long dialogId = DialogObject.getPeerDialogId(userGift.from_id);
                 if (dialogId > 0) {
-                    final TLRPC.User user = MessagesController.getInstance(currentAccount).getUser(dialogId);
+                    final TLGen_User user = MessagesController.getInstance(currentAccount).getUser(dialogId);
                     if (user != null) {
                         avatarView.setVisibility(View.VISIBLE);
                         avatarDrawable.setInfo(user);
@@ -2242,7 +2243,7 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
                         avatarView.setVisibility(View.GONE);
                     }
                 } else {
-                    final TLRPC.Chat chat = MessagesController.getInstance(currentAccount).getChat(-dialogId);
+                    final TLGen_Chat chat = MessagesController.getInstance(currentAccount).getChat(-dialogId);
                     if (chat != null) {
                         avatarView.setVisibility(View.VISIBLE);
                         avatarDrawable.setInfo(chat);
@@ -2318,7 +2319,7 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
             lastUserGift = userGift;
             lastTier = null;
 
-            final TL_stars.SavedStarGift oldUserGift = this.userGift;
+            final TLGen_SavedStarGift oldUserGift = this.userGift;
             this.premiumTier = null;
             this.gift = null;
             this.giftMine = false;
@@ -2372,7 +2373,7 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
                         setRibbonColorKey(Theme.key_gift_ribbon);
                         ribbon.setStrokeColor(0);
                         ribbonStrokeThemed = false;
-                        ribbon.setBackdrop(findAttribute(userGift.gift.attributes, TL_stars.starGiftAttributeBackdrop.class));
+                        ribbon.setBackdrop(findAttribute(userGift.gift.attributes, TLGen_StarGiftAttribute_starGiftAttributeBackdrop.class));
 //                        if (pinned) {
                             ribbon.setText("#" + LocaleController.formatNumber(userGift.gift.num, ','), true);
 //                        } else {
@@ -2394,7 +2395,7 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
                 if (inResalePage || inCrafting) {
                     ribbon.setVisibility(View.VISIBLE);
                     setRibbonColorKey(Theme.key_gift_ribbon);
-                    ribbon.setBackdrop(findAttribute(gift.attributes, TL_stars.starGiftAttributeBackdrop.class));
+                    ribbon.setBackdrop(findAttribute(gift.attributes, TLGen_StarGiftAttribute_starGiftAttributeBackdrop.class));
                     ribbon.setStrokeColor(0);
                     ribbonStrokeThemed = false;
                     ribbon.setText("#" + LocaleController.formatNumber(gift.num, ','), true);
@@ -2410,7 +2411,7 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
                     setRibbonColorKey(Theme.key_gift_ribbon);
                     ribbon.setStrokeColor(0);
                     ribbonStrokeThemed = false;
-                    ribbon.setBackdrop(findAttribute(gift.attributes, TL_stars.starGiftAttributeBackdrop.class));
+                    ribbon.setBackdrop(findAttribute(gift.attributes, TLGen_StarGiftAttribute_starGiftAttributeBackdrop.class));
                     ribbon.setText(formatString(R.string.Gift2Limited1OfRibbon, AndroidUtilities.formatWholeNumber(gift.availability_issued, 0)), true);
                 } else if (gift.limited && gift.availability_remains <= 0) {
                     ribbon.setVisibility(View.VISIBLE);
@@ -2574,7 +2575,7 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
             setRibbonColorKey(Theme.key_gift_ribbon);
             ribbon.setStrokeColor(0);
             ribbonStrokeThemed = false;
-            ribbon.setBackdrop(findAttribute(gift.attributes, TL_stars.starGiftAttributeBackdrop.class));
+            ribbon.setBackdrop(findAttribute(gift.attributes, TLGen_StarGiftAttribute_starGiftAttributeBackdrop.class));
             ribbon.setText(formatString(R.string.Gift2Limited1OfRibbon, AndroidUtilities.formatWholeNumber(total, 0)), true);
         }
 
@@ -2595,8 +2596,8 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
                 } else if (item.object instanceof TL_stars.StarGift) {
                     TL_stars.StarGift gift = (TL_stars.StarGift) item.object;
                     animated = cell.setStarsGift(gift, item.checked, item.object2 instanceof Boolean ? (Boolean) item.object2 : false, item.accent, item.red, item.locked);
-                } else if (item.object instanceof TL_stars.SavedStarGift) {
-                    TL_stars.SavedStarGift gift = (TL_stars.SavedStarGift) item.object;
+                } else if (item.object instanceof TLGen_SavedStarGift) {
+                    TLGen_SavedStarGift gift = (TLGen_SavedStarGift) item.object;
                     animated = cell.setStarsGift(gift, item.accent, item.red);
                 }
                 if (item.collapsed) { // checkable
@@ -2630,13 +2631,13 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
                 return item;
             }
 
-            public static UItem asStarGift(int tab, TL_stars.SavedStarGift gift) {
+            public static UItem asStarGift(int tab, TLGen_SavedStarGift gift) {
                 return asStarGift(tab, gift, false);
             }
-            public static UItem asStarGift(int tab, TL_stars.SavedStarGift gift, boolean noprice) {
+            public static UItem asStarGift(int tab, TLGen_SavedStarGift gift, boolean noprice) {
                 return asStarGift(tab, gift, noprice, false, false);
             }
-            public static UItem asStarGift(int tab, TL_stars.SavedStarGift gift, boolean noprice, boolean checkable, boolean inCollection) {
+            public static UItem asStarGift(int tab, TLGen_SavedStarGift gift, boolean noprice, boolean checkable, boolean inCollection) {
                 final UItem item = UItem.ofFactory(Factory.class).setSpanCount(1);
                 item.intValue = tab;
                 item.object = gift;
@@ -2656,9 +2657,9 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
                         final TL_stars.StarGift ag = (TL_stars.StarGift) a.object;
                         final TL_stars.StarGift bg = (TL_stars.StarGift) b.object;
                         return ag.id == bg.id;
-                    } else if (a.object instanceof TL_stars.SavedStarGift && b.object instanceof TL_stars.SavedStarGift) {
-                        final TL_stars.SavedStarGift ag = (TL_stars.SavedStarGift) a.object;
-                        final TL_stars.SavedStarGift bg = (TL_stars.SavedStarGift) b.object;
+                    } else if (a.object instanceof TLGen_SavedStarGift && b.object instanceof TLGen_SavedStarGift) {
+                        final TLGen_SavedStarGift ag = (TLGen_SavedStarGift) a.object;
+                        final TLGen_SavedStarGift bg = (TLGen_SavedStarGift) b.object;
                         return ag.gift.id == bg.gift.id && ag.date == bg.date && ag.saved_id == bg.saved_id;
                     }
                 }
@@ -2741,7 +2742,7 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
             paint.setShader(new LinearGradient(0, 0, dp(48), dp(48), new int[]{ color1, color2 }, new float[] { 0, 1 }, Shader.TileMode.CLAMP));
         }
 
-        public void setBackdrop(TL_stars.starGiftAttributeBackdrop backdrop, boolean swap, boolean darken) {
+        public void setBackdrop(TLGen_StarGiftAttribute_starGiftAttributeBackdrop backdrop, boolean swap, boolean darken) {
             if (backdrop == null) {
                 paint.setShader(null);
             } else {
@@ -2881,7 +2882,7 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
             drawable.setColors(color1, color2);
         }
 
-        public void setBackdrop(TL_stars.starGiftAttributeBackdrop backdrop) {
+        public void setBackdrop(TLGen_StarGiftAttribute_starGiftAttributeBackdrop backdrop) {
             drawable.setBackdrop(backdrop, false, false);
             invalidate();
         }
@@ -3076,7 +3077,7 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
         }
         if (set != null) {
             for (int i = 0; i < set.packs.size(); ++i) {
-                TLRPC.TL_stickerPack pack = set.packs.get(i);
+                TLGen_StickerPack pack = set.packs.get(i);
                 if (TextUtils.equals(pack.emoticon, emoji) && !pack.documents.isEmpty()) {
                     long documentId = pack.documents.get(0);
                     for (int j = 0; j < set.documents.size(); ++j) {
@@ -3110,7 +3111,7 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
             }
             if (set != null) {
                 for (int i = 0; i < set.packs.size(); ++i) {
-                    TLRPC.TL_stickerPack pack = set.packs.get(i);
+                    TLGen_StickerPack pack = set.packs.get(i);
                     if (TextUtils.equals(pack.emoticon, emoji) && !pack.documents.isEmpty()) {
                         long documentId = pack.documents.get(0);
                         for (int j = 0; j < set.documents.size(); ++j) {
@@ -3221,7 +3222,7 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
         private final Path clipPath = new Path();
         private final boolean withShadow;
 
-        private TL_stars.starGiftAttributeBackdrop backdrop;
+        private TLGen_StarGiftAttribute_starGiftAttributeBackdrop backdrop;
 
         private int gradientRadius;
         private RadialGradient gradient;
@@ -3522,7 +3523,7 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
             }
         }
 
-        public void setBackdrop(TL_stars.starGiftAttributeBackdrop backdrop) {
+        public void setBackdrop(TLGen_StarGiftAttribute_starGiftAttributeBackdrop backdrop) {
             if (this.backdrop != backdrop) {
                 gradient = null;
             }
@@ -3531,7 +3532,7 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
         }
 
         public long patternDocumentId;
-        public void setPattern(TL_stars.starGiftAttributePattern pattern) {
+        public void setPattern(TLGen_StarGiftAttribute_starGiftAttributePattern pattern) {
             patternDocumentId = 0;
             if (pattern == null) {
                 this.pattern.set((Drawable) null, false);
@@ -3875,7 +3876,7 @@ public static void J0(org.telegram.ui.Gifts.GiftSheet p0, org.telegram.ui.Stars.
             HashSet hashSet = new HashSet();
             HashSet hashSet2 = new HashSet();
             for (int i2 = 0; i2 < giftsList.gifts.size() && hashSet.size() < 3; i2++) {
-                TL_stars.SavedStarGift savedStarGift = giftsList.gifts.get(i2);
+                TLGen_SavedStarGift savedStarGift = giftsList.gifts.get(i2);
                 if (savedStarGift != null && (starGift = savedStarGift.gift) != null && (document = starGift.getDocument()) != null && !hashSet.contains(Long.valueOf(document.id))) {
                     hashSet2.add(document);
                     hashSet.add(Long.valueOf(document.id));
@@ -3922,7 +3923,7 @@ public static void r0(org.telegram.ui.Gifts.GiftSheet p0, android.content.Contex
             z = this.userSettings.disallow_unique_stargifts;
         } else {
             boolean z2 = starGift.limited;
-            TLRPC.DisallowedGiftsSettings disallowedGiftsSettings = this.userSettings;
+            TLGen_DisallowedGiftsSettings disallowedGiftsSettings = this.userSettings;
             if (z2) {
                 return !disallowedGiftsSettings.disallow_limited_stargifts || (starGift.can_upgrade && !disallowedGiftsSettings.disallow_unique_stargifts);
             }
@@ -3963,8 +3964,8 @@ public static void K0(org.telegram.ui.Gifts.GiftSheet p0, org.telegram.messenger
         int i2;
         TL_stars.StarGift starGift2;
         GiftSheet giftSheet;
-        TLRPC.DisallowedGiftsSettings disallowedGiftsSettings;
-        TLRPC.DisallowedGiftsSettings disallowedGiftsSettings2;
+        TLGen_DisallowedGiftsSettings disallowedGiftsSettings;
+        TLGen_DisallowedGiftsSettings disallowedGiftsSettings2;
         long j = this.dialogId;
         Runnable e72Var = () -> {
             if (callback != null) {

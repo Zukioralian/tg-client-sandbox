@@ -8,7 +8,7 @@ import org.telegram.messenger.broadcast.BroadcastNetwork;
 import org.telegram.messenger.BuildVars;
 import org.telegram.messenger.FileLog;
 import org.telegram.messenger.voip.NativeInstance;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 import org.telegram.ui.Opexgram.ip;
 import org.telegram.ui.Opexgram.n;
 import org.telegram.ui.Opexgram.nt;
@@ -54,7 +54,7 @@ public final class BroadcastListenerSession implements BroadcastController.Host 
     private boolean stopped;
     private final BroadcastHardwareVideo hardwareVideo;
 
-    public BroadcastListenerSession(int currentAccount, TLRPC.InputGroupCall inputCall, int datacenterId, NativeInstance instance, Listener listener) {
+    public BroadcastListenerSession(int currentAccount, TLGen_InputGroupCall inputCall, int datacenterId, NativeInstance instance, Listener listener) {
         this.instance = instance;
         this.listener = listener;
         thread = new HandlerThread("BroadcastListener");

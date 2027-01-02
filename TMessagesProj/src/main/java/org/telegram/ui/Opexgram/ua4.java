@@ -10,6 +10,7 @@ import org.telegram.messenger.LocaleController;
 
 import org.telegram.messenger.UserConfig;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 import org.telegram.ui.Components.AnimatedEmojiDrawable;
 import org.telegram.ui.Components.BulletinFactory;
 import org.telegram.ui.Components.OpexgramStatusDrawable;
@@ -18,11 +19,11 @@ public abstract class ua4 {
     public static final ColorDrawable a = new ColorDrawable(0);
     public static WeakReference b;
 
-    public static Object a(TLRPC.User user, TLRPC.Chat chat, Object obj) {
+    public static Object a(TLGen_User user, TLGen_Chat chat, Object obj) {
         return obj == null ? lb4.h(f(user, chat)) == 0 ? obj : a : obj;
     }
 
-    public static void b(Drawable drawable, int i, TLRPC.User user, TLRPC.Chat chat) {
+    public static void b(Drawable drawable, int i, TLGen_User user, TLGen_Chat chat) {
         long f = f(user, chat);
         OpexgramStatusDrawable e = e(drawable);
         if (e != null) {
@@ -68,7 +69,7 @@ public abstract class ua4 {
         return null;
     }
 
-    public static long f(TLRPC.User user, TLRPC.Chat chat) {
+    public static long f(TLGen_User user, TLGen_Chat chat) {
         if (user != null) {
             return user.id;
         }

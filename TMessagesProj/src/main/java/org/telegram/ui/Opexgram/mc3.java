@@ -13,11 +13,7 @@ import org.telegram.messenger.MessagesStorage;
 import org.telegram.messenger.support.LongSparseIntArray;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.TLRPC.TL_channels_editAdmin;
-import org.telegram.tgnet.TLRPC.TL_contact;
-import org.telegram.tgnet.TLRPC.TL_messages_editChatAdmin;
-import org.telegram.tgnet.TLRPC.TL_messages_invitedUsers;
-import org.telegram.tgnet.tl.TL_update;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.Theme;
@@ -48,7 +44,7 @@ public final /* synthetic */ class mc3 implements Runnable {
         Object obj3 = this.b;
         switch (b) {
             case 0:
-                ((MediaDataController) obj3).storeEmojiKeywords((TLRPC.TL_emojiKeywordsDifference) obj2, (String) obj);
+                ((MediaDataController) obj3).storeEmojiKeywords((TLGen_EmojiKeywordsDifference) obj2, (String) obj);
                 break;
             case 1:
                 ((MediaDataController) obj3).onPremiumPreviewStickersLoaded((TLRPC.TL_error) obj2, (TLObject) obj);
@@ -130,8 +126,8 @@ public final /* synthetic */ class mc3 implements Runnable {
                 TLRPC.TL_error tL_error = (TLRPC.TL_error) obj;
                 hn3Var.i = 0;
                 if (!hn3Var.g) {
-                    if (messages_messages instanceof TLRPC.messages_Messages) {
-                        TLRPC.messages_Messages messages_messages2 = (TLRPC.messages_Messages) messages_messages;
+                    if (messages_messages instanceof TLGen_messages_Messages) {
+                        TLGen_messages_Messages messages_messages2 = (TLGen_messages_Messages) messages_messages;
                         ArrayList arrayList = messages_messages2.messages;
                         if (arrayList != null && !arrayList.isEmpty()) {
                             if (hn3Var.n < 0) {
@@ -200,7 +196,7 @@ public final /* synthetic */ class mc3 implements Runnable {
                 ((MessagesController) obj3).applyContactRequirements((TLObject) obj2, (ArrayList) obj);
                 break;
             case 13:
-                ((MessagesController) obj3).notifyMessageIdUpdated((long[]) obj2, (TL_update.TL_updateMessageID) obj);
+                ((MessagesController) obj3).notifyMessageIdUpdated((long[]) obj2, (TLGen_Update_updateMessageID) obj);
                 break;
             case Maneuver.TYPE_ON_RAMP_SLIGHT_RIGHT /* 14 */:
                 ((MessagesController) obj3).notifyThemeUploadError((Theme.ThemeInfo) obj2, (Theme.ThemeAccent) obj);
@@ -212,25 +208,25 @@ public final /* synthetic */ class mc3 implements Runnable {
                 ((MessagesController) obj3).applyDialogsReadUpdate((LongSparseIntArray) obj2, (LongSparseIntArray) obj);
                 break;
             case Maneuver.TYPE_ON_RAMP_SHARP_LEFT /* 17 */:
-                ((MessagesController) obj3).sendChannelAdminUpdate((TLRPC.TL_channels_editAdmin) obj2, (cr3) obj);
+                ((MessagesController) obj3).sendChannelAdminUpdate((TLMethod_channels_editAdmin) obj2, (cr3) obj);
                 break;
             case Maneuver.TYPE_ON_RAMP_SHARP_RIGHT /* 18 */:
-                ((MessagesController) obj3).sendBasicGroupAdminUpdate((TLRPC.TL_messages_editChatAdmin) obj2, (dr3) obj);
+                ((MessagesController) obj3).sendBasicGroupAdminUpdate((TLMethod_messages_editChatAdmin) obj2, (dr3) obj);
                 break;
             case Maneuver.TYPE_ON_RAMP_U_TURN_LEFT /* 19 */:
-                ((MessagesController) obj3).completeChatJoin((TLRPC.Updates) obj2, (Runnable) obj);
+                ((MessagesController) obj3).completeChatJoin((TLGen_Updates) obj2, (Runnable) obj);
                 break;
             case 20:
-                ((MessagesController) obj3).storeChannelDifferenceMessages((ArrayList) obj2, (TLRPC.updates_ChannelDifference) obj);
+                ((MessagesController) obj3).storeChannelDifferenceMessages((ArrayList) obj2, (TLGen_updates_ChannelDifference) obj);
                 break;
             case 21:
-                ((MessagesController) obj3).notifyDifferenceMessages((ArrayList) obj2, (TLRPC.updates_Difference) obj);
+                ((MessagesController) obj3).notifyDifferenceMessages((ArrayList) obj2, (TLGen_updates_Difference) obj);
                 break;
             case 22:
-                ((MessagesController) obj3).showRestrictedInviteUsers((TLRPC.Chat) obj2, (TLRPC.TL_messages_invitedUsers) obj);
+                ((MessagesController) obj3).showRestrictedInviteUsers((TLGen_Chat) obj2, (TLGen_messages_InvitedUsers) obj);
                 break;
             case 23:
-                ((MessagesController) obj3).applyChatAboutUpdate((TLRPC.ChatFull) obj2, (String) obj);
+                ((MessagesController) obj3).applyChatAboutUpdate((TLGen_ChatFull) obj2, (String) obj);
                 break;
             case Maneuver.TYPE_OFF_RAMP_NORMAL_RIGHT /* 24 */:
                 ((MessagesController.SavedMusicList) obj3).onSavedMusicLoaded((TLObject) obj2, (ArrayList) obj);
@@ -248,7 +244,7 @@ public final /* synthetic */ class mc3 implements Runnable {
                 ((MessagesStorage) obj3).notifyReplacedMessageObjects((MessageObject) obj2, (ArrayList) obj);
                 break;
             default:
-                ((NewContactBottomSheet) obj3).loadContactPhoneUser((TLRPC.TL_contact) obj2, (k72) obj);
+                ((NewContactBottomSheet) obj3).loadContactPhoneUser((TLGen_Contact) obj2, (k72) obj);
                 break;
         }
     }

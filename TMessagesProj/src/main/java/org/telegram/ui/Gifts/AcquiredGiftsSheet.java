@@ -219,12 +219,12 @@ public static void n0(org.telegram.ui.Gifts.AcquiredGiftsSheet p0, android.view.
     }
 
 
-public static void m0(org.telegram.ui.Gifts.AcquiredGiftsSheet p0, org.telegram.tgnet.tl.TL_stars.TL_StarGiftAuctionAcquiredGift p1, android.view.View p2) {
+public static void m0(org.telegram.ui.Gifts.AcquiredGiftsSheet p0, TLGen_StarGiftAuctionAcquiredGift p1, android.view.View p2) {
         p0.opex_lambda$fillItems$2(p1, p2);
     }
 
 
-    public /* synthetic */ void opex_lambda$fillItems$2(TL_stars.TL_StarGiftAuctionAcquiredGift tL_StarGiftAuctionAcquiredGift, View view) {
+    public /* synthetic */ void opex_lambda$fillItems$2(TLGen_StarGiftAuctionAcquiredGift tL_StarGiftAuctionAcquiredGift, View view) {
         openProfile(DialogObject.getPeerDialogId(tL_StarGiftAuctionAcquiredGift.peer));
     }
 }

@@ -25,6 +25,7 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.Adapters.SearchAdapterHelper;
@@ -151,12 +152,12 @@ public final /* synthetic */ class o76 implements StoryViewer.HolderClip, cx6, S
     }
 
     @Override
-    public final LongSparseArray<TLRPC.GroupCallParticipant> getExcludeCallParticipants() {
+    public final LongSparseArray<TLGen_GroupCallParticipant> getExcludeCallParticipants() {
         return null;
     }
 
     @Override
-    public final LongSparseArray<TLRPC.User> getExcludeUsers() {
+    public final LongSparseArray<TLGen_User> getExcludeUsers() {
         return null;
     }
 

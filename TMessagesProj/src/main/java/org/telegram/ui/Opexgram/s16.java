@@ -11,7 +11,7 @@ import org.telegram.messenger.MessagesController;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tlgen.*;
 import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.Components.StickersAlert;
 import org.telegram.ui.Stars.StarsController;
@@ -52,19 +52,19 @@ public final /* synthetic */ class s16 implements Runnable {
         Object obj6 = this.b;
         switch (b) {
             case 0:
-                StarsController.D0((kw) obj2, (Activity) obj, (List) obj5, (Utilities.Callback2) obj4, (TLRPC.TL_inputStorePaymentStarsGiveaway) obj3, (StarsController) obj6);
+                StarsController.D0((kw) obj2, (Activity) obj, (List) obj5, (Utilities.Callback2) obj4, (TLGen_InputStorePaymentPurpose_inputStorePaymentStarsGiveaway) obj3, (StarsController) obj6);
                 break;
             case 1:
-                StarsController.t1((StarsController) obj6, (boolean[]) obj5, (MessageObject) obj4, (TLRPC.InputInvoice) obj3, (TLRPC.TL_payments_paymentFormStars) obj2, (Utilities.Callback) obj);
+                StarsController.t1((StarsController) obj6, (boolean[]) obj5, (MessageObject) obj4, (TLGen_InputInvoice) obj3, (TLGen_payments_PaymentForm_paymentFormStars) obj2, (Utilities.Callback) obj);
                 break;
             case 2:
-                StarsController.E0((StarsController) obj6, (Runnable) obj5, (MessageObject) obj4, (TLRPC.InputInvoice) obj3, (TLRPC.TL_payments_paymentFormStars) obj2, (Utilities.Callback) obj);
+                StarsController.E0((StarsController) obj6, (Runnable) obj5, (MessageObject) obj4, (TLGen_InputInvoice) obj3, (TLGen_payments_PaymentForm_paymentFormStars) obj2, (Utilities.Callback) obj);
                 break;
             case 3:
-                StarsController.G1((Runnable) obj2, (MessageObject) obj4, (TLObject) obj5, (TLRPC.TL_error) obj, (TLRPC.TL_inputInvoiceMessage) obj3, (StarsController) obj6);
+                StarsController.G1((Runnable) obj2, (MessageObject) obj4, (TLObject) obj5, (TLRPC.TL_error) obj, (TLGen_InputInvoice_inputInvoiceMessage) obj3, (StarsController) obj6);
                 break;
             case 4:
-                StarsController.GiftsCollections.f((Utilities.Callback) obj2, (TLObject) obj5, (TLRPC.TL_error) obj, (TL_stars.TL_starGiftCollection) obj4, (StarsController.GiftsCollections) obj6, (StarsController.GiftsList) obj3);
+                StarsController.GiftsCollections.f((Utilities.Callback) obj2, (TLObject) obj5, (TLRPC.TL_error) obj, (TLGen_StarGiftCollection) obj4, (StarsController.GiftsCollections) obj6, (StarsController.GiftsList) obj3);
                 break;
             case 5:
                 ((StickersAlert) obj6).opex_lambda$showNameEnterAlert$41((TLObject) obj5, (EditTextBoldCursor) obj4, (TextView) obj3, (TextView) obj2, (int[]) obj);
@@ -82,7 +82,7 @@ public final /* synthetic */ class s16 implements Runnable {
                 WalletEngine2.e0((WalletEngine2) obj6, (String) obj5, (String) obj3, (String) obj2, (byte[]) obj, (Utilities.Callback2) obj4);
                 break;
             default:
-                Weather.g((int[]) obj6, (TLObject) obj5, (MessagesController) obj4, (TLRPC.User[]) obj3, (Runnable) obj2, (Utilities.Callback) obj);
+                Weather.g((int[]) obj6, (TLObject) obj5, (MessagesController) obj4, (TLGen_User[]) obj3, (Runnable) obj2, (Utilities.Callback) obj);
                 break;
         }
     }

@@ -8,10 +8,7 @@ import org.telegram.messenger.ChatThemeController;
 import org.telegram.messenger.MessageObject;
 import org.telegram.messenger.PushListenerController;
 import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.ActionBarMenuSlider;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.Adapters.DialogsAdapter;
@@ -71,7 +68,7 @@ public final /* synthetic */ class z4 implements Utilities.Callback {
                 BoostAdapter.a((BoostAdapter) obj2, (HashMap) obj);
                 break;
             case 5:
-                BoostDialogs.y((MessageObject) obj2, (TLRPC.payments_GiveawayInfo) obj);
+                BoostDialogs.y((MessageObject) obj2, (TLGen_payments_GiveawayInfo) obj);
                 break;
             case 6:
                 BotBiometrySettings.e((BotBiometrySettings) obj2, (ArrayList) obj);
@@ -92,10 +89,10 @@ public final /* synthetic */ class z4 implements Utilities.Callback {
                 CaptionPhotoViewer.w((CaptionPhotoViewer) obj2, (CharSequence) obj);
                 break;
             case 12:
-                ((ChannelBoostLayout) obj2).opex_lambda$loadStatistic$2((TL_stories.TL_premium_boostsStatus) obj);
+                ((ChannelBoostLayout) obj2).opex_lambda$loadStatistic$2((TLGen_premium_BoostsStatus) obj);
                 break;
             case PushListenerController.PUSH_TYPE_HUAWEI /* 13 */:
-                ((ChannelMonetizationLayout) obj2).opex_lambda$initLevel$32((TL_stories.TL_premium_boostsStatus) obj);
+                ((ChannelMonetizationLayout) obj2).opex_lambda$initLevel$32((TLGen_premium_BoostsStatus) obj);
                 break;
             case 14:
                 ((VoiceLiveOverlay) obj2).setEditMenuProgress(((Float) obj).floatValue());
@@ -104,13 +101,13 @@ public final /* synthetic */ class z4 implements Utilities.Callback {
                 ((ChatAttachAlertQuickRepliesLayout) obj2).opex_lambda$new$1((Object[]) obj);
                 break;
             case 16:
-                ((RichEditorListView.SelectionEdit) obj2).replaceWith((TL_iv.RichMessage) obj);
+                ((RichEditorListView.SelectionEdit) obj2).replaceWith((TLGen_RichMessage) obj);
                 break;
             case 17:
                 ((ChatThemeController) obj2).opex_lambda$init$0((List) obj);
                 break;
             case 18:
-                ((ChatbotsActivity) obj2).opex_lambda$setValue$21((TL_account.connectedBots) obj);
+                ((ChatbotsActivity) obj2).opex_lambda$setValue$21((TLGen_account_ConnectedBots) obj);
                 break;
             case 19:
                 CollageLayoutView2.a((CollageLayoutView2) obj2, (Float) obj);
@@ -119,7 +116,7 @@ public final /* synthetic */ class z4 implements Utilities.Callback {
                 CommunityCreateActivity.f((CommunityCreateActivity) obj2, (ArrayList) obj);
                 break;
             case 21:
-                ((ContactAddActivity) obj2).opex_lambda$createView$13((TL_account.TL_birthday) obj);
+                ((ContactAddActivity) obj2).opex_lambda$createView$13((TLGen_Birthday) obj);
                 break;
             case 22:
                 CountrySelectBottomSheet.o0((CountrySelectBottomSheet) obj2, (Pair) obj);
@@ -128,13 +125,13 @@ public final /* synthetic */ class z4 implements Utilities.Callback {
                 ((DialogCell) obj2).opex_lambda$showPremiumBlocked$5((Object[]) obj);
                 break;
             case 24:
-                ((DialogsAdapter) obj2).onOpenBot((TLRPC.User) obj);
+                ((DialogsAdapter) obj2).onOpenBot((TLGen_User) obj);
                 break;
             case 25:
-                ((DialogsBotsAdapter) obj2).openBot((TLRPC.User) obj);
+                ((DialogsBotsAdapter) obj2).openBot((TLGen_User) obj);
                 break;
             case 26:
-                ((DialogsSearchAdapter) obj2).openBotApp((TLRPC.User) obj);
+                ((DialogsSearchAdapter) obj2).openBotApp((TLGen_User) obj);
                 break;
             case 27:
                 DictationController.r((DictationController) obj2, (CharSequence) obj);

@@ -9,11 +9,8 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import org.telegram.messenger.Utilities.Callback;
 import org.telegram.messenger.voip.Instance;
 import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tgnet.tl.TL_aicompose;
-import org.telegram.tgnet.tl.TL_payments;
-import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.tgnet.tl.TL_stats;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.ActionBarMenuItem;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
@@ -65,10 +62,10 @@ public final /* synthetic */ class a0 implements View.OnClickListener {
                 ((AIEditorAlert.CreateAiStyleAlert) obj2).opex_lambda$new$8((Theme.ResourcesProvider) obj, view);
                 break;
             case 2:
-                ((Utilities.Callback) obj2).run((TL_aicompose.AiComposeTone) obj);
+                ((Utilities.Callback) obj2).run((TLGen_AiComposeTone) obj);
                 break;
             case 3:
-                AcquiredGiftsSheet.m0((AcquiredGiftsSheet) obj2, (TL_stars.TL_StarGiftAuctionAcquiredGift) obj, view);
+                AcquiredGiftsSheet.m0((AcquiredGiftsSheet) obj2, (TLGen_StarGiftAuctionAcquiredGift) obj, view);
                 break;
             case 4:
                 ActionBarMenuItem.d((ActionBarMenuItem) obj2, (ActionBarMenuItem.SearchFilterView) obj, view);
@@ -122,13 +119,13 @@ public final /* synthetic */ class a0 implements View.OnClickListener {
                 BotWebViewSheet.a((BotWebViewSheet) obj2, (BotDownloads.FileDownload) obj, view);
                 break;
             case 21:
-                BusinessLinksEmptyView.a((TL_account.TL_businessChatLink) obj2, (BaseFragment) obj, view);
+                BusinessLinksEmptyView.a((TLGen_BusinessChatLink) obj2, (BaseFragment) obj, view);
                 break;
             case 22:
                 ((CaptionPhotoViewer) obj2).opex_lambda$new$4((FrameLayout) obj, view);
                 break;
             case 23:
-                ChannelAffiliateProgramsFragment.C((BottomSheet) obj2, (TL_payments.connectedBotStarRef) obj, view);
+                ChannelAffiliateProgramsFragment.C((BottomSheet) obj2, (TLGen_ConnectedBotStarRef) obj, view);
                 break;
             case 24:
                 ((ChannelMembershipMenu) obj2).opex_lambda$add$0((Runnable) obj, view);

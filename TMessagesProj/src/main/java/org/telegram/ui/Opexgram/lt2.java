@@ -1,7 +1,7 @@
 package org.telegram.ui.Opexgram;
 
 import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 import org.telegram.ui.LaunchActivity;
 
 /* loaded from: classes3.dex */
@@ -20,7 +20,7 @@ public final /* synthetic */ class lt2 implements Utilities.Callback {
         LaunchActivity launchActivity = this.b;
         switch (b) {
             case 0:
-                launchActivity.opex_lambda$processAttachedMenuBotFromShortcut$126((TLRPC.User) obj);
+                launchActivity.opex_lambda$processAttachedMenuBotFromShortcut$126((TLGen_User) obj);
                 break;
             default:
                 launchActivity.onPowerSaver(((Boolean) obj).booleanValue());

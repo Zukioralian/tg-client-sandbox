@@ -1,6 +1,7 @@
 package org.telegram.ui.Opexgram;
 import org.telegram.messenger.MediaDataController;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 
 public final class mj4 implements Runnable {
     public final /* synthetic */ oj4 a;
@@ -28,7 +29,7 @@ public final class mj4 implements Runnable {
             if (document == null && document == null && !oj4Var.J) {
                 oj4Var.J = true;
                 String a = "UtyaDuck";
-                TLRPC.InputStickerSet tL_inputStickerSetShortName = new TLRPC.TL_inputStickerSetShortName();
+                TLGen_InputStickerSet tL_inputStickerSetShortName = new TLGen_InputStickerSet_inputStickerSetShortName();
                 tL_inputStickerSetShortName.short_name = a;
                 oj4Var.b(-1, MediaDataController.getInstance(oj4Var.a).getStickerSet(tL_inputStickerSetShortName, null, false, new w00(oj4Var, -1, (byte) 4)));
             }

@@ -1057,7 +1057,7 @@ public class MentionsContainerView extends FrameLayout implements NotificationCe
         int resultStartPosition = getAdapter().getResultStartPosition();
         int resultLength = getAdapter().getResultLength();
         if (getAdapter().isLocalHashtagHint(i2)) {
-            TLRPC.Chat chat = getAdapter().chat;
+            TLGen_Chat chat = getAdapter().chat;
             if (chat == null && getAdapter().parentFragment != null) {
                 chat = getAdapter().parentFragment.getCurrentChat();
             }
@@ -1081,13 +1081,13 @@ public class MentionsContainerView extends FrameLayout implements NotificationCe
             }
             TLRPC.TL_document tL_document = (TLRPC.TL_document) item;
             delegate.onStickerSelected(tL_document, MessageObject.findAnimatedEmojiEmoticon(tL_document), getAdapter().getItemParent(i2));
-        } else if (item instanceof TLRPC.Chat) {
-            String publicUsername = ChatObject.getPublicUsername((TLRPC.Chat) item);
+        } else if (item instanceof TLGen_Chat) {
+            String publicUsername = ChatObject.getPublicUsername((TLGen_Chat) item);
             if (publicUsername != null) {
                 delegate.replaceText(resultStartPosition, resultLength, x93.j("@", publicUsername, " "), false);
             }
-        } else if (item instanceof TLRPC.User) {
-            TLRPC.User user = (TLRPC.User) item;
+        } else if (item instanceof TLGen_User) {
+            TLGen_User user = (TLGen_User) item;
             if (UserObject.getPublicUsername(user) != null) {
                 delegate.replaceText(resultStartPosition, resultLength, "@" + UserObject.getPublicUsername(user) + " ", false);
             } else {
@@ -1121,8 +1121,8 @@ public class MentionsContainerView extends FrameLayout implements NotificationCe
             }
             updateVisibility(false);
         }
-        if (item instanceof TLRPC.BotInlineResult) {
-            TLRPC.BotInlineResult botInlineResult = (TLRPC.BotInlineResult) item;
+        if (item instanceof TLGen_BotInlineResult) {
+            TLGen_BotInlineResult botInlineResult = (TLGen_BotInlineResult) item;
             if ((!botInlineResult.type.equals("photo") || (botInlineResult.photo == null && botInlineResult.content == null)) && ((!botInlineResult.type.equals("gif") || (botInlineResult.document == null && botInlineResult.content == null)) && (!botInlineResult.type.equals(MediaStreamTrack.VIDEO_TRACK_KIND) || botInlineResult.document == null))) {
                 delegate.sendBotInlineResult(botInlineResult, true, 0);
                 return;

@@ -466,7 +466,7 @@ public class PasskeysActivity extends BaseFragment {
     }
 
 
-    public static void n(BottomSheet sheet, TL_account.Passkey passkey, String error, TL_account.Passkeys result, TLRPC.TL_error requestError) {
+    public static void n(BottomSheet sheet, TLGen_Passkey passkey, String error, TLGen_account_Passkeys result, TLRPC.TL_error requestError) {
         if (result != null) {
             sheet.dismiss();
             for (int i = 0; i < result.passkeys.size(); ++i) {
@@ -490,22 +490,22 @@ public class PasskeysActivity extends BaseFragment {
     }
 
 
-public static void e(org.telegram.ui.PasskeysActivity p0, org.telegram.tgnet.tl.TL_account.Passkey p1, java.lang.String p2, int p3) {
+public static void e(org.telegram.ui.PasskeysActivity p0, TLGen_Passkey p1, java.lang.String p2, int p3) {
         p0.opex_lambda$openMenu$3(p1, p2, p3);
     }
 
 
-    public /* synthetic */ void opex_lambda$openMenu$3(TL_account.Passkey passkey, String str, int i) {
+    public /* synthetic */ void opex_lambda$openMenu$3(TLGen_Passkey passkey, String str, int i) {
         new AlertDialog.Builder(getContext()).setTitle(LocaleController.getString(R.string.PasskeyDeleteTitle)).setMessage(LocaleController.getString(R.string.PasskeyDeleteText)).setPositiveButton(LocaleController.getString(R.string.Delete), new ez((Object) this, (Object) passkey, (Object) str, i, (byte) 6)).setNegativeButton(LocaleController.getString(R.string.Cancel), null).makeRed(-1).show();
     }
 
 
-public static void f(org.telegram.ui.Stories.recorder.ButtonWithCounterView p0, android.content.Context p1, org.telegram.ui.ActionBar.BottomSheet p2, int p3, org.telegram.tgnet.tl.TL_account.Passkey p4, java.lang.String p5) {
+public static void f(org.telegram.ui.Stories.recorder.ButtonWithCounterView p0, android.content.Context p1, org.telegram.ui.ActionBar.BottomSheet p2, int p3, TLGen_Passkey p4, java.lang.String p5) {
         org.telegram.ui.PasskeysActivity.opex_lambda$showLearnSheet$8(p0, p1, p2, p3, p4, p5);
     }
 
 
-    public static /* synthetic */ void opex_lambda$showLearnSheet$8(ButtonWithCounterView buttonWithCounterView, Context context, BottomSheet bottomSheet, int i, TL_account.Passkey passkey, String str) {
+    public static /* synthetic */ void opex_lambda$showLearnSheet$8(ButtonWithCounterView buttonWithCounterView, Context context, BottomSheet bottomSheet, int i, TLGen_Passkey passkey, String str) {
         byte b = 0;
         buttonWithCounterView.setLoading(false);
         if ("CANCELLED".equalsIgnoreCase(str)) {
@@ -529,12 +529,12 @@ public static void f(org.telegram.ui.Stories.recorder.ButtonWithCounterView p0, 
                     return;
                 }
                 if (!(safeLastFragment instanceof PrivacySettingsActivity)) {
-                    ConnectionsManager.getInstance(i).sendRequestTyped(new TL_account.getPasskeys(), new org.telegram.ui.Opexgram.p7(b), new org.telegram.ui.Opexgram.w(bottomSheet, passkey, str, (byte) 17));
+                    ConnectionsManager.getInstance(i).sendRequestTyped(new TLMethod_account_getPasskeys(), new org.telegram.ui.Opexgram.p7(b), new org.telegram.ui.Opexgram.w(bottomSheet, passkey, str, (byte) 17));
                     return;
                 }
                 bottomSheet.opex_lambda$new$0();
                 PrivacySettingsActivity privacySettingsActivity = (PrivacySettingsActivity) safeLastFragment;
-                ArrayList<TL_account.Passkey> arrayList = privacySettingsActivity.currentPasskeys;
+                ArrayList<TLGen_Passkey> arrayList = privacySettingsActivity.currentPasskeys;
                 if (arrayList == null) {
                     arrayList = new ArrayList<>();
                 }

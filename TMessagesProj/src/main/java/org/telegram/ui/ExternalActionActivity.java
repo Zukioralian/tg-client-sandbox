@@ -748,7 +748,7 @@ public static void h(android.view.View p0) {
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void opex_lambda$handleIntent$7(AlertDialog alertDialog, int i, TL_account.authorizationForm authorizationform, TL_account.getAuthorizationForm getauthorizationform, String str, String str2, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$handleIntent$7(AlertDialog alertDialog, int i, TLGen_account_AuthorizationForm authorizationform, TLMethod_account_getAuthorizationForm getauthorizationform, String str, String str2, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(() -> {
             try {
                 alertDialog.dismiss();
@@ -757,7 +757,7 @@ public static void h(android.view.View p0) {
             }
             if (tLObject != null) {
                 MessagesController.getInstance(i).putUsers(authorizationform.users, false);
-                PassportActivity passportActivity = new PassportActivity(5, getauthorizationform.bot_id, getauthorizationform.scope, getauthorizationform.public_key, str, str2, (String) null, authorizationform, (TL_account.Password) tLObject);
+                PassportActivity passportActivity = new PassportActivity(5, getauthorizationform.bot_id, getauthorizationform.scope, getauthorizationform.public_key, str, str2, (String) null, authorizationform, (TLGen_account_Password) tLObject);
                 passportActivity.setNeedActivityResult(true);
                 if (AndroidUtilities.isTablet()) {
                     this.layersActionBarLayout.addFragmentToStack(passportActivity);
@@ -776,12 +776,12 @@ public static void h(android.view.View p0) {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void opex_lambda$handleIntent$10(int[] iArr, int i, AlertDialog alertDialog, TL_account.getAuthorizationForm getauthorizationform, String str, String str2, TLObject tLObject, TLRPC.TL_error tL_error) {
-        TL_account.authorizationForm authorizationform = (TL_account.authorizationForm) tLObject;
+    public /* synthetic */ void opex_lambda$handleIntent$10(int[] iArr, int i, AlertDialog alertDialog, TLMethod_account_getAuthorizationForm getauthorizationform, String str, String str2, TLObject tLObject, TLRPC.TL_error tL_error) {
+        TLGen_account_AuthorizationForm authorizationform = (TLGen_account_AuthorizationForm) tLObject;
         if (authorizationform == null) {
             AndroidUtilities.runOnUIThread(new oz0(this, alertDialog, tL_error, (byte) 26));
         } else {
-            iArr[0] = ConnectionsManager.getInstance(i).sendRequest(new TL_account.getPassword(), new v70(this, alertDialog, i, authorizationform, getauthorizationform, str, str2, (byte) 2));
+            iArr[0] = ConnectionsManager.getInstance(i).sendRequest(new TLMethod_account_getPassword(), new v70(this, alertDialog, i, authorizationform, getauthorizationform, str, str2, (byte) 2));
         }
     }
 }

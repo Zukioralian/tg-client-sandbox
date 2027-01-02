@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import org.telegram.messenger.ChannelBoostsController;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 import org.telegram.ui.Cells.UnconfirmedAuthHintCell;
 import org.telegram.ui.Components.ChatAttachAlertLocationLayout;
 import org.telegram.ui.GroupColorActivity;
@@ -30,7 +31,7 @@ public final /* synthetic */ class w00 implements Utilities.Callback {
         Object obj2 = this.c;
         switch (b) {
             case 0:
-                BotInvite.a(i, (TLRPC.User) obj2, (ArrayList) obj);
+                BotInvite.a(i, (TLGen_User) obj2, (ArrayList) obj);
                 break;
             case 1:
                 ChatAttachAlertLocationLayout.F((ChatAttachAlertLocationLayout) obj2, i, (Long) obj);

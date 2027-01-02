@@ -19,16 +19,9 @@ import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.TLRPC.TL_messages_getHistory;
-import org.telegram.tgnet.TLRPC.TL_messages_getReplies;
-import org.telegram.tgnet.TLRPC.TL_messages_getSavedHistory;
-import org.telegram.tgnet.TLRPC.TL_messages_requestUrlAuth;
-import org.telegram.tgnet.TLRPC.TL_payments_assignPlayMarketTransaction;
 import org.telegram.tgnet.Vector;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tgnet.tl.TL_account.registerPasskey;
-import org.telegram.tgnet.tl.TL_feed;
 import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.Components.BulletinFactory;
@@ -121,19 +114,19 @@ public final /* synthetic */ class fy2 implements Runnable {
                 }
                 return;
             case 6:
-                ((MessagesController) this.c).opex_lambda$loadFullUser$77((TLRPC.UserFull) this.d, (TLRPC.User) this.e, this.b);
+                ((MessagesController) this.c).opex_lambda$loadFullUser$77((TLGen_UserFull) this.d, (TLGen_User) this.e, this.b);
                 return;
             case 7:
-                ((MessagesController) this.c).opex_lambda$loadMessagesInternal$192(this.b, (TLRPC.TL_messages_getReplies) this.d, (TLRPC.TL_error) this.e);
+                ((MessagesController) this.c).opex_lambda$loadMessagesInternal$192(this.b, (TLMethod_messages_getReplies) this.d, (TLRPC.TL_error) this.e);
                 return;
             case 8:
-                ((MessagesController) this.c).opex_lambda$loadMessagesInternal$197(this.b, (TLRPC.TL_messages_getHistory) this.d, (TLRPC.TL_error) this.e);
+                ((MessagesController) this.c).opex_lambda$loadMessagesInternal$197(this.b, (TLMethod_messages_getHistory) this.d, (TLRPC.TL_error) this.e);
                 return;
             case 9:
-                ((MessagesController) this.c).opex_lambda$loadMessagesInternal$195(this.b, (TLRPC.TL_messages_getPeerDialogs) this.d, (TLRPC.TL_error) this.e);
+                ((MessagesController) this.c).opex_lambda$loadMessagesInternal$195(this.b, (TLMethod_messages_getPeerDialogs) this.d, (TLRPC.TL_error) this.e);
                 return;
             case 10:
-                ((MessagesController) this.c).opex_lambda$loadMessagesInternal$190(this.b, (TLRPC.TL_messages_getSavedHistory) this.d, (TLRPC.TL_error) this.e);
+                ((MessagesController) this.c).opex_lambda$loadMessagesInternal$190(this.b, (TLMethod_messages_getSavedHistory) this.d, (TLRPC.TL_error) this.e);
                 return;
             case 11:
                 ((MessagesController) this.c).opex_lambda$processLoadedDeleteTask$99((m33) this.d, (m33) this.e, this.b);
@@ -142,16 +135,16 @@ public final /* synthetic */ class fy2 implements Runnable {
                 ((MessagesStorage) this.c).opex_lambda$getBotCache$147(this.b, (String) this.d, (RequestDelegate) this.e);
                 return;
             case 13:
-                ((MessagesStorage) this.c).opex_lambda$updateNewsFeedState$53(this.b, (TL_feed.FeedPosition) this.d, (TL_feed.FeedPosition) this.e);
+                ((MessagesStorage) this.c).opex_lambda$updateNewsFeedState$53(this.b, (TLGen_FeedPosition) this.d, (TLGen_FeedPosition) this.e);
                 return;
             case Maneuver.TYPE_ON_RAMP_SLIGHT_RIGHT /* 14 */:
-                NewsSettingsActivity.m((TLObject) this.d, this.b, (TL_feed.TL_feed_setInterestCategories) this.c, (Utilities.Callback) this.e);
+                NewsSettingsActivity.m((TLObject) this.d, this.b, (TLMethod_feed_setInterestCategories) this.c, (Utilities.Callback) this.e);
                 return;
             case Maneuver.TYPE_ON_RAMP_NORMAL_LEFT /* 15 */:
                 NotificationsCustomSettingsActivity.t((NotificationsCustomSettingsActivity) this.c, (View) this.d, (String) this.e, this.b);
                 return;
             case 16:
-                OAuthSheet.x((boolean[]) this.c, (BotWebViewContainer) this.d, (TLRPC.TL_messages_requestUrlAuth) this.e, this.b);
+                OAuthSheet.x((boolean[]) this.c, (BotWebViewContainer) this.d, (TLMethod_messages_requestUrlAuth) this.e, this.b);
                 return;
             case Maneuver.TYPE_ON_RAMP_SHARP_LEFT /* 17 */:
                 OnchainGiftSale.x((Runnable) this.c, (TL_stars.TL_starGiftUnique) this.d, (String) this.e, this.b);
@@ -183,11 +176,11 @@ public final /* synthetic */ class fy2 implements Runnable {
                 if (parseInt > 0) {
                 }
             case Maneuver.TYPE_ON_RAMP_U_TURN_LEFT /* 19 */:
-                TLRPC.Updates updates = (TLRPC.Updates) this.d;
+                TLGen_Updates updates = (TLGen_Updates) this.d;
                 int i6 = this.b;
                 TLRPC.TL_error tL_error = (TLRPC.TL_error) this.e;
                 String str2 = (String) this.c;
-                if (!(updates instanceof TLRPC.Updates)) {
+                if (!(updates instanceof TLGen_Updates)) {
                     if (tL_error == null || (str = tL_error.text) == null || !str.contains("CONNECTION_ID_INVALID")) {
                         return;
                     }
@@ -201,10 +194,10 @@ public final /* synthetic */ class fy2 implements Runnable {
                     NotificationCenter.getInstance(i6).postNotificationName(NotificationCenter.botEventsUpdated, new Object[0]);
                     return;
                 }
-                TLRPC.Updates updates2 = updates;
+                TLGen_Updates updates2 = updates;
                 MessagesController.getInstance(i6).putUsers(updates2.users, false);
                 ArrayList arrayList2 = new ArrayList(updates2.updates);
-                TLRPC.Update update = updates2.update;
+                TLGen_Update update = updates2.update;
                 if (update != null) {
                     arrayList2.add(update);
                 }
@@ -212,7 +205,7 @@ public final /* synthetic */ class fy2 implements Runnable {
                 while (i < size2) {
                     Object obj = arrayList2.get(i);
                     i++;
-                    TLRPC.Update update2 = (TLRPC.Update) obj;
+                    TLGen_Update update2 = (TLGen_Update) obj;
                     if ((update2 instanceof ud4) && (qd4Var = ((ud4) update2).a) != null && !TextUtils.isEmpty(qd4Var.c)) {
                         AndroidUtilities.runOnUIThread(new v92(i6, (Object) qd4Var, (byte) 16));
                     }
@@ -238,8 +231,8 @@ public final /* synthetic */ class fy2 implements Runnable {
                     while (i2 < size3) {
                         Object obj2 = arrayList4.get(i2);
                         i2++;
-                        if (obj2 instanceof TLRPC.BotCommand) {
-                            arrayList3.add((TLRPC.BotCommand) obj2);
+                        if (obj2 instanceof TLGen_BotCommand) {
+                            arrayList3.add((TLGen_BotCommand) obj2);
                         }
                     }
                     hc4Var.e = true;
@@ -280,12 +273,12 @@ public final /* synthetic */ class fy2 implements Runnable {
             case 22:
                 od4 od4Var = (od4) this.c;
                 int i9 = this.b;
-                TL_stars.StarsStatus starsStatus = (TL_stars.StarsStatus) this.d;
+                TLGen_payments_StarsStatus starsStatus = (TLGen_payments_StarsStatus) this.d;
                 TLRPC.TL_error tL_error4 = (TLRPC.TL_error) this.e;
                 if (i9 == od4Var.h) {
                     od4Var.d = false;
-                    if (starsStatus instanceof TL_stars.StarsStatus) {
-                        TL_stars.StarsStatus starsStatus2 = starsStatus;
+                    if (starsStatus instanceof TLGen_payments_StarsStatus) {
+                        TLGen_payments_StarsStatus starsStatus2 = starsStatus;
                         od4Var.getMessagesController().putUsers(starsStatus2.users, false);
                         od4Var.getMessagesController().putChats(starsStatus2.chats, false);
                         od4Var.b = starsStatus2.balance;
@@ -318,16 +311,16 @@ public final /* synthetic */ class fy2 implements Runnable {
                 v66Var.run();
                 return;
             case Maneuver.TYPE_OFF_RAMP_NORMAL_RIGHT /* 24 */:
-                PasskeysActivity.e((PasskeysActivity) this.c, (TL_account.Passkey) this.d, (String) this.e, this.b);
+                PasskeysActivity.e((PasskeysActivity) this.c, (TLGen_Passkey) this.d, (String) this.e, this.b);
                 return;
             case Maneuver.TYPE_FORK_LEFT /* 25 */:
-                PasskeysController.opex_lambda$create$6((Context) this.c, this.b, (TL_account.registerPasskey) this.d, (Utilities.Callback2) this.e);
+                PasskeysController.opex_lambda$create$6((Context) this.c, this.b, (TLMethod_account_registerPasskey) this.d, (Utilities.Callback2) this.e);
                 return;
             case Maneuver.TYPE_FORK_RIGHT /* 26 */:
                 PhotoViewer.Y1((PhotoViewer) this.c, (ImageReceiver.BitmapHolder) this.d, this.b, (String) this.e);
                 return;
             case Maneuver.TYPE_MERGE_LEFT /* 27 */:
-                PremiumPreviewFragment.z(this.b, (TLRPC.TL_error) this.e, (BaseFragment) this.c, (TLRPC.TL_payments_assignPlayMarketTransaction) this.d);
+                PremiumPreviewFragment.z(this.b, (TLRPC.TL_error) this.e, (BaseFragment) this.c, (TLMethod_payments_assignPlayMarketTransaction) this.d);
                 return;
             case Maneuver.TYPE_MERGE_RIGHT /* 28 */:
                 QrShareView.a((QrShareView) this.c, this.b, (String) this.d, (String) this.e);
@@ -354,7 +347,7 @@ public final /* synthetic */ class fy2 implements Runnable {
         this.b = i;
     }
 
-    public /* synthetic */ fy2(int i, TLRPC.TL_error tL_error, BaseFragment baseFragment, TLRPC.TL_payments_assignPlayMarketTransaction tLRPC$TL_payments_assignPlayMarketTransaction) {
+    public /* synthetic */ fy2(int i, TLRPC.TL_error tL_error, BaseFragment baseFragment, TLMethod_payments_assignPlayMarketTransaction tLRPC$TL_payments_assignPlayMarketTransaction) {
         this.a = (byte) 27;
         this.b = i;
         this.e = tL_error;
@@ -386,7 +379,7 @@ public final /* synthetic */ class fy2 implements Runnable {
         this.b = i;
     }
 
-    public /* synthetic */ fy2(TLObject tLObject, int i, TL_feed.TL_feed_setInterestCategories tL_feed_setInterestCategories, Utilities.Callback callback) {
+    public /* synthetic */ fy2(TLObject tLObject, int i, TLMethod_feed_setInterestCategories tL_feed_setInterestCategories, Utilities.Callback callback) {
         this.a = (byte) 14;
         this.d = tLObject;
         this.b = i;

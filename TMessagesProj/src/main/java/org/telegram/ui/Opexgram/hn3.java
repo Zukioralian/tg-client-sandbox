@@ -6,7 +6,7 @@ import org.telegram.messenger.MessagesController;
 import org.telegram.messenger.R;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.Components.BulletinFactory;
@@ -26,7 +26,7 @@ public final class hn3 {
     public boolean h;
     public int i;
     public long j;
-    public TLRPC.InputPeer k;
+    public TLGen_InputPeer k;
     public int l;
     public boolean m;
     public int n = -1;
@@ -89,16 +89,16 @@ public final class hn3 {
         TLObject req;
         if (!this.g) {
             if (this.m) {
-                TLRPC.TL_messages_search search = new TLRPC.TL_messages_search();
+                TLMethod_messages_search search = new TLMethod_messages_search();
                 search.peer = this.k;
                 search.q = "";
-                search.from_id = new TLRPC.TL_inputPeerSelf();
-                search.filter = new TLRPC.TL_inputMessagesFilterEmpty();
+                search.from_id = new TLGen_InputPeer_inputPeerSelf();
+                search.filter = new TLGen_MessagesFilter_inputMessagesFilterEmpty();
                 search.offset_id = this.l;
                 search.limit = 100;
                 req = search;
             } else {
-                TLRPC.TL_messages_getHistory getHistory = new TLRPC.TL_messages_getHistory();
+                TLMethod_messages_getHistory getHistory = new TLMethod_messages_getHistory();
                 getHistory.peer = this.k;
                 getHistory.offset_id = this.l;
                 getHistory.limit = 100;
@@ -123,7 +123,7 @@ public final class hn3 {
                 this.m = true;
                 this.n = -1;
                 this.o = 0;
-                TLRPC.InputPeer inputPeer = DialogObject.isEncryptedDialog(longValue) ? null : MessagesController.getInstance(this.a).getInputPeer(this.j);
+                TLGen_InputPeer inputPeer = DialogObject.isEncryptedDialog(longValue) ? null : MessagesController.getInstance(this.a).getInputPeer(this.j);
                 this.k = inputPeer;
                 if (inputPeer == null) {
                     this.f++;

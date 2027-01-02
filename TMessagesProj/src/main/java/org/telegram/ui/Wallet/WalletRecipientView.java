@@ -448,7 +448,7 @@ public class WalletRecipientView extends FrameLayout {
         LinearLayout linearLayout = new LinearLayout(getContext());
         linearLayout.setOrientation(1);
         linearLayout.setPadding(AndroidUtilities.dp(18.0f), 0, AndroidUtilities.dp(18.0f), 0);
-        TLRPC.User user = this.recipientUser;
+        TLGen_User user = this.recipientUser;
         if (user != null) {
             String forcedFirstName = UserObject.getForcedFirstName(user);
             LinearLayout linearLayout2 = new LinearLayout(getContext());

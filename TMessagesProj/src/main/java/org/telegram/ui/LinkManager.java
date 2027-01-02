@@ -31,11 +31,7 @@ import org.telegram.messenger.browser.Browser;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tgnet.tl.TL_aicompose;
-import org.telegram.tgnet.tl.TL_phone;
-import org.telegram.tgnet.tl.TL_update;
-import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.INavigationLayout;
@@ -123,7 +119,7 @@ public class LinkManager {
             owner.scrollTo("emailRow");
     }
 
-    public static void a(LinkManager owner, String third, TL_account.Passkeys passkeys, TLRPC.TL_error error) {
+    public static void a(LinkManager owner, String third, TLGen_account_Passkeys passkeys, TLRPC.TL_error error) {
         owner.done();
         if (passkeys == null) return;
 
@@ -164,7 +160,7 @@ public class LinkManager {
         org.telegram.messenger.AndroidUtilities.runOnUIThread(new org.telegram.ui.Opexgram.ct2(owner, response, (byte) 10));
     }
 
-    public void onManagedBotCreated(TLRPC.User[] manager, TLRPC.User newBot) {
+    public void onManagedBotCreated(TLGen_User[] manager, TLGen_User newBot) {
         done();
         if (newBot == null) {
             return;
@@ -524,10 +520,10 @@ public class LinkManager {
         }
         if ("login_email".equalsIgnoreCase(first)) { // open_settings = 15;
             init();
-            setRequestId(getConnectionsManager().sendRequest(new TL_account.getPassword(), (response, error) -> AndroidUtilities.runOnUIThread(() -> {
+            setRequestId(getConnectionsManager().sendRequest(new TLMethod_account_getPassword(), (response, error) -> AndroidUtilities.runOnUIThread(() -> {
                 done();
                 if (response != null) {
-                    final TL_account.Password password = (TL_account.Password) response;
+                    final TLGen_account_Password password = (TLGen_account_Password) response;
                     activity.openEmailSettings(password);
                 }
             }), ConnectionsManager.RequestFlagFailOnServerErrors | ConnectionsManager.RequestFlagWithoutLogin));
@@ -568,15 +564,15 @@ public class LinkManager {
                     @Override
                     protected void onCallUsersSelected(HashSet<Long> users, boolean video) {
                         if (users.size() == 1) {
-                            final TLRPC.User user = getMessagesController().getUser(users.iterator().next());
-                            TLRPC.UserFull userFull = getMessagesController().getUserFull(user.id);
+                            final TLGen_User user = getMessagesController().getUser(users.iterator().next());
+                            TLGen_UserFull userFull = getMessagesController().getUserFull(user.id);
                             if (userFull == null) {
-                                final TLRPC.TL_users_getFullUser req = new TLRPC.TL_users_getFullUser();
+                                final TLMethod_users_getFullUser req = new TLMethod_users_getFullUser();
                                 req.id = getMessagesController().getInputUser(user.id);
                                 getConnectionsManager().sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
-                                    TLRPC.UserFull newUserFull = null;
-                                    if (res instanceof TLRPC.TL_users_userFull) {
-                                        final TLRPC.TL_users_userFull r = (TLRPC.TL_users_userFull) res;
+                                    TLGen_UserFull newUserFull = null;
+                                    if (res instanceof TLGen_users_UserFull) {
+                                        final TLGen_users_UserFull r = (TLGen_users_UserFull) res;
                                         getMessagesController().putUsers(r.users, false);
                                         getMessagesController().putChats(r.chats, false);
                                         newUserFull = r.full_user;
@@ -587,16 +583,16 @@ public class LinkManager {
                             }
                             VoIPHelper.startCall(user, video, userFull != null && userFull.video_calls_available, getParentActivity(), userFull, getAccountInstance());
                         } else {
-                            final TL_phone.createConferenceCall req = new TL_phone.createConferenceCall();
+                            final TLMethod_phone_createConferenceCall req = new TLMethod_phone_createConferenceCall();
                             req.random_id = Utilities.random.nextInt();
                             ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
-                                if (res instanceof TLRPC.Updates) {
-                                    final TLRPC.Updates updates = (TLRPC.Updates) res;
+                                if (res instanceof TLGen_Updates) {
+                                    final TLGen_Updates updates = (TLGen_Updates) res;
                                     MessagesController.getInstance(currentAccount).putUsers(updates.users, false);
                                     MessagesController.getInstance(currentAccount).putChats(updates.chats, false);
 
-                                    TLRPC.GroupCall groupCall = null;
-                                    for (TL_update.TL_updateGroupCall u : findUpdatesAndRemove(updates, TL_update.TL_updateGroupCall.class)) {
+                                    TLGen_GroupCall groupCall = null;
+                                    for (TLGen_Update_updateGroupCall u : findUpdatesAndRemove(updates, TLGen_Update_updateGroupCall.class)) {
                                         groupCall = u.call;
                                     }
 
@@ -604,19 +600,19 @@ public class LinkManager {
                                         return;
                                     }
                                     if (groupCall != null) {
-                                        final TLRPC.TL_inputGroupCall inputGroupCall = new TLRPC.TL_inputGroupCall();
+                                        final TLGen_InputGroupCall_inputGroupCall inputGroupCall = new TLGen_InputGroupCall_inputGroupCall();
                                         inputGroupCall.id = groupCall.id;
                                         inputGroupCall.access_hash = groupCall.access_hash;
                                         VoIPHelper.joinConference(LaunchActivity.instance, currentAccount, inputGroupCall, video, groupCall, users);
                                     }
-                                } else if (res instanceof TL_phone.groupCall) {
-                                    final TL_phone.groupCall r = (TL_phone.groupCall) res;
+                                } else if (res instanceof TLGen_phone_GroupCall) {
+                                    final TLGen_phone_GroupCall r = (TLGen_phone_GroupCall) res;
                                     MessagesController.getInstance(currentAccount).putUsers(r.users, false);
                                     MessagesController.getInstance(currentAccount).putChats(r.chats, false);
                                     if (LaunchActivity.instance == null) {
                                         return;
                                     }
-                                    final TLRPC.TL_inputGroupCall inputGroupCall = new TLRPC.TL_inputGroupCall();
+                                    final TLGen_InputGroupCall_inputGroupCall inputGroupCall = new TLGen_InputGroupCall_inputGroupCall();
                                     inputGroupCall.id = r.call.id;
                                     inputGroupCall.access_hash = r.call.access_hash;
                                     VoIPHelper.joinConference(LaunchActivity.instance, currentAccount, inputGroupCall, video, r.call, users);
@@ -886,10 +882,10 @@ public class LinkManager {
 
             if (!TextUtils.isEmpty(third) && "2sv".equalsIgnoreCase(second)) {
                 init();
-                setRequestId(getConnectionsManager().sendRequest(new TL_account.getPassword(), (response, error) -> AndroidUtilities.runOnUIThread(() -> {
+                setRequestId(getConnectionsManager().sendRequest(new TLMethod_account_getPassword(), (response, error) -> AndroidUtilities.runOnUIThread(() -> {
                     done();
                     if (response == null) return;
-                    final TL_account.Password password = (TL_account.Password) response;
+                    final TLGen_account_Password password = (TLGen_account_Password) response;
 
                     if (!TwoStepVerificationActivity.canHandleCurrentPassword(password, false)) {
                         AlertsCreator.showUpdateAppAlert(activity, getString(R.string.UpdateAppAlert), true);
@@ -916,7 +912,7 @@ public class LinkManager {
             }
             if (!TextUtils.isEmpty(third) && "passkey".equalsIgnoreCase(second) && Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
                 init();
-                setRequestId(getConnectionsManager().sendRequestTyped(new TL_account.getPasskeys(), AndroidUtilities::runOnUIThread, new vv2(this, third, (byte) 0)));
+                setRequestId(getConnectionsManager().sendRequestTyped(new TLMethod_account_getPasskeys(), AndroidUtilities::runOnUIThread, new vv2(this, third, (byte) 0)));
                 return true;
             }
             if (!TextUtils.isEmpty(third) && "auto-delete".equalsIgnoreCase(second) && getUserConfig().getGlobalTTl() >= 0) {
@@ -1388,8 +1384,8 @@ public class LinkManager {
 
         init();
 
-        final TLRPC.TL_payments_getPaymentForm req = new TLRPC.TL_payments_getPaymentForm();
-        final TLRPC.TL_inputInvoiceSlug invoiceSlug = new TLRPC.TL_inputInvoiceSlug();
+        final TLMethod_payments_getPaymentForm req = new TLMethod_payments_getPaymentForm();
+        final TLGen_InputInvoice_inputInvoiceSlug invoiceSlug = new TLGen_InputInvoice_inputInvoiceSlug();
         invoiceSlug.slug = slug;
         req.invoice = invoiceSlug;
         final int reqId = getConnectionsManager().sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
@@ -1401,10 +1397,10 @@ public class LinkManager {
                 }
             } else if (!activity.isFinishing()) {
                 PaymentFormActivity paymentFormActivity = null;
-                if (response instanceof TLRPC.TL_payments_paymentFormStars) {
+                if (response instanceof TLGen_payments_PaymentForm_paymentFormStars) {
                     final Runnable callback = activity.navigateToPremiumGiftCallback;
                     activity.navigateToPremiumGiftCallback = null;
-                    StarsController.getInstance(currentAccount).openPaymentForm(null, invoiceSlug, (TLRPC.TL_payments_paymentFormStars) response, () -> {
+                    StarsController.getInstance(currentAccount).openPaymentForm(null, invoiceSlug, (TLGen_payments_PaymentForm_paymentFormStars) response, () -> {
                         done();
                     }, status -> {
                         if (callback != null && "paid".equals(status)) {
@@ -1412,12 +1408,12 @@ public class LinkManager {
                         }
                     });
                     return;
-                } else if (response instanceof TLRPC.PaymentForm) {
-                    final TLRPC.PaymentForm form = (TLRPC.PaymentForm) response;
+                } else if (response instanceof TLGen_payments_PaymentForm) {
+                    final TLGen_payments_PaymentForm form = (TLGen_payments_PaymentForm) response;
                     MessagesController.getInstance(currentAccount).putUsers(form.users, false);
                     paymentFormActivity = new PaymentFormActivity(form, slug, getLastFragment());
-                } else if (response instanceof TLRPC.PaymentReceipt) {
-                    paymentFormActivity = new PaymentFormActivity((TLRPC.PaymentReceipt) response);
+                } else if (response instanceof TLGen_payments_PaymentReceipt) {
+                    paymentFormActivity = new PaymentFormActivity((TLGen_payments_PaymentReceipt) response);
                 }
 
                 if (paymentFormActivity != null) {
@@ -1447,7 +1443,7 @@ public class LinkManager {
 
         init();
 
-        final TLRPC.TL_messages_requestUrlAuth req = new TLRPC.TL_messages_requestUrlAuth();
+        final TLMethod_messages_requestUrlAuth req = new TLMethod_messages_requestUrlAuth();
         req.flags |= TLObject.FLAG_2;
         req.url = uri.toString();
 
@@ -1484,7 +1480,7 @@ public class LinkManager {
         if (fragment == null || fragment.getContext() == null) return true;
 
         init();
-        final TLRPC.User[] manager = new TLRPC.User[] { null /* MessagesController.getInstance(currentAccount).getUser(managerUsername) */ };
+        final TLGen_User[] manager = new TLGen_User[] { null /* MessagesController.getInstance(currentAccount).getUser(managerUsername) */ };
         final Runnable open = () -> {
             CreateBotAlert.show(fragment.getContext(), currentAccount, manager[0], peer_type, true, newBot -> onManagedBotCreated(manager, newBot), fragment.getResourceProvider(), getBulletinFactory(), false);
         };
@@ -1510,7 +1506,7 @@ public class LinkManager {
         init();
         MessagesController.getInstance(currentAccount).getUserNameResolver().resolve(botUsername, id -> {
             done();
-            final TLRPC.User bot = id == null || id <= 0 ? null : MessagesController.getInstance(currentAccount).getUser(id);
+            final TLGen_User bot = id == null || id <= 0 ? null : MessagesController.getInstance(currentAccount).getUser(id);
             if (bot == null || !bot.bot) {
                 getBulletinFactory().createErrorBulletin(LocaleController.getString(R.string.NoUsernameFound)).show();
                 return;
@@ -1522,22 +1518,22 @@ public class LinkManager {
 
     private boolean handleAiStyle(String slug) {
         if (TextUtils.isEmpty(slug)) return false;
-        final TL_aicompose.getTone req = new TL_aicompose.getTone();
-        final TL_aicompose.inputAiComposeToneSlug input = new TL_aicompose.inputAiComposeToneSlug();
+        final TLMethod_aicompose_getTone req = new TLMethod_aicompose_getTone();
+        final TLGen_InputAiComposeTone_inputAiComposeToneSlug input = new TLGen_InputAiComposeTone_inputAiComposeToneSlug();
         input.slug = slug;
         req.tone = input;
         init();
         ConnectionsManager.getInstance(currentAccount).sendRequestTyped(req, AndroidUtilities::runOnUIThread, (tones, err) -> {
             done();
 
-            if (tones instanceof TL_aicompose.TL_tones) {
-                final TL_aicompose.TL_tones t = (TL_aicompose.TL_tones) tones;
+            if (tones instanceof TLGen_aicompose_Tones_tones) {
+                final TLGen_aicompose_Tones_tones t = (TLGen_aicompose_Tones_tones) tones;
                 MessagesController.getInstance(currentAccount).putUsers(t.users, false);
 
                 final BaseFragment fragment = LaunchActivity.getSafeLastFragment();
                 if (fragment == null) return;
                 if (t.tones.isEmpty()) return;
-                final TL_aicompose.AiComposeTone tone = t.tones.get(0);
+                final TLGen_AiComposeTone tone = t.tones.get(0);
 
                 new AIEditorAlert.AiStyleAlert(fragment.getContext(), tone, fragment.getResourceProvider())
                     .show();
@@ -1584,16 +1580,16 @@ public class LinkManager {
         } else if (recipient.startsWith("@") || recipient.matches("[a-zA-Z0-9_]{1,32}")) {
             final String username = recipient.startsWith("@") ? recipient.substring(1) : recipient;
             if (TextUtils.isEmpty(username)) return true;
-            final TLRPC.TL_contacts_resolveUsername req = new TLRPC.TL_contacts_resolveUsername();
+            final TLMethod_contacts_resolveUsername req = new TLMethod_contacts_resolveUsername();
             req.username = username;
             init();
             setRequestId(getConnectionsManager().sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
                 done();
-                if (response instanceof TLRPC.TL_contacts_resolvedPeer) {
-                    final TLRPC.TL_contacts_resolvedPeer resolved = (TLRPC.TL_contacts_resolvedPeer) response;
+                if (response instanceof TLGen_contacts_ResolvedPeer) {
+                    final TLGen_contacts_ResolvedPeer resolved = (TLGen_contacts_ResolvedPeer) response;
                     getMessagesController().putUsers(resolved.users, false);
                     getMessagesController().putChats(resolved.chats, false);
-                    final TLRPC.User user = getMessagesController().getUser(resolved.peer.user_id);
+                    final TLGen_User user = getMessagesController().getUser(resolved.peer.user_id);
                     if (user != null) {
                         presentFragment(new WalletSendEnterAmount(user).setAmount(nanos).setComment(text, textEncrypted).setAllowOpenChat());
                     }
@@ -1721,7 +1717,7 @@ public class LinkManager {
             done();
             return;
         }
-        TL_wallet.tonConnectGetPending request = new TL_wallet.tonConnectGetPending();
+        TLMethod_wallet_tonConnectGetPending request = new TLMethod_wallet_tonConnectGetPending();
         request.dapp_client_id = dappClientId;
         setRequestId(getConnectionsManager().sendRequestTyped(request, AndroidUtilities::runOnUIThread, (pending, error) -> {
             currentRequestId = -1;
@@ -1737,7 +1733,7 @@ public class LinkManager {
             if (pending != null && pending.session != null && !pending.session.closed
                     && !pending.session.closing && !pending.session.pending
                     && dappClientId.equals(pending.session.dapp_client_id)) {
-                for (TL_wallet.tonConnectRequest item : pending.requests) {
+                for (TLGen_TonConnectRequest item : pending.requests) {
                     if (traceId.equals(item.trace_id) && item.session_id == pending.session.id
                             && item.expires > getConnectionsManager().getCurrentTime()) {
                         if (!canOpenTonConnectTransaction()) break;
@@ -1980,7 +1976,7 @@ public static void C(org.telegram.ui.LinkManager p0, java.lang.String p1, org.te
 
         public /* synthetic */ void opex_lambda$handleBotInvite$22(Long l) {
         opex_lambda$handleInvoiceSlug$13();
-        TLRPC.User user = (l == null || l.longValue() <= 0) ? null : MessagesController.getInstance(this.currentAccount).getUser(l);
+        TLGen_User user = (l == null || l.longValue() <= 0) ? null : MessagesController.getInstance(this.currentAccount).getUser(l);
         if (user == null || !user.bot) {
             w80.w(getBulletinFactory(), R.string.NoUsernameFound);
         } else {
@@ -1989,7 +1985,7 @@ public static void C(org.telegram.ui.LinkManager p0, java.lang.String p1, org.te
     }
 
 
-        public /* synthetic */ void opex_lambda$handleNewBot$20(BaseFragment baseFragment, TLRPC.User[] userArr, TLRPC.TL_requestPeerTypeCreateBot tL_requestPeerTypeCreateBot) {
+        public /* synthetic */ void opex_lambda$handleNewBot$20(BaseFragment baseFragment, TLGen_User[] userArr, TLRPC.TL_requestPeerTypeCreateBot tL_requestPeerTypeCreateBot) {
         CreateBotAlert.show(baseFragment.getContext(), this.currentAccount, userArr[0], tL_requestPeerTypeCreateBot, true, new k72(this, userArr, (byte) 5), baseFragment.getResourceProvider(), getBulletinFactory(), false);
     }
 
@@ -2002,12 +1998,12 @@ public static void C(org.telegram.ui.LinkManager p0, java.lang.String p1, org.te
         public /* synthetic */ void opex_lambda$handleSettings$1(TLObject tLObject) {
         opex_lambda$handleInvoiceSlug$13();
         if (tLObject != null) {
-            this.activity.opex_lambda$handleIntent$19((TL_account.Password) tLObject);
+            this.activity.opex_lambda$handleIntent$19((TLGen_account_Password) tLObject);
         }
     }
 
 
-        public /* synthetic */ void opex_lambda$handleInvoiceSlug$16(TLRPC.TL_error tL_error, TLObject tLObject, TLRPC.TL_inputInvoiceSlug tL_inputInvoiceSlug, String str) {
+        public /* synthetic */ void opex_lambda$handleInvoiceSlug$16(TLRPC.TL_error tL_error, TLObject tLObject, TLGen_InputInvoice_inputInvoiceSlug tL_inputInvoiceSlug, String str) {
         PaymentFormActivity paymentFormActivity;
         if (tL_error != null) {
             if ("SUBSCRIPTION_ALREADY_ACTIVE".equalsIgnoreCase(tL_error.text)) {
@@ -2016,19 +2012,19 @@ public static void C(org.telegram.ui.LinkManager p0, java.lang.String p1, org.te
                 w80.w(getBulletinFactory(), R.string.PaymentInvoiceLinkInvalid);
             }
         } else if (!this.activity.isFinishing()) {
-            if (tLObject instanceof TLRPC.TL_payments_paymentFormStars) {
+            if (tLObject instanceof TLGen_payments_PaymentForm_paymentFormStars) {
                 LaunchActivity launchActivity = this.activity;
                 Runnable runnable = launchActivity.navigateToPremiumGiftCallback;
                 launchActivity.navigateToPremiumGiftCallback = null;
-                StarsController.getInstance(this.currentAccount).openPaymentForm(null, tL_inputInvoiceSlug, (TLRPC.TL_payments_paymentFormStars) tLObject, new xv2(this, (byte) 1), new ln1(runnable, (byte) 3));
+                StarsController.getInstance(this.currentAccount).openPaymentForm(null, tL_inputInvoiceSlug, (TLGen_payments_PaymentForm_paymentFormStars) tLObject, new xv2(this, (byte) 1), new ln1(runnable, (byte) 3));
                 return;
             }
-            if (tLObject instanceof TLRPC.PaymentForm) {
-                TLRPC.PaymentForm paymentForm = (TLRPC.PaymentForm) tLObject;
+            if (tLObject instanceof TLGen_payments_PaymentForm) {
+                TLGen_payments_PaymentForm paymentForm = (TLGen_payments_PaymentForm) tLObject;
                 MessagesController.getInstance(this.currentAccount).putUsers(paymentForm.users, false);
                 paymentFormActivity = new PaymentFormActivity(paymentForm, str, getLastFragment());
             } else {
-                paymentFormActivity = tLObject instanceof TLRPC.PaymentReceipt ? new PaymentFormActivity((TLRPC.PaymentReceipt) tLObject) : null;
+                paymentFormActivity = tLObject instanceof TLGen_payments_PaymentReceipt ? new PaymentFormActivity((TLGen_payments_PaymentReceipt) tLObject) : null;
             }
             if (paymentFormActivity != null) {
                 LaunchActivity launchActivity2 = this.activity;
@@ -2044,8 +2040,8 @@ public static void C(org.telegram.ui.LinkManager p0, java.lang.String p1, org.te
     }
 
 
-        public /* synthetic */ void opex_lambda$handleNewBot$21(TLRPC.User[] userArr, Runnable runnable, Long l) {
-        TLRPC.User user = l == null ? null : MessagesController.getInstance(this.currentAccount).getUser(l);
+        public /* synthetic */ void opex_lambda$handleNewBot$21(TLGen_User[] userArr, Runnable runnable, Long l) {
+        TLGen_User user = l == null ? null : MessagesController.getInstance(this.currentAccount).getUser(l);
         userArr[0] = user;
         if (user != null) {
             runnable.run();
@@ -2100,7 +2096,7 @@ public static void C(org.telegram.ui.LinkManager p0, java.lang.String p1, org.te
         if (tLObject == null) {
             return;
         }
-        TL_account.Password password = (TL_account.Password) tLObject;
+        TLGen_account_Password password = (TLGen_account_Password) tLObject;
         if (!TwoStepVerificationActivity.canHandleCurrentPassword(password, false)) {
             AlertsCreator.showUpdateAppAlert(this.activity, LocaleController.getString(R.string.UpdateAppAlert), true);
         }
@@ -2123,7 +2119,7 @@ public static void C(org.telegram.ui.LinkManager p0, java.lang.String p1, org.te
     }
 
 
-        public /* synthetic */ void opex_lambda$handleOAuth$18(TLRPC.TL_messages_requestUrlAuth tL_messages_requestUrlAuth, TLRPC.UrlAuthResult urlAuthResult, TLRPC.TL_error tL_error) {
+        public /* synthetic */ void opex_lambda$handleOAuth$18(TLMethod_messages_requestUrlAuth tL_messages_requestUrlAuth, TLGen_UrlAuthResult urlAuthResult, TLRPC.TL_error tL_error) {
         opex_lambda$handleInvoiceSlug$13();
         if (tL_error == null) {
             OAuthSheet.handle(this.isExternalIntent, this.currentAccount, tL_messages_requestUrlAuth, urlAuthResult);
@@ -2135,15 +2131,15 @@ public static void C(org.telegram.ui.LinkManager p0, java.lang.String p1, org.te
     }
 
 
-public static void y(org.telegram.ui.LinkManager p0, org.telegram.tgnet.tl.TL_aicompose.Tones p1, org.telegram.tgnet.TLRPC.TL_error p2) {
+public static void y(org.telegram.ui.LinkManager p0, TLGen_aicompose_Tones p1, org.telegram.tgnet.TLRPC.TL_error p2) {
         p0.opex_lambda$handleAiStyle$23(p1, p2);
     }
 
 
-    public /* synthetic */ void opex_lambda$handleAiStyle$23(TL_aicompose.Tones tones, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$handleAiStyle$23(TLGen_aicompose_Tones tones, TLRPC.TL_error tL_error) {
         opex_lambda$handleInvoiceSlug$13();
-        if (tones instanceof TL_aicompose.TL_tones) {
-            TL_aicompose.TL_tones tL_tones = (TL_aicompose.TL_tones) tones;
+        if (tones instanceof TLGen_aicompose_Tones_tones) {
+            TLGen_aicompose_Tones_tones tL_tones = (TLGen_aicompose_Tones_tones) tones;
             MessagesController.getInstance(this.currentAccount).putUsers(tL_tones.users, false);
             BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
             if (safeLastFragment == null || tL_tones.tones.isEmpty()) {
@@ -2162,7 +2158,7 @@ public static void y(org.telegram.ui.LinkManager p0, org.telegram.tgnet.tl.TL_ai
     }
 
 
-    public /* synthetic */ void opex_lambda$handleInvoiceSlug$17(TLRPC.TL_inputInvoiceSlug tL_inputInvoiceSlug, String str, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$handleInvoiceSlug$17(TLGen_InputInvoice_inputInvoiceSlug tL_inputInvoiceSlug, String str, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new o20(str, tLObject, tL_error, tL_inputInvoiceSlug, this));
     }
 

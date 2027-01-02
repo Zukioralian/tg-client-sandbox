@@ -17,6 +17,7 @@ import org.telegram.messenger.LocationController;
 import org.telegram.messenger.MessagesController;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.Adapters.MentionsAdapter;
 import org.telegram.ui.Components.AlertsCreator;
@@ -220,10 +221,10 @@ public final /* synthetic */ class os2 implements AlertDialog.OnButtonClickListe
                 LimitReachedBottomSheet.s0((LimitReachedBottomSheet) obj2, (ArrayList) obj, alertDialog, i);
                 break;
             case 11:
-                ((LoginActivity.LoginActivityNewPasswordView) obj2).opexRecoveryAuthorized((TLRPC.auth_Authorization) obj);
+                ((LoginActivity.LoginActivityNewPasswordView) obj2).opexRecoveryAuthorized((TLGen_auth_Authorization) obj);
                 break;
             case 12:
-                ((LoginActivity.LoginActivityPasswordView) obj2).opex_lambda$new$2((TLRPC.TL_auth_passwordRecovery) obj, alertDialog, i);
+                ((LoginActivity.LoginActivityPasswordView) obj2).opex_lambda$new$2((TLGen_auth_PasswordRecovery) obj, alertDialog, i);
                 break;
             case Maneuver.TYPE_ON_RAMP_SLIGHT_RIGHT /* 14 */:
                 ((LoginActivity.LoginActivitySmsView) obj2).opexSendSmsHelp((Context) obj);
@@ -286,7 +287,7 @@ public final /* synthetic */ class os2 implements AlertDialog.OnButtonClickListe
     @Override // org.telegram.messenger.MessagesController.ErrorDelegate
     public final boolean run(TLRPC.TL_error tL_error) {
         boolean opex_lambda$addUsersToChat$310;
-        opex_lambda$addUsersToChat$310 = MessagesController.opex_lambda$addUsersToChat$310((n01) this.b, (TLRPC.User) this.c, tL_error);
+        opex_lambda$addUsersToChat$310 = MessagesController.opex_lambda$addUsersToChat$310((n01) this.b, (TLGen_User) this.c, tL_error);
         return opex_lambda$addUsersToChat$310;
     }
 
@@ -304,6 +305,6 @@ public final /* synthetic */ class os2 implements AlertDialog.OnButtonClickListe
     }
 
     public final boolean run(boolean z, int i) {
-        return LocationActivity.l(i, (TLRPC.User) this.c, (LocationActivity) this.b, z);
+        return LocationActivity.l(i, (TLGen_User) this.c, (LocationActivity) this.b, z);
     }
 }

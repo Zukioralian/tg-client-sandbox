@@ -6,6 +6,7 @@ import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.Stars.StarGiftSheet;
@@ -19,7 +20,7 @@ public final /* synthetic */ class dr3 implements RequestDelegate {
     public final /* synthetic */ TLObject f;
     public final /* synthetic */ Object g;
 
-    public /* synthetic */ dr3(MessagesController messagesController, long j, Runnable runnable, BaseFragment baseFragment, TLRPC.TL_messages_editChatAdmin tLRPC$TL_messages_editChatAdmin, MessagesController.ErrorDelegate errorDelegate) {
+    public /* synthetic */ dr3(MessagesController messagesController, long j, Runnable runnable, BaseFragment baseFragment, TLMethod_messages_editChatAdmin tLRPC$TL_messages_editChatAdmin, MessagesController.ErrorDelegate errorDelegate) {
         this.a = 0;
         this.c = messagesController;
         this.b = j;
@@ -34,7 +35,7 @@ public final /* synthetic */ class dr3 implements RequestDelegate {
         switch (this.a) {
             case 0:
                 MessagesController.Y2((MessagesController) this.c, this.b, (Runnable) this.d,
-                        (BaseFragment) this.e, (TLRPC.TL_messages_editChatAdmin) this.f,
+                        (BaseFragment) this.e, (TLMethod_messages_editChatAdmin) this.f,
                         (MessagesController.ErrorDelegate) this.g, response, error);
                 return;
             default:

@@ -11,7 +11,7 @@ import org.telegram.messenger.MessagesController;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_toncenter;
+import org.telegram.tlgen.*;
 
 import java.util.Locale;
 
@@ -25,7 +25,7 @@ final class GramWalletDns {
     }
 
     static int resolve(int account, String domain, Utilities.Callback<String> callback) {
-        final TL_toncenter.performApiRequest request = new TL_toncenter.performApiRequest();
+        final TLMethod_toncenter_performApiRequest request = new TLMethod_toncenter_performApiRequest();
         request.endpoint = "/api/v3/dns/records";
         request.query = "domain=" + Uri.encode(domain) + "&limit=2";
         return ConnectionsManager.getInstance(account).sendRequestTyped(request, AndroidUtilities::runOnUIThread, (response, error) -> {
@@ -54,7 +54,7 @@ final class GramWalletDns {
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void opex_lambda$resolve$0(String str, Utilities.Callback callback, TL_toncenter.apiResponse tL_toncenter$apiResponse, TLRPC.TL_error tLRPC$TL_error) {
+    public static /* synthetic */ void opex_lambda$resolve$0(String str, Utilities.Callback callback, TLGen_toncenter_ApiResponse tL_toncenter$apiResponse, TLRPC.TL_error tLRPC$TL_error) {
         String str2 = null;
         if (tLRPC$TL_error == null && tL_toncenter$apiResponse != null && tL_toncenter$apiResponse.response != null) {
             try {

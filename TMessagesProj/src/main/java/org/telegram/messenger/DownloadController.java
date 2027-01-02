@@ -1790,7 +1790,7 @@ public class DownloadController extends BaseController implements NotificationCe
         getUserConfig().autoDownloadConfigLoadTime = System.currentTimeMillis();
         getUserConfig().saveConfig(false);
         if (tLObject != null) {
-            TL_account.autoDownloadSettings autodownloadsettings = (TL_account.autoDownloadSettings) tLObject;
+            TLGen_account_AutoDownloadSettings autodownloadsettings = (TLGen_account_AutoDownloadSettings) tLObject;
             this.lowPreset.set(autodownloadsettings.low);
             this.lowPreset.preloadStories = false;
             this.mediumPreset.set(autodownloadsettings.medium);

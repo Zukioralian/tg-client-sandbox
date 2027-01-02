@@ -671,8 +671,8 @@ public class PostsSearchContainer extends FrameLayout {
 
         public /* synthetic */ void opex_lambda$loadFlood$5(TLObject tLObject) {
         this.floodLoading = false;
-        if (tLObject instanceof TLRPC.SearchPostsFlood) {
-            TLRPC.SearchPostsFlood searchPostsFlood = (TLRPC.SearchPostsFlood) tLObject;
+        if (tLObject instanceof TLGen_SearchPostsFlood) {
+            TLGen_SearchPostsFlood searchPostsFlood = (TLGen_SearchPostsFlood) tLObject;
             this.flood = searchPostsFlood;
             if (searchPostsFlood.query_is_free) {
                 load(false);

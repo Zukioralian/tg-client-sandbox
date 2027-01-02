@@ -21,7 +21,7 @@ import org.telegram.messenger.voip.Instance;
 import org.telegram.messenger.voip.VoIPService;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tlgen.*;
 import org.telegram.ui.AccountFrozenAlert;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
@@ -79,7 +79,7 @@ public final /* synthetic */ class a4 implements Runnable {
                 ArticleViewer.i((ArticleViewer) obj2, (String) obj, i);
                 break;
             case 3:
-                ArticleViewer.p(i, (TLRPC.TL_chatInviteJoinResultWebView) obj2, (TLRPC.Chat) obj);
+                ArticleViewer.p(i, (TLGen_messages_ChatInviteJoinResult_chatInviteJoinResultWebView) obj2, (TLGen_Chat) obj);
                 break;
             case 4:
                 ArticleViewer.s0((ArticleViewer) obj2, i, (Browser.Progress) obj);
@@ -88,7 +88,7 @@ public final /* synthetic */ class a4 implements Runnable {
                 BotShareSheet.opex_lambda$loadWebPagePreview$8((int[]) obj2, i, (NotificationCenter.NotificationCenterDelegate[]) obj);
                 break;
             case 6:
-                BusinessLinksController.l((BusinessLinksController) obj2, i, (TL_account.TL_businessChatLink) obj);
+                BusinessLinksController.l((BusinessLinksController) obj2, i, (TLGen_BusinessChatLink) obj);
                 break;
             case Instance.NET_TYPE_ETHERNET /* 7 */:
                 CallLogActivity.I((String) obj2, i, (BottomSheet[]) obj);

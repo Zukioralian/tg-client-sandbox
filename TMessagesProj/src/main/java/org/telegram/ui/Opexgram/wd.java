@@ -16,8 +16,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tgnet.tl.TL_bots;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.Business.BusinessLinksController;
@@ -80,7 +79,7 @@ public final /* synthetic */ class wd implements RequestDelegate {
                 BotVerifySheet.c((boolean[]) obj2, (Utilities.Callback) obj, tLObject, tL_error);
                 break;
             case 6:
-                BusinessLinksController.f((BusinessLinksController) obj2, (TL_account.TL_businessChatLink) obj, tLObject, tL_error);
+                BusinessLinksController.f((BusinessLinksController) obj2, (TLGen_BusinessChatLink) obj, tLObject, tL_error);
                 break;
             case Instance.NET_TYPE_ETHERNET /* 7 */:
                 CalendarActivity.g((Calendar) obj, tLObject, tL_error, (CalendarActivity) obj2);
@@ -95,22 +94,22 @@ public final /* synthetic */ class wd implements RequestDelegate {
                 ChannelMonetizationLayout.t((ChannelMonetizationLayout) obj2, (Context) obj, tLObject, tL_error);
                 break;
             case 11:
-                ChatActivity.Q2((ChatActivity) obj2, (TLRPC.messages_Messages) obj, tLObject, tL_error);
+                ChatActivity.Q2((ChatActivity) obj2, (TLGen_messages_Messages) obj, tLObject, tL_error);
                 break;
             case VoIPService.STATE_EXCHANGING_KEYS /* 12 */:
-                ChatActivity.e3((ChatActivity) obj2, (TLRPC.User) obj, tLObject, tL_error);
+                ChatActivity.e3((ChatActivity) obj2, (TLGen_User) obj, tLObject, tL_error);
                 break;
             case VoIPService.STATE_WAITING /* 13 */:
-                ChatActivity.Y5((ChatActivity) obj2, (TLRPC.TL_messages_sendScheduledMessages) obj, tLObject, tL_error);
+                ChatActivity.Y5((ChatActivity) obj2, (TLMethod_messages_sendScheduledMessages) obj, tLObject, tL_error);
                 break;
             case VoIPService.STATE_REQUESTING /* 14 */:
                 ChatActivity.D8((MessagesStorage) obj, tLObject, tL_error, (ChatActivity) obj2);
                 break;
             case VoIPService.STATE_WAITING_INCOMING /* 15 */:
-                ((ChatAttachAlert) obj2).opex_lambda$onLongClickBotButton$43((TLRPC.TL_attachMenuBot) obj, tLObject, tL_error);
+                ((ChatAttachAlert) obj2).opex_lambda$onLongClickBotButton$43((TLGen_AttachMenuBot_attachMenuBot) obj, tLObject, tL_error);
                 break;
             case 16:
-                ChatEditActivity.g0((ChatEditActivity) obj2, (TL_bots.setBotInfo) obj, tLObject, tL_error);
+                ChatEditActivity.g0((ChatEditActivity) obj2, (TLMethod_bots_setBotInfo) obj, tLObject, tL_error);
                 break;
             case VoIPService.STATE_BUSY /* 17 */:
                 fo0 fo0Var = (fo0) obj2;
@@ -135,7 +134,7 @@ public final /* synthetic */ class wd implements RequestDelegate {
                 ContactsController.A((ContactsController) obj2, (Runnable) obj, tLObject, tL_error);
                 break;
             case 24:
-                ContactsController.O((ContactsController) obj2, (TLRPC.User) obj, tLObject, tL_error);
+                ContactsController.O((ContactsController) obj2, (TLGen_User) obj, tLObject, tL_error);
                 break;
             case 25:
                 ContactsController.q((ContactsController) obj2, (SharedPreferences.Editor) obj, tLObject, tL_error);
@@ -147,7 +146,7 @@ public final /* synthetic */ class wd implements RequestDelegate {
                 FilterCreateActivity.x((FilterCreateActivity) obj2, (AlertDialog) obj, tLObject, tL_error);
                 break;
             case 28:
-                FiltersSetupActivity.m((FiltersSetupActivity) obj2, (TLRPC.TL_messages_toggleDialogFilterTags) obj, tLObject, tL_error);
+                FiltersSetupActivity.m((FiltersSetupActivity) obj2, (TLMethod_messages_toggleDialogFilterTags) obj, tLObject, tL_error);
                 break;
             default:
                 ((FolderBottomSheet) obj2).opex_lambda$onJoinButtonClicked$18((Utilities.Callback) obj, tLObject, tL_error);

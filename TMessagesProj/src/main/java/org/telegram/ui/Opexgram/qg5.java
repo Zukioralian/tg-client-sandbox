@@ -11,7 +11,7 @@ import org.telegram.messenger.Utilities;
 import org.telegram.messenger.broadcast.BroadcastNetwork;
 import org.telegram.messenger.broadcast.RtmpStreamPlayer;
 import org.telegram.messenger.utils.CountdownTimer;
-import org.telegram.tgnet.tl.TL_phone;
+import org.telegram.tlgen.*;
 import org.telegram.ui.RightSlidingDialogContainer;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
@@ -140,7 +140,7 @@ public final /* synthetic */ class qg5 implements BaseFragment.PreviewDelegate, 
     }
 
     @Override
-    public final void onStreamChannels(ArrayList<TL_phone.TL_groupCallStreamChannel> channels) {
+    public final void onStreamChannels(ArrayList<TLGen_GroupCallStreamChannel> channels) {
         ((RtmpStreamPlayer) this.b).opex_lambda$new$0(channels);
     }
 

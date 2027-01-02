@@ -2400,7 +2400,7 @@ public class FileRefController extends BaseController {
     }
 
 
-        public /* synthetic */ void opex_lambda$onRequestComplete$48(TLRPC.User user) {
+        public /* synthetic */ void opex_lambda$onRequestComplete$48(TLGen_User user) {
         getMessagesController().putUser(user, false);
     }
 

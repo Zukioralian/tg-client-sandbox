@@ -5821,13 +5821,13 @@ public static void J() {
         }
     }
 
-    public /* synthetic */ void opex_lambda$showMenuForEntity$50(EntityView entityView, TLRPC.MessageMedia messageMedia, TL_stories.MediaArea mediaArea) {
+    public /* synthetic */ void opex_lambda$showMenuForEntity$50(EntityView entityView, TLRPC.MessageMedia messageMedia, TLGen_MediaArea mediaArea) {
         ((LocationView) entityView).setLocation(this.currentAccount, messageMedia, mediaArea);
         appearAnimation(entityView);
     }
 
 
-public static void L(org.telegram.ui.Stories.recorder.PaintView p0, org.telegram.tgnet.TLRPC.MessageMedia p1, org.telegram.tgnet.tl.TL_stories.MediaArea p2) {
+public static void L(org.telegram.ui.Stories.recorder.PaintView p0, org.telegram.tgnet.TLRPC.MessageMedia p1, TLGen_MediaArea p2) {
         p0.opex_lambda$openStickersView$26(p1, p2);
     }
 
@@ -5887,7 +5887,7 @@ public static void L(org.telegram.ui.Stories.recorder.PaintView p0, org.telegram
     }
 
 
-    public /* synthetic */ void opex_lambda$openStickersView$26(TLRPC.MessageMedia messageMedia, TL_stories.MediaArea mediaArea) {
+    public /* synthetic */ void opex_lambda$openStickersView$26(TLRPC.MessageMedia messageMedia, TLGen_MediaArea mediaArea) {
         appearAnimation(createLocationSticker(messageMedia, mediaArea, false));
     }
 

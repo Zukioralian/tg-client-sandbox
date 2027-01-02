@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import org.telegram.messenger.SendMessagesHelper;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.Business.ChatbotsActivity;
 import org.telegram.ui.ChatActivity;
@@ -45,10 +45,10 @@ public final /* synthetic */ class ps0 implements Runnable {
         Object obj5 = this.f;
         switch (b) {
             case 0:
-                ((ChatbotsActivity) obj5).opex_lambda$processDone$19((TLRPC.TL_error) obj4, (TLObject) obj3, (int[]) obj2, (ArrayList) obj, this.d, (TLRPC.User) tLObject);
+                ((ChatbotsActivity) obj5).opex_lambda$processDone$19((TLRPC.TL_error) obj4, (TLObject) obj3, (int[]) obj2, (ArrayList) obj, this.d, (TLGen_User) tLObject);
                 break;
             case 1:
-                ((MemberRequestsDelegate) obj5).opex_lambda$hideChatJoinRequest$6((TLRPC.TL_error) obj4, (TLObject) obj3, (TLRPC.TL_chatInviteImporter) obj2, this.d, (TLRPC.User) tLObject, (TLRPC.TL_messages_hideChatJoinRequest) obj);
+                ((MemberRequestsDelegate) obj5).opex_lambda$hideChatJoinRequest$6((TLRPC.TL_error) obj4, (TLObject) obj3, (TLGen_ChatInviteImporter) obj2, this.d, (TLGen_User) tLObject, (TLMethod_messages_hideChatJoinRequest) obj);
                 break;
             case 2:
                 TLObject tLObject2 = this.e;
@@ -58,12 +58,12 @@ public final /* synthetic */ class ps0 implements Runnable {
                 StickersAlert.opex_lambda$editSticker$0((File) obj5, (ArrayList) obj, (BaseFragment) obj4, (ChatActivity) obj3, (TLRPC.Document) obj2, this.d, (TLRPC.TL_messages_stickerSet) tLObject);
                 break;
             default:
-                ((TwoStepVerificationSetupActivity) obj5).opex_lambda$setNewPassword$48((TLRPC.TL_error) obj4, this.d, (TLObject) obj3, (byte[]) obj2, (String) obj, (TL_account.passwordInputSettings) tLObject);
+                ((TwoStepVerificationSetupActivity) obj5).opex_lambda$setNewPassword$48((TLRPC.TL_error) obj4, this.d, (TLObject) obj3, (byte[]) obj2, (String) obj, (TLGen_account_PasswordInputSettings) tLObject);
                 break;
         }
     }
 
-    public /* synthetic */ ps0(String str, TLObject tLObject, TLRPC.TL_error tL_error, TL_account.passwordInputSettings passwordinputsettings, TwoStepVerificationSetupActivity twoStepVerificationSetupActivity, boolean z, byte[] bArr) {
+    public /* synthetic */ ps0(String str, TLObject tLObject, TLRPC.TL_error tL_error, TLGen_account_PasswordInputSettings passwordinputsettings, TwoStepVerificationSetupActivity twoStepVerificationSetupActivity, boolean z, byte[] bArr) {
         this.f = twoStepVerificationSetupActivity;
         this.b = tL_error;
         this.d = z;
@@ -73,7 +73,7 @@ public final /* synthetic */ class ps0 implements Runnable {
         this.e = passwordinputsettings;
     }
 
-    public /* synthetic */ ps0(ArrayList arrayList, TLObject tLObject, TLRPC.TL_error tL_error, TLRPC.User user, ChatbotsActivity chatbotsActivity, boolean z, int[] iArr) {
+    public /* synthetic */ ps0(ArrayList arrayList, TLObject tLObject, TLRPC.TL_error tL_error, TLGen_User user, ChatbotsActivity chatbotsActivity, boolean z, int[] iArr) {
         this.f = chatbotsActivity;
         this.b = tL_error;
         this.c = tLObject;
@@ -93,7 +93,7 @@ public final /* synthetic */ class ps0 implements Runnable {
         this.e = tLObject2;
     }
 
-    public /* synthetic */ ps0(TLObject tLObject, TLRPC.TL_chatInviteImporter tL_chatInviteImporter, TLRPC.TL_error tL_error, TLRPC.TL_messages_hideChatJoinRequest tL_messages_hideChatJoinRequest, TLRPC.User user, MemberRequestsDelegate memberRequestsDelegate, boolean z) {
+    public /* synthetic */ ps0(TLObject tLObject, TLGen_ChatInviteImporter tL_chatInviteImporter, TLRPC.TL_error tL_error, TLMethod_messages_hideChatJoinRequest tL_messages_hideChatJoinRequest, TLGen_User user, MemberRequestsDelegate memberRequestsDelegate, boolean z) {
         this.f = memberRequestsDelegate;
         this.b = tL_error;
         this.c = tLObject;

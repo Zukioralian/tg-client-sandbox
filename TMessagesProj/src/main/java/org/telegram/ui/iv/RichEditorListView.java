@@ -7951,7 +7951,7 @@ public class RichEditorListView extends UniversalRecyclerView {
     }
 
 
-        public static /* synthetic */ void opex_lambda$applyEditInsideTable$91(RichTableCell richTableCell, TL_iv.pageTableCell pagetablecell, int i) {
+        public static /* synthetic */ void opex_lambda$applyEditInsideTable$91(RichTableCell richTableCell, TLGen_PageTableCell pagetablecell, int i) {
         RichTableCellHost hostForAnchor = richTableCell.getGrid().hostForAnchor(pagetablecell);
         if (hostForAnchor == null) {
             return;

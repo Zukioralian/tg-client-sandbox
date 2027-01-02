@@ -2,7 +2,7 @@ package org.telegram.ui.Opexgram;
 
 import android.view.View;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 import org.telegram.ui.Components.ChatAttachAlertContactsLayout;
 import org.telegram.ui.Components.RecyclerListView;
 
@@ -15,7 +15,7 @@ public final /* synthetic */ class el0 implements RecyclerListView.OnItemLongCli
     }
 
     @Override // org.telegram.ui.Components.ChatAttachAlertContactsLayout.PhonebookShareAlertDelegate
-    public final void didSelectContact(TLRPC.User user, boolean z, int i, long j, boolean z2, long j2) {
+    public final void didSelectContact(TLGen_User user, boolean z, int i, long j, boolean z2, long j2) {
         this.a.opex_lambda$new$0(user, z, i, j, z2, j2);
     }
 

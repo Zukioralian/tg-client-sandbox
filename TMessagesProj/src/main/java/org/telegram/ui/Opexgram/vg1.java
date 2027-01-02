@@ -1,6 +1,6 @@
 package org.telegram.ui.Opexgram;
 
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 import org.telegram.ui.DialogsActivity;
 import org.telegram.ui.LaunchActivity;
 
@@ -8,10 +8,10 @@ import org.telegram.ui.LaunchActivity;
 public final /* synthetic */ class vg1 implements Runnable {
     public final /* synthetic */ byte a;
     public final /* synthetic */ DialogsActivity b;
-    public final /* synthetic */ TLRPC.TL_attachMenuBot c;
+    public final /* synthetic */ TLGen_AttachMenuBot_attachMenuBot c;
     public final /* synthetic */ LaunchActivity d;
 
-    public /* synthetic */ vg1(DialogsActivity dialogsActivity, TLRPC.TL_attachMenuBot tL_attachMenuBot, LaunchActivity launchActivity, byte b) {
+    public /* synthetic */ vg1(DialogsActivity dialogsActivity, TLGen_AttachMenuBot_attachMenuBot tL_attachMenuBot, LaunchActivity launchActivity, byte b) {
         this.a = b;
         this.b = dialogsActivity;
         this.c = tL_attachMenuBot;
@@ -22,7 +22,7 @@ public final /* synthetic */ class vg1 implements Runnable {
     public final void run() {
         byte b = this.a;
         LaunchActivity launchActivity = this.d;
-        TLRPC.TL_attachMenuBot tL_attachMenuBot = this.c;
+        TLGen_AttachMenuBot_attachMenuBot tL_attachMenuBot = this.c;
         DialogsActivity dialogsActivity = this.b;
         switch (b) {
             case 0:

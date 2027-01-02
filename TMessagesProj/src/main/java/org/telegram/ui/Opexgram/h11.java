@@ -3,7 +3,7 @@ package org.telegram.ui.Opexgram;
 import java.text.Collator;
 import java.util.Comparator;
 import org.telegram.messenger.ContactsController;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 
 /* loaded from: classes.dex */
 public final /* synthetic */ class h11 implements Comparator {
@@ -26,10 +26,10 @@ public final /* synthetic */ class h11 implements Comparator {
         Object obj3 = this.c;
         switch (b) {
             case 0:
-                opex_lambda$buildContactsSectionsArrays$44 = ((ContactsController) obj3).opex_lambda$buildContactsSectionsArrays$44(collator, (TLRPC.TL_contact) obj, (TLRPC.TL_contact) obj2);
+                opex_lambda$buildContactsSectionsArrays$44 = ((ContactsController) obj3).opex_lambda$buildContactsSectionsArrays$44(collator, (TLGen_Contact) obj, (TLGen_Contact) obj2);
                 return opex_lambda$buildContactsSectionsArrays$44;
             default:
-                opex_lambda$processLoadedContacts$31 = ContactsController.opex_lambda$processLoadedContacts$31((m33) obj3, collator, (TLRPC.TL_contact) obj, (TLRPC.TL_contact) obj2);
+                opex_lambda$processLoadedContacts$31 = ContactsController.opex_lambda$processLoadedContacts$31((m33) obj3, collator, (TLGen_Contact) obj, (TLGen_Contact) obj2);
                 return opex_lambda$processLoadedContacts$31;
         }
     }

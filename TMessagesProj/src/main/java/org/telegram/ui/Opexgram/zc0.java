@@ -2,7 +2,7 @@ package org.telegram.ui.Opexgram;
 import org.telegram.messenger.PushListenerController;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.Cells.ChatActionCell;
 import org.telegram.ui.Cells.ChatMessageCell;
@@ -38,13 +38,13 @@ public final /* synthetic */ class zc0 implements Runnable {
                 ((ChannelCreateActivity) obj2).opex_lambda$checkUserName$24((String) obj);
                 break;
             case 1:
-                ((ChannelMonetizationLayout) obj2).opex_lambda$initLevel$31((TL_stories.TL_premium_boostsStatus) obj);
+                ((ChannelMonetizationLayout) obj2).opex_lambda$initLevel$31((TLGen_premium_BoostsStatus) obj);
                 break;
             case 2:
-                ((ChannelMonetizationLayout) obj2).opex_lambda$loadStarsStats$27((TLRPC.TL_payments_starsRevenueStats) obj);
+                ((ChannelMonetizationLayout) obj2).opex_lambda$loadStarsStats$27((TLGen_payments_StarsRevenueStats) obj);
                 break;
             case 3:
-                ((ChatActionCell) obj2).opex_lambda$openPremiumGiftChannel$4((TLRPC.TL_messageActionGiftCode) obj);
+                ((ChatActionCell) obj2).opex_lambda$openPremiumGiftChannel$4((TLGen_MessageAction_messageActionGiftCode) obj);
                 break;
             case 4:
                 ((ChatActionCell) obj2).opex_lambda$didPressCustomBotButton$12((BaseFragment) obj);
@@ -62,10 +62,10 @@ public final /* synthetic */ class zc0 implements Runnable {
                 ((ChatActivity) obj2).opex_lambda$showBotMessageHint$92((ChatMessageCell) obj);
                 break;
             case 9:
-                ((ChatActivity) obj2).opex_lambda$processInlineBotWebView$144((TLRPC.TL_inlineBotWebView) obj);
+                ((ChatActivity) obj2).opex_lambda$processInlineBotWebView$144((TLGen_InlineBotWebView) obj);
                 break;
             case 10:
-                ((ChatActivity) obj2).opex_lambda$didPressTonAddress$471((TLRPC.User[]) obj);
+                ((ChatActivity) obj2).opex_lambda$didPressTonAddress$471((TLGen_User[]) obj);
                 break;
             case 11:
                 ((ChatActivity) obj2).opex_lambda$showSidebarMenu$105((ItemOptions) obj);
@@ -74,10 +74,10 @@ public final /* synthetic */ class zc0 implements Runnable {
                 ((ChatActivity) obj2).opex_lambda$openDiscussionMessageChat$428((vh0) obj);
                 break;
             case PushListenerController.PUSH_TYPE_HUAWEI /* 13 */:
-                ((ChatActivity) obj2).opex_lambda$didLongPressCard$476((TLRPC.TL_bankCardOpenUrl) obj);
+                ((ChatActivity) obj2).opex_lambda$didLongPressCard$476((TLGen_BankCardOpenUrl) obj);
                 break;
             case 14:
-                ((ChatActivity) obj2).opex_lambda$processSelectedOption$393((TLRPC.TL_messages_sendScheduledMessages) obj);
+                ((ChatActivity) obj2).opex_lambda$processSelectedOption$393((TLMethod_messages_sendScheduledMessages) obj);
                 break;
             case 15:
                 ((ChatActivity) obj2).opex_lambda$processSelectedOption$394((TLRPC.TL_error) obj);
@@ -86,13 +86,13 @@ public final /* synthetic */ class zc0 implements Runnable {
                 ((ChatActivity) obj2).opex_lambda$loadFullRichMessage$438((int[]) obj);
                 break;
             case 17:
-                ((ChatActivity) obj2).opex_lambda$openSearchWithChat$416((TLRPC.Chat) obj);
+                ((ChatActivity) obj2).opex_lambda$openSearchWithChat$416((TLGen_Chat) obj);
                 break;
             case 18:
                 ChatActivity.opex_lambda$requestLinkPreview$166((m33) obj2, (Utilities.Callback2) obj);
                 break;
             case 19:
-                ChatActivity.opex_lambda$requestLinkPreview$164((Utilities.Callback2) obj2, (TLRPC.WebPage) obj);
+                ChatActivity.opex_lambda$requestLinkPreview$164((Utilities.Callback2) obj2, (TLGen_WebPage) obj);
                 break;
             case 20:
                 ((ChatActivity) obj2).opex_lambda$hideTagSelector$114((ReactionsContainerLayout) obj);

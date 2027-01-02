@@ -37,6 +37,7 @@ import org.telegram.ui.Stories.StoriesController;
 import org.webrtc.PeerConnectionFactory;
 
 import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.tlgen.*;
 public final /* synthetic */ class fl5 implements Runnable {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
@@ -70,7 +71,7 @@ public final /* synthetic */ class fl5 implements Runnable {
                 SecretMediaViewer.l((SecretMediaViewer) obj3, (Runnable) obj2, (MessageObject) obj);
                 break;
             case 4:
-                SendMessagesHelper.a((SendMessagesHelper) obj3, (TLRPC.TL_error) obj2, (TLRPC.TL_messages_forwardMessages) obj);
+                SendMessagesHelper.a((SendMessagesHelper) obj3, (TLRPC.TL_error) obj2, (TLMethod_messages_forwardMessages) obj);
                 break;
             case 5:
                 SendMessagesHelper.h1((SendMessagesHelper) obj3, (String) obj2, (Runnable) obj);

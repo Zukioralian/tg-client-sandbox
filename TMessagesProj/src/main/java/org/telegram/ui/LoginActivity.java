@@ -159,8 +159,7 @@ import org.telegram.tgnet.SerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tgnet.tl.TL_update;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.ActionBar;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
@@ -462,7 +461,7 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
 
     private String cancelDeletionPhone;
     private Bundle cancelDeletionParams;
-    private TLRPC.TL_auth_sentCode cancelDeletionCode;
+    private TLGen_auth_SentCode_sentCode cancelDeletionCode;
 
     private int currentDoneType;
     private AnimatorSet[] showDoneAnimation = new AnimatorSet[2];
@@ -624,7 +623,7 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
         return this;
     }
 
-    public LoginActivity cancelAccountDeletion(String phone, Bundle params, TLRPC.TL_auth_sentCode sentCode) {
+    public LoginActivity cancelAccountDeletion(String phone, Bundle params, TLGen_auth_SentCode_sentCode sentCode) {
         cancelDeletionPhone = phone;
         cancelDeletionParams = params;
         cancelDeletionCode = sentCode;
@@ -1782,18 +1781,18 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
     }
 
     private void fakeSuccess() {
-        TLRPC.TL_auth_authorization res = new TLRPC.TL_auth_authorization();
+        TLGen_auth_Authorization_authorization res = new TLGen_auth_Authorization_authorization();
         res.user = UserConfig.getInstance(0).getCurrentUser();
         onAuthSuccess(res);
     }
 
-    private void onAuthSuccess(TLRPC.TL_auth_authorization res) {
+    private void onAuthSuccess(TLGen_auth_Authorization_authorization res) {
         onAuthSuccess(res, false);
     }
 
     private boolean pendingSwitchingAccount;
 
-    private void onAuthSuccess(TLRPC.TL_auth_authorization res, boolean afterSignup) {
+    private void onAuthSuccess(TLGen_auth_Authorization_authorization res, boolean afterSignup) {
         MessagesController.getInstance(currentAccount).cleanup();
         ConnectionsManager.getInstance(currentAccount).setUserId(res.user.id);
         UserConfig.getInstance(currentAccount).clearConfig();
@@ -1802,7 +1801,7 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
         UserConfig.getInstance(currentAccount).setCurrentUser(res.user);
         UserConfig.getInstance(currentAccount).saveConfig(true);
         MessagesStorage.getInstance(currentAccount).cleanup(true);
-        ArrayList<TLRPC.User> users = new ArrayList<>();
+        ArrayList<TLGen_User> users = new ArrayList<>();
         users.add(res.user);
         MessagesStorage.getInstance(currentAccount).putUsersAndChats(users, null, true, true);
         MessagesController.getInstance(currentAccount).putUser(res.user, false);
@@ -1828,24 +1827,24 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
         needFinishActivity(afterSignup, res.setup_password_required, res.otherwise_relogin_days);
     }
 
-    private void fillNextCodeParams(Bundle params, TL_account.sentEmailCode res) {
+    private void fillNextCodeParams(Bundle params, TLGen_account_SentEmailCode res) {
         params.putString("emailPattern", res.email_pattern);
         params.putInt("length", res.length);
         setPage(VIEW_CODE_EMAIL_SETUP, true, params, false);
     }
 
-    private void fillNextCodeParams(Bundle params, TLRPC.auth_SentCode res) {
+    private void fillNextCodeParams(Bundle params, TLGen_auth_SentCode res) {
         fillNextCodeParams(params, res, true);
     }
 
-    private void resendCodeFromSafetyNet(Bundle params, TLRPC.auth_SentCode res, String reason) {
+    private void resendCodeFromSafetyNet(Bundle params, TLGen_auth_SentCode res, String reason) {
         if (!isRequestingFirebaseSms) {
             return;
         }
         needHideProgress(false);
         isRequestingFirebaseSms = false;
 
-        TLRPC.TL_auth_resendCode req = new TLRPC.TL_auth_resendCode();
+        TLMethod_auth_resendCode req = new TLMethod_auth_resendCode();
         req.phone_number = params.getString("phoneFormated");
         req.phone_code_hash = res.phone_code_hash;
         if (reason != null) {
@@ -1853,8 +1852,8 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
             req.reason = reason;
         }
         ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> {
-            if (response != null && !(((TLRPC.auth_SentCode) response).type instanceof TLRPC.TL_auth_sentCodeTypeFirebaseSms)) {
-                AndroidUtilities.runOnUIThread(() -> fillNextCodeParams(params, (TLRPC.auth_SentCode) response));
+            if (response != null && !(((TLGen_auth_SentCode) response).type instanceof TLGen_auth_SentCodeType_sentCodeTypeFirebaseSms)) {
+                AndroidUtilities.runOnUIThread(() -> fillNextCodeParams(params, (TLGen_auth_SentCode) response));
             } else {
                 AndroidUtilities.runOnUIThread(() -> {
                     if (getParentActivity() == null || getParentActivity().isFinishing() || getContext() == null) {
@@ -1891,7 +1890,7 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
 
     private Runnable pendingOpen;
 
-    public void open(String phone, TLRPC.auth_SentCode res) {
+    public void open(String phone, TLGen_auth_SentCode res) {
         if (fragmentView == null) {
             // opened from a purchase callback before the fragment got its views (e.g. it was not presented yet)
             pendingOpen = () -> open(phone, res);
@@ -1906,9 +1905,9 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
     }
 
     private boolean isRequestingFirebaseSms;
-    private void fillNextCodeParams(Bundle params, TLRPC.auth_SentCode res, boolean animate) {
-        if (res instanceof TLRPC.TL_auth_sentCodePaymentRequired) {
-            final TLRPC.TL_auth_sentCodePaymentRequired auth = (TLRPC.TL_auth_sentCodePaymentRequired) res;
+    private void fillNextCodeParams(Bundle params, TLGen_auth_SentCode res, boolean animate) {
+        if (res instanceof TLGen_auth_SentCode_sentCodePaymentRequired) {
+            final TLGen_auth_SentCode_sentCodePaymentRequired auth = (TLGen_auth_SentCode_sentCodePaymentRequired) res;
             params.putString("product", auth.store_product);
             params.putString("phoneHash", auth.phone_code_hash);
             params.putString("support_email_address", auth.support_email_address);
@@ -1919,9 +1918,9 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
             setPage(VIEW_PAY, true, params, true);
             return;
         }
-        if (res.type instanceof TLRPC.TL_auth_sentCodeTypeFirebaseSms && !res.type.verifiedFirebase && !isRequestingFirebaseSms) {
+        if (res.type instanceof TLGen_auth_SentCodeType_sentCodeTypeFirebaseSms && !res.type.verifiedFirebase && !isRequestingFirebaseSms) {
             if (PushListenerController.GooglePushListenerServiceProvider.INSTANCE.hasServices()) {
-                TLRPC.TL_auth_sentCodeTypeFirebaseSms r = (TLRPC.TL_auth_sentCodeTypeFirebaseSms) res.type;
+                TLGen_auth_SentCodeType_sentCodeTypeFirebaseSms r = (TLGen_auth_SentCodeType_sentCodeTypeFirebaseSms) res.type;
                 needShowProgress(0);
                 isRequestingFirebaseSms = true;
                 final String phone = params.getString("phoneFormated");
@@ -1940,14 +1939,14 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
                                 return;
                             }
 
-                            TLRPC.TL_auth_requestFirebaseSms req = new TLRPC.TL_auth_requestFirebaseSms();
+                            TLMethod_auth_requestFirebaseSms req = new TLMethod_auth_requestFirebaseSms();
                             req.phone_number = phone;
                             req.phone_code_hash = res.phone_code_hash;
                             req.play_integrity_token = token;
                             req.flags |= 4;
 
                             ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> {
-                                if (response instanceof TLRPC.TL_boolTrue) {
+                                if (TLGen_Bool.boolTrue.is(response)) {
                                     needHideProgress(false);
                                     isRequestingFirebaseSms = false;
                                     res.type.verifiedFirebase = true;
@@ -1969,7 +1968,7 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
                         String jws = attestationResponse.getJwsResult();
 
                         if (jws != null) {
-                            TLRPC.TL_auth_requestFirebaseSms req = new TLRPC.TL_auth_requestFirebaseSms();
+                            TLMethod_auth_requestFirebaseSms req = new TLMethod_auth_requestFirebaseSms();
                             req.phone_number = phone;
                             req.phone_code_hash = res.phone_code_hash;
                             req.safety_net_token = jws;
@@ -1983,7 +1982,7 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
                                     final boolean ctsProfileMatch = obj.optBoolean("ctsProfileMatch");
                                     if (basicIntegrity && ctsProfileMatch) {
                                         ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> {
-                                            if (response instanceof TLRPC.TL_boolTrue) {
+                                            if (TLGen_Bool.boolTrue.is(response)) {
                                                 needHideProgress(false);
                                                 isRequestingFirebaseSms = false;
                                                 res.type.verifiedFirebase = true;
@@ -2036,18 +2035,18 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
         }
 
         params.putString("phoneHash", res.phone_code_hash);
-        if (res.next_type instanceof TLRPC.TL_auth_codeTypeCall) {
+        if (res.next_type == TLGen_auth_CodeType.codeTypeCall) {
             params.putInt("nextType", AUTH_TYPE_CALL);
-        } else if (res.next_type instanceof TLRPC.TL_auth_codeTypeFlashCall) {
+        } else if (res.next_type == TLGen_auth_CodeType.codeTypeFlashCall) {
             params.putInt("nextType", AUTH_TYPE_FLASH_CALL);
-        } else if (res.next_type instanceof TLRPC.TL_auth_codeTypeSms) {
+        } else if (res.next_type == TLGen_auth_CodeType.codeTypeSms) {
             params.putInt("nextType", AUTH_TYPE_SMS);
-        } else if (res.next_type instanceof TLRPC.TL_auth_codeTypeMissedCall) {
+        } else if (res.next_type == TLGen_auth_CodeType.codeTypeMissedCall) {
             params.putInt("nextType", AUTH_TYPE_MISSED_CALL);
-        } else if (res.next_type instanceof TLRPC.TL_auth_codeTypeFragmentSms) {
+        } else if (res.next_type == TLGen_auth_CodeType.codeTypeFragmentSms) {
             params.putInt("nextType", AUTH_TYPE_FRAGMENT_SMS);
         }
-        if (res.type instanceof TLRPC.TL_auth_sentCodeTypeApp) {
+        if (res.type instanceof TLGen_auth_SentCodeType_sentCodeTypeApp) {
             params.putInt("type", AUTH_TYPE_MESSAGE);
             params.putInt("length", res.type.length);
             setPage(VIEW_CODE_MESSAGE, animate, params, false);
@@ -2056,33 +2055,33 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
                 res.timeout = BuildVars.DEBUG_PRIVATE_VERSION ? 5 : 60;
             }
             params.putInt("timeout", res.timeout * 1000);
-            if (res.type instanceof TLRPC.TL_auth_sentCodeTypeCall) {
+            if (res.type instanceof TLGen_auth_SentCodeType_sentCodeTypeCall) {
                 params.putInt("type", AUTH_TYPE_CALL);
                 params.putInt("length", res.type.length);
                 setPage(VIEW_CODE_CALL, animate, params, false);
-            } else if (res.type instanceof TLRPC.TL_auth_sentCodeTypeFlashCall) {
+            } else if (res.type instanceof TLGen_auth_SentCodeType_sentCodeTypeFlashCall) {
                 params.putInt("type", AUTH_TYPE_FLASH_CALL);
                 params.putString("pattern", res.type.pattern);
                 setPage(VIEW_CODE_FLASH_CALL, animate, params, false);
-            } else if (res.type instanceof TLRPC.TL_auth_sentCodeTypeSms || res.type instanceof TLRPC.TL_auth_sentCodeTypeFirebaseSms) {
+            } else if (res.type instanceof TLGen_auth_SentCodeType_sentCodeTypeSms || res.type instanceof TLGen_auth_SentCodeType_sentCodeTypeFirebaseSms) {
                 params.putInt("type", AUTH_TYPE_SMS);
                 params.putInt("length", res.type.length);
-                params.putBoolean("firebase", res.type instanceof TLRPC.TL_auth_sentCodeTypeFirebaseSms);
+                params.putBoolean("firebase", res.type instanceof TLGen_auth_SentCodeType_sentCodeTypeFirebaseSms);
                 setPage(VIEW_CODE_SMS, animate, params, false);
-            } else if (res.type instanceof TLRPC.TL_auth_sentCodeTypeFragmentSms) {
+            } else if (res.type instanceof TLGen_auth_SentCodeType_sentCodeTypeFragmentSms) {
                 params.putInt("type", AUTH_TYPE_FRAGMENT_SMS);
                 params.putString("url", res.type.url);
                 params.putInt("length", res.type.length);
                 setPage(VIEW_CODE_FRAGMENT_SMS, animate, params, false);
-            } else if (res.type instanceof TLRPC.TL_auth_sentCodeTypeMissedCall) {
+            } else if (res.type instanceof TLGen_auth_SentCodeType_sentCodeTypeMissedCall) {
                 params.putInt("type", AUTH_TYPE_MISSED_CALL);
                 params.putInt("length", res.type.length);
                 params.putString("prefix", res.type.prefix);
                 setPage(VIEW_CODE_MISSED_CALL, animate, params, false);
-            } else if (res.type instanceof TLRPC.TL_auth_sentCodeTypeSetUpEmailRequired) {
+            } else if (res.type instanceof TLGen_auth_SentCodeType_sentCodeTypeSetUpEmailRequired) {
                 params.putBoolean("googleSignInAllowed", res.type.google_signin_allowed);
                 setPage(VIEW_ADD_EMAIL, animate, params, false);
-            } else if (res.type instanceof TLRPC.TL_auth_sentCodeTypeEmailCode) {
+            } else if (res.type instanceof TLGen_auth_SentCodeType_sentCodeTypeEmailCode) {
                 params.putBoolean("googleSignInAllowed", res.type.google_signin_allowed);
                 params.putString("emailPattern", res.type.email_pattern);
                 params.putInt("length", res.type.length);
@@ -2090,12 +2089,12 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
                 params.putInt("resetAvailablePeriod", res.type.reset_available_period);
                 params.putInt("resetPendingDate", res.type.reset_pending_date);
                 setPage(VIEW_CODE_EMAIL, animate, params, false);
-            } else if (res.type instanceof TLRPC.TL_auth_sentCodeTypeSmsWord) {
+            } else if (res.type instanceof TLGen_auth_SentCodeType_sentCodeTypeSmsWord) {
                 if (res.type.beginning != null) {
                     params.putString("beginning", res.type.beginning);
                 }
                 setPage(VIEW_CODE_WORD, animate, params, false);
-            } else if (res.type instanceof TLRPC.TL_auth_sentCodeTypeSmsPhrase) {
+            } else if (res.type instanceof TLGen_auth_SentCodeType_sentCodeTypeSmsPhrase) {
                 if (res.type.beginning != null) {
                     params.putString("beginning", res.type.beginning);
                 }
@@ -2104,7 +2103,7 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
         }
     }
 
-    private TLRPC.TL_help_termsOfService currentTermsOfService;
+    private TLGen_help_TermsOfService currentTermsOfService;
 
     public class PhoneView extends SlideView implements AdapterView.OnItemSelectedListener, NotificationCenter.NotificationCenterDelegate {
         private AnimatedPhoneNumberEditText codeField;
@@ -2707,7 +2706,7 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
             if (country != null) {
                 setCountry(languageMap, country.toUpperCase());
             } else {
-                TLRPC.TL_help_getNearestDc req = new TLRPC.TL_help_getNearestDc();
+                TLMethod_help_getNearestDc req = new TLMethod_help_getNearestDc();
                 getAccountInstance().getConnectionsManager().sendRequest(req, new a02(this, languageMap, (byte) 12), ConnectionsManager.RequestFlagWithoutLogin | ConnectionsManager.RequestFlagFailOnServerErrors);
             }
             if (codeField.length() == 0) {
@@ -2727,7 +2726,7 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
         }
 
         private void loadCountries() {
-            TLRPC.TL_help_getCountriesList req = new TLRPC.TL_help_getCountriesList();
+            TLMethod_help_getCountriesList req = new TLMethod_help_getCountriesList();
             req.lang_code = LocaleController.getInstance().getCurrentLocaleInfo() != null ? LocaleController.getInstance().getCurrentLocaleInfo().getLangCode() : Locale.getDefault().getCountry();
             getConnectionsManager().sendRequest(req, (response, error) -> {
                 AndroidUtilities.runOnUIThread(() -> {
@@ -2736,11 +2735,11 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
                         codesMap.clear();
                         phoneFormatMap.clear();
 
-                        TLRPC.TL_help_countriesList help_countriesList = (TLRPC.TL_help_countriesList) response;
+                        TLGen_help_CountriesList_countriesList help_countriesList = (TLGen_help_CountriesList_countriesList) response;
                         for (int i = 0; i < help_countriesList.countries.size(); i++) {
-                            TLRPC.TL_help_country c = help_countriesList.countries.get(i);
+                            TLGen_help_Country c = help_countriesList.countries.get(i);
                             for (int k = 0; k < c.country_codes.size(); k++) {
-                                TLRPC.TL_help_countryCode countryCode = c.country_codes.get(k);
+                                TLGen_help_CountryCode countryCode = c.country_codes.get(k);
                                 if (countryCode != null) {
                                     CountrySelectActivity.Country countryWithCode = new CountrySelectActivity.Country();
                                     countryWithCode.name = c.name;
@@ -2981,7 +2980,7 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
             if (response == null) {
                 return;
             }
-            TLRPC.TL_nearestDc nearestDc = (TLRPC.TL_nearestDc) response;
+            TLGen_NearestDc nearestDc = (TLGen_NearestDc) response;
             if (codeField.length() == 0) {
                 setCountry(languageMap, nearestDc.country.toUpperCase());
             }
@@ -3235,7 +3234,7 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
                 }
             }
 
-            TLRPC.TL_codeSettings settings = new TLRPC.TL_codeSettings();
+            TLGen_CodeSettings settings = new TLGen_CodeSettings();
             settings.allow_flashcall = simcardAvailable && allowCall && allowCancelCall && allowReadCallLog;
             settings.allow_missed_call = simcardAvailable && allowCall;
             settings.allow_app_hash = settings.allow_firebase = PushListenerController.GooglePushListenerServiceProvider.INSTANCE.hasServices();
@@ -3243,7 +3242,7 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
                 settings.allow_firebase = false;
             }
 
-            ArrayList<TLRPC.TL_auth_authorization> loginTokens = AuthTokensHelper.getSavedLogInTokens();
+            ArrayList<TLGen_auth_Authorization_authorization> loginTokens = AuthTokensHelper.getSavedLogInTokens();
             if (loginTokens != null) {
                 for (int i = 0; i < loginTokens.size(); i++) {
                     if (loginTokens.get(i).future_auth_token == null) {
@@ -3261,7 +3260,7 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
                     }
                 }
             }
-            ArrayList<TLRPC.TL_auth_loggedOut> tokens = AuthTokensHelper.getSavedLogOutTokens();
+            ArrayList<TLGen_auth_LoggedOut> tokens = AuthTokensHelper.getSavedLogOutTokens();
             if (tokens != null) {
                 for (int i = 0; i < tokens.size(); i++) {
                     if (settings.logout_tokens == null) {
@@ -3306,14 +3305,14 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
 
             TLObject req;
             if (activityMode == MODE_CHANGE_PHONE_NUMBER) {
-                TL_account.sendChangePhoneCode changePhoneCode = new TL_account.sendChangePhoneCode();
+                TLMethod_account_sendChangePhoneCode changePhoneCode = new TLMethod_account_sendChangePhoneCode();
                 changePhoneCode.phone_number = phone;
                 changePhoneCode.settings = settings;
                 req = changePhoneCode;
             } else {
                 ConnectionsManager.getInstance(currentAccount).cleanup(false);
 
-                TLRPC.TL_auth_sendCode sendCode = new TLRPC.TL_auth_sendCode();
+                TLMethod_auth_sendCode sendCode = new TLMethod_auth_sendCode();
                 sendCode.api_hash = BuildVars.APP_HASH;
                 sendCode.api_id = BuildVars.APP_ID;
                 sendCode.phone_number = phone;
@@ -3341,29 +3340,29 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
             int reqId = ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
                 nextPressed = false;
                 if (error == null) {
-                    if (response instanceof TLRPC.TL_auth_sentCodeSuccess) {
-                        final TLRPC.auth_Authorization auth = ((TLRPC.TL_auth_sentCodeSuccess) response).authorization;
-                        if (auth instanceof TLRPC.TL_auth_authorizationSignUpRequired) {
-                            final TLRPC.TL_auth_authorizationSignUpRequired authorization = (TLRPC.TL_auth_authorizationSignUpRequired) auth;
+                    if (response instanceof TLGen_auth_SentCode_sentCodeSuccess) {
+                        final TLGen_auth_Authorization auth = ((TLGen_auth_SentCode_sentCodeSuccess) response).authorization;
+                        if (auth instanceof TLGen_auth_Authorization_authorizationSignUpRequired) {
+                            final TLGen_auth_Authorization_authorizationSignUpRequired authorization = (TLGen_auth_Authorization_authorizationSignUpRequired) auth;
                             if (authorization.terms_of_service != null) {
                                 currentTermsOfService = authorization.terms_of_service;
                             }
                             setPage(VIEW_REGISTER, true, params, false);
                         } else {
-                            onAuthSuccess((TLRPC.TL_auth_authorization) auth);
+                            onAuthSuccess((TLGen_auth_Authorization_authorization) auth);
                         }
                     } else {
-                        fillNextCodeParams(params, (TLRPC.auth_SentCode) response);
+                        fillNextCodeParams(params, (TLGen_auth_SentCode) response);
                     }
                 } else {
                     if (error.text != null) {
                         if (error.text.contains("SESSION_PASSWORD_NEEDED")) {
-                            TL_account.getPassword req2 = new TL_account.getPassword();
+                            TLMethod_account_getPassword req2 = new TLMethod_account_getPassword();
                             ConnectionsManager.getInstance(currentAccount).sendRequest(req2, (response1, error1) -> AndroidUtilities.runOnUIThread(() -> {
                                 nextPressed = false;
                                 showDoneButton(false, true);
                                 if (error1 == null) {
-                                    TL_account.Password password = (TL_account.Password) response1;
+                                    TLGen_account_Password password = (TLGen_account_Password) response1;
                                     if (!TwoStepVerificationActivity.canHandleCurrentPassword(password, true)) {
                                         AlertsCreator.showUpdateAppAlert(getParentActivity(), getString("UpdateAppAlert", R.string.UpdateAppAlert), true);
                                         return;
@@ -3709,17 +3708,17 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
                         if (fpnvDestroyed) {
                             return;
                         }
-                        if (authAuthorization instanceof TLRPC.TL_auth_authorizationSignUpRequired) {
-                            final TLRPC.TL_auth_authorizationSignUpRequired authorization =
-                                (TLRPC.TL_auth_authorizationSignUpRequired) authAuthorization;
+                        if (authAuthorization instanceof TLGen_auth_Authorization_authorizationSignUpRequired) {
+                            final TLGen_auth_Authorization_authorizationSignUpRequired authorization =
+                                (TLGen_auth_Authorization_authorizationSignUpRequired) authAuthorization;
                             if (authorization.terms_of_service != null) {
                                 currentTermsOfService = authorization.terms_of_service;
                             }
                             Bundle params = new Bundle();
                             params.putBoolean("fromFirebasePhoneNumberVerification", true);
                             setPage(VIEW_REGISTER, true, params, false);
-                        } else if (authAuthorization instanceof TLRPC.TL_auth_authorization) {
-                            onAuthSuccess((TLRPC.TL_auth_authorization) authAuthorization);
+                        } else if (authAuthorization instanceof TLGen_auth_Authorization_authorization) {
+                            onAuthSuccess((TLGen_auth_Authorization_authorization) authAuthorization);
                         } else {
                             requestPasskey(false);
                         }
@@ -3790,19 +3789,19 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
                         BulletinFactory.of(LoginActivity.this).showForError(err);
                     return;
                 }
-                if (authObject instanceof TLRPC.TL_auth_authorization) {
-                    onAuthSuccess((TLRPC.TL_auth_authorization) authObject);
+                if (authObject instanceof TLGen_auth_Authorization_authorization) {
+                    onAuthSuccess((TLGen_auth_Authorization_authorization) authObject);
                 }
             });
         }
 
         private void requestPassword() {
-            final TL_account.getPassword req2 = new TL_account.getPassword();
+            final TLMethod_account_getPassword req2 = new TLMethod_account_getPassword();
             ConnectionsManager.getInstance(currentAccount).sendRequest(req2, (response1, error1) -> AndroidUtilities.runOnUIThread(() -> {
                 nextPressed = false;
                 showDoneButton(false, true);
                 if (error1 == null) {
-                    final TL_account.Password password = (TL_account.Password) response1;
+                    final TLGen_account_Password password = (TLGen_account_Password) response1;
                     if (!TwoStepVerificationActivity.canHandleCurrentPassword(password, true)) {
                         AlertsCreator.showUpdateAppAlert(getParentActivity(), getString("UpdateAppAlert", R.string.UpdateAppAlert), true);
                         return;
@@ -3902,7 +3901,7 @@ AndroidUtilities.runOnUIThread(() -> {
 nextPressed = false;
 LoginActivity.this.showDoneButton(false, true);
 if (tL_error == null) {
-TL_account.Password password = (TL_account.Password) tLObject;
+TLGen_account_Password password = (TLGen_account_Password) tLObject;
 if (!TwoStepVerificationActivity.canHandleCurrentPassword(password, true)) {
 AlertsCreator.showUpdateAppAlert(LoginActivity.this.getParentActivity(), LocaleController.getString("UpdateAppAlert", R.string.UpdateAppAlert), true);
 return;
@@ -3961,7 +3960,7 @@ p2.showDialog(builder.create());
 
 
 public static void M(org.telegram.ui.LoginActivity p0, android.os.Bundle p1, org.telegram.tgnet.TLObject p2) {
-p0.opex_lambda$resendCodeFromSafetyNet$18(p1, (TLRPC.auth_SentCode) p2);
+p0.opex_lambda$resendCodeFromSafetyNet$18(p1, (TLGen_auth_SentCode) p2);
 }
 
 
@@ -4133,7 +4132,7 @@ p0.currentDoneType = previousDoneType;
         private String url;
 
         private Bundle nextCodeParams;
-        private TLRPC.TL_auth_sentCode nextCodeAuth;
+        private TLGen_auth_SentCode_sentCode nextCodeAuth;
 
         private boolean postedErrorColorTimeout;
         private Runnable errorColorTimeout = () -> {
@@ -4343,17 +4342,17 @@ p0.currentDoneType = previousDoneType;
                     params.putInt("prevType", currentType);
 
                     createCodeTimer();
-                    TLRPC.TL_auth_resendCode req = new TLRPC.TL_auth_resendCode();
+                    TLMethod_auth_resendCode req = new TLMethod_auth_resendCode();
                     req.phone_number = requestPhone;
                     req.phone_code_hash = phoneHash;
                     ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> {
                         if (response != null) {
                             AndroidUtilities.runOnUIThread(() -> {
                                 nextCodeParams = params;
-                                nextCodeAuth = (TLRPC.TL_auth_sentCode) response;
-                                if (nextCodeAuth.type instanceof TLRPC.TL_auth_sentCodeTypeSmsPhrase) {
+                                nextCodeAuth = (TLGen_auth_SentCode_sentCode) response;
+                                if (nextCodeAuth.type instanceof TLGen_auth_SentCodeType_sentCodeTypeSmsPhrase) {
                                     nextType = AUTH_TYPE_PHRASE;
-                                } else if (nextCodeAuth.type instanceof TLRPC.TL_auth_sentCodeTypeSmsWord) {
+                                } else if (nextCodeAuth.type instanceof TLGen_auth_SentCodeType_sentCodeTypeSmsWord) {
                                     nextType = AUTH_TYPE_WORD;
                                 }
                                 fillNextCodeParams(nextCodeParams, nextCodeAuth);
@@ -4474,7 +4473,7 @@ p0.currentDoneType = previousDoneType;
                         }
                         resendCode();
                     } else {
-                        TLRPC.TL_auth_reportMissingCode req = new TLRPC.TL_auth_reportMissingCode();
+                        TLMethod_auth_reportMissingCode req = new TLMethod_auth_reportMissingCode();
                         req.phone_number = requestPhone;
                         req.phone_code_hash = phoneHash;
                         req.mnc = "";
@@ -4575,23 +4574,23 @@ p0.currentDoneType = previousDoneType;
 
             nextPressed = true;
 
-            TLRPC.TL_auth_resendCode req = new TLRPC.TL_auth_resendCode();
+            TLMethod_auth_resendCode req = new TLMethod_auth_resendCode();
             req.phone_number = requestPhone;
             req.phone_code_hash = phoneHash;
             int reqId = ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
                 nextPressed = false;
                 if (error == null) {
                     nextCodeParams = params;
-                    if (response instanceof TLRPC.TL_auth_sentCode) {
-                        nextCodeAuth = (TLRPC.TL_auth_sentCode) response;
-                        if (nextCodeAuth.type instanceof TLRPC.TL_auth_sentCodeTypeSmsPhrase) {
+                    if (response instanceof TLGen_auth_SentCode_sentCode) {
+                        nextCodeAuth = (TLGen_auth_SentCode_sentCode) response;
+                        if (nextCodeAuth.type instanceof TLGen_auth_SentCodeType_sentCodeTypeSmsPhrase) {
                             nextType = AUTH_TYPE_PHRASE;
-                        } else if (nextCodeAuth.type instanceof TLRPC.TL_auth_sentCodeTypeSmsWord) {
+                        } else if (nextCodeAuth.type instanceof TLGen_auth_SentCodeType_sentCodeTypeSmsWord) {
                             nextType = AUTH_TYPE_WORD;
                         }
                         fillNextCodeParams(nextCodeParams, nextCodeAuth);
-                    } else if (response instanceof TLRPC.TL_auth_sentCodePaymentRequired) {
-                        final TLRPC.TL_auth_sentCodePaymentRequired auth = (TLRPC.TL_auth_sentCodePaymentRequired) response;
+                    } else if (response instanceof TLGen_auth_SentCode_sentCodePaymentRequired) {
+                        final TLGen_auth_SentCode_sentCodePaymentRequired auth = (TLGen_auth_SentCode_sentCodePaymentRequired) response;
                         params.putString("product", auth.store_product);
                         params.putString("phoneHash", auth.phone_code_hash);
                         params.putString("support_email_address", auth.support_email_address);
@@ -5133,7 +5132,7 @@ p0.currentDoneType = previousDoneType;
 
             switch (activityMode) {
                 case MODE_CHANGE_PHONE_NUMBER: {
-                    TL_account.changePhone req = new TL_account.changePhone();
+                    TLMethod_account_changePhone req = new TLMethod_account_changePhone();
                     req.phone_number = requestPhone;
                     req.phone_code = code;
                     req.phone_code_hash = phoneHash;
@@ -5148,12 +5147,12 @@ p0.currentDoneType = previousDoneType;
                         tryHideProgress(false, true);
                         nextPressed = false;
                         if (error == null) {
-                            TLRPC.User user = (TLRPC.User) response;
+                            TLGen_User user = (TLGen_User) response;
                             destroyTimer();
                             destroyCodeTimer();
                             UserConfig.getInstance(currentAccount).setCurrentUser(user);
                             UserConfig.getInstance(currentAccount).saveConfig(true);
-                            ArrayList<TLRPC.User> users = new ArrayList<>();
+                            ArrayList<TLGen_User> users = new ArrayList<>();
                             users.add(user);
                             MessagesStorage.getInstance(currentAccount).putUsersAndChats(users, null, true, true);
                             MessagesController.getInstance(currentAccount).putUser(user, false);
@@ -5226,7 +5225,7 @@ p0.currentDoneType = previousDoneType;
                 }
                 case MODE_CANCEL_ACCOUNT_DELETION: {
                     requestPhone = cancelDeletionPhone;
-                    TL_account.confirmPhone req = new TL_account.confirmPhone();
+                    TLMethod_account_confirmPhone req = new TLMethod_account_confirmPhone();
                     req.phone_code = code;
                     req.phone_code_hash = phoneHash;
                     destroyTimer();
@@ -5281,7 +5280,7 @@ p0.currentDoneType = previousDoneType;
                     break;
                 }
                 default: {
-                    TLRPC.TL_auth_signIn req = new TLRPC.TL_auth_signIn();
+                    TLMethod_auth_signIn req = new TLMethod_auth_signIn();
                     req.phone_number = requestPhone;
                     req.phone_code = code;
                     req.phone_code_hash = phoneHash;
@@ -5304,8 +5303,8 @@ p0.currentDoneType = previousDoneType;
                             showDoneButton(false, true);
                             destroyTimer();
                             destroyCodeTimer();
-                            if (response instanceof TLRPC.TL_auth_authorizationSignUpRequired) {
-                                TLRPC.TL_auth_authorizationSignUpRequired authorization = (TLRPC.TL_auth_authorizationSignUpRequired) response;
+                            if (response instanceof TLGen_auth_Authorization_authorizationSignUpRequired) {
+                                TLGen_auth_Authorization_authorizationSignUpRequired authorization = (TLGen_auth_Authorization_authorizationSignUpRequired) response;
                                 if (authorization.terms_of_service != null) {
                                     currentTermsOfService = authorization.terms_of_service;
                                 }
@@ -5322,12 +5321,12 @@ p0.currentDoneType = previousDoneType;
                             lastError = error.text;
                             if (error.text.contains("SESSION_PASSWORD_NEEDED")) {
                                 ok = true;
-                                TL_account.getPassword req2 = new TL_account.getPassword();
+                                TLMethod_account_getPassword req2 = new TLMethod_account_getPassword();
                                 ConnectionsManager.getInstance(currentAccount).sendRequest(req2, (response1, error1) -> AndroidUtilities.runOnUIThread(() -> {
                                     nextPressed = false;
                                     showDoneButton(false, true);
                                     if (error1 == null) {
-                                        TL_account.Password password = (TL_account.Password) response1;
+                                        TLGen_account_Password password = (TLGen_account_Password) response1;
                                         if (!TwoStepVerificationActivity.canHandleCurrentPassword(password, true)) {
                                             AlertsCreator.showUpdateAppAlert(getParentActivity(), getString("UpdateAppAlert", R.string.UpdateAppAlert), true);
                                             return;
@@ -5429,7 +5428,7 @@ p0.currentDoneType = previousDoneType;
         }
 
         public void opexSmsAuthorized(TLObject response) {
-            LoginActivity.this.onAuthSuccess((TLRPC.TL_auth_authorization) response);
+            LoginActivity.this.onAuthSuccess((TLGen_auth_Authorization_authorization) response);
         }
 
         public void opexSendSmsHelp(Context context) {
@@ -5609,7 +5608,7 @@ p0.currentDoneType = previousDoneType;
             }
             nextPressed = false;
             tryHideProgress(true);
-            TLRPC.TL_auth_cancelCode req = new TLRPC.TL_auth_cancelCode();
+            TLMethod_auth_cancelCode req = new TLMethod_auth_cancelCode();
             req.phone_number = requestPhone;
             req.phone_code_hash = phoneHash;
             ConnectionsManager.getInstance(currentAccount).sendRequest(req, new ab((byte) 17), ConnectionsManager.RequestFlagFailOnServerErrors | ConnectionsManager.RequestFlagWithoutLogin);
@@ -5760,18 +5759,18 @@ public static void s() {
             this.nextPressed = false;
             if (tL_error == null) {
                 this.nextCodeParams = bundle;
-                if (tLObject instanceof TLRPC.TL_auth_sentCode) {
-                    TLRPC.TL_auth_sentCode tL_auth_sentCode = (TLRPC.TL_auth_sentCode) tLObject;
+                if (tLObject instanceof TLGen_auth_SentCode_sentCode) {
+                    TLGen_auth_SentCode_sentCode tL_auth_sentCode = (TLGen_auth_SentCode_sentCode) tLObject;
                     this.nextCodeAuth = tL_auth_sentCode;
-                    TLRPC.auth_SentCodeType auth_sentcodetype = tL_auth_sentCode.type;
-                    if (auth_sentcodetype instanceof TLRPC.TL_auth_sentCodeTypeSmsPhrase) {
+                    TLGen_auth_SentCodeType auth_sentcodetype = tL_auth_sentCode.type;
+                    if (auth_sentcodetype instanceof TLGen_auth_SentCodeType_sentCodeTypeSmsPhrase) {
                         this.nextType = 17;
-                    } else if (auth_sentcodetype instanceof TLRPC.TL_auth_sentCodeTypeSmsWord) {
+                    } else if (auth_sentcodetype instanceof TLGen_auth_SentCodeType_sentCodeTypeSmsWord) {
                         this.nextType = 16;
                     }
                     LoginActivity.this.opex_lambda$resendCodeFromSafetyNet$18(bundle, tL_auth_sentCode);
-                } else if (tLObject instanceof TLRPC.TL_auth_sentCodePaymentRequired) {
-                    TLRPC.TL_auth_sentCodePaymentRequired tL_auth_sentCodePaymentRequired = (TLRPC.TL_auth_sentCodePaymentRequired) tLObject;
+                } else if (tLObject instanceof TLGen_auth_SentCode_sentCodePaymentRequired) {
+                    TLGen_auth_SentCode_sentCodePaymentRequired tL_auth_sentCodePaymentRequired = (TLGen_auth_SentCode_sentCodePaymentRequired) tLObject;
                     bundle.putString("product", tL_auth_sentCodePaymentRequired.store_product);
                     bundle.putString("phoneHash", tL_auth_sentCodePaymentRequired.phone_code_hash);
                     bundle.putString("support_email_address", tL_auth_sentCodePaymentRequired.support_email_address);
@@ -5821,7 +5820,7 @@ CallReceiver.checkLastReceivedCall();
         }
 
 
-public static void I(org.telegram.ui.LoginActivity.LoginActivitySmsView p0, org.telegram.tgnet.tl.TL_account.confirmPhone p1, org.telegram.tgnet.TLObject p2, org.telegram.tgnet.TLRPC.TL_error p3) {
+public static void I(org.telegram.ui.LoginActivity.LoginActivitySmsView p0, TLMethod_account_confirmPhone p1, org.telegram.tgnet.TLObject p2, org.telegram.tgnet.TLRPC.TL_error p3) {
         p0.opex_lambda$onNextPressed$29(p1, p2, p3);
     }
 
@@ -5838,7 +5837,7 @@ public static void opex_lambda$onNextPressed$35() {
 
 
 
-        public /* synthetic */ void opex_lambda$onNextPressed$29(TL_account.confirmPhone confirmphone, TLObject tLObject, TLRPC.TL_error tL_error) {
+        public /* synthetic */ void opex_lambda$onNextPressed$29(TLMethod_account_confirmPhone confirmphone, TLObject tLObject, TLRPC.TL_error tL_error) {
             AndroidUtilities.runOnUIThread(new wr2(this, tL_error, confirmphone, (byte) 18));
         }
 
@@ -5861,7 +5860,7 @@ p0.finishFragment();
 }
 
 
-public static void g(org.telegram.ui.LoginActivity p0, android.os.Bundle p1, org.telegram.tgnet.TLRPC.auth_SentCode p2, java.lang.Exception p3) {
+public static void g(org.telegram.ui.LoginActivity p0, android.os.Bundle p1, TLGen_auth_SentCode p2, java.lang.Exception p3) {
         p0.opex_lambda$fillNextCodeParams$26(p1, p2, p3);
     }
 
@@ -5886,7 +5885,7 @@ public static void g(org.telegram.ui.LoginActivity p0, android.os.Bundle p1, org
 
         /* JADX INFO: Access modifiers changed from: private */
         public /* synthetic */ void opex_lambda$new$9(Context context, View view) {
-            TLRPC.TL_auth_sentCode tL_auth_sentCode;
+            TLGen_auth_SentCode_sentCode tL_auth_sentCode;
             Bundle bundle = this.nextCodeParams;
             if (bundle != null && (tL_auth_sentCode = this.nextCodeAuth) != null) {
                 LoginActivity.this.opex_lambda$resendCodeFromSafetyNet$18(bundle, tL_auth_sentCode);
@@ -5904,7 +5903,7 @@ public static void g(org.telegram.ui.LoginActivity p0, android.os.Bundle p1, org
                     }
                     return;
                 }
-                TLRPC.TL_auth_reportMissingCode tL_auth_reportMissingCode = new TLRPC.TL_auth_reportMissingCode();
+                TLMethod_auth_reportMissingCode tL_auth_reportMissingCode = new TLMethod_auth_reportMissingCode();
                 tL_auth_reportMissingCode.phone_number = this.requestPhone;
                 tL_auth_reportMissingCode.phone_code_hash = this.phoneHash;
                 tL_auth_reportMissingCode.mnc = "";
@@ -5928,15 +5927,15 @@ public static void g(org.telegram.ui.LoginActivity p0, android.os.Bundle p1, org
         /* JADX INFO: Access modifiers changed from: private */
         public /* synthetic */ void opex_lambda$new$2(Bundle bundle, TLObject tLObject) {
             this.nextCodeParams = bundle;
-            TLRPC.TL_auth_sentCode tL_auth_sentCode = (TLRPC.TL_auth_sentCode) tLObject;
+            TLGen_auth_SentCode_sentCode tL_auth_sentCode = (TLGen_auth_SentCode_sentCode) tLObject;
             this.nextCodeAuth = tL_auth_sentCode;
-            TLRPC.auth_SentCodeType auth_sentcodetype = ((TLRPC.auth_SentCode) tL_auth_sentCode).type;
-            if (auth_sentcodetype instanceof TLRPC.TL_auth_sentCodeTypeSmsPhrase) {
+            TLGen_auth_SentCodeType auth_sentcodetype = ((TLGen_auth_SentCode) tL_auth_sentCode).type;
+            if (auth_sentcodetype instanceof TLGen_auth_SentCodeType_sentCodeTypeSmsPhrase) {
                 this.nextType = 17;
-            } else if (auth_sentcodetype instanceof TLRPC.TL_auth_sentCodeTypeSmsWord) {
+            } else if (auth_sentcodetype instanceof TLGen_auth_SentCodeType_sentCodeTypeSmsWord) {
                 this.nextType = 16;
             }
-            LoginActivity.this.opex_lambda$resendCodeFromSafetyNet$18(bundle, (TLRPC.auth_SentCode) tL_auth_sentCode);
+            LoginActivity.this.opex_lambda$resendCodeFromSafetyNet$18(bundle, (TLGen_auth_SentCode) tL_auth_sentCode);
         }
 
 
@@ -5951,7 +5950,7 @@ public static void g(org.telegram.ui.LoginActivity p0, android.os.Bundle p1, org
             tryHideProgress(false, true);
             this.nextPressed = false;
             if (tL_error == null) {
-                TLRPC.User user = (TLRPC.User) tLObject;
+                TLGen_User user = (TLGen_User) tLObject;
                 destroyTimer();
                 destroyCodeTimer();
                 UserConfig.getInstance(LoginActivity.this.currentAccount).setCurrentUser(user);
@@ -6030,7 +6029,7 @@ public static void g(org.telegram.ui.LoginActivity p0, android.os.Bundle p1, org
 
 
         /* JADX INFO: Access modifiers changed from: private */
-        public /* synthetic */ void opex_lambda$onNextPressed$28(TLRPC.TL_error tL_error, TL_account.confirmPhone confirmphone) {
+        public /* synthetic */ void opex_lambda$onNextPressed$28(TLRPC.TL_error tL_error, TLMethod_account_confirmPhone confirmphone) {
             int i;
             int i2;
             int i3;
@@ -6383,7 +6382,7 @@ public static void D(org.telegram.ui.LoginActivity.LoginActivityRegisterView p0)
 
         private Bundle currentParams;
         private boolean nextPressed;
-        private TL_account.Password currentPassword;
+        private TLGen_account_Password currentPassword;
         private String passwordString;
         private String requestPhone;
         private String phoneHash;
@@ -6500,7 +6499,7 @@ public static void D(org.telegram.ui.LoginActivity.LoginActivityRegisterView p0)
             passwordString = currentParams.getString("password");
             if (passwordString != null) {
                 SerializedData data = new SerializedData(Utilities.hexToBytes(passwordString));
-                currentPassword = TL_account.Password.TLdeserialize(data, data.readInt32(false), false);
+                currentPassword = TLGen_account_Password.TLdeserialize(data, data.readInt32(false), false);
             }
 
             requestPhone = params.getString("phoneFormated");
@@ -6591,7 +6590,7 @@ public static void D(org.telegram.ui.LoginActivity.LoginActivityRegisterView p0)
         public /* synthetic */ void opex_lambda$onNextPressed$9(TLObject tLObject) {
             LoginActivity.this.needHideProgress(false, false);
             AndroidUtilities.hideKeyboard(this.codeField);
-            LoginActivity.this.onAuthSuccess((TLRPC.TL_auth_authorization) tLObject);
+            LoginActivity.this.onAuthSuccess((TLGen_auth_Authorization_authorization) tLObject);
         }
 
 
@@ -6604,11 +6603,11 @@ public static void D(org.telegram.ui.LoginActivity.LoginActivityRegisterView p0)
                 new AlertDialog.Builder(context).setTitle(LocaleController.getString(R.string.RestorePasswordNoEmailTitle)).setMessage(LocaleController.getString(R.string.RestorePasswordNoEmailText)).setPositiveButton(LocaleController.getString(R.string.Close), null).setNegativeButton(LocaleController.getString(R.string.ResetAccount), new hr2(this, (byte) 6)).show();
             } else {
                 LoginActivity.this.needShowProgress(0);
-                ConnectionsManager.getInstance(LoginActivity.this.currentAccount).sendRequest(new TLRPC.TL_auth_requestPasswordRecovery(), new w13(this, (byte) 1), 10);
+                ConnectionsManager.getInstance(LoginActivity.this.currentAccount).sendRequest(new TLMethod_auth_requestPasswordRecovery(), new w13(this, (byte) 1), 10);
             }
         }
 
-        public /* synthetic */ void opex_lambda$new$2(TLRPC.TL_auth_passwordRecovery res, AlertDialog alertDialog, int which) {
+        public /* synthetic */ void opex_lambda$new$2(TLGen_auth_PasswordRecovery res, AlertDialog alertDialog, int which) {
             Bundle bundle = new Bundle();
             bundle.putString("email_unconfirmed_pattern", res.email_pattern);
             bundle.putString("password", passwordString);
@@ -6632,19 +6631,19 @@ public static void D(org.telegram.ui.LoginActivity.LoginActivityRegisterView p0)
         }
 
         public /* synthetic */ void opex_lambda$onNextPressed$12(String str) {
-            TLRPC.PasswordKdfAlgo passwordKdfAlgo = this.currentPassword.current_algo;
-            boolean z = passwordKdfAlgo instanceof TLRPC.TL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow;
-            byte[] x = z ? SRPHelper.getX(AndroidUtilities.getStringBytes(str), (TLRPC.TL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow) passwordKdfAlgo) : null;
+            TLGen_PasswordKdfAlgo passwordKdfAlgo = this.currentPassword.current_algo;
+            boolean z = passwordKdfAlgo instanceof TLGen_PasswordKdfAlgo_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow;
+            byte[] x = z ? SRPHelper.getX(AndroidUtilities.getStringBytes(str), (TLGen_PasswordKdfAlgo_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow) passwordKdfAlgo) : null;
             w13 w13Var = new w13(this, (byte) 2);
             if (z) {
-                TL_account.Password password = this.currentPassword;
-                TLRPC.TL_inputCheckPasswordSRP startCheck = SRPHelper.startCheck(x, password.srp_id, password.srp_B, (TLRPC.TL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow) passwordKdfAlgo);
+                TLGen_account_Password password = this.currentPassword;
+                TLGen_InputCheckPasswordSRP_inputCheckPasswordSRP startCheck = SRPHelper.startCheck(x, password.srp_id, password.srp_B, (TLGen_PasswordKdfAlgo_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow) passwordKdfAlgo);
                 if (startCheck == null) {
                     TLRPC.TL_error tL_error = new TLRPC.TL_error();
                     tL_error.text = "PASSWORD_HASH_INVALID";
                     w13Var.run(null, tL_error);
                 } else {
-                    TLRPC.TL_auth_checkPassword tL_auth_checkPassword = new TLRPC.TL_auth_checkPassword();
+                    TLMethod_auth_checkPassword tL_auth_checkPassword = new TLMethod_auth_checkPassword();
                     tL_auth_checkPassword.password = startCheck;
                     ConnectionsManager.getInstance(LoginActivity.this.currentAccount).sendRequest(tL_auth_checkPassword, w13Var, 10);
                 }
@@ -6665,14 +6664,14 @@ public static void D(org.telegram.ui.LoginActivity.LoginActivityRegisterView p0)
             byte b = 0;
             this.nextPressed = false;
             if (tL_error != null && "SRP_ID_INVALID".equals(tL_error.text)) {
-                ConnectionsManager.getInstance(LoginActivity.this.currentAccount).sendRequest(new TL_account.getPassword(), new w13(this, b), 8);
+                ConnectionsManager.getInstance(LoginActivity.this.currentAccount).sendRequest(new TLMethod_account_getPassword(), new w13(this, b), 8);
                 return;
             }
-            boolean z = tLObject instanceof TLRPC.TL_auth_authorization;
+            boolean z = tLObject instanceof TLGen_auth_Authorization_authorization;
             LoginActivity loginActivity = LoginActivity.this;
             if (z) {
                 loginActivity.showDoneButton(false, true);
-                postDelayed(new ct2(this, (TLRPC.TL_auth_authorization) tLObject, (byte) 23), 150L);
+                postDelayed(new ct2(this, (TLGen_auth_Authorization_authorization) tLObject, (byte) 23), 150L);
                 return;
             }
             loginActivity.needHideProgress(false);
@@ -6710,7 +6709,7 @@ public static void D(org.telegram.ui.LoginActivity.LoginActivityRegisterView p0)
                     return;
                 }
             }
-            TLRPC.TL_auth_passwordRecovery tL_auth_passwordRecovery = (TLRPC.TL_auth_passwordRecovery) tLObject;
+            TLGen_auth_PasswordRecovery tL_auth_passwordRecovery = (TLGen_auth_PasswordRecovery) tLObject;
             if (LoginActivity.this.getParentActivity() != null) {
                 AlertDialog.Builder builder = new AlertDialog.Builder(LoginActivity.this.getParentActivity());
                 String str = tL_auth_passwordRecovery.email_pattern;
@@ -6742,7 +6741,7 @@ public static void D(org.telegram.ui.LoginActivity.LoginActivityRegisterView p0)
         /* JADX INFO: Access modifiers changed from: private */
         public /* synthetic */ void opex_lambda$onNextPressed$7(TLRPC.TL_error tL_error, TLObject tLObject) {
             if (tL_error == null) {
-                this.currentPassword = (TL_account.Password) tLObject;
+                this.currentPassword = (TLGen_account_Password) tLObject;
                 onNextPressed(null);
             }
         }
@@ -6773,7 +6772,7 @@ public static void D(org.telegram.ui.LoginActivity.LoginActivityRegisterView p0)
 
         public void opexConfirmResetAccount(AlertDialog dialogInterface, int i) {
             needShowProgress(0);
-            TL_account.deleteAccount req = new TL_account.deleteAccount();
+            TLMethod_account_deleteAccount_layer142 req = new TLMethod_account_deleteAccount_layer142();
             req.reason = "Forgot password";
             ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
                 needHideProgress(false);
@@ -7254,16 +7253,16 @@ public static void c(org.telegram.ui.LoginActivity.LoginActivityResetWaitView p0
             params.putBoolean("setup", true);
 
             if (googleAccount != null) {
-                TL_account.verifyEmail verifyEmail = new TL_account.verifyEmail();
+                TLMethod_account_verifyEmail verifyEmail = new TLMethod_account_verifyEmail();
                 if (activityMode == MODE_CHANGE_LOGIN_EMAIL) {
-                    verifyEmail.purpose = new TLRPC.TL_emailVerifyPurposeLoginChange();
+                    verifyEmail.purpose = new TLGen_EmailVerifyPurpose_emailVerifyPurposeLoginChange();
                 } else {
-                    TLRPC.TL_emailVerifyPurposeLoginSetup purpose = new TLRPC.TL_emailVerifyPurposeLoginSetup();
+                    TLGen_EmailVerifyPurpose_emailVerifyPurposeLoginSetup purpose = new TLGen_EmailVerifyPurpose_emailVerifyPurposeLoginSetup();
                     purpose.phone_number = requestPhone;
                     purpose.phone_code_hash = phoneHash;
                     verifyEmail.purpose = purpose;
                 }
-                TLRPC.TL_emailVerificationGoogle verificationGoogle = new TLRPC.TL_emailVerificationGoogle();
+                TLGen_EmailVerification_emailVerificationGoogle verificationGoogle = new TLGen_EmailVerification_emailVerificationGoogle();
                 verificationGoogle.token = googleAccount.getIdToken();
                 verifyEmail.verification = verificationGoogle;
 
@@ -7279,11 +7278,11 @@ public static void c(org.telegram.ui.LoginActivity.LoginActivityResetWaitView p0
             }
             nextPressed = true;
             needShowProgress(0);
-            TL_account.sendVerifyEmailCode req = new TL_account.sendVerifyEmailCode();
+            TLMethod_account_sendVerifyEmailCode req = new TLMethod_account_sendVerifyEmailCode();
             if (activityMode == MODE_CHANGE_LOGIN_EMAIL) {
-                req.purpose = new TLRPC.TL_emailVerifyPurposeLoginChange();
+                req.purpose = new TLGen_EmailVerifyPurpose_emailVerifyPurposeLoginChange();
             } else {
-                TLRPC.TL_emailVerifyPurposeLoginSetup purpose = new TLRPC.TL_emailVerifyPurposeLoginSetup();
+                TLGen_EmailVerifyPurpose_emailVerifyPurposeLoginSetup purpose = new TLGen_EmailVerifyPurpose_emailVerifyPurposeLoginSetup();
                 purpose.phone_number = requestPhone;
                 purpose.phone_code_hash = phoneHash;
                 req.purpose = purpose;
@@ -7327,12 +7326,12 @@ public static void c(org.telegram.ui.LoginActivity.LoginActivityResetWaitView p0
         }
 
 
-        public void opex_lambda$onNextPressed$5(TLObject response, Bundle params, TLRPC.TL_error error, TL_account.verifyEmail verifyEmail) {
-            if (response instanceof TL_account.TL_emailVerified && activityMode == MODE_CHANGE_LOGIN_EMAIL) {
+        public void opex_lambda$onNextPressed$5(TLObject response, Bundle params, TLRPC.TL_error error, TLMethod_account_verifyEmail verifyEmail) {
+            if (response instanceof TLGen_account_EmailVerified_emailVerified && activityMode == MODE_CHANGE_LOGIN_EMAIL) {
                 finishFragment();
                 emailChangeFinishCallback.run();
-            } else if (response instanceof TL_account.TL_emailVerifiedLogin) {
-                TL_account.TL_emailVerifiedLogin emailVerifiedLogin = (TL_account.TL_emailVerifiedLogin) response;
+            } else if (response instanceof TLGen_account_EmailVerified_emailVerifiedLogin) {
+                TLGen_account_EmailVerified_emailVerifiedLogin emailVerifiedLogin = (TLGen_account_EmailVerified_emailVerifiedLogin) response;
 
                 params.putString("email", emailVerifiedLogin.email);
                 fillNextCodeParams(params, emailVerifiedLogin.sent_code);
@@ -7361,12 +7360,12 @@ public static void h(org.telegram.ui.LoginActivity p0, java.lang.String p1, java
 
 
         /* JADX INFO: Access modifiers changed from: private */
-        public void opex_lambda$onNextPressed$7(TLObject response, Bundle params, TLRPC.TL_error error, TL_account.sendVerifyEmailCode req) {
+        public void opex_lambda$onNextPressed$7(TLObject response, Bundle params, TLRPC.TL_error error, TLMethod_account_sendVerifyEmailCode req) {
             needHideProgress(false);
             nextPressed = false;
 
-            if (response instanceof TL_account.sentEmailCode) {
-                TL_account.sentEmailCode emailCode = (TL_account.sentEmailCode) response;
+            if (response instanceof TLGen_account_SentEmailCode) {
+                TLGen_account_SentEmailCode emailCode = (TLGen_account_SentEmailCode) response;
                 fillNextCodeParams(params, emailCode);
             } else if (error.text != null) {
                 if (error.text.contains("EMAIL_INVALID")) {
@@ -7547,13 +7546,13 @@ x82 a = uo8.a(context, builder.build());
             params.putString("ephone", emailPhone);
             params.putString("phoneFormated", requestPhone);
 
-            TLRPC.TL_auth_resetLoginEmail req = new TLRPC.TL_auth_resetLoginEmail();
+            TLMethod_auth_resetLoginEmail req = new TLMethod_auth_resetLoginEmail();
             req.phone_number = requestPhone;
             req.phone_code_hash = phoneHash;
             getConnectionsManager().sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
-                if (response instanceof TLRPC.TL_auth_sentCode) {
-                    TLRPC.TL_auth_sentCode sentCode = (TLRPC.TL_auth_sentCode) response;
-                    if (sentCode.type instanceof TLRPC.TL_auth_sentCodeTypeEmailCode) {
+                if (response instanceof TLGen_auth_SentCode_sentCode) {
+                    TLGen_auth_SentCode_sentCode sentCode = (TLGen_auth_SentCode_sentCode) response;
+                    if (sentCode.type instanceof TLGen_auth_SentCodeType_sentCodeTypeEmailCode) {
                         sentCode.type.email_pattern = currentParams.getString("emailPattern");
                         resetRequestPending = true;
                     }
@@ -7730,7 +7729,7 @@ x82 a = uo8.a(context, builder.build());
 
                 showResendCodeView(false);
 
-                TLRPC.TL_auth_resendCode req = new TLRPC.TL_auth_resendCode();
+                TLMethod_auth_resendCode req = new TLMethod_auth_resendCode();
                 req.phone_number = requestPhone;
                 req.phone_code_hash = phoneHash;
 
@@ -7796,7 +7795,7 @@ x82 a = uo8.a(context, builder.build());
             params.putString("ephone", emailPhone);
             params.putString("phoneFormated", requestPhone);
 
-            TLRPC.TL_auth_resetLoginEmail req = new TLRPC.TL_auth_resetLoginEmail();
+            TLMethod_auth_resetLoginEmail req = new TLMethod_auth_resetLoginEmail();
             req.phone_number = requestPhone;
             req.phone_code_hash = phoneHash;
             getConnectionsManager().sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
@@ -7804,8 +7803,8 @@ x82 a = uo8.a(context, builder.build());
                     return;
                 }
                 requestingEmailReset = false;
-                if (response instanceof TLRPC.TL_auth_sentCode) {
-                    TLRPC.TL_auth_sentCode sentCode = (TLRPC.TL_auth_sentCode) response;
+                if (response instanceof TLGen_auth_SentCode_sentCode) {
+                    TLGen_auth_SentCode_sentCode sentCode = (TLGen_auth_SentCode_sentCode) response;
                     fillNextCodeParams(params, sentCode);
                 } else if (error != null && error.text != null) {
                     if (error.text.contains("TASK_ALREADY_EXISTS")) {
@@ -8093,32 +8092,32 @@ x82 a = uo8.a(context, builder.build());
 
             TLObject req;
             if (activityMode == MODE_CHANGE_LOGIN_EMAIL) {
-                TL_account.verifyEmail request = new TL_account.verifyEmail();
-                request.purpose = new TLRPC.TL_emailVerifyPurposeLoginChange();
-                TLRPC.TL_emailVerificationCode verification = new TLRPC.TL_emailVerificationCode();
+                TLMethod_account_verifyEmail request = new TLMethod_account_verifyEmail();
+                request.purpose = new TLGen_EmailVerifyPurpose_emailVerifyPurposeLoginChange();
+                TLGen_EmailVerification_emailVerificationCode verification = new TLGen_EmailVerification_emailVerificationCode();
                 verification.code = code;
                 request.verification = verification;
                 req = request;
             } else if (isFromSetup) {
-                TL_account.verifyEmail request = new TL_account.verifyEmail();
-                TLRPC.TL_emailVerifyPurposeLoginSetup setup = new TLRPC.TL_emailVerifyPurposeLoginSetup();
+                TLMethod_account_verifyEmail request = new TLMethod_account_verifyEmail();
+                TLGen_EmailVerifyPurpose_emailVerifyPurposeLoginSetup setup = new TLGen_EmailVerifyPurpose_emailVerifyPurposeLoginSetup();
                 setup.phone_number = requestPhone;
                 setup.phone_code_hash = phoneHash;
                 request.purpose = setup;
-                TLRPC.TL_emailVerificationCode verificationCode = new TLRPC.TL_emailVerificationCode();
+                TLGen_EmailVerification_emailVerificationCode verificationCode = new TLGen_EmailVerification_emailVerificationCode();
                 verificationCode.code = code;
                 request.verification = verificationCode;
                 req = request;
             } else {
-                TLRPC.TL_auth_signIn request = new TLRPC.TL_auth_signIn();
+                TLMethod_auth_signIn request = new TLMethod_auth_signIn();
                 request.phone_number = requestPhone;
                 request.phone_code_hash = phoneHash;
                 if (googleAccount != null) {
-                    TLRPC.TL_emailVerificationGoogle verification = new TLRPC.TL_emailVerificationGoogle();
+                    TLGen_EmailVerification_emailVerificationGoogle verification = new TLGen_EmailVerification_emailVerificationGoogle();
                     verification.token = googleAccount.getIdToken();
                     request.email_verification = verification;
                 } else {
-                    TLRPC.TL_emailVerificationCode verification = new TLRPC.TL_emailVerificationCode();
+                    TLGen_EmailVerification_emailVerificationCode verification = new TLGen_EmailVerification_emailVerificationCode();
                     verification.code = code;
                     request.email_verification = verification;
                 }
@@ -8147,8 +8146,8 @@ x82 a = uo8.a(context, builder.build());
                     params.putString("phoneHash", phoneHash);
                     params.putString("code", finalCode);
 
-                    if (response instanceof TLRPC.TL_auth_authorizationSignUpRequired) {
-                        TLRPC.TL_auth_authorizationSignUpRequired authorization = (TLRPC.TL_auth_authorizationSignUpRequired) response;
+                    if (response instanceof TLGen_auth_Authorization_authorizationSignUpRequired) {
+                        TLGen_auth_Authorization_authorizationSignUpRequired authorization = (TLGen_auth_Authorization_authorizationSignUpRequired) response;
                         if (authorization.terms_of_service != null) {
                             currentTermsOfService = authorization.terms_of_service;
                         }
@@ -8158,7 +8157,7 @@ x82 a = uo8.a(context, builder.build());
                     }
                 } else {
                     if (error.text.contains("SESSION_PASSWORD_NEEDED")) {
-                        TL_account.getPassword req2 = new TL_account.getPassword();
+                        TLMethod_account_getPassword req2 = new TLMethod_account_getPassword();
                         ConnectionsManager.getInstance(currentAccount).sendRequest(req2, new k13(this, finalCode, (byte) 1), ConnectionsManager.RequestFlagFailOnServerErrors | ConnectionsManager.RequestFlagWithoutLogin);
                     } else {
                         nextPressed = false;
@@ -8298,9 +8297,9 @@ x82 a = uo8.a(context, builder.build());
         }
 
 
-        public void opex_lambda$new$9(TLObject response, Bundle params, TLRPC.TL_error error, TLRPC.TL_auth_resendCode req) {
-            if (response instanceof TLRPC.TL_auth_sentCode) {
-                TLRPC.TL_auth_sentCode sentCode = (TLRPC.TL_auth_sentCode) response;
+        public void opex_lambda$new$9(TLObject response, Bundle params, TLRPC.TL_error error, TLMethod_auth_resendCode req) {
+            if (response instanceof TLGen_auth_SentCode_sentCode) {
+                TLGen_auth_SentCode_sentCode sentCode = (TLGen_auth_SentCode_sentCode) response;
                 fillNextCodeParams(params, sentCode);
             } else if (error != null && error.text != null) {
                 AlertsCreator.processError(currentAccount, error, LoginActivity.this, req);
@@ -8354,13 +8353,13 @@ x82 a = uo8.a(context, builder.build());
         }
 
         public /* synthetic */ void opex_lambda$onNextPressed$18(TLObject response, Bundle bundle) {
-            if ((response instanceof TL_account.TL_emailVerified) && activityMode == MODE_CHANGE_LOGIN_EMAIL) {
+            if ((response instanceof TLGen_account_EmailVerified_emailVerified) && activityMode == MODE_CHANGE_LOGIN_EMAIL) {
                 finishFragment();
                 emailChangeFinishCallback.run();
-            } else if (response instanceof TL_account.TL_emailVerifiedLogin) {
-                fillNextCodeParams(bundle, ((TL_account.TL_emailVerifiedLogin) response).sent_code);
-            } else if (response instanceof TLRPC.TL_auth_authorization) {
-                onAuthSuccess((TLRPC.TL_auth_authorization) response);
+            } else if (response instanceof TLGen_account_EmailVerified_emailVerifiedLogin) {
+                fillNextCodeParams(bundle, ((TLGen_account_EmailVerified_emailVerifiedLogin) response).sent_code);
+            } else if (response instanceof TLGen_auth_Authorization_authorization) {
+                onAuthSuccess((TLGen_auth_Authorization_authorization) response);
             }
         }
 
@@ -8368,7 +8367,7 @@ x82 a = uo8.a(context, builder.build());
             nextPressed = false;
             LoginActivity.this.showDoneButton(false, true);
             if (error == null) {
-                TL_account.Password password = (TL_account.Password) response;
+                TLGen_account_Password password = (TLGen_account_Password) response;
                 if (!TwoStepVerificationActivity.canHandleCurrentPassword(password, true)) {
                     AlertsCreator.showUpdateAppAlert(LoginActivity.this.getParentActivity(), LocaleController.getString("UpdateAppAlert", R.string.UpdateAppAlert), true);
                     return;
@@ -8409,8 +8408,8 @@ x82 a = uo8.a(context, builder.build());
                 bundle.putString("phoneFormated", this.requestPhone);
                 bundle.putString("phoneHash", this.phoneHash);
                 bundle.putString("code", str);
-                if (tLObject instanceof TLRPC.TL_auth_authorizationSignUpRequired) {
-                    TLRPC.TL_help_termsOfService tL_help_termsOfService = ((TLRPC.TL_auth_authorizationSignUpRequired) tLObject).terms_of_service;
+                if (tLObject instanceof TLGen_auth_Authorization_authorizationSignUpRequired) {
+                    TLGen_help_TermsOfService tL_help_termsOfService = ((TLGen_auth_Authorization_authorizationSignUpRequired) tLObject).terms_of_service;
                     if (tL_help_termsOfService != null) {
                         LoginActivity.this.currentTermsOfService = tL_help_termsOfService;
                     }
@@ -8424,7 +8423,7 @@ x82 a = uo8.a(context, builder.build());
                 loginActivityEmailCodeView = this;
                 byte b2 = 1;
                 if (tL_error.text.contains("SESSION_PASSWORD_NEEDED")) {
-                    ConnectionsManager.getInstance(LoginActivity.this.currentAccount).sendRequest(new TL_account.getPassword(), new k13(loginActivityEmailCodeView, str, b2), 10);
+                    ConnectionsManager.getInstance(LoginActivity.this.currentAccount).sendRequest(new TLMethod_account_getPassword(), new k13(loginActivityEmailCodeView, str, b2), 10);
                 } else {
                     loginActivityEmailCodeView.nextPressed = false;
                     LoginActivity.this.showDoneButton(false, true);
@@ -8479,7 +8478,7 @@ public static void n(org.telegram.ui.Components.OutlineTextContainerView p0, org
 
 
         /* JADX INFO: Access modifiers changed from: private */
-        public /* synthetic */ void opex_lambda$new$5(Bundle bundle, TLRPC.TL_auth_resetLoginEmail tL_auth_resetLoginEmail, TLObject tLObject, TLRPC.TL_error tL_error) {
+        public /* synthetic */ void opex_lambda$new$5(Bundle bundle, TLMethod_auth_resetLoginEmail tL_auth_resetLoginEmail, TLObject tLObject, TLRPC.TL_error tL_error) {
             AndroidUtilities.runOnUIThread(new p13(this, tLObject, bundle, tL_error, tL_auth_resetLoginEmail, (byte) 1));
         }
 
@@ -8487,7 +8486,7 @@ public static void n(org.telegram.ui.Components.OutlineTextContainerView p0, org
 
 
         /* JADX INFO: Access modifiers changed from: private */
-        public /* synthetic */ void opex_lambda$requestEmailReset$13(Bundle bundle, TLRPC.TL_auth_resetLoginEmail tL_auth_resetLoginEmail, TLObject tLObject, TLRPC.TL_error tL_error) {
+        public /* synthetic */ void opex_lambda$requestEmailReset$13(Bundle bundle, TLMethod_auth_resetLoginEmail tL_auth_resetLoginEmail, TLObject tLObject, TLRPC.TL_error tL_error) {
             AndroidUtilities.runOnUIThread(new p13(this, tLObject, bundle, tL_error, tL_auth_resetLoginEmail, (byte) 0));
         }
 
@@ -8495,16 +8494,16 @@ public static void n(org.telegram.ui.Components.OutlineTextContainerView p0, org
 
 
         /* JADX INFO: Access modifiers changed from: private */
-        public /* synthetic */ void opex_lambda$new$4(TLObject tLObject, Bundle bundle, TLRPC.TL_error tL_error, TLRPC.TL_auth_resetLoginEmail tL_auth_resetLoginEmail) {
+        public /* synthetic */ void opex_lambda$new$4(TLObject tLObject, Bundle bundle, TLRPC.TL_error tL_error, TLMethod_auth_resetLoginEmail tL_auth_resetLoginEmail) {
             String str;
-            if (tLObject instanceof TLRPC.TL_auth_sentCode) {
-                TLRPC.TL_auth_sentCode tL_auth_sentCode = (TLRPC.TL_auth_sentCode) tLObject;
-                TLRPC.auth_SentCodeType auth_sentcodetype = ((TLRPC.auth_SentCode) tL_auth_sentCode).type;
-                if (auth_sentcodetype instanceof TLRPC.TL_auth_sentCodeTypeEmailCode) {
+            if (tLObject instanceof TLGen_auth_SentCode_sentCode) {
+                TLGen_auth_SentCode_sentCode tL_auth_sentCode = (TLGen_auth_SentCode_sentCode) tLObject;
+                TLGen_auth_SentCodeType auth_sentcodetype = ((TLGen_auth_SentCode) tL_auth_sentCode).type;
+                if (auth_sentcodetype instanceof TLGen_auth_SentCodeType_sentCodeTypeEmailCode) {
                     auth_sentcodetype.email_pattern = this.currentParams.getString("emailPattern");
                     this.resetRequestPending = true;
                 }
-                LoginActivity.this.opex_lambda$resendCodeFromSafetyNet$18(bundle, (TLRPC.auth_SentCode) tL_auth_sentCode);
+                LoginActivity.this.opex_lambda$resendCodeFromSafetyNet$18(bundle, (TLGen_auth_SentCode) tL_auth_sentCode);
                 return;
             }
             if (tL_error == null || (str = tL_error.text) == null) {
@@ -8523,12 +8522,12 @@ public static void n(org.telegram.ui.Components.OutlineTextContainerView p0, org
 
 
         /* JADX INFO: Access modifiers changed from: private */
-        public /* synthetic */ void opex_lambda$requestEmailReset$12(TLObject tLObject, Bundle bundle, TLRPC.TL_error tL_error, TLRPC.TL_auth_resetLoginEmail tL_auth_resetLoginEmail) {
+        public /* synthetic */ void opex_lambda$requestEmailReset$12(TLObject tLObject, Bundle bundle, TLRPC.TL_error tL_error, TLMethod_auth_resetLoginEmail tL_auth_resetLoginEmail) {
             String str;
             if (LoginActivity.this.getParentActivity() != null) {
                 this.requestingEmailReset = false;
-                if (tLObject instanceof TLRPC.TL_auth_sentCode) {
-                    LoginActivity.this.opex_lambda$resendCodeFromSafetyNet$18(bundle, (TLRPC.auth_SentCode) tLObject);
+                if (tLObject instanceof TLGen_auth_SentCode_sentCode) {
+                    LoginActivity.this.opex_lambda$resendCodeFromSafetyNet$18(bundle, (TLGen_auth_SentCode) tLObject);
                     return;
                 }
                 if (tL_error == null || (str = tL_error.text) == null) {
@@ -8771,13 +8770,13 @@ public static void n(org.telegram.ui.Components.OutlineTextContainerView p0, org
             }
             nextPressed = true;
             needShowProgress(0);
-            TLRPC.TL_auth_checkRecoveryPassword req = new TLRPC.TL_auth_checkRecoveryPassword();
+            TLMethod_auth_checkRecoveryPassword req = new TLMethod_auth_checkRecoveryPassword();
             req.code = code;
             String finalCode = code;
             ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
                 needHideProgress(false);
                 nextPressed = false;
-                if (response instanceof TLRPC.TL_boolTrue) {
+                if (TLGen_Bool.boolTrue.is(response)) {
                     Bundle params = new Bundle();
                     params.putString("emailCode", finalCode);
                     params.putString("password", passwordString);
@@ -8848,7 +8847,7 @@ public static void n(org.telegram.ui.Components.OutlineTextContainerView p0, org
         public /* synthetic */ void opex_lambda$onNextPressed$7(TLObject tLObject, String str, TLRPC.TL_error tL_error) {
             LoginActivity.this.needHideProgress(false);
             this.nextPressed = false;
-            if (tLObject instanceof TLRPC.TL_boolTrue) {
+            if (TLGen_Bool.boolTrue.is(tLObject)) {
                 Bundle bundle = new Bundle();
                 bundle.putString("emailCode", str);
                 bundle.putString("password", this.passwordString);
@@ -8925,7 +8924,7 @@ public static void i(java.lang.String p0, org.telegram.tgnet.TLObject p1, org.te
         private String emailCode;
         private String newPassword;
         private String passwordString;
-        private TL_account.Password currentPassword;
+        private TLGen_account_Password currentPassword;
         private Bundle currentParams;
         private boolean nextPressed;
         private int currentStage;
@@ -9119,7 +9118,7 @@ public static void i(java.lang.String p0, org.telegram.tgnet.TLObject p1, org.te
             passwordString = currentParams.getString("password");
             if (passwordString != null) {
                 SerializedData data = new SerializedData(Utilities.hexToBytes(passwordString));
-                currentPassword = TL_account.Password.TLdeserialize(data, data.readInt32(false), false);
+                currentPassword = TLGen_account_Password.TLdeserialize(data, data.readInt32(false), false);
                 TwoStepVerificationActivity.initPasswordNewAlgo(currentPassword);
             }
             newPassword = currentParams.getString("new_password");
@@ -9167,11 +9166,11 @@ public static void i(java.lang.String p0, org.telegram.tgnet.TLObject p1, org.te
         }
 
         private void recoverPassword(String password, String hint) {
-            TLRPC.TL_auth_recoverPassword req = new TLRPC.TL_auth_recoverPassword();
+            TLMethod_auth_recoverPassword req = new TLMethod_auth_recoverPassword();
             req.code = emailCode;
             if (!TextUtils.isEmpty(password)) {
                 req.flags |= 1;
-                req.new_settings = new TL_account.passwordInputSettings();
+                req.new_settings = new TLGen_account_PasswordInputSettings();
                 req.new_settings.flags |= 1;
                 req.new_settings.hint = hint != null ? hint : "";
                 req.new_settings.new_algo = currentPassword.new_algo;
@@ -9186,9 +9185,9 @@ public static void i(java.lang.String p0, org.telegram.tgnet.TLObject p1, org.te
 
                 RequestDelegate requestDelegate = new v13(this, password, hint, (byte) 0);
 
-                if (currentPassword.new_algo instanceof TLRPC.TL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow) {
+                if (currentPassword.new_algo instanceof TLGen_PasswordKdfAlgo_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow) {
                     if (password != null) {
-                        TLRPC.TL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow algo = (TLRPC.TL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow) currentPassword.new_algo;
+                        TLGen_PasswordKdfAlgo_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow algo = (TLGen_PasswordKdfAlgo_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow) currentPassword.new_algo;
                         req.new_settings.new_password_hash = SRPHelper.getVBytes(newPasswordBytes, algo);
                         if (req.new_settings.new_password_hash == null) {
                             TLRPC.TL_error error = new TLRPC.TL_error();
@@ -9235,18 +9234,18 @@ public static void i(java.lang.String p0, org.telegram.tgnet.TLObject p1, org.te
         }
 
 
-        public /* synthetic */ void opex_lambda$recoverPassword$9(String str, String str2, TLRPC.TL_auth_recoverPassword tL_auth_recoverPassword) {
+        public /* synthetic */ void opex_lambda$recoverPassword$9(String str, String str2, TLMethod_auth_recoverPassword tL_auth_recoverPassword) {
             byte[] stringBytes = str != null ? AndroidUtilities.getStringBytes(str) : null;
             v13 v13Var = new v13(this, str, str2, (byte) 0);
-            TLRPC.PasswordKdfAlgo passwordKdfAlgo = this.currentPassword.new_algo;
-            if (!(passwordKdfAlgo instanceof TLRPC.TL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow)) {
+            TLGen_PasswordKdfAlgo passwordKdfAlgo = this.currentPassword.new_algo;
+            if (!(passwordKdfAlgo instanceof TLGen_PasswordKdfAlgo_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow)) {
                 TLRPC.TL_error tL_error = new TLRPC.TL_error();
                 tL_error.text = "PASSWORD_HASH_INVALID";
                 v13Var.run(null, tL_error);
                 return;
             }
             if (str != null) {
-                tL_auth_recoverPassword.new_settings.new_password_hash = SRPHelper.getVBytes(stringBytes, (TLRPC.TL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow) passwordKdfAlgo);
+                tL_auth_recoverPassword.new_settings.new_password_hash = SRPHelper.getVBytes(stringBytes, (TLGen_PasswordKdfAlgo_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow) passwordKdfAlgo);
                 if (tL_auth_recoverPassword.new_settings.new_password_hash == null) {
                     TLRPC.TL_error tL_error2 = new TLRPC.TL_error();
                     tL_error2.text = "ALGO_INVALID";
@@ -9268,7 +9267,7 @@ public static void i(java.lang.String p0, org.telegram.tgnet.TLObject p1, org.te
 
         public void opex_lambda$recoverPassword$4(TLRPC.TL_error error, TLObject response, String password, String hint) {
             if (error == null) {
-                currentPassword = (TL_account.Password) response;
+                currentPassword = (TLGen_account_Password) response;
                 TwoStepVerificationActivity.initPasswordNewAlgo(currentPassword);
                 recoverPassword(password, hint);
             }
@@ -9276,11 +9275,11 @@ public static void i(java.lang.String p0, org.telegram.tgnet.TLObject p1, org.te
 
         public void opex_lambda$recoverPassword$7(TLRPC.TL_error error, String password, String hint, TLObject response) {
             if (error != null && ("SRP_ID_INVALID".equals(error.text) || "NEW_SALT_INVALID".equals(error.text))) {
-                ConnectionsManager.getInstance(currentAccount).sendRequest(new TL_account.getPassword(), new v13(this, password, hint, (byte) 1), ConnectionsManager.RequestFlagWithoutLogin);
+                ConnectionsManager.getInstance(currentAccount).sendRequest(new TLMethod_account_getPassword(), new v13(this, password, hint, (byte) 1), ConnectionsManager.RequestFlagWithoutLogin);
                 return;
             }
             needHideProgress(false);
-            if (response instanceof TLRPC.auth_Authorization) {
+            if (response instanceof TLGen_auth_Authorization) {
                 AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
                 builder.setPositiveButton(getString(R.string.Continue), new os2(this, response, (byte) 11));
                 builder.setMessage(TextUtils.isEmpty(password) ? getString(R.string.YourPasswordReset) : getString(R.string.YourPasswordChangedSuccessText));
@@ -9303,8 +9302,8 @@ public static void i(java.lang.String p0, org.telegram.tgnet.TLObject p1, org.te
             }
         }
 
-        public void opexRecoveryAuthorized(TLRPC.auth_Authorization authorization) {
-            LoginActivity.this.onAuthSuccess((TLRPC.TL_auth_authorization) authorization);
+        public void opexRecoveryAuthorized(TLGen_auth_Authorization authorization) {
+            LoginActivity.this.onAuthSuccess((TLGen_auth_Authorization_authorization) authorization);
         }
 
 
@@ -9313,7 +9312,7 @@ public static void i(java.lang.String p0, org.telegram.tgnet.TLObject p1, org.te
         }
 
 
-public static void g(org.telegram.ui.LoginActivity p0, android.os.Bundle p1, org.telegram.tgnet.TLRPC.auth_SentCode p2, java.lang.Exception p3) {
+public static void g(org.telegram.ui.LoginActivity p0, android.os.Bundle p1, TLGen_auth_SentCode p2, java.lang.Exception p3) {
         p0.opex_lambda$fillNextCodeParams$26(p1, p2, p3);
     }
 }
@@ -9709,7 +9708,7 @@ public static void g(org.telegram.ui.LoginActivity p0, android.os.Bundle p1, org
         }
 
         @Override
-        public void didUploadPhoto(final TLRPC.InputFile photo, final TLRPC.InputFile video, double videoStartTimestamp, String videoPath, final TLRPC.PhotoSize bigSize, final TLRPC.PhotoSize smallSize, boolean isVideo, TLRPC.VideoSize emojiMarkup) {
+        public void didUploadPhoto(final TLGen_InputFile photo, final TLGen_InputFile video, double videoStartTimestamp, String videoPath, final TLRPC.PhotoSize bigSize, final TLRPC.PhotoSize smallSize, boolean isVideo, TLRPC.VideoSize emojiMarkup) {
             AndroidUtilities.runOnUIThread(() -> {
                 avatar = smallSize.location;
                 avatarBig = bigSize.location;
@@ -9863,14 +9862,14 @@ public static void g(org.telegram.ui.LoginActivity p0, android.os.Bundle p1, org
             }
             nextPressed = true;
 
-            final TLMethod<TLRPC.auth_Authorization> request;
+            final TLMethod<TLGen_auth_Authorization> request;
             if (fromFirebasePhoneNumberVerification) {
-                TLRPC.TL_auth_firebasePnvSignUp req = new TLRPC.TL_auth_firebasePnvSignUp();
+                TLMethod_auth_firebasePnvSignUp req = new TLMethod_auth_firebasePnvSignUp();
                 req.first_name = firstNameField.getText().toString();
                 req.last_name = lastNameField.getText().toString();
                 request = req;
             } else {
-                TLRPC.TL_auth_signUp req = new TLRPC.TL_auth_signUp();
+                TLMethod_auth_signUp req = new TLMethod_auth_signUp();
                 req.phone_code_hash = phoneHash;
                 req.phone_number = requestPhone;
                 req.first_name = firstNameField.getText().toString();
@@ -9880,13 +9879,13 @@ public static void g(org.telegram.ui.LoginActivity p0, android.os.Bundle p1, org
             needShowProgress(0);
             ConnectionsManager.getInstance(currentAccount).sendRequestTyped(request, AndroidUtilities::runOnUIThread, (response, error) -> {
                 nextPressed = false;
-                if (response instanceof TLRPC.TL_auth_authorization) {
+                if (response instanceof TLGen_auth_Authorization_authorization) {
                     hidePrivacyView();
                     showDoneButton(false, true);
                     postDelayed(() -> {
                         needHideProgress(false, false);
                         AndroidUtilities.hideKeyboard(fragmentView.findFocus());
-                        onAuthSuccess((TLRPC.TL_auth_authorization) response, true);
+                        onAuthSuccess((TLGen_auth_Authorization_authorization) response, true);
                         if (avatarBig != null) {
                             TLRPC.FileLocation avatar = avatarBig;
                             Utilities.cacheClearQueue.postRunnable(()-> MessagesController.getInstance(currentAccount).uploadAndApplyUserAvatar(avatar));
@@ -9948,7 +9947,7 @@ public static void g(org.telegram.ui.LoginActivity p0, android.os.Bundle p1, org
                     byte[] arr = Base64.decode(terms, Base64.DEFAULT);
                     if (arr != null) {
                         SerializedData data = new SerializedData(arr);
-                        currentTermsOfService = TLRPC.TL_help_termsOfService.TLdeserialize(data, data.readInt32(false), false);
+                        currentTermsOfService = TLGen_help_TermsOfService.TLdeserialize(data, data.readInt32(false), false);
                         data.cleanup();
                     }
                 }
@@ -9971,7 +9970,7 @@ public static void g(org.telegram.ui.LoginActivity p0, android.os.Bundle p1, org
         }
 
 
-public static void h(org.telegram.ui.LoginActivity.LoginActivityRegisterView p0, org.telegram.tgnet.TLRPC.auth_Authorization p1, org.telegram.tgnet.TLRPC.TL_error p2) {
+public static void h(org.telegram.ui.LoginActivity.LoginActivityRegisterView p0, TLGen_auth_Authorization p1, org.telegram.tgnet.TLRPC.TL_error p2) {
         p0.opex_lambda$onNextPressed$18(p1, p2);
     }
 
@@ -9982,12 +9981,12 @@ public static void h(org.telegram.ui.LoginActivity.LoginActivityRegisterView p0,
 
 
 
-        public /* synthetic */ void opex_lambda$onNextPressed$18(TLRPC.auth_Authorization auth_authorization, TLRPC.TL_error tL_error) {
+        public /* synthetic */ void opex_lambda$onNextPressed$18(TLGen_auth_Authorization auth_authorization, TLRPC.TL_error tL_error) {
             this.nextPressed = false;
-            if (auth_authorization instanceof TLRPC.TL_auth_authorization) {
+            if (auth_authorization instanceof TLGen_auth_Authorization_authorization) {
                 hidePrivacyView();
                 LoginActivity.this.showDoneButton(false, true);
-                postDelayed(new ct2(this, (TLRPC.TL_auth_authorization) auth_authorization, (byte) 25), 150L);
+                postDelayed(new ct2(this, (TLGen_auth_Authorization_authorization) auth_authorization, (byte) 25), 150L);
                 return;
             }
             LoginActivity.this.needHideProgress(false);
@@ -10023,10 +10022,10 @@ public static void h(org.telegram.ui.LoginActivity.LoginActivityRegisterView p0,
 
 
         /* JADX INFO: Access modifiers changed from: private */
-        public /* synthetic */ void opex_lambda$onNextPressed$17(TLRPC.auth_Authorization auth_authorization) {
+        public /* synthetic */ void opex_lambda$onNextPressed$17(TLGen_auth_Authorization auth_authorization) {
             LoginActivity.this.needHideProgress(false, false);
             AndroidUtilities.hideKeyboard(LoginActivity.this.fragmentView.findFocus());
-            LoginActivity.this.onAuthSuccess((TLRPC.TL_auth_authorization) auth_authorization, true);
+            LoginActivity.this.onAuthSuccess((TLGen_auth_Authorization_authorization) auth_authorization, true);
             TLRPC.FileLocation fileLocation = this.avatarBig;
             if (fileLocation != null) {
                 Utilities.cacheClearQueue.postRunnable(new ct2(this, fileLocation, (byte) 26));
@@ -10248,7 +10247,7 @@ public static void h(org.telegram.ui.LoginActivity.LoginActivityRegisterView p0,
         builder.setTitle(getString("ResetMyAccountWarning", R.string.ResetMyAccountWarning));
         builder.setPositiveButton(getString("ResetMyAccountWarningReset", R.string.ResetMyAccountWarningReset), (dialogInterface, i) -> {
             needShowProgress(0);
-            TL_account.deleteAccount req = new TL_account.deleteAccount();
+            TLMethod_account_deleteAccount_layer142 req = new TLMethod_account_deleteAccount_layer142();
             req.reason = "Forgot password";
             ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
                 needHideProgress(false);
@@ -10631,7 +10630,7 @@ public static void h(org.telegram.ui.LoginActivity.LoginActivityRegisterView p0,
         private String lastError = "";
 
         private Bundle nextCodeParams;
-        private TLRPC.TL_auth_sentCode nextCodeAuth;
+        private TLGen_auth_SentCode_sentCode nextCodeAuth;
 
         public LoginActivityPhraseView(Context context, @AuthType int type) {
             super(context);
@@ -10861,7 +10860,7 @@ public static void h(org.telegram.ui.LoginActivity.LoginActivityRegisterView p0,
                     params.putInt("prevType", currentType);
 
 //                    createCodeTimer();
-                    TLRPC.TL_auth_resendCode req = new TLRPC.TL_auth_resendCode();
+                    TLMethod_auth_resendCode req = new TLMethod_auth_resendCode();
                     req.phone_number = requestPhone;
                     req.phone_code_hash = phoneHash;
                     ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
@@ -10869,7 +10868,7 @@ public static void h(org.telegram.ui.LoginActivity.LoginActivityRegisterView p0,
                         timeText.invalidate();
                         if (response != null) {
                             nextCodeParams = params;
-                            nextCodeAuth = (TLRPC.TL_auth_sentCode) response;
+                            nextCodeAuth = (TLGen_auth_SentCode_sentCode) response;
                             fillNextCodeParams(nextCodeParams, nextCodeAuth);
                         } else if (error != null && error.text != null) {
                             if (error.text.contains("PHONE_NUMBER_INVALID")) {
@@ -11122,7 +11121,7 @@ public static void h(org.telegram.ui.LoginActivity.LoginActivityRegisterView p0,
 
             nextPressed = true;
 
-            TLRPC.TL_auth_signIn req = new TLRPC.TL_auth_signIn();
+            TLMethod_auth_signIn req = new TLMethod_auth_signIn();
             req.phone_number = requestPhone;
             req.phone_code = code;
             req.phone_code_hash = phoneHash;
@@ -11138,8 +11137,8 @@ public static void h(org.telegram.ui.LoginActivity.LoginActivityRegisterView p0,
                     showDoneButton(false, true);
                     destroyTimer();
 //                    destroyCodeTimer();
-                    if (response instanceof TLRPC.TL_auth_authorizationSignUpRequired) {
-                        TLRPC.TL_auth_authorizationSignUpRequired authorization = (TLRPC.TL_auth_authorizationSignUpRequired) response;
+                    if (response instanceof TLGen_auth_Authorization_authorizationSignUpRequired) {
+                        TLGen_auth_Authorization_authorizationSignUpRequired authorization = (TLGen_auth_Authorization_authorizationSignUpRequired) response;
                         if (authorization.terms_of_service != null) {
                             currentTermsOfService = authorization.terms_of_service;
                         }
@@ -11150,18 +11149,18 @@ public static void h(org.telegram.ui.LoginActivity.LoginActivityRegisterView p0,
 
                         setPage(VIEW_REGISTER, true, params, false);
                     } else {
-                        onAuthSuccess((TLRPC.TL_auth_authorization) response);
+                        onAuthSuccess((TLGen_auth_Authorization_authorization) response);
                     }
                 } else {
                     lastError = error.text;
                     if (error.text.contains("SESSION_PASSWORD_NEEDED")) {
                         ok = true;
-                        TL_account.getPassword req2 = new TL_account.getPassword();
+                        TLMethod_account_getPassword req2 = new TLMethod_account_getPassword();
                         ConnectionsManager.getInstance(currentAccount).sendRequest(req2, (response1, error1) -> AndroidUtilities.runOnUIThread(() -> {
                             nextPressed = false;
                             showDoneButton(false, true);
                             if (error1 == null) {
-                                TL_account.Password password = (TL_account.Password) response1;
+                                TLGen_account_Password password = (TLGen_account_Password) response1;
                                 if (!TwoStepVerificationActivity.canHandleCurrentPassword(password, true)) {
                                     AlertsCreator.showUpdateAppAlert(getParentActivity(), getString("UpdateAppAlert", R.string.UpdateAppAlert), true);
                                     return;
@@ -11251,13 +11250,13 @@ public static void h(org.telegram.ui.LoginActivity.LoginActivityRegisterView p0,
 
             nextPressed = true;
 
-            TLRPC.TL_auth_resendCode req = new TLRPC.TL_auth_resendCode();
+            TLMethod_auth_resendCode req = new TLMethod_auth_resendCode();
             req.phone_number = requestPhone;
             req.phone_code_hash = phoneHash;
             int reqId = ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
                 nextPressed = false;
                 if (error == null) {
-                    fillNextCodeParams(params, (TLRPC.TL_auth_sentCode) response);
+                    fillNextCodeParams(params, (TLGen_auth_SentCode_sentCode) response);
                 } else {
                     if (error.text != null) {
                         if (error.text.contains("PHONE_NUMBER_INVALID")) {
@@ -11791,21 +11790,21 @@ public static void h(org.telegram.ui.LoginActivity.LoginActivityRegisterView p0,
                             return;
                         button.setLoading(true);
 
-                        final TLRPC.TL_inputStorePaymentAuthCode purpose = new TLRPC.TL_inputStorePaymentAuthCode();
+                        final TLGen_InputStorePaymentPurpose_inputStorePaymentAuthCode purpose = new TLGen_InputStorePaymentPurpose_inputStorePaymentAuthCode();
                         purpose.currency = currency;
                         purpose.amount = amount;
                         purpose.phone_code_hash = TextUtils.isEmpty(phoneHash) ? "" : phoneHash;
                         purpose.phone_number = phone;
                         purpose.premium_days = premium_days;
 
-                        final TLRPC.TL_inputInvoicePremiumAuthCode invoice = new TLRPC.TL_inputInvoicePremiumAuthCode();
+                        final TLGen_InputInvoice_inputInvoicePremiumAuthCode invoice = new TLGen_InputInvoice_inputInvoicePremiumAuthCode();
                         invoice.purpose = purpose;
 
-                        final TLRPC.TL_payments_getPaymentForm req = new TLRPC.TL_payments_getPaymentForm();
+                        final TLMethod_payments_getPaymentForm req = new TLMethod_payments_getPaymentForm();
                         req.invoice = invoice;
                         final JSONObject themeParams = BotWebViewSheet.makeThemeParams(null);
                         if (themeParams != null) {
-                            req.theme_params = new TLRPC.TL_dataJSON();
+                            req.theme_params = new TLGen_DataJSON();
                             req.theme_params.data = themeParams.toString();
                             req.flags |= 1;
                         }
@@ -11844,7 +11843,7 @@ public static void h(org.telegram.ui.LoginActivity.LoginActivityRegisterView p0,
 
                             final ProductDetails.OneTimePurchaseOfferDetails offer = productDetails.getOneTimePurchaseOfferDetails();
 
-                            final TLRPC.TL_inputStorePaymentAuthCode purpose = new TLRPC.TL_inputStorePaymentAuthCode();
+                            final TLGen_InputStorePaymentPurpose_inputStorePaymentAuthCode purpose = new TLGen_InputStorePaymentPurpose_inputStorePaymentAuthCode();
                             purpose.currency = offer.getPriceCurrencyCode();
                             purpose.amount = (long) ((offer.getPriceAmountMicros() / Math.pow(10, 6)) * Math.pow(10, BillingController.getInstance().getCurrencyExp(purpose.currency)));
                             purpose.phone_code_hash = TextUtils.isEmpty(phoneHash) ? "" : phoneHash;
@@ -11853,11 +11852,11 @@ public static void h(org.telegram.ui.LoginActivity.LoginActivityRegisterView p0,
 
                             FileLog.d("LoginBilling found \"" + product + "\" product, with currency=" + purpose.currency + " amount=" + purpose.amount + "; phone=" + phone + ", phone_code_hash=" + phoneHash);
 
-                            final TLRPC.TL_payments_canPurchaseStore req = new TLRPC.TL_payments_canPurchaseStore();
+                            final TLMethod_payments_canPurchaseStore req = new TLMethod_payments_canPurchaseStore();
                             req.purpose = purpose;
                             ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
                                 FileLog.d("LoginBilling canPurchaseStore returned " + res + " " + err);
-                                if (res instanceof TLRPC.TL_boolTrue) {
+                                if (TLGen_Bool.boolTrue.is(res)) {
                                     button.setText(formatString(R.string.SMSFeePurchaseTitle, offer.getFormattedPrice()), false);
                                     button.setSubText(premium_days == 7 ? getString(R.string.SMSFeePurchaseText) : formatPluralStringComma("SMSFeePurchaseTextDays", premium_days), false);
                                     button.setLoading(false);
@@ -11891,18 +11890,18 @@ public static void h(org.telegram.ui.LoginActivity.LoginActivityRegisterView p0,
                                                 if (paidList != null && !paidList.isEmpty()) {
                                                     for (Purchase purchase : paidList) {
                                                         if (purchase.getProducts().contains(product)) {
-                                                            final TLRPC.TL_payments_assignPlayMarketTransaction req2 = new TLRPC.TL_payments_assignPlayMarketTransaction();
-                                                            req2.receipt = new TLRPC.TL_dataJSON();
+                                                            final TLMethod_payments_assignPlayMarketTransaction req2 = new TLMethod_payments_assignPlayMarketTransaction();
+                                                            req2.receipt = new TLGen_DataJSON();
                                                             req2.receipt.data = purchase.getOriginalJson();
                                                             purpose.restore = true;
                                                             req2.purpose = purpose;
                                                             getConnectionsManager().sendRequest(req2, (response, error) -> {
-                                                                if (response instanceof TLRPC.Updates) {
-                                                                    for (TL_update.TL_updateSentPhoneCode u : findUpdatesAndRemove((TLRPC.Updates) response, TL_update.TL_updateSentPhoneCode.class)) {
+                                                                if (response instanceof TLGen_Updates) {
+                                                                    for (TLGen_Update_updateSentPhoneCode u : findUpdatesAndRemove((TLGen_Updates) response, TLGen_Update_updateSentPhoneCode.class)) {
                                                                         AndroidUtilities.runOnUIThread(() -> opex_lambda$setParams$19(purpose, u));
                                                                     }
 
-                                                                    getMessagesController().processUpdates((TLRPC.Updates) response, false);
+                                                                    getMessagesController().processUpdates((TLGen_Updates) response, false);
 
                                                                     BillingController.getInstance().consumeGiftPurchase(purchase, req.purpose, null);
                                                                     AndroidUtilities.runOnUIThread(this::opex_lambda$setParams$20);
@@ -11920,7 +11919,7 @@ public static void h(org.telegram.ui.LoginActivity.LoginActivityRegisterView p0,
                                             buy.run();
                                         }));
                                     });
-                                } else if (res instanceof TLRPC.TL_boolFalse) {
+                                } else if (TLGen_Bool.boolFalse.is(res)) {
                                     lastError = "RESPONSE_FALSE";
                                     BulletinFactory.of(slideViewsContainer, null).createSimpleBulletin(R.raw.error, formatString(R.string.UnknownErrorCode, "RESPONSE_FALSE"));
                                 } else if (err != null) {
@@ -11980,7 +11979,7 @@ public static void h(org.telegram.ui.LoginActivity.LoginActivityRegisterView p0,
         public void poll() {
             if (!polling) return;
 
-            final TLRPC.TL_checkPaidAuth req = new TLRPC.TL_checkPaidAuth();
+            final TLMethod_auth_checkPaidAuth req = new TLMethod_auth_checkPaidAuth();
 
             req.form_id = pollingFormId;
             req.phone_number = pollingPhoneNumber;
@@ -11992,11 +11991,11 @@ public static void h(org.telegram.ui.LoginActivity.LoginActivityRegisterView p0,
 
         public void opex_lambda$poll$31(TLObject res, TLRPC.TL_error err) {
             pollingRequestId = -1;
-            if (res instanceof TLRPC.auth_SentCode) {
+            if (res instanceof TLGen_auth_SentCode) {
                 polling = false;
                 button.setLoading(false);
                 closeAllPaymentFormActivities();
-                fillNextCodeParams(params, (TLRPC.auth_SentCode) res);
+                fillNextCodeParams(params, (TLGen_auth_SentCode) res);
             } else if (err != null) {
                 if (err.text != null && err.text.startsWith("FLOOD_WAIT_")) {
                     final int seconds = Integer.parseInt(err.text.substring("FLOOD_WAIT_".length()));
@@ -12028,10 +12027,10 @@ public static void h(org.telegram.ui.LoginActivity.LoginActivityRegisterView p0,
         }
 
 
-        public void opex_lambda$setParams$10(TLObject res, TLRPC.TL_inputInvoicePremiumAuthCode invoice, TLRPC.TL_inputStorePaymentAuthCode purpose, TLRPC.TL_error err) {
+        public void opex_lambda$setParams$10(TLObject res, TLGen_InputInvoice_inputInvoicePremiumAuthCode invoice, TLGen_InputStorePaymentPurpose_inputStorePaymentAuthCode purpose, TLRPC.TL_error err) {
             button.setLoading(false);
-            if (res instanceof TLRPC.PaymentForm) {
-                final TLRPC.PaymentForm form = (TLRPC.PaymentForm) res;
+            if (res instanceof TLGen_payments_PaymentForm) {
+                final TLGen_payments_PaymentForm form = (TLGen_payments_PaymentForm) res;
                 getMessagesController().putUsers(form.users, false);
                 final PaymentFormActivity fragment = new PaymentFormActivity(form, invoice, true, LoginActivity.this);
                 fragment.setCustomResultReceiver(result -> opex_lambda$setParams$4(purpose, form, result));
@@ -12079,7 +12078,7 @@ public static void h(org.telegram.ui.LoginActivity.LoginActivityRegisterView p0,
             presentFragment(fragment);
         }
 
-        public void opex_lambda$setParams$19(TLRPC.TL_inputStorePaymentAuthCode purpose, TL_update.TL_updateSentPhoneCode u) {
+        public void opex_lambda$setParams$19(TLGen_InputStorePaymentPurpose_inputStorePaymentAuthCode purpose, TLGen_Update_updateSentPhoneCode u) {
             paid = true;
             LoginActivity fragment = LaunchActivity.findFragment(LoginActivity.class);
             if (fragment == null) {
@@ -12092,7 +12091,7 @@ public static void h(org.telegram.ui.LoginActivity.LoginActivityRegisterView p0,
             fragment.open(purpose.phone_number, u.sent_code);
         }
 
-        public void opex_lambda$setParams$18(n15 n15Var, Utilities.Callback callback, TLRPC.TL_inputStorePaymentAuthCode tL_inputStorePaymentAuthCode) {
+        public void opex_lambda$setParams$18(n15 n15Var, Utilities.Callback callback, TLGen_InputStorePaymentPurpose_inputStorePaymentAuthCode tL_inputStorePaymentAuthCode) {
             LoginActivity.this.paid = true;
             byte b = 9;
             BillingController.getInstance().addResultListener(n15Var.c, new yj(callback, b));
@@ -12122,7 +12121,7 @@ public static void h(org.telegram.ui.LoginActivity.LoginActivityRegisterView p0,
             }
             n15 n15Var = (n15) list.get(0);
             k15 a = n15Var.a();
-            TLRPC.TL_inputStorePaymentAuthCode tL_inputStorePaymentAuthCode = new TLRPC.TL_inputStorePaymentAuthCode();
+            TLGen_InputStorePaymentPurpose_inputStorePaymentAuthCode tL_inputStorePaymentAuthCode = new TLGen_InputStorePaymentPurpose_inputStorePaymentAuthCode();
             tL_inputStorePaymentAuthCode.currency = a.c;
             tL_inputStorePaymentAuthCode.amount = (long) (Math.pow(10.0d, BillingController.getInstance().getCurrencyExp(tL_inputStorePaymentAuthCode.currency)) * (a.b / 1000000.0d));
             tL_inputStorePaymentAuthCode.phone_code_hash = TextUtils.isEmpty(str2) ? "" : str2;
@@ -12137,7 +12136,7 @@ public static void h(org.telegram.ui.LoginActivity.LoginActivityRegisterView p0,
             m2.append(", phone_code_hash=");
             m2.append(str2);
             FileLog.d(m2.toString());
-            TLRPC.TL_payments_canPurchaseStore tL_payments_canPurchaseStore = new TLRPC.TL_payments_canPurchaseStore();
+            TLMethod_payments_canPurchaseStore tL_payments_canPurchaseStore = new TLMethod_payments_canPurchaseStore();
             tL_payments_canPurchaseStore.purpose = tL_inputStorePaymentAuthCode;
             ConnectionsManager.getInstance(LoginActivity.this.currentAccount).sendRequest(tL_payments_canPurchaseStore, new v70(this, a, i, n15Var, tL_inputStorePaymentAuthCode, str, tL_payments_canPurchaseStore, (byte) 3), 10);
         }
@@ -12269,55 +12268,55 @@ public static void h(org.telegram.ui.LoginActivity.LoginActivityRegisterView p0,
             }
         }
 
-        public /* synthetic */ void opex_lambda$setParams$3(TLRPC.TL_inputStorePaymentAuthCode tL_inputStorePaymentAuthCode, TLRPC.PaymentForm paymentForm) {
+        public /* synthetic */ void opex_lambda$setParams$3(TLGen_InputStorePaymentPurpose_inputStorePaymentAuthCode tL_inputStorePaymentAuthCode, TLGen_payments_PaymentForm paymentForm) {
             startPoll(tL_inputStorePaymentAuthCode.phone_number, tL_inputStorePaymentAuthCode.phone_code_hash, paymentForm.form_id);
         }
 
-        public /* synthetic */ void opex_lambda$setParams$5(TLRPC.TL_inputStorePaymentAuthCode tL_inputStorePaymentAuthCode, TLRPC.PaymentForm paymentForm) {
+        public /* synthetic */ void opex_lambda$setParams$5(TLGen_InputStorePaymentPurpose_inputStorePaymentAuthCode tL_inputStorePaymentAuthCode, TLGen_payments_PaymentForm paymentForm) {
             startPoll(tL_inputStorePaymentAuthCode.phone_number, tL_inputStorePaymentAuthCode.phone_code_hash, paymentForm.form_id);
         }
 
-        public /* synthetic */ void opex_lambda$setParams$4(TLRPC.TL_inputStorePaymentAuthCode tL_inputStorePaymentAuthCode, TLRPC.PaymentForm paymentForm, TLRPC.TL_payments_paymentResult tL_payments_paymentResult) {
+        public /* synthetic */ void opex_lambda$setParams$4(TLGen_InputStorePaymentPurpose_inputStorePaymentAuthCode tL_inputStorePaymentAuthCode, TLGen_payments_PaymentForm paymentForm, TLGen_payments_PaymentResult_paymentResult tL_payments_paymentResult) {
             AndroidUtilities.runOnUIThread(new x23(this, tL_inputStorePaymentAuthCode, paymentForm, (byte) 0));
         }
 
-        public /* synthetic */ void opex_lambda$setParams$6(TLRPC.TL_inputStorePaymentAuthCode tL_inputStorePaymentAuthCode, TLRPC.PaymentForm paymentForm, TLRPC.payments_PaymentResult payments_paymentresult) {
+        public /* synthetic */ void opex_lambda$setParams$6(TLGen_InputStorePaymentPurpose_inputStorePaymentAuthCode tL_inputStorePaymentAuthCode, TLGen_payments_PaymentForm paymentForm, TLGen_payments_PaymentResult payments_paymentresult) {
             AndroidUtilities.runOnUIThread(new x23(this, tL_inputStorePaymentAuthCode, paymentForm, (byte) 1));
         }
 
-        public static void z(LoginPayView loginPayView, TLRPC.TL_inputStorePaymentAuthCode tL_inputStorePaymentAuthCode, TLRPC.PaymentForm paymentForm) {
+        public static void z(LoginPayView loginPayView, TLGen_InputStorePaymentPurpose_inputStorePaymentAuthCode tL_inputStorePaymentAuthCode, TLGen_payments_PaymentForm paymentForm) {
             loginPayView.opex_lambda$setParams$3(tL_inputStorePaymentAuthCode, paymentForm);
         }
 
-        public static void w(LoginPayView loginPayView, TLRPC.TL_inputStorePaymentAuthCode tL_inputStorePaymentAuthCode, TLRPC.PaymentForm paymentForm) {
+        public static void w(LoginPayView loginPayView, TLGen_InputStorePaymentPurpose_inputStorePaymentAuthCode tL_inputStorePaymentAuthCode, TLGen_payments_PaymentForm paymentForm) {
             loginPayView.opex_lambda$setParams$5(tL_inputStorePaymentAuthCode, paymentForm);
         }
 
-        public static void x(LoginPayView loginPayView, TLRPC.TL_inputStorePaymentAuthCode tL_inputStorePaymentAuthCode, TLRPC.PaymentForm paymentForm, TLRPC.TL_payments_paymentResult tL_payments_paymentResult) {
+        public static void x(LoginPayView loginPayView, TLGen_InputStorePaymentPurpose_inputStorePaymentAuthCode tL_inputStorePaymentAuthCode, TLGen_payments_PaymentForm paymentForm, TLGen_payments_PaymentResult_paymentResult tL_payments_paymentResult) {
             loginPayView.opex_lambda$setParams$4(tL_inputStorePaymentAuthCode, paymentForm, tL_payments_paymentResult);
         }
 
-        public static void E(LoginPayView loginPayView, TLRPC.TL_inputStorePaymentAuthCode tL_inputStorePaymentAuthCode, TLRPC.PaymentForm paymentForm, TLRPC.payments_PaymentResult payments_paymentresult) {
+        public static void E(LoginPayView loginPayView, TLGen_InputStorePaymentPurpose_inputStorePaymentAuthCode tL_inputStorePaymentAuthCode, TLGen_payments_PaymentForm paymentForm, TLGen_payments_PaymentResult payments_paymentresult) {
             loginPayView.opex_lambda$setParams$6(tL_inputStorePaymentAuthCode, paymentForm, payments_paymentresult);
         }
 
 
-        public /* synthetic */ void opex_lambda$setParams$22(TLRPC.TL_inputStorePaymentAuthCode tL_inputStorePaymentAuthCode, Purchase purchase, TLRPC.TL_payments_canPurchaseStore tL_payments_canPurchaseStore, Runnable runnable, TLObject tLObject, TLRPC.TL_error tL_error) {
-            if (!(tLObject instanceof TLRPC.Updates)) {
+        public /* synthetic */ void opex_lambda$setParams$22(TLGen_InputStorePaymentPurpose_inputStorePaymentAuthCode tL_inputStorePaymentAuthCode, Purchase purchase, TLMethod_payments_canPurchaseStore tL_payments_canPurchaseStore, Runnable runnable, TLObject tLObject, TLRPC.TL_error tL_error) {
+            if (!(tLObject instanceof TLGen_Updates)) {
                 if (tL_error != null) {
                     AndroidUtilities.runOnUIThread(new a01(runnable, (byte) 5));
                     return;
                 }
                 return;
             }
-            TLRPC.Updates updates = (TLRPC.Updates) tLObject;
-            ArrayList findUpdatesAndRemove = MessagesController.findUpdatesAndRemove(updates, TL_update.TL_updateSentPhoneCode.class);
+            TLGen_Updates updates = (TLGen_Updates) tLObject;
+            ArrayList findUpdatesAndRemove = MessagesController.findUpdatesAndRemove(updates, TLGen_Update_updateSentPhoneCode.class);
             int size = findUpdatesAndRemove.size();
             int i = 0;
             while (i < size) {
                 Object obj = findUpdatesAndRemove.get(i);
                 i++;
-                AndroidUtilities.runOnUIThread(new wr2(this, tL_inputStorePaymentAuthCode, (TL_update.TL_updateSentPhoneCode) obj, (byte) 22));
+                AndroidUtilities.runOnUIThread(new wr2(this, tL_inputStorePaymentAuthCode, (TLGen_Update_updateSentPhoneCode) obj, (byte) 22));
             }
             LoginActivity.this.getMessagesController().opex_lambda$processUpdates$396(updates, false);
             BillingController.getInstance().consumeGiftPurchase(purchase, tL_payments_canPurchaseStore.purpose, null);
@@ -12325,7 +12324,7 @@ public static void h(org.telegram.ui.LoginActivity.LoginActivityRegisterView p0,
         }
 
 
-public static void l(org.telegram.ui.LoginActivity.LoginPayView p0, org.telegram.ui.Opexgram.kw p1, java.util.List p2, java.lang.String p3, org.telegram.tgnet.TLRPC.TL_inputStorePaymentAuthCode p4, org.telegram.tgnet.TLRPC.TL_payments_canPurchaseStore p5, java.lang.Runnable p6) {
+public static void l(org.telegram.ui.LoginActivity.LoginPayView p0, org.telegram.ui.Opexgram.kw p1, java.util.List p2, java.lang.String p3, TLGen_InputStorePaymentPurpose_inputStorePaymentAuthCode p4, TLMethod_payments_canPurchaseStore p5, java.lang.Runnable p6) {
         p0.opex_lambda$setParams$23(p1, p2, p3, p4, p5, p6);
     }
 
@@ -12335,14 +12334,14 @@ public static void l(org.telegram.ui.LoginActivity.LoginPayView p0, org.telegram
         }
 
 
-        public void opex_lambda$setParams$23(kw kwVar, List list, String str, TLRPC.TL_inputStorePaymentAuthCode tL_inputStorePaymentAuthCode, TLRPC.TL_payments_canPurchaseStore tL_payments_canPurchaseStore, Runnable runnable) {
+        public void opex_lambda$setParams$23(kw kwVar, List list, String str, TLGen_InputStorePaymentPurpose_inputStorePaymentAuthCode tL_inputStorePaymentAuthCode, TLMethod_payments_canPurchaseStore tL_payments_canPurchaseStore, Runnable runnable) {
             if (kwVar.a == 0 && list != null && !list.isEmpty()) {
                 Iterator it = list.iterator();
                 while (it.hasNext()) {
                     Purchase purchase = (Purchase) it.next();
                     if (purchase.getProducts().contains(str)) {
-                        TLRPC.TL_payments_assignPlayMarketTransaction tL_payments_assignPlayMarketTransaction = new TLRPC.TL_payments_assignPlayMarketTransaction();
-                        TLRPC.TL_dataJSON tL_dataJSON = new TLRPC.TL_dataJSON();
+                        TLMethod_payments_assignPlayMarketTransaction tL_payments_assignPlayMarketTransaction = new TLMethod_payments_assignPlayMarketTransaction();
+                        TLGen_DataJSON tL_dataJSON = new TLGen_DataJSON();
                         tL_payments_assignPlayMarketTransaction.receipt = tL_dataJSON;
                         tL_dataJSON.data = purchase.getOriginalJson();
                         tL_inputStorePaymentAuthCode.restore = true;
@@ -12369,7 +12368,7 @@ public static void G(org.telegram.ui.LoginActivity p0) {
 
 
         /* JADX INFO: Access modifiers changed from: private */
-        public /* synthetic */ void opex_lambda$setParams$25(n15 n15Var, TLRPC.TL_inputStorePaymentAuthCode tL_inputStorePaymentAuthCode, String str, TLRPC.TL_payments_canPurchaseStore tL_payments_canPurchaseStore, View view) {
+        public /* synthetic */ void opex_lambda$setParams$25(n15 n15Var, TLGen_InputStorePaymentPurpose_inputStorePaymentAuthCode tL_inputStorePaymentAuthCode, String str, TLMethod_payments_canPurchaseStore tL_payments_canPurchaseStore, View view) {
             if (this.button.isLoading()) {
                 return;
             }
@@ -12394,7 +12393,7 @@ public static void s(org.telegram.ui.LoginActivity p0, android.animation.ValueAn
 
 
         /* JADX INFO: Access modifiers changed from: private */
-        public /* synthetic */ void opex_lambda$setParams$27(k15 k15Var, int i, n15 n15Var, TLRPC.TL_inputStorePaymentAuthCode tL_inputStorePaymentAuthCode, String str, TLRPC.TL_payments_canPurchaseStore tL_payments_canPurchaseStore, TLObject tLObject, TLRPC.TL_error tL_error) {
+        public /* synthetic */ void opex_lambda$setParams$27(k15 k15Var, int i, n15 n15Var, TLGen_InputStorePaymentPurpose_inputStorePaymentAuthCode tL_inputStorePaymentAuthCode, String str, TLMethod_payments_canPurchaseStore tL_payments_canPurchaseStore, TLObject tLObject, TLRPC.TL_error tL_error) {
             AndroidUtilities.runOnUIThread(() -> opex_lambda$setParams$26(tLObject, tL_error, k15Var, i, n15Var, tL_inputStorePaymentAuthCode, str, tL_payments_canPurchaseStore));
         }
 
@@ -12418,16 +12417,16 @@ public static void s(org.telegram.ui.LoginActivity p0, android.animation.ValueAn
 
 
         /* JADX INFO: Access modifiers changed from: private */
-        public void opex_lambda$setParams$26(TLObject tLObject, TLRPC.TL_error tL_error, k15 k15Var, int i, n15 n15Var, TLRPC.TL_inputStorePaymentAuthCode tL_inputStorePaymentAuthCode, String str, TLRPC.TL_payments_canPurchaseStore tL_payments_canPurchaseStore) {
+        public void opex_lambda$setParams$26(TLObject tLObject, TLRPC.TL_error tL_error, k15 k15Var, int i, n15 n15Var, TLGen_InputStorePaymentPurpose_inputStorePaymentAuthCode tL_inputStorePaymentAuthCode, String str, TLMethod_payments_canPurchaseStore tL_payments_canPurchaseStore) {
             FileLog.d("LoginBilling canPurchaseStore returned " + tLObject + " " + tL_error);
-            if (tLObject instanceof TLRPC.TL_boolTrue) {
+            if (TLGen_Bool.boolTrue.is(tLObject)) {
                 this.button.setText(LocaleController.formatString(R.string.SMSFeePurchaseTitle, new Object[]{k15Var.a}), false);
                 this.button.setSubText(i == 7 ? LocaleController.getString(R.string.SMSFeePurchaseText) : LocaleController.formatPluralStringComma("SMSFeePurchaseTextDays", i), false);
                 this.button.setLoading(false);
                 this.button.setOnClickListener(new oc(this, n15Var, tL_inputStorePaymentAuthCode, str, tL_payments_canPurchaseStore, (byte) 7));
                 return;
             }
-            if (tLObject instanceof TLRPC.TL_boolFalse) {
+            if (TLGen_Bool.boolFalse.is(tLObject)) {
                 this.lastError = "RESPONSE_FALSE";
                 BulletinFactory.of(LoginActivity.this.slideViewsContainer, (Theme.ResourcesProvider) null).createSimpleBulletin(org.telegram.messenger.R.raw.error, LocaleController.formatString(R.string.UnknownErrorCode, new Object[]{"RESPONSE_FALSE"}));
             } else if (tL_error != null) {
@@ -12474,7 +12473,7 @@ public static void z(org.telegram.ui.LoginActivity p0, android.os.Bundle p1, org
     }
 
     public /* synthetic */ void opex_lambda$resendCodeFromSafetyNet$21(Bundle bundle, TLObject tLObject, TLRPC.TL_error tL_error) {
-        if (tLObject == null || (((TLRPC.auth_SentCode) tLObject).type instanceof TLRPC.TL_auth_sentCodeTypeFirebaseSms)) {
+        if (tLObject == null || (((TLGen_auth_SentCode) tLObject).type instanceof TLGen_auth_SentCodeType_sentCodeTypeFirebaseSms)) {
             AndroidUtilities.runOnUIThread(new z03(this, (byte) 2));
         } else {
             AndroidUtilities.runOnUIThread(new wr2(this, bundle, tLObject, (byte) 15));
@@ -12520,11 +12519,11 @@ public static void z(org.telegram.ui.LoginActivity p0, android.os.Bundle p1, org
         }
     }
 
-        public void opex_lambda$resendCodeFromSafetyNet$18(Bundle bundle, TLRPC.auth_SentCode auth_sentcode) {
+        public void opex_lambda$resendCodeFromSafetyNet$18(Bundle bundle, TLGen_auth_SentCode auth_sentcode) {
         opex_lambda$fillNextCodeParams$27(bundle, auth_sentcode, true);
     }
 
-        public void opex_lambda$open$22(String str, TLRPC.auth_SentCode auth_sentcode) {
+        public void opex_lambda$open$22(String str, TLGen_auth_SentCode auth_sentcode) {
         if (this.fragmentView == null) {
             this.pendingOpen = new wr2(this, str, auth_sentcode, (byte) 14);
             return;
@@ -12553,10 +12552,10 @@ public static void z(org.telegram.ui.LoginActivity p0, android.os.Bundle p1, org
         new AlertDialog.Builder(getContext()).setTitle(LocaleController.getString(R.string.RestorePasswordNoEmailTitle)).setMessage(LocaleController.getString(R.string.SafetyNetErrorOccurred)).setPositiveButton(LocaleController.getString(R.string.OK), new c13(this, (byte) 1)).show();
     }
 
-        public void opex_lambda$fillNextCodeParams$27(final Bundle bundle, final TLRPC.auth_SentCode auth_sentcode, boolean z) {
+        public void opex_lambda$fillNextCodeParams$27(final Bundle bundle, final TLGen_auth_SentCode auth_sentcode, boolean z) {
         final byte b = 1;
-        if (auth_sentcode instanceof TLRPC.TL_auth_sentCodePaymentRequired) {
-            TLRPC.TL_auth_sentCodePaymentRequired tL_auth_sentCodePaymentRequired = (TLRPC.TL_auth_sentCodePaymentRequired) auth_sentcode;
+        if (auth_sentcode instanceof TLGen_auth_SentCode_sentCodePaymentRequired) {
+            TLGen_auth_SentCode_sentCodePaymentRequired tL_auth_sentCodePaymentRequired = (TLGen_auth_SentCode_sentCodePaymentRequired) auth_sentcode;
             bundle.putString("product", tL_auth_sentCodePaymentRequired.store_product);
             bundle.putString("phoneHash", tL_auth_sentCodePaymentRequired.phone_code_hash);
             bundle.putString("support_email_address", tL_auth_sentCodePaymentRequired.support_email_address);
@@ -12567,15 +12566,15 @@ public static void z(org.telegram.ui.LoginActivity p0, android.os.Bundle p1, org
             setPage(18, true, bundle, true);
             return;
         }
-        TLRPC.auth_SentCodeType auth_sentcodetype = auth_sentcode.type;
+        TLGen_auth_SentCodeType auth_sentcodetype = auth_sentcode.type;
         final byte b2 = 0;
-        if ((auth_sentcodetype instanceof TLRPC.TL_auth_sentCodeTypeFirebaseSms) && !auth_sentcodetype.verifiedFirebase && !this.isRequestingFirebaseSms) {
+        if ((auth_sentcodetype instanceof TLGen_auth_SentCodeType_sentCodeTypeFirebaseSms) && !auth_sentcodetype.verifiedFirebase && !this.isRequestingFirebaseSms) {
             if (!PushListenerController.GooglePushListenerServiceProvider.INSTANCE.hasServices()) {
                 FileLog.d("{GOOGLE_PLAY_SERVICES_NOT_AVAILABLE} Resend firebase sms because firebase is not available");
                 resendCodeFromSafetyNet(bundle, auth_sentcode, "GOOGLE_PLAY_SERVICES_NOT_AVAILABLE");
                 return;
             }
-            TLRPC.TL_auth_sentCodeTypeFirebaseSms tL_auth_sentCodeTypeFirebaseSms = (TLRPC.TL_auth_sentCodeTypeFirebaseSms) auth_sentcode.type;
+            TLGen_auth_SentCodeType_sentCodeTypeFirebaseSms tL_auth_sentCodeTypeFirebaseSms = (TLGen_auth_SentCodeType_sentCodeTypeFirebaseSms) auth_sentcode.type;
             needShowProgress(0);
             this.isRequestingFirebaseSms = true;
             String string = bundle.getString("phoneFormated");
@@ -12596,19 +12595,19 @@ public static void z(org.telegram.ui.LoginActivity p0, android.os.Bundle p1, org
             return;
         }
         bundle.putString("phoneHash", auth_sentcode.phone_code_hash);
-        TLRPC.auth_CodeType auth_codetype = auth_sentcode.next_type;
-        if (auth_codetype instanceof TLRPC.TL_auth_codeTypeCall) {
+        TLGen_auth_CodeType auth_codetype = auth_sentcode.next_type;
+        if (auth_codetype == TLGen_auth_CodeType.codeTypeCall) {
             bundle.putInt("nextType", 4);
-        } else if (auth_codetype instanceof TLRPC.TL_auth_codeTypeFlashCall) {
+        } else if (auth_codetype == TLGen_auth_CodeType.codeTypeFlashCall) {
             bundle.putInt("nextType", 3);
-        } else if (auth_codetype instanceof TLRPC.TL_auth_codeTypeSms) {
+        } else if (auth_codetype == TLGen_auth_CodeType.codeTypeSms) {
             bundle.putInt("nextType", 2);
-        } else if (auth_codetype instanceof TLRPC.TL_auth_codeTypeMissedCall) {
+        } else if (auth_codetype == TLGen_auth_CodeType.codeTypeMissedCall) {
             bundle.putInt("nextType", 11);
-        } else if (auth_codetype instanceof TLRPC.TL_auth_codeTypeFragmentSms) {
+        } else if (auth_codetype == TLGen_auth_CodeType.codeTypeFragmentSms) {
             bundle.putInt("nextType", 15);
         }
-        if (auth_sentcode.type instanceof TLRPC.TL_auth_sentCodeTypeApp) {
+        if (auth_sentcode.type instanceof TLGen_auth_SentCodeType_sentCodeTypeApp) {
             bundle.putInt(TeXSymbolParser.TYPE_ATTR, 1);
             bundle.putInt("length", auth_sentcode.type.length);
             setPage(1, z, bundle, false);
@@ -12620,46 +12619,46 @@ public static void z(org.telegram.ui.LoginActivity p0, android.os.Bundle p1, org
             auth_sentcode.timeout = i;
         }
         bundle.putInt("timeout", i * 1000);
-        TLRPC.auth_SentCodeType auth_sentcodetype2 = auth_sentcode.type;
-        if (auth_sentcodetype2 instanceof TLRPC.TL_auth_sentCodeTypeCall) {
+        TLGen_auth_SentCodeType auth_sentcodetype2 = auth_sentcode.type;
+        if (auth_sentcodetype2 instanceof TLGen_auth_SentCodeType_sentCodeTypeCall) {
             bundle.putInt(TeXSymbolParser.TYPE_ATTR, 4);
             bundle.putInt("length", auth_sentcode.type.length);
             setPage(4, z, bundle, false);
             return;
         }
-        if (auth_sentcodetype2 instanceof TLRPC.TL_auth_sentCodeTypeFlashCall) {
+        if (auth_sentcodetype2 instanceof TLGen_auth_SentCodeType_sentCodeTypeFlashCall) {
             bundle.putInt(TeXSymbolParser.TYPE_ATTR, 3);
             bundle.putString("pattern", auth_sentcode.type.pattern);
             setPage(3, z, bundle, false);
             return;
         }
-        if ((auth_sentcodetype2 instanceof TLRPC.TL_auth_sentCodeTypeSms) || (auth_sentcodetype2 instanceof TLRPC.TL_auth_sentCodeTypeFirebaseSms)) {
+        if ((auth_sentcodetype2 instanceof TLGen_auth_SentCodeType_sentCodeTypeSms) || (auth_sentcodetype2 instanceof TLGen_auth_SentCodeType_sentCodeTypeFirebaseSms)) {
             bundle.putInt(TeXSymbolParser.TYPE_ATTR, 2);
             bundle.putInt("length", auth_sentcode.type.length);
-            bundle.putBoolean("firebase", auth_sentcode.type instanceof TLRPC.TL_auth_sentCodeTypeFirebaseSms);
+            bundle.putBoolean("firebase", auth_sentcode.type instanceof TLGen_auth_SentCodeType_sentCodeTypeFirebaseSms);
             setPage(2, z, bundle, false);
             return;
         }
-        if (auth_sentcodetype2 instanceof TLRPC.TL_auth_sentCodeTypeFragmentSms) {
+        if (auth_sentcodetype2 instanceof TLGen_auth_SentCodeType_sentCodeTypeFragmentSms) {
             bundle.putInt(TeXSymbolParser.TYPE_ATTR, 15);
             bundle.putString("url", auth_sentcode.type.url);
             bundle.putInt("length", auth_sentcode.type.length);
             setPage(15, z, bundle, false);
             return;
         }
-        if (auth_sentcodetype2 instanceof TLRPC.TL_auth_sentCodeTypeMissedCall) {
+        if (auth_sentcodetype2 instanceof TLGen_auth_SentCodeType_sentCodeTypeMissedCall) {
             bundle.putInt(TeXSymbolParser.TYPE_ATTR, 11);
             bundle.putInt("length", auth_sentcode.type.length);
             bundle.putString("prefix", auth_sentcode.type.prefix);
             setPage(11, z, bundle, false);
             return;
         }
-        if (auth_sentcodetype2 instanceof TLRPC.TL_auth_sentCodeTypeSetUpEmailRequired) {
+        if (auth_sentcodetype2 instanceof TLGen_auth_SentCodeType_sentCodeTypeSetUpEmailRequired) {
             bundle.putBoolean("googleSignInAllowed", auth_sentcodetype2.google_signin_allowed);
             setPage(12, z, bundle, false);
             return;
         }
-        if (auth_sentcodetype2 instanceof TLRPC.TL_auth_sentCodeTypeEmailCode) {
+        if (auth_sentcodetype2 instanceof TLGen_auth_SentCodeType_sentCodeTypeEmailCode) {
             bundle.putBoolean("googleSignInAllowed", auth_sentcodetype2.google_signin_allowed);
             bundle.putString("emailPattern", auth_sentcode.type.email_pattern);
             bundle.putInt("length", auth_sentcode.type.length);
@@ -12669,7 +12668,7 @@ public static void z(org.telegram.ui.LoginActivity p0, android.os.Bundle p1, org
             setPage(14, z, bundle, false);
             return;
         }
-        if (auth_sentcodetype2 instanceof TLRPC.TL_auth_sentCodeTypeSmsWord) {
+        if (auth_sentcodetype2 instanceof TLGen_auth_SentCodeType_sentCodeTypeSmsWord) {
             String str3 = auth_sentcodetype2.beginning;
             if (str3 != null) {
                 bundle.putString("beginning", str3);
@@ -12677,7 +12676,7 @@ public static void z(org.telegram.ui.LoginActivity p0, android.os.Bundle p1, org
             setPage(16, z, bundle, false);
             return;
         }
-        if (auth_sentcodetype2 instanceof TLRPC.TL_auth_sentCodeTypeSmsPhrase) {
+        if (auth_sentcodetype2 instanceof TLGen_auth_SentCodeType_sentCodeTypeSmsPhrase) {
             String str4 = auth_sentcodetype2.beginning;
             if (str4 != null) {
                 bundle.putString("beginning", str4);
@@ -12700,13 +12699,13 @@ public static void w(org.telegram.ui.LoginActivity p0, org.telegram.ui.Opexgram.
     }
 
 
-    public /* synthetic */ void opex_lambda$fillNextCodeParams$26(Bundle bundle, TLRPC.auth_SentCode auth_sentcode, Exception exc) {
+    public /* synthetic */ void opex_lambda$fillNextCodeParams$26(Bundle bundle, TLGen_auth_SentCode auth_sentcode, Exception exc) {
         String str = "PLAYINTEGRITY_EXCEPTION_" + errorString(exc);
         FileLog.e("{" + str + "} Resend firebase sms because integrity threw error", exc);
         resendCodeFromSafetyNet(bundle, auth_sentcode, str);
     }
 
-    public /* synthetic */ void opex_lambda$fillNextCodeParams$30(Bundle bundle, TLRPC.auth_SentCode auth_sentcode, Exception exc) {
+    public /* synthetic */ void opex_lambda$fillNextCodeParams$30(Bundle bundle, TLGen_auth_SentCode auth_sentcode, Exception exc) {
         FileLog.e(exc);
         String str = "SAFETYNET_EXCEPTION_" + errorString(exc);
         FileLog.d("{" + str + "} Resend firebase sms because of safetynet exception");
@@ -12755,7 +12754,7 @@ public static void i(org.telegram.ui.LoginActivity p0, java.lang.String p1, java
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public void opex_lambda$fillNextCodeParams$29(String str, TLRPC.auth_SentCode auth_sentcode, Bundle bundle, boolean z, bj5 bj5Var) {
+    public void opex_lambda$fillNextCodeParams$29(String str, TLGen_auth_SentCode auth_sentcode, Bundle bundle, boolean z, bj5 bj5Var) {
         je7 je7Var = ((org.telegram.ui.Opexgram.eh9) ((org.telegram.ui.Opexgram.oe5) ((org.telegram.ui.Opexgram.x41) bj5Var).a)).b;
         String str2 = je7Var == null ? null : je7Var.a;
         if (str2 == null) {
@@ -12763,7 +12762,7 @@ public static void i(org.telegram.ui.LoginActivity p0, java.lang.String p1, java
             resendCodeFromSafetyNet(bundle, auth_sentcode, "SAFETYNET_NULL_JWS");
             return;
         }
-        TLRPC.TL_auth_requestFirebaseSms tL_auth_requestFirebaseSms = new TLRPC.TL_auth_requestFirebaseSms();
+        TLMethod_auth_requestFirebaseSms tL_auth_requestFirebaseSms = new TLMethod_auth_requestFirebaseSms();
         tL_auth_requestFirebaseSms.phone_number = str;
         tL_auth_requestFirebaseSms.phone_code_hash = auth_sentcode.phone_code_hash;
         tL_auth_requestFirebaseSms.safety_net_token = str2;
@@ -12817,14 +12816,14 @@ public static void i(org.telegram.ui.LoginActivity p0, java.lang.String p1, java
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void opex_lambda$fillNextCodeParams$25(Bundle bundle, TLRPC.auth_SentCode auth_sentcode, String str, boolean z, IntegrityTokenResponse integrityTokenResponse) {
+    public /* synthetic */ void opex_lambda$fillNextCodeParams$25(Bundle bundle, TLGen_auth_SentCode auth_sentcode, String str, boolean z, IntegrityTokenResponse integrityTokenResponse) {
         String str2 = integrityTokenResponse.token();
         if (str2 == null) {
             FileLog.d("Resend firebase sms because integrity token = null");
             resendCodeFromSafetyNet(bundle, auth_sentcode, "PLAYINTEGRITY_TOKEN_NULL");
             return;
         }
-        TLRPC.TL_auth_requestFirebaseSms tL_auth_requestFirebaseSms = new TLRPC.TL_auth_requestFirebaseSms();
+        TLMethod_auth_requestFirebaseSms tL_auth_requestFirebaseSms = new TLMethod_auth_requestFirebaseSms();
         tL_auth_requestFirebaseSms.phone_number = str;
         tL_auth_requestFirebaseSms.phone_code_hash = auth_sentcode.phone_code_hash;
         tL_auth_requestFirebaseSms.play_integrity_token = str2;
@@ -12888,7 +12887,7 @@ public static org.telegram.ui.MainTabsActivity k(boolean p0, java.lang.Void p1) 
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void opex_lambda$tryResetAccount$34(String str, String str2, String str3, AlertDialog alertDialog, int i) {
         needShowProgress(0);
-        TL_account.deleteAccount deleteaccount = new TL_account.deleteAccount();
+        TLMethod_account_deleteAccount_layer142 deleteaccount = new TLMethod_account_deleteAccount_layer142();
         deleteaccount.reason = "Forgot password";
         ConnectionsManager.getInstance(this.currentAccount).sendRequest(deleteaccount, new n20(this, str, str2, str3), 10);
     }
@@ -12915,8 +12914,8 @@ public static org.telegram.ui.MainTabsActivity k(boolean p0, java.lang.Void p1) 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void opex_lambda$fillNextCodeParams$24(TLRPC.auth_SentCode auth_sentcode, Bundle bundle, boolean z, TLObject tLObject, TLRPC.TL_error tL_error) {
-        if (!(tLObject instanceof TLRPC.TL_boolTrue)) {
+    public /* synthetic */ void opex_lambda$fillNextCodeParams$24(TLGen_auth_SentCode auth_sentcode, Bundle bundle, boolean z, TLObject tLObject, TLRPC.TL_error tL_error) {
+        if (!(TLGen_Bool.boolTrue.is(tLObject))) {
             FileLog.d("{PLAYINTEGRITY_REQUESTFIREBASESMS_FALSE} Resend firebase sms because auth.requestFirebaseSms = false");
             resendCodeFromSafetyNet(bundle, auth_sentcode, "PLAYINTEGRITY_REQUESTFIREBASESMS_FALSE");
         } else {
@@ -12931,8 +12930,8 @@ public static org.telegram.ui.MainTabsActivity k(boolean p0, java.lang.Void p1) 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void opex_lambda$fillNextCodeParams$28(TLRPC.auth_SentCode auth_sentcode, Bundle bundle, boolean z, TLObject tLObject, TLRPC.TL_error tL_error) {
-        if (!(tLObject instanceof TLRPC.TL_boolTrue)) {
+    public /* synthetic */ void opex_lambda$fillNextCodeParams$28(TLGen_auth_SentCode auth_sentcode, Bundle bundle, boolean z, TLObject tLObject, TLRPC.TL_error tL_error) {
+        if (!(TLGen_Bool.boolTrue.is(tLObject))) {
             FileLog.d("{SAFETYNET_REQUESTFIREBASESMS_FALSE} Resend firebase sms because auth.requestFirebaseSms = false");
             resendCodeFromSafetyNet(bundle, auth_sentcode, "SAFETYNET_REQUESTFIREBASESMS_FALSE");
         } else {

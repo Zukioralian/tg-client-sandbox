@@ -9,8 +9,8 @@ import org.telegram.messenger.Utilities;
 import org.telegram.messenger.browser.Browser;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.TLRPC.TL_error;
-import org.telegram.tgnet.tl.TL_account;
 import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.BottomSheet;
@@ -48,28 +48,28 @@ public final /* synthetic */ class d implements Utilities.Callback2 {
         Object obj5 = this.b;
         switch (b) {
             case 0:
-                AIEditorAlert.E0((AIEditorAlert) obj5, (SimpleTextView) obj4, this.d, (TLRPC.TL_messages_composeMessageWithAI) obj3, (TLRPC.TL_composedMessageWithAI) obj, (TLRPC.TL_error) obj2);
+                AIEditorAlert.E0((AIEditorAlert) obj5, (SimpleTextView) obj4, this.d, (TLMethod_messages_composeMessageWithAI) obj3, (TLGen_messages_ComposedMessageWithAI) obj, (TLRPC.TL_error) obj2);
                 break;
             case 1:
-                AIEditorAlert.n0((AIEditorAlert) obj5, (SimpleTextView) obj4, this.d, (TLRPC.TL_messages_composeRichMessageWithAI) obj3, (TLRPC.TL_composedRichMessageWithAI) obj, (TLRPC.TL_error) obj2);
+                AIEditorAlert.n0((AIEditorAlert) obj5, (SimpleTextView) obj4, this.d, (TLMethod_messages_composeRichMessageWithAI) obj3, (TLGen_messages_ComposedRichMessageWithAI) obj, (TLRPC.TL_error) obj2);
                 break;
             case 2:
-                ArticleViewer.V((ArticleViewer.BlockChannelCell) obj5, this.d, (TLRPC.TL_channels_joinChannel) obj4, (TLRPC.Chat) obj3, (TLRPC.ChatInviteJoinResult) obj, (TLRPC.TL_error) obj2);
+                ArticleViewer.V((ArticleViewer.BlockChannelCell) obj5, this.d, (TLMethod_channels_joinChannel) obj4, (TLGen_Chat) obj3, (TLGen_messages_ChatInviteJoinResult) obj, (TLRPC.TL_error) obj2);
                 break;
             case 3:
-                BotShareSheet.p0((int[]) obj5, (Utilities.Callback) obj4, (NotificationCenter.NotificationCenterDelegate[]) obj3, this.d, (TL_account.webPagePreview) obj, (TLRPC.TL_error) obj2);
+                BotShareSheet.p0((int[]) obj5, (Utilities.Callback) obj4, (NotificationCenter.NotificationCenterDelegate[]) obj3, this.d, (TLGen_messages_WebPagePreview) obj, (TLRPC.TL_error) obj2);
                 break;
             case 4:
                 CacheFetcher.b((CacheFetcher) obj5, (Pair) obj4, this.e, this.d, (Long) obj, obj2);
                 break;
             case 5:
-                CommunityUtils.f((AlertDialog[]) obj5, (BaseFragment) obj4, this.d, (TLRPC.Chat) obj3, (ArrayList) obj, (TLRPC.TL_error) obj2);
+                CommunityUtils.f((AlertDialog[]) obj5, (BaseFragment) obj4, this.d, (TLGen_Chat) obj3, (ArrayList) obj, (TLRPC.TL_error) obj2);
                 break;
             case 6:
-                GiftOfferSheet.opex_lambda$openOfferAcceptAlert$10(this.d, (BaseFragment) obj5, (Browser.Progress) obj4, (AlertDialog) obj3, (TLRPC.Updates) obj, (TLRPC.TL_error) obj2);
+                GiftOfferSheet.opex_lambda$openOfferAcceptAlert$10(this.d, (BaseFragment) obj5, (Browser.Progress) obj4, (AlertDialog) obj3, (TLGen_Updates) obj, (TLRPC.TL_error) obj2);
                 break;
             case 7:
-                PasskeysActivity.f((ButtonWithCounterView) obj5, (Context) obj4, (BottomSheet) obj3, this.d, (TL_account.Passkey) obj, (String) obj2);
+                PasskeysActivity.f((ButtonWithCounterView) obj5, (Context) obj4, (BottomSheet) obj3, this.d, (TLGen_Passkey) obj, (String) obj2);
                 break;
             case 8:
                 TranslateAlert2.k0((boolean[]) obj5, (ArrayList) obj4, this.d, (Utilities.Callback2) obj3, (String) obj, (Boolean) obj2);
@@ -96,7 +96,7 @@ public final /* synthetic */ class d implements Utilities.Callback2 {
         this.d = i;
     }
 
-    public /* synthetic */ d(ArticleViewer.BlockChannelCell blockChannelCell, int i, TLRPC.TL_channels_joinChannel tL_channels_joinChannel, TLRPC.Chat chat) {
+    public /* synthetic */ d(ArticleViewer.BlockChannelCell blockChannelCell, int i, TLMethod_channels_joinChannel tL_channels_joinChannel, TLGen_Chat chat) {
         this.a = (byte) 2;
         this.b = blockChannelCell;
         this.d = i;

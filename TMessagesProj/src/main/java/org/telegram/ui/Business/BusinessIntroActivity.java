@@ -604,7 +604,7 @@ public class BusinessIntroActivity extends UniversalFragment implements Notifica
     }
 
 
-public static void h(org.telegram.ui.Business.BusinessIntroActivity p0, java.lang.String p1, org.telegram.tgnet.TLRPC.InputDocument p2) {
+public static void h(org.telegram.ui.Business.BusinessIntroActivity p0, java.lang.String p1, TLGen_InputDocument p2) {
         p0.setCustomSticker(p1, p2);
     }
 
@@ -625,7 +625,7 @@ public static void h(org.telegram.ui.Business.BusinessIntroActivity p0, java.lan
         if (tL_error != null) {
             this.doneButton.setLoading(false, true);
             BulletinFactory.showError(tL_error);
-        } else if (tLObject instanceof TLRPC.TL_boolFalse) {
+        } else if (TLGen_Bool.boolFalse.is(tLObject)) {
             this.doneButton.setLoading(false, true);
             w80.w(BulletinFactory.of(this), R.string.UnknownError);
         } else {

@@ -9,6 +9,7 @@ import org.telegram.messenger.NotificationCenter;
 import org.telegram.messenger.R;
 import org.telegram.messenger.SendMessagesHelper;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.Cells.ChatMessageCell;
@@ -18,7 +19,7 @@ public abstract class xk4 {
     public static final HashSet a = new HashSet();
 
     public static boolean a(MessageObject messageObject) {
-        TLRPC.Poll poll;
+        TLGen_Poll poll;
         ArrayList arrayList;
         if (messageObject == null) {
             return false;
@@ -32,7 +33,7 @@ public abstract class xk4 {
         if (tL_messageMediaPoll == null || (poll = tL_messageMediaPoll.poll) == null || tL_messageMediaPoll.results == null || poll.closed || poll.quiz || poll.creator || poll.hide_results_until_close || (arrayList = poll.answers) == null || arrayList.isEmpty() || tL_messageMediaPoll.results.total_voters <= 0 || MessageObject.isVoteResultsIsNotEmpty(tL_messageMediaPoll)) {
             return false;
         }
-        TLRPC.Poll poll2 = tL_messageMediaPoll.poll;
+        TLGen_Poll poll2 = tL_messageMediaPoll.poll;
         return poll2.public_voters || !poll2.revoting_disabled;
     }
 
@@ -72,11 +73,11 @@ public abstract class xk4 {
         ArrayList arrayList = new ArrayList();
         int size = tL_messageMediaPoll.results.results.size();
         for (int i = 0; i < size; i++) {
-            TLRPC.PollAnswerVoters pollAnswerVoters = (TLRPC.PollAnswerVoters) tL_messageMediaPoll.results.results.get(i);
-            TLRPC.TL_pollAnswerVoters tL_pollAnswerVoters = new TLRPC.TL_pollAnswerVoters();
-            ((TLRPC.PollAnswerVoters) tL_pollAnswerVoters).flags = 4;
-            ((TLRPC.PollAnswerVoters) tL_pollAnswerVoters).option = pollAnswerVoters.option;
-            ((TLRPC.PollAnswerVoters) tL_pollAnswerVoters).voters = (pollAnswerVoters.chosen && Arrays.equals(pollAnswerVoters.option, bArr)) ? Math.max(0, pollAnswerVoters.voters - 1) : pollAnswerVoters.voters;
+            TLGen_PollAnswerVoters pollAnswerVoters = (TLGen_PollAnswerVoters) tL_messageMediaPoll.results.results.get(i);
+            TLGen_PollAnswerVoters_pollAnswerVoters tL_pollAnswerVoters = new TLGen_PollAnswerVoters_pollAnswerVoters();
+            ((TLGen_PollAnswerVoters) tL_pollAnswerVoters).flags = 4;
+            ((TLGen_PollAnswerVoters) tL_pollAnswerVoters).option = pollAnswerVoters.option;
+            ((TLGen_PollAnswerVoters) tL_pollAnswerVoters).voters = (pollAnswerVoters.chosen && Arrays.equals(pollAnswerVoters.option, bArr)) ? Math.max(0, pollAnswerVoters.voters - 1) : pollAnswerVoters.voters;
             arrayList.add(tL_pollAnswerVoters);
         }
         return arrayList;

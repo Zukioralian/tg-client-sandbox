@@ -6,8 +6,7 @@ import org.telegram.messenger.LocaleController;
 import org.telegram.messenger.MediaController;
 import org.telegram.messenger.PushListenerController;
 import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_fragment;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.BottomSheet;
 import org.telegram.ui.Cells.LanguageCell;
@@ -59,7 +58,7 @@ public final /* synthetic */ class e32 implements View.OnClickListener {
         Object obj2 = this.b;
         switch (b) {
             case 0:
-                FragmentUsernameBottomSheet.opex_lambda$open$1((Context) obj2, (TL_fragment.TL_collectibleInfo) obj, view);
+                FragmentUsernameBottomSheet.opex_lambda$open$1((Context) obj2, (TLGen_fragment_CollectibleInfo) obj, view);
                 break;
             case 1:
                 FragmentUsernameBottomSheet.opex_lambda$open$2((n4) obj2, (BottomSheet) obj, view);
@@ -74,7 +73,7 @@ public final /* synthetic */ class e32 implements View.OnClickListener {
                 GiftInfoAdapter.e((GiftInfoAdapter) obj2, (ActionBtnCell) obj, view);
                 break;
             case 5:
-                GiftRecipientSheet.t0((GiftRecipientSheet) obj2, (TLRPC.User) obj, view);
+                GiftRecipientSheet.t0((GiftRecipientSheet) obj2, (TLGen_User) obj, view);
                 break;
             case 6:
                 GramWalletTonConnect.g((ButtonWithCounterView) obj2, (NewBottomSheet) obj, view);

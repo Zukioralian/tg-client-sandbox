@@ -49,7 +49,6 @@ import org.telegram.messenger.browser.Browser;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_payments;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.BottomSheet;
@@ -103,15 +102,16 @@ import org.telegram.ui.Opexgram.x93;
 import org.telegram.ui.Opexgram.yc1;
 import org.telegram.ui.Opexgram.yz4;
 import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tlgen.*;
 import org.telegram.ui.bots.AffiliateProgramFragment;
 import org.telegram.ui.bots.ChannelAffiliateProgramsFragment;
 import org.telegram.ui.Opexgram.nd;
 
 public class ChannelAffiliateProgramsFragment extends GradientHeaderActivity implements NotificationCenter.NotificationCenterDelegate {
-    public static void R(ChannelAffiliateProgramsFragment owner, TL_payments.connectedBotStarRef ref) {
+    public static void R(ChannelAffiliateProgramsFragment owner, TLGen_ConnectedBotStarRef ref) {
         owner.presentFragment(org.telegram.ui.ChatActivity.of(ref.bot_id));
     }
-    public static void V(ChannelAffiliateProgramsFragment fragment, TLRPC.User user) {
+    public static void V(ChannelAffiliateProgramsFragment fragment, TLGen_User user) {
         fragment.getMessagesController().openApp(user, fragment.getClassGuid());
     }
 
@@ -149,10 +149,10 @@ public class ChannelAffiliateProgramsFragment extends GradientHeaderActivity imp
     private void onProgramClick(Context context, int position) {
         if (adapter == null) return;
         UItem item = adapter.getItem(position);
-        if (item.object instanceof TL_payments.starRefProgram) {
-            showConnectAffiliateAlert(context, currentAccount, ((TL_payments.starRefProgram) item.object), dialogId, resourceProvider, false);
-        } else if (item.object instanceof TL_payments.connectedBotStarRef) {
-            showShareAffiliateAlert(context, currentAccount, ((TL_payments.connectedBotStarRef) item.object), dialogId, resourceProvider);
+        if (item.object instanceof TLGen_StarRefProgram) {
+            showConnectAffiliateAlert(context, currentAccount, ((TLGen_StarRefProgram) item.object), dialogId, resourceProvider, false);
+        } else if (item.object instanceof TLGen_ConnectedBotStarRef) {
+            showShareAffiliateAlert(context, currentAccount, ((TLGen_ConnectedBotStarRef) item.object), dialogId, resourceProvider);
         }
     }
 
@@ -165,11 +165,11 @@ public class ChannelAffiliateProgramsFragment extends GradientHeaderActivity imp
             return false;
         }
         UItem item = adapter.getItem(position);
-        if (!(item.object instanceof TL_payments.connectedBotStarRef)) {
+        if (!(item.object instanceof TLGen_ConnectedBotStarRef)) {
             return false;
         }
-        TL_payments.connectedBotStarRef bot = (TL_payments.connectedBotStarRef) item.object;
-        TLRPC.User botUser = MessagesController.getInstance(currentAccount).getUser(bot.bot_id);
+        TLGen_ConnectedBotStarRef bot = (TLGen_ConnectedBotStarRef) item.object;
+        TLGen_User botUser = MessagesController.getInstance(currentAccount).getUser(bot.bot_id);
         ItemOptions.makeOptions(this, view)
                 .addIf(botUser.bot_has_main_app, R.drawable.msg_bot, getString(R.string.ProfileBotOpenApp), () -> V(this, botUser))
                 .addIf(!botUser.bot_has_main_app, R.drawable.msg_bot, getString(R.string.BotWebViewOpenBot), () -> R(this, bot))
@@ -180,10 +180,10 @@ public class ChannelAffiliateProgramsFragment extends GradientHeaderActivity imp
         return true;
     }
 
-    public static void A(ChannelAffiliateProgramsFragment owner, TL_payments.connectedBotStarRef bot, AlertDialog dialog, int which) {
+    public static void A(ChannelAffiliateProgramsFragment owner, TLGen_ConnectedBotStarRef bot, AlertDialog dialog, int which) {
         AlertDialog progressDialog = new AlertDialog(owner.getParentActivity(), AlertDialog.ALERT_TYPE_SPINNER);
         progressDialog.showDelayed(200);
-        TL_payments.editConnectedStarRefBot req = new TL_payments.editConnectedStarRefBot();
+        TLMethod_payments_editConnectedStarRefBot req = new TLMethod_payments_editConnectedStarRefBot();
         req.link = bot.url;
         req.peer = MessagesController.getInstance(owner.currentAccount).getInputPeer(owner.dialogId);
         req.revoked = true;
@@ -276,7 +276,7 @@ public class ChannelAffiliateProgramsFragment extends GradientHeaderActivity imp
         if (!connectedBots.bots.isEmpty() || connectedBots.count > 0) {
             items.add(UItem.asHeader(getString(R.string.ChannelAffiliateProgramMyPrograms)));
             for (int i = 0; i < connectedBots.bots.size(); ++i) {
-                TL_payments.connectedBotStarRef bot = connectedBots.bots.get(i);
+                TLGen_ConnectedBotStarRef bot = connectedBots.bots.get(i);
                 items.add(BotCell.Factory.as(bot));
             }
             if (!connectedBots.endReached || connectedBots.isLoading()) {
@@ -488,8 +488,8 @@ public class ChannelAffiliateProgramsFragment extends GradientHeaderActivity imp
 
         private boolean needDivider;
 
-        public void set(TL_payments.connectedBotStarRef bot, boolean showArrow, boolean needDivider) {
-            final TLRPC.User user = MessagesController.getInstance(currentAccount).getUser(bot.bot_id);
+        public void set(TLGen_ConnectedBotStarRef bot, boolean showArrow, boolean needDivider) {
+            final TLGen_User user = MessagesController.getInstance(currentAccount).getUser(bot.bot_id);
 
             AvatarDrawable avatarDrawable = new AvatarDrawable();
             avatarDrawable.setInfo(user);
@@ -525,8 +525,8 @@ public class ChannelAffiliateProgramsFragment extends GradientHeaderActivity imp
             setWillNotDraw(!(this.needDivider = needDivider));
         }
 
-        public void set(TL_payments.starRefProgram bot, boolean showArrow, boolean needDivider) {
-            final TLRPC.User user = MessagesController.getInstance(currentAccount).getUser(bot.bot_id);
+        public void set(TLGen_StarRefProgram bot, boolean showArrow, boolean needDivider) {
+            final TLGen_User user = MessagesController.getInstance(currentAccount).getUser(bot.bot_id);
 
             AvatarDrawable avatarDrawable = new AvatarDrawable();
             avatarDrawable.setInfo(user);
@@ -584,10 +584,10 @@ public class ChannelAffiliateProgramsFragment extends GradientHeaderActivity imp
 
             @Override
             public void bindView(View view, UItem item, boolean divider, UniversalAdapter adapter, UniversalRecyclerView listView) {
-                if (item.object instanceof TL_payments.connectedBotStarRef) {
-                    ((BotCell) view).set((TL_payments.connectedBotStarRef) item.object, item.red, divider);
-                } else if (item.object instanceof TL_payments.starRefProgram) {
-                    ((BotCell) view).set((TL_payments.starRefProgram) item.object, item.red, divider);
+                if (item.object instanceof TLGen_ConnectedBotStarRef) {
+                    ((BotCell) view).set((TLGen_ConnectedBotStarRef) item.object, item.red, divider);
+                } else if (item.object instanceof TLGen_StarRefProgram) {
+                    ((BotCell) view).set((TLGen_StarRefProgram) item.object, item.red, divider);
                 }
             }
 
@@ -651,14 +651,14 @@ public class ChannelAffiliateProgramsFragment extends GradientHeaderActivity imp
         }
     }
 
-    public static void showConnectAffiliateAlert(Context context, int currentAccount, TL_payments.starRefProgram bot, long dialogId, Theme.ResourcesProvider resourcesProvider, boolean forceOpenStats) {
+    public static void showConnectAffiliateAlert(Context context, int currentAccount, TLGen_StarRefProgram bot, long dialogId, Theme.ResourcesProvider resourcesProvider, boolean forceOpenStats) {
         if (bot == null || context == null)
             return;
 
         BottomSheet.Builder b = new BottomSheet.Builder(context, false, resourcesProvider);
         final long[] selectedDialogId = new long[1];
         selectedDialogId[0] = dialogId;
-        final TLRPC.User botUser = MessagesController.getInstance(currentAccount).getUser(bot.bot_id);
+        final TLGen_User botUser = MessagesController.getInstance(currentAccount).getUser(bot.bot_id);
 
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(LinearLayout.VERTICAL);
@@ -844,18 +844,18 @@ public class ChannelAffiliateProgramsFragment extends GradientHeaderActivity imp
             if (button.isLoading()) return;
             button.setLoading(true);
             final long finalDialogId = selectedDialogId[0];
-            TL_payments.connectStarRefBot req = new TL_payments.connectStarRefBot();
+            TLMethod_payments_connectStarRefBot req = new TLMethod_payments_connectStarRefBot();
             req.bot = MessagesController.getInstance(currentAccount).getInputUser(bot.bot_id);
             req.peer = MessagesController.getInstance(currentAccount).getInputPeer(finalDialogId);
             ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
                 button.setLoading(false);
-                if (res instanceof TL_payments.connectedStarRefBots) {
-                    TL_payments.connectedStarRefBots r = (TL_payments.connectedStarRefBots) res;
+                if (res instanceof TLGen_payments_ConnectedStarRefBots) {
+                    TLGen_payments_ConnectedStarRefBots r = (TLGen_payments_ConnectedStarRefBots) res;
                     BotStarsController.getInstance(currentAccount).getChannelConnectedBots(finalDialogId).apply(r);
                     sheet.dismiss();
-                    TL_payments.connectedBotStarRef connectedBot = null;
+                    TLGen_ConnectedBotStarRef connectedBot = null;
                     for (int i = 0; i < r.connected_bots.size(); ++i) {
-                        TL_payments.connectedBotStarRef c = r.connected_bots.get(i);
+                        TLGen_ConnectedBotStarRef c = r.connected_bots.get(i);
                         if (c.bot_id == bot.bot_id) {
                             connectedBot = c;
                             break;
@@ -882,18 +882,18 @@ public class ChannelAffiliateProgramsFragment extends GradientHeaderActivity imp
         sheet.setOnDismissListener(d -> {});
         Runnable updateDialog = () -> {
             if (selectedDialogId[0] >= 0) {
-                TLRPC.User user = MessagesController.getInstance(currentAccount).getUser(selectedDialogId[0]);
+                TLGen_User user = MessagesController.getInstance(currentAccount).getUser(selectedDialogId[0]);
                 AvatarDrawable avatarDrawable = new AvatarDrawable();
                 avatarDrawable.setInfo(user);
                 imageView2.setForUserOrChat(user, avatarDrawable);
             } else {
-                TLRPC.Chat chat = MessagesController.getInstance(currentAccount).getChat(-selectedDialogId[0]);
+                TLGen_Chat chat = MessagesController.getInstance(currentAccount).getChat(-selectedDialogId[0]);
                 AvatarDrawable avatarDrawable = new AvatarDrawable();
                 avatarDrawable.setInfo(chat);
                 imageView2.setForUserOrChat(chat, avatarDrawable);
             }
             if (selectedDialogId[0] >= 0) {
-                TLRPC.User user = MessagesController.getInstance(currentAccount).getUser(selectedDialogId[0]);
+                TLGen_User user = MessagesController.getInstance(currentAccount).getUser(selectedDialogId[0]);
                 if (chipImageView != null) {
                     AvatarDrawable avatarDrawable1 = new AvatarDrawable();
                     avatarDrawable1.setInfo(user);
@@ -903,7 +903,7 @@ public class ChannelAffiliateProgramsFragment extends GradientHeaderActivity imp
                     chipTextView.setText(UserObject.getUserName(user));
                 }
             } else {
-                TLRPC.Chat chat = MessagesController.getInstance(currentAccount).getChat(-selectedDialogId[0]);
+                TLGen_Chat chat = MessagesController.getInstance(currentAccount).getChat(-selectedDialogId[0]);
                 if (chipImageView != null) {
                     AvatarDrawable avatarDrawable1 = new AvatarDrawable();
                     avatarDrawable1.setInfo(chat);
@@ -926,10 +926,10 @@ public class ChannelAffiliateProgramsFragment extends GradientHeaderActivity imp
                 ItemOptions i = ItemOptions.makeOptions(sheet.getContainerView(), resourcesProvider, chip, false, false, true);
                 for (TLObject obj : chats) {
                     long did;
-                    if (obj instanceof TLRPC.User) {
-                        did = ((TLRPC.User) obj).id;
-                    } else if (obj instanceof TLRPC.Chat) {
-                        TLRPC.Chat chat = (TLRPC.Chat) obj;
+                    if (obj instanceof TLGen_User) {
+                        did = ((TLGen_User) obj).id;
+                    } else if (obj instanceof TLGen_Chat) {
+                        TLGen_Chat chat = (TLGen_Chat) obj;
                         if (!ChatObject.isChannelAndNotMegaGroup(chat))
                             continue;
                         did = -chat.id;
@@ -968,12 +968,12 @@ public class ChannelAffiliateProgramsFragment extends GradientHeaderActivity imp
         sheet.show();
     }
 
-    public static BottomSheet showShareAffiliateAlert(Context context, int currentAccount, TL_payments.connectedBotStarRef bot, long dialogId, Theme.ResourcesProvider resourcesProvider) {
+    public static BottomSheet showShareAffiliateAlert(Context context, int currentAccount, TLGen_ConnectedBotStarRef bot, long dialogId, Theme.ResourcesProvider resourcesProvider) {
         if (bot == null || context == null)
             return null;
 
         BottomSheet.Builder b = new BottomSheet.Builder(context, false, resourcesProvider);
-        final TLRPC.User botUser = MessagesController.getInstance(currentAccount).getUser(bot.bot_id);
+        final TLGen_User botUser = MessagesController.getInstance(currentAccount).getUser(bot.bot_id);
 
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(LinearLayout.VERTICAL);
@@ -1085,12 +1085,12 @@ public class ChannelAffiliateProgramsFragment extends GradientHeaderActivity imp
             chipTextView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 13);
             ThemeBind.textColor(chipTextView, Theme.key_windowBackgroundWhiteBlackText, resourcesProvider);
             if (dialogId >= 0) {
-                TLRPC.User user = MessagesController.getInstance(currentAccount).getUser(dialogId);
+                TLGen_User user = MessagesController.getInstance(currentAccount).getUser(dialogId);
                 avatarDrawable.setInfo(user);
                 imageView.setForUserOrChat(user, avatarDrawable);
                 chipTextView.setText(UserObject.getUserName(user));
             } else {
-                TLRPC.Chat chat = MessagesController.getInstance(currentAccount).getChat(-dialogId);
+                TLGen_Chat chat = MessagesController.getInstance(currentAccount).getChat(-dialogId);
                 avatarDrawable.setInfo(chat);
                 imageView.setForUserOrChat(chat, avatarDrawable);
                 chipTextView.setText(chat == null ? "" : chat.title);
@@ -1149,7 +1149,7 @@ public class ChannelAffiliateProgramsFragment extends GradientHeaderActivity imp
         }
         button.setOnClickListener(v -> {
             if (bot.revoked) {
-                TLRPC.User user = MessagesController.getInstance(currentAccount).getUser(bot.bot_id);
+                TLGen_User user = MessagesController.getInstance(currentAccount).getUser(bot.bot_id);
                 if (user != null) {
                     MessagesController.getInstance(currentAccount).loadFullUser(user, 0, true, info -> AndroidUtilities.runOnUIThread(() -> {
                         if (info != null && info.starref_program != null) {
@@ -1177,10 +1177,10 @@ public class ChannelAffiliateProgramsFragment extends GradientHeaderActivity imp
                 ItemOptions i = ItemOptions.makeOptions(sheet.getContainerView(), resourcesProvider, chip, false, false, true);
                 for (TLObject obj : chats) {
                     long did;
-                    if (obj instanceof TLRPC.User) {
-                        did = ((TLRPC.User) obj).id;
-                    } else if (obj instanceof TLRPC.Chat) {
-                        TLRPC.Chat chat = (TLRPC.Chat) obj;
+                    if (obj instanceof TLGen_User) {
+                        did = ((TLGen_User) obj).id;
+                    } else if (obj instanceof TLGen_Chat) {
+                        TLGen_Chat chat = (TLGen_Chat) obj;
                         if (!ChatObject.isChannelAndNotMegaGroup(chat))
                             continue;
                         did = -chat.id;
@@ -1188,7 +1188,7 @@ public class ChannelAffiliateProgramsFragment extends GradientHeaderActivity imp
                     i.addChat(obj, did == dialogId, () -> {
                         BotStarsController.getInstance(currentAccount).getConnectedBot(context, did, bot.bot_id, connectedBot -> {
                             if (connectedBot == null) {
-                                TLRPC.User user = MessagesController.getInstance(currentAccount).getUser(bot.bot_id);
+                                TLGen_User user = MessagesController.getInstance(currentAccount).getUser(bot.bot_id);
                                 if (user != null) {
                                     MessagesController.getInstance(currentAccount).loadFullUser(user, 0, true, info -> AndroidUtilities.runOnUIThread(() -> {
                                         if (info != null && info.starref_program != null) {
@@ -1236,7 +1236,7 @@ public static void Q(org.telegram.ui.bots.ChannelAffiliateProgramsFragment p0, o
     }
 
 
-    public static void F(ChannelAffiliateProgramsFragment fragment, TL_payments.connectedBotStarRef bot, TLRPC.User user) {
+    public static void F(ChannelAffiliateProgramsFragment fragment, TLGen_ConnectedBotStarRef bot, TLGen_User user) {
         AndroidUtilities.addToClipboard(bot.url);
         BulletinFactory.of(fragment)
                 .createSimpleBulletin(R.raw.copy, getString(R.string.AffiliateProgramLinkCopiedTitle),
@@ -1246,8 +1246,8 @@ public static void Q(org.telegram.ui.bots.ChannelAffiliateProgramsFragment p0, o
     }
 
     public static void T(ChannelAffiliateProgramsFragment fragment, TLObject response, AlertDialog progressDialog) {
-        if (response instanceof TL_payments.connectedStarRefBots) {
-            TL_payments.connectedStarRefBots result = (TL_payments.connectedStarRefBots) response;
+        if (response instanceof TLGen_payments_ConnectedStarRefBots) {
+            TLGen_payments_ConnectedStarRefBots result = (TLGen_payments_ConnectedStarRefBots) response;
             BotStarsController.getInstance(fragment.currentAccount).getChannelConnectedBots(fragment.dialogId).applyEdit(result);
             BotStarsController.getInstance(fragment.currentAccount).getChannelSuggestedBots(fragment.dialogId).reload();
             fragment.adapter.update(true);
@@ -1265,23 +1265,23 @@ public static void Q(org.telegram.ui.bots.ChannelAffiliateProgramsFragment p0, o
     }
 
 
-public static void M(org.telegram.tgnet.tl.TL_payments.connectedBotStarRef p0, org.telegram.ui.ActionBar.BottomSheet p1, org.telegram.ui.ActionBar.Theme.ResourcesProvider p2, org.telegram.tgnet.TLRPC.User p3) {
+public static void M(TLGen_ConnectedBotStarRef p0, org.telegram.ui.ActionBar.BottomSheet p1, org.telegram.ui.ActionBar.Theme.ResourcesProvider p2, TLGen_User p3) {
         org.telegram.ui.bots.ChannelAffiliateProgramsFragment.opex_lambda$showShareAffiliateAlert$19(p0, p1, p2, p3);
     }
 
 
-public static void H(org.telegram.ui.bots.ChannelAffiliateProgramsFragment p0, android.content.Context p1, org.telegram.tgnet.TLRPC.User p2, org.telegram.tgnet.tl.TL_payments.connectedBotStarRef p3) {
+public static void H(org.telegram.ui.bots.ChannelAffiliateProgramsFragment p0, android.content.Context p1, TLGen_User p2, TLGen_ConnectedBotStarRef p3) {
         p0.opex_lambda$createView$7(p1, p2, p3);
     }
 
 
-    public static /* synthetic */ void opex_lambda$showShareAffiliateAlert$19(TL_payments.connectedBotStarRef connectedbotstarref, BottomSheet bottomSheet, Theme.ResourcesProvider resourcesProvider, TLRPC.User user) {
+    public static /* synthetic */ void opex_lambda$showShareAffiliateAlert$19(TLGen_ConnectedBotStarRef connectedbotstarref, BottomSheet bottomSheet, Theme.ResourcesProvider resourcesProvider, TLGen_User user) {
         AndroidUtilities.addToClipboard(connectedbotstarref.url);
         BulletinFactory.of(bottomSheet.topBulletinContainer, resourcesProvider).createSimpleBulletin(R.raw.copy, LocaleController.getString(R.string.AffiliateProgramLinkCopiedTitle), AndroidUtilities.replaceTags(LocaleController.formatString(R.string.AffiliateProgramLinkCopiedText, AffiliateProgramFragment.percents(connectedbotstarref.commission_permille), UserObject.getUserName(user)))).show();
     }
 
 
-    public /* synthetic */ void opex_lambda$createView$7(Context context, TLRPC.User user, TL_payments.connectedBotStarRef connectedbotstarref) {
+    public /* synthetic */ void opex_lambda$createView$7(Context context, TLGen_User user, TLGen_ConnectedBotStarRef connectedbotstarref) {
         new AlertDialog.Builder(context, this.resourceProvider).setTitle(LocaleController.getString(R.string.LeaveAffiliateLink)).setMessage(AndroidUtilities.replaceTags(LocaleController.formatString(R.string.LeaveAffiliateLinkAlert, UserObject.getUserName(user)))).setPositiveButton(LocaleController.getString(R.string.LeaveAffiliateLinkButton), new ub0(this, connectedbotstarref, (byte) 2)).setNegativeButton(LocaleController.getString(R.string.Cancel), null).makeRed(-1).show();
     }
 
@@ -1297,12 +1297,12 @@ public static void H(org.telegram.ui.bots.ChannelAffiliateProgramsFragment p0, a
     }
 
 
-public static void C(org.telegram.ui.ActionBar.BottomSheet p0, org.telegram.tgnet.tl.TL_payments.connectedBotStarRef p1, android.view.View p2) {
+public static void C(org.telegram.ui.ActionBar.BottomSheet p0, TLGen_ConnectedBotStarRef p1, android.view.View p2) {
         org.telegram.ui.bots.ChannelAffiliateProgramsFragment.opex_lambda$showShareAffiliateAlert$30(p0, p1, p2);
     }
 
 
-    public static /* synthetic */ void opex_lambda$showShareAffiliateAlert$30(BottomSheet bottomSheet, TL_payments.connectedBotStarRef connectedbotstarref, View view) {
+    public static /* synthetic */ void opex_lambda$showShareAffiliateAlert$30(BottomSheet bottomSheet, TLGen_ConnectedBotStarRef connectedbotstarref, View view) {
         bottomSheet.opex_lambda$new$0();
         BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
         if (safeLastFragment != null) {
@@ -1321,18 +1321,18 @@ public static void W(long[] p0, int p1, org.telegram.ui.Components.BackupImageVi
     /* JADX INFO: Access modifiers changed from: private */
     public static /* synthetic */ void opex_lambda$showConnectAffiliateAlert$15(long[] jArr, int i, BackupImageView backupImageView, BackupImageView backupImageView2, TextView textView) {
         if (jArr[0] >= 0) {
-            TLRPC.User user = MessagesController.getInstance(i).getUser(Long.valueOf(jArr[0]));
+            TLGen_User user = MessagesController.getInstance(i).getUser(Long.valueOf(jArr[0]));
             AvatarDrawable avatarDrawable = new AvatarDrawable();
             avatarDrawable.setInfo(user);
             backupImageView.setForUserOrChat(user, avatarDrawable);
         } else {
-            TLRPC.Chat chat = MessagesController.getInstance(i).getChat(Long.valueOf(-jArr[0]));
+            TLGen_Chat chat = MessagesController.getInstance(i).getChat(Long.valueOf(-jArr[0]));
             AvatarDrawable avatarDrawable2 = new AvatarDrawable();
             avatarDrawable2.setInfo(chat);
             backupImageView.setForUserOrChat(chat, avatarDrawable2);
         }
         if (jArr[0] >= 0) {
-            TLRPC.User user2 = MessagesController.getInstance(i).getUser(Long.valueOf(jArr[0]));
+            TLGen_User user2 = MessagesController.getInstance(i).getUser(Long.valueOf(jArr[0]));
             if (backupImageView2 != null) {
                 AvatarDrawable avatarDrawable3 = new AvatarDrawable();
                 avatarDrawable3.setInfo(user2);
@@ -1344,7 +1344,7 @@ public static void W(long[] p0, int p1, org.telegram.ui.Components.BackupImageVi
             }
             return;
         }
-        TLRPC.Chat chat2 = MessagesController.getInstance(i).getChat(Long.valueOf(-jArr[0]));
+        TLGen_Chat chat2 = MessagesController.getInstance(i).getChat(Long.valueOf(-jArr[0]));
         if (backupImageView2 != null) {
             AvatarDrawable avatarDrawable4 = new AvatarDrawable();
             avatarDrawable4.setInfo(chat2);

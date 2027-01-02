@@ -1003,7 +1003,7 @@ public class TrendingStickersLayout extends FrameLayout implements NotificationC
         public /* synthetic */ void opex_lambda$new$0(View view, int i) {
         RecyclerView.Adapter adapter = this.listView.getAdapter();
         StickersSearchAdapter stickersSearchAdapter = this.searchAdapter;
-        TLRPC.StickerSetCovered setForPosition = adapter == stickersSearchAdapter ? stickersSearchAdapter.getSetForPosition(i) : i < this.adapter.totalItems ? (TLRPC.StickerSetCovered) this.adapter.positionsToSets.get(i) : null;
+        TLGen_StickerSetCovered setForPosition = adapter == stickersSearchAdapter ? stickersSearchAdapter.getSetForPosition(i) : i < this.adapter.totalItems ? (TLGen_StickerSetCovered) this.adapter.positionsToSets.get(i) : null;
         if (setForPosition != null) {
             showStickerSet(setForPosition.set);
         }

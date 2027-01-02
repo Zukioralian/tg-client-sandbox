@@ -40,7 +40,7 @@ public class NewsAds {
 
     private static long nextId = 1;
 
-    /** One sponsored post (a TL_sponsoredMessage) and where the feed put it. */
+    /** One sponsored post (a TLGen_SponsoredMessage) and where the feed put it. */
     public static class Ad {
         /** The row's id in the list; local, as the ad's own id is its random_id bytes. */
         public final long id;

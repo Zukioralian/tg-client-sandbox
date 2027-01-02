@@ -1182,7 +1182,7 @@ public class ChatAttachAlertAudioLayout extends ChatAttachAlert.AttachAlertLayou
 
     public /* synthetic */ void opex_lambda$searchGlobal$7(MessagesController messagesController, Long l) {
         this.resolvingGlobalAudioBot = false;
-        TLRPC.User user = l == null ? null : messagesController.getUser(l);
+        TLGen_User user = l == null ? null : messagesController.getUser(l);
         this.globalAudioBot = user;
         this.failedToResolveGlobalAudioBot = user == null;
         if (user != null) {

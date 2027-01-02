@@ -839,7 +839,7 @@ public class GiftOfferSheet extends BottomSheet {
     }
 
 
-        public static /* synthetic */ void opex_lambda$openOfferAcceptAlert$10(int i, BaseFragment baseFragment, Browser.Progress progress, AlertDialog alertDialog, TLRPC.Updates updates, TLRPC.TL_error tL_error) {
+        public static /* synthetic */ void opex_lambda$openOfferAcceptAlert$10(int i, BaseFragment baseFragment, Browser.Progress progress, AlertDialog alertDialog, TLGen_Updates updates, TLRPC.TL_error tL_error) {
         if (updates != null && tL_error == null) {
             MessagesController.getInstance(i).opex_lambda$processUpdates$396(updates, false);
         }
@@ -847,7 +847,7 @@ public class GiftOfferSheet extends BottomSheet {
     }
 
 
-        public /* synthetic */ void opex_lambda$openConfirmAlert$7(Browser.Progress progress, AlertDialog alertDialog, TLRPC.Updates updates, TLRPC.TL_error tL_error) {
+        public /* synthetic */ void opex_lambda$openConfirmAlert$7(Browser.Progress progress, AlertDialog alertDialog, TLGen_Updates updates, TLRPC.TL_error tL_error) {
         if (updates != null && tL_error == null) {
             MessagesController.getInstance(this.currentAccount).opex_lambda$processUpdates$396(updates, false);
         }
@@ -860,7 +860,7 @@ public static void s0(org.telegram.ui.Stars.GiftOfferSheet p0) {
     }
 
 
-    public void opex_lambda$openConfirmAlert$6(Browser.Progress progress, AlertDialog alertDialog, TLRPC.Updates updates, TLRPC.TL_error error) {
+    public void opex_lambda$openConfirmAlert$6(Browser.Progress progress, AlertDialog alertDialog, TLGen_Updates updates, TLRPC.TL_error error) {
         if (closeParentSheet != null) {
             closeParentSheet.run();
         }
@@ -879,7 +879,7 @@ public static void s0(org.telegram.ui.Stars.GiftOfferSheet p0) {
             }
         }
     }
-public static void l0(org.telegram.ui.Stars.GiftOfferSheet p0, org.telegram.messenger.browser.Browser.Progress p1, org.telegram.ui.ActionBar.AlertDialog p2, org.telegram.tgnet.TLRPC.Updates p3, org.telegram.tgnet.TLRPC.TL_error p4) {
+public static void l0(org.telegram.ui.Stars.GiftOfferSheet p0, org.telegram.messenger.browser.Browser.Progress p1, org.telegram.ui.ActionBar.AlertDialog p2, TLGen_Updates p3, org.telegram.tgnet.TLRPC.TL_error p4) {
         p0.opex_lambda$openConfirmAlert$6(p1, p2, p3, p4);
     }
 

@@ -1,6 +1,6 @@
 package org.telegram.ui.Opexgram;
 import java.util.concurrent.atomic.AtomicBoolean;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.LaunchActivity;
 
@@ -8,8 +8,8 @@ public final class ws2 implements Runnable {
     public final LaunchActivity a;
     public final BaseFragment b;
     public final int c;
-    public final TLRPC.User d;
-    public final TLRPC.TL_messages_botApp e;
+    public final TLGen_User d;
+    public final TLGen_messages_BotApp e;
     public final AtomicBoolean f;
     public final String h;
     public final boolean l;
@@ -17,7 +17,7 @@ public final class ws2 implements Runnable {
     public final boolean p;
     public final boolean r;
 
-    public ws2(LaunchActivity launchActivity, BaseFragment baseFragment, int i, TLRPC.User user, TLRPC.TL_messages_botApp tL_messages_botApp, AtomicBoolean atomicBoolean, String str, boolean z, boolean z2, boolean z3, boolean z4) {
+    public ws2(LaunchActivity launchActivity, BaseFragment baseFragment, int i, TLGen_User user, TLGen_messages_BotApp tL_messages_botApp, AtomicBoolean atomicBoolean, String str, boolean z, boolean z2, boolean z3, boolean z4) {
         this.a = launchActivity;
         this.b = baseFragment;
         this.c = i;

@@ -10,6 +10,7 @@ import org.telegram.messenger.MessagesController;
 import org.telegram.messenger.SharedConfig;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 
 public final /* synthetic */ class sp4 implements Runnable {
     public final /* synthetic */ byte a = 0;
@@ -57,18 +58,18 @@ public final /* synthetic */ class sp4 implements Runnable {
         TLRPC.MessageMedia messageMedia;
         String documentFileName;
         byte b = this.a;
-        TLRPC.Chat chat = null;
+        TLGen_Chat chat = null;
         int i4 = this.d;
         Runnable runnable = this.c;
         TLObject messages_messages = this.b;
         switch (b) {
             case 0:
-                if (messages_messages instanceof TLRPC.TL_contacts_resolvedPeer) {
-                    TLRPC.TL_contacts_resolvedPeer tL_contacts_resolvedPeer = (TLRPC.TL_contacts_resolvedPeer) messages_messages;
+                if (messages_messages instanceof TLGen_contacts_ResolvedPeer) {
+                    TLGen_contacts_ResolvedPeer tL_contacts_resolvedPeer = (TLGen_contacts_ResolvedPeer) messages_messages;
                     MessagesController.getInstance(i4).putUsers(tL_contacts_resolvedPeer.users, false);
                     MessagesController.getInstance(i4).putChats(tL_contacts_resolvedPeer.chats, false);
                     if (!tL_contacts_resolvedPeer.chats.isEmpty()) {
-                        chat = (TLRPC.Chat) tL_contacts_resolvedPeer.chats.get(0);
+                        chat = (TLGen_Chat) tL_contacts_resolvedPeer.chats.get(0);
                     }
                 }
                 if (chat != null) {
@@ -83,14 +84,14 @@ public final /* synthetic */ class sp4 implements Runnable {
                 }
                 break;
             default:
-                if (!(messages_messages instanceof TLRPC.messages_Messages)) {
+                if (!(messages_messages instanceof TLGen_messages_Messages)) {
                     up4.s = false;
                     if (runnable != null) {
                         runnable.run();
                         break;
                     }
                 } else {
-                    TLRPC.messages_Messages messages_messages2 = (TLRPC.messages_Messages) messages_messages;
+                    TLGen_messages_Messages messages_messages2 = (TLGen_messages_Messages) messages_messages;
                     MessagesController.getInstance(i4).putUsers(messages_messages2.users, false);
                     MessagesController.getInstance(i4).putChats(messages_messages2.chats, false);
                     ArrayList arrayList = messages_messages2.messages;

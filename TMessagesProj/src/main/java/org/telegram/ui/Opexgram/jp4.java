@@ -1,7 +1,7 @@
 package org.telegram.ui.Opexgram;
 import android.view.View;
-import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories.StoryItem;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ChatActivity;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
@@ -23,7 +23,7 @@ public final class jp4 implements ChatActivityEnterView.ChatActivityEnterViewDel
         return 0;
     }
 
-    public final TLRPC.Peer getDefaultSendAs() {
+    public final TLGen_Peer getDefaultSendAs() {
         return null;
     }
 
@@ -35,7 +35,7 @@ public final class jp4 implements ChatActivityEnterView.ChatActivityEnterViewDel
         return null;
     }
 
-    public final TLRPC.TL_channels_sendAsPeers getSendAsPeers() {
+    public final TLGen_channels_SendAsPeers getSendAsPeers() {
         return null;
     }
 

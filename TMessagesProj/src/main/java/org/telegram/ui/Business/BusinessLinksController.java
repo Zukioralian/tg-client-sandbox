@@ -192,7 +192,7 @@ public class BusinessLinksController {
         }));
     }
 
-    public static void l(BusinessLinksController owner, int index, TL_account.TL_businessChatLink link) {
+    public static void l(BusinessLinksController owner, int index, TLGen_BusinessChatLink link) {
         owner.links.add(index, link);
         NotificationCenter.getInstance(owner.currentAccount).postNotificationName(NotificationCenter.businessLinksUpdated);
     }
@@ -328,25 +328,25 @@ public class BusinessLinksController {
     }
 
 
-public static void f(org.telegram.ui.Business.BusinessLinksController p0, org.telegram.tgnet.tl.TL_account.TL_businessChatLink p1, org.telegram.tgnet.TLObject p2, org.telegram.tgnet.TLRPC.TL_error p3) {
+public static void f(org.telegram.ui.Business.BusinessLinksController p0, TLGen_BusinessChatLink p1, org.telegram.tgnet.TLObject p2, org.telegram.tgnet.TLRPC.TL_error p3) {
         p0.opex_lambda$deleteLinkUndoable$8(p1, p2, p3);
     }
 
 
-    public /* synthetic */ void opex_lambda$deleteLinkUndoable$8(TL_account.TL_businessChatLink tL_businessChatLink, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$deleteLinkUndoable$8(TLGen_BusinessChatLink tL_businessChatLink, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new o(this, tLObject, tL_businessChatLink, (byte) 21));
     }
 
 
-        public /* synthetic */ void opex_lambda$deleteLinkUndoable$9(String str, TL_account.TL_businessChatLink tL_businessChatLink) {
-        TL_account.deleteBusinessChatLink deletebusinesschatlink = new TL_account.deleteBusinessChatLink();
+        public /* synthetic */ void opex_lambda$deleteLinkUndoable$9(String str, TLGen_BusinessChatLink tL_businessChatLink) {
+        TLMethod_account_deleteBusinessChatLink deletebusinesschatlink = new TLMethod_account_deleteBusinessChatLink();
         deletebusinesschatlink.slug = str;
         ConnectionsManager.getInstance(this.currentAccount).sendRequest(deletebusinesschatlink, new wd(this, tL_businessChatLink, (byte) 6));
     }
 
 
-        public /* synthetic */ void opex_lambda$deleteLinkUndoable$7(TLObject tLObject, TL_account.TL_businessChatLink tL_businessChatLink) {
-        if (!(tLObject instanceof TLRPC.TL_boolTrue)) {
+        public /* synthetic */ void opex_lambda$deleteLinkUndoable$7(TLObject tLObject, TLGen_BusinessChatLink tL_businessChatLink) {
+        if (!(TLGen_Bool.boolTrue.is(tLObject))) {
             FileLog.e(new RuntimeException("Unexpected response from server!"));
             return;
         }
@@ -358,19 +358,19 @@ public static void f(org.telegram.ui.Business.BusinessLinksController p0, org.te
     }
 
 
-    public /* synthetic */ void opex_lambda$editLink$12(TL_account.TL_businessChatLink tL_businessChatLink, Runnable runnable, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$editLink$12(TLGen_BusinessChatLink tL_businessChatLink, Runnable runnable, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new l((Object) this, (Object) tLObject, (Object) tL_businessChatLink, (Object) runnable, (byte) 7));
     }
 
 
-public static void m(org.telegram.ui.Business.BusinessLinksController p0, org.telegram.tgnet.TLObject p1, org.telegram.tgnet.tl.TL_account.TL_businessChatLink p2, java.lang.Runnable p3) {
+public static void m(org.telegram.ui.Business.BusinessLinksController p0, org.telegram.tgnet.TLObject p1, TLGen_BusinessChatLink p2, java.lang.Runnable p3) {
         p0.opex_lambda$editLink$11(p1, p2, p3);
     }
 
 
-    public /* synthetic */ void opex_lambda$editLink$11(TLObject tLObject, TL_account.TL_businessChatLink tL_businessChatLink, Runnable runnable) {
-        if (tLObject instanceof TL_account.TL_businessChatLink) {
-            TL_account.TL_businessChatLink tL_businessChatLink2 = (TL_account.TL_businessChatLink) tLObject;
+    public /* synthetic */ void opex_lambda$editLink$11(TLObject tLObject, TLGen_BusinessChatLink tL_businessChatLink, Runnable runnable) {
+        if (tLObject instanceof TLGen_BusinessChatLink) {
+            TLGen_BusinessChatLink tL_businessChatLink2 = (TLGen_BusinessChatLink) tLObject;
             int indexOf = this.links.indexOf(tL_businessChatLink);
             if (indexOf != -1) {
                 this.links.set(indexOf, tL_businessChatLink2);
@@ -409,7 +409,7 @@ public static void b(org.telegram.ui.Business.BusinessLinksController p0, org.te
             if (r0 == 0) goto L33
             org.telegram.tgnet.NativeByteBuffer r0 = r1.byteBufferValue(r6)     // Catch: java.lang.Exception -> La6 java.lang.Throwable -> Lbc
             int r5 = r0.readInt32(r6)     // Catch: java.lang.Exception -> La6 java.lang.Throwable -> Lbc
-            org.telegram.tgnet.tl.TL_account$TL_businessChatLink r0 = org.telegram.tgnet.tl.TL_account.TL_businessChatLink.TLdeserialize(r0, r5, r6)     // Catch: java.lang.Exception -> La6 java.lang.Throwable -> Lbc
+            org.telegram.tgnet.tl.TL_account$TL_businessChatLink r0 = TLGen_BusinessChatLink.TLdeserialize(r0, r5, r6)     // Catch: java.lang.Exception -> La6 java.lang.Throwable -> Lbc
             r2.add(r0)     // Catch: java.lang.Exception -> La6 java.lang.Throwable -> Lbc
             goto L1d
         L33:
@@ -423,7 +423,7 @@ public static void b(org.telegram.ui.Business.BusinessLinksController p0, org.te
             int r8 = r2.size()     // Catch: java.lang.Exception -> La6 java.lang.Throwable -> Lbc
             if (r7 >= r8) goto L8d
             java.lang.Object r8 = r2.get(r7)     // Catch: java.lang.Exception -> La6 java.lang.Throwable -> Lbc
-            org.telegram.tgnet.tl.TL_account$TL_businessChatLink r8 = (org.telegram.tgnet.tl.TL_account.TL_businessChatLink) r8     // Catch: java.lang.Exception -> La6 java.lang.Throwable -> Lbc
+            org.telegram.tgnet.tl.TL_account$TL_businessChatLink r8 = (TLGen_BusinessChatLink) r8     // Catch: java.lang.Exception -> La6 java.lang.Throwable -> Lbc
             java.util.ArrayList<org.telegram.tgnet.TLRPC$MessageEntity> r9 = r8.entities     // Catch: java.lang.Exception -> La6 java.lang.Throwable -> Lbc
             boolean r9 = r9.isEmpty()     // Catch: java.lang.Exception -> La6 java.lang.Throwable -> Lbc
             if (r9 != 0) goto L8a

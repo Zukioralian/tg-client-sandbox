@@ -37,6 +37,7 @@ import androidx.annotation.Keep;
 
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 import org.telegram.ui.Components.AnimatedEmojiDrawable;
 import org.telegram.ui.Components.AnimatedEmojiSpan;
 import org.telegram.ui.Components.AnimatedFileDrawable;
@@ -436,20 +437,20 @@ public class ImageReceiver implements NotificationCenter.NotificationCenterDeleg
             parentObject = object;
         }
         setUseRoundForThumbDrawable(true);
-        avatarShapeKind = object instanceof TLRPC.User || object instanceof TLRPC.Chat || object instanceof TLRPC.ChatInvite ? ia4.a(object) : -1;
+        avatarShapeKind = object instanceof TLGen_User || object instanceof TLGen_Chat || object instanceof TLGen_ChatInvite ? ia4.a(object) : -1;
         BitmapDrawable strippedBitmap = null;
         boolean hasStripped = false;
         ImageLocation videoLocation = null;
         TLRPC.VideoSize vectorImageMarkup = null;
         boolean isPremium = false;
-        if (object instanceof TLRPC.User) {
-            TLRPC.User user = (TLRPC.User) object;
+        if (object instanceof TLGen_User) {
+            TLGen_User user = (TLGen_User) object;
             isPremium = user.premium;
             if (user.photo != null) {
                 strippedBitmap = user.photo.strippedBitmap;
                 hasStripped = user.photo.stripped_thumb != null;
                 if (vectorType == VectorAvatarThumbDrawable.TYPE_STATIC) {
-                    final TLRPC.UserFull userFull = MessagesController.getInstance(currentAccount).getUserFull(user.id);
+                    final TLGen_UserFull userFull = MessagesController.getInstance(currentAccount).getUserFull(user.id);
                     if (userFull != null) {
                         TLRPC.Photo photo = user.photo.personal ? userFull.personal_photo : userFull.profile_photo;
                         if (photo != null) {
@@ -458,7 +459,7 @@ public class ImageReceiver implements NotificationCenter.NotificationCenterDeleg
                     }
                 }
                 if (vectorImageMarkup == null && animationEnabled && MessagesController.getInstance(currentAccount).isPremiumUser(user) && user.photo.has_video && LiteMode.isEnabled(LiteMode.FLAG_AUTOPLAY_VIDEOS)) {
-                    final TLRPC.UserFull userFull = MessagesController.getInstance(currentAccount).getUserFull(user.id);
+                    final TLGen_UserFull userFull = MessagesController.getInstance(currentAccount).getUserFull(user.id);
                     if (userFull == null) {
                         MessagesController.getInstance(currentAccount).loadFullUser(user, currentGuid, false);
                     } else {
@@ -485,8 +486,8 @@ public class ImageReceiver implements NotificationCenter.NotificationCenterDeleg
                     }
                 }
             }
-        } else if (object instanceof TLRPC.Chat) {
-            TLRPC.Chat chat = (TLRPC.Chat) object;
+        } else if (object instanceof TLGen_Chat) {
+            TLGen_Chat chat = (TLGen_Chat) object;
             if (chat.photo != null) {
                 strippedBitmap = chat.photo.strippedBitmap;
                 hasStripped = chat.photo.stripped_thumb != null;
@@ -579,7 +580,7 @@ public class ImageReceiver implements NotificationCenter.NotificationCenterDeleg
 
     public void setImage(ImageLocation mediaLocation, String mediaFilter, ImageLocation imageLocation, String imageFilter, ImageLocation thumbLocation, String thumbFilter, Drawable thumb, long size, String ext, Object parentObject, int cacheType) {
         setAvatarRounding(thumb instanceof AvatarDrawable);
-        avatarShapeKind = parentObject instanceof TLRPC.User || parentObject instanceof TLRPC.Chat || parentObject instanceof TLRPC.ChatInvite ? ia4.a((TLObject) parentObject) : -1;
+        avatarShapeKind = parentObject instanceof TLGen_User || parentObject instanceof TLGen_Chat || parentObject instanceof TLGen_ChatInvite ? ia4.a((TLObject) parentObject) : -1;
         if (allowLoadingOnAttachedOnly && !attachedToWindow) {
             if (setImageBackup == null) {
                 setImageBackup = new SetImageBackup();

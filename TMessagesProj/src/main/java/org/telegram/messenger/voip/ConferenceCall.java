@@ -849,13 +849,13 @@ public class ConferenceCall {
 
 
 
-public static void k(org.telegram.messenger.voip.ConferenceCall p0, org.telegram.tgnet.TLRPC.Updates p1) {
+public static void k(org.telegram.messenger.voip.ConferenceCall p0, TLGen_Updates p1) {
         p0.opex_lambda$processUpdates$4(p1);
     }
 
 
     public /* synthetic */ void opex_lambda$processUpdates$4(TLObject tLObject) {
-        MessagesController.getInstance(this.currentAccount).opex_lambda$processUpdates$396((TLRPC.Updates) tLObject, false);
+        MessagesController.getInstance(this.currentAccount).opex_lambda$processUpdates$396((TLGen_Updates) tLObject, false);
     }
 
 

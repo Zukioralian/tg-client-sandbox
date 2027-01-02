@@ -428,8 +428,8 @@ public class VoIPGroupNotification {
 
 
     public static /* synthetic */ void opex_lambda$decline$3(int i, TLObject tLObject, TLRPC.TL_error tL_error) {
-        if (tLObject instanceof TLRPC.Updates) {
-            MessagesController.getInstance(i).opex_lambda$processUpdates$396((TLRPC.Updates) tLObject, false);
+        if (tLObject instanceof TLGen_Updates) {
+            MessagesController.getInstance(i).opex_lambda$processUpdates$396((TLGen_Updates) tLObject, false);
         }
     }
 

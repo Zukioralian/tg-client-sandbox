@@ -2,7 +2,7 @@ package org.telegram.ui.Opexgram;
 
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tlgen.*;
 import org.telegram.ui.LinkManager;
 import org.telegram.ui.Wallet.GramWalletTonConnect;
 
@@ -25,7 +25,7 @@ public final /* synthetic */ class vv2 implements Utilities.Callback2 {
         LinkManager linkManager = this.b;
         switch (b) {
             case 0:
-                LinkManager.a(linkManager, str, (TL_account.Passkeys) obj, (TLRPC.TL_error) obj2);
+                LinkManager.a(linkManager, str, (TLGen_account_Passkeys) obj, (TLRPC.TL_error) obj2);
                 break;
             default:
                 LinkManager.H(linkManager, str, (GramWalletTonConnect.ConnectRequest) obj, (String) obj2);

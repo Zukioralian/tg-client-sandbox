@@ -3,7 +3,7 @@ package org.telegram.ui.Wallet;
 import android.widget.TextView;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.tlgen.*;
 
 /* loaded from: classes4.dex */
 public final /* synthetic */ class g implements Runnable {
@@ -15,7 +15,7 @@ public final /* synthetic */ class g implements Runnable {
     public final /* synthetic */ Object f;
     public final /* synthetic */ Object h;
 
-    public /* synthetic */ g(GramWalletTonConnect gramWalletTonConnect, String str, byte[] bArr, Utilities.Callback callback, TL_wallet.tonConnectSession tonconnectsession, GramWalletTonConnect.Prepared prepared) {
+    public /* synthetic */ g(GramWalletTonConnect gramWalletTonConnect, String str, byte[] bArr, Utilities.Callback callback, TLGen_TonConnectSession tonconnectsession, GramWalletTonConnect.Prepared prepared) {
         this.a = (byte) 1;
         this.c = gramWalletTonConnect;
         this.d = str;
@@ -39,10 +39,10 @@ public final /* synthetic */ class g implements Runnable {
                 ((GramWalletStaking) obj6).opex_lambda$prepare$8((TLMethod) obj5, (GramWalletStaking.Check) obj4, (GramWalletStaking.ActionOf) obj3, (GramWalletStaking.AmountOf) obj2, (Utilities.Callback) obj);
                 break;
             case 1:
-                ((GramWalletTonConnect) obj6).opex_lambda$disconnectSessionOnUIThread$12((String) obj5, (byte[]) obj4, (Utilities.Callback) obj, (TL_wallet.tonConnectSession) obj3, (GramWalletTonConnect.Prepared) obj2);
+                ((GramWalletTonConnect) obj6).opex_lambda$disconnectSessionOnUIThread$12((String) obj5, (byte[]) obj4, (Utilities.Callback) obj, (TLGen_TonConnectSession) obj3, (GramWalletTonConnect.Prepared) obj2);
                 break;
             case 2:
-                ((GramWalletTonConnect) obj6).opex_lambda$prepareOauthSession$32((String) obj5, (byte[]) obj4, (GramWalletTonConnect.Prepared) obj3, (Utilities.Callback2) obj2, (TL_wallet.tonConnectSession) obj);
+                ((GramWalletTonConnect) obj6).opex_lambda$prepareOauthSession$32((String) obj5, (byte[]) obj4, (GramWalletTonConnect.Prepared) obj3, (Utilities.Callback2) obj2, (TLGen_TonConnectSession) obj);
                 break;
             default:
                 GramWalletWidget.opex_lambda$showTransaction$4((GramWalletWidget.Window) obj6, (int[]) obj5, (TextView) obj4, (Runnable) obj3, (GramWallet) obj2, (GramWalletTonConnect.Transaction) obj);

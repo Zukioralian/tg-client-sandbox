@@ -19,8 +19,7 @@ import org.telegram.messenger.R;
 import org.telegram.messenger.UserObject;
 import org.telegram.messenger.browser.Browser;
 import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.ActionBar.ThemeBind;
 import org.telegram.ui.ChatActivity;
@@ -58,7 +57,7 @@ public class BusinessBotButton extends FrameLayout {
         paused = false;
 
         avatarView = new BackupImageView(context);
-        TLRPC.User user = chatActivity.getMessagesController().getUser(botId);
+        TLGen_User user = chatActivity.getMessagesController().getUser(botId);
         avatarDrawable = new AvatarDrawable();
         avatarDrawable.setInfo(user);
         avatarView.setRoundRadius(dp(16));
@@ -114,7 +113,7 @@ public class BusinessBotButton extends FrameLayout {
                 .putInt("dialog_botflags" + dialogId, flags)
                 .apply();
 
-            TL_account.toggleConnectedBotPaused req = new TL_account.toggleConnectedBotPaused();
+            TLMethod_account_toggleConnectedBotPaused req = new TLMethod_account_toggleConnectedBotPaused();
             req.peer = MessagesController.getInstance(currentAccount).getInputPeer(dialogId);
             req.paused = paused;
             ConnectionsManager.getInstance(currentAccount).sendRequest(req, null);
@@ -139,7 +138,7 @@ public class BusinessBotButton extends FrameLayout {
     private void showBotMenu(ChatActivity chatActivity, Theme.ResourcesProvider resourcesProvider) {
         ItemOptions itemOptions = ItemOptions.makeOptions(chatActivity.getLayoutContainer(), resourcesProvider, menuView);
         itemOptions.add(R.drawable.msg_cancel, LocaleController.getString(R.string.BizBotRemove), true, () -> {
-            TL_account.disablePeerConnectedBot req = new TL_account.disablePeerConnectedBot();
+            TLMethod_account_disablePeerConnectedBot req = new TLMethod_account_disablePeerConnectedBot();
             req.peer = MessagesController.getInstance(currentAccount).getInputPeer(dialogId);
             ConnectionsManager.getInstance(currentAccount).sendRequest(req, null);
 
@@ -187,7 +186,7 @@ public class BusinessBotButton extends FrameLayout {
         this.flags = flags;
         this.paused = (flags & 1) != 0;
 
-        TLRPC.User user = MessagesController.getInstance(currentAccount).getUser(botId);
+        TLGen_User user = MessagesController.getInstance(currentAccount).getUser(botId);
         avatarDrawable.setInfo(user);
         avatarView.setForUserOrChat(user, avatarDrawable);
         titleView.setText(UserObject.getUserName(user));
@@ -211,7 +210,7 @@ public class BusinessBotButton extends FrameLayout {
             this.flags = i & (-2);
         }
         MessagesController.getNotificationsSettings(this.currentAccount).edit().putInt("dialog_botflags" + this.dialogId, this.flags).apply();
-        TL_account.toggleConnectedBotPaused toggleconnectedbotpaused = new TL_account.toggleConnectedBotPaused();
+        TLMethod_account_toggleConnectedBotPaused toggleconnectedbotpaused = new TLMethod_account_toggleConnectedBotPaused();
         toggleconnectedbotpaused.peer = MessagesController.getInstance(this.currentAccount).getInputPeer(this.dialogId);
         toggleconnectedbotpaused.paused = this.paused;
         ConnectionsManager.getInstance(this.currentAccount).sendRequest(toggleconnectedbotpaused, null);

@@ -15,8 +15,7 @@ import org.telegram.messenger.camera.CameraView;
 import org.telegram.messenger.voip.broadcast.BroadcastListenerSession;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_payments;
-import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.Business.BusinessChatbotController;
 import org.telegram.ui.CacheControlActivity;
@@ -58,7 +57,7 @@ public final /* synthetic */ class v20 implements Runnable {
                 BotWebViewSheet.H((BotWebViewSheet) obj2, (Runnable) obj);
                 break;
             case 1:
-                BotWebViewSheet.z((BotWebViewSheet) obj2, (TLRPC.UserFull) obj);
+                BotWebViewSheet.z((BotWebViewSheet) obj2, (TLGen_UserFull) obj);
                 break;
             case 2:
                 BotWebViewSheet.F((BotWebViewSheet) obj2, (TLRPC.TL_error) obj);
@@ -122,22 +121,22 @@ public final /* synthetic */ class v20 implements Runnable {
                 ((ChangeUsernameActivity) obj2).opex_lambda$checkUserName$5((String) obj);
                 break;
             case 22:
-                ((ChannelAdminLogActivity) obj2).opex_lambda$processSelectedOption$19((TLRPC.User) obj);
+                ((ChannelAdminLogActivity) obj2).opex_lambda$processSelectedOption$19((TLGen_User) obj);
                 break;
             case 23:
                 ((ChannelAdminLogActivity) obj2).opex_lambda$processSelectedOption$17((TLObject) obj);
                 break;
             case 24:
-                ChannelAffiliateProgramsFragment.R((ChannelAffiliateProgramsFragment) obj2, (TL_payments.connectedBotStarRef) obj);
+                ChannelAffiliateProgramsFragment.R((ChannelAffiliateProgramsFragment) obj2, (TLGen_ConnectedBotStarRef) obj);
                 break;
             case 25:
-                ChannelAffiliateProgramsFragment.V((ChannelAffiliateProgramsFragment) obj2, (TLRPC.User) obj);
+                ChannelAffiliateProgramsFragment.V((ChannelAffiliateProgramsFragment) obj2, (TLGen_User) obj);
                 break;
             case 26:
-                ((ChannelBoostLayout) obj2).opex_lambda$loadStatistic$1((TL_stories.TL_premium_boostsStatus) obj);
+                ((ChannelBoostLayout) obj2).opex_lambda$loadStatistic$1((TLGen_premium_BoostsStatus) obj);
                 break;
             case 27:
-                ((ChannelColorActivity) obj2).opex_lambda$showLimit$12((TLRPC.Chat) obj);
+                ((ChannelColorActivity) obj2).opex_lambda$showLimit$12((TLGen_Chat) obj);
                 break;
             case 28:
                 ((ChannelCreateActivity) obj2).opex_lambda$new$0((TLRPC.TL_error) obj);

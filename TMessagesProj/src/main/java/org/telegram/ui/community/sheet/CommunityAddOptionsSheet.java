@@ -116,11 +116,11 @@ public class CommunityAddOptionsSheet extends BottomSheetWithRecyclerListView {
         adapter.update(false);
     }
 
-    public static void o0(CommunityAddOptionsSheet owner, Utilities.Callback<Boolean> callback, TLRPC.Chat community, View view) {
+    public static void o0(CommunityAddOptionsSheet owner, Utilities.Callback<Boolean> callback, TLGen_Chat community, View view) {
         owner.applySelection(callback, community);
     }
 
-    private void applySelection(Utilities.Callback<Boolean> callback, TLRPC.Chat community) {
+    private void applySelection(Utilities.Callback<Boolean> callback, TLGen_Chat community) {
         apply(callback, isHidden, community != null && !ChatObject.canAddChatToCommunity(community));
     }
 

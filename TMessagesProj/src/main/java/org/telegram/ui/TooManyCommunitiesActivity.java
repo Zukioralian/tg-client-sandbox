@@ -379,11 +379,11 @@ public class TooManyCommunitiesActivity extends BaseFragment {
         }));
     }
 
-    public static void f(TooManyCommunitiesActivity owner, ArrayList<String> signatures, TLRPC.TL_messages_inactiveChats chats) {
+    public static void f(TooManyCommunitiesActivity owner, ArrayList<String> signatures, TLGen_messages_InactiveChats chats) {
         owner.onInactiveChannelsLoaded(signatures, chats);
     }
 
-    private void onInactiveChannelsLoaded(ArrayList<String> signatures, TLRPC.TL_messages_inactiveChats chats) {
+    private void onInactiveChannelsLoaded(ArrayList<String> signatures, TLGen_messages_InactiveChats chats) {
         inactiveChatsSignatures.clear();
         inactiveChats.clear();
         inactiveChatsSignatures.addAll(signatures);
@@ -785,10 +785,10 @@ public class TooManyCommunitiesActivity extends BaseFragment {
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void opex_lambda$loadInactiveChannels$5(TLObject tLObject, TLRPC.TL_error tL_error) {
         if (tL_error == null) {
-            TLRPC.TL_messages_inactiveChats tL_messages_inactiveChats = (TLRPC.TL_messages_inactiveChats) tLObject;
+            TLGen_messages_InactiveChats tL_messages_inactiveChats = (TLGen_messages_InactiveChats) tLObject;
             ArrayList arrayList = new ArrayList();
             for (int i = 0; i < tL_messages_inactiveChats.chats.size(); i++) {
-                TLRPC.Chat chat = (TLRPC.Chat) tL_messages_inactiveChats.chats.get(i);
+                TLGen_Chat chat = (TLGen_Chat) tL_messages_inactiveChats.chats.get(i);
                 int currentTime = (getConnectionsManager().getCurrentTime() - ((Integer) tL_messages_inactiveChats.dates.get(i)).intValue()) / 86400;
                 String formatPluralString = currentTime < 30 ? LocaleController.formatPluralString("Days", currentTime, new Object[0]) : currentTime < 365 ? LocaleController.formatPluralString("Months", currentTime / 30, new Object[0]) : LocaleController.formatPluralString("Years", currentTime / 365, new Object[0]);
                 if (ChatObject.isMegagroup(chat)) {

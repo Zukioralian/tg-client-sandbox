@@ -160,18 +160,18 @@ public final class AiTonesController {
     }
 
 
-public static void a(org.telegram.messenger.AiTonesController p0, org.telegram.tgnet.tl.TL_aicompose.Tones p1, org.telegram.tgnet.TLRPC.TL_error p2) {
+public static void a(org.telegram.messenger.AiTonesController p0, TLGen_aicompose_Tones p1, org.telegram.tgnet.TLRPC.TL_error p2) {
         p0.opex_lambda$request$0(p1, p2);
     }
 
 
-    public /* synthetic */ void opex_lambda$request$0(TL_aicompose.Tones tones, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$request$0(TLGen_aicompose_Tones tones, TLRPC.TL_error tL_error) {
         this.requestId = -1;
         this.requestedTime = System.currentTimeMillis();
-        if (tones instanceof TL_aicompose.TL_tones) {
+        if (tones instanceof TLGen_aicompose_Tones_tones) {
             MessagesController.getInstance(this.currentAccount).putUsers(tones.users, false);
             this.tones.clear();
-            TL_aicompose.TL_tones tL_tones = (TL_aicompose.TL_tones) tones;
+            TLGen_aicompose_Tones_tones tL_tones = (TLGen_aicompose_Tones_tones) tones;
             this.tones.addAll(tL_tones.tones);
             this.hash = tL_tones.hash;
             save();

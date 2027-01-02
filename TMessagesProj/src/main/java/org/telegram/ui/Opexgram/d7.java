@@ -14,6 +14,7 @@ import org.telegram.messenger.MessagesStorage;
 import org.telegram.messenger.Utilities;
 import org.telegram.messenger.camera.CameraController;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.Business.BusinessLinksController;
@@ -117,16 +118,16 @@ public final /* synthetic */ class d7 implements Runnable {
                 MediaDataController.p0((MediaDataController) this.c, this.b, (ArrayList) this.d);
                 return;
             case 22:
-                ((MessagesController) this.c).opex_lambda$processDialogsUpdate$243(this.b, (TLRPC.messages_Dialogs) this.d);
+                ((MessagesController) this.c).opex_lambda$processDialogsUpdate$243(this.b, (TLGen_messages_Dialogs) this.d);
                 return;
             case 23:
                 ((MessagesController) this.c).opex_lambda$updateEmojiStatus$36(this.b, (Runnable) this.d);
                 return;
             case Maneuver.TYPE_OFF_RAMP_NORMAL_RIGHT /* 24 */:
-                ((MessagesStorage) this.c).opex_lambda$updateUserInfo$151((TLRPC.UserFull) this.d, this.b);
+                ((MessagesStorage) this.c).opex_lambda$updateUserInfo$151((TLGen_UserFull) this.d, this.b);
                 return;
             case Maneuver.TYPE_FORK_LEFT /* 25 */:
-                ((MessagesStorage) this.c).opex_lambda$updateChatInfo$155((TLRPC.ChatFull) this.d, this.b);
+                ((MessagesStorage) this.c).opex_lambda$updateChatInfo$155((TLGen_ChatFull) this.d, this.b);
                 return;
             case Maneuver.TYPE_FORK_RIGHT /* 26 */:
                 ((MessagesStorage) this.c).opex_lambda$putCachedPhoneBook$170((HashMap) this.d, this.b);

@@ -415,22 +415,22 @@ public static void m(org.telegram.ui.NewsHiddenChannelsActivity p0, java.lang.St
         this.requestId = 0;
         this.loading = false;
         if (TextUtils.equals(str, TextUtils.isEmpty(this.query) ? null : this.query)) {
-            if (!(tLObject instanceof TL_feed.HiddenChannels)) {
+            if (!(tLObject instanceof TLGen_feed_HiddenChannels)) {
                 this.endReached = true;
                 return;
             }
-            TL_feed.HiddenChannels hiddenChannels = (TL_feed.HiddenChannels) tLObject;
+            TLGen_feed_HiddenChannels hiddenChannels = (TLGen_feed_HiddenChannels) tLObject;
             getMessagesController().putUsers(hiddenChannels.users, false);
             getMessagesController().putChats(hiddenChannels.chats, false);
             if (z) {
                 this.hidden.clear();
             }
-            ArrayList<TL_feed.HiddenChannel> arrayList = hiddenChannels.items;
+            ArrayList<TLGen_feed_HiddenChannel> arrayList = hiddenChannels.items;
             int size = arrayList.size();
             while (i < size) {
-                TL_feed.HiddenChannel hiddenChannel = arrayList.get(i);
+                TLGen_feed_HiddenChannel hiddenChannel = arrayList.get(i);
                 i++;
-                TLRPC.Peer peer = hiddenChannel.peer;
+                TLGen_Peer peer = hiddenChannel.peer;
                 long j = peer == null ? 0L : -DialogObject.getPeerDialogId(peer);
                 if (j > 0 && !this.hidden.contains(Long.valueOf(j))) {
                     this.hidden.add(Long.valueOf(j));

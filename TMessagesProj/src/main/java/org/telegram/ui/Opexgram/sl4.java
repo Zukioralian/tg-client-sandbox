@@ -4,6 +4,7 @@ import android.graphics.Canvas;
 import android.view.View;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 import org.telegram.ui.Components.AnimatedEmojiDrawable;
 
 public final class sl4 extends View {
@@ -27,7 +28,7 @@ public final class sl4 extends View {
             if (il4.c(str)) {
                 document = AnimatedEmojiDrawable.findDocument(i, il4.b(str));
             } else {
-                TLRPC.TL_availableReaction a = il4.a(i, str);
+                TLGen_AvailableReaction a = il4.a(i, str);
                 document = a == null ? null : a.static_icon;
             }
             swapAnimatedEmojiDrawable.set(document, false);

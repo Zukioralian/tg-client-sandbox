@@ -1537,7 +1537,7 @@ public static void h(org.telegram.ui.ContactsActivity p0, int p1, android.view.V
                 showOrUpdateActionMode(profileSearchCell);
                 return;
             }
-            if (!(item instanceof TLRPC.User)) {
+            if (!(item instanceof TLGen_User)) {
                 if (!(item instanceof String)) {
                     if (item instanceof ContactsController.Contact) {
                         ContactsController.Contact contact = (ContactsController.Contact) item;
@@ -1559,9 +1559,9 @@ public static void h(org.telegram.ui.ContactsActivity p0, int p1, android.view.V
                 newContactBottomSheet.show();
                 return;
             }
-            TLRPC.User user = (TLRPC.User) item;
+            TLGen_User user = (TLGen_User) item;
             if (this.searchListViewAdapter.isGlobalSearch(i2)) {
-                ArrayList<TLRPC.User> arrayList = new ArrayList<>();
+                ArrayList<TLGen_User> arrayList = new ArrayList<>();
                 arrayList.add(user);
                 getMessagesController().putUsers(arrayList, false);
                 MessagesStorage.getInstance(this.currentAccount).putUsersAndChats(arrayList, null, false, true);
@@ -1616,7 +1616,7 @@ public static void h(org.telegram.ui.ContactsActivity p0, int p1, android.view.V
         }
         if ((this.onlyUsers && i == 0) || sectionForPosition != 0) {
             Object item2 = this.listViewAdapter.getItem(this.listViewAdapter.getSectionForPosition(i2), this.listViewAdapter.getPositionInSectionForPosition(i2));
-            if (!(item2 instanceof TLRPC.User)) {
+            if (!(item2 instanceof TLGen_User)) {
                 if (item2 instanceof ContactsController.Contact) {
                     ContactsController.Contact contact2 = (ContactsController.Contact) item2;
                     String str2 = !contact2.phones.isEmpty() ? contact2.phones.get(0) : null;
@@ -1633,7 +1633,7 @@ public static void h(org.telegram.ui.ContactsActivity p0, int p1, android.view.V
                 }
                 return;
             }
-            TLRPC.User user2 = (TLRPC.User) item2;
+            TLGen_User user2 = (TLGen_User) item2;
             if (this.returnAsResult) {
                 if (this.ignoreUsers == null || this.ignoreUsers.indexOfKey(user2.id) < 0) {
                     didSelectResult(user2, true, null);
@@ -1709,12 +1709,12 @@ public static void h(org.telegram.ui.ContactsActivity p0, int p1, android.view.V
     }
 
 
-public static void l(org.telegram.ui.ContactsActivity p0, org.telegram.tgnet.TLRPC.User p1, org.telegram.ui.Components.EditTextBoldCursor p2, org.telegram.ui.ActionBar.AlertDialog p3, int p4) {
+public static void l(org.telegram.ui.ContactsActivity p0, TLGen_User p1, org.telegram.ui.Components.EditTextBoldCursor p2, org.telegram.ui.ActionBar.AlertDialog p3, int p4) {
         p0.opex_lambda$didSelectResult$9(p1, p2, p3, p4);
     }
 
 
-public static void m(org.telegram.ui.ContactsActivity p0, org.telegram.tgnet.TLRPC.User p1, java.lang.String p2, org.telegram.ui.ActionBar.AlertDialog p3, int p4) {
+public static void m(org.telegram.ui.ContactsActivity p0, TLGen_User p1, java.lang.String p2, org.telegram.ui.ActionBar.AlertDialog p3, int p4) {
         p0.opex_lambda$didSelectResult$8(p1, p2, p3, p4);
     }
 
@@ -1733,12 +1733,12 @@ public static void j(org.telegram.ui.ContactsActivity p0, java.lang.String p1, o
     }
 
 
-    public /* synthetic */ void opex_lambda$didSelectResult$9(TLRPC.User user, EditText editText, AlertDialog alertDialog, int i) {
+    public /* synthetic */ void opex_lambda$didSelectResult$9(TLGen_User user, EditText editText, AlertDialog alertDialog, int i) {
         didSelectResult(user, false, editText != null ? editText.getText().toString() : "0");
     }
 
 
-    public /* synthetic */ void opex_lambda$didSelectResult$8(TLRPC.User user, String str, AlertDialog alertDialog, int i) {
+    public /* synthetic */ void opex_lambda$didSelectResult$8(TLGen_User user, String str, AlertDialog alertDialog, int i) {
         ContactsActivityDelegate contactsActivityDelegate = this.delegate;
         if (contactsActivityDelegate != null) {
             contactsActivityDelegate.didSelectContact(user, str, this);

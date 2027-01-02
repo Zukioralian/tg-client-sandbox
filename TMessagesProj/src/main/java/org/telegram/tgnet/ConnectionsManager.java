@@ -108,6 +108,7 @@ import org.scilab.forge.jlatexmath.TeXSymbolParser;
 import org.telegram.messenger.AppGlobalConfig;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 import org.telegram.ui.Opexgram.cd4;
 import org.telegram.ui.Opexgram.xz0;
 public class ConnectionsManager extends BaseController {
@@ -393,11 +394,11 @@ public class ConnectionsManager extends BaseController {
     }
 
 
-    public int sendRequestTypedAndProcessUpdates(TLMethod<TLRPC.Updates> method, Executor executor, Utilities.Callback2<TLRPC.Updates, TLRPC.TL_error> completionBlock) {
+    public int sendRequestTypedAndProcessUpdates(TLMethod<TLGen_Updates> method, Executor executor, Utilities.Callback2<TLGen_Updates, TLRPC.TL_error> completionBlock) {
         return sendRequestTypedAndProcessUpdates(method, executor, completionBlock, DEFAULT_DATACENTER_ID, 0);
     }
 
-    public int sendRequestTypedAndProcessUpdates(TLMethod<TLRPC.Updates> method, Executor executor, Utilities.Callback2<TLRPC.Updates, TLRPC.TL_error> completionBlock, int dcId, int requestFlags) {
+    public int sendRequestTypedAndProcessUpdates(TLMethod<TLGen_Updates> method, Executor executor, Utilities.Callback2<TLGen_Updates, TLRPC.TL_error> completionBlock, int dcId, int requestFlags) {
         return sendRequestTyped(method, null, (result, err) -> z(this, executor, completionBlock, result, err), dcId, requestFlags);
     }
 
@@ -510,9 +511,9 @@ public class ConnectionsManager extends BaseController {
                             onComplete.run(finalResponse, finalError);
                         } else if (onCompleteTimestamp != null) {
                             onCompleteTimestamp.run(finalResponse, finalError, timestamp);
-                        } else if (finalResponse instanceof TLRPC.Updates) {
+                        } else if (finalResponse instanceof TLGen_Updates) {
                             KeepAliveJob.finishJob();
-                            AccountInstance.getInstance(currentAccount).getMessagesController().processUpdates((TLRPC.Updates) finalResponse, false);
+                            AccountInstance.getInstance(currentAccount).getMessagesController().processUpdates((TLGen_Updates) finalResponse, false);
                         }
                         if (finalResponse != null) {
                             finalResponse.freeResources();
@@ -525,12 +526,12 @@ public class ConnectionsManager extends BaseController {
             int downloadSize = 0;
             // Only FileLoadOperation opts in. Live call segments retain their existing scheduling.
             if ((flags & RequestFlagDownloadByteBudget) != 0 && (connectionType & 0xffff) == ConnectionTypeDownload) {
-                if (object instanceof TLRPC.TL_upload_getFile) {
-                    downloadSize = ((TLRPC.TL_upload_getFile) object).limit;
-                } else if (object instanceof TLRPC.TL_upload_getWebFile) {
-                    downloadSize = ((TLRPC.TL_upload_getWebFile) object).limit;
-                } else if (object instanceof TLRPC.TL_upload_getCdnFile) {
-                    downloadSize = ((TLRPC.TL_upload_getCdnFile) object).limit;
+                if (object instanceof TLMethod_upload_getFile) {
+                    downloadSize = ((TLMethod_upload_getFile) object).limit;
+                } else if (object instanceof TLMethod_upload_getWebFile) {
+                    downloadSize = ((TLMethod_upload_getWebFile) object).limit;
+                } else if (object instanceof TLMethod_upload_getCdnFile) {
+                    downloadSize = ((TLMethod_upload_getCdnFile) object).limit;
                 }
             }
             native_sendRequest(currentAccount, buffer.address, flags, datacenterId, connectionType, immediate, requestToken, downloadSize);
@@ -866,14 +867,14 @@ public class ConnectionsManager extends BaseController {
             buff.setDataSourceType(TLDataSourceType.NETWORK);
             buff.reused = true;
             int constructor = buff.readInt32(true);
-            final TLRPC.Updates message = TLRPC.Updates.TLdeserialize(buff, constructor, true);
+            final TLGen_Updates message = TLGen_Updates.TLdeserialize(buff, constructor, true);
             FileLog.dumpUnparsedMessage(message, messageId, currentAccount);
             if (message != null) {
                 if (BuildVars.LOGS_ENABLED) {
                     FileLog.d("java received " + message);
                 }
                 KeepAliveJob.finishJob();
-                Utilities.stageQueue.postRunnable(() -> AccountInstance.getInstance(currentAccount).getMessagesController().processUpdates((TLRPC.Updates) message, false));
+                Utilities.stageQueue.postRunnable(() -> AccountInstance.getInstance(currentAccount).getMessagesController().processUpdates((TLGen_Updates) message, false));
             } else {
                 if (BuildVars.LOGS_ENABLED) {
                     FileLog.d(String.format("java received unknown constructor 0x%x", constructor));
@@ -1002,7 +1003,7 @@ public class ConnectionsManager extends BaseController {
         try {
             NativeByteBuffer buff = NativeByteBuffer.wrap(address);
             buff.reused = true;
-            final TLRPC.TL_config message = TLRPC.TL_config.TLdeserialize(buff, buff.readInt32(true), true);
+            final TLGen_Config message = TLGen_Config.TLdeserialize(buff, buff.readInt32(true), true);
             if (message != null) {
                 Utilities.stageQueue.postRunnable(() -> AccountInstance.getInstance(currentAccount).getMessagesController().updateConfig(message));
             }
@@ -1720,7 +1721,7 @@ public static void g(java.util.concurrent.Executor p0, org.telegram.messenger.Ut
     }
 
 
-        public static /* synthetic */ void opex_lambda$onUpdateConfig$22(int i, TLRPC.TL_config tL_config) {
+        public static /* synthetic */ void opex_lambda$onUpdateConfig$22(int i, TLGen_Config tL_config) {
         AccountInstance.getInstance(i).getMessagesController().updateConfig(tL_config);
     }
 
@@ -1761,9 +1762,9 @@ public static void s(org.telegram.tgnet.ConnectionsManager p0, java.lang.Runnabl
             requestDelegate.run(tLObject, tL_error);
         } else if (requestDelegateTimestamp != null) {
             requestDelegateTimestamp.run(tLObject, tL_error, j);
-        } else if (tLObject instanceof TLRPC.Updates) {
+        } else if (tLObject instanceof TLGen_Updates) {
             KeepAliveJob.finishJob();
-            AccountInstance.getInstance(this.currentAccount).getMessagesController().opex_lambda$processUpdates$396((TLRPC.Updates) tLObject, false);
+            AccountInstance.getInstance(this.currentAccount).getMessagesController().opex_lambda$processUpdates$396((TLGen_Updates) tLObject, false);
         }
         if (tLObject != null) {
             tLObject.freeResources();
@@ -1771,7 +1772,7 @@ public static void s(org.telegram.tgnet.ConnectionsManager p0, java.lang.Runnabl
     }
 
 
-public static void z(ConnectionsManager manager, Executor executor, Utilities.Callback2<TLRPC.Updates, TLRPC.TL_error> completionBlock, TLRPC.Updates result, TLRPC.TL_error err) {
+public static void z(ConnectionsManager manager, Executor executor, Utilities.Callback2<TLGen_Updates, TLRPC.TL_error> completionBlock, TLGen_Updates result, TLRPC.TL_error err) {
     if (result != null) {
         manager.getMessagesController().processUpdates(result, false);
     }

@@ -432,7 +432,7 @@ public class BotVerifySheet {
 
         public static /* synthetic */ void opex_lambda$openRemoveVerify$6(boolean[] zArr, TLObject tLObject, Utilities.Callback callback) {
         zArr[0] = false;
-        if (tLObject instanceof TLRPC.TL_boolTrue) {
+        if (TLGen_Bool.boolTrue.is(tLObject)) {
             callback.run(Boolean.TRUE);
         }
     }
@@ -450,7 +450,7 @@ public static void b(org.telegram.ui.Stories.recorder.ButtonWithCounterView p0, 
 
     public static /* synthetic */ void opex_lambda$openSheet$3(ButtonWithCounterView buttonWithCounterView, TLObject tLObject, BottomSheet bottomSheet, Utilities.Callback callback) {
         buttonWithCounterView.setLoading(false);
-        if (tLObject instanceof TLRPC.TL_boolTrue) {
+        if (TLGen_Bool.boolTrue.is(tLObject)) {
             bottomSheet.opex_lambda$new$0();
             callback.run(Boolean.FALSE);
         }
@@ -500,10 +500,10 @@ public static boolean d(org.telegram.ui.DialogsActivity p0, int p1, long p2, org
         }
         if (j >= 0) {
             chat = MessagesController.getInstance(i).getUser(Long.valueOf(j));
-            str = UserObject.getForcedFirstName((TLRPC.User) chat);
+            str = UserObject.getForcedFirstName((TLGen_User) chat);
         } else {
             chat = MessagesController.getInstance(i).getChat(Long.valueOf(-j));
-            str = chat == null ? "" : ((TLRPC.Chat) chat).title;
+            str = chat == null ? "" : ((TLGen_Chat) chat).title;
         }
         BulletinFactory.of(safeLastFragment).createUsersBulletin(chat, AndroidUtilities.replaceTags(LocaleController.formatString(bool.booleanValue() ? R.string.BotSentRevokeVerifyRequest : R.string.BotSentVerifyRequest, new Object[]{str}))).show(false);
     }

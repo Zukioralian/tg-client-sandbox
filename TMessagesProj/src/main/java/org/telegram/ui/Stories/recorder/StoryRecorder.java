@@ -8140,7 +8140,7 @@ public static void e0(org.telegram.ui.Stories.recorder.StoryRecorder p0, android
     }
 
 
-    public /* synthetic */ void opex_lambda$startLive$53(TLRPC.InputPeer inputPeer) {
+    public /* synthetic */ void opex_lambda$startLive$53(TLGen_InputPeer inputPeer) {
         SelectPeerView selectPeerView = this.livePeerView;
         this.livePeer = inputPeer;
         selectPeerView.set(inputPeer);
@@ -8505,11 +8505,11 @@ public static void e0(org.telegram.ui.Stories.recorder.StoryRecorder p0, android
     }
 
 
-    public /* synthetic */ void opex_lambda$processDone$45(TLRPC.InputPeer inputPeer) {
+    public /* synthetic */ void opex_lambda$processDone$45(TLGen_InputPeer inputPeer) {
         StoryEntry storyEntry = this.outputEntry;
         if (storyEntry != null) {
             if (inputPeer == null) {
-                inputPeer = new TLRPC.TL_inputPeerSelf();
+                inputPeer = new TLGen_InputPeer_inputPeerSelf();
             }
             storyEntry.peer = inputPeer;
             ArrayList<StoryEntry> arrayList = this.entries;
@@ -8526,7 +8526,7 @@ public static void e0(org.telegram.ui.Stories.recorder.StoryRecorder p0, android
     }
 
 
-    public /* synthetic */ void opex_lambda$initViews$16(TLRPC.InputPeer inputPeer) {
+    public /* synthetic */ void opex_lambda$initViews$16(TLGen_InputPeer inputPeer) {
         SelectPeerView selectPeerView = this.livePeerView;
         this.livePeer = inputPeer;
         selectPeerView.set(inputPeer);

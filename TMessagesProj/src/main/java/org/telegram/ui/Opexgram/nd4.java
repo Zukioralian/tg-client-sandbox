@@ -1,6 +1,6 @@
 package org.telegram.ui.Opexgram;
-import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.AlertDialog;
 
 public final /* synthetic */ class nd4 implements AlertDialog.OnButtonClickListener {
@@ -23,7 +23,7 @@ public final /* synthetic */ class nd4 implements AlertDialog.OnButtonClickListe
         od4 od4Var = this.b;
         switch (b) {
             case 0:
-                TLRPC.InputUser inputUser = od4Var.getMessagesController().getInputUser(j);
+                TLGen_InputUser inputUser = od4Var.getMessagesController().getInputUser(j);
                 if (inputUser != null) {
                     ac4 ac4Var = new ac4();
                     ac4Var.a = inputUser;
@@ -33,7 +33,7 @@ public final /* synthetic */ class nd4 implements AlertDialog.OnButtonClickListe
                 }
                 break;
             default:
-                TLRPC.InputUser inputUser2 = od4Var.getMessagesController().getInputUser(j);
+                TLGen_InputUser inputUser2 = od4Var.getMessagesController().getInputUser(j);
                 if (inputUser2 != null) {
                     bc4 bc4Var = new bc4();
                     bc4Var.a = inputUser2;

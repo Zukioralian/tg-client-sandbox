@@ -9,9 +9,8 @@ import org.telegram.messenger.ChannelBoostsController;
 import org.telegram.messenger.PushListenerController;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
 import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.Adapters.MentionsAdapter;
@@ -74,7 +73,7 @@ public final /* synthetic */ class k72 implements Utilities.Callback {
                 ((GramWalletTonConnect) obj3).onPendingLoadFailed((Utilities.Callback2) obj2, (String) obj);
                 break;
             case 5:
-                ((LinkManager) obj3).onManagedBotCreated((TLRPC.User[]) obj2, (TLRPC.User) obj);
+                ((LinkManager) obj3).onManagedBotCreated((TLGen_User[]) obj2, (TLGen_User) obj);
                 break;
             case 6:
                 LiveStoryPipContent.releaseFloatingVideoOutput((PipEglRenderer) obj3, (LiveStreamPipOutput) obj2, (SurfaceTexture) obj);
@@ -89,7 +88,7 @@ public final /* synthetic */ class k72 implements Utilities.Callback {
                 ((MultiContactsSelectorBottomSheet) obj3).onAdditionalContactsLoaded((HashSet) obj2, (List) obj);
                 break;
             case 10:
-                ((NewContactBottomSheet) obj3).onPhoneUserResolved((String) obj2, (TLRPC.User) obj);
+                ((NewContactBottomSheet) obj3).onPhoneUserResolved((String) obj2, (TLGen_User) obj);
                 break;
             case 11:
                 OAuthSheet.onMatchCodeStickersLoaded((ArrayList) obj3, (BackupImageView[]) obj2, (TLRPC.TL_messages_stickerSet) obj);
@@ -128,13 +127,13 @@ public final /* synthetic */ class k72 implements Utilities.Callback {
                 ((PaintView) obj3).onStoryLinkPreviewSelected((LinkView) obj2, (LinkPreview.WebPagePreview) obj);
                 break;
             case 22:
-                ((PeerStoriesView) obj3).onStoryBoostEligibilityLoaded((TL_stories.TL_premium_boostsStatus) obj2, (ChannelBoostsController.CanApplyBoost) obj);
+                ((PeerStoriesView) obj3).onStoryBoostEligibilityLoaded((TLGen_premium_BoostsStatus) obj2, (ChannelBoostsController.CanApplyBoost) obj);
                 break;
             case 23:
                 ((PollItemMenu) obj3).openPollAnswerProfile((BaseFragment) obj2, (Long) obj);
                 break;
             case 24:
-                ((ProfileActivity) obj3).updateProfileBirthday((TLRPC.UserFull) obj2, (TL_account.TL_birthday) obj);
+                ((ProfileActivity) obj3).updateProfileBirthday((TLGen_UserFull) obj2, (TLGen_Birthday) obj);
                 break;
             case 25:
                 ((ProfileActivity) obj3).onStoryRecorderAllowed((AlertDialog) obj2, (Boolean) obj);
@@ -143,7 +142,7 @@ public final /* synthetic */ class k72 implements Utilities.Callback {
                 ((ProfileBirthdayEffect.BirthdayEffectFetcher) obj3).onInteractionStickerSetLoaded((String) obj2, (TLRPC.TL_messages_stickerSet) obj);
                 break;
             case 27:
-                ((ProfileGiftsContainer) obj3).renameGiftCollection((TL_stars.TL_starGiftCollection) obj2, (String) obj);
+                ((ProfileGiftsContainer) obj3).renameGiftCollection((TLGen_StarGiftCollection) obj2, (String) obj);
                 break;
             case 28:
                 i75 i75Var = (i75) obj3;

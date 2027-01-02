@@ -10,8 +10,7 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tgnet.tl.TL_ephemeral;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.Components.blur3.drawable.color.BlurredBackgroundProviderBuilder;
@@ -112,15 +111,15 @@ public final /* synthetic */ class gk3 implements m01, ok3, NativeLifecycleLock.
     public final TLObject deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
         switch (this.a) {
             case 11:
-                return TLRPC.Peer.TLdeserialize(inputSerializedData, i, z);
+                return TLGen_Peer.TLdeserialize(inputSerializedData, i, z);
             case 12:
-                return TL_account.WebBrowserSettings.TLdeserialize(inputSerializedData, i, z);
+                return TLGen_account_WebBrowserSettings.TLdeserialize(inputSerializedData, i, z);
             case 13:
                 return TLRPC.MessageEntity.TLdeserialize(inputSerializedData, i, z);
             case Maneuver.TYPE_ON_RAMP_SLIGHT_RIGHT /* 14 */:
-                return TL_ephemeral.EphemeralMessage.TLdeserialize(inputSerializedData, i, z);
+                return TLGen_EphemeralMessage.TLdeserialize(inputSerializedData, i, z);
             default:
-                return TLRPC.BotCommand.TLdeserialize(inputSerializedData, i, z);
+                return TLGen_BotCommand.TLdeserialize(inputSerializedData, i, z);
         }
     }
 

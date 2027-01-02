@@ -114,8 +114,8 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.SerializedData;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_bots;
 import org.telegram.tgnet.tl.TL_keyboard;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.ActionBar;
 import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.ActionBar.ActionBarMenuSubItem;
@@ -259,7 +259,7 @@ public abstract class BotWebViewContainer extends FrameLayout implements Notific
     private boolean isSettingsButtonVisible;
 
     private boolean hasUserPermissions;
-    private TLRPC.User botUser;
+    private TLGen_User botUser;
     private Runnable onPermissionsRequestResultCallback;
 
     private Activity parentActivity;
@@ -737,7 +737,7 @@ public abstract class BotWebViewContainer extends FrameLayout implements Notific
         return hasUserPermissions;
     }
 
-    public void setBotUser(TLRPC.User botUser) {
+    public void setBotUser(TLGen_User botUser) {
         this.botUser = botUser;
     }
 
@@ -981,8 +981,8 @@ public abstract class BotWebViewContainer extends FrameLayout implements Notific
     }
 
     public void loadFlickerAndSettingsItem(int currentAccount, long botId, ActionBarMenuSubItem settingsItem) {
-        final TLRPC.User user = MessagesController.getInstance(currentAccount).getUser(botId);
-        final TLRPC.UserFull userFull = MessagesController.getInstance(currentAccount).getUserFull(botId);
+        final TLGen_User user = MessagesController.getInstance(currentAccount).getUser(botId);
+        final TLGen_UserFull userFull = MessagesController.getInstance(currentAccount).getUserFull(botId);
         String username = UserObject.getPublicUsername(user);
         if (username != null && Objects.equals(username, DURGER_KING_USERNAME)) {
             flickerView.setVisibility(VISIBLE);
@@ -992,8 +992,8 @@ public abstract class BotWebViewContainer extends FrameLayout implements Notific
             return;
         }
 
-        TLRPC.TL_attachMenuBot cachedBot = null;
-        for (TLRPC.TL_attachMenuBot bot : MediaDataController.getInstance(currentAccount).getAttachMenuBots().bots) {
+        TLGen_AttachMenuBot_attachMenuBot cachedBot = null;
+        for (TLGen_AttachMenuBot_attachMenuBot bot : MediaDataController.getInstance(currentAccount).getAttachMenuBots().bots) {
             if (bot.bot_id == botId) {
                 cachedBot = bot;
                 break;
@@ -1002,7 +1002,7 @@ public abstract class BotWebViewContainer extends FrameLayout implements Notific
 
         if (cachedBot != null) {
             boolean center = false;
-            TLRPC.TL_attachMenuBotIcon botIcon = MediaDataController.getPlaceholderStaticAttachMenuBotIcon(cachedBot);
+            TLGen_AttachMenuBotIcon botIcon = MediaDataController.getPlaceholderStaticAttachMenuBotIcon(cachedBot);
             if (botIcon == null) {
                 botIcon = MediaDataController.getStaticAttachMenuBotIcon(cachedBot);
                 center = true;
@@ -1445,7 +1445,7 @@ public abstract class BotWebViewContainer extends FrameLayout implements Notific
                     notifyEvent("oauth_supported", obj("version", 1));
 
                     if (!TextUtils.isEmpty(url)) {
-                        final TLRPC.TL_messages_requestUrlAuth req = new TLRPC.TL_messages_requestUrlAuth();
+                        final TLMethod_messages_requestUrlAuth req = new TLMethod_messages_requestUrlAuth();
                         req.url = url;
                         req.flags |= TLObject.FLAG_2;
                         req.in_app_origin = origin;
@@ -1463,18 +1463,18 @@ public abstract class BotWebViewContainer extends FrameLayout implements Notific
     }
 
     public static void b(String url, String origin, TLObject response, TLRPC.TL_error error,
-                         TLRPC.TL_messages_requestUrlAuth req, BotWebViewContainer container) {
+                         TLMethod_messages_requestUrlAuth req, BotWebViewContainer container) {
         container.onUrlAuthResult(response, req, url, error, origin);
     }
 
-    private void onUrlAuthResult(TLObject response, TLRPC.TL_messages_requestUrlAuth req, String url,
+    private void onUrlAuthResult(TLObject response, TLMethod_messages_requestUrlAuth req, String url,
                                  TLRPC.TL_error error, String origin) {
         if (response != null) {
-            if (response instanceof TLRPC.TL_urlAuthResultRequest) {
-                OAuthSheet.handle(false, currentAccount, req, (TLRPC.TL_urlAuthResultRequest) response, null, null, null, false, this);
-            } else if (response instanceof TLRPC.TL_urlAuthResultAccepted) {
-                OAuthSheet.handle(false, currentAccount, req, (TLRPC.TL_urlAuthResultAccepted) response, null, null, null, false, this);
-            } else if (response instanceof TLRPC.TL_urlAuthResultDefault) {
+            if (response instanceof TLGen_UrlAuthResult_urlAuthResultRequest) {
+                OAuthSheet.handle(false, currentAccount, req, (TLGen_UrlAuthResult_urlAuthResultRequest) response, null, null, null, false, this);
+            } else if (response instanceof TLGen_UrlAuthResult_urlAuthResultAccepted) {
+                OAuthSheet.handle(false, currentAccount, req, (TLGen_UrlAuthResult_urlAuthResultAccepted) response, null, null, null, false, this);
+            } else if (response instanceof TLGen_UrlAuthResult_urlAuthResultDefault) {
                 AlertsCreator.showOpenUrlAlert(getContext(), url, false, true, true, false, 0L, null, null);
             }
         } else if (error != null) {
@@ -2119,8 +2119,8 @@ public abstract class BotWebViewContainer extends FrameLayout implements Notific
 
                     currentPaymentSlug = slug;
 
-                    TLRPC.TL_payments_getPaymentForm req = new TLRPC.TL_payments_getPaymentForm();
-                    TLRPC.TL_inputInvoiceSlug invoiceSlug = new TLRPC.TL_inputInvoiceSlug();
+                    TLMethod_payments_getPaymentForm req = new TLMethod_payments_getPaymentForm();
+                    TLGen_InputInvoice_inputInvoiceSlug invoiceSlug = new TLGen_InputInvoice_inputInvoiceSlug();
                     invoiceSlug.slug = slug;
                     req.invoice = invoiceSlug;
 
@@ -2223,10 +2223,10 @@ public abstract class BotWebViewContainer extends FrameLayout implements Notific
 
                 final int account = currentAccount;
                 final MyWebView finalWebView = webView;
-                TL_bots.canSendMessage req = new TL_bots.canSendMessage();
+                TLMethod_bots_canSendMessage req = new TLMethod_bots_canSendMessage();
                 req.bot = MessagesController.getInstance(currentAccount).getInputUser(botUser);
                 ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
-                    if (res instanceof TLRPC.TL_boolTrue) {
+                    if (TLGen_Bool.boolTrue.is(res)) {
                         try {
                             JSONObject data = new JSONObject();
                             data.put("status", "allowed");
@@ -2245,13 +2245,13 @@ public abstract class BotWebViewContainer extends FrameLayout implements Notific
                         .setTitle(getString(R.string.BotWebViewRequestWriteTitle))
                         .setMessage(getString(R.string.BotWebViewRequestWriteMessage))
                         .setPositiveButton(getString(R.string.BotWebViewRequestAllow), (di, w) -> {
-                            TL_bots.allowSendMessage req2 = new TL_bots.allowSendMessage();
+                            TLMethod_bots_allowSendMessage req2 = new TLMethod_bots_allowSendMessage();
                             req2.bot = MessagesController.getInstance(currentAccount).getInputUser(botUser);
                             ConnectionsManager.getInstance(currentAccount).sendRequest(req2, (res2, err2) -> AndroidUtilities.runOnUIThread(() -> {
                                 if (res2 != null) {
                                     status[0] = "allowed";
-                                    if (res2 instanceof TLRPC.Updates) {
-                                        MessagesController.getInstance(currentAccount).processUpdates((TLRPC.Updates) res2, false);
+                                    if (res2 instanceof TLGen_Updates) {
+                                        MessagesController.getInstance(currentAccount).processUpdates((TLGen_Updates) res2, false);
                                     }
                                 }
                                 if (err2 != null) {
@@ -2299,17 +2299,17 @@ public abstract class BotWebViewContainer extends FrameLayout implements Notific
 
                 final int account = currentAccount;
                 final MyWebView finalWebView = webView;
-                TL_bots.invokeWebViewCustomMethod req = new TL_bots.invokeWebViewCustomMethod();
+                TLMethod_bots_invokeWebViewCustomMethod req = new TLMethod_bots_invokeWebViewCustomMethod();
                 req.bot = MessagesController.getInstance(account).getInputUser(botUser.id);
                 req.custom_method = method;
-                req.params = new TLRPC.TL_dataJSON();
+                req.params = new TLGen_DataJSON();
                 req.params.data = paramsString;
                 ConnectionsManager.getInstance(account).sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
                     try {
                         JSONObject data = new JSONObject();
                         data.put("req_id", reqId);
-                        if (res instanceof TLRPC.TL_dataJSON) {
-                            Object json = new JSONTokener(((TLRPC.TL_dataJSON) res).data).nextValue();
+                        if (res instanceof TLGen_DataJSON) {
+                            Object json = new JSONTokener(((TLGen_DataJSON) res).data).nextValue();
                             data.put("result", json);
                         } else if (err != null) {
                             data.put("error", err.text);
@@ -2944,12 +2944,12 @@ public abstract class BotWebViewContainer extends FrameLayout implements Notific
 
                 final String finalUrl = url;
                 final String finalFileName = file_name;
-                final TL_bots.checkDownloadFileParams req = new TL_bots.checkDownloadFileParams();
+                final TLMethod_bots_checkDownloadFileParams req = new TLMethod_bots_checkDownloadFileParams();
                 req.bot = MessagesController.getInstance(currentAccount).getInputUser(botUser);
                 req.file_name = file_name;
                 req.url = url;
                 ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
-                    if (!(res instanceof TLRPC.TL_boolTrue)) {
+                    if (!(TLGen_Bool.boolTrue.is(res))) {
                         notifyEvent(requestContext, "file_download_requested", obj("status", "cancelled"));
                         return;
                     }
@@ -3096,7 +3096,7 @@ public abstract class BotWebViewContainer extends FrameLayout implements Notific
                 if (_requestId == null) return;
                 final String requestId = _requestId;
 
-                final TL_bots.getRequestedWebViewButton req = new TL_bots.getRequestedWebViewButton();
+                final TLMethod_bots_getRequestedWebViewButton req = new TLMethod_bots_getRequestedWebViewButton();
                 req.bot = MessagesController.getInstance(currentAccount).getInputUser(botUser);
                 req.webapp_req_id = requestId;
                 ConnectionsManager.getInstance(currentAccount).sendRequestTyped(req, AndroidUtilities::runOnUIThread, (res, err) -> {
@@ -3110,7 +3110,7 @@ public abstract class BotWebViewContainer extends FrameLayout implements Notific
                                     return;
                                 }
 
-                                final TLRPC.TL_messages_sendBotRequestedPeer req2 = new TLRPC.TL_messages_sendBotRequestedPeer();
+                                final TLMethod_messages_sendBotRequestedPeer req2 = new TLMethod_messages_sendBotRequestedPeer();
                                 req2.peer = MessagesController.getInputPeer(botUser);
                                 req2.webapp_req_id = requestId;
                                 req2.button_id = buttonTypeRequestPeer.button_id;
@@ -3168,7 +3168,7 @@ public abstract class BotWebViewContainer extends FrameLayout implements Notific
                             final BottomSheet sheet = MultiContactsSelectorBottomSheet.open(peer_type.bot, peer_type.premium, buttonTypeRequestPeer.max_quantity, ids -> {
                                 if (ids != null && !ids.isEmpty()) {
                                     sent[0] = true;
-                                    final TLRPC.TL_messages_sendBotRequestedPeer req2 = new TLRPC.TL_messages_sendBotRequestedPeer();
+                                    final TLMethod_messages_sendBotRequestedPeer req2 = new TLMethod_messages_sendBotRequestedPeer();
                                     req2.peer = MessagesController.getInstance(currentAccount).getInputPeer(botUser);
                                     req2.webapp_req_id = requestId;
                                     req2.button_id = buttonTypeRequestPeer.button_id;
@@ -3227,7 +3227,7 @@ public abstract class BotWebViewContainer extends FrameLayout implements Notific
                         fragment.setDelegate((dialogFragment, dids, message, param, notify, scheduleDate, scheduleRepeatPeriod, topicsFragment) -> {
                             if (dids != null && !dids.isEmpty()) {
                                 sent[0] = true;
-                                final TLRPC.TL_messages_sendBotRequestedPeer req2 = new TLRPC.TL_messages_sendBotRequestedPeer();
+                                final TLMethod_messages_sendBotRequestedPeer req2 = new TLMethod_messages_sendBotRequestedPeer();
                                 req2.peer = MessagesController.getInstance(currentAccount).getInputPeer(botUser);
                                 req2.webapp_req_id = requestId;
                                 req2.button_id = buttonTypeRequestPeer.button_id;
@@ -3866,7 +3866,7 @@ public abstract class BotWebViewContainer extends FrameLayout implements Notific
          * @param query Inline query
          * @param chatTypes Chat types
          */
-        void onWebAppSwitchInlineQuery(TLRPC.User botUser, String query, List<String> chatTypes);
+        void onWebAppSwitchInlineQuery(TLGen_User botUser, String query, List<String> chatTypes);
 
         /**
          * Called when web app attempts to open invoice
@@ -3875,7 +3875,7 @@ public abstract class BotWebViewContainer extends FrameLayout implements Notific
          * @param slug      Invoice slug for the form
          * @param response  Payment request response
          */
-        void onWebAppOpenInvoice(TLRPC.InputInvoice inputInvoice, String slug, TLObject response);
+        void onWebAppOpenInvoice(TLGen_InputInvoice inputInvoice, String slug, TLObject response);
 
         /**
          * Setups main button
@@ -5735,7 +5735,7 @@ public abstract class BotWebViewContainer extends FrameLayout implements Notific
     }
 
 
-public static void S(java.lang.String p0, org.telegram.tgnet.TLObject p1, org.telegram.tgnet.TLRPC.TL_error p2, org.telegram.tgnet.TLRPC.TL_inputInvoiceSlug p3, org.telegram.ui.web.BotWebViewContainer p4) {
+public static void S(java.lang.String p0, org.telegram.tgnet.TLObject p1, org.telegram.tgnet.TLRPC.TL_error p2, TLGen_InputInvoice_inputInvoiceSlug p3, org.telegram.ui.web.BotWebViewContainer p4) {
         p4.opex_lambda$onEventReceived$13(p2, p0, p3, p1);
     }
 
@@ -5751,7 +5751,7 @@ public static void J(org.telegram.ui.web.BotWebViewContainer p0, java.lang.Runna
             callbacks[0] = null;
         }
     }
-    public /* synthetic */ void opex_lambda$onEventReceived$13(TLRPC.TL_error tL_error, String str, TLRPC.TL_inputInvoiceSlug tL_inputInvoiceSlug, TLObject tLObject) {
+    public /* synthetic */ void opex_lambda$onEventReceived$13(TLRPC.TL_error tL_error, String str, TLGen_InputInvoice_inputInvoiceSlug tL_inputInvoiceSlug, TLObject tLObject) {
         if (tL_error != null) {
             onInvoiceStatusUpdate(str, "failed");
         } else {
@@ -5760,7 +5760,7 @@ public static void J(org.telegram.ui.web.BotWebViewContainer p0, java.lang.Runna
     }
 
 
-    public /* synthetic */ void opex_lambda$onEventReceived$14(String str, TLRPC.TL_inputInvoiceSlug tL_inputInvoiceSlug, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$onEventReceived$14(String str, TLGen_InputInvoice_inputInvoiceSlug tL_inputInvoiceSlug, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new o20((Object) this, (Object) tL_error, (Object) str, (Object) tL_inputInvoiceSlug, (Object) tLObject, (byte) 0));
     }
 
@@ -5778,7 +5778,7 @@ public static void J(org.telegram.ui.web.BotWebViewContainer p0, java.lang.Runna
     }
 
 
-    public /* synthetic */ void opex_lambda$onWebEventReceived$6(TLRPC.TL_messages_requestUrlAuth tL_messages_requestUrlAuth, String str, String str2, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$onWebEventReceived$6(TLMethod_messages_requestUrlAuth tL_messages_requestUrlAuth, String str, String str2, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new dw(this, tLObject, tL_messages_requestUrlAuth, str, tL_error, str2, (byte) 1));
     }
 
@@ -5791,8 +5791,8 @@ public static void h0(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.T
     public /* synthetic */ void opex_lambda$onEventReceived$15(TLObject tLObject, String[] strArr, TLRPC.TL_error tL_error, AlertDialog alertDialog) {
         if (tLObject != null) {
             strArr[0] = "allowed";
-            if (tLObject instanceof TLRPC.Updates) {
-                MessagesController.getInstance(this.currentAccount).opex_lambda$processUpdates$396((TLRPC.Updates) tLObject, false);
+            if (tLObject instanceof TLGen_Updates) {
+                MessagesController.getInstance(this.currentAccount).opex_lambda$processUpdates$396((TLGen_Updates) tLObject, false);
             }
         }
         if (tL_error != null) {
@@ -5840,7 +5840,7 @@ public static void u(org.telegram.ui.Opexgram.n01 p0, org.telegram.ui.web.BotWeb
     }
 
     public static /* synthetic */ void W(BotWebViewContainer owner, String[] permissions, AlertDialog dialog, int which) {
-        TL_bots.allowSendMessage request = new TL_bots.allowSendMessage();
+        TLMethod_bots_allowSendMessage request = new TLMethod_bots_allowSendMessage();
         request.bot = MessagesController.getInstance(owner.currentAccount).getInputUser(owner.botUser);
         ConnectionsManager.getInstance(owner.currentAccount).sendRequest(request, new j20(owner, permissions, dialog, (byte) 2));
     }

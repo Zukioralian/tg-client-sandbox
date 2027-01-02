@@ -4,6 +4,7 @@ import android.view.View;
 import java.util.ArrayList;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.BottomSheet;
@@ -24,7 +25,7 @@ public final /* synthetic */ class p81 implements View.OnClickListener {
     public final /* synthetic */ Object d;
     public final /* synthetic */ Object e;
 
-    public /* synthetic */ p81(ArrayList arrayList, TLRPC.TL_secureRequiredType tL_secureRequiredType, PassportActivity passportActivity, boolean z) {
+    public /* synthetic */ p81(ArrayList arrayList, TLGen_SecureRequiredType_secureRequiredType tL_secureRequiredType, PassportActivity passportActivity, boolean z) {
         this.a = (byte) 3;
         this.d = passportActivity;
         this.c = arrayList;
@@ -60,7 +61,7 @@ public final /* synthetic */ class p81 implements View.OnClickListener {
                 }
                 break;
             case 3:
-                ((PassportActivity) obj3).opex_lambda$addField$64((ArrayList) obj2, (TLRPC.TL_secureRequiredType) obj, z, view);
+                ((PassportActivity) obj3).opex_lambda$addField$64((ArrayList) obj2, (TLGen_SecureRequiredType_secureRequiredType) obj, z, view);
                 break;
             case 4:
                 ((PaymentFormActivity) obj3).opex_lambda$sendData$64((Bulletin) obj2, z, (TLRPC.Message) obj, view);

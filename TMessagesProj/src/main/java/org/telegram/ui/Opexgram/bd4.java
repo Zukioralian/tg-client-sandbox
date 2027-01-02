@@ -7,8 +7,7 @@ import android.view.View;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.LocaleController;
 import org.telegram.messenger.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_bots;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.ActionBarMenuItem;
 import org.telegram.ui.Cells.EditTextCell;
 import org.telegram.ui.Components.UItem;
@@ -116,8 +115,8 @@ public final class bd4 extends UniversalFragment {
 
     @Override
     public final boolean onFragmentCreate() {
-        TL_bots.getBotMenuButton req = new TL_bots.getBotMenuButton();
-        req.user_id = new TLRPC.TL_inputUserEmpty();
+        TLMethod_bots_getBotMenuButton req = new TLMethod_bots_getBotMenuButton();
+        req.user_id = new TLGen_InputUser_inputUserEmpty();
         getConnectionsManager().sendRequest(req, new xc4(this, (byte) 0));
         return super.onFragmentCreate();
     }

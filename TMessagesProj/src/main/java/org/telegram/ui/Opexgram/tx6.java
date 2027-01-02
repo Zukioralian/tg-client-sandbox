@@ -11,8 +11,8 @@ import org.telegram.messenger.voip.VoIPDebugToSend;
 import org.telegram.messenger.voip.VoIPService;
 import org.telegram.messenger.voip.render.VoIPEglRenderer;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_phone;
 import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.tlgen.*;
 import org.telegram.ui.Components.ItemOptions;
 import org.telegram.ui.Wallet.GramWallet;
 import org.telegram.ui.Wallet.GramWalletTonConnect;
@@ -46,7 +46,7 @@ public final /* synthetic */ class tx6 implements Runnable {
         Object obj3 = this.b;
         switch (b) {
             case 0:
-                VoIPDebugToSend.c((VoIPDebugToSend) obj3, (File) obj2, (TL_phone.saveCallDebug) obj);
+                VoIPDebugToSend.c((VoIPDebugToSend) obj3, (File) obj2, (TLMethod_phone_saveCallDebug) obj);
                 break;
             case 1:
                 VoIPEglRenderer.f((VoIPEglRenderer) obj3, (EglBase.Context) obj2, (int[]) obj);
@@ -64,7 +64,7 @@ public final /* synthetic */ class tx6 implements Runnable {
                 WalletActivity.d1((Utilities.Callback3) obj3, (NewBottomSheet[]) obj2, (TL_wallet.walletTransactionPeerUser) obj);
                 break;
             case 6:
-                WalletActivity.N((NewBottomSheet[]) obj3, (TLRPC.User) obj2, (TL_wallet.walletTransactionPeerUser) obj);
+                WalletActivity.N((NewBottomSheet[]) obj3, (TLGen_User) obj2, (TL_wallet.walletTransactionPeerUser) obj);
                 break;
             case 7:
                 WalletActivity.S((Utilities.Callback3) obj3, (NewBottomSheet[]) obj2, (TL_wallet.WalletTransactionPeer) obj);

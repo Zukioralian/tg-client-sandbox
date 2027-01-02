@@ -8,7 +8,7 @@ import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.LocaleController;
 import org.telegram.messenger.R;
 import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.Components.CubicBezierInterpolator;
 import org.telegram.ui.Components.LayoutHelper;
@@ -253,7 +253,7 @@ public final class gm4 extends th4 {
         this.R = color5;
         this.S = Theme.multAlpha(color5, 0.6f);
         dn4 dn4Var = this.r;
-        TLRPC.User user = dn4Var.e;
+        TLGen_User user = dn4Var.e;
         if (user != null) {
             dn4Var.c.setInfo(dn4Var.a, user);
         }

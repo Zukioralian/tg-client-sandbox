@@ -10,7 +10,7 @@ import org.telegram.messenger.voip.VoIPService;
 import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_feed;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.Adapters.DialogsSearchAdapter;
 import org.telegram.ui.Components.FolderBottomSheet;
@@ -40,7 +40,7 @@ public final /* synthetic */ class xz implements RequestDelegate {
         Object obj2 = this.c;
         switch (b) {
             case 0:
-                BoostRepository.p((TLRPC.Chat) obj2, i, (Utilities.Callback) obj, tLObject, tL_error);
+                BoostRepository.p((TLGen_Chat) obj2, i, (Utilities.Callback) obj, tLObject, tL_error);
                 break;
             case 1:
                 DialogsSearchAdapter.i((DialogsSearchAdapter) obj2, i, (String) obj, tLObject, tL_error);
@@ -70,7 +70,7 @@ public final /* synthetic */ class xz implements RequestDelegate {
                 ((MessagesController) obj2).opex_lambda$registerForPush$342(i, (String) obj, tLObject, tL_error);
                 break;
             case 10:
-                NewsSettingsActivity.r(i, (TL_feed.TL_feed_setInterestCategories) obj2, (g14) obj, tLObject, tL_error);
+                NewsSettingsActivity.r(i, (TLMethod_feed_setInterestCategories) obj2, (g14) obj, tLObject, tL_error);
                 break;
             case 11:
                 AndroidUtilities.runOnUIThread(new fy2(obj2, this.b, obj, (Object) tL_error, (byte) 21));

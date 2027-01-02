@@ -26,7 +26,6 @@ import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.NotificationCenter;
 import org.telegram.messenger.R;
 import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.ActionBar.ThemeBind;
 import org.telegram.ui.Adapters.MessagesSearchAdapter;
@@ -57,13 +56,14 @@ import org.telegram.messenger.R.drawable;
 import org.telegram.messenger.R.string;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 
 public class WalletTonConnectSessionsFragment extends UniversalFragment implements NotificationCenter.NotificationCenterDelegate {
-    public static void g(WalletTonConnectSessionsFragment owner, TL_wallet.tonConnectSession session, Utilities.Callback<String> done) {
+    public static void g(WalletTonConnectSessionsFragment owner, TLGen_TonConnectSession session, Utilities.Callback<String> done) {
         owner.disconnectSelectedSession(session, done);
     }
 
-    private void disconnectSelectedSession(TL_wallet.tonConnectSession session, Utilities.Callback<String> done) {
+    private void disconnectSelectedSession(TLGen_TonConnectSession session, Utilities.Callback<String> done) {
         GramWallet.getInstance(currentAccount).tonConnect.disconnectSession(session, done);
     }
 
@@ -115,7 +115,7 @@ public class WalletTonConnectSessionsFragment extends UniversalFragment implemen
         if (!wallet.tonConnect.sessions.isEmpty()) {
             items.add(UItem.asHeader(LocaleController.getString(R.string.WalletActiveConnections)));
         }
-        for (TL_wallet.tonConnectSession session : wallet.tonConnect.sessions) {
+        for (TLGen_TonConnectSession session : wallet.tonConnect.sessions) {
             items.add(TONConnectionCell.Factory.of(session));
         }
         if (wallet.tonConnect.isLoadingSessions()) {
@@ -126,8 +126,8 @@ public class WalletTonConnectSessionsFragment extends UniversalFragment implemen
 
     @Override
     public void onClick(UItem item, View view, int position, float x, float y) {
-        if (item.object instanceof TL_wallet.tonConnectSession) {;
-            final TL_wallet.tonConnectSession session = (TL_wallet.tonConnectSession) item.object;
+        if (item.object instanceof TLGen_TonConnectSession) {;
+            final TLGen_TonConnectSession session = (TLGen_TonConnectSession) item.object;
             openSessionSheet(getContext(), session, getResourceProvider(), done -> disconnectSelectedSession(session, done));
         }
     }
@@ -148,7 +148,7 @@ public class WalletTonConnectSessionsFragment extends UniversalFragment implemen
         listView.setClipToPadding(false);
     }
 
-    public static void openSessionSheet(Context context, TL_wallet.tonConnectSession session, Theme.ResourcesProvider resourcesProvider, Utilities.Callback<Utilities.Callback<String /* error */>> onDelete) {
+    public static void openSessionSheet(Context context, TLGen_TonConnectSession session, Theme.ResourcesProvider resourcesProvider, Utilities.Callback<Utilities.Callback<String /* error */>> onDelete) {
         final LinearLayout layout = new LinearLayout(context);
         layout.setOrientation(LinearLayout.VERTICAL);
 
@@ -284,7 +284,7 @@ public class WalletTonConnectSessionsFragment extends UniversalFragment implemen
             colors.add(Theme.key_windowBackgroundWhiteGrayText2);
         }
 
-        public void set(TL_wallet.tonConnectSession session) {
+        public void set(TLGen_TonConnectSession session) {
             if (session.manifest != null) {
                 if (session.manifest.icon != null) {
                     imageView.setImage(ImageLocation.getForWebFile(WebFile.createWithWebDocument(session.manifest.icon)), "28_28", null, 0, session.manifest);
@@ -304,10 +304,10 @@ public class WalletTonConnectSessionsFragment extends UniversalFragment implemen
 
             @Override
             public void bindView(View view, UItem item, boolean divider, UniversalAdapter adapter, UniversalRecyclerView listView) {
-                ((TONConnectionCell) view).set((TL_wallet.tonConnectSession) item.object);
+                ((TONConnectionCell) view).set((TLGen_TonConnectSession) item.object);
             }
 
-            public static UItem of(TL_wallet.tonConnectSession session) {
+            public static UItem of(TLGen_TonConnectSession session) {
                 final UItem item = UItem.ofFactory(Factory.class);
                 item.object = session;
                 return item;

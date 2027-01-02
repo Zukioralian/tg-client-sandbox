@@ -729,7 +729,7 @@ public class BotStarsActivity extends BaseFragment implements NotificationCenter
     }
 
     private Bulletin withdrawalBulletin;
-    public static void B(BotStarsActivity activity, long stars, TwoStepVerificationActivity passwordFragment, TLRPC.InputCheckPasswordSRP password) {
+    public static void B(BotStarsActivity activity, long stars, TwoStepVerificationActivity passwordFragment, TLGen_InputCheckPasswordSRP password) {
         activity.initWithdraw(true, stars, password, passwordFragment);
     }
 
@@ -1247,8 +1247,8 @@ public static void E(org.telegram.ui.Stars.BotStarsActivity p0, android.content.
 
 
         public /* synthetic */ void opex_lambda$createView$5(TLObject tLObject, Context context) {
-        if (tLObject instanceof TLRPC.TL_payments_starsRevenueAdsAccountUrl) {
-            Browser.openUrl(context, ((TLRPC.TL_payments_starsRevenueAdsAccountUrl) tLObject).url);
+        if (tLObject instanceof TLGen_payments_StarsRevenueAdsAccountUrl) {
+            Browser.openUrl(context, ((TLGen_payments_StarsRevenueAdsAccountUrl) tLObject).url);
         }
         AndroidUtilities.runOnUIThread(new o10(this, (byte) 5), 1000L);
     }
@@ -1344,12 +1344,12 @@ public static void y(org.telegram.ui.Stars.BotStarsActivity p0, android.content.
             return;
         }
         this.adsButton.setLoading(true);
-        TLRPC.TL_payments_getStarsRevenueAdsAccountUrl tL_payments_getStarsRevenueAdsAccountUrl = new TLRPC.TL_payments_getStarsRevenueAdsAccountUrl();
+        TLMethod_payments_getStarsRevenueAdsAccountUrl tL_payments_getStarsRevenueAdsAccountUrl = new TLMethod_payments_getStarsRevenueAdsAccountUrl();
         tL_payments_getStarsRevenueAdsAccountUrl.peer = MessagesController.getInstance(this.currentAccount).getInputPeer(this.bot_id);
         ConnectionsManager.getInstance(this.currentAccount).sendRequest(tL_payments_getStarsRevenueAdsAccountUrl, new wd(this, context, (byte) 4));
     }
 
-    public static /* synthetic */ void o(TLRPC.InputCheckPasswordSRP password, BotStarsActivity activity, TwoStepVerificationActivity passwordFragment) {
+    public static /* synthetic */ void o(TLGen_InputCheckPasswordSRP password, BotStarsActivity activity, TwoStepVerificationActivity passwordFragment) {
         activity.initWithdraw(false, 0, password, passwordFragment);
     }
 }

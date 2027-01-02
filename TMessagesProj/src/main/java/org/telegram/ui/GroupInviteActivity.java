@@ -387,7 +387,7 @@ public static void e(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL
 
     public /* synthetic */ void opex_lambda$generateLink$2(TLRPC.TL_error tL_error, TLObject tLObject, boolean z) {
         if (tL_error == null) {
-            this.invite = (TLRPC.TL_chatInviteExported) tLObject;
+            this.invite = (TLGen_ExportedChatInvite_chatInviteExported) tLObject;
             if (z) {
                 if (getParentActivity() == null) {
                     return;

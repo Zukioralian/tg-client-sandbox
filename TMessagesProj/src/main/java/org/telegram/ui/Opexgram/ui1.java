@@ -17,8 +17,8 @@ import org.telegram.messenger.Utilities;
 import org.telegram.messenger.browser.Browser;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_update;
 import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionIntroActivity;
@@ -103,13 +103,13 @@ public final /* synthetic */ class ui1 implements Runnable {
             case 12:
                 String str = (String) obj4;
                 Utilities.Callback callback2 = (Utilities.Callback) obj;
-                GramWalletTonConnect.c0(str, callback2, (TL_wallet.tonConnectSession) obj2, (GramWalletTonConnect) obj3);
+                GramWalletTonConnect.c0(str, callback2, (TLGen_TonConnectSession) obj2, (GramWalletTonConnect) obj3);
                 break;
             case PushListenerController.PUSH_TYPE_HUAWEI /* 13 */:
-                GramWalletTonConnect.d((GramWalletTonConnect) obj4, (GramWalletTonConnect.ConnectRequest) obj3, (Utilities.Callback) obj2, (TL_wallet.tonConnectSession) obj);
+                GramWalletTonConnect.d((GramWalletTonConnect) obj4, (GramWalletTonConnect.ConnectRequest) obj3, (Utilities.Callback) obj2, (TLGen_TonConnectSession) obj);
                 break;
             case 14:
-                ((GroupCallActivity) obj4).opex_lambda$new$43((TLRPC.Chat) obj3, (TLRPC.InputPeer) obj2, (TL_update.TL_updateGroupCall) obj);
+                ((GroupCallActivity) obj4).opex_lambda$new$43((TLGen_Chat) obj3, (TLGen_InputPeer) obj2, (TLGen_Update_updateGroupCall) obj);
                 break;
             case 15:
                 ((GroupCallActivity) obj3).opex_lambda$new$21((HashSet) obj2, (ChatObject.Call) obj, (String) obj4);
@@ -119,7 +119,7 @@ public final /* synthetic */ class ui1 implements Runnable {
                 break;
             case 17:
                 TLObject tLObject2 = (TLObject) obj2;
-                TLRPC.TL_channels_getParticipants tL_channels_getParticipants = (TLRPC.TL_channels_getParticipants) obj;
+                TLMethod_channels_getParticipants tL_channels_getParticipants = (TLMethod_channels_getParticipants) obj;
                 GroupVoipInviteAlert.s0(tLObject2, tL_channels_getParticipants, (TLRPC.TL_error) obj3, (GroupVoipInviteAlert) obj4);
                 break;
             case 18:
@@ -133,10 +133,10 @@ public final /* synthetic */ class ui1 implements Runnable {
                 break;
             case 21:
                 TLObject tLObject3 = (TLObject) obj;
-                LinkActionView.c(tLObject3, (TLRPC.TL_chatInviteExported) obj3, (TLRPC.TL_error) obj2, (LinkActionView) obj4);
+                LinkActionView.c(tLObject3, (TLGen_ExportedChatInvite_chatInviteExported) obj3, (TLRPC.TL_error) obj2, (LinkActionView) obj4);
                 break;
             case 22:
-                ((LinkManager) obj4).opex_lambda$handleNewBot$20((BaseFragment) obj3, (TLRPC.User[]) obj2, (TLRPC.TL_requestPeerTypeCreateBot) obj);
+                ((LinkManager) obj4).opex_lambda$handleNewBot$20((BaseFragment) obj3, (TLGen_User[]) obj2, (TLRPC.TL_requestPeerTypeCreateBot) obj);
                 break;
             case 23:
                 LocationController.q((LocationController) obj4, (ArrayList) obj3, (ArrayList) obj2, (ArrayList) obj);
@@ -145,7 +145,7 @@ public final /* synthetic */ class ui1 implements Runnable {
                 LoginActivity.opex_lambda$onFieldError$11((OutlineTextContainerView) obj4, (OutlineTextContainerView) obj3, (EditText) obj2, (TextWatcher) obj);
                 break;
             case 25:
-                ((LoginActivity.LoginActivityNewPasswordView) obj3).opex_lambda$recoverPassword$9((String) obj4, (String) obj2, (TLRPC.TL_auth_recoverPassword) obj);
+                ((LoginActivity.LoginActivityNewPasswordView) obj3).opex_lambda$recoverPassword$9((String) obj4, (String) obj2, (TLMethod_auth_recoverPassword) obj);
                 break;
             case 26:
                 ((LoginActivity.LoginActivityRecoverView) obj3).opex_lambda$onNextPressed$7((TLObject) obj2, (String) obj4, (TLRPC.TL_error) obj);
@@ -157,7 +157,7 @@ public final /* synthetic */ class ui1 implements Runnable {
                 ((LoginActivity.LoginPayView) obj3).opex_lambda$setParams$1((String) obj4, (String) obj2, (String) obj);
                 break;
             default:
-                ((LoginActivity.LoginPayView) obj4).opex_lambda$setParams$18((n15) obj3, (o52) obj2, (TLRPC.TL_inputStorePaymentAuthCode) obj);
+                ((LoginActivity.LoginPayView) obj4).opex_lambda$setParams$18((n15) obj3, (o52) obj2, (TLGen_InputStorePaymentPurpose_inputStorePaymentAuthCode) obj);
                 break;
         }
     }

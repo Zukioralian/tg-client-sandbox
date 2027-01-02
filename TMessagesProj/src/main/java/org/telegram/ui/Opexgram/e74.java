@@ -20,7 +20,7 @@ import org.telegram.messenger.browser.Browser;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_chatlists;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.ActionBarMenuItem;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.Business.OpeningHoursActivity;
@@ -118,8 +118,8 @@ public final /* synthetic */ class e74 implements Runnable {
                 BaseFragment baseFragment = (BaseFragment) weakReference.get();
                 if (pf4.a(baseFragment)) {
                     int currentAccount = baseFragment.getCurrentAccount();
-                    TLObject tL_chatlists_checkChatlistInvite = new TL_chatlists.TL_chatlists_checkChatlistInvite();
-                    ((TL_chatlists.TL_chatlists_checkChatlistInvite) tL_chatlists_checkChatlistInvite).slug = "lCHXizqqHB4xODFk";
+                    TLObject tL_chatlists_checkChatlistInvite = new TLMethod_chatlists_checkChatlistInvite();
+                    ((TLMethod_chatlists_checkChatlistInvite) tL_chatlists_checkChatlistInvite).slug = "lCHXizqqHB4xODFk";
                     ConnectionsManager.getInstance(currentAccount).bindRequestToGuid(ConnectionsManager.getInstance(currentAccount).sendRequest(tL_chatlists_checkChatlistInvite, new bl0(weakReference, currentAccount, (byte) 6)), baseFragment.getClassGuid());
                     break;
                 } else {
@@ -261,12 +261,12 @@ public final /* synthetic */ class e74 implements Runnable {
                             om4Var.k(false);
                             om4Var.h();
                             om4Var.f = true;
-                            TLRPC.InputPeer inputPeer = MessagesController.getInstance(i5).getInputPeer(mm4Var.b);
+                            TLGen_InputPeer inputPeer = MessagesController.getInstance(i5).getInputPeer(mm4Var.b);
                             if (inputPeer == null) {
                                 om4Var.b(mm4Var, "NO_RECIPIENT", true);
                                 break;
                             } else {
-                                TLRPC.TL_inputInvoiceStarGift tL_inputInvoiceStarGift = new TLRPC.TL_inputInvoiceStarGift();
+                                TLGen_InputInvoice_inputInvoiceStarGift tL_inputInvoiceStarGift = new TLGen_InputInvoice_inputInvoiceStarGift();
                                 tL_inputInvoiceStarGift.hide_name = mm4Var.d;
                                 tL_inputInvoiceStarGift.include_upgrade = mm4Var.e;
                                 tL_inputInvoiceStarGift.peer = inputPeer;
@@ -276,8 +276,8 @@ public final /* synthetic */ class e74 implements Runnable {
                                     tL_inputInvoiceStarGift.flags |= 2;
                                     tL_inputInvoiceStarGift.message = mm4Var.q;
                                 }
-                                TLObject tL_payments_getPaymentForm = new TLRPC.TL_payments_getPaymentForm();
-                                ((TLRPC.TL_payments_getPaymentForm) tL_payments_getPaymentForm).invoice = tL_inputInvoiceStarGift;
+                                TLObject tL_payments_getPaymentForm = new TLMethod_payments_getPaymentForm();
+                                ((TLMethod_payments_getPaymentForm) tL_payments_getPaymentForm).invoice = tL_inputInvoiceStarGift;
                                 ConnectionsManager.getInstance(i5).sendRequest(tL_payments_getPaymentForm, new sa3(om4Var, mm4Var.a, tL_inputInvoiceStarGift, (byte) 13));
                                 break;
                             }

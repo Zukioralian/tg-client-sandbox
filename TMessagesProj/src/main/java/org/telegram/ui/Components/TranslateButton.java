@@ -698,7 +698,7 @@ public static void n(org.telegram.ui.Components.TranslateButton p0, org.telegram
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void opex_lambda$onMenuClick$10(TranslateController translateController, ActionBarPopupWindow actionBarPopupWindow, View view) {
         translateController.setHideTranslateDialog(this.dialogId, true);
-        TLRPC.Chat chat = MessagesController.getInstance(this.currentAccount).getChat(Long.valueOf(-this.dialogId));
+        TLGen_Chat chat = MessagesController.getInstance(this.currentAccount).getChat(Long.valueOf(-this.dialogId));
         BulletinFactory.of(this.fragment).createSimpleBulletin(R.raw.msg_translate, (CharSequence) AndroidUtilities.replaceTags(chat != null ? ChatObject.isChannelAndNotMegaGroup(chat) ? LocaleController.getString(R.string.TranslationBarHiddenForChannel) : LocaleController.getString(R.string.TranslationBarHiddenForGroup) : LocaleController.getString(R.string.TranslationBarHiddenForChat)), (CharSequence) LocaleController.getString(R.string.UndoNoCaps), (Runnable) new d86(this, translateController, (byte) 22)).show();
         actionBarPopupWindow.dismiss();
     }

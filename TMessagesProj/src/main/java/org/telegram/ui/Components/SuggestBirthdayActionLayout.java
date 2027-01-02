@@ -271,13 +271,13 @@ public class SuggestBirthdayActionLayout implements ActionCardLayout {
 
 
 
-    public /* synthetic */ void opex_lambda$open$0(TLObject tLObject, TLRPC.UserFull userFull, TL_account.TL_birthday tL_birthday, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$open$0(TLObject tLObject, TLGen_UserFull userFull, TLGen_Birthday tL_birthday, TLRPC.TL_error tL_error) {
         String str;
         BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
         if (safeLastFragment == null) {
             return;
         }
-        if (tLObject instanceof TLRPC.TL_boolTrue) {
+        if (TLGen_Bool.boolTrue.is(tLObject)) {
             BulletinFactory.of(safeLastFragment).createSimpleBulletin(R.raw.gift, LocaleController.getString(R.string.PrivacyBirthdaySetDone), LocaleController.getString(R.string.PrivacyBirthdaySetDoneInfo)).setDuration(5000).show();
             return;
         }
@@ -299,7 +299,7 @@ public class SuggestBirthdayActionLayout implements ActionCardLayout {
     }
 
 
-    public /* synthetic */ void opex_lambda$open$1(TLRPC.UserFull userFull, TL_account.TL_birthday tL_birthday, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$open$1(TLGen_UserFull userFull, TLGen_Birthday tL_birthday, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new v65(this, tLObject, userFull, tL_birthday, tL_error, (byte) 14));
     }
 }

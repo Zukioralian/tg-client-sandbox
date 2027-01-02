@@ -142,7 +142,7 @@ public class ViewsForPeerStoriesRequester {
     }
 
 
-public static void a(org.telegram.ui.Stories.ViewsForPeerStoriesRequester p0, org.telegram.tgnet.TLObject p1, org.telegram.tgnet.tl.TL_stories.TL_stories_getStoriesViews p2) {
+public static void a(org.telegram.ui.Stories.ViewsForPeerStoriesRequester p0, org.telegram.tgnet.TLObject p1, TLMethod_stories_getStoriesViews p2) {
         p0.opex_lambda$requestInternal$1(p1, p2);
     }
 
@@ -150,10 +150,10 @@ public static void a(org.telegram.ui.Stories.ViewsForPeerStoriesRequester p0, or
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void opex_lambda$requestInternal$1(TLObject tLObject, TL_stories.TL_stories_getStoriesViews tL_stories$TL_stories_getStoriesViews) {
+    public /* synthetic */ void opex_lambda$requestInternal$1(TLObject tLObject, TLMethod_stories_getStoriesViews tL_stories$TL_stories_getStoriesViews) {
         lastRequestTime = System.currentTimeMillis();
         if (tLObject != null) {
-            TL_stories.TL_stories_storyViews tL_stories$TL_stories_storyViews = (TL_stories.TL_stories_storyViews) tLObject;
+            TLGen_stories_StoryViews tL_stories$TL_stories_storyViews = (TLGen_stories_StoryViews) tLObject;
             MessagesController.getInstance(this.currentAccount).putUsers(tL_stories$TL_stories_storyViews.users, false);
             if (!updateStories(tL_stories$TL_stories_getStoriesViews.id, tL_stories$TL_stories_storyViews)) {
                 this.currentReqId = 0;

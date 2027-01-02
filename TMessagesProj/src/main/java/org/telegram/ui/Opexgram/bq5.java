@@ -2,11 +2,11 @@ package org.telegram.ui.Opexgram;
 import java.util.ArrayList;
 import org.telegram.messenger.MessageObject;
 import org.telegram.messenger.SendMessagesHelper;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 
 public final class bq5 implements Runnable {
     public final SendMessagesHelper a;
-    public final TLRPC.TL_messages_forwardMessages b;
+    public final TLMethod_messages_forwardMessages b;
     public final ArrayList c;
     public final long d;
     public final int e;
@@ -15,9 +15,9 @@ public final class bq5 implements Runnable {
     public final m33 l;
     public final ArrayList n;
     public final MessageObject p;
-    public final TLRPC.Peer r;
+    public final TLGen_Peer r;
 
-    public bq5(int i, long j, m33 m33Var, ArrayList arrayList, ArrayList arrayList2, MessageObject messageObject, SendMessagesHelper sendMessagesHelper, TLRPC.Peer peer, TLRPC.TL_messages_forwardMessages tL_messages_forwardMessages, boolean z, boolean z2) {
+    public bq5(int i, long j, m33 m33Var, ArrayList arrayList, ArrayList arrayList2, MessageObject messageObject, SendMessagesHelper sendMessagesHelper, TLGen_Peer peer, TLMethod_messages_forwardMessages tL_messages_forwardMessages, boolean z, boolean z2) {
         this.a = sendMessagesHelper;
         this.b = tL_messages_forwardMessages;
         this.c = arrayList;

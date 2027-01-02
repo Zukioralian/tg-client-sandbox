@@ -32,8 +32,8 @@ import org.telegram.tgnet.ResultCallback;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.TLRPC.TL_messageEmpty;
-import org.telegram.tgnet.tl.TL_payments;
 import org.telegram.tgnet.tl.TL_takeout;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
@@ -141,7 +141,7 @@ public final /* synthetic */ class ub0 implements AlertDialog.OnButtonClickListe
                 if (fo0Var2.f) {
                     return;
                 }
-                if (tL_error != null || !(tLObject instanceof TLRPC.messages_Messages)) {
+                if (tL_error != null || !(tLObject instanceof TLGen_messages_Messages)) {
                     if (ro0Var.c.D) {
                         return;
                     }
@@ -161,19 +161,19 @@ public final /* synthetic */ class ub0 implements AlertDialog.OnButtonClickListe
                     uo0Var3.j();
                     return;
                 }
-                TLRPC.messages_Messages tL_messages_messagesSlice = (TLRPC.messages_Messages) tLObject;
-                ArrayList arrayList = new ArrayList(((TLRPC.messages_Messages) tL_messages_messagesSlice).messages);
+                TLGen_messages_Messages tL_messages_messagesSlice = (TLGen_messages_Messages) tLObject;
+                ArrayList arrayList = new ArrayList(((TLGen_messages_Messages) tL_messages_messagesSlice).messages);
                 Collections.reverse(arrayList);
-                if (tL_messages_messagesSlice instanceof TLRPC.TL_messages_messagesSlice) {
-                    size = ((TLRPC.messages_Messages) tL_messages_messagesSlice).count;
-                } else if (tL_messages_messagesSlice instanceof TLRPC.TL_messages_channelMessages) {
-                    size = ((TLRPC.messages_Messages) ((TLRPC.TL_messages_channelMessages) tL_messages_messagesSlice)).count;
+                if (tL_messages_messagesSlice instanceof TLGen_messages_Messages_messagesSlice) {
+                    size = ((TLGen_messages_Messages) tL_messages_messagesSlice).count;
+                } else if (tL_messages_messagesSlice instanceof TLGen_messages_Messages_channelMessages) {
+                    size = ((TLGen_messages_Messages) ((TLGen_messages_Messages_channelMessages) tL_messages_messagesSlice)).count;
                 } else {
-                    ArrayList arrayList2 = ((TLRPC.messages_Messages) tL_messages_messagesSlice).messages;
+                    ArrayList arrayList2 = ((TLGen_messages_Messages) tL_messages_messagesSlice).messages;
                     size = arrayList2 != null ? arrayList2.size() : 0;
                 }
-                ArrayList arrayList3 = ((TLRPC.messages_Messages) tL_messages_messagesSlice).users;
-                ArrayList arrayList4 = ((TLRPC.messages_Messages) tL_messages_messagesSlice).chats;
+                ArrayList arrayList3 = ((TLGen_messages_Messages) tL_messages_messagesSlice).users;
+                ArrayList arrayList4 = ((TLGen_messages_Messages) tL_messages_messagesSlice).chats;
                 if (ro0Var.c.D) {
                     return;
                 }
@@ -196,7 +196,7 @@ public final /* synthetic */ class ub0 implements AlertDialog.OnButtonClickListe
                     while (i4 < size2) {
                         Object obj = arrayList3.get(i4);
                         i4++;
-                        TLRPC.User user = (TLRPC.User) obj;
+                        TLGen_User user = (TLGen_User) obj;
                         if (user != null) {
                             wp0 wp0Var = new wp0();
                             long j2 = user.id;
@@ -253,7 +253,7 @@ public final /* synthetic */ class ub0 implements AlertDialog.OnButtonClickListe
                     while (i5 < size3) {
                         Object obj2 = arrayList4.get(i5);
                         i5++;
-                        TLRPC.Chat chat = (TLRPC.Chat) obj2;
+                        TLGen_Chat chat = (TLGen_Chat) obj2;
                         if (chat != null) {
                             wp0 wp0Var2 = new wp0();
                             wp0Var2.a = -chat.id;
@@ -406,8 +406,8 @@ public final /* synthetic */ class ub0 implements AlertDialog.OnButtonClickListe
                 if (fo0Var3.f) {
                     return;
                 }
-                if (tLObject instanceof TLRPC.messages_Messages) {
-                    ArrayList arrayList10 = ((TLRPC.messages_Messages) tLObject).messages;
+                if (tLObject instanceof TLGen_messages_Messages) {
+                    ArrayList arrayList10 = ((TLGen_messages_Messages) tLObject).messages;
                     if (arrayList10 != null && !arrayList10.isEmpty()) {
                         i2 = ((TLRPC.Message) arrayList10.get(arrayList10.size() - 1)).id;
                     }
@@ -454,7 +454,7 @@ public final /* synthetic */ class ub0 implements AlertDialog.OnButtonClickListe
         }
     }
 
-    public final void didEnterPassword(TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP) {
+    public final void didEnterPassword(TLGen_InputCheckPasswordSRP inputCheckPasswordSRP) {
         ChatRightsEditActivity.x((ChatRightsEditActivity) this.b, (TwoStepVerificationActivity) this.c, inputCheckPasswordSRP);
     }
 
@@ -498,13 +498,13 @@ public final /* synthetic */ class ub0 implements AlertDialog.OnButtonClickListe
                 ChannelAdminLogActivity.D((ChannelAdminLogActivity) obj2, (String) obj, alertDialog, i);
                 break;
             case 2:
-                ChannelAffiliateProgramsFragment.A((ChannelAffiliateProgramsFragment) obj2, (TL_payments.connectedBotStarRef) obj, alertDialog, i);
+                ChannelAffiliateProgramsFragment.A((ChannelAffiliateProgramsFragment) obj2, (TLGen_ConnectedBotStarRef) obj, alertDialog, i);
                 break;
             case 3:
-                ChannelCreateActivity.l((ChannelCreateActivity) obj2, (TLRPC.Chat) obj, alertDialog, i);
+                ChannelCreateActivity.l((ChannelCreateActivity) obj2, (TLGen_Chat) obj, alertDialog, i);
                 break;
             case Maneuver.TYPE_ON_RAMP_SHARP_RIGHT /* 18 */:
-                ChatEditTypeActivity.s((ChatEditTypeActivity) obj2, (TLRPC.Chat) obj, alertDialog, i);
+                ChatEditTypeActivity.s((ChatEditTypeActivity) obj2, (TLGen_Chat) obj, alertDialog, i);
                 break;
             case 22:
                 boolean[] zArr = (boolean[]) obj2;
@@ -516,7 +516,7 @@ public final /* synthetic */ class ub0 implements AlertDialog.OnButtonClickListe
                 }
                 break;
             default:
-                ContactAddActivity.o((ContactAddActivity) obj2, (TLRPC.User) obj, alertDialog, i);
+                ContactAddActivity.o((ContactAddActivity) obj2, (TLGen_User) obj, alertDialog, i);
                 break;
         }
     }

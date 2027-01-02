@@ -11,7 +11,7 @@ import org.telegram.messenger.PasskeysController;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tlgen.*;
 import org.telegram.ui.Cells.TextCheckCell;
 import org.telegram.ui.Components.AnimatedFileDrawable;
 import org.telegram.ui.Components.Paint.Views.MaskPaintView;
@@ -72,7 +72,7 @@ public final /* synthetic */ class os4 implements Runnable {
                 ((PaymentFormActivity) obj2).opex_lambda$sendSavePassword$41((TLRPC.TL_error) obj);
                 break;
             case 6:
-                ((PaymentFormActivity) obj2).opex_lambda$sendForm$53((TLRPC.TL_payments_validatedRequestedInfo) obj);
+                ((PaymentFormActivity) obj2).opex_lambda$sendForm$53((TLGen_payments_ValidatedRequestedInfo) obj);
                 break;
             case 7:
                 ((PaymentFormActivity) obj2).opex_lambda$sendData$60((TLRPC.Message[]) obj);
@@ -132,7 +132,7 @@ public final /* synthetic */ class os4 implements Runnable {
                 ((PrivacyControlActivity) obj2).opex_lambda$applyCurrentPrivacySettings$13((boolean[]) obj);
                 break;
             case Maneuver.TYPE_FORK_RIGHT /* 26 */:
-                ((PrivacySettingsActivity) obj2).opex_lambda$loadPasswordSettings$21((TL_account.Password) obj);
+                ((PrivacySettingsActivity) obj2).opex_lambda$loadPasswordSettings$21((TLGen_account_Password) obj);
                 break;
             case Maneuver.TYPE_MERGE_LEFT /* 27 */:
                 ((PrivacySettingsActivity) obj2).opex_lambda$createView$11((TextCheckCell) obj);

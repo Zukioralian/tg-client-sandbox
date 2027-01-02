@@ -128,7 +128,7 @@ import org.telegram.ui.Opexgram.oi7;
 public class ChatUsersActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
     public static void D(ChatUsersActivity owner, TLObject response, TLRPC.TL_error error) {
         if (response != null) {
-            org.telegram.tgnet.TLRPC.Updates updates = (org.telegram.tgnet.TLRPC.Updates) response;
+            TLGen_Updates updates = (TLGen_Updates) response;
             owner.getMessagesController().processUpdates(updates, false);
             if (!updates.chats.isEmpty()) {
                 org.telegram.messenger.AndroidUtilities.runOnUIThread(new org.telegram.ui.Opexgram.tk0(owner, updates, (byte) 29), 1000L);
@@ -4259,14 +4259,14 @@ public class ChatUsersActivity extends BaseFragment implements NotificationCente
         ArrayList<TLObject> arrayList3;
         LongSparseArray<TLObject> m33Var;
         int i2 = 0;
-        TLRPC.Chat chat;
-        LongSparseArray<TLRPC.GroupCallParticipant> m33Var2;
+        TLGen_Chat chat;
+        LongSparseArray<TLGen_GroupCallParticipant> m33Var2;
         boolean z = false;
         int i3 = 0;
         int i4 = 0;
         while (i4 < arrayList.size()) {
-            TLRPC.TL_channels_getParticipants tL_channels_getParticipants = (TLRPC.TL_channels_getParticipants) arrayList.get(i4);
-            TLRPC.TL_channels_channelParticipants tL_channels_channelParticipants = (TLRPC.TL_channels_channelParticipants) arrayList2.get(i4);
+            TLMethod_channels_getParticipants tL_channels_getParticipants = (TLMethod_channels_getParticipants) arrayList.get(i4);
+            TLGen_channels_ChannelParticipants_channelParticipants tL_channels_channelParticipants = (TLGen_channels_ChannelParticipants_channelParticipants) arrayList2.get(i4);
             if (tL_channels_getParticipants == null || tL_channels_channelParticipants == null) {
                 i = i4;
             } else {
@@ -4291,11 +4291,11 @@ public class ChatUsersActivity extends BaseFragment implements NotificationCente
                 }
                 if (this.type == 2) {
                     this.delayResults--;
-                    TLRPC.ChannelParticipantsFilter channelParticipantsFilter = tL_channels_getParticipants.filter;
-                    if (channelParticipantsFilter instanceof TLRPC.TL_channelParticipantsContacts) {
+                    TLGen_ChannelParticipantsFilter channelParticipantsFilter = tL_channels_getParticipants.filter;
+                    if (channelParticipantsFilter instanceof TLGen_ChannelParticipantsFilter_channelParticipantsContacts) {
                         arrayList3 = this.contacts;
                         m33Var = this.contactsMap;
-                    } else if (channelParticipantsFilter instanceof TLRPC.TL_channelParticipantsBots) {
+                    } else if (channelParticipantsFilter instanceof TLGen_ChannelParticipantsFilter_channelParticipantsBots) {
                         arrayList3 = this.bots;
                         m33Var = this.botsMap;
                     } else {
@@ -4348,8 +4348,8 @@ public class ChatUsersActivity extends BaseFragment implements NotificationCente
                     FileLog.e(e);
                 }
                 if ((i2 == 0 || i2 == 3 || i2 == 2) && (chat = this.currentChat) != null && chat.megagroup) {
-                    TLRPC.ChatFull chatFull = this.info;
-                    if ((chatFull instanceof TLRPC.TL_channelFull) && chatFull.participants_count <= 200) {
+                    TLGen_ChatFull chatFull = this.info;
+                    if ((chatFull instanceof TLGen_ChatFull_channelFull) && chatFull.participants_count <= 200) {
                         sortUsers(arrayList3);
                         i3 = size2;
                     }
@@ -4385,8 +4385,8 @@ public class ChatUsersActivity extends BaseFragment implements NotificationCente
 
 
         public static /* synthetic */ void opex_lambda$loadChatParticipants$32(TLRPC.TL_error tL_error, TLObject tLObject, ArrayList arrayList, int i, AtomicInteger atomicInteger, ArrayList arrayList2, Runnable runnable) {
-        if (tL_error == null && (tLObject instanceof TLRPC.TL_channels_channelParticipants)) {
-            arrayList.set(i, (TLRPC.TL_channels_channelParticipants) tLObject);
+        if (tL_error == null && (tLObject instanceof TLGen_channels_ChannelParticipants_channelParticipants)) {
+            arrayList.set(i, (TLGen_channels_ChannelParticipants_channelParticipants) tLObject);
         }
         atomicInteger.getAndIncrement();
         if (atomicInteger.get() == arrayList2.size()) {
@@ -4395,7 +4395,7 @@ public class ChatUsersActivity extends BaseFragment implements NotificationCente
     }
 
 
-public static void x(org.telegram.ui.ChatUsersActivity p0, org.telegram.tgnet.TLObject p1, org.telegram.tgnet.TLRPC.User p2, org.telegram.ui.Opexgram.hs0 p3) {
+public static void x(org.telegram.ui.ChatUsersActivity p0, org.telegram.tgnet.TLObject p1, TLGen_User p2, org.telegram.ui.Opexgram.hs0 p3) {
         p0.opex_lambda$createMenuForParticipant$13(p1, p2, p3);
     }
 
@@ -4410,7 +4410,7 @@ public static int v(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLObject 
     }
 
 
-    public /* synthetic */ void opex_lambda$createMenuForParticipant$13(TLObject tLObject, TLRPC.User user, Utilities.Callback callback) {
+    public /* synthetic */ void opex_lambda$createMenuForParticipant$13(TLObject tLObject, TLGen_User user, Utilities.Callback callback) {
         byte b = 1;
         if ((tLObject instanceof TLRPC.TL_channelParticipantAdmin) || (tLObject instanceof TLRPC.TL_chatParticipantAdmin)) {
             showDialog(new AlertDialog.Builder(getParentActivity()).setTitle(LocaleController.getString("AppName", R.string.AppName)).setMessage(LocaleController.formatString(R.string.AdminWillBeRemoved, UserObject.getUserName(user))).setPositiveButton(LocaleController.getString("OK", R.string.OK), new rm0(callback, b)).setNegativeButton(LocaleController.getString("Cancel", R.string.Cancel), null).create());
@@ -4446,7 +4446,7 @@ public static int v(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLObject 
     }
 
 
-    public /* synthetic */ void opex_lambda$createMenuForParticipant$14(TLRPC.User user, long j) {
+    public /* synthetic */ void opex_lambda$createMenuForParticipant$14(TLGen_User user, long j) {
         getMessagesController().deleteParticipantFromChat(this.chatId, user);
         removeParticipants(j);
         if (this.currentChat == null || user == null || !BulletinFactory.canShowBulletin(this)) {
@@ -4456,12 +4456,12 @@ public static int v(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLObject 
     }
 
 
-public static void B(org.telegram.ui.ChatUsersActivity p0, org.telegram.tgnet.TLRPC.Updates p1) {
+public static void B(org.telegram.ui.ChatUsersActivity p0, TLGen_Updates p1) {
         p0.opex_lambda$deletePeer$23(p1);
     }
 
 
-    public /* synthetic */ void opex_lambda$deletePeer$23(TLRPC.Updates updates) {
+    public /* synthetic */ void opex_lambda$deletePeer$23(TLGen_Updates updates) {
         getMessagesController().loadFullChat(updates.chats.get(0).id, 0, true);
     }
 
@@ -4485,7 +4485,7 @@ public static void m(org.telegram.ui.ChatUsersActivity p0, long p1, org.telegram
         ChatRightsEditActivity chatRightsEditActivity = new ChatRightsEditActivity(j, this.chatId, null, this.defaultBannedRights, tL_chatBannedRights, str, 1, true, false, null);
         chatRightsEditActivity.setDelegate(new ChatRightsEditActivity.ChatRightsEditActivityDelegate() { // from class: org.telegram.ui.ChatUsersActivity.16
             @Override // org.telegram.ui.ChatRightsEditActivity.ChatRightsEditActivityDelegate
-            public void didChangeOwner(TLRPC.User user) {
+            public void didChangeOwner(TLGen_User user) {
                 ChatUsersActivity.this.onOwnerChaged(user);
             }
 
@@ -4509,7 +4509,7 @@ public static void m(org.telegram.ui.ChatUsersActivity p0, long p1, org.telegram
         ChatRightsEditActivity chatRightsEditActivity = new ChatRightsEditActivity(j, this.chatId, tL_chatAdminRights, null, null, str, 0, true, false, null);
         chatRightsEditActivity.setDelegate(new ChatRightsEditActivity.ChatRightsEditActivityDelegate() { // from class: org.telegram.ui.ChatUsersActivity.17
             @Override // org.telegram.ui.ChatRightsEditActivity.ChatRightsEditActivityDelegate
-            public void didChangeOwner(TLRPC.User user) {
+            public void didChangeOwner(TLGen_User user) {
                 ChatUsersActivity.this.onOwnerChaged(user);
             }
 

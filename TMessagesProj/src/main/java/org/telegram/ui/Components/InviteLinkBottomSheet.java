@@ -53,7 +53,6 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
-import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.BottomSheet;
@@ -89,6 +88,7 @@ import org.telegram.ui.Opexgram.x93;
 import org.telegram.ui.Opexgram.xb0;
 import java.util.HashSet;
 import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tlgen.*;
 import org.telegram.ui.Components.InviteLinkBottomSheet;
 import org.telegram.ui.Components.LinkActionView;
 import org.telegram.ui.Components.LinkSpanDrawable;
@@ -101,9 +101,9 @@ public class InviteLinkBottomSheet extends BottomSheet {
         org.telegram.messenger.AndroidUtilities.runOnUIThread(new org.telegram.ui.Opexgram.py1(owner, response, (byte) 20));
     }
 
-    TLRPC.TL_chatInviteExported invite;
-    HashMap<Long, TLRPC.User> users;
-    TLRPC.ChatFull info;
+    TLGen_ExportedChatInvite_chatInviteExported invite;
+    HashMap<Long, TLGen_User> users;
+    TLGen_ChatFull info;
 
     int revenueHeaderRow;
     int revenueRow;
@@ -146,9 +146,9 @@ public class InviteLinkBottomSheet extends BottomSheet {
     private boolean permanent;
     private boolean titleVisible;
 
-    ArrayList<TLRPC.TL_chatInviteImporter> joinedUsers = new ArrayList<>();
-    ArrayList<TLRPC.TL_chatInviteImporter> expiredUsers = new ArrayList<>();
-    ArrayList<TLRPC.TL_chatInviteImporter> requestedUsers = new ArrayList<>();
+    ArrayList<TLGen_ChatInviteImporter> joinedUsers = new ArrayList<>();
+    ArrayList<TLGen_ChatInviteImporter> expiredUsers = new ArrayList<>();
+    ArrayList<TLGen_ChatInviteImporter> requestedUsers = new ArrayList<>();
 
     private long chatId;
     private boolean isChannel;
@@ -159,11 +159,11 @@ public class InviteLinkBottomSheet extends BottomSheet {
     private boolean canEdit = true;
     public boolean isNeedReopen = false;
 
-    public static void k0(InviteLinkBottomSheet owner, TLRPC.User user, BaseFragment fragment) {
+    public static void k0(InviteLinkBottomSheet owner, TLGen_User user, BaseFragment fragment) {
         owner.openUserProfile(user, fragment);
     }
 
-    private void openUserProfile(TLRPC.User user, BaseFragment fragment) {
+    private void openUserProfile(TLGen_User user, BaseFragment fragment) {
         Bundle bundle = new Bundle();
         bundle.putLong("user_id", user.id);
         ProfileActivity profileActivity = new ProfileActivity(bundle);
@@ -171,7 +171,7 @@ public class InviteLinkBottomSheet extends BottomSheet {
         isNeedReopen = true;
     }
 
-    public InviteLinkBottomSheet(Context context, TLRPC.TL_chatInviteExported invite, TLRPC.ChatFull info, HashMap<Long, TLRPC.User> users, BaseFragment fragment, long chatId, boolean permanent, boolean isChannel) {
+    public InviteLinkBottomSheet(Context context, TLGen_ExportedChatInvite_chatInviteExported invite, TLGen_ChatFull info, HashMap<Long, TLGen_User> users, BaseFragment fragment, long chatId, boolean permanent, boolean isChannel) {
         super(context, false);
         this.invite = invite;
         this.users = users;
@@ -358,7 +358,7 @@ public class InviteLinkBottomSheet extends BottomSheet {
             boolean isRequestedUserRow = position >= requestedStartRow && position < requestedEndRow;
             if ((position == creatorRow || isJoinedUserRow || isRequestedUserRow) && users != null) {
                 long userId = invite.admin_id;
-                TLRPC.TL_chatInviteImporter importer = null;
+                TLGen_ChatInviteImporter importer = null;
                 if (isJoinedUserRow) {
                     importer = joinedUsers.get(position - joinedStartRow);
                     userId = importer.user_id;
@@ -369,7 +369,7 @@ public class InviteLinkBottomSheet extends BottomSheet {
                     importer = requestedUsers.get(position - requestedStartRow);
                     userId = importer.user_id;
                 }
-                TLRPC.User user = users.get(userId);
+                TLGen_User user = users.get(userId);
                 if (user != null) {
                     MessagesController.getInstance(UserConfig.selectedAccount).putUser(user, false);
                     if (isJoinedUserRow && invite.subscription_pricing != null) {
@@ -385,8 +385,8 @@ public class InviteLinkBottomSheet extends BottomSheet {
                         if (part == null) {
                             AlertDialog progressDialog = new AlertDialog(context, AlertDialog.ALERT_TYPE_SPINNER);
                             progressDialog.showDelayed(120);
-                            TLRPC.Chat chat = MessagesController.getInstance(currentAccount).getChat(chatId);
-                            final TLRPC.TL_chatInviteImporter finalImporter = importer;
+                            TLGen_Chat chat = MessagesController.getInstance(currentAccount).getChat(chatId);
+                            final TLGen_ChatInviteImporter finalImporter = importer;
                             MessagesController.getInstance(currentAccount).getChannelParticipant(chat, user, participant -> AndroidUtilities.runOnUIThread(() -> {
                                 progressDialog.dismissUnless(400);
 //                                if (participant != null) {
@@ -549,7 +549,7 @@ public class InviteLinkBottomSheet extends BottomSheet {
     }
 
     private void loadCreator() {
-        TLRPC.TL_users_getUsers req = new TLRPC.TL_users_getUsers();
+        TLMethod_users_getUsers req = new TLMethod_users_getUsers();
         req.id.add(MessagesController.getInstance(UserConfig.selectedAccount).getInputUser(invite.admin_id));
         ConnectionsManager.getInstance(UserConfig.selectedAccount).sendRequest(req, (response, error) -> o0(this, response, error));
     }
@@ -558,7 +558,7 @@ public class InviteLinkBottomSheet extends BottomSheet {
         if (response instanceof Vector) {
             Vector<?> vector = (Vector<?>) response;
             if (vector.objects.isEmpty()) return;
-            TLRPC.User user = (TLRPC.User) vector.objects.get(0);
+            TLGen_User user = (TLGen_User) vector.objects.get(0);
             owner.users.put(owner.invite.admin_id, user);
             owner.adapter.notifyDataSetChanged();
         }
@@ -710,16 +710,16 @@ public class InviteLinkBottomSheet extends BottomSheet {
                             if (fragment instanceof ManageLinksActivity) {
                                 ((ManageLinksActivity) fragment).revokeLink(invite);
                             } else {
-                                TLRPC.TL_messages_editExportedChatInvite req = new TLRPC.TL_messages_editExportedChatInvite();
+                                TLMethod_messages_editExportedChatInvite req = new TLMethod_messages_editExportedChatInvite();
                                 req.link = invite.link;
                                 req.revoked = true;
                                 req.peer = MessagesController.getInstance(currentAccount).getInputPeer(-chatId);
                                 ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
                                     if (error == null) {
-                                        if (response instanceof TLRPC.TL_messages_exportedChatInviteReplaced) {
-                                            TLRPC.TL_messages_exportedChatInviteReplaced replaced = (TLRPC.TL_messages_exportedChatInviteReplaced) response;
+                                        if (response instanceof TLGen_messages_ExportedChatInvite_exportedChatInviteReplaced) {
+                                            TLGen_messages_ExportedChatInvite_exportedChatInviteReplaced replaced = (TLGen_messages_ExportedChatInvite_exportedChatInviteReplaced) response;
                                             if (info != null) {
-                                                info.exported_invite = (TLRPC.TL_chatInviteExported) replaced.new_invite;
+                                                info.exported_invite = (TLGen_ExportedChatInvite_chatInviteExported) replaced.new_invite;
                                             }
                                             if (inviteDelegate != null) {
                                                 inviteDelegate.permanentLinkReplaced(invite, info.exported_invite);
@@ -756,19 +756,19 @@ public class InviteLinkBottomSheet extends BottomSheet {
                                     }
 
                                     @Override
-                                    public void onLinkEdited(TLRPC.TL_chatInviteExported inviteToEdit, TLObject response) {
+                                    public void onLinkEdited(TLGen_ExportedChatInvite_chatInviteExported inviteToEdit, TLObject response) {
                                         if (inviteDelegate != null) {
                                             inviteDelegate.onLinkEdited(inviteToEdit);
                                         }
                                     }
 
                                     @Override
-                                    public void onLinkRemoved(TLRPC.TL_chatInviteExported inviteFinal) {
+                                    public void onLinkRemoved(TLGen_ExportedChatInvite_chatInviteExported inviteFinal) {
 
                                     }
 
                                     @Override
-                                    public void revokeLink(TLRPC.TL_chatInviteExported inviteFinal) {
+                                    public void revokeLink(TLGen_ExportedChatInvite_chatInviteExported inviteFinal) {
 
                                     }
                                 });
@@ -782,7 +782,7 @@ public class InviteLinkBottomSheet extends BottomSheet {
                             if (fragment instanceof ManageLinksActivity) {
                                 ((ManageLinksActivity) fragment).deleteLink(invite);
                             } else {
-                                TLRPC.TL_messages_deleteExportedChatInvite req = new TLRPC.TL_messages_deleteExportedChatInvite();
+                                TLMethod_messages_deleteExportedChatInvite req = new TLMethod_messages_deleteExportedChatInvite();
                                 req.link = invite.link;
                                 req.peer = MessagesController.getInstance(currentAccount).getInputPeer(-chatId);
                                 ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
@@ -863,18 +863,18 @@ public class InviteLinkBottomSheet extends BottomSheet {
                     break;
                 case 1:
                     RevenueUserCell userCell = (RevenueUserCell) holder.itemView;
-                    TLRPC.User user;
+                    TLGen_User user;
                     String role = null;
                     String status = null;
                     final boolean isAdmin, isOwner, canEditAdmin;
                     TLRPC.ChatParticipant part = null;
-                    TLRPC.TL_chatInviteImporter invitedUser = null;
+                    TLGen_ChatInviteImporter invitedUser = null;
                     long userId;
                     if (position == creatorRow) {
                         userId = invite.admin_id;
                     } else {
                         int startRow = joinedStartRow;
-                        List<TLRPC.TL_chatInviteImporter> usersList = joinedUsers;
+                        List<TLGen_ChatInviteImporter> usersList = joinedUsers;
                         if (expiredStartRow != -1 && position >= expiredStartRow) {
                             startRow = expiredStartRow;
                             usersList = expiredUsers;
@@ -941,7 +941,7 @@ public class InviteLinkBottomSheet extends BottomSheet {
                         isAdmin = isOwner = canEditAdmin = false;
                     }
                     final String finalRole = role;
-                    final TLRPC.User finalUser = user;
+                    final TLGen_User finalUser = user;
                     final boolean showAddTag = UserObject.isUserSelf(user) && ChatObject.canManageMyTag(MessagesController.getInstance(currentAccount).getChat(chatId));
                     userCell.setAdminRole(role, isAdmin, isOwner, showAddTag, v -> {
                         TagEditCell.showInfoSheet(getContext(), currentAccount, -chatId, finalUser, finalRole, isAdmin, isOwner, canEditAdmin, resourcesProvider);
@@ -1125,17 +1125,17 @@ public class InviteLinkBottomSheet extends BottomSheet {
             return;
         }
 
-        final List<TLRPC.TL_chatInviteImporter> importersList = loadRequestedUsers ? requestedUsers : loadExpiredUsers ? expiredUsers : joinedUsers;
-        TLRPC.TL_messages_getChatInviteImporters req = new TLRPC.TL_messages_getChatInviteImporters();
+        final List<TLGen_ChatInviteImporter> importersList = loadRequestedUsers ? requestedUsers : loadExpiredUsers ? expiredUsers : joinedUsers;
+        TLMethod_messages_getChatInviteImporters req = new TLMethod_messages_getChatInviteImporters();
         req.flags |= 2;
         req.link = invite.link;
         req.peer = MessagesController.getInstance(UserConfig.selectedAccount).getInputPeer(-chatId);
         req.requested = loadRequestedUsers;
         req.subscription_expired = loadExpiredUsers;
         if (importersList.isEmpty()) {
-            req.offset_user = new TLRPC.TL_inputUserEmpty();
+            req.offset_user = new TLGen_InputUser_inputUserEmpty();
         } else {
-            TLRPC.TL_chatInviteImporter invitedUser = importersList.get(importersList.size() - 1);
+            TLGen_ChatInviteImporter invitedUser = importersList.get(importersList.size() - 1);
             req.offset_user = MessagesController.getInstance(currentAccount).getInputUser(users.get(invitedUser.user_id));
             req.offset_date = invitedUser.date;
         }
@@ -1144,10 +1144,10 @@ public class InviteLinkBottomSheet extends BottomSheet {
         ConnectionsManager.getInstance(UserConfig.selectedAccount).sendRequest(req, (response, error) -> {
             AndroidUtilities.runOnUIThread(() -> {
                 if (error == null) {
-                    TLRPC.TL_messages_chatInviteImporters inviteImporters = (TLRPC.TL_messages_chatInviteImporters) response;
+                    TLGen_messages_ChatInviteImporters inviteImporters = (TLGen_messages_ChatInviteImporters) response;
                     importersList.addAll(inviteImporters.importers);
                     for (int i = 0; i < inviteImporters.users.size(); i++) {
-                        TLRPC.User user = inviteImporters.users.get(i);
+                        TLGen_User user = inviteImporters.users.get(i);
                         users.put(user.id, user);
                     }
                     hasMore = loadRequestedUsers
@@ -1234,10 +1234,10 @@ public class InviteLinkBottomSheet extends BottomSheet {
     }
 
     public interface InviteDelegate {
-        void permanentLinkReplaced(TLRPC.TL_chatInviteExported oldLink, TLRPC.TL_chatInviteExported newLink);
-        void linkRevoked(TLRPC.TL_chatInviteExported invite);
-        void onLinkDeleted(TLRPC.TL_chatInviteExported invite);
-        void onLinkEdited(TLRPC.TL_chatInviteExported invite);
+        void permanentLinkReplaced(TLGen_ExportedChatInvite_chatInviteExported oldLink, TLGen_ExportedChatInvite_chatInviteExported newLink);
+        void linkRevoked(TLGen_ExportedChatInvite_chatInviteExported invite);
+        void onLinkDeleted(TLGen_ExportedChatInvite_chatInviteExported invite);
+        void onLinkEdited(TLGen_ExportedChatInvite_chatInviteExported invite);
     }
 
     private class RevenueUserCell extends UserCell {
@@ -1266,7 +1266,7 @@ public class InviteLinkBottomSheet extends BottomSheet {
             addView(layout, LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, Gravity.CENTER_VERTICAL | (LocaleController.isRTL ? Gravity.LEFT : Gravity.RIGHT), 18, 0, 18, 0));
         }
 
-        public void setRevenue(TL_stars.TL_starsSubscriptionPricing pricing, int joined_date) {
+        public void setRevenue(TLGen_StarsSubscriptionPricing pricing, int joined_date) {
             if (pricing == null) {
                 priceView.setText(null);
                 periodView.setText(null);
@@ -1322,7 +1322,7 @@ public class InviteLinkBottomSheet extends BottomSheet {
             );
         }
 
-        public void set(TL_stars.TL_starsSubscriptionPricing pricing, int count) {
+        public void set(TLGen_StarsSubscriptionPricing pricing, int count) {
             if (pricing == null) return;
             if (pricing.period == StarsController.PERIOD_MONTHLY) {
                 titleView.setText(StarsIntroActivity.replaceStarsWithPlain(LocaleController.formatString(R.string.LinkRevenuePrice, pricing.amount) + (count > 0 ? " x " + count : ""), .8f));
@@ -1356,8 +1356,8 @@ public class InviteLinkBottomSheet extends BottomSheet {
         Context context,
         int currentAccount,
         long dialogId,
-        TL_stars.TL_starsSubscriptionPricing pricing,
-        TLRPC.TL_chatInviteImporter importer,
+        TLGen_StarsSubscriptionPricing pricing,
+        TLGen_ChatInviteImporter importer,
         TLRPC.ChannelParticipant participant,
         Theme.ResourcesProvider resourcesProvider
     ) {
@@ -1377,11 +1377,11 @@ public class InviteLinkBottomSheet extends BottomSheet {
         imageView.setRoundRadius(dp(50));
         AvatarDrawable avatarDrawable = new AvatarDrawable();
         if (dialogId >= 0) {
-            TLRPC.User user = MessagesController.getInstance(currentAccount).getUser(dialogId);
+            TLGen_User user = MessagesController.getInstance(currentAccount).getUser(dialogId);
             avatarDrawable.setInfo(user);
             imageView.setForUserOrChat(user, avatarDrawable);
         } else {
-            TLRPC.Chat chat = MessagesController.getInstance(currentAccount).getChat(-dialogId);
+            TLGen_Chat chat = MessagesController.getInstance(currentAccount).getChat(-dialogId);
             avatarDrawable.setInfo(chat);
             imageView.setForUserOrChat(chat, avatarDrawable);
         }
@@ -1450,7 +1450,7 @@ public class InviteLinkBottomSheet extends BottomSheet {
         AvatarSpan avatarSpan = new AvatarSpan(textView, currentAccount, 24);
         CharSequence username;
         boolean deleted = false;
-        TLRPC.User user = MessagesController.getInstance(currentAccount).getUser(importer.user_id);
+        TLGen_User user = MessagesController.getInstance(currentAccount).getUser(importer.user_id);
         deleted = user == null;
         username = UserObject.getUserName(user);
         avatarSpan.setUser(user);
@@ -1539,7 +1539,7 @@ public static void s0(android.content.Context p0) {
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void opex_lambda$new$1(AlertDialog alertDialog, Context context, long j, TLRPC.TL_chatInviteExported tL_chatInviteExported, TLRPC.TL_chatInviteImporter tL_chatInviteImporter, TLRPC.ChannelParticipant channelParticipant) {
+    public /* synthetic */ void opex_lambda$new$1(AlertDialog alertDialog, Context context, long j, TLGen_ExportedChatInvite_chatInviteExported tL_chatInviteExported, TLGen_ChatInviteImporter tL_chatInviteImporter, TLRPC.ChannelParticipant channelParticipant) {
         AndroidUtilities.runOnUIThread(() -> {
             alertDialog.dismissUnless(400L);
             showSubscriptionSheet(context, this.currentAccount, -j, tL_chatInviteExported.subscription_pricing, tL_chatInviteImporter, channelParticipant, this.resourcesProvider);

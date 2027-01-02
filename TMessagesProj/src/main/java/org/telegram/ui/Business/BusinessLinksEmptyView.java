@@ -74,12 +74,12 @@ public class BusinessLinksEmptyView extends LinearLayout {
     }
 
 
-public static void a(org.telegram.tgnet.tl.TL_account.TL_businessChatLink p0, org.telegram.ui.ActionBar.BaseFragment p1, android.view.View p2) {
+public static void a(TLGen_BusinessChatLink p0, org.telegram.ui.ActionBar.BaseFragment p1, android.view.View p2) {
         org.telegram.ui.Business.BusinessLinksEmptyView.opex_lambda$new$0(p0, p1, p2);
     }
 
 
-    public static /* synthetic */ void opex_lambda$new$0(TL_account.TL_businessChatLink tL_businessChatLink, BaseFragment baseFragment, View view) {
+    public static /* synthetic */ void opex_lambda$new$0(TLGen_BusinessChatLink tL_businessChatLink, BaseFragment baseFragment, View view) {
         AndroidUtilities.addToClipboard(tL_businessChatLink.link);
         BulletinFactory.of(baseFragment).createCopyLinkBulletin().show();
     }

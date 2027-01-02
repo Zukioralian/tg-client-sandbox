@@ -19,7 +19,7 @@ import org.telegram.messenger.LocaleController;
 import org.telegram.messenger.MessagesController;
 
 import org.telegram.messenger.UserObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.BottomSheet;
 import org.telegram.ui.ActionBar.Theme;
@@ -70,7 +70,7 @@ public final class in3 {
             AvatarDrawable avatarDrawable = new AvatarDrawable();
             MessagesController messagesController = MessagesController.getInstance(currentAccount);
             if (longValue > 0) {
-                TLRPC.User user = messagesController.getUser(l);
+                TLGen_User user = messagesController.getUser(l);
                 if (UserObject.isUserSelf(user)) {
                     avatarDrawable.setAvatarType(1);
                     avatarDrawable.setScaleSize(0.6f);
@@ -82,7 +82,7 @@ public final class in3 {
                 z = true;
             } else {
                 z = true;
-                TLRPC.Chat chat = messagesController.getChat(Long.valueOf(-longValue));
+                TLGen_Chat chat = messagesController.getChat(Long.valueOf(-longValue));
                 avatarDrawable.setInfo(currentAccount, chat);
                 backupImageView.setForUserOrChat(chat, avatarDrawable);
                 if (ChatObject.isForum(chat)) {

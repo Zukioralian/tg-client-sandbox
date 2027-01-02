@@ -728,10 +728,10 @@ public class ShareTopView extends FrameLayout implements NotificationCenter.Noti
             if (r4 != r0) goto L87
             r4 = 0
             r3.linkRequestId = r4
-            boolean r0 = r5 instanceof org.telegram.tgnet.tl.TL_account.webPagePreview
+            boolean r0 = r5 instanceof TLGen_messages_WebPagePreview
             r1 = 0
             if (r0 == 0) goto L2f
-            org.telegram.tgnet.tl.TL_account$webPagePreview r5 = (org.telegram.tgnet.tl.TL_account.webPagePreview) r5
+            org.telegram.tgnet.tl.TL_account$webPagePreview r5 = (TLGen_messages_WebPagePreview) r5
             int r0 = r3.currentAccount
             org.telegram.messenger.MessagesController r0 = org.telegram.messenger.MessagesController.getInstance(r0)
             java.util.ArrayList<org.telegram.tgnet.TLRPC$User> r2 = r5.users
@@ -749,7 +749,7 @@ public class ShareTopView extends FrameLayout implements NotificationCenter.Noti
         L2f:
             r5 = r1
         L30:
-            boolean r0 = r5 instanceof org.telegram.tgnet.TLRPC.TL_webPage
+            boolean r0 = r5 instanceof TLGen_WebPage_webPage
             if (r0 == 0) goto L6b
             java.util.HashMap<java.lang.String, org.telegram.tgnet.TLRPC$WebPage> r4 = r3.linkPreviewCache
             int r4 = r4.size()
@@ -775,12 +775,12 @@ public class ShareTopView extends FrameLayout implements NotificationCenter.Noti
             r3.bindLinkLoaded(r4, r5, r6)
             return
         L6b:
-            boolean r6 = r5 instanceof org.telegram.tgnet.TLRPC.TL_webPagePending
+            boolean r6 = r5 instanceof TLGen_WebPage_webPagePending
             if (r6 == 0) goto L72
             r3.loadedWebPage = r5
             return
         L72:
-            boolean r5 = r5 instanceof org.telegram.tgnet.TLRPC.TL_webPageEmpty
+            boolean r5 = r5 instanceof TLGen_WebPage_webPageEmpty
             if (r5 == 0) goto L87
             r3.loadedWebPage = r1
             int r5 = r3.currentMode

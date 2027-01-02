@@ -34,6 +34,7 @@ import org.telegram.messenger.MessagesController;
 import org.telegram.messenger.R;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.INavigationLayout;
 import org.telegram.ui.Adapters.MentionsAdapter;
@@ -414,8 +415,8 @@ public final /* synthetic */ class pi1 implements DictationModels.Progress, Succ
         return false;
     }
 
-    public final void didEnterPassword(TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP) {
-        SelectChatUserSheet.r0((SelectChatUserSheet) this.b, (TLRPC.User) this.c, (TwoStepVerificationActivity) this.d, inputCheckPasswordSRP);
+    public final void didEnterPassword(TLGen_InputCheckPasswordSRP inputCheckPasswordSRP) {
+        SelectChatUserSheet.r0((SelectChatUserSheet) this.b, (TLGen_User) this.c, (TwoStepVerificationActivity) this.d, inputCheckPasswordSRP);
     }
 
     public final boolean didSelectDialogs(DialogsActivity dialogsActivity, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, TopicsFragment topicsFragment) {
@@ -449,10 +450,10 @@ public final /* synthetic */ class pi1 implements DictationModels.Progress, Succ
         Object obj3 = this.b;
         switch (b) {
             case 3:
-                LimitReachedBottomSheet.x0((LimitReachedBottomSheet) obj3, (ArrayList) obj2, (TLRPC.User) obj, alertDialog, i);
+                LimitReachedBottomSheet.x0((LimitReachedBottomSheet) obj3, (ArrayList) obj2, (TLGen_User) obj, alertDialog, i);
                 break;
             case 7:
-                MentionsAdapter.f((MentionsAdapter) obj3, (boolean[]) obj2, (TLRPC.User) obj, alertDialog, i);
+                MentionsAdapter.f((MentionsAdapter) obj3, (boolean[]) obj2, (TLGen_User) obj, alertDialog, i);
                 break;
             case 8:
                 NotificationsSettingsActivity.n((NotificationsSettingsActivity) obj3, (ArrayList) obj2, (ArrayList) obj, alertDialog, i);

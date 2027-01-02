@@ -11,9 +11,8 @@ import org.telegram.messenger.Utilities.Callback;
 import org.telegram.messenger.voip.Instance;
 import org.telegram.messenger.voip.VoIPService;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tgnet.tl.TL_aicompose;
 import org.telegram.tgnet.tl.TL_keyboard;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
@@ -72,7 +71,7 @@ public final /* synthetic */ class d0 implements View.OnClickListener {
         Object obj3 = this.b;
         switch (b) {
             case 0:
-                AIEditorAlert.AiStyleAlert.p0((AIEditorAlert.AiStyleAlert) obj3, (TL_aicompose.AiComposeTone) obj2, (Theme.ResourcesProvider) obj, view);
+                AIEditorAlert.AiStyleAlert.p0((AIEditorAlert.AiStyleAlert) obj3, (TLGen_AiComposeTone) obj2, (Theme.ResourcesProvider) obj, view);
                 break;
             case 1:
                 AlertsCreator.opex_lambda$showSecretLocationAlert$41((ArrayList) obj3, (Runnable) obj2, (AlertDialog.Builder) obj, view);
@@ -129,16 +128,16 @@ public final /* synthetic */ class d0 implements View.OnClickListener {
                 ChatEditActivity.j0((ChatEditActivity) obj3, (RadioButtonCell[]) obj2, (BottomSheet.Builder) obj, view);
                 break;
             case 19:
-                ChatbotSheet.v0((ChatbotSheet) obj3, (TL_account.TL_connectedBot) obj2, (Runnable) obj, view);
+                ChatbotSheet.v0((ChatbotSheet) obj3, (TLGen_ConnectedBot) obj2, (Runnable) obj, view);
                 break;
             case 20:
                 ChooseDownloadQualityLayout.a((ChooseDownloadQualityLayout) obj3, (MessageObject) obj2, (VideoPlayer.Quality) obj, view);
                 break;
             case 21:
-                CommunityAddOptionsSheet.o0((CommunityAddOptionsSheet) obj3, (Utilities.Callback) obj2, (TLRPC.Chat) obj, view);
+                CommunityAddOptionsSheet.o0((CommunityAddOptionsSheet) obj3, (Utilities.Callback) obj2, (TLGen_Chat) obj, view);
                 break;
             case 22:
-                ContactAddActivity.l((ContactAddActivity) obj3, (Context) obj2, (TLRPC.User) obj, view);
+                ContactAddActivity.l((ContactAddActivity) obj3, (Context) obj2, (TLGen_User) obj, view);
                 break;
             case 23:
                 ((CreateRtmpStreamBottomSheet) obj3).opex_lambda$new$2((Utilities.Callback) obj2, (ButtonWithCounterView) obj, view);

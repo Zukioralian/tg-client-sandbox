@@ -45,6 +45,7 @@ import org.telegram.ui.Opexgram.of4;
 import org.telegram.ui.Opexgram.uh4;
 import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tlgen.*;
 
 public class BlockingUpdateView extends FrameLayout implements NotificationCenter.NotificationCenterDelegate, Theme.Colorable {
     public static void d(BlockingUpdateView owner, TLObject response, TLRPC.TL_error error) {
@@ -60,7 +61,7 @@ public class BlockingUpdateView extends FrameLayout implements NotificationCente
 
     private AnimatorSet progressAnimation;
 
-    private TLRPC.TL_help_appUpdate appUpdate;
+    private TLGen_help_AppUpdate_appUpdate appUpdate;
     private String fileName;
     private int accountNum;
     private int pressCount;
@@ -290,7 +291,7 @@ public class BlockingUpdateView extends FrameLayout implements NotificationCente
         progressAnimation.start();
     }
 
-    public void show(int account, TLRPC.TL_help_appUpdate update, boolean check) {
+    public void show(int account, TLGen_help_AppUpdate_appUpdate update, boolean check) {
         pressCount = 0;
         appUpdate = update;
         accountNum = account;
@@ -312,7 +313,7 @@ public class BlockingUpdateView extends FrameLayout implements NotificationCente
         NotificationCenter.getInstance(accountNum).addWeakObserver(this, NotificationCenter.fileLoadFailed);
         NotificationCenter.getInstance(accountNum).addWeakObserver(this, NotificationCenter.fileLoadProgressChanged);
         if (check && ApplicationLoader.isStandaloneBuild()) {
-            TLRPC.TL_help_getAppUpdate req = new TLRPC.TL_help_getAppUpdate();
+            TLMethod_help_getAppUpdate req = new TLMethod_help_getAppUpdate();
             try {
                 req.source = ApplicationLoader.applicationContext.getPackageManager().getInstallerPackageName(ApplicationLoader.applicationContext.getPackageName());
             } catch (Exception ignore) {
@@ -327,7 +328,7 @@ public class BlockingUpdateView extends FrameLayout implements NotificationCente
     }
 
     public static void a(BlockingUpdateView view, TLObject response) {
-        if (response instanceof TLRPC.TL_help_appUpdate && !((TLRPC.TL_help_appUpdate) response).can_not_skip) {
+        if (response instanceof TLGen_help_AppUpdate_appUpdate && !((TLGen_help_AppUpdate_appUpdate) response).can_not_skip) {
             view.setVisibility(GONE);
             SharedConfig.pendingAppUpdate = null;
             SharedConfig.saveConfig();
@@ -388,7 +389,7 @@ public class BlockingUpdateView extends FrameLayout implements NotificationCente
             }
         }
         if (ApplicationLoader.applicationLoaderInstance.checkApkInstallPermissions(getContext())) {
-            TLRPC.TL_help_appUpdate tL_help_appUpdate = this.appUpdate;
+            TLGen_help_AppUpdate_appUpdate tL_help_appUpdate = this.appUpdate;
             if (!(tL_help_appUpdate.document instanceof TLRPC.TL_document)) {
                 if (tL_help_appUpdate.url != null) {
                     Browser.openUrl(getContext(), this.appUpdate.url);

@@ -24,6 +24,7 @@ import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.BottomSheet;
 import org.telegram.ui.ActionBar.Theme;
@@ -57,7 +58,7 @@ public final /* synthetic */ class dt3 implements Runnable {
         Object obj2 = this.b;
         switch (b) {
             case 0:
-                ((MessagesStorage) obj2).opex_lambda$loadPendingTasks$18((TLRPC.Chat) obj, j);
+                ((MessagesStorage) obj2).opex_lambda$loadPendingTasks$18((TLGen_Chat) obj, j);
                 break;
             case 1:
                 ((MessagesStorage) obj2).opex_lambda$createPendingTask$16(j, (NativeByteBuffer) obj);
@@ -72,7 +73,7 @@ public final /* synthetic */ class dt3 implements Runnable {
                 ((MessagesStorage) obj2).opex_lambda$prewarmForDeferredIndex$5((File) obj, j);
                 break;
             case 5:
-                ((MessagesStorage) obj2).opex_lambda$overwriteChannel$210(j, (TLRPC.TL_updates_channelDifferenceTooLong) obj);
+                ((MessagesStorage) obj2).opex_lambda$overwriteChannel$210(j, (TLGen_updates_ChannelDifference_channelDifferenceTooLong) obj);
                 break;
             case 6:
                 ((MessagesStorage) obj2).opex_lambda$isDialogHasTopMessage$196(j, (Runnable) obj);
@@ -114,7 +115,7 @@ public final /* synthetic */ class dt3 implements Runnable {
                 ((SavedMessagesController) obj2).opex_lambda$hasSavedMessages$14((TLObject) obj, j);
                 break;
             case Maneuver.TYPE_ON_RAMP_NORMAL_LEFT /* 15 */:
-                ((SecretChatHelper) obj2).opex_lambda$processUpdateEncryption$1((TLRPC.TL_dialog) obj, j);
+                ((SecretChatHelper) obj2).opex_lambda$processUpdateEncryption$1((TLGen_Dialog_dialog) obj, j);
                 break;
             case 16:
                 SharedMediaLayout.K((SharedMediaLayout) obj2, j, (MessageObject) obj);
@@ -144,7 +145,7 @@ public final /* synthetic */ class dt3 implements Runnable {
                 StoriesUtilities.UserStoriesLoadOperation.c((StoriesUtilities.UserStoriesLoadOperation) obj2, (View) obj, j);
                 break;
             case Maneuver.TYPE_FORK_LEFT /* 25 */:
-                ((TopicsController) obj2).opex_lambda$loadTopics$4(j, (TLRPC.TL_messages_savedDialogsNotModified) obj);
+                ((TopicsController) obj2).opex_lambda$loadTopics$4(j, (TLGen_messages_SavedDialogs_savedDialogsNotModified) obj);
                 break;
             case Maneuver.TYPE_FORK_RIGHT /* 26 */:
                 ((TopicsController) obj2).opex_lambda$loadTopIcons$19(j, (TLObject) obj);

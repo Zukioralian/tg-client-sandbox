@@ -16,7 +16,7 @@ import org.telegram.messenger.voip.render.VoIPEglRenderer;
 import org.telegram.messenger.voip.render.VoIPGlGenericDrawer;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_update;
+import org.telegram.tlgen.*;
 import org.telegram.ui.Components.Premium.PremiumFeatureBottomSheet;
 import org.telegram.ui.Components.Premium.VideoScreenPreview;
 import org.telegram.ui.Components.Premium.boosts.UserSelectorBottomSheet;
@@ -156,10 +156,10 @@ public final /* synthetic */ class os6 implements Runnable {
                 VoIPFragment.k((VoIPFragment) this.c, (Animator) this.b);
                 break;
             case 27:
-                ((VoIPService) this.c).opex_lambda$startScreenCapture$61((TLRPC.Updates) this.b);
+                ((VoIPService) this.c).opex_lambda$startScreenCapture$61((TLGen_Updates) this.b);
                 break;
             case 28:
-                ((VoIPService) this.c).opex_lambda$startGroupCall$24((TL_update.TL_updateGroupCall) this.b);
+                ((VoIPService) this.c).opex_lambda$startGroupCall$24((TLGen_Update_updateGroupCall) this.b);
                 break;
             default:
                 ((VoIPService) this.c).opex_lambda$startConferenceGroupCall$59((rk0) this.b);

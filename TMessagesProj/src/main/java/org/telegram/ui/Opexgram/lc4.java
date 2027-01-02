@@ -12,7 +12,7 @@ import org.telegram.messenger.MessagesController;
 import org.telegram.messenger.NotificationCenter;
 
 import org.telegram.messenger.UserObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.Cells.TextCell;
 import org.telegram.ui.ChatActivity;
@@ -65,7 +65,7 @@ public final class lc4 extends UniversalFragment implements NotificationCenter.N
     public final void fillItems(ArrayList arrayList, UniversalAdapter universalAdapter) {
         int i;
         String string;
-        TLRPC.User user;
+        TLGen_User user;
         x93.s(R.string.OpexgramBotEventsLog, arrayList);
         if (this.a.isEmpty()) {
             arrayList.add(UItem.asButton(-1, LocaleController.getString(R.string.OpexgramBotEventsEmpty)).onBind(lc4::bindEventAction));

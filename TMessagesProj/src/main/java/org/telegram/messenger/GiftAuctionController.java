@@ -777,7 +777,7 @@ public class GiftAuctionController extends BaseController {
     }
 
 
-        public /* synthetic */ void opex_lambda$sendBid$7(TLRPC.TL_payments_paymentResult tL_payments_paymentResult) {
+        public /* synthetic */ void opex_lambda$sendBid$7(TLGen_payments_PaymentResult_paymentResult tL_payments_paymentResult) {
         MessagesController.getInstance(this.currentAccount).opex_lambda$processUpdates$396(tL_payments_paymentResult.updates, false);
     }
 
@@ -796,14 +796,14 @@ public class GiftAuctionController extends BaseController {
         sendBid(giftId, params, amount, whenDone);
     }
 
-    public static void f(GiftAuctionController controller, TL_payments.TL_StarGiftAuctionState state, Utilities.Callback2<TL_payments.TL_StarGiftAuctionState, TLRPC.TL_error> callback, TLRPC.TL_error error, ArrayList<TL_stars.StarGiftAttribute> attributes) {
+    public static void f(GiftAuctionController controller, TLGen_payments_StarGiftAuctionState state, Utilities.Callback2<TLGen_payments_StarGiftAuctionState, TLRPC.TL_error> callback, TLRPC.TL_error error, ArrayList<TLGen_StarGiftAttribute> attributes) {
         controller.getOrCreateAuction(state.gift.id).previewAttributes = attributes;
         controller.onGiftAuctionStateReceivedInternal(state.gift.id, state);
         callback.run(state, error);
     }
-        public /* synthetic */ void opex_lambda$requestGiftAuctionInternal$4(Utilities.Callback2 callback2, TL_payments.TL_StarGiftAuctionState tL_StarGiftAuctionState, TLRPC.TL_error tL_error) {
+        public /* synthetic */ void opex_lambda$requestGiftAuctionInternal$4(Utilities.Callback2 callback2, TLGen_payments_StarGiftAuctionState tL_StarGiftAuctionState, TLRPC.TL_error tL_error) {
         Utilities.Callback2 callback22;
-        TL_payments.TL_StarGiftAuctionState tL_StarGiftAuctionState2;
+        TLGen_payments_StarGiftAuctionState tL_StarGiftAuctionState2;
         TLRPC.TL_error tL_error2;
         if (tL_StarGiftAuctionState != null) {
             getMessagesController().putUsers(tL_StarGiftAuctionState.users, false);

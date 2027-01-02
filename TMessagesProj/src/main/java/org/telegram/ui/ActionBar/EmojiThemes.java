@@ -968,7 +968,7 @@ public static void f(org.telegram.messenger.Utilities.Callback p0, int p1, long 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void opex_lambda$loadWallpaperImage$3(Utilities.Callback callback, TLRPC.WallPaper wallPaper, int i, long j, WallpaperBitmapHolder wallpaperBitmapHolder) {
+    public static /* synthetic */ void opex_lambda$loadWallpaperImage$3(Utilities.Callback callback, TLGen_WallPaper wallPaper, int i, long j, WallpaperBitmapHolder wallpaperBitmapHolder) {
         if (wallpaperBitmapHolder != null && callback != null) {
             callback.run(wallpaperBitmapHolder);
             return;

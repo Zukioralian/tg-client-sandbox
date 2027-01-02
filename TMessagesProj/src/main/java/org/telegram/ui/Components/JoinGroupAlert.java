@@ -506,9 +506,9 @@ public class JoinGroupAlert extends BottomSheet {
     }
 
 
-        public /* synthetic */ void opex_lambda$new$10(TLRPC.TL_error tL_error, TLRPC.Updates updates, int i, TLRPC.TL_messages_importChatInvite tL_messages_importChatInvite) {
-        TLRPC.ChatInvite chatInvite;
-        TLRPC.Chat chat;
+        public /* synthetic */ void opex_lambda$new$10(TLRPC.TL_error tL_error, TLGen_Updates updates, int i, TLMethod_messages_importChatInvite tL_messages_importChatInvite) {
+        TLGen_ChatInvite chatInvite;
+        TLGen_Chat chat;
         BaseFragment baseFragment = this.fragment;
         if (baseFragment == null || baseFragment.getParentActivity() == null) {
             return;
@@ -525,7 +525,7 @@ public class JoinGroupAlert extends BottomSheet {
         if (updates == null || updates.chats.isEmpty()) {
             return;
         }
-        TLRPC.Chat chat2 = updates.chats.get(0);
+        TLGen_Chat chat2 = updates.chats.get(0);
         chat2.left = false;
         chat2.kicked = false;
         MessagesController.getInstance(this.currentAccount).putUsers(updates.users, false);
@@ -539,12 +539,12 @@ public class JoinGroupAlert extends BottomSheet {
     }
 
 
-public static void l0(org.telegram.ui.Components.JoinGroupAlert p0, org.telegram.tgnet.TLRPC.TL_error p1, boolean p2, org.telegram.tgnet.TLRPC.TL_messages_importChatInvite p3) {
+public static void l0(org.telegram.ui.Components.JoinGroupAlert p0, org.telegram.tgnet.TLRPC.TL_error p1, boolean p2, TLMethod_messages_importChatInvite p3) {
         p0.opex_lambda$new$6(p1, p2, p3);
     }
 
 
-    public /* synthetic */ void opex_lambda$new$6(TLRPC.TL_error tL_error, boolean z, TLRPC.TL_messages_importChatInvite tL_messages_importChatInvite) {
+    public /* synthetic */ void opex_lambda$new$6(TLRPC.TL_error tL_error, boolean z, TLMethod_messages_importChatInvite tL_messages_importChatInvite) {
         BaseFragment baseFragment = this.fragment;
         if (baseFragment == null || baseFragment.getParentActivity() == null) {
             return;

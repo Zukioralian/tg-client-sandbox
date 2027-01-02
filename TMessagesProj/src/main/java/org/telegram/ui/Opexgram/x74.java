@@ -18,6 +18,7 @@ import org.telegram.messenger.R;
 import org.telegram.messenger.UserObject;
 import org.telegram.messenger.browser.Browser;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.BottomSheet;
 import org.telegram.ui.ActionBar.Theme;
@@ -184,7 +185,7 @@ public final class x74 extends y84 {
             if (dialogId > 0) {
                 str = "private chat";
             } else {
-                TLRPC.Chat chat = messagesController.getChat(Long.valueOf(-dialogId));
+                TLGen_Chat chat = messagesController.getChat(Long.valueOf(-dialogId));
                 if (chat == null) {
                     str = "group";
                 } else {
@@ -199,10 +200,10 @@ public final class x74 extends y84 {
             } else {
                 long senderId = messageObject.getSenderId();
                 if (senderId > 0) {
-                    TLRPC.User user = MessagesController.getInstance(currentAccount).getUser(Long.valueOf(senderId));
+                    TLGen_User user = MessagesController.getInstance(currentAccount).getUser(Long.valueOf(senderId));
                     a = user == null ? "someone" : UserObject.getUserName(user);
                 } else {
-                    TLRPC.Chat chat2 = MessagesController.getInstance(currentAccount).getChat(Long.valueOf(-senderId));
+                    TLGen_Chat chat2 = MessagesController.getInstance(currentAccount).getChat(Long.valueOf(-senderId));
                     a = chat2 == null ? "someone" : chat2.title;
                 }
             }

@@ -26,7 +26,7 @@ import org.telegram.messenger.UserObject;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.SimpleTextView;
 import org.telegram.ui.ActionBar.Theme;
@@ -66,8 +66,8 @@ public class ChatbotSheet extends BottomSheetWithRecyclerListView {
         }
     }
 
-    private final TL_account.TL_connectedBot bot;
-    private final TLRPC.User user;
+    private final TLGen_ConnectedBot bot;
+    private final TLGen_User user;
 
     private final BusinessRecipientsHelper recipientsHelper;
     private final LinearLayout topView;
@@ -81,7 +81,7 @@ public class ChatbotSheet extends BottomSheetWithRecyclerListView {
     private final ButtonWithCounterView terminateButton;
     private final ButtonWithCounterView updateButton;
 
-    public ChatbotSheet(Context context, TL_account.TL_connectedBot bot, Runnable onTerminated, Theme.ResourcesProvider resourcesProvider) {
+    public ChatbotSheet(Context context, TLGen_ConnectedBot bot, Runnable onTerminated, Theme.ResourcesProvider resourcesProvider) {
         super(context, null, false, false, false, ActionBarType.SLIDING, resourcesProvider);
         this.bot = bot;
         this.user = MessagesController.getInstance(currentAccount).getUser(bot.bot_id);
@@ -169,10 +169,10 @@ public class ChatbotSheet extends BottomSheetWithRecyclerListView {
             if (updateButton.isLoading()) return;
             updateButton.setLoading(true);
 
-            final TL_account.updateConnectedBot req = new TL_account.updateConnectedBot();
+            final TLMethod_account_updateConnectedBot req = new TLMethod_account_updateConnectedBot();
             req.bot = MessagesController.getInstance(currentAccount).getInputUser(bot.bot_id);
             req.recipients = recipientsHelper.getBotInputValue();
-            final TL_account.TL_businessBotRecipients settings = recipientsHelper.getBotValue();
+            final TLGen_BusinessBotRecipients settings = recipientsHelper.getBotValue();
             ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> {
                 AndroidUtilities.runOnUIThread(() -> {
                     BusinessChatbotController.getInstance(currentAccount).invalidate(true);
@@ -210,18 +210,18 @@ public class ChatbotSheet extends BottomSheetWithRecyclerListView {
         }
     }
 
-    public static void v0(ChatbotSheet owner, TL_account.TL_connectedBot bot, Runnable onTerminated, View view) {
+    public static void v0(ChatbotSheet owner, TLGen_ConnectedBot bot, Runnable onTerminated, View view) {
         owner.terminateBot(bot, onTerminated);
     }
 
-    private void terminateBot(TL_account.TL_connectedBot bot, Runnable onTerminated) {
+    private void terminateBot(TLGen_ConnectedBot bot, Runnable onTerminated) {
         if (terminateButton.isLoading()) return;
         terminateButton.setLoading(true);
 
-        final TL_account.updateConnectedBot req = new TL_account.updateConnectedBot();
+        final TLMethod_account_updateConnectedBot req = new TLMethod_account_updateConnectedBot();
         req.deleted = true;
         req.bot = MessagesController.getInstance(currentAccount).getInputUser(bot.bot_id);
-        req.recipients = new TL_account.TL_inputBusinessBotRecipients();
+        req.recipients = new TLGen_InputBusinessBotRecipients();
         ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) ->
             AndroidUtilities.runOnUIThread(() -> onBotTerminated(onTerminated)));
     }
@@ -400,19 +400,19 @@ public static void r0(org.telegram.ui.Business.ChatbotSheet p0, java.lang.Runnab
     }
 
 
-        public /* synthetic */ void opex_lambda$new$7(TL_account.TL_connectedBot tL_connectedBot, View view) {
+        public /* synthetic */ void opex_lambda$new$7(TLGen_ConnectedBot tL_connectedBot, View view) {
         if (this.updateButton.isLoading()) {
             return;
         }
         this.updateButton.setLoading(true);
-        TL_account.updateConnectedBot updateconnectedbot = new TL_account.updateConnectedBot();
+        TLMethod_account_updateConnectedBot updateconnectedbot = new TLMethod_account_updateConnectedBot();
         updateconnectedbot.bot = MessagesController.getInstance(this.currentAccount).getInputUser(tL_connectedBot.bot_id);
         updateconnectedbot.recipients = this.recipientsHelper.getBotInputValue();
         ConnectionsManager.getInstance(this.currentAccount).sendRequest(updateconnectedbot, new j20(this, tL_connectedBot, this.recipientsHelper.getBotValue(), (byte) 11));
     }
 
 
-        public /* synthetic */ void opex_lambda$new$5(TL_account.TL_connectedBot tL_connectedBot, TL_account.TL_businessBotRecipients tL_businessBotRecipients) {
+        public /* synthetic */ void opex_lambda$new$5(TLGen_ConnectedBot tL_connectedBot, TLGen_BusinessBotRecipients tL_businessBotRecipients) {
         BusinessChatbotController.getInstance(this.currentAccount).invalidate(true);
         opex_lambda$new$0();
         tL_connectedBot.recipients = tL_businessBotRecipients;
@@ -437,7 +437,7 @@ public static void r0(org.telegram.ui.Business.ChatbotSheet p0, java.lang.Runnab
     }
 
 
-    public /* synthetic */ void opex_lambda$new$6(TL_account.TL_connectedBot tL_connectedBot, TL_account.TL_businessBotRecipients tL_businessBotRecipients, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$new$6(TLGen_ConnectedBot tL_connectedBot, TLGen_BusinessBotRecipients tL_businessBotRecipients, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new wb0(this, tL_connectedBot, tL_businessBotRecipients, (byte) 27));
     }
 }

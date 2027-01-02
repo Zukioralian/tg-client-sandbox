@@ -88,7 +88,7 @@ import org.telegram.ui.Components.UniversalRecyclerView;
 import org.telegram.ui.Opexgram.nt;
 
 public class BusinessLinksActivity extends UniversalFragment implements NotificationCenter.NotificationCenterDelegate {
-    public static void i(BusinessLinksActivity activity, TL_account.TL_businessChatLink link, AlertDialog dialog, int which) {
+    public static void i(BusinessLinksActivity activity, TLGen_BusinessChatLink link, AlertDialog dialog, int which) {
         BusinessLinksController.getInstance(activity.currentAccount).deleteLinkUndoable(activity, link.link);
     }
 
@@ -628,7 +628,7 @@ public class BusinessLinksActivity extends UniversalFragment implements Notifica
 
 
 
-    public static /* synthetic */ void opex_lambda$onLongClick$8(TL_account.TL_businessChatLink tL_businessChatLink) {
+    public static /* synthetic */ void opex_lambda$onLongClick$8(TLGen_BusinessChatLink tL_businessChatLink) {
         AndroidUtilities.addToClipboard(tL_businessChatLink.link);
         BulletinFactory.of(LaunchActivity.getLastFragment()).createCopyLinkBulletin().show();
     }
@@ -648,7 +648,7 @@ public static void k(android.view.View p0, org.telegram.ui.Components.EditTextBo
     }
 
 
-public static void m(org.telegram.ui.Components.EditTextBoldCursor p0, int p1, org.telegram.tgnet.tl.TL_account.TL_businessChatLink p2, org.telegram.ui.ActionBar.AlertDialog p3, int p4) {
+public static void m(org.telegram.ui.Components.EditTextBoldCursor p0, int p1, TLGen_BusinessChatLink p2, org.telegram.ui.ActionBar.AlertDialog p3, int p4) {
         org.telegram.ui.Business.BusinessLinksActivity.opex_lambda$openRenameAlert$1(p0, p1, p2, p3, p4);
     }
 
@@ -656,7 +656,7 @@ public static void m(org.telegram.ui.Components.EditTextBoldCursor p0, int p1, o
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void opex_lambda$openRenameAlert$1(EditTextBoldCursor editTextBoldCursor, int i, TL_account.TL_businessChatLink tL_businessChatLink, AlertDialog alertDialog, int i2) {
+    public static /* synthetic */ void opex_lambda$openRenameAlert$1(EditTextBoldCursor editTextBoldCursor, int i, TLGen_BusinessChatLink tL_businessChatLink, AlertDialog alertDialog, int i2) {
         String obj = editTextBoldCursor.getText().toString();
         if (obj.length() > 32) {
             AndroidUtilities.shakeView(editTextBoldCursor);

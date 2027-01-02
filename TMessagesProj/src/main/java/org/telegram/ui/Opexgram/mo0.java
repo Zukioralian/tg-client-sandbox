@@ -16,7 +16,7 @@ import org.telegram.messenger.FileLog;
 import org.telegram.messenger.LocaleController;
 import org.telegram.messenger.MessagesController;
 
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.BottomSheet;
 import org.telegram.ui.ActionBar.Theme;
@@ -113,7 +113,7 @@ public final class mo0 extends BottomSheetWithRecyclerListView {
             textView = makeTextView2;
             long j2 = zp0Var.b;
             if (j2 > 0) {
-                TLRPC.User user = messagesController.getUser(Long.valueOf(j2));
+                TLGen_User user = messagesController.getUser(Long.valueOf(j2));
                 avatarDrawable.setInfo(i3, user);
                 backupImageView.setForUserOrChat(user, avatarDrawable);
                 if (user != null) {
@@ -125,14 +125,14 @@ public final class mo0 extends BottomSheetWithRecyclerListView {
                 str = str2;
                 str2 = string;
             } else {
-                TLRPC.Chat chat = messagesController.getChat(Long.valueOf(-j2));
+                TLGen_Chat chat = messagesController.getChat(Long.valueOf(-j2));
                 avatarDrawable.setInfo(i3, chat);
                 backupImageView.setForUserOrChat(chat, avatarDrawable);
                 if (ChatObject.isForum(chat)) {
                     backupImageView.setRoundRadius(AndroidUtilities.dp(21.6f));
                 }
                 if (zp0Var.c == 0 || TextUtils.isEmpty(str)) {
-                    TLRPC.ChatFull chatFull = chat == null ? null : messagesController.getChatFull(chat.id);
+                    TLGen_ChatFull chatFull = chat == null ? null : messagesController.getChatFull(chat.id);
                     if (chat != null) {
                         boolean isChannelAndNotMegaGroup = ChatObject.isChannelAndNotMegaGroup(chat);
                         int i4 = (chatFull == null || (i4 = chatFull.participants_count) <= 0) ? chat.participants_count : i4;

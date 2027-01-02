@@ -21,6 +21,7 @@ import org.telegram.messenger.utils.tlutils.TlUtils;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.Components.ColoredImageSpan;
@@ -814,11 +815,11 @@ public class BotForumHelper extends BaseController {
     }
 
 
-public static void b(org.telegram.tgnet.TLRPC.Bool p0, org.telegram.tgnet.TLRPC.TL_error p1) {
+public static void b(TLEnumObject<TLGen_Bool> p0, org.telegram.tgnet.TLRPC.TL_error p1) {
         org.telegram.messenger.BotForumHelper.opex_lambda$stopStreaming$2(p0, p1);
     }
 
 
-    public static /* synthetic */ void opex_lambda$stopStreaming$2(TLRPC.Bool bool, TLRPC.TL_error tL_error) {
+    public static /* synthetic */ void opex_lambda$stopStreaming$2(TLEnumObject<TLGen_Bool> bool, TLRPC.TL_error tL_error) {
     }
 }

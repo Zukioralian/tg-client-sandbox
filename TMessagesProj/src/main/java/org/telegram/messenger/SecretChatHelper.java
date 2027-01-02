@@ -30,7 +30,7 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLClassStore;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_update;
+import org.telegram.tlgen.*;
 import org.telegram.ui.AccountFrozenAlert;
 import org.telegram.ui.ActionBar.AlertDialog;
 
@@ -69,7 +69,7 @@ public class SecretChatHelper extends BaseController {
 
         public int date;
         public TLRPC.TL_decryptedMessageLayer layer;
-        public TLRPC.EncryptedFile file;
+        public TLGen_EncryptedFile file;
         public boolean new_key_used;
         public int decryptedWithVersion;
 
@@ -78,7 +78,7 @@ public class SecretChatHelper extends BaseController {
             date = stream.readInt32(exception);
             layer = TLRPC.TL_decryptedMessageLayer.TLdeserialize(stream, stream.readInt32(exception), exception);
             if (stream.readBool(exception)) {
-                file = TLRPC.EncryptedFile.TLdeserialize(stream, stream.readInt32(exception), exception);
+                file = TLGen_EncryptedFile.TLdeserialize(stream, stream.readInt32(exception), exception);
             }
             new_key_used = stream.readBool(exception);
         }
@@ -100,10 +100,10 @@ public class SecretChatHelper extends BaseController {
 
     private ArrayList<Integer> sendingNotifyLayer = new ArrayList<>();
     private SparseArray<ArrayList<TL_decryptedMessageHolder>> secretHolesQueue = new SparseArray<>();
-    private SparseArray<ArrayList<TLRPC.Update>> pendingSecretMessages = new SparseArray<>();
+    private SparseArray<ArrayList<TLGen_Update>> pendingSecretMessages = new SparseArray<>();
     private SparseArray<SparseIntArray> requestedHoles = new SparseArray<>();
     private SparseArray<TLRPC.EncryptedChat> acceptingChats = new SparseArray<>();
-    public ArrayList<TLRPC.Update> delayedEncryptedChatUpdates = new ArrayList<>();
+    public ArrayList<TLGen_Update> delayedEncryptedChatUpdates = new ArrayList<>();
     private ArrayList<Long> pendingEncMessagesToDelete = new ArrayList<>();
     private boolean startingSecretChat = false;
 
@@ -161,13 +161,13 @@ public class SecretChatHelper extends BaseController {
         newMsg.action = new TLRPC.TL_messageEncryptedAction();
         newMsg.action.encryptedAction = decryptedMessage;
         newMsg.local_id = newMsg.id = getUserConfig().getNewMessageId();
-        newMsg.from_id = new TLRPC.TL_peerUser();
+        newMsg.from_id = new TLGen_Peer_peerUser();
         newMsg.from_id.user_id = getUserConfig().getClientUserId();
         newMsg.unread = true;
         newMsg.out = true;
         newMsg.flags = TLRPC.MESSAGE_FLAG_HAS_FROM_ID;
         newMsg.dialog_id = DialogObject.makeEncryptedDialogId(encryptedChat.id);
-        newMsg.peer_id = new TLRPC.TL_peerUser();
+        newMsg.peer_id = new TLGen_Peer_peerUser();
         newMsg.send_state = MessageObject.MESSAGE_SEND_STATE_SENDING;
         if (encryptedChat.participant_id == getUserConfig().getClientUserId()) {
             newMsg.peer_id.user_id = encryptedChat.admin_id;
@@ -209,7 +209,7 @@ public class SecretChatHelper extends BaseController {
         performSendEncryptedRequest(reqSend, message, encryptedChat, null, null, null);
     }
 
-    protected void processUpdateEncryption(TL_update.TL_updateEncryption update, ConcurrentHashMap<Long, TLRPC.User> usersDict) {
+    protected void processUpdateEncryption(TLGen_Update_updateEncryption update, ConcurrentHashMap<Long, TLGen_User> usersDict) {
         TLRPC.EncryptedChat newChat = update.chat;
         long dialog_id = DialogObject.makeEncryptedDialogId(newChat.id);
         TLRPC.EncryptedChat existingChat = getMessagesController().getEncryptedChatDB(newChat.id, false);
@@ -219,12 +219,12 @@ public class SecretChatHelper extends BaseController {
             if (userId == getUserConfig().getClientUserId()) {
                 userId = newChat.admin_id;
             }
-            TLRPC.User user = getMessagesController().getUser(userId);
+            TLGen_User user = getMessagesController().getUser(userId);
             if (user == null) {
                 user = usersDict.get(userId);
             }
             newChat.user_id = userId;
-            TLRPC.Dialog dialog = new TLRPC.TL_dialog();
+            TLGen_Dialog dialog = new TLGen_Dialog_dialog();
             dialog.id = dialog_id;
             dialog.folder_id = newChat.folder_id;
             dialog.unread_count = 0;
@@ -550,7 +550,7 @@ public class SecretChatHelper extends BaseController {
         performSendEncryptedRequest(reqSend, message, encryptedChat, null, null, null);
     }
 
-    private void updateMediaPaths(MessageObject newMsgObj, TLRPC.EncryptedFile file, TLRPC.DecryptedMessage decryptedMessage, String originalPath) {
+    private void updateMediaPaths(MessageObject newMsgObj, TLGen_EncryptedFile file, TLRPC.DecryptedMessage decryptedMessage, String originalPath) {
         TLRPC.Message newMsg = newMsgObj.messageOwner;
         if (file != null) {
             if (newMsg.media instanceof TLRPC.TL_messageMediaPhoto && newMsg.media.photo != null) {
@@ -623,7 +623,7 @@ public class SecretChatHelper extends BaseController {
         }
     }
 
-    protected void performSendEncryptedRequest(TLRPC.DecryptedMessage req, TLRPC.Message newMsgObj, TLRPC.EncryptedChat chat, TLRPC.InputEncryptedFile encryptedFile, String originalPath, MessageObject newMsg) {
+    protected void performSendEncryptedRequest(TLRPC.DecryptedMessage req, TLRPC.Message newMsgObj, TLRPC.EncryptedChat chat, TLGen_InputEncryptedFile encryptedFile, String originalPath, MessageObject newMsg) {
         if (req == null || chat.auth_key == null || chat instanceof TLRPC.TL_encryptedChatRequested || chat instanceof TLRPC.TL_encryptedChatWaiting) {
             return;
         }
@@ -717,29 +717,29 @@ public class SecretChatHelper extends BaseController {
 
                 if (encryptedFile == null) {
                     if (req instanceof TLRPC.TL_decryptedMessageService) {
-                        TLRPC.TL_messages_sendEncryptedService req2 = new TLRPC.TL_messages_sendEncryptedService();
+                        TLMethod_messages_sendEncryptedService req2 = new TLMethod_messages_sendEncryptedService();
                         req2.data = data;
                         req2.random_id = req.random_id;
-                        req2.peer = new TLRPC.TL_inputEncryptedChat();
+                        req2.peer = new TLGen_InputEncryptedChat();
                         req2.peer.chat_id = chat.id;
                         req2.peer.access_hash = chat.access_hash;
                         reqToSend = req2;
                     } else {
-                        TLRPC.TL_messages_sendEncrypted req2 = new TLRPC.TL_messages_sendEncrypted();
+                        TLMethod_messages_sendEncrypted req2 = new TLMethod_messages_sendEncrypted();
                         req2.silent = newMsgObj.silent;
                         req2.data = data;
                         req2.random_id = req.random_id;
-                        req2.peer = new TLRPC.TL_inputEncryptedChat();
+                        req2.peer = new TLGen_InputEncryptedChat();
                         req2.peer.chat_id = chat.id;
                         req2.peer.access_hash = chat.access_hash;
                         reqToSend = req2;
                     }
                 } else {
-                    TLRPC.TL_messages_sendEncryptedFile req2 = new TLRPC.TL_messages_sendEncryptedFile();
+                    TLMethod_messages_sendEncryptedFile req2 = new TLMethod_messages_sendEncryptedFile();
                     req2.silent = newMsgObj.silent;
                     req2.data = data;
                     req2.random_id = req.random_id;
-                    req2.peer = new TLRPC.TL_inputEncryptedChat();
+                    req2.peer = new TLGen_InputEncryptedChat();
                     req2.peer.chat_id = chat.id;
                     req2.peer.access_hash = chat.access_hash;
                     req2.file = encryptedFile;
@@ -777,12 +777,12 @@ public class SecretChatHelper extends BaseController {
                     }
                     if (error == null) {
                         String attachPath = newMsgObj.attachPath;
-                        TLRPC.messages_SentEncryptedMessage res = (TLRPC.messages_SentEncryptedMessage) response;
+                        TLGen_messages_SentEncryptedMessage res = (TLGen_messages_SentEncryptedMessage) response;
                         if (isSecretVisibleMessage(newMsgObj)) {
                             newMsgObj.date = res.date;
                         }
                         int existFlags;
-                        if (newMsg != null && res.file instanceof TLRPC.TL_encryptedFile) {
+                        if (newMsg != null && res.file instanceof TLGen_EncryptedFile_encryptedFile) {
                             updateMediaPaths(newMsg, res.file, req, originalPath);
                             existFlags = newMsg.getMediaExistanceFlags();
                         } else {
@@ -844,7 +844,7 @@ public class SecretChatHelper extends BaseController {
         AndroidUtilities.runOnUIThread(() -> getNotificationCenter().postNotificationName(NotificationCenter.encryptedChatUpdated, chat));
     }
 
-    public TLRPC.Message processDecryptedObject(TLRPC.EncryptedChat chat, TLRPC.EncryptedFile file, int date, TLObject object, boolean new_key_used) {
+    public TLRPC.Message processDecryptedObject(TLRPC.EncryptedChat chat, TLGen_EncryptedFile file, int date, TLObject object, boolean new_key_used) {
         if (object != null) {
             long from_id = chat.admin_id;
             if (from_id == getUserConfig().getClientUserId()) {
@@ -883,9 +883,9 @@ public class SecretChatHelper extends BaseController {
                 newMessage.local_id = newMessage.id = getUserConfig().getNewMessageId();
                 newMessage.silent = decryptedMessage.silent;
                 getUserConfig().saveConfig(false);
-                newMessage.from_id = new TLRPC.TL_peerUser();
+                newMessage.from_id = new TLGen_Peer_peerUser();
                 newMessage.from_id.user_id = from_id;
-                newMessage.peer_id = new TLRPC.TL_peerUser();
+                newMessage.peer_id = new TLGen_Peer_peerUser();
                 newMessage.peer_id.user_id = getUserConfig().getClientUserId();
                 newMessage.random_id = decryptedMessage.random_id;
                 newMessage.unread = true;
@@ -919,7 +919,7 @@ public class SecretChatHelper extends BaseController {
                     newMessage.media.vcard = "";
                 } else if (decryptedMessage.media instanceof TLRPC.TL_decryptedMessageMediaGeoPoint) {
                     newMessage.media = new TLRPC.TL_messageMediaGeo();
-                    newMessage.media.geo = new TLRPC.TL_geoPoint();
+                    newMessage.media.geo = new TLGen_GeoPoint_geoPoint();
                     newMessage.media.geo.lat = decryptedMessage.media.lat;
                     newMessage.media.geo._long = decryptedMessage.media._long;
                 } else if (decryptedMessage.media instanceof TLRPC.TL_decryptedMessageMediaPhoto) {
@@ -1126,7 +1126,7 @@ public class SecretChatHelper extends BaseController {
                     }
                 } else if (decryptedMessage.media instanceof TLRPC.TL_decryptedMessageMediaVenue) {
                     newMessage.media = new TLRPC.TL_messageMediaVenue();
-                    newMessage.media.geo = new TLRPC.TL_geoPoint();
+                    newMessage.media.geo = new TLGen_GeoPoint_geoPoint();
                     newMessage.media.geo.lat = decryptedMessage.media.lat;
                     newMessage.media.geo._long = decryptedMessage.media._long;
                     newMessage.media.title = decryptedMessage.media.title;
@@ -1166,16 +1166,16 @@ public class SecretChatHelper extends BaseController {
                     newMessage.unread = true;
                     newMessage.flags = TLRPC.MESSAGE_FLAG_HAS_FROM_ID;
                     newMessage.date = date;
-                    newMessage.from_id = new TLRPC.TL_peerUser();
+                    newMessage.from_id = new TLGen_Peer_peerUser();
                     newMessage.from_id.user_id = from_id;
-                    newMessage.peer_id = new TLRPC.TL_peerUser();
+                    newMessage.peer_id = new TLGen_Peer_peerUser();
                     newMessage.peer_id.user_id = getUserConfig().getClientUserId();
                     newMessage.dialog_id = DialogObject.makeEncryptedDialogId(chat.id);
                     return newMessage;
                 } else if (serviceMessage.action instanceof TLRPC.TL_decryptedMessageActionFlushHistory) {
                     long did = DialogObject.makeEncryptedDialogId(chat.id);
                     AndroidUtilities.runOnUIThread(() -> {
-                        TLRPC.Dialog dialog = getMessagesController().dialogs_dict.get(did);
+                        TLGen_Dialog dialog = getMessagesController().dialogs_dict.get(did);
                         if (dialog != null) {
                             dialog.unread_count = 0;
                             getMessagesController().dialogMessage.remove(dialog.id);
@@ -1377,7 +1377,7 @@ public class SecretChatHelper extends BaseController {
         newMsg.action.encryptedAction = new TLRPC.TL_decryptedMessageActionDeleteMessages();
         newMsg.action.encryptedAction.random_ids.add(random_id);
         newMsg.local_id = newMsg.id = mid;
-        newMsg.from_id = new TLRPC.TL_peerUser();
+        newMsg.from_id = new TLGen_Peer_peerUser();
         newMsg.from_id.user_id = getUserConfig().getClientUserId();
         newMsg.unread = true;
         newMsg.out = true;
@@ -1386,7 +1386,7 @@ public class SecretChatHelper extends BaseController {
         newMsg.send_state = MessageObject.MESSAGE_SEND_STATE_SENDING;
         newMsg.seq_in = seq_in;
         newMsg.seq_out = seq_out;
-        newMsg.peer_id = new TLRPC.TL_peerUser();
+        newMsg.peer_id = new TLGen_Peer_peerUser();
         if (encryptedChat.participant_id == getUserConfig().getClientUserId()) {
             newMsg.peer_id.user_id = encryptedChat.admin_id;
         } else {
@@ -1598,7 +1598,7 @@ public class SecretChatHelper extends BaseController {
         return error == 0;
     }
 
-    protected ArrayList<TLRPC.Message> decryptMessage(TLRPC.EncryptedMessage message) {
+    protected ArrayList<TLRPC.Message> decryptMessage(TLGen_EncryptedMessage message) {
         TLRPC.EncryptedChat chat = getMessagesController().getEncryptedChatDB(message.chat_id, true);
         if (chat == null || chat instanceof TLRPC.TL_encryptedChatDiscarded) {
             return null;
@@ -1606,12 +1606,12 @@ public class SecretChatHelper extends BaseController {
 
         try {
             if (chat instanceof TLRPC.TL_encryptedChatWaiting) {
-                ArrayList<TLRPC.Update> updates = pendingSecretMessages.get(chat.id);
+                ArrayList<TLGen_Update> updates = pendingSecretMessages.get(chat.id);
                 if (updates == null) {
                     updates = new ArrayList<>();
                     pendingSecretMessages.put(chat.id, updates);
                 }
-                TL_update.TL_updateNewEncryptedMessage updateNewEncryptedMessage = new TL_update.TL_updateNewEncryptedMessage();
+                TLGen_Update_updateNewEncryptedMessage updateNewEncryptedMessage = new TLGen_Update_updateNewEncryptedMessage();
                 updateNewEncryptedMessage.message = message;
                 updates.add(updateNewEncryptedMessage);
                 return null;
@@ -1813,7 +1813,7 @@ public class SecretChatHelper extends BaseController {
             encryptedChat.seq_out = 1;
             getMessagesStorage().updateEncryptedChat(encryptedChat);
             getMessagesController().putEncryptedChat(encryptedChat, false);
-            ArrayList<TLRPC.Update> pendingUpdates = pendingSecretMessages.get(encryptedChat.id);
+            ArrayList<TLGen_Update> pendingUpdates = pendingSecretMessages.get(encryptedChat.id);
             if (pendingUpdates != null) {
                 getMessagesController().processUpdateArray(pendingUpdates, null, null, false, 0);
                 pendingSecretMessages.remove(encryptedChat.id);
@@ -1863,7 +1863,7 @@ public class SecretChatHelper extends BaseController {
         } else {
             newTaskId = taskId;
         }
-        TLRPC.TL_messages_discardEncryption req = new TLRPC.TL_messages_discardEncryption();
+        TLMethod_messages_discardEncryption req = new TLMethod_messages_discardEncryption();
         req.chat_id = chat_id;
         req.delete_history = revoke;
         getConnectionsManager().sendRequest(req, (response, error) -> {
@@ -1878,13 +1878,13 @@ public class SecretChatHelper extends BaseController {
             return;
         }
         acceptingChats.put(encryptedChat.id, encryptedChat);
-        TLRPC.TL_messages_getDhConfig req = new TLRPC.TL_messages_getDhConfig();
+        TLMethod_messages_getDhConfig req = new TLMethod_messages_getDhConfig();
         req.random_length = 256;
         req.version = getMessagesStorage().getLastSecretVersion();
         getConnectionsManager().sendRequest(req, (response, error) -> {
             if (error == null) {
-                TLRPC.messages_DhConfig res = (TLRPC.messages_DhConfig) response;
-                if (response instanceof TLRPC.TL_messages_dhConfig) {
+                TLGen_messages_DhConfig res = (TLGen_messages_DhConfig) response;
+                if (response instanceof TLGen_messages_DhConfig_dhConfig) {
                     if (!Utilities.isGoodPrime(res.p, res.g)) {
                         acceptingChats.remove(encryptedChat.id);
                         declineSecretChat(encryptedChat.id, false);
@@ -1942,9 +1942,9 @@ public class SecretChatHelper extends BaseController {
                 encryptedChat.auth_key = authKey;
                 encryptedChat.key_create_date = getConnectionsManager().getCurrentTime();
 
-                TLRPC.TL_messages_acceptEncryption req2 = new TLRPC.TL_messages_acceptEncryption();
+                TLMethod_messages_acceptEncryption req2 = new TLMethod_messages_acceptEncryption();
                 req2.g_b = g_b_bytes;
-                req2.peer = new TLRPC.TL_inputEncryptedChat();
+                req2.peer = new TLGen_InputEncryptedChat();
                 req2.peer.chat_id = encryptedChat.id;
                 req2.peer.access_hash = encryptedChat.access_hash;
                 req2.key_fingerprint = Utilities.bytesToLong(authKeyId);
@@ -1974,12 +1974,12 @@ public class SecretChatHelper extends BaseController {
     }
 
     public static void p(SecretChatHelper helper, Context context, AlertDialog progressDialog,
-                         TLObject response, byte[] salt, TLRPC.User user) {
+                         TLObject response, byte[] salt, TLGen_User user) {
         helper.onSecretChatCreated(context, progressDialog, response, salt, user);
     }
 
     private void onSecretChatCreated(Context context, AlertDialog progressDialog, TLObject response,
-                                     byte[] salt, TLRPC.User user) {
+                                     byte[] salt, TLGen_User user) {
         startingSecretChat = false;
         if (!((Activity) context).isFinishing()) {
             try {
@@ -1994,7 +1994,7 @@ public class SecretChatHelper extends BaseController {
         chat.seq_out = 1;
         chat.a_or_b = salt;
         getMessagesController().putEncryptedChat(chat, false);
-        TLRPC.Dialog dialog = new TLRPC.TL_dialog();
+        TLGen_Dialog dialog = new TLGen_Dialog_dialog();
         dialog.id = DialogObject.makeEncryptedDialogId(chat.id);
         dialog.unread_count = 0;
         dialog.top_message = 0;
@@ -2013,7 +2013,7 @@ public class SecretChatHelper extends BaseController {
         });
     }
 
-    public void startSecretChat(Context context, TLRPC.User user) {
+    public void startSecretChat(Context context, TLGen_User user) {
         if (user == null || context == null) {
             return;
         }
@@ -2023,13 +2023,13 @@ public class SecretChatHelper extends BaseController {
         }
         startingSecretChat = true;
         AlertDialog progressDialog = new AlertDialog(context, AlertDialog.ALERT_TYPE_SPINNER);
-        TLRPC.TL_messages_getDhConfig req = new TLRPC.TL_messages_getDhConfig();
+        TLMethod_messages_getDhConfig req = new TLMethod_messages_getDhConfig();
         req.random_length = 256;
         req.version = getMessagesStorage().getLastSecretVersion();
         int reqId = getConnectionsManager().sendRequest(req, (response, error) -> {
             if (error == null) {
-                TLRPC.messages_DhConfig res = (TLRPC.messages_DhConfig) response;
-                if (response instanceof TLRPC.TL_messages_dhConfig) {
+                TLGen_messages_DhConfig res = (TLGen_messages_DhConfig) response;
+                if (response instanceof TLGen_messages_DhConfig_dhConfig) {
                     if (!Utilities.isGoodPrime(res.p, res.g)) {
                         AndroidUtilities.runOnUIThread(() -> {
                             try {
@@ -2061,7 +2061,7 @@ public class SecretChatHelper extends BaseController {
                     g_a = correctedAuth;
                 }
 
-                TLRPC.TL_messages_requestEncryption req2 = new TLRPC.TL_messages_requestEncryption();
+                TLMethod_messages_requestEncryption req2 = new TLMethod_messages_requestEncryption();
                 req2.g_a = g_a;
                 req2.user_id = getMessagesController().getInputUser(user);
                 req2.random_id = Utilities.random.nextInt();
@@ -2233,7 +2233,7 @@ public class SecretChatHelper extends BaseController {
     }
 
 
-        public /* synthetic */ void opex_lambda$processUpdateEncryption$1(TLRPC.Dialog dialog, long j) {
+        public /* synthetic */ void opex_lambda$processUpdateEncryption$1(TLGen_Dialog dialog, long j) {
         if (dialog.folder_id == 1) {
             SharedPreferences.Editor edit = MessagesController.getNotificationsSettings(this.currentAccount).edit();
             edit.putBoolean("dialog_bar_archived" + j, true);
@@ -2299,13 +2299,13 @@ public static void m(org.telegram.messenger.SecretChatHelper p0) {
             return;
         }
         String str2 = message.attachPath;
-        TLRPC.messages_SentEncryptedMessage messages_sentencryptedmessage = (TLRPC.messages_SentEncryptedMessage) tLObject;
+        TLGen_messages_SentEncryptedMessage messages_sentencryptedmessage = (TLGen_messages_SentEncryptedMessage) tLObject;
         if (isSecretVisibleMessage(message)) {
             message.date = messages_sentencryptedmessage.date;
         }
         if (messageObject != null) {
-            TLRPC.EncryptedFile encryptedFile = messages_sentencryptedmessage.file;
-            if (encryptedFile instanceof TLRPC.TL_encryptedFile) {
+            TLGen_EncryptedFile encryptedFile = messages_sentencryptedmessage.file;
+            if (encryptedFile instanceof TLGen_EncryptedFile_encryptedFile) {
                 updateMediaPaths(messageObject, encryptedFile, decryptedMessage, str);
                 i = messageObject.getMediaExistanceFlags();
             }
@@ -2335,15 +2335,15 @@ public static void o(org.telegram.messenger.SecretChatHelper p0, org.telegram.tg
     }
 
 
-    public /* synthetic */ void opex_lambda$startSecretChat$30(Context context, AlertDialog alertDialog, TLRPC.User user, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$startSecretChat$30(Context context, AlertDialog alertDialog, TLGen_User user, TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = 0;
         if (tL_error != null) {
             this.delayedEncryptedChatUpdates.clear();
             AndroidUtilities.runOnUIThread(new am5(this, context, alertDialog, b));
             return;
         }
-        TLRPC.messages_DhConfig messages_dhconfig = (TLRPC.messages_DhConfig) tLObject;
-        if (tLObject instanceof TLRPC.TL_messages_dhConfig) {
+        TLGen_messages_DhConfig messages_dhconfig = (TLGen_messages_DhConfig) tLObject;
+        if (tLObject instanceof TLGen_messages_DhConfig_dhConfig) {
             if (!Utilities.isGoodPrime(messages_dhconfig.p, messages_dhconfig.g)) {
                 AndroidUtilities.runOnUIThread(new r8(context, alertDialog, (byte) 4));
                 return;
@@ -2363,7 +2363,7 @@ public static void o(org.telegram.messenger.SecretChatHelper p0, org.telegram.tg
             System.arraycopy(byteArray, 1, bArr2, 0, 256);
             byteArray = bArr2;
         }
-        TLRPC.TL_messages_requestEncryption tL_messages_requestEncryption = new TLRPC.TL_messages_requestEncryption();
+        TLMethod_messages_requestEncryption tL_messages_requestEncryption = new TLMethod_messages_requestEncryption();
         tL_messages_requestEncryption.g_a = byteArray;
         tL_messages_requestEncryption.user_id = getMessagesController().getInputUser(user);
         tL_messages_requestEncryption.random_id = Utilities.random.nextInt();
@@ -2390,7 +2390,7 @@ public static void o(org.telegram.messenger.SecretChatHelper p0, org.telegram.tg
     }
 
 
-    public /* synthetic */ void opex_lambda$startSecretChat$28(Context context, AlertDialog alertDialog, byte[] bArr, TLRPC.User user, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$startSecretChat$28(Context context, AlertDialog alertDialog, byte[] bArr, TLGen_User user, TLObject tLObject, TLRPC.TL_error tL_error) {
         if (tL_error == null) {
             AndroidUtilities.runOnUIThread(new dw(this, context, alertDialog, tLObject, bArr, user, (byte) 22));
         } else {
@@ -2400,7 +2400,7 @@ public static void o(org.telegram.messenger.SecretChatHelper p0, org.telegram.tg
     }
 
 
-public static void C(org.telegram.messenger.SecretChatHelper p0, org.telegram.tgnet.TLRPC.EncryptedChat p1, org.telegram.tgnet.TLRPC.DecryptedMessage p2, org.telegram.tgnet.TLRPC.Message p3, org.telegram.tgnet.TLRPC.InputEncryptedFile p4, org.telegram.messenger.MessageObject p5, java.lang.String p6) {
+public static void C(org.telegram.messenger.SecretChatHelper p0, org.telegram.tgnet.TLRPC.EncryptedChat p1, org.telegram.tgnet.TLRPC.DecryptedMessage p2, org.telegram.tgnet.TLRPC.Message p3, TLGen_InputEncryptedFile p4, org.telegram.messenger.MessageObject p5, java.lang.String p6) {
         p0.opex_lambda$performSendEncryptedRequest$8(p1, p2, p3, p4, p5, p6);
     }
 
@@ -2436,7 +2436,7 @@ public static void C(org.telegram.messenger.SecretChatHelper p0, org.telegram.tg
     }
 
 
-    public /* synthetic */ void opex_lambda$performSendEncryptedRequest$8(TLRPC.EncryptedChat encryptedChat, TLRPC.DecryptedMessage decryptedMessage, TLRPC.Message message, TLRPC.InputEncryptedFile inputEncryptedFile, MessageObject messageObject, String str) {
+    public /* synthetic */ void opex_lambda$performSendEncryptedRequest$8(TLRPC.EncryptedChat encryptedChat, TLRPC.DecryptedMessage decryptedMessage, TLRPC.Message message, TLGen_InputEncryptedFile inputEncryptedFile, MessageObject messageObject, String str) {
         TLObject tL_messages_sendEncryptedFile;
         TLObject tL_messages_sendEncryptedFile2;
         try {
@@ -2519,20 +2519,20 @@ public static void C(org.telegram.messenger.SecretChatHelper p0, org.telegram.tg
             nativeByteBuffer3.position(0);
             if (inputEncryptedFile == null) {
                 if (decryptedMessage instanceof TLRPC.TL_decryptedMessageService) {
-                    TLRPC.TL_messages_sendEncryptedService tL_messages_sendEncryptedService = new TLRPC.TL_messages_sendEncryptedService();
+                    TLMethod_messages_sendEncryptedService tL_messages_sendEncryptedService = new TLMethod_messages_sendEncryptedService();
                     tL_messages_sendEncryptedService.data = nativeByteBuffer3;
                     tL_messages_sendEncryptedService.random_id = decryptedMessage.random_id;
-                    TLRPC.TL_inputEncryptedChat tL_inputEncryptedChat = new TLRPC.TL_inputEncryptedChat();
+                    TLGen_InputEncryptedChat tL_inputEncryptedChat = new TLGen_InputEncryptedChat();
                     tL_messages_sendEncryptedService.peer = tL_inputEncryptedChat;
                     tL_inputEncryptedChat.chat_id = encryptedChat.id;
                     tL_inputEncryptedChat.access_hash = encryptedChat.access_hash;
                     tL_messages_sendEncryptedFile2 = tL_messages_sendEncryptedService;
                 } else {
-                    TLRPC.TL_messages_sendEncrypted tL_messages_sendEncrypted = new TLRPC.TL_messages_sendEncrypted();
+                    TLMethod_messages_sendEncrypted tL_messages_sendEncrypted = new TLMethod_messages_sendEncrypted();
                     tL_messages_sendEncrypted.silent = message.silent;
                     tL_messages_sendEncrypted.data = nativeByteBuffer3;
                     tL_messages_sendEncrypted.random_id = decryptedMessage.random_id;
-                    TLRPC.TL_inputEncryptedChat tL_inputEncryptedChat2 = new TLRPC.TL_inputEncryptedChat();
+                    TLGen_InputEncryptedChat tL_inputEncryptedChat2 = new TLGen_InputEncryptedChat();
                     tL_messages_sendEncrypted.peer = tL_inputEncryptedChat2;
                     tL_inputEncryptedChat2.chat_id = encryptedChat.id;
                     tL_inputEncryptedChat2.access_hash = encryptedChat.access_hash;
@@ -2540,11 +2540,11 @@ public static void C(org.telegram.messenger.SecretChatHelper p0, org.telegram.tg
                 }
                 tL_messages_sendEncryptedFile = tL_messages_sendEncryptedFile2;
             } else {
-                TLRPC.TL_messages_sendEncryptedFile tL_messages_sendEncryptedFile3 = new TLRPC.TL_messages_sendEncryptedFile();
+                TLMethod_messages_sendEncryptedFile tL_messages_sendEncryptedFile3 = new TLMethod_messages_sendEncryptedFile();
                 tL_messages_sendEncryptedFile3.silent = message.silent;
                 tL_messages_sendEncryptedFile3.data = nativeByteBuffer3;
                 tL_messages_sendEncryptedFile3.random_id = decryptedMessage.random_id;
-                TLRPC.TL_inputEncryptedChat tL_inputEncryptedChat3 = new TLRPC.TL_inputEncryptedChat();
+                TLGen_InputEncryptedChat tL_inputEncryptedChat3 = new TLGen_InputEncryptedChat();
                 tL_messages_sendEncryptedFile3.peer = tL_inputEncryptedChat3;
                 tL_inputEncryptedChat3.chat_id = encryptedChat.id;
                 tL_inputEncryptedChat3.access_hash = encryptedChat.access_hash;
@@ -2558,7 +2558,7 @@ public static void C(org.telegram.messenger.SecretChatHelper p0, org.telegram.tg
     }
 
 
-public static void z(org.telegram.messenger.SecretChatHelper p0, org.telegram.tgnet.TLRPC.Message p1, org.telegram.tgnet.TLRPC.messages_SentEncryptedMessage p2, int p3) {
+public static void z(org.telegram.messenger.SecretChatHelper p0, org.telegram.tgnet.TLRPC.Message p1, TLGen_messages_SentEncryptedMessage p2, int p3) {
         p0.opex_lambda$performSendEncryptedRequest$5(p1, p2, p3);
     }
 
@@ -2566,7 +2566,7 @@ public static void z(org.telegram.messenger.SecretChatHelper p0, org.telegram.tg
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void opex_lambda$performSendEncryptedRequest$5(TLRPC.Message message, TLRPC.messages_SentEncryptedMessage messages_sentencryptedmessage, int i) {
+    public /* synthetic */ void opex_lambda$performSendEncryptedRequest$5(TLRPC.Message message, TLGen_messages_SentEncryptedMessage messages_sentencryptedmessage, int i) {
         if (isSecretInvisibleMessage(message)) {
             messages_sentencryptedmessage.date = 0;
         }

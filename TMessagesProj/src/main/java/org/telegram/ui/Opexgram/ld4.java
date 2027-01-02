@@ -11,8 +11,8 @@ import org.telegram.messenger.NotificationCenter;
 import org.telegram.messenger.R;
 import org.telegram.messenger.UserConfig;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_bots;
 import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tlgen.*;
 import org.telegram.ui.Components.UItem;
 import org.telegram.ui.Components.UniversalAdapter;
 import org.telegram.ui.Components.UniversalFragment;
@@ -22,7 +22,7 @@ import org.telegram.ui.Stars.StarsIntroActivity;
 
 public final class ld4 extends UniversalFragment implements NotificationCenter.NotificationCenterDelegate {
     public int a = -1;
-    public TL_bots.BotMenuButton b;
+    public TLGen_BotMenuButton b;
     public TLRPC.TL_chatAdminRights c;
     public TLRPC.TL_chatAdminRights d;
     public boolean e;
@@ -59,10 +59,10 @@ public final class ld4 extends UniversalFragment implements NotificationCenter.N
         arrayList.add(UItem.asButton(4, R.drawable.msg_list, LocaleController.getString(R.string.OpexgramBotCommands), commands).onBind(new jd4((byte) 0)));
 
         String menuButton = null;
-        TL_bots.BotMenuButton botMenuButton = this.b;
+        TLGen_BotMenuButton botMenuButton = this.b;
         if (botMenuButton != null) {
-            if (botMenuButton instanceof TL_bots.TL_botMenuButton) {
-                String text = ((TL_bots.TL_botMenuButton) botMenuButton).text;
+            if (botMenuButton instanceof TLGen_BotMenuButton_botMenuButton) {
+                String text = ((TLGen_BotMenuButton_botMenuButton) botMenuButton).text;
                 if (!TextUtils.isEmpty(text)) {
                     menuButton = text.replace('\n', ' ');
                     if (menuButton.length() > 22) {
@@ -146,7 +146,7 @@ public final class ld4 extends UniversalFragment implements NotificationCenter.N
         if (business.size() > 0) {
             businessValue = String.valueOf(business.size());
         } else {
-            TLRPC.User user = UserConfig.getInstance(this.currentAccount).getCurrentUser();
+            TLGen_User user = UserConfig.getInstance(this.currentAccount).getCurrentUser();
             businessValue = (user != null && !user.bot_business) ? LocaleController.getString(R.string.PasswordOff) : null;
         }
         arrayList.add(UItem.asButton(14, R.drawable.msg_work, LocaleController.getString(R.string.OpexgramBotBusiness), businessValue).onBind(new jd4((byte) 0)));
@@ -188,20 +188,20 @@ public final class ld4 extends UniversalFragment implements NotificationCenter.N
         super.onResume();
         getConnectionsManager().sendRequest(new tb4(), new kd4(this, (byte) 2));
 
-        TL_bots.getBotMenuButton getBotMenuButton = new TL_bots.getBotMenuButton();
-        getBotMenuButton.user_id = new TLRPC.TL_inputUserEmpty();
+        TLMethod_bots_getBotMenuButton getBotMenuButton = new TLMethod_bots_getBotMenuButton();
+        getBotMenuButton.user_id = new TLGen_InputUser_inputUserEmpty();
         getConnectionsManager().sendRequest(getBotMenuButton, new kd4(this, (byte) 3));
 
-        TLRPC.TL_users_getFullUser getFullUser = new TLRPC.TL_users_getFullUser();
-        getFullUser.id = new TLRPC.TL_inputUserSelf();
+        TLMethod_users_getFullUser getFullUser = new TLMethod_users_getFullUser();
+        getFullUser.id = new TLGen_InputUser_inputUserSelf();
         getConnectionsManager().sendRequest(getFullUser, new kd4(this, (byte) 0));
 
-        TL_stars.TL_payments_getStarsTransactions getStarsTransactions = new TL_stars.TL_payments_getStarsTransactions();
-        TLRPC.User currentUser = UserConfig.getInstance(this.currentAccount).getCurrentUser();
+        TLMethod_payments_getStarsTransactions getStarsTransactions = new TLMethod_payments_getStarsTransactions();
+        TLGen_User currentUser = UserConfig.getInstance(this.currentAccount).getCurrentUser();
         if (currentUser == null) {
-            getStarsTransactions.peer = new TLRPC.TL_inputPeerSelf();
+            getStarsTransactions.peer = new TLGen_InputPeer_inputPeerSelf();
         } else {
-            TLRPC.TL_inputPeerUser peer = new TLRPC.TL_inputPeerUser();
+            TLGen_InputPeer_inputPeerUser peer = new TLGen_InputPeer_inputPeerUser();
             peer.user_id = currentUser.id;
             peer.access_hash = currentUser.access_hash;
             getStarsTransactions.peer = peer;

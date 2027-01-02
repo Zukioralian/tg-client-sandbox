@@ -971,12 +971,12 @@ public class GroupVoipInviteAlert extends UsersAlertBase {
     }
 
 
-public static void o0(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL_channels_getParticipants p1, org.telegram.tgnet.TLRPC.TL_error p2, org.telegram.ui.Components.GroupVoipInviteAlert p3) {
+public static void o0(org.telegram.tgnet.TLObject p0, TLMethod_channels_getParticipants p1, org.telegram.tgnet.TLRPC.TL_error p2, org.telegram.ui.Components.GroupVoipInviteAlert p3) {
         p3.opex_lambda$loadChatParticipants$4(p1, p0, p2);
     }
 
 
-    public /* synthetic */ void opex_lambda$loadChatParticipants$4(TLRPC.TL_channels_getParticipants tL_channels_getParticipants, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$loadChatParticipants$4(TLMethod_channels_getParticipants tL_channels_getParticipants, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new ui1((Object) this, (Object) tL_error, (Object) tLObject, (Object) tL_channels_getParticipants, (byte) 17));
     }
 
@@ -995,19 +995,19 @@ public static void o0(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.T
     }
 
 
-public static void s0(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL_channels_getParticipants p1, org.telegram.tgnet.TLRPC.TL_error p2, org.telegram.ui.Components.GroupVoipInviteAlert p3) {
+public static void s0(org.telegram.tgnet.TLObject p0, TLMethod_channels_getParticipants p1, org.telegram.tgnet.TLRPC.TL_error p2, org.telegram.ui.Components.GroupVoipInviteAlert p3) {
         p3.opex_lambda$loadChatParticipants$3(p2, p0, p1);
     }
 
 
-    public /* synthetic */ void opex_lambda$loadChatParticipants$3(TLRPC.TL_error tL_error, TLObject tLObject, TLRPC.TL_channels_getParticipants tL_channels_getParticipants) {
+    public /* synthetic */ void opex_lambda$loadChatParticipants$3(TLRPC.TL_error tL_error, TLObject tLObject, TLMethod_channels_getParticipants tL_channels_getParticipants) {
         int itemCount;
         ArrayList<TLObject> arrayList;
         LongSparseArray<TLObject> m33Var;
-        LongSparseArray<TLRPC.GroupCallParticipant> m33Var2;
+        LongSparseArray<TLGen_GroupCallParticipant> m33Var2;
         byte b = 1;
         if (tL_error == null) {
-            TLRPC.TL_channels_channelParticipants tL_channels_channelParticipants = (TLRPC.TL_channels_channelParticipants) tLObject;
+            TLGen_channels_ChannelParticipants_channelParticipants tL_channels_channelParticipants = (TLGen_channels_ChannelParticipants_channelParticipants) tLObject;
             MessagesController.getInstance(this.currentAccount).putUsers(tL_channels_channelParticipants.users, false);
             MessagesController.getInstance(this.currentAccount).putChats(tL_channels_channelParticipants.chats, false);
             long clientUserId = UserConfig.getInstance(this.currentAccount).getClientUserId();
@@ -1023,7 +1023,7 @@ public static void s0(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.T
                 i++;
             }
             this.delayResults--;
-            if (tL_channels_getParticipants.filter instanceof TLRPC.TL_channelParticipantsContacts) {
+            if (tL_channels_getParticipants.filter instanceof TLGen_ChannelParticipantsFilter_channelParticipantsContacts) {
                 arrayList = this.contacts;
                 m33Var = this.contactsMap;
             } else {
@@ -1042,7 +1042,7 @@ public static void s0(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.T
             while (i3 < size2) {
                 long peerId = MessageObject.getPeerId(((TLRPC.ChannelParticipant) this.participants.get(i3)).peer);
                 boolean z = this.contactsMap.get(peerId) != null || ((m33Var2 = this.ignoredUsers) != null && m33Var2.indexOfKey(peerId) >= 0);
-                TLRPC.User user = MessagesController.getInstance(this.currentAccount).getUser(Long.valueOf(peerId));
+                TLGen_User user = MessagesController.getInstance(this.currentAccount).getUser(Long.valueOf(peerId));
                 if ((user != null && user.bot) || UserObject.isDeleted(user)) {
                     z = true;
                 }
@@ -1060,8 +1060,8 @@ public static void s0(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.T
                     Collections.sort(arrayList, (lhs, rhs) -> {
                         TLRPC.ChannelParticipant p1 = (TLRPC.ChannelParticipant) lhs;
                         TLRPC.ChannelParticipant p2 = (TLRPC.ChannelParticipant) rhs;
-                        TLRPC.User user1 = MessagesController.getInstance(this.currentAccount).getUser(MessageObject.getPeerId(p1.peer));
-                        TLRPC.User user2 = MessagesController.getInstance(this.currentAccount).getUser(MessageObject.getPeerId(p2.peer));
+                        TLGen_User user1 = MessagesController.getInstance(this.currentAccount).getUser(MessageObject.getPeerId(p1.peer));
+                        TLGen_User user2 = MessagesController.getInstance(this.currentAccount).getUser(MessageObject.getPeerId(p2.peer));
                         int status1 = 0;
                         int status2 = 0;
                         if (user1 != null && user1.status != null) {

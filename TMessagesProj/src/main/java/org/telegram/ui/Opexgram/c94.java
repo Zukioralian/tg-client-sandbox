@@ -8,6 +8,7 @@ import org.telegram.messenger.MessageObject;
 import org.telegram.messenger.MessagesController;
 import org.telegram.messenger.UserObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 
 public final class c94 {
     public final boolean a;
@@ -26,7 +27,7 @@ public final class c94 {
         int i3;
         int i4;
         int i5;
-        TLRPC.TL_messageReactions tL_messageReactions;
+        TLGen_MessageReactions_messageReactions tL_messageReactions;
         int i6;
         this.a = b(i, j);
         HashMap hashMap = new HashMap();
@@ -66,7 +67,7 @@ public final class c94 {
                     i2 = size;
                     i3 = 0;
                 } else {
-                    ArrayList arrayList2 = ((TLRPC.MessageReactions) tL_messageReactions).results;
+                    ArrayList arrayList2 = ((TLGen_MessageReactions) tL_messageReactions).results;
                     int size2 = arrayList2.size();
                     int i17 = i7;
                     while (i7 < size2) {
@@ -119,7 +120,7 @@ public final class c94 {
                     if (a94Var == null) {
                         MessagesController messagesController = MessagesController.getInstance(i);
                         if (senderId > 0) {
-                            TLRPC.User user = messagesController.getUser(Long.valueOf(senderId));
+                            TLGen_User user = messagesController.getUser(Long.valueOf(senderId));
                             String firstName = user == null ? null : UserObject.getFirstName(user);
                             if (a(firstName) && user != null) {
                                 firstName = UserObject.getUserName(user);
@@ -129,7 +130,7 @@ public final class c94 {
                             }
                             a94Var = new a94(user, null, a(firstName) ? "?" : firstName.trim());
                         } else {
-                            TLRPC.Chat chat = messagesController.getChat(Long.valueOf(-senderId));
+                            TLGen_Chat chat = messagesController.getChat(Long.valueOf(-senderId));
                             String str2 = chat == null ? null : chat.title;
                             a94Var = new a94(null, chat, a(str2) ? "?" : str2.trim());
                         }
@@ -157,7 +158,7 @@ public final class c94 {
     }
 
     public static boolean b(int i, long j) {
-        TLRPC.Chat chat;
+        TLGen_Chat chat;
         return j < 0 && (chat = MessagesController.getInstance(i).getChat(Long.valueOf(-j))) != null && ChatObject.isChannel(chat) && !chat.megagroup;
     }
 }

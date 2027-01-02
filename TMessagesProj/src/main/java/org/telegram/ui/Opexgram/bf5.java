@@ -10,12 +10,9 @@ import org.telegram.messenger.SendMessagesHelper;
 import org.telegram.messenger.Utilities;
 import org.telegram.messenger.utils.tlutils.AmountUtils;
 import org.telegram.messenger.voip.VoIPDebugToSend;
-import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.tgnet.tl.TL_phone;
-import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.Components.Paint.Views.StoryLinkPreviewDialog;
@@ -87,13 +84,13 @@ public final /* synthetic */ class bf5 implements Utilities.Callback {
                 SecretVoicePlayer.a((SecretVoicePlayer) obj3, (View) obj2, (Bitmap) obj);
                 break;
             case 7:
-                SendGiftSheet.H0((SendGiftSheet) obj3, (TLRPC.User) obj2, (Void) obj);
+                SendGiftSheet.H0((SendGiftSheet) obj3, (TLGen_User) obj2, (Void) obj);
                 break;
             case 8:
                 SendMessagesHelper.q0((SendMessagesHelper) obj3, (SendMessagesHelper.SendMessageParams) obj2, (Long) obj);
                 break;
             case 9:
-                SettingsActivity.u((SettingsActivity) obj3, (TLRPC.TL_attachMenuBot) obj2, (Boolean) obj);
+                SettingsActivity.u((SettingsActivity) obj3, (TLGen_AttachMenuBot_attachMenuBot) obj2, (Boolean) obj);
                 break;
             case 10:
                 SharedMediaLayout.p((SharedMediaLayout) obj3, (TL_stories.StoryItem) obj2, (StoriesController.StoryAlbum) obj);
@@ -102,16 +99,16 @@ public final /* synthetic */ class bf5 implements Utilities.Callback {
                 SharedMediaLayout.y0((MessagesController) obj3, (bn2) obj2, (Boolean) obj);
                 break;
             case 12:
-                StarGiftSheet.c1((StarGiftSheet) obj3, (AlertDialog) obj2, (TL_stars.SavedStarGift) obj);
+                StarGiftSheet.c1((StarGiftSheet) obj3, (AlertDialog) obj2, (TLGen_SavedStarGift) obj);
                 break;
             case 13:
-                StarGiftSheet.j1((StarGiftSheet) obj3, (String) obj2, (TL_stars.starGiftUpgradePreview) obj);
+                StarGiftSheet.j1((StarGiftSheet) obj3, (String) obj2, (TLGen_payments_StarGiftUpgradePreview) obj);
                 break;
             case 14:
                 StarGiftSheet.n4((Long) obj, (StarGiftSheet) obj3, (GiftRecipientSheet[]) obj2);
                 break;
             case 15:
-                StarGiftSheet.ResaleBuyTransferAlert.b((StarGiftSheet.ResaleBuyTransferAlert) obj3, (AmountUtils.Currency) obj2, (TLRPC.TL_payments_paymentFormStarGift) obj);
+                StarGiftSheet.ResaleBuyTransferAlert.b((StarGiftSheet.ResaleBuyTransferAlert) obj3, (AmountUtils.Currency) obj2, (TLGen_payments_PaymentForm_paymentFormStarGift) obj);
                 break;
             case 16:
                 StarsIntroActivity.T0((Utilities.Callback2) obj3, (SellGiftEnterPriceSheet[]) obj2, (AmountUtils.Amount) obj);
@@ -129,7 +126,7 @@ public final /* synthetic */ class bf5 implements Utilities.Callback {
                 ThemeActivity.s((ThemeActivity) obj3, (Runnable) obj2, (Boolean) obj);
                 break;
             case 21:
-                VoIPDebugToSend.a((VoIPDebugToSend) obj3, (TL_phone.saveCallDebug) obj2, (TLRPC.InputFile) obj);
+                VoIPDebugToSend.a((VoIPDebugToSend) obj3, (TLMethod_phone_saveCallDebug) obj2, (TLGen_InputFile) obj);
                 break;
             case 22:
                 WalletActivity.I0((WalletActivity) obj3, (GramWallet) obj2, (String) obj);
@@ -150,7 +147,7 @@ public final /* synthetic */ class bf5 implements Utilities.Callback {
                 WalletSendSelectSender.u((WalletSendSelectSender) obj3, (Utilities.Callback) obj2, (String) obj);
                 break;
             case Maneuver.TYPE_MERGE_RIGHT /* 28 */:
-                WalletTonConnectSessionsFragment.g((WalletTonConnectSessionsFragment) obj3, (TL_wallet.tonConnectSession) obj2, (Utilities.Callback) obj);
+                WalletTonConnectSessionsFragment.g((WalletTonConnectSessionsFragment) obj3, (TLGen_TonConnectSession) obj2, (Utilities.Callback) obj);
                 break;
             default:
                 WebBrowserSettings.g((WebBrowserSettings) obj3, (HistoryFragment[]) obj2, (BrowserHistory.Entry) obj);

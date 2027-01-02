@@ -10,8 +10,8 @@ import org.telegram.messenger.Utilities;
 import org.telegram.messenger.voip.VoipAudioManager;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.ActionBarMenuSubItem;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
@@ -96,7 +96,7 @@ public final /* synthetic */ class pz6 implements Runnable {
                 WalletActivity.opex_lambda$createTransactionSheetContent$88((Utilities.Callback) this.b, (TL_wallet.walletTransaction[]) this.c);
                 return;
             case 10:
-                WalletActivity.opex_lambda$createTransactionSheetContent$71((NewBottomSheet[]) this.b, (TLRPC.User) this.c);
+                WalletActivity.opex_lambda$createTransactionSheetContent$71((NewBottomSheet[]) this.b, (TLGen_User) this.c);
                 return;
             case 11:
                 ((WalletChatSendTransition) this.b).opex_lambda$finish$2((ViewGroup) this.c);

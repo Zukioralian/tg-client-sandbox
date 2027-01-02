@@ -17,6 +17,7 @@ import org.telegram.tgnet.SerializedData;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tlgen.*;
 import org.telegram.ui.Components.BulletinFactory;
 import org.telegram.ui.Components.UniversalAdapter;
 import org.telegram.ui.LaunchActivity;
@@ -294,14 +295,14 @@ public final class om4 {
             return false;
         }
         int i2 = this.a;
-        TLRPC.User user = MessagesController.getInstance(i2).getUser(Long.valueOf(j));
+        TLGen_User user = MessagesController.getInstance(i2).getUser(Long.valueOf(j));
         if (user == null || user.bot || UserObject.isUserSelf(user)) {
             return false;
         }
         if (MessagesController.getInstance(i2).onlinePrivacy.containsKey(Long.valueOf(user.id))) {
             return true;
         }
-        TLRPC.UserStatus userStatus = user.status;
+        TLGen_UserStatus userStatus = user.status;
         return userStatus != null && userStatus.expires > ConnectionsManager.getInstance(i2).getCurrentTime();
     }
 

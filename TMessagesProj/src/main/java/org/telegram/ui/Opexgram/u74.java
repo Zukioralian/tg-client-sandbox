@@ -13,6 +13,7 @@ import org.telegram.messenger.LocaleController;
 import org.telegram.messenger.MessageObject;
 import org.telegram.messenger.R;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.Theme;
 
 import java.util.ArrayList;
@@ -62,7 +63,7 @@ public abstract class u74 {
         return p74.g() && p74.k() && messageObject != null && messageObject.isFactCheckable() && !TextUtils.isEmpty(r(messageObject));
     }
 
-    public static String d(TLRPC.TL_factCheck tL_factCheck) {
+    public static String d(TLGen_FactCheck tL_factCheck) {
         if (!(tL_factCheck instanceof t74)) {
             return "";
         }

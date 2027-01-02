@@ -8,7 +8,7 @@ import org.telegram.messenger.MessagesStorage;
 import org.telegram.messenger.Utilities;
 import org.telegram.messenger.utils.CountdownTimer;
 import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.ActionBar.ActionBarMenuItem;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow;
@@ -159,7 +159,7 @@ public final /* synthetic */ class g0 implements AlertDialog.OnButtonClickListen
                 ((BasePermissionsActivity) obj).onOpenPermissionSettings(alertDialog, i);
                 break;
             default:
-                BoostDialogs.onGiveawayPrizeSelected((TLRPC.TL_payments_giveawayInfoResults) obj, alertDialog, i);
+                BoostDialogs.onGiveawayPrizeSelected((TLGen_payments_GiveawayInfo_giveawayInfoResults) obj, alertDialog, i);
                 break;
         }
     }

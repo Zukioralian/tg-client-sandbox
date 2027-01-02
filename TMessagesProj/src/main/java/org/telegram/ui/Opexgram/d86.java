@@ -13,7 +13,7 @@ import org.telegram.messenger.TranslateController;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.Theme;
@@ -62,7 +62,7 @@ public final /* synthetic */ class d86 implements Runnable {
                 StoryPrivacyBottomSheet.n0((StoryPrivacyBottomSheet) obj2, (HashMap) obj);
                 break;
             case 3:
-                ((Utilities.Callback) obj2).run((TLRPC.Chat) obj);
+                ((Utilities.Callback) obj2).run((TLGen_Chat) obj);
                 break;
             case 4:
                 Theme.ThemeInfo.d((Theme.ThemeInfo) obj2, (File) obj);
@@ -89,7 +89,7 @@ public final /* synthetic */ class d86 implements Runnable {
                 ((TodoItemMenu) obj2).opex_lambda$setCell$4((String) obj);
                 break;
             case 12:
-                ((TodoItemMenu) obj2).opex_lambda$setCell$5((TLRPC.TodoItem) obj);
+                ((TodoItemMenu) obj2).opex_lambda$setCell$5((TLGen_TodoItem) obj);
                 break;
             case PushListenerController.PUSH_TYPE_HUAWEI /* 13 */:
                 ((TopicsController) obj2).updateReadOutbox((HashMap) obj);
@@ -104,11 +104,11 @@ public final /* synthetic */ class d86 implements Runnable {
                 TopicsController.E((TopicsController) obj2, (BaseFragment) obj);
                 break;
             case 17:
-                TopicsTabsView.q((TopicsTabsView) obj2, (TLRPC.Updates) obj);
+                TopicsTabsView.q((TopicsTabsView) obj2, (TLGen_Updates) obj);
                 break;
             case 18:
                 if (obj2 != null) {
-                    ((ChatMessageCell.ChatMessageCellDelegate) obj2).needShowPremiumBulletin(((TLRPC.TL_messages_transcribedAudio) obj).trial_remains_num > 0 ? 1 : 2);
+                    ((ChatMessageCell.ChatMessageCellDelegate) obj2).needShowPremiumBulletin(((TLGen_messages_TranscribedAudio) obj).trial_remains_num > 0 ? 1 : 2);
                 }
                 break;
             case 19:
@@ -131,7 +131,7 @@ public final /* synthetic */ class d86 implements Runnable {
                 ((TwoStepVerificationActivity) obj2).opex_lambda$processDone$33((TLRPC.TL_error) obj);
                 break;
             case 25:
-                ((TwoStepVerificationActivity) obj2).opex_lambda$clearPassword$27((TL_account.updatePasswordSettings) obj);
+                ((TwoStepVerificationActivity) obj2).opex_lambda$clearPassword$27((TLMethod_account_updatePasswordSettings) obj);
                 break;
             case 26:
                 ((TwoStepVerificationSetupActivity) obj2).opex_lambda$processNext$29((String) obj);

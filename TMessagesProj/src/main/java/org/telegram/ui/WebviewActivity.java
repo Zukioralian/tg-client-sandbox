@@ -45,6 +45,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.SerializedData;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 import org.telegram.ui.Opexgram.pz6;
 import org.telegram.ui.Opexgram.w66;
 import org.telegram.ui.ActionBar.ActionBar;
@@ -375,7 +376,7 @@ public class WebviewActivity extends BaseFragment {
     public static void e(WebviewActivity owner, TLObject response) {
         owner.loadStats = false;
         if (response != null) {
-            TLRPC.TL_statsURL url = (TLRPC.TL_statsURL) response;
+            TLGen_StatsURL url = (TLGen_StatsURL) response;
             owner.webView.loadUrl(owner.currentUrl = url.url);
         }
     }

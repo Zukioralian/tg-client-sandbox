@@ -1582,13 +1582,13 @@ public class ChangeUsernameActivity extends BaseFragment {
     }
 
 
-        public /* synthetic */ void opex_lambda$checkUserName$3(String str, TLRPC.TL_error tL_error, TLObject tLObject, TL_account.checkUsername checkusername) {
+        public /* synthetic */ void opex_lambda$checkUserName$3(String str, TLRPC.TL_error tL_error, TLObject tLObject, TLMethod_account_checkUsername checkusername) {
         this.checkReqId = 0;
         String str2 = this.lastCheckName;
         if (str2 == null || !str2.equals(str)) {
             return;
         }
-        if (tL_error == null && (tLObject instanceof TLRPC.TL_boolTrue)) {
+        if (tL_error == null && (TLGen_Bool.boolTrue.is(tLObject))) {
             LinkSpanDrawable.LinksTextView linksTextView = this.statusTextView;
             if (linksTextView != null) {
                 linksTextView.setText(LocaleController.formatString("UsernameAvailable", R.string.UsernameAvailable, str));
@@ -1639,13 +1639,13 @@ public class ChangeUsernameActivity extends BaseFragment {
     }
 
 
-        public /* synthetic */ void opex_lambda$saveName$6(AlertDialog alertDialog, TLRPC.User user) {
+        public /* synthetic */ void opex_lambda$saveName$6(AlertDialog alertDialog, TLGen_User user) {
         try {
             alertDialog.dismiss();
         } catch (Exception e) {
             FileLog.e(e);
         }
-        ArrayList<TLRPC.User> arrayList = new ArrayList<>();
+        ArrayList<TLGen_User> arrayList = new ArrayList<>();
         arrayList.add(user);
         MessagesController.getInstance(this.currentAccount).putUsers(arrayList, false);
         MessagesStorage.getInstance(this.currentAccount).putUsersAndChats(arrayList, null, false, true);
@@ -1655,20 +1655,20 @@ public class ChangeUsernameActivity extends BaseFragment {
 
 
         public /* synthetic */ void opex_lambda$checkUserName$5(String str) {
-        TL_account.checkUsername checkusername = new TL_account.checkUsername();
+        TLMethod_account_checkUsername checkusername = new TLMethod_account_checkUsername();
         checkusername.username = str;
         this.checkReqId = ConnectionsManager.getInstance(this.currentAccount).sendRequest(checkusername, new j20(this, str, checkusername, (byte) 4), 2);
     }
 
 
-    public /* synthetic */ void opex_lambda$checkUserName$4(String str, TL_account.checkUsername checkusername, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$checkUserName$4(String str, TLMethod_account_checkUsername checkusername, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new o20((BaseFragment) this, str, tL_error, tLObject, (TLObject) checkusername, (byte) 5));
     }
 
 
-    public /* synthetic */ void opex_lambda$saveName$10(final AlertDialog alertDialog, TL_account.updateUsername updateusername, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$saveName$10(final AlertDialog alertDialog, TLMethod_account_updateUsername updateusername, TLObject tLObject, TLRPC.TL_error tL_error) {
         if (tL_error == null) {
-            AndroidUtilities.runOnUIThread(new org.telegram.ui.Opexgram.o(this, alertDialog, (TLRPC.User) tLObject, (byte) 28));
+            AndroidUtilities.runOnUIThread(new org.telegram.ui.Opexgram.o(this, alertDialog, (TLGen_User) tLObject, (byte) 28));
             return;
         }
         if ("USERNAME_NOT_MODIFIED".equals(tL_error.text)) {
@@ -1729,12 +1729,12 @@ public class ChangeUsernameActivity extends BaseFragment {
     }
 
 
-public static void n(org.telegram.ui.ChangeUsernameActivity p0, org.telegram.ui.ActionBar.AlertDialog p1, org.telegram.tgnet.TLRPC.TL_error p2, org.telegram.tgnet.tl.TL_account.updateUsername p3) {
+public static void n(org.telegram.ui.ChangeUsernameActivity p0, org.telegram.ui.ActionBar.AlertDialog p1, org.telegram.tgnet.TLRPC.TL_error p2, TLMethod_account_updateUsername p3) {
         p0.opex_lambda$saveName$9(p1, p2, p3);
     }
 
 
-    public /* synthetic */ void opex_lambda$saveName$9(AlertDialog alertDialog, TLRPC.TL_error tL_error, TL_account.updateUsername updateusername) {
+    public /* synthetic */ void opex_lambda$saveName$9(AlertDialog alertDialog, TLRPC.TL_error tL_error, TLMethod_account_updateUsername updateusername) {
         try {
             alertDialog.dismiss();
         } catch (Exception e) {

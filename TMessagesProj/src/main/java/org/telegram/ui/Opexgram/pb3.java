@@ -2,13 +2,13 @@ package org.telegram.ui.Opexgram;
 
 import java.util.ArrayList;
 import org.telegram.messenger.MediaDataController;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 
 /* loaded from: /home/loth/projects/opexgram-foss/work/scratch/dex/classes.dex */
 public final /* synthetic */ class pb3 implements Runnable {
     public final /* synthetic */ byte a;
     public final /* synthetic */ MediaDataController b;
-    public final /* synthetic */ TLRPC.messages_Messages c;
+    public final /* synthetic */ TLGen_messages_Messages c;
     public final /* synthetic */ int d;
     public final /* synthetic */ long e;
     public final /* synthetic */ ArrayList f;
@@ -18,7 +18,7 @@ public final /* synthetic */ class pb3 implements Runnable {
     public final /* synthetic */ int p;
     public final /* synthetic */ int r;
 
-    public /* synthetic */ pb3(MediaDataController mediaDataController, TLRPC.messages_Messages messages_messages, int i, long j, ArrayList arrayList, int i2, int i3, boolean z, int i4, int i5, byte b) {
+    public /* synthetic */ pb3(MediaDataController mediaDataController, TLGen_messages_Messages messages_messages, int i, long j, ArrayList arrayList, int i2, int i3, boolean z, int i4, int i5, byte b) {
         this.a = b;
         this.b = mediaDataController;
         this.c = messages_messages;

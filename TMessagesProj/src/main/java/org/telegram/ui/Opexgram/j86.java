@@ -4,7 +4,7 @@ import android.graphics.Bitmap;
 import androidx.car.app.navigation.model.Maneuver;
 import java.util.HashSet;
 import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 import org.telegram.ui.Stories.recorder.CollageLayout;
 import org.telegram.ui.Stories.recorder.QRScanner;
 import org.telegram.ui.Stories.recorder.StoryPrivacyBottomSheet;
@@ -71,7 +71,7 @@ public final /* synthetic */ class j86 implements Utilities.Callback {
                 storyRecorder.opex_lambda$processDone$44((StoryPrivacyBottomSheet.StoryPrivacy) obj);
                 break;
             case 15:
-                storyRecorder.opex_lambda$processDone$45((TLRPC.InputPeer) obj);
+                storyRecorder.opex_lambda$processDone$45((TLGen_InputPeer) obj);
                 break;
             case 16:
                 storyRecorder.opex_lambda$processDone$46((HashSet) obj);
@@ -83,10 +83,10 @@ public final /* synthetic */ class j86 implements Utilities.Callback {
                 storyRecorder.opex_lambda$startLive$52((StoryPrivacyBottomSheet.StoryPrivacy) obj);
                 break;
             case Maneuver.TYPE_ON_RAMP_U_TURN_LEFT /* 19 */:
-                storyRecorder.opex_lambda$startLive$53((TLRPC.InputPeer) obj);
+                storyRecorder.opex_lambda$startLive$53((TLGen_InputPeer) obj);
                 break;
             default:
-                storyRecorder.opex_lambda$initViews$16((TLRPC.InputPeer) obj);
+                storyRecorder.opex_lambda$initViews$16((TLGen_InputPeer) obj);
                 break;
         }
     }

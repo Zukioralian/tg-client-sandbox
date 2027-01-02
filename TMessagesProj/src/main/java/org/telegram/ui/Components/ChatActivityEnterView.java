@@ -160,11 +160,10 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.SerializedData;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tgnet.tl.TL_bots;
 import org.telegram.tgnet.tl.TL_keyboard;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.ActionBar;
 import org.telegram.ui.ActionBar.ActionBarMenuSubItem;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow;
@@ -393,7 +392,7 @@ public class ChatActivityEnterView extends FrameLayout implements
     private float messageTextPaddingTranslationX;
     private float horizontalPadding = 0;
     private boolean sendButtonEnabled = true;
-    private TLRPC.UserFull userInfo;
+    private TLGen_UserFull userInfo;
     public HintView2 birthdayHint;
     public HintView2 aiHint;
     private HintView2 sendSuggestHintView;
@@ -534,11 +533,11 @@ public class ChatActivityEnterView extends FrameLayout implements
          * @return A list of available peers to send messages as
          */
         @Nullable
-        default TLRPC.TL_channels_sendAsPeers getSendAsPeers() {
+        default TLGen_channels_SendAsPeers getSendAsPeers() {
             return null;
         }
 
-        default TLRPC.Peer getDefaultSendAs() {
+        default TLGen_Peer getDefaultSendAs() {
             return null;
         }
 
@@ -879,7 +878,7 @@ public class ChatActivityEnterView extends FrameLayout implements
     private ImageView sendOutlineView;
     public RichMessageLayout.PreviewView richDraftPreview;
     private boolean richDraftActive;
-    private TL_iv.RichMessage richDraftMessage;
+    private TLGen_RichMessage richDraftMessage;
     @Nullable
     private SendButton doneButton;
     private AnimatorSet doneButtonAnimation;
@@ -913,11 +912,11 @@ public class ChatActivityEnterView extends FrameLayout implements
     private MessageObject editingMessageObject;
     private boolean editingCaption;
 
-    private TL_account.TL_businessChatLink editingBusinessLink;
+    private TLGen_BusinessChatLink editingBusinessLink;
 
     private BusinessLinkPresetMessage lastSavedBusinessLinkMessage;
 
-    private TLRPC.ChatFull info;
+    private TLGen_ChatFull info;
 
     private boolean hasRecordVideo;
 
@@ -1114,7 +1113,7 @@ public class ChatActivityEnterView extends FrameLayout implements
     private MessageObject replyingTopMessage;
     private ChatActivity.ReplyQuote replyingQuote;
     private MessageObject botMessageObject;
-    private TLRPC.WebPage messageWebPage;
+    private TLGen_WebPage messageWebPage;
     private boolean messageWebPageSearch = true;
     private ChatActivityEnterViewDelegate delegate;
     private TrendingStickersAlert trendingStickersAlert;
@@ -4611,8 +4610,8 @@ public static void c(org.telegram.ui.Components.ChatActivityEnterView.ControlsVi
                     }
 
                     dictRefreshHoldMode(); // [DICT-HOLD] the press decides with today's config / Premium, not the chat-open one
-                    TLRPC.Chat chat = parentFragment == null ? null : parentFragment.getCurrentChat();
-                    TLRPC.UserFull userFull = parentFragment == null ? userInfo : parentFragment.getCurrentUserInfo();
+                    TLGen_Chat chat = parentFragment == null ? null : parentFragment.getCurrentChat();
+                    TLGen_UserFull userFull = parentFragment == null ? userInfo : parentFragment.getCurrentUserInfo();
                     if (!dictHoldMode && (chat != null && !(ChatObject.canSendVoice(chat) || (ChatObject.canSendRoundVideo(chat) && hasRecordVideo)) || userFull != null && userFull.voice_messages_forbidden)) {
                         delegate.needShowMediaBanHint();
                         return true;
@@ -4880,8 +4879,8 @@ public static void c(org.telegram.ui.Components.ChatActivityEnterView.ControlsVi
 //                    return true;
 //                }
 //                if (parentFragment != null) {
-//                    TLRPC.Chat chat = parentFragment.getCurrentChat();
-//                    TLRPC.UserFull userFull = parentFragment.getCurrentUserInfo();
+//                    TLGen_Chat chat = parentFragment.getCurrentChat();
+//                    TLGen_UserFull userFull = parentFragment.getCurrentUserInfo();
 //                    if (chat != null && !(ChatObject.canSendVoice(chat) || (ChatObject.canSendRoundVideo(chat) && hasRecordVideo)) || userFull != null && userFull.voice_messages_forbidden) {
 //                        delegate.needShowMediaBanHint();
 //                        return true;
@@ -5370,12 +5369,12 @@ public static void c(org.telegram.ui.Components.ChatActivityEnterView.ControlsVi
             }
             edit.apply();
 
-            final TLRPC.UserFull myUserInfo = MessagesController.getInstance(currentAccount).getUserFull(UserConfig.getInstance(currentAccount).getClientUserId());
+            final TLGen_UserFull myUserInfo = MessagesController.getInstance(currentAccount).getUserFull(UserConfig.getInstance(currentAccount).getClientUserId());
             if (!(getParentFragment().getCurrentUserInfo() != null && getParentFragment().getCurrentUserInfo().display_gifts_button || myUserInfo != null && myUserInfo.display_gifts_button)) {
                 AndroidUtilities.updateViewVisibilityAnimated(giftButton, false);
             }
 
-            TLRPC.User user = getParentFragment().getCurrentUser();
+            TLGen_User user = getParentFragment().getCurrentUser();
             if (user == null) return;
             final boolean birthday = getParentFragment().getCurrentUserInfo() != null && BirthdayController.isToday(getParentFragment().getCurrentUserInfo().birthday);
             final AlertDialog progressDialog = new AlertDialog(getContext(), AlertDialog.ALERT_TYPE_SPINNER);
@@ -6880,14 +6879,14 @@ public static void c(org.telegram.ui.Components.ChatActivityEnterView.ControlsVi
                 }
                 MessagesController controller = MessagesController.getInstance(currentAccount);
 
-                final TLRPC.ChatFull chatFull;
-                TLRPC.Peer defPeer;
+                final TLGen_ChatFull chatFull;
+                TLGen_Peer defPeer;
                 if (isLiveComment) {
-                    final TLRPC.Chat chat = null;
+                    final TLGen_Chat chat = null;
                     chatFull = null;
                     defPeer = delegate.getDefaultSendAs();
                 } else {
-                    final TLRPC.Chat chat = MessagesController.getInstance(currentAccount).getChat(-dialog_id);
+                    final TLGen_Chat chat = MessagesController.getInstance(currentAccount).getChat(-dialog_id);
                     chatFull = MessagesController.getInstance(currentAccount).getChatFull(-dialog_id);
                     defPeer = chatFull != null ? chatFull.default_send_as : null;
                 }
@@ -6921,12 +6920,12 @@ public static void c(org.telegram.ui.Components.ChatActivityEnterView.ControlsVi
 
                     SimpleAvatarView avatar = new SimpleAvatarView(getContext());
                     if (peer.channel_id != 0) {
-                        TLRPC.Chat chat = controller.getChat(peer.channel_id);
+                        TLGen_Chat chat = controller.getChat(peer.channel_id);
                         if (chat != null) {
                             avatar.setAvatar(chat);
                         }
                     } else if (peer.user_id != 0) {
-                        TLRPC.User user = controller.getUser(peer.user_id);
+                        TLGen_User user = controller.getUser(peer.user_id);
                         if (user != null) {
                             avatar.setAvatar(user);
                         }
@@ -7249,7 +7248,7 @@ public static void c(org.telegram.ui.Components.ChatActivityEnterView.ControlsVi
             return;
         }
         if (DialogObject.isChatDialog(dialog_id)) {
-            TLRPC.Chat chat = accountInstance.getMessagesController().getChat(-dialog_id);
+            TLGen_Chat chat = accountInstance.getMessagesController().getChat(-dialog_id);
             BulletinFactory.of(parentFragment).createSimpleBulletin(R.raw.passcode_lock_close, LocaleController.formatString("SendPlainTextRestrictionHint", R.string.SendPlainTextRestrictionHint, ChatObject.getAllowedSendString(chat)), 3).show();
         }
     }
@@ -7277,7 +7276,7 @@ public static void c(org.telegram.ui.Components.ChatActivityEnterView.ControlsVi
                 Browser.openAsInternalIntent(getContext(), botMenuWebViewUrl, false, false, progress);
                 return;
             }
-            final TLRPC.User bot = MessagesController.getInstance(currentAccount).getUser(dialog_id);
+            final TLGen_User bot = MessagesController.getInstance(currentAccount).getUser(dialog_id);
             final String restriction_reason = MessagesController.getInstance(currentAccount).getRestrictionReason(bot == null ? null : bot.restriction_reason);
             if (!TextUtils.isEmpty(restriction_reason)) {
                 MessagesController.getInstance(currentAccount).showCantOpenAlert(parentFragment, restriction_reason);
@@ -7805,8 +7804,8 @@ public static void c(org.telegram.ui.Components.ChatActivityEnterView.ControlsVi
             }
 
             if (sendWhenOnlineButton != null) {
-                TLRPC.User user = parentFragment == null ? null : parentFragment.getCurrentUser();
-                if (user != null && !user.bot && !(user.status instanceof TLRPC.TL_userStatusEmpty) && !(user.status instanceof TLRPC.TL_userStatusOnline) && !(user.status instanceof TLRPC.TL_userStatusRecently) && !(user.status instanceof TLRPC.TL_userStatusLastMonth) && !(user.status instanceof TLRPC.TL_userStatusLastWeek)) {
+                TLGen_User user = parentFragment == null ? null : parentFragment.getCurrentUser();
+                if (user != null && !user.bot && !(user.status instanceof TLGen_UserStatus_userStatusEmpty) && !(user.status instanceof TLGen_UserStatus_userStatusOnline) && !(user.status instanceof TLGen_UserStatus_userStatusRecently) && !(user.status instanceof TLGen_UserStatus_userStatusLastMonth) && !(user.status instanceof TLGen_UserStatus_userStatusLastWeek)) {
                     sendWhenOnlineButton.setVisibility(VISIBLE);
                 } else {
                     sendWhenOnlineButton.setVisibility(GONE);
@@ -7946,7 +7945,7 @@ public static void c(org.telegram.ui.Components.ChatActivityEnterView.ControlsVi
 //                tlmsg.peer_id = MessagesController.getInstance(currentAccount).getPeer(dialog_id);
 //                tlmsg.out = true;
 //                tlmsg.grouped_id = msg.messageOwner.grouped_id;
-//                TLRPC.TL_messageFwdHeader fwd = new TLRPC.TL_messageFwdHeader();
+//                TLGen_MessageFwdHeader_messageFwdHeader fwd = new TLGen_MessageFwdHeader_messageFwdHeader();
 //                fwd.flags |= 1;
 //                fwd.date = tlmsg.date;
 //                tlmsg.date = ConnectionsManager.getInstance(currentAccount).getCurrentTime();
@@ -8046,8 +8045,8 @@ public static void c(org.telegram.ui.Components.ChatActivityEnterView.ControlsVi
         }
         options.setupSelectors();
         if (sendWhenOnlineButton != null) {
-            TLRPC.User user = parentFragment == null ? null : parentFragment.getCurrentUser();
-            if (user != null && !user.bot && !(user.status instanceof TLRPC.TL_userStatusEmpty) && !(user.status instanceof TLRPC.TL_userStatusOnline) && !(user.status instanceof TLRPC.TL_userStatusRecently) && !(user.status instanceof TLRPC.TL_userStatusLastMonth) && !(user.status instanceof TLRPC.TL_userStatusLastWeek)) {
+            TLGen_User user = parentFragment == null ? null : parentFragment.getCurrentUser();
+            if (user != null && !user.bot && !(user.status instanceof TLGen_UserStatus_userStatusEmpty) && !(user.status instanceof TLGen_UserStatus_userStatusOnline) && !(user.status instanceof TLGen_UserStatus_userStatusRecently) && !(user.status instanceof TLGen_UserStatus_userStatusLastMonth) && !(user.status instanceof TLGen_UserStatus_userStatusLastWeek)) {
                 sendWhenOnlineButton.setVisibility(VISIBLE);
             } else {
                 sendWhenOnlineButton.setVisibility(GONE);
@@ -9245,7 +9244,7 @@ public static void c(org.telegram.ui.Components.ChatActivityEnterView.ControlsVi
             SharedPreferences preferences = MessagesController.getGlobalMainSettings();
             boolean isChannel = false;
             if (DialogObject.isChatDialog(dialog_id)) {
-                TLRPC.Chat chat = accountInstance.getMessagesController().getChat(-dialog_id);
+                TLGen_Chat chat = accountInstance.getMessagesController().getChat(-dialog_id);
                 isChannel = ChatObject.isChannel(chat) && !chat.megagroup;
             }
             preferences.edit().putBoolean(isChannel ? "currentModeVideoChannel" : "currentModeVideo", visible).apply();
@@ -10060,7 +10059,7 @@ public static void c(org.telegram.ui.Components.ChatActivityEnterView.ControlsVi
                     if (effectId == 0) return null;
                     if (voiceLiveEffectId != effectId) {
                         voiceLiveEffectId = effectId;
-                        final TLRPC.TL_availableEffect fx = MessagesController.getInstance(currentAccount).getEffect(effectId);
+                        final TLGen_AvailableEffect fx = MessagesController.getInstance(currentAccount).getEffect(effectId);
                         voiceLiveEffectEmoji = fx != null ? Emoji.getEmojiDrawable(fx.emoticon) : null;
                     }
                     return voiceLiveEffectEmoji;
@@ -10958,7 +10957,7 @@ public static void c(org.telegram.ui.Components.ChatActivityEnterView.ControlsVi
                 (isUploading = SendMessagesHelper.getInstance(currentAccount).isUploadingMessageIdDialog(dialog_id)) ||
                         SendMessagesHelper.getInstance(currentAccount).isSendingMessageIdDialog(dialog_id))
         ) {
-            TLRPC.Chat chat = accountInstance.getMessagesController().getChat(info.id);
+            TLGen_Chat chat = accountInstance.getMessagesController().getChat(info.id);
             if (!ChatObject.hasAdminRights(chat) && !ChatObject.isIgnoredChatRestrictionsForBoosters(info)) {
                 currentTime = info.slowmode_seconds;
                 slowModeTimer = isUploading ? Integer.MAX_VALUE : Integer.MAX_VALUE - 1;
@@ -11281,7 +11280,7 @@ public static void c(org.telegram.ui.Components.ChatActivityEnterView.ControlsVi
         updateRecordButton(parentFragment.getCurrentChat(), parentFragment.getCurrentUserInfo());
     }
 
-    public void updateRecordButton(TLRPC.Chat chat, TLRPC.UserFull userFull) {
+    public void updateRecordButton(TLGen_Chat chat, TLGen_UserFull userFull) {
         emojiButtonRestricted = false;
         stickersEnabled = true;
         sendPlainEnabled = true;
@@ -11488,7 +11487,7 @@ public static void c(org.telegram.ui.Components.ChatActivityEnterView.ControlsVi
 
         sendPlainEnabled = true;
         if (DialogObject.isChatDialog(dialog_id)) {
-            TLRPC.Chat chat = accountInstance.getMessagesController().getChat(-dialog_id);
+            TLGen_Chat chat = accountInstance.getMessagesController().getChat(-dialog_id);
             sendPlainEnabled = ChatObject.canSendPlain(chat);
         }
 
@@ -11502,7 +11501,7 @@ public static void c(org.telegram.ui.Components.ChatActivityEnterView.ControlsVi
         }
     }
 
-    public void setChatInfo(TLRPC.ChatFull chatInfo) {
+    public void setChatInfo(TLGen_ChatFull chatInfo) {
         info = chatInfo;
         if (emojiView != null) {
             emojiView.setChatInfo(info);
@@ -11530,7 +11529,7 @@ public static void c(org.telegram.ui.Components.ChatActivityEnterView.ControlsVi
         sendVoiceEnabled = true;
         boolean isChannel = false;
         if (DialogObject.isChatDialog(dialog_id)) {
-            TLRPC.Chat chat = accountInstance.getMessagesController().getChat(-dialog_id);
+            TLGen_Chat chat = accountInstance.getMessagesController().getChat(-dialog_id);
             isChannel = ChatObject.isChannel(chat) && !chat.megagroup;
             if (isChannel && !chat.creator && (chat.admin_rights == null || !chat.admin_rights.post_messages)) {
                 hasRecordVideo = false;
@@ -11654,15 +11653,15 @@ public static void c(org.telegram.ui.Components.ChatActivityEnterView.ControlsVi
             boolean isChannel = false;
             boolean anonymously = false;
             if (DialogObject.isChatDialog(dialog_id)) {
-                final TLRPC.Chat chat = accountInstance.getMessagesController().getChat(-dialog_id);
-                final TLRPC.ChatFull chatFull = accountInstance.getMessagesController().getChatFull(-dialog_id);
+                final TLGen_Chat chat = accountInstance.getMessagesController().getChat(-dialog_id);
+                final TLGen_ChatFull chatFull = accountInstance.getMessagesController().getChatFull(-dialog_id);
                 isChannel = ChatObject.isChannelAndNotMegaGroup(chat);
                 anonymously = !isChannel && ChatObject.getSendAsPeerId(chat, chatFull) == -dialog_id;
             }
             if (anonymously) {
                 messageEditText.setHintText(getString("SendAnonymously", R.string.SendAnonymously));
             } else {
-                final TLRPC.User user = accountInstance.getMessagesController().getUser(dialog_id);
+                final TLGen_User user = accountInstance.getMessagesController().getUser(dialog_id);
                 if (user != null && user.bot_forum_view && !user.bot_forum_can_manage_topics && parentFragment != null && !parentFragment.isTopic) {
                     messageEditText.setHintText(getString(R.string.SendBotNoThread));
                 } else  if (parentFragment != null && parentFragment.isThreadChat() && !parentFragment.isTopic) {
@@ -11741,7 +11740,7 @@ public static void c(org.telegram.ui.Components.ChatActivityEnterView.ControlsVi
         }
     }
 
-    public void setWebPage(TLRPC.WebPage webPage, boolean searchWebPages) {
+    public void setWebPage(TLGen_WebPage webPage, boolean searchWebPages) {
         messageWebPage = webPage;
         messageWebPageSearch = searchWebPages;
     }
@@ -12109,8 +12108,8 @@ public static void c(org.telegram.ui.Components.ChatActivityEnterView.ControlsVi
                 return;
             }
             if (parentFragment != null) {
-                TLRPC.Chat chat = parentFragment.getCurrentChat();
-                TLRPC.User user = parentFragment.getCurrentUser();
+                TLGen_Chat chat = parentFragment.getCurrentChat();
+                TLGen_User user = parentFragment.getCurrentUser();
                 if (user != null || ChatObject.isChannel(chat) && chat.megagroup || !ChatObject.isChannel(chat)) {
                     MessagesController.getNotificationsSettings(currentAccount).edit().putBoolean("silent_" + dialog_id, !notify).commit();
                 }
@@ -12206,7 +12205,7 @@ public static void c(org.telegram.ui.Components.ChatActivityEnterView.ControlsVi
             }
             CharSequence message = messageEditText == null ? "" : messageEditText.getTextToUse();
             if (parentFragment != null) {
-                TLRPC.Chat chat = parentFragment.getCurrentChat();
+                TLGen_Chat chat = parentFragment.getCurrentChat();
                 if (chat != null && chat.slowmode_enabled && !ChatObject.hasAdminRights(chat)) {
                     if (message.length() > accountInstance.getMessagesController().getMaxMessageLength()) {
                         AlertsCreator.showSimpleAlert(parentFragment, getString("Slowmode", R.string.Slowmode), getString("SlowmodeSendErrorTooLong", R.string.SlowmodeSendErrorTooLong), resourcesProvider);
@@ -12323,8 +12322,8 @@ public static void c(org.telegram.ui.Components.ChatActivityEnterView.ControlsVi
                             }
                         }
                         if (emoji == null) {
-                            ArrayList<TLRPC.StickerSetCovered> sets2 = MediaDataController.getInstance(currentAccount).getFeaturedEmojiSets();
-                            for (TLRPC.StickerSetCovered set : sets2) {
+                            ArrayList<TLGen_StickerSetCovered> sets2 = MediaDataController.getInstance(currentAccount).getFeaturedEmojiSets();
+                            for (TLGen_StickerSetCovered set : sets2) {
                                 if (set != null && set.covers != null && !set.covers.isEmpty()) {
                                     for (TLRPC.Document document : set.covers) {
                                         if (document.id == documentId) {
@@ -12337,10 +12336,10 @@ public static void c(org.telegram.ui.Components.ChatActivityEnterView.ControlsVi
                                     break;
                                 }
                                 ArrayList<TLRPC.Document> documents = null;
-                                if (set instanceof TLRPC.TL_stickerSetFullCovered) {
-                                    documents = ((TLRPC.TL_stickerSetFullCovered) set).documents;
-                                } else if (set instanceof TLRPC.TL_stickerSetNoCovered && set.set != null) {
-                                    TLRPC.TL_inputStickerSetID inputStickerSetID = new TLRPC.TL_inputStickerSetID();
+                                if (set instanceof TLGen_StickerSetCovered_stickerSetFullCovered) {
+                                    documents = ((TLGen_StickerSetCovered_stickerSetFullCovered) set).documents;
+                                } else if (set instanceof TLGen_StickerSetCovered_stickerSetNoCovered && set.set != null) {
+                                    TLGen_InputStickerSet_inputStickerSetID inputStickerSetID = new TLGen_InputStickerSet_inputStickerSetID();
                                     inputStickerSetID.id = set.set.id;
                                     TLRPC.TL_messages_stickerSet fullSet = MediaDataController.getInstance(currentAccount).getStickerSet(inputStickerSetID, true);
                                     if (fullSet != null && fullSet.documents != null) {
@@ -12362,7 +12361,7 @@ public static void c(org.telegram.ui.Components.ChatActivityEnterView.ControlsVi
                         }
 
                         if (emoji != null) {
-                            TLRPC.ChatFull chatFull = MessagesController.getInstance(currentAccount).getChatFull(-dialogId);
+                            TLGen_ChatFull chatFull = MessagesController.getInstance(currentAccount).getChatFull(-dialogId);
                             if (chatFull != null && chatFull.emojiset != null) {
                                 TLRPC.TL_messages_stickerSet stickerSet = MediaDataController.getInstance(currentAccount).getGroupStickerSetById(chatFull.emojiset);
                                 if (stickerSet != null) {
@@ -12532,7 +12531,7 @@ public static void c(org.telegram.ui.Components.ChatActivityEnterView.ControlsVi
                 editingMessageObject.messageOwner.flags &=~ 512;
                 editingMessageObject.messageOwner.media = null;
             } else if (parentFragment != null && parentFragment.messagePreviewParams != null) {
-                if (parentFragment.foundWebPage instanceof TLRPC.TL_webPagePending) {
+                if (parentFragment.foundWebPage instanceof TLGen_WebPage_webPagePending) {
                     editingMessageObject.editingMessageSearchWebPage = false;
                     if (editingMessageObject.type == MessageObject.TYPE_TEXT || editingMessageObject.type == MessageObject.TYPE_EMOJIS) {
                         editingMessageObject.messageOwner.media = new TLRPC.TL_messageMediaEmpty();
@@ -12698,7 +12697,7 @@ public static void c(org.telegram.ui.Components.ChatActivityEnterView.ControlsVi
                 if (parentFragment != null && parentFragment.getCurrentChat() != null && !ChatObject.canSendEmbed(parentFragment.getCurrentChat())) {
                     params.searchLinks = false;
                     params.mediaWebPage = null;
-                } else if (messageWebPage instanceof TLRPC.TL_webPagePending) {
+                } else if (messageWebPage instanceof TLGen_WebPage_webPagePending) {
                     params.searchLinks = true;
                     params.mediaWebPage = null;
                 } else if (messageWebPage != null) {
@@ -13486,8 +13485,8 @@ public static void c(org.telegram.ui.Components.ChatActivityEnterView.ControlsVi
                 ArrayList<Animator> animators = new ArrayList<>();
 
                 float alpha = 1.0f;
-                TLRPC.Chat chat = parentFragment == null ? null : parentFragment.getCurrentChat();
-                TLRPC.UserFull userFull = parentFragment == null ? userInfo : parentFragment.getCurrentUserInfo();
+                TLGen_Chat chat = parentFragment == null ? null : parentFragment.getCurrentChat();
+                TLGen_UserFull userFull = parentFragment == null ? userInfo : parentFragment.getCurrentUserInfo();
                 if (chat != null) {
                     alpha = (ChatObject.canSendVoice(chat) || ChatObject.canSendRoundVideo(chat)) || dictHoldMode ? 1.0f : 0.5f;
                 } else if (userFull != null) {
@@ -14727,7 +14726,7 @@ public static void c(org.telegram.ui.Components.ChatActivityEnterView.ControlsVi
         }
         if (longPress) {
             String text = messageEditText.getText().toString();
-            TLRPC.User user = messageObject != null && DialogObject.isChatDialog(dialog_id) ? accountInstance.getMessagesController().getUser(messageObject.messageOwner.from_id.user_id) : null;
+            TLGen_User user = messageObject != null && DialogObject.isChatDialog(dialog_id) ? accountInstance.getMessagesController().getUser(messageObject.messageOwner.from_id.user_id) : null;
             if ((botCount != 1 || username) && user != null && user.bot && !command.contains("@")) {
                 text = String.format(Locale.US, "%s@%s", command, UserObject.getPublicUsername(user)) + " " + text.replaceFirst("^/[a-zA-Z@\\d_]{1,255}(\\s|$)", "");
             } else {
@@ -14750,7 +14749,7 @@ public static void c(org.telegram.ui.Components.ChatActivityEnterView.ControlsVi
                 }
                 return;
             }
-            TLRPC.User user = messageObject != null && DialogObject.isChatDialog(dialog_id) ? accountInstance.getMessagesController().getUser(messageObject.messageOwner.from_id.user_id) : null;
+            TLGen_User user = messageObject != null && DialogObject.isChatDialog(dialog_id) ? accountInstance.getMessagesController().getUser(messageObject.messageOwner.from_id.user_id) : null;
             SendMessagesHelper.SendMessageParams sendMessageParams;
             if ((botCount != 1 || username) && user != null && user.bot && !command.contains("@")) {
                 sendMessageParams = SendMessagesHelper.SendMessageParams.of(String.format(Locale.US, "%s@%s", command, UserObject.getPublicUsername(user)), dialog_id, replyingMessageObject, getThreadMessage(), null, false, null, null, null, true, 0, 0, null, false);
@@ -14765,7 +14764,7 @@ public static void c(org.telegram.ui.Components.ChatActivityEnterView.ControlsVi
         }
     }
 
-    public void setEditingBusinessLink(TL_account.TL_businessChatLink businessLink) {
+    public void setEditingBusinessLink(TLGen_BusinessChatLink businessLink) {
         editingBusinessLink = businessLink;
         updateFieldHint(false);
         if (editingBusinessLink != null) {
@@ -15840,7 +15839,7 @@ public static void c(org.telegram.ui.Components.ChatActivityEnterView.ControlsVi
         return richDraftActive;
     }
 
-    public void setRichDraftPreview(TL_iv.RichMessage rich) {
+    public void setRichDraftPreview(TLGen_RichMessage rich) {
         if (richDraftPreview == null) return;
         if (!MessagesController.getInstance(currentAccount).richEditorAvailable())
             rich = null;
@@ -15883,7 +15882,7 @@ public static void c(org.telegram.ui.Components.ChatActivityEnterView.ControlsVi
     }
 
     private void sendRichDraftAsSimpleMessage() {
-        final TL_iv.RichMessage rich = richDraftMessage;
+        final TLGen_RichMessage rich = richDraftMessage;
         if (rich == null || messageEditText == null) return;
         final SpannableStringBuilder simple = new SpannableStringBuilder(RichMessageConvert.toCharSequence(rich));
         Emoji.replaceEmoji(simple, messageEditText.getPaint().getFontMetricsInt(), false, null);
@@ -15918,7 +15917,7 @@ public static void c(org.telegram.ui.Components.ChatActivityEnterView.ControlsVi
     }
 
     private void openRichEditorWithoutFormatting() {
-        final TL_iv.RichMessage rich = richDraftMessage;
+        final TLGen_RichMessage rich = richDraftMessage;
         if (rich == null || messageEditText == null || parentFragment == null) return;
         if (!MessagesController.getInstance(currentAccount).richEditorAvailable()) {
             sendRichDraftAsSimpleMessage();
@@ -15944,7 +15943,7 @@ public static void c(org.telegram.ui.Components.ChatActivityEnterView.ControlsVi
     }
 
     private void sendRichDraft(boolean notify, int scheduleDate, int scheduleRepeatPeriod, long payStars) {
-        final TL_iv.RichMessage rich = richDraftMessage;
+        final TLGen_RichMessage rich = richDraftMessage;
         if (rich == null) {
             return;
         }
@@ -16002,7 +16001,7 @@ public static void c(org.telegram.ui.Components.ChatActivityEnterView.ControlsVi
         setRichDraftPreview(null);
     }
 
-    public void saveRichDraft(TL_iv.RichMessage rich) {
+    public void saveRichDraft(TLGen_RichMessage rich) {
         if (parentFragment != null) {
             MediaDataController.getInstance(currentAccount).saveDraft(parentFragment.getDialogId(), parentFragment.getDraftThreadId(), "", null, null, null, null, 0, false, false, rich);
         }
@@ -16035,9 +16034,9 @@ public static void c(org.telegram.ui.Components.ChatActivityEnterView.ControlsVi
 
     public void updateGiftButton(boolean animated) {
 
-        final TLRPC.UserFull userInfo = getParentFragment() == null ? null : getParentFragment().getCurrentUserInfo();
-        final TLRPC.UserFull myUserInfo = MessagesController.getInstance(currentAccount).getUserFull(UserConfig.getInstance(currentAccount).getClientUserId());
-        final TLRPC.User user = getParentFragment() == null ? null : getParentFragment().getCurrentUser();
+        final TLGen_UserFull userInfo = getParentFragment() == null ? null : getParentFragment().getCurrentUserInfo();
+        final TLGen_UserFull myUserInfo = MessagesController.getInstance(currentAccount).getUserFull(UserConfig.getInstance(currentAccount).getClientUserId());
+        final TLGen_User user = getParentFragment() == null ? null : getParentFragment().getCurrentUser();
         final boolean visible =
             !MessagesController.getInstance(currentAccount).premiumPurchaseBlocked() &&
             getParentFragment() != null && user != null &&
@@ -16144,7 +16143,7 @@ public static void c(org.telegram.ui.Components.ChatActivityEnterView.ControlsVi
     public void updateScheduleButton(boolean animated) {
         boolean notifyVisible = false;
         if (DialogObject.isChatDialog(dialog_id)) {
-            TLRPC.Chat currentChat = accountInstance.getMessagesController().getChat(-dialog_id);
+            TLGen_Chat currentChat = accountInstance.getMessagesController().getChat(-dialog_id);
             silent = MessagesController.getNotificationsSettings(currentAccount).getBoolean("silent_" + dialog_id, false);
             canWriteToChannel = ChatObject.isChannel(currentChat) && (currentChat.creator || currentChat.admin_rights != null && currentChat.admin_rights.post_messages) && !currentChat.megagroup;
             if (notifyButton != null) {
@@ -16278,14 +16277,14 @@ public static void c(org.telegram.ui.Components.ChatActivityEnterView.ControlsVi
             return;
         }
         createMessageEditText();
-        TLRPC.Chat chat;
-        TLRPC.Peer defPeer;
+        TLGen_Chat chat;
+        TLGen_Peer defPeer;
         if (isLiveComment) {
             chat = null;
             defPeer = delegate.getDefaultSendAs();
         } else {
             chat = MessagesController.getInstance(currentAccount).getChat(-dialog_id);
-            TLRPC.ChatFull full = MessagesController.getInstance(currentAccount).getChatFull(-dialog_id);
+            TLGen_ChatFull full = MessagesController.getInstance(currentAccount).getChatFull(-dialog_id);
             defPeer = full != null ? full.default_send_as : null;
         }
         if (defPeer == null && delegate.getSendAsPeers() != null && !delegate.getSendAsPeers().peers.isEmpty()) {
@@ -16303,13 +16302,13 @@ public static void c(org.telegram.ui.Components.ChatActivityEnterView.ControlsVi
         }
         if (defPeer != null) {
             if (defPeer.channel_id != 0) {
-                TLRPC.Chat ch = MessagesController.getInstance(currentAccount).getChat(defPeer.channel_id);
+                TLGen_Chat ch = MessagesController.getInstance(currentAccount).getChat(defPeer.channel_id);
                 if (ch != null && senderSelectView != null) {
                     senderSelectView.setAvatar(ch);
                     senderSelectView.setContentDescription(LocaleController.formatString(R.string.AccDescrSendAs, ch.title));
                 }
             } else {
-                TLRPC.User user = MessagesController.getInstance(currentAccount).getUser(defPeer.user_id);
+                TLGen_User user = MessagesController.getInstance(currentAccount).getUser(defPeer.user_id);
                 if (user != null && senderSelectView != null) {
                     senderSelectView.setAvatar(user);
                     senderSelectView.setContentDescription(LocaleController.formatString(R.string.AccDescrSendAs, ContactsController.formatName(user.first_name, user.last_name)));
@@ -16673,7 +16672,7 @@ public static void c(org.telegram.ui.Components.ChatActivityEnterView.ControlsVi
             return false;
         } else if (TLKeyboardHelper.isButtonWebView(button)) {
             long botId = messageObject.messageOwner.via_bot_id != 0 ? messageObject.messageOwner.via_bot_id : messageObject.messageOwner.from_id.user_id;
-            TLRPC.User user = MessagesController.getInstance(currentAccount).getUser(botId);
+            TLGen_User user = MessagesController.getInstance(currentAccount).getUser(botId);
             Runnable onRequestWebView = new Runnable() {
                 @Override
                 public void run() {
@@ -16742,7 +16741,7 @@ public static void c(org.telegram.ui.Components.ChatActivityEnterView.ControlsVi
                 if (messageObject.messageOwner.via_bot_id != 0) {
                     uid = messageObject.messageOwner.via_bot_id;
                 }
-                TLRPC.User user = accountInstance.getMessagesController().getUser(uid);
+                TLGen_User user = accountInstance.getMessagesController().getUser(uid);
                 if (user == null) {
                     return true;
                 }
@@ -16759,16 +16758,16 @@ public static void c(org.telegram.ui.Components.ChatActivityEnterView.ControlsVi
                     args.putBoolean("allowUsers", false);
                     args.putBoolean("allowChannels", false);
                     args.putBoolean("allowBots", false);
-                    for (TLRPC.InlineQueryPeerType peerType : buttonTypeSwitchInline.peer_types) {
-                        if (peerType instanceof TLRPC.TL_inlineQueryPeerTypePM) {
+                    for (TLGen_InlineQueryPeerType peerType : buttonTypeSwitchInline.peer_types) {
+                        if (peerType == TLGen_InlineQueryPeerType.inlineQueryPeerTypePM) {
                             args.putBoolean("allowUsers", true);
-                        } else if (peerType instanceof TLRPC.TL_inlineQueryPeerTypeBotPM) {
+                        } else if (peerType == TLGen_InlineQueryPeerType.inlineQueryPeerTypeBotPM) {
                             args.putBoolean("allowBots", true);
-                        } else if (peerType instanceof TLRPC.TL_inlineQueryPeerTypeBroadcast) {
+                        } else if (peerType == TLGen_InlineQueryPeerType.inlineQueryPeerTypeBroadcast) {
                             args.putBoolean("allowChannels", true);
-                        } else if (peerType instanceof TLRPC.TL_inlineQueryPeerTypeChat) {
+                        } else if (peerType == TLGen_InlineQueryPeerType.inlineQueryPeerTypeChat) {
                             args.putBoolean("allowLegacyGroups", true);
-                        } else if (peerType instanceof TLRPC.TL_inlineQueryPeerTypeMegagroup) {
+                        } else if (peerType == TLGen_InlineQueryPeerType.inlineQueryPeerTypeMegagroup) {
                             args.putBoolean("allowMegagroups", true);
                         }
                     }
@@ -16780,7 +16779,7 @@ public static void c(org.telegram.ui.Components.ChatActivityEnterView.ControlsVi
                     if (messageObject.messageOwner.via_bot_id != 0) {
                         uid = messageObject.messageOwner.via_bot_id;
                     }
-                    TLRPC.User user = accountInstance.getMessagesController().getUser(uid);
+                    TLGen_User user = accountInstance.getMessagesController().getUser(uid);
                     if (user == null) {
                         fragment1.finishFragment();
                         return true;
@@ -16826,7 +16825,7 @@ public static void c(org.telegram.ui.Components.ChatActivityEnterView.ControlsVi
         } else if (buttonTypeRequestPeer != null) {
             if (buttonTypeRequestPeer.peer_type != null && messageObject != null && messageObject.messageOwner != null) {
                 if (buttonTypeRequestPeer.peer_type instanceof TLRPC.TL_requestPeerTypeCreateBot) {
-                    TLRPC.User bot;
+                    TLGen_User bot;
                     if (getParentFragment() != null) {
                         bot = getParentFragment().getCurrentUser();
                     } else {
@@ -16843,7 +16842,7 @@ public static void c(org.telegram.ui.Components.ChatActivityEnterView.ControlsVi
                     TLRPC.TL_requestPeerTypeUser peer_type = (TLRPC.TL_requestPeerTypeUser) buttonTypeRequestPeer.peer_type;
                     MultiContactsSelectorBottomSheet.open(peer_type.bot, peer_type.premium, buttonTypeRequestPeer.max_quantity, ids -> {
                         if (ids != null && !ids.isEmpty()) {
-                            TLRPC.TL_messages_sendBotRequestedPeer req = new TLRPC.TL_messages_sendBotRequestedPeer();
+                            TLMethod_messages_sendBotRequestedPeer req = new TLMethod_messages_sendBotRequestedPeer();
                             req.peer = MessagesController.getInstance(currentAccount).getInputPeer(messageObject.messageOwner.peer_id);
                             req.flags |= TLObject.FLAG_0;
                             req.msg_id = messageObject.getId();
@@ -16859,7 +16858,7 @@ public static void c(org.telegram.ui.Components.ChatActivityEnterView.ControlsVi
                 Bundle args = new Bundle();
                 args.putBoolean("onlySelect", true);
                 args.putInt("dialogsType", DialogsActivity.DIALOGS_TYPE_BOT_REQUEST_PEER);
-                if (messageObject != null && messageObject.messageOwner != null && messageObject.messageOwner.from_id instanceof TLRPC.TL_peerUser) {
+                if (messageObject != null && messageObject.messageOwner != null && messageObject.messageOwner.from_id instanceof TLGen_Peer_peerUser) {
                     args.putLong("requestPeerBotId", messageObject.messageOwner.from_id.user_id);
                 }
                 try {
@@ -16873,7 +16872,7 @@ public static void c(org.telegram.ui.Components.ChatActivityEnterView.ControlsVi
                 DialogsActivity fragment = new DialogsActivity(args);
                 fragment.setDelegate((dialogFragment, dids, message, param, notify, scheduleDate, scheduleRepeatPeriod, topicsFragment) -> {
                     if (dids != null && !dids.isEmpty()) {
-                        TLRPC.TL_messages_sendBotRequestedPeer req = new TLRPC.TL_messages_sendBotRequestedPeer();
+                        TLMethod_messages_sendBotRequestedPeer req = new TLMethod_messages_sendBotRequestedPeer();
                         req.peer = MessagesController.getInstance(currentAccount).getInputPeer(messageObject.messageOwner.peer_id);
                         req.flags |= TLObject.FLAG_0;
                         req.msg_id = messageObject.getId();
@@ -16900,11 +16899,11 @@ public static void c(org.telegram.ui.Components.ChatActivityEnterView.ControlsVi
     }
 
     public static void U(ChatActivityEnterView owner, MessageObject messageObject, TL_keyboard.TL_buttonTypeRequestPeer button,
-            TLRPC.User manager, TLRPC.User newBot) {
+            TLGen_User manager, TLGen_User newBot) {
         if (newBot == null) {
             return;
         }
-        final TLRPC.TL_messages_sendBotRequestedPeer req = new TLRPC.TL_messages_sendBotRequestedPeer();
+        final TLMethod_messages_sendBotRequestedPeer req = new TLMethod_messages_sendBotRequestedPeer();
         req.peer = MessagesController.getInstance(owner.currentAccount).getInputPeer(messageObject.messageOwner.peer_id);
         req.flags |= TLObject.FLAG_0;
         req.msg_id = messageObject.getId();
@@ -17466,8 +17465,8 @@ public static void c(org.telegram.ui.Components.ChatActivityEnterView.ControlsVi
                                         accountInstance.getMessagesController().saveGif(parent, document);
                                     }
                                 }
-                            } else if (gif instanceof TLRPC.BotInlineResult) {
-                                TLRPC.BotInlineResult result = (TLRPC.BotInlineResult) gif;
+                            } else if (gif instanceof TLGen_BotInlineResult) {
+                                TLGen_BotInlineResult result = (TLGen_BotInlineResult) gif;
 
                                 if (result.document != null) {
                                     MediaDataController.getInstance(currentAccount).addRecentGif(result.document, (int) (System.currentTimeMillis() / 1000), false);
@@ -17476,7 +17475,7 @@ public static void c(org.telegram.ui.Components.ChatActivityEnterView.ControlsVi
                                     }
                                 }
 
-                                TLRPC.User bot = (TLRPC.User) parent;
+                                TLGen_User bot = (TLGen_User) parent;
 
                                 HashMap<String, String> params = new HashMap<>();
                                 params.put("id", result.id);
@@ -17526,7 +17525,7 @@ public static void c(org.telegram.ui.Components.ChatActivityEnterView.ControlsVi
             }
 
             @Override
-            public void onShowStickerSet(TLRPC.StickerSet stickerSet, TLRPC.InputStickerSet inputStickerSet, boolean edit) {
+            public void onShowStickerSet(TLRPC.StickerSet stickerSet, TLGen_InputStickerSet inputStickerSet, boolean edit) {
                 if (trendingStickersAlert != null && !trendingStickersAlert.isDismissed()) {
                     trendingStickersAlert.getLayout().showStickerSet(stickerSet, inputStickerSet);
                     return;
@@ -17539,7 +17538,7 @@ public static void c(org.telegram.ui.Components.ChatActivityEnterView.ControlsVi
                     return;
                 }
                 if (stickerSet != null) {
-                    inputStickerSet = new TLRPC.TL_inputStickerSetID();
+                    inputStickerSet = new TLGen_InputStickerSet_inputStickerSetID();
                     inputStickerSet.access_hash = stickerSet.access_hash;
                     inputStickerSet.id = stickerSet.id;
                 }
@@ -17551,12 +17550,12 @@ public static void c(org.telegram.ui.Components.ChatActivityEnterView.ControlsVi
             }
 
             @Override
-            public void onStickerSetAdd(TLRPC.StickerSetCovered stickerSet) {
+            public void onStickerSetAdd(TLGen_StickerSetCovered stickerSet) {
                 MediaDataController.getInstance(currentAccount).toggleStickerSet(parentActivity, stickerSet, 2, parentFragment, false, false);
             }
 
             @Override
-            public void onStickerSetRemove(TLRPC.StickerSetCovered stickerSet) {
+            public void onStickerSetRemove(TLGen_StickerSetCovered stickerSet) {
                 MediaDataController.getInstance(currentAccount).toggleStickerSet(parentActivity, stickerSet, 0, parentFragment, false, false);
             }
 
@@ -18673,8 +18672,8 @@ public static void c(org.telegram.ui.Components.ChatActivityEnterView.ControlsVi
                     TLRPC.TL_message message = new TLRPC.TL_message();
                     message.out = true;
                     message.id = 0;
-                    message.peer_id = new TLRPC.TL_peerUser();
-                    message.from_id = new TLRPC.TL_peerUser();
+                    message.peer_id = new TLGen_Peer_peerUser();
+                    message.from_id = new TLGen_Peer_peerUser();
                     message.peer_id.user_id = message.from_id.user_id = UserConfig.getInstance(currentAccount).getClientUserId();
                     message.date = (int) (System.currentTimeMillis() / 1000);
                     message.message = "";
@@ -18772,7 +18771,7 @@ public static void c(org.telegram.ui.Components.ChatActivityEnterView.ControlsVi
             long did = (Long) args[3];
             Integer newMsgId = (Integer) args[1];
             if (did == dialog_id && info != null && info.slowmode_seconds != 0 && !MessageObject.isEphemeralMessageId(newMsgId)) {
-                TLRPC.Chat chat = accountInstance.getMessagesController().getChat(info.id);
+                TLGen_Chat chat = accountInstance.getMessagesController().getChat(info.id);
                 if (chat != null && !ChatObject.hasAdminRights(chat) && !ChatObject.isIgnoredChatRestrictionsForBoosters(chat)) {
                     info.slowmode_next_send_date = ConnectionsManager.getInstance(currentAccount).getCurrentTime() + info.slowmode_seconds;
                     info.flags |= 262144;
@@ -18789,11 +18788,11 @@ public static void c(org.telegram.ui.Components.ChatActivityEnterView.ControlsVi
             updateRecordInterface(RECORD_STATE_CANCEL_BY_TIME, true);
         } else if (id == NotificationCenter.updateBotMenuButton) {
             long botId = (long) args[0];
-            TL_bots.BotMenuButton botMenuButton = (TL_bots.BotMenuButton) args[1];
+            TLGen_BotMenuButton botMenuButton = (TLGen_BotMenuButton) args[1];
 
             if (botId == dialog_id) {
-                if (botMenuButton instanceof TL_bots.TL_botMenuButton) {
-                    TL_bots.TL_botMenuButton webViewButton = (TL_bots.TL_botMenuButton) botMenuButton;
+                if (botMenuButton instanceof TLGen_BotMenuButton_botMenuButton) {
+                    TLGen_BotMenuButton_botMenuButton webViewButton = (TLGen_BotMenuButton_botMenuButton) botMenuButton;
                     botMenuWebViewTitle = webViewButton.text;
                     botMenuWebViewUrl = webViewButton.url;
                     botMenuButtonType = BotMenuButtonType.WEB_VIEW;
@@ -19887,20 +19886,20 @@ public static void c(org.telegram.ui.Components.ChatActivityEnterView.ControlsVi
         }
     }
 
-    private LongSparseArray<TL_bots.BotInfo> lastBotInfo;
+    private LongSparseArray<TLGen_BotInfo> lastBotInfo;
 
-    public void setBotInfo(LongSparseArray<TL_bots.BotInfo> botInfo) {
+    public void setBotInfo(LongSparseArray<TLGen_BotInfo> botInfo) {
         setBotInfo(botInfo, true);
     }
 
-    public void setBotInfo(LongSparseArray<TL_bots.BotInfo> botInfo, boolean animate) {
+    public void setBotInfo(LongSparseArray<TLGen_BotInfo> botInfo, boolean animate) {
         lastBotInfo = botInfo;
 
         if (botInfo.size() == 1 && botInfo.valueAt(0).user_id == dialog_id) {
-            TL_bots.BotInfo info = botInfo.valueAt(0);
-            TL_bots.BotMenuButton menuButton = info.menu_button;
-            if (menuButton instanceof TL_bots.TL_botMenuButton) {
-                TL_bots.TL_botMenuButton webViewButton = (TL_bots.TL_botMenuButton) menuButton;
+            TLGen_BotInfo info = botInfo.valueAt(0);
+            TLGen_BotMenuButton menuButton = info.menu_button;
+            if (menuButton instanceof TLGen_BotMenuButton_botMenuButton) {
+                TLGen_BotMenuButton_botMenuButton webViewButton = (TLGen_BotMenuButton_botMenuButton) menuButton;
                 botMenuWebViewTitle = webViewButton.text;
                 botMenuWebViewUrl = webViewButton.url;
                 botMenuButtonType = BotMenuButtonType.WEB_VIEW;
@@ -20489,7 +20488,7 @@ public static void c(org.telegram.ui.Components.ChatActivityEnterView.ControlsVi
         }
 
         public void setEffect(long effectId) {
-            TLRPC.TL_availableEffect effect = MessagesController.getInstance(UserConfig.selectedAccount).getEffect(effectId);
+            TLGen_AvailableEffect effect = MessagesController.getInstance(UserConfig.selectedAccount).getEffect(effectId);
             setEmoji(effect != null ? Emoji.getEmojiDrawable(effect.emoticon) : null);
         }
 
@@ -21260,7 +21259,7 @@ public static void c(org.telegram.ui.Components.ChatActivityEnterView.ControlsVi
             Browser.openAsInternalIntent(getContext(), this.botMenuWebViewUrl, false, false, progress);
             return;
         }
-        TLRPC.User user = MessagesController.getInstance(this.currentAccount).getUser(Long.valueOf(this.dialog_id));
+        TLGen_User user = MessagesController.getInstance(this.currentAccount).getUser(Long.valueOf(this.dialog_id));
         String restrictionReason = MessagesController.getInstance(this.currentAccount).getRestrictionReason(user == null ? null : user.restriction_reason);
         if (!TextUtils.isEmpty(restrictionReason)) {
             MessagesController.getInstance(this.currentAccount);
@@ -21979,7 +21978,7 @@ public static boolean a(org.telegram.ui.Components.ChatActivityEnterView p0, org
         if (j2 != 0) {
             j = j2;
         }
-        TLRPC.User user = this.accountInstance.getMessagesController().getUser(Long.valueOf(j));
+        TLGen_User user = this.accountInstance.getMessagesController().getUser(Long.valueOf(j));
         if (user == null) {
             dialogsActivity.finishFragment();
             return true;

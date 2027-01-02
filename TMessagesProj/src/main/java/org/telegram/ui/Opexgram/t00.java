@@ -7,6 +7,8 @@ import org.telegram.messenger.BotForumHelper;
 import org.telegram.messenger.MessagesController;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.TLEnumObject;
+import org.telegram.tlgen.*;
 import org.telegram.ui.Cells.DialogCell;
 import org.telegram.ui.Components.DeleteMessagesBottomSheet;
 import org.telegram.ui.Components.RecyclerListView;
@@ -25,10 +27,10 @@ public final class t00 implements Utilities.Callback2 {
         RecyclerView.ItemAnimator itemAnimator;
         switch (this.a) {
             case 0:
-                BotForumHelper.b((TLRPC.Bool) obj, (TLRPC.TL_error) obj2);
+                BotForumHelper.b((TLEnumObject<TLGen_Bool>) obj, (TLRPC.TL_error) obj2);
                 break;
             case 1:
-                DeleteMessagesBottomSheet.p0((TLRPC.Bool) obj, (TLRPC.TL_error) obj2);
+                DeleteMessagesBottomSheet.p0((TLEnumObject<TLGen_Bool>) obj, (TLRPC.TL_error) obj2);
                 break;
             case 2:
                 View dialogCell = (View) obj;
@@ -76,19 +78,19 @@ public final class t00 implements Utilities.Callback2 {
                 }
                 break;
             case 3:
-                MessagesController.O0((TLRPC.Bool) obj, (TLRPC.TL_error) obj2);
+                MessagesController.O0((TLEnumObject<TLGen_Bool>) obj, (TLRPC.TL_error) obj2);
                 break;
             case 4:
-                MessagesController.Q((TLRPC.Updates) obj, (TLRPC.TL_error) obj2);
+                MessagesController.Q((TLGen_Updates) obj, (TLRPC.TL_error) obj2);
                 break;
             case 5:
-                MessagesController.b8((TLRPC.Bool) obj, (TLRPC.TL_error) obj2);
+                MessagesController.b8((TLEnumObject<TLGen_Bool>) obj, (TLRPC.TL_error) obj2);
                 break;
             case 6:
-                MessagesController.s1((TLRPC.Bool) obj, (TLRPC.TL_error) obj2);
+                MessagesController.s1((TLEnumObject<TLGen_Bool>) obj, (TLRPC.TL_error) obj2);
                 break;
             case 7:
-                MessagesController.o4((TLRPC.Bool) obj, (TLRPC.TL_error) obj2);
+                MessagesController.o4((TLEnumObject<TLGen_Bool>) obj, (TLRPC.TL_error) obj2);
                 break;
             default:
                 VoIPFragment.r((Boolean) obj, (HashSet) obj2);

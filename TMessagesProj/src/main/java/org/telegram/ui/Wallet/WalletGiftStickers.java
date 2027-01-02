@@ -2401,7 +2401,7 @@ final class WalletGiftStickers extends View {
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void opex_lambda$loadCard$8(TLRPC.UserFull userFull) {
+    public /* synthetic */ void opex_lambda$loadCard$8(TLGen_UserFull userFull) {
         if (this.disposed || userFull == null) {
             return;
         }

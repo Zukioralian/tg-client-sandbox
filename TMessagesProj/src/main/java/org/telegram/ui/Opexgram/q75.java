@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import org.telegram.messenger.ChatObject;
 import org.telegram.messenger.MessageObject;
 import org.telegram.messenger.UserObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 import org.telegram.ui.Cells.ChatActionCell;
 import org.telegram.ui.Cells.ChatMessageCell;
 import org.telegram.ui.ChatActivity;
@@ -46,12 +46,12 @@ public final class q75 extends RecyclerListView.SelectionAdapter {
                 return;
             }
             ChatMessageCell chatMessageCell2 = (ChatMessageCell) chatMessageCell;
-            TLRPC.User user = r75Var.e;
+            TLGen_User user = r75Var.e;
             MessageObject messageObject = (MessageObject) r75Var.t.a.get(e);
             MessageObject.GroupedMessages a = r75Var.t.a(messageObject);
             ChatActivity chatActivity = r75Var.a;
             int chatMode = chatActivity.getChatMode();
-            TLRPC.Chat chat = r75Var.d;
+            TLGen_Chat chat = r75Var.d;
             chatMessageCell2.isChat = chat != null || UserObject.isUserSelf(user) || UserObject.isReplyUser(user);
             chatMessageCell2.isMegagroup = ChatObject.isChannel(chat) && chat.megagroup;
             chatMessageCell2.isForum = ChatObject.isForum(chat);

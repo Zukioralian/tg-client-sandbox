@@ -16,6 +16,7 @@ import org.telegram.messenger.NotificationCenter;
 import org.telegram.messenger.R;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.Business.OpeningHoursActivity;
 import org.telegram.ui.Business.OpeningHoursDayActivity;
@@ -217,7 +218,7 @@ public final /* synthetic */ class xx3 implements ImageReceiver.ImageReceiverDel
         byte b = this.a;
     }
 
-    public final void i(TLRPC.TL_auth_authorization tL_auth_authorization, TLRPC.TL_error tL_error) {
+    public final void i(TLGen_auth_Authorization_authorization tL_auth_authorization, TLRPC.TL_error tL_error) {
         String str;
         String str2;
         wc4 wc4Var = (wc4) this.b;

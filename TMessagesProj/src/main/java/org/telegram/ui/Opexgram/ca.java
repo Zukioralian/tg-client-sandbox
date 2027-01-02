@@ -7,6 +7,7 @@ import org.telegram.tgnet.ResultCallback;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.TLRPC.TL_error;
 import org.telegram.tgnet.tl.TL_bots;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.Components.AlertsCreator;
 import org.telegram.ui.Components.ChatThemeBottomSheet;
@@ -23,7 +24,7 @@ public final /* synthetic */ class ca implements AlertDialog.OnButtonClickListen
     public final /* synthetic */ Object d;
     public final /* synthetic */ Object e;
 
-    public /* synthetic */ ca(int i, long j, TLRPC.TL_attachMenuBot tL_attachMenuBot, Runnable runnable) {
+    public /* synthetic */ ca(int i, long j, TLGen_AttachMenuBot_attachMenuBot tL_attachMenuBot, Runnable runnable) {
         this.b = i;
         this.c = j;
         this.d = tL_attachMenuBot;
@@ -51,7 +52,7 @@ public final /* synthetic */ class ca implements AlertDialog.OnButtonClickListen
                 AlertsCreator.o1((EditText) obj2, this.c, this.b, (EditText) obj, alertDialog, i);
                 break;
             default:
-                BotWebViewSheet.opex_lambda$deleteBot$47(this.b, this.c, (TLRPC.TL_attachMenuBot) obj2, (Runnable) obj, alertDialog, i);
+                BotWebViewSheet.opex_lambda$deleteBot$47(this.b, this.c, (TLGen_AttachMenuBot_attachMenuBot) obj2, (Runnable) obj, alertDialog, i);
                 break;
         }
     }

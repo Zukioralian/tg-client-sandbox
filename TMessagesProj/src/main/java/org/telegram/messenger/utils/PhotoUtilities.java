@@ -250,10 +250,10 @@ public static void i(org.telegram.tgnet.TLObject p0, int p1, org.telegram.tgnet.
 
 
     public static /* synthetic */ void opex_lambda$setImageAsAvatar$1(TLObject tLObject, int i, TLRPC.PhotoSize photoSize, TLRPC.PhotoSize photoSize2, Runnable runnable, INavigationLayout iNavigationLayout) {
-        if (tLObject instanceof TLRPC.TL_photos_photo) {
-            TLRPC.TL_photos_photo tL_photos_photo = (TLRPC.TL_photos_photo) tLObject;
+        if (tLObject instanceof TLGen_photos_Photo) {
+            TLGen_photos_Photo tL_photos_photo = (TLGen_photos_Photo) tLObject;
             MessagesController.getInstance(i).putUsers(tL_photos_photo.users, false);
-            TLRPC.User user = MessagesController.getInstance(i).getUser(Long.valueOf(UserConfig.getInstance(i).clientUserId));
+            TLGen_User user = MessagesController.getInstance(i).getUser(Long.valueOf(UserConfig.getInstance(i).clientUserId));
             TLRPC.Photo photo = tL_photos_photo.photo;
             if (!(photo instanceof TLRPC.TL_photo) || user == null) {
                 return;
@@ -290,7 +290,7 @@ public static void g(int p0, org.telegram.ui.ActionBar.INavigationLayout p1) {
     }
 
 
-public static void b(org.telegram.ui.ChatActivity p0, org.telegram.tgnet.TLRPC.FileLocation[] p1, org.telegram.tgnet.TLRPC.FileLocation[] p2, long p3, org.telegram.tgnet.TLRPC.InputFile p4, org.telegram.tgnet.TLRPC.InputFile p5, double p6, java.lang.String p7, org.telegram.tgnet.TLRPC.PhotoSize p8, org.telegram.tgnet.TLRPC.PhotoSize p9, boolean p10, org.telegram.tgnet.TLRPC.VideoSize p11) {
+public static void b(org.telegram.ui.ChatActivity p0, org.telegram.tgnet.TLRPC.FileLocation[] p1, org.telegram.tgnet.TLRPC.FileLocation[] p2, long p3, TLGen_InputFile p4, TLGen_InputFile p5, double p6, java.lang.String p7, org.telegram.tgnet.TLRPC.PhotoSize p8, org.telegram.tgnet.TLRPC.PhotoSize p9, boolean p10, org.telegram.tgnet.TLRPC.VideoSize p11) {
         org.telegram.messenger.utils.PhotoUtilities.opex_lambda$showAvatartConstructorForUpdateUserPhoto$8(p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11);
     }
 
@@ -298,13 +298,13 @@ public static void b(org.telegram.ui.ChatActivity p0, org.telegram.tgnet.TLRPC.F
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void opex_lambda$showAvatartConstructorForUpdateUserPhoto$8(ChatActivity chatActivity, TLRPC.FileLocation[] fileLocationArr, TLRPC.FileLocation[] fileLocationArr2, long j, TLRPC.InputFile inputFile, TLRPC.InputFile inputFile2, double d, String str, TLRPC.PhotoSize photoSize, TLRPC.PhotoSize photoSize2, boolean z, TLRPC.VideoSize videoSize) {
+    public static /* synthetic */ void opex_lambda$showAvatartConstructorForUpdateUserPhoto$8(ChatActivity chatActivity, TLRPC.FileLocation[] fileLocationArr, TLRPC.FileLocation[] fileLocationArr2, long j, TLGen_InputFile inputFile, TLGen_InputFile inputFile2, double d, String str, TLRPC.PhotoSize photoSize, TLRPC.PhotoSize photoSize2, boolean z, TLRPC.VideoSize videoSize) {
         if (inputFile == null && inputFile2 == null && videoSize == null) {
             fileLocationArr[0] = photoSize2.location;
             fileLocationArr2[0] = photoSize.location;
             return;
         }
-        TLRPC.TL_photos_uploadProfilePhoto tL_photos_uploadProfilePhoto = new TLRPC.TL_photos_uploadProfilePhoto();
+        TLMethod_photos_uploadProfilePhoto tL_photos_uploadProfilePhoto = new TLMethod_photos_uploadProfilePhoto();
         if (inputFile != null) {
             tL_photos_uploadProfilePhoto.file = inputFile;
             tL_photos_uploadProfilePhoto.flags |= 1;
@@ -321,8 +321,8 @@ public static void b(org.telegram.ui.ChatActivity p0, org.telegram.tgnet.TLRPC.F
         }
         chatActivity.getConnectionsManager().sendRequest(tL_photos_uploadProfilePhoto, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
             if (error == null) {
-                TLRPC.User user = chatActivity.getMessagesController().getUser(chatActivity.getUserConfig().getClientUserId());
-                TLRPC.TL_photos_photo photos_photo = (TLRPC.TL_photos_photo) response;
+                TLGen_User user = chatActivity.getMessagesController().getUser(chatActivity.getUserConfig().getClientUserId());
+                TLGen_photos_Photo photos_photo = (TLGen_photos_Photo) response;
                 ArrayList<TLRPC.PhotoSize> sizes = photos_photo.photo.sizes;
                 TLRPC.PhotoSize small = FileLoader.getClosestPhotoSizeWithSize(sizes, 150);
                 TLRPC.PhotoSize big = FileLoader.getClosestPhotoSizeWithSize(sizes, 800);
@@ -353,10 +353,10 @@ public static void b(org.telegram.ui.ChatActivity p0, org.telegram.tgnet.TLRPC.F
                     src.renameTo(destFile);
                 }
                 chatActivity.getMessagesController().getDialogPhotos(user.id).addPhotoAtStart(photos_photo.photo);
-                ArrayList<TLRPC.User> users = new ArrayList<>();
+                ArrayList<TLGen_User> users = new ArrayList<>();
                 users.add(user);
                 chatActivity.getMessagesStorage().putUsersAndChats(users, null, false, true);
-                TLRPC.UserFull userFull = chatActivity.getMessagesController().getUserFull(j);
+                TLGen_UserFull userFull = chatActivity.getMessagesController().getUserFull(j);
                 userFull.profile_photo = photos_photo.photo;
                 chatActivity.getMessagesStorage().updateUserInfo(userFull, false);
                 CharSequence title = AndroidUtilities.replaceTags(LocaleController.getString(R.string.ApplyAvatarHintTitle));

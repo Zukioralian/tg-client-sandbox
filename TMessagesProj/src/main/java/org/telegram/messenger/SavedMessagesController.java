@@ -925,7 +925,7 @@ public class SavedMessagesController {
         });
     }
 
-    private void applyLoadedCache(ArrayList<TLRPC.User> users, ArrayList<TLRPC.Chat> chats, ArrayList<TLRPC.Document> emojis, ArrayList<SavedDialog> dialogs, Runnable whenDone) {
+    private void applyLoadedCache(ArrayList<TLGen_User> users, ArrayList<TLGen_Chat> chats, ArrayList<TLRPC.Document> emojis, ArrayList<SavedDialog> dialogs, Runnable whenDone) {
         loadingCache = false;
         loadedCache = true;
 
@@ -998,7 +998,7 @@ public class SavedMessagesController {
         });
     }
 
-    private void applyLastMessages(ArrayList<TLRPC.User> users, ArrayList<TLRPC.Chat> chats, ArrayList<TLRPC.Document> emojis, ArrayList<Long> dialogsToDelete, LongSparseArray<TLRPC.Message> newMessages) {
+    private void applyLastMessages(ArrayList<TLGen_User> users, ArrayList<TLGen_Chat> chats, ArrayList<TLRPC.Document> emojis, ArrayList<Long> dialogsToDelete, LongSparseArray<TLRPC.Message> newMessages) {
         MessagesController.getInstance(currentAccount).putUsers(users, true);
         MessagesController.getInstance(currentAccount).putChats(chats, true);
         AnimatedEmojiDrawable.getDocumentFetcher(currentAccount).processDocuments(emojis);
@@ -1256,11 +1256,11 @@ public class SavedMessagesController {
 
 
         public /* synthetic */ void opex_lambda$hasSavedMessages$14(TLObject tLObject, long j) {
-        if (tLObject instanceof TLRPC.messages_Messages) {
-            TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
+        if (tLObject instanceof TLGen_messages_Messages) {
+            TLGen_messages_Messages messages_messages = (TLGen_messages_Messages) tLObject;
             int size = messages_messages.messages.size();
-            if (messages_messages instanceof TLRPC.TL_messages_messagesSlice) {
-                size = ((TLRPC.TL_messages_messagesSlice) messages_messages).count;
+            if (messages_messages instanceof TLGen_messages_Messages_messagesSlice) {
+                size = ((TLGen_messages_Messages_messagesSlice) messages_messages).count;
             }
             MessagesController.getInstance(this.currentAccount).putUsers(messages_messages.users, false);
             MessagesController.getInstance(this.currentAccount).putChats(messages_messages.chats, false);
@@ -1305,9 +1305,9 @@ public static void g(java.util.ArrayList p0, org.telegram.messenger.SavedMessage
 
     public /* synthetic */ void opex_lambda$loadDialogs$2(TLObject tLObject, ArrayList arrayList, TLRPC.TL_error tL_error) {
         boolean z = this.unsupported;
-        if (tLObject instanceof TLRPC.TL_messages_savedDialogs) {
+        if (tLObject instanceof TLGen_messages_SavedDialogs_savedDialogs) {
             this.dialogsLoaded = true;
-            TLRPC.TL_messages_savedDialogs tL_messages_savedDialogs = (TLRPC.TL_messages_savedDialogs) tLObject;
+            TLGen_messages_SavedDialogs_savedDialogs tL_messages_savedDialogs = (TLGen_messages_SavedDialogs_savedDialogs) tLObject;
             MessagesController.getInstance(this.currentAccount).putUsers(tL_messages_savedDialogs.users, false);
             MessagesController.getInstance(this.currentAccount).putChats(tL_messages_savedDialogs.chats, false);
             MessagesStorage.getInstance(this.currentAccount).putUsersAndChats(tL_messages_savedDialogs.users, tL_messages_savedDialogs.chats, true, true);
@@ -1345,9 +1345,9 @@ public static void g(java.util.ArrayList p0, org.telegram.messenger.SavedMessage
             updateAllDialogs(true);
             saveCacheSchedule();
             this.unsupported = false;
-        } else if (tLObject instanceof TLRPC.TL_messages_savedDialogsSlice) {
+        } else if (tLObject instanceof TLGen_messages_SavedDialogs_savedDialogsSlice) {
             this.dialogsLoaded = true;
-            TLRPC.TL_messages_savedDialogsSlice tL_messages_savedDialogsSlice = (TLRPC.TL_messages_savedDialogsSlice) tLObject;
+            TLGen_messages_SavedDialogs_savedDialogsSlice tL_messages_savedDialogsSlice = (TLGen_messages_SavedDialogs_savedDialogsSlice) tLObject;
             MessagesController.getInstance(this.currentAccount).putUsers(tL_messages_savedDialogsSlice.users, false);
             MessagesController.getInstance(this.currentAccount).putChats(tL_messages_savedDialogsSlice.chats, false);
             MessagesStorage.getInstance(this.currentAccount).putUsersAndChats(tL_messages_savedDialogsSlice.users, tL_messages_savedDialogsSlice.chats, true, true);
@@ -1385,10 +1385,10 @@ public static void g(java.util.ArrayList p0, org.telegram.messenger.SavedMessage
             updateAllDialogs(true);
             saveCacheSchedule();
             this.unsupported = false;
-        } else if (tLObject instanceof TLRPC.TL_messages_savedDialogsNotModified) {
+        } else if (tLObject instanceof TLGen_messages_SavedDialogs_savedDialogsNotModified) {
             this.dialogsLoaded = true;
             this.loadedDialogs.addAll(arrayList);
-            this.dialogsCount = ((TLRPC.TL_messages_savedDialogsNotModified) tLObject).count;
+            this.dialogsCount = ((TLGen_messages_SavedDialogs_savedDialogsNotModified) tLObject).count;
             this.dialogsCountHidden = 0;
             for (int i7 = 0; i7 < arrayList.size(); i7++) {
                 if (((SavedDialog) arrayList.get(i7)).isHidden()) {
@@ -1415,7 +1415,7 @@ public static void g(java.util.ArrayList p0, org.telegram.messenger.SavedMessage
     }
 
 
-    public static void f(SavedMessagesController controller, ArrayList<TLRPC.User> users, ArrayList<TLRPC.Chat> chats, ArrayList<TLRPC.Document> emojis, ArrayList<Long> dialogsToDelete, m33 messages) {
+    public static void f(SavedMessagesController controller, ArrayList<TLGen_User> users, ArrayList<TLGen_Chat> chats, ArrayList<TLRPC.Document> emojis, ArrayList<Long> dialogsToDelete, m33 messages) {
         LongSparseArray<TLRPC.Message> newMessages = new LongSparseArray<>(messages.m());
         for (int i = 0; i < messages.m(); i++) {
             newMessages.put(messages.j(i), (TLRPC.Message) messages.n(i));
@@ -1423,7 +1423,7 @@ public static void g(java.util.ArrayList p0, org.telegram.messenger.SavedMessage
         controller.applyLastMessages(users, chats, emojis, dialogsToDelete, newMessages);
     }
 
-    public static void m(SavedMessagesController controller, ArrayList<TLRPC.User> users, ArrayList<TLRPC.Chat> chats, ArrayList<TLRPC.Document> emojis, ArrayList<SavedDialog> dialogs, Runnable whenDone) {
+    public static void m(SavedMessagesController controller, ArrayList<TLGen_User> users, ArrayList<TLGen_Chat> chats, ArrayList<TLRPC.Document> emojis, ArrayList<SavedDialog> dialogs, Runnable whenDone) {
         controller.applyLoadedCache(users, chats, emojis, dialogs, whenDone);
     }
 }

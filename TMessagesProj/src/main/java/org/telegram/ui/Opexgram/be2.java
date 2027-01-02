@@ -10,10 +10,8 @@ import org.telegram.messenger.MediaDataController;
 import org.telegram.messenger.MessagesController;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tgnet.tl.TL_aicompose;
-import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.tlgen.*;
 import org.telegram.ui.Business.LocationActivity;
 import org.telegram.ui.Business.OpeningHoursActivity;
 import org.telegram.ui.Business.OpeningHoursDayActivity;
@@ -241,22 +239,22 @@ public final /* synthetic */ class be2 implements Utilities.Callback2 {
                 ItemOptions.DimView.a((ItemOptions.DimView) this.b, (Bitmap) obj, (Bitmap) obj2);
                 return;
             case 3:
-                LinkManager.y((LinkManager) this.b, (TL_aicompose.Tones) obj, (TLRPC.TL_error) obj2);
+                LinkManager.y((LinkManager) this.b, (TLGen_aicompose_Tones) obj, (TLRPC.TL_error) obj2);
                 return;
             case 4:
                 LocationActivity.e((LocationActivity) this.b, (ArrayList) obj, (UniversalAdapter) obj2);
                 return;
             case 5:
-                LoginActivity.LoginActivityRegisterView.h((LoginActivity.LoginActivityRegisterView) this.b, (TLRPC.auth_Authorization) obj, (TLRPC.TL_error) obj2);
+                LoginActivity.LoginActivityRegisterView.h((LoginActivity.LoginActivityRegisterView) this.b, (TLGen_auth_Authorization) obj, (TLRPC.TL_error) obj2);
                 return;
             case 6:
-                ((MediaDataController) this.b).opex_lambda$loadHints$148((TLRPC.contacts_TopPeers) obj, (TLRPC.TL_error) obj2);
+                ((MediaDataController) this.b).opex_lambda$loadHints$148((TLGen_contacts_TopPeers) obj, (TLRPC.TL_error) obj2);
                 return;
             case 7:
                 MessageEntityView.Q((MessageEntityView) this.b, (Integer) obj, (Integer) obj2);
                 return;
             case 8:
-                MessagesController.opex_lambda$getNextReactionMentionInternal$3((n01) this.b, (TLRPC.messages_Messages) obj, (TLRPC.TL_error) obj2);
+                MessagesController.opex_lambda$getNextReactionMentionInternal$3((n01) this.b, (TLGen_messages_Messages) obj, (TLRPC.TL_error) obj2);
                 return;
             case 9:
                 NewBottomSheet.l0((NewBottomSheet) this.b, (ArrayList) obj, (UniversalAdapter) obj2);
@@ -352,7 +350,7 @@ public final /* synthetic */ class be2 implements Utilities.Callback2 {
                 c(obj, obj2);
                 return;
             case 20:
-                PaintView.L((PaintView) this.b, (TLRPC.MessageMedia) obj, (TL_stories.MediaArea) obj2);
+                PaintView.L((PaintView) this.b, (TLRPC.MessageMedia) obj, (TLGen_MediaArea) obj2);
                 return;
             case 21:
                 ((StoryRecorder.WindowView) this.b).drawBlurBitmap((Bitmap) obj, ((Float) obj2).floatValue());
@@ -367,7 +365,7 @@ public final /* synthetic */ class be2 implements Utilities.Callback2 {
                 PostsSearchContainer.k((PostsSearchContainer) this.b, (ArrayList) obj, (UniversalAdapter) obj2);
                 return;
             case Maneuver.TYPE_FORK_LEFT /* 25 */:
-                PrivacySettingsActivity.m((PrivacySettingsActivity) this.b, (TL_account.Passkeys) obj, (TLRPC.TL_error) obj2);
+                PrivacySettingsActivity.m((PrivacySettingsActivity) this.b, (TLGen_account_Passkeys) obj, (TLRPC.TL_error) obj2);
                 return;
             case Maneuver.TYPE_FORK_RIGHT /* 26 */:
                 ProfileActivity.s1((ProfileActivity) this.b, (Bitmap) obj, (Bitmap) obj2);
@@ -379,7 +377,7 @@ public final /* synthetic */ class be2 implements Utilities.Callback2 {
                 ProfileWalletCardDialog.f((ProfileWalletCardDialog) this.b, (Bitmap) obj, (Bitmap) obj2);
                 return;
             default:
-                QrBackdrops.a((QrBackdrops) this.b, (TLRPC.ShareThemeBackdrops) obj, (TLRPC.TL_error) obj2);
+                QrBackdrops.a((QrBackdrops) this.b, (TLGen_ShareThemeBackdrops) obj, (TLRPC.TL_error) obj2);
                 return;
         }
     }

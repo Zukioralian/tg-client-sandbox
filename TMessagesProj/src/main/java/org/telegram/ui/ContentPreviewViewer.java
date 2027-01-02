@@ -2460,28 +2460,28 @@ public static void o(org.telegram.ui.ContentPreviewViewer p0, org.telegram.ui.Ac
     }
 
 
-        public /* synthetic */ void opex_lambda$getMyStickersRemote$16(TLRPC.TL_error tL_error, TLObject tLObject, List list, TLRPC.TL_messages_getMyStickers tL_messages_getMyStickers) {
-        if (tL_error == null && (tLObject instanceof TLRPC.TL_messages_myStickers)) {
-            TLRPC.TL_messages_myStickers tL_messages_myStickers = (TLRPC.TL_messages_myStickers) tLObject;
-            ArrayList<TLRPC.StickerSetCovered> arrayList = tL_messages_myStickers.sets;
+        public /* synthetic */ void opex_lambda$getMyStickersRemote$16(TLRPC.TL_error tL_error, TLObject tLObject, List list, TLMethod_messages_getMyStickers tL_messages_getMyStickers) {
+        if (tL_error == null && (tLObject instanceof TLGen_messages_MyStickers)) {
+            TLGen_messages_MyStickers tL_messages_myStickers = (TLGen_messages_MyStickers) tLObject;
+            ArrayList<TLGen_StickerSetCovered> arrayList = tL_messages_myStickers.sets;
             int size = arrayList.size();
             int i = 0;
             while (i < size) {
-                TLRPC.StickerSetCovered stickerSetCovered = arrayList.get(i);
+                TLGen_StickerSetCovered stickerSetCovered = arrayList.get(i);
                 i++;
-                TLRPC.StickerSetCovered stickerSetCovered2 = stickerSetCovered;
+                TLGen_StickerSetCovered stickerSetCovered2 = stickerSetCovered;
                 TLRPC.StickerSet stickerSet = stickerSetCovered2.set;
                 if (!stickerSet.emojis && !stickerSet.masks) {
-                    TLRPC.TL_inputStickerSetID tL_inputStickerSetID = new TLRPC.TL_inputStickerSetID();
+                    TLGen_InputStickerSet_inputStickerSetID tL_inputStickerSetID = new TLGen_InputStickerSet_inputStickerSetID();
                     tL_inputStickerSetID.id = stickerSetCovered2.set.id;
-                    TLRPC.TL_messages_stickerSet stickerSet2 = MediaDataController.getInstance(this.currentAccount).getStickerSet((TLRPC.InputStickerSet) tL_inputStickerSetID, true);
+                    TLRPC.TL_messages_stickerSet stickerSet2 = MediaDataController.getInstance(this.currentAccount).getStickerSet((TLGen_InputStickerSet) tL_inputStickerSetID, true);
                     if (stickerSet2 == null || stickerSet2.documents.size() < 120) {
                         list.add(stickerSetCovered2);
                     }
                 }
             }
             if (tL_messages_myStickers.sets.size() == tL_messages_getMyStickers.limit) {
-                tL_messages_getMyStickers.offset_id = ((TLRPC.StickerSetCovered) w80.i(1, tL_messages_myStickers.sets)).set.id;
+                tL_messages_getMyStickers.offset_id = ((TLGen_StickerSetCovered) w80.i(1, tL_messages_myStickers.sets)).set.id;
                 getMyStickersRemote(tL_messages_getMyStickers, list);
             }
         }
@@ -2572,7 +2572,7 @@ public static void o(org.telegram.ui.ContentPreviewViewer p0, org.telegram.ui.Ac
     }
 
 
-    public /* synthetic */ void opex_lambda$getMyStickersRemote$17(List list, TLRPC.TL_messages_getMyStickers tL_messages_getMyStickers, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$getMyStickersRemote$17(List list, TLMethod_messages_getMyStickers tL_messages_getMyStickers, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new o20(list, tLObject, tL_error, tL_messages_getMyStickers, this));
     }
 

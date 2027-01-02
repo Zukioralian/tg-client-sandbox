@@ -2,7 +2,7 @@ package org.telegram.ui.Opexgram;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 
 public final class pc6 extends TLObject {
     public int a;
@@ -10,7 +10,7 @@ public final class pc6 extends TLObject {
     public String c;
 
     public final TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.auth_Authorization.TLdeserialize(inputSerializedData, i, z);
+        return TLGen_auth_Authorization.TLdeserialize(inputSerializedData, i, z);
     }
 
     public final void serializeToStream(OutputSerializedData outputSerializedData) {

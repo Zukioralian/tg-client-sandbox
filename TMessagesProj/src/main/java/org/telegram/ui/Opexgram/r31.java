@@ -2,7 +2,7 @@ package org.telegram.ui.Opexgram;
 import android.content.Context;
 import java.util.TreeSet;
 import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.BottomSheet;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.Cells.EditTextCell;
@@ -25,14 +25,14 @@ public final class r31 implements Runnable {
     public final ButtonWithCounterView p;
     public final boolean r;
     public final int s;
-    public final TLRPC.User t;
+    public final TLGen_User t;
     public final boolean[] v;
     public final Utilities.Callback w;
     public final BottomSheet x;
     public final v8 y;
     public final Theme.ResourcesProvider z;
 
-    public r31(boolean[] zArr, int[] iArr, EditTextCell editTextCell, TreeSet treeSet, String[] strArr, q31 q31Var, EditTextCell editTextCell2, int[] iArr2, n4 n4Var, ButtonWithCounterView buttonWithCounterView, boolean z, int i, TLRPC.User user, boolean[] zArr2, Utilities.Callback callback, BottomSheet bottomSheet, v8 v8Var, Theme.ResourcesProvider resourcesProvider, TextInfoPrivacyCell textInfoPrivacyCell, Context context) {
+    public r31(boolean[] zArr, int[] iArr, EditTextCell editTextCell, TreeSet treeSet, String[] strArr, q31 q31Var, EditTextCell editTextCell2, int[] iArr2, n4 n4Var, ButtonWithCounterView buttonWithCounterView, boolean z, int i, TLGen_User user, boolean[] zArr2, Utilities.Callback callback, BottomSheet bottomSheet, v8 v8Var, Theme.ResourcesProvider resourcesProvider, TextInfoPrivacyCell textInfoPrivacyCell, Context context) {
         this.a = zArr;
         this.b = iArr;
         this.c = editTextCell;

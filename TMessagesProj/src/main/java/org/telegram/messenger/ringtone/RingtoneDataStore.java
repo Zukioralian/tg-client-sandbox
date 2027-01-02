@@ -351,10 +351,10 @@ public class RingtoneDataStore {
 
         public /* synthetic */ void opex_lambda$loadUserRingtones$1(TLObject tLObject) {
         if (tLObject != null) {
-            if (tLObject instanceof TL_account.TL_savedRingtonesNotModified) {
+            if (tLObject instanceof TLGen_account_SavedRingtones_savedRingtonesNotModified) {
                 loadFromPrefs(true);
-            } else if (tLObject instanceof TL_account.TL_savedRingtones) {
-                TL_account.TL_savedRingtones tL_savedRingtones = (TL_account.TL_savedRingtones) tLObject;
+            } else if (tLObject instanceof TLGen_account_SavedRingtones_savedRingtones) {
+                TLGen_account_SavedRingtones_savedRingtones tL_savedRingtones = (TLGen_account_SavedRingtones_savedRingtones) tLObject;
                 saveTones(tL_savedRingtones.ringtones);
                 SharedPreferences.Editor edit = getSharedPreferences().edit();
                 long j = tL_savedRingtones.hash;

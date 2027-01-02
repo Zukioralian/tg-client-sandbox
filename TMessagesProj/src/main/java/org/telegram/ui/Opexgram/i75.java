@@ -28,6 +28,7 @@ import org.telegram.messenger.NotificationCenter;
 
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.BottomSheet;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.ChatActivity;
@@ -196,7 +197,7 @@ public final class i75 extends BottomSheet implements NotificationCenter.Notific
         String string2 = LocaleController.getString(org.telegram.messenger.R.string.AttachSticker);
         Runnable f75Var = new f75(this, (byte) 2);
         ChatActivity chatActivity2 = this.a;
-        TLRPC.Chat currentChat = chatActivity2.getCurrentChat();
+        TLGen_Chat currentChat = chatActivity2.getCurrentChat();
         k0(linearLayout2, context, multAlpha, themedColor2, i3, string2, f75Var, (chatActivity2.getChatMode() == 1 || chatActivity2.isInPreviewMode() || (currentChat != null && !ChatObject.canSendStickers(currentChat))) ? false : true);
         k0(linearLayout2, context, multAlpha, themedColor2, org.telegram.messenger.R.drawable.msg_copy, LocaleController.getString(org.telegram.messenger.R.string.Copy), new f75(this, (byte) 3), true);
         k0(linearLayout2, context, multAlpha, themedColor2, org.telegram.messenger.R.drawable.msg_shareout, LocaleController.getString(org.telegram.messenger.R.string.ShareFile), new f75(this, (byte) 4), true);
@@ -299,7 +300,7 @@ public final class i75 extends BottomSheet implements NotificationCenter.Notific
 
     public final boolean l0(boolean z) {
         ChatActivity chatActivity = this.a;
-        TLRPC.Chat currentChat = chatActivity.getCurrentChat();
+        TLGen_Chat currentChat = chatActivity.getCurrentChat();
         if (chatActivity.getChatMode() == 1 || chatActivity.isInPreviewMode()) {
             return false;
         }

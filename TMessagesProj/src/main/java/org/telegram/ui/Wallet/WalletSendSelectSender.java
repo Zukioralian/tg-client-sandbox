@@ -43,8 +43,8 @@ import org.telegram.messenger.MediaDataController;
 import org.telegram.messenger.NotificationCenter;
 import org.telegram.messenger.UserObject;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.tlgen.*;
 import org.telegram.messenger.Utilities;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.AlertDialog;
@@ -123,7 +123,7 @@ public class WalletSendSelectSender extends UniversalFragment {
         super.onFragmentDestroy();
     }
 
-    private void selectRecipient(TLRPC.User user, String address) {
+    private void selectRecipient(TLGen_User user, String address) {
         if (collectible == null) {
             presentFragment(user != null ? new WalletSendEnterAmount(user) : new WalletSendEnterAmount(address).setRecipientDomain(TextUtils.equals(address, validAddress) ? recipientDomain : null));
             return;
@@ -157,8 +157,8 @@ public class WalletSendSelectSender extends UniversalFragment {
     }
 
     private final String initialRecipient;
-    private final ArrayList<TLRPC.User> recentUsers = new ArrayList<>();
-    private final ArrayList<TLRPC.User> searchUsers = new ArrayList<>();
+    private final ArrayList<TLGen_User> recentUsers = new ArrayList<>();
+    private final ArrayList<TLGen_User> searchUsers = new ArrayList<>();
     private SearchAdapterHelper searchAdapterHelper;
     private String validAddress;
     private String recipientDomain;
@@ -598,8 +598,8 @@ public class WalletSendSelectSender extends UniversalFragment {
             if (destroyed) return;
             recentUsers.clear();
             for (DialogsSearchAdapter.RecentSearchObject object : objects) {
-                if (object.object instanceof TLRPC.User && isSelectableUser((TLRPC.User) object.object)) {
-                    recentUsers.add((TLRPC.User) object.object);
+                if (object.object instanceof TLGen_User && isSelectableUser((TLGen_User) object.object)) {
+                    recentUsers.add((TLGen_User) object.object);
                 }
             }
             if (listView != null) {
@@ -608,7 +608,7 @@ public class WalletSendSelectSender extends UniversalFragment {
         });
     }
 
-    private boolean isSelectableUser(TLRPC.User user) {
+    private boolean isSelectableUser(TLGen_User user) {
         return user != null && !user.bot && !user.self && !UserObject.isDeleted(user) && !UserObject.isService(user.id);
     }
 
@@ -680,18 +680,18 @@ public class WalletSendSelectSender extends UniversalFragment {
         }
         final String lowerQuery = query.toLowerCase(Locale.ROOT);
         final HashSet<Long> added = new HashSet<>();
-        for (TLRPC.Dialog dialog : getMessagesController().dialogsUsersOnly) {
+        for (TLGen_Dialog dialog : getMessagesController().dialogsUsersOnly) {
             if (dialog == null || dialog.id <= 0) {
                 continue;
             }
-            TLRPC.User user = getMessagesController().getUser(dialog.id);
+            TLGen_User user = getMessagesController().getUser(dialog.id);
             if (isSelectableUser(user) && matches(user, lowerQuery) && added.add(user.id)) {
                 searchUsers.add(user);
             }
         }
         for (TLObject object : searchAdapterHelper.getGlobalSearch()) {
-            if (object instanceof TLRPC.User) {
-                TLRPC.User user = (TLRPC.User) object;
+            if (object instanceof TLGen_User) {
+                TLGen_User user = (TLGen_User) object;
                 if (isSelectableUser(user) && added.add(user.id)) {
                     searchUsers.add(user);
                 }
@@ -702,7 +702,7 @@ public class WalletSendSelectSender extends UniversalFragment {
         }
     }
 
-    private boolean matches(TLRPC.User user, String query) {
+    private boolean matches(TLGen_User user, String query) {
         final String name = UserObject.getUserName(user);
         if (name != null && name.toLowerCase(Locale.ROOT).contains(query)) {
             return true;
@@ -769,22 +769,22 @@ public class WalletSendSelectSender extends UniversalFragment {
             adapter.whiteSectionEnd();
             return;
         }
-        final ArrayList<TLRPC.User> users;
+        final ArrayList<TLGen_User> users;
         if (TextUtils.isEmpty(query)) {
             users = new ArrayList<>();
             final HashSet<Long> added = new HashSet<>();
-            for (TLRPC.TL_topPeer peer : MediaDataController.getInstance(currentAccount).hints) {
-                final TLRPC.User user = getMessagesController().getUser(peer.peer.user_id);
+            for (TLGen_TopPeer peer : MediaDataController.getInstance(currentAccount).hints) {
+                final TLGen_User user = getMessagesController().getUser(peer.peer.user_id);
                 if (isSelectableUser(user) && added.add(user.id)) users.add(user);
             }
-            for (TLRPC.User user : recentUsers) {
+            for (TLGen_User user : recentUsers) {
                 if (added.add(user.id)) users.add(user);
             }
         } else {
             users = searchUsers;
         }
         int count = 0;
-        for (TLRPC.User user : users) {
+        for (TLGen_User user : users) {
             if (count == 0) {
                 items.add(UItem.asSpace(dp(12)));
                 adapter.whiteSectionStart();
@@ -861,8 +861,8 @@ public class WalletSendSelectSender extends UniversalFragment {
 
     @Override
     public void onClick(UItem item, View view, int position, float x, float y) {
-        if (item.object instanceof TLRPC.User) {
-            final TLRPC.User user = (TLRPC.User) item.object;
+        if (item.object instanceof TLGen_User) {
+            final TLGen_User user = (TLGen_User) item.object;
             DialogsSearchAdapter.putRecentSearch(currentAccount, user.id);
             AndroidUtilities.hideKeyboard(recipientEdit);
             selectRecipient(user, null);
@@ -917,7 +917,7 @@ public class WalletSendSelectSender extends UniversalFragment {
     }
 
 
-        public /* synthetic */ void opex_lambda$selectRecipient$1(GramWallet gramWallet, TLRPC.User user, String str, String str2, Boolean bool, Utilities.Callback callback) {
+        public /* synthetic */ void opex_lambda$selectRecipient$1(GramWallet gramWallet, TLGen_User user, String str, String str2, Boolean bool, Utilities.Callback callback) {
         if (GramWallet.addressEquals(this.sourceAddress, gramWallet.getAddress())) {
             gramWallet.sendNFT(user, str, this.collectible, str2, new bf5(this, callback, (byte) 27));
         } else {
@@ -926,7 +926,7 @@ public class WalletSendSelectSender extends UniversalFragment {
     }
 
 
-        public /* synthetic */ void opex_lambda$selectRecipient$4(GramWallet gramWallet, TLRPC.User user, String str) {
+        public /* synthetic */ void opex_lambda$selectRecipient$4(GramWallet gramWallet, TLGen_User user, String str) {
         if (this.destroyed) {
             return;
         }
@@ -940,19 +940,19 @@ public class WalletSendSelectSender extends UniversalFragment {
     }
 
 
-        public static /* synthetic */ void opex_lambda$fillItems$23(TLRPC.User user, CharSequence charSequence, CharSequence charSequence2, View view) {
+        public static /* synthetic */ void opex_lambda$fillItems$23(TLGen_User user, CharSequence charSequence, CharSequence charSequence2, View view) {
         ((ProfileSearchCell) view).setData(user, null, charSequence, charSequence2, false, false);
     }
 
 
 
 
-    public static void k(WalletSendSelectSender owner, GramWallet wallet, TLRPC.User user, String recipient,
+    public static void k(WalletSendSelectSender owner, GramWallet wallet, TLGen_User user, String recipient,
             TL_wallet.walletTransaction transaction, String error) {
         owner.opex_lambda$selectRecipient$3(wallet, user, recipient, transaction, error);
     }
 
-    public void opex_lambda$selectRecipient$3(GramWallet wallet, TLRPC.User user, String recipient, TL_wallet.walletTransaction transaction, String error) {
+    public void opex_lambda$selectRecipient$3(GramWallet wallet, TLGen_User user, String recipient, TL_wallet.walletTransaction transaction, String error) {
         cancelEmulation = null;
         if (destroyed) return;
         continueButton.setLoading(false);

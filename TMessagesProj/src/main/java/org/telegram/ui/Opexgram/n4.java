@@ -15,6 +15,7 @@ import org.telegram.messenger.camera.CameraSession;
 import org.telegram.messenger.camera.CameraView;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.BottomSheet;
@@ -69,7 +70,7 @@ public final /* synthetic */ class n4 implements Runnable {
                 ((ActionBarLayout) obj3).opex_lambda$animateThemedValues$7(i, (INavigationLayout.ThemeAnimationSettings) obj2, (Runnable) obj);
                 break;
             case 1:
-                ArticleViewer.opex_lambda$joinChannel$61((ArticleViewer.BlockChannelCell) obj3, i, (TLRPC.TL_error) obj2, (TLRPC.TL_channels_joinChannel) obj);
+                ArticleViewer.opex_lambda$joinChannel$61((ArticleViewer.BlockChannelCell) obj3, i, (TLRPC.TL_error) obj2, (TLMethod_channels_joinChannel) obj);
                 break;
             case 2:
                 ((ArticleViewer) obj3).opex_lambda$processSearch$48(i, (ArrayList) obj2, (String) obj);
@@ -81,10 +82,10 @@ public final /* synthetic */ class n4 implements Runnable {
                 ((BaseLocationAdapter) obj3).opex_lambda$searchLocations$2(i, (String) obj2, (ArrayList) obj);
                 break;
             case 5:
-                BoostRepository.J((TLRPC.Chat) obj3, i, (List) obj2, (Utilities.Callback) obj);
+                BoostRepository.J((TLGen_Chat) obj3, i, (List) obj2, (Utilities.Callback) obj);
                 break;
             case 6:
-                BoostRepository.l((TLRPC.Chat) obj3, i, (ArrayList) obj2, (Utilities.Callback) obj);
+                BoostRepository.l((TLGen_Chat) obj3, i, (ArrayList) obj2, (Utilities.Callback) obj);
                 break;
             case 7:
                 BotBiometry.b(i, (ArrayList) obj3, (HashMap) obj2, (Utilities.Callback) obj);
@@ -148,13 +149,13 @@ public final /* synthetic */ class n4 implements Runnable {
                 ImageLoader.m(i, file, (String) obj2, (ImageLoader) obj3);
                 break;
             case 27:
-                ((LaunchActivity) obj3).opex_lambda$checkAppUpdate$141((TLRPC.TL_help_appUpdate) obj2, i, (Browser.Progress) obj);
+                ((LaunchActivity) obj3).opex_lambda$checkAppUpdate$141((TLGen_help_AppUpdate_appUpdate) obj2, i, (Browser.Progress) obj);
                 break;
             case 28:
-                ((LaunchActivity) obj3).opex_lambda$runLinkRequest$78(i, (TLRPC.Chat) obj2, (DialogsActivity) obj);
+                ((LaunchActivity) obj3).opex_lambda$runLinkRequest$78(i, (TLGen_Chat) obj2, (DialogsActivity) obj);
                 break;
             default:
-                LimitReachedBottomSheet.y0((LimitReachedBottomSheet) obj3, (ArrayList) obj2, i, (TLRPC.TL_messages_inactiveChats) obj);
+                LimitReachedBottomSheet.y0((LimitReachedBottomSheet) obj3, (ArrayList) obj2, i, (TLGen_messages_InactiveChats) obj);
                 break;
         }
     }

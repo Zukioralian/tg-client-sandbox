@@ -1,6 +1,6 @@
 package org.telegram.ui.Wallet;
 
-import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.tlgen.*;
 
 /* loaded from: classes4.dex */
 public final /* synthetic */ class h implements GramWalletStaking.Check, GramWalletStaking.ActionOf, GramWalletStaking.AmountOf {
@@ -11,7 +11,7 @@ public final /* synthetic */ class h implements GramWalletStaking.Check, GramWal
     }
 
     @Override // org.telegram.ui.Wallet.GramWalletStaking.AmountOf
-    public final long amount(TL_wallet.walletStakingPrepared walletstakingprepared) {
+    public final long amount(TLGen_wallet_StakingPrepared walletstakingprepared) {
         long opex_lambda$unstake$6;
         long opex_lambda$stake$3;
         switch (this.a) {
@@ -26,7 +26,7 @@ public final /* synthetic */ class h implements GramWalletStaking.Check, GramWal
 
     @Override // org.telegram.ui.Wallet.GramWalletStaking.Check
     /* renamed from: run, reason: collision with other method in class */
-    public final String check(TL_wallet.walletStakingPrepared walletstakingprepared) {
+    public final String check(TLGen_wallet_StakingPrepared walletstakingprepared) {
         String opex_lambda$unstake$4;
         opex_lambda$unstake$4 = GramWalletStaking.opex_lambda$unstake$4(walletstakingprepared);
         return opex_lambda$unstake$4;
@@ -34,9 +34,9 @@ public final /* synthetic */ class h implements GramWalletStaking.Check, GramWal
 
     @Override // org.telegram.ui.Wallet.GramWalletStaking.ActionOf
     /* renamed from: run, reason: collision with other method in class */
-    public final TL_wallet.WalletStakingAction action(TL_wallet.walletStakingPrepared walletstakingprepared) {
-        TL_wallet.WalletStakingAction opex_lambda$unstake$5;
-        TL_wallet.WalletStakingAction opex_lambda$stake$2;
+    public final TLGen_WalletStakingAction action(TLGen_wallet_StakingPrepared walletstakingprepared) {
+        TLGen_WalletStakingAction opex_lambda$unstake$5;
+        TLGen_WalletStakingAction opex_lambda$stake$2;
         switch (this.a) {
             case 1:
                 opex_lambda$unstake$5 = GramWalletStaking.opex_lambda$unstake$5(walletstakingprepared);

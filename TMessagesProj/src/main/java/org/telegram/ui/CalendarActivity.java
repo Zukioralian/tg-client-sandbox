@@ -1860,7 +1860,7 @@ public static void i(java.util.Calendar p0, org.telegram.tgnet.TLObject p1, org.
     public /* synthetic */ void opex_lambda$loadNext$2(TLRPC.TL_error tL_error, TLObject tLObject, Calendar calendar) {
         int i;
         if (tL_error == null) {
-            TLRPC.TL_messages_searchResultsCalendar tL_messages_searchResultsCalendar = (TLRPC.TL_messages_searchResultsCalendar) tLObject;
+            TLGen_messages_SearchResultsCalendar tL_messages_searchResultsCalendar = (TLGen_messages_SearchResultsCalendar) tLObject;
             int r3 = 0;
             for (int i2 = 0; i2 < tL_messages_searchResultsCalendar.periods.size(); i2++) {
                 calendar.setTimeInMillis(tL_messages_searchResultsCalendar.periods.get(i2).date * 1000L);

@@ -1,8 +1,7 @@
 package org.telegram.ui.Opexgram;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.Components.Paint.Painting;
 import org.telegram.ui.Components.Paint.Path;
@@ -19,7 +18,7 @@ public final /* synthetic */ class kj3 implements Runnable {
     public final /* synthetic */ Object e;
     public final /* synthetic */ Object f;
 
-    public /* synthetic */ kj3(ProfileActivity profileActivity, TLRPC.User user, String str, boolean z, boolean z2) {
+    public /* synthetic */ kj3(ProfileActivity profileActivity, TLGen_User user, String str, boolean z, boolean z2) {
         this.a = (byte) 2;
         this.d = profileActivity;
         this.e = user;
@@ -66,13 +65,13 @@ public final /* synthetic */ class kj3 implements Runnable {
                 Painting.i((Painting) obj3, (Path) obj2, z2, z, (Runnable) obj);
                 break;
             case 2:
-                ProfileActivity.e0((ProfileActivity) obj3, (TLRPC.User) obj2, (String) obj, z2, z);
+                ProfileActivity.e0((ProfileActivity) obj3, (TLGen_User) obj2, (String) obj, z2, z);
                 break;
             case 3:
                 SelectAnimatedEmojiDialog.F((SelectAnimatedEmojiDialog) obj3, (String) obj2, z2, z, (String[]) obj);
                 break;
             case 4:
-                StoriesController.v((StoriesController) obj3, z2, (TL_stories.TL_stories_getAllStories) obj2, (TLObject) obj, z);
+                StoriesController.v((StoriesController) obj3, z2, (TLMethod_stories_getAllStories) obj2, (TLObject) obj, z);
                 break;
             case 5:
                 StoriesStorage.q((StoriesStorage) obj3, (ArrayList) obj2, z2, z, (Runnable) obj);
@@ -92,7 +91,7 @@ public final /* synthetic */ class kj3 implements Runnable {
         this.f = obj3;
     }
 
-    public /* synthetic */ kj3(StoriesController storiesController, boolean z, TL_stories.TL_stories_getAllStories tL_stories_getAllStories, TLObject tLObject, boolean z2) {
+    public /* synthetic */ kj3(StoriesController storiesController, boolean z, TLMethod_stories_getAllStories tL_stories_getAllStories, TLObject tLObject, boolean z2) {
         this.a = (byte) 4;
         this.d = storiesController;
         this.b = z;

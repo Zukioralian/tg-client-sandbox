@@ -14,6 +14,7 @@ import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 
 
 
@@ -74,7 +75,7 @@ public final class lo4 implements NotificationCenter.NotificationCenterDelegate 
     }
 
     public final boolean b(TLObject tLObject, List list, boolean z, Runnable runnable) {
-        if (!z && list != null && !list.isEmpty() && (((tLObject instanceof TLRPC.TL_messages_sendMessage) || (tLObject instanceof TLRPC.TL_messages_sendMedia) || (tLObject instanceof TLRPC.TL_messages_sendMultiMedia) || (tLObject instanceof TLRPC.TL_messages_sendInlineBotResult) || (tLObject instanceof TLRPC.TL_messages_forwardMessages)) && uf4.P())) {
+        if (!z && list != null && !list.isEmpty() && (((tLObject instanceof TLRPC.TL_messages_sendMessage) || (tLObject instanceof TLRPC.TL_messages_sendMedia) || (tLObject instanceof TLMethod_messages_sendMultiMedia) || (tLObject instanceof TLMethod_messages_sendInlineBotResult) || (tLObject instanceof TLMethod_messages_forwardMessages)) && uf4.P())) {
             long dialogId = ((MessageObject) list.get(0)).getDialogId();
             if (f(dialogId)) {
                 synchronized (this) {
@@ -115,7 +116,7 @@ public final class lo4 implements NotificationCenter.NotificationCenterDelegate 
     public final void c(int i, boolean z) {
         ko4 ko4Var;
         boolean z2;
-        TLRPC.ChatFull chatFull;
+        TLGen_ChatFull chatFull;
         synchronized (this) {
             Iterator it = this.b.values().iterator();
             while (true) {
@@ -233,7 +234,7 @@ public final class lo4 implements NotificationCenter.NotificationCenterDelegate 
 
     public final boolean f(long j) {
         MessagesController messagesController;
-        TLRPC.Chat chat;
+        TLGen_Chat chat;
         if (DialogObject.isChatDialog(j) && (chat = (messagesController = MessagesController.getInstance(this.a)).getChat(Long.valueOf(-j))) != null && chat.slowmode_enabled && !ChatObject.hasAdminRights(chat)) {
             return !ChatObject.isIgnoredChatRestrictionsForBoosters(messagesController.getChatFull(chat.id));
         }
@@ -246,7 +247,7 @@ public final class lo4 implements NotificationCenter.NotificationCenterDelegate 
         }
         int i = ko4Var.d;
         int i2 = this.a;
-        TLRPC.ChatFull chatFull = MessagesController.getInstance(i2).getChatFull(-ko4Var.a);
+        TLGen_ChatFull chatFull = MessagesController.getInstance(i2).getChatFull(-ko4Var.a);
         if (chatFull != null && chatFull.slowmode_seconds > 0) {
             i = Math.max(i, chatFull.slowmode_next_send_date);
         }

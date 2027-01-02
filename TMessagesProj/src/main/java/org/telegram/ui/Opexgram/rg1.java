@@ -2,7 +2,7 @@ package org.telegram.ui.Opexgram;
 
 import org.telegram.messenger.MessagesStorage;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 import org.telegram.ui.DialogsActivity;
 import org.telegram.ui.Stars.StarsController;
 import org.telegram.ui.TopicsFragment;
@@ -16,7 +16,7 @@ public final /* synthetic */ class rg1 implements Runnable {
     public final /* synthetic */ Object e;
     public final /* synthetic */ Object f;
 
-    public /* synthetic */ rg1(MessagesStorage messagesStorage, long j, boolean z, TLRPC.InputPeer inputPeer, long j2) {
+    public /* synthetic */ rg1(MessagesStorage messagesStorage, long j, boolean z, TLGen_InputPeer inputPeer, long j2) {
         this.e = messagesStorage;
         this.b = j;
         this.c = z;
@@ -35,7 +35,7 @@ public final /* synthetic */ class rg1 implements Runnable {
                 break;
             case 1:
                 long j = this.d;
-                ((MessagesStorage) obj2).opex_lambda$loadPendingTasks$21(this.b, this.c, (TLRPC.InputPeer) obj, j);
+                ((MessagesStorage) obj2).opex_lambda$loadPendingTasks$21(this.b, this.c, (TLGen_InputPeer) obj, j);
                 break;
             default:
                 StarsController.w1((StarsController) obj2, (TLObject) obj, this.b, this.d, this.c);

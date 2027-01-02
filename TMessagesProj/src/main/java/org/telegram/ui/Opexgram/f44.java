@@ -1,6 +1,5 @@
 package org.telegram.ui.Opexgram;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.BottomSheet;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.Cells.TextCheckCell;
@@ -11,9 +10,9 @@ import org.telegram.ui.web.BotWebViewContainer;
 public final class f44 implements Runnable {
     public final ButtonWithCounterView a;
     public final ButtonWithCounterView b;
-    public final TLRPC.TL_urlAuthResultRequest c;
-    public final TL_wallet.inputTonConnectOauthSession[] d;
-    public final TLRPC.TL_messages_requestUrlAuth e;
+    public final TLGen_UrlAuthResult_urlAuthResultRequest c;
+    public final TLGen_InputTonConnectOauthSession[] d;
+    public final TLMethod_messages_requestUrlAuth e;
     public final String[] f;
     public final TextCheckCell h;
     public final boolean[] l;
@@ -27,7 +26,7 @@ public final class f44 implements Runnable {
     public final String x;
     public final BotWebViewContainer y;
 
-    public f44(ButtonWithCounterView buttonWithCounterView, ButtonWithCounterView buttonWithCounterView2, TLRPC.TL_urlAuthResultRequest tL_urlAuthResultRequest, TL_wallet.inputTonConnectOauthSession[] inputtonconnectoauthsessionArr, TLRPC.TL_messages_requestUrlAuth tL_messages_requestUrlAuth, String[] strArr, TextCheckCell textCheckCell, boolean[] zArr, boolean[] zArr2, int[] iArr, boolean[] zArr3, BottomSheet bottomSheet, String str, Theme.ResourcesProvider resourcesProvider, boolean z, String str2, BotWebViewContainer botWebViewContainer) {
+    public f44(ButtonWithCounterView buttonWithCounterView, ButtonWithCounterView buttonWithCounterView2, TLGen_UrlAuthResult_urlAuthResultRequest tL_urlAuthResultRequest, TLGen_InputTonConnectOauthSession[] inputtonconnectoauthsessionArr, TLMethod_messages_requestUrlAuth tL_messages_requestUrlAuth, String[] strArr, TextCheckCell textCheckCell, boolean[] zArr, boolean[] zArr2, int[] iArr, boolean[] zArr3, BottomSheet bottomSheet, String str, Theme.ResourcesProvider resourcesProvider, boolean z, String str2, BotWebViewContainer botWebViewContainer) {
         this.a = buttonWithCounterView;
         this.b = buttonWithCounterView2;
         this.c = tL_urlAuthResultRequest;

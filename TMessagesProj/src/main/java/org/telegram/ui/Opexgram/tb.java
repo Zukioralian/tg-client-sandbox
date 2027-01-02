@@ -12,6 +12,7 @@ import org.telegram.messenger.Utilities;
 import org.telegram.messenger.utils.PhotoUtilities;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.Cells.CheckBoxCell;
@@ -108,7 +109,7 @@ public final /* synthetic */ class tb implements NumberPicker.OnValueChangeListe
         return opex_lambda$setupImage$3;
     }
 
-    public final void didEnterPassword(TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP) {
+    public final void didEnterPassword(TLGen_InputCheckPasswordSRP inputCheckPasswordSRP) {
         GramEarningsWithdraw.withdraw((BaseFragment) this.c, this.b, inputCheckPasswordSRP, (TwoStepVerificationActivity) this.d, (Utilities.Callback2) this.e, null);
     }
 
@@ -133,7 +134,7 @@ public final /* synthetic */ class tb implements NumberPicker.OnValueChangeListe
     public final void didUploadFailed() {
     }
 
-    public final void didUploadPhoto(TLRPC.InputFile inputFile, TLRPC.InputFile inputFile2, double d, String str, TLRPC.PhotoSize photoSize, TLRPC.PhotoSize photoSize2, boolean z, TLRPC.VideoSize videoSize) {
+    public final void didUploadPhoto(TLGen_InputFile inputFile, TLGen_InputFile inputFile2, double d, String str, TLRPC.PhotoSize photoSize, TLRPC.PhotoSize photoSize2, boolean z, TLRPC.VideoSize videoSize) {
         PhotoUtilities.b((ChatActivity) this.c, (TLRPC.FileLocation[]) this.d, (TLRPC.FileLocation[]) this.e, this.b, inputFile, inputFile2, d, str, photoSize, photoSize2, z, videoSize);
     }
 

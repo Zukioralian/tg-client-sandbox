@@ -28,8 +28,7 @@ import org.telegram.messenger.UserConfig;
 import org.telegram.messenger.UserObject;
 import org.telegram.messenger.browser.Browser;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_fragment;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.BottomSheet;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.ActionBar.ThemeBind;
@@ -54,7 +53,7 @@ public class FragmentUsernameBottomSheet {
         int type,
         String name,
         TLObject owner,
-        TL_fragment.TL_collectibleInfo info,
+        TLGen_fragment_CollectibleInfo info,
         Theme.ResourcesProvider resourcesProvider
     ) {
         BottomSheet sheet = new BottomSheet(context, false, resourcesProvider);
@@ -83,10 +82,10 @@ public class FragmentUsernameBottomSheet {
         imageContainerView.addView(imageView, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT, Gravity.CENTER));
 
         final String ownerName;
-        if (owner instanceof TLRPC.User) {
-            ownerName = UserObject.getUserName((TLRPC.User) owner);
-        } else if (owner instanceof TLRPC.Chat) {
-            ownerName = ((TLRPC.Chat) owner).title;
+        if (owner instanceof TLGen_User) {
+            ownerName = UserObject.getUserName((TLGen_User) owner);
+        } else if (owner instanceof TLGen_Chat) {
+            ownerName = ((TLGen_Chat) owner).title;
         } else {
             ownerName = "";
         }
@@ -201,7 +200,7 @@ public class FragmentUsernameBottomSheet {
     }
 
 
-        public static /* synthetic */ void opex_lambda$open$1(Context context, TL_fragment.TL_collectibleInfo tL_collectibleInfo, View view) {
+        public static /* synthetic */ void opex_lambda$open$1(Context context, TLGen_fragment_CollectibleInfo tL_collectibleInfo, View view) {
         Browser.openUrl(context, tL_collectibleInfo.url);
     }
 }

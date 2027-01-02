@@ -19,9 +19,7 @@ import org.telegram.tgnet.TLRPC;
 
 
 
-import org.telegram.tgnet.tl.TL_account;
 
-import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.Cells.ChatMessageCell;
@@ -39,7 +37,7 @@ import org.telegram.ui.Wallet.GramWallet;
 import org.telegram.ui.Wallet.GramWalletTonConnect;
 import org.telegram.ui.web.BotWebViewContainer;
 
-import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tlgen.*;
 public final /* synthetic */ class p20 implements Runnable {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
@@ -50,7 +48,7 @@ public final /* synthetic */ class p20 implements Runnable {
     public final /* synthetic */ Object h;
     public final /* synthetic */ Object l;
 
-    public /* synthetic */ p20(SecretChatHelper secretChatHelper, TLRPC.EncryptedChat encryptedChat, TLRPC.DecryptedMessage decryptedMessage, TLRPC.Message message, TLRPC.InputEncryptedFile inputEncryptedFile, MessageObject messageObject, String str) {
+    public /* synthetic */ p20(SecretChatHelper secretChatHelper, TLRPC.EncryptedChat encryptedChat, TLRPC.DecryptedMessage decryptedMessage, TLRPC.Message message, TLGen_InputEncryptedFile inputEncryptedFile, MessageObject messageObject, String str) {
         this.a = (byte) 10;
         this.c = secretChatHelper;
         this.d = encryptedChat;
@@ -82,42 +80,42 @@ public final /* synthetic */ class p20 implements Runnable {
                 ChatActivity.q9((ChatActivity) obj7, (TLRPC.TL_error) obj5, (TLObject) obj6, (TLObject) obj4, (Utilities.Callback2) obj2, (String) obj3, (Browser.Progress) obj);
                 break;
             case 3:
-                ((GramWalletTonConnect) obj7).opex_lambda$approveSessionOnUIThread$27((GramWallet.SecretPhrase) obj5, (TL_wallet.tonConnectSession) obj6, (String) obj3, (byte[]) obj4, (GramWalletTonConnect.ConnectRequest) obj2, (w92) obj);
+                ((GramWalletTonConnect) obj7).opex_lambda$approveSessionOnUIThread$27((GramWallet.SecretPhrase) obj5, (TLGen_TonConnectSession) obj6, (String) obj3, (byte[]) obj4, (GramWalletTonConnect.ConnectRequest) obj2, (w92) obj);
                 break;
             case 4:
-                ((GramWalletTonConnect) obj7).opex_lambda$disconnectSessionOnUIThread$13((GramWallet.SecretPhrase) obj5, (TL_wallet.tonConnectSession) obj6, (String) obj3, (byte[]) obj4, (TL_wallet.tonConnectNextEventId) obj2, (Utilities.Callback) obj);
+                ((GramWalletTonConnect) obj7).opex_lambda$disconnectSessionOnUIThread$13((GramWallet.SecretPhrase) obj5, (TLGen_TonConnectSession) obj6, (String) obj3, (byte[]) obj4, (TLGen_TonConnectNextEventId) obj2, (Utilities.Callback) obj);
                 break;
             case 5:
                 TLRPC.TL_error tLRPC$TL_error = (TLRPC.TL_error) obj5;
                 String str = (String) obj3;
                 Bundle bundle = (Bundle) obj6;
                 TLObject tLObject = (TLObject) obj2;
-                TL_account.sendConfirmPhoneCode sendconfirmphonecode = (TL_account.sendConfirmPhoneCode) obj;
+                TLMethod_account_sendConfirmPhoneCode sendconfirmphonecode = (TLMethod_account_sendConfirmPhoneCode) obj;
                 LaunchActivity.B(bundle, str, tLObject, tLRPC$TL_error, sendconfirmphonecode, (AlertDialog) obj4, (LaunchActivity) obj7);
                 break;
             case 6:
-                LoginActivity.LoginPayView.l((LoginActivity.LoginPayView) obj7, (kw) obj5, (List) obj6, (String) obj3, (TLRPC.TL_inputStorePaymentAuthCode) obj4, (TLRPC.TL_payments_canPurchaseStore) obj2, (Runnable) obj);
+                LoginActivity.LoginPayView.l((LoginActivity.LoginPayView) obj7, (kw) obj5, (List) obj6, (String) obj3, (TLGen_InputStorePaymentPurpose_inputStorePaymentAuthCode) obj4, (TLMethod_payments_canPurchaseStore) obj2, (Runnable) obj);
                 break;
             case 7:
                 MediaDataController.d3((MediaDataController) obj7, (ArrayList) obj5, (ArrayList) obj6, (ArrayList) obj4, (ArrayList) obj3, (ArrayList) obj2, (ArrayList) obj);
                 break;
             case 8:
-                MessagesController.J8((MessagesController) obj7, (MessagesStorage.LongCallback) obj5, (Context) obj6, (AlertDialog) obj4, (TLRPC.TL_error) obj3, (BaseFragment) obj2, (TLRPC.TL_messages_migrateChat) obj);
+                MessagesController.J8((MessagesController) obj7, (MessagesStorage.LongCallback) obj5, (Context) obj6, (AlertDialog) obj4, (TLRPC.TL_error) obj3, (BaseFragment) obj2, (TLMethod_messages_migrateChat) obj);
                 break;
             case 9:
-                MessagesController.q2((MessagesController) obj7, (MessagesStorage.BooleanCallback) obj5, (Context) obj6, (AlertDialog) obj4, (TLRPC.TL_error) obj3, (BaseFragment) obj2, (TLRPC.TL_channels_convertToGigagroup) obj);
+                MessagesController.q2((MessagesController) obj7, (MessagesStorage.BooleanCallback) obj5, (Context) obj6, (AlertDialog) obj4, (TLRPC.TL_error) obj3, (BaseFragment) obj2, (TLMethod_channels_convertToGigagroup) obj);
                 break;
             case 10:
-                SecretChatHelper.C((SecretChatHelper) obj7, (TLRPC.EncryptedChat) obj5, (TLRPC.DecryptedMessage) obj6, (TLRPC.Message) obj4, (TLRPC.InputEncryptedFile) obj2, (MessageObject) obj, (String) obj3);
+                SecretChatHelper.C((SecretChatHelper) obj7, (TLRPC.EncryptedChat) obj5, (TLRPC.DecryptedMessage) obj6, (TLRPC.Message) obj4, (TLGen_InputEncryptedFile) obj2, (MessageObject) obj, (String) obj3);
                 break;
             case 11:
-                StarsController.N0((StarsController) obj7, (boolean[]) obj5, (String) obj3, (TLRPC.ChatInvite) obj6, (boolean[]) obj4, (Utilities.Callback2) obj2, (Utilities.Callback) obj);
+                StarsController.N0((StarsController) obj7, (boolean[]) obj5, (String) obj3, (TLGen_ChatInvite) obj6, (boolean[]) obj4, (Utilities.Callback2) obj2, (Utilities.Callback) obj);
                 break;
             case 12:
-                ((StarsController) obj7).opex_lambda$buyGift$48((List) obj5, (Utilities.Callback2) obj6, (TLRPC.TL_inputStorePaymentStarsGift) obj4, (TL_stars.TL_starsGiftOption) obj3, (kw) obj2, (Activity) obj);
+                ((StarsController) obj7).opex_lambda$buyGift$48((List) obj5, (Utilities.Callback2) obj6, (TLGen_InputStorePaymentPurpose_inputStorePaymentStarsGift) obj4, (TLGen_StarsGiftOption) obj3, (kw) obj2, (Activity) obj);
                 break;
             case 13:
-                StarsController.o1((StarsController) obj7, (TLObject) obj5, (MessageObject) obj6, (TLRPC.InputInvoice) obj4, (Utilities.Callback) obj3, (BulletinFactory) obj2, (TLRPC.TL_error) obj);
+                StarsController.o1((StarsController) obj7, (TLObject) obj5, (MessageObject) obj6, (TLGen_InputInvoice) obj4, (Utilities.Callback) obj3, (BulletinFactory) obj2, (TLRPC.TL_error) obj);
                 break;
             default:
                 ((StarsReactionsSheet) obj7).opex_lambda$animate3dIcon$14((LiveCommentsView.LiveCommentView[]) obj6, (int[]) obj5, (RectF) obj4, (View) obj3, (ReactionsLayoutInBubble) obj2, (ReactionsLayoutInBubble.ReactionButton) obj);
@@ -147,7 +145,7 @@ public final /* synthetic */ class p20 implements Runnable {
         this.l = obj6;
     }
 
-    public /* synthetic */ p20(Bundle bundle, String str, TLObject tLObject, TLRPC.TL_error tLRPC$TL_error, TL_account.sendConfirmPhoneCode sendconfirmphonecode, AlertDialog alertDialog, LaunchActivity launchActivity) {
+    public /* synthetic */ p20(Bundle bundle, String str, TLObject tLObject, TLRPC.TL_error tLRPC$TL_error, TLMethod_account_sendConfirmPhoneCode sendconfirmphonecode, AlertDialog alertDialog, LaunchActivity launchActivity) {
         this.a = (byte) 5;
         this.c = launchActivity;
         this.f = alertDialog;
@@ -169,7 +167,7 @@ public final /* synthetic */ class p20 implements Runnable {
         this.l = progress;
     }
 
-    public /* synthetic */ p20(StarsController starsController, boolean[] zArr, String str, TLRPC.ChatInvite chatInvite, boolean[] zArr2, Utilities.Callback2 callback2, Utilities.Callback callback) {
+    public /* synthetic */ p20(StarsController starsController, boolean[] zArr, String str, TLGen_ChatInvite chatInvite, boolean[] zArr2, Utilities.Callback2 callback2, Utilities.Callback callback) {
         this.a = (byte) 11;
         this.c = starsController;
         this.d = zArr;

@@ -18,8 +18,8 @@ import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLObject;
 import androidx.recyclerview.widget.RecyclerView;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.TLRPC.SuggestedPost;
 import org.telegram.tgnet.tl.TL_keyboard;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.ActionBarMenuItem;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow;
 import org.telegram.ui.ActionBar.AlertDialog;
@@ -102,7 +102,7 @@ public final /* synthetic */ class d9 implements ActionBarMenuItem.ActionBarMenu
 
     @Override // l01
     public final void c(kw kwVar, String str) {
-        BillingController.opex_lambda$consumeGiftPurchase$12((TLRPC.InputStorePaymentPurpose) this.b, (Purchase) this.c, (Runnable) this.d, kwVar, str);
+        BillingController.opex_lambda$consumeGiftPurchase$12((TLGen_InputStorePaymentPurpose) this.b, (Purchase) this.c, (Runnable) this.d, kwVar, str);
     }
 
     public final boolean canSelectStories() {
@@ -119,10 +119,10 @@ public final /* synthetic */ class d9 implements ActionBarMenuItem.ActionBarMenu
                 ChatActivity.B((ChatActivity) obj3, (MessageObject.GroupedMessages) obj2, (MessageObject) obj, z, i, i2);
                 break;
             case 7:
-                ChatActivity.b2((ChatActivity) obj3, (TLRPC.SuggestedPost) obj2, (MessageObject) obj, z, i, i2);
+                ChatActivity.b2((ChatActivity) obj3, (TLGen_SuggestedPost) obj2, (MessageObject) obj, z, i, i2);
                 break;
             case 8:
-                ChatActivity.o9((ChatActivity) obj3, (TLRPC.BotInlineResult) obj2, (Long) obj, z, i, i2);
+                ChatActivity.o9((ChatActivity) obj3, (TLGen_BotInlineResult) obj2, (Long) obj, z, i, i2);
                 break;
             case Maneuver.TYPE_ON_RAMP_NORMAL_LEFT /* 15 */:
                 ChatAttachAlertLocationLayout.n((ChatAttachAlertLocationLayout) obj3, (TLRPC.TL_messageMediaGeo) obj2, (Long) obj, z, i, i2);
@@ -161,7 +161,7 @@ public final /* synthetic */ class d9 implements ActionBarMenuItem.ActionBarMenu
                 ChatActivityEnterView.U0((ChatActivityEnterView) obj3, (MessageObject) obj2, (TL_keyboard.KeyboardButtonProto) obj, alertDialog, i);
                 break;
             case 13:
-                ChatAttachAlert.I0((ChatAttachAlert) obj3, (TLRPC.TL_attachMenuBot) obj2, (TLRPC.User) obj, alertDialog, i);
+                ChatAttachAlert.I0((ChatAttachAlert) obj3, (TLGen_AttachMenuBot_attachMenuBot) obj2, (TLGen_User) obj, alertDialog, i);
                 break;
             case Maneuver.TYPE_ON_RAMP_SLIGHT_RIGHT /* 14 */:
                 ChatAttachAlertGramLayout.p((ChatAttachAlertGramLayout) obj3, (EditTextBoldCursor) obj2, (CheckBoxCell) obj, alertDialog, i);
@@ -184,13 +184,13 @@ public final /* synthetic */ class d9 implements ActionBarMenuItem.ActionBarMenu
                 }
                 break;
             case 21:
-                ChatLinkActivity.l((ChatLinkActivity) obj3, (TLRPC.ChatFull) obj2, (TLRPC.Chat) obj, alertDialog, i);
+                ChatLinkActivity.l((ChatLinkActivity) obj3, (TLGen_ChatFull) obj2, (TLGen_Chat) obj, alertDialog, i);
                 break;
             case 23:
-                ContactsActivity.m((ContactsActivity) obj3, (TLRPC.User) obj2, (String) obj, alertDialog, i);
+                ContactsActivity.m((ContactsActivity) obj3, (TLGen_User) obj2, (String) obj, alertDialog, i);
                 break;
             case Maneuver.TYPE_OFF_RAMP_NORMAL_RIGHT /* 24 */:
-                ContactsActivity.l((ContactsActivity) obj3, (TLRPC.User) obj2, (EditTextBoldCursor) obj, alertDialog, i);
+                ContactsActivity.l((ContactsActivity) obj3, (TLGen_User) obj2, (EditTextBoldCursor) obj, alertDialog, i);
                 break;
             default:
                 DataSettingsActivity.m((DataSettingsActivity) obj3, (String) obj2, (AlertDialog.Builder) obj, alertDialog, i);
@@ -245,7 +245,7 @@ public final /* synthetic */ class d9 implements ActionBarMenuItem.ActionBarMenu
 
     @Override // org.telegram.messenger.MessagesStorage.LongCallback
     public final void run(long j) {
-        ChatRightsEditActivity.t((ChatRightsEditActivity) this.b, (TLRPC.InputCheckPasswordSRP) this.c, (TwoStepVerificationActivity) this.d, j);
+        ChatRightsEditActivity.t((ChatRightsEditActivity) this.b, (TLGen_InputCheckPasswordSRP) this.c, (TwoStepVerificationActivity) this.d, j);
     }
 
     public /* synthetic */ d9(boolean[] zArr, Object obj, Object obj2, byte b) {
@@ -261,7 +261,7 @@ public final /* synthetic */ class d9 implements ActionBarMenuItem.ActionBarMenu
     }
 
     @Override
-    public final void onPeerSelected(RecyclerView recyclerView, SenderSelectPopup.SenderView senderView, TLRPC.Peer peer) {
+    public final void onPeerSelected(RecyclerView recyclerView, SenderSelectPopup.SenderView senderView, TLGen_Peer peer) {
         throw new UnsupportedOperationException();
     }
 }

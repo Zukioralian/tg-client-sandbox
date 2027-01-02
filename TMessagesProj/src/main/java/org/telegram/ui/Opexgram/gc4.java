@@ -2,7 +2,7 @@ package org.telegram.ui.Opexgram;
 import java.util.ArrayList;
 import org.telegram.messenger.LocaleController;
 import org.telegram.messenger.R;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.Components.UniversalRecyclerView;
 
@@ -29,7 +29,7 @@ public final /* synthetic */ class gc4 implements Runnable {
             case 1:
                 ArrayList arrayList = hc4Var.a;
                 if (hc4Var.getContext() != null && i < arrayList.size()) {
-                    new AlertDialog.Builder(hc4Var.getContext(), hc4Var.getResourceProvider()).setTitle(LocaleController.getString(R.string.OpexgramBotCommandDeleteTitle)).setMessage(LocaleController.formatString(R.string.OpexgramBotCommandDeleteMessage, ((TLRPC.BotCommand) arrayList.get(i)).command)).setNegativeButton(LocaleController.getString(R.string.Cancel), (AlertDialog.OnButtonClickListener) null).setPositiveButton(LocaleController.getString(R.string.Delete), new yb(hc4Var, i, (byte) 17)).makeRed(-1).show();
+                    new AlertDialog.Builder(hc4Var.getContext(), hc4Var.getResourceProvider()).setTitle(LocaleController.getString(R.string.OpexgramBotCommandDeleteTitle)).setMessage(LocaleController.formatString(R.string.OpexgramBotCommandDeleteMessage, ((TLGen_BotCommand) arrayList.get(i)).command)).setNegativeButton(LocaleController.getString(R.string.Cancel), (AlertDialog.OnButtonClickListener) null).setPositiveButton(LocaleController.getString(R.string.Delete), new yb(hc4Var, i, (byte) 17)).makeRed(-1).show();
                     break;
                 }
                 break;

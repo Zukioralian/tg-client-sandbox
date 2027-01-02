@@ -851,7 +851,7 @@ public class RichTableCell extends RichBlockCell implements Theme.Colorable, Tex
         post(() -> focusAnchor(anchor));
     }
 
-    public void focusAnchor(TL_iv.pageTableCell anchor) {
+    public void focusAnchor(TLGen_PageTableCell anchor) {
         RichTableCellHost host = grid.hostForAnchor(anchor);
         if (host == null) return;
         host.editText.requestEditFocus();
@@ -1128,7 +1128,7 @@ public static void e(org.telegram.ui.iv.RichTableCell p0, org.telegram.ui.iv.Ric
 
     public /* synthetic */ void opex_lambda$wireCellListeners$3(RichTableCellHost richTableCellHost) {
         BlockRow blockRow;
-        TL_iv.pageTableCell pagetablecell = richTableCellHost.cell;
+        TLGen_PageTableCell pagetablecell = richTableCellHost.cell;
         if (pagetablecell != null) {
             TableModel.applyStyledText(pagetablecell, richTableCellHost.editText.getText());
         }

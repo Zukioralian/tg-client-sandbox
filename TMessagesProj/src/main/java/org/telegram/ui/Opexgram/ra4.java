@@ -27,8 +27,7 @@ import org.telegram.messenger.Utilities;
 import org.telegram.messenger.browser.Browser;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tgnet.tl.TL_chatlists;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.ActionBarMenuSubItem;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
@@ -77,7 +76,7 @@ public final class ra4 implements Runnable {
                 ((nn4) this.c).g.run((BaseFragment) this.b);
                 return;
             case 4:
-                MessagesController.getInstance(((om4) this.c).a).processUpdates(((TLRPC.TL_payments_paymentResult) this.b).updates, false);
+                MessagesController.getInstance(((om4) this.c).a).processUpdates(((TLGen_payments_PaymentResult_paymentResult) this.b).updates, false);
                 return;
             case 5: {
                 File file = (File) this.c;
@@ -186,7 +185,7 @@ public final class ra4 implements Runnable {
             }
             case 10: {
                 BaseFragment fragment = (BaseFragment) ((WeakReference) this.c).get();
-                TL_chatlists.chatlist_ChatlistInvite invite = (TL_chatlists.chatlist_ChatlistInvite) this.b;
+                TLGen_chatlists_ChatlistInvite invite = (TLGen_chatlists_ChatlistInvite) this.b;
                 if (pf4.a(fragment)) {
                     if (invite != null) {
                         fragment.showDialog(new FolderBottomSheet(fragment, "lCHXizqqHB4xODFk", invite));
@@ -278,8 +277,8 @@ public final class ra4 implements Runnable {
                 if (error != null) {
                     pb4Var.d = false;
                     BulletinFactory.of(pb4Var).showForError(error);
-                    TLRPC.TL_users_getFullUser req = new TLRPC.TL_users_getFullUser();
-                    req.id = new TLRPC.TL_inputUserSelf();
+                    TLMethod_users_getFullUser req = new TLMethod_users_getFullUser();
+                    req.id = new TLGen_InputUser_inputUserSelf();
                     pb4Var.getConnectionsManager().sendRequest(req, new ob4(pb4Var, (byte) 0));
                 } else if (pb4Var.d) {
                     pb4Var.save();
@@ -383,7 +382,7 @@ public final class ra4 implements Runnable {
                 return;
             }
             default:
-                ((PasskeysActivity) this.c).added((TL_account.Passkey) this.b);
+                ((PasskeysActivity) this.c).added((TLGen_Passkey) this.b);
                 return;
         }
     }

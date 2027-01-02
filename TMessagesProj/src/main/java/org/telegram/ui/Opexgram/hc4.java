@@ -10,7 +10,7 @@ import android.widget.LinearLayout;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.LocaleController;
 import org.telegram.messenger.R;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.Components.EditTextBoldCursor;
@@ -55,7 +55,7 @@ public final class hc4 extends UniversalFragment {
         if (getContext() == null) {
             return;
         }
-        TLRPC.BotCommand botCommand = (i < 0 || i >= this.a.size()) ? null : (TLRPC.BotCommand) this.a.get(i);
+        TLGen_BotCommand botCommand = (i < 0 || i >= this.a.size()) ? null : (TLGen_BotCommand) this.a.get(i);
         EditTextBoldCursor commandEdit = g(getContext(), 1, LocaleController.getString(R.string.OpexgramBotCommand), botCommand != null ? botCommand.command : null);
         EditTextBoldCursor descEdit = g(getContext(), 16385, LocaleController.getString(R.string.DescriptionPlaceholder), botCommand != null ? botCommand.description : null);
 
@@ -91,7 +91,7 @@ public final class hc4 extends UniversalFragment {
             x93.D(R.string.OpexgramBotCommandsEmpty, -1, items);
         } else {
             for (int i = 0; i < arrayList.size(); i++) {
-                TLRPC.BotCommand botCommand = (TLRPC.BotCommand) arrayList.get(i);
+                TLGen_BotCommand botCommand = (TLGen_BotCommand) arrayList.get(i);
                 items.add(UItem.asButton(i + 100, "/" + botCommand.command, botCommand.description).onBind(new zy((byte) 26)));
             }
         }

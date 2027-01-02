@@ -4,6 +4,8 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.TLEnumObject;
+import org.telegram.tlgen.*;
 
 public class TL_takeout {
 
@@ -14,7 +16,7 @@ public class TL_takeout {
 
         @Override
         public TLObject deserializeResponse(InputSerializedData stream, int constructor, boolean exception) {
-            return TLRPC.Bool.TLdeserialize(stream, constructor, exception);
+            return TLEnumObject<TLGen_Bool>.TLdeserialize(stream, constructor, exception);
         }
 
         @Override

@@ -49,6 +49,7 @@ import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.ActionBar.ThemeBind;
 import org.telegram.ui.Cells.DialogCell;
@@ -184,7 +185,7 @@ public class DialogsSearchAdapter extends RecyclerListView.SelectionAdapter {
     private final ArrayList<MessageObject> searchForumResultMessages = new ArrayList<>();
     private final ArrayList<MessageObject> searchResultMessages = new ArrayList<>();
     private final ArrayList<String> searchResultHashtags = new ArrayList<>();
-    public final ArrayList<TLRPC.TL_sponsoredPeer> sponsoredPeers = new ArrayList<>();
+    public final ArrayList<TLGen_SponsoredPeer> sponsoredPeers = new ArrayList<>();
     private final HashSet<byte[]> seenSponsoredPeers = new HashSet<>();
     private String lastSearchText;
     private boolean searchWas;
@@ -306,10 +307,10 @@ public class DialogsSearchAdapter extends RecyclerListView.SelectionAdapter {
         public void onBindViewHolder(RecyclerView.ViewHolder holder, int position) {
             HintDialogCell cell = (HintDialogCell) holder.itemView;
 
-            TLRPC.TL_topPeer peer = MediaDataController.getInstance(currentAccount).hints.get(position);
-            TLRPC.Dialog dialog = new TLRPC.TL_dialog();
-            TLRPC.Chat chat = null;
-            TLRPC.User user = null;
+            TLGen_TopPeer peer = MediaDataController.getInstance(currentAccount).hints.get(position);
+            TLGen_Dialog dialog = new TLGen_Dialog_dialog();
+            TLGen_Chat chat = null;
+            TLGen_User user = null;
             long did = 0;
             if (peer.peer.user_id != 0) {
                 did = peer.peer.user_id;
@@ -342,13 +343,13 @@ public class DialogsSearchAdapter extends RecyclerListView.SelectionAdapter {
             return true;
         }
         // add more filters if needed
-        if (obj instanceof TLRPC.User) {
-            if (((TLRPC.User) obj).bot) {
+        if (obj instanceof TLGen_User) {
+            if (((TLGen_User) obj).bot) {
                 return dialogsActivity.allowBots;
             }
             return dialogsActivity.allowUsers;
-        } else if (obj instanceof TLRPC.Chat) {
-            TLRPC.Chat chat = (TLRPC.Chat) obj;
+        } else if (obj instanceof TLGen_Chat) {
+            TLGen_Chat chat = (TLGen_Chat) obj;
             if (ChatObject.isChannel(chat)) {
                 return dialogsActivity.allowChannels;
             } else if (ChatObject.isMegagroup(chat)) {
@@ -474,10 +475,10 @@ public class DialogsSearchAdapter extends RecyclerListView.SelectionAdapter {
 
         final long dialogId = delegate.getSearchForumDialogId();
 
-        final TLRPC.TL_messages_search req = new TLRPC.TL_messages_search();
+        final TLMethod_messages_search req = new TLMethod_messages_search();
         req.limit = 20;
         req.q = query;
-        req.filter = new TLRPC.TL_inputMessagesFilterEmpty();
+        req.filter = new TLGen_MessagesFilter_inputMessagesFilterEmpty();
         req.peer = MessagesController.getInstance(currentAccount).getInputPeer(dialogId);
         if (query.equals(lastMessagesSearchString) && !searchForumResultMessages.isEmpty()) {
             req.add_offset = searchForumResultMessages.size();
@@ -487,15 +488,15 @@ public class DialogsSearchAdapter extends RecyclerListView.SelectionAdapter {
         reqForumId = ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> {
             final ArrayList<MessageObject> messageObjects = new ArrayList<>();
             if (error == null) {
-                TLRPC.messages_Messages res = (TLRPC.messages_Messages) response;
-                LongSparseArray<TLRPC.Chat> chatsMap = new LongSparseArray<>();
-                LongSparseArray<TLRPC.User> usersMap = new LongSparseArray<>();
+                TLGen_messages_Messages res = (TLGen_messages_Messages) response;
+                LongSparseArray<TLGen_Chat> chatsMap = new LongSparseArray<>();
+                LongSparseArray<TLGen_User> usersMap = new LongSparseArray<>();
                 for (int a = 0; a < res.chats.size(); a++) {
-                    TLRPC.Chat chat = res.chats.get(a);
+                    TLGen_Chat chat = res.chats.get(a);
                     chatsMap.put(chat.id, chat);
                 }
                 for (int a = 0; a < res.users.size(); a++) {
-                    TLRPC.User user = res.users.get(a);
+                    TLGen_User user = res.users.get(a);
                     usersMap.put(user.id, user);
                 }
                 for (int a = 0; a < res.messages.size(); a++) {
@@ -510,7 +511,7 @@ public class DialogsSearchAdapter extends RecyclerListView.SelectionAdapter {
                     waitingResponseCount--;
                     if (error == null) {
                         currentMessagesQuery = query;
-                        TLRPC.messages_Messages res = (TLRPC.messages_Messages) response;
+                        TLGen_messages_Messages res = (TLGen_messages_Messages) response;
                         MessagesStorage.getInstance(currentAccount).putUsersAndChats(res.users, res.chats, true, true);
                         MessagesController.getInstance(currentAccount).putUsers(res.users, false);
                         MessagesController.getInstance(currentAccount).putChats(res.chats, false);
@@ -602,13 +603,13 @@ public class DialogsSearchAdapter extends RecyclerListView.SelectionAdapter {
             return;
         }
 
-        final TLRPC.TL_messages_searchGlobal req = new TLRPC.TL_messages_searchGlobal();
+        final TLMethod_messages_searchGlobal req = new TLMethod_messages_searchGlobal();
         req.broadcasts_only = (currentMessagesFilter.flags & 2) != 0;
         req.groups_only = (currentMessagesFilter.flags & 4) != 0;
         req.users_only = (currentMessagesFilter.flags & 8) != 0;
         req.limit = 20;
         req.q = query;
-        req.filter = new TLRPC.TL_inputMessagesFilterEmpty();
+        req.filter = new TLGen_MessagesFilter_inputMessagesFilterEmpty();
         req.flags |= 1;
         req.folder_id = folderId;
         if (!query.equals(lastMessagesSearchString)) {
@@ -623,7 +624,7 @@ public class DialogsSearchAdapter extends RecyclerListView.SelectionAdapter {
         } else {
             req.offset_rate = 0;
             req.offset_id = 0;
-            req.offset_peer = new TLRPC.TL_inputPeerEmpty();
+            req.offset_peer = new TLGen_InputPeer_inputPeerEmpty();
         }
         lastMessagesSearchString = query;
         lastMessagesSearchFilterFlags = currentMessagesFilter.flags;
@@ -632,15 +633,15 @@ public class DialogsSearchAdapter extends RecyclerListView.SelectionAdapter {
         reqId = ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> {
             final ArrayList<MessageObject> messageObjects = new ArrayList<>();
             if (error == null) {
-                TLRPC.messages_Messages res = (TLRPC.messages_Messages) response;
-                LongSparseArray<TLRPC.Chat> chatsMap = new LongSparseArray<>();
-                LongSparseArray<TLRPC.User> usersMap = new LongSparseArray<>();
+                TLGen_messages_Messages res = (TLGen_messages_Messages) response;
+                LongSparseArray<TLGen_Chat> chatsMap = new LongSparseArray<>();
+                LongSparseArray<TLGen_User> usersMap = new LongSparseArray<>();
                 for (int a = 0; a < res.chats.size(); a++) {
-                    TLRPC.Chat chat = res.chats.get(a);
+                    TLGen_Chat chat = res.chats.get(a);
                     chatsMap.put(chat.id, chat);
                 }
                 for (int a = 0; a < res.users.size(); a++) {
-                    TLRPC.User user = res.users.get(a);
+                    TLGen_User user = res.users.get(a);
                     usersMap.put(user.id, user);
                 }
                 for (int a = 0; a < res.messages.size(); a++) {
@@ -652,7 +653,7 @@ public class DialogsSearchAdapter extends RecyclerListView.SelectionAdapter {
             }
             HashSet<Pair<Boolean, Long>> dialogIdsToGetMaxRead = new HashSet<>();
             if (error == null) {
-                TLRPC.messages_Messages res = (TLRPC.messages_Messages) response;
+                TLGen_messages_Messages res = (TLGen_messages_Messages) response;
                 for (int a = 0; a < res.messages.size(); a++) {
                     TLRPC.Message message = res.messages.get(a);
                     long dialog_id = MessageObject.getDialogId(message);
@@ -668,7 +669,7 @@ public class DialogsSearchAdapter extends RecyclerListView.SelectionAdapter {
                     waitingResponseCount--;
                     if (error == null) {
                         currentMessagesQuery = query;
-                        TLRPC.messages_Messages res = (TLRPC.messages_Messages) response;
+                        TLGen_messages_Messages res = (TLGen_messages_Messages) response;
                         MessagesStorage.getInstance(currentAccount).putUsersAndChats(res.users, res.chats, true, true);
                         MessagesController.getInstance(currentAccount).putUsers(res.users, false);
                         MessagesController.getInstance(currentAccount).putChats(res.chats, false);
@@ -791,7 +792,7 @@ public class DialogsSearchAdapter extends RecyclerListView.SelectionAdapter {
                 ArrayList<Long> usersToLoad = new ArrayList<>();
                 ArrayList<Long> chatsToLoad = new ArrayList<>();
                 ArrayList<Integer> encryptedToLoad = new ArrayList<>();
-                ArrayList<TLRPC.User> encUsers = new ArrayList<>();
+                ArrayList<TLGen_User> encUsers = new ArrayList<>();
 
                 final ArrayList<RecentSearchObject> arrayList = new ArrayList<>();
                 final LongSparseArray<RecentSearchObject> hashMap = new LongSparseArray<>();
@@ -829,7 +830,7 @@ public class DialogsSearchAdapter extends RecyclerListView.SelectionAdapter {
                 cursor.dispose();
 
 
-                ArrayList<TLRPC.User> users = new ArrayList<>();
+                ArrayList<TLGen_User> users = new ArrayList<>();
 
                 if (!encryptedToLoad.isEmpty()) {
                     ArrayList<TLRPC.EncryptedChat> encryptedChats = new ArrayList<>();
@@ -843,10 +844,10 @@ public class DialogsSearchAdapter extends RecyclerListView.SelectionAdapter {
                 }
 
                 if (!chatsToLoad.isEmpty()) {
-                    ArrayList<TLRPC.Chat> chats = new ArrayList<>();
+                    ArrayList<TLGen_Chat> chats = new ArrayList<>();
                     MessagesStorage.getInstance(currentAccount).getChatsInternal(TextUtils.join(",", chatsToLoad), chats);
                     for (int a = 0; a < chats.size(); a++) {
-                        TLRPC.Chat chat = chats.get(a);
+                        TLGen_Chat chat = chats.get(a);
                         long did = -chat.id;
                         if (chat.migrated_to != null) {
                             RecentSearchObject recentSearchObject = hashMap.get(did);
@@ -866,7 +867,7 @@ public class DialogsSearchAdapter extends RecyclerListView.SelectionAdapter {
                 if (!usersToLoad.isEmpty()) {
                     MessagesStorage.getInstance(currentAccount).getUsersInternal(usersToLoad, users);
                     for (int a = 0; a < users.size(); a++) {
-                        TLRPC.User user = users.get(a);
+                        TLGen_User user = users.get(a);
                         RecentSearchObject recentSearchObject = hashMap.get(user.id);
                         if (recentSearchObject != null) {
                             recentSearchObject.object = user;
@@ -1004,10 +1005,10 @@ public class DialogsSearchAdapter extends RecyclerListView.SelectionAdapter {
         recentSearchObjectsById = hashMap;
         for (int a = 0; a < recentSearchObjects.size(); a++) {
             RecentSearchObject recentSearchObject = recentSearchObjects.get(a);
-            if (recentSearchObject.object instanceof TLRPC.User) {
-                MessagesController.getInstance(currentAccount).putUser((TLRPC.User) recentSearchObject.object, true);
-            } else if (recentSearchObject.object instanceof TLRPC.Chat) {
-                MessagesController.getInstance(currentAccount).putChat((TLRPC.Chat) recentSearchObject.object, true);
+            if (recentSearchObject.object instanceof TLGen_User) {
+                MessagesController.getInstance(currentAccount).putUser((TLGen_User) recentSearchObject.object, true);
+            } else if (recentSearchObject.object instanceof TLGen_Chat) {
+                MessagesController.getInstance(currentAccount).putChat((TLGen_Chat) recentSearchObject.object, true);
             } else if (recentSearchObject.object instanceof TLRPC.EncryptedChat) {
                 MessagesController.getInstance(currentAccount).putEncryptedChat((TLRPC.EncryptedChat) recentSearchObject.object, true);
             }
@@ -1029,7 +1030,7 @@ public class DialogsSearchAdapter extends RecyclerListView.SelectionAdapter {
         MessagesStorage.getInstance(currentAccount).getStorageQueue().postRunnable(() -> {
             ArrayList<Object> resultArray = new ArrayList<>();
             ArrayList<CharSequence> resultArrayNames = new ArrayList<>();
-            ArrayList<TLRPC.User> encUsers = new ArrayList<>();
+            ArrayList<TLGen_User> encUsers = new ArrayList<>();
             ArrayList<ContactsController.Contact> contacts = new ArrayList<>();
 
             MessagesStorage.getInstance(currentAccount).localSearch(dialogsType, q, resultArray, resultArrayNames, encUsers, filterDialogIds, -1);
@@ -1048,11 +1049,11 @@ public class DialogsSearchAdapter extends RecyclerListView.SelectionAdapter {
     }
 
 
-    private void updateSearchResults(final ArrayList<Object> result, final ArrayList<CharSequence> names, final ArrayList<TLRPC.User> encUsers,  final ArrayList<ContactsController.Contact> contacts, final int searchId) {
+    private void updateSearchResults(final ArrayList<Object> result, final ArrayList<CharSequence> names, final ArrayList<TLGen_User> encUsers,  final ArrayList<ContactsController.Contact> contacts, final int searchId) {
         AndroidUtilities.runOnUIThread(() -> h(this, searchId, result, names, encUsers));
     }
 
-    public static void h(DialogsSearchAdapter owner, int searchId, ArrayList<Object> result, ArrayList<CharSequence> names, ArrayList<TLRPC.User> encUsers) {
+    public static void h(DialogsSearchAdapter owner, int searchId, ArrayList<Object> result, ArrayList<CharSequence> names, ArrayList<TLGen_User> encUsers) {
         owner.waitingResponseCount--;
         if (searchId != owner.lastSearchId) {
             return;
@@ -1074,12 +1075,12 @@ public class DialogsSearchAdapter extends RecyclerListView.SelectionAdapter {
         for (int a = 0; a < result.size(); a++) {
             Object obj = result.get(a);
             long dialogId = 0;
-            if (obj instanceof TLRPC.User) {
-                TLRPC.User user = (TLRPC.User) obj;
+            if (obj instanceof TLGen_User) {
+                TLGen_User user = (TLGen_User) obj;
                 MessagesController.getInstance(owner.currentAccount).putUser(user, true);
                 dialogId = user.id;
-            } else if (obj instanceof TLRPC.Chat) {
-                TLRPC.Chat chat = (TLRPC.Chat) obj;
+            } else if (obj instanceof TLGen_Chat) {
+                TLGen_Chat chat = (TLGen_Chat) obj;
                 MessagesController.getInstance(owner.currentAccount).putChat(chat, true);
                 dialogId = -chat.id;
             } else if (obj instanceof TLRPC.EncryptedChat) {
@@ -1089,13 +1090,13 @@ public class DialogsSearchAdapter extends RecyclerListView.SelectionAdapter {
                 final long finalDialogId = dialogId;
                 MessagesStorage.getInstance(owner.currentAccount).getDialogFolderId(dialogId, param -> {
                     if (param != -1) {
-                        TLRPC.Dialog newDialog = new TLRPC.TL_dialog();
+                        TLGen_Dialog newDialog = new TLGen_Dialog_dialog();
                         newDialog.id = finalDialogId;
                         if (param != 0) {
                             newDialog.folder_id = param;
                         }
-                        if (obj instanceof TLRPC.Chat) {
-                            newDialog.flags = ChatObject.isChannel((TLRPC.Chat) obj) ? 1 : 0;
+                        if (obj instanceof TLGen_Chat) {
+                            newDialog.flags = ChatObject.isChannel((TLGen_Chat) obj) ? 1 : 0;
                         }
                         MessagesController.getInstance(owner.currentAccount).dialogs_dict.put(finalDialogId, newDialog);
                         MessagesController.getInstance(owner.currentAccount).getAllDialogs().add(newDialog);
@@ -1152,11 +1153,11 @@ public class DialogsSearchAdapter extends RecyclerListView.SelectionAdapter {
         if (searchHashtagRequest >= 0) {
             ConnectionsManager.getInstance(currentAccount).cancelRequest(searchHashtagRequest, true);
         }
-        TLRPC.TL_channels_searchPosts req = new TLRPC.TL_channels_searchPosts();
+        TLMethod_channels_searchPosts req = new TLMethod_channels_searchPosts();
         req.flags |= 1;
         req.hashtag = hashtag;
         req.limit = 3;
-        req.offset_peer = new TLRPC.TL_inputPeerEmpty();
+        req.offset_peer = new TLGen_InputPeer_inputPeerEmpty();
         searchHashtagRequest = ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) ->
             AndroidUtilities.runOnUIThread(() -> opex_lambda$searchDialogs$21(searchId, res, hashtag)));
     }
@@ -1201,17 +1202,17 @@ public class DialogsSearchAdapter extends RecyclerListView.SelectionAdapter {
             if (query == null || query.length() < 4 || UserConfig.getInstance(currentAccount).isPremium() && MessagesController.getInstance(currentAccount).isSponsoredDisabled()) {
                 sponsoredQuery = null;
             } else {
-                final TLRPC.TL_contacts_getSponsoredPeers req = new TLRPC.TL_contacts_getSponsoredPeers();
+                final TLMethod_contacts_getSponsoredPeers req = new TLMethod_contacts_getSponsoredPeers();
                 req.q = sponsoredQuery = query;
                 sponsoredReqId = ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
                     sponsoredReqId = 0;
-                    if (res instanceof TLRPC.TL_contacts_sponsoredPeersEmpty) {
+                    if (res instanceof TLGen_contacts_SponsoredPeers_sponsoredPeersEmpty) {
                         if (!sponsoredPeers.isEmpty()) {
                             sponsoredPeers.clear();
                             notifyDataSetChanged();
                         }
-                    } else if (res instanceof TLRPC.TL_contacts_sponsoredPeers) {
-                        final TLRPC.TL_contacts_sponsoredPeers r = (TLRPC.TL_contacts_sponsoredPeers) res;
+                    } else if (res instanceof TLGen_contacts_SponsoredPeers_sponsoredPeers) {
+                        final TLGen_contacts_SponsoredPeers_sponsoredPeers r = (TLGen_contacts_SponsoredPeers_sponsoredPeers) res;
                         MessagesController.getInstance(currentAccount).putUsers(r.users, true);
                         MessagesController.getInstance(currentAccount).putChats(r.chats, true);
                         sponsoredPeers.addAll(r.peers);
@@ -1319,7 +1320,7 @@ public class DialogsSearchAdapter extends RecyclerListView.SelectionAdapter {
 //                if (chat == null) {
 //
 //                }
-//                TLRPC.TL_messages_search
+//                TLMethod_messages_search
 //                return;
 //            }
 
@@ -1473,13 +1474,13 @@ public class DialogsSearchAdapter extends RecyclerListView.SelectionAdapter {
             ArrayList<RecentSearchObject> recent = searchWas ? filtered2RecentSearchObjects : filteredRecentSearchObjects;
             if (i > offset && i - 1 - offset < recent.size()) {
                 TLObject object = recent.get(i - 1 - offset).object;
-                if (object instanceof TLRPC.User) {
-                    TLRPC.User user = MessagesController.getInstance(currentAccount).getUser(((TLRPC.User) object).id);
+                if (object instanceof TLGen_User) {
+                    TLGen_User user = MessagesController.getInstance(currentAccount).getUser(((TLGen_User) object).id);
                     if (user != null) {
                         object = user;
                     }
-                } else if (object instanceof TLRPC.Chat) {
-                    TLRPC.Chat chat = MessagesController.getInstance(currentAccount).getChat(((TLRPC.Chat) object).id);
+                } else if (object instanceof TLGen_Chat) {
+                    TLGen_Chat chat = MessagesController.getInstance(currentAccount).getChat(((TLGen_Chat) object).id);
                     if (chat != null) {
                         object = chat;
                     }
@@ -1753,19 +1754,19 @@ public class DialogsSearchAdapter extends RecyclerListView.SelectionAdapter {
                 ThemeBind.backgroundColor(cell, Theme.key_windowBackgroundWhite);
                 long oldDialogId = cell.getDialogId();
 
-                TLRPC.User user = null;
-                TLRPC.Chat chat = null;
+                TLGen_User user = null;
+                TLGen_Chat chat = null;
                 TLRPC.EncryptedChat encryptedChat = null;
                 CharSequence username = null;
                 CharSequence name = null;
                 boolean isRecent = false;
                 boolean isGlobal = isGlobalSearch(position);
                 String un = null;
-                ArrayList<TLRPC.TL_username> usernames = null;
+                ArrayList<TLGen_Username> usernames = null;
                 Object obj = getItem(position);
 
-                if (obj instanceof TLRPC.TL_sponsoredPeer) {
-                    final TLRPC.TL_sponsoredPeer sponsoredPeer = (TLRPC.TL_sponsoredPeer) obj;
+                if (obj instanceof TLGen_SponsoredPeer) {
+                    final TLGen_SponsoredPeer sponsoredPeer = (TLGen_SponsoredPeer) obj;
                     seenSponsoredPeer(sponsoredPeer);
                     final long dialogId = DialogObject.getPeerDialogId(sponsoredPeer.peer);
                     if (dialogId >= 0) {
@@ -1781,14 +1782,14 @@ public class DialogsSearchAdapter extends RecyclerListView.SelectionAdapter {
                             un = DialogObject.getPublicUsername(chat, currentMessagesQuery);
                         }
                     }
-                } else if (obj instanceof TLRPC.User) {
-                    user = (TLRPC.User) obj;
+                } else if (obj instanceof TLGen_User) {
+                    user = (TLGen_User) obj;
                     usernames = user.usernames;
                     un = DialogObject.getPublicUsername(user, currentMessagesQuery);
-                } else if (obj instanceof TLRPC.Chat) {
-                    chat = MessagesController.getInstance(currentAccount).getChat(((TLRPC.Chat) obj).id);
+                } else if (obj instanceof TLGen_Chat) {
+                    chat = MessagesController.getInstance(currentAccount).getChat(((TLGen_Chat) obj).id);
                     if (chat == null) {
-                        chat = (TLRPC.Chat) obj;
+                        chat = (TLGen_Chat) obj;
                     }
                     usernames = chat.usernames;
                     un = DialogObject.getPublicUsername(chat, currentMessagesQuery);
@@ -1871,7 +1872,7 @@ public class DialogsSearchAdapter extends RecyclerListView.SelectionAdapter {
                             if (query.startsWith("@"))
                                 query = query.substring(1);
                             String matchedUsername = null;
-                            for (TLRPC.TL_username u : usernames) {
+                            for (TLGen_Username u : usernames) {
                                 if (!u.active) continue;
                                 if (u.username.startsWith(query)) {
                                     matchedUsername = u.username;
@@ -1879,7 +1880,7 @@ public class DialogsSearchAdapter extends RecyclerListView.SelectionAdapter {
                                 }
                             }
                             if (matchedUsername == null) {
-                                for (TLRPC.TL_username u : usernames) {
+                                for (TLGen_Username u : usernames) {
                                     if (!u.active) continue;
                                     if (u.username.contains(query)) {
                                         matchedUsername = u.username;
@@ -1950,7 +1951,7 @@ public class DialogsSearchAdapter extends RecyclerListView.SelectionAdapter {
                 }
                 cell.allowBotOpenButton(isRecent, this::openBotApp);
                 cell.setOnSponsoredOptionsClick(this::openSponsoredOptions);
-                cell.setAd(obj instanceof TLRPC.TL_sponsoredPeer ? (TLRPC.TL_sponsoredPeer) obj : null);
+                cell.setAd(obj instanceof TLGen_SponsoredPeer ? (TLGen_SponsoredPeer) obj : null);
                 cell.setData(user != null ? user : chat, encryptedChat, name, username, true, savedMessages);
                 cell.setChecked(delegate.isSelected(cell.getDialogId()), oldDialogId == cell.getDialogId());
                 break;
@@ -2118,7 +2119,7 @@ public class DialogsSearchAdapter extends RecyclerListView.SelectionAdapter {
                                     };
                                 }
                             } else if (delegate != null && localMessagesCount > 0 && position - globalCount <= 1) {
-                                TLRPC.Chat chat = MessagesController.getInstance(currentAccount).getChat(-delegate.getSearchForumDialogId());
+                                TLGen_Chat chat = MessagesController.getInstance(currentAccount).getChat(-delegate.getSearchForumDialogId());
                                 title = LocaleController.formatString(R.string.SearchMessagesIn, (chat == null ? "null" : chat.monoforum ? ForumUtilities.getMonoForumTitle(currentAccount, chat) : chat.title));
                             } else {
                                 messagesSectionPosition = position;
@@ -2384,15 +2385,15 @@ public class DialogsSearchAdapter extends RecyclerListView.SelectionAdapter {
                 continue;
             }
             String title = null, username = null;
-            if (obj.object instanceof TLRPC.Chat) {
-                TLRPC.Chat chat = (TLRPC.Chat) obj.object;
+            if (obj.object instanceof TLGen_Chat) {
+                TLGen_Chat chat = (TLGen_Chat) obj.object;
                 title = chat.monoforum ? ForumUtilities.getMonoForumTitle(currentAccount, chat) : chat.title;
-                username = ((TLRPC.Chat) obj.object).username;
-            } else if (obj.object instanceof TLRPC.User) {
-                title = UserObject.getUserName((TLRPC.User) obj.object);
-                username = ((TLRPC.User) obj.object).username;
-            } else if (obj.object instanceof TLRPC.ChatInvite) {
-                title = ((TLRPC.ChatInvite) obj.object).title;
+                username = ((TLGen_Chat) obj.object).username;
+            } else if (obj.object instanceof TLGen_User) {
+                title = UserObject.getUserName((TLGen_User) obj.object);
+                username = ((TLGen_User) obj.object).username;
+            } else if (obj.object instanceof TLGen_ChatInvite) {
+                title = ((TLGen_ChatInvite) obj.object).title;
             }
             if (title != null && wordStartsWith(title.toLowerCase(), lowerCasedQuery) ||
                 username != null && wordStartsWith(username.toLowerCase(), lowerCasedQuery)) {
@@ -2433,11 +2434,11 @@ public class DialogsSearchAdapter extends RecyclerListView.SelectionAdapter {
 
     }
 
-    public void openBotApp(TLRPC.User bot) {
+    public void openBotApp(TLGen_User bot) {
 
     }
 
-    protected void openSponsoredOptions(ProfileSearchCell cell, TLRPC.TL_sponsoredPeer sponsoredPeer) {
+    protected void openSponsoredOptions(ProfileSearchCell cell, TLGen_SponsoredPeer sponsoredPeer) {
 
     }
 
@@ -2522,7 +2523,7 @@ public class DialogsSearchAdapter extends RecyclerListView.SelectionAdapter {
         return count;
     }
 
-    public void removeAd(TLRPC.TL_sponsoredPeer peer) {
+    public void removeAd(TLGen_SponsoredPeer peer) {
         if (sponsoredPeers.isEmpty()) return;
         int index = sponsoredPeers.indexOf(peer);
         if (index < 0) return;
@@ -2557,7 +2558,7 @@ public class DialogsSearchAdapter extends RecyclerListView.SelectionAdapter {
         }
     }
 
-    public void seenSponsoredPeer(TLRPC.TL_sponsoredPeer sponsoredPeer) {
+    public void seenSponsoredPeer(TLGen_SponsoredPeer sponsoredPeer) {
         if (sponsoredPeer == null) return;
         boolean sent = false;
         for (byte[] r : seenSponsoredPeers) {
@@ -2569,14 +2570,14 @@ public class DialogsSearchAdapter extends RecyclerListView.SelectionAdapter {
         if (sent) return;
 
         seenSponsoredPeers.add(sponsoredPeer.random_id);
-        TLRPC.TL_messages_viewSponsoredMessage req = new TLRPC.TL_messages_viewSponsoredMessage();
+        TLMethod_messages_viewSponsoredMessage req = new TLMethod_messages_viewSponsoredMessage();
         req.random_id = sponsoredPeer.random_id;
         ConnectionsManager.getInstance(currentAccount).sendRequest(req, null);
     }
 
-    public void clickedSponsoredPeer(TLRPC.TL_sponsoredPeer sponsoredPeer) {
+    public void clickedSponsoredPeer(TLGen_SponsoredPeer sponsoredPeer) {
         if (sponsoredPeer == null) return;
-        TLRPC.TL_messages_clickSponsoredMessage req = new TLRPC.TL_messages_clickSponsoredMessage();
+        TLMethod_messages_clickSponsoredMessage req = new TLMethod_messages_clickSponsoredMessage();
         req.random_id = sponsoredPeer.random_id;
         ConnectionsManager.getInstance(currentAccount).sendRequest(req, null);
     }
@@ -2664,9 +2665,9 @@ public static void a(int p0) {
 
 
         public /* synthetic */ void opex_lambda$searchDialogs$21(int i, TLObject tLObject, String str) {
-        if (i == this.lastSearchId && (tLObject instanceof TLRPC.messages_Messages)) {
-            TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
-            this.publicPostsTotalCount = messages_messages instanceof TLRPC.TL_messages_messages ? ((TLRPC.TL_messages_messages) messages_messages).messages.size() : messages_messages instanceof TLRPC.TL_messages_messagesSlice ? ((TLRPC.TL_messages_messagesSlice) messages_messages).count : 0;
+        if (i == this.lastSearchId && (tLObject instanceof TLGen_messages_Messages)) {
+            TLGen_messages_Messages messages_messages = (TLGen_messages_Messages) tLObject;
+            this.publicPostsTotalCount = messages_messages instanceof TLGen_messages_Messages_messages ? ((TLGen_messages_Messages_messages) messages_messages).messages.size() : messages_messages instanceof TLGen_messages_Messages_messagesSlice ? ((TLGen_messages_Messages_messagesSlice) messages_messages).count : 0;
             this.publicPostsLastRate = messages_messages.next_rate;
             this.publicPostsHashtag = str;
             MessagesController.getInstance(this.currentAccount).putUsers(messages_messages.users, false);
@@ -2737,7 +2738,7 @@ public static void n(org.telegram.ui.Adapters.DialogsSearchAdapter p0, android.v
 
     public /* synthetic */ void opex_lambda$searchDialogs$17(TLObject tLObject) {
         this.sponsoredReqId = 0;
-        if (tLObject instanceof TLRPC.TL_contacts_sponsoredPeersEmpty) {
+        if (tLObject instanceof TLGen_contacts_SponsoredPeers_sponsoredPeersEmpty) {
             if (this.sponsoredPeers.isEmpty()) {
                 return;
             }
@@ -2745,8 +2746,8 @@ public static void n(org.telegram.ui.Adapters.DialogsSearchAdapter p0, android.v
             notifyDataSetChanged();
             return;
         }
-        if (tLObject instanceof TLRPC.TL_contacts_sponsoredPeers) {
-            TLRPC.TL_contacts_sponsoredPeers tL_contacts_sponsoredPeers = (TLRPC.TL_contacts_sponsoredPeers) tLObject;
+        if (tLObject instanceof TLGen_contacts_SponsoredPeers_sponsoredPeers) {
+            TLGen_contacts_SponsoredPeers_sponsoredPeers tL_contacts_sponsoredPeers = (TLGen_contacts_SponsoredPeers_sponsoredPeers) tLObject;
             MessagesController.getInstance(this.currentAccount).putUsers(tL_contacts_sponsoredPeers.users, true);
             MessagesController.getInstance(this.currentAccount).putChats(tL_contacts_sponsoredPeers.chats, true);
             this.sponsoredPeers.addAll(tL_contacts_sponsoredPeers.peers);
@@ -2764,7 +2765,7 @@ public static void n(org.telegram.ui.Adapters.DialogsSearchAdapter p0, android.v
     }
 
 
-public static void p(org.telegram.ui.Adapters.DialogsSearchAdapter p0, int p1, int p2, org.telegram.tgnet.TLRPC.TL_error p3, java.lang.String p4, org.telegram.tgnet.TLObject p5, org.telegram.tgnet.TLRPC.TL_messages_search p6, java.util.ArrayList p7) {
+public static void p(org.telegram.ui.Adapters.DialogsSearchAdapter p0, int p1, int p2, org.telegram.tgnet.TLRPC.TL_error p3, java.lang.String p4, org.telegram.tgnet.TLObject p5, TLMethod_messages_search p6, java.util.ArrayList p7) {
         p0.opex_lambda$searchForumMessagesInternal$0(p1, p2, p3, p4, p5, p6, p7);
     }
 
@@ -2774,12 +2775,12 @@ public static void K(org.telegram.ui.Adapters.DialogsSearchAdapter p0, int p1) {
     }
 
 
-    public /* synthetic */ void opex_lambda$searchForumMessagesInternal$0(int i, int i2, TLRPC.TL_error tL_error, String str, TLObject tLObject, TLRPC.TL_messages_search tL_messages_search, ArrayList arrayList) {
+    public /* synthetic */ void opex_lambda$searchForumMessagesInternal$0(int i, int i2, TLRPC.TL_error tL_error, String str, TLObject tLObject, TLMethod_messages_search tL_messages_search, ArrayList arrayList) {
         if (i == this.lastForumReqId && (i2 <= 0 || i2 == this.lastSearchId)) {
             this.waitingResponseCount--;
             if (tL_error == null) {
                 this.currentMessagesQuery = str;
-                TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
+                TLGen_messages_Messages messages_messages = (TLGen_messages_Messages) tLObject;
                 MessagesStorage.getInstance(this.currentAccount).putUsersAndChats(messages_messages.users, messages_messages.chats, true, true);
                 MessagesController.getInstance(this.currentAccount).putUsers(messages_messages.users, false);
                 MessagesController.getInstance(this.currentAccount).putChats(messages_messages.chats, false);
@@ -2823,18 +2824,18 @@ public static void K(org.telegram.ui.Adapters.DialogsSearchAdapter p0, int p1) {
     }
 
 
-public static void k(org.telegram.ui.Adapters.DialogsSearchAdapter p0, int p1, int p2, org.telegram.tgnet.TLRPC.TL_error p3, java.lang.String p4, org.telegram.tgnet.TLObject p5, org.telegram.tgnet.TLRPC.TL_messages_searchGlobal p6, java.util.ArrayList p7) {
+public static void k(org.telegram.ui.Adapters.DialogsSearchAdapter p0, int p1, int p2, org.telegram.tgnet.TLRPC.TL_error p3, java.lang.String p4, org.telegram.tgnet.TLObject p5, TLMethod_messages_searchGlobal p6, java.util.ArrayList p7) {
         p0.opex_lambda$searchMessagesInternal$2(p1, p2, p3, p4, p5, p6, p7);
     }
 
 
-    public /* synthetic */ void opex_lambda$searchMessagesInternal$2(int i, int i2, TLRPC.TL_error tL_error, String str, TLObject tLObject, TLRPC.TL_messages_searchGlobal tL_messages_searchGlobal, ArrayList arrayList) {
+    public /* synthetic */ void opex_lambda$searchMessagesInternal$2(int i, int i2, TLRPC.TL_error tL_error, String str, TLObject tLObject, TLMethod_messages_searchGlobal tL_messages_searchGlobal, ArrayList arrayList) {
         int i3;
         if (i == this.lastReqId && (i2 <= 0 || i2 == this.lastSearchId)) {
             this.waitingResponseCount--;
             if (tL_error == null) {
                 this.currentMessagesQuery = str;
-                TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
+                TLGen_messages_Messages messages_messages = (TLGen_messages_Messages) tLObject;
                 MessagesStorage.getInstance(this.currentAccount).putUsersAndChats(messages_messages.users, messages_messages.chats, true, true);
                 MessagesController.getInstance(this.currentAccount).putUsers(messages_messages.users, false);
                 MessagesController.getInstance(this.currentAccount).putChats(messages_messages.chats, false);
@@ -2972,7 +2973,7 @@ public static void z(org.telegram.ui.Adapters.DialogsSearchAdapter p0, long p1) 
                 }
             }
             queryFinalized.dispose();
-            ArrayList<TLRPC.User> arrayList5 = new ArrayList<>();
+            ArrayList<TLGen_User> arrayList5 = new ArrayList<>();
             if (!arrayList3.isEmpty()) {
                 ArrayList<TLRPC.EncryptedChat> arrayList6 = new ArrayList<>();
                 MessagesStorage.getInstance(i).getEncryptedChatsInternal(TextUtils.join(",", arrayList3), arrayList6, arrayList);
@@ -2984,10 +2985,10 @@ public static void z(org.telegram.ui.Adapters.DialogsSearchAdapter p0, long p1) 
                 }
             }
             if (!arrayList2.isEmpty()) {
-                ArrayList<TLRPC.Chat> arrayList7 = new ArrayList<>();
+                ArrayList<TLGen_Chat> arrayList7 = new ArrayList<>();
                 MessagesStorage.getInstance(i).getChatsInternal(TextUtils.join(",", arrayList2), arrayList7);
                 for (int i4 = 0; i4 < arrayList7.size(); i4++) {
-                    TLRPC.Chat chat = arrayList7.get(i4);
+                    TLGen_Chat chat = arrayList7.get(i4);
                     long j2 = -chat.id;
                     if (chat.migrated_to != null) {
                         RecentSearchObject recentSearchObject4 = (RecentSearchObject) m33Var.f(j2);
@@ -3006,7 +3007,7 @@ public static void z(org.telegram.ui.Adapters.DialogsSearchAdapter p0, long p1) 
             if (!arrayList.isEmpty()) {
                 MessagesStorage.getInstance(i).getUsersInternal(arrayList, arrayList5);
                 for (int i5 = 0; i5 < arrayList5.size(); i5++) {
-                    TLRPC.User user = arrayList5.get(i5);
+                    TLGen_User user = arrayList5.get(i5);
                     RecentSearchObject recentSearchObject6 = (RecentSearchObject) m33Var.f(user.id);
                     if (recentSearchObject6 != null) {
                         recentSearchObject6.object = user;

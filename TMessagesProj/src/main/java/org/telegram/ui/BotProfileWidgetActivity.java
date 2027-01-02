@@ -819,7 +819,7 @@ public class BotProfileWidgetActivity extends BaseFragment implements Notificati
         setProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
     }
 
-    public static /* synthetic */ void e(BotProfileWidgetActivity owner, TLRPC.User user, boolean param) {
+    public static /* synthetic */ void e(BotProfileWidgetActivity owner, TLGen_User user, boolean param) {
         owner.removePreviousChat();
         owner.finishFragment();
         owner.getNotificationCenter().postNotificationName(NotificationCenter.needDeleteDialog, owner.userId, user, null, param);

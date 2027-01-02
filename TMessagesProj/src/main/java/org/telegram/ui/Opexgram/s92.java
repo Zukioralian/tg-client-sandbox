@@ -2,7 +2,7 @@ package org.telegram.ui.Opexgram;
 
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.tlgen.*;
 import org.telegram.ui.Wallet.GramWallet;
 
 /* loaded from: classes4.dex */
@@ -27,7 +27,7 @@ public final /* synthetic */ class s92 implements Utilities.Callback2 {
                 gramWallet.opex_lambda$enableBackup$27(callback, (GramWallet.SecretPhrase) obj, (String) obj2);
                 break;
             default:
-                gramWallet.opex_lambda$enableBackup$24(callback, (TL_wallet.WalletState) obj, (TLRPC.TL_error) obj2);
+                gramWallet.opex_lambda$enableBackup$24(callback, (TLGen_WalletState) obj, (TLRPC.TL_error) obj2);
                 break;
         }
     }

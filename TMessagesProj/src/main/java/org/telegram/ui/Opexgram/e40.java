@@ -1,5 +1,4 @@
 package org.telegram.ui.Opexgram;
-import org.telegram.tgnet.tl.TL_iv;
 import android.text.SpannableStringBuilder;
 import java.util.Comparator;
 import java.util.IdentityHashMap;
@@ -7,8 +6,7 @@ import java.util.List;
 import org.telegram.messenger.MessageObject;
 import org.telegram.messenger.broadcast.BroadcastController;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv.pageTableCell;
-import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.tlgen.*;
 import org.telegram.ui.Cells.TextSelectionHelper;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 import org.telegram.ui.Components.UItem;
@@ -70,10 +68,10 @@ public final /* synthetic */ class e40 implements Comparator {
             case 10:
                 return StickersActivity.i((StickersActivity) obj3, (TLRPC.TL_messages_stickerSet) obj, (TLRPC.TL_messages_stickerSet) obj2);
             case 11:
-                opex_lambda$new$23 = ((StoriesController) obj3).opex_lambda$new$23((TL_stories.PeerStories) obj, (TL_stories.PeerStories) obj2);
+                opex_lambda$new$23 = ((StoriesController) obj3).opex_lambda$new$23((TLGen_PeerStories) obj, (TLGen_PeerStories) obj2);
                 return opex_lambda$new$23;
             case 12:
-                opex_lambda$mergeCells$0 = ((TableModel) obj3).opex_lambda$mergeCells$0((TL_iv.pageTableCell) obj, (TL_iv.pageTableCell) obj2);
+                opex_lambda$mergeCells$0 = ((TableModel) obj3).opex_lambda$mergeCells$0((TLGen_PageTableCell) obj, (TLGen_PageTableCell) obj2);
                 return opex_lambda$mergeCells$0;
             default:
                 return TextSelectionHelper.ArticleTextSelectionHelper.J((SpannableStringBuilder) obj3, (TextSelectionHelper.ReplaceCopyTextSpannable) obj, (TextSelectionHelper.ReplaceCopyTextSpannable) obj2);

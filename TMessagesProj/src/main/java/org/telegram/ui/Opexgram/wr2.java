@@ -16,8 +16,7 @@ import org.telegram.messenger.MessagesStorage;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tgnet.tl.TL_update;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.Components.LinkSpanDrawable;
@@ -65,7 +64,7 @@ public final /* synthetic */ class wr2 implements Runnable {
                 ((LaunchActivity) obj3).opex_lambda$didReceivedNotification$166((Theme.ThemeInfo) obj, (File) obj2);
                 break;
             case 5:
-                ((LaunchActivity) obj3).opex_lambda$processAttachedMenuBotFromShortcut$127((TLRPC.User) obj, (Utilities.Callback) obj2);
+                ((LaunchActivity) obj3).opex_lambda$processAttachedMenuBotFromShortcut$127((TLGen_User) obj, (Utilities.Callback) obj2);
                 break;
             case 6:
                 ((LinkManager) obj3).opex_lambda$handleSettings$10((TLObject) obj2, (String) obj);
@@ -91,10 +90,10 @@ public final /* synthetic */ class wr2 implements Runnable {
                 ((LocationController) obj3).opex_lambda$addSharingLocation$11((LocationController.SharingLocationInfo) obj, (LocationController.SharingLocationInfo) obj2);
                 break;
             case 14:
-                ((LoginActivity) obj3).opex_lambda$open$22((String) obj, (TLRPC.auth_SentCode) obj2);
+                ((LoginActivity) obj3).opex_lambda$open$22((String) obj, (TLGen_auth_SentCode) obj2);
                 break;
             case 15:
-                ((LoginActivity) obj3).opex_lambda$resendCodeFromSafetyNet$18((Bundle) obj, (TLRPC.auth_SentCode) obj2);
+                ((LoginActivity) obj3).opex_lambda$resendCodeFromSafetyNet$18((Bundle) obj, (TLGen_auth_SentCode) obj2);
                 break;
             case 16:
                 ((LoginActivity.LoginActivityEmailCodeView) obj3).opex_lambda$onNextPressed$18((TLObject) obj2, (Bundle) obj);
@@ -103,7 +102,7 @@ public final /* synthetic */ class wr2 implements Runnable {
                 ((LoginActivity.LoginActivityRegisterView) obj3).opex_lambda$didUploadPhoto$13((TLRPC.PhotoSize) obj, (TLRPC.PhotoSize) obj2);
                 break;
             case Maneuver.TYPE_ON_RAMP_SHARP_RIGHT /* 18 */:
-                ((LoginActivity.LoginActivitySmsView) obj3).opex_lambda$onNextPressed$28((TLRPC.TL_error) obj, (TL_account.confirmPhone) obj2);
+                ((LoginActivity.LoginActivitySmsView) obj3).opex_lambda$onNextPressed$28((TLRPC.TL_error) obj, (TLMethod_account_confirmPhone) obj2);
                 break;
             case Maneuver.TYPE_ON_RAMP_U_TURN_LEFT /* 19 */:
                 ((LoginActivity.LoginActivitySmsView) obj3).opex_lambda$onNextPressed$24((TLRPC.TL_error) obj, (TLObject) obj2);
@@ -115,13 +114,13 @@ public final /* synthetic */ class wr2 implements Runnable {
                 ((LoginActivity.LoginPayView) obj3).opex_lambda$poll$31((TLObject) obj2, (TLRPC.TL_error) obj);
                 break;
             case 22:
-                ((LoginActivity.LoginPayView) obj3).opex_lambda$setParams$19((TLRPC.TL_inputStorePaymentAuthCode) obj, (TL_update.TL_updateSentPhoneCode) obj2);
+                ((LoginActivity.LoginPayView) obj3).opex_lambda$setParams$19((TLGen_InputStorePaymentPurpose_inputStorePaymentAuthCode) obj, (TLGen_Update_updateSentPhoneCode) obj2);
                 break;
             case 23:
                 ((LoginActivity.PhoneView) obj3).opex_lambda$new$13((TLObject) obj2, (HashMap) obj);
                 break;
             case Maneuver.TYPE_OFF_RAMP_NORMAL_RIGHT /* 24 */:
-                ((ManageLinksActivity) obj3).opex_lambda$deleteLink$13((TLRPC.TL_error) obj, (TLRPC.TL_chatInviteExported) obj2);
+                ((ManageLinksActivity) obj3).opex_lambda$deleteLink$13((TLRPC.TL_error) obj, (TLGen_ExportedChatInvite_chatInviteExported) obj2);
                 break;
             case Maneuver.TYPE_FORK_LEFT /* 25 */:
                 MediaDataController.z((MediaDataController) obj3, (String) obj, (TLRPC.TL_messages_stickerSet) obj2);

@@ -60,6 +60,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.ActionBar;
 import org.telegram.ui.ActionBar.ActionBarMenuItem;
 import org.telegram.ui.ActionBar.ActionBarMenuSubItem;
@@ -537,7 +538,7 @@ public class ResaleGiftsFragment extends BaseFragment implements FactorAnimator.
             });
 
             final String[] query = new String[] { "" };
-            final ArrayList<TL_stars.starGiftAttributeModel> attributes = new ArrayList<>(list.modelAttributes);
+            final ArrayList<TLGen_StarGiftAttribute_starGiftAttributeModel> attributes = new ArrayList<>(list.modelAttributes);
             Collections.sort(attributes, (a, b) -> {
                 final Integer aCount = list.modelAttributesCounter.get(a.document.id);
                 final Integer bCount = list.modelAttributesCounter.get(b.document.id);
@@ -550,7 +551,7 @@ public class ResaleGiftsFragment extends BaseFragment implements FactorAnimator.
             final UniversalRecyclerView listView = new UniversalRecyclerView(this, (items, adapter) -> {
                 final String q = query[0].toLowerCase(), tq = AndroidUtilities.translitSafe(q);
                 final boolean allSelected = list.notSelectedModelAttributes.isEmpty();
-                for (TL_stars.starGiftAttributeModel attr : attributes) {
+                for (TLGen_StarGiftAttribute_starGiftAttributeModel attr : attributes) {
                     final boolean checked = !list.notSelectedModelAttributes.contains(attr.document.id);
                     if (TextUtils.isEmpty(q) || attr.name.toLowerCase().startsWith(q) || attr.name.toLowerCase().startsWith(tq) || attr.name.toLowerCase().contains(" " + q) || attr.name.toLowerCase().contains(" " + tq)) {
                         final Integer counter = list.modelAttributesCounter.get(attr.document.id);
@@ -561,12 +562,12 @@ public class ResaleGiftsFragment extends BaseFragment implements FactorAnimator.
                     items.add(EmptyView.Factory.asEmptyView(getString(R.string.Gift2ResaleFiltersModelEmpty)));
                 }
             }, (item, view, position, x, y) -> {
-                final TL_stars.starGiftAttributeModel pattern = (TL_stars.starGiftAttributeModel) item.object;
+                final TLGen_StarGiftAttribute_starGiftAttributeModel pattern = (TLGen_StarGiftAttribute_starGiftAttributeModel) item.object;
                 final long document_id = pattern.document.id;
                 final boolean checked = !list.notSelectedModelAttributes.contains(document_id);
                 if (checked) {
                     if (list.notSelectedModelAttributes.isEmpty()) {
-                        for (TL_stars.starGiftAttributeModel attr1 : list.modelAttributes) {
+                        for (TLGen_StarGiftAttribute_starGiftAttributeModel attr1 : list.modelAttributes) {
                             if (attr1.document.id != document_id) {
                                 list.notSelectedModelAttributes.add(attr1.document.id);
                             }
@@ -656,7 +657,7 @@ public class ResaleGiftsFragment extends BaseFragment implements FactorAnimator.
             });
 
             final String[] query = new String[] { "" };
-            final ArrayList<TL_stars.starGiftAttributeBackdrop> attributes = new ArrayList<>(list.backdropAttributes);
+            final ArrayList<TLGen_StarGiftAttribute_starGiftAttributeBackdrop> attributes = new ArrayList<>(list.backdropAttributes);
             Collections.sort(attributes, (a, b) -> {
                 final Integer aCount = list.backdropAttributesCounter.get(a.backdrop_id);
                 final Integer bCount = list.backdropAttributesCounter.get(b.backdrop_id);
@@ -669,7 +670,7 @@ public class ResaleGiftsFragment extends BaseFragment implements FactorAnimator.
             final UniversalRecyclerView listView = new UniversalRecyclerView(this, (items, adapter) -> {
                 final String q = query[0].toLowerCase(), tq = AndroidUtilities.translitSafe(q);
                 final boolean allSelected = list.notSelectedBackdropAttributes.isEmpty();
-                for (TL_stars.starGiftAttributeBackdrop attr : attributes) {
+                for (TLGen_StarGiftAttribute_starGiftAttributeBackdrop attr : attributes) {
                     final boolean checked = !list.notSelectedBackdropAttributes.contains(attr.backdrop_id);
                     if (TextUtils.isEmpty(q) || attr.name.toLowerCase().startsWith(q) || attr.name.toLowerCase().startsWith(tq) || attr.name.toLowerCase().contains(" " + q) || attr.name.toLowerCase().contains(" " + tq)) {
                         final Integer counter = list.backdropAttributesCounter.get(attr.backdrop_id);
@@ -680,12 +681,12 @@ public class ResaleGiftsFragment extends BaseFragment implements FactorAnimator.
                     items.add(EmptyView.Factory.asEmptyView(getString(R.string.Gift2ResaleFiltersBackdropEmpty)));
                 }
             }, (item, view, position, x, y) -> {
-                final TL_stars.starGiftAttributeBackdrop backdrop = (TL_stars.starGiftAttributeBackdrop) item.object;
+                final TLGen_StarGiftAttribute_starGiftAttributeBackdrop backdrop = (TLGen_StarGiftAttribute_starGiftAttributeBackdrop) item.object;
                 final int backdrop_id = backdrop.backdrop_id;
                 final boolean checked = !list.notSelectedBackdropAttributes.contains(backdrop_id);
                 if (checked) {
                     if (list.notSelectedBackdropAttributes.isEmpty()) {
-                        for (TL_stars.starGiftAttributeBackdrop attr1 : list.backdropAttributes) {
+                        for (TLGen_StarGiftAttribute_starGiftAttributeBackdrop attr1 : list.backdropAttributes) {
                             if (attr1.backdrop_id != backdrop_id) {
                                 list.notSelectedBackdropAttributes.add(attr1.backdrop_id);
                             }
@@ -775,7 +776,7 @@ public class ResaleGiftsFragment extends BaseFragment implements FactorAnimator.
             });
 
             final String[] query = new String[] { "" };
-            final ArrayList<TL_stars.starGiftAttributePattern> attributes = new ArrayList<>(list.patternAttributes);
+            final ArrayList<TLGen_StarGiftAttribute_starGiftAttributePattern> attributes = new ArrayList<>(list.patternAttributes);
             Collections.sort(attributes, (a, b) -> {
                 final Integer aCount = list.patternAttributesCounter.get(a.document.id);
                 final Integer bCount = list.patternAttributesCounter.get(b.document.id);
@@ -788,7 +789,7 @@ public class ResaleGiftsFragment extends BaseFragment implements FactorAnimator.
             final UniversalRecyclerView listView = new UniversalRecyclerView(this, (items, adapter) -> {
                 final String q = query[0].toLowerCase(), tq = AndroidUtilities.translitSafe(q);
                 final boolean allSelected = list.notSelectedPatternAttributes.isEmpty();
-                for (TL_stars.starGiftAttributePattern attr : attributes) {
+                for (TLGen_StarGiftAttribute_starGiftAttributePattern attr : attributes) {
                     final boolean checked = !list.notSelectedPatternAttributes.contains(attr.document.id);
                     if (TextUtils.isEmpty(q) || attr.name.toLowerCase().startsWith(q) || attr.name.toLowerCase().startsWith(tq) || attr.name.toLowerCase().contains(" " + q) || attr.name.toLowerCase().contains(" " + tq)) {
                         final Integer counter = list.patternAttributesCounter.get(attr.document.id);
@@ -799,12 +800,12 @@ public class ResaleGiftsFragment extends BaseFragment implements FactorAnimator.
                     items.add(EmptyView.Factory.asEmptyView(getString(R.string.Gift2ResaleFiltersSymbolEmpty)));
                 }
             }, (item, view, position, x, y) -> {
-                final TL_stars.starGiftAttributePattern pattern = (TL_stars.starGiftAttributePattern) item.object;
+                final TLGen_StarGiftAttribute_starGiftAttributePattern pattern = (TLGen_StarGiftAttribute_starGiftAttributePattern) item.object;
                 final long document_id = pattern.document.id;
                 final boolean checked = !list.notSelectedPatternAttributes.contains(document_id);
                 if (checked) {
                     if (list.notSelectedPatternAttributes.isEmpty()) {
-                        for (TL_stars.starGiftAttributePattern attr1 : list.patternAttributes) {
+                        for (TLGen_StarGiftAttribute_starGiftAttributePattern attr1 : list.patternAttributes) {
                             if (attr1.document.id != document_id) {
                                 list.notSelectedPatternAttributes.add(attr1.document.id);
                             }
@@ -1485,9 +1486,9 @@ public class ResaleGiftsFragment extends BaseFragment implements FactorAnimator.
                     backdropAttributes.clear();
                     patternAttributes.clear();
 
-                    modelAttributes.addAll(findAttributes(r.attributes, TL_stars.starGiftAttributeModel.class));
-                    backdropAttributes.addAll(findAttributes(r.attributes, TL_stars.starGiftAttributeBackdrop.class));
-                    patternAttributes.addAll(findAttributes(r.attributes, TL_stars.starGiftAttributePattern.class));
+                    modelAttributes.addAll(findAttributes(r.attributes, TLGen_StarGiftAttribute_starGiftAttributeModel.class));
+                    backdropAttributes.addAll(findAttributes(r.attributes, TLGen_StarGiftAttribute_starGiftAttributeBackdrop.class));
+                    patternAttributes.addAll(findAttributes(r.attributes, TLGen_StarGiftAttribute_starGiftAttributePattern.class));
                     attributes_hash = r.attributes_hash;
                 }
                 // a first page replaces the counters even when empty: an explicitly picked source that is off
@@ -1496,12 +1497,12 @@ public class ResaleGiftsFragment extends BaseFragment implements FactorAnimator.
                     backdropAttributesCounter.clear();
                     patternAttributesCounter.clear();
                     modelAttributesCounter.clear();
-                    for (final TL_stars.starGiftAttributeCounter counter : r.counters) {
-                        if (counter.attribute instanceof TL_stars.starGiftAttributeIdBackdrop) {
+                    for (final TLGen_StarGiftAttributeCounter counter : r.counters) {
+                        if (counter.attribute instanceof TLGen_StarGiftAttributeId_starGiftAttributeIdBackdrop) {
                             backdropAttributesCounter.put(counter.attribute.backdrop_id, counter.count);
-                        } else if (counter.attribute instanceof TL_stars.starGiftAttributeIdPattern) {
+                        } else if (counter.attribute instanceof TLGen_StarGiftAttributeId_starGiftAttributeIdPattern) {
                             patternAttributesCounter.put(counter.attribute.document_id, counter.count);
-                        } else if (counter.attribute instanceof TL_stars.starGiftAttributeIdModel) {
+                        } else if (counter.attribute instanceof TLGen_StarGiftAttributeId_starGiftAttributeIdModel) {
                             modelAttributesCounter.put(counter.attribute.document_id, counter.count);
                         }
                     }
@@ -1533,9 +1534,9 @@ public class ResaleGiftsFragment extends BaseFragment implements FactorAnimator.
         public final ArrayList<TL_stars.TL_starGiftUnique> gifts = new ArrayList<>();
         private int totalCount;
 
-        public final ArrayList<TL_stars.starGiftAttributeModel> modelAttributes = new ArrayList<>();
-        public final ArrayList<TL_stars.starGiftAttributeBackdrop> backdropAttributes = new ArrayList<>();
-        public final ArrayList<TL_stars.starGiftAttributePattern> patternAttributes = new ArrayList<>();
+        public final ArrayList<TLGen_StarGiftAttribute_starGiftAttributeModel> modelAttributes = new ArrayList<>();
+        public final ArrayList<TLGen_StarGiftAttribute_starGiftAttributeBackdrop> backdropAttributes = new ArrayList<>();
+        public final ArrayList<TLGen_StarGiftAttribute_starGiftAttributePattern> patternAttributes = new ArrayList<>();
         private long attributes_hash;
 
         public final HashSet<Long> notSelectedModelAttributes       = new HashSet<>();
@@ -1843,8 +1844,8 @@ public class ResaleGiftsFragment extends BaseFragment implements FactorAnimator.
             AndroidUtilities.runOnUIThread(() -> owner.onResaleGiftsLoaded(res, offset));
         }
 
-        private TL_stars.getResaleStarGifts buildRequest(String offset) {
-            final TL_stars.getResaleStarGifts req = new TL_stars.getResaleStarGifts();
+        private TLMethod_payments_getResaleStarGifts buildRequest(String offset) {
+            final TLMethod_payments_getResaleStarGifts req = new TLMethod_payments_getResaleStarGifts();
             req.gift_id = giftIds.get(0);
             req.offset = offset;
             req.limit = 15;
@@ -1872,8 +1873,8 @@ public class ResaleGiftsFragment extends BaseFragment implements FactorAnimator.
             return req;
         }
 
-        private TL_stars.getResaleStarGiftsMerged buildMergedRequest(String offset) {
-            final TL_stars.getResaleStarGiftsMerged req = new TL_stars.getResaleStarGiftsMerged();
+        private TLMethod_payments_getResaleStarGiftsMerged buildMergedRequest(String offset) {
+            final TLMethod_payments_getResaleStarGiftsMerged req = new TLMethod_payments_getResaleStarGiftsMerged();
             req.gift_ids.addAll(giftIds);
             req.query = query;
             req.offset = offset;
@@ -1895,29 +1896,29 @@ public class ResaleGiftsFragment extends BaseFragment implements FactorAnimator.
         }
 
         /** The picked values of each filter that isn't left at "all". */
-        private void fillPickedAttributes(ArrayList<TL_stars.StarGiftAttributeId> out, boolean models) {
+        private void fillPickedAttributes(ArrayList<TLGen_StarGiftAttributeId> out, boolean models) {
             if (models && !notSelectedModelAttributes.isEmpty()) {
-                for (TL_stars.starGiftAttributeModel attr : modelAttributes) {
+                for (TLGen_StarGiftAttribute_starGiftAttributeModel attr : modelAttributes) {
                     if (!notSelectedModelAttributes.contains(attr.document.id)) {
-                        final TL_stars.starGiftAttributeIdModel attrId = new TL_stars.starGiftAttributeIdModel();
+                        final TLGen_StarGiftAttributeId_starGiftAttributeIdModel attrId = new TLGen_StarGiftAttributeId_starGiftAttributeIdModel();
                         attrId.document_id = attr.document.id;
                         out.add(attrId);
                     }
                 }
             }
             if (!notSelectedBackdropAttributes.isEmpty()) {
-                for (TL_stars.starGiftAttributeBackdrop attr : backdropAttributes) {
+                for (TLGen_StarGiftAttribute_starGiftAttributeBackdrop attr : backdropAttributes) {
                     if (!notSelectedBackdropAttributes.contains(attr.backdrop_id)) {
-                        final TL_stars.starGiftAttributeIdBackdrop attrId = new TL_stars.starGiftAttributeIdBackdrop();
+                        final TLGen_StarGiftAttributeId_starGiftAttributeIdBackdrop attrId = new TLGen_StarGiftAttributeId_starGiftAttributeIdBackdrop();
                         attrId.backdrop_id = attr.backdrop_id;
                         out.add(attrId);
                     }
                 }
             }
             if (!notSelectedPatternAttributes.isEmpty()) {
-                for (TL_stars.starGiftAttributePattern attr : patternAttributes) {
+                for (TLGen_StarGiftAttribute_starGiftAttributePattern attr : patternAttributes) {
                     if (!notSelectedPatternAttributes.contains(attr.document.id)) {
-                        final TL_stars.starGiftAttributeIdPattern attrId = new TL_stars.starGiftAttributeIdPattern();
+                        final TLGen_StarGiftAttributeId_starGiftAttributeIdPattern attrId = new TLGen_StarGiftAttributeId_starGiftAttributeIdPattern();
                         attrId.document_id = attr.document.id;
                         out.add(attrId);
                     }
@@ -2370,7 +2371,7 @@ public class ResaleGiftsFragment extends BaseFragment implements FactorAnimator.
 
         private long emojiDrawableId;
         private AnimatedEmojiDrawable emojiDrawable;
-        public void set(TL_stars.starGiftAttributeModel pattern, int counter, String query, boolean checked) {
+        public void set(TLGen_StarGiftAttribute_starGiftAttributeModel pattern, int counter, String query, boolean checked) {
             if (emojiDrawable == null || emojiDrawableId != pattern.document.id) {
                 emojiDrawableId = pattern.document.id;
                 if (emojiDrawable != null) {
@@ -2429,10 +2430,10 @@ public class ResaleGiftsFragment extends BaseFragment implements FactorAnimator.
 
             @Override
             public void bindView(View view, UItem item, boolean divider, UniversalAdapter adapter, UniversalRecyclerView listView) {
-                ((ModelItem) view).set((TL_stars.starGiftAttributeModel) item.object, item.intValue, (String) item.text, item.checked);
+                ((ModelItem) view).set((TLGen_StarGiftAttribute_starGiftAttributeModel) item.object, item.intValue, (String) item.text, item.checked);
             }
 
-            public static UItem asModel(TL_stars.starGiftAttributeModel model, int counter, String query) {
+            public static UItem asModel(TLGen_StarGiftAttribute_starGiftAttributeModel model, int counter, String query) {
                 UItem item = UItem.ofFactory(Factory.class);
                 item.object = model;
                 item.text = query;
@@ -2578,7 +2579,7 @@ public class ResaleGiftsFragment extends BaseFragment implements FactorAnimator.
 
         private long emojiDrawableId;
         private AnimatedEmojiDrawable emojiDrawable;
-        public void set(TL_stars.starGiftAttributePattern pattern, int counter, String query, boolean checked) {
+        public void set(TLGen_StarGiftAttribute_starGiftAttributePattern pattern, int counter, String query, boolean checked) {
             if (emojiDrawable == null || emojiDrawableId != pattern.document.id) {
                 emojiDrawableId = pattern.document.id;
                 if (emojiDrawable != null) {
@@ -2638,10 +2639,10 @@ public class ResaleGiftsFragment extends BaseFragment implements FactorAnimator.
 
             @Override
             public void bindView(View view, UItem item, boolean divider, UniversalAdapter adapter, UniversalRecyclerView listView) {
-                ((PatternItem) view).set((TL_stars.starGiftAttributePattern) item.object, item.intValue, (String) item.text, item.checked);
+                ((PatternItem) view).set((TLGen_StarGiftAttribute_starGiftAttributePattern) item.object, item.intValue, (String) item.text, item.checked);
             }
 
-            public static UItem asPattern(TL_stars.starGiftAttributePattern backdrop, int counter, String query) {
+            public static UItem asPattern(TLGen_StarGiftAttribute_starGiftAttributePattern backdrop, int counter, String query) {
                 UItem item = UItem.ofFactory(Factory.class);
                 item.object = backdrop;
                 item.text = query;
@@ -2662,7 +2663,7 @@ public class ResaleGiftsFragment extends BaseFragment implements FactorAnimator.
             setBackground(null);
         }
 
-        public void set(TL_stars.starGiftAttributeBackdrop backdrop, int counter, String query, boolean checked) {
+        public void set(TLGen_StarGiftAttribute_starGiftAttributeBackdrop backdrop, int counter, String query, boolean checked) {
             final Drawable circle = Theme.createCircleDrawable(dp(20), backdrop.center_color | 0xFF000000);
             CharSequence name = backdrop.name;//new SpannableStringBuilder(/*" ").append(*/);
             if (!TextUtils.isEmpty(query)) {
@@ -2702,10 +2703,10 @@ public class ResaleGiftsFragment extends BaseFragment implements FactorAnimator.
 
             @Override
             public void bindView(View view, UItem item, boolean divider, UniversalAdapter adapter, UniversalRecyclerView listView) {
-                ((BackdropItem) view).set((TL_stars.starGiftAttributeBackdrop) item.object, item.intValue, (String) item.text, item.checked);
+                ((BackdropItem) view).set((TLGen_StarGiftAttribute_starGiftAttributeBackdrop) item.object, item.intValue, (String) item.text, item.checked);
             }
 
-            public static UItem asBackdrop(TL_stars.starGiftAttributeBackdrop backdrop, int counter, String query) {
+            public static UItem asBackdrop(TLGen_StarGiftAttribute_starGiftAttributeBackdrop backdrop, int counter, String query) {
                 UItem item = UItem.ofFactory(Factory.class);
                 item.object = backdrop;
                 item.text = query;
@@ -2849,7 +2850,7 @@ public class ResaleGiftsFragment extends BaseFragment implements FactorAnimator.
                 });
 
                 final String[] query = new String[] { "" };
-                final ArrayList<TL_stars.starGiftAttributeModel> attributes = new ArrayList<>(state.resaleList.modelAttributes);
+                final ArrayList<TLGen_StarGiftAttribute_starGiftAttributeModel> attributes = new ArrayList<>(state.resaleList.modelAttributes);
                 Collections.sort(attributes, (a, b) -> {
                     final Integer aCount = state.resaleList.modelAttributesCounter.get(a.document.id);
                     final Integer bCount = state.resaleList.modelAttributesCounter.get(b.document.id);
@@ -2860,7 +2861,7 @@ public class ResaleGiftsFragment extends BaseFragment implements FactorAnimator.
                 final UniversalRecyclerView listView = new UniversalRecyclerView(context, currentAccount, 0, (items, adapter) -> {
                     final String q = query[0].toLowerCase(), tq = AndroidUtilities.translitSafe(q);
                     final boolean allSelected = state.resaleList.notSelectedModelAttributes.isEmpty();
-                    for (TL_stars.starGiftAttributeModel attr : attributes) {
+                    for (TLGen_StarGiftAttribute_starGiftAttributeModel attr : attributes) {
                         final boolean checked = !state.resaleList.notSelectedModelAttributes.contains(attr.document.id);
                         if (TextUtils.isEmpty(q) || attr.name.toLowerCase().startsWith(q) || attr.name.toLowerCase().startsWith(tq) || attr.name.toLowerCase().contains(" " + q) || attr.name.toLowerCase().contains(" " + tq)) {
                             final Integer counter = state.resaleList.modelAttributesCounter.get(attr.document.id);
@@ -2871,12 +2872,12 @@ public class ResaleGiftsFragment extends BaseFragment implements FactorAnimator.
                         items.add(EmptyView.Factory.asEmptyView(getString(R.string.Gift2ResaleFiltersModelEmpty)));
                     }
                 }, (item, view, position, x, y) -> {
-                    final TL_stars.starGiftAttributeModel pattern = (TL_stars.starGiftAttributeModel) item.object;
+                    final TLGen_StarGiftAttribute_starGiftAttributeModel pattern = (TLGen_StarGiftAttribute_starGiftAttributeModel) item.object;
                     final long document_id = pattern.document.id;
                     final boolean checked = !state.resaleList.notSelectedModelAttributes.contains(document_id);
                     if (checked) {
                         if (state.resaleList.notSelectedModelAttributes.isEmpty()) {
-                            for (TL_stars.starGiftAttributeModel attr1 : state.resaleList.modelAttributes) {
+                            for (TLGen_StarGiftAttribute_starGiftAttributeModel attr1 : state.resaleList.modelAttributes) {
                                 if (attr1.document.id != document_id) {
                                     state.resaleList.notSelectedModelAttributes.add(attr1.document.id);
                                 }
@@ -2961,7 +2962,7 @@ public class ResaleGiftsFragment extends BaseFragment implements FactorAnimator.
                 });
 
                 final String[] query = new String[] { "" };
-                final ArrayList<TL_stars.starGiftAttributeBackdrop> attributes = new ArrayList<>(state.resaleList.backdropAttributes);
+                final ArrayList<TLGen_StarGiftAttribute_starGiftAttributeBackdrop> attributes = new ArrayList<>(state.resaleList.backdropAttributes);
                 Collections.sort(attributes, (a, b) -> {
                     final Integer aCount = state.resaleList.backdropAttributesCounter.get(a.backdrop_id);
                     final Integer bCount = state.resaleList.backdropAttributesCounter.get(b.backdrop_id);
@@ -2972,7 +2973,7 @@ public class ResaleGiftsFragment extends BaseFragment implements FactorAnimator.
                 final UniversalRecyclerView listView = new UniversalRecyclerView(context, currentAccount, 0, (items, adapter) -> {
                     final String q = query[0].toLowerCase(), tq = AndroidUtilities.translitSafe(q);
                     final boolean allSelected = state.resaleList.notSelectedBackdropAttributes.isEmpty();
-                    for (TL_stars.starGiftAttributeBackdrop attr : attributes) {
+                    for (TLGen_StarGiftAttribute_starGiftAttributeBackdrop attr : attributes) {
                         final boolean checked = !state.resaleList.notSelectedBackdropAttributes.contains(attr.backdrop_id);
                         if (TextUtils.isEmpty(q) || attr.name.toLowerCase().startsWith(q) || attr.name.toLowerCase().startsWith(tq) || attr.name.toLowerCase().contains(" " + q) || attr.name.toLowerCase().contains(" " + tq)) {
                             final Integer counter = state.resaleList.backdropAttributesCounter.get(attr.backdrop_id);
@@ -2983,12 +2984,12 @@ public class ResaleGiftsFragment extends BaseFragment implements FactorAnimator.
                         items.add(EmptyView.Factory.asEmptyView(getString(R.string.Gift2ResaleFiltersBackdropEmpty)));
                     }
                 }, (item, view, position, x, y) -> {
-                    final TL_stars.starGiftAttributeBackdrop backdrop = (TL_stars.starGiftAttributeBackdrop) item.object;
+                    final TLGen_StarGiftAttribute_starGiftAttributeBackdrop backdrop = (TLGen_StarGiftAttribute_starGiftAttributeBackdrop) item.object;
                     final int backdrop_id = backdrop.backdrop_id;
                     final boolean checked = !state.resaleList.notSelectedBackdropAttributes.contains(backdrop_id);
                     if (checked) {
                         if (state.resaleList.notSelectedBackdropAttributes.isEmpty()) {
-                            for (TL_stars.starGiftAttributeBackdrop attr1 : state.resaleList.backdropAttributes) {
+                            for (TLGen_StarGiftAttribute_starGiftAttributeBackdrop attr1 : state.resaleList.backdropAttributes) {
                                 if (attr1.backdrop_id != backdrop_id) {
                                     state.resaleList.notSelectedBackdropAttributes.add(attr1.backdrop_id);
                                 }
@@ -3073,7 +3074,7 @@ public class ResaleGiftsFragment extends BaseFragment implements FactorAnimator.
                 });
 
                 final String[] query = new String[] { "" };
-                final ArrayList<TL_stars.starGiftAttributePattern> attributes = new ArrayList<>(state.resaleList.patternAttributes);
+                final ArrayList<TLGen_StarGiftAttribute_starGiftAttributePattern> attributes = new ArrayList<>(state.resaleList.patternAttributes);
                 Collections.sort(attributes, (a, b) -> {
                     final Integer aCount = state.resaleList.patternAttributesCounter.get(a.document.id);
                     final Integer bCount = state.resaleList.patternAttributesCounter.get(b.document.id);
@@ -3084,7 +3085,7 @@ public class ResaleGiftsFragment extends BaseFragment implements FactorAnimator.
                 final UniversalRecyclerView listView = new UniversalRecyclerView(context, currentAccount, 0, (items, adapter) -> {
                     final String q = query[0].toLowerCase(), tq = AndroidUtilities.translitSafe(q);
                     final boolean allSelected = state.resaleList.notSelectedPatternAttributes.isEmpty();
-                    for (TL_stars.starGiftAttributePattern attr : attributes) {
+                    for (TLGen_StarGiftAttribute_starGiftAttributePattern attr : attributes) {
                         final boolean checked = !state.resaleList.notSelectedPatternAttributes.contains(attr.document.id);
                         if (TextUtils.isEmpty(q) || attr.name.toLowerCase().startsWith(q) || attr.name.toLowerCase().startsWith(tq) || attr.name.toLowerCase().contains(" " + q) || attr.name.toLowerCase().contains(" " + tq)) {
                             final Integer counter = state.resaleList.patternAttributesCounter.get(attr.document.id);
@@ -3095,12 +3096,12 @@ public class ResaleGiftsFragment extends BaseFragment implements FactorAnimator.
                         items.add(EmptyView.Factory.asEmptyView(getString(R.string.Gift2ResaleFiltersSymbolEmpty)));
                     }
                 }, (item, view, position, x, y) -> {
-                    final TL_stars.starGiftAttributePattern pattern = (TL_stars.starGiftAttributePattern) item.object;
+                    final TLGen_StarGiftAttribute_starGiftAttributePattern pattern = (TLGen_StarGiftAttribute_starGiftAttributePattern) item.object;
                     final long document_id = pattern.document.id;
                     final boolean checked = !state.resaleList.notSelectedPatternAttributes.contains(document_id);
                     if (checked) {
                         if (state.resaleList.notSelectedPatternAttributes.isEmpty()) {
-                            for (TL_stars.starGiftAttributePattern attr1 : state.resaleList.patternAttributes) {
+                            for (TLGen_StarGiftAttribute_starGiftAttributePattern attr1 : state.resaleList.patternAttributes) {
                                 if (attr1.document.id != document_id) {
                                     state.resaleList.notSelectedPatternAttributes.add(attr1.document.id);
                                 }
@@ -3198,8 +3199,8 @@ public class ResaleGiftsFragment extends BaseFragment implements FactorAnimator.
                         buyGift((TL_stars.TL_starGiftUnique) item.object);
                         return;
                     } else if (!resale) {
-                        TL_stars.SavedStarGift savedStarGift = null;
-                        for (final TL_stars.SavedStarGift savedGift : state.list.gifts) {
+                        TLGen_SavedStarGift savedStarGift = null;
+                        for (final TLGen_SavedStarGift savedGift : state.list.gifts) {
                             if (savedGift.gift == gift) {
                                 savedStarGift = savedGift;
                                 break;
@@ -3304,7 +3305,7 @@ public class ResaleGiftsFragment extends BaseFragment implements FactorAnimator.
         }
 
         public /* synthetic */ void opex_lambda$new$22(State state, View view, int i, float f, float f2) {
-            TL_stars.SavedStarGift savedStarGift;
+            TLGen_SavedStarGift savedStarGift;
             UItem item = this.adapter.getItem(i - 1);
             if (item != null) {
                 Object obj = item.object;
@@ -3316,7 +3317,7 @@ public class ResaleGiftsFragment extends BaseFragment implements FactorAnimator.
                         return;
                     }
                     if (!z) {
-                        ArrayList<TL_stars.SavedStarGift> arrayList = state.list.gifts;
+                        ArrayList<TLGen_SavedStarGift> arrayList = state.list.gifts;
                         int size = arrayList.size();
                         int i2 = 0;
                         while (true) {
@@ -3324,7 +3325,7 @@ public class ResaleGiftsFragment extends BaseFragment implements FactorAnimator.
                                 savedStarGift = null;
                                 break;
                             }
-                            TL_stars.SavedStarGift savedStarGift2 = arrayList.get(i2);
+                            TLGen_SavedStarGift savedStarGift2 = arrayList.get(i2);
                             i2++;
                             savedStarGift = savedStarGift2;
                             if (savedStarGift.gift == starGift) {
@@ -3458,7 +3459,7 @@ public class ResaleGiftsFragment extends BaseFragment implements FactorAnimator.
             items.add(UItem.asHeader(-1, getString(R.string.GiftCraftSelectYour)));
             boolean giftsEmpty = true;
             int count = 0;
-            for (final TL_stars.SavedStarGift gift : state.list.gifts) {
+            for (final TLGen_SavedStarGift gift : state.list.gifts) {
                 if (without.contains(gift.gift.id)) continue;
                 // an on-chain lot's NFT is in the sale contract: the server refuses to craft from it
                 if (OnchainGiftSale.isOnchainLot(gift.gift)) continue;

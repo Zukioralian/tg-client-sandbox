@@ -152,10 +152,10 @@ public final class BroadcastNetwork {
 
 
         public /* synthetic */ void opex_lambda$requestLiveEdge$2(BroadcastController.LiveEdgeCallback liveEdgeCallback, TLObject tLObject, TLRPC.TL_error tL_error, long j) {
-        ArrayList<TL_phone.TL_groupCallStreamChannel> arrayList;
+        ArrayList<TLGen_GroupCallStreamChannel> arrayList;
         long j2 = 0;
-        if (tLObject instanceof TL_phone.groupCallStreamChannels) {
-            arrayList = ((TL_phone.groupCallStreamChannels) tLObject).channels;
+        if (tLObject instanceof TLGen_phone_GroupCallStreamChannels) {
+            arrayList = ((TLGen_phone_GroupCallStreamChannels) tLObject).channels;
             if (!arrayList.isEmpty() && arrayList.get(0).last_timestamp_ms > 0) {
                 j2 = arrayList.get(0).last_timestamp_ms + 1000;
             }

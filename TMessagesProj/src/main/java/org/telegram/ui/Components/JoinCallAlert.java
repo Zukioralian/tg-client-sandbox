@@ -787,14 +787,14 @@ public class JoinCallAlert extends BottomSheet {
     }
 
 
-        public static /* synthetic */ void opex_lambda$open$3(AlertDialog alertDialog, TLObject tLObject, AccountInstance accountInstance, JoinCallAlertDelegate joinCallAlertDelegate, long j, Context context, BaseFragment baseFragment, int i, TLRPC.Peer peer) {
+        public static /* synthetic */ void opex_lambda$open$3(AlertDialog alertDialog, TLObject tLObject, AccountInstance accountInstance, JoinCallAlertDelegate joinCallAlertDelegate, long j, Context context, BaseFragment baseFragment, int i, TLGen_Peer peer) {
         try {
             alertDialog.dismiss();
         } catch (Exception e) {
             FileLog.e(e);
         }
         if (tLObject != null) {
-            TL_phone.joinAsPeers joinaspeers = (TL_phone.joinAsPeers) tLObject;
+            TLGen_phone_JoinAsPeers joinaspeers = (TLGen_phone_JoinAsPeers) tLObject;
             if (joinaspeers.peers.size() == 1) {
                 joinCallAlertDelegate.didSelectChat(accountInstance.getMessagesController().getInputPeer(MessageObject.getPeerId(joinaspeers.peers.get(0))), false, false, false);
                 return;
@@ -811,7 +811,7 @@ public class JoinCallAlert extends BottomSheet {
 
 
     public /* synthetic */ void opex_lambda$new$7(JoinCallAlertDelegate joinCallAlertDelegate, View view) {
-        TLRPC.InputPeer peer = MessagesController.getInstance(currentAccount).getInputPeer(MessageObject.getPeerId(selectedPeer));
+        TLGen_InputPeer peer = MessagesController.getInstance(currentAccount).getInputPeer(MessageObject.getPeerId(selectedPeer));
         if (currentType != TYPE_DISPLAY) {
             selectAfterDismiss = peer;
         } else if (selectedPeer != currentPeer) {
@@ -827,7 +827,7 @@ public class JoinCallAlert extends BottomSheet {
     }
 
 
-        public /* synthetic */ void opex_lambda$new$6(TLRPC.Chat chat, View view, int i) {
+        public /* synthetic */ void opex_lambda$new$6(TLGen_Chat chat, View view, int i) {
         if (this.animationInProgress || this.chats.get(i) == this.selectedPeer) {
             return;
         }
@@ -873,7 +873,7 @@ public static void o0(org.telegram.ui.ActionBar.AlertDialog p0, org.telegram.tgn
             FileLog.e(e);
         }
         if (tLObject != null) {
-            TL_phone.joinAsPeers joinaspeers = (TL_phone.joinAsPeers) tLObject;
+            TLGen_phone_JoinAsPeers joinaspeers = (TLGen_phone_JoinAsPeers) tLObject;
             cachedChats = joinaspeers.peers;
             lastCacheDid = j;
             lastCacheTime = SystemClock.elapsedRealtime();

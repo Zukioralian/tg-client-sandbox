@@ -9,6 +9,7 @@ import org.telegram.messenger.PushListenerController;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.json.TLJsonParser;
+import org.telegram.tlgen.*;
 import org.telegram.ui.Cells.DialogCell;
 import org.telegram.ui.ChatActivity;
 import org.telegram.ui.Components.AlertsCreator;
@@ -53,11 +54,11 @@ public final /* synthetic */ class m7 implements Utilities.CallbackReturn {
             case 5:
                 return ip0.c(aq0.i[Math.max(0, Math.min(7, ((Integer) obj).intValue()))]);
             case 6:
-                return GramWallet.p((TLRPC.InputCheckPasswordSRP) obj);
+                return GramWallet.p((TLGen_InputCheckPasswordSRP) obj);
             case 7:
-                return GramWallet.I0((TLRPC.InputCheckPasswordSRP) obj);
+                return GramWallet.I0((TLGen_InputCheckPasswordSRP) obj);
             case 8:
-                return GramWallet.a((TLRPC.InputCheckPasswordSRP) obj);
+                return GramWallet.a((TLGen_InputCheckPasswordSRP) obj);
             case 9:
                 View view = (View) obj;
                 if (!(view instanceof DialogCell)) {

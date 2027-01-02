@@ -99,6 +99,7 @@ import org.telegram.ui.Opexgram.w80;
 import org.telegram.ui.Opexgram.yz4;
 import org.telegram.messenger.SendMessagesHelper;
 import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.ActionBarMenu;
 import org.telegram.ui.Components.Bulletin;
 import org.telegram.ui.Components.EmojiPacksAlert;
@@ -128,11 +129,11 @@ public class EmojiPacksAlert extends BottomSheet implements NotificationCenter.N
         return ContentPreviewViewer.getInstance().onTouch(event, listView, 0, stickersOnItemClickListener, previewDelegate, resourcesProvider);
     }
 
-    public static void s0(EmojiPacksAlert owner, ArrayList<TLRPC.InputStickerSet> stickerSets, BaseFragment fragment, Theme.ResourcesProvider finalResourceProvider, View view, int position) {
+    public static void s0(EmojiPacksAlert owner, ArrayList<TLGen_InputStickerSet> stickerSets, BaseFragment fragment, Theme.ResourcesProvider finalResourceProvider, View view, int position) {
         owner.onPackItemClick(stickerSets, fragment, finalResourceProvider, view, position);
     }
 
-    private void onPackItemClick(ArrayList<TLRPC.InputStickerSet> stickerSets, BaseFragment fragment, Theme.ResourcesProvider finalResourceProvider, View view, int position) {
+    private void onPackItemClick(ArrayList<TLGen_InputStickerSet> stickerSets, BaseFragment fragment, Theme.ResourcesProvider finalResourceProvider, View view, int position) {
         if (stickerSets == null || stickerSets.size() <= 1) {
             if (popupWindow != null) {
                 popupWindow.dismiss();
@@ -171,8 +172,8 @@ public class EmojiPacksAlert extends BottomSheet implements NotificationCenter.N
         }
         TLRPC.TL_messages_stickerSet stickerSet = customEmojiPacks.stickerSets == null || i >= customEmojiPacks.stickerSets.size() ? null : customEmojiPacks.stickerSets.get(i);
         if (stickerSet != null && stickerSet.set != null) {
-            ArrayList<TLRPC.InputStickerSet> inputStickerSets = new ArrayList<>();
-            TLRPC.TL_inputStickerSetID inputStickerSet = new TLRPC.TL_inputStickerSetID();
+            ArrayList<TLGen_InputStickerSet> inputStickerSets = new ArrayList<>();
+            TLGen_InputStickerSet_inputStickerSetID inputStickerSet = new TLGen_InputStickerSet_inputStickerSetID();
             inputStickerSet.id = stickerSet.set.id;
             inputStickerSet.access_hash = stickerSet.set.access_hash;
             inputStickerSets.add(inputStickerSet);
@@ -254,7 +255,7 @@ public class EmojiPacksAlert extends BottomSheet implements NotificationCenter.N
             if (!UserConfig.getInstance(UserConfig.selectedAccount).isPremium() || !MessageObject.isAnimatedEmoji(document)) {
                 return null;
             }
-            TLRPC.User user = UserConfig.getInstance(UserConfig.selectedAccount).getCurrentUser();
+            TLGen_User user = UserConfig.getInstance(UserConfig.selectedAccount).getCurrentUser();
             if (user == null) {
                 return null;
             }
@@ -276,7 +277,7 @@ public class EmojiPacksAlert extends BottomSheet implements NotificationCenter.N
                 }
                 emojiStatus = status;
             }
-            final TLRPC.User user = UserConfig.getInstance(UserConfig.selectedAccount).getCurrentUser();
+            final TLGen_User user = UserConfig.getInstance(UserConfig.selectedAccount).getCurrentUser();
             final TLRPC.EmojiStatus previousEmojiStatus = user == null ? new TLRPC.TL_emojiStatusEmpty() : user.emoji_status;
             MessagesController.getInstance(currentAccount).updateEmojiStatus(emojiStatus);
 
@@ -309,7 +310,7 @@ public class EmojiPacksAlert extends BottomSheet implements NotificationCenter.N
         }
 
         @Override
-        public void openSet(TLRPC.InputStickerSet set, boolean clearsInputField) {
+        public void openSet(TLGen_InputStickerSet set, boolean clearsInputField) {
 
         }
 
@@ -329,11 +330,11 @@ public class EmojiPacksAlert extends BottomSheet implements NotificationCenter.N
         this(fragment, context, resourceProvider, null, parentObject);
     }
 
-    public EmojiPacksAlert(BaseFragment fragment, Context context, Theme.ResourcesProvider resourceProvider, ArrayList<TLRPC.InputStickerSet> stickerSets) {
+    public EmojiPacksAlert(BaseFragment fragment, Context context, Theme.ResourcesProvider resourceProvider, ArrayList<TLGen_InputStickerSet> stickerSets) {
         this(fragment, context, resourceProvider, stickerSets, null);
     }
 
-    private EmojiPacksAlert(BaseFragment fragment, Context context, Theme.ResourcesProvider resourceProvider, ArrayList<TLRPC.InputStickerSet> stickerSets, TLObject parentObject) {
+    private EmojiPacksAlert(BaseFragment fragment, Context context, Theme.ResourcesProvider resourceProvider, ArrayList<TLGen_InputStickerSet> stickerSets, TLObject parentObject) {
         super(context, false, resourceProvider = fragment != null && fragment.getResourceProvider() != null ? fragment.getResourceProvider() : resourceProvider);
         this.fragment = fragment;
         fixNavigationBar();
@@ -1073,8 +1074,8 @@ public class EmojiPacksAlert extends BottomSheet implements NotificationCenter.N
             }
             return;
         }
-        TLRPC.TL_messages_installStickerSet req = new TLRPC.TL_messages_installStickerSet();
-        req.stickerset = new TLRPC.TL_inputStickerSetID();
+        TLMethod_messages_installStickerSet req = new TLMethod_messages_installStickerSet();
+        req.stickerset = new TLGen_InputStickerSet_inputStickerSetID();
         req.stickerset.id = set.id;
         req.stickerset.access_hash = set.access_hash;
         ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
@@ -1089,8 +1090,8 @@ public class EmojiPacksAlert extends BottomSheet implements NotificationCenter.N
                     if (showBulletIn && fragmentView != null) {
                         Bulletin.make(fragment, new StickerSetBulletinLayout(fragment.getFragmentView().getContext(), stickerSet == null ? set : stickerSet, StickerSetBulletinLayout.TYPE_ADDED, null, fragment.getResourceProvider()), Bulletin.DURATION_SHORT).show();
                     }
-                    if (response instanceof TLRPC.TL_messages_stickerSetInstallResultArchive) {
-                        MediaDataController.getInstance(currentAccount).processStickerSetInstallResultArchive(fragment, true, type, (TLRPC.TL_messages_stickerSetInstallResultArchive) response);
+                    if (response instanceof TLGen_messages_StickerSetInstallResult_stickerSetInstallResultArchive) {
+                        MediaDataController.getInstance(currentAccount).processStickerSetInstallResultArchive(fragment, true, type, (TLGen_messages_StickerSetInstallResult_stickerSetInstallResultArchive) response);
                     }
                     if (onDone != null) {
                         onDone.run(true);
@@ -1393,7 +1394,7 @@ public class EmojiPacksAlert extends BottomSheet implements NotificationCenter.N
                         if (customEmoji == null) {
                             view.span = null;
                         } else {
-                            TLRPC.TL_inputStickerSetID inputStickerSet = new TLRPC.TL_inputStickerSetID();
+                            TLGen_InputStickerSet_inputStickerSetID inputStickerSet = new TLGen_InputStickerSet_inputStickerSetID();
                             inputStickerSet.id = customEmoji.stickerSet.set.id;
                             inputStickerSet.short_name = customEmoji.stickerSet.set.short_name;
                             inputStickerSet.access_hash = customEmoji.stickerSet.set.access_hash;
@@ -1532,7 +1533,7 @@ public class EmojiPacksAlert extends BottomSheet implements NotificationCenter.N
             }
             ShareAlert alert = new ShareAlert(context, null, stickersUrl, false, stickersUrl, false, resourcesProvider) {
                 @Override
-                protected void onSend(androidx.collection.LongSparseArray<TLRPC.Dialog> dids, int count, TLRPC.TL_forumTopic topic, boolean showToast) {
+                protected void onSend(androidx.collection.LongSparseArray<TLGen_Dialog> dids, int count, TLRPC.TL_forumTopic topic, boolean showToast) {
                     AndroidUtilities.runOnUIThread(() -> {
                         UndoView undoView;
                         if (fragment instanceof ChatActivity) {
@@ -1931,14 +1932,14 @@ public class EmojiPacksAlert extends BottomSheet implements NotificationCenter.N
     class EmojiPacksLoader implements NotificationCenter.NotificationCenterDelegate {
         final int loadingStickersCount = 12;
 
-        public ArrayList<TLRPC.InputStickerSet> inputStickerSets;
+        public ArrayList<TLGen_InputStickerSet> inputStickerSets;
         public TLObject parentObject;
         public ArrayList<TLRPC.TL_messages_stickerSet> stickerSets;
         public ArrayList<EmojiView.CustomEmoji>[] data;
         private int currentAccount;
         private boolean started = false;
 
-        public EmojiPacksLoader(int currentAccount, ArrayList<TLRPC.InputStickerSet> inputStickerSets, TLObject parentObject) {
+        public EmojiPacksLoader(int currentAccount, ArrayList<TLGen_InputStickerSet> inputStickerSets, TLObject parentObject) {
             this.currentAccount = currentAccount;
             if (inputStickerSets == null && parentObject == null) {
                 inputStickerSets = new ArrayList<>();
@@ -1960,11 +1961,11 @@ public class EmojiPacksAlert extends BottomSheet implements NotificationCenter.N
                 data = new ArrayList[2];
                 putStickerSet(0, null);
                 putStickerSet(1, null);
-                final TLRPC.TL_messages_getAttachedStickers req = new TLRPC.TL_messages_getAttachedStickers();
+                final TLMethod_messages_getAttachedStickers req = new TLMethod_messages_getAttachedStickers();
                 if (parentObject instanceof TLRPC.Photo) {
                     TLRPC.Photo photo = (TLRPC.Photo) parentObject;
-                    TLRPC.TL_inputStickeredMediaPhoto inputStickeredMediaPhoto = new TLRPC.TL_inputStickeredMediaPhoto();
-                    inputStickeredMediaPhoto.id = new TLRPC.TL_inputPhoto();
+                    TLGen_InputStickeredMedia_inputStickeredMediaPhoto inputStickeredMediaPhoto = new TLGen_InputStickeredMedia_inputStickeredMediaPhoto();
+                    inputStickeredMediaPhoto.id = new TLGen_InputPhoto_inputPhoto();
                     inputStickeredMediaPhoto.id.id = photo.id;
                     inputStickeredMediaPhoto.id.access_hash = photo.access_hash;
                     inputStickeredMediaPhoto.id.file_reference = photo.file_reference;
@@ -1974,8 +1975,8 @@ public class EmojiPacksAlert extends BottomSheet implements NotificationCenter.N
                     req.media = inputStickeredMediaPhoto;
                 } else if (parentObject instanceof TLRPC.Document) {
                     TLRPC.Document document = (TLRPC.Document) parentObject;
-                    TLRPC.TL_inputStickeredMediaDocument inputStickeredMediaDocument = new TLRPC.TL_inputStickeredMediaDocument();
-                    inputStickeredMediaDocument.id = new TLRPC.TL_inputDocument();
+                    TLGen_InputStickeredMedia_inputStickeredMediaDocument inputStickeredMediaDocument = new TLGen_InputStickeredMedia_inputStickeredMediaDocument();
+                    inputStickeredMediaDocument.id = new TLGen_InputDocument_inputDocument();
                     inputStickeredMediaDocument.id.id = document.id;
                     inputStickeredMediaDocument.id.access_hash = document.access_hash;
                     inputStickeredMediaDocument.id.file_reference = document.file_reference;
@@ -1998,8 +1999,8 @@ public class EmojiPacksAlert extends BottomSheet implements NotificationCenter.N
                             }
                             for (int i = 0; i < vector.objects.size(); ++i) {
                                 Object object = vector.objects.get(i);
-                                if (object instanceof TLRPC.StickerSetCovered && ((TLRPC.StickerSetCovered) object).set != null) {
-                                   inputStickerSets.add(MediaDataController.getInputStickerSet(((TLRPC.StickerSetCovered) object).set));
+                                if (object instanceof TLGen_StickerSetCovered && ((TLGen_StickerSetCovered) object).set != null) {
+                                   inputStickerSets.add(MediaDataController.getInputStickerSet(((TLGen_StickerSetCovered) object).set));
                                 }
                             }
                             parentObject = null;
@@ -2140,7 +2141,7 @@ public class EmojiPacksAlert extends BottomSheet implements NotificationCenter.N
             return null;
         }
 
-        public String findEmoticon(TLRPC.InputStickerSet inputStickerSet, long documentId) {
+        public String findEmoticon(TLGen_InputStickerSet inputStickerSet, long documentId) {
             if (inputStickerSet == null) {
                 return null;
             }
@@ -2160,7 +2161,7 @@ public class EmojiPacksAlert extends BottomSheet implements NotificationCenter.N
                 return null;
             }
             for (int o = 0; o < stickerSet.packs.size(); ++o) {
-                TLRPC.TL_stickerPack pack = stickerSet.packs.get(o);
+                TLGen_StickerPack pack = stickerSet.packs.get(o);
                 if (pack.documents != null && pack.documents.contains(documentId)) {
                     return pack.emoticon;
                 }

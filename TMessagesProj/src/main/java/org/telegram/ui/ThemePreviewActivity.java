@@ -108,8 +108,6 @@ import org.telegram.utils.wallpaper.WallpaperMaskStore;
 import org.telegram.messenger.VideoEditedInfo;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.ActionBar.ActionBar;
 import org.telegram.ui.ActionBar.ActionBarMenu;
 import org.telegram.ui.ActionBar.ActionBarMenuItem;
@@ -183,6 +181,7 @@ import org.telegram.messenger.ChannelBoostsController;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.tgnet.tl.TL_keyboard;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.INavigationLayout;
 import org.telegram.ui.Cells.TextSelectionHelper;
 import org.telegram.ui.ChatActivity;
@@ -324,9 +323,9 @@ public class ThemePreviewActivity extends BaseFragment implements DownloadContro
     private SeekBarView intensitySeekBar;
     private ArrayList<Object> patterns;
     private HashMap<Long, Object> patternsDict = new HashMap<>();
-    private TLRPC.TL_wallPaper selectedPattern;
-    private TLRPC.TL_wallPaper previousSelectedPattern;
-    private TLRPC.TL_wallPaper lastSelectedPattern;
+    private TLGen_WallPaper_wallPaper selectedPattern;
+    private TLGen_WallPaper_wallPaper previousSelectedPattern;
+    private TLGen_WallPaper_wallPaper lastSelectedPattern;
     private int backgroundColor;
     private int previousBackgroundColor;
     private int backgroundGradientColor1;
@@ -442,7 +441,7 @@ public class ThemePreviewActivity extends BaseFragment implements DownloadContro
     });
 
     private boolean checkingBoostsLevel = false, checkedBoostsLevel = false;
-    public TL_stories.TL_premium_boostsStatus boostsStatus;
+    public TLGen_premium_BoostsStatus boostsStatus;
     private void checkBoostsLevel() {
         if (dialogId >= 0 || checkingBoostsLevel || checkedBoostsLevel || boostsStatus != null) {
             return;
@@ -467,14 +466,14 @@ public class ThemePreviewActivity extends BaseFragment implements DownloadContro
     private TextView patternTitleView;
 
     public static void showFor(ChatActivity chatActivity, MessageObject message) {
-        if (message.messageOwner.action instanceof TLRPC.TL_messageActionSetChatWallPaper) {
-            TLRPC.TL_messageActionSetChatWallPaper actionSetChatWallPaper = (TLRPC.TL_messageActionSetChatWallPaper) message.messageOwner.action;
-            TLRPC.WallPaper res = actionSetChatWallPaper.wallpaper;
+        if (message.messageOwner.action instanceof TLGen_MessageAction_messageActionSetChatWallPaper) {
+            TLGen_MessageAction_messageActionSetChatWallPaper actionSetChatWallPaper = (TLGen_MessageAction_messageActionSetChatWallPaper) message.messageOwner.action;
+            TLGen_WallPaper res = actionSetChatWallPaper.wallpaper;
             Object object;
             if (res.pattern || res.document == null) {
                 WallpapersListActivity.ColorWallpaper colorWallpaper = new WallpapersListActivity.ColorWallpaper(res.slug, res.settings.background_color, res.settings.second_background_color, res.settings.third_background_color, res.settings.fourth_background_color, AndroidUtilities.getWallpaperRotation(res.settings.rotation, false), res.settings.intensity / 100.0f, res.settings.motion, null);
-                if (res instanceof TLRPC.TL_wallPaper) {
-                    colorWallpaper.pattern = (TLRPC.TL_wallPaper) res;
+                if (res instanceof TLGen_WallPaper_wallPaper) {
+                    colorWallpaper.pattern = (TLGen_WallPaper_wallPaper) res;
                 }
                 object = colorWallpaper;
             } else {
@@ -552,7 +551,7 @@ public class ThemePreviewActivity extends BaseFragment implements DownloadContro
     }
 
     public interface WallpaperActivityDelegate {
-        void didSetNewBackground(TLRPC.WallPaper wallpaper);
+        void didSetNewBackground(TLGen_WallPaper wallpaper);
     }
 
     public ThemePreviewActivity(Object wallPaper, Bitmap bitmap) {
@@ -653,7 +652,7 @@ public class ThemePreviewActivity extends BaseFragment implements DownloadContro
 
         hasOwnBackground = true;
         shouldShowDayNightIcon = onSwitchDayNightDelegate != null && dialogId != 0;
-        shouldShowBrightnessControll = shouldShowDayNightIcon && (currentWallpaper instanceof WallpapersListActivity.FileWallpaper || (currentWallpaper instanceof TLRPC.TL_wallPaper && ((TLRPC.TL_wallPaper) currentWallpaper).document != null && !((TLRPC.TL_wallPaper) currentWallpaper).pattern));
+        shouldShowBrightnessControll = shouldShowDayNightIcon && (currentWallpaper instanceof WallpapersListActivity.FileWallpaper || (currentWallpaper instanceof TLGen_WallPaper_wallPaper && ((TLGen_WallPaper_wallPaper) currentWallpaper).document != null && !((TLGen_WallPaper_wallPaper) currentWallpaper).pattern));
         if (shouldShowBrightnessControll) {
             progressToDarkTheme = onSwitchDayNightDelegate.isDark() ? 1f : 0;
         }
@@ -914,8 +913,8 @@ public class ThemePreviewActivity extends BaseFragment implements DownloadContro
                         }
                         modes.append("motion");
                     }
-                    if (currentWallpaper instanceof TLRPC.TL_wallPaper) {
-                        TLRPC.TL_wallPaper wallPaper = (TLRPC.TL_wallPaper) currentWallpaper;
+                    if (currentWallpaper instanceof TLGen_WallPaper_wallPaper) {
+                        TLGen_WallPaper_wallPaper wallPaper = (TLGen_WallPaper_wallPaper) currentWallpaper;
                         link = "https://" + MessagesController.getInstance(currentAccount).linkPrefix + "/bg/" + wallPaper.slug;
                         if (modes.length() > 0) {
                             link += "?mode=" + modes.toString();
@@ -930,7 +929,7 @@ public class ThemePreviewActivity extends BaseFragment implements DownloadContro
                             if (accent != null) {
                                 WallpapersListActivity.ColorWallpaper colorWallpaper = new WallpapersListActivity.ColorWallpaper(accent.patternSlug, (int) accent.backgroundOverrideColor, (int) accent.backgroundGradientOverrideColor1, (int) accent.backgroundGradientOverrideColor2, (int) accent.backgroundGradientOverrideColor3, accent.backgroundRotation, accent.patternIntensity, accent.patternMotion, null);
                                 for (int a = 0, N = patterns.size(); a < N; a++) {
-                                    TLRPC.TL_wallPaper wallPaper = (TLRPC.TL_wallPaper) patterns.get(a);
+                                    TLGen_WallPaper_wallPaper wallPaper = (TLGen_WallPaper_wallPaper) patterns.get(a);
                                     if (wallPaper.pattern) {
                                         if (accent.patternSlug.equals(wallPaper.slug)) {
                                             colorWallpaper.pattern = wallPaper;
@@ -948,7 +947,7 @@ public class ThemePreviewActivity extends BaseFragment implements DownloadContro
                     }
                     showDialog(new ShareAlert(getParentActivity(), null, link, false, link, false) {
                         @Override
-                        protected void onSend(LongSparseArray<TLRPC.Dialog> dids, int count, TLRPC.TL_forumTopic topic, boolean showToast) {
+                        protected void onSend(LongSparseArray<TLGen_Dialog> dids, int count, TLRPC.TL_forumTopic topic, boolean showToast) {
                             if (!showToast) return;
                             if (dids.size() == 1) {
                                 undoView.showWithAction(dids.valueAt(0).id, UndoView.ACTION_SHARE_BACKGROUND, count);
@@ -1106,7 +1105,7 @@ public class ThemePreviewActivity extends BaseFragment implements DownloadContro
                         menu2.addItem(OPTION_PHOTO_EDIT, R.drawable.msg_header_draw);
                     }
                 }
-                if (dialogId == 0 && (BuildVars.DEBUG_PRIVATE_VERSION && Theme.getActiveTheme().getAccent(false) != null || currentWallpaper instanceof WallpapersListActivity.ColorWallpaper && !Theme.DEFAULT_BACKGROUND_SLUG.equals(((WallpapersListActivity.ColorWallpaper) currentWallpaper).slug) || currentWallpaper instanceof TLRPC.TL_wallPaper)) {
+                if (dialogId == 0 && (BuildVars.DEBUG_PRIVATE_VERSION && Theme.getActiveTheme().getAccent(false) != null || currentWallpaper instanceof WallpapersListActivity.ColorWallpaper && !Theme.DEFAULT_BACKGROUND_SLUG.equals(((WallpapersListActivity.ColorWallpaper) currentWallpaper).slug) || currentWallpaper instanceof TLGen_WallPaper_wallPaper)) {
                     menu2.addItem(5, R.drawable.msg_header_share);
                 }
                 if (dialogId != 0 && shouldShowDayNightIcon) {
@@ -1495,7 +1494,7 @@ public class ThemePreviewActivity extends BaseFragment implements DownloadContro
                 if (dialogId > 0 && !self && serverWallpaper == null) {
                     applyButton2 = new BlurButton(context);
                     ScaleStateListAnimator.apply(applyButton2, 0.033f, 1.2f);
-                    TLRPC.User user = getMessagesController().getUser(dialogId);
+                    TLGen_User user = getMessagesController().getUser(dialogId);
                     SpannableStringBuilder text = new SpannableStringBuilder("");
                     if (!getUserConfig().isPremium()) {
                         text.append("l ");
@@ -2447,7 +2446,7 @@ public class ThemePreviewActivity extends BaseFragment implements DownloadContro
         if (dialogId > 0) {
             applyButton1.setText(LocaleController.getString(R.string.ApplyWallpaperForMe));
         } else if (dialogId < 0) {
-            TLRPC.Chat chat = getMessagesController().getChat(-dialogId);
+            TLGen_Chat chat = getMessagesController().getChat(-dialogId);
             if (chat != null) {
                 applyButton1.setText(LocaleController.formatString(R.string.ApplyWallpaperForChannel, chat.title));
                 if (boostsStatus != null && boostsStatus.level < getCustomWallpaperLevelMin()) {
@@ -2492,7 +2491,7 @@ public class ThemePreviewActivity extends BaseFragment implements DownloadContro
                     limitReachedBottomSheet.setDialogId(dialogId);
                     if (!insideBottomSheet()) {
                         limitReachedBottomSheet.showStatisticButtonInLink(() -> {
-                            TLRPC.Chat chat = getMessagesController().getChat(-dialogId);
+                            TLGen_Chat chat = getMessagesController().getChat(-dialogId);
                             presentFragment(StatisticActivity.create(chat));
                         });
                     }
@@ -2521,7 +2520,7 @@ public class ThemePreviewActivity extends BaseFragment implements DownloadContro
         String originalFileName = theme.generateWallpaperName(null, isBlurred);
         String fileName = isBlurred ? theme.generateWallpaperName(null, false) : originalFileName;
         File toFile = WallpaperFiles.userPicture(originalFileName);
-        if (currentWallpaper instanceof TLRPC.TL_wallPaper) {
+        if (currentWallpaper instanceof TLGen_WallPaper_wallPaper) {
             if (originalBitmap != null) {
                 try {
                     WallpaperFiles.saveBitmap(originalBitmap, Bitmap.CompressFormat.JPEG, 87, toFile);
@@ -2547,7 +2546,7 @@ public class ThemePreviewActivity extends BaseFragment implements DownloadContro
             }
 
             if (!done) {
-                TLRPC.TL_wallPaper wallPaper = (TLRPC.TL_wallPaper) currentWallpaper;
+                TLGen_WallPaper_wallPaper wallPaper = (TLGen_WallPaper_wallPaper) currentWallpaper;
                 File f = FileLoader.getInstance(currentAccount).getPathToAttach(wallPaper.document, true);
                 try {
                     done = WallpaperFiles.copy(f, toFile);
@@ -2635,9 +2634,9 @@ public class ThemePreviewActivity extends BaseFragment implements DownloadContro
         int gradientColor3 = 0;
         File path = null;
 
-        TLRPC.WallPaper tlwallPaper = null;
-        if (currentWallpaper instanceof TLRPC.TL_wallPaper) {
-            tlwallPaper = (TLRPC.TL_wallPaper) currentWallpaper;
+        TLGen_WallPaper tlwallPaper = null;
+        if (currentWallpaper instanceof TLGen_WallPaper_wallPaper) {
+            tlwallPaper = (TLGen_WallPaper_wallPaper) currentWallpaper;
             slug = tlwallPaper.slug;
         } else if (currentWallpaper instanceof WallpapersListActivity.ColorWallpaper) {
             WallpapersListActivity.ColorWallpaper wallPaper = (WallpapersListActivity.ColorWallpaper) currentWallpaper;
@@ -2711,7 +2710,7 @@ public class ThemePreviewActivity extends BaseFragment implements DownloadContro
         }
         wallpaperInfo.dialogId = dialogId;
         if (dialogId != 0) {
-            TLRPC.UserFull userFull = getMessagesController().getUserFull(dialogId);
+            TLGen_UserFull userFull = getMessagesController().getUserFull(dialogId);
             if (userFull != null) {
                 wallpaperInfo.prevUserWallpaper = userFull.wallpaper;
             }
@@ -2725,8 +2724,8 @@ public class ThemePreviewActivity extends BaseFragment implements DownloadContro
                 needFinishFragment = false;
 
                 if (path != null && getMessagesController().uploadingWallpaperInfo == wallpaperInfo) {
-                    tlwallPaper = new TLRPC.TL_wallPaper();
-                    tlwallPaper.settings = new TLRPC.TL_wallPaperSettings();
+                    tlwallPaper = new TLGen_WallPaper_wallPaper();
+                    tlwallPaper.settings = new TLGen_WallPaperSettings_wallPaperSettings();
                     tlwallPaper.settings.intensity = (int) (wallpaperInfo.intensity * 100);
                     tlwallPaper.settings.blur = wallpaperInfo.isBlurred;
                     tlwallPaper.settings.motion = wallpaperInfo.isMotion;
@@ -2750,13 +2749,13 @@ public class ThemePreviewActivity extends BaseFragment implements DownloadContro
                     createServiceMessageLocal(tlwallPaper, forBoth);
 
                     if (dialogId >= 0) {
-                        TLRPC.UserFull fullUser = getMessagesController().getUserFull(dialogId);
+                        TLGen_UserFull fullUser = getMessagesController().getUserFull(dialogId);
                         if (fullUser != null) {
                             fullUser.wallpaper = tlwallPaper;
                             NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.userInfoDidLoad, dialogId, fullUser);
                         }
                     } else {
-                        TLRPC.ChatFull fullChat = getMessagesController().getChatFull(-dialogId);
+                        TLGen_ChatFull fullChat = getMessagesController().getChatFull(-dialogId);
                         if (fullChat != null) {
                             fullChat.wallpaper = tlwallPaper;
                             NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.chatInfoDidLoad, fullChat, 0, false, false);
@@ -2845,7 +2844,7 @@ public class ThemePreviewActivity extends BaseFragment implements DownloadContro
                         currentIntensity = accent.patternIntensity = accent.overrideWallpaper.intensity;
                         if (accent.patternSlug != null && !Theme.COLOR_BACKGROUND_SLUG.equals(accent.patternSlug)) {
                             for (int a = 0, N = patterns.size(); a < N; a++) {
-                                TLRPC.TL_wallPaper wallPaper = (TLRPC.TL_wallPaper) patterns.get(a);
+                                TLGen_WallPaper_wallPaper wallPaper = (TLGen_WallPaper_wallPaper) patterns.get(a);
                                 if (wallPaper.pattern) {
                                     if (accent.patternSlug.equals(wallPaper.slug)) {
                                         selectedPattern = wallPaper;
@@ -3024,9 +3023,9 @@ public class ThemePreviewActivity extends BaseFragment implements DownloadContro
     }
 
     private void selectPattern(int position) {
-        TLRPC.TL_wallPaper wallPaper;
+        TLGen_WallPaper_wallPaper wallPaper;
         if (position >= 0 && position < patterns.size()) {
-            wallPaper = (TLRPC.TL_wallPaper) patterns.get(position);
+            wallPaper = (TLGen_WallPaper_wallPaper) patterns.get(position);
         } else {
             wallPaper = lastSelectedPattern;
         }
@@ -3516,7 +3515,7 @@ public class ThemePreviewActivity extends BaseFragment implements DownloadContro
     public void didReceivedNotification(int id, int account, Object... args) {
         if (id == NotificationCenter.chatWasBoostedByUser) {
             if (dialogId == (long) args[2]) {
-                this.boostsStatus = (TL_stories.TL_premium_boostsStatus) args[0];
+                this.boostsStatus = (TLGen_premium_BoostsStatus) args[0];
                 updateApplyButton1(true);
             }
         } else if (id == NotificationCenter.emojiLoaded) {
@@ -3547,20 +3546,20 @@ public class ThemePreviewActivity extends BaseFragment implements DownloadContro
                 }
             }
         } else if (id == NotificationCenter.wallpapersDidLoad) {
-            ArrayList<TLRPC.WallPaper> arrayList = (ArrayList<TLRPC.WallPaper>) args[0];
+            ArrayList<TLGen_WallPaper> arrayList = (ArrayList<TLGen_WallPaper>) args[0];
             patterns.clear();
             patternsDict.clear();
 
             boolean added = false;
             for (int a = 0, N = arrayList.size(); a < N; a++) {
-                TLRPC.WallPaper wallPaper = arrayList.get(a);
-                if (wallPaper instanceof TLRPC.TL_wallPaper && wallPaper.pattern) {
+                TLGen_WallPaper wallPaper = arrayList.get(a);
+                if (wallPaper instanceof TLGen_WallPaper_wallPaper && wallPaper.pattern) {
                     if (wallPaper.document != null && !patternsDict.containsKey(wallPaper.document.id)) {
                         patterns.add(wallPaper);
                         patternsDict.put(wallPaper.document.id, wallPaper);
                     }
                     if (accent != null && accent.patternSlug != null && accent.patternSlug.equals(wallPaper.slug)) {
-                        selectedPattern = (TLRPC.TL_wallPaper) wallPaper;
+                        selectedPattern = (TLGen_WallPaper_wallPaper) wallPaper;
                         added = true;
                         setCurrentImage(false);
                         updateButtonState(false, false);
@@ -3577,24 +3576,24 @@ public class ThemePreviewActivity extends BaseFragment implements DownloadContro
             }
             long acc = 0;
             for (int a = 0, N = arrayList.size(); a < N; a++) {
-                TLRPC.WallPaper wallPaper = arrayList.get(a);
-                if (wallPaper instanceof TLRPC.TL_wallPaper) {
+                TLGen_WallPaper wallPaper = arrayList.get(a);
+                if (wallPaper instanceof TLGen_WallPaper_wallPaper) {
                     acc = MediaDataController.calcHash(acc, wallPaper.id);
                 }
             }
-            TL_account.getWallPapers req = new TL_account.getWallPapers();
+            TLMethod_account_getWallPapers req = new TLMethod_account_getWallPapers();
             req.hash = acc;
             int reqId = ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
-                if (response instanceof TL_account.TL_wallPapers) {
-                    TL_account.TL_wallPapers res = (TL_account.TL_wallPapers) response;
+                if (response instanceof TLGen_account_WallPapers_wallPapers) {
+                    TLGen_account_WallPapers_wallPapers res = (TLGen_account_WallPapers_wallPapers) response;
                     patterns.clear();
                     patternsDict.clear();
                     boolean added2 = false;
                     for (int a = 0, N = res.wallpapers.size(); a < N; a++) {
-                        if (!(res.wallpapers.get(a) instanceof TLRPC.TL_wallPaper)) {
+                        if (!(res.wallpapers.get(a) instanceof TLGen_WallPaper_wallPaper)) {
                             continue;
                         }
-                        TLRPC.TL_wallPaper wallPaper = (TLRPC.TL_wallPaper) res.wallpapers.get(a);
+                        TLGen_WallPaper_wallPaper wallPaper = (TLGen_WallPaper_wallPaper) res.wallpapers.get(a);
                         if (wallPaper.pattern) {
                             if (wallPaper.document != null && !patternsDict.containsKey(wallPaper.document.id)) {
                                 patterns.add(wallPaper);
@@ -3619,13 +3618,13 @@ public class ThemePreviewActivity extends BaseFragment implements DownloadContro
                     MessagesStorage.getInstance(currentAccount).putWallpapers(res.wallpapers, 1);
                 }
                 if (selectedPattern == null && accent != null && !TextUtils.isEmpty(accent.patternSlug)) {
-                    TL_account.getWallPaper req2 = new TL_account.getWallPaper();
-                    TLRPC.TL_inputWallPaperSlug inputWallPaperSlug = new TLRPC.TL_inputWallPaperSlug();
+                    TLMethod_account_getWallPaper req2 = new TLMethod_account_getWallPaper();
+                    TLGen_InputWallPaper_inputWallPaperSlug inputWallPaperSlug = new TLGen_InputWallPaper_inputWallPaperSlug();
                     inputWallPaperSlug.slug = accent.patternSlug;
                     req2.wallpaper = inputWallPaperSlug;
                     int reqId2 = getConnectionsManager().sendRequest(req2, (response1, error1) -> AndroidUtilities.runOnUIThread(() -> {
-                        if (response1 instanceof TLRPC.TL_wallPaper) {
-                            TLRPC.TL_wallPaper wallPaper = (TLRPC.TL_wallPaper) response1;
+                        if (response1 instanceof TLGen_WallPaper_wallPaper) {
+                            TLGen_WallPaper_wallPaper wallPaper = (TLGen_WallPaper_wallPaper) response1;
                             if (wallPaper.pattern) {
                                 selectedPattern = wallPaper;
                                 setCurrentImage(false);
@@ -3866,7 +3865,7 @@ public class ThemePreviewActivity extends BaseFragment implements DownloadContro
         } else {
             object = currentWallpaper;
         }
-        if (object instanceof TLRPC.TL_wallPaper || object instanceof MediaController.SearchImage) {
+        if (object instanceof TLGen_WallPaper_wallPaper || object instanceof MediaController.SearchImage) {
             if (animated && !progressVisible) {
                 animated = false;
             }
@@ -3874,8 +3873,8 @@ public class ThemePreviewActivity extends BaseFragment implements DownloadContro
             File path;
             long size;
             String fileName;
-            if (object instanceof TLRPC.TL_wallPaper) {
-                TLRPC.TL_wallPaper wallPaper = (TLRPC.TL_wallPaper) object;
+            if (object instanceof TLGen_WallPaper_wallPaper) {
+                TLGen_WallPaper_wallPaper wallPaper = (TLGen_WallPaper_wallPaper) object;
                 fileName = FileLoader.getAttachFileName(wallPaper.document);
                 if (TextUtils.isEmpty(fileName)) {
                     return;
@@ -3946,7 +3945,7 @@ public class ThemePreviewActivity extends BaseFragment implements DownloadContro
             WallpapersListActivity.ColorWallpaper wallPaper = (WallpapersListActivity.ColorWallpaper) currentWallpaper;
             if (wallPaper.patternId != 0) {
                 for (int a = 0, N = patterns.size(); a < N; a++) {
-                    TLRPC.TL_wallPaper pattern = (TLRPC.TL_wallPaper) patterns.get(a);
+                    TLGen_WallPaper_wallPaper pattern = (TLGen_WallPaper_wallPaper) patterns.get(a);
                     if (pattern.id == wallPaper.patternId) {
                         selectedPattern = pattern;
                         break;
@@ -4471,8 +4470,8 @@ public class ThemePreviewActivity extends BaseFragment implements DownloadContro
         if (screenType == SCREEN_TYPE_PREVIEW && accent == null) {
             backgroundImage.setBackground(Theme.getCachedWallpaper());
         } else if (screenType == SCREEN_TYPE_CHANGE_BACKGROUND) {
-            if (currentWallpaper instanceof TLRPC.TL_wallPaper) {
-                TLRPC.TL_wallPaper wallPaper = (TLRPC.TL_wallPaper) currentWallpaper;
+            if (currentWallpaper instanceof TLGen_WallPaper_wallPaper) {
+                TLGen_WallPaper_wallPaper wallPaper = (TLGen_WallPaper_wallPaper) currentWallpaper;
                 TLRPC.PhotoSize thumb = setThumb ? FileLoader.getClosestPhotoSizeWithSize(wallPaper.document.thumbs, 100) : null;
                 Drawable thumbDrawable = null;
                 if (thumb instanceof TLRPC.TL_photoStrippedSize) {
@@ -4860,9 +4859,9 @@ public class ThemePreviewActivity extends BaseFragment implements DownloadContro
                     message.id = 1;
                     message.media = new TLRPC.TL_messageMediaEmpty();
                     message.out = true;
-                    message.from_id = new TLRPC.TL_peerUser();
+                    message.from_id = new TLGen_Peer_peerUser();
                     message.from_id.user_id = UserConfig.getInstance(currentAccount).getClientUserId();
-                    message.peer_id = new TLRPC.TL_peerUser();
+                    message.peer_id = new TLGen_Peer_peerUser();
                     message.peer_id.user_id = UserConfig.getInstance(currentAccount).getClientUserId();
                     messageObject = new MessageObject(currentAccount, message, true, false) {
                         @Override
@@ -4877,7 +4876,7 @@ public class ThemePreviewActivity extends BaseFragment implements DownloadContro
 
                 MessageObject replyMessageObject = null;
                 message = new TLRPC.TL_message();
-                TLRPC.Chat currentChat = dialogId < 0 ? getMessagesController().getChat(-dialogId) : null;
+                TLGen_Chat currentChat = dialogId < 0 ? getMessagesController().getChat(-dialogId) : null;
                 if (currentChat != null) {
                     message.message = LocaleController.getString(R.string.ChannelBackgroundMessagePreview);
 
@@ -4890,9 +4889,9 @@ public class ThemePreviewActivity extends BaseFragment implements DownloadContro
                         }
                     };
 
-                    message.from_id = new TLRPC.TL_peerChannel();
+                    message.from_id = new TLGen_Peer_peerChannel();
                     message.from_id.channel_id = currentChat.id;
-                    message.peer_id = new TLRPC.TL_peerChannel();
+                    message.peer_id = new TLGen_Peer_peerChannel();
                     message.peer_id.channel_id = currentChat.id;
                 } else {
                     if (dialogId != 0) {
@@ -4902,8 +4901,8 @@ public class ThemePreviewActivity extends BaseFragment implements DownloadContro
                     } else {
                         message.message = LocaleController.getString(R.string.BackgroundPreviewLine1);
                     }
-                    message.from_id = new TLRPC.TL_peerUser();
-                    message.peer_id = new TLRPC.TL_peerUser();
+                    message.from_id = new TLGen_Peer_peerUser();
+                    message.peer_id = new TLGen_Peer_peerUser();
                     message.peer_id.user_id = UserConfig.getInstance(currentAccount).getClientUserId();
                 }
                 message.date = date + 60;
@@ -4926,7 +4925,7 @@ public class ThemePreviewActivity extends BaseFragment implements DownloadContro
                 messages.add(messageObject);
 
                 if (dialogId != 0 && serverWallpaper == null) {
-                    TLRPC.User user = getMessagesController().getUser(dialogId);
+                    TLGen_User user = getMessagesController().getUser(dialogId);
                     message = new TLRPC.TL_message();
                     message.message = "";
                     messageObject = new MessageObject(currentAccount, message, true, false);
@@ -4944,11 +4943,11 @@ public class ThemePreviewActivity extends BaseFragment implements DownloadContro
                     message.date = date + 60;
                     message.dialog_id = 1;
                     message.flags = 257 + 8;
-                    message.from_id = new TLRPC.TL_peerUser();
+                    message.from_id = new TLGen_Peer_peerUser();
                     message.id = 1;
                     message.media = new TLRPC.TL_messageMediaEmpty();
                     message.out = false;
-                    message.peer_id = new TLRPC.TL_peerUser();
+                    message.peer_id = new TLGen_Peer_peerUser();
                     message.peer_id.user_id = UserConfig.getInstance(currentAccount).getClientUserId();
                     messageObject = new MessageObject(currentAccount, message, true, false);
                     messageObject.eventId = 1;
@@ -4971,11 +4970,11 @@ public class ThemePreviewActivity extends BaseFragment implements DownloadContro
                 message.date = date + 60;
                 message.dialog_id = 1;
                 message.flags = 259;
-                message.from_id = new TLRPC.TL_peerUser();
+                message.from_id = new TLGen_Peer_peerUser();
                 message.from_id.user_id = UserConfig.getInstance(UserConfig.selectedAccount).getClientUserId();
                 message.id = 1;
                 message.out = true;
-                message.peer_id = new TLRPC.TL_peerUser();
+                message.peer_id = new TLGen_Peer_peerUser();
                 message.peer_id.user_id = 0;
                 MessageObject replyMessageObject = new MessageObject(UserConfig.selectedAccount, message, true, false);
 
@@ -4985,12 +4984,12 @@ public class ThemePreviewActivity extends BaseFragment implements DownloadContro
                     message.date = date + 960;
                     message.dialog_id = 1;
                     message.flags = 259;
-                    message.from_id = new TLRPC.TL_peerUser();
+                    message.from_id = new TLGen_Peer_peerUser();
                     message.from_id.user_id = UserConfig.getInstance(UserConfig.selectedAccount).getClientUserId();
                     message.id = 1;
                     message.media = new TLRPC.TL_messageMediaEmpty();
                     message.out = true;
-                    message.peer_id = new TLRPC.TL_peerUser();
+                    message.peer_id = new TLGen_Peer_peerUser();
                     message.peer_id.user_id = 0;
                     MessageObject message1 = new MessageObject(UserConfig.selectedAccount, message, true, false);
                     message1.resetLayout();
@@ -5016,12 +5015,12 @@ public class ThemePreviewActivity extends BaseFragment implements DownloadContro
                 message.date = date + 960;
                 message.dialog_id = 1;
                 message.flags = 259;
-                message.from_id = new TLRPC.TL_peerUser();
+                message.from_id = new TLGen_Peer_peerUser();
                 message.from_id.user_id = UserConfig.getInstance(UserConfig.selectedAccount).getClientUserId();
                 message.id = 1;
                 message.media = new TLRPC.TL_messageMediaEmpty();
                 message.out = true;
-                message.peer_id = new TLRPC.TL_peerUser();
+                message.peer_id = new TLGen_Peer_peerUser();
                 message.peer_id.user_id = 0;
 
 
@@ -5035,14 +5034,14 @@ public class ThemePreviewActivity extends BaseFragment implements DownloadContro
                 message.date = date + 60;
                 message.dialog_id = 1;
                 message.flags = 257 + 8;
-                message.from_id = new TLRPC.TL_peerUser();
+                message.from_id = new TLGen_Peer_peerUser();
                 message.id = 1;
                 message.reply_to = new TLRPC.TL_messageReplyHeader();
                 message.reply_to.flags |= 16;
                 message.reply_to.reply_to_msg_id = 5;
                 message.media = new TLRPC.TL_messageMediaEmpty();
                 message.out = false;
-                message.peer_id = new TLRPC.TL_peerUser();
+                message.peer_id = new TLGen_Peer_peerUser();
                 message.peer_id.user_id = UserConfig.getInstance(UserConfig.selectedAccount).getClientUserId();
                 MessageObject message2 = new MessageObject(UserConfig.selectedAccount, message, true, false);
                 message2.customReplyName = LocaleController.getString(R.string.NewThemePreviewName);
@@ -5060,7 +5059,7 @@ public class ThemePreviewActivity extends BaseFragment implements DownloadContro
                 message.dialog_id = 1;
                 message.flags = 259;
                 message.out = false;
-                message.from_id = new TLRPC.TL_peerUser();
+                message.from_id = new TLGen_Peer_peerUser();
                 message.id = 1;
                 message.media = new TLRPC.TL_messageMediaDocument();
                 message.media.flags |= 3;
@@ -5076,7 +5075,7 @@ public class ThemePreviewActivity extends BaseFragment implements DownloadContro
                         45, 115, -112, -77, 51, -63, 66, 40, 34, -122, -116, 48, -124, 16, 66, -120, 16, 68, 16, 33, 4, 1};
                 message.media.document.attributes.add(audio);
                 message.out = true;
-                message.peer_id = new TLRPC.TL_peerUser();
+                message.peer_id = new TLGen_Peer_peerUser();
                 message.peer_id.user_id = 0;
                 messageObject = new MessageObject(currentAccount, message, true, false);
                 messageObject.audioProgressSec = 1;
@@ -5085,15 +5084,15 @@ public class ThemePreviewActivity extends BaseFragment implements DownloadContro
                 messages.add(messageObject);
             } else {
                 if (showSecretMessages) {
-                    TLRPC.TL_user user1 = new TLRPC.TL_user();
+                    TLGen_User_user user1 = new TLGen_User_user();
                     user1.id = Integer.MAX_VALUE;
                     user1.first_name = "Me";
 
-                    TLRPC.TL_user user2 = new TLRPC.TL_user();
+                    TLGen_User_user user2 = new TLGen_User_user();
                     user2.id = Integer.MAX_VALUE - 1;
                     user2.first_name = "Serj";
 
-                    ArrayList<TLRPC.User> users = new ArrayList<>();
+                    ArrayList<TLGen_User> users = new ArrayList<>();
                     users.add(user1);
                     users.add(user2);
                     MessagesController.getInstance(currentAccount).putUsers(users, true);
@@ -5106,9 +5105,9 @@ public class ThemePreviewActivity extends BaseFragment implements DownloadContro
                     message.id = Integer.MAX_VALUE - 1;
                     message.media = new TLRPC.TL_messageMediaEmpty();
                     message.out = false;
-                    message.peer_id = new TLRPC.TL_peerChat();
+                    message.peer_id = new TLGen_Peer_peerChat();
                     message.peer_id.chat_id = 1;
-                    message.from_id = new TLRPC.TL_peerUser();
+                    message.from_id = new TLGen_Peer_peerUser();
                     message.from_id.user_id = user2.id;
                     messages.add(new MessageObject(currentAccount, message, true, false));
 
@@ -5122,9 +5121,9 @@ public class ThemePreviewActivity extends BaseFragment implements DownloadContro
                     message.id = 1;
                     message.media = new TLRPC.TL_messageMediaEmpty();
                     message.out = false;
-                    message.peer_id = new TLRPC.TL_peerChat();
+                    message.peer_id = new TLGen_Peer_peerChat();
                     message.peer_id.chat_id = 1;
-                    message.from_id = new TLRPC.TL_peerUser();
+                    message.from_id = new TLGen_Peer_peerUser();
                     message.from_id.user_id = user2.id;
                     messages.add(new MessageObject(currentAccount, message, true, false));
 
@@ -5136,9 +5135,9 @@ public class ThemePreviewActivity extends BaseFragment implements DownloadContro
                     message.id = 1;
                     message.media = new TLRPC.TL_messageMediaEmpty();
                     message.out = false;
-                    message.peer_id = new TLRPC.TL_peerChat();
+                    message.peer_id = new TLGen_Peer_peerChat();
                     message.peer_id.chat_id = 1;
-                    message.from_id = new TLRPC.TL_peerUser();
+                    message.from_id = new TLGen_Peer_peerUser();
                     message.from_id.user_id = user1.id;
                     messages.add(new MessageObject(currentAccount, message, true, false));
                 } else {
@@ -5147,12 +5146,12 @@ public class ThemePreviewActivity extends BaseFragment implements DownloadContro
                     message.date = date + 60;
                     message.dialog_id = 1;
                     message.flags = 259;
-                    message.from_id = new TLRPC.TL_peerUser();
+                    message.from_id = new TLGen_Peer_peerUser();
                     message.from_id.user_id = UserConfig.getInstance(currentAccount).getClientUserId();
                     message.id = 1;
                     message.media = new TLRPC.TL_messageMediaEmpty();
                     message.out = true;
-                    message.peer_id = new TLRPC.TL_peerUser();
+                    message.peer_id = new TLGen_Peer_peerUser();
                     message.peer_id.user_id = 0;
                     MessageObject replyMessageObject = new MessageObject(currentAccount, message, true, false);
 
@@ -5161,12 +5160,12 @@ public class ThemePreviewActivity extends BaseFragment implements DownloadContro
                     message.date = date + 960;
                     message.dialog_id = 1;
                     message.flags = 259;
-                    message.from_id = new TLRPC.TL_peerUser();
+                    message.from_id = new TLGen_Peer_peerUser();
                     message.from_id.user_id = UserConfig.getInstance(currentAccount).getClientUserId();
                     message.id = 1;
                     message.media = new TLRPC.TL_messageMediaEmpty();
                     message.out = true;
-                    message.peer_id = new TLRPC.TL_peerUser();
+                    message.peer_id = new TLGen_Peer_peerUser();
                     message.peer_id.user_id = 0;
                     messages.add(new MessageObject(currentAccount, message, true, false));
 
@@ -5174,7 +5173,7 @@ public class ThemePreviewActivity extends BaseFragment implements DownloadContro
                     message.date = date + 130;
                     message.dialog_id = 1;
                     message.flags = 259;
-                    message.from_id = new TLRPC.TL_peerUser();
+                    message.from_id = new TLGen_Peer_peerUser();
                     message.id = 5;
                     message.media = new TLRPC.TL_messageMediaDocument();
                     message.media.flags |= 3;
@@ -5187,7 +5186,7 @@ public class ThemePreviewActivity extends BaseFragment implements DownloadContro
                     audio.title = LocaleController.getString(R.string.ThemePreviewSongTitle);
                     message.media.document.attributes.add(audio);
                     message.out = false;
-                    message.peer_id = new TLRPC.TL_peerUser();
+                    message.peer_id = new TLGen_Peer_peerUser();
                     message.peer_id.user_id = UserConfig.getInstance(currentAccount).getClientUserId();
                     messages.add(new MessageObject(currentAccount, message, true, false));
 
@@ -5196,14 +5195,14 @@ public class ThemePreviewActivity extends BaseFragment implements DownloadContro
                     message.date = date + 60;
                     message.dialog_id = 1;
                     message.flags = 257 + 8;
-                    message.from_id = new TLRPC.TL_peerUser();
+                    message.from_id = new TLGen_Peer_peerUser();
                     message.id = 1;
                     message.reply_to = new TLRPC.TL_messageReplyHeader();
                     message.reply_to.flags |= 16;
                     message.reply_to.reply_to_msg_id = 5;
                     message.media = new TLRPC.TL_messageMediaEmpty();
                     message.out = false;
-                    message.peer_id = new TLRPC.TL_peerUser();
+                    message.peer_id = new TLGen_Peer_peerUser();
                     message.peer_id.user_id = UserConfig.getInstance(currentAccount).getClientUserId();
                     messageObject = new MessageObject(currentAccount, message, true, false);
                     messageObject.customReplyName = LocaleController.getString(R.string.ThemePreviewLine3Reply);
@@ -5214,7 +5213,7 @@ public class ThemePreviewActivity extends BaseFragment implements DownloadContro
                     message.date = date + 120;
                     message.dialog_id = 1;
                     message.flags = 259;
-                    message.from_id = new TLRPC.TL_peerUser();
+                    message.from_id = new TLGen_Peer_peerUser();
                     message.from_id.user_id = UserConfig.getInstance(currentAccount).getClientUserId();
                     message.id = 1;
                     message.media = new TLRPC.TL_messageMediaDocument();
@@ -5231,7 +5230,7 @@ public class ThemePreviewActivity extends BaseFragment implements DownloadContro
                             45, 115, -112, -77, 51, -63, 66, 40, 34, -122, -116, 48, -124, 16, 66, -120, 16, 68, 16, 33, 4, 1};
                     message.media.document.attributes.add(audio);
                     message.out = true;
-                    message.peer_id = new TLRPC.TL_peerUser();
+                    message.peer_id = new TLGen_Peer_peerUser();
                     message.peer_id.user_id = 0;
                     messageObject = new MessageObject(currentAccount, message, true, false);
                     messageObject.audioProgressSec = 1;
@@ -5245,7 +5244,7 @@ public class ThemePreviewActivity extends BaseFragment implements DownloadContro
                     message.date = date + 10;
                     message.dialog_id = 1;
                     message.flags = 257;
-                    message.from_id = new TLRPC.TL_peerUser();
+                    message.from_id = new TLGen_Peer_peerUser();
                     message.id = 1;
                     message.media = new TLRPC.TL_messageMediaPhoto();
                     message.media.flags |= 3;
@@ -5264,7 +5263,7 @@ public class ThemePreviewActivity extends BaseFragment implements DownloadContro
                     message.media.photo.sizes.add(photoSize);
                     message.message = LocaleController.getString(R.string.ThemePreviewLine4);
                     message.out = false;
-                    message.peer_id = new TLRPC.TL_peerUser();
+                    message.peer_id = new TLGen_Peer_peerUser();
                     message.peer_id.user_id = UserConfig.getInstance(currentAccount).getClientUserId();
                     messageObject = new MessageObject(currentAccount, message, true, false);
                     messageObject.useCustomPhoto = true;
@@ -5488,7 +5487,7 @@ public class ThemePreviewActivity extends BaseFragment implements DownloadContro
         public RecyclerView.ViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {
             PatternCell view = new PatternCell(mContext, maxWallpaperSize, new PatternCell.PatternCellDelegate() {
                 @Override
-                public TLRPC.TL_wallPaper getSelectedPattern() {
+                public TLGen_WallPaper_wallPaper getSelectedPattern() {
                     return selectedPattern;
                 }
 
@@ -5561,7 +5560,7 @@ public class ThemePreviewActivity extends BaseFragment implements DownloadContro
         @Override
         public void onBindViewHolder(RecyclerView.ViewHolder holder, int position) {
             PatternCell view = (PatternCell) holder.itemView;
-            view.setPattern((TLRPC.TL_wallPaper) patterns.get(position));
+            view.setPattern((TLGen_WallPaper_wallPaper) patterns.get(position));
             view.getImageReceiver().setColorFilter(new PorterDuffColorFilter(patternColor, blendMode));
             if (Build.VERSION.SDK_INT >= 29) {
                 int color2 = 0;
@@ -5645,7 +5644,7 @@ public class ThemePreviewActivity extends BaseFragment implements DownloadContro
         }
     }
 
-    private void createServiceMessageLocal(TLRPC.WallPaper wallPaper, boolean forBoth) {
+    private void createServiceMessageLocal(TLGen_WallPaper wallPaper, boolean forBoth) {
 
         TLRPC.TL_messageService message = new TLRPC.TL_messageService();
         message.random_id = SendMessagesHelper.getInstance(currentAccount).getNextRandomId();
@@ -5653,21 +5652,21 @@ public class ThemePreviewActivity extends BaseFragment implements DownloadContro
         message.unread = true;
         message.out = true;
         message.local_id = message.id = getUserConfig().getNewMessageId();
-        TLRPC.Chat currentChat = getMessagesController().getChat(-dialogId);
+        TLGen_Chat currentChat = getMessagesController().getChat(-dialogId);
         if (ChatObject.isChannel(currentChat)) {
-            message.from_id = new TLRPC.TL_peerChannel();
+            message.from_id = new TLGen_Peer_peerChannel();
             message.from_id.channel_id = currentChat.id;
-            message.peer_id = new TLRPC.TL_peerChannel();
+            message.peer_id = new TLGen_Peer_peerChannel();
             message.peer_id.channel_id = currentChat.id;
         } else {
-            message.from_id = new TLRPC.TL_peerUser();
+            message.from_id = new TLGen_Peer_peerUser();
             message.from_id.user_id = getUserConfig().getClientUserId();
-            message.peer_id = new TLRPC.TL_peerUser();
+            message.peer_id = new TLGen_Peer_peerUser();
             message.peer_id.user_id = dialogId;
         }
         message.flags |= 256;
         message.date = getConnectionsManager().getCurrentTime();
-        TLRPC.TL_messageActionSetChatWallPaper setChatWallPaper = new TLRPC.TL_messageActionSetChatWallPaper();
+        TLGen_MessageAction_messageActionSetChatWallPaper setChatWallPaper = new TLGen_MessageAction_messageActionSetChatWallPaper();
         message.action = setChatWallPaper;
         setChatWallPaper.wallpaper = wallPaper;
         setChatWallPaper.for_both = forBoth;

@@ -10,9 +10,8 @@ import org.telegram.messenger.TopicsController;
 import org.telegram.messenger.Utilities;
 import org.telegram.messenger.voip.VideoCapturerDevice;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ChatActivity;
 import org.telegram.ui.Components.ItemOptions;
 import org.telegram.ui.Components.StickerCategoriesListView;
@@ -71,10 +70,10 @@ public final /* synthetic */ class xz5 implements Runnable {
                 StarsController.V1((StarsController) obj2, (TLObject) obj3, j, (Utilities.Callback) obj);
                 break;
             case 7:
-                StickerCategoriesListView.n0(j, (TLRPC.TL_messages_emojiGroups) obj, (StickerCategoriesListView) obj3, (StickerCategoriesListView.EmojiCategory[]) obj2);
+                StickerCategoriesListView.n0(j, (TLGen_messages_EmojiGroups_emojiGroups) obj, (StickerCategoriesListView) obj3, (StickerCategoriesListView.EmojiCategory[]) obj2);
                 break;
             case 8:
-                StoriesController.p((StoriesController) obj3, j, (TL_stories.TL_updateStory) obj2, (TLRPC.User) obj);
+                StoriesController.p((StoriesController) obj3, j, (TLGen_Update_updateStory) obj2, (TLGen_User) obj);
                 break;
             case 9:
                 StoriesUtilities.UserStoriesLoadOperation.b((StoriesUtilities.UserStoriesLoadOperation) obj3, (View) obj2, j, (StoriesUtilities.AvatarStoryParams) obj);
@@ -83,7 +82,7 @@ public final /* synthetic */ class xz5 implements Runnable {
                 TopicsController.v((TopicsController) obj3, (TLObject) obj2, j, (Utilities.Callback3) obj);
                 break;
             case 11:
-                TopicsTabsView.p((TopicsTabsView) obj3, (ItemOptions) obj2, j, (TLRPC.Chat) obj);
+                TopicsTabsView.p((TopicsTabsView) obj3, (ItemOptions) obj2, j, (TLGen_Chat) obj);
                 break;
             case 12:
                 TopicsTabsView.f((TopicsTabsView) obj3, (HashSet) obj2, (ArrayList) obj, j);

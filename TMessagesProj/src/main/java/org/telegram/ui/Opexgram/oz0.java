@@ -23,6 +23,7 @@ import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.Theme;
@@ -60,7 +61,7 @@ public final /* synthetic */ class oz0 implements Runnable {
                 et6.X(((wi3) this.c).l, new js0((di) this.b, (qz0) this.d, (byte) 9));
                 return;
             case 1:
-                ((Utilities.Callback2) this.b).run((TLRPC.Updates) this.c, (TLRPC.TL_error) this.d);
+                ((Utilities.Callback2) this.b).run((TLGen_Updates) this.c, (TLRPC.TL_error) this.d);
                 return;
             case 2:
                 ((ContactsController) this.b).opex_lambda$reloadContactsStatuses$59((SharedPreferences.Editor) this.c, (Vector) this.d);
@@ -69,7 +70,7 @@ public final /* synthetic */ class oz0 implements Runnable {
                 ((ContactsController) this.b).opex_lambda$applyContactsUpdates$49((ArrayList) this.c, (ArrayList) this.d);
                 return;
             case 4:
-                ((ContactsController) this.b).opex_lambda$addContact$52((TLRPC.Updates) this.c, (TLRPC.User) this.d);
+                ((ContactsController) this.b).opex_lambda$addContact$52((TLGen_Updates) this.c, (TLGen_User) this.d);
                 return;
             case 5:
                 CreateBotAlert.a((TextInfoPrivacyCell) this.b, (CharSequence) this.c, (Theme.ResourcesProvider) this.d);

@@ -9,8 +9,7 @@ import org.telegram.messenger.PushListenerController;
 import org.telegram.messenger.SendMessagesHelper;
 import org.telegram.messenger.simbinding.SimBindController;
 import org.telegram.messenger.utils.PhotoUtilities;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_feed;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.INavigationLayout;
 import org.telegram.ui.Components.MenuToItemOptions;
@@ -82,7 +81,7 @@ public final /* synthetic */ class v92 implements Runnable {
                 ((MenuToItemOptions) obj).opex_lambda$add$0(i);
                 break;
             case 11:
-                NewsSettings.c(i, (TL_feed.FeedSettings) obj);
+                NewsSettings.c(i, (TLGen_FeedSettings) obj);
                 break;
             case 12:
                 NewsSettingsActivity.k((NewsSettingsActivity) obj, i);
@@ -165,7 +164,7 @@ public final /* synthetic */ class v92 implements Runnable {
                 ProfileActivity.u0((ProfileActivity) obj, i);
                 break;
             case 23:
-                PushListenerController.f(i, (TLRPC.TL_updates) obj);
+                PushListenerController.f(i, (TLGen_Updates_updates) obj);
                 break;
             case Maneuver.TYPE_OFF_RAMP_NORMAL_RIGHT /* 24 */:
                 RLottieDiceDrawable.l((RLottieDiceDrawable) obj, i);

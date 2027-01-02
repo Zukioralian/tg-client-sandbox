@@ -115,9 +115,7 @@ import org.telegram.messenger.utils.tlutils.AmountUtils;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
 import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_update;
 import org.telegram.ui.AccountFrozenAlert;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
@@ -266,7 +264,7 @@ import org.telegram.messenger.ChannelBoostsController;
 import org.telegram.messenger.MessagesStorage;
 import org.telegram.messenger.utils.tlutils.AmountUtils.Amount;
 import org.telegram.messenger.utils.tlutils.AmountUtils.Currency;
-import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.tlgen.*;
 import org.telegram.ui.Components.ForegroundColorSpanThemable;
 import org.telegram.ui.Gifts.OnchainSellPriceSheet;
 import org.telegram.ui.Stars.StarGiftPreviewSheet;
@@ -299,11 +297,11 @@ import org.telegram.messenger.R.string;
 import org.telegram.ui.Opexgram.ma2;
 
 public class StarGiftSheet extends BottomSheetWithRecyclerListView implements NotificationCenter.NotificationCenterDelegate {
-    public static void c1(StarGiftSheet owner, AlertDialog progressDialog, TL_stars.SavedStarGift savedGift) {
+    public static void c1(StarGiftSheet owner, AlertDialog progressDialog, TLGen_SavedStarGift savedGift) {
         owner.onSavedGiftRepolled(progressDialog, savedGift);
     }
 
-    private void onSavedGiftRepolled(AlertDialog progressDialog, TL_stars.SavedStarGift savedGift) {
+    private void onSavedGiftRepolled(AlertDialog progressDialog, TLGen_SavedStarGift savedGift) {
         if (savedGift != null) {
             progressDialog.dismiss();
             userStarGiftRepolled = true;
@@ -321,11 +319,11 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         }
     }
 
-    public static void j1(StarGiftSheet owner, String username, TL_stars.starGiftUpgradePreview preview) {
+    public static void j1(StarGiftSheet owner, String username, TLGen_payments_StarGiftUpgradePreview preview) {
         owner.showUpgradePreview(username, preview);
     }
 
-    private void showUpgradePreview(String username, TL_stars.starGiftUpgradePreview preview) {
+    private void showUpgradePreview(String username, TLGen_payments_StarGiftUpgradePreview preview) {
         if (preview == null) return;
 
         topView.setPreviewingAttributes(preview.sample_attributes);
@@ -409,7 +407,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
     private final AffiliateProgramFragment.FeatureCell[] craftFeatureCells;
 
     private boolean myProfile;
-    private TL_stars.SavedStarGift savedStarGift;
+    private TLGen_SavedStarGift savedStarGift;
     private StarsController.IGiftsList giftsList;
 
     private MessageObject messageObject;
@@ -469,7 +467,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
                 if (currentPosition != (hasNeighbour(false) ? 1 : 0)) {
                     final boolean r = currentPosition > (hasNeighbour(false) ? 1 : 0);
                     AndroidUtilities.runOnUIThread(() -> {
-                        final TL_stars.SavedStarGift gift = getNeighbourSavedGift(r);
+                        final TLGen_SavedStarGift gift = getNeighbourSavedGift(r);
                         if (gift != null) {
                             firstSet = true;
                             set(gift, giftsList);
@@ -933,10 +931,10 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         final TL_stars.StarGift currentGift = getGift();
         for (int i = 0; i < giftsList.getLoadedCount(); ++i) {
             final Object gift = giftsList.get(i);
-            if (gift instanceof TL_stars.SavedStarGift) {
+            if (gift instanceof TLGen_SavedStarGift) {
                 if (
-                    savedStarGift != null && eq(savedStarGift, (TL_stars.SavedStarGift) gift) ||
-                    currentGift != null && eq(currentGift, (TL_stars.SavedStarGift) gift)
+                    savedStarGift != null && eq(savedStarGift, (TLGen_SavedStarGift) gift) ||
+                    currentGift != null && eq(currentGift, (TLGen_SavedStarGift) gift)
                 ) {
                     return i;
                 }
@@ -949,7 +947,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         return -1;
     }
 
-    private TL_stars.SavedStarGift getNeighbourSavedGift(boolean r) {
+    private TLGen_SavedStarGift getNeighbourSavedGift(boolean r) {
         final int thisPosition = getListPosition();
         if (thisPosition < 0) return null;
         Object gift = null;
@@ -960,8 +958,8 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         if (giftsList != null && index >= 0 && index < giftsList.getLoadedCount()) {
             gift = giftsList.get(index);
         }
-        if (gift instanceof TL_stars.SavedStarGift) {
-            return (TL_stars.SavedStarGift) gift;
+        if (gift instanceof TLGen_SavedStarGift) {
+            return (TLGen_SavedStarGift) gift;
         }
         return null;
     }
@@ -1001,7 +999,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         }
         if (gift == null) return;
         if ((r ? right : left) != null) {
-            if (gift instanceof TL_stars.SavedStarGift && eq((r ? right : left).savedStarGift, (TL_stars.SavedStarGift) gift)) {
+            if (gift instanceof TLGen_SavedStarGift && eq((r ? right : left).savedStarGift, (TLGen_SavedStarGift) gift)) {
                 return;
             } else if (gift instanceof TL_stars.TL_starGiftUnique && eq((r ? right : left).slugStarGift, (TL_stars.TL_starGiftUnique) gift)) {
                 return;
@@ -1013,8 +1011,8 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
                 return StarGiftSheet.this.getBottomInset();
             }
         };
-        if (gift instanceof TL_stars.SavedStarGift) {
-            sheet.set((TL_stars.SavedStarGift) gift, giftsList);
+        if (gift instanceof TLGen_SavedStarGift) {
+            sheet.set((TLGen_SavedStarGift) gift, giftsList);
         } else if (gift instanceof TL_stars.TL_starGiftUnique) {
             final TL_stars.TL_starGiftUnique giftUnique = (TL_stars.TL_starGiftUnique) gift;
             sheet.set(giftUnique.slug, giftUnique, giftsList);
@@ -1041,7 +1039,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         return a.id == b.id || TextUtils.equals(a.slug, b.slug);
     }
 
-    public boolean eq(TL_stars.SavedStarGift a, TL_stars.SavedStarGift b) {
+    public boolean eq(TLGen_SavedStarGift a, TLGen_SavedStarGift b) {
         if (a == b) return true;
         if (a == null || b == null) return false;
         if (a.gift == b.gift) return true;
@@ -1054,21 +1052,21 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         return false;
     }
 
-    public boolean eq(TL_stars.SavedStarGift a, TL_stars.InputSavedStarGift input) {
+    public boolean eq(TLGen_SavedStarGift a, TLGen_InputSavedStarGift input) {
         if (a == null) return false;
-        if (input instanceof TL_stars.TL_inputSavedStarGiftUser) {
-            return a.msg_id == ((TL_stars.TL_inputSavedStarGiftUser) input).msg_id;
+        if (input instanceof TLGen_InputSavedStarGift_inputSavedStarGiftUser) {
+            return a.msg_id == ((TLGen_InputSavedStarGift_inputSavedStarGiftUser) input).msg_id;
         }
-        if (input instanceof TL_stars.TL_inputSavedStarGiftChat) {
-            return a.saved_id == ((TL_stars.TL_inputSavedStarGiftChat) input).saved_id;
+        if (input instanceof TLGen_InputSavedStarGift_inputSavedStarGiftChat) {
+            return a.saved_id == ((TLGen_InputSavedStarGift_inputSavedStarGiftChat) input).saved_id;
         }
-        if (input instanceof TL_stars.TL_inputSavedStarGiftSlug) {
-            return a.gift != null && TextUtils.equals(a.gift.slug, ((TL_stars.TL_inputSavedStarGiftSlug) input).slug);
+        if (input instanceof TLGen_InputSavedStarGift_inputSavedStarGiftSlug) {
+            return a.gift != null && TextUtils.equals(a.gift.slug, ((TLGen_InputSavedStarGift_inputSavedStarGiftSlug) input).slug);
         }
         return false;
     }
 
-    public boolean eq(TL_stars.StarGift a, TL_stars.SavedStarGift b) {
+    public boolean eq(TL_stars.StarGift a, TLGen_SavedStarGift b) {
         if (a == null || b == null) return false;
         if (a == b.gift) return true;
         if (a instanceof TL_stars.TL_starGiftUnique && b.gift instanceof TL_stars.TL_starGiftUnique) {
@@ -1111,7 +1109,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         if (dialogId >= 0) {
             return UserConfig.getInstance(currentAccount).getClientUserId() == dialogId;
         } else {
-            final TLRPC.Chat chat = MessagesController.getInstance(currentAccount).getChat(-dialogId);
+            final TLGen_Chat chat = MessagesController.getInstance(currentAccount).getChat(-dialogId);
             return ChatObject.canUserDoAction(chat, ChatObject.ACTION_POST);
         }
     }
@@ -1120,7 +1118,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         if (dialogId >= 0) {
             return UserConfig.getInstance(currentAccount).getClientUserId() == dialogId;
         } else {
-            final TLRPC.Chat chat = MessagesController.getInstance(currentAccount).getChat(-dialogId);
+            final TLGen_Chat chat = MessagesController.getInstance(currentAccount).getChat(-dialogId);
             return chat != null && chat.creator;
         }
     }
@@ -1128,8 +1126,8 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
     private void openCrafting(boolean clear) {
         int can_craft_at = 0;
         if (messageObject != null) {
-            if (messageObject.messageOwner != null && messageObject.messageOwner.action instanceof TLRPC.TL_messageActionStarGiftUnique) {
-                can_craft_at = ((TLRPC.TL_messageActionStarGiftUnique) messageObject.messageOwner.action).can_craft_at;
+            if (messageObject.messageOwner != null && messageObject.messageOwner.action instanceof TLGen_MessageAction_messageActionStarGiftUnique) {
+                can_craft_at = ((TLGen_MessageAction_messageActionStarGiftUnique) messageObject.messageOwner.action).can_craft_at;
             }
         } else if (savedStarGift != null) {
             can_craft_at = savedStarGift.can_craft_at;
@@ -1170,17 +1168,17 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
 //                }, 250);
 //                return;
 //            }
-            final TL_stars.craftStarGift req = new TL_stars.craftStarGift();
+            final TLMethod_payments_craftStarGift req = new TLMethod_payments_craftStarGift();
             for (TL_stars.StarGift gift : gifts) {
-                final TL_stars.TL_inputSavedStarGiftSlug i = new TL_stars.TL_inputSavedStarGiftSlug();
+                final TLGen_InputSavedStarGift_inputSavedStarGiftSlug i = new TLGen_InputSavedStarGift_inputSavedStarGiftSlug();
                 i.slug = gift.slug;
                 req.stargift.add(i);
             }
             ConnectionsManager.getInstance(currentAccount).sendRequestTyped(req, AndroidUtilities::runOnUIThread, (res, err) -> {
                 if (res != null) {
                     MessageObject messageObject = null;
-                    for (TL_update.TL_updateNewMessage upd : findUpdates(res, TL_update.TL_updateNewMessage.class)) {
-                        if (upd.message != null && upd.message.action instanceof TLRPC.TL_messageActionStarGiftUnique) {
+                    for (TLGen_Update_updateNewMessage upd : findUpdates(res, TLGen_Update_updateNewMessage.class)) {
+                        if (upd.message != null && upd.message.action instanceof TLGen_MessageAction_messageActionStarGiftUnique) {
                             messageObject = new MessageObject(currentAccount, upd.message, false, false);
                             break;
                         }
@@ -1188,7 +1186,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
                     MessagesController.getInstance(currentAccount).processUpdates(res, false);
                     if (messageObject != null) {
                         final MessageObject finalMessageObject = messageObject;
-                        final TLRPC.TL_messageActionStarGiftUnique action = (TLRPC.TL_messageActionStarGiftUnique) finalMessageObject.messageOwner.action;
+                        final TLGen_MessageAction_messageActionStarGiftUnique action = (TLGen_MessageAction_messageActionStarGiftUnique) finalMessageObject.messageOwner.action;
                         final TL_stars.StarGift gift = action.gift;
                         whenDone.run(gift, messageObject != null ? () -> {
                             nextButtonCrafting = true;
@@ -1348,8 +1346,8 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
             SpannableStringBuilder sb = new SpannableStringBuilder();
             sb.append(getString(R.string.Gift2UpgradeNext));
             final Object nextGift = giftsList.get(index);
-            if (nextGift instanceof TL_stars.SavedStarGift && ((TL_stars.SavedStarGift) nextGift).gift != null) {
-                final TLRPC.Document giftDocument = ((TL_stars.SavedStarGift) nextGift).gift.getDocument();
+            if (nextGift instanceof TLGen_SavedStarGift && ((TLGen_SavedStarGift) nextGift).gift != null) {
+                final TLRPC.Document giftDocument = ((TLGen_SavedStarGift) nextGift).gift.getDocument();
                 if (giftDocument != null) {
                     sb.append(" e");
                     sb.setSpan(new AnimatedEmojiSpan(giftDocument, button.getTextPaint().getFontMetricsInt()), sb.length() - 1, sb.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
@@ -1407,7 +1405,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
                 collections.updateGiftsUnsaved(savedStarGift, savedStarGift.unsaved);
             }
 
-            final TL_stars.saveStarGift req = new TL_stars.saveStarGift();
+            final TLMethod_payments_saveStarGift req = new TLMethod_payments_saveStarGift();
             req.stargift = getInputStarGift();
             req.unsave = savedStarGift.unsaved;
             ConnectionsManager.getInstance(currentAccount).sendRequest(req, null, ConnectionsManager.RequestFlagInvokeAfter);
@@ -1667,13 +1665,13 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         final long dialogId = gift.owner_id != null ? DialogObject.getPeerDialogId(gift.owner_id) : DialogObject.getPeerDialogId(gift.host_id);
         if (dialogId == 0) return false;
         if (dialogId > 0) {
-            final TLRPC.User user = MessagesController.getInstance(currentAccount).getUser(dialogId);
+            final TLGen_User user = MessagesController.getInstance(currentAccount).getUser(dialogId);
             if (user != null && user.emoji_status instanceof TLRPC.TL_emojiStatusCollectible) {
                 final TLRPC.TL_emojiStatusCollectible status = (TLRPC.TL_emojiStatusCollectible) user.emoji_status;
                 return status.collectible_id == gift.id;
             }
         } else {
-            final TLRPC.Chat chat = MessagesController.getInstance(currentAccount).getChat(-dialogId);
+            final TLGen_Chat chat = MessagesController.getInstance(currentAccount).getChat(-dialogId);
             if (chat != null && chat.emoji_status instanceof TLRPC.TL_emojiStatusCollectible) {
                 final TLRPC.TL_emojiStatusCollectible status = (TLRPC.TL_emojiStatusCollectible) chat.emoji_status;
                 return status.collectible_id == gift.id;
@@ -1718,7 +1716,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
                             limitReachedBottomSheet.setCanApplyBoost(canApplyBoost);
                             limitReachedBottomSheet.setBoostsStats(boostsStatus, true);
                             limitReachedBottomSheet.setDialogId(did);
-                            final TLRPC.Chat channel = m.getChat(-did);
+                            final TLGen_Chat channel = m.getChat(-did);
                             if (channel != null) {
                                 limitReachedBottomSheet.showStatisticButtonInLink(() -> showWearStatistics(channel));
                             }
@@ -1795,7 +1793,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
             }
 
             @Override
-            protected void onSend(LongSparseArray<TLRPC.Dialog> dids, int count, TLRPC.TL_forumTopic topic, boolean showToast) {
+            protected void onSend(LongSparseArray<TLGen_Dialog> dids, int count, TLRPC.TL_forumTopic topic, boolean showToast) {
                 if (!showToast) return;
                 super.onSend(dids, count, topic, showToast);
                 BulletinFactory bulletinFactory = getBulletinFactory();
@@ -1805,10 +1803,10 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
                         if (did == UserConfig.getInstance(currentAccount).clientUserId) {
                             bulletinFactory.createSimpleBulletin(R.raw.saved_messages, AndroidUtilities.replaceTags(LocaleController.formatString(R.string.LinkSharedToSavedMessages)), Bulletin.DURATION_PROLONG).hideAfterBottomSheet(false).ignoreDetach().show();
                         } else if (did < 0) {
-                            TLRPC.Chat chat = MessagesController.getInstance(currentAccount).getChat(-did);
+                            TLGen_Chat chat = MessagesController.getInstance(currentAccount).getChat(-did);
                             bulletinFactory.createSimpleBulletin(R.raw.forward, AndroidUtilities.replaceTags(LocaleController.formatString(R.string.LinkSharedTo, topic != null ? topic.title : chat.title)), Bulletin.DURATION_PROLONG).hideAfterBottomSheet(false).ignoreDetach().show();
                         } else {
-                            TLRPC.User user = MessagesController.getInstance(currentAccount).getUser(did);
+                            TLGen_User user = MessagesController.getInstance(currentAccount).getUser(did);
                             bulletinFactory.createSimpleBulletin(R.raw.forward, AndroidUtilities.replaceTags(LocaleController.formatString(R.string.LinkSharedTo, user.first_name)), Bulletin.DURATION_PROLONG).hideAfterBottomSheet(false).ignoreDetach().show();
                         }
                     } else {
@@ -1847,12 +1845,12 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         }
         StarsIntroActivity.showGiftResellPriceSheet(getContext(), currentAccount, gift, null, (price, done) -> {
             final TL_stars.StarsAmount tlAmount = price.toTl();
-            final TL_stars.updateStarGiftPrice req = new TL_stars.updateStarGiftPrice();
+            final TLMethod_payments_updateStarGiftPrice req = new TLMethod_payments_updateStarGiftPrice();
             req.stargift = getInputStarGift();
             req.resell_amount = tlAmount;
             ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> {
-                if (res instanceof TLRPC.Updates) {
-                    MessagesController.getInstance(currentAccount).processUpdates((TLRPC.Updates) res, false);
+                if (res instanceof TLGen_Updates) {
+                    MessagesController.getInstance(currentAccount).processUpdates((TLGen_Updates) res, false);
                     AndroidUtilities.runOnUIThread(() -> {
                         gift.flags |= 16;
                         gift.resale_ton_only = price.currency == AmountUtils.Currency.TON;
@@ -1906,12 +1904,12 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
                 .setPositiveButton(getString(R.string.Gift2ActionUnlist), (d, w) -> {
                     final Browser.Progress progress = d.makeButtonLoading(AlertDialog.BUTTON_POSITIVE);
                     progress.init();
-                    final TL_stars.updateStarGiftPrice req = new TL_stars.updateStarGiftPrice();
+                    final TLMethod_payments_updateStarGiftPrice req = new TLMethod_payments_updateStarGiftPrice();
                     req.stargift = getInputStarGift();
                     req.resell_amount = TL_stars.StarsAmount.ofStars(0);
                     ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> {
-                        if (res instanceof TLRPC.Updates) {
-                            MessagesController.getInstance(currentAccount).processUpdates((TLRPC.Updates) res, false);
+                        if (res instanceof TLGen_Updates) {
+                            MessagesController.getInstance(currentAccount).processUpdates((TLGen_Updates) res, false);
                             AndroidUtilities.runOnUIThread(() -> {
                                 progress.end();
                                 gift.flags &=~ 16;
@@ -1950,12 +1948,12 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
             }
             StarsIntroActivity.showGiftResellPriceSheet(getContext(), currentAccount, (price, done) -> {
                 final TL_stars.StarsAmount tlAmount = price.toTl();
-                final TL_stars.updateStarGiftPrice req = new TL_stars.updateStarGiftPrice();
+                final TLMethod_payments_updateStarGiftPrice req = new TLMethod_payments_updateStarGiftPrice();
                 req.stargift = getInputStarGift();
                 req.resell_amount = tlAmount;
                 ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> {
-                    if (res instanceof TLRPC.Updates) {
-                        MessagesController.getInstance(currentAccount).processUpdates((TLRPC.Updates) res, false);
+                    if (res instanceof TLGen_Updates) {
+                        MessagesController.getInstance(currentAccount).processUpdates((TLGen_Updates) res, false);
                         AndroidUtilities.runOnUIThread(() -> {
                             gift.flags |= 16;
                             gift.resale_ton_only = price.currency == AmountUtils.Currency.TON;
@@ -2015,7 +2013,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
             message.peer_id = MessagesController.getInstance(currentAccount).getPeer(selfId);
             message.from_id = MessagesController.getInstance(currentAccount).getPeer(selfId);
             message.date = ConnectionsManager.getInstance(currentAccount).getCurrentTime();
-            final TLRPC.TL_messageActionStarGiftUnique action = new TLRPC.TL_messageActionStarGiftUnique();
+            final TLGen_MessageAction_messageActionStarGiftUnique action = new TLGen_MessageAction_messageActionStarGiftUnique();
             action.gift = gift;
             action.upgrade = true;
             message.action = action;
@@ -2471,7 +2469,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         public final FrameLayout imageLayout;
         private final StickersRollView imagesRollView;
         private final BackupImageView[] imageView = new BackupImageView[5];
-        private final TL_stars.starGiftAttributeModel[] imageViewAttributes = new TL_stars.starGiftAttributeModel[3];
+        private final TLGen_StarGiftAttribute_starGiftAttributeModel[] imageViewAttributes = new TLGen_StarGiftAttribute_starGiftAttributeModel[3];
         private int currentImageIndex = 0;
 
         private final LinearLayout[] layout = new LinearLayout[5];
@@ -2978,12 +2976,12 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
             }
         }
 
-        protected final TL_stars.starGiftAttributeBackdrop[] backdrop = new TL_stars.starGiftAttributeBackdrop[3];
+        protected final TLGen_StarGiftAttribute_starGiftAttributeBackdrop[] backdrop = new TLGen_StarGiftAttribute_starGiftAttributeBackdrop[3];
 
-        private ArrayList<TL_stars.StarGiftAttribute> sampleAttributes;
-        private BagRandomizer<TL_stars.starGiftAttributeModel> models;
-        private BagRandomizer<TL_stars.starGiftAttributePattern> patterns;
-        private BagRandomizer<TL_stars.starGiftAttributeBackdrop> backdrops;
+        private ArrayList<TLGen_StarGiftAttribute> sampleAttributes;
+        private BagRandomizer<TLGen_StarGiftAttribute_starGiftAttributeModel> models;
+        private BagRandomizer<TLGen_StarGiftAttribute_starGiftAttributePattern> patterns;
+        private BagRandomizer<TLGen_StarGiftAttribute_starGiftAttributeBackdrop> backdrops;
 
         private boolean hasRibbon;
         private boolean hasLink;
@@ -3020,8 +3018,8 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
             final int page = 0;
             final boolean withButtons = isOwner || isHost;
             if (gift instanceof TL_stars.TL_starGiftUnique) {
-                backdrop[page] = findAttribute(gift.attributes, TL_stars.starGiftAttributeBackdrop.class);
-                setPattern(page, findAttribute(gift.attributes, TL_stars.starGiftAttributePattern.class), false);
+                backdrop[page] = findAttribute(gift.attributes, TLGen_StarGiftAttribute_starGiftAttributeBackdrop.class);
+                setPattern(page, findAttribute(gift.attributes, TLGen_StarGiftAttribute_starGiftAttributePattern.class), false);
                 subtitleView[page].setTextSize(TypedValue.COMPLEX_UNIT_DIP, 13);
                 buttonsLayout.setVisibility(withButtons ? View.VISIBLE : View.GONE);
                 buttons[2].setVisibility(View.VISIBLE);
@@ -3094,13 +3092,13 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
             setBackdropPaint(page, backdrop[page]);
 //            if (rolling && gift instanceof TL_stars.TL_starGiftUnique) {
 //                imageLayout.setVisibility(View.INVISIBLE);
-//                imagesRollView.start(getUpgradeImageView(), findAttribute(gift.attributes, TL_stars.starGiftAttributeModel.class), () -> {
+//                imagesRollView.start(getUpgradeImageView(), findAttribute(gift.attributes, TLGen_StarGiftAttribute_starGiftAttributeModel.class), () -> {
 //                    imageLayout.setVisibility(View.VISIBLE);
 //                    setGiftImage(imageView[page].getImageReceiver(), gift, 160);
 //                });
 //            } else {
                 setGiftImage(imageView[page].getImageReceiver(), gift, 160);
-                imageViewAttributes[page] = findAttribute(gift.attributes, TL_stars.starGiftAttributeModel.class);
+                imageViewAttributes[page] = findAttribute(gift.attributes, TLGen_StarGiftAttribute_starGiftAttributeModel.class);
 //            }
             onSwitchPage(currentPage);
         }
@@ -3137,15 +3135,15 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
             return toggleBackdrop > 0.5f ? imageView[2] : imageView[1];
         }
 
-        public TL_stars.starGiftAttributeModel getUpgradeImageViewAttribute() {
+        public TLGen_StarGiftAttribute_starGiftAttributeModel getUpgradeImageViewAttribute() {
             return toggleBackdrop > 0.5f ? imageViewAttributes[2] : imageViewAttributes[1];
         }
 
-        public TL_stars.starGiftAttributeBackdrop getUpgradeBackdropAttribute() {
+        public TLGen_StarGiftAttribute_starGiftAttributeBackdrop getUpgradeBackdropAttribute() {
             return toggleBackdrop > 0.5f ? backdrop[2] : backdrop[1];
         }
 
-        public TL_stars.starGiftAttributePattern getUpgradePatternAttribute() {
+        public TLGen_StarGiftAttribute_starGiftAttributePattern getUpgradePatternAttribute() {
             return patternAttribute[1];
         }
 
@@ -3218,13 +3216,13 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
             buttons[2].setOnClickListener(onResellClick);
         }
 
-        public void setPreviewingAttributes(/* int page = 1, */ArrayList<TL_stars.StarGiftAttribute> sampleAttributes) {
+        public void setPreviewingAttributes(/* int page = 1, */ArrayList<TLGen_StarGiftAttribute> sampleAttributes) {
             final int page = 1;
 
             this.sampleAttributes = sampleAttributes;
-            models = new BagRandomizer(findAttributes(sampleAttributes, TL_stars.starGiftAttributeModel.class));
-            patterns = new BagRandomizer(findAttributes(sampleAttributes, TL_stars.starGiftAttributePattern.class));
-            backdrops = new BagRandomizer(findAttributes(sampleAttributes, TL_stars.starGiftAttributeBackdrop.class));
+            models = new BagRandomizer(findAttributes(sampleAttributes, TLGen_StarGiftAttribute_starGiftAttributeModel.class));
+            patterns = new BagRandomizer(findAttributes(sampleAttributes, TLGen_StarGiftAttribute_starGiftAttributePattern.class));
+            backdrops = new BagRandomizer(findAttributes(sampleAttributes, TLGen_StarGiftAttribute_starGiftAttributeBackdrop.class));
 
 //            imagesRollView.preload(sampleAttributes);
 
@@ -3253,12 +3251,12 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         public void setWearPreview(TLObject object) {
             wearPreviewObject = object;
             String title, subtitle;
-            if (object instanceof TLRPC.User) {
-                final TLRPC.User user = (TLRPC.User) object;
+            if (object instanceof TLGen_User) {
+                final TLGen_User user = (TLGen_User) object;
                 title = UserObject.getUserName(user);
                 subtitle = getString(R.string.Online);
-            } else if (object instanceof TLRPC.Chat) {
-                final TLRPC.Chat chat = (TLRPC.Chat) object;
+            } else if (object instanceof TLGen_Chat) {
+                final TLGen_Chat chat = (TLGen_Chat) object;
                 title = chat == null ? "" : chat.title;
                 if (ChatObject.isChannelAndNotMegaGroup(chat)) {
                     if (chat.participants_count > 1) {
@@ -3409,7 +3407,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         private final Matrix profileBackgroundMatrix = new Matrix();
         private Paint profileBackgroundPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
 
-        private final TL_stars.starGiftAttributePattern[] patternAttribute = new TL_stars.starGiftAttributePattern[2];
+        private final TLGen_StarGiftAttribute_starGiftAttributePattern[] patternAttribute = new TLGen_StarGiftAttribute_starGiftAttributePattern[2];
         private final AnimatedEmojiDrawable.SwapAnimatedEmojiDrawable[] pattern = new AnimatedEmojiDrawable.SwapAnimatedEmojiDrawable[2];
         {
             for (int i = 0; i < backgroundPaint.length; ++i) {
@@ -3423,7 +3421,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         private int toggled;
         private float toggleBackdrop;
 
-        private void setBackdropPaint(int p, TL_stars.starGiftAttributeBackdrop backdrop) {
+        private void setBackdropPaint(int p, TLGen_StarGiftAttribute_starGiftAttributeBackdrop backdrop) {
             if (backdrop == null) return;
             backgroundGradient[p] = new RadialGradient(0, 0, dp(200), new int[] { backdrop.center_color | 0xFF000000, backdrop.edge_color | 0xFF000000 }, new float[] { 0, 1 }, Shader.TileMode.CLAMP);
             if (p == 0) {
@@ -3441,13 +3439,13 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
             backgroundPaint[p].setShader(backgroundGradient[p]);
         }
 
-        public void setPattern(int p, TL_stars.starGiftAttributePattern pattern, boolean animated) {
+        public void setPattern(int p, TLGen_StarGiftAttribute_starGiftAttributePattern pattern, boolean animated) {
             if (pattern == null || this.patternAttribute[p] == pattern) return;
             this.patternAttribute[p] = pattern;
             this.pattern[p].set(pattern.document, animated);
         }
 
-        private void preloadPattern(TL_stars.starGiftAttributePattern pattern) {
+        private void preloadPattern(TLGen_StarGiftAttribute_starGiftAttributePattern pattern) {
             if (pattern == null) return;
             AnimatedEmojiDrawable.make(UserConfig.selectedAccount, AnimatedEmojiDrawable.CACHE_TYPE_EMOJI_STATUS, pattern.document).preload();
         }
@@ -3840,8 +3838,8 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
     }
 
     public int canTransferAt() {
-        if (messageObject != null && messageObject.messageOwner != null && messageObject.messageOwner.action instanceof TLRPC.TL_messageActionStarGiftUnique) {
-            return ((TLRPC.TL_messageActionStarGiftUnique) messageObject.messageOwner.action).can_transfer_at;
+        if (messageObject != null && messageObject.messageOwner != null && messageObject.messageOwner.action instanceof TLGen_MessageAction_messageActionStarGiftUnique) {
+            return ((TLGen_MessageAction_messageActionStarGiftUnique) messageObject.messageOwner.action).can_transfer_at;
         } else if (savedStarGift != null) {
             return savedStarGift.can_transfer_at;
         }
@@ -3849,8 +3847,8 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
     }
 
     public int canResellAt() {
-        if (messageObject != null && messageObject.messageOwner != null && messageObject.messageOwner.action instanceof TLRPC.TL_messageActionStarGiftUnique) {
-            return ((TLRPC.TL_messageActionStarGiftUnique) messageObject.messageOwner.action).can_resell_at;
+        if (messageObject != null && messageObject.messageOwner != null && messageObject.messageOwner.action instanceof TLGen_MessageAction_messageActionStarGiftUnique) {
+            return ((TLGen_MessageAction_messageActionStarGiftUnique) messageObject.messageOwner.action).can_resell_at;
         } else if (savedStarGift != null) {
             return savedStarGift.can_resell_at;
         }
@@ -3860,8 +3858,8 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
     public boolean canTransfer() {
         if (getInputStarGift() == null) return false;
         TL_stars.TL_starGiftUnique gift;
-        if (messageObject != null && messageObject.messageOwner != null && messageObject.messageOwner.action instanceof TLRPC.TL_messageActionStarGiftUnique) {
-            TLRPC.TL_messageActionStarGiftUnique action = (TLRPC.TL_messageActionStarGiftUnique) messageObject.messageOwner.action;
+        if (messageObject != null && messageObject.messageOwner != null && messageObject.messageOwner.action instanceof TLGen_MessageAction_messageActionStarGiftUnique) {
+            TLGen_MessageAction_messageActionStarGiftUnique action = (TLGen_MessageAction_messageActionStarGiftUnique) messageObject.messageOwner.action;
             if ((action.flags & 16) == 0) {
                 return false;
             }
@@ -3879,13 +3877,13 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         return isMineWithActions(currentAccount, DialogObject.getPeerDialogId(gift.owner_id));
     }
 
-    public static void addAttributeRow(TableView tableView, TL_stars.StarGiftAttribute attr) {
+    public static void addAttributeRow(TableView tableView, TLGen_StarGiftAttribute attr) {
         String name;
-        if (attr instanceof TL_stars.starGiftAttributeModel) {
+        if (attr instanceof TLGen_StarGiftAttribute_starGiftAttributeModel) {
             name = getString(R.string.Gift2AttributeModel);
-        } else if (attr instanceof TL_stars.starGiftAttributePattern) {
+        } else if (attr instanceof TLGen_StarGiftAttribute_starGiftAttributePattern) {
             name = getString(R.string.Gift2AttributeSymbol);
-        } else if (attr instanceof TL_stars.starGiftAttributeBackdrop) {
+        } else if (attr instanceof TLGen_StarGiftAttribute_starGiftAttributeBackdrop) {
             name = getString(R.string.Gift2AttributeBackdrop);
         } else return;
 
@@ -3894,24 +3892,24 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         tableView.addRow(name, attr.name, rarity, null, color[0]);
     }
 
-    public static CharSequence getRarityName(TL_stars.StarGiftAttributeRarity rarity) {
+    public static CharSequence getRarityName(TLGen_StarGiftAttributeRarity rarity) {
         return getRarityName(rarity, null);
     }
-    public static CharSequence getRarityName(TL_stars.StarGiftAttributeRarity rarity, Integer[] color) {
-        if (rarity instanceof TL_stars.TL_starGiftAttributeRarityUncommon) {
+    public static CharSequence getRarityName(TLGen_StarGiftAttributeRarity rarity, Integer[] color) {
+        if (rarity instanceof TLGen_StarGiftAttributeRarity_starGiftAttributeRarityUncommon) {
             if (color != null) color[0] = 0xFF40A920;
             return getString(R.string.GiftRarityUncommon);
-        } else if (rarity instanceof TL_stars.TL_starGiftAttributeRarityRare) {
+        } else if (rarity instanceof TLGen_StarGiftAttributeRarity_starGiftAttributeRarityRare) {
             if (color != null) color[0] = 0xFF11AABE;
             return getString(R.string.GiftRarityRare);
-        } else if (rarity instanceof TL_stars.TL_starGiftAttributeRarityEpic) {
+        } else if (rarity instanceof TLGen_StarGiftAttributeRarity_starGiftAttributeRarityEpic) {
             if (color != null) color[0] = 0xFF955CDB;
             return getString(R.string.GiftRarityEpic);
-        } else if (rarity instanceof TL_stars.TL_starGiftAttributeRarityLegendary) {
+        } else if (rarity instanceof TLGen_StarGiftAttributeRarity_starGiftAttributeRarityLegendary) {
             if (color != null) color[0] = 0xFFBF7600;
             return getString(R.string.GiftRarityLegendary);
-        } else if (rarity instanceof TL_stars.TL_starGiftAttributeRarity) {
-            final int permille = ((TL_stars.TL_starGiftAttributeRarity) rarity).permille;
+        } else if (rarity instanceof TLGen_StarGiftAttributeRarity_starGiftAttributeRarity) {
+            final int permille = ((TLGen_StarGiftAttributeRarity_starGiftAttributeRarity) rarity).permille;
             if (permille <= 0)
                 return "<0.1%";
             return percents(permille);
@@ -3919,21 +3917,21 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         return "";
     }
 
-    private void addAttributeRow(TL_stars.StarGiftAttribute attr) {
+    private void addAttributeRow(TLGen_StarGiftAttribute attr) {
         int index;
         Class clazz;
         String name;
-        if (attr instanceof TL_stars.starGiftAttributeModel) {
+        if (attr instanceof TLGen_StarGiftAttribute_starGiftAttributeModel) {
             index = 2;
-            clazz = TL_stars.starGiftAttributeModel.class;
+            clazz = TLGen_StarGiftAttribute_starGiftAttributeModel.class;
             name = getString(R.string.Gift2AttributeModel);
-        } else if (attr instanceof TL_stars.starGiftAttributePattern) {
+        } else if (attr instanceof TLGen_StarGiftAttribute_starGiftAttributePattern) {
             index = 1;
-            clazz = TL_stars.starGiftAttributePattern.class;
+            clazz = TLGen_StarGiftAttribute_starGiftAttributePattern.class;
             name = getString(R.string.Gift2AttributeSymbol);
-        } else if (attr instanceof TL_stars.starGiftAttributeBackdrop) {
+        } else if (attr instanceof TLGen_StarGiftAttribute_starGiftAttributeBackdrop) {
             index = 0;
-            clazz = TL_stars.starGiftAttributeBackdrop.class;
+            clazz = TLGen_StarGiftAttribute_starGiftAttributeBackdrop.class;
             name = getString(R.string.Gift2AttributeBackdrop);
         } else return;
         if (rolling || roller != null && roller.isRolling()) {
@@ -3959,7 +3957,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
             final Integer[] color = new Integer[1];
             final CharSequence rarity = getRarityName(attr.rarity, color);
             final Runnable onClick;
-            if (attr.rarity instanceof TL_stars.TL_starGiftAttributeRarity) {
+            if (attr.rarity instanceof TLGen_StarGiftAttributeRarity_starGiftAttributeRarity) {
                 onClick = () -> {
                     if (loading[0]) {
                         return;
@@ -4150,7 +4148,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
             });
         }
 
-        public void preload(ArrayList<TL_stars.StarGiftAttribute> sampleAttributes) {
+        public void preload(ArrayList<TLGen_StarGiftAttribute> sampleAttributes) {
             for (Sticker sticker : models) {
                 sticker.detach();
             }
@@ -4158,20 +4156,20 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
             backgrounds.clear();
             symbols.clear();
 
-            final ArrayList<TL_stars.starGiftAttributeModel> attrModels = findAttributes(sampleAttributes, TL_stars.starGiftAttributeModel.class);
-            for (TL_stars.starGiftAttributeModel attrModel : attrModels) {
+            final ArrayList<TLGen_StarGiftAttribute_starGiftAttributeModel> attrModels = findAttributes(sampleAttributes, TLGen_StarGiftAttribute_starGiftAttributeModel.class);
+            for (TLGen_StarGiftAttribute_starGiftAttributeModel attrModel : attrModels) {
                 final Sticker sticker = new Sticker(topView.imagesRollView, attrModel);
                 if (topView.isAttachedToWindow()) sticker.attach();
                 models.add(sticker);
             }
 
-            final ArrayList<TL_stars.starGiftAttributeBackdrop> attrBackdrops = findAttributes(sampleAttributes, TL_stars.starGiftAttributeBackdrop.class);
-            for (TL_stars.starGiftAttributeBackdrop attrBackdrop : attrBackdrops) {
+            final ArrayList<TLGen_StarGiftAttribute_starGiftAttributeBackdrop> attrBackdrops = findAttributes(sampleAttributes, TLGen_StarGiftAttribute_starGiftAttributeBackdrop.class);
+            for (TLGen_StarGiftAttribute_starGiftAttributeBackdrop attrBackdrop : attrBackdrops) {
                 backgrounds.add(new Background(attrBackdrop));
             }
 
-            final ArrayList<TL_stars.starGiftAttributePattern> attrPatterns = findAttributes(sampleAttributes, TL_stars.starGiftAttributePattern.class);
-            for (TL_stars.starGiftAttributePattern attrPattern : attrPatterns) {
+            final ArrayList<TLGen_StarGiftAttribute_starGiftAttributePattern> attrPatterns = findAttributes(sampleAttributes, TLGen_StarGiftAttribute_starGiftAttributePattern.class);
+            for (TLGen_StarGiftAttribute_starGiftAttributePattern attrPattern : attrPatterns) {
                 symbols.add(new Symbol(attrPattern));
             }
         }
@@ -4228,13 +4226,13 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
 
             final BackupImageView fromImageView = topView.getUpgradeImageView();
 
-            final TL_stars.starGiftAttributeModel fromModel = topView.getUpgradeImageViewAttribute();
-            final TL_stars.starGiftAttributePattern fromSymbol = topView.getUpgradePatternAttribute();
-            final TL_stars.starGiftAttributeBackdrop fromBackdrop = topView.getUpgradeBackdropAttribute();
+            final TLGen_StarGiftAttribute_starGiftAttributeModel fromModel = topView.getUpgradeImageViewAttribute();
+            final TLGen_StarGiftAttribute_starGiftAttributePattern fromSymbol = topView.getUpgradePatternAttribute();
+            final TLGen_StarGiftAttribute_starGiftAttributeBackdrop fromBackdrop = topView.getUpgradeBackdropAttribute();
 
-            final TL_stars.starGiftAttributeModel finishModel = findAttribute(toGift.attributes, TL_stars.starGiftAttributeModel.class);
-            final TL_stars.starGiftAttributePattern finishSymbol = findAttribute(toGift.attributes, TL_stars.starGiftAttributePattern.class);
-            final TL_stars.starGiftAttributeBackdrop finishBackdrop = findAttribute(toGift.attributes, TL_stars.starGiftAttributeBackdrop.class);
+            final TLGen_StarGiftAttribute_starGiftAttributeModel finishModel = findAttribute(toGift.attributes, TLGen_StarGiftAttribute_starGiftAttributeModel.class);
+            final TLGen_StarGiftAttribute_starGiftAttributePattern finishSymbol = findAttribute(toGift.attributes, TLGen_StarGiftAttribute_starGiftAttributePattern.class);
+            final TLGen_StarGiftAttribute_starGiftAttributeBackdrop finishBackdrop = findAttribute(toGift.attributes, TLGen_StarGiftAttribute_starGiftAttributeBackdrop.class);
 
             this.rolling = true;
             this.rollingGift = toGift;
@@ -4417,7 +4415,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
             public final boolean mine;
             public final ImageReceiver imageReceiver;
 
-            public Sticker(View parentView, TL_stars.starGiftAttributeModel model) {
+            public Sticker(View parentView, TLGen_StarGiftAttribute_starGiftAttributeModel model) {
                 name = model.name;
                 rarity_permille = model.getRarityPermille();
 
@@ -4426,7 +4424,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
                 setGiftImage(imageReceiver, model.document, 160);
             }
 
-            public Sticker(BackupImageView fromView, TL_stars.starGiftAttributeModel model) {
+            public Sticker(BackupImageView fromView, TLGen_StarGiftAttribute_starGiftAttributeModel model) {
                 name = model.name;
                 rarity_permille = model.getRarityPermille();
 
@@ -4450,9 +4448,9 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         }
         public static class Symbol extends Attr {
 
-            public final TL_stars.starGiftAttributePattern attr;
+            public final TLGen_StarGiftAttribute_starGiftAttributePattern attr;
 
-            public Symbol(TL_stars.starGiftAttributePattern pattern) {
+            public Symbol(TLGen_StarGiftAttribute_starGiftAttributePattern pattern) {
                 name = pattern.name;
                 rarity_permille = pattern.getRarityPermille();
 
@@ -4469,7 +4467,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
             public final int textColor;
             public final int patternColor;
 
-            public Background(TL_stars.starGiftAttributeBackdrop backdrop) {
+            public Background(TLGen_StarGiftAttribute_starGiftAttributeBackdrop backdrop) {
                 this.name = backdrop.name;
                 this.rarity_permille = backdrop.getRarityPermille();
 
@@ -4522,7 +4520,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
             return rolling;
         }
 //
-//        public void start(int offset, ArrayList<TL_stars.StarGiftAttribute> samples, TL_stars.StarGiftAttribute finish, Utilities.Callback3<CharSequence, View, Boolean> showHint) {
+//        public void start(int offset, ArrayList<TLGen_StarGiftAttribute> samples, TLGen_StarGiftAttribute finish, Utilities.Callback3<CharSequence, View, Boolean> showHint) {
 //            for (int i = 0; i < 35; ++i)
 //                add(randomOf(samples), null);
 //            lastView = add(finish, showHint);
@@ -4803,11 +4801,11 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
                     open.run(knownGiftId, knownTitle);
                     return;
                 }
-                final TL_stars.getUniqueStarGift req = new TL_stars.getUniqueStarGift();
+                final TLMethod_payments_getUniqueStarGift req = new TLMethod_payments_getUniqueStarGift();
                 req.slug = collection + "-1";
                 ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
-                    if (res instanceof TL_stars.TL_payments_uniqueStarGift && ((TL_stars.TL_payments_uniqueStarGift) res).gift instanceof TL_stars.TL_starGiftUnique) {
-                        final TL_stars.TL_starGiftUnique unique = (TL_stars.TL_starGiftUnique) ((TL_stars.TL_payments_uniqueStarGift) res).gift;
+                    if (res instanceof TLGen_payments_UniqueStarGift && ((TLGen_payments_UniqueStarGift) res).gift instanceof TL_stars.TL_starGiftUnique) {
+                        final TL_stars.TL_starGiftUnique unique = (TL_stars.TL_starGiftUnique) ((TLGen_payments_UniqueStarGift) res).gift;
                         open.run(unique.gift_id, unique.title != null ? unique.title : knownTitle);
                     } else {
                         open.run(0L, knownTitle);
@@ -5090,7 +5088,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         return releasedByText(gift.released_by);
     }
 
-    private CharSequence releasedByText(TLRPC.Peer reserved_by) {
+    private CharSequence releasedByText(TLGen_Peer reserved_by) {
         if (reserved_by == null)
             return null;
         final String username = DialogObject.getPublicUsername(MessagesController.getInstance(currentAccount).getUserOrChat(DialogObject.getPeerDialogId(reserved_by)));
@@ -5105,7 +5103,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         );
     }
 
-    private CharSequence releasedByUniqueText(int num, TLRPC.Peer reserved_by) {
+    private CharSequence releasedByUniqueText(int num, TLGen_Peer reserved_by) {
         if (reserved_by == null)
             return null;
         final String username = DialogObject.getPublicUsername(MessagesController.getInstance(currentAccount).getUserOrChat(DialogObject.getPeerDialogId(reserved_by)));
@@ -5189,7 +5187,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
             }
         }
 
-        final TL_stars.starGiftAttributeModel modelAttribute = findAttribute(gift.attributes, TL_stars.starGiftAttributeModel.class);
+        final TLGen_StarGiftAttribute_starGiftAttributeModel modelAttribute = findAttribute(gift.attributes, TLGen_StarGiftAttribute_starGiftAttributeModel.class);
 
         final SpannableStringBuilder title = new SpannableStringBuilder();
         title.append(gift.title);
@@ -5258,9 +5256,9 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
                 }
             }
         }
-        addAttributeRow(findAttribute(gift.attributes, TL_stars.starGiftAttributeModel.class));
-        addAttributeRow(findAttribute(gift.attributes, TL_stars.starGiftAttributePattern.class));
-        addAttributeRow(findAttribute(gift.attributes, TL_stars.starGiftAttributeBackdrop.class));
+        addAttributeRow(findAttribute(gift.attributes, TLGen_StarGiftAttribute_starGiftAttributeModel.class));
+        addAttributeRow(findAttribute(gift.attributes, TLGen_StarGiftAttribute_starGiftAttributePattern.class));
+        addAttributeRow(findAttribute(gift.attributes, TLGen_StarGiftAttribute_starGiftAttributeBackdrop.class));
         if (!refunded) {
             if (messageObject != null) {
                 if (!messageObjectRepolled) {
@@ -5290,7 +5288,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
                 });
             }
         }
-        final TL_stars.starGiftAttributeOriginalDetails details = findAttribute(gift.attributes, TL_stars.starGiftAttributeOriginalDetails.class);
+        final TLGen_StarGiftAttribute_starGiftAttributeOriginalDetails details = findAttribute(gift.attributes, TLGen_StarGiftAttribute_starGiftAttributeOriginalDetails.class);
         if (details != null) {
             SpannableString from = null;
             if ((details.flags & 1) != 0) {
@@ -5356,8 +5354,8 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
                 isMine(currentAccount, DialogObject.getPeerDialogId(gift.owner_id)) && (
                     savedStarGift != null && savedStarGift.drop_original_details_stars >= 0
                     ||
-                    messageObject != null && messageObject.messageOwner != null && messageObject.messageOwner.action instanceof TLRPC.TL_messageActionStarGiftUnique &&
-                    ((TLRPC.TL_messageActionStarGiftUnique) messageObject.messageOwner.action).drop_original_details_stars >= 0
+                    messageObject != null && messageObject.messageOwner != null && messageObject.messageOwner.action instanceof TLGen_MessageAction_messageActionStarGiftUnique &&
+                    ((TLGen_MessageAction_messageActionStarGiftUnique) messageObject.messageOwner.action).drop_original_details_stars >= 0
                 )
             );
             if (canDelete) {
@@ -5425,8 +5423,8 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
                 SpannableStringBuilder sb = new SpannableStringBuilder();
                 sb.append(getString(R.string.Gift2UpgradeNext));
                 final Object nextGift = giftsList.get(index);
-                if (nextGift instanceof TL_stars.SavedStarGift && ((TL_stars.SavedStarGift) nextGift).gift != null) {
-                    final TLRPC.Document giftDocument = ((TL_stars.SavedStarGift) nextGift).gift.getDocument();
+                if (nextGift instanceof TLGen_SavedStarGift && ((TLGen_SavedStarGift) nextGift).gift != null) {
+                    final TLRPC.Document giftDocument = ((TLGen_SavedStarGift) nextGift).gift.getDocument();
                     if (giftDocument != null) {
                         sb.append(" e");
                         sb.setSpan(new AnimatedEmojiSpan(giftDocument, button.getTextPaint().getFontMetricsInt()), sb.length() - 1, sb.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
@@ -5469,17 +5467,17 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
 
     private void showDeleteDescriptionAlert(CharSequence text) {
         final TL_stars.TL_starGiftUnique gift = getUniqueGift();
-        final TL_stars.InputSavedStarGift inputGift = getInputStarGift();
+        final TLGen_InputSavedStarGift inputGift = getInputStarGift();
         if (inputGift == null || gift == null) return;
 
-        final TLRPC.TL_inputInvoiceStarGiftDropOriginalDetails invoice = new TLRPC.TL_inputInvoiceStarGiftDropOriginalDetails();
+        final TLGen_InputInvoice_inputInvoiceStarGiftDropOriginalDetails invoice = new TLGen_InputInvoice_inputInvoiceStarGiftDropOriginalDetails();
         invoice.stargift = inputGift;
 
-        final TLRPC.TL_payments_getPaymentForm req = new TLRPC.TL_payments_getPaymentForm();
+        final TLMethod_payments_getPaymentForm req = new TLMethod_payments_getPaymentForm();
         req.invoice = invoice;
         final JSONObject themeParams = BotWebViewSheet.makeThemeParams(resourcesProvider);
         if (themeParams != null) {
-            req.theme_params = new TLRPC.TL_dataJSON();
+            req.theme_params = new TLGen_DataJSON();
             req.theme_params.data = themeParams.toString();
             req.flags |= 1;
         }
@@ -5489,18 +5487,18 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
     }
 
     public static void E0(CharSequence text, TLObject res, TLRPC.TL_error err,
-                          TLRPC.TL_inputInvoiceStarGiftDropOriginalDetails invoice,
+                          TLGen_InputInvoice_inputInvoiceStarGiftDropOriginalDetails invoice,
                           TL_stars.TL_starGiftUnique gift, StarGiftSheet sheet) {
         sheet.opex_lambda$showDeleteDescriptionAlert$83(res, text, gift, invoice, err);
     }
 
     private void opex_lambda$showDeleteDescriptionAlert$83(TLObject res, CharSequence text, TL_stars.TL_starGiftUnique gift,
-                                                     TLRPC.TL_inputInvoiceStarGiftDropOriginalDetails invoice, TLRPC.TL_error err) {
-        if (res instanceof TLRPC.PaymentForm) {
-            final TLRPC.PaymentForm form = (TLRPC.PaymentForm) res;
+                                                     TLGen_InputInvoice_inputInvoiceStarGiftDropOriginalDetails invoice, TLRPC.TL_error err) {
+        if (res instanceof TLGen_payments_PaymentForm) {
+            final TLGen_payments_PaymentForm form = (TLGen_payments_PaymentForm) res;
 
             long _stars = 0;
-            for (TLRPC.TL_labeledPrice price : form.invoice.prices) {
+            for (TLGen_LabeledPrice price : form.invoice.prices) {
                 _stars += price.amount;
             }
             final long stars = _stars;
@@ -5531,7 +5529,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
                     final Browser.Progress progress = di.makeButtonLoading(AlertDialog.BUTTON_POSITIVE);
                     progress.init();
 
-                    final TL_stars.TL_payments_sendStarsForm req2 = new TL_stars.TL_payments_sendStarsForm();
+                    final TLMethod_payments_sendStarsForm req2 = new TLMethod_payments_sendStarsForm();
                     req2.form_id = form.form_id;
                     req2.invoice = invoice;
                     ConnectionsManager.getInstance(currentAccount).sendRequest(req2, new dr3(this, progress, di, gift, stars, text));
@@ -5553,9 +5551,9 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         progress.end();
         dialog.dismiss();
 
-        if (res instanceof TLRPC.TL_payments_paymentResult) {
+        if (res instanceof TLGen_payments_PaymentResult_paymentResult) {
             for (int i = 0; i < gift.attributes.size(); ++i) {
-                if (gift.attributes.get(i) instanceof TL_stars.starGiftAttributeOriginalDetails) {
+                if (gift.attributes.get(i) instanceof TLGen_StarGiftAttribute_starGiftAttributeOriginalDetails) {
                     gift.attributes.remove(i);
                     i--;
                 }
@@ -5605,11 +5603,11 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
 
     public boolean isSaved() {
         if (messageObject != null && messageObject.messageOwner != null) {
-            TLRPC.MessageAction _action = messageObject.messageOwner.action;
-            if (_action instanceof TLRPC.TL_messageActionStarGift) {
-                return ((TLRPC.TL_messageActionStarGift) _action).saved;
-            } else if (_action instanceof TLRPC.TL_messageActionStarGiftUnique) {
-                return ((TLRPC.TL_messageActionStarGiftUnique) _action).saved;
+            TLGen_MessageAction _action = messageObject.messageOwner.action;
+            if (_action instanceof TLGen_MessageAction_messageActionStarGift) {
+                return ((TLGen_MessageAction_messageActionStarGift) _action).saved;
+            } else if (_action instanceof TLGen_MessageAction_messageActionStarGiftUnique) {
+                return ((TLGen_MessageAction_messageActionStarGiftUnique) _action).saved;
             }
         } else if (savedStarGift != null) {
             return !savedStarGift.unsaved;
@@ -5623,7 +5621,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         return this;
     }
 
-    public StarGiftSheet set(TL_stars.SavedStarGift savedStarGift, StarsController.IGiftsList list) {
+    public StarGiftSheet set(TLGen_SavedStarGift savedStarGift, StarsController.IGiftsList list) {
         if (savedStarGift == null) {
             return this;
         }
@@ -5720,7 +5718,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
             }
 
             if (selfId != fromId || isForChannel) {
-                final TLRPC.User fromUser = MessagesController.getInstance(currentAccount).getUser(fromId);
+                final TLGen_User fromUser = MessagesController.getInstance(currentAccount).getUser(fromId);
                 tableView.addRowUser(getString(R.string.Gift2From), currentAccount, fromId, () -> openProfile(fromId), fromId != selfId && fromId != UserObject.ANONYMOUS && !fromBot && !UserObject.isDeleted(fromUser) && !isForChannel ? getString(R.string.Gift2ButtonSendGift) : null, () -> {
                     openGiftSheet(fromId);
                 });
@@ -5758,8 +5756,8 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
                 SpannableStringBuilder sb = new SpannableStringBuilder();
                 sb.append(getString(R.string.Gift2UpgradeNext));
                 final Object nextGift = giftsList.get(index);
-                if (nextGift instanceof TL_stars.SavedStarGift && ((TL_stars.SavedStarGift) nextGift).gift != null) {
-                    final TLRPC.Document giftDocument = ((TL_stars.SavedStarGift) nextGift).gift.getDocument();
+                if (nextGift instanceof TLGen_SavedStarGift && ((TLGen_SavedStarGift) nextGift).gift != null) {
+                    final TLRPC.Document giftDocument = ((TLGen_SavedStarGift) nextGift).gift.getDocument();
                     if (giftDocument != null) {
                         sb.append(" e");
                         sb.setSpan(new AnimatedEmojiSpan(giftDocument, button.getTextPaint().getFontMetricsInt()), sb.length() - 1, sb.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
@@ -5879,10 +5877,10 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
     public TL_stars.StarGift getGift() {
         if (messageObject != null) {
             if (messageObject.messageOwner == null) return null;
-            if (messageObject.messageOwner.action instanceof TLRPC.TL_messageActionStarGift) {
-                return ((TLRPC.TL_messageActionStarGift) messageObject.messageOwner.action).gift;
-            } else if (messageObject.messageOwner.action instanceof TLRPC.TL_messageActionStarGiftUnique) {
-                return ((TLRPC.TL_messageActionStarGiftUnique) messageObject.messageOwner.action).gift;
+            if (messageObject.messageOwner.action instanceof TLGen_MessageAction_messageActionStarGift) {
+                return ((TLGen_MessageAction_messageActionStarGift) messageObject.messageOwner.action).gift;
+            } else if (messageObject.messageOwner.action instanceof TLGen_MessageAction_messageActionStarGiftUnique) {
+                return ((TLGen_MessageAction_messageActionStarGiftUnique) messageObject.messageOwner.action).gift;
             }
         } else if (savedStarGift != null) {
             return savedStarGift.gift;
@@ -5898,8 +5896,8 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         if (!isMineWithActions(currentAccount, DialogObject.getPeerDialogId(gift.owner_id))) return false;
         if (messageObject != null) {
             if (messageObject.messageOwner == null) return false;
-            if (messageObject.messageOwner.action instanceof TLRPC.TL_messageActionStarGiftUnique) {
-                return ((TLRPC.TL_messageActionStarGiftUnique) messageObject.messageOwner.action).can_craft_at > 0;
+            if (messageObject.messageOwner.action instanceof TLGen_MessageAction_messageActionStarGiftUnique) {
+                return ((TLGen_MessageAction_messageActionStarGiftUnique) messageObject.messageOwner.action).can_craft_at > 0;
             } else {
                 return false;
             }
@@ -5919,8 +5917,8 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         int can_craft_at;
         if (messageObject != null) {
             if (messageObject.messageOwner == null) return false;
-            if (messageObject.messageOwner.action instanceof TLRPC.TL_messageActionStarGiftUnique) {
-                can_craft_at = ((TLRPC.TL_messageActionStarGiftUnique) messageObject.messageOwner.action).can_craft_at;
+            if (messageObject.messageOwner.action instanceof TLGen_MessageAction_messageActionStarGiftUnique) {
+                can_craft_at = ((TLGen_MessageAction_messageActionStarGiftUnique) messageObject.messageOwner.action).can_craft_at;
             } else {
                 return false;
             }
@@ -5956,8 +5954,8 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         final boolean self = messageObject.getDialogId() == selfId;
         TL_stars.StarGift stargift;
         TLRPC.TL_textWithEntities message;
-        TLRPC.Peer auctionPeer = null;
-        if (messageObject.messageOwner.action instanceof TLRPC.TL_messageActionStarGift || messageObject.messageOwner.action instanceof TLRPC.TL_messageActionStarGiftUnique && ((TLRPC.TL_messageActionStarGiftUnique) messageObject.messageOwner.action).gift instanceof TL_stars.TL_starGift) {
+        TLGen_Peer auctionPeer = null;
+        if (messageObject.messageOwner.action instanceof TLGen_MessageAction_messageActionStarGift || messageObject.messageOwner.action instanceof TLGen_MessageAction_messageActionStarGiftUnique && ((TLGen_MessageAction_messageActionStarGiftUnique) messageObject.messageOwner.action).gift instanceof TL_stars.TL_starGift) {
             if (!rolling && roller != null && roller.isRolling() && roller.rollingGift != null) {
                 roller.detach();
                 roller = null;
@@ -5972,11 +5970,11 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
             final int date = messageObject.messageOwner.date;
             boolean can_upgrade, upgraded, prepaid_upgrade;
             long convert_stars, upgrade_stars;
-            TLRPC.Peer from_id, peer;
+            TLGen_Peer from_id, peer;
             String prepaid_upgrade_hash;
             int giftNum = 0;
-            if (messageObject.messageOwner.action instanceof TLRPC.TL_messageActionStarGift) {
-                final TLRPC.TL_messageActionStarGift action = (TLRPC.TL_messageActionStarGift) messageObject.messageOwner.action;
+            if (messageObject.messageOwner.action instanceof TLGen_MessageAction_messageActionStarGift) {
+                final TLGen_MessageAction_messageActionStarGift action = (TLGen_MessageAction_messageActionStarGift) messageObject.messageOwner.action;
                 converted = action.converted;
                 saved = action.saved;
                 refunded = action.refunded;
@@ -5994,7 +5992,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
                 auctionPeer = action.auction_acquired ? action.to_id : null;
                 giftNum = action.gift_num;
             } else {
-                final TLRPC.TL_messageActionStarGiftUnique action = (TLRPC.TL_messageActionStarGiftUnique) messageObject.messageOwner.action;
+                final TLGen_MessageAction_messageActionStarGiftUnique action = (TLGen_MessageAction_messageActionStarGiftUnique) messageObject.messageOwner.action;
                 converted = false;
                 saved = action.saved;
                 refunded = action.refunded;
@@ -6064,7 +6062,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
             tableView.clear();
             final long fromId = from_id != null ? DialogObject.getPeerDialogId(from_id) : out ? selfId : dialogId;
             final long toId = peer != null ? DialogObject.getPeerDialogId(peer) : out ? dialogId : selfId;
-            final TLRPC.User fromUser = MessagesController.getInstance(currentAccount).getUser(fromId);
+            final TLGen_User fromUser = MessagesController.getInstance(currentAccount).getUser(fromId);
             if (auctionPeer != null) {
                 long auctionToDid = DialogObject.getPeerDialogId(auctionPeer);
                 tableView.addRowUser(getString(R.string.Gift2To), currentAccount, auctionToDid, () -> openProfile(auctionToDid), null, isForChannel ? null : () -> {
@@ -6114,8 +6112,8 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
                 SpannableStringBuilder sb = new SpannableStringBuilder();
                 sb.append(getString(R.string.Gift2UpgradeNext));
                 final Object nextGift = giftsList.get(index);
-                if (nextGift instanceof TL_stars.SavedStarGift && ((TL_stars.SavedStarGift) nextGift).gift != null) {
-                    final TLRPC.Document giftDocument = ((TL_stars.SavedStarGift) nextGift).gift.getDocument();
+                if (nextGift instanceof TLGen_SavedStarGift && ((TLGen_SavedStarGift) nextGift).gift != null) {
+                    final TLRPC.Document giftDocument = ((TLGen_SavedStarGift) nextGift).gift.getDocument();
                     if (giftDocument != null) {
                         sb.append(" e");
                         sb.setSpan(new AnimatedEmojiSpan(giftDocument, button.getTextPaint().getFontMetricsInt()), sb.length() - 1, sb.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
@@ -6146,8 +6144,8 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
                 button.setSubText(null, !firstSet);
                 button.setOnClickListener(v -> onBackPressed());
             }
-        } else if (messageObject.messageOwner.action instanceof TLRPC.TL_messageActionStarGiftUnique) {
-            final TLRPC.TL_messageActionStarGiftUnique action = (TLRPC.TL_messageActionStarGiftUnique) messageObject.messageOwner.action;
+        } else if (messageObject.messageOwner.action instanceof TLGen_MessageAction_messageActionStarGiftUnique) {
+            final TLGen_MessageAction_messageActionStarGiftUnique action = (TLGen_MessageAction_messageActionStarGiftUnique) messageObject.messageOwner.action;
             if (!(action.gift instanceof TL_stars.TL_starGiftUnique)) {
                 return this;
             }
@@ -6253,15 +6251,15 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         }
         messageObjectRepolling = true;
         final int id = messageObject.getId();
-        final TLRPC.TL_messages_getMessages req = new TLRPC.TL_messages_getMessages();
+        final TLMethod_messages_getMessages req = new TLMethod_messages_getMessages();
         req.id.add(id);
         ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> {
             MessageObject newMessageObject = null;
-            if (res instanceof TLRPC.messages_Messages) {
-                final TLRPC.messages_Messages messages = (TLRPC.messages_Messages) res;
+            if (res instanceof TLGen_messages_Messages) {
+                final TLGen_messages_Messages messages = (TLGen_messages_Messages) res;
                 for (int i = 0; i < messages.messages.size(); ++i) {
                     final TLRPC.Message msg = messages.messages.get(i);
-                    if (msg != null && msg.id == id && (msg.action instanceof TLRPC.TL_messageActionStarGift || msg.action instanceof TLRPC.TL_messageActionStarGiftUnique)) {
+                    if (msg != null && msg.id == id && (msg.action instanceof TLGen_MessageAction_messageActionStarGift || msg.action instanceof TLGen_MessageAction_messageActionStarGiftUnique)) {
                         newMessageObject = new MessageObject(currentAccount, msg, false, false);
                         newMessageObject.setType();
                         break;
@@ -6271,16 +6269,16 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
             if (newMessageObject != null) {
                 final MessageObject msg = newMessageObject;
                 AndroidUtilities.runOnUIThread(() -> {
-                    final TLRPC.messages_Messages messages = (TLRPC.messages_Messages) res;
+                    final TLGen_messages_Messages messages = (TLGen_messages_Messages) res;
                     MessagesController.getInstance(currentAccount).putUsers(messages.users, false);
                     MessagesController.getInstance(currentAccount).putChats(messages.chats, false);
                     messageObjectRepolled = true;
                     messageObjectRepolling = false;
                     if (unsavedFromSavedStarGift != null && msg != null && msg.messageOwner != null) {
-                        if (msg.messageOwner.action instanceof TLRPC.TL_messageActionStarGift) {
-                            ((TLRPC.TL_messageActionStarGift) msg.messageOwner.action).saved = !unsavedFromSavedStarGift;
-                        } else if (msg.messageOwner.action instanceof TLRPC.TL_messageActionStarGiftUnique) {
-                            ((TLRPC.TL_messageActionStarGiftUnique) msg.messageOwner.action).saved = !unsavedFromSavedStarGift;
+                        if (msg.messageOwner.action instanceof TLGen_MessageAction_messageActionStarGift) {
+                            ((TLGen_MessageAction_messageActionStarGift) msg.messageOwner.action).saved = !unsavedFromSavedStarGift;
+                        } else if (msg.messageOwner.action instanceof TLGen_MessageAction_messageActionStarGiftUnique) {
+                            ((TLGen_MessageAction_messageActionStarGiftUnique) msg.messageOwner.action).saved = !unsavedFromSavedStarGift;
                         }
                     }
                     set(msg);
@@ -6292,7 +6290,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
     private Boolean unsavedFromSavedStarGift;
     private void repollSavedStarGift() {
         if (userStarGiftRepolling || userStarGiftRepolled || messageObject == null) return;
-        final TL_stars.InputSavedStarGift inputSavedStarGift = getInputStarGift();
+        final TLGen_InputSavedStarGift inputSavedStarGift = getInputStarGift();
         if (inputSavedStarGift == null) return;
         userStarGiftRepolling = true;
         StarsController.getInstance(currentAccount).getUserStarGift(inputSavedStarGift, upgradedGift -> {
@@ -6301,12 +6299,12 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
             if (upgradedGift != null) {
                 unsavedFromSavedStarGift = upgradedGift.unsaved;
                 if (messageObject != null && messageObject.messageOwner != null) {
-                    if (messageObject.messageOwner.action instanceof TLRPC.TL_messageActionStarGiftUnique) {
-                        TLRPC.TL_messageActionStarGiftUnique action = (TLRPC.TL_messageActionStarGiftUnique) messageObject.messageOwner.action;
+                    if (messageObject.messageOwner.action instanceof TLGen_MessageAction_messageActionStarGiftUnique) {
+                        TLGen_MessageAction_messageActionStarGiftUnique action = (TLGen_MessageAction_messageActionStarGiftUnique) messageObject.messageOwner.action;
                         if (action.saved == !upgradedGift.unsaved) return;
                         action.saved = !upgradedGift.unsaved;
-                    } else if (messageObject.messageOwner.action instanceof TLRPC.TL_messageActionStarGift) {
-                        TLRPC.TL_messageActionStarGift action = (TLRPC.TL_messageActionStarGift) messageObject.messageOwner.action;
+                    } else if (messageObject.messageOwner.action instanceof TLGen_MessageAction_messageActionStarGift) {
+                        TLGen_MessageAction_messageActionStarGift action = (TLGen_MessageAction_messageActionStarGift) messageObject.messageOwner.action;
                         if (action.saved == !upgradedGift.unsaved) return;
                         action.saved = !upgradedGift.unsaved;
                     }
@@ -6325,14 +6323,14 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
     private long getDialogId() {
         if (messageObject != null) {
             if (messageObject.messageOwner == null) return 0;
-            if (messageObject.messageOwner.action instanceof TLRPC.TL_messageActionStarGift) {
-                final TLRPC.TL_messageActionStarGift action = (TLRPC.TL_messageActionStarGift) messageObject.messageOwner.action;
+            if (messageObject.messageOwner.action instanceof TLGen_MessageAction_messageActionStarGift) {
+                final TLGen_MessageAction_messageActionStarGift action = (TLGen_MessageAction_messageActionStarGift) messageObject.messageOwner.action;
                 if (action.peer != null) {
                     return DialogObject.getPeerDialogId(action.peer);
                 }
                 return messageObject.isOutOwner() ? messageObject.getDialogId() : UserConfig.getInstance(currentAccount).getClientUserId();
-            } else if (messageObject.messageOwner.action instanceof TLRPC.TL_messageActionStarGiftUnique) {
-                final TLRPC.TL_messageActionStarGiftUnique action = (TLRPC.TL_messageActionStarGiftUnique) messageObject.messageOwner.action;
+            } else if (messageObject.messageOwner.action instanceof TLGen_MessageAction_messageActionStarGiftUnique) {
+                final TLGen_MessageAction_messageActionStarGiftUnique action = (TLGen_MessageAction_messageActionStarGiftUnique) messageObject.messageOwner.action;
                 if (action.gift instanceof TL_stars.TL_starGiftUnique && action.gift.owner_id != null) {
                     return DialogObject.getPeerDialogId(action.gift.owner_id);
                 }
@@ -6395,8 +6393,8 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
     private boolean canSomeoneConvert() {
         if (getInputStarGift() == null) return false;
         if (messageObject != null) {
-            if (messageObject.messageOwner.action instanceof TLRPC.TL_messageActionStarGift) {
-                final TLRPC.TL_messageActionStarGift action = (TLRPC.TL_messageActionStarGift) messageObject.messageOwner.action;
+            if (messageObject.messageOwner.action instanceof TLGen_MessageAction_messageActionStarGift) {
+                final TLGen_MessageAction_messageActionStarGift action = (TLGen_MessageAction_messageActionStarGift) messageObject.messageOwner.action;
                 final boolean isForChannel = action.peer != null;
                 final boolean out = messageObject.isOutOwner();
                 final boolean self = messageObject.getDialogId() == UserConfig.getInstance(currentAccount).getClientUserId();
@@ -6415,8 +6413,8 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
     private boolean canConvert() {
         if (getInputStarGift() == null) return false;
         if (messageObject != null) {
-            if (messageObject.messageOwner.action instanceof TLRPC.TL_messageActionStarGift) {
-                final TLRPC.TL_messageActionStarGift action = (TLRPC.TL_messageActionStarGift) messageObject.messageOwner.action;
+            if (messageObject.messageOwner.action instanceof TLGen_MessageAction_messageActionStarGift) {
+                final TLGen_MessageAction_messageActionStarGift action = (TLGen_MessageAction_messageActionStarGift) messageObject.messageOwner.action;
                 final boolean isForChannel = action.peer != null;
                 final boolean out = messageObject.isOutOwner();
                 final boolean self = messageObject.getDialogId() == UserConfig.getInstance(currentAccount).getClientUserId();
@@ -6438,15 +6436,15 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         final long dialogId;
         final long convert_stars;
         final int date;
-        final TL_stars.InputSavedStarGift inputStarGift = getInputStarGift();
+        final TLGen_InputSavedStarGift inputStarGift = getInputStarGift();
         if (inputStarGift == null) {
             return;
         }
         if (messageObject != null) {
             date = messageObject.messageOwner.date;
             final boolean out = messageObject.isOutOwner();
-            if (messageObject.messageOwner != null && messageObject.messageOwner.action instanceof TLRPC.TL_messageActionStarGift) {
-                final TLRPC.TL_messageActionStarGift action = (TLRPC.TL_messageActionStarGift) messageObject.messageOwner.action;
+            if (messageObject.messageOwner != null && messageObject.messageOwner.action instanceof TLGen_MessageAction_messageActionStarGift) {
+                final TLGen_MessageAction_messageActionStarGift action = (TLGen_MessageAction_messageActionStarGift) messageObject.messageOwner.action;
                 if (action.peer != null) {
                     dialogId = DialogObject.getPeerDialogId(action.peer);
                 } else {
@@ -6477,17 +6475,17 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
             .setPositiveButton(getString(R.string.Gift2ConvertButton), (di, w) -> {
                 final AlertDialog progressDialog = new AlertDialog(ApplicationLoader.applicationContext, AlertDialog.ALERT_TYPE_SPINNER);
                 progressDialog.showDelayed(500);
-                final TL_stars.convertStarGift req = new TL_stars.convertStarGift();
+                final TLMethod_payments_convertStarGift req = new TLMethod_payments_convertStarGift();
                 req.stargift = inputStarGift;
                 ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
                     progressDialog.dismissUnless(400);
                     BaseFragment lastFragment = LaunchActivity.getSafeLastFragment();
                     if (lastFragment == null) return;
-                    if (res instanceof TLRPC.TL_boolTrue) {
+                    if (TLGen_Bool.boolTrue.is(res)) {
                         dismiss();
                         StarsController.getInstance(currentAccount).invalidateProfileGifts(dialogId);
                         if (dialogId >= 0) {
-                            final TLRPC.UserFull userFull = MessagesController.getInstance(currentAccount).getUserFull(selfId);
+                            final TLGen_UserFull userFull = MessagesController.getInstance(currentAccount).getUserFull(selfId);
                             if (userFull != null) {
                                 userFull.stargifts_count = Math.max(0, userFull.stargifts_count - 1);
                                 if (userFull.stargifts_count <= 0) {
@@ -6553,8 +6551,8 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
     private boolean canDelete() {
         if (walletCollectible != null || getInputStarGift() == null) return false;
         if (messageObject != null) {
-            if (messageObject.messageOwner != null && messageObject.messageOwner.action instanceof TLRPC.TL_messageActionStarGift) {
-                final TLRPC.TL_messageActionStarGift action = (TLRPC.TL_messageActionStarGift) messageObject.messageOwner.action;
+            if (messageObject.messageOwner != null && messageObject.messageOwner.action instanceof TLGen_MessageAction_messageActionStarGift) {
+                final TLGen_MessageAction_messageActionStarGift action = (TLGen_MessageAction_messageActionStarGift) messageObject.messageOwner.action;
                 if (!isDeletableGift(action.gift) || action.converted || action.upgraded || action.refunded || action.convert_stars <= 0) {
                     return false;
                 }
@@ -6568,14 +6566,14 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         return false;
     }
 
-    public static void q3(StarGiftSheet sheet, TL_stars.InputSavedStarGift inputStarGift, long giftDialogId, AlertDialog d, int which) {
+    public static void q3(StarGiftSheet sheet, TLGen_InputSavedStarGift inputStarGift, long giftDialogId, AlertDialog d, int which) {
         sheet.deleteGift(inputStarGift, giftDialogId, d);
     }
 
-    private void deleteGift(TL_stars.InputSavedStarGift inputStarGift, long giftDialogId, AlertDialog d) {
+    private void deleteGift(TLGen_InputSavedStarGift inputStarGift, long giftDialogId, AlertDialog d) {
         final Browser.Progress progress = d.makeButtonLoading(AlertDialog.BUTTON_POSITIVE);
         progress.init();
-        final TL_stars.deleteStarGift req = new TL_stars.deleteStarGift();
+        final TLMethod_payments_deleteStarGift req = new TLMethod_payments_deleteStarGift();
         req.stargift = inputStarGift;
         ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> Q1(giftDialogId, progress, res, err, this)));
     }
@@ -6586,10 +6584,10 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
 
     private void onGiftDeleted(Browser.Progress progress, TLObject res, long giftDialogId, TLRPC.TL_error err) {
         progress.end();
-        if (res instanceof TLRPC.TL_boolTrue) {
+        if (TLGen_Bool.boolTrue.is(res)) {
             // counters first: the list update below makes the profile re-check them (gifts tab hides at 0)
             if (giftDialogId >= 0) {
-                final TLRPC.UserFull userFull = MessagesController.getInstance(currentAccount).getUserFull(giftDialogId);
+                final TLGen_UserFull userFull = MessagesController.getInstance(currentAccount).getUserFull(giftDialogId);
                 if (userFull != null) {
                     userFull.stargifts_count = Math.max(0, userFull.stargifts_count - 1);
                     if (userFull.stargifts_count <= 0) {
@@ -6597,7 +6595,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
                     }
                 }
             } else {
-                final TLRPC.ChatFull chatFull = MessagesController.getInstance(currentAccount).getChatFull(-giftDialogId);
+                final TLGen_ChatFull chatFull = MessagesController.getInstance(currentAccount).getChatFull(-giftDialogId);
                 if (chatFull != null) {
                     chatFull.stargifts_count = Math.max(0, chatFull.stargifts_count - 1);
                     if (chatFull.stargifts_count <= 0) {
@@ -6623,12 +6621,12 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
     }
 
     private void deleteGift() {
-        final TL_stars.InputSavedStarGift inputStarGift = getInputStarGift();
+        final TLGen_InputSavedStarGift inputStarGift = getInputStarGift();
         if (inputStarGift == null) return;
         final long selfId = UserConfig.getInstance(currentAccount).getClientUserId();
         final long giftDialogId;
-        if (messageObject != null && messageObject.messageOwner != null && messageObject.messageOwner.action instanceof TLRPC.TL_messageActionStarGift) {
-            final TLRPC.TL_messageActionStarGift action = (TLRPC.TL_messageActionStarGift) messageObject.messageOwner.action;
+        if (messageObject != null && messageObject.messageOwner != null && messageObject.messageOwner.action instanceof TLGen_MessageAction_messageActionStarGift) {
+            final TLGen_MessageAction_messageActionStarGift action = (TLGen_MessageAction_messageActionStarGift) messageObject.messageOwner.action;
             giftDialogId = action.peer != null ? DialogObject.getPeerDialogId(action.peer) : selfId;
         } else if (savedStarGift != null) {
             giftDialogId = dialogId;
@@ -6659,12 +6657,12 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
             .show();
     }
 
-    public static void O1(StarGiftSheet sheet, Utilities.Callback2 callback, ArrayList gifts, Runnable runnable, TLRPC.Updates updates, TLRPC.TL_error error) {
+    public static void O1(StarGiftSheet sheet, Utilities.Callback2 callback, ArrayList gifts, Runnable runnable, TLGen_Updates updates, TLRPC.TL_error error) {
         sheet.opex_lambda$openCrafting$5(callback, gifts, runnable, updates, error);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void opex_lambda$openCrafting$5(Utilities.Callback2 callback2, ArrayList arrayList, Runnable runnable, TLRPC.Updates updates, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$openCrafting$5(Utilities.Callback2 callback2, ArrayList arrayList, Runnable runnable, TLGen_Updates updates, TLRPC.TL_error tL_error) {
         MessageObject messageObject;
         if (updates == null) {
             if (tL_error != null) {
@@ -6683,7 +6681,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
             }
             return;
         }
-        ArrayList findUpdates = MessagesController.findUpdates(updates, TL_update.TL_updateNewMessage.class);
+        ArrayList findUpdates = MessagesController.findUpdates(updates, TLGen_Update_updateNewMessage.class);
         int size = findUpdates.size();
         int i = 0;
         while (true) {
@@ -6693,15 +6691,15 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
             }
             Object obj = findUpdates.get(i);
             i++;
-            TLRPC.Message message = ((TL_update.TL_updateNewMessage) obj).message;
-            if (message != null && (message.action instanceof TLRPC.TL_messageActionStarGiftUnique)) {
+            TLRPC.Message message = ((TLGen_Update_updateNewMessage) obj).message;
+            if (message != null && (message.action instanceof TLGen_MessageAction_messageActionStarGiftUnique)) {
                 messageObject = new MessageObject(this.currentAccount, message, false, false);
                 break;
             }
         }
         MessagesController.getInstance(this.currentAccount).opex_lambda$processUpdates$396(updates, false);
         if (messageObject != null) {
-            TL_stars.StarGift starGift = ((TLRPC.TL_messageActionStarGiftUnique) messageObject.messageOwner.action).gift;
+            TL_stars.StarGift starGift = ((TLGen_MessageAction_messageActionStarGiftUnique) messageObject.messageOwner.action).gift;
             callback2.run(starGift, new js5((Object) this, (Object) messageObject, (Object) arrayList, (Object) starGift, (byte) 6));
             return;
         }
@@ -6718,15 +6716,15 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
 
         final boolean saved;
         final TLRPC.Document sticker;
-        final TL_stars.InputSavedStarGift inputStarGift = getInputStarGift();
+        final TLGen_InputSavedStarGift inputStarGift = getInputStarGift();
         if (messageObject != null && messageObject.messageOwner != null) {
-            final TLRPC.MessageAction _action = messageObject.messageOwner.action;
-            if (_action instanceof TLRPC.TL_messageActionStarGift) {
-                final TLRPC.TL_messageActionStarGift action = (TLRPC.TL_messageActionStarGift) messageObject.messageOwner.action;
+            final TLGen_MessageAction _action = messageObject.messageOwner.action;
+            if (_action instanceof TLGen_MessageAction_messageActionStarGift) {
+                final TLGen_MessageAction_messageActionStarGift action = (TLGen_MessageAction_messageActionStarGift) messageObject.messageOwner.action;
                 saved = action.saved;
                 sticker = action.gift.getDocument();
-            } else if (_action instanceof TLRPC.TL_messageActionStarGiftUnique) {
-                final TLRPC.TL_messageActionStarGiftUnique action = (TLRPC.TL_messageActionStarGiftUnique) messageObject.messageOwner.action;
+            } else if (_action instanceof TLGen_MessageAction_messageActionStarGiftUnique) {
+                final TLGen_MessageAction_messageActionStarGiftUnique action = (TLGen_MessageAction_messageActionStarGiftUnique) messageObject.messageOwner.action;
                 saved = action.saved;
                 sticker = action.gift.getDocument();
             } else {
@@ -6741,7 +6739,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
 
         button.setLoading(true);
 
-        final TL_stars.saveStarGift req = new TL_stars.saveStarGift();
+        final TLMethod_payments_saveStarGift req = new TLMethod_payments_saveStarGift();
         final boolean unsave = req.unsave = saved;
         req.stargift = inputStarGift;
         boolean updatedInList = false;
@@ -6756,7 +6754,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
             final BaseFragment lastFragment = LaunchActivity.getSafeLastFragment();
             if (lastFragment == null) return;
-            if (res instanceof TLRPC.TL_boolTrue) {
+            if (TLGen_Bool.boolTrue.is(res)) {
                 dismiss();
                 final long did = getDialogId();
                 if (!finalUpdatedInList) {
@@ -6838,22 +6836,22 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
             final AlertDialog progressDialog = new AlertDialog(getContext(), AlertDialog.ALERT_TYPE_SPINNER);
             progressDialog.showDelayed(500);
 
-            final TL_stars.getUniqueStarGift req = new TL_stars.getUniqueStarGift();
+            final TLMethod_payments_getUniqueStarGift req = new TLMethod_payments_getUniqueStarGift();
             req.slug = slug;
             ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> StarGiftSheet.d1(this, progressDialog, res, err));
-        } else if (savedStarGift == null && messageObject != null && messageObject.messageOwner != null && messageObject.messageOwner.action instanceof TLRPC.TL_messageActionStarGift) {
-            final TLRPC.TL_messageActionStarGift action = (TLRPC.TL_messageActionStarGift) messageObject.messageOwner.action;
+        } else if (savedStarGift == null && messageObject != null && messageObject.messageOwner != null && messageObject.messageOwner.action instanceof TLGen_MessageAction_messageActionStarGift) {
+            final TLGen_MessageAction_messageActionStarGift action = (TLGen_MessageAction_messageActionStarGift) messageObject.messageOwner.action;
             if (action.upgraded) {
                 if (action.upgrade_msg_id != 0) {
                     final AlertDialog progressDialog = new AlertDialog(getContext(), AlertDialog.ALERT_TYPE_SPINNER);
                     progressDialog.showDelayed(500);
 
-                    final TLRPC.TL_messages_getMessages req = new TLRPC.TL_messages_getMessages();
+                    final TLMethod_messages_getMessages req = new TLMethod_messages_getMessages();
                     req.id.add(action.upgrade_msg_id);
                     ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> {
                         MessageObject newMessageObject = null;
-                        if (res instanceof TLRPC.messages_Messages) {
-                            final TLRPC.messages_Messages messages = (TLRPC.messages_Messages) res;
+                        if (res instanceof TLGen_messages_Messages) {
+                            final TLGen_messages_Messages messages = (TLGen_messages_Messages) res;
                             MessagesController.getInstance(currentAccount).putUsers(messages.users, false);
                             MessagesController.getInstance(currentAccount).putChats(messages.chats, false);
                             for (int i = 0; i < messages.messages.size(); ++i) {
@@ -6900,12 +6898,12 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         super.show();
     }
 
-    private ArrayList<TL_stars.StarGiftAttribute> sample_attributes;
-    private ArrayList<TL_stars.StarGiftUpgradePrice> prices;
-    private ArrayList<TL_stars.StarGiftUpgradePrice> next_prices;
+    private ArrayList<TLGen_StarGiftAttribute> sample_attributes;
+    private ArrayList<TLGen_StarGiftUpgradePrice> prices;
+    private ArrayList<TLGen_StarGiftUpgradePrice> next_prices;
 
     private boolean requesting_upgrade_form;
-    private TLRPC.PaymentForm upgrade_form;
+    private TLGen_payments_PaymentForm upgrade_form;
     private void openUpgrade() {
         if (currentHintView != null) {
             currentHintView.hide();
@@ -6920,18 +6918,18 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         boolean name_hidden;
         boolean hasMessage;
         String prepaid_upgrade_hash;
-        final TL_stars.InputSavedStarGift inputStarGift = getInputStarGift();
+        final TLGen_InputSavedStarGift inputStarGift = getInputStarGift();
         if (inputStarGift == null) return;
         final boolean isForChannel, was_prepaid_by_not_gift_sender;
         if (messageObject != null) {
-            TLRPC.MessageAction _action = messageObject.messageOwner.action;
-            if (_action instanceof TLRPC.TL_messageActionStarGift) {
-                TLRPC.TL_messageActionStarGift action = (TLRPC.TL_messageActionStarGift) _action;
+            TLGen_MessageAction _action = messageObject.messageOwner.action;
+            if (_action instanceof TLGen_MessageAction_messageActionStarGift) {
+                TLGen_MessageAction_messageActionStarGift action = (TLGen_MessageAction_messageActionStarGift) _action;
                 gift_id = action.gift.id;
                 paid_stars = action.upgrade_stars;
                 name_hidden = action.name_hidden;
                 hasMessage = action.message != null && !TextUtils.isEmpty(action.message.text);
-                isForChannel = action.peer instanceof TLRPC.TL_peerChannel;
+                isForChannel = action.peer instanceof TLGen_Peer_peerChannel;
                 prepaid_upgrade_hash = action.prepaid_upgrade_hash;
                 was_prepaid_by_not_gift_sender =
                     action.prepaid_upgrade ?
@@ -6977,29 +6975,29 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
             if (paid_stars <= 0 && upgrade_form == null) {
                 requesting_upgrade_form = true;
 
-                final TLRPC.TL_payments_getPaymentForm req = new TLRPC.TL_payments_getPaymentForm();
+                final TLMethod_payments_getPaymentForm req = new TLMethod_payments_getPaymentForm();
                 if (!TextUtils.isEmpty(prepaid_upgrade_hash)) {
-                    final TLRPC.TL_inputInvoiceStarGiftPrepaidUpgrade invoice = new TLRPC.TL_inputInvoiceStarGiftPrepaidUpgrade();
+                    final TLGen_InputInvoice_inputInvoiceStarGiftPrepaidUpgrade invoice = new TLGen_InputInvoice_inputInvoiceStarGiftPrepaidUpgrade();
                     invoice.hash = prepaid_upgrade_hash;
                     invoice.peer = MessagesController.getInstance(currentAccount).getInputPeer(dialogId);
                     req.invoice = invoice;
                 } else {
-                    final TLRPC.TL_inputInvoiceStarGiftUpgrade invoice = new TLRPC.TL_inputInvoiceStarGiftUpgrade();
+                    final TLGen_InputInvoice_inputInvoiceStarGiftUpgrade invoice = new TLGen_InputInvoice_inputInvoiceStarGiftUpgrade();
                     invoice.keep_original_details = checkbox.isChecked();
                     invoice.stargift = inputStarGift;
                     req.invoice = invoice;
                 }
                 final JSONObject themeParams = BotWebViewSheet.makeThemeParams(resourcesProvider);
                 if (themeParams != null) {
-                    req.theme_params = new TLRPC.TL_dataJSON();
+                    req.theme_params = new TLGen_DataJSON();
                     req.theme_params.data = themeParams.toString();
                     req.flags |= 1;
                 }
 
                 ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
                     requesting_upgrade_form = false;
-                    if (res instanceof TLRPC.PaymentForm) {
-                        TLRPC.PaymentForm form = (TLRPC.PaymentForm) res;
+                    if (res instanceof TLGen_payments_PaymentForm) {
+                        TLGen_payments_PaymentForm form = (TLGen_payments_PaymentForm) res;
                         MessagesController.getInstance(currentAccount).putUsers(form.users, false);
                         upgrade_form = form;
                         openUpgradeAfter();
@@ -7018,11 +7016,11 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         boolean prepaying;
         TL_stars.StarGift stargift;
         if (messageObject != null) {
-            TLRPC.MessageAction action = messageObject.messageOwner.action;
-            if (action instanceof TLRPC.TL_messageActionStarGift) {
-                stars = ((TLRPC.TL_messageActionStarGift) action).upgrade_stars;
-                stargift = ((TLRPC.TL_messageActionStarGift) action).gift;
-                prepaying = stars <= 0 && !TextUtils.isEmpty(((TLRPC.TL_messageActionStarGift) action).prepaid_upgrade_hash);
+            TLGen_MessageAction action = messageObject.messageOwner.action;
+            if (action instanceof TLGen_MessageAction_messageActionStarGift) {
+                stars = ((TLGen_MessageAction_messageActionStarGift) action).upgrade_stars;
+                stargift = ((TLGen_MessageAction_messageActionStarGift) action).gift;
+                prepaying = stars <= 0 && !TextUtils.isEmpty(((TLGen_MessageAction_messageActionStarGift) action).prepaid_upgrade_hash);
             } else {
                 return;
             }
@@ -7061,11 +7059,11 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         final long _price = price;
         if (price > 0) {
             final int now = ConnectionsManager.getInstance(currentAccount).getCurrentTime();
-            TL_stars.StarGiftUpgradePrice next = null;
+            TLGen_StarGiftUpgradePrice next = null;
             int nextIndex = -1;
             if (next_prices != null) {
                 for (int i = 0; i < next_prices.size(); ++i) {
-                    TL_stars.StarGiftUpgradePrice __price = next_prices.get(i);
+                    TLGen_StarGiftUpgradePrice __price = next_prices.get(i);
                     if (__price.date >= now) {
                         nextIndex = i;
                         next = __price;
@@ -7136,11 +7134,11 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
 
         final boolean prepaying;
         final String prepaid_upgrade_hash;
-        final TL_stars.InputSavedStarGift inputStarGift = getInputStarGift();
+        final TLGen_InputSavedStarGift inputStarGift = getInputStarGift();
         if (messageObject != null) {
-            final TLRPC.MessageAction action = messageObject.messageOwner.action;
-            if (action instanceof TLRPC.TL_messageActionStarGift) {
-                final TLRPC.TL_messageActionStarGift action2 = (TLRPC.TL_messageActionStarGift) action;
+            final TLGen_MessageAction action = messageObject.messageOwner.action;
+            if (action instanceof TLGen_MessageAction_messageActionStarGift) {
+                final TLGen_MessageAction_messageActionStarGift action2 = (TLGen_MessageAction_messageActionStarGift) action;
                 final long stars = action2.upgrade_stars;
                 prepaid_upgrade_hash = action2.prepaid_upgrade_hash;
                 prepaying = stars <= 0 && !TextUtils.isEmpty(prepaid_upgrade_hash);
@@ -7152,11 +7150,11 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         } else return;
 
         final int now = ConnectionsManager.getInstance(currentAccount).getCurrentTime();
-        TL_stars.StarGiftUpgradePrice next = null;
+        TLGen_StarGiftUpgradePrice next = null;
         int nextIndex = -1;
         if (next_prices != null) {
             for (int i = 0; i < next_prices.size(); ++i) {
-                TL_stars.StarGiftUpgradePrice price = next_prices.get(i);
+                TLGen_StarGiftUpgradePrice price = next_prices.get(i);
                 if (price.date >= now) {
                     nextIndex = i;
                     next = price;
@@ -7179,29 +7177,29 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
                 }
             }
 
-            final TLRPC.TL_payments_getPaymentForm req = new TLRPC.TL_payments_getPaymentForm();
+            final TLMethod_payments_getPaymentForm req = new TLMethod_payments_getPaymentForm();
             if (!TextUtils.isEmpty(prepaid_upgrade_hash)) {
-                final TLRPC.TL_inputInvoiceStarGiftPrepaidUpgrade invoice = new TLRPC.TL_inputInvoiceStarGiftPrepaidUpgrade();
+                final TLGen_InputInvoice_inputInvoiceStarGiftPrepaidUpgrade invoice = new TLGen_InputInvoice_inputInvoiceStarGiftPrepaidUpgrade();
                 invoice.hash = prepaid_upgrade_hash;
                 invoice.peer = MessagesController.getInstance(currentAccount).getInputPeer(dialogId);
                 req.invoice = invoice;
             } else {
-                final TLRPC.TL_inputInvoiceStarGiftUpgrade invoice = new TLRPC.TL_inputInvoiceStarGiftUpgrade();
+                final TLGen_InputInvoice_inputInvoiceStarGiftUpgrade invoice = new TLGen_InputInvoice_inputInvoiceStarGiftUpgrade();
                 invoice.keep_original_details = checkbox.isChecked();
                 invoice.stargift = inputStarGift;
                 req.invoice = invoice;
             }
             final JSONObject themeParams = BotWebViewSheet.makeThemeParams(resourcesProvider);
             if (themeParams != null) {
-                req.theme_params = new TLRPC.TL_dataJSON();
+                req.theme_params = new TLGen_DataJSON();
                 req.theme_params.data = themeParams.toString();
                 req.flags |= 1;
             }
 
             ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
                 requesting_upgrade_form = false;
-                if (res instanceof TLRPC.PaymentForm) {
-                    TLRPC.PaymentForm form = (TLRPC.PaymentForm) res;
+                if (res instanceof TLGen_payments_PaymentForm) {
+                    TLGen_payments_PaymentForm form = (TLGen_payments_PaymentForm) res;
                     MessagesController.getInstance(currentAccount).putUsers(form.users, false);
                     upgrade_form = form;
                     AndroidUtilities.cancelRunOnUIThread(tickUpgradePriceRunnable);
@@ -7238,22 +7236,22 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         }
     }
 
-    private int applyNewGiftFromUpdates(TL_stars.InputSavedStarGift fromGift, TLRPC.Updates updates, Runnable done) {
+    private int applyNewGiftFromUpdates(TLGen_InputSavedStarGift fromGift, TLGen_Updates updates, Runnable done) {
         if (updates == null) {
             StarsController.getInstance(currentAccount).invalidateProfileGifts(getDialogId());
             dismiss();
             return 0;
         }
         TLRPC.Message message = null;
-        if (updates.update instanceof TL_update.TL_updateNewMessage) {
-            message = ((TL_update.TL_updateNewMessage) updates.update).message;
+        if (updates.update instanceof TLGen_Update_updateNewMessage) {
+            message = ((TLGen_Update_updateNewMessage) updates.update).message;
 //        } else if (updates.update instanceof TLRPC.TL_updateEditMessage) {
 //            message = ((TLRPC.TL_updateEditMessage) updates.update).message;
         } else if (updates.updates != null) {
             for (int i = 0; i < updates.updates.size(); ++i) {
-                final TLRPC.Update update = updates.updates.get(i);
-                if (update instanceof TL_update.TL_updateNewMessage) {
-                    message = ((TL_update.TL_updateNewMessage) update).message;
+                final TLGen_Update update = updates.updates.get(i);
+                if (update instanceof TLGen_Update_updateNewMessage) {
+                    message = ((TLGen_Update_updateNewMessage) update).message;
                     break;
                 }// else if (update instanceof TLRPC.TL_updateEditMessage) {
 //                    message = ((TLRPC.TL_updateEditMessage) update).message;
@@ -7263,9 +7261,9 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         }
 
         if (message != null) {
-            if (savedStarGift != null && fromGift != null && eq(savedStarGift, fromGift) && message != null && message.action instanceof TLRPC.TL_messageActionStarGiftUnique) {
+            if (savedStarGift != null && fromGift != null && eq(savedStarGift, fromGift) && message != null && message.action instanceof TLGen_MessageAction_messageActionStarGiftUnique) {
                 rolling = true;
-                final TLRPC.TL_messageActionStarGiftUnique action = (TLRPC.TL_messageActionStarGiftUnique) message.action;
+                final TLGen_MessageAction_messageActionStarGiftUnique action = (TLGen_MessageAction_messageActionStarGiftUnique) message.action;
                 savedStarGift.gift = action.gift;
                 savedStarGift.flags |= 8;
                 savedStarGift.msg_id = message.id;
@@ -7287,9 +7285,9 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
                 }
                 AndroidUtilities.runOnUIThread(done);
                 return 1;
-//            } else if (MessageObject.getDialogId(message) >= 0 && message != null && message.action instanceof TLRPC.TL_messageActionStarGift && ((TLRPC.TL_messageActionStarGift) message.action).upgrade_msg_id != 0) {
+//            } else if (MessageObject.getDialogId(message) >= 0 && message != null && message.action instanceof TLGen_MessageAction_messageActionStarGift && ((TLGen_MessageAction_messageActionStarGift) message.action).upgrade_msg_id != 0) {
 //                final long dialogId = MessageObject.getDialogId(message);
-//                final TL_stars.TL_inputSavedStarGiftUser input = new TL_stars.TL_inputSavedStarGiftUser();
+//                final TLGen_InputSavedStarGift_inputSavedStarGiftUser input = new TLGen_InputSavedStarGift_inputSavedStarGiftUser();
 //                input.msg_id = message.id;
 //                final int index = getListPosition();
 //                StarsController.getInstance(currentAccount).getUserStarGift(input, savedGift -> {
@@ -7339,17 +7337,17 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         doUpgrade();
     }
 
-    public void showWearStatistics(TLRPC.Chat chat) {
+    public void showWearStatistics(TLGen_Chat chat) {
         presentFragment(StatisticActivity.create(chat));
     }
 
-    public void applyUpgradeUpdates(TLRPC.Updates updates) {
+    public void applyUpgradeUpdates(TLGen_Updates updates) {
         MessagesController.getInstance(currentAccount).processUpdates(updates, false);
     }
 
     public static void d1(StarGiftSheet owner, AlertDialog progressDialog, TLObject res, TLRPC.TL_error err) {
-        if (res instanceof TL_stars.TL_payments_uniqueStarGift) {
-            final TL_stars.TL_payments_uniqueStarGift r = (TL_stars.TL_payments_uniqueStarGift) res;
+        if (res instanceof TLGen_payments_UniqueStarGift) {
+            final TLGen_payments_UniqueStarGift r = (TLGen_payments_UniqueStarGift) res;
             MessagesController.getInstance(owner.currentAccount).putUsers(r.users, false);
             MessagesController.getInstance(owner.currentAccount).putChats(r.chats, false);
             if (r.gift instanceof TL_stars.TL_starGiftUnique) {
@@ -7360,7 +7358,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         AndroidUtilities.runOnUIThread(() -> showUniqueGiftLoadError(progressDialog, err));
     }
 
-    public void showLoadedUniqueGift(TL_stars.TL_payments_uniqueStarGift result) {
+    public void showLoadedUniqueGift(TLGen_payments_UniqueStarGift result) {
         slugStarGift = (TL_stars.TL_starGiftUnique) result.gift;
         set(slugStarGift, false);
         super.show();
@@ -7393,7 +7391,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
     public void showRepostConfirmation(Long dialogId) {
         String chatTitle = "";
         if (dialogId < 0) {
-            TLRPC.Chat chat = MessagesController.getInstance(currentAccount).getChat(-dialogId);
+            TLGen_Chat chat = MessagesController.getInstance(currentAccount).getChat(-dialogId);
             if (chat != null) {
                 chatTitle = chat.title;
             }
@@ -7406,10 +7404,10 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         )).ignoreDetach().show();
     }
 
-    public static void L3(TLObject res, TLRPC.TL_error err, TL_stars.InputSavedStarGift inputStarGift, StarGiftSheet owner) {
-        if (res instanceof TLRPC.Updates) {
-            MessagesController.getInstance(owner.currentAccount).putUsers(((TLRPC.Updates) res).users, false);
-            MessagesController.getInstance(owner.currentAccount).putChats(((TLRPC.Updates) res).chats, false);
+    public static void L3(TLObject res, TLRPC.TL_error err, TLGen_InputSavedStarGift inputStarGift, StarGiftSheet owner) {
+        if (res instanceof TLGen_Updates) {
+            MessagesController.getInstance(owner.currentAccount).putUsers(((TLGen_Updates) res).users, false);
+            MessagesController.getInstance(owner.currentAccount).putChats(((TLGen_Updates) res).chats, false);
         }
         AndroidUtilities.runOnUIThread(new js5(owner, (Object) err, res, inputStarGift, (byte) 7));
     }
@@ -7419,15 +7417,15 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
 
         long stars;
         String prepaid_upgrade_hash;
-        final TL_stars.InputSavedStarGift inputStarGift = getInputStarGift();
+        final TLGen_InputSavedStarGift inputStarGift = getInputStarGift();
         if (inputStarGift == null) {
             return;
         }
         if (messageObject != null) {
-            TLRPC.MessageAction action = messageObject.messageOwner.action;
-            if (action instanceof TLRPC.TL_messageActionStarGift) {
-                stars = ((TLRPC.TL_messageActionStarGift) action).upgrade_stars;
-                prepaid_upgrade_hash = stars <= 0 ? ((TLRPC.TL_messageActionStarGift) action).prepaid_upgrade_hash : null;
+            TLGen_MessageAction action = messageObject.messageOwner.action;
+            if (action instanceof TLGen_MessageAction_messageActionStarGift) {
+                stars = ((TLGen_MessageAction_messageActionStarGift) action).upgrade_stars;
+                prepaid_upgrade_hash = stars <= 0 ? ((TLGen_MessageAction_messageActionStarGift) action).prepaid_upgrade_hash : null;
             } else {
                 return;
             }
@@ -7444,7 +7442,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
 
         button.setLoading(true);
         if (stars > 0) {
-            final TL_stars.upgradeStarGift req = new TL_stars.upgradeStarGift();
+            final TLMethod_payments_upgradeStarGift req = new TLMethod_payments_upgradeStarGift();
             req.keep_original_details = checkbox.isChecked();
             req.stargift = inputStarGift;
             ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> StarGiftSheet.L3(res, err, inputStarGift, this));
@@ -7456,22 +7454,22 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
                 return;
             }
 
-            final TL_stars.TL_payments_sendStarsForm req2 = new TL_stars.TL_payments_sendStarsForm();
+            final TLMethod_payments_sendStarsForm req2 = new TLMethod_payments_sendStarsForm();
             req2.form_id = upgrade_form.form_id;
             if (!TextUtils.isEmpty(prepaid_upgrade_hash)) {
-                final TLRPC.TL_inputInvoiceStarGiftPrepaidUpgrade invoice = new TLRPC.TL_inputInvoiceStarGiftPrepaidUpgrade();
+                final TLGen_InputInvoice_inputInvoiceStarGiftPrepaidUpgrade invoice = new TLGen_InputInvoice_inputInvoiceStarGiftPrepaidUpgrade();
                 invoice.hash = prepaid_upgrade_hash;
                 invoice.peer = MessagesController.getInstance(currentAccount).getInputPeer(dialogId);
                 req2.invoice = invoice;
             } else {
-                final TLRPC.TL_inputInvoiceStarGiftUpgrade invoice = new TLRPC.TL_inputInvoiceStarGiftUpgrade();
+                final TLGen_InputInvoice_inputInvoiceStarGiftUpgrade invoice = new TLGen_InputInvoice_inputInvoiceStarGiftUpgrade();
                 invoice.keep_original_details = checkbox.isChecked();
                 invoice.stargift = inputStarGift;
                 req2.invoice = invoice;
             }
 
             long _formStars = 0;
-            for (TLRPC.TL_labeledPrice price : upgrade_form.invoice.prices) {
+            for (TLGen_LabeledPrice price : upgrade_form.invoice.prices) {
                 _formStars += price.amount;
             }
             final long formStars = _formStars;
@@ -7481,10 +7479,10 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         }
     }
 
-    public void opex_lambda$doUpgrade$151(TLObject res, String prepaidUpgradeHash, TL_stars.InputSavedStarGift inputStarGift,
+    public void opex_lambda$doUpgrade$151(TLObject res, String prepaidUpgradeHash, TLGen_InputSavedStarGift inputStarGift,
                                      TLRPC.TL_error err, long formStars) {
-        if (res instanceof TLRPC.TL_payments_paymentResult) {
-            TLRPC.TL_payments_paymentResult r = (TLRPC.TL_payments_paymentResult) res;
+        if (res instanceof TLGen_payments_PaymentResult_paymentResult) {
+            TLGen_payments_PaymentResult_paymentResult r = (TLGen_payments_PaymentResult_paymentResult) res;
             MessagesController.getInstance(currentAccount).putUsers(r.updates.users, false);
             MessagesController.getInstance(currentAccount).putChats(r.updates.chats, false);
 
@@ -7667,8 +7665,8 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
             gift = (TL_stars.TL_starGiftUnique) savedStarGift.gift;
             can_export_at = savedStarGift.can_export_at;
             transfer_stars = savedStarGift.transfer_stars;
-        } else if (messageObject != null && messageObject.messageOwner != null && messageObject.messageOwner.action instanceof TLRPC.TL_messageActionStarGiftUnique) {
-            TLRPC.TL_messageActionStarGiftUnique action = (TLRPC.TL_messageActionStarGiftUnique) messageObject.messageOwner.action;
+        } else if (messageObject != null && messageObject.messageOwner != null && messageObject.messageOwner.action instanceof TLGen_MessageAction_messageActionStarGiftUnique) {
+            TLGen_MessageAction_messageActionStarGiftUnique action = (TLGen_MessageAction_messageActionStarGiftUnique) messageObject.messageOwner.action;
             if (!(action.gift instanceof TL_stars.TL_starGiftUnique)) {
                 return;
             }
@@ -7746,13 +7744,13 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
             };
 
             if (dialogId < 0) {
-                final TLRPC.ChatFull chatFull = MessagesController.getInstance(currentAccount).getChatFull(-dialogId);
+                final TLGen_ChatFull chatFull = MessagesController.getInstance(currentAccount).getChatFull(-dialogId);
                 if (chatFull == null) {
-                    final TLRPC.TL_channels_getFullChannel req = new TLRPC.TL_channels_getFullChannel();
+                    final TLMethod_channels_getFullChannel req = new TLMethod_channels_getFullChannel();
                     req.channel = MessagesController.getInstance(currentAccount).getInputChannel(-dialogId);
                     ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
-                        if (res instanceof TLRPC.TL_messages_chatFull) {
-                            final TLRPC.TL_messages_chatFull r = (TLRPC.TL_messages_chatFull) res;
+                        if (res instanceof TLGen_messages_ChatFull) {
+                            final TLGen_messages_ChatFull r = (TLGen_messages_ChatFull) res;
                             MessagesController.getInstance(currentAccount).putUsers(r.users, false);
                             MessagesController.getInstance(currentAccount).putChats(r.chats, false);
                             MessagesController.getInstance(currentAccount).putChatFull(r.full_chat);
@@ -7783,15 +7781,15 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
                     return;
                 }
             } else if (dialogId >= 0) {
-                final TLRPC.User user = MessagesController.getInstance(currentAccount).getUser(dialogId);
-                final TLRPC.UserFull userFull = MessagesController.getInstance(currentAccount).getUserFull(dialogId);
+                final TLGen_User user = MessagesController.getInstance(currentAccount).getUser(dialogId);
+                final TLGen_UserFull userFull = MessagesController.getInstance(currentAccount).getUserFull(dialogId);
                 if (userFull != null && userFull.disallowed_stargifts != null && userFull.disallowed_stargifts.disallow_unique_stargifts) {
                     BulletinFactory.of(sheet[0].container, resourcesProvider).createSimpleBulletin(R.raw.error, AndroidUtilities.replaceTags(LocaleController.formatString(R.string.UserDisallowedGifts, DialogObject.getShortName(dialogId)))).show();
                     return;
                 }
 
                 if (userFull == null && user != null) {
-                    final TLRPC.TL_users_getFullUser req = new TLRPC.TL_users_getFullUser();
+                    final TLMethod_users_getFullUser req = new TLMethod_users_getFullUser();
                     req.id = MessagesController.getInstance(currentAccount).getInputUser(user);
                     ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) ->
                         opex_lambda$openTransfer$164(sheet, dialogId, showAlert, res, err));
@@ -7810,8 +7808,8 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
     }
 
     private void opex_lambda$openTransfer$163(TLObject res, GiftRecipientSheet[] sheet, Long dialogId, Runnable showAlert, TLRPC.TL_error err) {
-        if (res instanceof TLRPC.TL_users_userFull) {
-            final TLRPC.TL_users_userFull r = (TLRPC.TL_users_userFull) res;
+        if (res instanceof TLGen_users_UserFull) {
+            final TLGen_users_UserFull r = (TLGen_users_UserFull) res;
             MessagesController.getInstance(currentAccount).putUsers(r.users, false);
             MessagesController.getInstance(currentAccount).putChats(r.chats, false);
             if (r.full_user != null && r.full_user.disallowed_stargifts != null && r.full_user.disallowed_stargifts.disallow_unique_stargifts) {
@@ -7835,11 +7833,11 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         }
         setWalletDisplayed(gift, display);
         final int requestId = ++walletDisplayRequestId;
-        final TL_stars.displayStarGift req = new TL_stars.displayStarGift();
+        final TLMethod_payments_displayStarGift req = new TLMethod_payments_displayStarGift();
         req.peer = display ? MessagesController.getInstance(currentAccount).getInputPeer(UserConfig.getInstance(currentAccount).getClientUserId()) : null;
         req.slug = gift.slug;
         ConnectionsManager.getInstance(currentAccount).sendRequestTyped(req, AndroidUtilities::runOnUIThread, (res, err) -> {
-            if (res instanceof TLRPC.TL_boolTrue) {
+            if (TLGen_Bool.boolTrue.is(res)) {
                 walletDisplayConfirmed = display;
                 return;
             }
@@ -7851,7 +7849,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
 
     private void setWalletDisplayed(TL_stars.TL_starGiftUnique gift, boolean display) {
         if (display) {
-            final TLRPC.TL_peerUser peer = new TLRPC.TL_peerUser();
+            final TLGen_Peer_peerUser peer = new TLGen_Peer_peerUser();
             peer.user_id = UserConfig.getInstance(currentAccount).getClientUserId();
             gift.host_id = peer;
             gift.flags |= 4096;
@@ -7921,12 +7919,12 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
     private void refreshWalletCollectibleGift() {
         final TL_wallet.nftItem collectible = walletCollectible;
         final String requestSlug = slug;
-        final TL_stars.getUniqueStarGift req = new TL_stars.getUniqueStarGift();
+        final TLMethod_payments_getUniqueStarGift req = new TLMethod_payments_getUniqueStarGift();
         req.slug = requestSlug;
         ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
-            if (!(res instanceof TL_stars.TL_payments_uniqueStarGift) || !(((TL_stars.TL_payments_uniqueStarGift) res).gift instanceof TL_stars.TL_starGiftUnique)) return;
+            if (!(res instanceof TLGen_payments_UniqueStarGift) || !(((TLGen_payments_UniqueStarGift) res).gift instanceof TL_stars.TL_starGiftUnique)) return;
             if (isDismissed() || walletCollectible != collectible || !TextUtils.equals(slug, requestSlug)) return;
-            final TL_stars.TL_payments_uniqueStarGift r = (TL_stars.TL_payments_uniqueStarGift) res;
+            final TLGen_payments_UniqueStarGift r = (TLGen_payments_UniqueStarGift) res;
             MessagesController.getInstance(currentAccount).putUsers(r.users, false);
             MessagesController.getInstance(currentAccount).putChats(r.chats, false);
             final TL_stars.TL_starGiftUnique gift = (TL_stars.TL_starGiftUnique) r.gift;
@@ -8032,7 +8030,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         if (walletNft() == null || gift == null || TextUtils.isEmpty(gift.slug)) return;
         final AlertDialog progress = new AlertDialog(getContext(), AlertDialog.ALERT_TYPE_SPINNER, resourcesProvider);
         progress.showDelayed(300);
-        final TL_stars.depositStarGift req = new TL_stars.depositStarGift();
+        final TLMethod_payments_depositStarGift req = new TLMethod_payments_depositStarGift();
         req.peer = MessagesController.getInstance(currentAccount).getInputPeer(selectedId);
         req.slug = gift.slug;
         ConnectionsManager.getInstance(currentAccount).sendRequestTyped(req, AndroidUtilities::runOnUIThread, (deposit, error) -> {
@@ -8080,11 +8078,11 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         loadingFee.setSpan(new LoadingSpan(feeView, dp(160)), 0, loadingFee.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         feeView.setText(loadingFee);
 
-        final TL_stars.starGiftDepositPayload[] deposit = new TL_stars.starGiftDepositPayload[1];
+        final TLGen_payments_StarGiftDepositPayload[] deposit = new TLGen_payments_StarGiftDepositPayload[1];
         final long[] networkFee = new long[1];
         final Runnable[] cancelEmulation = new Runnable[1];
         final boolean[] dismissed = new boolean[1];
-        final TL_stars.depositStarGift req = new TL_stars.depositStarGift();
+        final TLMethod_payments_depositStarGift req = new TLMethod_payments_depositStarGift();
         req.peer = MessagesController.getInstance(currentAccount).getInputPeer(selfId);
         req.slug = gift.slug;
         ConnectionsManager.getInstance(currentAccount).sendRequestTyped(req, AndroidUtilities::runOnUIThread, (res, err) -> {
@@ -8126,7 +8124,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
     }
 
     /** @param networkFee the estimated network fee of the prepared deposit (nanograms), 0 when unknown */
-    private void depositWalletGift(long dialogId, TL_stars.starGiftDepositPayload preparedDeposit, long networkFee, Browser.Progress progress, GiftRecipientSheet sheet) {
+    private void depositWalletGift(long dialogId, TLGen_payments_StarGiftDepositPayload preparedDeposit, long networkFee, Browser.Progress progress, GiftRecipientSheet sheet) {
         final TL_wallet.nftItem collectible = walletNft();
         final TL_stars.TL_starGiftUnique gift = getUniqueGift();
         if (collectible == null || gift == null || TextUtils.isEmpty(gift.slug)) return;
@@ -8134,7 +8132,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         final boolean fromWallet = walletCollectible != null;
         final String giftName = getGiftName();
         progress.init();
-        final Utilities.Callback<TL_stars.starGiftDepositPayload> send = deposit -> {
+        final Utilities.Callback<TLGen_payments_StarGiftDepositPayload> send = deposit -> {
             // the wallet pays the message's amount and, separately, its network fee
             final long needed = deposit.amount + Math.max(0, networkFee);
             if (GramWallet.getInstance(currentAccount).getBalance() < needed) {
@@ -8147,7 +8145,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
                     .show();
                 return;
             }
-            final TLRPC.User user = dialogId > 0 ? MessagesController.getInstance(currentAccount).getUser(dialogId) : null;
+            final TLGen_User user = dialogId > 0 ? MessagesController.getInstance(currentAccount).getUser(dialogId) : null;
             final long selfId = UserConfig.getInstance(currentAccount).getClientUserId();
             final TLRPC.Document document = gift.getDocument();
             final int account = currentAccount;
@@ -8200,18 +8198,18 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
             send.run(preparedDeposit);
             return;
         }
-        final TL_stars.depositStarGift req = new TL_stars.depositStarGift();
+        final TLMethod_payments_depositStarGift req = new TLMethod_payments_depositStarGift();
         req.peer = MessagesController.getInstance(currentAccount).getInputPeer(dialogId);
         req.slug = gift.slug;
         ConnectionsManager.getInstance(currentAccount).sendRequestTyped(req, AndroidUtilities::runOnUIThread,
                 (deposit, error) -> onWalletGiftDepositResponse(progress, sheet, send, deposit, error));
     }
 
-    public static void o4(StarGiftSheet giftSheet, Browser.Progress progress, GiftRecipientSheet sheet, Utilities.Callback<TL_stars.starGiftDepositPayload> send, TL_stars.starGiftDepositPayload deposit, TLRPC.TL_error error) {
+    public static void o4(StarGiftSheet giftSheet, Browser.Progress progress, GiftRecipientSheet sheet, Utilities.Callback<TLGen_payments_StarGiftDepositPayload> send, TLGen_payments_StarGiftDepositPayload deposit, TLRPC.TL_error error) {
         giftSheet.onWalletGiftDepositResponse(progress, sheet, send, deposit, error);
     }
 
-    private void onWalletGiftDepositResponse(Browser.Progress progress, GiftRecipientSheet sheet, Utilities.Callback<TL_stars.starGiftDepositPayload> send, TL_stars.starGiftDepositPayload deposit, TLRPC.TL_error error) {
+    private void onWalletGiftDepositResponse(Browser.Progress progress, GiftRecipientSheet sheet, Utilities.Callback<TLGen_payments_StarGiftDepositPayload> send, TLGen_payments_StarGiftDepositPayload deposit, TLRPC.TL_error error) {
         if (deposit == null) {
             progress.end();
             (sheet != null ? BulletinFactory.of(sheet.container, resourcesProvider) : getBulletinFactory()).showForError(error);
@@ -8332,7 +8330,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
     }
 
     private View createMoveToMyGiftsView(View feeView) {
-        final TLRPC.User self = UserConfig.getInstance(currentAccount).getCurrentUser();
+        final TLGen_User self = UserConfig.getInstance(currentAccount).getCurrentUser();
         final LinearLayout layout = new LinearLayout(getContext());
         layout.setOrientation(LinearLayout.VERTICAL);
 
@@ -8390,8 +8388,8 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         final long transfer_stars;
         if (savedStarGift != null && savedStarGift.gift instanceof TL_stars.TL_starGiftUnique) {
             transfer_stars = savedStarGift.transfer_stars;
-        } else if (messageObject != null && messageObject.messageOwner != null && messageObject.messageOwner.action instanceof TLRPC.TL_messageActionStarGiftUnique) {
-            TLRPC.TL_messageActionStarGiftUnique action = (TLRPC.TL_messageActionStarGiftUnique) messageObject.messageOwner.action;
+        } else if (messageObject != null && messageObject.messageOwner != null && messageObject.messageOwner.action instanceof TLGen_MessageAction_messageActionStarGiftUnique) {
+            TLGen_MessageAction_messageActionStarGiftUnique action = (TLGen_MessageAction_messageActionStarGiftUnique) messageObject.messageOwner.action;
             if (!(action.gift instanceof TL_stars.TL_starGiftUnique)) {
                 return;
             }
@@ -8413,11 +8411,11 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         final String name;
         final TLObject obj;
         if (dialogId >= 0) {
-            final TLRPC.User user = MessagesController.getInstance(currentAccount).getUser(dialogId);
+            final TLGen_User user = MessagesController.getInstance(currentAccount).getUser(dialogId);
             name = UserObject.getForcedFirstName(user);
             obj = user;
         } else {
-            final TLRPC.Chat chat = MessagesController.getInstance(currentAccount).getChat(-dialogId);
+            final TLGen_Chat chat = MessagesController.getInstance(currentAccount).getChat(-dialogId);
             name = chat == null ? "" : chat.title;
             obj = chat;
         }
@@ -8433,9 +8431,9 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         ));
         topView.addView(textView, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, Gravity.TOP, 24, 4, 24, 4));
         final TableView tableView = new TableView(getContext(), resourcesProvider);
-        addAttributeRow(tableView, findAttribute(gift.attributes, TL_stars.starGiftAttributeModel.class));
-        addAttributeRow(tableView, findAttribute(gift.attributes, TL_stars.starGiftAttributeBackdrop.class));
-        addAttributeRow(tableView, findAttribute(gift.attributes, TL_stars.starGiftAttributePattern.class));
+        addAttributeRow(tableView, findAttribute(gift.attributes, TLGen_StarGiftAttribute_starGiftAttributeModel.class));
+        addAttributeRow(tableView, findAttribute(gift.attributes, TLGen_StarGiftAttribute_starGiftAttributeBackdrop.class));
+        addAttributeRow(tableView, findAttribute(gift.attributes, TLGen_StarGiftAttribute_starGiftAttributePattern.class));
         if (!TextUtils.isEmpty(gift.slug) && (gift.flags & 256) != 0) {
             final String roundedValue = BillingController.getInstance().formatCurrency(gift.value_amount, gift.value_currency, BillingController.getInstance().getCurrencyExp(gift.value_currency), true);
             tableView.addRow(getString(R.string.GiftValue2), "~" + roundedValue);
@@ -8452,7 +8450,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
             .show();
     }
 
-    private TL_account.tmpPassword getValidTmpPassword() {
+    private TLGen_account_TmpPassword getValidTmpPassword() {
         final UserConfig userConfig = UserConfig.getInstance(currentAccount);
         if (userConfig.tmpPassword != null && userConfig.tmpPassword.valid_until < ConnectionsManager.getInstance(currentAccount).getCurrentTime() + 60) {
             userConfig.tmpPassword = null;
@@ -8463,7 +8461,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
 
     private void startTONTransfer(boolean toWallet, DialogInterface dialog, Browser.Progress progress, Runnable dismiss) {
         progress.init();
-        final TL_account.tmpPassword tmpPassword = getValidTmpPassword();
+        final TLGen_account_TmpPassword tmpPassword = getValidTmpPassword();
         if (tmpPassword == null) {
             openTONTransferPassword(toWallet, progress, dismiss);
             return;
@@ -8497,13 +8495,13 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         });
     }
 
-    private void requestTmpPasswordAndTransfer(TLRPC.InputCheckPasswordSRP password, TwoStepVerificationActivity passwordFragment, boolean toWallet) {
-        final TL_account.getTmpPassword req = new TL_account.getTmpPassword();
+    private void requestTmpPasswordAndTransfer(TLGen_InputCheckPasswordSRP password, TwoStepVerificationActivity passwordFragment, boolean toWallet) {
+        final TLMethod_account_getTmpPassword req = new TLMethod_account_getTmpPassword();
         req.password = password;
         req.period = 60 * 10;
         ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
-            if (response instanceof TL_account.tmpPassword) {
-                final TL_account.tmpPassword tmpPassword = (TL_account.tmpPassword) response;
+            if (response instanceof TLGen_account_TmpPassword) {
+                final TLGen_account_TmpPassword tmpPassword = (TLGen_account_TmpPassword) response;
                 UserConfig.getInstance(currentAccount).tmpPassword = tmpPassword;
                 UserConfig.getInstance(currentAccount).saveConfig(false);
                 initTONTransfer(tmpPassword.tmp_password, passwordFragment, toWallet, null);
@@ -8515,7 +8513,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
 
     // onTmpPasswordResult is used when there is no passwordFragment: true — tmp password is no longer valid, false — done
     private void initTONTransfer(byte[] tmpPassword, TwoStepVerificationActivity passwordFragment, boolean toWallet, Utilities.Callback<Boolean> onTmpPasswordResult) {
-        final TL_stars.InputSavedStarGift stargift = getInputStarGift();
+        final TLGen_InputSavedStarGift stargift = getInputStarGift();
         if (stargift == null) {
             if (onTmpPasswordResult != null) {
                 onTmpPasswordResult.run(false);
@@ -8524,13 +8522,13 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         }
         final TLObject req;
         if (toWallet) {
-            final TL_stars.withdrawStarGift r = new TL_stars.withdrawStarGift();
+            final TLMethod_payments_withdrawStarGift r = new TLMethod_payments_withdrawStarGift();
             r.keep_on_profile = keepOnProfile;
             r.stargift = stargift;
             r.tmp_password = tmpPassword;
             req = r;
         } else {
-            final TL_stars.getStarGiftWithdrawalUrl r = new TL_stars.getStarGiftWithdrawalUrl();
+            final TLMethod_payments_getStarGiftWithdrawalUrl r = new TLMethod_payments_getStarGiftWithdrawalUrl();
             r.stargift = stargift;
             r.tmp_password = tmpPassword;
             req = r;
@@ -8566,9 +8564,9 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
                 passwordFragment.needHideProgress();
                 passwordFragment.finishFragment();
             }
-            if (response instanceof TL_stars.starGiftWithdrawalUrl) {
-                Browser.openUrlInSystemBrowser(getContext(), ((TL_stars.starGiftWithdrawalUrl) response).url);
-            } else if (response instanceof TLRPC.TL_boolTrue) {
+            if (response instanceof TLGen_payments_StarGiftWithdrawalUrl) {
+                Browser.openUrlInSystemBrowser(getContext(), ((TLGen_payments_StarGiftWithdrawalUrl) response).url);
+            } else if (TLGen_Bool.boolTrue.is(response)) {
                 final TL_stars.TL_starGiftUnique gift = getUniqueGift();
                 // a gift that wasn't on chain before has no gift_address yet: the wallet knows it by its slug
                 GramWallet.getInstance(currentAccount).onCollectibleReceived(gift != null ? gift.gift_address : null, gift != null ? gift.slug : null);
@@ -8587,7 +8585,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
                     showGiftMovedBulletin(document, getString(R.string.Gift2MovedToWallet), new nc5((byte) 12));
                 }
                 dismiss();
-            } else if (response instanceof TLRPC.TL_boolFalse) {
+            } else if (TLGen_Bool.boolFalse.is(response)) {
                 BulletinFactory.showError("NULL_ERROR");
             }
         }
@@ -8693,10 +8691,10 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
                 builder.show();
             }
         } else if ("SRP_ID_INVALID".equals(error.text)) {
-            TL_account.getPassword getPasswordReq = new TL_account.getPassword();
+            TLMethod_account_getPassword getPasswordReq = new TLMethod_account_getPassword();
             ConnectionsManager.getInstance(currentAccount).sendRequest(getPasswordReq, (response2, error2) -> AndroidUtilities.runOnUIThread(() -> {
                 if (error2 == null && passwordFragment != null) {
-                    TL_account.Password currentPassword = (TL_account.Password) response2;
+                    TLGen_account_Password currentPassword = (TLGen_account_Password) response2;
                     passwordFragment.setCurrentPasswordInfo(null, currentPassword);
                     TwoStepVerificationActivity.initPasswordNewAlgo(currentPassword);
                     requestTmpPasswordAndTransfer(passwordFragment.getNewSrpPassword(), passwordFragment, toWallet);
@@ -8734,31 +8732,31 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         lastFragment.showAsSheet(fragment, params);
     }
 
-    public static TL_stars.InputSavedStarGift getInputStarGift(long dialogId, TL_stars.SavedStarGift g) {
+    public static TLGen_InputSavedStarGift getInputStarGift(long dialogId, TLGen_SavedStarGift g) {
         if (!TextUtils.isEmpty(g.gift.slug)) {
-            final TL_stars.TL_inputSavedStarGiftSlug inputSavedStarGiftSlug = new TL_stars.TL_inputSavedStarGiftSlug();
+            final TLGen_InputSavedStarGift_inputSavedStarGiftSlug inputSavedStarGiftSlug = new TLGen_InputSavedStarGift_inputSavedStarGiftSlug();
             inputSavedStarGiftSlug.slug = g.gift.slug;
             return inputSavedStarGiftSlug;
         }
-        final TL_stars.TL_inputSavedStarGiftChat stargift = new TL_stars.TL_inputSavedStarGiftChat();
+        final TLGen_InputSavedStarGift_inputSavedStarGiftChat stargift = new TLGen_InputSavedStarGift_inputSavedStarGiftChat();
         stargift.peer = MessagesController.getInstance(UserConfig.selectedAccount).getInputPeer(dialogId);
         stargift.saved_id = g.saved_id;
         return stargift;
     }
 
-    private TL_stars.InputSavedStarGift getInputStarGift() {
+    private TLGen_InputSavedStarGift getInputStarGift() {
         if (dialogId < 0) {
-            final TL_stars.TL_inputSavedStarGiftChat stargift = new TL_stars.TL_inputSavedStarGiftChat();
+            final TLGen_InputSavedStarGift_inputSavedStarGiftChat stargift = new TLGen_InputSavedStarGift_inputSavedStarGiftChat();
             stargift.peer = MessagesController.getInstance(currentAccount).getInputPeer(dialogId);
             if (messageObject != null && messageObject.messageOwner != null) {
-                if (messageObject.messageOwner.action instanceof TLRPC.TL_messageActionStarGift) {
-                    final TLRPC.TL_messageActionStarGift action = (TLRPC.TL_messageActionStarGift) messageObject.messageOwner.action;
+                if (messageObject.messageOwner.action instanceof TLGen_MessageAction_messageActionStarGift) {
+                    final TLGen_MessageAction_messageActionStarGift action = (TLGen_MessageAction_messageActionStarGift) messageObject.messageOwner.action;
                     if ((action.flags & 4096) == 0) {
                         return null;
                     }
                     stargift.saved_id = action.saved_id;
-                } else if (messageObject.messageOwner.action instanceof TLRPC.TL_messageActionStarGiftUnique) {
-                    final TLRPC.TL_messageActionStarGiftUnique action = (TLRPC.TL_messageActionStarGiftUnique) messageObject.messageOwner.action;
+                } else if (messageObject.messageOwner.action instanceof TLGen_MessageAction_messageActionStarGiftUnique) {
+                    final TLGen_MessageAction_messageActionStarGiftUnique action = (TLGen_MessageAction_messageActionStarGiftUnique) messageObject.messageOwner.action;
                     if ((action.flags & 128) == 0) {
                         return null;
                     }
@@ -8770,35 +8768,35 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
                 }
                 stargift.saved_id = savedStarGift.saved_id;
             } else if (slugStarGift != null && !TextUtils.isEmpty(slug)) {
-                final TL_stars.TL_inputSavedStarGiftSlug inputSavedStarGiftSlug = new TL_stars.TL_inputSavedStarGiftSlug();
+                final TLGen_InputSavedStarGift_inputSavedStarGiftSlug inputSavedStarGiftSlug = new TLGen_InputSavedStarGift_inputSavedStarGiftSlug();
                 inputSavedStarGiftSlug.slug = slug;
                 return inputSavedStarGiftSlug;
             }
             return stargift;
-        } else if (messageObject != null && messageObject.messageOwner != null && messageObject.messageOwner.action instanceof TLRPC.TL_messageActionStarGift && (messageObject.messageOwner.action.flags & 4096) != 0) {
-            final TLRPC.TL_messageActionStarGift action = (TLRPC.TL_messageActionStarGift) messageObject.messageOwner.action;
-            final TL_stars.TL_inputSavedStarGiftChat stargift = new TL_stars.TL_inputSavedStarGiftChat();
+        } else if (messageObject != null && messageObject.messageOwner != null && messageObject.messageOwner.action instanceof TLGen_MessageAction_messageActionStarGift && (messageObject.messageOwner.action.flags & 4096) != 0) {
+            final TLGen_MessageAction_messageActionStarGift action = (TLGen_MessageAction_messageActionStarGift) messageObject.messageOwner.action;
+            final TLGen_InputSavedStarGift_inputSavedStarGiftChat stargift = new TLGen_InputSavedStarGift_inputSavedStarGiftChat();
             stargift.peer = MessagesController.getInstance(currentAccount).getInputPeer(action.peer != null ? DialogObject.getPeerDialogId(action.peer) : messageObject.getDialogId());
             stargift.saved_id = action.saved_id;
             return stargift;
-        } else if (messageObject != null && messageObject.messageOwner != null && messageObject.messageOwner.action instanceof TLRPC.TL_messageActionStarGiftUnique && (messageObject.messageOwner.action.flags & 128) != 0) {
-            final TLRPC.TL_messageActionStarGiftUnique action = (TLRPC.TL_messageActionStarGiftUnique) messageObject.messageOwner.action;
-            final TL_stars.TL_inputSavedStarGiftChat stargift = new TL_stars.TL_inputSavedStarGiftChat();
+        } else if (messageObject != null && messageObject.messageOwner != null && messageObject.messageOwner.action instanceof TLGen_MessageAction_messageActionStarGiftUnique && (messageObject.messageOwner.action.flags & 128) != 0) {
+            final TLGen_MessageAction_messageActionStarGiftUnique action = (TLGen_MessageAction_messageActionStarGiftUnique) messageObject.messageOwner.action;
+            final TLGen_InputSavedStarGift_inputSavedStarGiftChat stargift = new TLGen_InputSavedStarGift_inputSavedStarGiftChat();
             stargift.peer = MessagesController.getInstance(currentAccount).getInputPeer(action.peer != null ? DialogObject.getPeerDialogId(action.peer) : messageObject.getDialogId());
             stargift.saved_id = action.saved_id;
             return stargift;
         } else {
-            final TL_stars.TL_inputSavedStarGiftUser stargift = new TL_stars.TL_inputSavedStarGiftUser();
+            final TLGen_InputSavedStarGift_inputSavedStarGiftUser stargift = new TLGen_InputSavedStarGift_inputSavedStarGiftUser();
             if (messageObject != null) {
-                if (messageObject.messageOwner != null && messageObject.messageOwner.action instanceof TLRPC.TL_messageActionStarGift && (messageObject.messageOwner.action.flags & 32768) != 0) {
-                    stargift.msg_id = ((TLRPC.TL_messageActionStarGift) messageObject.messageOwner.action).gift_msg_id;
+                if (messageObject.messageOwner != null && messageObject.messageOwner.action instanceof TLGen_MessageAction_messageActionStarGift && (messageObject.messageOwner.action.flags & 32768) != 0) {
+                    stargift.msg_id = ((TLGen_MessageAction_messageActionStarGift) messageObject.messageOwner.action).gift_msg_id;
                 } else {
                     stargift.msg_id = messageObject.getId();
                 }
             } else if (savedStarGift != null) {
                 stargift.msg_id = savedStarGift.msg_id;
             } else if (slugStarGift != null && !TextUtils.isEmpty(slug)) {
-                final TL_stars.TL_inputSavedStarGiftSlug inputSavedStarGiftSlug = new TL_stars.TL_inputSavedStarGiftSlug();
+                final TLGen_InputSavedStarGift_inputSavedStarGiftSlug inputSavedStarGiftSlug = new TLGen_InputSavedStarGift_inputSavedStarGiftSlug();
                 inputSavedStarGiftSlug.slug = slug;
                 return inputSavedStarGiftSlug;
             }
@@ -8825,14 +8823,14 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
 
     public void doTransfer(long dialogId, Utilities.Callback<TLRPC.TL_error> done) {
         final long transfer_stars;
-        final TL_stars.InputSavedStarGift inputStarGift = getInputStarGift();
+        final TLGen_InputSavedStarGift inputStarGift = getInputStarGift();
         final long fromDialogId;
         if (inputStarGift == null) return;
         if (savedStarGift != null && savedStarGift.gift instanceof TL_stars.TL_starGiftUnique) {
             fromDialogId = this.dialogId;
             transfer_stars = savedStarGift.transfer_stars;
-        } else if (messageObject != null && messageObject.messageOwner != null && messageObject.messageOwner.action instanceof TLRPC.TL_messageActionStarGiftUnique) {
-            TLRPC.TL_messageActionStarGiftUnique action = (TLRPC.TL_messageActionStarGiftUnique) messageObject.messageOwner.action;
+        } else if (messageObject != null && messageObject.messageOwner != null && messageObject.messageOwner.action instanceof TLGen_MessageAction_messageActionStarGiftUnique) {
+            TLGen_MessageAction_messageActionStarGiftUnique action = (TLGen_MessageAction_messageActionStarGiftUnique) messageObject.messageOwner.action;
             fromDialogId = DialogObject.getPeerDialogId(action.gift.owner_id);
             transfer_stars = action.transfer_stars;
         } else {
@@ -8840,13 +8838,13 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         }
 
         if (transfer_stars <= 0) {
-            final TL_stars.transferStarGift req = new TL_stars.transferStarGift();
+            final TLMethod_payments_transferStarGift req = new TLMethod_payments_transferStarGift();
             req.stargift = inputStarGift;
             req.to_id = MessagesController.getInstance(currentAccount).getInputPeer(dialogId);
 
             ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> {
-                if (res instanceof TLRPC.Updates) {
-                    MessagesController.getInstance(currentAccount).processUpdates((TLRPC.Updates) res, false);
+                if (res instanceof TLGen_Updates) {
+                    MessagesController.getInstance(currentAccount).processUpdates((TLGen_Updates) res, false);
                 }
                 AndroidUtilities.runOnUIThread(() -> r3(dialogId, fromDialogId, done, res, err, this));
             });
@@ -8858,37 +8856,37 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
                 return;
             }
 
-            final TLRPC.TL_inputInvoiceStarGiftTransfer invoice = new TLRPC.TL_inputInvoiceStarGiftTransfer();
+            final TLGen_InputInvoice_inputInvoiceStarGiftTransfer invoice = new TLGen_InputInvoice_inputInvoiceStarGiftTransfer();
             invoice.stargift = inputStarGift;
             invoice.to_id = MessagesController.getInstance(currentAccount).getInputPeer(dialogId);
 
-            TLRPC.TL_payments_getPaymentForm req = new TLRPC.TL_payments_getPaymentForm();
+            TLMethod_payments_getPaymentForm req = new TLMethod_payments_getPaymentForm();
             req.invoice = invoice;
             final JSONObject themeParams = BotWebViewSheet.makeThemeParams(resourcesProvider);
             if (themeParams != null) {
-                req.theme_params = new TLRPC.TL_dataJSON();
+                req.theme_params = new TLGen_DataJSON();
                 req.theme_params.data = themeParams.toString();
                 req.flags |= 1;
             }
 
             ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
-                if (res instanceof TLRPC.PaymentForm) {
-                    TLRPC.PaymentForm form = (TLRPC.PaymentForm) res;
+                if (res instanceof TLGen_payments_PaymentForm) {
+                    TLGen_payments_PaymentForm form = (TLGen_payments_PaymentForm) res;
                     MessagesController.getInstance(currentAccount).putUsers(form.users, false);
 
-                    TL_stars.TL_payments_sendStarsForm req2 = new TL_stars.TL_payments_sendStarsForm();
+                    TLMethod_payments_sendStarsForm req2 = new TLMethod_payments_sendStarsForm();
                     req2.form_id = form.form_id;
                     req2.invoice = invoice;
 
                     long _stars = 0;
-                    for (TLRPC.TL_labeledPrice price : form.invoice.prices) {
+                    for (TLGen_LabeledPrice price : form.invoice.prices) {
                         _stars += price.amount;
                     }
                     final long stars = _stars;
 
                     ConnectionsManager.getInstance(currentAccount).sendRequest(req2, (res2, err2) -> AndroidUtilities.runOnUIThread(() -> {
-                        if (res2 instanceof TLRPC.TL_payments_paymentResult) {
-                            TLRPC.TL_payments_paymentResult r = (TLRPC.TL_payments_paymentResult) res2;
+                        if (res2 instanceof TLGen_payments_PaymentResult_paymentResult) {
+                            TLGen_payments_PaymentResult_paymentResult r = (TLGen_payments_PaymentResult_paymentResult) res2;
                             MessagesController.getInstance(currentAccount).putUsers(r.updates.users, false);
                             MessagesController.getInstance(currentAccount).putChats(r.updates.chats, false);
 
@@ -9517,9 +9515,9 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
                 particles.setBounds(-dp(sizeDp * 0.45f), -dp(sizeDp * 0.45f), dp(sizeDp * 0.45f), dp(sizeDp * 0.25f));
                 particles.generateGrid();
             } else if (gift != null) {
-                final TL_stars.starGiftAttributeBackdrop backdrop = findAttribute(gift.attributes, TL_stars.starGiftAttributeBackdrop.class);
-                final TL_stars.starGiftAttributePattern pattern = findAttribute(gift.attributes, TL_stars.starGiftAttributePattern.class);
-                final TL_stars.starGiftAttributeModel model = findAttribute(gift.attributes, TL_stars.starGiftAttributeModel.class);
+                final TLGen_StarGiftAttribute_starGiftAttributeBackdrop backdrop = findAttribute(gift.attributes, TLGen_StarGiftAttribute_starGiftAttributeBackdrop.class);
+                final TLGen_StarGiftAttribute_starGiftAttributePattern pattern = findAttribute(gift.attributes, TLGen_StarGiftAttribute_starGiftAttributePattern.class);
+                final TLGen_StarGiftAttribute_starGiftAttributeModel model = findAttribute(gift.attributes, TLGen_StarGiftAttribute_starGiftAttributeModel.class);
 
                 if (pattern != null) {
                     this.pattern.set(pattern.document, false);
@@ -9877,12 +9875,12 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
 
     public static class PaymentFormState {
         public final AmountUtils.Currency currency;
-        public final TLRPC.TL_payments_paymentFormStarGift form;
+        public final TLGen_payments_PaymentForm_paymentFormStarGift form;
         public final AmountUtils.Amount amount;
 
         public PaymentFormState(
                 AmountUtils.Currency currency,
-                TLRPC.TL_payments_paymentFormStarGift paymentForm
+                TLGen_payments_PaymentForm_paymentFormStarGift paymentForm
         ) {
             this.currency = currency;
             this.form = paymentForm;
@@ -9910,11 +9908,11 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         private void onBalanceCloudClick(View v) {
             new StarsIntroActivity.StarsOptionsSheet(context, resourcesProvider).show();
         }
-        public static void b(ResaleBuyTransferAlert owner, AmountUtils.Currency currency, TLRPC.TL_payments_paymentFormStarGift form) {
+        public static void b(ResaleBuyTransferAlert owner, AmountUtils.Currency currency, TLGen_payments_PaymentForm_paymentFormStarGift form) {
             owner.onCurrencyFormLoaded(currency, form);
         }
 
-        private void onCurrencyFormLoaded(AmountUtils.Currency currency, TLRPC.TL_payments_paymentFormStarGift form) {
+        private void onCurrencyFormLoaded(AmountUtils.Currency currency, TLGen_payments_PaymentForm_paymentFormStarGift form) {
             if (lastPositiveButtonProgress != null && currency == selectedCurrency) {
                 lastPositiveButtonProgress.end();
             }
@@ -10053,9 +10051,9 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
 
             if (withTable) {
                 final TableView tableView = new TableView(context, resourcesProvider);
-                addAttributeRow(tableView, findAttribute(gift.attributes, TL_stars.starGiftAttributeModel.class));
-                addAttributeRow(tableView, findAttribute(gift.attributes, TL_stars.starGiftAttributeBackdrop.class));
-                addAttributeRow(tableView, findAttribute(gift.attributes, TL_stars.starGiftAttributePattern.class));
+                addAttributeRow(tableView, findAttribute(gift.attributes, TLGen_StarGiftAttribute_starGiftAttributeModel.class));
+                addAttributeRow(tableView, findAttribute(gift.attributes, TLGen_StarGiftAttribute_starGiftAttributeBackdrop.class));
+                addAttributeRow(tableView, findAttribute(gift.attributes, TLGen_StarGiftAttribute_starGiftAttributePattern.class));
                 if (!TextUtils.isEmpty(gift.slug) && (gift.flags & 256) != 0) {
                     final String roundedValue = BillingController.getInstance().formatCurrency(gift.value_amount, gift.value_currency, BillingController.getInstance().getCurrencyExp(gift.value_currency), true);
                     tableView.addRow(getString(R.string.GiftValue2), "~" + roundedValue);
@@ -10203,12 +10201,12 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         final AlertDialog progressDialog = new AlertDialog(ApplicationLoader.applicationContext, AlertDialog.ALERT_TYPE_SPINNER);
         progressDialog.showDelayed(500);
 
-        final TL_stars.getUniqueStarGiftValueInfo req = new TL_stars.getUniqueStarGiftValueInfo();
+        final TLMethod_payments_getUniqueStarGiftValueInfo req = new TLMethod_payments_getUniqueStarGiftValueInfo();
         req.slug = slug;
         ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
             progressDialog.dismiss();
-            if (res instanceof TL_stars.UniqueStarGiftValueInfo) {
-                final TL_stars.UniqueStarGiftValueInfo info = (TL_stars.UniqueStarGiftValueInfo) res;
+            if (res instanceof TLGen_payments_UniqueStarGiftValueInfo) {
+                final TLGen_payments_UniqueStarGiftValueInfo info = (TLGen_payments_UniqueStarGiftValueInfo) res;
 
                 final BottomSheet.Builder b = new BottomSheet.Builder(getContext(), false, resourcesProvider);
 
@@ -10370,13 +10368,13 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
 
     private final static class UpgradePricesSheet extends BottomSheetLayouted {
 
-        private ArrayList<TL_stars.StarGiftUpgradePrice> prices;
+        private ArrayList<TLGen_StarGiftUpgradePrice> prices;
         private LimitPreviewView limitPreviewView;
 
         public UpgradePricesSheet(
             Context context,
             long currentPrice,
-            ArrayList<TL_stars.StarGiftUpgradePrice> prices,
+            ArrayList<TLGen_StarGiftUpgradePrice> prices,
             Theme.ResourcesProvider resourcesProvider
         ) {
             super(context, resourcesProvider);
@@ -10404,7 +10402,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
             final TableView tableView = new TableView(context, resourcesProvider);
             boolean hadRecentPrices = false;
             for (int i = 0; i < prices.size(); ++i) {
-                final TL_stars.StarGiftUpgradePrice price = prices.get(i);
+                final TLGen_StarGiftUpgradePrice price = prices.get(i);
                 if (now > price.date && (i + 1 >= prices.size() || now > prices.get(i + 1).date)) continue;
                 hadRecentPrices = true;
                 final Date date = new Date(price.date * 1000L);
@@ -10414,7 +10412,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
                 );
             }
             if (!hadRecentPrices) {
-                for (final TL_stars.StarGiftUpgradePrice price : prices) {
+                for (final TLGen_StarGiftUpgradePrice price : prices) {
                     final Date date = new Date(price.date * 1000L);
                     tableView.addRow(
                             LocaleController.getInstance().getFormatterDay().format(date) + ", " + LocaleController.getInstance().getFormatterDayMonth().format(date),
@@ -10436,8 +10434,8 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
 
         public void setCurrentPrice(long price) {
             if (prices == null || prices.isEmpty()) return;
-            final TL_stars.StarGiftUpgradePrice fromPrice = prices.get(0);
-            final TL_stars.StarGiftUpgradePrice toPrice = prices.get(prices.size() - 1);
+            final TLGen_StarGiftUpgradePrice fromPrice = prices.get(0);
+            final TLGen_StarGiftUpgradePrice toPrice = prices.get(prices.size() - 1);
             limitPreviewView.setStarsUpgradePrice(fromPrice, price, toPrice);
         }
     }
@@ -10552,8 +10550,8 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
             final int currentAccount = messageObject.currentAccount;
             final long selfId = UserConfig.getInstance(currentAccount).getClientUserId();
 
-            if (messageObject.messageOwner.action instanceof TLRPC.TL_messageActionStarGift) {
-                final TLRPC.TL_messageActionStarGift action = (TLRPC.TL_messageActionStarGift) messageObject.messageOwner.action;
+            if (messageObject.messageOwner.action instanceof TLGen_MessageAction_messageActionStarGift) {
+                final TLGen_MessageAction_messageActionStarGift action = (TLGen_MessageAction_messageActionStarGift) messageObject.messageOwner.action;
 
 //                if (action.prepaid_upgrade) {
 //                     TODO
@@ -10578,8 +10576,8 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
 //                }
 //                setVisibility(View.VISIBLE);
 
-            } else if (messageObject.messageOwner.action instanceof TLRPC.TL_messageActionStarGiftUnique) {
-                final TLRPC.TL_messageActionStarGiftUnique action = (TLRPC.TL_messageActionStarGiftUnique) messageObject.messageOwner.action;
+            } else if (messageObject.messageOwner.action instanceof TLGen_MessageAction_messageActionStarGiftUnique) {
+                final TLGen_MessageAction_messageActionStarGiftUnique action = (TLGen_MessageAction_messageActionStarGiftUnique) messageObject.messageOwner.action;
 
                 if (action.from_id == null) {
                     setVisibility(View.GONE);
@@ -10615,7 +10613,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
             }
         }
 
-        public void set(int currentAccount, TL_stars.SavedStarGift gift) {
+        public void set(int currentAccount, TLGen_SavedStarGift gift) {
             if (gift == null || gift.from_id == null || !(gift.gift instanceof TL_stars.TL_starGiftUnique)) {
                 setVisibility(View.GONE);
                 return;
@@ -11064,7 +11062,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         private long giftId;
         private TLRPC.Document document;
         private String collectionTitle;
-        private ArrayList<TL_stars.StarGiftAttribute> previewAttributes;
+        private ArrayList<TLGen_StarGiftAttribute> previewAttributes;
         public void setup() {
             setup(currentAccount, giftId, document, collectionTitle);
         }
@@ -11113,15 +11111,15 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
                     .setDuration(420)
                     .start();
 
-                final ArrayList<TL_stars.starGiftAttributeModel> models = new ArrayList<>();
+                final ArrayList<TLGen_StarGiftAttribute_starGiftAttributeModel> models = new ArrayList<>();
                 for (int i = 0; i < attrs.size(); ++i) {
-                    if (attrs.get(i) instanceof TL_stars.starGiftAttributeModel && !(attrs.get(i).rarity instanceof TL_stars.TL_starGiftAttributeRarity)) {
-                        models.add((TL_stars.starGiftAttributeModel) attrs.get(i));
+                    if (attrs.get(i) instanceof TLGen_StarGiftAttribute_starGiftAttributeModel && !(attrs.get(i).rarity instanceof TLGen_StarGiftAttributeRarity_starGiftAttributeRarity)) {
+                        models.add((TLGen_StarGiftAttribute_starGiftAttributeModel) attrs.get(i));
                         if (models.size() >= 3) break;
                     }
                 }
                 final SpannableStringBuilder ssb = new SpannableStringBuilder();
-                for (TL_stars.starGiftAttributeModel model : models) {
+                for (TLGen_StarGiftAttribute_starGiftAttributeModel model : models) {
                     ssb.append("x");
                     ssb.setSpan(new AnimatedEmojiSpan(model.document, variantsButton.getPaint().getFontMetricsInt()), ssb.length() - 1, ssb.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
                     ssb.append(" ");
@@ -11548,8 +11546,8 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
                 if (gifts[j] != null && gifts[j].getGift() != null) {
                     giftsCount++;
                     final TL_stars.StarGift gift = gifts[j].getGift();
-                    final TL_stars.starGiftAttributePattern pattern = findAttribute(gift.attributes, TL_stars.starGiftAttributePattern.class);
-                    final TL_stars.starGiftAttributeBackdrop backdrop = findAttribute(gift.attributes, TL_stars.starGiftAttributeBackdrop.class);
+                    final TLGen_StarGiftAttribute_starGiftAttributePattern pattern = findAttribute(gift.attributes, TLGen_StarGiftAttribute_starGiftAttributePattern.class);
+                    final TLGen_StarGiftAttribute_starGiftAttributeBackdrop backdrop = findAttribute(gift.attributes, TLGen_StarGiftAttribute_starGiftAttributeBackdrop.class);
                     backdropFreq.put(backdrop.backdrop_id, backdropFreq.getOrDefault(backdrop.backdrop_id, 0) + 1);
                     patternFreq.put(pattern.document.id, patternFreq.getOrDefault(pattern.document.id, 0) + 1);
                 }
@@ -11570,11 +11568,11 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
                 for (Map.Entry<Integer, Integer> entry : list) {
                     final int backdrop_id = entry.getKey();
                     final int freq = entry.getValue();
-                    TL_stars.starGiftAttributeBackdrop backdrop = null;
+                    TLGen_StarGiftAttribute_starGiftAttributeBackdrop backdrop = null;
                     for (int j = 0; j < gifts.length; ++j) {
                         if (gifts[j] != null && gifts[j].getGift() != null) {
                             final TL_stars.StarGift gift = gifts[j].getGift();
-                            final TL_stars.starGiftAttributeBackdrop b = findAttribute(gift.attributes, TL_stars.starGiftAttributeBackdrop.class);
+                            final TLGen_StarGiftAttribute_starGiftAttributeBackdrop b = findAttribute(gift.attributes, TLGen_StarGiftAttribute_starGiftAttributeBackdrop.class);
                             if (b.backdrop_id == backdrop_id) {
                                 backdrop = b;
                                 break;
@@ -11610,11 +11608,11 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
                 for (Map.Entry<Long, Integer> entry : list) {
                     final long pattern_id = entry.getKey();
                     final int freq = entry.getValue();
-                    TL_stars.starGiftAttributePattern pattern = null;
+                    TLGen_StarGiftAttribute_starGiftAttributePattern pattern = null;
                     for (int j = 0; j < gifts.length; ++j) {
                         if (gifts[j] != null && gifts[j].getGift() != null) {
                             final TL_stars.StarGift gift = gifts[j].getGift();
-                            final TL_stars.starGiftAttributePattern p = findAttribute(gift.attributes, TL_stars.starGiftAttributePattern.class);
+                            final TLGen_StarGiftAttribute_starGiftAttributePattern p = findAttribute(gift.attributes, TLGen_StarGiftAttribute_starGiftAttributePattern.class);
                             if (p != null && p.document.id == pattern_id) {
                                 pattern = p;
                                 break;
@@ -11738,8 +11736,8 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
             }
 
             public TL_stars.StarGift gift;
-            public TL_stars.SavedStarGift savedGift;
-            public TL_stars.SavedStarGift getSavedGift() {
+            public TLGen_SavedStarGift savedGift;
+            public TLGen_SavedStarGift getSavedGift() {
                 return savedGift;
             }
             public TL_stars.StarGift getGift() {
@@ -11756,13 +11754,13 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
                 closeIcon.setImageResource((isReplaceIcon = replaceIcon) ? R.drawable.mini_replace2 : R.drawable.msg_close);
             }
 
-            public void setGift(TL_stars.SavedStarGift gift, boolean animated) {
+            public void setGift(TLGen_SavedStarGift gift, boolean animated) {
                 this.savedGift = gift;
                 if (gift != null) {
                     final TL_stars.TL_starGiftUnique starGiftUnique = (TL_stars.TL_starGiftUnique) gift.gift;
-                    final TL_stars.starGiftAttributeBackdrop backdrop = findAttribute(starGiftUnique.attributes, TL_stars.starGiftAttributeBackdrop.class);
-                    final TL_stars.starGiftAttributePattern pattern = findAttribute(starGiftUnique.attributes, TL_stars.starGiftAttributePattern.class);
-                    final TL_stars.starGiftAttributeModel model = findAttribute(starGiftUnique.attributes, TL_stars.starGiftAttributeModel.class);
+                    final TLGen_StarGiftAttribute_starGiftAttributeBackdrop backdrop = findAttribute(starGiftUnique.attributes, TLGen_StarGiftAttribute_starGiftAttributeBackdrop.class);
+                    final TLGen_StarGiftAttribute_starGiftAttributePattern pattern = findAttribute(starGiftUnique.attributes, TLGen_StarGiftAttribute_starGiftAttributePattern.class);
+                    final TLGen_StarGiftAttribute_starGiftAttributeModel model = findAttribute(starGiftUnique.attributes, TLGen_StarGiftAttribute_starGiftAttributeModel.class);
                     giftBackground.setBackdrop(backdrop);
                     giftBackground.setPattern(pattern);
                     setGiftImage(giftImage.getImageReceiver(), model.document, 52);
@@ -11778,9 +11776,9 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
             public void setGift(TL_stars.StarGift gift, boolean animated) {
                 this.gift = gift;
                 if (gift != null) {
-                    final TL_stars.starGiftAttributeBackdrop backdrop = findAttribute(gift.attributes, TL_stars.starGiftAttributeBackdrop.class);
-                    final TL_stars.starGiftAttributePattern pattern = findAttribute(gift.attributes, TL_stars.starGiftAttributePattern.class);
-                    final TL_stars.starGiftAttributeModel model = findAttribute(gift.attributes, TL_stars.starGiftAttributeModel.class);
+                    final TLGen_StarGiftAttribute_starGiftAttributeBackdrop backdrop = findAttribute(gift.attributes, TLGen_StarGiftAttribute_starGiftAttributeBackdrop.class);
+                    final TLGen_StarGiftAttribute_starGiftAttributePattern pattern = findAttribute(gift.attributes, TLGen_StarGiftAttribute_starGiftAttributePattern.class);
+                    final TLGen_StarGiftAttribute_starGiftAttributeModel model = findAttribute(gift.attributes, TLGen_StarGiftAttribute_starGiftAttributeModel.class);
                     giftBackground.setBackdrop(backdrop);
                     giftBackground.setPattern(pattern);
                     setGiftImage(giftImage.getImageReceiver(), model.document, 52);
@@ -12710,8 +12708,8 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
             private final ProgressView progressView;
             private final AnimatedTextView textView;
 
-            public TL_stars.starGiftAttributeBackdrop backdrop;
-            public TL_stars.starGiftAttributePattern pattern;
+            public TLGen_StarGiftAttribute_starGiftAttributeBackdrop backdrop;
+            public TLGen_StarGiftAttribute_starGiftAttributePattern pattern;
             public float progress;
 
             public AttributeView(Context context) {
@@ -12738,7 +12736,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
                 ScaleStateListAnimator.apply(this);
             }
 
-            public void setBackdrop(TL_stars.starGiftAttributeBackdrop backdrop) {
+            public void setBackdrop(TLGen_StarGiftAttribute_starGiftAttributeBackdrop backdrop) {
                 this.backdrop = backdrop;
                 this.pattern = null;
 
@@ -12764,7 +12762,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
                 }
             }
 
-            public void setIcon(TL_stars.starGiftAttributePattern pattern) {
+            public void setIcon(TLGen_StarGiftAttribute_starGiftAttributePattern pattern) {
                 this.backdrop = null;
                 this.pattern = pattern;
 
@@ -12998,8 +12996,8 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
 
 
         public /* synthetic */ void opex_lambda$refreshWalletCollectibleGift$167(TLObject tLObject, TL_wallet.nftItem nftitem, String str) {
-        if (tLObject instanceof TL_stars.TL_payments_uniqueStarGift) {
-            TL_stars.TL_payments_uniqueStarGift tL_payments_uniqueStarGift = (TL_stars.TL_payments_uniqueStarGift) tLObject;
+        if (tLObject instanceof TLGen_payments_UniqueStarGift) {
+            TLGen_payments_UniqueStarGift tL_payments_uniqueStarGift = (TLGen_payments_UniqueStarGift) tLObject;
             if ((tL_payments_uniqueStarGift.gift instanceof TL_stars.TL_starGiftUnique) && !isDismissed() && this.walletCollectible == nftitem && TextUtils.equals(this.slug, str)) {
                 MessagesController.getInstance(this.currentAccount).putUsers(tL_payments_uniqueStarGift.users, false);
                 MessagesController.getInstance(this.currentAccount).putChats(tL_payments_uniqueStarGift.chats, false);
@@ -13016,20 +13014,20 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
     }
 
 
-        public /* synthetic */ void opex_lambda$doUpgrade$141(TLRPC.TL_error tL_error, TLObject tLObject, TL_stars.InputSavedStarGift inputSavedStarGift) {
-        if (tL_error != null || !(tLObject instanceof TLRPC.Updates)) {
+        public /* synthetic */ void opex_lambda$doUpgrade$141(TLRPC.TL_error tL_error, TLObject tLObject, TLGen_InputSavedStarGift inputSavedStarGift) {
+        if (tL_error != null || !(tLObject instanceof TLGen_Updates)) {
             getBulletinFactory().showForError(tL_error);
             return;
         }
         this.upgradedOnce = true;
         this.upgrade_form = null;
-        TLRPC.Updates updates = (TLRPC.Updates) tLObject;
+        TLGen_Updates updates = (TLGen_Updates) tLObject;
         applyNewGiftFromUpdates(inputSavedStarGift, updates, new ez5(this, (byte) 13));
         Utilities.stageQueue.postRunnable(new dl5(this, updates, (byte) 23));
     }
 
 
-        public /* synthetic */ void opex_lambda$addAttributeRow$47(boolean[] zArr, TL_stars.StarGiftAttribute starGiftAttribute, ButtonSpan.TextViewButtons[] textViewButtonsArr) {
+        public /* synthetic */ void opex_lambda$addAttributeRow$47(boolean[] zArr, TLGen_StarGiftAttribute starGiftAttribute, ButtonSpan.TextViewButtons[] textViewButtonsArr) {
         if (zArr[0]) {
             return;
         }
@@ -13054,11 +13052,11 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
 
 
         public /* synthetic */ void opex_lambda$openTransfer$161(TLObject tLObject, Runnable runnable, TLRPC.TL_error tL_error) {
-        if (!(tLObject instanceof TLRPC.TL_messages_chatFull)) {
+        if (!(tLObject instanceof TLGen_messages_ChatFull)) {
             getBulletinFactory().makeForError(tL_error).ignoreDetach().show();
             return;
         }
-        TLRPC.TL_messages_chatFull tL_messages_chatFull = (TLRPC.TL_messages_chatFull) tLObject;
+        TLGen_messages_ChatFull tL_messages_chatFull = (TLGen_messages_ChatFull) tLObject;
         MessagesController.getInstance(this.currentAccount).putUsers(tL_messages_chatFull.users, false);
         MessagesController.getInstance(this.currentAccount).putChats(tL_messages_chatFull.chats, false);
         MessagesController.getInstance(this.currentAccount).putChatFull(tL_messages_chatFull.full_chat);
@@ -13072,17 +13070,17 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
 
         public /* synthetic */ void opex_lambda$repollMessage$108(TLObject tLObject, MessageObject messageObject) {
         TLRPC.Message message;
-        TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
+        TLGen_messages_Messages messages_messages = (TLGen_messages_Messages) tLObject;
         MessagesController.getInstance(this.currentAccount).putUsers(messages_messages.users, false);
         MessagesController.getInstance(this.currentAccount).putChats(messages_messages.chats, false);
         this.messageObjectRepolled = true;
         this.messageObjectRepolling = false;
         if (this.unsavedFromSavedStarGift != null && messageObject != null && (message = messageObject.messageOwner) != null) {
-            TLRPC.MessageAction messageAction = message.action;
-            if (messageAction instanceof TLRPC.TL_messageActionStarGift) {
-                ((TLRPC.TL_messageActionStarGift) messageAction).saved = !this.unsavedFromSavedStarGift.booleanValue();
-            } else if (messageAction instanceof TLRPC.TL_messageActionStarGiftUnique) {
-                ((TLRPC.TL_messageActionStarGiftUnique) messageAction).saved = !this.unsavedFromSavedStarGift.booleanValue();
+            TLGen_MessageAction messageAction = message.action;
+            if (messageAction instanceof TLGen_MessageAction_messageActionStarGift) {
+                ((TLGen_MessageAction_messageActionStarGift) messageAction).saved = !this.unsavedFromSavedStarGift.booleanValue();
+            } else if (messageAction instanceof TLGen_MessageAction_messageActionStarGiftUnique) {
+                ((TLGen_MessageAction_messageActionStarGiftUnique) messageAction).saved = !this.unsavedFromSavedStarGift.booleanValue();
             }
         }
         set(messageObject);
@@ -13265,10 +13263,10 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
     }
 
 
-    public /* synthetic */ void opex_lambda$show$130(TLRPC.TL_messageActionStarGift tL_messageActionStarGift, AlertDialog alertDialog, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$show$130(TLGen_MessageAction_messageActionStarGift tL_messageActionStarGift, AlertDialog alertDialog, TLObject tLObject, TLRPC.TL_error tL_error) {
         MessageObject messageObject;
-        if (tLObject instanceof TLRPC.messages_Messages) {
-            TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
+        if (tLObject instanceof TLGen_messages_Messages) {
+            TLGen_messages_Messages messages_messages = (TLGen_messages_Messages) tLObject;
             MessagesController.getInstance(this.currentAccount).putUsers(messages_messages.users, false);
             MessagesController.getInstance(this.currentAccount).putChats(messages_messages.chats, false);
             for (int i = 0; i < messages_messages.messages.size(); i++) {
@@ -13290,8 +13288,8 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
 
 
     public /* synthetic */ void opex_lambda$onResellPressed$35(Browser.Progress progress, TL_stars.TL_starGiftUnique tL_starGiftUnique, TLObject tLObject, TLRPC.TL_error tL_error) {
-        if (tLObject instanceof TLRPC.Updates) {
-            MessagesController.getInstance(this.currentAccount).opex_lambda$processUpdates$396((TLRPC.Updates) tLObject, false);
+        if (tLObject instanceof TLGen_Updates) {
+            MessagesController.getInstance(this.currentAccount).opex_lambda$processUpdates$396((TLGen_Updates) tLObject, false);
             AndroidUtilities.runOnUIThread(new fl5(this, progress, tL_starGiftUnique, (byte) 13));
         } else if (tL_error != null) {
             if (tL_error.text.startsWith("STARGIFT_RESELL_TOO_EARLY_")) {
@@ -13308,7 +13306,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
     }
 
 
-    public /* synthetic */ void opex_lambda$showDeleteDescriptionAlert$84(CharSequence charSequence, TL_stars.TL_starGiftUnique tL_starGiftUnique, TLRPC.TL_inputInvoiceStarGiftDropOriginalDetails tL_inputInvoiceStarGiftDropOriginalDetails, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$showDeleteDescriptionAlert$84(CharSequence charSequence, TL_stars.TL_starGiftUnique tL_starGiftUnique, TLGen_InputInvoice_inputInvoiceStarGiftDropOriginalDetails tL_inputInvoiceStarGiftDropOriginalDetails, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new dw(this, tLObject, charSequence, tL_starGiftUnique, tL_inputInvoiceStarGiftDropOriginalDetails, tL_error, (byte) 28));
     }
 
@@ -13374,7 +13372,7 @@ public static void L4(org.telegram.ui.StatisticActivity p0, long p1) {
     }
 
 
-    public /* synthetic */ void opex_lambda$doUpgrade$152(String str, TL_stars.InputSavedStarGift inputSavedStarGift, long j, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$doUpgrade$152(String str, TLGen_InputSavedStarGift inputSavedStarGift, long j, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new gg0((Object) this, (Object) tLObject, (Object) str, (TLObject) inputSavedStarGift, (Object) tL_error, j, (byte) 4));
     }
 
@@ -13392,7 +13390,7 @@ public static void L4(org.telegram.ui.StatisticActivity p0, long p1) {
     }
 
 
-    public /* synthetic */ void opex_lambda$openMoveToMyGiftsAlert$182(boolean[] zArr, TextView textView, TL_stars.starGiftDepositPayload[] stargiftdepositpayloadArr, Runnable[] runnableArr, long[] jArr, TL_stars.starGiftDepositPayload stargiftdepositpayload, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$openMoveToMyGiftsAlert$182(boolean[] zArr, TextView textView, TLGen_payments_StarGiftDepositPayload[] stargiftdepositpayloadArr, Runnable[] runnableArr, long[] jArr, TLGen_payments_StarGiftDepositPayload stargiftdepositpayload, TLRPC.TL_error tL_error) {
         if (zArr[0]) {
             return;
         }
@@ -13415,7 +13413,7 @@ public static void L4(org.telegram.ui.StatisticActivity p0, long p1) {
         }
         BaseFragment lastFragment = LaunchActivity.getSafeLastFragment();
         if (lastFragment != null) {
-            if (response instanceof TLRPC.Updates) {
+            if (response instanceof TLGen_Updates) {
                 if (dialogId >= 0 && fromDialogId >= 0) {
                     ChatActivity chat = ChatActivity.of(dialogId);
                     chat.whenFullyVisible(() -> BulletinFactory.of(chat)
@@ -13438,8 +13436,8 @@ public static void L4(org.telegram.ui.StatisticActivity p0, long p1) {
     }
 
     public /* synthetic */ void opex_lambda$doTransfer$208(Utilities.Callback callback, long j, long j2, TLObject tLObject, TLRPC.TL_error tL_error) {
-        if (tLObject instanceof TLRPC.Updates) {
-            MessagesController.getInstance(this.currentAccount).opex_lambda$processUpdates$396((TLRPC.Updates) tLObject, false);
+        if (tLObject instanceof TLGen_Updates) {
+            MessagesController.getInstance(this.currentAccount).opex_lambda$processUpdates$396((TLGen_Updates) tLObject, false);
         }
         AndroidUtilities.runOnUIThread(new ma2(j, j2, callback, tLObject, tL_error, this));
     }
@@ -13453,11 +13451,11 @@ public static void W4(org.telegram.ui.ActionBar.AlertDialog p0, int p1) {
     public static /* synthetic */ void opex_lambda$onResellPressed$37(AlertDialog alertDialog, int i) {
     }
 
-    public static void q2(org.telegram.ui.Stars.StarGiftSheet owner, org.telegram.ui.TwoStepVerificationActivity fragment, boolean toWallet, TLRPC.InputCheckPasswordSRP password) {
+    public static void q2(org.telegram.ui.Stars.StarGiftSheet owner, org.telegram.ui.TwoStepVerificationActivity fragment, boolean toWallet, TLGen_InputCheckPasswordSRP password) {
         owner.requestTmpPasswordAndTransfer(password, fragment, toWallet);
     }
 
-    private void opex_lambda$addAttributeRow$46(TL_stars.StarGift starGift, TL_stars.StarGiftAttribute attribute, ButtonSpan.TextViewButtons[] buttons, boolean[] loading, ArrayList<TL_stars.StarGiftAttribute> attributes) {
+    private void opex_lambda$addAttributeRow$46(TL_stars.StarGift starGift, TLGen_StarGiftAttribute attribute, ButtonSpan.TextViewButtons[] buttons, boolean[] loading, ArrayList<TLGen_StarGiftAttribute> attributes) {
         if (attributes != null) {
             new StarGiftPreviewSheet(getContext(), resourcesProvider, currentAccount, starGift.title, attributes, false).show();
         } else {
@@ -13503,16 +13501,16 @@ public static void W4(org.telegram.ui.ActionBar.AlertDialog p0, int p1) {
         return owner.opex_lambda$openSetAsTheme$19(gift, source, fragment, dids, message, param, notify, scheduleDate, scheduleRepeatPeriod, topicsFragment);
     }
 
-    public static void o2(StarGiftSheet owner, TL_stars.StarGift gift, TL_stars.StarGiftAttribute attribute, ButtonSpan.TextViewButtons[] buttons, boolean[] loading, ArrayList<TL_stars.StarGiftAttribute> attributes) {
+    public static void o2(StarGiftSheet owner, TL_stars.StarGift gift, TLGen_StarGiftAttribute attribute, ButtonSpan.TextViewButtons[] buttons, boolean[] loading, ArrayList<TLGen_StarGiftAttribute> attributes) {
         owner.opex_lambda$addAttributeRow$46(gift, attribute, buttons, loading, attributes);
     }
 
-    public static void i4(Utilities.Callback2<View, CharSequence> callback, ButtonSpan.TextViewButtons[] buttons, TL_stars.UniqueStarGiftValueInfo info, String collectionTitle) {
+    public static void i4(Utilities.Callback2<View, CharSequence> callback, ButtonSpan.TextViewButtons[] buttons, TLGen_payments_UniqueStarGiftValueInfo info, String collectionTitle) {
         callback.run(buttons[0], LocaleController.formatString(R.string.GiftValueMinPriceInfo,
                 BillingController.getInstance().formatCurrency(info.floor_price, info.currency), collectionTitle));
     }
 
-    public static void k4(Utilities.Callback2<View, CharSequence> callback, ButtonSpan.TextViewButtons[] buttons, TL_stars.UniqueStarGiftValueInfo info, String collectionTitle) {
+    public static void k4(Utilities.Callback2<View, CharSequence> callback, ButtonSpan.TextViewButtons[] buttons, TLGen_payments_UniqueStarGiftValueInfo info, String collectionTitle) {
         callback.run(buttons[0], LocaleController.formatString(R.string.GiftValueAveragePriceInfo,
                 BillingController.getInstance().formatCurrency(info.average_price, info.currency), collectionTitle));
     }
@@ -13521,11 +13519,11 @@ public static void W4(org.telegram.ui.ActionBar.AlertDialog p0, int p1) {
         getBulletinFactory().showForError(error);
     }
 
-    public void opex_lambda$toggleShow$124(boolean saved, TLRPC.Document document, boolean unsave, TL_stars.saveStarGift request, TLObject response, TLRPC.TL_error error) {
+    public void opex_lambda$toggleShow$124(boolean saved, TLRPC.Document document, boolean unsave, TLMethod_payments_saveStarGift request, TLObject response, TLRPC.TL_error error) {
         AndroidUtilities.runOnUIThread(() -> opex_lambda$toggleShow$123(response, saved, document, unsave, error, request));
     }
 
-    public static void t4(TLObject response, TLRPC.Document document, TLRPC.TL_error error, TL_stars.saveStarGift request, StarGiftSheet owner, boolean saved, boolean unsave) {
+    public static void t4(TLObject response, TLRPC.Document document, TLRPC.TL_error error, TLMethod_payments_saveStarGift request, StarGiftSheet owner, boolean saved, boolean unsave) {
         owner.opex_lambda$toggleShow$123(response, saved, document, unsave, error, request);
     }
 
@@ -13535,10 +13533,10 @@ public static void W4(org.telegram.ui.ActionBar.AlertDialog p0, int p1) {
         callback.run(fee);
     }
 
-    private void opex_lambda$toggleShow$123(TLObject response, boolean saved, TLRPC.Document document, boolean unsave, TLRPC.TL_error error, TL_stars.saveStarGift request) {
+    private void opex_lambda$toggleShow$123(TLObject response, boolean saved, TLRPC.Document document, boolean unsave, TLRPC.TL_error error, TLMethod_payments_saveStarGift request) {
         final BaseFragment lastFragment = LaunchActivity.getSafeLastFragment();
         if (lastFragment == null) return;
-        if (!(response instanceof TLRPC.TL_boolTrue)) {
+        if (!(TLGen_Bool.boolTrue.is(response))) {
             if (error == null) return;
             if (saved && savedStarGift != null) {
                 final StarsController.GiftsCollections collections = StarsController.getInstance(currentAccount).getProfileGiftCollectionsList(dialogId, false);
@@ -13568,13 +13566,13 @@ public static void W4(org.telegram.ui.ActionBar.AlertDialog p0, int p1) {
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void opex_lambda$repollMessage$109(int i, TLObject tLObject, TLRPC.TL_error tLRPC$TL_error) {
         MessageObject messageObject;
-        if (tLObject instanceof TLRPC.messages_Messages) {
-            TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
+        if (tLObject instanceof TLGen_messages_Messages) {
+            TLGen_messages_Messages messages_messages = (TLGen_messages_Messages) tLObject;
             for (int i2 = 0; i2 < messages_messages.messages.size(); i2++) {
                 TLRPC.Message message = (TLRPC.Message) messages_messages.messages.get(i2);
                 if (message != null && message.id == i) {
-                    TLRPC.MessageAction messageAction = message.action;
-                    if ((messageAction instanceof TLRPC.TL_messageActionStarGift) || (messageAction instanceof TLRPC.TL_messageActionStarGiftUnique)) {
+                    TLGen_MessageAction messageAction = message.action;
+                    if ((messageAction instanceof TLGen_MessageAction_messageActionStarGift) || (messageAction instanceof TLGen_MessageAction_messageActionStarGiftUnique)) {
                         messageObject = new MessageObject(((BottomSheet) this).currentAccount, message, false, false);
                         messageObject.setType();
                         break;
@@ -13595,13 +13593,13 @@ public static void W4(org.telegram.ui.ActionBar.AlertDialog p0, int p1) {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ void opex_lambda$toggleWear$24(TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus, long j, MessagesController messagesController, ChannelBoostsController.CanApplyBoost canApplyBoost) {
+    public /* synthetic */ void opex_lambda$toggleWear$24(TLGen_premium_BoostsStatus tL_premium_boostsStatus, long j, MessagesController messagesController, ChannelBoostsController.CanApplyBoost canApplyBoost) {
         this.button.setLoading(false);
         LimitReachedBottomSheet limitReachedBottomSheet = new LimitReachedBottomSheet(getDummyFragment(), getContext(), 26, ((BottomSheet) this).currentAccount, ((BottomSheet) this).resourcesProvider);
         limitReachedBottomSheet.setCanApplyBoost(canApplyBoost);
         limitReachedBottomSheet.setBoostsStats(tL_premium_boostsStatus, true);
         limitReachedBottomSheet.setDialogId(j);
-        TLRPC.Chat chat = messagesController.getChat(Long.valueOf(-j));
+        TLGen_Chat chat = messagesController.getChat(Long.valueOf(-j));
         if (chat != null) {
             limitReachedBottomSheet.showStatisticButtonInLink(new dl5(this, chat, (byte) 22));
         }

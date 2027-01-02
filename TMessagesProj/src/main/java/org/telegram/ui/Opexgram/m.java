@@ -14,10 +14,7 @@ import java.util.List;
 import org.telegram.messenger.BirthdayController;
 import org.telegram.messenger.browser.Browser;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_aicompose;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.ActionBar;
 import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.ActionBar.BaseFragment;
@@ -55,10 +52,10 @@ public final /* synthetic */ class m implements Runnable {
         Object obj2 = this.c;
         switch (b) {
             case 0:
-                AIEditorAlert.z0((AIEditorAlert) obj2, (TL_aicompose.TL_aiComposeTone) obj);
+                AIEditorAlert.z0((AIEditorAlert) obj2, (TLGen_AiComposeTone_aiComposeTone) obj);
                 break;
             case 1:
-                AIEditorAlert.AiStyleAlert.n0((AIEditorAlert.AiStyleAlert) obj2, (TL_aicompose.TL_aiComposeTone) obj);
+                AIEditorAlert.AiStyleAlert.n0((AIEditorAlert.AiStyleAlert) obj2, (TLGen_AiComposeTone_aiComposeTone) obj);
                 break;
             case 2:
                 ActionBar.g((ActionBar) obj2, (SectionsScrollView) obj);
@@ -73,10 +70,10 @@ public final /* synthetic */ class m implements Runnable {
                 ActionBarLayout.i((BaseFragment) obj2, (BaseFragment) obj);
                 break;
             case 6:
-                AffiliateProgramFragment.F((AffiliateProgramFragment) obj2, (TLRPC.UserFull) obj);
+                AffiliateProgramFragment.F((AffiliateProgramFragment) obj2, (TLGen_UserFull) obj);
                 break;
             case 7:
-                ArchivedStickersActivity.h((ArchivedStickersActivity) obj2, (TLRPC.TL_messages_archivedStickers) obj);
+                ArchivedStickersActivity.h((ArchivedStickersActivity) obj2, (TLGen_messages_ArchivedStickers) obj);
                 break;
             case 8:
                 ArticleViewer.q((ArticleViewer) obj2, (AnimatorSet) obj);
@@ -156,13 +153,13 @@ public final /* synthetic */ class m implements Runnable {
                 BlockingUpdateView.a((BlockingUpdateView) obj2, (TLObject) obj);
                 break;
             case 22:
-                BoostViaGiftsBottomSheet.q0((ChatActivity) obj2, (TL_stars.TL_starsGiveawayOption) obj);
+                BoostViaGiftsBottomSheet.q0((ChatActivity) obj2, (TLGen_StarsGiveawayOption) obj);
                 break;
             case 23:
-                BoostViaGiftsBottomSheet.E0((BoostViaGiftsBottomSheet) obj2, (TL_stories.PrepaidGiveaway) obj);
+                BoostViaGiftsBottomSheet.E0((BoostViaGiftsBottomSheet) obj2, (TLGen_PrepaidGiveaway) obj);
                 break;
             case Maneuver.TYPE_OFF_RAMP_NORMAL_RIGHT /* 24 */:
-                BoostsActivity.G((BoostsActivity) obj2, (TL_stories.TL_premium_boostsStatus) obj);
+                BoostsActivity.G((BoostsActivity) obj2, (TLGen_premium_BoostsStatus) obj);
                 break;
             case Maneuver.TYPE_FORK_LEFT /* 25 */:
                 BotPreviewsEditContainer.c((BotPreviewsEditContainer) obj2, (String) obj);

@@ -23,8 +23,7 @@ import org.telegram.messenger.MessagesStorage;
 import org.telegram.messenger.NotificationCenter;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.TLRPC.TL_factCheck;
-import org.telegram.tgnet.tl.TL_chatlists;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.Cells.FeedPromptCell;
 import org.telegram.ui.Components.EditCoverButton;
@@ -151,10 +150,10 @@ public final /* synthetic */ class uk1 implements Runnable {
                 }
                 break;
             case 10:
-                ((FactCheckController) this.b).opex_lambda$applyFactCheck$14((TLRPC.Updates) this.c);
+                ((FactCheckController) this.b).opex_lambda$applyFactCheck$14((TLGen_Updates) this.c);
                 break;
             case 11:
-                FactCheckController.opex_lambda$saveToDatabase$6((MessagesStorage) this.b, (TLRPC.TL_factCheck) this.c);
+                FactCheckController.opex_lambda$saveToDatabase$6((MessagesStorage) this.b, (TLGen_FactCheck) this.c);
                 break;
             case 12:
                 ((mt1) this.b).a((Intent) this.c);
@@ -181,7 +180,7 @@ public final /* synthetic */ class uk1 implements Runnable {
                 ((FilePathDatabase) this.b).opex_lambda$removeFiles$6((List) this.c);
                 break;
             case 20:
-                ((FileRefController) this.b).opex_lambda$onRequestComplete$48((TLRPC.User) this.c);
+                ((FileRefController) this.b).opex_lambda$onRequestComplete$48((TLGen_User) this.c);
                 break;
             case 21:
                 ((FileRefController) this.b).opex_lambda$onRequestComplete$51((TLRPC.TL_messages_stickerSet) this.c);
@@ -196,7 +195,7 @@ public final /* synthetic */ class uk1 implements Runnable {
                 FilterCreateActivity.E((FilterCreateActivity) this.b, (AlertDialog) this.c);
                 break;
             case Maneuver.TYPE_FORK_LEFT /* 25 */:
-                FilterCreateActivity.i((FilterCreateActivity) this.b, (TL_chatlists.TL_chatlists_exportedChatlistInvite) this.c);
+                FilterCreateActivity.i((FilterCreateActivity) this.b, (TLGen_chatlists_ExportedChatlistInvite) this.c);
                 break;
             case Maneuver.TYPE_FORK_RIGHT /* 26 */:
                 FilterGLThread.e((FilterGLThread) this.b, (StoryEntry.HDRInfo) this.c);
@@ -205,7 +204,7 @@ public final /* synthetic */ class uk1 implements Runnable {
                 FilterGLThread.k((FilterGLThread) this.b, (FilterShaders.FilterShadersDelegate) this.c);
                 break;
             case Maneuver.TYPE_MERGE_RIGHT /* 28 */:
-                FiltersSetupActivity.h((FiltersSetupActivity) this.b, (TLRPC.TL_messages_toggleDialogFilterTags) this.c);
+                FiltersSetupActivity.h((FiltersSetupActivity) this.b, (TLMethod_messages_toggleDialogFilterTags) this.c);
                 break;
             default:
                 throw new UnsupportedOperationException();

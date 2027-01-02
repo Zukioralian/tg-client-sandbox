@@ -6,7 +6,7 @@ import android.widget.HorizontalScrollView;
 import android.widget.LinearLayout;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.Components.LayoutHelper;
 
@@ -146,7 +146,7 @@ public final class yn4 extends th4 {
         LongSparseArray longSparseArray = uh4.a;
         this.y = cw0.o(color, 255);
         dn4 dn4Var = this.p;
-        TLRPC.User user = dn4Var.e;
+        TLGen_User user = dn4Var.e;
         if (user != null) {
             dn4Var.c.setInfo(dn4Var.a, user);
         }

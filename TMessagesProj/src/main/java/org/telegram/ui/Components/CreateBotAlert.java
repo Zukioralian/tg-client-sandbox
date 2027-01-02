@@ -38,6 +38,7 @@ import org.telegram.messenger.Utilities;
 import org.telegram.messenger.browser.Browser;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.BottomSheet;
@@ -657,8 +658,8 @@ public class CreateBotAlert {
             EditTextCell usernameEdit, Set<String> allowedSuffixes, String[] checkedUsername,
             org.telegram.ui.Opexgram.q31 checkUsername, EditTextCell nameEdit, int[] shake,
             org.telegram.ui.Opexgram.n4 cancelUsernameCheck, ButtonWithCounterView create,
-            boolean viaDeeplink, int currentAccount, TLRPC.User bot, boolean[] sent,
-            Utilities.Callback<TLRPC.User> onCreated, BottomSheet sheet,
+            boolean viaDeeplink, int currentAccount, TLGen_User bot, boolean[] sent,
+            Utilities.Callback<TLGen_User> onCreated, BottomSheet sheet,
             org.telegram.ui.Opexgram.v8 openPremium, Theme.ResourcesProvider resourcesProvider,
             TextInfoPrivacyCell usernameEditInfo, Context context) {
         if (dismissed[0] || creatingRequestId[0] >= 0) {
@@ -681,7 +682,7 @@ public class CreateBotAlert {
         create.setEnabled(false);
         nameEdit.editText.setEnabled(false);
         usernameEdit.editText.setEnabled(false);
-        final TL_bots.createBot request = new TL_bots.createBot();
+        final TLMethod_bots_createBot request = new TLMethod_bots_createBot();
         request.via_deeplink = viaDeeplink;
         request.username = checkedUsername[0];
         request.name = name;
@@ -699,7 +700,7 @@ public class CreateBotAlert {
                     if (newBot != null) {
                         sent[0] = true;
                         MessagesController.getInstance(currentAccount).putUser(newBot, false);
-                        final ArrayList<TLRPC.User> users = new ArrayList<>();
+                        final ArrayList<TLGen_User> users = new ArrayList<>();
                         users.add(newBot);
                         MessagesStorage.getInstance(currentAccount).putUsersAndChats(users, null, false, false);
                         if (onCreated != null) {
@@ -856,23 +857,23 @@ public static void p(int[] p0, java.lang.Runnable[] p1, int[] p2, int p3) {
         if (zArr[0] || i != iArr[0]) {
             return;
         }
-        TL_bots.checkUsername checkusername = new TL_bots.checkUsername();
+        TLMethod_bots_checkUsername checkusername = new TLMethod_bots_checkUsername();
         checkusername.username = str;
         iArr2[0] = ConnectionsManager.getInstance(i2).sendRequestTyped(checkusername, new p7(b), new Utilities.Callback2() { // from class: o31
             @Override // org.telegram.messenger.Utilities.Callback2
             public final void run(Object obj, Object obj2) {
-                CreateBotAlert.opex_lambda$show$5(zArr, i, iArr, iArr2, strArr, str, buttonWithCounterView, runnable, i2, set, runnable2, resourcesProvider, textInfoPrivacyCell, bottomSheet, (TLRPC.Bool) obj, (TLRPC.TL_error) obj2);
+                CreateBotAlert.opex_lambda$show$5(zArr, i, iArr, iArr2, strArr, str, buttonWithCounterView, runnable, i2, set, runnable2, resourcesProvider, textInfoPrivacyCell, bottomSheet, (TLEnumObject<TLGen_Bool>) obj, (TLRPC.TL_error) obj2);
             }
         });
     }
 
 
-    public static /* synthetic */ void opex_lambda$show$5(boolean[] zArr, int i, int[] iArr, int[] iArr2, String[] strArr, String str, ButtonWithCounterView buttonWithCounterView, Runnable runnable, int i2, Set set, Runnable runnable2, Theme.ResourcesProvider resourcesProvider, TextInfoPrivacyCell textInfoPrivacyCell, BottomSheet bottomSheet, TLRPC.Bool bool, TLRPC.TL_error tL_error) {
+    public static /* synthetic */ void opex_lambda$show$5(boolean[] zArr, int i, int[] iArr, int[] iArr2, String[] strArr, String str, ButtonWithCounterView buttonWithCounterView, Runnable runnable, int i2, Set set, Runnable runnable2, Theme.ResourcesProvider resourcesProvider, TextInfoPrivacyCell textInfoPrivacyCell, BottomSheet bottomSheet, TLEnumObject<TLGen_Bool> bool, TLRPC.TL_error tL_error) {
         if (zArr[0] || i != iArr[0]) {
             return;
         }
         iArr2[0] = -1;
-        if (bool instanceof TLRPC.TL_boolTrue) {
+        if (TLGen_Bool.boolTrue.is(bool)) {
             strArr[0] = str;
             buttonWithCounterView.setEnabled(true);
             runnable.run();
@@ -916,7 +917,7 @@ public static void n(org.telegram.ui.ActionBar.BottomSheet p0, int p1) {
     }
 
 
-public static void e(boolean[] p0, int[] p1, org.telegram.ui.Cells.EditTextCell p2, java.util.TreeSet p3, java.lang.String[] p4, org.telegram.ui.Opexgram.q31 p5, org.telegram.ui.Cells.EditTextCell p6, int[] p7, org.telegram.ui.Opexgram.n4 p8, org.telegram.ui.Stories.recorder.ButtonWithCounterView p9, boolean p10, int p11, org.telegram.tgnet.TLRPC.User p12, boolean[] p13, org.telegram.messenger.Utilities.Callback p14, org.telegram.ui.ActionBar.BottomSheet p15, org.telegram.ui.Opexgram.v8 p16, org.telegram.ui.ActionBar.Theme.ResourcesProvider p17, org.telegram.ui.Cells.TextInfoPrivacyCell p18, android.content.Context p19) {
+public static void e(boolean[] p0, int[] p1, org.telegram.ui.Cells.EditTextCell p2, java.util.TreeSet p3, java.lang.String[] p4, org.telegram.ui.Opexgram.q31 p5, org.telegram.ui.Cells.EditTextCell p6, int[] p7, org.telegram.ui.Opexgram.n4 p8, org.telegram.ui.Stories.recorder.ButtonWithCounterView p9, boolean p10, int p11, TLGen_User p12, boolean[] p13, org.telegram.messenger.Utilities.Callback p14, org.telegram.ui.ActionBar.BottomSheet p15, org.telegram.ui.Opexgram.v8 p16, org.telegram.ui.ActionBar.Theme.ResourcesProvider p17, org.telegram.ui.Cells.TextInfoPrivacyCell p18, android.content.Context p19) {
         org.telegram.ui.Components.CreateBotAlert.opex_lambda$show$11(p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15, p16, p17, p18, p19);
     }
 }

@@ -11,8 +11,7 @@ import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.Theme;
@@ -50,7 +49,7 @@ public final /* synthetic */ class w15 implements RequestDelegate {
         Object obj2 = this.b;
         switch (b) {
             case 0:
-                ((ProfileActivity) obj2).opex_lambda$processOnClickOrPress$77((TLRPC.TL_username) obj, tLObject, tL_error);
+                ((ProfileActivity) obj2).opex_lambda$processOnClickOrPress$77((TLGen_Username) obj, tLObject, tL_error);
                 break;
             case 1:
                 ((ProfileActivity) obj2).opex_lambda$createView$31((int[]) obj, tLObject, tL_error);
@@ -71,7 +70,7 @@ public final /* synthetic */ class w15 implements RequestDelegate {
                 ((RtmpStreamActivity) obj2).opex_lambda$getLink$21((String) obj, tLObject, tL_error);
                 break;
             case 7:
-                ((RtmpStreamActivity) obj2).opex_lambda$getLink$23((TLRPC.ChatFull) obj, tLObject, tL_error);
+                ((RtmpStreamActivity) obj2).opex_lambda$getLink$23((TLGen_ChatFull) obj, tLObject, tL_error);
                 break;
             case 8:
                 SavedMessagesController.q((ArrayList) obj, (SavedMessagesController) obj2, tLObject, tL_error);
@@ -80,7 +79,7 @@ public final /* synthetic */ class w15 implements RequestDelegate {
                 SendMessagesHelper.f((SendMessagesHelper) obj2, (Runnable) obj, tLObject, tL_error);
                 break;
             case 10:
-                ((SettingsActivity) obj2).opex_lambda$onClick$14((TLRPC.TL_attachMenuBot) obj, tLObject, tL_error);
+                ((SettingsActivity) obj2).opex_lambda$onClick$14((TLGen_AttachMenuBot_attachMenuBot) obj, tLObject, tL_error);
                 break;
             case 11:
                 ((SettingsActivity) obj2).opex_lambda$didUploadPhoto$19((String) obj, tLObject, tL_error);
@@ -95,7 +94,7 @@ public final /* synthetic */ class w15 implements RequestDelegate {
                 StarGiftSheet.p3((StarGiftSheet) obj2, (fl5) obj, tLObject, tL_error);
                 break;
             case 15:
-                StarGiftSheet.L3(tLObject, tL_error, (TL_stars.InputSavedStarGift) obj, (StarGiftSheet) obj2);
+                StarGiftSheet.L3(tLObject, tL_error, (TLGen_InputSavedStarGift) obj, (StarGiftSheet) obj2);
                 break;
             case 16:
                 StarsController.r((Utilities.Callback) obj, tLObject, tL_error, (StarsController) obj2);
@@ -113,7 +112,7 @@ public final /* synthetic */ class w15 implements RequestDelegate {
                 StickersAlert.F0((MediaDataController) obj, tLObject, tL_error, (StickersAlert) obj2);
                 break;
             case 21:
-                StickersAlert.B0(tLObject, tL_error, (TLRPC.TL_messages_getAttachedStickers) obj, (StickersAlert) obj2);
+                StickersAlert.B0(tLObject, tL_error, (TLMethod_messages_getAttachedStickers) obj, (StickersAlert) obj2);
                 break;
             case 22:
                 StoriesController.BotPreviewsList.v((StoriesController.BotPreviewsList) obj2, (Runnable) obj, tLObject, tL_error);
@@ -131,7 +130,7 @@ public final /* synthetic */ class w15 implements RequestDelegate {
                 ((ThemeSetUrlActivity) obj2).opex_lambda$checkUrl$7((String) obj, tLObject, tL_error);
                 break;
             case 27:
-                ((ThemeSetUrlActivity) obj2).opex_lambda$saveTheme$12((TL_account.updateTheme) obj, tLObject, tL_error);
+                ((ThemeSetUrlActivity) obj2).opex_lambda$saveTheme$12((TLMethod_account_updateTheme) obj, tLObject, tL_error);
                 break;
             case 28:
                 ((TimezonesController) obj2).opex_lambda$load$1((SharedPreferences) obj, tLObject, tL_error);

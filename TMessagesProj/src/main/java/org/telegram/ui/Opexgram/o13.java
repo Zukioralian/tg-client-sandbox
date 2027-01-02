@@ -22,10 +22,8 @@ import org.telegram.messenger.support.LongSparseIntArray;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_stats;
 import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.Charts.data.ChartData;
@@ -51,7 +49,7 @@ public final /* synthetic */ class o13 implements Runnable {
     public final /* synthetic */ Object e;
     public final /* synthetic */ Object f;
 
-    public /* synthetic */ o13(om4 om4Var, String str, TLObject tLObject, TLRPC.TL_error tL_error, TLRPC.TL_inputInvoiceStarGift tL_inputInvoiceStarGift) {
+    public /* synthetic */ o13(om4 om4Var, String str, TLObject tLObject, TLRPC.TL_error tL_error, TLGen_InputInvoice_inputInvoiceStarGift tL_inputInvoiceStarGift) {
         this.a = (byte) 18;
         this.e = om4Var;
         this.c = str;
@@ -75,22 +73,22 @@ public final /* synthetic */ class o13 implements Runnable {
         int i2 = 0;
         switch (this.a) {
             case 0:
-                ((LoginActivity.LoginActivityEmailCodeView) this.e).opex_lambda$new$9((TLObject) this.b, (Bundle) this.c, (TLRPC.TL_error) this.d, (TLRPC.TL_auth_resendCode) this.f);
+                ((LoginActivity.LoginActivityEmailCodeView) this.e).opex_lambda$new$9((TLObject) this.b, (Bundle) this.c, (TLRPC.TL_error) this.d, (TLMethod_auth_resendCode) this.f);
                 break;
             case 1:
-                ((LoginActivity.LoginActivitySetupEmail) this.e).opex_lambda$onNextPressed$7((TLObject) this.b, (Bundle) this.c, (TLRPC.TL_error) this.d, (TL_account.sendVerifyEmailCode) this.f);
+                ((LoginActivity.LoginActivitySetupEmail) this.e).opex_lambda$onNextPressed$7((TLObject) this.b, (Bundle) this.c, (TLRPC.TL_error) this.d, (TLMethod_account_sendVerifyEmailCode) this.f);
                 break;
             case 2:
-                ((LoginActivity.LoginActivitySetupEmail) this.e).opex_lambda$onNextPressed$5((TLObject) this.b, (Bundle) this.c, (TLRPC.TL_error) this.d, (TL_account.verifyEmail) this.f);
+                ((LoginActivity.LoginActivitySetupEmail) this.e).opex_lambda$onNextPressed$5((TLObject) this.b, (Bundle) this.c, (TLRPC.TL_error) this.d, (TLMethod_account_verifyEmail) this.f);
                 break;
             case 3:
-                ((LoginActivity.LoginPayView) this.e).opex_lambda$setParams$10((TLObject) this.b, (TLRPC.TL_inputInvoicePremiumAuthCode) this.c, (TLRPC.TL_inputStorePaymentAuthCode) this.f, (TLRPC.TL_error) this.d);
+                ((LoginActivity.LoginPayView) this.e).opex_lambda$setParams$10((TLObject) this.b, (TLGen_InputInvoice_inputInvoicePremiumAuthCode) this.c, (TLGen_InputStorePaymentPurpose_inputStorePaymentAuthCode) this.f, (TLRPC.TL_error) this.d);
                 break;
             case 4:
                 MediaController.H((MediaController) this.e, (File) this.b, (TLRPC.TL_document) this.c, (byte[]) this.d, (MediaDataController.DraftVoice) this.f);
                 break;
             case 5:
-                ((MessageStatisticActivity) this.e).opex_lambda$loadStat$9((TLRPC.TL_error) this.d, (ChartData) this.b, (String) this.c, (TL_stats.TL_loadAsyncGraph) this.f);
+                ((MessageStatisticActivity) this.e).opex_lambda$loadStat$9((TLRPC.TL_error) this.d, (ChartData) this.b, (String) this.c, (TLMethod_stats_loadAsyncGraph) this.f);
                 break;
             case 6:
                 MessagesController.m8((MessagesController) this.e, (String) this.b, (String) this.c, (Theme.ThemeAccent) this.d, (Theme.ThemeInfo) this.f);
@@ -99,16 +97,16 @@ public final /* synthetic */ class o13 implements Runnable {
                 MessagesController.g6((Long) this.c, (MessagesController) this.e, (Utilities.Callback) this.f, (TLObject) this.b, (TLRPC.TL_error) this.d);
                 break;
             case 8:
-                MessagesController.l1((MessagesController) this.e, (TLRPC.TL_error) this.d, (BaseFragment) this.b, (TLRPC.TL_channels_updateUsername) this.c, (Runnable) this.f);
+                MessagesController.l1((MessagesController) this.e, (TLRPC.TL_error) this.d, (BaseFragment) this.b, (TLMethod_channels_updateUsername) this.c, (Runnable) this.f);
                 break;
             case 9:
-                MessagesController.F7((MessagesController) this.e, (TLRPC.User) this.b, (TLRPC.Chat) this.c, (MessagesController.ErrorDelegate) this.f, (TLRPC.TL_error) this.d);
+                MessagesController.F7((MessagesController) this.e, (TLGen_User) this.b, (TLGen_Chat) this.c, (MessagesController.ErrorDelegate) this.f, (TLRPC.TL_error) this.d);
                 break;
             case 10:
-                MessagesController.d3((MessagesController) this.e, (TLRPC.updates_Difference) this.b, (ArrayList) this.c, (m33) this.d, (m33) this.f);
+                MessagesController.d3((MessagesController) this.e, (TLGen_updates_Difference) this.b, (ArrayList) this.c, (m33) this.d, (m33) this.f);
                 break;
             case 11:
-                MessagesController.e1((MessagesController) this.e, (TLRPC.TL_messages_messageViews) this.b, (m33) this.c, (m33) this.d, (m33) this.f);
+                MessagesController.e1((MessagesController) this.e, (TLGen_messages_MessageViews) this.b, (m33) this.c, (m33) this.d, (m33) this.f);
                 break;
             case 12:
                 MessagesStorage.s0((Utilities.Callback4) this.e, (ArrayList) this.b, (ArrayList) this.c, (ArrayList) this.d, (ArrayList) this.f);
@@ -120,7 +118,7 @@ public final /* synthetic */ class o13 implements Runnable {
                 MessagesStorage.H3((MessagesStorage) this.e, (LongSparseIntArray) this.b, (LongSparseIntArray) this.c, (m33) this.d, (LongSparseIntArray) this.f);
                 break;
             case 15:
-                ((NewContactBottomSheet) this.e).opex_lambda$done$22((TLRPC.TL_contacts_importedContacts) this.b, (TLRPC.TL_inputPhoneContact) this.c, (TLRPC.TL_error) this.d, (TLRPC.TL_contacts_importContacts) this.f);
+                ((NewContactBottomSheet) this.e).opex_lambda$done$22((TLGen_contacts_ImportedContacts) this.b, (TLGen_InputContact) this.c, (TLRPC.TL_error) this.d, (TLMethod_contacts_importContacts) this.f);
                 break;
             case 16:
                 NotificationsController.C((NotificationsController) this.e, (ArrayList) this.b, (m33) this.c, (ArrayList) this.d, (Collection) this.f);
@@ -157,10 +155,10 @@ public final /* synthetic */ class o13 implements Runnable {
                 String str3 = (String) this.c;
                 TLObject tL_payments_paymentFormStarGift = (TLObject) this.b;
                 TLRPC.TL_error tL_error = (TLRPC.TL_error) this.d;
-                TLRPC.TL_inputInvoiceStarGift tL_inputInvoiceStarGift = (TLRPC.TL_inputInvoiceStarGift) this.f;
+                TLGen_InputInvoice_inputInvoiceStarGift tL_inputInvoiceStarGift = (TLGen_InputInvoice_inputInvoiceStarGift) this.f;
                 mm4 e = om4Var.e(str3);
                 if (e != null) {
-                    if (!(tL_payments_paymentFormStarGift instanceof TLRPC.TL_payments_paymentFormStarGift)) {
+                    if (!(tL_payments_paymentFormStarGift instanceof TLGen_payments_PaymentForm_paymentFormStarGift)) {
                         String a = "NO_PAYMENT_FORM";
                         if (tL_error != null && !TextUtils.isEmpty(tL_error.text)) {
                             a = tL_error.text;
@@ -168,14 +166,14 @@ public final /* synthetic */ class o13 implements Runnable {
                         om4Var.b(e, a, false);
                         break;
                     } else {
-                        TLRPC.TL_payments_paymentFormStarGift tL_payments_paymentFormStarGift2 = (TLRPC.TL_payments_paymentFormStarGift) tL_payments_paymentFormStarGift;
-                        ArrayList arrayList = ((TLRPC.PaymentForm) tL_payments_paymentFormStarGift2).invoice.prices;
+                        TLGen_payments_PaymentForm_paymentFormStarGift tL_payments_paymentFormStarGift2 = (TLGen_payments_PaymentForm_paymentFormStarGift) tL_payments_paymentFormStarGift;
+                        ArrayList arrayList = ((TLGen_payments_PaymentForm) tL_payments_paymentFormStarGift2).invoice.prices;
                         int size = arrayList.size();
                         long j = 0;
                         while (i2 < size) {
                             Object obj = arrayList.get(i2);
                             i2++;
-                            j += ((TLRPC.TL_labeledPrice) obj).amount;
+                            j += ((TLGen_LabeledPrice) obj).amount;
                         }
                         long j2 = e.f;
                         if (j2 > 0 && j > j2) {
@@ -183,8 +181,8 @@ public final /* synthetic */ class o13 implements Runnable {
                             om4Var.b(e, "PRICE_INCREASED", true);
                             break;
                         } else {
-                            long j3 = ((TLRPC.PaymentForm) tL_payments_paymentFormStarGift2).form_id;
-                            TL_stars.TL_payments_sendStarsForm tL_payments_sendStarsForm = new TL_stars.TL_payments_sendStarsForm();
+                            long j3 = ((TLGen_payments_PaymentForm) tL_payments_paymentFormStarGift2).form_id;
+                            TLMethod_payments_sendStarsForm tL_payments_sendStarsForm = new TLMethod_payments_sendStarsForm();
                             tL_payments_sendStarsForm.form_id = j3;
                             tL_payments_sendStarsForm.invoice = tL_inputInvoiceStarGift;
                             String str4 = e.a;
@@ -234,10 +232,10 @@ public final /* synthetic */ class o13 implements Runnable {
                 AndroidUtilities.runOnUIThread(new ar0((byte) 4, i, callback));
                 break;
             case 20:
-                ((PassportActivity.PhoneConfirmationView) this.e).opex_lambda$resendCode$2((TLRPC.TL_error) this.d, (Bundle) this.c, (TLObject) this.b, (TLRPC.TL_auth_resendCode) this.f);
+                ((PassportActivity.PhoneConfirmationView) this.e).opex_lambda$resendCode$2((TLRPC.TL_error) this.d, (Bundle) this.c, (TLObject) this.b, (TLMethod_auth_resendCode) this.f);
                 break;
             case 21:
-                ((PaymentFormActivity) this.e).opex_lambda$checkPassword$73((TLRPC.TL_error) this.d, (TLObject) this.b, (String) this.c, (TL_account.getPassword) this.f);
+                ((PaymentFormActivity) this.e).opex_lambda$checkPassword$73((TLRPC.TL_error) this.d, (TLObject) this.b, (String) this.c, (TLMethod_account_getPassword) this.f);
                 break;
             case 22:
                 PeerStoriesView.m0((PeerStoriesView) this.e, (Runnable) this.b, (TLRPC.TL_error) this.d, (TL_stories.StoryItem) this.c, (StoryPrivacyBottomSheet.StoryPrivacy) this.f);
@@ -246,19 +244,19 @@ public final /* synthetic */ class o13 implements Runnable {
                 PeerStoriesView.I0((DialogStoriesCell.StoryCell) this.e, (DialogStoriesCell) this.b, (Long) this.c, (StoryRecorder) this.d, (Runnable) this.f);
                 break;
             case 24:
-                ((PrivacyControlActivity) this.e).opex_lambda$applyCurrentPrivacySettings$16((TLRPC.TL_error) this.d, (boolean[]) this.b, (TLRPC.GlobalPrivacySettings) this.c, (TL_account.setGlobalPrivacySettings) this.f);
+                ((PrivacyControlActivity) this.e).opex_lambda$applyCurrentPrivacySettings$16((TLRPC.TL_error) this.d, (boolean[]) this.b, (TLGen_GlobalPrivacySettings) this.c, (TLMethod_account_setGlobalPrivacySettings) this.f);
                 break;
             case 25:
-                ((ProfileActivity) this.e).opex_lambda$onMemberClick$70((TLRPC.ChannelParticipant) this.b, (TLRPC.ChatParticipant) this.c, (TLRPC.User) this.d, (t15) this.f);
+                ((ProfileActivity) this.e).opex_lambda$onMemberClick$70((TLRPC.ChannelParticipant) this.b, (TLRPC.ChatParticipant) this.c, (TLGen_User) this.d, (t15) this.f);
                 break;
             case 26:
-                ((ProfileActivity) this.e).opex_lambda$processOnClickOrPress$78((TLObject) this.b, (String) this.c, (TLRPC.User) this.f, (TLRPC.TL_error) this.d);
+                ((ProfileActivity) this.e).opex_lambda$processOnClickOrPress$78((TLObject) this.b, (String) this.c, (TLGen_User) this.f, (TLRPC.TL_error) this.d);
                 break;
             case 27:
-                ((ProfileActivity) this.e).opex_lambda$processOnClickOrPress$74((TLObject) this.b, (TLRPC.TL_username) this.c, (ShareAlert) this.f, (TLRPC.TL_error) this.d);
+                ((ProfileActivity) this.e).opex_lambda$processOnClickOrPress$74((TLObject) this.b, (TLGen_Username) this.c, (ShareAlert) this.f, (TLRPC.TL_error) this.d);
                 break;
             case 28:
-                ((ProfileActivity) this.e).opex_lambda$editRow$153((TLObject) this.b, (TLRPC.UserFull) this.c, (TL_account.TL_birthday) this.f, (TLRPC.TL_error) this.d);
+                ((ProfileActivity) this.e).opex_lambda$editRow$153((TLObject) this.b, (TLGen_UserFull) this.c, (TLGen_Birthday) this.f, (TLRPC.TL_error) this.d);
                 break;
             default:
                 ((ProfileActivity.SearchAdapter) this.e).opex_lambda$search$153((String) this.b, (ArrayList) this.c, (ArrayList) this.d, (ArrayList) this.f);
@@ -266,7 +264,7 @@ public final /* synthetic */ class o13 implements Runnable {
         }
     }
 
-    public /* synthetic */ o13(Bundle bundle, TLObject tLObject, TLRPC.TL_auth_resendCode tL_auth_resendCode, TLRPC.TL_error tL_error, PassportActivity.PhoneConfirmationView phoneConfirmationView) {
+    public /* synthetic */ o13(Bundle bundle, TLObject tLObject, TLMethod_auth_resendCode tL_auth_resendCode, TLRPC.TL_error tL_error, PassportActivity.PhoneConfirmationView phoneConfirmationView) {
         this.a = (byte) 20;
         this.e = phoneConfirmationView;
         this.d = tL_error;

@@ -10,7 +10,7 @@ import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.Components.JoinCallAlert;
@@ -52,16 +52,16 @@ public final /* synthetic */ class d20 implements RequestDelegate {
                 JoinCallAlert.opex_lambda$checkFewUsers$1((AlertDialog) obj2, this.b, (AccountInstance) obj3, (MessagesStorage.BooleanCallback) obj, tLObject, tL_error);
                 break;
             case 3:
-                ((MessagesController) obj3).opex_lambda$addUsersToChannel$288((BaseFragment) obj2, (TLRPC.TL_channels_inviteToChannel) obj, this.b, tLObject, tL_error);
+                ((MessagesController) obj3).opex_lambda$addUsersToChannel$288((BaseFragment) obj2, (TLMethod_channels_inviteToChannel) obj, this.b, tLObject, tL_error);
                 break;
             case 4:
-                ((MessagesController) obj3).opex_lambda$getSavedReactionTags$510(this.b, (TLRPC.messages_SavedReactionTags) obj2, (TLRPC.TL_messages_getSavedReactionTags) obj, tLObject, tL_error);
+                ((MessagesController) obj3).opex_lambda$getSavedReactionTags$510(this.b, (TLGen_messages_SavedReactionTags) obj2, (TLMethod_messages_getSavedReactionTags) obj, tLObject, tL_error);
                 break;
             case 5:
-                ((MessagesController) obj3).opex_lambda$deleteSavedDialog$154(this.b, (int[]) obj2, (TLRPC.InputPeer) obj, tLObject, tL_error);
+                ((MessagesController) obj3).opex_lambda$deleteSavedDialog$154(this.b, (int[]) obj2, (TLGen_InputPeer) obj, tLObject, tL_error);
                 break;
             case 6:
-                ((StarGiftSheet) obj3).opex_lambda$doUpgrade$152((String) obj2, (TL_stars.InputSavedStarGift) obj, this.b, tLObject, tL_error);
+                ((StarGiftSheet) obj3).opex_lambda$doUpgrade$152((String) obj2, (TLGen_InputSavedStarGift) obj, this.b, tLObject, tL_error);
                 break;
             case 7:
                 StarsController.B0((StarsController) obj3, (MessageObject) obj2, this.b, (Runnable) obj, tLObject, tL_error);

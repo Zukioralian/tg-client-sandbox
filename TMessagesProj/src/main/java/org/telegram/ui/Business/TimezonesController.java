@@ -197,9 +197,9 @@ public static void b(org.telegram.ui.Business.TimezonesController p0, org.telegr
 
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void opex_lambda$load$0(TLObject tLObject, SharedPreferences sharedPreferences) {
-        if (tLObject instanceof TLRPC.TL_help_timezonesList) {
+        if (tLObject instanceof TLGen_help_TimezonesList_timezonesList) {
             this.timezones.clear();
-            this.timezones.addAll(((TLRPC.help_timezonesList) ((TLRPC.TL_help_timezonesList) tLObject)).timezones);
+            this.timezones.addAll(((TLGen_help_TimezonesList) ((TLGen_help_TimezonesList_timezonesList) tLObject)).timezones);
             SerializedData serializedData = new SerializedData(tLObject.getObjectSize());
             tLObject.serializeToStream(serializedData);
             sharedPreferences.edit().putString("timezones", Utilities.bytesToHex(serializedData.toByteArray())).apply();

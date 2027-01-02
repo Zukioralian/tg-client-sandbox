@@ -23,11 +23,7 @@ import org.telegram.messenger.browser.Browser;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.TLRPC.TL_chatAdminRights;
-import org.telegram.tgnet.TLRPC.TL_contact;
-import org.telegram.tgnet.TLRPC.TL_users_userFull;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tgnet.tl.TL_bots;
-import org.telegram.tgnet.tl.TL_feed;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.Business.OpeningHoursActivity;
@@ -73,13 +69,13 @@ public final /* synthetic */ class b04 implements Runnable {
                 NewContactBottomSheet.C0((NewContactBottomSheet) obj3, (TLObject) obj2, (Utilities.Callback) obj);
                 break;
             case 1:
-                NewsActivity.F((NewsActivity) obj3, (TLObject) obj2, (TL_feed.TL_feed_setInterestCategories) obj);
+                NewsActivity.F((NewsActivity) obj3, (TLObject) obj2, (TLMethod_feed_setInterestCategories) obj);
                 break;
             case 2:
                 NewsHiddenChannelsActivity.g((NewsHiddenChannelsActivity) obj3, (BaseFragment) obj2, (SpannableStringBuilder) obj);
                 break;
             case 3:
-                NewsLinks.P((NewsLinks) obj3, (ScrimOptions) obj2, (TLRPC.User) obj);
+                NewsLinks.P((NewsLinks) obj3, (ScrimOptions) obj2, (TLGen_User) obj);
                 break;
             case 4:
                 NewsLinks.U((NewsLinks) obj3, (ItemOptions) obj2, (String) obj);
@@ -91,7 +87,7 @@ public final /* synthetic */ class b04 implements Runnable {
                 NewsLinks.L((NewsLinks) obj3, (MessageObject) obj2, (CharacterStyle) obj);
                 break;
             case 7:
-                NewsLinks.C((NewsLinks) obj3, (TL_contact) obj2, (jb2) obj);
+                NewsLinks.C((NewsLinks) obj3, (TLGen_Contact) obj2, (jb2) obj);
                 break;
             case 8:
                 NotificationsSettingsActivity.e((NotificationsSettingsActivity) obj3, (ArrayList) obj2, (Runnable) obj);
@@ -157,7 +153,7 @@ public final /* synthetic */ class b04 implements Runnable {
                 TLObject tLObject = (TLObject) obj2;
                 TLRPC.TL_error tL_error = (TLRPC.TL_error) obj;
                 if (!pb4Var.c) {
-                    if (tLObject instanceof TL_users_userFull) {
+                    if (tLObject instanceof TLGen_users_UserFull) {
                         TL_chatAdminRights f = pb4.f(tLObject, pb4Var.a);
                         if (f == null) {
                             f = new TL_chatAdminRights();
@@ -216,8 +212,8 @@ public final /* synthetic */ class b04 implements Runnable {
                 TLObject tL_auth_authorization = (TLObject) obj2;
                 xx3 xx3Var = (xx3) obj3;
                 TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj;
-                if (tL_auth_authorization instanceof TLRPC.TL_auth_authorization) {
-                    xx3Var.i((TLRPC.TL_auth_authorization) tL_auth_authorization, null);
+                if (tL_auth_authorization instanceof TLGen_auth_Authorization_authorization) {
+                    xx3Var.i((TLGen_auth_Authorization_authorization) tL_auth_authorization, null);
                     break;
                 } else {
                     xx3Var.i(null, tL_error2);
@@ -227,8 +223,8 @@ public final /* synthetic */ class b04 implements Runnable {
                 bd4 bd4Var = (bd4) obj3;
                 TLObject tL_botMenuButton = (TLObject) obj2;
                 TLRPC.TL_error tL_error3 = (TLRPC.TL_error) obj;
-                if (tL_botMenuButton instanceof TL_bots.TL_botMenuButton) {
-                    TL_bots.TL_botMenuButton tL_botMenuButton2 = (TL_bots.TL_botMenuButton) tL_botMenuButton;
+                if (tL_botMenuButton instanceof TLGen_BotMenuButton_botMenuButton) {
+                    TLGen_BotMenuButton_botMenuButton tL_botMenuButton2 = (TLGen_BotMenuButton_botMenuButton) tL_botMenuButton;
                     bd4Var.b = true;
                     bd4Var.c = true;
                     String str5 = tL_botMenuButton2.text;
@@ -246,7 +242,7 @@ public final /* synthetic */ class b04 implements Runnable {
                         yc4Var.setText(bd4Var.d);
                         bd4Var.l.setText(bd4Var.e);
                     }
-                } else if (!(tL_botMenuButton instanceof TL_bots.TL_botMenuButtonCommands) && !(tL_botMenuButton instanceof TL_bots.TL_botMenuButtonDefault)) {
+                } else if (!(tL_botMenuButton instanceof TLGen_BotMenuButton_botMenuButtonCommands) && !(tL_botMenuButton instanceof TLGen_BotMenuButton_botMenuButtonDefault)) {
                     if (tL_error3 != null) {
                         BulletinFactory.of(bd4Var).showForError(tL_error3);
                         break;
@@ -269,16 +265,16 @@ public final /* synthetic */ class b04 implements Runnable {
                 PassportActivity.P((TLObject) obj2, (TLRPC.TL_error) obj, (PassportActivity) obj3);
                 break;
             case Maneuver.TYPE_FORK_LEFT /* 25 */:
-                PassportActivity.PhoneConfirmationView.d((PassportActivity.PhoneConfirmationView) obj3, (TLRPC.TL_error) obj2, (TL_account.verifyPhone) obj);
+                PassportActivity.PhoneConfirmationView.d((PassportActivity.PhoneConfirmationView) obj3, (TLRPC.TL_error) obj2, (TLMethod_account_verifyPhone) obj);
                 break;
             case Maneuver.TYPE_FORK_RIGHT /* 26 */:
-                PaymentFormActivity.q0((PaymentFormActivity) obj3, (TLRPC.TL_payments_validatedRequestedInfo) obj2, (Runnable) obj);
+                PaymentFormActivity.q0((PaymentFormActivity) obj3, (TLGen_payments_ValidatedRequestedInfo) obj2, (Runnable) obj);
                 break;
             case Maneuver.TYPE_MERGE_LEFT /* 27 */:
-                PaymentFormActivity.y0((PaymentFormActivity) obj3, (TL_account.Password) obj2, (byte[]) obj);
+                PaymentFormActivity.y0((PaymentFormActivity) obj3, (TLGen_account_Password) obj2, (byte[]) obj);
                 break;
             case Maneuver.TYPE_MERGE_RIGHT /* 28 */:
-                PaymentFormActivity.Y((PaymentFormActivity) obj3, (TLRPC.TL_error) obj2, (TLRPC.TL_payments_sendPaymentForm) obj);
+                PaymentFormActivity.Y((PaymentFormActivity) obj3, (TLRPC.TL_error) obj2, (TLMethod_payments_sendPaymentForm) obj);
                 break;
             default:
                 PhotoViewer.C2((PhotoViewer) obj3, (Bitmap) obj2, (lv4) obj);

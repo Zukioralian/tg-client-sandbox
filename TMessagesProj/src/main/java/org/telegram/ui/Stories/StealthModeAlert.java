@@ -24,7 +24,7 @@ import org.telegram.messenger.UserConfig;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.BottomSheet;
 import org.telegram.ui.ActionBar.SimpleTextView;
@@ -139,7 +139,7 @@ public class StealthModeAlert extends BottomSheet {
         button.overlayTextView.getDrawable().setSplitByWords(false);
         button.setIcon(R.raw.unlock_icon);
         ScaleStateListAnimator.apply(button);
-        TLRPC.User user = UserConfig.getInstance(currentAccount).getCurrentUser();
+        TLGen_User user = UserConfig.getInstance(currentAccount).getCurrentUser();
         if (!user.premium) {
             button.setIcon(R.raw.unlock_icon);
             button.setButton(LocaleController.getString(R.string.UnlockStealthMode), this::showStealthPremium);
@@ -168,12 +168,12 @@ public class StealthModeAlert extends BottomSheet {
                     return;
                 }
                 StoriesController storiesController = MessagesController.getInstance(currentAccount).getStoriesController();
-                TL_stories.TL_storiesStealthMode stealthMode = storiesController.getStealthMode();
+                TLGen_StoriesStealthMode stealthMode = storiesController.getStealthMode();
                 if (stealthMode == null || ConnectionsManager.getInstance(currentAccount).getCurrentTime() > stealthMode.cooldown_until_date) {
-                    TL_stories.TL_stories_activateStealthMode req = new TL_stories.TL_stories_activateStealthMode();
+                    TLMethod_stories_activateStealthMode req = new TLMethod_stories_activateStealthMode();
                     req.future = true;
                     req.past = true;
-                    stealthMode = new TL_stories.TL_storiesStealthMode();
+                    stealthMode = new TLGen_StoriesStealthMode();
                     stealthMode.flags |= 1 + 2;
                     stealthMode.cooldown_until_date = ConnectionsManager.getInstance(currentAccount).getCurrentTime() + (int) MessagesController.getInstance(currentAccount).config.stealthModeCooldown.getSeconds();
                     stealthMode.active_until_date = ConnectionsManager.getInstance(currentAccount).getCurrentTime() + (int) MessagesController.getInstance(currentAccount).config.stealthModeFuture.getSeconds();
@@ -242,7 +242,7 @@ public class StealthModeAlert extends BottomSheet {
 
     private void updateButton(boolean animated) {
         StoriesController storiesController = MessagesController.getInstance(currentAccount).getStoriesController();
-        TL_stories.TL_storiesStealthMode stealthMode = storiesController.getStealthMode();
+        TLGen_StoriesStealthMode stealthMode = storiesController.getStealthMode();
         if (stealthMode != null && ConnectionsManager.getInstance(currentAccount).getCurrentTime() < stealthMode.active_until_date) {
             stealthModeIsActive = true;
             button.setOverlayText(LocaleController.getString(R.string.StealthModeIsActive), true, animated);
@@ -304,7 +304,7 @@ public class StealthModeAlert extends BottomSheet {
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void opex_lambda$new$3(TLRPC.User user, int i, Theme.ResourcesProvider resourcesProvider, View view) {
+    public /* synthetic */ void opex_lambda$new$3(TLGen_User user, int i, Theme.ResourcesProvider resourcesProvider, View view) {
         if (!user.premium) {
             dismiss();
             BaseFragment lastFragment = LaunchActivity.getLastFragment();
@@ -324,7 +324,7 @@ public class StealthModeAlert extends BottomSheet {
             return;
         }
         StoriesController storiesController = MessagesController.getInstance(this.currentAccount).getStoriesController();
-        TL_stories.TL_storiesStealthMode stealthMode = storiesController.getStealthMode();
+        TLGen_StoriesStealthMode stealthMode = storiesController.getStealthMode();
         if (stealthMode != null && ConnectionsManager.getInstance(this.currentAccount).getCurrentTime() <= stealthMode.cooldown_until_date) {
             if (!this.stealthModeIsActive) {
                 BulletinFactory of = BulletinFactory.of(this.container, resourcesProvider);
@@ -342,10 +342,10 @@ public class StealthModeAlert extends BottomSheet {
             }
             return;
         }
-        TL_stories.TL_stories_activateStealthMode tL_stories_activateStealthMode = new TL_stories.TL_stories_activateStealthMode();
+        TLMethod_stories_activateStealthMode tL_stories_activateStealthMode = new TLMethod_stories_activateStealthMode();
         tL_stories_activateStealthMode.future = true;
         tL_stories_activateStealthMode.past = true;
-        TL_stories.TL_storiesStealthMode tL_storiesStealthMode = new TL_stories.TL_storiesStealthMode();
+        TLGen_StoriesStealthMode tL_storiesStealthMode = new TLGen_StoriesStealthMode();
         tL_storiesStealthMode.flags |= 3;
         tL_storiesStealthMode.cooldown_until_date = ConnectionsManager.getInstance(this.currentAccount).getCurrentTime() + ((int) MessagesController.getInstance(this.currentAccount).config.stealthModeCooldown.getSeconds());
         tL_storiesStealthMode.active_until_date = ConnectionsManager.getInstance(this.currentAccount).getCurrentTime() + ((int) MessagesController.getInstance(this.currentAccount).config.stealthModeFuture.getSeconds());

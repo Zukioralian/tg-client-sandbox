@@ -461,11 +461,11 @@ public class ChannelColorActivity extends BaseFragment implements NotificationCe
         return fragmentView = contentView;
     }
 
-    public static void k(ChannelColorActivity activity, TLRPC.ChatFull chatFull, View view, int position) {
+    public static void k(ChannelColorActivity activity, TLGen_ChatFull chatFull, View view, int position) {
         activity.onListItemClick(chatFull, view, position);
     }
 
-    private void onListItemClick(TLRPC.ChatFull chatFull, View view, int position) {
+    private void onListItemClick(TLGen_ChatFull chatFull, View view, int position) {
         if (view instanceof EmojiCell) {
             if (position == packStickerRow) {
                 if (chatFull == null) return;
@@ -2051,11 +2051,11 @@ public class ChannelColorActivity extends BaseFragment implements NotificationCe
         private final HashMap<String, Theme.ThemeInfo> loadingThemes = new HashMap<>();
         private final HashMap<Theme.ThemeInfo, String> loadingWallpapers = new HashMap<>();
         public void opex_lambda$parseTheme$3(TLObject tLObject, Theme.ThemeInfo themeInfo) {
-            if (!(tLObject instanceof TLRPC.TL_wallPaper)) {
+            if (!(tLObject instanceof TLGen_WallPaper_wallPaper)) {
                 themeInfo.badWallpaper = true;
                 return;
             }
-            TLRPC.WallPaper wallPaper = (TLRPC.WallPaper) tLObject;
+            TLGen_WallPaper wallPaper = (TLGen_WallPaper) tLObject;
             String attachFileName = FileLoader.getAttachFileName(wallPaper.document);
             if (this.loadingThemes.containsKey(attachFileName)) {
                 return;
@@ -2804,12 +2804,12 @@ public class ChannelColorActivity extends BaseFragment implements NotificationCe
 
 
 
-public static void x(org.telegram.ui.ChannelColorActivity p0, org.telegram.tgnet.TLRPC.Chat p1, org.telegram.tgnet.tl.TL_stories.TL_premium_boostsStatus p2) {
+public static void x(org.telegram.ui.ChannelColorActivity p0, TLGen_Chat p1, TLGen_premium_BoostsStatus p2) {
         p0.opex_lambda$new$0(p1, p2);
     }
 
 
-    public /* synthetic */ void opex_lambda$new$0(TLRPC.Chat chat, TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus) {
+    public /* synthetic */ void opex_lambda$new$0(TLGen_Chat chat, TLGen_premium_BoostsStatus tL_premium_boostsStatus) {
         this.boostsStatus = tL_premium_boostsStatus;
         if (tL_premium_boostsStatus != null) {
             int i = tL_premium_boostsStatus.level;
@@ -2827,7 +2827,7 @@ public static void x(org.telegram.ui.ChannelColorActivity p0, org.telegram.tgnet
     }
 
 
-        public /* synthetic */ void opex_lambda$showLimit$12(TLRPC.Chat chat) {
+        public /* synthetic */ void opex_lambda$showLimit$12(TLGen_Chat chat) {
         presentFragment(StatisticActivity.create(chat));
     }
 

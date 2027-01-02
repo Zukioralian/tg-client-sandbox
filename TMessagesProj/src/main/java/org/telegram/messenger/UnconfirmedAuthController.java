@@ -79,11 +79,11 @@ public class UnconfirmedAuthController {
         });
     }
 
-    public static void e(UnconfirmedAuthController owner, ArrayList<TLRPC.User> users, HashSet<Long> hashes, ArrayList<UnconfirmedAuth> result) {
+    public static void e(UnconfirmedAuthController owner, ArrayList<TLGen_User> users, HashSet<Long> hashes, ArrayList<UnconfirmedAuth> result) {
         owner.onAuthCacheLoaded(users, hashes, result);
     }
 
-    private void onAuthCacheLoaded(ArrayList<TLRPC.User> users, HashSet<Long> hashes, ArrayList<UnconfirmedAuth> result) {
+    private void onAuthCacheLoaded(ArrayList<TLGen_User> users, HashSet<Long> hashes, ArrayList<UnconfirmedAuth> result) {
         MessagesController.getInstance(currentAccount).putUsers(users, true);
 
         boolean wasEmpty = auths.isEmpty();

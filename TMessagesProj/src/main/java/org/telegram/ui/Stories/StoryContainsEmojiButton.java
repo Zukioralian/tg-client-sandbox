@@ -423,7 +423,7 @@ public static void b(org.telegram.ui.Stories.StoryContainsEmojiButton p0, org.te
 
     public /* synthetic */ void opex_lambda$load$1(TLObject tLObject, Object obj, ArrayList arrayList, boolean[] zArr, int i) {
         if (tLObject instanceof Vector) {
-            Vector<TLRPC.StickerSetCovered> vector = (Vector) tLObject;
+            Vector<TLGen_StickerSetCovered> vector = (Vector) tLObject;
             this.vector = vector;
             lastRequestParentObject = obj;
             lastResponse = vector;
@@ -432,7 +432,7 @@ public static void b(org.telegram.ui.Stories.StoryContainsEmojiButton p0, org.te
                 if (i2 >= vector.objects.size()) {
                     break;
                 }
-                TLRPC.StickerSetCovered stickerSetCovered = vector.objects.get(i2);
+                TLGen_StickerSetCovered stickerSetCovered = vector.objects.get(i2);
                 this.sets.add(stickerSetCovered);
                 TLRPC.StickerSet stickerSet = stickerSetCovered.set;
                 if (stickerSet != null) {
@@ -447,16 +447,16 @@ public static void b(org.telegram.ui.Stories.StoryContainsEmojiButton p0, org.te
                 i2++;
             }
             int size = arrayList != null ? arrayList.size() : 0;
-            ArrayList<TLRPC.StickerSetCovered> arrayList2 = this.sets;
+            ArrayList<TLGen_StickerSetCovered> arrayList2 = this.sets;
             int size2 = size + (arrayList2 == null ? 0 : arrayList2.size());
             if (this.inputSets != null && arrayList != null && !arrayList.isEmpty()) {
                 for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                    TLRPC.InputStickerSet inputStickerSet = (TLRPC.InputStickerSet) arrayList.get(i3);
+                    TLGen_InputStickerSet inputStickerSet = (TLGen_InputStickerSet) arrayList.get(i3);
                     long j = inputStickerSet.id;
                     int i4 = 0;
                     while (true) {
                         int size3 = this.inputSets.size();
-                        ArrayList<TLRPC.InputStickerSet> arrayList3 = this.inputSets;
+                        ArrayList<TLGen_InputStickerSet> arrayList3 = this.inputSets;
                         if (i4 >= size3) {
                             arrayList3.add(inputStickerSet);
                             break;
@@ -475,7 +475,7 @@ public static void b(org.telegram.ui.Stories.StoryContainsEmojiButton p0, org.te
             } else {
                 if (arrayList != null && arrayList.size() >= 1) {
                     zArr[0] = false;
-                    MediaDataController.getInstance(i).getStickerSet((TLRPC.InputStickerSet) arrayList.get(0), 0, false, stickerSet -> {
+                    MediaDataController.getInstance(i).getStickerSet((TLGen_InputStickerSet) arrayList.get(0), 0, false, stickerSet -> {
                         set(stickerSet);
                         animateLoad(false);
                     });

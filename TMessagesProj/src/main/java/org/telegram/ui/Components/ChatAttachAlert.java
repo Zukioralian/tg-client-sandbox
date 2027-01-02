@@ -9509,12 +9509,12 @@ public class ChatAttachAlert extends AttachSheetDialog implements NotificationCe
     }
 
 
-    public /* synthetic */ void opex_lambda$onLongClickBotButton$43(TLRPC.TL_attachMenuBot tL_attachMenuBot, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$onLongClickBotButton$43(TLGen_AttachMenuBot_attachMenuBot tL_attachMenuBot, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new tk0(this, tL_attachMenuBot, (byte) 0));
     }
 
 
-public static void I0(org.telegram.ui.Components.ChatAttachAlert p0, org.telegram.tgnet.TLRPC.TL_attachMenuBot p1, org.telegram.tgnet.TLRPC.User p2, org.telegram.ui.ActionBar.AlertDialog p3, int p4) {
+public static void I0(org.telegram.ui.Components.ChatAttachAlert p0, TLGen_AttachMenuBot_attachMenuBot p1, TLGen_User p2, org.telegram.ui.ActionBar.AlertDialog p3, int p4) {
         p0.opex_lambda$onLongClickBotButton$44(p1, p2, p3, p4);
     }
 
@@ -9534,12 +9534,12 @@ public static void I0(org.telegram.ui.Components.ChatAttachAlert p0, org.telegra
     }
 
 
-    public /* synthetic */ void opex_lambda$onLongClickBotButton$44(TLRPC.TL_attachMenuBot tL_attachMenuBot, TLRPC.User user, AlertDialog alertDialog, int i) {
+    public /* synthetic */ void opex_lambda$onLongClickBotButton$44(TLGen_AttachMenuBot_attachMenuBot tL_attachMenuBot, TLGen_User user, AlertDialog alertDialog, int i) {
         if (tL_attachMenuBot == null) {
             MediaDataController.getInstance(this.currentAccount).removeInline(user.id);
             return;
         }
-        TLRPC.TL_messages_toggleBotInAttachMenu tL_messages_toggleBotInAttachMenu = new TLRPC.TL_messages_toggleBotInAttachMenu();
+        TLMethod_messages_toggleBotInAttachMenu tL_messages_toggleBotInAttachMenu = new TLMethod_messages_toggleBotInAttachMenu();
         tL_messages_toggleBotInAttachMenu.bot = MessagesController.getInstance(this.currentAccount).getInputUser(user);
         tL_messages_toggleBotInAttachMenu.enabled = false;
         ConnectionsManager.getInstance(this.currentAccount).sendRequest(tL_messages_toggleBotInAttachMenu, new wd(this, tL_attachMenuBot, (byte) 15), 66);
@@ -9627,7 +9627,7 @@ public static void I0(org.telegram.ui.Components.ChatAttachAlert p0, org.telegra
                 if (this.gramLayout == null) {
                     BaseFragment baseFragment2 = this.baseFragment;
                     if (baseFragment2 instanceof ChatActivity) {
-                        TLRPC.User currentUser = ((ChatActivity) baseFragment2).getCurrentUser();
+                        TLGen_User currentUser = ((ChatActivity) baseFragment2).getCurrentUser();
                         if (isMoneyTabRecipient(currentUser)) {
                             AttachAlertLayout[] attachAlertLayoutArr = this.layouts;
                             ChatAttachAlertGramLayout chatAttachAlertGramLayout = new ChatAttachAlertGramLayout(this, getContext(), this.currentAccount, currentUser, resourcesProvider);
@@ -9806,7 +9806,7 @@ public static void I0(org.telegram.ui.Components.ChatAttachAlert p0, org.telegra
     }
 
     public /* synthetic */ void opex_lambda$new$9(AttachBotButton attachBotButton, Boolean bool) {
-        TLRPC.TL_messages_toggleBotInAttachMenu req = new TLRPC.TL_messages_toggleBotInAttachMenu();
+        TLMethod_messages_toggleBotInAttachMenu req = new TLMethod_messages_toggleBotInAttachMenu();
         req.bot = MessagesController.getInstance(currentAccount).getInputUser(attachBotButton.attachMenuBot.bot_id);
         req.enabled = true;
         req.write_allowed = true;
@@ -9918,7 +9918,7 @@ public static void P0(org.telegram.ui.Components.ChatAttachAlert p0, org.telegra
     }
 
 
-public static void J(org.telegram.ui.Components.ChatAttachAlert p0, org.telegram.tgnet.TLRPC.TL_attachMenuBot p1) {
+public static void J(org.telegram.ui.Components.ChatAttachAlert p0, TLGen_AttachMenuBot_attachMenuBot p1) {
         p0.opex_lambda$onLongClickBotButton$42(p1);
     }
 
@@ -9928,7 +9928,7 @@ public static void f0(org.telegram.ui.Components.ChatAttachAlert p0, org.telegra
     }
 
 
-    public /* synthetic */ void opex_lambda$onLongClickBotButton$42(TLRPC.TL_attachMenuBot tL_attachMenuBot) {
+    public /* synthetic */ void opex_lambda$onLongClickBotButton$42(TLGen_AttachMenuBot_attachMenuBot tL_attachMenuBot) {
         MediaDataController.getInstance(this.currentAccount).loadAttachMenuBots(false, true);
         if (this.currentAttachLayout == this.botAttachLayouts.get(tL_attachMenuBot.bot_id)) {
             showLayout(this.photoLayout);
@@ -10178,7 +10178,7 @@ public static void k1(org.telegram.ui.Components.ChatAttachAlert p0, boolean p1,
                     sendingMediaInfo.entities = ((MediaController.MediaEditState) searchImage).entities;
                     sendingMediaInfo.masks = ((MediaController.MediaEditState) searchImage).stickers;
                     sendingMediaInfo.ttl = ((MediaController.MediaEditState) searchImage).ttl;
-                    TLRPC.BotInlineResult botInlineResult = searchImage.inlineResult;
+                    TLGen_BotInlineResult botInlineResult = searchImage.inlineResult;
                     if (botInlineResult != null && searchImage.type == 1) {
                         sendingMediaInfo.inlineResult = botInlineResult;
                         sendingMediaInfo.params = searchImage.params;

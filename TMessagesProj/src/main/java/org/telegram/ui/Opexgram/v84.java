@@ -8,8 +8,7 @@ import android.view.View;
 import java.util.concurrent.atomic.AtomicBoolean;
 import org.telegram.messenger.PushListenerController;
 import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_fragment;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.BottomSheet;
@@ -130,10 +129,10 @@ public final /* synthetic */ class v84 implements View.OnClickListener {
                 PrivateVideoPreviewDialog.a((PrivateVideoPreviewDialog) obj2, (RLottieDrawable) obj, view);
                 break;
             case 16:
-                ((ProfileActivity) obj2).opex_lambda$processOnClickOrPress$73((TL_fragment.TL_collectibleInfo) obj, view);
+                ((ProfileActivity) obj2).opex_lambda$processOnClickOrPress$73((TLGen_fragment_CollectibleInfo) obj, view);
                 break;
             case 17:
-                ((ProfileActivity) obj2).opex_lambda$createView$38((TLRPC.Chat) obj, view);
+                ((ProfileActivity) obj2).opex_lambda$createView$38((TLGen_Chat) obj, view);
                 break;
             case 18:
                 ProximitySheet.b((ProximitySheet) obj2, (ProximitySheet.onRadiusPickerChange) obj, view);
@@ -148,7 +147,7 @@ public final /* synthetic */ class v84 implements View.OnClickListener {
                 QRCodeBottomSheet.l0((String) obj2, (Context) obj, view);
                 break;
             case 22:
-                ReassignBoostBottomSheet.l0((ReassignBoostBottomSheet) obj2, (TLRPC.Chat) obj, view);
+                ReassignBoostBottomSheet.l0((ReassignBoostBottomSheet) obj2, (TLGen_Chat) obj, view);
                 break;
             case 23:
                 ResaleGiftsFragment.i((ResaleGiftsFragment) obj2, (ResaleGiftsFragment.BalancePill) obj, view);

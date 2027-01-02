@@ -559,7 +559,7 @@ public static void o0(org.telegram.ui.Components.poll.sheets.CountrySelectBottom
         if (set != null) {
             Iterator<String> it = set.iterator();
             while (it.hasNext()) {
-                TLRPC.TL_help_country findCountry = findCountry(it.next());
+                TLGen_help_Country findCountry = findCountry(it.next());
                 if (findCountry != null) {
                     GroupCreateSpan groupCreateSpan = new GroupCreateSpan(getContext(), findCountry);
                     groupCreateSpan.setOnClickListener(this::onSpanClick);

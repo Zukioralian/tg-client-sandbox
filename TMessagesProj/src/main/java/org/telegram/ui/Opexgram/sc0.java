@@ -14,8 +14,8 @@ import org.telegram.messenger.Utilities;
 import org.telegram.messenger.browser.Browser;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_keyboard;
-import org.telegram.tgnet.tl.TL_payments;
 import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.Business.QuickRepliesActivity;
@@ -66,7 +66,7 @@ public final /* synthetic */ class sc0 implements Utilities.Callback {
                 ((ChannelColorActivity) obj5).opex_lambda$buttonClick$7((boolean[]) obj4, (int[]) obj3, (int[]) obj2, (TLRPC.TL_error) obj);
                 break;
             case 1:
-                ChatActivityEnterView.U((ChatActivityEnterView) obj5, (MessageObject) obj4, (TL_keyboard.TL_buttonTypeRequestPeer) obj3, (TLRPC.User) obj2, (TLRPC.User) obj);
+                ChatActivityEnterView.U((ChatActivityEnterView) obj5, (MessageObject) obj4, (TL_keyboard.TL_buttonTypeRequestPeer) obj3, (TLGen_User) obj2, (TLGen_User) obj);
                 break;
             case 2:
                 ChatAttachAlertLocationLayout.s((ChatAttachAlertLocationLayout) obj5, (ChatActivity) obj4, (TLRPC.TL_messageMediaGeo) obj3, (Theme.ResourcesProvider) obj2, (Long) obj);
@@ -81,7 +81,7 @@ public final /* synthetic */ class sc0 implements Utilities.Callback {
                 ((DialogsActivity) obj5).opex_lambda$createGroupForThis$72((Long) obj4, (ChannelCreateActivity) obj3, (BaseFragment) obj2, (Runnable) obj);
                 break;
             case 6:
-                GiftAuctionController.f((GiftAuctionController) obj5, (TL_payments.TL_StarGiftAuctionState) obj4, (Utilities.Callback2) obj3, (TLRPC.TL_error) obj2, (ArrayList) obj);
+                GiftAuctionController.f((GiftAuctionController) obj5, (TLGen_payments_StarGiftAuctionState) obj4, (Utilities.Callback2) obj3, (TLRPC.TL_error) obj2, (ArrayList) obj);
                 break;
             case 7:
                 GiftInfoBottomSheet.m0((AtomicBoolean) obj5, (BaseFragment) obj4, (String) obj3, (Browser.Progress) obj2, (TLRPC.TL_payments_checkedGiftCode) obj);
@@ -99,10 +99,10 @@ public final /* synthetic */ class sc0 implements Utilities.Callback {
                 QuickRepliesActivity.opex_lambda$openRenameReplyAlert$3((Runnable[]) obj5, (ValueAnimator[]) obj4, (TextView) obj3, (TextView) obj2, (Boolean) obj);
                 break;
             case 12:
-                ReassignBoostBottomSheet.o0((ReassignBoostBottomSheet) obj5, (TLRPC.Chat) obj4, (ArrayList) obj3, (HashSet) obj2, (TL_stories.TL_premium_myBoosts) obj);
+                ReassignBoostBottomSheet.o0((ReassignBoostBottomSheet) obj5, (TLGen_Chat) obj4, (ArrayList) obj3, (HashSet) obj2, (TLGen_premium_MyBoosts) obj);
                 break;
             case PushListenerController.PUSH_TYPE_HUAWEI /* 13 */:
-                ReassignBoostBottomSheet.n0((ReassignBoostBottomSheet) obj5, (TL_stories.TL_premium_myBoosts) obj4, (List) obj3, (HashSet) obj2, (TL_stories.TL_premium_boostsStatus) obj);
+                ReassignBoostBottomSheet.n0((ReassignBoostBottomSheet) obj5, (TLGen_premium_MyBoosts) obj4, (List) obj3, (HashSet) obj2, (TLGen_premium_BoostsStatus) obj);
                 break;
             case 14:
                 ((SelectAnimatedEmojiDialog) obj5).opex_lambda$search$25((String[]) obj4, (String) obj3, (LinkedHashSet) obj2, (Runnable) obj);

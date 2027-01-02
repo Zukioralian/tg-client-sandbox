@@ -18,7 +18,7 @@ import org.telegram.messenger.camera.CameraController;
 import org.telegram.messenger.support.LongSparseIntArray;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.TLRPC.TL_messages_requestUrlAuth;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.ActionBarMenuSubItem;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.Theme;
@@ -72,10 +72,10 @@ public final /* synthetic */ class i80 implements Runnable {
                 ChannelMonetizationLayout.B(activity, tLObject, (TLRPC.TL_error) obj, (ChannelMonetizationLayout) obj5, (TwoStepVerificationActivity) obj4, this.b);
                 break;
             case 2:
-                ChatActivity.y((ChatActivity) obj5, (ChatMessageCell) obj, this.b, (String) obj4, (TLRPC.User[]) obj3, (CharacterStyle) obj2);
+                ChatActivity.y((ChatActivity) obj5, (ChatMessageCell) obj, this.b, (String) obj4, (TLGen_User[]) obj3, (CharacterStyle) obj2);
                 break;
             case 3:
-                TLRPC.WebPage webPage = (TLRPC.WebPage) obj2;
+                TLGen_WebPage webPage = (TLGen_WebPage) obj2;
                 ChatActivity.U1((ChatActivity) obj5, (AlertDialog) obj, (boolean[]) obj4, this.b, (MessageObject) obj3, webPage);
                 break;
             case 4:
@@ -96,16 +96,16 @@ public final /* synthetic */ class i80 implements Runnable {
                 ((fl3) obj5).b.i.t(((Integer) pair.first).intValue(), (uk3) pair.second, (my2) obj4, (de3) obj3, (IOException) obj2, this.b);
                 break;
             case 9:
-                ((MessagesController) obj5).opex_lambda$processDialogsUpdate$242((TLRPC.messages_Dialogs) obj, (m33) obj4, (m33) obj3, this.b, (LongSparseIntArray) obj2);
+                ((MessagesController) obj5).opex_lambda$processDialogsUpdate$242((TLGen_messages_Dialogs) obj, (m33) obj4, (m33) obj3, this.b, (LongSparseIntArray) obj2);
                 break;
             case 10:
                 NewsLanguageMenu.g((String) obj5, (String) obj, this.b, (HashSet) obj4, (ActionBarMenuSubItem) obj3, (Theme.ResourcesProvider) obj2);
                 break;
             case 11:
-                NewsLinks.F((NewsLinks) obj5, (LinkSpanDrawable.LinksTextView) obj, this.b, (String) obj4, (TLRPC.User[]) obj3, (CharacterStyle) obj2);
+                NewsLinks.F((NewsLinks) obj5, (LinkSpanDrawable.LinksTextView) obj, this.b, (String) obj4, (TLGen_User[]) obj3, (CharacterStyle) obj2);
                 break;
             case 12:
-                ((SendMessagesHelper) obj5).opex_lambda$requestUrlAuth$39((TLObject) obj, (TLRPC.TL_messages_requestUrlAuth) obj4, (ChatActivity) obj3, (String) obj2, this.b);
+                ((SendMessagesHelper) obj5).opex_lambda$requestUrlAuth$39((TLObject) obj, (TLMethod_messages_requestUrlAuth) obj4, (ChatActivity) obj3, (String) obj2, this.b);
                 break;
             default:
                 Utilities.Callback callback = (Utilities.Callback) obj4;

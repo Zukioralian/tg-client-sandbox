@@ -1,7 +1,7 @@
 package org.telegram.ui.Wallet;
 
 import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 import org.telegram.ui.TwoStepVerificationActivity;
 
 /* loaded from: classes4.dex */
@@ -29,7 +29,7 @@ public final /* synthetic */ class k0 implements TwoStepVerificationActivity.Two
     }
 
     @Override // org.telegram.ui.TwoStepVerificationActivity.TwoStepVerificationActivityDelegate
-    public final void didEnterPassword(TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP) {
+    public final void didEnterPassword(TLGen_InputCheckPasswordSRP inputCheckPasswordSRP) {
         switch (this.a) {
             case 0:
                 PasswordRequest.init(this.b, this.c, this.d, inputCheckPasswordSRP, this.e, this.f, this.h, this.l, this.n);

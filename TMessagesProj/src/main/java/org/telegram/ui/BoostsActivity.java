@@ -437,11 +437,11 @@ public class BoostsActivity extends GradientHeaderActivity implements Notificati
         }
     }
 
-    public static void G(BoostsActivity activity, TL_stories.TL_premium_boostsStatus status) {
+    public static void G(BoostsActivity activity, TLGen_premium_BoostsStatus status) {
         activity.onBoostsStatsLoaded(status);
     }
 
-    private void onBoostsStatsLoaded(TL_stories.TL_premium_boostsStatus status) {
+    private void onBoostsStatsLoaded(TLGen_premium_BoostsStatus status) {
         boostsStatus = status;
         loadCanApplyBoosts();
         progressLayout.animate().cancel();

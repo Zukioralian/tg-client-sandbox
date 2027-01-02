@@ -273,8 +273,8 @@ public static void m0(org.telegram.ui.Components.PermanentLinkBottomSheet p0) {
 
         public /* synthetic */ void opex_lambda$generateLink$3(TLRPC.TL_error tL_error, TLObject tLObject, boolean z) {
         if (tL_error == null) {
-            this.invite = (TLRPC.TL_chatInviteExported) tLObject;
-            TLRPC.ChatFull chatFull = MessagesController.getInstance(this.currentAccount).getChatFull(this.chatId);
+            this.invite = (TLGen_ExportedChatInvite_chatInviteExported) tLObject;
+            TLGen_ChatFull chatFull = MessagesController.getInstance(this.currentAccount).getChatFull(this.chatId);
             if (chatFull != null) {
                 chatFull.exported_invite = this.invite;
             }
@@ -291,7 +291,7 @@ public static void m0(org.telegram.ui.Components.PermanentLinkBottomSheet p0) {
     }
 
 
-    public static void n0(PermanentLinkBottomSheet sheet, TLRPC.ChatFull info, BaseFragment fragment, View view) {
+    public static void n0(PermanentLinkBottomSheet sheet, TLGen_ChatFull info, BaseFragment fragment, View view) {
         ManageLinksActivity manageFragment = new ManageLinksActivity(info.id, 0, 0);
         manageFragment.setInfo(info, info.exported_invite);
         fragment.presentFragment(manageFragment);

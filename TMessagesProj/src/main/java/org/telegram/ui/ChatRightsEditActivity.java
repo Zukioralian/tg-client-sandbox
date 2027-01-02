@@ -56,7 +56,6 @@ import org.telegram.messenger.R;
 import org.telegram.messenger.UserObject;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.ActionBar.ActionBar;
 import org.telegram.ui.ActionBar.SimpleActionBarDoneButton;
 import org.telegram.ui.ActionBar.AlertDialog;
@@ -108,6 +107,7 @@ import org.telegram.ui.Opexgram.wd;
 import org.telegram.ui.Opexgram.xu0;
 import org.telegram.ui.Opexgram.yc1;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.INavigationLayout;
 import org.telegram.ui.ActionBar.SimpleActionBar;
 import org.telegram.ui.ChatRightsEditActivity;
@@ -133,9 +133,9 @@ public class ChatRightsEditActivity extends BaseFragment implements Notification
     private boolean hasGuardBotToSet;
 
     private long chatId;
-    private TLRPC.User currentUser;
-    private TLRPC.Chat currentChat;
-    private TLRPC.ChatFull chatInfo;
+    private TLGen_User currentUser;
+    private TLGen_Chat currentChat;
+    private TLGen_ChatFull chatInfo;
     private int currentType;
     private boolean isChannel;
     private boolean isCommunity;
@@ -231,7 +231,7 @@ public class ChatRightsEditActivity extends BaseFragment implements Notification
     public interface ChatRightsEditActivityDelegate {
         void didSetRights(int rights, TLRPC.TL_chatAdminRights rightsAdmin, TLRPC.TL_chatBannedRights rightsBanned, String rank);
 
-        void didChangeOwner(TLRPC.User user);
+        void didChangeOwner(TLGen_User user);
     }
 
     private final static int done_button = 1;
@@ -263,7 +263,7 @@ public class ChatRightsEditActivity extends BaseFragment implements Notification
         }
         if (type == TYPE_ADMIN || type == TYPE_ADD_BOT) {
             if (type == TYPE_ADD_BOT) {
-                TLRPC.UserFull userFull = getMessagesController().getUserFull(userId);
+                TLGen_UserFull userFull = getMessagesController().getUserFull(userId);
                 if (userFull != null) {
                     TLRPC.TL_chatAdminRights botDefaultRights = isChannel ? userFull.bot_broadcast_admin_rights : userFull.bot_group_admin_rights;
                     if (botDefaultRights != null) {
@@ -1018,7 +1018,7 @@ public class ChatRightsEditActivity extends BaseFragment implements Notification
 
                 AlertsCreator.showSimpleConfirmAlert(this, title, message, button, false, () -> {
                     final long currentGuardBotId = chatInfo != null ? chatInfo.guard_bot_id : 0;
-                    final TLRPC.User currentGuardBot = currentGuardBotId != 0 ? getMessagesController().getUser(currentGuardBotId) : null;
+                    final TLGen_User currentGuardBot = currentGuardBotId != 0 ? getMessagesController().getUser(currentGuardBotId) : null;
                     if (currentGuardBot != null && newGuardBotId != 0 && currentGuardBot.id != newGuardBotId) {
                         GuardBotReplaceSheet.show(getContext(), resourceProvider, currentAccount, currentGuardBot, currentUser, () -> {
                             guardBotIdToSet = newGuardBotId;
@@ -1135,7 +1135,7 @@ public class ChatRightsEditActivity extends BaseFragment implements Notification
         }
     }
 
-    private void initTransfer(TLRPC.InputCheckPasswordSRP srp, TwoStepVerificationActivity passwordFragment) {
+    private void initTransfer(TLGen_InputCheckPasswordSRP srp, TwoStepVerificationActivity passwordFragment) {
         if (getParentActivity() == null) {
             return;
         }
@@ -1149,15 +1149,15 @@ public class ChatRightsEditActivity extends BaseFragment implements Notification
             });
             return;
         }
-        TLRPC.TL_channels_editCreator req = new TLRPC.TL_channels_editCreator();
+        TLMethod_channels_editCreator_layer222 req = new TLMethod_channels_editCreator_layer222();
         if (ChatObject.isChannel(currentChat)) {
-            req.channel = new TLRPC.TL_inputChannel();
+            req.channel = new TLGen_InputChannel_inputChannel();
             req.channel.channel_id = currentChat.id;
             req.channel.access_hash = currentChat.access_hash;
         } else {
-            req.channel = new TLRPC.TL_inputChannelEmpty();
+            req.channel = new TLGen_InputChannel_inputChannelEmpty();
         }
-        req.password = srp != null ? srp : new TLRPC.TL_inputCheckPasswordEmpty();
+        req.password = srp != null ? srp : new TLGen_InputCheckPasswordSRP_inputCheckPasswordEmpty();
         req.user_id = getMessagesController().getInputUser(currentUser);
         getConnectionsManager().sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
             if (error != null) {
@@ -1259,10 +1259,10 @@ public class ChatRightsEditActivity extends BaseFragment implements Notification
                     }
                     showDialog(builder.create());
                 } else if ("SRP_ID_INVALID".equals(error.text)) {
-                    TL_account.getPassword getPasswordReq = new TL_account.getPassword();
+                    TLMethod_account_getPassword getPasswordReq = new TLMethod_account_getPassword();
                     ConnectionsManager.getInstance(currentAccount).sendRequest(getPasswordReq, (response2, error2) -> AndroidUtilities.runOnUIThread(() -> {
                         if (error2 == null) {
-                            TL_account.Password currentPassword = (TL_account.Password) response2;
+                            TLGen_account_Password currentPassword = (TLGen_account_Password) response2;
                             passwordFragment.setCurrentPasswordInfo(null, currentPassword);
                             TwoStepVerificationActivity.initPasswordNewAlgo(currentPassword);
                             initTransfer(passwordFragment.getNewSrpPassword(), passwordFragment);
@@ -1320,7 +1320,7 @@ public class ChatRightsEditActivity extends BaseFragment implements Notification
     @Override
     public void didReceivedNotification(int id, int account, Object... args) {
         if (id == NotificationCenter.chatInfoDidLoad) {
-            TLRPC.ChatFull chatFull = (TLRPC.ChatFull) args[0];
+            TLGen_ChatFull chatFull = (TLGen_ChatFull) args[0];
             if (currentChat != null && chatFull.id == currentChat.id) {
                 chatInfo = chatFull;
                 checkGuardBotRow();
@@ -1570,7 +1570,7 @@ public class ChatRightsEditActivity extends BaseFragment implements Notification
         if (err != null && "USER_PRIVACY_RESTRICTED".equals(err.text)) {
             if (!ChatObject.isChannel(owner.currentChat)) {
                 LimitReachedBottomSheet restrictedUsersBottomSheet = new LimitReachedBottomSheet(owner, owner.getParentActivity(), LimitReachedBottomSheet.TYPE_ADD_MEMBERS_RESTRICTED, owner.currentAccount, owner.getResourceProvider());
-                ArrayList<TLRPC.User> arrayList = new ArrayList<>();
+                ArrayList<TLGen_User> arrayList = new ArrayList<>();
                 arrayList.add(owner.currentUser);
                 restrictedUsersBottomSheet.setRestrictedUsers(owner.currentChat, arrayList, null, null, null);
                 restrictedUsersBottomSheet.show();
@@ -1709,7 +1709,7 @@ public class ChatRightsEditActivity extends BaseFragment implements Notification
             }, err -> f(this, err));
         } else if (currentType == TYPE_BANNED) {
             if (rankRow >= 0) {
-                final TLRPC.TL_messages_editChatParticipantRank req = new TLRPC.TL_messages_editChatParticipantRank();
+                final TLMethod_messages_editChatParticipantRank req = new TLMethod_messages_editChatParticipantRank();
                 req.peer = MessagesController.getInputPeer(currentChat);
                 req.participant = MessagesController.getInputPeer(currentUser);
                 req.rank = currentRank == null ? "" : currentRank;
@@ -1779,7 +1779,7 @@ public class ChatRightsEditActivity extends BaseFragment implements Notification
             if (invoked) {
                 final AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
                 builder.setTitle(LocaleController.getString(R.string.UserRestrictionsApplyChanges));
-                final TLRPC.Chat chat = MessagesController.getInstance(currentAccount).getChat(chatId);
+                final TLGen_Chat chat = MessagesController.getInstance(currentAccount).getChat(chatId);
                 builder.setMessage(AndroidUtilities.replaceTags(formatString("UserRestrictionsApplyChangesText", R.string.UserRestrictionsApplyChangesText, chat.title)));
                 builder.setPositiveButton(LocaleController.getString(R.string.ApplyTheme), (dialogInterface, i) -> l(this, dialogInterface, i));
                 builder.setNegativeButton(LocaleController.getString(R.string.PassportDiscard), (dialog, which) -> n(this, dialog, which));
@@ -2784,7 +2784,7 @@ public static void A(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL
     }
 
 
-        public /* synthetic */ void opex_lambda$initTransfer$19(TLRPC.TL_error tL_error, TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP, TwoStepVerificationActivity twoStepVerificationActivity, TLRPC.TL_channels_editCreator tL_channels_editCreator) {
+        public /* synthetic */ void opex_lambda$initTransfer$19(TLRPC.TL_error tL_error, TLGen_InputCheckPasswordSRP inputCheckPasswordSRP, TwoStepVerificationActivity twoStepVerificationActivity, TLMethod_channels_editCreator_layer222 tL_channels_editCreator) {
         int i;
         if (tL_error == null) {
             if (inputCheckPasswordSRP != null) {
@@ -2816,7 +2816,7 @@ public static void A(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL
             }
             if (!"PASSWORD_MISSING".equals(tL_error.text) && !tL_error.text.startsWith("PASSWORD_TOO_FRESH_") && !tL_error.text.startsWith("SESSION_TOO_FRESH_")) {
                 if ("SRP_ID_INVALID".equals(tL_error.text)) {
-                    ConnectionsManager.getInstance(this.currentAccount).sendRequest(new TL_account.getPassword(), new wd(this, twoStepVerificationActivity, (byte) 19), 8);
+                    ConnectionsManager.getInstance(this.currentAccount).sendRequest(new TLMethod_account_getPassword(), new wd(this, twoStepVerificationActivity, (byte) 19), 8);
                     return;
                 }
                 if (!tL_error.text.equals("CHANNELS_TOO_MUCH")) {
@@ -3000,7 +3000,7 @@ public static void D(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL
 
     public /* synthetic */ void opex_lambda$initTransfer$17(TLRPC.TL_error tL_error, TLObject tLObject, TwoStepVerificationActivity twoStepVerificationActivity) {
         if (tL_error == null) {
-            TL_account.Password password = (TL_account.Password) tLObject;
+            TLGen_account_Password password = (TLGen_account_Password) tLObject;
             twoStepVerificationActivity.setCurrentPasswordInfo(null, password);
             TwoStepVerificationActivity.initPasswordNewAlgo(password);
             opex_lambda$initTransfer$14(twoStepVerificationActivity.getNewSrpPassword(), twoStepVerificationActivity);
@@ -3008,7 +3008,7 @@ public static void D(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL
     }
 
 
-    public void opex_lambda$initTransfer$14(TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP, TwoStepVerificationActivity twoStepVerificationActivity) {
+    public void opex_lambda$initTransfer$14(TLGen_InputCheckPasswordSRP inputCheckPasswordSRP, TwoStepVerificationActivity twoStepVerificationActivity) {
         if (getParentActivity() == null) {
             return;
         }
@@ -3016,23 +3016,23 @@ public static void D(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL
             MessagesController.getInstance(this.currentAccount).convertToMegaGroup(getParentActivity(), this.chatId, this, new d9((Object) this, (Object) inputCheckPasswordSRP, (Object) twoStepVerificationActivity, (byte) 22));
             return;
         }
-        TLRPC.TL_channels_editCreator tL_channels_editCreator = new TLRPC.TL_channels_editCreator();
+        TLMethod_channels_editCreator_layer222 tL_channels_editCreator = new TLMethod_channels_editCreator_layer222();
         if (ChatObject.isChannel(this.currentChat)) {
-            TLRPC.TL_inputChannel tL_inputChannel = new TLRPC.TL_inputChannel();
+            TLGen_InputChannel_inputChannel tL_inputChannel = new TLGen_InputChannel_inputChannel();
             tL_channels_editCreator.channel = tL_inputChannel;
-            TLRPC.Chat chat = this.currentChat;
+            TLGen_Chat chat = this.currentChat;
             tL_inputChannel.channel_id = chat.id;
             tL_inputChannel.access_hash = chat.access_hash;
         } else {
-            tL_channels_editCreator.channel = new TLRPC.TL_inputChannelEmpty();
+            tL_channels_editCreator.channel = new TLGen_InputChannel_inputChannelEmpty();
         }
-        tL_channels_editCreator.password = inputCheckPasswordSRP != null ? inputCheckPasswordSRP : new TLRPC.TL_inputCheckPasswordEmpty();
+        tL_channels_editCreator.password = inputCheckPasswordSRP != null ? inputCheckPasswordSRP : new TLGen_InputCheckPasswordSRP_inputCheckPasswordEmpty();
         tL_channels_editCreator.user_id = getMessagesController().getInputUser(this.currentUser);
         getConnectionsManager().sendRequest(tL_channels_editCreator, new n20((Object) this, (Object) inputCheckPasswordSRP, (Object) twoStepVerificationActivity, (Object) tL_channels_editCreator, (byte) 2));
     }
 
 
-    public /* synthetic */ void opex_lambda$initTransfer$20(TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP, TwoStepVerificationActivity twoStepVerificationActivity, TLRPC.TL_channels_editCreator tL_channels_editCreator, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$initTransfer$20(TLGen_InputCheckPasswordSRP inputCheckPasswordSRP, TwoStepVerificationActivity twoStepVerificationActivity, TLMethod_channels_editCreator_layer222 tL_channels_editCreator, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new o20((Object) this, (Object) tL_error, (Object) inputCheckPasswordSRP, (Object) twoStepVerificationActivity, (Object) tL_channels_editCreator, (byte) 11));
     }
 
@@ -3057,12 +3057,12 @@ public static void D(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL
     }
 
 
-public static void t(org.telegram.ui.ChatRightsEditActivity p0, org.telegram.tgnet.TLRPC.InputCheckPasswordSRP p1, org.telegram.ui.TwoStepVerificationActivity p2, long p3) {
+public static void t(org.telegram.ui.ChatRightsEditActivity p0, TLGen_InputCheckPasswordSRP p1, org.telegram.ui.TwoStepVerificationActivity p2, long p3) {
         p0.opex_lambda$initTransfer$13(p1, p2, p3);
     }
 
 
-    public /* synthetic */ void opex_lambda$initTransfer$13(TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP, TwoStepVerificationActivity twoStepVerificationActivity, long j) {
+    public /* synthetic */ void opex_lambda$initTransfer$13(TLGen_InputCheckPasswordSRP inputCheckPasswordSRP, TwoStepVerificationActivity twoStepVerificationActivity, long j) {
         if (j != 0) {
             this.chatId = j;
             this.currentChat = MessagesController.getInstance(this.currentAccount).getChat(Long.valueOf(j));
@@ -3070,7 +3070,7 @@ public static void t(org.telegram.ui.ChatRightsEditActivity p0, org.telegram.tgn
         }
     }
 
-    public static void x(org.telegram.ui.ChatRightsEditActivity owner, org.telegram.ui.TwoStepVerificationActivity fragment, TLRPC.InputCheckPasswordSRP password) {
+    public static void x(org.telegram.ui.ChatRightsEditActivity owner, org.telegram.ui.TwoStepVerificationActivity fragment, TLGen_InputCheckPasswordSRP password) {
         owner.initTransfer(password, fragment);
     }
 }

@@ -1,7 +1,7 @@
 package org.telegram.ui.Opexgram;
 import android.graphics.Canvas;
 
-import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.tlgen.*;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
 import org.telegram.messenger.Utilities;
@@ -23,7 +23,7 @@ public final /* synthetic */ class wj0 implements Utilities.Callback {
                 chatActivityEnterView.opex_lambda$onSendLongClick$49((Canvas) obj);
                 break;
             case 1:
-                chatActivityEnterView.saveRichDraft((TL_iv.RichMessage) obj);
+                chatActivityEnterView.saveRichDraft((TLGen_RichMessage) obj);
                 break;
             case 2:
                 chatActivityEnterView.opex_lambda$openAiEditor$65((CharSequence) obj);

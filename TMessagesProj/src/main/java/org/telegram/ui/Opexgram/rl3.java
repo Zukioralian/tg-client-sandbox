@@ -3,7 +3,7 @@ package org.telegram.ui.Opexgram;
 import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tlgen.*;
 import org.telegram.ui.Delegates.MemberRequestsDelegate;
 import org.telegram.ui.Stars.StarGiftSheet;
 
@@ -36,12 +36,12 @@ public final /* synthetic */ class rl3 implements RequestDelegate {
                 ((MemberRequestsDelegate) obj3).opex_lambda$loadMembers$4(this.b, (ql3) obj2, (String) obj, z, tLObject, tL_error);
                 break;
             default:
-                ((StarGiftSheet) obj3).opex_lambda$toggleShow$124(this.b, (TLRPC.Document) obj2, this.c, (TL_stars.saveStarGift) obj, tLObject, tL_error);
+                ((StarGiftSheet) obj3).opex_lambda$toggleShow$124(this.b, (TLRPC.Document) obj2, this.c, (TLMethod_payments_saveStarGift) obj, tLObject, tL_error);
                 break;
         }
     }
 
-    public /* synthetic */ rl3(StarGiftSheet starGiftSheet, boolean z, TLRPC.Document document, boolean z2, TL_stars.saveStarGift savestargift) {
+    public /* synthetic */ rl3(StarGiftSheet starGiftSheet, boolean z, TLRPC.Document document, boolean z2, TLMethod_payments_saveStarGift savestargift) {
         this.d = starGiftSheet;
         this.b = z;
         this.e = document;

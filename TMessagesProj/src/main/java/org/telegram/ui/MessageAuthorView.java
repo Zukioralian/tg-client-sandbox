@@ -39,6 +39,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.SimpleTextView;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.ActionBar.ThemeBind;
@@ -63,14 +64,14 @@ import java.util.HashSet;
 
 public class MessageAuthorView extends FrameLayout implements Theme.Colorable {
 
-    public TLRPC.User user = null;
+    public TLGen_User user = null;
     LinkSpanDrawable.LinksTextView titleView;
     int currentAccount;
     boolean isVoice;
 
     FlickerLoadingView flickerLoadingView;
 
-    public MessageAuthorView(@NonNull Context context, int currentAccount, MessageObject messageObject, TLRPC.Chat chat) {
+    public MessageAuthorView(@NonNull Context context, int currentAccount, MessageObject messageObject, TLGen_Chat chat) {
         super(context);
         this.currentAccount = currentAccount;
         isVoice = (messageObject.isRoundVideo() || messageObject.isVoice());
@@ -91,7 +92,7 @@ public class MessageAuthorView extends FrameLayout implements Theme.Colorable {
         titleView.setMaxLines(1);
         addView(titleView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, Gravity.LEFT | Gravity.CENTER_VERTICAL, 12, 0, 12, 0));
 
-        TLRPC.TL_channels_getMessageAuthor req = new TLRPC.TL_channels_getMessageAuthor();
+        TLMethod_channels_getMessageAuthor req = new TLMethod_channels_getMessageAuthor();
         req.channel = MessagesController.getInstance(currentAccount).getInputChannel(-messageObject.getDialogId());
         req.id = messageObject.getId();
 
@@ -137,8 +138,8 @@ public class MessageAuthorView extends FrameLayout implements Theme.Colorable {
     }
 
     public static void a(MessageAuthorView view, TLObject response, int currentAccount) {
-        if (response instanceof TLRPC.User) {
-            view.user = (TLRPC.User) response;
+        if (response instanceof TLGen_User) {
+            view.user = (TLGen_User) response;
             MessagesController.getInstance(currentAccount).putUser(view.user, false);
         }
         view.updateView();

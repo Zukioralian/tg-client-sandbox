@@ -12,7 +12,7 @@ import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.LocaleController;
 import org.telegram.messenger.MessagesController;
 import org.telegram.messenger.R;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.ActionBar;
 import org.telegram.ui.ActionBar.ActionBarMenu;
 import org.telegram.ui.ActionBar.ActionBarMenuItem;
@@ -49,14 +49,14 @@ public final class if4 extends FrameLayout implements Theme.Colorable {
         DialogCell dialogCell = new DialogCell(null, context, false, false, i, resourcesProvider);
         this.l = dialogCell;
         dialogCell.useSeparator = false;
-        ArrayList<TLRPC.Dialog> dialogs = MessagesController.getInstance(i).getDialogs(0);
+        ArrayList<TLGen_Dialog> dialogs = MessagesController.getInstance(i).getDialogs(0);
         int size = dialogs.size();
-        TLRPC.Dialog dialog = null;
+        TLGen_Dialog dialog = null;
         int i2 = 0;
         while (i2 < size) {
-            TLRPC.Dialog dialog2 = dialogs.get(i2);
+            TLGen_Dialog dialog2 = dialogs.get(i2);
             i2++;
-            if (!(dialog2 instanceof TLRPC.TL_dialogFolder)) {
+            if (!(dialog2 instanceof TLGen_Dialog_dialogFolder)) {
                 dialog = dialog2;
                 break;
             }

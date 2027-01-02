@@ -1,6 +1,6 @@
 package org.telegram.ui.Opexgram;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 import org.telegram.ui.Components.UniversalFragment;
 import org.telegram.ui.Components.UniversalRecyclerView;
 import org.telegram.ui.ProfileActivity;
@@ -42,10 +42,10 @@ public final /* synthetic */ class yj implements n01 {
                 }
                 break;
             case 16:
-                ((ArrayList) obj2).add((TLRPC.User) obj);
+                ((ArrayList) obj2).add((TLGen_User) obj);
                 break;
             case 17:
-                ((ProfileActivity) obj2).opex_lambda$openAddMember$101((TLRPC.User) obj);
+                ((ProfileActivity) obj2).opex_lambda$openAddMember$101((TLGen_User) obj);
                 break;
         }
     }

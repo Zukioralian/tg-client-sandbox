@@ -10,8 +10,7 @@ import org.telegram.messenger.browser.Browser;
 import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tgnet.tl.TL_phone;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.BottomSheet;
@@ -58,73 +57,73 @@ public final /* synthetic */ class j20 implements RequestDelegate {
                 BotVerifySheet.opex_lambda$openSheet$4((ButtonWithCounterView) obj3, (BottomSheet) obj2, (Utilities.Callback) obj, tLObject, tL_error);
                 break;
             case 1:
-                ((BotWebViewContainer) obj3).opex_lambda$onEventReceived$14((String) obj2, (TLRPC.TL_inputInvoiceSlug) obj, tLObject, tL_error);
+                ((BotWebViewContainer) obj3).opex_lambda$onEventReceived$14((String) obj2, (TLGen_InputInvoice_inputInvoiceSlug) obj, tLObject, tL_error);
                 break;
             case 2:
                 ((BotWebViewContainer) obj3).opex_lambda$onEventReceived$16((String[]) obj2, (AlertDialog) obj, tLObject, tL_error);
                 break;
             case 3:
-                ((BusinessLinksController) obj3).opex_lambda$editLink$12((TL_account.TL_businessChatLink) obj2, (Runnable) obj, tLObject, tL_error);
+                ((BusinessLinksController) obj3).opex_lambda$editLink$12((TLGen_BusinessChatLink) obj2, (Runnable) obj, tLObject, tL_error);
                 break;
             case 4:
-                ((ChangeUsernameActivity) obj3).opex_lambda$checkUserName$4((String) obj2, (TL_account.checkUsername) obj, tLObject, tL_error);
+                ((ChangeUsernameActivity) obj3).opex_lambda$checkUserName$4((String) obj2, (TLMethod_account_checkUsername) obj, tLObject, tL_error);
                 break;
             case 5:
-                ((ChangeUsernameActivity) obj3).opex_lambda$saveName$10((AlertDialog) obj2, (TL_account.updateUsername) obj, tLObject, tL_error);
+                ((ChangeUsernameActivity) obj3).opex_lambda$saveName$10((AlertDialog) obj2, (TLMethod_account_updateUsername) obj, tLObject, tL_error);
                 break;
             case 6:
-                ((ChannelCreateActivity) obj3).opex_lambda$checkUserName$23((String) obj2, (TLRPC.TL_channels_checkUsername) obj, tLObject, tL_error);
+                ((ChannelCreateActivity) obj3).opex_lambda$checkUserName$23((String) obj2, (TLMethod_channels_checkUsername) obj, tLObject, tL_error);
                 break;
             case 7:
                 ((ChatActivity) obj3).opex_lambda$didPressPhoneNumber$512((Browser.Progress) obj2, (q20) obj, tLObject, tL_error);
                 break;
             case 8:
-                ((ChatActivity) obj3).opex_lambda$processSelectedOption$389((AlertDialog[]) obj2, (TLRPC.TL_messages_editMessage) obj, tLObject, tL_error);
+                ((ChatActivity) obj3).opex_lambda$processSelectedOption$389((AlertDialog[]) obj2, (TLMethod_messages_editMessage) obj, tLObject, tL_error);
                 break;
             case 9:
                 ((ChatActivity) obj3).opex_lambda$createMenu$312((l) obj2, (long[]) obj, tLObject, tL_error);
                 break;
             case 10:
-                ((ChatEditTypeActivity) obj3).opex_lambda$checkUserName$23((String) obj2, (TLRPC.TL_channels_checkUsername) obj, tLObject, tL_error);
+                ((ChatEditTypeActivity) obj3).opex_lambda$checkUserName$23((String) obj2, (TLMethod_channels_checkUsername) obj, tLObject, tL_error);
                 break;
             case 11:
-                ((ChatbotSheet) obj3).opex_lambda$new$6((TL_account.TL_connectedBot) obj2, (TL_account.TL_businessBotRecipients) obj, tLObject, tL_error);
+                ((ChatbotSheet) obj3).opex_lambda$new$6((TLGen_ConnectedBot) obj2, (TLGen_BusinessBotRecipients) obj, tLObject, tL_error);
                 break;
             case 12:
-                ((ContentPreviewViewer) obj3).opex_lambda$getMyStickersRemote$17((List) obj2, (TLRPC.TL_messages_getMyStickers) obj, tLObject, tL_error);
+                ((ContentPreviewViewer) obj3).opex_lambda$getMyStickersRemote$17((List) obj2, (TLMethod_messages_getMyStickers) obj, tLObject, tL_error);
                 break;
             case 13:
-                ((DialogsActivity) obj3).opex_lambda$updateDialogsHint$51((TLRPC.UserFull) obj2, (TL_account.TL_birthday) obj, tLObject, tL_error);
+                ((DialogsActivity) obj3).opex_lambda$updateDialogsHint$51((TLGen_UserFull) obj2, (TLGen_Birthday) obj, tLObject, tL_error);
                 break;
             case 14:
-                ((DialogsActivity) obj3).opex_lambda$showItemOptions$182((TLRPC.TL_attachMenuBot) obj2, (LaunchActivity) obj, tLObject, tL_error);
+                ((DialogsActivity) obj3).opex_lambda$showItemOptions$182((TLGen_AttachMenuBot_attachMenuBot) obj2, (LaunchActivity) obj, tLObject, tL_error);
                 break;
             case 15:
                 ((FolderBottomSheet) obj3).opex_lambda$onJoinButtonClicked$7((BaseFragment) obj2, (ArrayList) obj, tLObject, tL_error);
                 break;
             case 16:
-                ((GiftRecipientSheet) obj3).opex_lambda$openBirthdaySetup$13((TLRPC.UserFull) obj2, (TL_account.TL_birthday) obj, tLObject, tL_error);
+                ((GiftRecipientSheet) obj3).opex_lambda$openBirthdaySetup$13((TLGen_UserFull) obj2, (TLGen_Birthday) obj, tLObject, tL_error);
                 break;
             case 17:
-                ((GroupCallActivity) obj3).opex_lambda$new$45((TLRPC.Chat) obj2, (TLRPC.InputPeer) obj, tLObject, tL_error);
+                ((GroupCallActivity) obj3).opex_lambda$new$45((TLGen_Chat) obj2, (TLGen_InputPeer) obj, tLObject, tL_error);
                 break;
             case Maneuver.TYPE_ON_RAMP_SHARP_RIGHT /* 18 */:
-                ((GroupCallActivity) obj3).opex_lambda$openShareConferenceLink$81((AlertDialog) obj2, (TL_phone.exportGroupCallInvite) obj, tLObject, tL_error);
+                ((GroupCallActivity) obj3).opex_lambda$openShareConferenceLink$81((AlertDialog) obj2, (TLMethod_phone_exportGroupCallInvite) obj, tLObject, tL_error);
                 break;
             case Maneuver.TYPE_ON_RAMP_U_TURN_LEFT /* 19 */:
                 GroupCallActivity.opex_lambda$new$20((ArrayList) obj3, (ArrayList) obj2, (o20) obj, tLObject, tL_error);
                 break;
             case 20:
-                ((LaunchActivity) obj3).opex_lambda$handleIntent$14((TLRPC.TL_messages_requestUrlAuth) obj2, (String) obj, tLObject, tL_error);
+                ((LaunchActivity) obj3).opex_lambda$handleIntent$14((TLMethod_messages_requestUrlAuth) obj2, (String) obj, tLObject, tL_error);
                 break;
             case 21:
-                ((LaunchActivity) obj3).opex_lambda$runLinkRequest$107((ct2) obj2, (TLRPC.TL_wallPaper) obj, tLObject, tL_error);
+                ((LaunchActivity) obj3).opex_lambda$runLinkRequest$107((ct2) obj2, (TLGen_WallPaper_wallPaper) obj, tLObject, tL_error);
                 break;
             case 22:
                 ((LaunchActivity) obj3).opex_lambda$runLinkRequest$110((AlertDialog) obj2, (ct2) obj, tLObject, tL_error);
                 break;
             case 23:
-                ((LinkManager) obj3).opex_lambda$handleInvoiceSlug$17((TLRPC.TL_inputInvoiceSlug) obj2, (String) obj, tLObject, tL_error);
+                ((LinkManager) obj3).opex_lambda$handleInvoiceSlug$17((TLGen_InputInvoice_inputInvoiceSlug) obj2, (String) obj, tLObject, tL_error);
                 break;
             case Maneuver.TYPE_OFF_RAMP_NORMAL_RIGHT /* 24 */:
                 ((LocationActivity) obj3).opex_lambda$createView$11((AlertDialog[]) obj2, (TLRPC.TL_messageMediaVenue) obj, tLObject, tL_error);
@@ -142,7 +141,7 @@ public final /* synthetic */ class j20 implements RequestDelegate {
                 AndroidUtilities.runOnUIThread(new o13(obj3, tLObject, obj2, obj, tL_error, (byte) 3));
                 break;
             default:
-                MediaDataController.l1((MediaDataController) obj3, obj2, (TLRPC.TL_messages_faveSticker) obj, tLObject, tL_error);
+                MediaDataController.l1((MediaDataController) obj3, obj2, (TLMethod_messages_faveSticker) obj, tLObject, tL_error);
                 break;
         }
     }

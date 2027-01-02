@@ -16,7 +16,6 @@ import org.telegram.messenger.video.VideoPlayerHolderBase;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.Business.TimezonesController;
 import org.telegram.ui.Cells.ThemesHorizontalListCell;
@@ -39,7 +38,7 @@ import org.telegram.ui.UsersSelectActivity;
 import org.webrtc.VideoFileRenderer;
 import org.webrtc.VideoFrame;
 
-import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tlgen.*;
 public final /* synthetic */ class h76 implements Runnable {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
@@ -84,7 +83,7 @@ public final /* synthetic */ class h76 implements Runnable {
                 Theme.ThemeInfo.a((Theme.ThemeInfo) this.b, (TLObject) this.c, (Theme.ThemeInfo) this.d);
                 break;
             case 9:
-                ThemeSetUrlActivity.n((ThemeSetUrlActivity) this.b, (TLRPC.TL_error) this.c, (TL_account.updateTheme) this.d);
+                ThemeSetUrlActivity.n((ThemeSetUrlActivity) this.b, (TLRPC.TL_error) this.c, (TLMethod_account_updateTheme) this.d);
                 break;
             case 10:
                 ThemeSetUrlActivity.f((ThemeSetUrlActivity) this.b, (String) this.c, (TLRPC.TL_error) this.d);
@@ -96,10 +95,10 @@ public final /* synthetic */ class h76 implements Runnable {
                 TimezonesController.b((TimezonesController) this.b, (TLObject) this.c, (SharedPreferences) this.d);
                 break;
             case 13:
-                TodoItemMenu.h((TodoItemMenu) this.b, (ChatActivity) this.c, (TLRPC.TodoItem) this.d);
+                TodoItemMenu.h((TodoItemMenu) this.b, (ChatActivity) this.c, (TLGen_TodoItem) this.d);
                 break;
             case Maneuver.TYPE_ON_RAMP_SLIGHT_RIGHT /* 14 */:
-                TooManyCommunitiesActivity.f((TooManyCommunitiesActivity) this.b, (ArrayList) this.c, (TLRPC.TL_messages_inactiveChats) this.d);
+                TooManyCommunitiesActivity.f((TooManyCommunitiesActivity) this.b, (ArrayList) this.c, (TLGen_messages_InactiveChats) this.d);
                 break;
             case Maneuver.TYPE_ON_RAMP_NORMAL_LEFT /* 15 */:
                 TopicsFragment.C((TopicsFragment) this.b, (ArrayList) this.c, (Runnable) this.d);
@@ -155,7 +154,7 @@ public final /* synthetic */ class h76 implements Runnable {
                 Utilities.a((int[]) this.b, (Utilities.Callback[]) this.c, (Runnable) this.d);
                 break;
             case 22:
-                VideoAds.c((VideoAds) this.b, (Bulletin) this.c, (TLRPC.TL_sponsoredMessage) this.d);
+                VideoAds.c((VideoAds) this.b, (Bulletin) this.c, (TLGen_SponsoredMessage) this.d);
                 break;
             case 23:
                 VideoAds.j((VideoAds) this.b, (Bulletin) this.c, (boolean[]) this.d);
@@ -185,7 +184,7 @@ public final /* synthetic */ class h76 implements Runnable {
                 VideoSeekPreviewImage.c((VideoSeekPreviewImage) this.b, (VideoPlayer.VideoUri) this.c, (MessageObject) this.d);
                 break;
             default:
-                ViewsForPeerStoriesRequester.a((ViewsForPeerStoriesRequester) this.b, (TLObject) this.c, (TL_stories.TL_stories_getStoriesViews) this.d);
+                ViewsForPeerStoriesRequester.a((ViewsForPeerStoriesRequester) this.b, (TLObject) this.c, (TLMethod_stories_getStoriesViews) this.d);
                 break;
         }
     }

@@ -7,10 +7,9 @@ import org.telegram.messenger.voip.VoIPService;
 import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tgnet.tl.TL_phone;
 import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.Components.Premium.boosts.UserSelectorBottomSheet;
@@ -42,7 +41,7 @@ public final /* synthetic */ class iz5 implements RequestDelegate {
         Object obj3 = this.b;
         switch (b) {
             case 0:
-                ((StarGiftSheet) obj3).opex_lambda$show$130((TLRPC.TL_messageActionStarGift) obj2, (AlertDialog) obj, tLObject, tL_error);
+                ((StarGiftSheet) obj3).opex_lambda$show$130((TLGen_MessageAction_messageActionStarGift) obj2, (AlertDialog) obj, tLObject, tL_error);
                 break;
             case 1:
                 ((StarGiftSheet) obj3).opex_lambda$onResellPressed$35((Browser.Progress) obj2, (TL_stars.TL_starGiftUnique) obj, tLObject, tL_error);
@@ -57,7 +56,7 @@ public final /* synthetic */ class iz5 implements RequestDelegate {
                 ((StickersAlert) obj3).opex_lambda$checkUrlAvailable$46((String) obj2, (TextView) obj, tLObject, tL_error);
                 break;
             case 5:
-                ((SuggestBirthdayActionLayout) obj3).opex_lambda$open$1((TLRPC.UserFull) obj2, (TL_account.TL_birthday) obj, tLObject, tL_error);
+                ((SuggestBirthdayActionLayout) obj3).opex_lambda$open$1((TLGen_UserFull) obj2, (TLGen_Birthday) obj, tLObject, tL_error);
                 break;
             case 6:
                 Theme.k((Theme.ThemeAccent) obj3, (Theme.ThemeInfo) obj2, (TLRPC.TL_theme) obj, tLObject, tL_error);
@@ -66,10 +65,10 @@ public final /* synthetic */ class iz5 implements RequestDelegate {
                 ((TwoStepVerificationActivity) obj3).opex_lambda$processDone$34((byte[]) obj2, (byte[]) obj, tLObject, tL_error);
                 break;
             case 8:
-                ((UserSelectorBottomSheet) obj3).opex_lambda$openBirthdaySetup$28((TLRPC.UserFull) obj2, (TL_account.TL_birthday) obj, tLObject, tL_error);
+                ((UserSelectorBottomSheet) obj3).opex_lambda$openBirthdaySetup$28((TLGen_UserFull) obj2, (TLGen_Birthday) obj, tLObject, tL_error);
                 break;
             case 9:
-                ((VoIPService) obj3).opex_lambda$startConferenceGroupCall$48((TL_phone.PhoneCall) obj2, (TL_phone.exportGroupCallInvite) obj, tLObject, tL_error);
+                ((VoIPService) obj3).opex_lambda$startConferenceGroupCall$48((TLGen_PhoneCall) obj2, (TLMethod_phone_exportGroupCallInvite) obj, tLObject, tL_error);
                 break;
             case 10:
                 VoIPService.opex_lambda$startConferenceGroupCall$52((ArrayList) obj3, (ArrayList) obj2, (sy6) obj, tLObject, tL_error);

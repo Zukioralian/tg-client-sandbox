@@ -7,6 +7,7 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.concurrent.atomic.AtomicReference;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
@@ -52,7 +53,7 @@ public final /* synthetic */ class ha implements View.OnClickListener {
                 ((ChannelAdminLogActivity) obj3).opex_lambda$createMenu$13(i, (ArrayList) obj2, (Integer) obj, view);
                 break;
             case 2:
-                ((GroupCallActivity) obj3).opex_lambda$showMenuForCell$75(i, (ArrayList) obj2, (TLRPC.GroupCallParticipant) obj, view);
+                ((GroupCallActivity) obj3).opex_lambda$showMenuForCell$75(i, (ArrayList) obj2, (TLGen_GroupCallParticipant) obj, view);
                 break;
             case 3:
                 PasskeysActivity.opex_lambda$showLearnSheet$9((ButtonWithCounterView) obj3, (Context) obj2, i, (BottomSheet) obj, view);
@@ -61,7 +62,7 @@ public final /* synthetic */ class ha implements View.OnClickListener {
                 ((ProfileActivity) obj3).opex_lambda$processOnClickOrPress$91((AtomicReference) obj2, (String) obj, i, view);
                 break;
             case 5:
-                ((StealthModeAlert) obj3).opex_lambda$new$3((TLRPC.User) obj2, i, (Theme.ResourcesProvider) obj, view);
+                ((StealthModeAlert) obj3).opex_lambda$new$3((TLGen_User) obj2, i, (Theme.ResourcesProvider) obj, view);
                 break;
             default:
                 ((TopicsFragment) obj3).opex_lambda$showChatPreview$17((TLRPC.TL_forumTopic) obj2, (ActionBarPopupWindow.ActionBarPopupWindowLayout[]) obj, i, view);

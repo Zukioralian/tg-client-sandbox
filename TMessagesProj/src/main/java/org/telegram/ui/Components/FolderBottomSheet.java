@@ -1632,7 +1632,7 @@ public static void o0(org.telegram.ui.Components.FolderBottomSheet p0, android.u
 
 
     public /* synthetic */ void opex_lambda$onJoinButtonClicked$11(ArrayList arrayList, BaseFragment baseFragment) {
-        if (this.updates != null || (this.invite instanceof TL_chatlists.TL_chatlists_chatlistInviteAlready)) {
+        if (this.updates != null || (this.invite instanceof TLGen_chatlists_ChatlistInvite_chatlistInviteAlready)) {
             BulletinFactory.of(baseFragment).createSimpleBulletin(R.raw.folder_in, AndroidUtilities.replaceTags(LocaleController.formatString(R.string.FolderLinkUpdatedTitle, this.escapedTitle)), arrayList.size() <= 0 ? LocaleController.formatPluralString("FolderLinkUpdatedSubtitle", this.alreadyJoined.size(), new Object[0]) : LocaleController.formatPluralString("FolderLinkUpdatedJoinedSubtitle", arrayList.size(), new Object[0])).setDuration(5000).show();
         } else {
             BulletinFactory.of(baseFragment).createSimpleBulletin(R.raw.contact_check, AndroidUtilities.replaceTags(LocaleController.formatString(R.string.FolderLinkAddedTitle, this.escapedTitle)), LocaleController.formatPluralString("FolderLinkAddedSubtitle", arrayList.size(), new Object[0])).setDuration(5000).show();
@@ -1656,8 +1656,8 @@ public static void o0(org.telegram.ui.Components.FolderBottomSheet p0, android.u
 
 
         public static /* synthetic */ void opex_lambda$showForDeletion$2(int i, BaseFragment baseFragment, Utilities.Callback callback) {
-        TL_chatlists.TL_chatlists_getLeaveChatlistSuggestions tL_chatlists_getLeaveChatlistSuggestions = new TL_chatlists.TL_chatlists_getLeaveChatlistSuggestions();
-        TL_chatlists.TL_inputChatlistDialogFilter tL_inputChatlistDialogFilter = new TL_chatlists.TL_inputChatlistDialogFilter();
+        TLMethod_chatlists_getLeaveChatlistSuggestions tL_chatlists_getLeaveChatlistSuggestions = new TLMethod_chatlists_getLeaveChatlistSuggestions();
+        TLGen_InputChatlist tL_inputChatlistDialogFilter = new TLGen_InputChatlist();
         tL_chatlists_getLeaveChatlistSuggestions.chatlist = tL_inputChatlistDialogFilter;
         tL_inputChatlistDialogFilter.filter_id = i;
         baseFragment.getConnectionsManager().sendRequest(tL_chatlists_getLeaveChatlistSuggestions, new xz((Object) baseFragment, i, (Object) callback, (byte) 4));
@@ -1690,7 +1690,7 @@ public static void o0(org.telegram.ui.Components.FolderBottomSheet p0, android.u
                     arrayList.add(getBaseFragment().getMessagesController().getUser(Long.valueOf(peerDialogId)));
                     str = "beep boop.";
                 } else {
-                    TLRPC.Chat chat = getBaseFragment().getMessagesController().getChat(Long.valueOf(-peerDialogId));
+                    TLGen_Chat chat = getBaseFragment().getMessagesController().getChat(Long.valueOf(-peerDialogId));
                     String string = ChatObject.isChannelAndNotMegaGroup(chat) ? LocaleController.getString(R.string.FolderLinkAlreadySubscribed) : LocaleController.getString(R.string.FolderLinkAlreadyJoined);
                     arrayList.add(chat);
                     str = string;
@@ -1739,7 +1739,7 @@ public static void u0(org.telegram.ui.ActionBar.BaseFragment p0, org.telegram.tg
             ArrayList arrayList = new ArrayList();
             for (int i2 = 0; i2 < vector.objects.size(); i2++) {
                 try {
-                    arrayList.add(Long.valueOf(DialogObject.getPeerDialogId((TLRPC.Peer) vector.objects.get(i2))));
+                    arrayList.add(Long.valueOf(DialogObject.getPeerDialogId((TLGen_Peer) vector.objects.get(i2))));
                 } catch (Exception unused) {
                 }
             }
@@ -1786,28 +1786,28 @@ public static void q0(org.telegram.messenger.Utilities.Callback p0, org.telegram
             this.button.setLoading(false);
             return;
         }
-        if (tLObject instanceof TLRPC.Updates) {
-            TLRPC.Updates updates = (TLRPC.Updates) tLObject;
-            ArrayList<TLRPC.Update> arrayList = updates.updates;
+        if (tLObject instanceof TLGen_Updates) {
+            TLGen_Updates updates = (TLGen_Updates) tLObject;
+            ArrayList<TLGen_Update> arrayList = updates.updates;
             if (arrayList.isEmpty()) {
-                TLRPC.Update update = updates.update;
-                if (update instanceof TL_update.TL_updateDialogFilter) {
-                    i = ((TL_update.TL_updateDialogFilter) update).id;
+                TLGen_Update update = updates.update;
+                if (update instanceof TLGen_Update_updateDialogFilter) {
+                    i = ((TLGen_Update_updateDialogFilter) update).id;
                 }
             } else {
                 while (true) {
                     if (i2 >= arrayList.size()) {
                         break;
                     }
-                    if (arrayList.get(i2) instanceof TL_update.TL_updateDialogFilter) {
-                        i = ((TL_update.TL_updateDialogFilter) arrayList.get(i2)).id;
+                    if (arrayList.get(i2) instanceof TLGen_Update_updateDialogFilter) {
+                        i = ((TLGen_Update_updateDialogFilter) arrayList.get(i2)).id;
                         break;
                     }
                     i2++;
                 }
             }
         }
-        if (this.invite instanceof TL_chatlists.TL_chatlists_chatlistInvite) {
+        if (this.invite instanceof TLGen_chatlists_ChatlistInvite_chatlistInvite) {
             getBaseFragment().getMessagesController().loadRemoteFilters(true, new g70((Object) this, (Object) callback, i, (byte) 2));
             return;
         }

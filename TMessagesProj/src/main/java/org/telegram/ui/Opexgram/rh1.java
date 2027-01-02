@@ -6,7 +6,7 @@ import org.telegram.messenger.MessagesController;
 import org.telegram.messenger.SendMessagesHelper;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 import org.telegram.ui.Components.DialogsBotsAdapter;
 import org.telegram.ui.Components.DialogsChannelsAdapter;
 import org.telegram.ui.Components.Paint.Painting;
@@ -24,7 +24,7 @@ public final /* synthetic */ class rh1 implements Runnable {
     public final /* synthetic */ Object e;
     public final /* synthetic */ Object f;
 
-    public /* synthetic */ rh1(int i, String str, boolean z, TLRPC.WallPaper wallPaper, Utilities.Callback callback) {
+    public /* synthetic */ rh1(int i, String str, boolean z, TLGen_WallPaper wallPaper, Utilities.Callback callback) {
         this.a = (byte) 9;
         this.b = i;
         this.f = str;
@@ -43,10 +43,10 @@ public final /* synthetic */ class rh1 implements Runnable {
         final int i = this.b;
         switch (b) {
             case 0:
-                DialogsBotsAdapter.j((DialogsBotsAdapter) obj3, i, (TLRPC.TL_messages_searchGlobal) obj2, z, (TLObject) obj);
+                DialogsBotsAdapter.j((DialogsBotsAdapter) obj3, i, (TLMethod_messages_searchGlobal) obj2, z, (TLObject) obj);
                 break;
             case 1:
-                DialogsChannelsAdapter.i((DialogsChannelsAdapter) obj3, i, (TLRPC.TL_messages_searchGlobal) obj2, z, (TLObject) obj);
+                DialogsChannelsAdapter.i((DialogsChannelsAdapter) obj3, i, (TLMethod_messages_searchGlobal) obj2, z, (TLObject) obj);
                 break;
             case 2:
                 final pj3 pj3Var = (pj3) obj3;
@@ -88,7 +88,7 @@ public final /* synthetic */ class rh1 implements Runnable {
                 });
                 break;
             case 3:
-                ((MessagesController) obj3).opex_lambda$startShortPoll$351((TLRPC.Chat) obj2, z, i, (n01) obj);
+                ((MessagesController) obj3).opex_lambda$startShortPoll$351((TLGen_Chat) obj2, z, i, (n01) obj);
                 break;
             case 4:
                 ej4 ej4Var = (ej4) obj3;
@@ -132,7 +132,7 @@ public final /* synthetic */ class rh1 implements Runnable {
                 StarsIntroActivity.m1(z, i, (String) obj3, (ImageReceiver) obj2, (boolean[]) obj);
                 break;
             default:
-                WallpaperMaskLoader.b(i, (String) obj3, z, (TLRPC.WallPaper) obj2, (Utilities.Callback) obj);
+                WallpaperMaskLoader.b(i, (String) obj3, z, (TLGen_WallPaper) obj2, (Utilities.Callback) obj);
                 break;
         }
     }
@@ -155,7 +155,7 @@ public final /* synthetic */ class rh1 implements Runnable {
         this.d = z;
     }
 
-    public /* synthetic */ rh1(MessagesController messagesController, TLRPC.Chat chat, boolean z, int i, n01 n01Var) {
+    public /* synthetic */ rh1(MessagesController messagesController, TLGen_Chat chat, boolean z, int i, n01 n01Var) {
         this.a = (byte) 3;
         this.f = messagesController;
         this.c = chat;
@@ -182,7 +182,7 @@ public final /* synthetic */ class rh1 implements Runnable {
         this.e = runnable;
     }
 
-    public /* synthetic */ rh1(UniversalAdapter universalAdapter, int i, TLRPC.TL_messages_searchGlobal tL_messages_searchGlobal, boolean z, TLObject tLObject, byte b) {
+    public /* synthetic */ rh1(UniversalAdapter universalAdapter, int i, TLMethod_messages_searchGlobal tL_messages_searchGlobal, boolean z, TLObject tLObject, byte b) {
         this.a = b;
         this.f = universalAdapter;
         this.b = i;

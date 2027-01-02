@@ -5,8 +5,7 @@ import org.telegram.messenger.AnimationNotificationsLocker;
 import org.telegram.messenger.BotFullscreenButtons;
 import org.telegram.messenger.camera.CameraController;
 import org.telegram.messenger.voip.broadcast.BroadcastListenerSession;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.ActionBar;
 import org.telegram.ui.ActionBar.BottomSheetTabsOverlay;
 import org.telegram.ui.Business.BusinessLinksActivity;
@@ -61,7 +60,7 @@ public final /* synthetic */ class nt implements Runnable {
                 ((BlurringShader.BlurManager) obj).invalidateFallbackBlur();
                 break;
             case 5:
-                BoostDialogs.opex_lambda$showBulletin$0((TLRPC.Chat) obj);
+                BoostDialogs.opex_lambda$showBulletin$0((TLGen_Chat) obj);
                 break;
             case 6:
                 ((BotDownloads.FileDownload) obj).updateProgress();
@@ -94,7 +93,7 @@ public final /* synthetic */ class nt implements Runnable {
                 ((BroadcastListenerSession) obj).opex_lambda$stop$1();
                 break;
             case 16:
-                BusinessLinksActivity.opex_lambda$onLongClick$8((TL_account.TL_businessChatLink) obj);
+                BusinessLinksActivity.opex_lambda$onLongClick$8((TLGen_BusinessChatLink) obj);
                 break;
             case 17:
                 ((CacheChatsExceptionsFragment) obj).opex_lambda$createView$2();

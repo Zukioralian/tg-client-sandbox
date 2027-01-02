@@ -92,8 +92,6 @@ import org.telegram.messenger.Utilities;
 import org.telegram.messenger.browser.Browser;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tgnet.tl.TL_toncenter;
 import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.Gifts.GiftSheet;
@@ -193,6 +191,7 @@ import java.util.Locale;
 import org.telegram.messenger.ImageLocation;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.Vector;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.SimpleActionBar;
 import org.telegram.ui.Cells.FeedPinchArt;
 import org.telegram.ui.Components.BackupImageView;
@@ -243,7 +242,7 @@ public class WalletActivity extends UniversalFragment implements NotificationCen
         action.run();
     }
 
-    public static void p(GramWallet wallet, TL_wallet.currencyRate rate, ItemOptions options, View view) {
+    public static void p(GramWallet wallet, TLGen_CurrencyRate rate, ItemOptions options, View view) {
         wallet.currencies.setCurrency(rate.currency);
         options.dismiss();
     }
@@ -490,7 +489,7 @@ public class WalletActivity extends UniversalFragment implements NotificationCen
     private void populateCurrencies(LinearLayout currenciesLayout, GramWallet wallet, ItemOptions options) {
         currenciesLayout.removeAllViews();
         final String currency = wallet.currencies.getCurrency();
-        final TL_wallet.currencyRates rates = wallet.currencies.getCurrencies();
+        final TLGen_payments_CurrencyRates rates = wallet.currencies.getCurrencies();
         if (rates == null) {
             for (int i = 0; i < 3; ++i) {
                 final FlickerLoadingView flickerView = new FlickerLoadingView(getContext(), getResourceProvider());
@@ -501,7 +500,7 @@ public class WalletActivity extends UniversalFragment implements NotificationCen
             return;
         }
 
-        final Utilities.Callback<TL_wallet.currencyRate> addCurrency = rate -> {
+        final Utilities.Callback<TLGen_CurrencyRate> addCurrency = rate -> {
             if (rate == null) return;
             final ActionBarMenuSubItem button = new ActionBarMenuSubItem(getContext(), 2, false, false, resourceProvider);
             button.setPadding(dp(18), 0, dp(18), 0);
@@ -517,10 +516,10 @@ public class WalletActivity extends UniversalFragment implements NotificationCen
             currenciesLayout.addView(button, LayoutHelper.createLinear(200, LayoutHelper.WRAP_CONTENT));
         };
 
-        final ArrayList<TL_wallet.currencyRate> hintCurrencies = wallet.currencies.getHintCurrencies();
+        final ArrayList<TLGen_CurrencyRate> hintCurrencies = wallet.currencies.getHintCurrencies();
         final HashSet<String> hintedCurrencyCodes = new HashSet<>();
         for (int i = 0; i < hintCurrencies.size(); ++i) {
-            final TL_wallet.currencyRate rate = hintCurrencies.get(i);
+            final TLGen_CurrencyRate rate = hintCurrencies.get(i);
             if (rate != null && hintedCurrencyCodes.add(rate.currency)) {
                 addCurrency.run(rate);
             }
@@ -534,7 +533,7 @@ public class WalletActivity extends UniversalFragment implements NotificationCen
         }
 
         for (int i = 0; i < rates.rates.size(); ++i) {
-            final TL_wallet.currencyRate rate = rates.rates.get(i);
+            final TLGen_CurrencyRate rate = rates.rates.get(i);
             if (rate != null && !hintedCurrencyCodes.contains(rate.currency)) {
                 addCurrency.run(rate);
             }
@@ -546,7 +545,7 @@ public class WalletActivity extends UniversalFragment implements NotificationCen
     }
 
     private static void onCurrenciesLoaded(GramWallet wallet, boolean[] loaded, ActionBarMenuSubItem currencyItem, Runnable layoutCurrencies) {
-        final TL_wallet.currencyRates rates = wallet.currencies.getCurrencies();
+        final TLGen_payments_CurrencyRates rates = wallet.currencies.getCurrencies();
         if (rates == null || loaded[0]) return;
         currencyItem.setSubtext(wallet.currencies.getCurrencyTitle());
         layoutCurrencies.run();
@@ -2002,16 +2001,16 @@ public class WalletActivity extends UniversalFragment implements NotificationCen
     }
 
     /** The user behind a username, or null when it is not a user. */
-    static void resolveWalletQrUser(int account, String username, Utilities.Callback<TLRPC.User> done) {
+    static void resolveWalletQrUser(int account, String username, Utilities.Callback<TLGen_User> done) {
         MessagesController.getInstance(account).getUserNameResolver().resolve(username, peerId -> {
-            final TLRPC.User user = peerId != null && peerId > 0 && peerId != Long.MAX_VALUE
+            final TLGen_User user = peerId != null && peerId > 0 && peerId != Long.MAX_VALUE
                     ? MessagesController.getInstance(account).getUser(peerId) : null;
             done.run(user);
         });
     }
 
-    public static void v(int account, Utilities.Callback<TLRPC.User> done, Long peerId) {
-        final TLRPC.User user = peerId != null && peerId > 0 && peerId != Long.MAX_VALUE
+    public static void v(int account, Utilities.Callback<TLGen_User> done, Long peerId) {
+        final TLGen_User user = peerId != null && peerId > 0 && peerId != Long.MAX_VALUE
                 ? MessagesController.getInstance(account).getUser(peerId) : null;
         done.run(user);
     }
@@ -2324,7 +2323,7 @@ public class WalletActivity extends UniversalFragment implements NotificationCen
         final GramWallet wallet = GramWallet.getInstance(currentAccount);
         wallet.whenReady(() -> {
             final ConnectionsManager connectionsManager = ConnectionsManager.getInstance(currentAccount);
-            connectionsManager.sendRequestTyped(new TL_toncenter.getOnrampProviders(), AndroidUtilities::runOnUIThread, (res, err) -> {
+            connectionsManager.sendRequestTyped(new TLMethod_payments_getOnrampProviders(), AndroidUtilities::runOnUIThread, (res, err) -> {
                 if (res == null) {
                     whenDone.run(err != null && err.text != null ? err.text : "NULL_ERROR");
                     BulletinFactory.showError(err != null && err.text != null ? err.text : "NULL_ERROR");
@@ -2335,21 +2334,21 @@ public class WalletActivity extends UniversalFragment implements NotificationCen
                     BulletinFactory.showError("NO_PROVIDERS");
                     return;
                 }
-                final ArrayList<TL_toncenter.onrampProviderInfo> providers = res.objects;
-                TL_toncenter.onrampProviderInfo _provider = null;
-                for (TL_toncenter.onrampProviderInfo p : providers) {
+                final ArrayList<TLGen_OnrampProviderInfo> providers = res.objects;
+                TLGen_OnrampProviderInfo _provider = null;
+                for (TLGen_OnrampProviderInfo p : providers) {
                     if (p.supports_base_currencies && (p.crypto_currencies.contains("GRAM") || p.crypto_currencies.contains("gram"))) {
                         _provider = p;
                         break;
                     }
                 }
-                final TL_toncenter.onrampProviderInfo provider = _provider;
+                final TLGen_OnrampProviderInfo provider = _provider;
                 if (provider == null) {
                     whenDone.run("NO_SUITABLE_PROVIDER");
                     BulletinFactory.showError("NO_SUITABLE_PROVIDER");
                     return;
                 }
-                final TL_toncenter.createOnrampSession req = new TL_toncenter.createOnrampSession();
+                final TLMethod_payments_createOnrampSession req = new TLMethod_payments_createOnrampSession();
                 req.address = wallet.getAddress();
                 req.crypto_currency = "gram";
                 req.base_currency = wallet.currencies.getCurrency();
@@ -2826,7 +2825,7 @@ public class WalletActivity extends UniversalFragment implements NotificationCen
         if (collectible.attributes != null && !collectible.attributes.isEmpty()) {
             final TableView table = new TableView(context, resourceProvider);
             ThemeBind.fillBackground(table, Theme.createRoundRectDrawable(dp(10), Theme.getColor(Theme.key_windowBackgroundWhite, resourceProvider)), ThemeBind.of(Theme.key_windowBackgroundWhite), resourceProvider);
-            for (TL_wallet.nftAttribute attr : collectible.attributes) {
+            for (TLGen_wallet_NftAttribute attr : collectible.attributes) {
                 table.addRow(attr.trait_type, attr.value);
             }
             layout.addView(table, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, 0, 0, 0, 14));
@@ -3116,7 +3115,7 @@ public class WalletActivity extends UniversalFragment implements NotificationCen
         lastFragment.presentFragment(ChatActivity.of(peer.user_id));
     }
 
-    public static void N(NewBottomSheet[] sheet, TLRPC.User user, TL_wallet.walletTransactionPeerUser peer) {
+    public static void N(NewBottomSheet[] sheet, TLGen_User user, TL_wallet.walletTransactionPeerUser peer) {
         sheet[0].setOnDismissListener(new da(user, peer, (byte) 11));
         sheet[0].dismiss();
     }
@@ -3567,7 +3566,7 @@ public class WalletActivity extends UniversalFragment implements NotificationCen
             table.clear();
             if (t.peer instanceof TL_wallet.walletTransactionPeerUser) {
                 final TL_wallet.walletTransactionPeerUser peer = (TL_wallet.walletTransactionPeerUser) t.peer;
-                final TLRPC.User user = MessagesController.getInstance(currentAccount).getUser(peer.user_id);
+                final TLGen_User user = MessagesController.getInstance(currentAccount).getUser(peer.user_id);
                 if (user != null && !UserObject.isService(user.id)) {
                     table.addRowUser(incoming ? LocaleController.getString(R.string.WalletSender) : LocaleController.getString(R.string.WalletRecipient), currentAccount, peer.user_id,
                             () -> d1(onSend, sheet, peer), LocaleController.getString(R.string.WalletSend), onSend != null ? null : () -> {
@@ -3584,7 +3583,7 @@ public class WalletActivity extends UniversalFragment implements NotificationCen
                 }
             } else if (t.peer instanceof TL_wallet.walletTransactionPeerChannel) {
                 final TL_wallet.WalletTransactionPeer peer = t.peer;
-                final TLRPC.Chat chat = MessagesController.getInstance(currentAccount).getChat(peer.channel_id);
+                final TLGen_Chat chat = MessagesController.getInstance(currentAccount).getChat(peer.channel_id);
                 if (chat != null) {
                     table.addRowUser(incoming ? LocaleController.getString(R.string.WalletSender) : LocaleController.getString(R.string.WalletRecipient), currentAccount, -peer.channel_id,
                             () -> S(onSend, sheet, peer));
@@ -3976,8 +3975,8 @@ public class WalletActivity extends UniversalFragment implements NotificationCen
         } else if (id == NotificationCenter.walletStakingUpdate) {
             updateStaking();
         } else if (id == NotificationCenter.didSetOrRemoveTwoStepPassword) {
-            if (args.length > 0 && args[0] instanceof TL_account.Password) {
-                updatePasswordState((TL_account.Password) args[0]);
+            if (args.length > 0 && args[0] instanceof TLGen_account_Password) {
+                updatePasswordState((TLGen_account_Password) args[0]);
             } else {
                 requestPassword();
             }
@@ -4053,12 +4052,12 @@ public class WalletActivity extends UniversalFragment implements NotificationCen
 
     /** The terms of a staking row in the transaction sheet: what it was and, while it waits for the round, when it pays. */
     private static void addStakingRows(Context context, int currentAccount, TableView table, TL_wallet.walletTransaction t, Theme.ResourcesProvider resourceProvider) {
-        final TL_wallet.WalletStakingAction action = ((TL_wallet.walletTransactionPeerStaking) t.peer).action;
+        final TLGen_WalletStakingAction action = ((TL_wallet.walletTransactionPeerStaking) t.peer).action;
         final GramWalletStaking staking = GramWalletStaking.getInstance(currentAccount);
         final int reason;
-        if (action instanceof TL_wallet.walletStakingActionDeposit) {
+        if (action == TLGen_WalletStakingAction.walletStakingActionDeposit) {
             reason = R.string.WalletStakingReasonDeposit;
-        } else if (action instanceof TL_wallet.walletStakingActionWithdrawPending) {
+        } else if (action == TLGen_WalletStakingAction.walletStakingActionWithdrawPending) {
             reason = R.string.WalletStakingReasonWithdrawalRequest;
         } else {
             reason = R.string.WalletStakingReasonWithdrawal;
@@ -4243,14 +4242,14 @@ public class WalletActivity extends UniversalFragment implements NotificationCen
 
     private boolean loadedPassword, hasPassword;
     private void requestPassword() {
-        getConnectionsManager().sendRequestTyped(new TL_account.getPassword(), AndroidUtilities::runOnUIThread, (password, err) -> {
+        getConnectionsManager().sendRequestTyped(new TLMethod_account_getPassword(), AndroidUtilities::runOnUIThread, (password, err) -> {
             if (password != null) {
                 updatePasswordState(password);
             }
         });
     }
 
-    private void updatePasswordState(TL_account.Password password) {
+    private void updatePasswordState(TLGen_account_Password password) {
         loadedPassword = true;
         hasPassword = password.has_password;
         if (listView != null && listView.adapter != null) {
@@ -5197,7 +5196,7 @@ public class WalletActivity extends UniversalFragment implements NotificationCen
     }
 
 
-        public static /* synthetic */ void opex_lambda$createTransactionSheetContent$71(NewBottomSheet[] newBottomSheetArr, TLRPC.User user) {
+        public static /* synthetic */ void opex_lambda$createTransactionSheetContent$71(NewBottomSheet[] newBottomSheetArr, TLGen_User user) {
         newBottomSheetArr[0].setOnDismissListener(new ay6(user, (byte) 1));
         newBottomSheetArr[0].opex_lambda$new$0();
     }
@@ -5227,7 +5226,7 @@ public class WalletActivity extends UniversalFragment implements NotificationCen
 
 
         public static /* synthetic */ void opex_lambda$openOnramp$48(Utilities.Callback callback, GramWallet gramWallet, ConnectionsManager connectionsManager, Vector vector, TLRPC.TL_error tL_error) {
-        TL_toncenter.onrampProviderInfo onrampproviderinfo;
+        TLGen_OnrampProviderInfo onrampproviderinfo;
         String str;
         String str2;
         if (vector == null) {
@@ -5258,7 +5257,7 @@ public class WalletActivity extends UniversalFragment implements NotificationCen
             }
             Object obj = arrayList.get(i);
             i++;
-            onrampproviderinfo = (TL_toncenter.onrampProviderInfo) obj;
+            onrampproviderinfo = (TLGen_OnrampProviderInfo) obj;
             if (onrampproviderinfo.supports_base_currencies && (onrampproviderinfo.crypto_currencies.contains("GRAM") || onrampproviderinfo.crypto_currencies.contains("gram"))) {
                 break;
             }
@@ -5268,7 +5267,7 @@ public class WalletActivity extends UniversalFragment implements NotificationCen
             BulletinFactory.showError("NO_SUITABLE_PROVIDER");
             return;
         }
-        TL_toncenter.createOnrampSession createonrampsession = new TL_toncenter.createOnrampSession();
+        TLMethod_payments_createOnrampSession createonrampsession = new TLMethod_payments_createOnrampSession();
         createonrampsession.address = gramWallet.getAddress();
         createonrampsession.crypto_currency = "gram";
         createonrampsession.base_currency = gramWallet.currencies.getCurrency();
@@ -5302,7 +5301,7 @@ public class WalletActivity extends UniversalFragment implements NotificationCen
 
         public static /* synthetic */ void opex_lambda$openOnramp$49(int i, Utilities.Callback callback, GramWallet gramWallet) {
         ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i);
-        connectionsManager.sendRequestTyped(new TL_toncenter.getOnrampProviders(), new p7((byte) 0), new org.telegram.ui.Opexgram.w(callback, gramWallet, connectionsManager, (byte) 20));
+        connectionsManager.sendRequestTyped(new TLMethod_payments_getOnrampProviders(), new p7((byte) 0), new org.telegram.ui.Opexgram.w(callback, gramWallet, connectionsManager, (byte) 20));
     }
 
 
@@ -5330,12 +5329,12 @@ public class WalletActivity extends UniversalFragment implements NotificationCen
     }
 
 
-public static void H(org.telegram.tgnet.TLRPC.User p0, org.telegram.tgnet.tl.TL_wallet.walletTransactionPeerUser p1, android.content.DialogInterface p2) {
+public static void H(TLGen_User p0, org.telegram.tgnet.tl.TL_wallet.walletTransactionPeerUser p1, android.content.DialogInterface p2) {
         org.telegram.ui.Wallet.WalletActivity.opex_lambda$createTransactionSheetContent$72(p0, p1, p2);
     }
 
 
-    public static /* synthetic */ void opex_lambda$createTransactionSheetContent$72(TLRPC.User user, TL_wallet.walletTransactionPeerUser wallettransactionpeeruser, DialogInterface dialogInterface) {
+    public static /* synthetic */ void opex_lambda$createTransactionSheetContent$72(TLGen_User user, TL_wallet.walletTransactionPeerUser wallettransactionpeeruser, DialogInterface dialogInterface) {
         BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
         if (safeLastFragment == null) {
             return;
@@ -5344,7 +5343,7 @@ public static void H(org.telegram.tgnet.TLRPC.User p0, org.telegram.tgnet.tl.TL_
     }
 
 
-    public static /* synthetic */ void opex_lambda$openOnramp$47(Utilities.Callback callback, TL_toncenter.onrampSession onrampsession, TLRPC.TL_error tL_error) {
+    public static /* synthetic */ void opex_lambda$openOnramp$47(Utilities.Callback callback, TLGen_OnrampSession onrampsession, TLRPC.TL_error tL_error) {
         String str;
         if (onrampsession == null || TextUtils.isEmpty(onrampsession.url)) {
             if (tL_error == null || (str = tL_error.text) == null) {
@@ -5387,7 +5386,7 @@ public static void H(org.telegram.tgnet.TLRPC.User p0, org.telegram.tgnet.tl.TL_
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void opex_lambda$createTransactionSheetContent$70(TLRPC.User user, DialogInterface dialogInterface) {
+    public static /* synthetic */ void opex_lambda$createTransactionSheetContent$70(TLGen_User user, DialogInterface dialogInterface) {
         BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
         if (safeLastFragment == null) {
             return;

@@ -7,6 +7,7 @@ import org.telegram.messenger.SendMessagesHelper;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.SelectAnimatedEmojiDialog;
 
@@ -38,7 +39,7 @@ public final /* synthetic */ class t15 implements Utilities.Callback {
         NotificationCenter.NotificationCenterDelegate owner = this.d;
         switch (b) {
             case 0:
-                ProfileActivity.k0((ProfileActivity) owner, (TLRPC.ChannelParticipant) obj5, (TLRPC.User) obj4, (TLRPC.ChatParticipant) obj3, this.b, (String) obj2, (Integer) obj);
+                ProfileActivity.k0((ProfileActivity) owner, (TLRPC.ChannelParticipant) obj5, (TLGen_User) obj4, (TLRPC.ChatParticipant) obj3, this.b, (String) obj2, (Integer) obj);
                 break;
             case 1:
                 SelectAnimatedEmojiDialog.E((SelectAnimatedEmojiDialog) owner, this.b, (LinkedHashSet) obj5, (String) obj2, (HashMap) obj4, (ArrayList) obj3, (Runnable) obj);
@@ -49,7 +50,7 @@ public final /* synthetic */ class t15 implements Utilities.Callback {
         }
     }
 
-    public /* synthetic */ t15(ProfileActivity profileActivity, TLRPC.ChannelParticipant channelParticipant, TLRPC.User user, TLRPC.ChatParticipant chatParticipant, boolean z, String str) {
+    public /* synthetic */ t15(ProfileActivity profileActivity, TLRPC.ChannelParticipant channelParticipant, TLGen_User user, TLRPC.ChatParticipant chatParticipant, boolean z, String str) {
         this.a = 0;
         this.d = profileActivity;
         this.e = channelParticipant;

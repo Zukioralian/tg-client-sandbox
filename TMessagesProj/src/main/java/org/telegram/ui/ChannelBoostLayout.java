@@ -664,7 +664,7 @@ public class ChannelBoostLayout extends FrameLayout {
     }
 
 
-        public /* synthetic */ void opex_lambda$loadStatistic$1(TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus) {
+        public /* synthetic */ void opex_lambda$loadStatistic$1(TLGen_premium_BoostsStatus tL_premium_boostsStatus) {
         this.boostsStatus = tL_premium_boostsStatus;
         this.progressLayout.animate().cancel();
         this.progressLayout.animate().alpha(0.0f).setDuration(100L).setStartDelay(0L).setListener(new AnimatorListenerAdapter() { // from class: org.telegram.ui.ChannelBoostLayout.2
@@ -678,7 +678,7 @@ public class ChannelBoostLayout extends FrameLayout {
     }
 
 
-        public /* synthetic */ void opex_lambda$loadStatistic$2(TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus) {
+        public /* synthetic */ void opex_lambda$loadStatistic$2(TLGen_premium_BoostsStatus tL_premium_boostsStatus) {
         AndroidUtilities.runOnUIThread(new v20(this, tL_premium_boostsStatus, (byte) 26));
     }
 }

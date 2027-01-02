@@ -13,7 +13,7 @@ import org.telegram.messenger.MessageObject;
 import org.telegram.messenger.Utilities;
 import org.telegram.messenger.video.VideoAds;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.ActionBarMenuSubItem;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.BottomSheet;
@@ -54,7 +54,7 @@ public final /* synthetic */ class y5 implements View.OnClickListener {
     public final /* synthetic */ Object d;
     public final /* synthetic */ Object e;
 
-    public /* synthetic */ y5(Context context, VideoAds videoAds, TLRPC.TL_sponsoredMessage tL_sponsoredMessage, ItemOptions itemOptions) {
+    public /* synthetic */ y5(Context context, VideoAds videoAds, TLGen_SponsoredMessage tL_sponsoredMessage, ItemOptions itemOptions) {
         this.a = (byte) 16;
         this.b = videoAds;
         this.d = itemOptions;
@@ -110,16 +110,16 @@ public final /* synthetic */ class y5 implements View.OnClickListener {
                 ((PaintView) obj4).opex_lambda$new$12((Context) obj3, (Bitmap) obj, (PersistColorPalette) obj2, view);
                 break;
             case 13:
-                ((ProfileActivity) obj4).opex_lambda$updateProfileData$117((TLRPC.EmojiStatus) obj3, (TLRPC.User) obj, (SimpleTextView) obj2, view);
+                ((ProfileActivity) obj4).opex_lambda$updateProfileData$117((TLRPC.EmojiStatus) obj3, (TLGen_User) obj, (SimpleTextView) obj2, view);
                 break;
             case 14:
-                ((ProfileGiftsContainer.UnpinSheet) obj4).opex_lambda$new$2((StarsController.GiftsList) obj3, (TL_stars.SavedStarGift) obj, (Utilities.Callback0Return) obj2, view);
+                ((ProfileGiftsContainer.UnpinSheet) obj4).opex_lambda$new$2((StarsController.GiftsList) obj3, (TLGen_SavedStarGift) obj, (Utilities.Callback0Return) obj2, view);
                 break;
             case 15:
                 ((RevenueSharingAdsInfoBottomSheet) obj4).opex_lambda$new$1((Utilities.Callback) obj3, (Theme.ResourcesProvider) obj, (ImageView) obj2, view);
                 break;
             case 16:
-                ((VideoAds) obj4).opex_lambda$show$7((ItemOptions) obj, (TLRPC.TL_sponsoredMessage) obj2, (Context) obj3, view);
+                ((VideoAds) obj4).opex_lambda$show$7((ItemOptions) obj, (TLGen_SponsoredMessage) obj2, (Context) obj3, view);
                 break;
             case 17:
                 WalletKeysBackupFragment.opex_lambda$showRecoveryPhraseAlert$5((Context) obj3, (Theme.ResourcesProvider) obj, (Runnable) obj4, (BottomSheet) obj2, view);

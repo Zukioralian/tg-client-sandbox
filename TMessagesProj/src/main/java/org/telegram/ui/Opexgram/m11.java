@@ -13,7 +13,7 @@ import org.telegram.messenger.SendMessagesHelper;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.tlgen.*;
 import org.telegram.ui.Cells.ChatMessageCell;
 import org.telegram.ui.Components.SlotsDrawable;
 import org.telegram.ui.Components.voip.VoIPHelper;
@@ -31,7 +31,7 @@ public final /* synthetic */ class m11 implements Runnable {
     public final /* synthetic */ Object f;
     public final /* synthetic */ Object h;
 
-    public /* synthetic */ m11(Activity activity, int i, TLRPC.InputGroupCall inputGroupCall, boolean z, TLRPC.GroupCall groupCall, HashSet hashSet) {
+    public /* synthetic */ m11(Activity activity, int i, TLGen_InputGroupCall inputGroupCall, boolean z, TLGen_GroupCall groupCall, HashSet hashSet) {
         this.a = (byte) 7;
         this.d = activity;
         this.c = i;
@@ -53,7 +53,7 @@ public final /* synthetic */ class m11 implements Runnable {
                 ((ContactsController) obj4).opex_lambda$processLoadedContacts$37(this.c, (ArrayList) obj3, (ArrayList) obj2, (m33) obj, this.b);
                 break;
             case 1:
-                GramWallet.X((GramWallet) obj4, this.b, (GramWallet.SecretPhrase) obj3, (TL_wallet.proofChallenge) obj2, this.c, (Utilities.Callback2) obj);
+                GramWallet.X((GramWallet) obj4, this.b, (GramWallet.SecretPhrase) obj3, (TLGen_wallet_ProofChallenge) obj2, this.c, (Utilities.Callback2) obj);
                 break;
             case 2:
                 ej4 ej4Var = (ej4) obj4;
@@ -131,7 +131,7 @@ public final /* synthetic */ class m11 implements Runnable {
                 }
                 break;
             case 3:
-                PhotoPickerActivity.i((PhotoPickerActivity) obj4, (String) obj3, this.c, (TLObject) obj2, this.b, (TLRPC.User) obj);
+                PhotoPickerActivity.i((PhotoPickerActivity) obj4, (String) obj3, this.c, (TLObject) obj2, this.b, (TLGen_User) obj);
                 break;
             case 4:
                 RichEditorListView.Z0((RichEditorListView) obj4, (Uri) obj3, this.b, (String) obj2, this.c, (BlockRow) obj);
@@ -143,7 +143,7 @@ public final /* synthetic */ class m11 implements Runnable {
                 SlotsDrawable.x((SlotsDrawable) obj4, (TLRPC.TL_messages_stickerSet) obj3, this.c, (MessageObject) obj2, (ChatMessageCell) obj, this.b);
                 break;
             default:
-                VoIPHelper.n((Activity) obj4, this.c, (TLRPC.InputGroupCall) obj3, this.b, (TLRPC.GroupCall) obj2, (HashSet) obj);
+                VoIPHelper.n((Activity) obj4, this.c, (TLGen_InputGroupCall) obj3, this.b, (TLGen_GroupCall) obj2, (HashSet) obj);
                 break;
         }
     }
@@ -178,7 +178,7 @@ public final /* synthetic */ class m11 implements Runnable {
         this.b = z;
     }
 
-    public /* synthetic */ m11(PhotoPickerActivity photoPickerActivity, String str, int i, TLObject tLObject, boolean z, TLRPC.User user) {
+    public /* synthetic */ m11(PhotoPickerActivity photoPickerActivity, String str, int i, TLObject tLObject, boolean z, TLGen_User user) {
         this.a = (byte) 3;
         this.d = photoPickerActivity;
         this.e = str;
@@ -188,7 +188,7 @@ public final /* synthetic */ class m11 implements Runnable {
         this.h = user;
     }
 
-    public /* synthetic */ m11(GramWallet gramWallet, boolean z, GramWallet.SecretPhrase secretPhrase, TL_wallet.proofChallenge proofchallenge, int i, Utilities.Callback2 callback2) {
+    public /* synthetic */ m11(GramWallet gramWallet, boolean z, GramWallet.SecretPhrase secretPhrase, TLGen_wallet_ProofChallenge proofchallenge, int i, Utilities.Callback2 callback2) {
         this.a = (byte) 1;
         this.d = gramWallet;
         this.b = z;

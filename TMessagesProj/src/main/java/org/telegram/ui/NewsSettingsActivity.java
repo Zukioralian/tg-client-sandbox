@@ -60,7 +60,7 @@ public class NewsSettingsActivity extends UniversalFragment implements Notificat
             owner.listView.adapter.update(true);
         }
     }
-    public static void r(int account, TL_feed.TL_feed_setInterestCategories request, org.telegram.ui.Opexgram.g14 callback, TLObject response, TLRPC.TL_error error) {
+    public static void r(int account, TLMethod_feed_setInterestCategories request, org.telegram.ui.Opexgram.g14 callback, TLObject response, TLRPC.TL_error error) {
         org.telegram.messenger.AndroidUtilities.runOnUIThread(new org.telegram.ui.Opexgram.fy2(response, account, request, callback));
     }
 
@@ -508,13 +508,13 @@ public class NewsSettingsActivity extends UniversalFragment implements Notificat
     }
 
 
-public static void m(org.telegram.tgnet.TLObject p0, int p1, org.telegram.tgnet.tl.TL_feed.TL_feed_setInterestCategories p2, org.telegram.messenger.Utilities.Callback p3) {
+public static void m(org.telegram.tgnet.TLObject p0, int p1, TLMethod_feed_setInterestCategories p2, org.telegram.messenger.Utilities.Callback p3) {
         org.telegram.ui.NewsSettingsActivity.opex_lambda$onFragmentDestroy$12(p0, p1, p2, p3);
     }
 
 
-    public static /* synthetic */ void opex_lambda$onFragmentDestroy$12(TLObject tLObject, int i, TL_feed.TL_feed_setInterestCategories tL_feed_setInterestCategories, Utilities.Callback callback) {
-        boolean z = tLObject instanceof TLRPC.TL_boolTrue;
+    public static /* synthetic */ void opex_lambda$onFragmentDestroy$12(TLObject tLObject, int i, TLMethod_feed_setInterestCategories tL_feed_setInterestCategories, Utilities.Callback callback) {
+        boolean z = TLGen_Bool.boolTrue.is(tLObject);
         if (z) {
             NewsSettings.setSelectedInterests(i, tL_feed_setInterestCategories.category_ids);
         }

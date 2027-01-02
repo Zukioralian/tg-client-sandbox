@@ -12,6 +12,7 @@ import org.telegram.messenger.UserConfig;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.Components.BulletinFactory;
 import org.telegram.ui.Components.ItemOptions;
@@ -94,8 +95,8 @@ public final class od4 extends UniversalFragment {
             BulletinFactory.of(this).showForError(error);
             return;
         }
-        if (tlObject instanceof TLRPC.Updates) {
-            getMessagesController().processUpdates((TLRPC.Updates) tlObject, false);
+        if (tlObject instanceof TLGen_Updates) {
+            getMessagesController().processUpdates((TLGen_Updates) tlObject, false);
         }
         BulletinFactory of = BulletinFactory.of(this);
         x93.u(R.string.OpexgramBotRefundDone, new Object[]{DialogObject.getShortName(this.currentAccount, j)}, of, R.raw.done);
@@ -112,17 +113,17 @@ public final class od4 extends UniversalFragment {
     }
 
     public final void i() {
-        TLRPC.InputPeer inputPeer;
+        TLGen_InputPeer inputPeer;
         if (this.d || this.e) {
             return;
         }
         this.d = true;
-        TL_stars.TL_payments_getStarsTransactions req = new TL_stars.TL_payments_getStarsTransactions();
-        TLRPC.User currentUser = UserConfig.getInstance(this.currentAccount).getCurrentUser();
+        TLMethod_payments_getStarsTransactions req = new TLMethod_payments_getStarsTransactions();
+        TLGen_User currentUser = UserConfig.getInstance(this.currentAccount).getCurrentUser();
         if (currentUser == null) {
-            inputPeer = new TLRPC.TL_inputPeerSelf();
+            inputPeer = new TLGen_InputPeer_inputPeerSelf();
         } else {
-            TLRPC.TL_inputPeerUser peerUser = new TLRPC.TL_inputPeerUser();
+            TLGen_InputPeer_inputPeerUser peerUser = new TLGen_InputPeer_inputPeerUser();
             peerUser.user_id = currentUser.id;
             peerUser.access_hash = currentUser.access_hash;
             inputPeer = peerUser;
@@ -174,8 +175,8 @@ public final class od4 extends UniversalFragment {
         TL_stars.StarsTransaction tx = (TL_stars.StarsTransaction) obj;
         long j = 0;
         if (!tx.refund && !tx.pending && !tx.failed && tx.id != null && tx.amount != null && tx.amount.positive()) {
-            TL_stars.StarsTransactionPeer txPeer = tx.peer;
-            if (txPeer instanceof TL_stars.TL_starsTransactionPeer) {
+            TLGen_StarsTransactionPeer txPeer = tx.peer;
+            if (txPeer instanceof TLGen_StarsTransactionPeer_starsTransactionPeer) {
                 long peerDialogId = DialogObject.getPeerDialogId(txPeer.peer);
                 if (peerDialogId > 0) {
                     j = peerDialogId;

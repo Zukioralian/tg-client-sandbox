@@ -62,6 +62,7 @@ import org.telegram.ui.Opexgram.rq5;
 import org.telegram.ui.Opexgram.ui1;
 import org.telegram.ui.Opexgram.xu0;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tlgen.*;
 import org.telegram.ui.Components.LinkActionView;
 import org.telegram.ui.Opexgram.y5;
 import org.telegram.messenger.R.drawable;
@@ -189,7 +190,7 @@ public class LinkActionView extends LinearLayout {
                 }
                 fragment.showDialog(new ShareAlert(getContext(), null, link, false, link, false, fragment.getResourceProvider()) {
                     @Override
-                    protected void onSend(LongSparseArray<TLRPC.Dialog> dids, int count, TLRPC.TL_forumTopic topic, boolean showToast) {
+                    protected void onSend(LongSparseArray<TLGen_Dialog> dids, int count, TLRPC.TL_forumTopic topic, boolean showToast) {
                         if (!showToast) return;
                         final String str;
                         if (dids != null && dids.size() == 1) {
@@ -480,11 +481,11 @@ public class LinkActionView extends LinearLayout {
         this.delegate = delegate;
     }
 
-    public void setUsers(int usersCount, ArrayList<TLRPC.User> importers) {
+    public void setUsers(int usersCount, ArrayList<TLGen_User> importers) {
         setUsers(usersCount, importers, false);
     }
 
-    public void setUsers(int usersCount, ArrayList<TLRPC.User> importers, boolean animated) {
+    public void setUsers(int usersCount, ArrayList<TLGen_User> importers, boolean animated) {
         this.usersCount = usersCount;
         if (usersCount == 0) {
             avatarsContainer.setVisibility(View.GONE);
@@ -513,7 +514,7 @@ public class LinkActionView extends LinearLayout {
 
     private String loadedInviteLink;
 
-    public void loadUsers(TLRPC.TL_chatInviteExported invite, long chatId) {
+    public void loadUsers(TLGen_ExportedChatInvite_chatInviteExported invite, long chatId) {
         if (invite == null) {
             setUsers(0, null, false);
             return;
@@ -521,13 +522,13 @@ public class LinkActionView extends LinearLayout {
         if (!TextUtils.equals(loadedInviteLink, invite.link)) {
             setUsers(invite.usage, invite.importers, false);
             if (invite.usage > 0 && invite.importers == null && !loadingImporters) {
-                TLRPC.TL_messages_getChatInviteImporters req = new TLRPC.TL_messages_getChatInviteImporters();
+                TLMethod_messages_getChatInviteImporters req = new TLMethod_messages_getChatInviteImporters();
                 if (invite.link != null) {
                     req.flags |= 2;
                     req.link = invite.link;
                 }
                 req.peer = MessagesController.getInstance(UserConfig.selectedAccount).getInputPeer(-chatId);
-                req.offset_user = new TLRPC.TL_inputUserEmpty();
+                req.offset_user = new TLGen_InputUser_inputUserEmpty();
                 req.limit = Math.min(invite.usage, 3);
 
                 loadingImporters = true;
@@ -536,7 +537,7 @@ public class LinkActionView extends LinearLayout {
                         loadingImporters = false;
                         loadedInviteLink = invite.link;
                         if (error == null) {
-                            TLRPC.TL_messages_chatInviteImporters inviteImporters = (TLRPC.TL_messages_chatInviteImporters) response;
+                            TLGen_messages_ChatInviteImporters inviteImporters = (TLGen_messages_ChatInviteImporters) response;
                             if (invite.importers == null) {
                                 invite.importers = new ArrayList<>(3);
                             }
@@ -574,27 +575,27 @@ public class LinkActionView extends LinearLayout {
     }
 
 
-public static void l(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL_chatInviteExported p1, org.telegram.tgnet.TLRPC.TL_error p2, org.telegram.ui.Components.LinkActionView p3) {
+public static void l(org.telegram.tgnet.TLObject p0, TLGen_ExportedChatInvite_chatInviteExported p1, org.telegram.tgnet.TLRPC.TL_error p2, org.telegram.ui.Components.LinkActionView p3) {
         p3.opex_lambda$loadUsers$12(p1, p0, p2);
     }
 
 
-    public /* synthetic */ void opex_lambda$loadUsers$12(TLRPC.TL_chatInviteExported tL_chatInviteExported, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$loadUsers$12(TLGen_ExportedChatInvite_chatInviteExported tL_chatInviteExported, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new ui1((Object) this, (Object) tL_chatInviteExported, (Object) tL_error, (Object) tLObject, (byte) 21));
     }
 
 
-public static void c(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL_chatInviteExported p1, org.telegram.tgnet.TLRPC.TL_error p2, org.telegram.ui.Components.LinkActionView p3) {
+public static void c(org.telegram.tgnet.TLObject p0, TLGen_ExportedChatInvite_chatInviteExported p1, org.telegram.tgnet.TLRPC.TL_error p2, org.telegram.ui.Components.LinkActionView p3) {
         p3.opex_lambda$loadUsers$11(p1, p2, p0);
     }
 
 
-    public /* synthetic */ void opex_lambda$loadUsers$11(TLRPC.TL_chatInviteExported tL_chatInviteExported, TLRPC.TL_error tL_error, TLObject tLObject) {
+    public /* synthetic */ void opex_lambda$loadUsers$11(TLGen_ExportedChatInvite_chatInviteExported tL_chatInviteExported, TLRPC.TL_error tL_error, TLObject tLObject) {
         this.loadingImporters = false;
         this.loadedInviteLink = tL_chatInviteExported.link;
         if (tL_error == null) {
-            TLRPC.TL_messages_chatInviteImporters tL_messages_chatInviteImporters = (TLRPC.TL_messages_chatInviteImporters) tLObject;
-            ArrayList<TLRPC.User> arrayList = tL_chatInviteExported.importers;
+            TLGen_messages_ChatInviteImporters tL_messages_chatInviteImporters = (TLGen_messages_ChatInviteImporters) tLObject;
+            ArrayList<TLGen_User> arrayList = tL_chatInviteExported.importers;
             if (arrayList == null) {
                 arrayList = new ArrayList<>(3);
                 tL_chatInviteExported.importers = arrayList;

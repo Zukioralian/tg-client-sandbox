@@ -6,7 +6,7 @@ import android.text.TextUtils;
 
 import org.telegram.messenger.ApplicationLoader;
 import org.telegram.messenger.R;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 import org.telegram.ui.Components.IconBackgroundColors;
 import org.telegram.ui.Components.UItem;
 
@@ -66,7 +66,7 @@ public abstract class un4 {
         for (int i = 0; i < tail.size(); i++) {
             UItem item = tail.get(i);
             tn4 entry;
-            if (item.object instanceof TLRPC.TL_attachMenuBot) {
+            if (item.object instanceof TLGen_AttachMenuBot_attachMenuBot) {
                 entry = a.get("wallet");
                 if (entry == null || entry.b != section) {
                     entry = null;

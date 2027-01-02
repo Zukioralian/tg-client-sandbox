@@ -5,6 +5,7 @@ import org.telegram.messenger.voip.VoIPService;
 import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 import org.telegram.ui.Components.DialogsBotsAdapter;
 import org.telegram.ui.Components.DialogsChannelsAdapter;
 import org.telegram.ui.Components.UniversalAdapter;
@@ -34,11 +35,11 @@ public final /* synthetic */ class th1 implements RequestDelegate {
         switch (b) {
             case 0:
                 boolean z = this.d;
-                ((DialogsBotsAdapter) obj2).opex_lambda$searchMessages$4(this.b, (TLRPC.TL_messages_searchGlobal) obj, z, tLObject, tL_error);
+                ((DialogsBotsAdapter) obj2).opex_lambda$searchMessages$4(this.b, (TLMethod_messages_searchGlobal) obj, z, tLObject, tL_error);
                 break;
             case 1:
                 boolean z2 = this.d;
-                ((DialogsChannelsAdapter) obj2).opex_lambda$searchMessages$1(this.b, (TLRPC.TL_messages_searchGlobal) obj, z2, tLObject, tL_error);
+                ((DialogsChannelsAdapter) obj2).opex_lambda$searchMessages$1(this.b, (TLMethod_messages_searchGlobal) obj, z2, tLObject, tL_error);
                 break;
             case 2:
                 ((SendMessagesHelper) obj2).opex_lambda$performSendDelayedMessage$53((SendMessagesHelper.DelayedMessage) obj, this.d, this.b, tLObject, tL_error);
@@ -59,7 +60,7 @@ public final /* synthetic */ class th1 implements RequestDelegate {
         this.b = i;
     }
 
-    public /* synthetic */ th1(UniversalAdapter universalAdapter, int i, TLRPC.TL_messages_searchGlobal tL_messages_searchGlobal, boolean z, byte b) {
+    public /* synthetic */ th1(UniversalAdapter universalAdapter, int i, TLMethod_messages_searchGlobal tL_messages_searchGlobal, boolean z, byte b) {
         this.a = b;
         this.e = universalAdapter;
         this.b = i;

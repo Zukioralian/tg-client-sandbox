@@ -589,9 +589,9 @@ public static void t(org.telegram.ui.Stories.RtcLivePlayer p0, org.telegram.tgne
 
 
     public /* synthetic */ void opex_lambda$onJoined$2(TLObject tLObject, TLRPC.TL_error tL_error) {
-        TLRPC.TL_groupCallParticipantVideo tL_groupCallParticipantVideo;
-        if (tLObject instanceof TL_phone.groupCall) {
-            TL_phone.groupCall groupcall = (TL_phone.groupCall) tLObject;
+        TLGen_GroupCallParticipantVideo tL_groupCallParticipantVideo;
+        if (tLObject instanceof TLGen_phone_GroupCall) {
+            TLGen_phone_GroupCall groupcall = (TLGen_phone_GroupCall) tLObject;
             int i = 0;
             MessagesController.getInstance(this.currentAccount).putUsers(groupcall.users, false);
             MessagesController.getInstance(this.currentAccount).putChats(groupcall.chats, false);
@@ -608,7 +608,7 @@ public static void t(org.telegram.ui.Stories.RtcLivePlayer p0, org.telegram.tgne
                 }
                 i++;
             }
-            TLRPC.GroupCallParticipant groupCallParticipant = this.participant;
+            TLGen_GroupCallParticipant groupCallParticipant = this.participant;
             if (groupCallParticipant == null || (tL_groupCallParticipantVideo = groupCallParticipant.video) == null) {
                 AndroidUtilities.runOnUIThread(this::updateBroadcastVideoRequests);
             } else {

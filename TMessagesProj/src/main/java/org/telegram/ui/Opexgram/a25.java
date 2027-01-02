@@ -32,6 +32,7 @@ import org.telegram.messenger.camera.CameraView;
 import org.telegram.tgnet.QuickAckDelegate;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.Cells.CheckBoxCell;
@@ -230,7 +231,7 @@ public final /* synthetic */ class a25 implements AlertDialog.OnButtonClickListe
     }
 
     public final void onBoughtGift(TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, boolean z) {
-        ProfileGiftsContainer.Page.s((ProfileGiftsContainer.Page) this.b, (TL_stars.SavedStarGift) this.c, tL_starGiftUnique, j, z);
+        ProfileGiftsContainer.Page.s((ProfileGiftsContainer.Page) this.b, (TLGen_SavedStarGift) this.c, tL_starGiftUnique, j, z);
     }
 
     public final void onCameraInit() {
@@ -260,7 +261,7 @@ public final /* synthetic */ class a25 implements AlertDialog.OnButtonClickListe
                 SearchViewPager.s((SearchViewPager) obj2, (ArrayList) obj, alertDialog, i);
                 break;
             case Maneuver.TYPE_ON_RAMP_SHARP_LEFT /* 17 */:
-                SelectChatUserSheet.o0((SelectChatUserSheet) obj2, (TLRPC.User) obj, alertDialog, i);
+                SelectChatUserSheet.o0((SelectChatUserSheet) obj2, (TLGen_User) obj, alertDialog, i);
                 break;
             case 21:
                 StickersDialogs.f((Runnable) obj2, (TLRPC.StickerSet) obj, alertDialog, i);
@@ -360,6 +361,6 @@ public final /* synthetic */ class a25 implements AlertDialog.OnButtonClickListe
 
     @Override // org.telegram.messenger.MessagesStorage.BooleanCallback
     public final void run(boolean z) {
-        SharedMediaLayout.b((SharedMediaLayout) this.b, (TLRPC.User) this.c, z);
+        SharedMediaLayout.b((SharedMediaLayout) this.b, (TLGen_User) this.c, z);
     }
 }

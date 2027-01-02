@@ -79,7 +79,7 @@ import org.telegram.ui.LNavigation.NavigationExt;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.HashSet;
-import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tlgen.*;
 import android.util.Property;
 import android.view.KeyEvent;
 import org.telegram.ui.Opexgram.fa;
@@ -96,8 +96,8 @@ import org.telegram.ui.ContactAddActivity;
 import org.telegram.ui.PhotoViewer;
 
 public class ContactAddActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate, ImageUpdater.ImageUpdaterDelegate {
-    public static void o(ContactAddActivity owner, TLRPC.User user, AlertDialog dialog, int which) {
-        ArrayList<TLRPC.User> users = new ArrayList<>();
+    public static void o(ContactAddActivity owner, TLGen_User user, AlertDialog dialog, int which) {
+        ArrayList<TLGen_User> users = new ArrayList<>();
         users.add(user);
         owner.getContactsController().deleteContact(users, true);
         if (user != null) {
@@ -183,7 +183,7 @@ public class ContactAddActivity extends BaseFragment implements NotificationCent
         addContact = getArguments().getBoolean("addContact", false);
         focusNotes = getArguments().getBoolean("focus_notes", false);
         needAddException = MessagesController.getNotificationsSettings(currentAccount).getBoolean("dialog_bar_exception" + user_id, false);
-        TLRPC.User user = null;
+        TLGen_User user = null;
         if (user_id != 0) {
             user = getMessagesController().getUser(user_id);
         }
@@ -227,8 +227,8 @@ public class ContactAddActivity extends BaseFragment implements NotificationCent
                     finishFragment();
                 } else if (id == done_button) {
                     if (firstNameField.getText().length() != 0) {
-                        final TLRPC.User user = getMessagesController().getUser(user_id);
-                        final TLRPC.UserFull userInfo = getMessagesController().getUserFull(user_id);
+                        final TLGen_User user = getMessagesController().getUser(user_id);
+                        final TLGen_UserFull userInfo = getMessagesController().getUserFull(user_id);
                         user.first_name = firstNameField.getText().toString();
                         user.last_name = lastNameField.getText().toString();
                         user.contact = true;
@@ -368,7 +368,7 @@ public class ContactAddActivity extends BaseFragment implements NotificationCent
         });
 
         if (!addContact) {
-            final TLRPC.User user = getMessagesController().getUser(user_id);
+            final TLGen_User user = getMessagesController().getUser(user_id);
 
             suggestPhoto = new TextCell(context, resourcesProvider);
             suggestPhoto.setTextAndIcon(LocaleController.formatString(R.string.SuggestUserPhoto, user.first_name), R.drawable.msg_addphoto, true);
@@ -465,7 +465,7 @@ public class ContactAddActivity extends BaseFragment implements NotificationCent
                     getString(R.string.UserSuggestBirthdayButton),
                     null,
                     birthday -> {
-                        final TLRPC.TL_users_suggestBirthday req = new TLRPC.TL_users_suggestBirthday();
+                        final TLMethod_users_suggestBirthday req = new TLMethod_users_suggestBirthday();
                         req.id = getMessagesController().getInputUser(user_id);
                         req.birthday = birthday;
                         ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> p(this, res, err));
@@ -476,7 +476,7 @@ public class ContactAddActivity extends BaseFragment implements NotificationCent
             });
 
 //            getMessagesController().loadDialogPhotos(user_id, 2, 0, true, getClassGuid(), null);
-            TLRPC.UserFull userFull = getMessagesController().getUserFull(user_id);
+            TLGen_UserFull userFull = getMessagesController().getUserFull(user_id);
             if (userFull != null) {
                 prevAvatar = userFull.profile_photo;
                 if (prevAvatar == null) {
@@ -512,7 +512,7 @@ public class ContactAddActivity extends BaseFragment implements NotificationCent
 
     private boolean firstSet = true;
     private void fillItems(ArrayList<UItem> items, UniversalAdapter adapter) {
-        final TLRPC.User user = getMessagesController().getUser(user_id);
+        final TLGen_User user = getMessagesController().getUser(user_id);
 
         items.add(UItem.asCustom(infoLayout));
         items.add(UItem.asCustom(firstNameField));
@@ -537,7 +537,7 @@ public class ContactAddActivity extends BaseFragment implements NotificationCent
         items.add(UItem.asShadow(getString(R.string.AddNotesInfo)));
 
         if (!addContact) {
-            final TLRPC.UserFull userInfo = getMessagesController().getUserFull(user_id);
+            final TLGen_UserFull userInfo = getMessagesController().getUserFull(user_id);
             if (userInfo != null && userInfo.birthday == null) {
                 items.add(UItem.asCustom(suggestBirthday));
             }
@@ -566,7 +566,7 @@ public class ContactAddActivity extends BaseFragment implements NotificationCent
                     lastNameField.setText(user.last_name);
                 }
 
-                final TLRPC.UserFull userInfo = getMessagesController().getUserFull(user_id);
+                final TLGen_UserFull userInfo = getMessagesController().getUserFull(user_id);
                 if (userInfo != null) {
                     if (userInfo.note != null) {
                         noteField.setText(userInfo.note);
@@ -588,7 +588,7 @@ public class ContactAddActivity extends BaseFragment implements NotificationCent
 
     private void onItemClick(UItem item, View view, int position, float x, float y) {
         if (item.id == 1) {
-            final TLRPC.User user = getMessagesController().getUser(user_id);
+            final TLGen_User user = getMessagesController().getUser(user_id);
             if (user == null || getParentActivity() == null) {
                 return;
             }
@@ -596,7 +596,7 @@ public class ContactAddActivity extends BaseFragment implements NotificationCent
                 .setTitle(LocaleController.getString(R.string.DeleteContact))
                 .setMessage(LocaleController.getString(R.string.AreYouSureDeleteContact))
                 .setPositiveButton(LocaleController.getString(R.string.Delete), (dialogInterface, i) -> {
-                    final ArrayList<TLRPC.User> arrayList = new ArrayList<>();
+                    final ArrayList<TLGen_User> arrayList = new ArrayList<>();
                     arrayList.add(user);
                     getContactsController().deleteContact(arrayList, true);
                     if (user != null) {
@@ -679,7 +679,7 @@ public class ContactAddActivity extends BaseFragment implements NotificationCent
         if (nameTextView == null) {
             return;
         }
-        TLRPC.User user = getMessagesController().getUser(user_id);
+        TLGen_User user = getMessagesController().getUser(user_id);
         if (user == null) {
             return;
         }
@@ -695,7 +695,7 @@ public class ContactAddActivity extends BaseFragment implements NotificationCent
     }
 
     private String getPhone() {
-        TLRPC.User user = getMessagesController().getUser(user_id);
+        TLGen_User user = getMessagesController().getUser(user_id);
         return user != null && !TextUtils.isEmpty(user.phone) ? user.phone : phone;
     }
 
@@ -724,11 +724,11 @@ public class ContactAddActivity extends BaseFragment implements NotificationCent
         }
     }
 
-    public static void l(ContactAddActivity owner, Context context, TLRPC.User user, View view) {
+    public static void l(ContactAddActivity owner, Context context, TLGen_User user, View view) {
         owner.confirmResetPhoto(context, user);
     }
 
-    private void confirmResetPhoto(Context context, TLRPC.User user) {
+    private void confirmResetPhoto(Context context, TLGen_User user) {
         AlertsCreator.createSimpleAlert(context,
                 LocaleController.getString(R.string.ResetToOriginalPhotoTitle),
                 LocaleController.formatString(R.string.ResetToOriginalPhotoMessage, user.first_name),
@@ -736,9 +736,9 @@ public class ContactAddActivity extends BaseFragment implements NotificationCent
                     avatar = null;
                     sendPhotoChangedRequest(null, null, null, null, null, 0, TYPE_SET);
 
-                    TLRPC.User user1 = getMessagesController().getUser(user_id);
+                    TLGen_User user1 = getMessagesController().getUser(user_id);
                     user1.photo.personal = false;
-                    TLRPC.UserFull fullUser = MessagesController.getInstance(currentAccount).getUserFull(user_id);
+                    TLGen_UserFull fullUser = MessagesController.getInstance(currentAccount).getUserFull(user_id);
                     if (fullUser != null) {
                         fullUser.personal_photo = null;
                         fullUser.flags &= ~2097152;
@@ -760,7 +760,7 @@ public class ContactAddActivity extends BaseFragment implements NotificationCent
                         user1.photo = null;
                         user1.flags &= ~32;
                     }
-                    ArrayList<TLRPC.User> users = new ArrayList<>();
+                    ArrayList<TLGen_User> users = new ArrayList<>();
                     users.add(user);
                     getMessagesStorage().putUsersAndChats(users, null, false, true);
                     updateCustomPhotoInfo();
@@ -773,7 +773,7 @@ public class ContactAddActivity extends BaseFragment implements NotificationCent
         if (addContact) {
             return;
         }
-        TLRPC.User user = getMessagesController().getUser(user_id);
+        TLGen_User user = getMessagesController().getUser(user_id);
         if (user.photo != null && user.photo.personal) {
             if (prevAvatar != null) {
                 TLRPC.PhotoSize photoSize = FileLoader.getClosestPhotoSizeWithSize(prevAvatar.sizes, 1000);
@@ -815,7 +815,7 @@ public class ContactAddActivity extends BaseFragment implements NotificationCent
     }
 
     @Override
-    public void didUploadPhoto(TLRPC.InputFile photo, TLRPC.InputFile video, double videoStartTimestamp, String videoPath, TLRPC.PhotoSize bigSize, TLRPC.PhotoSize smallSize, boolean isVideo, TLRPC.VideoSize emojiMarkup) {
+    public void didUploadPhoto(TLGen_InputFile photo, TLGen_InputFile video, double videoStartTimestamp, String videoPath, TLRPC.PhotoSize bigSize, TLRPC.PhotoSize smallSize, boolean isVideo, TLRPC.VideoSize emojiMarkup) {
         AndroidUtilities.runOnUIThread(() -> {
             if (imageUpdater.isCanceled()) {
                 return;
@@ -837,10 +837,10 @@ public class ContactAddActivity extends BaseFragment implements NotificationCent
                 }
             }
             if (photo != null || video != null) {
-                TLRPC.User user = getMessagesController().getUser(user_id);
+                TLGen_User user = getMessagesController().getUser(user_id);
                 if (suggestPhotoMessageFinal == null && user != null) {
                     PhotoUtilities.applyPhotoToUser(smallSize, bigSize, video != null, user, true);
-                    ArrayList<TLRPC.User> users = new ArrayList<>();
+                    ArrayList<TLGen_User> users = new ArrayList<>();
                     users.add(user);
                     getMessagesStorage().putUsersAndChats(users, null, false, true);
                     getNotificationCenter().postNotificationName(NotificationCenter.reloadDialogPhotos);
@@ -899,13 +899,13 @@ public class ContactAddActivity extends BaseFragment implements NotificationCent
         message.unread = true;
         message.out = true;
         message.local_id = message.id = getUserConfig().getNewMessageId();
-        message.from_id = new TLRPC.TL_peerUser();
+        message.from_id = new TLGen_Peer_peerUser();
         message.from_id.user_id = getUserConfig().getClientUserId();
         message.flags |= 256;
-        message.peer_id = new TLRPC.TL_peerUser();
+        message.peer_id = new TLGen_Peer_peerUser();
         message.peer_id.user_id = user_id;
         message.date = getConnectionsManager().getCurrentTime();
-        TLRPC.TL_messageActionSuggestProfilePhoto suggestProfilePhoto = new TLRPC.TL_messageActionSuggestProfilePhoto();
+        TLGen_MessageAction_messageActionSuggestProfilePhoto suggestProfilePhoto = new TLGen_MessageAction_messageActionSuggestProfilePhoto();
         message.action = suggestProfilePhoto;
         suggestProfilePhoto.photo = new TLRPC.TL_photo();
         suggestProfilePhoto.photo.sizes.add(smallSize);
@@ -925,8 +925,8 @@ public class ContactAddActivity extends BaseFragment implements NotificationCent
         getMessagesController().photoSuggestion.put(message.local_id, imageUpdater);
     }
 
-    private void sendPhotoChangedRequest(TLRPC.FileLocation avatar, TLRPC.FileLocation bigAvatar, TLRPC.InputFile photo, TLRPC.InputFile video, TLRPC.VideoSize emojiMarkup, double videoStartTimestamp, int photoSelectedTypeFinal) {
-        TLRPC.TL_photos_uploadContactProfilePhoto req = new TLRPC.TL_photos_uploadContactProfilePhoto();
+    private void sendPhotoChangedRequest(TLRPC.FileLocation avatar, TLRPC.FileLocation bigAvatar, TLGen_InputFile photo, TLGen_InputFile video, TLRPC.VideoSize emojiMarkup, double videoStartTimestamp, int photoSelectedTypeFinal) {
+        TLMethod_photos_uploadContactProfilePhoto req = new TLMethod_photos_uploadContactProfilePhoto();
         req.user_id = getMessagesController().getInputUser(user_id);
 
         if (photo != null) {
@@ -958,11 +958,11 @@ public class ContactAddActivity extends BaseFragment implements NotificationCent
                 return;
             }
             if (response != null) {
-                TLRPC.TL_photos_photo photo2 = (TLRPC.TL_photos_photo) response;
+                TLGen_photos_Photo photo2 = (TLGen_photos_Photo) response;
                 ArrayList<TLRPC.PhotoSize> sizes = photo2.photo.sizes;
 
-                TLRPC.User user = getMessagesController().getUser(user_id);
-                TLRPC.UserFull fullUser = MessagesController.getInstance(currentAccount).getUserFull(user_id);
+                TLGen_User user = getMessagesController().getUser(user_id);
+                TLGen_UserFull fullUser = MessagesController.getInstance(currentAccount).getUserFull(user_id);
                 if (fullUser != null) {
                     fullUser.personal_photo = photo2.photo;
                     fullUser.flags |= 2097152;
@@ -986,7 +986,7 @@ public class ContactAddActivity extends BaseFragment implements NotificationCent
                         src.renameTo(destFile);
                     }
                     PhotoUtilities.applyPhotoToUser(photo2.photo, user, true);
-                    ArrayList<TLRPC.User> users = new ArrayList<>();
+                    ArrayList<TLGen_User> users = new ArrayList<>();
                     users.add(user);
                     getMessagesStorage().putUsersAndChats(users, null, false, true);
                     getMessagesController().getDialogPhotos(user_id).addPhotoAtStart(photo2.photo);
@@ -1080,7 +1080,7 @@ public class ContactAddActivity extends BaseFragment implements NotificationCent
 
     private void cellDelegateThemeColors() {
         if (avatarImage != null) {
-            TLRPC.User user = getMessagesController().getUser(user_id);
+            TLGen_User user = getMessagesController().getUser(user_id);
             if (user == null) {
                 return;
             }
@@ -1109,33 +1109,33 @@ public class ContactAddActivity extends BaseFragment implements NotificationCent
     }
 
 
-        public /* synthetic */ void opex_lambda$createView$13(TL_account.TL_birthday tL_birthday) {
-        TLRPC.TL_users_suggestBirthday tL_users_suggestBirthday = new TLRPC.TL_users_suggestBirthday();
+        public /* synthetic */ void opex_lambda$createView$13(TLGen_Birthday tL_birthday) {
+        TLMethod_users_suggestBirthday tL_users_suggestBirthday = new TLMethod_users_suggestBirthday();
         tL_users_suggestBirthday.id = getMessagesController().getInputUser(this.user_id);
         tL_users_suggestBirthday.birthday = tL_birthday;
         ConnectionsManager.getInstance(this.currentAccount).sendRequest(tL_users_suggestBirthday, (tLObject, tL_error) -> ContactAddActivity.p(this, tLObject, tL_error));
     }
 
 
-        public /* synthetic */ void opex_lambda$createView$14(TLRPC.User user, View view) {
+        public /* synthetic */ void opex_lambda$createView$14(TLGen_User user, View view) {
         showDialog(AlertsCreator.createBirthdayPickerDialog(getContext(), LocaleController.formatString(R.string.UserSuggestBirthdayTitle, UserObject.getForcedFirstName(user)), LocaleController.getString(R.string.UserSuggestBirthdayButton), null, new org.telegram.ui.Opexgram.z4(this, (byte) 21), null, false, false, this.resourcesProvider).create());
     }
 
 
-public static void r(org.telegram.ui.ContactAddActivity p0, org.telegram.tgnet.TLRPC.FileLocation p1, org.telegram.tgnet.TLRPC.InputFile p2, org.telegram.tgnet.TLObject p3, org.telegram.tgnet.TLRPC.FileLocation p4, int p5) {
+public static void r(org.telegram.ui.ContactAddActivity p0, org.telegram.tgnet.TLRPC.FileLocation p1, TLGen_InputFile p2, org.telegram.tgnet.TLObject p3, org.telegram.tgnet.TLRPC.FileLocation p4, int p5) {
         p0.opex_lambda$sendPhotoChangedRequest$21(p1, p2, p3, p4, p5);
     }
 
 
-    public /* synthetic */ void opex_lambda$sendPhotoChangedRequest$21(TLRPC.FileLocation fileLocation, TLRPC.InputFile inputFile, TLObject tLObject, TLRPC.FileLocation fileLocation2, int i) {
+    public /* synthetic */ void opex_lambda$sendPhotoChangedRequest$21(TLRPC.FileLocation fileLocation, TLGen_InputFile inputFile, TLObject tLObject, TLRPC.FileLocation fileLocation2, int i) {
         if (this.suggestPhotoMessageFinal == null) {
             if ((fileLocation == null && inputFile == null) || tLObject == null) {
                 return;
             }
-            TLRPC.TL_photos_photo tL_photos_photo = (TLRPC.TL_photos_photo) tLObject;
+            TLGen_photos_Photo tL_photos_photo = (TLGen_photos_Photo) tLObject;
             ArrayList<TLRPC.PhotoSize> arrayList = tL_photos_photo.photo.sizes;
-            TLRPC.User user = getMessagesController().getUser(Long.valueOf(this.user_id));
-            TLRPC.UserFull userFull = MessagesController.getInstance(this.currentAccount).getUserFull(this.user_id);
+            TLGen_User user = getMessagesController().getUser(Long.valueOf(this.user_id));
+            TLGen_UserFull userFull = MessagesController.getInstance(this.currentAccount).getUserFull(this.user_id);
             if (userFull != null) {
                 userFull.personal_photo = tL_photos_photo.photo;
                 userFull.flags |= TLObject.FLAG_21;

@@ -10,8 +10,7 @@ import org.telegram.messenger.BirthdayController;
 import org.telegram.messenger.LocaleController;
 import org.telegram.messenger.PushListenerController;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.ActionBarMenuItem;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow;
 import org.telegram.ui.ActionBar.AlertDialog;
@@ -76,7 +75,7 @@ public final /* synthetic */ class ti0 implements View.OnClickListener {
                 ChatAvatarContainer.g((ChatAvatarContainer) obj2, (Theme.ResourcesProvider) obj, view);
                 break;
             case 4:
-                ChatCell.a((ChatCell) obj2, (TLRPC.Chat) obj, view);
+                ChatCell.a((ChatCell) obj2, (TLGen_Chat) obj, view);
                 break;
             case 5:
                 ((ChatEditActivity) obj2).opex_lambda$createView$22((Context) obj, view);
@@ -95,7 +94,7 @@ public final /* synthetic */ class ti0 implements View.OnClickListener {
                 ChatThemeBottomSheet.q0((ChatThemeBottomSheet) obj, (ChatActivity) obj2, view);
                 break;
             case 10:
-                ((ChatbotSheet) obj2).opex_lambda$new$7((TL_account.TL_connectedBot) obj, view);
+                ((ChatbotSheet) obj2).opex_lambda$new$7((TLGen_ConnectedBot) obj, view);
                 break;
             case 11:
                 ColorPickerBottomSheet.l0((ColorPickerBottomSheet) obj2, (Context) obj, view);
@@ -104,10 +103,10 @@ public final /* synthetic */ class ti0 implements View.OnClickListener {
                 ((CommunityInviteOnlySheet) obj2).opex_lambda$new$1((Runnable) obj, view);
                 break;
             case PushListenerController.PUSH_TYPE_HUAWEI /* 13 */:
-                ((ContactAddActivity) obj2).opex_lambda$createView$14((TLRPC.User) obj, view);
+                ((ContactAddActivity) obj2).opex_lambda$createView$14((TLGen_User) obj, view);
                 break;
             case 14:
-                CreateRtmpStreamBottomSheet.z0((CreateRtmpStreamBottomSheet) obj2, (TLRPC.Peer) obj, view);
+                CreateRtmpStreamBottomSheet.z0((CreateRtmpStreamBottomSheet) obj2, (TLGen_Peer) obj, view);
                 break;
             case 15:
                 CustomPhoneKeyboardView.b((CustomPhoneKeyboardView) obj2, (String) obj, view);

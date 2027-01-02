@@ -15,7 +15,7 @@ import org.telegram.messenger.MessageObject;
 import org.telegram.messenger.MessagesController;
 import org.telegram.messenger.R;
 import org.telegram.messenger.UserObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.BottomSheet;
 import org.telegram.ui.ActionBar.Theme;
@@ -139,7 +139,7 @@ public final class i94 extends y84 {
         int currentAccount = ((y84) this).a.getCurrentAccount();
         h94 h94Var = new h94(this, i3);
         c84 c84Var = new c84(200000);
-        TLRPC.InputPeer inputPeer = MessagesController.getInstance(currentAccount).getInputPeer(this.p);
+        TLGen_InputPeer inputPeer = MessagesController.getInstance(currentAccount).getInputPeer(this.p);
         if (inputPeer == null || (i = this.s) <= 0 || (i2 = this.v) <= 0) {
             h94Var.a(null, null);
         } else {
@@ -208,11 +208,11 @@ public final class i94 extends y84 {
             textViewButtons.setEllipsize(TextUtils.TruncateAt.END);
             textViewButtons.setDisablePaddingsOffsetY(true);
             AvatarSpan avatarSpan = new AvatarSpan(textViewButtons, currentAccount, 24.0f);
-            TLRPC.User user = a94Var.a;
+            TLGen_User user = a94Var.a;
             if (user != null) {
                 avatarSpan.setUser(user);
             } else {
-                TLRPC.Chat chat = a94Var.b;
+                TLGen_Chat chat = a94Var.b;
                 if (chat != null) {
                     avatarSpan.setChat(chat);
                 }
@@ -285,10 +285,10 @@ public final class i94 extends y84 {
             StringBuilder sb2 = new StringBuilder(li7.a(b2 ? -27017365034536L : -27060314707496L));
             MessagesController messagesController = MessagesController.getInstance(currentAccount);
             if (j > 0) {
-                TLRPC.User user = messagesController.getUser(Long.valueOf(j));
+                TLGen_User user = messagesController.getUser(Long.valueOf(j));
                 a2 = user == null ? "" : UserObject.getUserName(user);
             } else {
-                TLRPC.Chat chat = messagesController.getChat(Long.valueOf(-j));
+                TLGen_Chat chat = messagesController.getChat(Long.valueOf(-j));
                 a2 = chat == null ? "" : chat.title;
             }
             sb2.append(a2);

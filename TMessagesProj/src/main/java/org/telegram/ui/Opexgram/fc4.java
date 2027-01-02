@@ -7,7 +7,7 @@ import org.telegram.messenger.LocaleController;
 import org.telegram.messenger.NotificationCenter;
 import org.telegram.messenger.R;
 import org.telegram.messenger.UserObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.Components.UItem;
 import org.telegram.ui.Components.UniversalAdapter;
@@ -40,7 +40,7 @@ public final class fc4 extends UniversalFragment implements NotificationCenter.N
         ArrayList arrayList2 = this.a;
         arrayList2.clear();
         for (dc4 dc4Var : ec4.c(this.currentAccount)) {
-            TLRPC.User user = getMessagesController().getUser(Long.valueOf(dc4Var.b));
+            TLGen_User user = getMessagesController().getUser(Long.valueOf(dc4Var.b));
             if (user != null) {
                 UItem asProfileCell = UItem.asProfileCell(user);
                 asProfileCell.id = arrayList2.size() + 100;
@@ -57,7 +57,7 @@ public final class fc4 extends UniversalFragment implements NotificationCenter.N
         if (arrayList2.isEmpty()) {
             x93.D(R.string.OpexgramBotBusinessEmpty, -1, arrayList);
         }
-        TLRPC.User currentUser = getUserConfig().getCurrentUser();
+        TLGen_User currentUser = getUserConfig().getCurrentUser();
         w80.q((currentUser == null || !currentUser.bot_business) ? R.string.OpexgramBotBusinessOff : R.string.OpexgramBotBusinessInfo, arrayList);
     }
 
@@ -70,7 +70,7 @@ public final class fc4 extends UniversalFragment implements NotificationCenter.N
                 return;
             }
             dc4 dc4Var = (dc4) arrayList.get(i2);
-            TLRPC.User user = getMessagesController().getUser(Long.valueOf(dc4Var.b));
+            TLGen_User user = getMessagesController().getUser(Long.valueOf(dc4Var.b));
             if (user != null) {
                 SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
                 int i3 = dc4Var.c;

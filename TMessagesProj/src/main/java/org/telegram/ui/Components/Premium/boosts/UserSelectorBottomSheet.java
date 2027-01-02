@@ -1008,7 +1008,7 @@ public class UserSelectorBottomSheet extends BottomSheetWithRecyclerListView imp
                 l.getClass();
                 if (!this.excludeUserIds.contains(l)) {
                     this.selectedIds.add(l);
-                    TLRPC.User user = MessagesController.getInstance(this.currentAccount).getUser(l);
+                    TLGen_User user = MessagesController.getInstance(this.currentAccount).getUser(l);
                     if (user != null) {
                         this.allSelectedObjects.put(l, user);
                     }
@@ -1174,18 +1174,18 @@ public class UserSelectorBottomSheet extends BottomSheetWithRecyclerListView imp
         TLObject userOrChat2;
         this.searchResult.clear();
         this.runningRequest = -1;
-        if (tLObject instanceof TLRPC.TL_contacts_found) {
-            TLRPC.TL_contacts_found tL_contacts_found = (TLRPC.TL_contacts_found) tLObject;
+        if (tLObject instanceof TLGen_contacts_Found) {
+            TLGen_contacts_Found tL_contacts_found = (TLGen_contacts_Found) tLObject;
             MessagesController messagesController = MessagesController.getInstance(this.currentAccount);
             int i = 0;
             messagesController.putUsers(tL_contacts_found.users, false);
             messagesController.putChats(tL_contacts_found.chats, false);
             HashSet hashSet = new HashSet();
-            ArrayList<TLRPC.Peer> arrayList = tL_contacts_found.my_results;
+            ArrayList<TLGen_Peer> arrayList = tL_contacts_found.my_results;
             int size = arrayList.size();
             int i2 = 0;
             while (i2 < size) {
-                TLRPC.Peer peer = arrayList.get(i2);
+                TLGen_Peer peer = arrayList.get(i2);
                 i2++;
                 long peerDialogId = DialogObject.getPeerDialogId(peer);
                 if (!hashSet.contains(Long.valueOf(peerDialogId)) && (userOrChat2 = messagesController.getUserOrChat(peerDialogId)) != null) {
@@ -1193,10 +1193,10 @@ public class UserSelectorBottomSheet extends BottomSheetWithRecyclerListView imp
                     hashSet.add(Long.valueOf(peerDialogId));
                 }
             }
-            ArrayList<TLRPC.Peer> arrayList2 = tL_contacts_found.results;
+            ArrayList<TLGen_Peer> arrayList2 = tL_contacts_found.results;
             int size2 = arrayList2.size();
             while (i < size2) {
-                TLRPC.Peer peer2 = arrayList2.get(i);
+                TLGen_Peer peer2 = arrayList2.get(i);
                 i++;
                 long peerDialogId2 = DialogObject.getPeerDialogId(peer2);
                 if (!hashSet.contains(Long.valueOf(peerDialogId2)) && (userOrChat = messagesController.getUserOrChat(peerDialogId2)) != null) {
@@ -1214,7 +1214,7 @@ public static boolean z0(org.telegram.ui.Components.Premium.boosts.UserSelectorB
     }
 
 
-    public /* synthetic */ void opex_lambda$openBirthdaySetup$28(TLRPC.UserFull userFull, TL_account.TL_birthday tL_birthday, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$openBirthdaySetup$28(TLGen_UserFull userFull, TLGen_Birthday tL_birthday, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new v65(this, tLObject, userFull, tL_birthday, tL_error, (byte) 17));
     }
 
@@ -1224,7 +1224,7 @@ public static boolean z0(org.telegram.ui.Components.Premium.boosts.UserSelectorB
             return false;
         }
         SelectorUserCell selectorUserCell = (SelectorUserCell) view;
-        TLRPC.User user = selectorUserCell.getUser();
+        TLGen_User user = selectorUserCell.getUser();
         long j = user != null ? user.id : -selectorUserCell.getChat().id;
         boolean z = (i == 4 && this.selectedIds.isEmpty()) ? false : true;
         boolean contains = this.selectedIds.contains(Long.valueOf(j));
@@ -1261,9 +1261,9 @@ public static boolean z0(org.telegram.ui.Components.Premium.boosts.UserSelectorB
     }
 
 
-    public /* synthetic */ void opex_lambda$openBirthdaySetup$27(TLObject tLObject, TLRPC.UserFull userFull, TL_account.TL_birthday tL_birthday, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$openBirthdaySetup$27(TLObject tLObject, TLGen_UserFull userFull, TLGen_Birthday tL_birthday, TLRPC.TL_error tL_error) {
         String str;
-        if (tLObject instanceof TLRPC.TL_boolTrue) {
+        if (TLGen_Bool.boolTrue.is(tLObject)) {
             BulletinFactory.of(this.bulletinContainer, this.resourcesProvider).createSimpleBulletin(R.raw.contact_check, LocaleController.getString(R.string.PrivacyBirthdaySetDone)).setDuration(5000).show();
             return;
         }
@@ -1320,8 +1320,8 @@ public static void n0(org.telegram.ui.Components.Premium.boosts.UserSelectorBott
         }
         if (view instanceof SelectorUserCell) {
             SelectorUserCell selectorUserCell = (SelectorUserCell) view;
-            TLRPC.User user = selectorUserCell.getUser();
-            TLRPC.Chat chat = selectorUserCell.getChat();
+            TLGen_User user = selectorUserCell.getUser();
+            TLGen_Chat chat = selectorUserCell.getChat();
             if (user != null) {
                 j = user.id;
             } else if (chat == null) {
@@ -1346,7 +1346,7 @@ public static void n0(org.telegram.ui.Components.Premium.boosts.UserSelectorBott
                     BulletinFactory.of(this.container, resourcesProvider).createSimpleBulletin(R.raw.error, AndroidUtilities.replaceTags(LocaleController.formatString(R.string.UserDisallowedGifts, DialogObject.getShortName(id)))).show();
                     return;
                 }
-                List<TLRPC.TL_premiumGiftCodeOption> options = BoostRepository.filterGiftOptions(this.paymentOptions, 1);
+                List<TLGen_PremiumGiftCodeOption> options = BoostRepository.filterGiftOptions(this.paymentOptions, 1);
                 options = BoostRepository.filterGiftOptionsByBilling(options);
                 new GiftSheet(getContext(), i2, id, options, this::dismiss)
                         .setBirthday(this.birthdays != null && this.birthdays.contains(id))

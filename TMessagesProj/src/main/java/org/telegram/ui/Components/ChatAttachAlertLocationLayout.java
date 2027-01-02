@@ -1228,7 +1228,7 @@ public class ChatAttachAlertLocationLayout extends ChatAttachAlert.AttachAlertLa
 
     public static void F(ChatAttachAlertLocationLayout owner, int period, Long payStars) {
         final TLRPC.TL_messageMediaGeoLive location = new TLRPC.TL_messageMediaGeoLive();
-        location.geo = new TLRPC.TL_geoPoint();
+        location.geo = new TLGen_GeoPoint_geoPoint();
         location.geo.lat = AndroidUtilities.fixLocationCoord(owner.myLocation.getLatitude());
         location.geo._long = AndroidUtilities.fixLocationCoord(owner.myLocation.getLongitude());
         location.period = period;

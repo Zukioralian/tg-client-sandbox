@@ -10,6 +10,7 @@ import org.telegram.messenger.LanguageDetector;
 import org.telegram.messenger.PushListenerController;
 import org.telegram.messenger.RichMessageLayout;
 import org.telegram.messenger.Utilities;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.Components.EditTextCaption;
@@ -86,8 +87,8 @@ public final /* synthetic */ class gs4 implements AlertDialog.OnButtonClickListe
 
     @Override
     @SuppressWarnings("unchecked")
-    public final boolean isSelected(org.telegram.tgnet.tl.TL_iv.pageTableCell cell) {
-        return ((java.util.Set<org.telegram.tgnet.tl.TL_iv.pageTableCell>) this.b).contains(cell);
+    public final boolean isSelected(TLGen_PageTableCell cell) {
+        return ((java.util.Set<TLGen_PageTableCell>) this.b).contains(cell);
     }
 
     public final l77 onApplyWindowInsets(View view, l77 l77Var) {

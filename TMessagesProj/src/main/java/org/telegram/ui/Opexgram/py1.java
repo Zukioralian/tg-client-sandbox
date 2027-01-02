@@ -16,8 +16,8 @@ import org.telegram.messenger.browser.Browser;
 import org.telegram.messenger.voip.GroupCallMessagesController;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.Components.FolderBottomSheet;
@@ -61,16 +61,16 @@ public final /* synthetic */ class py1 implements Runnable {
                 FolderBottomSheet.C0((FolderBottomSheet) obj2, (Pair) obj);
                 break;
             case 2:
-                ((GiftAuctionController) obj2).opex_lambda$sendBid$7((TLRPC.TL_payments_paymentResult) obj);
+                ((GiftAuctionController) obj2).opex_lambda$sendBid$7((TLGen_payments_PaymentResult_paymentResult) obj);
                 break;
             case 3:
-                GiftSheet.GiftCell.b((TL_stars.SavedStarGift) obj, (GiftSheet.GiftCell) obj2);
+                GiftSheet.GiftCell.b((TLGen_SavedStarGift) obj, (GiftSheet.GiftCell) obj2);
                 break;
             case 4:
                 GramWallet.e0((GramWallet) obj2, (Utilities.Callback) obj);
                 break;
             case 5:
-                GramWallet.v0((GramWallet) obj2, (TLRPC.Updates) obj);
+                GramWallet.v0((GramWallet) obj2, (TLGen_Updates) obj);
                 break;
             case 6:
                 GramWallet.B0((boolean[]) obj2, (m92) obj);
@@ -79,7 +79,7 @@ public final /* synthetic */ class py1 implements Runnable {
                 GramWalletStaking.h((GramWalletStaking) obj2, (TL_wallet.walletStakingInfo) obj);
                 break;
             case 8:
-                GramWalletTonConnect.r0((GramWalletTonConnect) obj2, (TLRPC.Updates) obj);
+                GramWalletTonConnect.r0((GramWalletTonConnect) obj2, (TLGen_Updates) obj);
                 break;
             case 9:
                 GroupCallActivity.o0((GroupCallActivity) obj2, (ArrayList) obj);
@@ -142,7 +142,7 @@ public final /* synthetic */ class py1 implements Runnable {
                 ((JobInfoSchedulerService) obj2).jobFinished((JobParameters) obj, false);
                 break;
             case 23:
-                JoinToSendSettingsView.e((TLRPC.ChatFull) obj2, (BaseFragment) obj);
+                JoinToSendSettingsView.e((TLGen_ChatFull) obj2, (BaseFragment) obj);
                 break;
             case Maneuver.TYPE_OFF_RAMP_NORMAL_RIGHT /* 24 */:
                 LPhotoPaintView.L((LPhotoPaintView) obj2, (View) obj);
@@ -157,7 +157,7 @@ public final /* synthetic */ class py1 implements Runnable {
                 LaunchActivity.l0((LaunchActivity) obj2, (TLObject) obj);
                 break;
             case Maneuver.TYPE_MERGE_RIGHT /* 28 */:
-                LaunchActivity.F2((LaunchActivity) obj2, (TLRPC.TL_chatInviteJoinResultWebView) obj);
+                LaunchActivity.F2((LaunchActivity) obj2, (TLGen_messages_ChatInviteJoinResult_chatInviteJoinResultWebView) obj);
                 break;
             default:
                 LaunchActivity.C((Browser.Progress) obj2, (TLRPC.TL_error) obj);

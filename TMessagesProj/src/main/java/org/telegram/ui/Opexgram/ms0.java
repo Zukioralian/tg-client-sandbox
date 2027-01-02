@@ -7,7 +7,7 @@ import org.telegram.messenger.SendMessagesHelper;
 import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.Business.ChatbotsActivity;
 import org.telegram.ui.ChatActivity;
@@ -41,22 +41,22 @@ public final /* synthetic */ class ms0 implements RequestDelegate {
         Object obj4 = this.d;
         switch (b) {
             case 0:
-                ((ChatbotsActivity) obj4).opex_lambda$processDone$20((int[]) obj3, (ArrayList) obj2, this.c, (TLRPC.User) obj, tLObject, tL_error);
+                ((ChatbotsActivity) obj4).opex_lambda$processDone$20((int[]) obj3, (ArrayList) obj2, this.c, (TLGen_User) obj, tLObject, tL_error);
                 break;
             case 1:
                 ((ContactsController) obj4).opex_lambda$deleteContact$58((ArrayList) obj2, (ArrayList) obj3, this.c, (String) obj, tLObject, tL_error);
                 break;
             case 2:
-                ((MemberRequestsDelegate) obj4).opex_lambda$hideChatJoinRequest$7((TLRPC.TL_chatInviteImporter) obj3, this.c, (TLRPC.User) obj, (TLRPC.TL_messages_hideChatJoinRequest) obj2, tLObject, tL_error);
+                ((MemberRequestsDelegate) obj4).opex_lambda$hideChatJoinRequest$7((TLGen_ChatInviteImporter) obj3, this.c, (TLGen_User) obj, (TLMethod_messages_hideChatJoinRequest) obj2, tLObject, tL_error);
                 break;
             case 3:
-                ((SendMessagesHelper) obj4).opex_lambda$requestUrlAuth$40((TLRPC.TL_messages_requestUrlAuth) obj3, (ChatActivity) obj2, (String) obj, this.c, tLObject, tL_error);
+                ((SendMessagesHelper) obj4).opex_lambda$requestUrlAuth$40((TLMethod_messages_requestUrlAuth) obj3, (ChatActivity) obj2, (String) obj, this.c, tLObject, tL_error);
                 break;
             case 4:
-                ((SendMessagesHelper) obj4).opex_lambda$sendEditRichMessageRequest$29(this.c, (MessageObject) obj3, (TLRPC.TL_messages_editMessage) obj2, (BaseFragment) obj, tLObject, tL_error);
+                ((SendMessagesHelper) obj4).opex_lambda$sendEditRichMessageRequest$29(this.c, (MessageObject) obj3, (TLMethod_messages_editMessage) obj2, (BaseFragment) obj, tLObject, tL_error);
                 break;
             default:
-                ((TwoStepVerificationSetupActivity) obj4).opex_lambda$setNewPassword$49(this.c, (byte[]) obj3, (String) obj2, (TL_account.passwordInputSettings) obj, tLObject, tL_error);
+                ((TwoStepVerificationSetupActivity) obj4).opex_lambda$setNewPassword$49(this.c, (byte[]) obj3, (String) obj2, (TLGen_account_PasswordInputSettings) obj, tLObject, tL_error);
                 break;
         }
     }
@@ -70,7 +70,7 @@ public final /* synthetic */ class ms0 implements RequestDelegate {
         this.f = obj4;
     }
 
-    public /* synthetic */ ms0(SendMessagesHelper sendMessagesHelper, TLRPC.TL_messages_requestUrlAuth tL_messages_requestUrlAuth, ChatActivity chatActivity, String str, boolean z) {
+    public /* synthetic */ ms0(SendMessagesHelper sendMessagesHelper, TLMethod_messages_requestUrlAuth tL_messages_requestUrlAuth, ChatActivity chatActivity, String str, boolean z) {
         this.a = (byte) 3;
         this.d = sendMessagesHelper;
         this.e = tL_messages_requestUrlAuth;
@@ -79,7 +79,7 @@ public final /* synthetic */ class ms0 implements RequestDelegate {
         this.c = z;
     }
 
-    public /* synthetic */ ms0(ChatbotsActivity chatbotsActivity, int[] iArr, ArrayList arrayList, boolean z, TLRPC.User user) {
+    public /* synthetic */ ms0(ChatbotsActivity chatbotsActivity, int[] iArr, ArrayList arrayList, boolean z, TLGen_User user) {
         this.a = (byte) 0;
         this.d = chatbotsActivity;
         this.e = iArr;
@@ -88,7 +88,7 @@ public final /* synthetic */ class ms0 implements RequestDelegate {
         this.f = user;
     }
 
-    public /* synthetic */ ms0(MemberRequestsDelegate memberRequestsDelegate, TLRPC.TL_chatInviteImporter tL_chatInviteImporter, boolean z, TLRPC.User user, TLRPC.TL_messages_hideChatJoinRequest tL_messages_hideChatJoinRequest) {
+    public /* synthetic */ ms0(MemberRequestsDelegate memberRequestsDelegate, TLGen_ChatInviteImporter tL_chatInviteImporter, boolean z, TLGen_User user, TLMethod_messages_hideChatJoinRequest tL_messages_hideChatJoinRequest) {
         this.a = (byte) 2;
         this.d = memberRequestsDelegate;
         this.e = tL_chatInviteImporter;

@@ -14,7 +14,7 @@ import org.telegram.messenger.MessageObject;
 import org.telegram.messenger.NotificationCenter;
 import org.telegram.messenger.R;
 import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.Components.BulletinFactory;
 import org.telegram.ui.Components.EditTextBoldCursor;
@@ -239,17 +239,17 @@ public final /* synthetic */ class ez implements AlertDialog.OnButtonClickListen
                         }
                         int i5 = this.b;
                         for (int i4 = 0; i4 < arrayList.size(); i4++) {
-                            if (i4 != i5 && lowerCase.equals(((TLRPC.BotCommand) arrayList.get(i4)).command)) {
+                            if (i4 != i5 && lowerCase.equals(((TLGen_BotCommand) arrayList.get(i4)).command)) {
                                 w80.w(BulletinFactory.of(hc4Var), R.string.OpexgramBotCommandExists);
                                 return;
                             }
                         }
-                        TLRPC.TL_botCommand botCommand;
+                        TLGen_BotCommand_botCommand botCommand;
                         if (i5 < 0 || i5 >= arrayList.size()) {
-                            botCommand = new TLRPC.TL_botCommand();
+                            botCommand = new TLGen_BotCommand_botCommand();
                             arrayList.add(botCommand);
                         } else {
-                            botCommand = (TLRPC.TL_botCommand) arrayList.get(i5);
+                            botCommand = (TLGen_BotCommand_botCommand) arrayList.get(i5);
                         }
                         botCommand.command = lowerCase;
                         botCommand.description = description;

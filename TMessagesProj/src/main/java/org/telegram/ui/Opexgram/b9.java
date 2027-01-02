@@ -23,7 +23,7 @@ import org.telegram.messenger.camera.CameraController;
 import org.telegram.tgnet.ResultCallback;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_phone;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BottomSheet;
 import org.telegram.ui.ActionBar.EmojiThemes;
@@ -51,7 +51,7 @@ public final /* synthetic */ class b9 implements Runnable {
     public final /* synthetic */ Object d;
     public final /* synthetic */ Object e;
 
-    public /* synthetic */ b9(BulletinFactory bulletinFactory, boolean z, TLRPC.Chat chat, Theme.ResourcesProvider resourcesProvider) {
+    public /* synthetic */ b9(BulletinFactory bulletinFactory, boolean z, TLGen_Chat chat, Theme.ResourcesProvider resourcesProvider) {
         this.a = (byte) 1;
         this.d = bulletinFactory;
         this.b = z;
@@ -63,10 +63,10 @@ public final /* synthetic */ class b9 implements Runnable {
     public final void run() {
         switch (this.a) {
             case 0:
-                AlertsCreator.W0(this.b, (TLRPC.Chat) this.c, (AlertDialog.Builder) this.d, (boolean[]) this.e);
+                AlertsCreator.W0(this.b, (TLGen_Chat) this.c, (AlertDialog.Builder) this.d, (boolean[]) this.e);
                 return;
             case 1:
-                BoostDialogs.f((BulletinFactory) this.d, this.b, (TLRPC.Chat) this.c, (Theme.ResourcesProvider) this.e);
+                BoostDialogs.f((BulletinFactory) this.d, this.b, (TLGen_Chat) this.c, (Theme.ResourcesProvider) this.e);
                 return;
             case 2:
                 CacheFetcher.a((CacheFetcher) this.c, (Pair) this.d, this.e, this.b);
@@ -81,7 +81,7 @@ public final /* synthetic */ class b9 implements Runnable {
                 ChatActivity.l1((ChatActivity) this.c, (String) this.d, (MessageObject) this.e, this.b);
                 return;
             case 6:
-                ChatActivity.ThemeDelegate.c((ChatActivity.ThemeDelegate) this.c, (EmojiThemes) this.d, (TLRPC.WallPaper) this.e, this.b);
+                ChatActivity.ThemeDelegate.c((ChatActivity.ThemeDelegate) this.c, (EmojiThemes) this.d, (TLGen_WallPaper) this.e, this.b);
                 return;
             case 7:
                 ChatActivityEnterView.D0((ChatActivityEnterView) this.c, (String) this.d, (Runnable) this.e, this.b);
@@ -94,7 +94,7 @@ public final /* synthetic */ class b9 implements Runnable {
                 ChatEditTypeActivity.k((TLObject) this.e, (TLRPC.TL_error) this.d, chatEditTypeActivity, this.b);
                 return;
             case 10:
-                ChatObject.Call.h((ChatObject.Call) this.c, this.b, (TLObject) this.d, (TL_phone.getGroupParticipants) this.e);
+                ChatObject.Call.h((ChatObject.Call) this.c, this.b, (TLObject) this.d, (TLMethod_phone_getGroupParticipants) this.e);
                 return;
             case 11:
                 ChatThemeController.j((ChatThemeController) this.c, (List) this.d, (ResultCallback) this.e, this.b);
@@ -131,14 +131,14 @@ public final /* synthetic */ class b9 implements Runnable {
                 GroupCallActivity.L0((BottomSheet) this.c, (EditTextBoldCursor) this.d, this.b, (AlertDialog) this.e);
                 return;
             case 16:
-                GroupCallActivity.Q0((GroupCallActivity) this.c, (TLObject) this.d, (TLRPC.ChatFull) this.e, this.b);
+                GroupCallActivity.Q0((GroupCallActivity) this.c, (TLObject) this.d, (TLGen_ChatFull) this.e, this.b);
                 return;
             case Maneuver.TYPE_ON_RAMP_SHARP_LEFT /* 17 */:
                 GroupInviteActivity groupInviteActivity = (GroupInviteActivity) this.c;
                 GroupInviteActivity.e((TLObject) this.e, (TLRPC.TL_error) this.d, groupInviteActivity, this.b);
                 return;
             case Maneuver.TYPE_ON_RAMP_SHARP_RIGHT /* 18 */:
-                JoinGroupAlert.l0((JoinGroupAlert) this.c, (TLRPC.TL_error) this.d, this.b, (TLRPC.TL_messages_importChatInvite) this.e);
+                JoinGroupAlert.l0((JoinGroupAlert) this.c, (TLRPC.TL_error) this.d, this.b, (TLMethod_messages_importChatInvite) this.e);
                 return;
             case Maneuver.TYPE_ON_RAMP_U_TURN_LEFT /* 19 */:
                 LaunchActivity.g0((LaunchActivity) this.c, (Browser.Progress) this.d, this.b, (BetaUpdate) this.e);
@@ -159,10 +159,10 @@ public final /* synthetic */ class b9 implements Runnable {
                 ((MediaDataController) this.c).opex_lambda$loadAvatarConstructor$243((TLObject) this.d, (SharedPreferences) this.e, this.b);
                 return;
             case Maneuver.TYPE_FORK_LEFT /* 25 */:
-                ((MessagesController) this.c).opex_lambda$getBlockedPeers$123((TLObject) this.d, this.b, (TLRPC.TL_contacts_getBlocked) this.e);
+                ((MessagesController) this.c).opex_lambda$getBlockedPeers$123((TLObject) this.d, this.b, (TLMethod_contacts_getBlocked) this.e);
                 return;
             case Maneuver.TYPE_FORK_RIGHT /* 26 */:
-                ((MessagesController) this.c).opex_lambda$processUpdates$399(this.b, (TLRPC.Updates) this.d, (ArrayList) this.e);
+                ((MessagesController) this.c).opex_lambda$processUpdates$399(this.b, (TLGen_Updates) this.d, (ArrayList) this.e);
                 return;
             case Maneuver.TYPE_MERGE_LEFT /* 27 */:
                 MessagesController.CommonChatsList.a((MessagesController.CommonChatsList) this.c, (int[]) this.d, (TLObject) this.e, this.b);
@@ -200,7 +200,7 @@ public final /* synthetic */ class b9 implements Runnable {
         this.b = z;
     }
 
-    public /* synthetic */ b9(boolean z, TLRPC.Chat chat, AlertDialog.Builder builder, boolean[] zArr) {
+    public /* synthetic */ b9(boolean z, TLGen_Chat chat, AlertDialog.Builder builder, boolean[] zArr) {
         this.a = (byte) 0;
         this.b = z;
         this.c = chat;

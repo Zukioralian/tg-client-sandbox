@@ -12,7 +12,7 @@ import org.telegram.messenger.DispatchQueuePoolBackground;
 import org.telegram.messenger.DownloadController;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.BottomSheet;
 import org.telegram.ui.Adapters.DialogsSearchAdapter;
 import org.telegram.ui.Components.DialogsBotsAdapter;
@@ -118,7 +118,7 @@ public final /* synthetic */ class i51 implements Runnable {
                     return;
                 }
             case 12:
-                DialogsActivity.n0((DialogsActivity) obj2, (TLRPC.TL_attachMenuBot) obj);
+                DialogsActivity.n0((DialogsActivity) obj2, (TLGen_AttachMenuBot_attachMenuBot) obj);
                 return;
             case 13:
                 DialogsActivity.G((DialogsActivity) obj2, (String) obj);
@@ -145,7 +145,7 @@ public final /* synthetic */ class i51 implements Runnable {
                 DiamondSurfaceView.e((DiamondSurfaceView) obj2, (ArrayList) obj);
                 return;
             case 21:
-                DictationAi.c((DictationAi.Result) obj2, (TLRPC.TL_composedMessageWithAI) obj);
+                DictationAi.c((DictationAi.Result) obj2, (TLGen_messages_ComposedMessageWithAI) obj);
                 return;
             case 22:
                 DictationAudio.a((DictationAudio) obj2, (DictationAudio.LevelListener) obj);

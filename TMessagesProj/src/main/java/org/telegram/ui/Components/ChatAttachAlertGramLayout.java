@@ -1967,7 +1967,7 @@ public static void v(org.telegram.ui.Components.ChatAttachAlertGramLayout p0, or
     }
 
 
-public static void A(org.telegram.ui.Components.ChatAttachAlertGramLayout p0, org.telegram.tgnet.TLRPC.User p1) {
+public static void A(org.telegram.ui.Components.ChatAttachAlertGramLayout p0, TLGen_User p1) {
         p0.opex_lambda$new$2(p1);
     }
 
@@ -1977,7 +1977,7 @@ public static void h(org.telegram.ui.Components.ChatAttachAlertGramLayout p0, or
     }
 
 
-    public /* synthetic */ void opex_lambda$new$2(TLRPC.User user) {
+    public /* synthetic */ void opex_lambda$new$2(TLGen_User user) {
         this.parentAlert.dismiss();
         this.parentAlert.getBaseFragment().presentFragment(ChatActivity.of(user.id));
     }

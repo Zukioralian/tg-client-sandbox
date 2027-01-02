@@ -2306,7 +2306,7 @@ public static void l0(org.telegram.ui.Stars.StarsReactionsSheet p0, org.telegram
 
 
     public /* synthetic */ void opex_lambda$checkVisibility$12(TLObject tLObject, TLRPC.TL_error tL_error) {
-        if (tLObject instanceof TLRPC.TL_boolTrue) {
+        if (TLGen_Bool.boolTrue.is(tLObject)) {
             MessagesStorage.getInstance(this.currentAccount).putMessages(new ArrayList<>(Arrays.asList(this.messageObject.messageOwner)), true, true, true, 0, 0, 0L);
         }
     }

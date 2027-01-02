@@ -201,12 +201,12 @@ public class ReactedUsersListView extends FrameLayout {
         loadingView.setViewType(customReactionsEmoji.isEmpty() ? FlickerLoadingView.REACTED_TYPE : FlickerLoadingView.REACTED_TYPE_WITH_EMOJI_HINT);
     }
 
-    public static int a(TLRPC.MessagePeerReaction peer) {
+    public static int a(TLGen_MessagePeerReaction peer) {
         int date = peer.date;
         return date <= 0 || peer.reaction != null ? Integer.MIN_VALUE : -date;
     }
 
-    public static int g(TLRPC.MessagePeerReaction peer) {
+    public static int g(TLGen_MessagePeerReaction peer) {
         return a(peer);
     }
 
@@ -530,11 +530,11 @@ public static void b(org.telegram.ui.Components.ReactedUsersListView p0, org.tel
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void opex_lambda$load$5(TLObject tLObject) {
         byte b;
-        if (!(tLObject instanceof TLRPC.TL_messages_messageReactionsList)) {
+        if (!(tLObject instanceof TLGen_messages_MessageReactionsList)) {
             this.isLoading = false;
             return;
         }
-        TLRPC.TL_messages_messageReactionsList tL_messages_messageReactionsList = (TLRPC.TL_messages_messageReactionsList) tLObject;
+        TLGen_messages_MessageReactionsList tL_messages_messageReactionsList = (TLGen_messages_MessageReactionsList) tLObject;
         MessagesController.getInstance(this.currentAccount).putUsers(tL_messages_messageReactionsList.users, false);
         MessagesController.getInstance(this.currentAccount).putChats(tL_messages_messageReactionsList.chats, false);
         HashSet hashSet = new HashSet();
@@ -546,7 +546,7 @@ public static void b(org.telegram.ui.Components.ReactedUsersListView p0, org.tel
             }
             this.userReactions.add(tL_messages_messageReactionsList.reactions.get(i));
             long peerId = MessageObject.getPeerId(tL_messages_messageReactionsList.reactions.get(i).peer_id);
-            ArrayList<TLRPC.MessagePeerReaction> arrayList = this.peerReactionMap.get(peerId);
+            ArrayList<TLGen_MessagePeerReaction> arrayList = this.peerReactionMap.get(peerId);
             if (arrayList == null) {
                 arrayList = new ArrayList<>();
             }

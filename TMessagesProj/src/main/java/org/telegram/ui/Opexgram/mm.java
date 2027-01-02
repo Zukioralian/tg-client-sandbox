@@ -1,5 +1,4 @@
 package org.telegram.ui.Opexgram;
-import org.telegram.tgnet.TLRPC;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.car.app.navigation.model.Maneuver;
 import java.io.File;
@@ -13,8 +12,7 @@ import org.telegram.messenger.MessageObject;
 import org.telegram.messenger.camera.CameraController;
 import org.telegram.messenger.camera.Size;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC.TL_contact;
-import org.telegram.tgnet.tl.TL_update;
+import org.telegram.tlgen.*;
 import org.telegram.ui.CacheControlActivity;
 import org.telegram.ui.ChatActivity;
 import org.telegram.ui.ChatUsersActivity;
@@ -82,13 +80,13 @@ public final /* synthetic */ class mm implements Comparator {
             case Maneuver.TYPE_ON_RAMP_SHARP_RIGHT /* 18 */:
                 return ChatListItemAnimator.h((RecyclerView.ViewHolder) obj, (RecyclerView.ViewHolder) obj2);
             case Maneuver.TYPE_ON_RAMP_U_TURN_LEFT /* 19 */:
-                return ChatObject.Call.f((TL_update.TL_updateGroupCallParticipants) obj, (TL_update.TL_updateGroupCallParticipants) obj2);
+                return ChatObject.Call.f((TLGen_Update_updateGroupCallParticipants) obj, (TLGen_Update_updateGroupCallParticipants) obj2);
             case 20:
                 return ChatUsersActivity.v((TLObject) obj, (TLObject) obj2);
             case 21:
                 return ChatUsersActivity.r((TLObject) obj, (TLObject) obj2);
             case 22:
-                opex_lambda$getContactsHash$26 = ContactsController.opex_lambda$getContactsHash$26((TLRPC.TL_contact) obj, (TLRPC.TL_contact) obj2);
+                opex_lambda$getContactsHash$26 = ContactsController.opex_lambda$getContactsHash$26((TLGen_Contact) obj, (TLGen_Contact) obj2);
                 return opex_lambda$getContactsHash$26;
             case 23:
                 return DataAutoDownloadActivity.e((DownloadController.Preset) obj, (DownloadController.Preset) obj2);

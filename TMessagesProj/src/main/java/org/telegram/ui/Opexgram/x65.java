@@ -19,8 +19,8 @@ import org.telegram.messenger.voip.Instance;
 import org.telegram.messenger.voip.VoIPService;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.Business.QuickRepliesController;
 import org.telegram.ui.ChatActivity;
@@ -85,10 +85,10 @@ public final /* synthetic */ class x65 implements Runnable {
                 AndroidUtilities.runOnUIThread(new wv4(i75Var, file, utilities$Callback, (byte) 15));
                 return;
             case 2:
-                SecretChatHelper.z((SecretChatHelper) obj3, (TLRPC.Message) obj2, (TLRPC.messages_SentEncryptedMessage) obj, i);
+                SecretChatHelper.z((SecretChatHelper) obj3, (TLRPC.Message) obj2, (TLGen_messages_SentEncryptedMessage) obj, i);
                 return;
             case 3:
-                SetupEmojiStatusSheet.b(i, (TLRPC.User) obj, (TLRPC.UserFull) obj3, (Utilities.Callback2) obj2);
+                SetupEmojiStatusSheet.b(i, (TLGen_User) obj, (TLGen_UserFull) obj3, (Utilities.Callback2) obj2);
                 return;
             case 4:
                 ((ShapeDetector) obj3).opex_lambda$new$1((Shape) obj2, i, (ArrayList) obj);
@@ -97,7 +97,7 @@ public final /* synthetic */ class x65 implements Runnable {
                 ((ShareTopView) obj3).opex_lambda$requestLinkPreview$1(i, (TLObject) obj2, (String) obj);
                 return;
             case 6:
-                ((SharedMediaLayout) obj3).opex_lambda$new$19(i, (TLRPC.TL_error) obj2, (TLRPC.TL_messages_editMessage) obj);
+                ((SharedMediaLayout) obj3).opex_lambda$new$19(i, (TLRPC.TL_error) obj2, (TLMethod_messages_editMessage) obj);
                 return;
             case Instance.NET_TYPE_ETHERNET /* 7 */:
                 ((SharedMediaLayout) obj3).opex_lambda$onItemLongClick$57((MessageObject) obj2, (View) obj, i);
@@ -109,7 +109,7 @@ public final /* synthetic */ class x65 implements Runnable {
                 ((SharedMediaLayout.MediaSearchAdapter) obj3).opex_lambda$queryServerSearch$0(i, (ArrayList) obj2, (String) obj);
                 return;
             case 10:
-                StarsIntroActivity.I0(i, (Context) obj3, (Theme.ResourcesProvider) obj2, (TL_stars.SavedStarGift) obj);
+                StarsIntroActivity.I0(i, (Context) obj3, (Theme.ResourcesProvider) obj2, (TLGen_SavedStarGift) obj);
                 return;
             case 11:
                 ((StickerMakerView) obj3).opex_lambda$segment$8((Bitmap) obj2, i, (Utilities.Callback) obj);

@@ -19,7 +19,7 @@ import java.util.HashMap;
 import org.telegram.messenger.FileUploadOperation;
 import org.telegram.messenger.voip.render.VoIPGlGenericDrawer;
 import org.telegram.tgnet.WriteToSocketDelegate;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 import org.telegram.ui.Components.InstantCameraView2;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow;
 import org.telegram.ui.ActionBar.AlertDialog;
@@ -117,11 +117,11 @@ public final /* synthetic */ class rr1 implements lx2, PasscodeView.PasscodeView
         ((GroupCallMiniTextureView) this.b).onThumbnailCaptured(bitmap, i);
     }
 
-    public final LongSparseArray<TLRPC.GroupCallParticipant> getExcludeCallParticipants() {
+    public final LongSparseArray<TLGen_GroupCallParticipant> getExcludeCallParticipants() {
         return null;
     }
 
-    public final LongSparseArray<TLRPC.User> getExcludeUsers() {
+    public final LongSparseArray<TLGen_User> getExcludeUsers() {
         return null;
     }
 

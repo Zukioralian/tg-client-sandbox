@@ -17,6 +17,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
 import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.tlgen.*;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.Storage.CacheModel;
 
@@ -126,9 +127,9 @@ public class FileLoadOperation {
         public int chunkSize;
         public int connectionType;
         private long offset;
-        private TLRPC.TL_upload_file response;
-        private TLRPC.TL_upload_webFile responseWeb;
-        private TLRPC.TL_upload_cdnFile responseCdn;
+        private TLGen_upload_File_file response;
+        private TLGen_upload_WebFile responseWeb;
+        private TLGen_upload_CdnFile_cdnFile responseCdn;
         private boolean forceSmallChunk;
         public boolean cancelling, cancelled;
         public Runnable whenCancelled;
@@ -223,8 +224,8 @@ public class FileLoadOperation {
     private int datacenterId;
     private int initialDatacenterId;
     private long documentId;
-    protected TLRPC.InputFileLocation location;
-    private TLRPC.InputWebFileLocation webLocation;
+    protected TLGen_InputFileLocation location;
+    private TLGen_InputWebFileLocation webLocation;
     private WebFile webFile;
     private volatile int state = stateIdle;
     private volatile boolean paused;
@@ -248,7 +249,7 @@ public class FileLoadOperation {
 
     public Object parentObject;
 
-    private HashMap<Long, TLRPC.TL_fileHash> cdnHashes;
+    private HashMap<Long, TLGen_FileHash> cdnHashes;
 
     private boolean isStream;
 
@@ -333,7 +334,7 @@ public class FileLoadOperation {
         fileMetadata = FileLoader.getFileMetadataFromParent(currentAccount, parentObject);
         isStream = imageLocation.imageType == FileLoader.IMAGE_TYPE_ANIMATION;
         if (imageLocation.isEncrypted()) {
-            location = new TLRPC.TL_inputEncryptedFileLocation();
+            location = new TLGen_InputFileLocation_inputEncryptedFileLocation();
             location.id = imageLocation.location.volume_id;
             location.volume_id = imageLocation.location.volume_id;
             location.local_id = imageLocation.location.local_id;
@@ -342,7 +343,7 @@ public class FileLoadOperation {
             System.arraycopy(imageLocation.iv, 0, iv, 0, iv.length);
             key = imageLocation.key;
         } else if (imageLocation.photoPeer != null) {
-            TLRPC.TL_inputPeerPhotoFileLocation inputPeerPhotoFileLocation = new TLRPC.TL_inputPeerPhotoFileLocation();
+            TLGen_InputFileLocation_inputPeerPhotoFileLocation inputPeerPhotoFileLocation = new TLGen_InputFileLocation_inputPeerPhotoFileLocation();
             inputPeerPhotoFileLocation.id = imageLocation.location.volume_id;
             inputPeerPhotoFileLocation.volume_id = imageLocation.location.volume_id;
             inputPeerPhotoFileLocation.local_id = imageLocation.location.local_id;
@@ -351,7 +352,7 @@ public class FileLoadOperation {
             inputPeerPhotoFileLocation.peer = imageLocation.photoPeer;
             location = inputPeerPhotoFileLocation;
         } else if (imageLocation.stickerSet != null) {
-            TLRPC.TL_inputStickerSetThumb inputStickerSetThumb = new TLRPC.TL_inputStickerSetThumb();
+            TLGen_InputFileLocation_inputStickerSetThumb inputStickerSetThumb = new TLGen_InputFileLocation_inputStickerSetThumb();
             inputStickerSetThumb.id = imageLocation.location.volume_id;
             inputStickerSetThumb.volume_id = imageLocation.location.volume_id;
             inputStickerSetThumb.local_id = imageLocation.location.local_id;
@@ -360,7 +361,7 @@ public class FileLoadOperation {
             location = inputStickerSetThumb;
         } else if (imageLocation.thumbSize != null) {
             if (imageLocation.photoId != 0) {
-                location = new TLRPC.TL_inputPhotoFileLocation();
+                location = new TLGen_InputFileLocation_inputPhotoFileLocation();
                 location.id = imageLocation.photoId;
                 location.volume_id = imageLocation.location.volume_id;
                 location.local_id = imageLocation.location.local_id;
@@ -371,7 +372,7 @@ public class FileLoadOperation {
                     allowDisordererFileSave = true;
                 }
             } else {
-                location = new TLRPC.TL_inputDocumentFileLocation();
+                location = new TLGen_InputFileLocation_inputDocumentFileLocation();
                 documentId = location.id = imageLocation.documentId;
                 location.volume_id = imageLocation.location.volume_id;
                 location.local_id = imageLocation.location.local_id;
@@ -383,7 +384,7 @@ public class FileLoadOperation {
                 location.file_reference = new byte[0];
             }
         } else {
-            location = new TLRPC.TL_inputFileLocation();
+            location = new TLGen_InputFileLocation_inputFileLocation();
             location.volume_id = imageLocation.location.volume_id;
             location.local_id = imageLocation.location.local_id;
             location.secret = imageLocation.access_hash;
@@ -402,7 +403,7 @@ public class FileLoadOperation {
 
     public FileLoadOperation(SecureDocument secureDocument) {
         updateParams();
-        location = new TLRPC.TL_inputSecureFileLocation();
+        location = new TLGen_InputFileLocation_inputSecureFileLocation();
         location.id = secureDocument.secureFile.id;
         location.access_hash = secureDocument.secureFile.access_hash;
         datacenterId = secureDocument.secureFile.dc_id;
@@ -443,7 +444,7 @@ public class FileLoadOperation {
             isStory = parentObject instanceof TL_stories.TL_storyItem;
             fileMetadata = FileLoader.getFileMetadataFromParent(currentAccount, parentObject);
             if (documentLocation instanceof TLRPC.TL_documentEncrypted) {
-                location = new TLRPC.TL_inputEncryptedFileLocation();
+                location = new TLGen_InputFileLocation_inputEncryptedFileLocation();
                 location.id = documentLocation.id;
                 location.access_hash = documentLocation.access_hash;
                 initialDatacenterId = datacenterId = documentLocation.dc_id;
@@ -451,7 +452,7 @@ public class FileLoadOperation {
                 System.arraycopy(documentLocation.iv, 0, iv, 0, iv.length);
                 key = documentLocation.key;
             } else if (documentLocation instanceof TLRPC.TL_document) {
-                location = new TLRPC.TL_inputDocumentFileLocation();
+                location = new TLGen_InputFileLocation_inputDocumentFileLocation();
                 documentId = location.id = documentLocation.id;
                 location.access_hash = documentLocation.access_hash;
                 location.file_reference = documentLocation.file_reference;
@@ -1830,7 +1831,7 @@ public class FileLoadOperation {
             return;
         }
         requestingCdnOffsets = true;
-        TLRPC.TL_upload_getCdnFileHashes req = new TLRPC.TL_upload_getCdnFileHashes();
+        TLMethod_upload_getCdnFileHashes req = new TLMethod_upload_getCdnFileHashes();
         req.file_token = cdnToken;
         req.offset = offset;
         ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> f(this, response, error), null, null, 0, datacenterId, ConnectionsManager.ConnectionTypeGeneric, true);
@@ -1841,13 +1842,13 @@ public class FileLoadOperation {
             owner.onFail(false, 0);
         } else if (response instanceof Vector) {
             owner.requestingCdnOffsets = false;
-            final Vector<TLRPC.TL_fileHash> vector = (Vector) response;
+            final Vector<TLGen_FileHash> vector = (Vector) response;
             if (!vector.objects.isEmpty()) {
                 if (owner.cdnHashes == null) {
                     owner.cdnHashes = new HashMap<>();
                 }
                 for (int a = 0; a < vector.objects.size(); a++) {
-                    final TLRPC.TL_fileHash hash = vector.objects.get(a);
+                    final TLGen_FileHash hash = vector.objects.get(a);
                     owner.cdnHashes.put(hash.offset, hash);
                 }
             }
@@ -1907,7 +1908,7 @@ public class FileLoadOperation {
                 if (isCdn) {
                     long cdnCheckPart = requestInfo.offset / cdnChunkCheckSize;
                     long fileOffset = cdnCheckPart * cdnChunkCheckSize;
-                    TLRPC.TL_fileHash hash = cdnHashes != null ? cdnHashes.get(fileOffset) : null;
+                    TLGen_FileHash hash = cdnHashes != null ? cdnHashes.get(fileOffset) : null;
                     if (hash == null) {
                         delayRequestInfo(requestInfo);
                         requestFileOffsets(fileOffset);
@@ -2034,7 +2035,7 @@ public class FileLoadOperation {
                             long fileOffset = cdnCheckPart * cdnChunkCheckSize;
                             long availableSize = getDownloadedLengthFromOffsetInternal(notLoadedBytesRanges, fileOffset, cdnChunkCheckSize);
                             if (availableSize != 0 && (availableSize == cdnChunkCheckSize || totalBytesCount > 0 && availableSize == totalBytesCount - fileOffset || totalBytesCount <= 0 && finishedDownloading)) {
-                                TLRPC.TL_fileHash hash = cdnHashes.get(fileOffset);
+                                TLGen_FileHash hash = cdnHashes.get(fileOffset);
                                 if (fileReadStream == null) {
                                     cdnCheckBytes = new byte[cdnChunkCheckSize];
                                     fileReadStream = new RandomAccessFile(cacheFileTemp, "r");
@@ -2163,8 +2164,8 @@ public class FileLoadOperation {
             } else {
                 if (BuildVars.LOGS_ENABLED) {
                     if (location != null) {
-                        if (location instanceof TLRPC.TL_inputPeerPhotoFileLocation) {
-                            FileLog.e(error.text + " " + location + " peer_did = " + DialogObject.getPeerDialogId(((TLRPC.TL_inputPeerPhotoFileLocation) location).peer) + " peer_access_hash=" + ((TLRPC.TL_inputPeerPhotoFileLocation) location).peer.access_hash + " photo_id=" + ((TLRPC.TL_inputPeerPhotoFileLocation) location).photo_id + " big=" + ((TLRPC.TL_inputPeerPhotoFileLocation) location).big);
+                        if (location instanceof TLGen_InputFileLocation_inputPeerPhotoFileLocation) {
+                            FileLog.e(error.text + " " + location + " peer_did = " + DialogObject.getPeerDialogId(((TLGen_InputFileLocation_inputPeerPhotoFileLocation) location).peer) + " peer_access_hash=" + ((TLGen_InputFileLocation_inputPeerPhotoFileLocation) location).peer.access_hash + " photo_id=" + ((TLGen_InputFileLocation_inputPeerPhotoFileLocation) location).photo_id + " big=" + ((TLGen_InputFileLocation_inputPeerPhotoFileLocation) location).big);
                         } else {
                             FileLog.e(error.text + " " + location + " id = " + location.id + " local_id = " + location.local_id + " access_hash = " + location.access_hash + " volume_id = " + location.volume_id + " secret = " + location.secret);
                         }
@@ -2466,7 +2467,7 @@ public class FileLoadOperation {
                 }
             }
             if (isCdn) {
-                TLRPC.TL_upload_getCdnFile req = new TLRPC.TL_upload_getCdnFile();
+                TLMethod_upload_getCdnFile req = new TLMethod_upload_getCdnFile();
                 req.file_token = cdnToken;
                 req.offset = downloadOffset;
                 req.limit = currentDownloadChunkSize;
@@ -2474,13 +2475,13 @@ public class FileLoadOperation {
                 flags |= ConnectionsManager.RequestFlagEnableUnauthorized;
             } else {
                 if (webLocation != null) {
-                    TLRPC.TL_upload_getWebFile req = new TLRPC.TL_upload_getWebFile();
+                    TLMethod_upload_getWebFile req = new TLMethod_upload_getWebFile();
                     req.location = webLocation;
                     req.offset = (int) downloadOffset;
                     req.limit = currentDownloadChunkSize;
                     request = req;
                 } else {
-                    TLRPC.TL_upload_getFile req = new TLRPC.TL_upload_getFile();
+                    TLMethod_upload_getFile req = new TLMethod_upload_getFile();
                     req.location = location;
                     req.offset = downloadOffset;
                     req.limit = currentDownloadChunkSize;
@@ -2499,7 +2500,7 @@ public class FileLoadOperation {
             if (!isPreloadVideoOperation && supportsPreloading && preloadStream != null && preloadedBytesRanges != null) {
                 PreloadRange range = preloadedBytesRanges.get(requestInfo.offset);
                 if (range != null) {
-                    requestInfo.response = new TLRPC.TL_upload_file();
+                    requestInfo.response = new TLGen_upload_File_file();
                     try {
                         if (BuildVars.DEBUG_VERSION && range.length > Integer.MAX_VALUE) {
                             throw new RuntimeException("cast long to integer");
@@ -2527,8 +2528,8 @@ public class FileLoadOperation {
                 streamPriorityStartOffset = 0;
                 priorityRequestInfo = requestInfo;
             }
-            if (location instanceof TLRPC.TL_inputPeerPhotoFileLocation) {
-                TLRPC.TL_inputPeerPhotoFileLocation inputPeerPhotoFileLocation = (TLRPC.TL_inputPeerPhotoFileLocation) location;
+            if (location instanceof TLGen_InputFileLocation_inputPeerPhotoFileLocation) {
+                TLGen_InputFileLocation_inputPeerPhotoFileLocation inputPeerPhotoFileLocation = (TLGen_InputFileLocation_inputPeerPhotoFileLocation) location;
                 if (inputPeerPhotoFileLocation.photo_id == 0) {
                     requestReference(requestInfo);
                     continue;
@@ -2598,7 +2599,7 @@ public class FileLoadOperation {
                     } else if (FileRefController.isFileRefError(error.text)) {
                         requestReference(requestInfo);
                         return;
-                    } else if (request instanceof TLRPC.TL_upload_getCdnFile) {
+                    } else if (request instanceof TLMethod_upload_getCdnFile) {
                         if (error.text.equals("FILE_TOKEN_INVALID")) {
                             isCdn = false;
                             clearOperation(requestInfo, false, false);
@@ -2607,14 +2608,14 @@ public class FileLoadOperation {
                         }
                     }
                 }
-                if (response instanceof TLRPC.TL_upload_fileCdnRedirect) {
-                    TLRPC.TL_upload_fileCdnRedirect res = (TLRPC.TL_upload_fileCdnRedirect) response;
+                if (response instanceof TLGen_upload_File_fileCdnRedirect) {
+                    TLGen_upload_File_fileCdnRedirect res = (TLGen_upload_File_fileCdnRedirect) response;
                     if (!res.file_hashes.isEmpty()) {
                         if (cdnHashes == null) {
                             cdnHashes = new HashMap<>();
                         }
                         for (int a1 = 0; a1 < res.file_hashes.size(); a1++) {
-                            TLRPC.TL_fileHash hash = res.file_hashes.get(a1);
+                            TLGen_FileHash hash = res.file_hashes.get(a1);
                             cdnHashes.put(hash.offset, hash);
                         }
                     }
@@ -2639,24 +2640,24 @@ public class FileLoadOperation {
                         clearOperation(requestInfo, false, false);
                         startDownloadRequest(connectionType);
                     }
-                } else if (response instanceof TLRPC.TL_upload_cdnFileReuploadNeeded) {
+                } else if (response instanceof TLGen_upload_CdnFile_cdnFileReuploadNeeded) {
                     if (!reuploadingCdn) {
                         clearOperation(requestInfo, false, false);
                         reuploadingCdn = true;
-                        TLRPC.TL_upload_cdnFileReuploadNeeded res = (TLRPC.TL_upload_cdnFileReuploadNeeded) response;
-                        TLRPC.TL_upload_reuploadCdnFile req = new TLRPC.TL_upload_reuploadCdnFile();
+                        TLGen_upload_CdnFile_cdnFileReuploadNeeded res = (TLGen_upload_CdnFile_cdnFileReuploadNeeded) response;
+                        TLMethod_upload_reuploadCdnFile req = new TLMethod_upload_reuploadCdnFile();
                         req.file_token = cdnToken;
                         req.request_token = res.request_token;
                         ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response1, error1) -> {
                             reuploadingCdn = false;
                             if (response1 instanceof Vector) {
-                                final Vector<TLRPC.TL_fileHash> vector = (Vector) response1;
+                                final Vector<TLGen_FileHash> vector = (Vector) response1;
                                 if (!vector.objects.isEmpty()) {
                                     if (cdnHashes == null) {
                                         cdnHashes = new HashMap<>();
                                     }
                                     for (int a1 = 0; a1 < vector.objects.size(); a1++) {
-                                        final TLRPC.TL_fileHash hash = vector.objects.get(a1);
+                                        final TLGen_FileHash hash = vector.objects.get(a1);
                                         cdnHashes.put(hash.offset, hash);
                                     }
                                 }
@@ -2673,15 +2674,15 @@ public class FileLoadOperation {
                         }, null, null, 0, this.datacenterId, ConnectionsManager.ConnectionTypeGeneric, true);
                     }
                 } else {
-                    if (response instanceof TLRPC.TL_upload_file) {
-                        requestInfo.response = (TLRPC.TL_upload_file) response;
-                    } else if (response instanceof TLRPC.TL_upload_webFile) {
-                        requestInfo.responseWeb = (TLRPC.TL_upload_webFile) response;
+                    if (response instanceof TLGen_upload_File_file) {
+                        requestInfo.response = (TLGen_upload_File_file) response;
+                    } else if (response instanceof TLGen_upload_WebFile) {
+                        requestInfo.responseWeb = (TLGen_upload_WebFile) response;
                         if (totalBytesCount == 0 && requestInfo.responseWeb.size != 0) {
                             totalBytesCount = requestInfo.responseWeb.size;
                         }
                     } else {
-                        requestInfo.responseCdn = (TLRPC.TL_upload_cdnFile) response;
+                        requestInfo.responseCdn = (TLGen_upload_CdnFile_cdnFile) response;
                     }
                     if (response != null) {
                         if (currentType == ConnectionsManager.FileTypeAudio) {
@@ -2898,7 +2899,7 @@ public class FileLoadOperation {
                     this.cdnHashes = new HashMap<>();
                 }
                 for (int i2 = 0; i2 < vector.objects.size(); i2++) {
-                    TLRPC.TL_fileHash tL_fileHash = (TLRPC.TL_fileHash) vector.objects.get(i2);
+                    TLGen_FileHash tL_fileHash = (TLGen_FileHash) vector.objects.get(i2);
                     this.cdnHashes.put(Long.valueOf(tL_fileHash.offset), tL_fileHash);
                 }
             }

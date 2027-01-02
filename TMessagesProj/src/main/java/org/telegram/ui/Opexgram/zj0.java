@@ -6,6 +6,7 @@ import org.telegram.messenger.NotificationCenter;
 import org.telegram.messenger.SendMessagesHelper;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_keyboard;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ChatActivity;
 import org.telegram.ui.Components.AlertsCreator;
 import org.telegram.ui.Components.ChatActivityEnterView;
@@ -31,7 +32,7 @@ public final /* synthetic */ class zj0 implements AlertsCreator.ScheduleDatePick
     }
 
     @Override // org.telegram.ui.TwoStepVerificationActivity.TwoStepVerificationActivityDelegate
-    public final void didEnterPassword(TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP) {
+    public final void didEnterPassword(TLGen_InputCheckPasswordSRP inputCheckPasswordSRP) {
         ((SendMessagesHelper) this.c).opex_lambda$sendCallback$43(this.b, (MessageObject) this.d, (TL_keyboard.KeyboardButtonProto) this.a, (TwoStepVerificationActivity) this.e, (ChatActivity) this.f, inputCheckPasswordSRP);
     }
 

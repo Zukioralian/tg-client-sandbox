@@ -359,7 +359,7 @@ public class BillingController implements PurchasesUpdatedListener, BillingClien
         }
     }
 
-    public static void i(BillingController controller, Activity activity, AccountInstance accountInstance, TLRPC.InputStorePaymentPurpose paymentPurpose, List<?> products, iw replacement) {
+    public static void i(BillingController controller, Activity activity, AccountInstance accountInstance, TLGen_InputStorePaymentPurpose paymentPurpose, List<?> products, iw replacement) {
         if (!controller.isReady() || activity == null) {
             return;
         }
@@ -664,7 +664,7 @@ public class BillingController implements PurchasesUpdatedListener, BillingClien
     }
 
 
-    public static void opex_lambda$consumeGiftPurchase$12(TLRPC.InputStorePaymentPurpose inputStorePaymentPurpose, Purchase purchase, Runnable runnable, kw kwVar, String str) {
+    public static void opex_lambda$consumeGiftPurchase$12(TLGen_InputStorePaymentPurpose inputStorePaymentPurpose, Purchase purchase, Runnable runnable, kw kwVar, String str) {
         StringBuilder sb = new StringBuilder("BillingController consumeGiftPurchase ");
         sb.append(inputStorePaymentPurpose);
         sb.append(" ");
@@ -702,7 +702,7 @@ public static void l(java.util.ArrayList p0, java.util.concurrent.atomic.AtomicI
     }
 
 
-public static void a(org.telegram.messenger.AccountInstance p0, org.telegram.tgnet.TLRPC.TL_payments_assignPlayMarketTransaction p1, org.telegram.tgnet.tl.TL_update.TL_updateSentPhoneCode p2) {
+public static void a(org.telegram.messenger.AccountInstance p0, TLMethod_payments_assignPlayMarketTransaction p1, TLGen_Update_updateSentPhoneCode p2) {
         org.telegram.messenger.BillingController.opex_lambda$onPurchasesUpdatedInternal$7(p0, p1, p2);
     }
 
@@ -715,7 +715,7 @@ public static void a(org.telegram.messenger.AccountInstance p0, org.telegram.tgn
     }
 
 
-    public static /* synthetic */ void opex_lambda$onPurchasesUpdatedInternal$7(AccountInstance accountInstance, TLRPC.TL_payments_assignPlayMarketTransaction tL_payments_assignPlayMarketTransaction, TL_update.TL_updateSentPhoneCode tL_updateSentPhoneCode) {
+    public static /* synthetic */ void opex_lambda$onPurchasesUpdatedInternal$7(AccountInstance accountInstance, TLMethod_payments_assignPlayMarketTransaction tL_payments_assignPlayMarketTransaction, TLGen_Update_updateSentPhoneCode tL_updateSentPhoneCode) {
         LoginActivity loginActivity = (LoginActivity) LaunchActivity.findFragment(LoginActivity.class);
         if (loginActivity == null) {
             loginActivity = new LoginActivity(accountInstance.getCurrentAccount());
@@ -724,7 +724,7 @@ public static void a(org.telegram.messenger.AccountInstance p0, org.telegram.tgn
                 safeLastFragment.presentFragment(loginActivity);
             }
         }
-        loginActivity.opex_lambda$open$22(((TLRPC.TL_inputStorePaymentAuthCode) tL_payments_assignPlayMarketTransaction.purpose).phone_number, tL_updateSentPhoneCode.sent_code);
+        loginActivity.opex_lambda$open$22(((TLGen_InputStorePaymentPurpose_inputStorePaymentAuthCode) tL_payments_assignPlayMarketTransaction.purpose).phone_number, tL_updateSentPhoneCode.sent_code);
     }
 
 

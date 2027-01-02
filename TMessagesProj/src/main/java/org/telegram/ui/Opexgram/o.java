@@ -16,8 +16,7 @@ import org.telegram.messenger.PushListenerController;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tgnet.tl.TL_update;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
@@ -129,7 +128,7 @@ public final /* synthetic */ class o implements Runnable {
                 BillingController.l((ArrayList) this.b, (AtomicInteger) this.c, (dw) this.d);
                 return;
             case 9:
-                BillingController.a((AccountInstance) this.b, (TLRPC.TL_payments_assignPlayMarketTransaction) this.c, (TL_update.TL_updateSentPhoneCode) this.d);
+                BillingController.a((AccountInstance) this.b, (TLMethod_payments_assignPlayMarketTransaction) this.c, (TLGen_Update_updateSentPhoneCode) this.d);
                 return;
             case 10:
                 BoostRepository.y((TLRPC.TL_error) this.b, (Utilities.Callback) this.c, (Utilities.Callback) this.d);
@@ -165,10 +164,10 @@ public final /* synthetic */ class o implements Runnable {
                 ((BusinessIntroActivity) this.b).opex_lambda$processDone$3((TLRPC.TL_error) this.c, (TLObject) this.d);
                 return;
             case 21:
-                ((BusinessLinksController) this.b).opex_lambda$deleteLinkUndoable$7((TLObject) this.c, (TL_account.TL_businessChatLink) this.d);
+                ((BusinessLinksController) this.b).opex_lambda$deleteLinkUndoable$7((TLObject) this.c, (TLGen_BusinessChatLink) this.d);
                 return;
             case 22:
-                ((BusinessLinksController) this.b).opex_lambda$deleteLinkUndoable$9((String) this.c, (TL_account.TL_businessChatLink) this.d);
+                ((BusinessLinksController) this.b).opex_lambda$deleteLinkUndoable$9((String) this.c, (TLGen_BusinessChatLink) this.d);
                 return;
             case 23:
                 ((CacheControlActivity) this.b).opex_lambda$cleanupDialogFiles$26((ArrayList) this.c, (AlertDialog) this.d);
@@ -186,7 +185,7 @@ public final /* synthetic */ class o implements Runnable {
                 CallLogActivity.opex_lambda$showCallLinkSheet$25((String[]) this.b, (BottomSheet) this.c, (Theme.ResourcesProvider) this.d);
                 return;
             case 28:
-                ((ChangeUsernameActivity) this.b).opex_lambda$saveName$6((AlertDialog) this.c, (TLRPC.User) this.d);
+                ((ChangeUsernameActivity) this.b).opex_lambda$saveName$6((AlertDialog) this.c, (TLGen_User) this.d);
                 return;
             default:
                 ((ChannelAdminLogActivity) this.b).opex_lambda$loadAdmins$21((TLRPC.TL_error) this.c, (TLObject) this.d);

@@ -424,19 +424,19 @@ public class DialogsChannelsAdapter extends UniversalAdapter {
     }
 
 
-public static void i(org.telegram.ui.Components.DialogsChannelsAdapter p0, int p1, org.telegram.tgnet.TLRPC.TL_messages_searchGlobal p2, boolean p3, org.telegram.tgnet.TLObject p4) {
+public static void i(org.telegram.ui.Components.DialogsChannelsAdapter p0, int p1, TLMethod_messages_searchGlobal p2, boolean p3, org.telegram.tgnet.TLObject p4) {
         p0.opex_lambda$searchMessages$0(p1, p2, p3, p4);
     }
 
 
-    public /* synthetic */ void opex_lambda$searchMessages$0(int i, TLRPC.TL_messages_searchGlobal tL_messages_searchGlobal, boolean z, TLObject tLObject) {
+    public /* synthetic */ void opex_lambda$searchMessages$0(int i, TLMethod_messages_searchGlobal tL_messages_searchGlobal, boolean z, TLObject tLObject) {
         if (i == this.searchChannelsId && TextUtils.equals(tL_messages_searchGlobal.q, this.query)) {
             this.loadingMessages = false;
             if (!z) {
                 this.messages.clear();
             }
-            if (tLObject instanceof TLRPC.messages_Messages) {
-                TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
+            if (tLObject instanceof TLGen_messages_Messages) {
+                TLGen_messages_Messages messages_messages = (TLGen_messages_Messages) tLObject;
                 MessagesStorage.getInstance(this.currentAccount).putUsersAndChats(messages_messages.users, messages_messages.chats, true, true);
                 MessagesController.getInstance(this.currentAccount).putUsers(messages_messages.users, false);
                 MessagesController.getInstance(this.currentAccount).putChats(messages_messages.chats, false);
@@ -450,7 +450,7 @@ public static void i(org.telegram.ui.Components.DialogsChannelsAdapter p0, int p
                     messageObject.setQuery(this.query);
                     this.messages.add(messageObject);
                 }
-                this.hasMore = messages_messages instanceof TLRPC.TL_messages_messagesSlice;
+                this.hasMore = messages_messages instanceof TLGen_messages_Messages_messagesSlice;
                 this.allCount = Math.max(this.messages.size(), messages_messages.count);
                 this.nextRate = messages_messages.next_rate;
             }
@@ -459,16 +459,16 @@ public static void i(org.telegram.ui.Components.DialogsChannelsAdapter p0, int p
     }
 
 
-        public /* synthetic */ void opex_lambda$searchMessages$2(int i, TLRPC.TL_messages_searchGlobal tL_messages_searchGlobal, boolean z) {
+        public /* synthetic */ void opex_lambda$searchMessages$2(int i, TLMethod_messages_searchGlobal tL_messages_searchGlobal, boolean z) {
         if (i == this.searchChannelsId && TextUtils.equals(tL_messages_searchGlobal.q, this.query)) {
             ConnectionsManager.getInstance(this.currentAccount).sendRequest(tL_messages_searchGlobal, new th1(this, i, tL_messages_searchGlobal, z, (byte) 1));
         }
     }
 
 
-        public /* synthetic */ void opex_lambda$searchMessages$3(TLRPC.TL_contacts_search tL_contacts_search, TLRPC.TL_contacts_found tL_contacts_found, TLRPC.TL_error tL_error) {
-        TLRPC.Chat chat;
-        TLRPC.Chat chat2;
+        public /* synthetic */ void opex_lambda$searchMessages$3(TLMethod_contacts_search tL_contacts_search, TLGen_contacts_Found tL_contacts_found, TLRPC.TL_error tL_error) {
+        TLGen_Chat chat;
+        TLGen_Chat chat2;
         if (!TextUtils.equals(tL_contacts_search.q, this.query) || TextUtils.isEmpty(this.query)) {
             return;
         }
@@ -484,14 +484,14 @@ public static void i(org.telegram.ui.Components.DialogsChannelsAdapter p0, int p
         HashSet hashSet = new HashSet();
         this.searchMyChannels.clear();
         if (tL_contacts_found != null) {
-            ArrayList<TLRPC.Peer> arrayList = tL_contacts_found.my_results;
+            ArrayList<TLGen_Peer> arrayList = tL_contacts_found.my_results;
             int size = arrayList.size();
             int i2 = 0;
             while (i2 < size) {
-                TLRPC.Peer peer = arrayList.get(i2);
+                TLGen_Peer peer = arrayList.get(i2);
                 i2++;
-                TLRPC.Peer peer2 = peer;
-                if ((peer2 instanceof TLRPC.TL_peerChannel) && (chat2 = MessagesController.getInstance(this.currentAccount).getChat(Long.valueOf(peer2.channel_id))) != null && ChatObject.isChannelAndNotMegaGroup(chat2) && !hashSet.contains(Long.valueOf(chat2.id))) {
+                TLGen_Peer peer2 = peer;
+                if ((peer2 instanceof TLGen_Peer_peerChannel) && (chat2 = MessagesController.getInstance(this.currentAccount).getChat(Long.valueOf(peer2.channel_id))) != null && ChatObject.isChannelAndNotMegaGroup(chat2) && !hashSet.contains(Long.valueOf(chat2.id))) {
                     hashSet.add(Long.valueOf(chat2.id));
                     this.searchMyChannels.add(chat2);
                 }
@@ -509,10 +509,10 @@ public static void i(org.telegram.ui.Components.DialogsChannelsAdapter p0, int p
                 TLObject tLObject = arrayList2.get(i3);
                 i3++;
                 TLObject tLObject2 = tLObject;
-                if (tLObject2 instanceof TLRPC.Chat) {
-                    TLRPC.Chat chat3 = (TLRPC.Chat) tLObject2;
+                if (tLObject2 instanceof TLGen_Chat) {
+                    TLGen_Chat chat3 = (TLGen_Chat) tLObject2;
                     if (ChatObject.isChannelAndNotMegaGroup(chat3)) {
-                        TLRPC.Chat chat4 = MessagesController.getInstance(this.currentAccount).getChat(Long.valueOf(chat3.id));
+                        TLGen_Chat chat4 = MessagesController.getInstance(this.currentAccount).getChat(Long.valueOf(chat3.id));
                         if (ChatObject.isNotInChat(chat3) && (chat4 == null || ChatObject.isNotInChat(chat4))) {
                             String lowerCase2 = chat3.title.toLowerCase();
                             String translitSafe2 = AndroidUtilities.translitSafe(lowerCase2);
@@ -529,13 +529,13 @@ public static void i(org.telegram.ui.Components.DialogsChannelsAdapter p0, int p
         }
         this.searchChannels.clear();
         if (tL_contacts_found != null) {
-            ArrayList<TLRPC.Peer> arrayList3 = tL_contacts_found.results;
+            ArrayList<TLGen_Peer> arrayList3 = tL_contacts_found.results;
             int size3 = arrayList3.size();
             while (i < size3) {
-                TLRPC.Peer peer3 = arrayList3.get(i);
+                TLGen_Peer peer3 = arrayList3.get(i);
                 i++;
-                TLRPC.Peer peer4 = peer3;
-                if ((peer4 instanceof TLRPC.TL_peerChannel) && (chat = MessagesController.getInstance(this.currentAccount).getChat(Long.valueOf(peer4.channel_id))) != null && ChatObject.isChannelAndNotMegaGroup(chat) && !hashSet.contains(Long.valueOf(chat.id))) {
+                TLGen_Peer peer4 = peer3;
+                if ((peer4 instanceof TLGen_Peer_peerChannel) && (chat = MessagesController.getInstance(this.currentAccount).getChat(Long.valueOf(peer4.channel_id))) != null && ChatObject.isChannelAndNotMegaGroup(chat) && !hashSet.contains(Long.valueOf(chat.id))) {
                     hashSet.add(Long.valueOf(chat.id));
                     this.searchChannels.add(chat);
                 }
@@ -558,7 +558,7 @@ public static void g(org.telegram.ui.Components.DialogsChannelsAdapter p0) {
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void opex_lambda$searchMessages$1(int i, TLRPC.TL_messages_searchGlobal tL_messages_searchGlobal, boolean z, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$searchMessages$1(int i, TLMethod_messages_searchGlobal tL_messages_searchGlobal, boolean z, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new rh1(this, i, tL_messages_searchGlobal, z, tLObject, (byte) 1));
     }
 }

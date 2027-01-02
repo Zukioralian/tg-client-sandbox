@@ -9,8 +9,7 @@ import org.telegram.messenger.FilesMigrationService;
 import org.telegram.messenger.MessagesStorage;
 import org.telegram.messenger.browser.Browser;
 import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.TLRPC.TL_config;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BottomSheet;
 import org.telegram.ui.Adapters.DialogsSearchAdapter;
@@ -58,7 +57,7 @@ public final /* synthetic */ class v8 implements Runnable {
                 AlertsCreator.T1(i, (MessagesStorage.BooleanCallback) obj);
                 break;
             case 2:
-                ArticleViewer.b(i, (TLRPC.Chat) obj);
+                ArticleViewer.b(i, (TLGen_Chat) obj);
                 break;
             case 3:
                 ((tm) obj).b.onAudioFocusChange(i);
@@ -111,7 +110,7 @@ public final /* synthetic */ class v8 implements Runnable {
                 ChatListViewPaddingsAnimator.a((ChatListViewPaddingsAnimator) obj, i);
                 break;
             case Maneuver.TYPE_ON_RAMP_SHARP_LEFT /* 17 */:
-                ConnectionsManager.opex_lambda$onUpdateConfig$22(i, (TLRPC.TL_config) obj);
+                ConnectionsManager.opex_lambda$onUpdateConfig$22(i, (TLGen_Config) obj);
                 break;
             case Maneuver.TYPE_ON_RAMP_SHARP_RIGHT /* 18 */:
                 CreateBotAlert.n((BottomSheet) obj, i);

@@ -8,12 +8,11 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.TLRPC.TL_messages_getHistory;
-import org.telegram.tgnet.TLRPC.TL_messages_getReplies;
+import org.telegram.tlgen.*;
 
 public abstract class d84 {
     /* JADX WARN: Multi-variable type inference failed */
-    public static void a(final int i, final int i2, final int i3, int i4, final long j, final yb ybVar, final b84 b84Var, final c84 c84Var, final ArrayList arrayList, final TLRPC.InputPeer inputPeer) {
+    public static void a(final int i, final int i2, final int i3, int i4, final long j, final yb ybVar, final b84 b84Var, final c84 c84Var, final ArrayList arrayList, final TLGen_InputPeer inputPeer) {
         TLObject tLRPC$TL_messages_getHistory;
         if (c84Var.c) {
             arrayList.clear();
@@ -22,14 +21,14 @@ public abstract class d84 {
         final int min = Math.min(100, Math.max(1, i3 - arrayList.size()));
         ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i);
         if (j != 0) {
-            TLRPC.TL_messages_getReplies tLRPC$TL_messages_getReplies = new TLRPC.TL_messages_getReplies();
+            TLMethod_messages_getReplies tLRPC$TL_messages_getReplies = new TLMethod_messages_getReplies();
             tLRPC$TL_messages_getReplies.peer = inputPeer;
             tLRPC$TL_messages_getReplies.msg_id = (int) j;
             tLRPC$TL_messages_getReplies.offset_id = i4;
             tLRPC$TL_messages_getReplies.limit = min;
             tLRPC$TL_messages_getHistory = tLRPC$TL_messages_getReplies;
         } else {
-            TLRPC.TL_messages_getHistory tLRPC$TL_messages_getHistory2 = new TLRPC.TL_messages_getHistory();
+            TLMethod_messages_getHistory tLRPC$TL_messages_getHistory2 = new TLMethod_messages_getHistory();
             tLRPC$TL_messages_getHistory2.peer = inputPeer;
             tLRPC$TL_messages_getHistory2.offset_id = i4;
             tLRPC$TL_messages_getHistory2.limit = min;
@@ -45,7 +44,7 @@ public abstract class d84 {
                 final int i7 = i3;
                 final yb ybVar2 = ybVar;
                 final int i8 = min;
-                final TLRPC.InputPeer inputPeer2 = inputPeer;
+                final TLGen_InputPeer inputPeer2 = inputPeer;
                 final long j2 = j;
                 AndroidUtilities.runOnUIThread(new Runnable() { // from class: a84
                     @Override // java.lang.Runnable
@@ -62,13 +61,13 @@ public abstract class d84 {
                         int i12 = i7;
                         yb ybVar3 = ybVar2;
                         int i13 = i8;
-                        TLRPC.InputPeer inputPeer3 = inputPeer2;
+                        TLGen_InputPeer inputPeer3 = inputPeer2;
                         long j3 = j2;
                         if (c84Var3.c) {
                             arrayList3.clear();
                             return;
                         }
-                        if (!(messages_messages instanceof TLRPC.messages_Messages)) {
+                        if (!(messages_messages instanceof TLGen_messages_Messages)) {
                             if (arrayList3.isEmpty()) {
                                 arrayList3 = null;
                             } else {
@@ -80,7 +79,7 @@ public abstract class d84 {
                             b84Var3.a(a, arrayList3);
                             return;
                         }
-                        TLRPC.messages_Messages messages_messages2 = (TLRPC.messages_Messages) messages_messages;
+                        TLGen_messages_Messages messages_messages2 = (TLGen_messages_Messages) messages_messages;
                         MessagesController messagesController = MessagesController.getInstance(i10);
                         boolean z = false;
                         messagesController.putUsers(messages_messages2.users, false);

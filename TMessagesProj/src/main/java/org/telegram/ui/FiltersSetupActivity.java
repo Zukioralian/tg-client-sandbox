@@ -1442,12 +1442,12 @@ public static void c(org.telegram.ui.FiltersSetupActivity.FilterCell p0) {
     }
 
 
-public static void m(org.telegram.ui.FiltersSetupActivity p0, org.telegram.tgnet.TLRPC.TL_messages_toggleDialogFilterTags p1, org.telegram.tgnet.TLObject p2, org.telegram.tgnet.TLRPC.TL_error p3) {
+public static void m(org.telegram.ui.FiltersSetupActivity p0, TLMethod_messages_toggleDialogFilterTags p1, org.telegram.tgnet.TLObject p2, org.telegram.tgnet.TLRPC.TL_error p3) {
         p0.opex_lambda$createView$4(p1, p2, p3);
     }
 
 
-    public /* synthetic */ void opex_lambda$createView$4(TLRPC.TL_messages_toggleDialogFilterTags tL_messages_toggleDialogFilterTags, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$createView$4(TLMethod_messages_toggleDialogFilterTags tL_messages_toggleDialogFilterTags, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new uk1(this, tL_messages_toggleDialogFilterTags, (byte) 28));
     }
 
@@ -1468,7 +1468,7 @@ public static void i(org.telegram.ui.FiltersSetupActivity p0, android.content.Co
                 showDialog(new PremiumFeatureBottomSheet(this, 35, true));
                 return;
             }
-            TLRPC.TL_messages_toggleDialogFilterTags tL_messages_toggleDialogFilterTags = new TLRPC.TL_messages_toggleDialogFilterTags();
+            TLMethod_messages_toggleDialogFilterTags tL_messages_toggleDialogFilterTags = new TLMethod_messages_toggleDialogFilterTags();
             tL_messages_toggleDialogFilterTags.enabled = !getMessagesController().folderTags;
             getMessagesController().setFolderTags(tL_messages_toggleDialogFilterTags.enabled);
             getConnectionsManager().sendRequest(tL_messages_toggleDialogFilterTags, new wd(this, tL_messages_toggleDialogFilterTags, (byte) 28));
@@ -1497,7 +1497,7 @@ public static void i(org.telegram.ui.FiltersSetupActivity p0, android.content.Co
     }
 
 
-public static void h(org.telegram.ui.FiltersSetupActivity p0, org.telegram.tgnet.TLRPC.TL_messages_toggleDialogFilterTags p1) {
+public static void h(org.telegram.ui.FiltersSetupActivity p0, TLMethod_messages_toggleDialogFilterTags p1) {
         p0.opex_lambda$createView$3(p1);
     }
 
@@ -1505,7 +1505,7 @@ public static void h(org.telegram.ui.FiltersSetupActivity p0, org.telegram.tgnet
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void opex_lambda$createView$3(TLRPC.TL_messages_toggleDialogFilterTags tL_messages_toggleDialogFilterTags) {
+    public /* synthetic */ void opex_lambda$createView$3(TLMethod_messages_toggleDialogFilterTags tL_messages_toggleDialogFilterTags) {
         if (!tL_messages_toggleDialogFilterTags.enabled || this.loadedColors) {
             return;
         }

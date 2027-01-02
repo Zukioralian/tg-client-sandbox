@@ -249,8 +249,8 @@ public class RichAIComposeSheet extends BottomSheetWithRecyclerListView {
         this.loading = false;
         this.reqId = 0;
         this.button.setLoading(false);
-        if (tLObject instanceof TLRPC.TL_composedRichMessageWithAI) {
-            showResult(((TLRPC.TL_composedRichMessageWithAI) tLObject).result);
+        if (tLObject instanceof TLGen_messages_ComposedRichMessageWithAI) {
+            showResult(((TLGen_messages_ComposedRichMessageWithAI) tLObject).result);
         } else {
             AndroidUtilities.shakeViewSpring(this.button, 4.0f);
         }

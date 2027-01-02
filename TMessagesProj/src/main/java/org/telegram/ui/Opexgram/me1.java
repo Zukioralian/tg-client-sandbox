@@ -12,6 +12,7 @@ import org.telegram.messenger.MessageObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_phone;
 import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.FloatingToolbar;
 import org.telegram.ui.Adapters.DialogsSearchAdapter;
 import org.telegram.ui.Adapters.MentionsAdapter;
@@ -127,13 +128,13 @@ public final /* synthetic */ class me1 implements Comparator {
                 opex_lambda$sortPlaylist$12 = MediaController.opex_lambda$sortPlaylist$12((MessageObject) obj, (MessageObject) obj2);
                 return opex_lambda$sortPlaylist$12;
             case 20:
-                opex_lambda$increaseInlineRating$150 = MediaDataController.opex_lambda$increaseInlineRating$150((TLRPC.TL_topPeer) obj, (TLRPC.TL_topPeer) obj2);
+                opex_lambda$increaseInlineRating$150 = MediaDataController.opex_lambda$increaseInlineRating$150((TLGen_TopPeer) obj, (TLGen_TopPeer) obj2);
                 return opex_lambda$increaseInlineRating$150;
             case 21:
-                opex_lambda$increaseWebappRating$151 = MediaDataController.opex_lambda$increaseWebappRating$151((TLRPC.TL_topPeer) obj, (TLRPC.TL_topPeer) obj2);
+                opex_lambda$increaseWebappRating$151 = MediaDataController.opex_lambda$increaseWebappRating$151((TLGen_TopPeer) obj, (TLGen_TopPeer) obj2);
                 return opex_lambda$increaseWebappRating$151;
             case 22:
-                opex_lambda$increasePeerRaiting$155 = MediaDataController.opex_lambda$increasePeerRaiting$155((TLRPC.TL_topPeer) obj, (TLRPC.TL_topPeer) obj2);
+                opex_lambda$increasePeerRaiting$155 = MediaDataController.opex_lambda$increasePeerRaiting$155((TLGen_TopPeer) obj, (TLGen_TopPeer) obj2);
                 return opex_lambda$increasePeerRaiting$155;
             case 23:
                 opex_lambda$getTextStyleRunsSafe$180 = MediaDataController.opex_lambda$getTextStyleRunsSafe$180((TLRPC.MessageEntity) obj, (TLRPC.MessageEntity) obj2);
@@ -145,7 +146,7 @@ public final /* synthetic */ class me1 implements Comparator {
                 opex_lambda$static$160 = MediaDataController.opex_lambda$static$160((TLRPC.MessageEntity) obj, (TLRPC.MessageEntity) obj2);
                 return opex_lambda$static$160;
             case Maneuver.TYPE_FORK_RIGHT /* 26 */:
-                return MentionsAdapter.e((TLRPC.TL_topPeer) obj, (TLRPC.TL_topPeer) obj2);
+                return MentionsAdapter.e((TLGen_TopPeer) obj, (TLGen_TopPeer) obj2);
             case Maneuver.TYPE_MERGE_LEFT /* 27 */:
                 opex_lambda$addEntitiesToText$2 = MessageObject.opex_lambda$addEntitiesToText$2((TLRPC.MessageEntity) obj, (TLRPC.MessageEntity) obj2);
                 return opex_lambda$addEntitiesToText$2;

@@ -70,6 +70,7 @@ import org.telegram.ui.Opexgram.x01;
 import org.telegram.ui.Opexgram.x93;
 import org.telegram.ui.Opexgram.yc1;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.INavigationLayout;
 
 public class DataSettingsActivity extends BaseFragment {
@@ -1040,7 +1041,7 @@ public static void m(org.telegram.ui.DataSettingsActivity p0, java.lang.String p
             builder.setTitle(LocaleController.getString(R.string.AreYouSureClearDraftsTitle));
             builder.setMessage(LocaleController.getString(R.string.AreYouSureClearDrafts));
             builder.setPositiveButton(LocaleController.getString(R.string.Delete), (dialogInterface, i) -> {
-                TLRPC.TL_messages_clearAllDrafts req = new TLRPC.TL_messages_clearAllDrafts();
+                TLMethod_messages_clearAllDrafts req = new TLMethod_messages_clearAllDrafts();
                 getConnectionsManager().sendRequest(req, (response, error) -> DataSettingsActivity.i(this, response, error));
             });
             builder.setNegativeButton(LocaleController.getString(R.string.Cancel), null);

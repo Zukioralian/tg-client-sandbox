@@ -11,7 +11,7 @@ import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_phone;
+import org.telegram.tlgen.*;
 import org.telegram.ui.Adapters.SearchAdapterHelper;
 import org.telegram.ui.ChannelMonetizationLayout;
 import org.telegram.ui.GroupCallActivity;
@@ -43,11 +43,11 @@ public final /* synthetic */ class vz implements RequestDelegate {
         Object obj2 = this.c;
         switch (b) {
             case 0:
-                if (tLObject instanceof TLRPC.TL_contacts_found) {
-                    TLRPC.TL_contacts_found found = (TLRPC.TL_contacts_found) tLObject;
+                if (tLObject instanceof TLGen_contacts_Found) {
+                    TLGen_contacts_Found found = (TLGen_contacts_Found) tLObject;
                     ((MessagesController) obj2).putUsers(found.users, false);
-                    ArrayList<TLRPC.User> result = new ArrayList<>();
-                    for (TLRPC.User user : found.users) {
+                    ArrayList<TLGen_User> result = new ArrayList<>();
+                    for (TLGen_User user : found.users) {
                         if (!user.self && !UserObject.isDeleted(user) && (z || !user.bot) && !UserObject.isService(user.id)) {
                             result.add(user);
                         }
@@ -59,13 +59,13 @@ public final /* synthetic */ class vz implements RequestDelegate {
                 ((ChannelMonetizationLayout) obj2).opex_lambda$initWithdraw$24((TwoStepVerificationActivity) obj, z, tLObject, tL_error);
                 break;
             case 2:
-                AndroidUtilities.runOnUIThread(new b9((ChatObject.Call) obj2, z, tLObject, (TL_phone.getGroupParticipants) obj, (byte) 10));
+                AndroidUtilities.runOnUIThread(new b9((ChatObject.Call) obj2, z, tLObject, (TLMethod_phone_getGroupParticipants) obj, (byte) 10));
                 break;
             case 3:
-                AndroidUtilities.runOnUIThread(new b9((GroupCallActivity) obj2, tLObject, (TLRPC.ChatFull) obj, z, (byte) 16));
+                AndroidUtilities.runOnUIThread(new b9((GroupCallActivity) obj2, tLObject, (TLGen_ChatFull) obj, z, (byte) 16));
                 break;
             case 4:
-                ManageLinksActivity.p(tLObject, (TLRPC.TL_chatInviteExported) obj, tL_error, (ManageLinksActivity) obj2, z);
+                ManageLinksActivity.p(tLObject, (TLGen_ExportedChatInvite_chatInviteExported) obj, tL_error, (ManageLinksActivity) obj2, z);
                 break;
             case 5:
                 AndroidUtilities.runOnUIThread(new my((String) obj, (MediaDataController) obj2, tLObject, tL_error, z));
@@ -74,7 +74,7 @@ public final /* synthetic */ class vz implements RequestDelegate {
                 AndroidUtilities.runOnUIThread(new b9((MediaDataController) obj2, tLObject, (SharedPreferences) obj, z, (byte) 24));
                 break;
             case 7:
-                AndroidUtilities.runOnUIThread(new b9((MessagesController) obj2, tLObject, z, (TLRPC.TL_contacts_getBlocked) obj, (byte) 25));
+                AndroidUtilities.runOnUIThread(new b9((MessagesController) obj2, tLObject, z, (TLMethod_contacts_getBlocked) obj, (byte) 25));
                 break;
             case 8:
                 AndroidUtilities.runOnUIThread(new d7((MessagesController) obj2, z, (Runnable) obj, (byte) 23));

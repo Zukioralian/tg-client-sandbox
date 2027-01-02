@@ -1204,7 +1204,7 @@ public static void b(org.telegram.ui.EmojiAnimationsOverlay p0, org.telegram.mes
     public /* synthetic */ void opex_lambda$showStickerSetBulletin$3(MessageObject messageObject) {
         Activity parentActivity = this.chatActivity.getParentActivity();
         ChatActivity chatActivity = this.chatActivity;
-        TLRPC.InputStickerSet inputStickerSet = messageObject.getInputStickerSet();
+        TLGen_InputStickerSet inputStickerSet = messageObject.getInputStickerSet();
         ChatActivity chatActivity2 = this.chatActivity;
         StickersAlert stickersAlert = new StickersAlert(parentActivity, chatActivity, inputStickerSet, (TLRPC.TL_messages_stickerSet) null, chatActivity2.chatActivityEnterView, chatActivity2.getResourceProvider(), false);
         stickersAlert.setCalcMandatoryInsets(this.chatActivity.isKeyboardVisible());

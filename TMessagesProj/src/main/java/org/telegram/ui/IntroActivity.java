@@ -1124,9 +1124,9 @@ public static void g(org.telegram.ui.IntroActivity p0, java.lang.String p1, org.
             if (vector.objects.isEmpty()) {
                 return;
             }
-            TLRPC.LangPackString langPackString = (TLRPC.LangPackString) vector.objects.get(0);
-            if (langPackString instanceof TLRPC.TL_langPackString) {
-                AndroidUtilities.runOnUIThread(new nu1(this, (TLRPC.TL_langPackString) langPackString, str, (byte) 24));
+            TLGen_LangPackString langPackString = (TLGen_LangPackString) vector.objects.get(0);
+            if (langPackString instanceof TLGen_LangPackString_langPackString) {
+                AndroidUtilities.runOnUIThread(new nu1(this, (TLGen_LangPackString_langPackString) langPackString, str, (byte) 24));
             }
         }
     }
@@ -1155,7 +1155,7 @@ public static void g(org.telegram.ui.IntroActivity p0, java.lang.String p1, org.
     }
 
 
-        public /* synthetic */ void opex_lambda$checkContinueText$3(TLRPC.LangPackString langPackString, String str) {
+        public /* synthetic */ void opex_lambda$checkContinueText$3(TLGen_LangPackString langPackString, String str) {
         if (this.destroyed) {
             return;
         }

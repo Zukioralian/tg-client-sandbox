@@ -15,7 +15,7 @@ import org.telegram.messenger.Utilities;
 import org.telegram.messenger.voip.NativeInstance;
 import org.telegram.messenger.voip.VoIPService;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.Business.BusinessLinksActivity;
@@ -109,7 +109,7 @@ public final /* synthetic */ class y9 implements AlertDialog.OnButtonClickListen
                 AlertsCreator.d3((AlertsCreator.ThemedCursorEditText) obj2, i2, (MessagesStorage.StringCallback) obj, alertDialog, i);
                 break;
             case 1:
-                BusinessLinksActivity.m((EditTextBoldCursor) obj2, i2, (TL_account.TL_businessChatLink) obj, alertDialog, i);
+                BusinessLinksActivity.m((EditTextBoldCursor) obj2, i2, (TLGen_BusinessChatLink) obj, alertDialog, i);
                 break;
             case 2:
                 ChatActivity.y4((ChatActivity) obj2, i2, (boolean[]) obj, alertDialog, i);
@@ -130,7 +130,7 @@ public final /* synthetic */ class y9 implements AlertDialog.OnButtonClickListen
                 LaunchActivity.U0((LaunchActivity) obj2, (HashMap) obj, i2, alertDialog, i);
                 break;
             case 7:
-                LocationActivity.g((LocationActivity) obj2, (TLRPC.User) obj, i2, alertDialog, i);
+                LocationActivity.g((LocationActivity) obj2, (TLGen_User) obj, i2, alertDialog, i);
                 break;
             case 9:
                 OnchainGiftSale.o((Context) obj2, i2, (Theme.ResourcesProvider) obj, alertDialog, i);

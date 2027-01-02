@@ -10,7 +10,7 @@ import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.RequestDelegateTimestamp;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ChatActivity;
 import org.telegram.ui.Components.ItemOptions;
@@ -63,7 +63,7 @@ public final /* synthetic */ class gg0 implements Runnable {
                 NewsLinks.K((NewsLinks) obj5, (ItemOptions) obj4, this.b, (TLRPC.TL_messageEntityFormattedDate) obj, (ArrayList) obj3, (ScrimOptions) obj2);
                 break;
             case 4:
-                ((StarGiftSheet) obj5).opex_lambda$doUpgrade$151((TLObject) obj4, (String) obj, (TL_stars.InputSavedStarGift) obj3, (TLRPC.TL_error) obj2, this.b);
+                ((StarGiftSheet) obj5).opex_lambda$doUpgrade$151((TLObject) obj4, (String) obj, (TLGen_InputSavedStarGift) obj3, (TLRPC.TL_error) obj2, this.b);
                 break;
             case 5:
                 ((StarsController) obj5).opex_lambda$buyPremiumGift$116((boolean[]) obj4, this.b, this.e, (TLRPC.TL_textWithEntities) obj3, (Utilities.Callback2) obj2);
@@ -71,7 +71,7 @@ public final /* synthetic */ class gg0 implements Runnable {
             case 6:
                 throw new UnsupportedOperationException();
             default:
-                ((TopicsController) obj5).opex_lambda$reloadTopics$14((TLObject) obj4, this.b, (TLRPC.TL_messages_forumTopics) obj, (m33) obj3, (Runnable) obj2);
+                ((TopicsController) obj5).opex_lambda$reloadTopics$14((TLObject) obj4, this.b, (TLGen_messages_ForumTopics) obj, (m33) obj3, (Runnable) obj2);
                 break;
         }
     }

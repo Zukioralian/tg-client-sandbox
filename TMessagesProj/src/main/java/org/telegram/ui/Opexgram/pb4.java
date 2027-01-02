@@ -7,6 +7,7 @@ import org.telegram.messenger.LocaleController;
 import org.telegram.messenger.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 import org.telegram.ui.Cells.TextCheckCell;
 import org.telegram.ui.Components.UItem;
 import org.telegram.ui.Components.UniversalAdapter;
@@ -25,8 +26,8 @@ public final class pb4 extends UniversalFragment {
     }
 
     public static TLRPC.TL_chatAdminRights f(TLObject tlObject, boolean z) {
-        TLRPC.UserFull userFull;
-        if (!(tlObject instanceof TLRPC.TL_users_userFull) || (userFull = ((TLRPC.TL_users_userFull) tlObject).full_user) == null) {
+        TLGen_UserFull userFull;
+        if (!(tlObject instanceof TLGen_users_UserFull) || (userFull = ((TLGen_users_UserFull) tlObject).full_user) == null) {
             return null;
         }
         return z ? userFull.bot_broadcast_admin_rights : userFull.bot_group_admin_rights;
@@ -173,8 +174,8 @@ public final class pb4 extends UniversalFragment {
 
     @Override
     public final boolean onFragmentCreate() {
-        TLRPC.TL_users_getFullUser req = new TLRPC.TL_users_getFullUser();
-        req.id = new TLRPC.TL_inputUserSelf();
+        TLMethod_users_getFullUser req = new TLMethod_users_getFullUser();
+        req.id = new TLGen_InputUser_inputUserSelf();
         getConnectionsManager().sendRequest(req, new ob4(this, (byte) 0));
         return super.onFragmentCreate();
     }

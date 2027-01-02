@@ -36,7 +36,7 @@ import org.telegram.messenger.NotificationCenter;
 import org.telegram.messenger.R;
 import org.telegram.messenger.UserConfig;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.BottomSheet;
 import org.telegram.ui.ActionBar.Theme;
@@ -72,16 +72,16 @@ public class ReassignBoostBottomSheet extends BottomSheetWithRecyclerListView {
     private static final int CONTENT_VIEWS_COUNT = 3;
     private static final int CONTAINER_HEIGHT_DP = 64;
 
-    public static ReassignBoostBottomSheet show(BaseFragment fragment, TL_stories.TL_premium_myBoosts myBoosts, TLRPC.Chat currentChat) {
+    public static ReassignBoostBottomSheet show(BaseFragment fragment, TLGen_premium_MyBoosts myBoosts, TLGen_Chat currentChat) {
         ReassignBoostBottomSheet bottomSheet = new ReassignBoostBottomSheet(fragment, myBoosts, currentChat);
         bottomSheet.show();
         return bottomSheet;
     }
 
-    private final List<TL_stories.TL_myBoost> selectedBoosts = new ArrayList<>();
-    private final List<TL_stories.TL_myBoost> allUsedBoosts = new ArrayList<>();
-    private final TL_stories.TL_premium_myBoosts myBoosts;
-    private final TLRPC.Chat currentChat;
+    private final List<TLGen_MyBoost> selectedBoosts = new ArrayList<>();
+    private final List<TLGen_MyBoost> allUsedBoosts = new ArrayList<>();
+    private final TLGen_premium_MyBoosts myBoosts;
+    private final TLGen_Chat currentChat;
 
     private final SelectorBtnCell buttonContainer;
     public void opexBoostFailed(TLRPC.TL_error error) {
@@ -93,13 +93,13 @@ public class ReassignBoostBottomSheet extends BottomSheetWithRecyclerListView {
     private TopCell topCell;
     private CountDownTimer timer;
 
-    public ReassignBoostBottomSheet(BaseFragment fragment, TL_stories.TL_premium_myBoosts myBoosts, TLRPC.Chat currentChat) {
+    public ReassignBoostBottomSheet(BaseFragment fragment, TLGen_premium_MyBoosts myBoosts, TLGen_Chat currentChat) {
         super(fragment, false, false);
         this.topPadding = 0.3f;
         this.myBoosts = myBoosts;
         this.currentChat = currentChat;
 
-        for (TL_stories.TL_myBoost myBoost : myBoosts.my_boosts) {
+        for (TLGen_MyBoost myBoost : myBoosts.my_boosts) {
             if (myBoost.peer != null && DialogObject.getPeerDialogId(myBoost.peer) != -currentChat.id) {
                 allUsedBoosts.add(myBoost);
             }
@@ -149,29 +149,29 @@ public class ReassignBoostBottomSheet extends BottomSheetWithRecyclerListView {
         });
     }
 
-    public static void l0(ReassignBoostBottomSheet sheet, TLRPC.Chat currentChat, View v) {
+    public static void l0(ReassignBoostBottomSheet sheet, TLGen_Chat currentChat, View v) {
         sheet.applySelectedBoosts(currentChat);
     }
 
-    private void finishReassignment(TL_stories.TL_premium_myBoosts result, List<Integer> slots, HashSet<Long> uniqueChannelIds, TL_stories.TL_premium_boostsStatus status) {
+    private void finishReassignment(TLGen_premium_MyBoosts result, List<Integer> slots, HashSet<Long> uniqueChannelIds, TLGen_premium_BoostsStatus status) {
         dismiss();
         NotificationCenter.getInstance(UserConfig.selectedAccount).postNotificationName(NotificationCenter.boostedChannelByUser, result, slots.size(), uniqueChannelIds.size(), status);
     }
 
-    private void onBoostsApplied(TLRPC.Chat chat, List<Integer> slots, HashSet<Long> uniqueChannelIds, TL_stories.TL_premium_myBoosts result) {
+    private void onBoostsApplied(TLGen_Chat chat, List<Integer> slots, HashSet<Long> uniqueChannelIds, TLGen_premium_MyBoosts result) {
         MessagesController.getInstance(currentAccount).getBoostsController().getBoostsStats(-chat.id,
                 status -> finishReassignment(result, slots, uniqueChannelIds, status));
     }
 
-    public static void n0(ReassignBoostBottomSheet sheet, TL_stories.TL_premium_myBoosts result, List<Integer> slots, HashSet<Long> uniqueChannelIds, TL_stories.TL_premium_boostsStatus status) {
+    public static void n0(ReassignBoostBottomSheet sheet, TLGen_premium_MyBoosts result, List<Integer> slots, HashSet<Long> uniqueChannelIds, TLGen_premium_BoostsStatus status) {
         sheet.finishReassignment(result, slots, uniqueChannelIds, status);
     }
 
-    public static void o0(ReassignBoostBottomSheet sheet, TLRPC.Chat chat, ArrayList<Integer> slots, HashSet<Long> uniqueChannelIds, TL_stories.TL_premium_myBoosts result) {
+    public static void o0(ReassignBoostBottomSheet sheet, TLGen_Chat chat, ArrayList<Integer> slots, HashSet<Long> uniqueChannelIds, TLGen_premium_MyBoosts result) {
         sheet.onBoostsApplied(chat, slots, uniqueChannelIds, result);
     }
 
-    private void applySelectedBoosts(TLRPC.Chat currentChat) {
+    private void applySelectedBoosts(TLGen_Chat currentChat) {
         if (selectedBoosts.isEmpty()) {
             return;
         }
@@ -181,7 +181,7 @@ public class ReassignBoostBottomSheet extends BottomSheetWithRecyclerListView {
         actionButton.setLoading(true);
         List<Integer> slots = new ArrayList<>();
         HashSet<Long> uniqueChannelIds = new HashSet<>();
-        for (TL_stories.TL_myBoost selectedBoost : selectedBoosts) {
+        for (TLGen_MyBoost selectedBoost : selectedBoosts) {
             slots.add(selectedBoost.slot);
             uniqueChannelIds.add(DialogObject.getPeerDialogId(selectedBoost.peer));
         }
@@ -194,8 +194,8 @@ public class ReassignBoostBottomSheet extends BottomSheetWithRecyclerListView {
         super.onAttachedToWindow();
         timer = new CountDownTimer(Long.MAX_VALUE, 1000) {
             public void onTick(long millisUntilFinished) {
-                List<TL_stories.TL_myBoost> updates = new ArrayList<>(allUsedBoosts.size());
-                for (TL_stories.TL_myBoost boost : allUsedBoosts) {
+                List<TLGen_MyBoost> updates = new ArrayList<>(allUsedBoosts.size());
+                for (TLGen_MyBoost boost : allUsedBoosts) {
                     if (boost.cooldown_until_date > 0) {
                         updates.add(boost);
                     }
@@ -290,7 +290,7 @@ public class ReassignBoostBottomSheet extends BottomSheetWithRecyclerListView {
             @Override
             public void onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position) {
                 if (holder.getItemViewType() == HOLDER_TYPE_USER) {
-                    TL_stories.TL_myBoost boost = allUsedBoosts.get(position - CONTENT_VIEWS_COUNT);
+                    TLGen_MyBoost boost = allUsedBoosts.get(position - CONTENT_VIEWS_COUNT);
                     SelectorUserCell userCell = (SelectorUserCell) holder.itemView;
                     userCell.setBoost(boost);
                     userCell.setChecked(selectedBoosts.contains(boost), false);
@@ -328,7 +328,7 @@ public class ReassignBoostBottomSheet extends BottomSheetWithRecyclerListView {
 
     private static class TopCell extends LinearLayout {
 
-        private final List<TLRPC.Chat> addedChats = new ArrayList<>();
+        private final List<TLGen_Chat> addedChats = new ArrayList<>();
         private final AvatarHolderView toAvatar;
         private final ArrowView arrowView;
         private final FrameLayout avatarsContainer;
@@ -371,7 +371,7 @@ public class ReassignBoostBottomSheet extends BottomSheetWithRecyclerListView {
             addView(description, LayoutHelper.createLinear(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, Gravity.CENTER_HORIZONTAL, 28, 0, 28, 18));
         }
 
-        public void setData(TLRPC.Chat chat, BottomSheet bottomSheet) {
+        public void setData(TLGen_Chat chat, BottomSheet bottomSheet) {
             try {
                 String replacer = "%3$s";
                 SpannableStringBuilder text = AndroidUtilities.replaceTags(LocaleController.formatPluralString("BoostingReassignBoostTextPluralWithLink", BoostRepository.boostsPerSentGift(), chat == null ? "" : chat.title, replacer));
@@ -401,27 +401,27 @@ public class ReassignBoostBottomSheet extends BottomSheetWithRecyclerListView {
             }
         }
 
-        public void showBoosts(List<TL_stories.TL_myBoost> selectedBoosts, TLRPC.Chat currentChat) {
-            List<TLRPC.Chat> selectedChats = new ArrayList<>(selectedBoosts.size());
-            for (TL_stories.TL_myBoost selectedBoost : selectedBoosts) {
+        public void showBoosts(List<TLGen_MyBoost> selectedBoosts, TLGen_Chat currentChat) {
+            List<TLGen_Chat> selectedChats = new ArrayList<>(selectedBoosts.size());
+            for (TLGen_MyBoost selectedBoost : selectedBoosts) {
                 selectedChats.add(MessagesController.getInstance(UserConfig.selectedAccount).getChat(-DialogObject.getPeerDialogId(selectedBoost.peer)));
             }
             showChats(selectedChats, currentChat);
         }
 
-        public void showChats(List<TLRPC.Chat> selectedChats, TLRPC.Chat currentChat) {
-            List<TLRPC.Chat> chatsToRemove = new ArrayList<>();
-            List<TLRPC.Chat> chatsToAdd = new ArrayList<>();
+        public void showChats(List<TLGen_Chat> selectedChats, TLGen_Chat currentChat) {
+            List<TLGen_Chat> chatsToRemove = new ArrayList<>();
+            List<TLGen_Chat> chatsToAdd = new ArrayList<>();
             int duration = 200;
             CubicBezierInterpolator interpolator = CubicBezierInterpolator.DEFAULT;
 
-            for (TLRPC.Chat selectedChat : selectedChats) {
+            for (TLGen_Chat selectedChat : selectedChats) {
                 if (!addedChats.contains(selectedChat)) {
                     chatsToAdd.add(selectedChat);
                 }
             }
 
-            for (TLRPC.Chat addedChat : addedChats) {
+            for (TLGen_Chat addedChat : addedChats) {
                 if (!selectedChats.contains(addedChat)) {
                     chatsToRemove.add(addedChat);
                 }
@@ -435,7 +435,7 @@ public class ReassignBoostBottomSheet extends BottomSheetWithRecyclerListView {
                 }
             }
 
-            for (TLRPC.Chat chat : chatsToAdd) {
+            for (TLGen_Chat chat : chatsToAdd) {
                 AvatarHolderView avatar = new AvatarHolderView(getContext());
                 avatar.setLayerType(View.LAYER_TYPE_HARDWARE, null);
                 avatar.setChat(chat);
@@ -453,7 +453,7 @@ public class ReassignBoostBottomSheet extends BottomSheetWithRecyclerListView {
                 }
             }
 
-            for (TLRPC.Chat chat : chatsToRemove) {
+            for (TLGen_Chat chat : chatsToRemove) {
                 AvatarHolderView removedAvatar = null;
 
                 for (AvatarHolderView view : allViews) {
@@ -536,7 +536,7 @@ public class ReassignBoostBottomSheet extends BottomSheetWithRecyclerListView {
         private final BackupImageView imageView;
         private final BoostIconView boostIconView;
         private final Paint bgPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-        public TLRPC.Chat chat;
+        public TLGen_Chat chat;
         AvatarDrawable fromAvatarDrawable = new AvatarDrawable();
 
         public AvatarHolderView(Context context) {
@@ -550,7 +550,7 @@ public class ReassignBoostBottomSheet extends BottomSheetWithRecyclerListView {
             bgPaint.setColor(Theme.getColor(Theme.key_dialogBackground));
         }
 
-        public void setChat(TLRPC.Chat chat) {
+        public void setChat(TLGen_Chat chat) {
             this.chat = chat;
             fromAvatarDrawable.setInfo(chat);
             imageView.setForUserOrChat(chat, fromAvatarDrawable);
@@ -604,7 +604,7 @@ public class ReassignBoostBottomSheet extends BottomSheetWithRecyclerListView {
     }
 
 
-        public /* synthetic */ void opex_lambda$new$4(TLRPC.Chat chat, View view, int i) {
+        public /* synthetic */ void opex_lambda$new$4(TLGen_Chat chat, View view, int i) {
         if (view instanceof SelectorUserCell) {
             SelectorUserCell selectorUserCell = (SelectorUserCell) view;
             if (selectorUserCell.getBoost().cooldown_until_date > 0) {
@@ -612,7 +612,7 @@ public class ReassignBoostBottomSheet extends BottomSheetWithRecyclerListView {
                 return;
             }
             boolean contains = this.selectedBoosts.contains(selectorUserCell.getBoost());
-            List<TL_stories.TL_myBoost> list = this.selectedBoosts;
+            List<TLGen_MyBoost> list = this.selectedBoosts;
             if (contains) {
                 list.remove(selectorUserCell.getBoost());
             } else {

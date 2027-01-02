@@ -155,7 +155,7 @@ public class StickerCategoriesListView extends RecyclerListView implements Theme
         });
     }
 
-    public static void n0(long start, TLRPC.TL_messages_emojiGroups emojiGroups, StickerCategoriesListView owner, EmojiCategory[] additionalCategories) {
+    public static void n0(long start, TLGen_messages_EmojiGroups_emojiGroups emojiGroups, StickerCategoriesListView owner, EmojiCategory[] additionalCategories) {
         owner.categories = new EmojiCategory[(additionalCategories == null ? 0 : additionalCategories.length) + emojiGroups.groups.size()];
         int i = 0;
         if (additionalCategories != null) {

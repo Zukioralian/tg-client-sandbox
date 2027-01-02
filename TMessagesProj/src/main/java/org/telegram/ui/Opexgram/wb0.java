@@ -17,9 +17,8 @@ import org.telegram.messenger.Utilities;
 import org.telegram.messenger.utils.tlutils.AmountUtils;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tgnet.tl.TL_payments;
 import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.BottomSheet;
@@ -49,7 +48,7 @@ public final /* synthetic */ class wb0 implements Runnable {
     public final /* synthetic */ Object c;
     public final /* synthetic */ Object d;
 
-    public /* synthetic */ wb0(ChatActivity chatActivity, TLRPC.User user, TLRPC.EmojiStatus emojiStatus) {
+    public /* synthetic */ wb0(ChatActivity chatActivity, TLGen_User user, TLRPC.EmojiStatus emojiStatus) {
         this.a = (byte) 9;
         this.b = chatActivity;
         this.d = user;
@@ -64,7 +63,7 @@ public final /* synthetic */ class wb0 implements Runnable {
         Object obj3 = this.b;
         switch (b) {
             case 0:
-                ChannelAffiliateProgramsFragment.F((ChannelAffiliateProgramsFragment) obj3, (TL_payments.connectedBotStarRef) obj2, (TLRPC.User) obj);
+                ChannelAffiliateProgramsFragment.F((ChannelAffiliateProgramsFragment) obj3, (TLGen_ConnectedBotStarRef) obj2, (TLGen_User) obj);
                 break;
             case 1:
                 ChannelAffiliateProgramsFragment.T((ChannelAffiliateProgramsFragment) obj3, (TLObject) obj2, (AlertDialog) obj);
@@ -91,31 +90,31 @@ public final /* synthetic */ class wb0 implements Runnable {
                 ((ChatActionCell) obj3).opex_lambda$openPremiumGiftPreview$5((TLRPC.TL_premiumGiftOption) obj2, (String) obj);
                 break;
             case 9:
-                ((ChatActivity) obj3).opex_lambda$updateTopPanel$273((TLRPC.User) obj, (TLRPC.EmojiStatus) obj2);
+                ((ChatActivity) obj3).opex_lambda$updateTopPanel$273((TLGen_User) obj, (TLRPC.EmojiStatus) obj2);
                 break;
             case 10:
                 ((ChatActivity) obj3).opex_lambda$didLongPressLink$454((MessageObject) obj2, (CharacterStyle) obj);
                 break;
             case 11:
-                ((ChatActivity) obj3).opex_lambda$didPressPhoneNumber$510((TLRPC.TL_contact) obj2, (q20) obj);
+                ((ChatActivity) obj3).opex_lambda$didPressPhoneNumber$510((TLGen_Contact) obj2, (q20) obj);
                 break;
             case 12:
-                ((ChatActivity) obj3).opex_lambda$processSelectedOption$402((TLRPC.SuggestedPost) obj2, (MessageObject) obj);
+                ((ChatActivity) obj3).opex_lambda$processSelectedOption$402((TLGen_SuggestedPost) obj2, (MessageObject) obj);
                 break;
             case PushListenerController.PUSH_TYPE_HUAWEI /* 13 */:
                 ((ChatActivity) obj3).opex_lambda$checkStarsNeedSheet$404((AmountUtils.Amount) obj2, (Runnable) obj);
                 break;
             case 14:
-                ((ChatActivity) obj3).opex_lambda$openAttachBotLayout$250((TLObject) obj2, (TLRPC.User) obj);
+                ((ChatActivity) obj3).opex_lambda$openAttachBotLayout$250((TLObject) obj2, (TLGen_User) obj);
                 break;
             case 15:
-                ((ChatActivity) obj3).opex_lambda$didPressPhoneNumber$507((ScrimOptions) obj2, (TLRPC.User) obj);
+                ((ChatActivity) obj3).opex_lambda$didPressPhoneNumber$507((ScrimOptions) obj2, (TLGen_User) obj);
                 break;
             case 16:
                 ((ChatActivity) obj3).opex_lambda$didPressPhoneNumber$496((ItemOptions) obj2, (String) obj);
                 break;
             case 17:
-                ((ChatActivity) obj3).opex_lambda$processSelectedOption$388((TLRPC.TL_error) obj2, (TLRPC.TL_messages_editMessage) obj);
+                ((ChatActivity) obj3).opex_lambda$processSelectedOption$388((TLRPC.TL_error) obj2, (TLMethod_messages_editMessage) obj);
                 break;
             case 18:
                 ((ChatActivity) obj3).opex_lambda$onFragmentCreate$14((MessagesStorage) obj2, (CountDownLatch) obj);
@@ -145,7 +144,7 @@ public final /* synthetic */ class wb0 implements Runnable {
                 ((ChatUsersActivity) obj3).opex_lambda$loadChatParticipants$31((ArrayList) obj2, (ArrayList) obj);
                 break;
             case 27:
-                ((ChatbotSheet) obj3).opex_lambda$new$5((TL_account.TL_connectedBot) obj2, (TL_account.TL_businessBotRecipients) obj);
+                ((ChatbotSheet) obj3).opex_lambda$new$5((TLGen_ConnectedBot) obj2, (TLGen_BusinessBotRecipients) obj);
                 break;
             case 28:
                 CodeHighlighting.d((Spannable) obj3, (Runnable) obj, (PrismaHighlightingService.Result) obj2);

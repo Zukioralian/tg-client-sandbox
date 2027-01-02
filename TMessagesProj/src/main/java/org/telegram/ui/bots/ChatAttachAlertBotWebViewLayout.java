@@ -86,6 +86,7 @@ import org.telegram.ui.Opexgram.y4;
 import org.telegram.ui.Opexgram.yj;
 import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.SimpleActionBarMenuItem;
 import org.telegram.ui.bots.ChatAttachAlertBotWebViewLayout;
 
@@ -132,7 +133,7 @@ public class ChatAttachAlertBotWebViewLayout extends ChatAttachAlert.AttachAlert
     private boolean destroyed;
     private Runnable pollRunnable = () -> {
         if (!destroyed) {
-            TLRPC.TL_messages_prolongWebView prolongWebView = new TLRPC.TL_messages_prolongWebView();
+            TLMethod_messages_prolongWebView prolongWebView = new TLMethod_messages_prolongWebView();
             prolongWebView.bot = MessagesController.getInstance(currentAccount).getInputUser(botId);
             prolongWebView.peer = MessagesController.getInstance(currentAccount).getInputPeer(peerId);
             prolongWebView.query_id = queryId;
@@ -145,15 +146,15 @@ public class ChatAttachAlertBotWebViewLayout extends ChatAttachAlert.AttachAlert
                 }
                 prolongWebView.flags |= 1;
             } else if (monoforumTopicId != 0) {
-                prolongWebView.reply_to = new TLRPC.TL_inputReplyToMonoForum();
+                prolongWebView.reply_to = new TLGen_InputReplyTo_inputReplyToMonoForum();
                 prolongWebView.reply_to.monoforum_peer_id = MessagesController.getInstance(currentAccount).getInputPeer(monoforumTopicId);
                 prolongWebView.flags |= 1;
             }
 
             if (peerId < 0) {
-                TLRPC.ChatFull chatFull = MessagesController.getInstance(currentAccount).getChatFull(-peerId);
+                TLGen_ChatFull chatFull = MessagesController.getInstance(currentAccount).getChatFull(-peerId);
                 if (chatFull != null) {
-                    TLRPC.Peer peer = chatFull.default_send_as;
+                    TLGen_Peer peer = chatFull.default_send_as;
                     if (peer != null) {
                         prolongWebView.send_as = MessagesController.getInstance(currentAccount).getInputPeer(peer);
                         prolongWebView.flags |= 8192;
@@ -201,7 +202,7 @@ public class ChatAttachAlertBotWebViewLayout extends ChatAttachAlert.AttachAlert
             webViewContainer.loadFlickerAndSettingsItem(currentAccount, botId, settingsItem);
             webViewContainer.reload();
         } else if (id == R.id.menu_delete_bot) {
-            for (TLRPC.TL_attachMenuBot bot : MediaDataController.getInstance(currentAccount).getAttachMenuBots().bots) {
+            for (TLGen_AttachMenuBot_attachMenuBot bot : MediaDataController.getInstance(currentAccount).getAttachMenuBots().bots) {
                 if (bot.bot_id == botId) {
                     parentAlert.onLongClickBotButton(bot, MessagesController.getInstance(currentAccount).getUser(botId));
                     break;
@@ -314,7 +315,7 @@ public class ChatAttachAlertBotWebViewLayout extends ChatAttachAlert.AttachAlert
     public boolean onCheckDismissByUser() {
         if (needCloseConfirmation) {
             String botName = null;
-            TLRPC.User user = MessagesController.getInstance(currentAccount).getUser(botId);
+            TLGen_User user = MessagesController.getInstance(currentAccount).getUser(botId);
             if (user != null) {
                 botName = ContactsController.formatName(user.first_name, user.last_name);
             }
@@ -524,8 +525,8 @@ public class ChatAttachAlertBotWebViewLayout extends ChatAttachAlert.AttachAlert
     }
 
     public static void i(ChatAttachAlertBotWebViewLayout owner, TLObject response, int currentAccount) {
-        if (response instanceof TLRPC.TL_webViewResultUrl) {
-            TLRPC.TL_webViewResultUrl resultUrl = (TLRPC.TL_webViewResultUrl) response;
+        if (response instanceof TLGen_WebViewResult) {
+            TLGen_WebViewResult resultUrl = (TLGen_WebViewResult) response;
             owner.queryId = resultUrl.query_id;
             owner.webViewContainer.loadUrl(currentAccount, resultUrl.url, resultUrl.same_origin);
 
@@ -553,16 +554,16 @@ public class ChatAttachAlertBotWebViewLayout extends ChatAttachAlert.AttachAlert
         webViewContainer.setBotUser(MessagesController.getInstance(currentAccount).getUser(botId));
         webViewContainer.loadFlickerAndSettingsItem(currentAccount, botId, settingsItem);
 
-        TLRPC.TL_messages_requestWebView req = new TLRPC.TL_messages_requestWebView();
+        TLMethod_messages_requestWebView req = new TLMethod_messages_requestWebView();
         req.peer = MessagesController.getInstance(currentAccount).getInputPeer(peerId);
         req.bot = MessagesController.getInstance(currentAccount).getInputUser(botId);
         req.silent = silent;
         req.platform = "android";
 
         if (peerId < 0) {
-            TLRPC.ChatFull chatFull = MessagesController.getInstance(currentAccount).getChatFull(-peerId);
+            TLGen_ChatFull chatFull = MessagesController.getInstance(currentAccount).getChatFull(-peerId);
             if (chatFull != null) {
-                TLRPC.Peer peer = chatFull.default_send_as;
+                TLGen_Peer peer = chatFull.default_send_as;
                 if (peer != null) {
                     req.send_as = MessagesController.getInstance(currentAccount).getInputPeer(peer);
                     req.flags |= 8192;
@@ -582,14 +583,14 @@ public class ChatAttachAlertBotWebViewLayout extends ChatAttachAlert.AttachAlert
             }
             req.flags |= 1;
         } else if (monoforumTopicId != 0) {
-            req.reply_to = new TLRPC.TL_inputReplyToMonoForum();
+            req.reply_to = new TLGen_InputReplyTo_inputReplyToMonoForum();
             req.reply_to.monoforum_peer_id = MessagesController.getInstance(currentAccount).getInputPeer(monoforumTopicId);
             req.flags |= 1;
         }
 
         JSONObject theme_params = BotWebViewSheet.makeThemeParams(resourcesProvider);
         if (theme_params != null) {
-            req.theme_params = new TLRPC.TL_dataJSON();
+            req.theme_params = new TLGen_DataJSON();
             req.theme_params.data = theme_params.toString();
             req.flags |= 4;
         }
@@ -743,9 +744,9 @@ public class ChatAttachAlertBotWebViewLayout extends ChatAttachAlert.AttachAlert
     }
 
     public void showJustAddedBulletin() {
-        TLRPC.User user = MessagesController.getInstance(currentAccount).getUser(botId);
-        TLRPC.TL_attachMenuBot currentBot = null;
-        for (TLRPC.TL_attachMenuBot bot : MediaDataController.getInstance(currentAccount).getAttachMenuBots().bots) {
+        TLGen_User user = MessagesController.getInstance(currentAccount).getUser(botId);
+        TLGen_AttachMenuBot_attachMenuBot currentBot = null;
+        for (TLGen_AttachMenuBot_attachMenuBot bot : MediaDataController.getInstance(currentAccount).getAttachMenuBots().bots) {
             if (bot.bot_id == botId) {
                 currentBot = bot;
                 break;

@@ -3,6 +3,7 @@ package org.telegram.ui.Opexgram;
 import java.util.ArrayList;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.Components.EmojiPacksAlert;
 
@@ -59,7 +60,7 @@ public final /* synthetic */ class ax0 implements Utilities.Callback {
             org.telegram.ui.Components.ButtonSpan$TextViewButtons r8 = (org.telegram.ui.Components.ButtonSpan.TextViewButtons) r8
             android.content.Context r3 = (android.content.Context) r3
             org.telegram.ui.ActionBar.Theme$ResourcesProvider r2 = (org.telegram.ui.ActionBar.Theme.ResourcesProvider) r2
-            org.telegram.tgnet.tl.TL_stars$SavedStarGift r9 = (org.telegram.tgnet.tl.TL_stars.SavedStarGift) r9
+            org.telegram.tgnet.tl.TL_stars$SavedStarGift r9 = (TLGen_SavedStarGift) r9
             org.telegram.ui.Stars.StarsIntroActivity.q0(r8, r1, r3, r2, r9)
             return
         L25:
@@ -133,7 +134,7 @@ public final /* synthetic */ class ax0 implements Utilities.Callback {
             org.telegram.ui.LaunchActivity r8 = (org.telegram.ui.LaunchActivity) r8
             java.lang.Runnable r3 = (java.lang.Runnable) r3
             java.lang.Long r2 = (java.lang.Long) r2
-            org.telegram.tgnet.tl.TL_stories$TL_storyAlbum r9 = (org.telegram.tgnet.tl.TL_stories.TL_storyAlbum) r9
+            org.telegram.tgnet.tl.TL_stories$TL_storyAlbum r9 = (TLGen_StoryAlbum) r9
             org.telegram.ui.LaunchActivity.H2(r8, r3, r2, r1, r9)
             return
         Lac:
@@ -152,8 +153,8 @@ public final /* synthetic */ class ax0 implements Utilities.Callback {
             return
         Lc4:
             org.telegram.ui.ActionBar.BaseFragment r8 = (org.telegram.ui.ActionBar.BaseFragment) r8
-            org.telegram.tgnet.TLRPC$Chat r3 = (org.telegram.tgnet.TLRPC.Chat) r3
-            org.telegram.tgnet.TLRPC$Chat r2 = (org.telegram.tgnet.TLRPC.Chat) r2
+            org.telegram.tgnet.TLRPC$Chat r3 = (TLGen_Chat) r3
+            org.telegram.tgnet.TLRPC$Chat r2 = (TLGen_Chat) r2
             java.lang.Boolean r9 = (java.lang.Boolean) r9
             org.telegram.ui.community.CommunityUtils.g(r8, r1, r3, r2, r9)
             return

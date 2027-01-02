@@ -8,6 +8,7 @@ import org.telegram.messenger.MessagesController;
 import org.telegram.messenger.R;
 import org.telegram.messenger.UserObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 
 import java.util.ArrayList;
 import java.util.Locale;
@@ -69,14 +70,14 @@ public abstract class d94 {
         long senderId = messageObject.getSenderId();
         MessagesController mc = MessagesController.getInstance(currentAccount);
         if (senderId > 0) {
-            TLRPC.User user = mc.getUser(senderId);
+            TLGen_User user = mc.getUser(senderId);
             String name = user == null ? null : UserObject.getUserName(user);
             if (TextUtils.isEmpty(name)) {
                 return "User";
             }
             return name;
         }
-        TLRPC.Chat chat = mc.getChat(-senderId);
+        TLGen_Chat chat = mc.getChat(-senderId);
         if (chat != null && !TextUtils.isEmpty(chat.title)) {
             return chat.title;
         }

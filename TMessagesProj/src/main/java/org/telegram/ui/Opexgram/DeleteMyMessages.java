@@ -27,6 +27,7 @@ import org.telegram.messenger.UserObject;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.BottomSheet;
@@ -94,14 +95,14 @@ public class DeleteMyMessages {
             AvatarDrawable avatarDrawable = new AvatarDrawable();
             String name = "";
             if (DialogObject.isUserDialog(dialogId)) {
-                TLRPC.User user = MessagesController.getInstance(account).getUser(dialogId);
+                TLGen_User user = MessagesController.getInstance(account).getUser(dialogId);
                 if (user != null) {
                     avatarDrawable.setInfo(account, user);
                     avatarView.setForUserOrChat(user, avatarDrawable);
                     name = UserObject.getUserName(user);
                 }
             } else {
-                TLRPC.Chat chat = MessagesController.getInstance(account).getChat(-dialogId);
+                TLGen_Chat chat = MessagesController.getInstance(account).getChat(-dialogId);
                 if (chat != null) {
                     avatarDrawable.setInfo(account, chat);
                     avatarView.setForUserOrChat(chat, avatarDrawable);
@@ -347,7 +348,7 @@ public class DeleteMyMessages {
         boolean finished;
         int requestId;
         long dialogId;
-        TLRPC.InputPeer inputPeer;
+        TLGen_InputPeer inputPeer;
         int offset;
         boolean useSearch;
         int total = -1;
@@ -385,16 +386,16 @@ public class DeleteMyMessages {
         void send() {
             TLObject req;
             if (useSearch) {
-                TLRPC.TL_messages_search search = new TLRPC.TL_messages_search();
+                TLMethod_messages_search search = new TLMethod_messages_search();
                 search.peer = inputPeer;
                 search.q = "";
-                search.from_id = new TLRPC.TL_inputPeerSelf();
-                search.filter = new TLRPC.TL_inputMessagesFilterEmpty();
+                search.from_id = new TLGen_InputPeer_inputPeerSelf();
+                search.filter = new TLGen_MessagesFilter_inputMessagesFilterEmpty();
                 search.offset_id = offset;
                 search.limit = 100;
                 req = search;
             } else {
-                TLRPC.TL_messages_getHistory history = new TLRPC.TL_messages_getHistory();
+                TLMethod_messages_getHistory history = new TLMethod_messages_getHistory();
                 history.peer = inputPeer;
                 history.offset_id = offset;
                 history.limit = 100;
@@ -409,7 +410,7 @@ public class DeleteMyMessages {
             if (cancelled) {
                 return;
             }
-            if (!(response instanceof TLRPC.messages_Messages)) {
+            if (!(response instanceof TLGen_messages_Messages)) {
                 if (useSearch) {
                     useSearch = false;
                     total = -1;
@@ -422,7 +423,7 @@ public class DeleteMyMessages {
                 }
                 return;
             }
-            TLRPC.messages_Messages res = (TLRPC.messages_Messages) response;
+            TLGen_messages_Messages res = (TLGen_messages_Messages) response;
             ArrayList<TLRPC.Message> messages = res.messages;
             if (messages == null || messages.isEmpty()) {
                 advance();

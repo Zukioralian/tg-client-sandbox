@@ -856,7 +856,7 @@ public static void f(org.telegram.ui.Components.ThemeSmallPreviewView p0, org.te
     }
 
 
-    public /* synthetic */ void opex_lambda$setItem$1(ChatThemeBottomSheet.ChatThemeItem chatThemeItem, TLRPC.WallPaper wallPaper, ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
+    public /* synthetic */ void opex_lambda$setItem$1(ChatThemeBottomSheet.ChatThemeItem chatThemeItem, TLGen_WallPaper wallPaper, ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
         Bitmap bitmap;
         ImageReceiver.BitmapHolder bitmapSafe = imageReceiver.getBitmapSafe();
         if (!z || bitmapSafe == null || (bitmap = bitmapSafe.bitmap) == null) {
@@ -865,7 +865,7 @@ public static void f(org.telegram.ui.Components.ThemeSmallPreviewView p0, org.te
         Drawable drawable = chatThemeItem.previewDrawable;
         if (drawable instanceof MotionBackgroundDrawable) {
             MotionBackgroundDrawable motionBackgroundDrawable = (MotionBackgroundDrawable) drawable;
-            TLRPC.WallPaperSettings wallPaperSettings = wallPaper.settings;
+            TLGen_WallPaperSettings wallPaperSettings = wallPaper.settings;
             motionBackgroundDrawable.setPatternBitmap((wallPaperSettings == null || wallPaperSettings.intensity >= 0) ? 100 : -100, prescaleBitmap(bitmap), true);
             motionBackgroundDrawable.setPatternColorFilter(this.patternColor);
             invalidate();

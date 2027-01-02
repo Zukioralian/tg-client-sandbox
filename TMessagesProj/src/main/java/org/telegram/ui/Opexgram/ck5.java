@@ -9,6 +9,7 @@ import org.telegram.messenger.Utilities;
 import org.telegram.messenger.browser.Browser;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.Components.EditTextBoldCursor;
@@ -36,7 +37,7 @@ public final /* synthetic */ class ck5 implements Utilities.Callback {
     public final /* synthetic */ Object c;
     public final /* synthetic */ Object d;
 
-    public /* synthetic */ ck5(AlertDialog alertDialog, Utilities.Callback callback, TLRPC.InputPeer inputPeer) {
+    public /* synthetic */ ck5(AlertDialog alertDialog, Utilities.Callback callback, TLGen_InputPeer inputPeer) {
         this.a = (byte) 8;
         this.d = alertDialog;
         this.c = callback;
@@ -85,10 +86,10 @@ public final /* synthetic */ class ck5 implements Utilities.Callback {
                 ((WalletKeysBackupFragment) obj4).opex_lambda$onClick$32((GramWallet) obj3, (ArrayList) obj2, (Utilities.Callback) obj);
                 break;
             case 12:
-                ((WalletSendSelectSender) obj4).opex_lambda$selectRecipient$4((GramWallet) obj3, (TLRPC.User) obj2, (String) obj);
+                ((WalletSendSelectSender) obj4).opex_lambda$selectRecipient$4((GramWallet) obj3, (TLGen_User) obj2, (String) obj);
                 break;
             case 13:
-                WalletSendSelectSender.opex_lambda$fillItems$23((TLRPC.User) obj4, (CharSequence) obj3, (CharSequence) obj2, (View) obj);
+                WalletSendSelectSender.opex_lambda$fillItems$23((TLGen_User) obj4, (CharSequence) obj3, (CharSequence) obj2, (View) obj);
                 break;
             case 14:
                 WalletTonConnectSessionsFragment.opex_lambda$openSessionSheet$2((ButtonWithCounterView) obj4, (NewBottomSheet) obj3, (Theme.ResourcesProvider) obj2, (String) obj);

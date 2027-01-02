@@ -132,7 +132,7 @@ public class ChatCell extends BaseCell implements Theme.Colorable {
         }
     }
 
-    public static void a(ChatCell cell, TLRPC.Chat chat, android.view.View view) {
+    public static void a(ChatCell cell, TLGen_Chat chat, android.view.View view) {
         if (cell.chatDeleteListener != null) {
             cell.chatDeleteListener.onChatDeleted(chat);
         }

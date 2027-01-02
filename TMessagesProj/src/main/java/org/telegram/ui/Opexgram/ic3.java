@@ -4,7 +4,7 @@ import org.telegram.messenger.MediaDataController;
 import org.telegram.messenger.MessagesController;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.Delegates.MemberRequestsDelegate;
 import org.telegram.ui.Stars.StarGiftSheet;
@@ -49,7 +49,7 @@ public final /* synthetic */ class ic3 implements Runnable {
                 ((MessagesController) obj5).opex_lambda$addUserToChat$317((MessagesController.ErrorDelegate) obj4, (TLRPC.TL_error) obj3, (BaseFragment) obj2, (TLObject) obj, this.b, this.d);
                 break;
             default:
-                StarGiftSheet.t4((TLObject) obj4, (TLRPC.Document) obj3, (TLRPC.TL_error) obj2, (TL_stars.saveStarGift) obj, (StarGiftSheet) obj5, this.b, this.d);
+                StarGiftSheet.t4((TLObject) obj4, (TLRPC.Document) obj3, (TLRPC.TL_error) obj2, (TLMethod_payments_saveStarGift) obj, (StarGiftSheet) obj5, this.b, this.d);
                 break;
         }
     }
@@ -64,7 +64,7 @@ public final /* synthetic */ class ic3 implements Runnable {
         this.d = z2;
     }
 
-    public /* synthetic */ ic3(TLObject tLObject, TLRPC.Document document, TLRPC.TL_error tL_error, TL_stars.saveStarGift savestargift, StarGiftSheet starGiftSheet, boolean z, boolean z2) {
+    public /* synthetic */ ic3(TLObject tLObject, TLRPC.Document document, TLRPC.TL_error tL_error, TLMethod_payments_saveStarGift savestargift, StarGiftSheet starGiftSheet, boolean z, boolean z2) {
         this.e = starGiftSheet;
         this.f = tLObject;
         this.b = z;

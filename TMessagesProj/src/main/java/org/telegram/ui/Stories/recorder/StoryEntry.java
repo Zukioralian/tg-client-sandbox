@@ -2112,19 +2112,19 @@ public class StoryEntry {
             this.editStickers = new ArrayList();
             Vector vector = (Vector) tLObject;
             for (int i = 0; i < vector.objects.size(); i++) {
-                TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) vector.objects.get(i);
+                TLGen_StickerSetCovered stickerSetCovered = (TLGen_StickerSetCovered) vector.objects.get(i);
                 TLRPC.Document document = stickerSetCovered.cover;
                 if (document == null && !stickerSetCovered.covers.isEmpty()) {
                     document = stickerSetCovered.covers.get(0);
                 }
-                if (document == null && (stickerSetCovered instanceof TLRPC.TL_stickerSetFullCovered)) {
-                    TLRPC.TL_stickerSetFullCovered tL_stickerSetFullCovered = (TLRPC.TL_stickerSetFullCovered) stickerSetCovered;
+                if (document == null && (stickerSetCovered instanceof TLGen_StickerSetCovered_stickerSetFullCovered)) {
+                    TLGen_StickerSetCovered_stickerSetFullCovered tL_stickerSetFullCovered = (TLGen_StickerSetCovered_stickerSetFullCovered) stickerSetCovered;
                     if (!tL_stickerSetFullCovered.documents.isEmpty()) {
                         document = tL_stickerSetFullCovered.documents.get(0);
                     }
                 }
                 if (document != null) {
-                    TLRPC.TL_inputDocument tL_inputDocument = new TLRPC.TL_inputDocument();
+                    TLGen_InputDocument_inputDocument tL_inputDocument = new TLGen_InputDocument_inputDocument();
                     tL_inputDocument.id = document.id;
                     tL_inputDocument.access_hash = document.access_hash;
                     tL_inputDocument.file_reference = document.file_reference;
@@ -2168,7 +2168,7 @@ public static void l(org.telegram.ui.Stories.recorder.StoryEntry p0, android.gra
     }
 
 
-    public /* synthetic */ void opex_lambda$checkStickers$16(TL_stories.StoryItem storyItem, TLRPC.TL_messages_getAttachedStickers tL_messages_getAttachedStickers, RequestDelegate requestDelegate, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$checkStickers$16(TL_stories.StoryItem storyItem, TLMethod_messages_getAttachedStickers tL_messages_getAttachedStickers, RequestDelegate requestDelegate, TLObject tLObject, TLRPC.TL_error tL_error) {
         if (tL_error == null || !FileRefController.isFileRefError(tL_error.text) || storyItem == null) {
             requestDelegate.run(tLObject, tL_error);
         } else {

@@ -29,8 +29,8 @@ import org.telegram.messenger.VideoEditedInfo;
 import org.telegram.messenger.voip.OpusDred;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
 import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.ActionBarMenuSubItem;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
@@ -77,7 +77,7 @@ public final /* synthetic */ class oh4 implements Runnable {
     @Override // java.lang.Runnable
     public final void run() {
         int i;
-        TLRPC.ChatFull chatFull;
+        TLGen_ChatFull chatFull;
         switch (this.a) {
             case 0:
                 qh4 qh4Var = (qh4) this.b;
@@ -122,7 +122,7 @@ public final /* synthetic */ class oh4 implements Runnable {
                 mm4 e = om4Var.e(str3);
                 boolean z = false;
                 if (e != null) {
-                    if (!(tL_payments_paymentResult instanceof TLRPC.TL_payments_paymentResult)) {
+                    if (!(tL_payments_paymentResult instanceof TLGen_payments_PaymentResult_paymentResult)) {
                         if (tL_error != null && !TextUtils.isEmpty(tL_error.text)) {
                             String upperCase = tL_error.text.toUpperCase();
                             if (upperCase.startsWith("FLOOD_WAIT_") || upperCase.startsWith("FLOOD_PREMIUM_WAIT_") || "FORM_EXPIRED".equals(upperCase)) {
@@ -189,7 +189,7 @@ public final /* synthetic */ class oh4 implements Runnable {
                 ((PaymentFormActivity) this.b).opex_lambda$sendData$65((INavigationLayout) this.c, (Activity) this.d, (TLRPC.Message) this.e);
                 break;
             case 5:
-                ((PaymentFormActivity) this.b).opex_lambda$checkPassword$70((TLObject) this.c, (TLRPC.TL_error) this.d, (TL_account.getTmpPassword) this.e);
+                ((PaymentFormActivity) this.b).opex_lambda$checkPassword$70((TLObject) this.c, (TLRPC.TL_error) this.d, (TLMethod_account_getTmpPassword) this.e);
                 break;
             case 6:
                 ((PhotoViewer) this.b).opex_lambda$setParentActivity$33((MediaController.PhotoEntry) this.d, (String) this.c, (Bitmap) this.e);
@@ -201,7 +201,7 @@ public final /* synthetic */ class oh4 implements Runnable {
                 ((PhotoViewer) this.b).opex_lambda$switchToPip$99((Bitmap) this.c, (boolean[]) this.d, (gw4) this.e);
                 break;
             case 9:
-                ((PostSuggestionsEditActivity) this.b).opex_lambda$processDone$2((TLRPC.TL_error) this.c, (TLObject) this.d, (TL_stars.updatePaidMessagesPrice) this.e);
+                ((PostSuggestionsEditActivity) this.b).opex_lambda$processDone$2((TLRPC.TL_error) this.c, (TLObject) this.d, (TLMethod_channels_updatePaidMessagesPrice) this.e);
                 break;
             case 10:
                 PreviewView.f((PreviewView) this.b, (Bitmap[]) this.c, (StoryEntry) this.d, (boolean[]) this.e);
@@ -210,7 +210,7 @@ public final /* synthetic */ class oh4 implements Runnable {
                 ((PrivacyControlActivity) this.b).opex_lambda$applyCurrentPrivacySettings$14((TLRPC.TL_error) this.c, (TLObject) this.d, (boolean[]) this.e);
                 break;
             case 12:
-                ((PrivacySettingsActivity) this.b).opex_lambda$createView$4((AlertDialog) this.c, (TLObject) this.d, (TL_account.setAccountTTL) this.e);
+                ((PrivacySettingsActivity) this.b).opex_lambda$createView$4((AlertDialog) this.c, (TLObject) this.d, (TLMethod_account_setAccountTTL) this.e);
                 break;
             case PushListenerController.PUSH_TYPE_HUAWEI /* 13 */:
                 ((ProfileActivity) this.b).opex_lambda$didUploadPhoto$123((TLRPC.TL_error) this.d, (TLObject) this.e, (String) this.c);
@@ -219,7 +219,7 @@ public final /* synthetic */ class oh4 implements Runnable {
                 ((ProfileActivity) this.b).opex_lambda$processOnClickOrPress$87((String[]) this.d, (String) this.c, (String) this.e);
                 break;
             case 15:
-                ((ProfileActivity) this.b).opex_lambda$processOnClickOrPress$76((TLObject) this.c, (TLRPC.TL_username) this.d, (TLRPC.TL_error) this.e);
+                ((ProfileActivity) this.b).opex_lambda$processOnClickOrPress$76((TLObject) this.c, (TLGen_Username) this.d, (TLRPC.TL_error) this.e);
                 break;
             case 16:
                 ((ProfileActivity) this.b).opex_lambda$createView$30((TLObject) this.c, (TLRPC.TL_error) this.d, (int[]) this.e);
@@ -228,16 +228,16 @@ public final /* synthetic */ class oh4 implements Runnable {
                 ProfileActivity.opex_lambda$sendLogs$126((AlertDialog) this.b, (boolean[]) this.c, (Activity) this.d, (File) this.e);
                 break;
             case 18:
-                ProfileGiftsContainer.Page.n((ProfileGiftsContainer.Page) this.b, (TL_stars.SavedStarGift) this.c, (GiftSheet.GiftCell) this.d, (GiftSheet.GiftCell) this.e);
+                ProfileGiftsContainer.Page.n((ProfileGiftsContainer.Page) this.b, (TLGen_SavedStarGift) this.c, (GiftSheet.GiftCell) this.d, (GiftSheet.GiftCell) this.e);
                 break;
             case 19:
                 QrScanOverlay.b((BaseFragment) this.b, (QrScanOverlay) this.c, (Utilities.CallbackReturn) this.d, (Utilities.Callback) this.e);
                 break;
             case 20:
-                ((QuickRepliesController) this.b).opex_lambda$sendQuickReplyTo$27((MessagesStorage) this.c, (QuickRepliesController.QuickReply) this.d, (TLRPC.TL_messages_sendQuickReplyMessages) this.e);
+                ((QuickRepliesController) this.b).opex_lambda$sendQuickReplyTo$27((MessagesStorage) this.c, (QuickRepliesController.QuickReply) this.d, (TLMethod_messages_sendQuickReplyMessages) this.e);
                 break;
             case 21:
-                ((QuickRepliesController) this.b).opex_lambda$sendQuickReplyTo$26((ArrayList) this.c, (QuickRepliesController.QuickReply) this.d, (TLRPC.TL_messages_sendQuickReplyMessages) this.e);
+                ((QuickRepliesController) this.b).opex_lambda$sendQuickReplyTo$26((ArrayList) this.c, (QuickRepliesController.QuickReply) this.d, (TLMethod_messages_sendQuickReplyMessages) this.e);
                 break;
             case 22:
                 iu2 iu2Var = (iu2) this.b;
@@ -280,10 +280,10 @@ public final /* synthetic */ class oh4 implements Runnable {
                 SendMessagesHelper.e0((SendMessagesHelper) this.b, (SendMessagesHelper.DelayedMessage) this.c, (File) this.d, (MessageObject) this.e);
                 break;
             case 28:
-                ((SessionsActivity) this.b).opex_lambda$createView$17((AlertDialog) this.c, (TLRPC.TL_error) this.d, (TLRPC.TL_webAuthorization) this.e);
+                ((SessionsActivity) this.b).opex_lambda$createView$17((AlertDialog) this.c, (TLRPC.TL_error) this.d, (TLGen_WebAuthorization) this.e);
                 break;
             default:
-                ((SessionsActivity) this.b).opex_lambda$createView$15((AlertDialog) this.c, (TLRPC.TL_error) this.d, (TLRPC.TL_authorization) this.e);
+                ((SessionsActivity) this.b).opex_lambda$createView$15((AlertDialog) this.c, (TLRPC.TL_error) this.d, (TLGen_Authorization) this.e);
                 break;
         }
     }

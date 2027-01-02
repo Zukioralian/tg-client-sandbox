@@ -47,6 +47,7 @@ import org.telegram.messenger.NotificationCenter;
 import org.telegram.messenger.R;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.ActionBar;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow;
 import org.telegram.ui.ActionBar.BaseFragment;
@@ -113,8 +114,8 @@ public class GroupCreateFinalActivity extends BaseFragment implements Notificati
         avatarEditor.setAnimation(cameraDrawable);
         cameraDrawable.setCurrentFrame(0);
     }
-    private TLRPC.InputFile inputPhoto;
-    private TLRPC.InputFile inputVideo;
+    private TLGen_InputFile inputPhoto;
+    private TLGen_InputFile inputVideo;
     private TLRPC.VideoSize inputEmojiMarkup;
     private String inputVideoPath;
     private double videoTimestamp;
@@ -182,7 +183,7 @@ public class GroupCreateFinalActivity extends BaseFragment implements Notificati
         }
         if (!usersToLoad.isEmpty()) {
             final CountDownLatch countDownLatch = new CountDownLatch(1);
-            final ArrayList<TLRPC.User> users = new ArrayList<>();
+            final ArrayList<TLGen_User> users = new ArrayList<>();
             MessagesStorage.getInstance(currentAccount).getStorageQueue().postRunnable(() -> {
                 users.addAll(MessagesStorage.getInstance(currentAccount).getUsers(usersToLoad));
                 countDownLatch.countDown();
@@ -196,7 +197,7 @@ public class GroupCreateFinalActivity extends BaseFragment implements Notificati
                 return false;
             }
             if (!users.isEmpty()) {
-                for (TLRPC.User user : users) {
+                for (TLGen_User user : users) {
                     getMessagesController().putUser(user, true);
                 }
             } else {
@@ -278,7 +279,7 @@ public class GroupCreateFinalActivity extends BaseFragment implements Notificati
     }
 
     private void setDefaultGroupName() {
-        TLRPC.User currentUser = getUserConfig().getCurrentUser();
+        TLGen_User currentUser = getUserConfig().getCurrentUser();
         int members = selectedContacts.size() + 1;
         if (members >= 2 && members <= 5 && TextUtils.isEmpty(editText.getText())) {
             String txt = "";
@@ -714,7 +715,7 @@ public class GroupCreateFinalActivity extends BaseFragment implements Notificati
     }
 
     @Override
-    public void didUploadPhoto(final TLRPC.InputFile photo, final TLRPC.InputFile video, double videoStartTimestamp, String videoPath, final TLRPC.PhotoSize bigSize, final TLRPC.PhotoSize smallSize, boolean isVideo, TLRPC.VideoSize emojiMarkup) {
+    public void didUploadPhoto(final TLGen_InputFile photo, final TLGen_InputFile video, double videoStartTimestamp, String videoPath, final TLRPC.PhotoSize bigSize, final TLRPC.PhotoSize smallSize, boolean isVideo, TLRPC.VideoSize emojiMarkup) {
         AndroidUtilities.runOnUIThread(() -> {
             if (photo != null || video != null || emojiMarkup != null) {
                 inputPhoto = photo;
@@ -1003,7 +1004,7 @@ public class GroupCreateFinalActivity extends BaseFragment implements Notificati
                 }
                 case VIEW_TYPE_USER_CELL: {
                     GroupCreateUserCell cell = (GroupCreateUserCell) holder.itemView;
-                    TLRPC.User user = getMessagesController().getUser(selectedContacts.get(position - usersStartRow));
+                    TLGen_User user = getMessagesController().getUser(selectedContacts.get(position - usersStartRow));
                     cell.setObject(user, null, null);
                     cell.setDrawDivider(position != items.size() - 1);
                     break;

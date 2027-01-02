@@ -3,7 +3,7 @@ package org.telegram.ui.Opexgram;
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 import org.telegram.ui.SelectAnimatedEmojiDialog;
 
 /* loaded from: classes3.dex */
@@ -25,7 +25,7 @@ public final /* synthetic */ class in5 implements Utilities.Callback {
                 SelectAnimatedEmojiDialog.j(this.b, this.c, (ArrayList) obj);
                 break;
             default:
-                SelectAnimatedEmojiDialog.opex_lambda$search$20(this.b, this.c, (TLRPC.TL_emojiList) obj);
+                SelectAnimatedEmojiDialog.opex_lambda$search$20(this.b, this.c, (TLGen_EmojiList_emojiList) obj);
                 break;
         }
     }

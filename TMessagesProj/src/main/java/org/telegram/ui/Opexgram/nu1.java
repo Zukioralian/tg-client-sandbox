@@ -16,7 +16,7 @@ import org.telegram.messenger.PushListenerController;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.Business.GreetMessagesActivity;
 import org.telegram.ui.ChatActivity;
@@ -104,16 +104,16 @@ public final /* synthetic */ class nu1 implements Runnable {
                 GramWalletTonConnect.d0((GramWalletTonConnect.ConnectRequest) obj3, (Utilities.Callback) obj2, (String) obj);
                 break;
             case PushListenerController.PUSH_TYPE_HUAWEI /* 13 */:
-                GramWalletTonConnect.R((GramWalletTonConnect) obj3, (TL_wallet.tonConnectSession) obj2, (Utilities.Callback) obj);
+                GramWalletTonConnect.R((GramWalletTonConnect) obj3, (TLGen_TonConnectSession) obj2, (Utilities.Callback) obj);
                 break;
             case 14:
-                GramWalletTonConnect.y((Utilities.Callback2) obj3, (TL_wallet.inputTonConnectOauthSession) obj2, (String) obj);
+                GramWalletTonConnect.y((Utilities.Callback2) obj3, (TLGen_InputTonConnectOauthSession) obj2, (String) obj);
                 break;
             case 15:
                 GramWalletTonConnect.A((ScrollView) obj3, (GramWalletTonConnect.Pending) obj2, (ButtonWithCounterView) obj);
                 break;
             case 16:
-                GramWalletTonConnect.w0((GramWalletTonConnect) obj3, (gj) obj2, (TL_wallet.tonConnectSession) obj);
+                GramWalletTonConnect.w0((GramWalletTonConnect) obj3, (gj) obj2, (TLGen_TonConnectSession) obj);
                 break;
             case 17:
                 GramWalletTonConnect.z0((GramWalletTonConnect) obj3, (GramWalletTonConnect.ConnectRequest) obj2, (Utilities.Callback) obj);
@@ -137,13 +137,13 @@ public final /* synthetic */ class nu1 implements Runnable {
                 ImageUpdater.a((ImageUpdater) obj3, (String) obj2, (Uri) obj);
                 break;
             case 24:
-                ((IntroActivity) obj3).opex_lambda$checkContinueText$3((TLRPC.TL_langPackString) obj2, (String) obj);
+                ((IntroActivity) obj3).opex_lambda$checkContinueText$3((TLGen_LangPackString_langPackString) obj2, (String) obj);
                 break;
             case 25:
                 InviteContactsActivity.InviteAdapter.a((InviteContactsActivity.InviteAdapter) obj3, (ArrayList) obj2, (ArrayList) obj);
                 break;
             case 26:
-                InviteLinkBottomSheet.k0((InviteLinkBottomSheet) obj3, (TLRPC.User) obj2, (BaseFragment) obj);
+                InviteLinkBottomSheet.k0((InviteLinkBottomSheet) obj3, (TLGen_User) obj2, (BaseFragment) obj);
                 break;
             case 27:
                 TLObject tLObject = (TLObject) obj;
@@ -153,7 +153,7 @@ public final /* synthetic */ class nu1 implements Runnable {
                 ItemOptions.p((ItemOptions) obj3, (OverScroller) obj2, (Runnable[]) obj);
                 break;
             default:
-                LaunchActivity.opex_lambda$openNoPaidMessagesChat$47((TLRPC.TL_error) obj3, (ChatActivity) obj2, (TLRPC.User) obj);
+                LaunchActivity.opex_lambda$openNoPaidMessagesChat$47((TLRPC.TL_error) obj3, (ChatActivity) obj2, (TLGen_User) obj);
                 break;
         }
     }

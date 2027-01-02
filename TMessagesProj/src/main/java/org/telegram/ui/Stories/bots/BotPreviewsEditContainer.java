@@ -49,7 +49,6 @@ import org.telegram.messenger.TranslateController;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_bots;
 import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.Theme;
@@ -103,6 +102,7 @@ import org.telegram.ui.Opexgram.z4;
 import java.util.Objects;
 import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tlgen.*;
 import org.telegram.ui.Stories.bots.BotPreviewsEditContainer;
 import org.telegram.messenger.R.drawable;
 import org.telegram.messenger.R.string;
@@ -132,7 +132,7 @@ public class BotPreviewsEditContainer extends FrameLayout implements Theme.Color
     private final ViewPagerFixed.TabsView tabsView;
     private Boolean shownTabs = null;
 
-    public static void push(int currentAccount, long did, String lang_code, TL_bots.botPreviewMedia media) {
+    public static void push(int currentAccount, long did, String lang_code, TLGen_BotPreviewMedia media) {
         if (cachedLists != null) {
             LongSparseArray<StoriesController.BotPreviewsList> arr = cachedLists.get(currentAccount);
             if (arr != null) {
@@ -162,7 +162,7 @@ public class BotPreviewsEditContainer extends FrameLayout implements Theme.Color
             }
         }
     }
-    public static void edit(int currentAccount, long did, String lang_code, TLRPC.InputMedia old_media, TL_bots.botPreviewMedia media) {
+    public static void edit(int currentAccount, long did, String lang_code, TLRPC.InputMedia old_media, TLGen_BotPreviewMedia media) {
         if (cachedLists != null) {
             LongSparseArray<StoriesController.BotPreviewsList> arr = cachedLists.get(currentAccount);
             if (arr != null) {
@@ -544,7 +544,7 @@ public class BotPreviewsEditContainer extends FrameLayout implements Theme.Color
             }
         }
         if (list != null) {
-            TL_bots.deletePreviewMedia req = new TL_bots.deletePreviewMedia();
+            TLMethod_bots_deletePreviewMedia req = new TLMethod_bots_deletePreviewMedia();
             req.bot = MessagesController.getInstance(currentAccount).getInputUser(bot_id);
             req.lang_code = lang;
             for (int i = 0; i < list.messageObjects.size(); ++i) {
@@ -1348,7 +1348,7 @@ public class BotPreviewsEditContainer extends FrameLayout implements Theme.Color
             public boolean canReorder(int position) {
                 if (storiesList == null) return false;
                 if (storiesList instanceof StoriesController.BotPreviewsList) {
-                    TLRPC.User user = MessagesController.getInstance(currentAccount).getUser(bot_id);
+                    TLGen_User user = MessagesController.getInstance(currentAccount).getUser(bot_id);
                     return user != null && user.bot && user.bot_has_main_app && user.bot_can_edit;
                 }
                 if (position < 0 || position >= storiesList.messageObjects.size()) return false;

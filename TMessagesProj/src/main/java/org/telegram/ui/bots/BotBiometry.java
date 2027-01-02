@@ -39,7 +39,7 @@ import org.telegram.messenger.SRPHelper;
 import org.telegram.messenger.UserConfig;
 import org.telegram.messenger.UserObject;
 import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 import org.telegram.ui.Components.Text;
 import org.telegram.ui.LaunchActivity;
 
@@ -283,7 +283,7 @@ public class BotBiometry {
             return;
         }
         BiometricPrompt.CryptoObject cryptoObject = makeCryptoObject(decrypt);
-        final TLRPC.User bot = MessagesController.getInstance(currentAccount).getUser(botId);
+        final TLGen_User bot = MessagesController.getInstance(currentAccount).getUser(botId);
         final BiometricPrompt.PromptInfo.Builder promptInfoBuilder = new BiometricPrompt.PromptInfo.Builder()
             .setTitle(UserObject.getUserName(bot))
             .setNegativeButtonText(LocaleController.getString(R.string.Back))
@@ -411,15 +411,15 @@ public class BotBiometry {
     }
 
     public static class Bot {
-        private Bot(TLRPC.User user, boolean disabled) {
+        private Bot(TLGen_User user, boolean disabled) {
             this.user = user;
             this.disabled = disabled;
         }
 
-        public /* synthetic */ Bot(TLRPC.User user, boolean disabled, int i) {
+        public /* synthetic */ Bot(TLGen_User user, boolean disabled, int i) {
             this(user, disabled);
         }
-        public TLRPC.User user;
+        public TLGen_User user;
         public boolean disabled;
     }
 
@@ -460,11 +460,11 @@ public class BotBiometry {
         }
 
         MessagesStorage.getInstance(currentAccount).getStorageQueue().postRunnable(() -> {
-            ArrayList<TLRPC.User> bots = MessagesStorage.getInstance(currentAccount).getUsers(botIds);
+            ArrayList<TLGen_User> bots = MessagesStorage.getInstance(currentAccount).getUsers(botIds);
             AndroidUtilities.runOnUIThread(() -> {
                 ArrayList<Bot> result = new ArrayList<>();
                 for (int i = 0; i < bots.size(); ++i) {
-                    final TLRPC.User user = bots.get(i);
+                    final TLGen_User user = bots.get(i);
                     final Boolean bool = botEnabled.get(user.id);
                     result.add(new Bot(user, bool == null || !bool));
                 }
@@ -558,7 +558,7 @@ public static void b(int p0, java.util.ArrayList p1, java.util.HashMap p2, org.t
         ArrayList arrayList2 = new ArrayList();
         int i = 0;
         for (int i2 = 0; i2 < arrayList.size(); i2++) {
-            TLRPC.User user = (TLRPC.User) arrayList.get(i2);
+            TLGen_User user = (TLGen_User) arrayList.get(i2);
             Boolean bool = (Boolean) hashMap.get(Long.valueOf(user.id));
             arrayList2.add(new Bot(user, bool == null || !bool.booleanValue(), i));
         }

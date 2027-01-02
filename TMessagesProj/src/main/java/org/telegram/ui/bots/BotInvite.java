@@ -26,7 +26,7 @@ import org.telegram.tgnet.TLObject;
  * The owner of a bot invites users to a new private chat with it (messages.inviteUsersToBot).
  */
 public class BotInvite {
-    public static void a(int account, TLRPC.User bot, ArrayList users) {
+    public static void a(int account, TLGen_User bot, ArrayList users) {
         invite(account, bot, users);
     }
 
@@ -112,13 +112,13 @@ public static void b(java.util.ArrayList p0, java.lang.String p1, org.telegram.t
     public static /* synthetic */ void opex_lambda$invite$1(TLObject tLObject, ArrayList arrayList, String str, TLRPC.TL_error tL_error) {
         BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
         BulletinFactory of = safeLastFragment != null ? BulletinFactory.of(safeLastFragment) : BulletinFactory.global();
-        if (tLObject instanceof TLRPC.TL_boolTrue) {
-            of.createUsersBulletin(arrayList, arrayList.size() == 1 ? AndroidUtilities.replaceTags(LocaleController.formatString(R.string.BotInviteDone, UserObject.getUserName((TLRPC.User) arrayList.get(0)), str)) : AndroidUtilities.replaceTags(LocaleController.formatPluralString("BotInviteDoneMany", arrayList.size(), str))).show();
+        if (TLGen_Bool.boolTrue.is(tLObject)) {
+            of.createUsersBulletin(arrayList, arrayList.size() == 1 ? AndroidUtilities.replaceTags(LocaleController.formatString(R.string.BotInviteDone, UserObject.getUserName((TLGen_User) arrayList.get(0)), str)) : AndroidUtilities.replaceTags(LocaleController.formatPluralString("BotInviteDoneMany", arrayList.size(), str))).show();
             return;
         }
         if (tL_error != null) {
             if ("BOT_INVITE_ALREADY_STARTED".equals(tL_error.text)) {
-                of.createErrorBulletin(arrayList.size() == 1 ? AndroidUtilities.replaceTags(LocaleController.formatString(R.string.BotInviteErrorAlreadyStarted, UserObject.getUserName((TLRPC.User) arrayList.get(0)), str)) : AndroidUtilities.replaceTags(LocaleController.formatString(R.string.BotInviteErrorAlreadyStartedMany, str))).show();
+                of.createErrorBulletin(arrayList.size() == 1 ? AndroidUtilities.replaceTags(LocaleController.formatString(R.string.BotInviteErrorAlreadyStarted, UserObject.getUserName((TLGen_User) arrayList.get(0)), str)) : AndroidUtilities.replaceTags(LocaleController.formatString(R.string.BotInviteErrorAlreadyStartedMany, str))).show();
                 return;
             }
             String str2 = tL_error.text;

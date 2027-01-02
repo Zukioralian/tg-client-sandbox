@@ -1,6 +1,6 @@
 package org.telegram.ui.Opexgram;
 
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ChannelMonetizationLayout;
 import org.telegram.ui.TwoStepVerificationActivity;
 
@@ -17,7 +17,7 @@ public final /* synthetic */ class kd0 implements TwoStepVerificationActivity.Tw
     }
 
     @Override // org.telegram.ui.TwoStepVerificationActivity.TwoStepVerificationActivityDelegate
-    public final void didEnterPassword(TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP) {
+    public final void didEnterPassword(TLGen_InputCheckPasswordSRP inputCheckPasswordSRP) {
         byte b = this.a;
         TwoStepVerificationActivity twoStepVerificationActivity = this.c;
         ChannelMonetizationLayout channelMonetizationLayout = this.b;

@@ -5,6 +5,7 @@ import org.telegram.messenger.MessageObject;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ChatActivity;
 import org.telegram.ui.Components.DeleteMessagesBottomSheet;
 import org.telegram.ui.Gifts.GiftSheet;
@@ -47,7 +48,7 @@ public final /* synthetic */ class tf0 implements Predicate {
                 opex_lambda$applyChatLinkMessageMaybe$281 = ((ChatActivity) obj2).opex_lambda$applyChatLinkMessageMaybe$281((TLRPC.MessageEntity) obj);
                 return opex_lambda$applyChatLinkMessageMaybe$281;
             case 1:
-                opex_lambda$updateParticipantMessageCounts$5 = DeleteMessagesBottomSheet.z0((TLRPC.InputPeer) obj2, (MessageObject) obj);
+                opex_lambda$updateParticipantMessageCounts$5 = DeleteMessagesBottomSheet.z0((TLGen_InputPeer) obj2, (MessageObject) obj);
                 return opex_lambda$updateParticipantMessageCounts$5;
             case 2:
                 opex_lambda$performDelete$20 = DeleteMessagesBottomSheet.opex_lambda$performDelete$20((TLObject) obj2, (MessageObject) obj);

@@ -8813,12 +8813,12 @@ public class TLRPC {
     public static class TL_messageReactionsOld extends TLGen_MessageReactions_messageReactions {
         public static final int constructor = 0x87b6e36;
 
-        /*public static TL_messageReactions TLdeserialize(InputSerializedData stream, int constructor, boolean exception) {
-            if (TL_messageReactions.constructor != constructor) {
-                TLParseException.doThrowIfAllowed("TL_messageReactions", constructor, exception);
+        /*public static TLGen_MessageReactions_messageReactions TLdeserialize(InputSerializedData stream, int constructor, boolean exception) {
+            if (TLGen_MessageReactions_messageReactions.constructor != constructor) {
+                TLParseException.doThrowIfAllowed("TLGen_MessageReactions_messageReactions", constructor, exception);
                 return null;
             }
-            TL_messageReactions result = new TL_messageReactions();
+            TLGen_MessageReactions_messageReactions result = new TLGen_MessageReactions_messageReactions();
             result.readParams(stream, exception);
             return result;
         }*/
@@ -21496,7 +21496,7 @@ public class TLRPC {
         }
     }
 
-    //TL_dialog end
+    //TLGen_Dialog_dialog end
 
     //ChatParticipant start
     public static class TL_chatChannelParticipant extends ChatParticipant {

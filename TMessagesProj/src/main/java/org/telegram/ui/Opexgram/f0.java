@@ -3,7 +3,7 @@ import android.content.Context;
 import android.view.View;
 import org.telegram.messenger.voip.Instance;
 import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.BoostsActivity;
@@ -63,7 +63,7 @@ public final /* synthetic */ class f0 implements RecyclerListView.OnItemClickLis
                 ChannelAffiliateProgramsFragment.G((ChannelAffiliateProgramsFragment) obj2, (Context) obj, view, i);
                 break;
             case 4:
-                ChannelColorActivity.k((ChannelColorActivity) obj2, (TLRPC.ChatFull) obj, view, i);
+                ChannelColorActivity.k((ChannelColorActivity) obj2, (TLGen_ChatFull) obj, view, i);
                 break;
             case 5:
                 ChatActivity.W2((ChatActivity) obj2, (MessageSeenView) obj, view, i);
@@ -87,7 +87,7 @@ public final /* synthetic */ class f0 implements RecyclerListView.OnItemClickLis
                 GroupCreateActivity.k((GroupCreateActivity) obj2, (Context) obj, view, i);
                 break;
             case VoIPService.STATE_EXCHANGING_KEYS /* 12 */:
-                ((JoinCallAlert) obj2).opex_lambda$new$6((TLRPC.Chat) obj, view, i);
+                ((JoinCallAlert) obj2).opex_lambda$new$6((TLGen_Chat) obj, view, i);
                 break;
             case VoIPService.STATE_WAITING /* 13 */:
                 ManageLinksActivity.j((ManageLinksActivity) obj2, (Context) obj, view, i);
@@ -105,7 +105,7 @@ public final /* synthetic */ class f0 implements RecyclerListView.OnItemClickLis
                 PrivacySettingsActivity.t((PrivacySettingsActivity) obj2, (Context) obj, view, i);
                 break;
             case 18:
-                ((ReassignBoostBottomSheet) obj2).opex_lambda$new$4((TLRPC.Chat) obj, view, i);
+                ((ReassignBoostBottomSheet) obj2).opex_lambda$new$4((TLGen_Chat) obj, view, i);
                 break;
             case 19:
                 SelfStoryViewsPage.a((SelfStoryViewsPage) obj2, (StoryViewer) obj, view, i);

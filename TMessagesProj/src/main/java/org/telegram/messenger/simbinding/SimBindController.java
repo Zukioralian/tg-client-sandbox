@@ -21,7 +21,7 @@ import org.telegram.messenger.FileLog;
 import org.telegram.messenger.UserConfig;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tlgen.*;
 
 /**
  * SIM binding (India, DoT), diagnostics only: this client never binds, reports the SIM or freezes itself. It only
@@ -52,7 +52,7 @@ public class SimBindController extends BaseController {
 
     private final SimBindDiagnostics diagnostics;
     /** The account's state as the server last pushed it; null until an updateSimBindState comes. */
-    private volatile TL_account.simBindState state;
+    private volatile TLGen_account_SimBindState state;
     /** Device time (seconds) when the state came, for cached_state_age_seconds. */
     private int stateTime;
     private Runnable pendingSimDiag;
@@ -64,21 +64,21 @@ public class SimBindController extends BaseController {
         diagnostics = new SimBindDiagnostics(num);
     }
 
-    public TL_account.simBindState getState() {
+    public TLGen_account_SimBindState getState() {
         return state;
     }
 
     // region inputs
 
     /** updateSimBindState came in: kept only for the diagnostics. */
-    public void processUpdate(TL_account.updateSimBindState update) {
+    public void processUpdate(TLGen_Update_updateSimBindState update) {
         if (update == null || update.state == null) {
             return;
         }
         Utilities.stageQueue.postRunnable(() -> applyUpdateState(update));
     }
 
-    public void applyUpdateState(TL_account.updateSimBindState update) {
+    public void applyUpdateState(TLGen_Update_updateSimBindState update) {
         state = update.state;
         stateTime = (int) (System.currentTimeMillis() / 1000);
     }
@@ -139,7 +139,7 @@ public class SimBindController extends BaseController {
             if (!getUserConfig().isClientActivated() || !diagnostics.isEnabled()) {
                 return;
             }
-            final TL_account.inputSimBindDiagnosticEvent e = diagEvent(backgroundSeconds < 0 ? SimBindDiagnostics.TRIGGER_FOREGROUND : SimBindDiagnostics.TRIGGER_RESUME);
+            final TLGen_InputSimBindDiagnosticEvent e = diagEvent(backgroundSeconds < 0 ? SimBindDiagnostics.TRIGGER_FOREGROUND : SimBindDiagnostics.TRIGGER_RESUME);
             if (backgroundSeconds >= 0) {
                 e.background_seconds = Math.min(31_536_000, backgroundSeconds);
                 e.flags |= TLObject.FLAG_2;
@@ -198,9 +198,9 @@ public class SimBindController extends BaseController {
     }
 
     /** A full local snapshot for a diagnostics event: unknown values stay absent, never zeros. */
-    private TL_account.inputSimBindDiagnosticEvent diagEvent(String trigger) {
+    private TLGen_InputSimBindDiagnosticEvent diagEvent(String trigger) {
         final Context context = ApplicationLoader.applicationContext;
-        final TL_account.inputSimBindDiagnosticEvent e = new TL_account.inputSimBindDiagnosticEvent();
+        final TLGen_InputSimBindDiagnosticEvent e = new TLGen_InputSimBindDiagnosticEvent();
         e.event_id = SimBindDiagnostics.newId();
         e.trigger = trigger;
         e.network = networkKind(context);
@@ -225,8 +225,8 @@ public class SimBindController extends BaseController {
     }
 
     /** The SIM at the snapshot: the only ready subscription, or an ambiguous mark when there are several. */
-    private static TL_account.inputSimInfo makeSimInfo(SimInfoReader.Snapshot snap) {
-        final TL_account.inputSimInfo info = new TL_account.inputSimInfo();
+    private static TLGen_InputSimInfo makeSimInfo(SimInfoReader.Snapshot snap) {
+        final TLGen_InputSimInfo info = new TLGen_InputSimInfo();
         if (snap.subIds.length == 1) {
             info.subscription_id = snap.subIds[0];
             info.flags |= TLObject.FLAG_0;
@@ -345,7 +345,7 @@ public static void i(org.telegram.messenger.simbinding.SimBindController p0, int
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void opex_lambda$onForeground$4(int i) {
         if (getUserConfig().isClientActivated() && this.diagnostics.isEnabled()) {
-            TL_account.inputSimBindDiagnosticEvent diagEvent = diagEvent(i < 0 ? "foreground" : "resume");
+            TLGen_InputSimBindDiagnosticEvent diagEvent = diagEvent(i < 0 ? "foreground" : "resume");
             if (i >= 0) {
                 diagEvent.background_seconds = Math.min(31536000, i);
                 diagEvent.flags |= 4;

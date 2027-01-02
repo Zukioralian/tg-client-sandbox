@@ -30,9 +30,8 @@ import org.telegram.messenger.FileLog;
 import org.telegram.messenger.MessagesController;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_toncenter;
 import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.tlgen.*;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -150,7 +149,7 @@ public class WalletEngine2 implements AutoCloseable {
 
     /** Uses wallet-engine derived sessions and signData through the native adapter.
      * Call off the UI thread; session private keys stay in Rust. */
-    static JSONObject tonConnectCrypto(SecretPhrase secretPhrase, TL_wallet.tonConnectSession session,
+    static JSONObject tonConnectCrypto(SecretPhrase secretPhrase, TLGen_TonConnectSession session,
             String address, byte[] publicKey, JSONObject parameters) throws JSONException {
         if (session == null || session.nonce == null || session.dapp_client_id == null
                 || secretPhrase == null || address == null || publicKey == null) {
@@ -207,11 +206,11 @@ public class WalletEngine2 implements AutoCloseable {
     }
 
     void prepareTonConnectTransfer(SecretPhrase secretPhrase, GramWalletTonConnect.Transaction request, String operationId,
-            Utilities.Callback2<TL_wallet.sendTransfer, String> callback) {
+            Utilities.Callback2<TLMethod_wallet_sendTransfer, String> callback) {
         byte[] phrase = secretPhrase.copyBytes();
         try {
             worker.execute(() -> {
-                TL_wallet.sendTransfer result = null;
+                TLMethod_wallet_sendTransfer result = null;
                 String error = null;
                 try {
                     if (closed) throw new IllegalStateException("Wallet engine is closed");
@@ -224,7 +223,7 @@ public class WalletEngine2 implements AutoCloseable {
                     result.gaslessMessageBodyHash = null;
                 } catch (RuntimeException e) { error = GramWalletTonConnect.exception("wallet-engine transaction", e); }
                 finally { Arrays.fill(phrase, (byte) 0); }
-                final TL_wallet.sendTransfer transfer = result;
+                final TLMethod_wallet_sendTransfer transfer = result;
                 final String failure = error;
                 AndroidUtilities.runOnUIThread(() -> callback.run(closed ? null : transfer, closed ? "Wallet engine is closed" : failure));
             });
@@ -243,7 +242,7 @@ public class WalletEngine2 implements AutoCloseable {
      * If the gasless variant can't be signed (e.g. an undeployed wallet), the normal one is returned alone.
      */
     void prepareTonConnectTransferPair(SecretPhrase secretPhrase, GramWalletTonConnect.Transaction normal, GramWalletTonConnect.Transaction gasless,
-            String operationId, Utilities.Callback2<TL_wallet.sendTransfer, String> callback) {
+            String operationId, Utilities.Callback2<TLMethod_wallet_sendTransfer, String> callback) {
         byte[] phrase = secretPhrase.copyBytes();
         try {
             worker.execute(() -> prepareTonConnectTransferPairOnWorker(phrase, normal, operationId, gasless, callback));
@@ -255,13 +254,13 @@ public class WalletEngine2 implements AutoCloseable {
     }
 
     public static void v(WalletEngine2 engine, byte[] phrase, GramWalletTonConnect.Transaction normal, String operationId,
-            GramWalletTonConnect.Transaction gasless, Utilities.Callback2<TL_wallet.sendTransfer, String> callback) {
+            GramWalletTonConnect.Transaction gasless, Utilities.Callback2<TLMethod_wallet_sendTransfer, String> callback) {
         engine.prepareTonConnectTransferPairOnWorker(phrase, normal, operationId, gasless, callback);
     }
 
     private void prepareTonConnectTransferPairOnWorker(byte[] phrase, GramWalletTonConnect.Transaction normal, String operationId,
-            GramWalletTonConnect.Transaction gasless, Utilities.Callback2<TL_wallet.sendTransfer, String> callback) {
-        TL_wallet.sendTransfer result = null;
+            GramWalletTonConnect.Transaction gasless, Utilities.Callback2<TLMethod_wallet_sendTransfer, String> callback) {
+        TLMethod_wallet_sendTransfer result = null;
         String error = null;
         try {
             if (closed) throw new IllegalStateException("Wallet engine is closed");
@@ -272,7 +271,7 @@ public class WalletEngine2 implements AutoCloseable {
             result.data_gasless = null;
             result.gaslessMessageBodyHash = null;
             try {
-                final TL_wallet.sendTransfer alternative = nativePrepareTonConnectTransfer(ptr, phrase, gasless.fields(), gasless.validUntil, operationId + ":gasless").transfer;
+                final TLMethod_wallet_sendTransfer alternative = nativePrepareTonConnectTransfer(ptr, phrase, gasless.fields(), gasless.validUntil, operationId + ":gasless").transfer;
                 result.data_gasless = alternative.data_gasless;
                 result.gaslessMessageBodyHash = alternative.data_gasless == null ? null : alternative.gaslessMessageBodyHash;
             } catch (RuntimeException e) {
@@ -280,7 +279,7 @@ public class WalletEngine2 implements AutoCloseable {
             }
         } catch (RuntimeException e) { error = GramWalletTonConnect.exception("wallet-engine transaction", e); }
         finally { Arrays.fill(phrase, (byte) 0); }
-        final TL_wallet.sendTransfer transfer = result;
+        final TLMethod_wallet_sendTransfer transfer = result;
         final String failure = error;
         AndroidUtilities.runOnUIThread(() -> callback.run(closed ? null : transfer, closed ? "Wallet engine is closed" : failure));
     }
@@ -334,7 +333,7 @@ public class WalletEngine2 implements AutoCloseable {
     }
 
     /** Signs protocol-specific data hashes; never exposes a generic raw-key signing operation. */
-    static JSONObject signData(SecretPhrase phrase, TL_wallet.tonConnectSession session, String address,
+    static JSONObject signData(SecretPhrase phrase, TLGen_TonConnectSession session, String address,
             byte[] publicKey, JSONObject payload, String domain, int timestamp) throws JSONException {
         JSONObject signed = tonConnectCrypto(phrase, session, address, publicKey, new JSONObject()
                 .put("signData", payload).put("signDomain", domain).put("timestamp", timestamp));
@@ -637,12 +636,12 @@ public class WalletEngine2 implements AutoCloseable {
 
     /** Prepares a normal signed NFT transfer for wallet.sendTransfer; does not broadcast. */
     public synchronized void prepareSendNFT(SecretPhrase secret_phrase, String address, String gift_address,
-            Utilities.Callback2<TL_wallet.sendTransfer, String> onResult) {
+            Utilities.Callback2<TLMethod_wallet_sendTransfer, String> onResult) {
         prepareSendNFT(secret_phrase, address, gift_address, null, onResult);
     }
 
     public synchronized void prepareSendNFT(SecretPhrase secret_phrase, String address, String gift_address, String comment,
-            Utilities.Callback2<TL_wallet.sendTransfer, String> onResult) {
+            Utilities.Callback2<TLMethod_wallet_sendTransfer, String> onResult) {
         if (closed || secret_phrase == null || secret_phrase.isEmpty()) {
             AndroidUtilities.runOnUIThread(() -> onResult.run(null,
                     closed ? "NO_WALLET_ENGINE" : "Recovery phrase is required"));
@@ -658,13 +657,13 @@ public class WalletEngine2 implements AutoCloseable {
     }
 
     public static void e0(WalletEngine2 engine, String address, String gift_address, String comment, byte[] phrase,
-            Utilities.Callback2<TL_wallet.sendTransfer, String> onResult) {
+            Utilities.Callback2<TLMethod_wallet_sendTransfer, String> onResult) {
         engine.prepareSendNFTOnWorker(address, gift_address, comment, phrase, onResult);
     }
 
     private void prepareSendNFTOnWorker(String address, String gift_address, String comment, byte[] phrase,
-            Utilities.Callback2<TL_wallet.sendTransfer, String> onResult) {
-        TL_wallet.sendTransfer transfer = null;
+            Utilities.Callback2<TLMethod_wallet_sendTransfer, String> onResult) {
+        TLMethod_wallet_sendTransfer transfer = null;
         String error = null;
         try {
             if (closed) throw new IllegalStateException("NO_WALLET_ENGINE");
@@ -687,7 +686,7 @@ public class WalletEngine2 implements AutoCloseable {
         } finally {
             Arrays.fill(phrase, (byte) 0);
         }
-        final TL_wallet.sendTransfer result = transfer;
+        final TLMethod_wallet_sendTransfer result = transfer;
         final String failure = error;
         AndroidUtilities.runOnUIThread(() -> onResult.run(
                 closed ? null : result, closed ? "NO_WALLET_ENGINE" : failure));
@@ -767,7 +766,7 @@ public class WalletEngine2 implements AutoCloseable {
     public void prepareRotateKey(
         SecretPhrase secret_phrase,
         @Nullable String gasless_address,
-        Utilities.Callback4<TL_wallet.sendTransfer, SecretPhrase /* newSecretPhrase */,
+        Utilities.Callback4<TLMethod_wallet_sendTransfer, SecretPhrase /* newSecretPhrase */,
             byte[] /* newPublicKey */, String /* error */> onResult
     ) {
         if (onResult == null) throw new IllegalArgumentException("Result callback is required");
@@ -789,12 +788,12 @@ public class WalletEngine2 implements AutoCloseable {
     }
 
     public static void K(WalletEngine2 engine, byte[] phrase, @Nullable String gasless_address,
-            Utilities.Callback4<TL_wallet.sendTransfer, SecretPhrase, byte[], String> onResult) {
+            Utilities.Callback4<TLMethod_wallet_sendTransfer, SecretPhrase, byte[], String> onResult) {
         engine.prepareRotateKeyOnWorker(phrase, gasless_address, onResult);
     }
 
     private void prepareRotateKeyOnWorker(byte[] phrase, @Nullable String gasless_address,
-            Utilities.Callback4<TL_wallet.sendTransfer, SecretPhrase, byte[], String> onResult) {
+            Utilities.Callback4<TLMethod_wallet_sendTransfer, SecretPhrase, byte[], String> onResult) {
         PreparedRotation prepared = null;
         String error = null;
         try {
@@ -1197,7 +1196,7 @@ public class WalletEngine2 implements AutoCloseable {
         String comment,
         byte[] comment_recipient_public_key,
         String gasless_address,
-        Utilities.Callback3<TL_wallet.sendTransfer, String /* encrypted_comment */, String /* error */> onResult
+        Utilities.Callback3<TLMethod_wallet_sendTransfer, String /* encrypted_comment */, String /* error */> onResult
     ) {
         if (onResult == null) throw new IllegalArgumentException("Result callback is required");
         if (closed) {
@@ -1213,7 +1212,7 @@ public class WalletEngine2 implements AutoCloseable {
         final byte[] commentBytes = comment == null ? null : comment.getBytes(StandardCharsets.UTF_8);
         try {
             worker.execute(() -> {
-                TL_wallet.sendTransfer transfer = null;
+                TLMethod_wallet_sendTransfer transfer = null;
                 String encryptedComment = null;
                 String error = null;
                 try {
@@ -1241,7 +1240,7 @@ public class WalletEngine2 implements AutoCloseable {
                 } finally {
                     Arrays.fill(phrase, (byte) 0);
                 }
-                final TL_wallet.sendTransfer result = transfer;
+                final TLMethod_wallet_sendTransfer result = transfer;
                 final String encrypted_comment = transfer == null ? null : encryptedComment;
                 final String failure = error;
                 AndroidUtilities.runOnUIThread(() -> onResult.run(
@@ -1463,13 +1462,13 @@ public class WalletEngine2 implements AutoCloseable {
     private static native TL_wallet.walletTransaction nativeSend(long handle, byte[] phrase, String address, long amount, byte[] comment, byte[] comment_recipient_public_key, String operationId, SendCallbacks callbacks);
     @Keep
     private static class PreparedSend {
-        final TL_wallet.sendTransfer transfer;
+        final TLMethod_wallet_sendTransfer transfer;
         final String encryptedCommentBody;
 
         @Keep
         PreparedSend(String externalBoc, String internalBoc, String encryptedCommentBody) {
-            transfer = new TL_wallet.sendTransfer();
-            transfer.user_id = new TLRPC.TL_inputUserEmpty();
+            transfer = new TLMethod_wallet_sendTransfer();
+            transfer.user_id = new TLGen_InputUser_inputUserEmpty();
             transfer.random_id = Utilities.random.nextLong();
             transfer.data_normal = decodeTransferBoc(externalBoc);
             transfer.normalMessageBodyHash = nativeMessageBodyHash(externalBoc);
@@ -1491,7 +1490,7 @@ public class WalletEngine2 implements AutoCloseable {
 
     @Keep
     public static class PreparedRotation {
-        final TL_wallet.sendTransfer transfer;
+        final TLMethod_wallet_sendTransfer transfer;
         final SecretPhrase newSecretPhrase;
         final byte[] newPublicKey;
 
@@ -1648,7 +1647,7 @@ public class WalletEngine2 implements AutoCloseable {
                 || (uri.getPort() != -1 && uri.getPort() != 443) || timeoutMs <= 0) {
                 throw new HostException(4);
             }
-            final TL_toncenter.performApiRequest request = new TL_toncenter.performApiRequest();
+            final TLMethod_toncenter_performApiRequest request = new TLMethod_toncenter_performApiRequest();
             request.post = post;
             request.endpoint = uri.getRawPath();
             request.query = uri.getRawQuery();
@@ -1730,7 +1729,7 @@ public class WalletEngine2 implements AutoCloseable {
     }
 
 
-    public /* synthetic */ void opex_lambda$prepareSend$52(Utilities.Callback3 callback3, TL_wallet.sendTransfer sendtransfer, String str, String str2) {
+    public /* synthetic */ void opex_lambda$prepareSend$52(Utilities.Callback3 callback3, TLMethod_wallet_sendTransfer sendtransfer, String str, String str2) {
         if (this.closed) {
             sendtransfer = null;
         }

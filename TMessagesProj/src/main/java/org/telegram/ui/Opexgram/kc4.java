@@ -14,7 +14,7 @@ import org.telegram.messenger.R;
 import org.telegram.messenger.SharedConfig;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.Business.QuickRepliesActivity;
@@ -237,7 +237,7 @@ public final /* synthetic */ class kc4 implements Utilities.Callback {
                 ((ResaleGiftsFragment.SelectGiftSheet.State) this.b).opexNotifyUpdated(((Boolean) obj).booleanValue());
                 return;
             case Maneuver.TYPE_FORK_RIGHT /* 26 */:
-                ((RichEditor) this.b).opexAddRichMessage((TL_iv.RichMessage) obj);
+                ((RichEditor) this.b).opexAddRichMessage((TLGen_RichMessage) obj);
                 return;
             case Maneuver.TYPE_MERGE_LEFT /* 27 */:
                 ((RichEditorListView) this.b).opexAddLatex((String) obj);

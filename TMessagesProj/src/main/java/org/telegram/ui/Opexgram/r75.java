@@ -13,7 +13,7 @@ import org.telegram.messenger.ChatObject;
 import org.telegram.messenger.ImageReceiver;
 import org.telegram.messenger.MessageObject;
 import org.telegram.messenger.UserObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.Cells.ChatActionCell;
 import org.telegram.ui.Cells.ChatMessageCell;
@@ -27,8 +27,8 @@ public final class r75 extends FrameLayout {
     public final ChatActivity a;
     public final Theme.ResourcesProvider b;
     public final int c;
-    public final TLRPC.Chat d;
-    public final TLRPC.User e;
+    public final TLGen_Chat d;
+    public final TLGen_User e;
     public final k75 f;
     public final j75 h;
     public final ArrayList l;
@@ -101,7 +101,7 @@ public final class r75 extends FrameLayout {
     }
 
     public final long a() {
-        TLRPC.Chat chat;
+        TLGen_Chat chat;
         if (UserObject.isBotForum(this.e) || (chat = this.d) == null || ChatObject.isChannelAndNotMegaGroup(chat)) {
             return 0L;
         }

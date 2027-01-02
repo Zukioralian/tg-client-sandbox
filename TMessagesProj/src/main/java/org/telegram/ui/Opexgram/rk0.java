@@ -13,9 +13,9 @@ import org.telegram.messenger.voip.Instance;
 import org.telegram.messenger.voip.VoIPService;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
 import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tlgen.*;
 import org.telegram.ui.Cells.ChatMessageCell;
 import org.telegram.ui.Components.ChatAttachAlert;
 import org.telegram.ui.Components.DialogsBotsAdapter;
@@ -57,10 +57,10 @@ public final /* synthetic */ class rk0 implements Runnable {
                 ConnectionsManager.s((ConnectionsManager) obj2, (Runnable) obj, i, z2);
                 break;
             case 2:
-                ((DialogsBotsAdapter) obj2).opex_lambda$searchMessages$5(i, (TLRPC.TL_messages_searchGlobal) obj, z2);
+                ((DialogsBotsAdapter) obj2).opex_lambda$searchMessages$5(i, (TLMethod_messages_searchGlobal) obj, z2);
                 break;
             case 3:
-                ((DialogsChannelsAdapter) obj2).opex_lambda$searchMessages$2(i, (TLRPC.TL_messages_searchGlobal) obj, z2);
+                ((DialogsChannelsAdapter) obj2).opex_lambda$searchMessages$2(i, (TLMethod_messages_searchGlobal) obj, z2);
                 break;
             case 4:
                 GroupCallActivity.T0((GroupCallActivity) obj2, (TLObject) obj, i, z2);
@@ -72,7 +72,7 @@ public final /* synthetic */ class rk0 implements Runnable {
                 MediaDataController.D((MediaDataController) obj2, i, z2, (Utilities.Callback) obj);
                 break;
             case Instance.NET_TYPE_ETHERNET /* 7 */:
-                MessagesStorage.x1((MessagesStorage) obj2, (TLRPC.User) obj, z2, i);
+                MessagesStorage.x1((MessagesStorage) obj2, (TLGen_User) obj, z2, i);
                 break;
             case 8:
                 PassportActivity.v0((PassportActivity) obj2, (ArrayList) obj, i, z2);
@@ -89,7 +89,7 @@ public final /* synthetic */ class rk0 implements Runnable {
                 HashSet hashSet = x46Var.c;
                 int i2 = x46Var.a;
                 if (i == x46Var.j) {
-                    if (!(tLObject instanceof TL_stars.StarsStatus)) {
+                    if (!(tLObject instanceof TLGen_payments_StarsStatus)) {
                         x46Var.f = false;
                         x46Var.g = false;
                         x46Var.i = true;
@@ -97,7 +97,7 @@ public final /* synthetic */ class rk0 implements Runnable {
                         x46Var.d();
                         break;
                     } else {
-                        TL_stars.StarsStatus starsStatus = (TL_stars.StarsStatus) tLObject;
+                        TLGen_payments_StarsStatus starsStatus = (TLGen_payments_StarsStatus) tLObject;
                         MessagesController.getInstance(i2).putUsers(starsStatus.users, false);
                         MessagesController.getInstance(i2).putChats(starsStatus.chats, false);
                         ArrayList<TL_stars.StarsTransaction> arrayList = starsStatus.history;

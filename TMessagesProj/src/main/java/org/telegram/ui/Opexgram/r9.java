@@ -25,9 +25,8 @@ import org.telegram.messenger.voip.Instance;
 import org.telegram.messenger.voip.VoIPService;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tgnet.tl.TL_feed;
 import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.Adapters.BaseLocationAdapter;
@@ -59,7 +58,7 @@ public final /* synthetic */ class r9 implements Runnable {
     public final /* synthetic */ Object e;
     public final /* synthetic */ Object f;
 
-    public /* synthetic */ r9(SendMessagesHelper sendMessagesHelper, TLRPC.TL_messages_forwardMessages tL_messages_forwardMessages, ArrayList arrayList, bq5 bq5Var, int i) {
+    public /* synthetic */ r9(SendMessagesHelper sendMessagesHelper, TLMethod_messages_forwardMessages tL_messages_forwardMessages, ArrayList arrayList, bq5 bq5Var, int i) {
         this.a = (byte) 27;
         this.c = sendMessagesHelper;
         this.e = tL_messages_forwardMessages;
@@ -70,7 +69,7 @@ public final /* synthetic */ class r9 implements Runnable {
 
     @Override // java.lang.Runnable
     public final void run() {
-        TLRPC.TL_invoice tL_invoice;
+        TLGen_Invoice_invoice tL_invoice;
         byte b = this.a;
         int i = this.b;
         Object obj = this.f;
@@ -79,10 +78,10 @@ public final /* synthetic */ class r9 implements Runnable {
         Object obj4 = this.c;
         switch (b) {
             case 0:
-                AlertsCreator.opex_lambda$checkRestrictedInviteUsers$100(i, (TLRPC.Chat) obj4, (ArrayList) obj3, (ArrayList) obj2, (ArrayList) obj);
+                AlertsCreator.opex_lambda$checkRestrictedInviteUsers$100(i, (TLGen_Chat) obj4, (ArrayList) obj3, (ArrayList) obj2, (ArrayList) obj);
                 break;
             case 1:
-                AlertsCreator.opex_lambda$performAskAQuestion$48((SharedPreferences) obj4, (TLRPC.TL_help_support) obj3, (AlertDialog) obj2, i, (BaseFragment) obj);
+                AlertsCreator.opex_lambda$performAskAQuestion$48((SharedPreferences) obj4, (TLGen_help_Support) obj3, (AlertDialog) obj2, i, (BaseFragment) obj);
                 break;
             case 2:
                 AlertsCreator.opex_lambda$createDeleteMessagesAlert$230((AlertDialog[]) obj4, (int[]) obj3, i, (Runnable) obj2, (BaseFragment) obj);
@@ -97,13 +96,13 @@ public final /* synthetic */ class r9 implements Runnable {
                 ChannelAffiliateProgramsFragment.W((long[]) obj4, i, (BackupImageView) obj3, (BackupImageView) obj2, (TextView) obj);
                 break;
             case 6:
-                ChatActivity.F8(i, (Boolean) obj3, (TLRPC.WebPage) obj2, (TL_account.getWebPagePreview) obj, (ChatActivity) obj4);
+                ChatActivity.F8(i, (Boolean) obj3, (TLGen_WebPage) obj2, (TLMethod_messages_getWebPagePreview) obj, (ChatActivity) obj4);
                 break;
             case Instance.NET_TYPE_ETHERNET /* 7 */:
                 updateCountdown((AlertDialog) obj4, (TextView) obj3, (iz0) obj2, (String) obj, i - 1);
                 break;
             case 8:
-                ((DeleteMessagesBottomSheet) obj4).opex_lambda$updateParticipantMessageCounts$6((TLObject) obj3, (TLRPC.InputPeer) obj2, i, (int[]) obj);
+                ((DeleteMessagesBottomSheet) obj4).opex_lambda$updateParticipantMessageCounts$6((TLObject) obj3, (TLGen_InputPeer) obj2, i, (int[]) obj);
                 break;
             case Instance.NET_TYPE_OTHER_LOW_SPEED /* 9 */:
                 DialogsSearchAdapter.h((DialogsSearchAdapter) obj4, i, (ArrayList) obj3, (ArrayList) obj2, (ArrayList) obj);
@@ -115,13 +114,13 @@ public final /* synthetic */ class r9 implements Runnable {
                 GiftSheet.r0((GiftSheet) obj4, (Context) obj3, i, (TL_stars.StarGift) obj2, (Utilities.Callback) obj);
                 break;
             case VoIPService.STATE_EXCHANGING_KEYS /* 12 */:
-                ((JoinGroupAlert) obj4).opex_lambda$new$10((TLRPC.TL_error) obj3, (TLRPC.Updates) obj2, i, (TLRPC.TL_messages_importChatInvite) obj);
+                ((JoinGroupAlert) obj4).opex_lambda$new$10((TLRPC.TL_error) obj3, (TLGen_Updates) obj2, i, (TLMethod_messages_importChatInvite) obj);
                 break;
             case VoIPService.STATE_WAITING /* 13 */:
                 LaunchActivity.P1((LaunchActivity) obj4, (TLObject) obj3, (Uri) obj2, i, (AlertDialog) obj);
                 break;
             case VoIPService.STATE_REQUESTING /* 14 */:
-                LaunchActivity.w1((LaunchActivity) obj4, (Runnable) obj3, (TLRPC.TL_error) obj2, (TLRPC.Updates) obj, i);
+                LaunchActivity.w1((LaunchActivity) obj4, (Runnable) obj3, (TLRPC.TL_error) obj2, (TLGen_Updates) obj, i);
                 break;
             case VoIPService.STATE_WAITING_INCOMING /* 15 */:
                 LaunchActivity.w((LaunchActivity) obj4, (TLObject) obj3, i, (String) obj2, (Runnable) obj);
@@ -145,7 +144,7 @@ public final /* synthetic */ class r9 implements Runnable {
                 MessagesStorage.y((MessagesStorage) obj4, (String) obj3, i, (Object[]) obj2, (CountDownLatch) obj);
                 break;
             case 22:
-                MessagesStorage.c2((MessagesStorage) obj4, i, (ArrayList) obj3, (TL_feed.FeedPosition) obj2, (TL_feed.FeedPosition) obj);
+                MessagesStorage.c2((MessagesStorage) obj4, i, (ArrayList) obj3, (TLGen_FeedPosition) obj2, (TLGen_FeedPosition) obj);
                 break;
             case 23:
                 MessagesStorage.y4((MessagesStorage) obj4, (String) obj3, (TLObject) obj2, i, (String) obj);
@@ -159,12 +158,12 @@ public final /* synthetic */ class r9 implements Runnable {
                 int[] iArr = (int[]) obj2;
                 dd4 dd4Var = (dd4) obj;
                 ArrayList arrayList = dd4Var.d;
-                if ((tLObject instanceof TLRPC.PaymentForm) && (tL_invoice = ((TLRPC.PaymentForm) tLObject).invoice) != null) {
-                    ArrayList<TLRPC.TL_labeledPrice> arrayList2 = tL_invoice.prices;
+                if ((tLObject instanceof TLGen_payments_PaymentForm) && (tL_invoice = ((TLGen_payments_PaymentForm) tLObject).invoice) != null) {
+                    ArrayList<TLGen_LabeledPrice> arrayList2 = tL_invoice.prices;
                     int size = arrayList2.size();
                     int i2 = 0;
                     while (i2 < size) {
-                        TLRPC.TL_labeledPrice tL_labeledPrice = arrayList2.get(i2);
+                        TLGen_LabeledPrice tL_labeledPrice = arrayList2.get(i2);
                         i2++;
                         jArr[i] = jArr[i] + tL_labeledPrice.amount;
                     }
@@ -178,7 +177,7 @@ public final /* synthetic */ class r9 implements Runnable {
                         if (jArr[i4] <= 0) {
                             z = false;
                         } else {
-                            TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption = new TLRPC.TL_premiumGiftCodeOption();
+                            TLGen_PremiumGiftCodeOption tL_premiumGiftCodeOption = new TLGen_PremiumGiftCodeOption();
                             tL_premiumGiftCodeOption.users = 1;
                             tL_premiumGiftCodeOption.months = PREMIUM_GIFT_MONTHS[i4];
                             tL_premiumGiftCodeOption.currency = "XTR";
@@ -194,10 +193,10 @@ public final /* synthetic */ class r9 implements Runnable {
                 SearchAdapter.a((SearchAdapter) obj4, i, (ArrayList) obj3, (ArrayList) obj2, (ArrayList) obj);
                 break;
             case 27:
-                SendMessagesHelper.Y0((SendMessagesHelper) obj4, (TLRPC.TL_messages_forwardMessages) obj2, (ArrayList) obj3, (bq5) obj, i);
+                SendMessagesHelper.Y0((SendMessagesHelper) obj4, (TLMethod_messages_forwardMessages) obj2, (ArrayList) obj3, (bq5) obj, i);
                 break;
             case 28:
-                SetupEmojiStatusSheet.l((TLObject) obj4, (boolean[]) obj3, (Utilities.Callback) obj2, i, (TL_account.updateEmojiStatus) obj);
+                SetupEmojiStatusSheet.l((TLObject) obj4, (boolean[]) obj3, (Utilities.Callback) obj2, i, (TLMethod_account_updateEmojiStatus) obj);
                 break;
             default:
                 ((SlotsDrawable) obj4).opex_lambda$setBaseDice$4((TLRPC.TL_messages_stickerSet) obj3, i, (MessageObject) obj2, (ChatMessageCell) obj);
@@ -223,14 +222,14 @@ public final /* synthetic */ class r9 implements Runnable {
     private static void finishPremiumGiftOptions(dd4 state, boolean valid) {
         state.a = false;
         state.b = valid;
-        ArrayList<TLRPC.TL_premiumGiftCodeOption> options = state.d;
+        ArrayList<TLGen_PremiumGiftCodeOption> options = state.d;
         state.c = options.isEmpty();
         ArrayList<Utilities.Callback> callbacks = new ArrayList<>(state.e);
         state.e.clear();
         for (Utilities.Callback callback : callbacks) {
             ArrayList<GiftPremiumBottomSheet.GiftTier> tiers = new ArrayList<>();
             long maxPricePerMonth = 0;
-            for (TLRPC.TL_premiumGiftCodeOption option : options) {
+            for (TLGen_PremiumGiftCodeOption option : options) {
                 GiftPremiumBottomSheet.GiftTier tier = new GiftPremiumBottomSheet.GiftTier(option, option);
                 maxPricePerMonth = Math.max(maxPricePerMonth, tier.getPricePerMonth());
                 tiers.add(tier);
@@ -278,7 +277,7 @@ public final /* synthetic */ class r9 implements Runnable {
         this.b = i;
     }
 
-    public /* synthetic */ r9(int i, TLRPC.Chat chat, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3) {
+    public /* synthetic */ r9(int i, TLGen_Chat chat, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3) {
         this.a = (byte) 0;
         this.b = i;
         this.c = chat;

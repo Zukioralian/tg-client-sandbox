@@ -824,17 +824,17 @@ public class CommunityUtils {
     }
 
 
-        public static /* synthetic */ void opex_lambda$showChatsToAddSheet$3(BaseFragment baseFragment, TLRPC.Chat chat, int i, TLRPC.Chat chat2) {
+        public static /* synthetic */ void opex_lambda$showChatsToAddSheet$3(BaseFragment baseFragment, TLGen_Chat chat, int i, TLGen_Chat chat2) {
         baseFragment.showDialog(new CommunityAddOptionsSheet(baseFragment.getContext(), chat, -chat2.id, new ax0((Object) baseFragment, i, (Object) chat2, (Object) chat, (byte) 0)));
     }
 
 
-public static void f(org.telegram.ui.ActionBar.AlertDialog[] p0, org.telegram.ui.ActionBar.BaseFragment p1, int p2, org.telegram.tgnet.TLRPC.Chat p3, java.util.ArrayList p4, org.telegram.tgnet.TLRPC.TL_error p5) {
+public static void f(org.telegram.ui.ActionBar.AlertDialog[] p0, org.telegram.ui.ActionBar.BaseFragment p1, int p2, TLGen_Chat p3, java.util.ArrayList p4, org.telegram.tgnet.TLRPC.TL_error p5) {
         org.telegram.ui.community.CommunityUtils.opex_lambda$showChatsToAddToCommunity$0(p0, p1, p2, p3, p4, p5);
     }
 
 
-    public static /* synthetic */ void opex_lambda$showChatsToAddToCommunity$0(AlertDialog[] alertDialogArr, BaseFragment baseFragment, int i, TLRPC.Chat chat, ArrayList arrayList, TLRPC.TL_error tL_error) {
+    public static /* synthetic */ void opex_lambda$showChatsToAddToCommunity$0(AlertDialog[] alertDialogArr, BaseFragment baseFragment, int i, TLGen_Chat chat, ArrayList arrayList, TLRPC.TL_error tL_error) {
         AlertDialog alertDialog = alertDialogArr[0];
         if (alertDialog != null) {
             alertDialog.dismiss();

@@ -14,8 +14,7 @@ import org.telegram.messenger.Utilities;
 import org.telegram.messenger.browser.Browser;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_phone;
-import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.BottomSheet;
@@ -66,13 +65,13 @@ public final /* synthetic */ class uj implements Runnable {
         Object obj6 = this.d;
         switch (b) {
             case 0:
-                ((ArticleViewer) obj6).opex_lambda$openWebpageUrlInternal$11(this.c, (Browser.Progress) obj5, (TLObject) obj2, (String) obj4, (Utilities.Callback0Return) obj, (TLRPC.TL_messages_getWebPage) obj3);
+                ((ArticleViewer) obj6).opex_lambda$openWebpageUrlInternal$11(this.c, (Browser.Progress) obj5, (TLObject) obj2, (String) obj4, (Utilities.Callback0Return) obj, (TLMethod_messages_getWebPage) obj3);
                 break;
             case 1:
-                CallLogActivity.opex_lambda$createCallLink$30((TLObject) obj2, (AlertDialog) obj6, (Context) obj5, this.c, (TL_phone.exportGroupCallInvite) obj4, (Theme.ResourcesProvider) obj, (Runnable) obj3);
+                CallLogActivity.opex_lambda$createCallLink$30((TLObject) obj2, (AlertDialog) obj6, (Context) obj5, this.c, (TLMethod_phone_exportGroupCallInvite) obj4, (Theme.ResourcesProvider) obj, (Runnable) obj3);
                 break;
             case 2:
-                CallLogActivity.opex_lambda$showCallLinkSheet$24((TLRPC.InputGroupCall) obj6, this.c, (String[]) obj5, (FrameLayout) obj2, (LinkSpanDrawable.LinksTextView) obj4, (BottomSheet) obj, (Theme.ResourcesProvider) obj3);
+                CallLogActivity.opex_lambda$showCallLinkSheet$24((TLGen_InputGroupCall) obj6, this.c, (String[]) obj5, (FrameLayout) obj2, (LinkSpanDrawable.LinksTextView) obj4, (BottomSheet) obj, (Theme.ResourcesProvider) obj3);
                 break;
             case 3:
                 ChatUsersActivity.opex_lambda$loadChatParticipants$32((TLRPC.TL_error) obj6, (TLObject) obj2, (ArrayList) obj5, this.c, (AtomicInteger) obj4, (ArrayList) obj, (Runnable) obj3);
@@ -81,7 +80,7 @@ public final /* synthetic */ class uj implements Runnable {
                 GramWalletTonConnect.O((GramWalletTonConnect) obj6, (GramWalletTonConnect.Pending) obj5, this.c, this.b, (String) obj4, (GramWallet.SecretPhrase) obj, (Utilities.Callback) obj3);
                 break;
             case 5:
-                GramWalletWidget.f((boolean[]) obj6, (Context) obj5, this.c, (TLRPC.User) obj2, (JSONObject) obj4, (Theme.ResourcesProvider) obj, (GramWalletWidget.Delegate) obj3);
+                GramWalletWidget.f((boolean[]) obj6, (Context) obj5, this.c, (TLGen_User) obj2, (JSONObject) obj4, (Theme.ResourcesProvider) obj, (GramWalletWidget.Delegate) obj3);
                 break;
             case 6:
                 ((LaunchActivity) obj6).opex_lambda$runLinkRequest$91((TLRPC.TL_error) obj5, (TLObject) obj2, this.c, (AlertDialog) obj, (Runnable) obj3, (String) obj4);
@@ -90,10 +89,10 @@ public final /* synthetic */ class uj implements Runnable {
                 ((LaunchActivity) obj6).opex_lambda$openNoPaidMessagesContactLink$44((TLObject) obj2, (Browser.Progress) obj5, (TLRPC.TL_error) obj, (MessagesController) obj3, this.c, (String) obj4);
                 break;
             case 8:
-                ((LaunchActivity) obj6).opex_lambda$processAttachMenuBot$133((TLObject) obj2, this.c, (DialogsActivity) obj5, (BaseFragment) obj, (TLRPC.User) obj3, (String) obj4);
+                ((LaunchActivity) obj6).opex_lambda$processAttachMenuBot$133((TLObject) obj2, this.c, (DialogsActivity) obj5, (BaseFragment) obj, (TLGen_User) obj3, (String) obj4);
                 break;
             case 9:
-                ((LaunchActivity) obj6).opex_lambda$runLinkRequest$63((TLRPC.TL_error) obj5, (TLObject) obj2, (TLRPC.TL_inputInvoiceSlug) obj, (Runnable) obj3, this.c, (String) obj4);
+                ((LaunchActivity) obj6).opex_lambda$runLinkRequest$63((TLRPC.TL_error) obj5, (TLObject) obj2, (TLGen_InputInvoice_inputInvoiceSlug) obj, (Runnable) obj3, this.c, (String) obj4);
                 break;
             case 10:
                 ((LoginActivity.LoginPayView) obj6).opex_lambda$setParams$28((String) obj4, (kw) obj5, (List) obj2, (String) obj, (String) obj3, this.c);
@@ -102,14 +101,14 @@ public final /* synthetic */ class uj implements Runnable {
                 ((ProfileActivity) obj6).opex_lambda$processOnClickOrPress$88((View) obj5, (String) obj4, this.c, (boolean[]) obj2, (String[]) obj, (String) obj3);
                 break;
             case 12:
-                ProfileGiftsContainer.m((ProfileGiftsContainer) obj6, this.c, (String) obj4, (TL_stars.TL_starGiftCollection) obj5, (Context) obj2, (Theme.ResourcesProvider) obj, (BaseFragment) obj3);
+                ProfileGiftsContainer.m((ProfileGiftsContainer) obj6, this.c, (String) obj4, (TLGen_StarGiftCollection) obj5, (Context) obj2, (Theme.ResourcesProvider) obj, (BaseFragment) obj3);
                 break;
             case PushListenerController.PUSH_TYPE_HUAWEI /* 13 */:
-                SendMessagesHelper.o0((SendMessagesHelper) obj6, (TLObject) obj2, (TLRPC.InputFile) obj5, (TLRPC.InputMedia) obj, (SendMessagesHelper.DelayedMessage) obj3, this.c, (String) obj4);
+                SendMessagesHelper.o0((SendMessagesHelper) obj6, (TLObject) obj2, (TLGen_InputFile) obj5, (TLRPC.InputMedia) obj, (SendMessagesHelper.DelayedMessage) obj3, this.c, (String) obj4);
                 break;
             default:
                 int i = this.c;
-                StickersDialogs.d((AlertDialog) obj6, i, (TLRPC.Document) obj5, this.h, (TLRPC.TL_stickers_addStickerToSet) obj3, (TLObject) obj2, (TLRPC.TL_error) obj4);
+                StickersDialogs.d((AlertDialog) obj6, i, (TLRPC.Document) obj5, this.h, (TLMethod_stickers_addStickerToSet) obj3, (TLObject) obj2, (TLRPC.TL_error) obj4);
                 break;
         }
     }
@@ -147,7 +146,7 @@ public final /* synthetic */ class uj implements Runnable {
         this.f = str;
     }
 
-    public /* synthetic */ uj(TLObject tLObject, AlertDialog alertDialog, Context context, int i, TL_phone.exportGroupCallInvite exportgroupcallinvite, Theme.ResourcesProvider resourcesProvider, Runnable runnable) {
+    public /* synthetic */ uj(TLObject tLObject, AlertDialog alertDialog, Context context, int i, TLMethod_phone_exportGroupCallInvite exportgroupcallinvite, Theme.ResourcesProvider resourcesProvider, Runnable runnable) {
         this.a = (byte) 1;
         this.b = tLObject;
         this.d = alertDialog;
@@ -169,7 +168,7 @@ public final /* synthetic */ class uj implements Runnable {
         this.l = runnable;
     }
 
-    public /* synthetic */ uj(AlertDialog alertDialog, int i, TLRPC.Document document, Object obj, TLRPC.TL_stickers_addStickerToSet tL_stickers_addStickerToSet, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ uj(AlertDialog alertDialog, int i, TLRPC.Document document, Object obj, TLMethod_stickers_addStickerToSet tL_stickers_addStickerToSet, TLObject tLObject, TLRPC.TL_error tL_error) {
         this.a = (byte) 14;
         this.d = alertDialog;
         this.b = tLObject;
@@ -180,7 +179,7 @@ public final /* synthetic */ class uj implements Runnable {
         this.l = tL_stickers_addStickerToSet;
     }
 
-    public /* synthetic */ uj(ProfileGiftsContainer profileGiftsContainer, int i, String str, TL_stars.TL_starGiftCollection tL_starGiftCollection, Context context, Theme.ResourcesProvider resourcesProvider, BaseFragment baseFragment) {
+    public /* synthetic */ uj(ProfileGiftsContainer profileGiftsContainer, int i, String str, TLGen_StarGiftCollection tL_starGiftCollection, Context context, Theme.ResourcesProvider resourcesProvider, BaseFragment baseFragment) {
         this.a = (byte) 12;
         this.d = profileGiftsContainer;
         this.c = i;
@@ -191,7 +190,7 @@ public final /* synthetic */ class uj implements Runnable {
         this.l = baseFragment;
     }
 
-    public /* synthetic */ uj(LaunchActivity launchActivity, TLObject tLObject, int i, DialogsActivity dialogsActivity, BaseFragment baseFragment, TLRPC.User user, String str) {
+    public /* synthetic */ uj(LaunchActivity launchActivity, TLObject tLObject, int i, DialogsActivity dialogsActivity, BaseFragment baseFragment, TLGen_User user, String str) {
         this.a = (byte) 8;
         this.d = launchActivity;
         this.b = tLObject;
@@ -213,7 +212,7 @@ public final /* synthetic */ class uj implements Runnable {
         this.f = str;
     }
 
-    public /* synthetic */ uj(LaunchActivity launchActivity, TLRPC.TL_error tL_error, TLObject tLObject, TLRPC.TL_inputInvoiceSlug tL_inputInvoiceSlug, Runnable runnable, int i, String str) {
+    public /* synthetic */ uj(LaunchActivity launchActivity, TLRPC.TL_error tL_error, TLObject tLObject, TLGen_InputInvoice_inputInvoiceSlug tL_inputInvoiceSlug, Runnable runnable, int i, String str) {
         this.a = (byte) 9;
         this.d = launchActivity;
         this.e = tL_error;

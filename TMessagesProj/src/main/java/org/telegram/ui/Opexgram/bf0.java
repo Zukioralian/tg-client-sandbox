@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import org.telegram.messenger.MessagesStorage;
 import org.telegram.tgnet.ResultCallback;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.EmojiThemes;
 import org.telegram.ui.ChatActivity;
@@ -42,7 +43,7 @@ public final /* synthetic */ class bf0 implements AlertDialog.OnButtonClickListe
     }
 
     @Override // org.telegram.ui.GroupCreateActivity.ContactsAddActivityDelegate
-    public final void needAddBot(TLRPC.User user) {
+    public final void needAddBot(TLGen_User user) {
     }
 
     @Override // org.telegram.ui.Components.chat.layouts.ChatActivityChannelButtonsLayout.OnButtonFullyVisibleListener

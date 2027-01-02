@@ -12,7 +12,7 @@ import org.telegram.messenger.FileLog;
 import org.telegram.messenger.LocaleController;
 import org.telegram.messenger.MessageObject;
 import org.telegram.messenger.browser.Browser;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.SimpleTextView;
@@ -144,7 +144,7 @@ public abstract /* synthetic */ class w80 {
         bulletinFactory.createErrorBulletin(LocaleController.getString(i)).show();
     }
 
-    public static /* synthetic */ boolean x(TLRPC.TL_game tL_game) {
+    public static /* synthetic */ boolean x(TLGen_Game tL_game) {
         return tL_game != null;
     }
 

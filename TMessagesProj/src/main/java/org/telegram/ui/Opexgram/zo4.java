@@ -11,6 +11,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.tgnet.tl.TL_keyboard;
+import org.telegram.tlgen.*;
 import org.telegram.ui.Cells.ChatMessageCell;
 import org.telegram.ui.Cells.TextSelectionHelper;
 import org.telegram.ui.Components.AnimatedEmojiSpan;
@@ -48,7 +49,7 @@ public final class zo4 implements ChatMessageCell.ChatMessageCellDelegate {
     public final void didLongPressBotButton(ChatMessageCell chatMessageCell, TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
     }
 
-    public final boolean didLongPressChannelAvatar(ChatMessageCell chatMessageCell, TLRPC.Chat chat, int i, float f, float f2) {
+    public final boolean didLongPressChannelAvatar(ChatMessageCell chatMessageCell, TLGen_Chat chat, int i, float f, float f2) {
         return false;
     }
 
@@ -59,11 +60,11 @@ public final class zo4 implements ChatMessageCell.ChatMessageCellDelegate {
         return false;
     }
 
-    public final boolean didLongPressToDoButton(ChatMessageCell chatMessageCell, TLRPC.TodoItem todoItem) {
+    public final boolean didLongPressToDoButton(ChatMessageCell chatMessageCell, TLGen_TodoItem todoItem) {
         return false;
     }
 
-    public final boolean didLongPressUserAvatar(ChatMessageCell chatMessageCell, TLRPC.User user, float f, float f2) {
+    public final boolean didLongPressUserAvatar(ChatMessageCell chatMessageCell, TLGen_User user, float f, float f2) {
         return false;
     }
 
@@ -92,7 +93,7 @@ public final class zo4 implements ChatMessageCell.ChatMessageCellDelegate {
     public final void didPressCancelSendButton(ChatMessageCell chatMessageCell) {
     }
 
-    public final void didPressChannelAvatar(ChatMessageCell chatMessageCell, TLRPC.Chat chat, int i, float f, float f2, boolean z) {
+    public final void didPressChannelAvatar(ChatMessageCell chatMessageCell, TLGen_Chat chat, int i, float f, float f2, boolean z) {
     }
 
     public final void didPressChannelRecommendation(ChatMessageCell chatMessageCell, TLObject tLObject, boolean z) {
@@ -125,7 +126,7 @@ public final class zo4 implements ChatMessageCell.ChatMessageCellDelegate {
     public final void didPressGiveawayChatButton(ChatMessageCell chatMessageCell, int i) {
     }
 
-    public final void didPressGroupImage(ChatMessageCell chatMessageCell, ImageReceiver imageReceiver, TLRPC.MessageExtendedMedia messageExtendedMedia, float f, float f2) {
+    public final void didPressGroupImage(ChatMessageCell chatMessageCell, ImageReceiver imageReceiver, TLGen_MessageExtendedMedia messageExtendedMedia, float f, float f2) {
     }
 
     public final void didPressHiddenForward(ChatMessageCell chatMessageCell) {
@@ -182,17 +183,17 @@ public final class zo4 implements ChatMessageCell.ChatMessageCellDelegate {
     public final void didPressTime(ChatMessageCell chatMessageCell) {
     }
 
-    public final boolean didPressToDoButton(ChatMessageCell chatMessageCell, TLRPC.TodoItem todoItem, boolean z) {
+    public final boolean didPressToDoButton(ChatMessageCell chatMessageCell, TLGen_TodoItem todoItem, boolean z) {
         return false;
     }
 
     public final void didPressUrl(ChatMessageCell chatMessageCell, CharacterStyle characterStyle, boolean z) {
     }
 
-    public final void didPressUserAvatar(ChatMessageCell chatMessageCell, TLRPC.User user, float f, float f2, boolean z) {
+    public final void didPressUserAvatar(ChatMessageCell chatMessageCell, TLGen_User user, float f, float f2, boolean z) {
     }
 
-    public final void didPressUserStatus(ChatMessageCell chatMessageCell, TLRPC.User user, TLRPC.Document document, String str) {
+    public final void didPressUserStatus(ChatMessageCell chatMessageCell, TLGen_User user, TLRPC.Document document, String str) {
     }
 
     public final void didPressViaBot(ChatMessageCell chatMessageCell, String str) {
@@ -204,7 +205,7 @@ public final class zo4 implements ChatMessageCell.ChatMessageCellDelegate {
     public final void didPressVoteButtons(ChatMessageCell chatMessageCell, ArrayList arrayList, int i, int i2, int i3) {
     }
 
-    public final /* synthetic */ void didPressWebPage(ChatMessageCell chatMessageCell, TLRPC.WebPage webPage, String str, boolean z) {
+    public final /* synthetic */ void didPressWebPage(ChatMessageCell chatMessageCell, TLGen_WebPage webPage, String str, boolean z) {
         w80.a(chatMessageCell, str);
     }
 

@@ -28,8 +28,8 @@ import org.telegram.messenger.R;
 import org.telegram.messenger.Timer;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.BottomSheet;
 import org.telegram.ui.Business.OpeningHoursActivity;
@@ -167,7 +167,7 @@ public final /* synthetic */ class xt3 implements Runnable {
                 NewContactBottomSheet.G0((NewContactBottomSheet) obj2, (String) obj);
                 return;
             case 10:
-                NewContactBottomSheet.z0((NewContactBottomSheet) obj2, (TLRPC.User) obj);
+                NewContactBottomSheet.z0((NewContactBottomSheet) obj2, (TLGen_User) obj);
                 return;
             case 11:
                 NewsActivity.a0((NewsActivity) obj2, (HintView2) obj);
@@ -182,13 +182,13 @@ public final /* synthetic */ class xt3 implements Runnable {
                 NewsHiddenChannelsActivity.l((BaseFragment) obj2, (CharSequence) obj);
                 return;
             case Maneuver.TYPE_ON_RAMP_NORMAL_LEFT /* 15 */:
-                NewsLinks.y((NewsLinks) obj2, (TLRPC.User) obj);
+                NewsLinks.y((NewsLinks) obj2, (TLGen_User) obj);
                 return;
             case 16:
-                NewsLinks.r((NewsLinks) obj2, (TLRPC.User[]) obj);
+                NewsLinks.r((NewsLinks) obj2, (TLGen_User[]) obj);
                 return;
             case Maneuver.TYPE_ON_RAMP_SHARP_LEFT /* 17 */:
-                NewsLinks.B((NewsLinks) obj2, (TLRPC.TL_bankCardOpenUrl) obj);
+                NewsLinks.B((NewsLinks) obj2, (TLGen_BankCardOpenUrl) obj);
                 return;
             case Maneuver.TYPE_ON_RAMP_SHARP_RIGHT /* 18 */:
                 throw new UnsupportedOperationException();

@@ -1,7 +1,7 @@
 package org.telegram.ui.Opexgram;
 import android.text.TextUtils;
 import org.telegram.messenger.MediaDataController;
-import org.telegram.tgnet.TLRPC.TL_availableReaction;
+import org.telegram.tlgen.*;
 
 public abstract class il4 {
     public static final /* synthetic */ int a = 0;
@@ -9,7 +9,7 @@ public abstract class il4 {
     static {
     }
 
-    public static TL_availableReaction a(int i, String str) {
+    public static TLGen_AvailableReaction a(int i, String str) {
         if (TextUtils.isEmpty(str) || c(str)) {
             return null;
         }

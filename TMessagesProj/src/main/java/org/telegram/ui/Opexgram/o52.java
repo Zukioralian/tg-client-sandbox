@@ -15,6 +15,7 @@ import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.Business.GreetMessagesActivity;
@@ -66,10 +67,10 @@ public final /* synthetic */ class o52 implements Utilities.Callback {
                 GiftSheet.showSimpleHeaderFragment((BaseFragment) obj2, (BaseFragment) obj);
                 break;
             case 3:
-                ((GramWalletWidget.Delegate) obj).sendOutcome((TLRPC.TL_widgetQueryTypeSignData) obj2);
+                ((GramWalletWidget.Delegate) obj).sendOutcome((TLGen_WidgetQueryType_widgetQueryTypeSignData) obj2);
                 break;
             case 4:
-                ((GramWalletWidget.Delegate) obj).sendOutcome((TLRPC.TL_widgetQueryTypeSentTransaction) obj2);
+                ((GramWalletWidget.Delegate) obj).sendOutcome((TLGen_WidgetQueryType_widgetQueryTypeSentTransaction) obj2);
                 break;
             case 5:
                 ((GreetMessagesActivity) obj2).dispatchChooseInactivity(((Integer) obj).intValue());

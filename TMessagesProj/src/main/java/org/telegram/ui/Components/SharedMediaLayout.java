@@ -231,6 +231,7 @@ import org.telegram.messenger.DispatchQueue2;
 import org.telegram.tgnet.tl.TL_account;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.tgnet.tl.TL_keyboard;
+import org.telegram.tlgen.*;
 import org.telegram.ui.Cells.TextSelectionHelper;
 import org.telegram.ui.Components.LinkSpanDrawable;
 import org.telegram.ui.Components.RecyclerListView;
@@ -915,8 +916,8 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
     private int cantDeleteMessagesCount;
     private boolean scrolling;
     private long mergeDialogId;
-    private TLRPC.ChatFull info;
-    private TLRPC.UserFull userInfo;
+    private TLGen_ChatFull info;
+    private TLGen_UserFull userInfo;
 
     private AnimatorSet tabsAnimation;
     private boolean tabsAnimationInProgress;
@@ -1008,7 +1009,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
                 } else {
                     dialogId = profileActivity.getDialogId();
                     topicId = profileActivity.getTopicId();
-                    final TLRPC.ChatFull chatInfo = profileActivity.getChatInfo();
+                    final TLGen_ChatFull chatInfo = profileActivity.getChatInfo();
                     if (chatInfo != null) {
                         setChatInfo(chatInfo);
                     }
@@ -1033,7 +1034,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
             }
 
             if (mergeDialogId == 0 && DialogObject.isChatDialog(dialogId)) {
-                TLRPC.ChatFull cachedChatFull = fragment.getMessagesController().getChatFull(-dialogId);
+                TLGen_ChatFull cachedChatFull = fragment.getMessagesController().getChatFull(-dialogId);
                 if (cachedChatFull != null && cachedChatFull.migrated_from_chat_id != 0) {
                     mergeDialogId = -cachedChatFull.migrated_from_chat_id;
                 }
@@ -1259,7 +1260,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
                     return;
                 }
                 long channelId = (Long) args[1];
-                TLRPC.Chat currentChat;
+                TLGen_Chat currentChat;
                 if (DialogObject.isChatDialog(dialogId)) {
                     currentChat = parentFragment.getMessagesController().getChat(-dialogId);
                 } else {
@@ -1352,7 +1353,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
                     }
                 }
             } else if (id == NotificationCenter.chatInfoDidLoad) {
-                TLRPC.ChatFull chatFull = (TLRPC.ChatFull) args[0];
+                TLGen_ChatFull chatFull = (TLGen_ChatFull) args[0];
                 if (dialogId < 0 && chatFull.id == -dialogId) {
                     setChatInfo(chatFull);
                 }
@@ -1397,7 +1398,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
             }
         }
 
-        private void setChatInfo(TLRPC.ChatFull chatInfo) {
+        private void setChatInfo(TLGen_ChatFull chatInfo) {
             if (parentFragment == null) return;
             if (chatInfo != null && chatInfo.migrated_from_chat_id != 0 && mergeDialogId == 0) {
                 mergeDialogId = -chatInfo.migrated_from_chat_id;
@@ -1700,7 +1701,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
         //int messagesCount;
         int maxId;
 
-        public Period(TLRPC.TL_searchResultPosition calendarPeriod) {
+        public Period(TLGen_SearchResultsPosition calendarPeriod) {
             this.date = calendarPeriod.date;
             this.maxId = calendarPeriod.msg_id;
             this.startOffset = calendarPeriod.offset;
@@ -1748,13 +1749,13 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
 
     private final @NonNull GlassSourceColor iBlur3SourceColor;
 
-    public SharedMediaLayout(Context context, long did, SharedMediaPreloader preloader, int commonGroupsCount, ArrayList<Integer> sortedUsers, TLRPC.ChatFull chatInfo, TLRPC.UserFull userInfo, int initialTab, int initialStoryAlbumId, BaseFragment parent, Delegate delegate, int viewType, Theme.ResourcesProvider resourcesProvider) {
+    public SharedMediaLayout(Context context, long did, SharedMediaPreloader preloader, int commonGroupsCount, ArrayList<Integer> sortedUsers, TLGen_ChatFull chatInfo, TLGen_UserFull userInfo, int initialTab, int initialStoryAlbumId, BaseFragment parent, Delegate delegate, int viewType, Theme.ResourcesProvider resourcesProvider) {
         this(context, did, preloader, commonGroupsCount, sortedUsers, chatInfo, userInfo, initialTab, initialStoryAlbumId, parent, delegate, viewType, resourcesProvider, null);
     }
 
     private final NotificationCenter.ObserversGroup observersGroup;
 
-    public SharedMediaLayout(Context context, long did, SharedMediaPreloader preloader, int commonGroupsCount, ArrayList<Integer> sortedUsers, TLRPC.ChatFull chatInfo, TLRPC.UserFull userInfo, int initialTab, int initialStoryAlbumId, BaseFragment parent, Delegate delegate, int viewType, Theme.ResourcesProvider resourcesProvider, BlurredBackgroundDrawableViewFactory iBlur3FactoryLiquidGlass) {
+    public SharedMediaLayout(Context context, long did, SharedMediaPreloader preloader, int commonGroupsCount, ArrayList<Integer> sortedUsers, TLGen_ChatFull chatInfo, TLGen_UserFull userInfo, int initialTab, int initialStoryAlbumId, BaseFragment parent, Delegate delegate, int viewType, Theme.ResourcesProvider resourcesProvider, BlurredBackgroundDrawableViewFactory iBlur3FactoryLiquidGlass) {
         super(context);
 
         iBlur3SourceColor = new GlassSourceColor();
@@ -1770,13 +1771,13 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
         globalGradientView = new FlickerLoadingView(context, resourcesProvider);
         globalGradientView.setIsSingleCell(true);
 
-        TLRPC.User user = parent.getMessagesController().getUser(did);
+        TLGen_User user = parent.getMessagesController().getUser(did);
         sharedMediaPreloader = preloader;
         this.delegate = delegate;
         int[] mediaCount = preloader.getLastMediaCount();
         topicId = sharedMediaPreloader.topicId;
         hasMedia = new int[]{mediaCount[0], mediaCount[1], mediaCount[2], mediaCount[3], mediaCount[4], mediaCount[5], topicId == 0 ? commonGroupsCount : 0, mediaCount[7], mediaCount[8]};
-        final TLRPC.ProfileTab main_tab;
+        final TLGen_ProfileTab main_tab;
         if (userInfo != null) {
             main_tab = userInfo.main_tab;
         } else if (chatInfo != null) {
@@ -1790,19 +1791,19 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
             this.initialTab = TAB_BOT_PREVIEWS;
         } else if (userInfo != null && userInfo.bot_info != null && userInfo.bot_info.has_preview_medias) {
             this.initialTab = TAB_STORIES;
-        } else if (main_tab instanceof TLRPC.TL_profileTabPosts && (userInfo != null && userInfo.stories_pinned_available || chatInfo != null && chatInfo.stories_pinned_available || isStoriesView())) {
+        } else if (main_tab == TLGen_ProfileTab.profileTabPosts && (userInfo != null && userInfo.stories_pinned_available || chatInfo != null && chatInfo.stories_pinned_available || isStoriesView())) {
             this.initialTab = TAB_STORIES;
-        } else if (main_tab instanceof TLRPC.TL_profileTabGifts && (userInfo != null && userInfo.stargifts_count > 0 || chatInfo != null && chatInfo.stargifts_count > 0)) {
+        } else if (main_tab == TLGen_ProfileTab.profileTabGifts && (userInfo != null && userInfo.stargifts_count > 0 || chatInfo != null && chatInfo.stargifts_count > 0)) {
             this.initialTab = TAB_GIFTS;
-        } else if (main_tab instanceof TLRPC.TL_profileTabFiles && (hasMedia[1] == -1 || hasMedia[1] > 0)) {
+        } else if (main_tab == TLGen_ProfileTab.profileTabFiles && (hasMedia[1] == -1 || hasMedia[1] > 0)) {
             this.initialTab = TAB_FILES;
-        } else if (main_tab instanceof TLRPC.TL_profileTabGifs && (hasMedia[5] == -1 || hasMedia[5] > 0)) {
+        } else if (main_tab == TLGen_ProfileTab.profileTabGifs && (hasMedia[5] == -1 || hasMedia[5] > 0)) {
             this.initialTab = TAB_GIF;
-        } else if (main_tab instanceof TLRPC.TL_profileTabLinks && (hasMedia[3] == -1 || hasMedia[3] > 0)) {
+        } else if (main_tab == TLGen_ProfileTab.profileTabLinks && (hasMedia[3] == -1 || hasMedia[3] > 0)) {
             this.initialTab = TAB_LINKS;
-        } else if (main_tab instanceof TLRPC.TL_profileTabMusic && (hasMedia[4] == -1 || hasMedia[4] > 0)) {
+        } else if (main_tab == TLGen_ProfileTab.profileTabMusic && (hasMedia[4] == -1 || hasMedia[4] > 0)) {
             this.initialTab = TAB_AUDIO;
-        } else if (main_tab instanceof TLRPC.TL_profileTabVoice && (hasMedia[2] == -1 || hasMedia[2] > 0)) {
+        } else if (main_tab == TLGen_ProfileTab.profileTabVoice && (hasMedia[2] == -1 || hasMedia[2] > 0)) {
             this.initialTab = TAB_VOICE;
         } else if (userInfo != null && userInfo.stories_pinned_available || chatInfo != null && chatInfo.stories_pinned_available || isStoriesView()) {
             this.initialTab = getInitialTab();
@@ -3115,7 +3116,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
                     });
                     profileActivity.presentFragment(fragment);
                 } else if (mediaPage.selectedType == TAB_COMMON_GROUPS && view instanceof ProfileSearchCell) {
-                    TLRPC.Chat chat = ((ProfileSearchCell) view).getChat();
+                    TLGen_Chat chat = ((ProfileSearchCell) view).getChat();
                     Bundle args = new Bundle();
                     args.putLong("chat_id", chat.id);
                     if (!profileActivity.getMessagesController().checkCanOpenChat(args, profileActivity)) {
@@ -3208,10 +3209,10 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
                     if ((view instanceof ProfileSearchCell || y < dp(60)) && position >= 0 && position < channelRecommendationsAdapter.chats.size()) {
                         Bundle args = new Bundle();
                         TLObject obj = channelRecommendationsAdapter.chats.get(position);
-                        if (obj instanceof TLRPC.Chat) {
-                            args.putLong("chat_id", ((TLRPC.Chat) obj).id);
-                        } else if (obj instanceof TLRPC.User) {
-                            args.putLong("user_id", ((TLRPC.User) obj).id);
+                        if (obj instanceof TLGen_Chat) {
+                            args.putLong("chat_id", ((TLGen_Chat) obj).id);
+                        } else if (obj instanceof TLGen_User) {
+                            args.putLong("user_id", ((TLGen_User) obj).id);
                         } else {
                             return;
                         }
@@ -3290,7 +3291,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
                         mediaPage.listView.stopScroll();
 
                         final int currentAccount = profileActivity.getCurrentAccount();
-                        final TLRPC.Chat currentChat = profileActivity.getMessagesController().getChat(did);
+                        final TLGen_Chat currentChat = profileActivity.getMessagesController().getChat(did);
 
                         ItemOptions o = ItemOptions.makeOptions(mediaPage, resourcesProvider, cell);
                         if (profileActivity != null && profileActivity.getItemOptionsGlassColors() != null) {
@@ -3337,10 +3338,10 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
                                     }
                                     builder.setPositiveButton(LocaleController.getString(R.string.Stop), (dialogInterface, i) -> {
                                         final AlertDialog[] progressDialog = new AlertDialog[]{ new AlertDialog(getContext(), AlertDialog.ALERT_TYPE_SPINNER, resourcesProvider) };
-                                        final TLRPC.TL_messages_editMessage req = new TLRPC.TL_messages_editMessage();
+                                        final TLMethod_messages_editMessage req = new TLMethod_messages_editMessage();
                                         final TLRPC.TL_messageMediaPoll mediaPoll = (TLRPC.TL_messageMediaPoll) messageObject.messageOwner.media;
                                         final TLRPC.TL_inputMediaPoll poll = new TLRPC.TL_inputMediaPoll();
-                                        poll.poll = new TLRPC.TL_poll();
+                                        poll.poll = new TLGen_Poll_poll();
                                         poll.poll.id = mediaPoll.poll.id;
                                         poll.poll.question = mediaPoll.poll.question;
                                         poll.poll.answers = mediaPoll.poll.answers;
@@ -3357,7 +3358,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
                                                 progressDialog[0] = null;
                                             });
                                             if (error == null) {
-                                                MessagesController.getInstance(currentAccount).processUpdates((TLRPC.Updates) response, false);
+                                                MessagesController.getInstance(currentAccount).processUpdates((TLGen_Updates) response, false);
                                             } else {
                                                 AndroidUtilities.runOnUIThread(() -> AlertsCreator.processError(currentAccount, error, profileActivity, req));
                                             }
@@ -3754,7 +3755,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
     protected boolean isBot() {
         if (dialog_id > 0) {
             final int currentAccount = profileActivity.getCurrentAccount();
-            TLRPC.User user = MessagesController.getInstance(currentAccount).getUser(dialog_id);
+            TLGen_User user = MessagesController.getInstance(currentAccount).getUser(dialog_id);
             return user != null && user.bot;
         }
         return false;
@@ -4386,9 +4387,9 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
                 if (getTab(page, isChannel) == null) {
                     return false;
                 }
-                final TLRPC.ProfileTab main_tab;
+                final TLGen_ProfileTab main_tab;
                 if (isChannel) {
-                    final TLRPC.Chat chat = profileActivity.getMessagesController().getChat(info.id);
+                    final TLGen_Chat chat = profileActivity.getMessagesController().getChat(info.id);
                     if (!ChatObject.canUserDoAction(chat, ChatObject.ACTION_POST))
                         return false;
                     main_tab = info.main_tab;
@@ -4407,14 +4408,14 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
                     if (profileActivity == null) return;
                     final TLObject r;
                     if (isChannel) {
-                        TLRPC.TL_channels_setMainProfileTab req = new TLRPC.TL_channels_setMainProfileTab();
+                        TLMethod_channels_setMainProfileTab req = new TLMethod_channels_setMainProfileTab();
                         req.tab = getTab(page, true);
                         req.channel = profileActivity.getMessagesController().getInputChannel(info.id);
                         r = req;
                         info.flags2 |= TLObject.FLAG_22;
                         info.main_tab = req.tab;
                     } else {
-                        TLRPC.TL_account_setMainProfileTab req = new TLRPC.TL_account_setMainProfileTab();
+                        TLMethod_account_setMainProfileTab req = new TLMethod_account_setMainProfileTab();
                         req.tab = getTab(page, true);
                         r = req;
                         if (userInfo != null) {
@@ -5084,21 +5085,21 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
                 return;
             }
             sharedMediaData[type].fastScrollDataLoaded = false;
-            TLRPC.TL_messages_getSearchResultsPositions req = new TLRPC.TL_messages_getSearchResultsPositions();
+            TLMethod_messages_getSearchResultsPositions req = new TLMethod_messages_getSearchResultsPositions();
             if (type == 0) {
                 if (sharedMediaData[type].filterType == FILTER_PHOTOS_ONLY) {
-                    req.filter = new TLRPC.TL_inputMessagesFilterPhotos();
+                    req.filter = new TLGen_MessagesFilter_inputMessagesFilterPhotos();
                 } else if (sharedMediaData[type].filterType == FILTER_VIDEOS_ONLY) {
-                    req.filter = new TLRPC.TL_inputMessagesFilterVideo();
+                    req.filter = new TLGen_MessagesFilter_inputMessagesFilterVideo();
                 } else {
-                    req.filter = new TLRPC.TL_inputMessagesFilterPhotoVideo();
+                    req.filter = new TLGen_MessagesFilter_inputMessagesFilterPhotoVideo();
                 }
             } else if (type == MediaDataController.MEDIA_FILE) {
-                req.filter = new TLRPC.TL_inputMessagesFilterDocument();
+                req.filter = new TLGen_MessagesFilter_inputMessagesFilterDocument();
             } else if (type == MediaDataController.MEDIA_AUDIO) {
-                req.filter = new TLRPC.TL_inputMessagesFilterRoundVoice();
+                req.filter = new TLGen_MessagesFilter_inputMessagesFilterRoundVoice();
             } else {
-                req.filter = new TLRPC.TL_inputMessagesFilterMusic();
+                req.filter = new TLGen_MessagesFilter_inputMessagesFilterMusic();
             }
             req.limit = 100;
             req.peer = profileActivity.getMessagesController().getInputPeer(dialog_id);
@@ -5118,10 +5119,10 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
                 if (reqIndex != sharedMediaData[type].requestIndex) {
                     return;
                 }
-                TLRPC.TL_messages_searchResultsPositions res = (TLRPC.TL_messages_searchResultsPositions) response;
+                TLGen_messages_SearchResultsPositions res = (TLGen_messages_SearchResultsPositions) response;
                 sharedMediaData[type].fastScrollPeriods.clear();
                 for (int i = 0, n = res.positions.size(); i < n; i++) {
-                    TLRPC.TL_searchResultPosition serverPeriod = res.positions.get(i);
+                    TLGen_SearchResultsPosition serverPeriod = res.positions.get(i);
                     if (serverPeriod.date != 0) {
                         Period period = new Period(serverPeriod);
                         sharedMediaData[type].fastScrollPeriods.add(period);
@@ -5273,12 +5274,12 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
                     long did = selectedDialogs.get(0);
                     firstDialogSelf = did == profileActivity.getUserConfig().getClientUserId();
                     if (did < 0) {
-                        TLRPC.Chat chat = profileActivity.getMessagesController().getChat(-did);
+                        TLGen_Chat chat = profileActivity.getMessagesController().getChat(-did);
                         if (chat != null) {
                             firstDialog = chat.title;
                         }
                     } else if (did >= 0) {
-                        TLRPC.User user = profileActivity.getMessagesController().getUser(did);
+                        TLGen_User user = profileActivity.getMessagesController().getUser(did);
                         if (user != null) {
                             if (UserObject.isAnonymous(user)) {
                                 firstDialog = getString(R.string.AnonymousForward);
@@ -5307,8 +5308,8 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
                 }
                 return;
             }
-            TLRPC.Chat currentChat = null;
-            TLRPC.User currentUser = null;
+            TLGen_Chat currentChat = null;
+            TLGen_User currentUser = null;
             TLRPC.EncryptedChat currentEncryptedChat = null;
             if (DialogObject.isEncryptedDialog(dialog_id)) {
                 currentEncryptedChat = profileActivity.getMessagesController().getEncryptedChat(DialogObject.getEncryptedChatId(dialog_id));
@@ -5333,7 +5334,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
                 }
             }
             if (info != null) {
-                TLRPC.Chat chat = profileActivity.getMessagesController().getChat(info.id);
+                TLGen_Chat chat = profileActivity.getMessagesController().getChat(info.id);
                 if (profileActivity.getMessagesController().isChatNoForwards(chat)) {
                     if (fwdRestrictedHint != null) {
                         fwdRestrictedHint.setText(ChatObject.isChannel(chat) && !chat.megagroup ? getString(R.string.ForwardsRestrictedInfoChannel) :
@@ -5437,7 +5438,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
             } else if (DialogObject.isUserDialog(dialogId)) {
                 args.putLong("user_id", dialogId);
             } else {
-                TLRPC.Chat chat = profileActivity.getMessagesController().getChat(-dialogId);
+                TLGen_Chat chat = profileActivity.getMessagesController().getChat(-dialogId);
                 if (chat != null && chat.migrated_to != null) {
                     args.putLong("migrated_to", dialogId);
                     dialogId = -chat.migrated_to.channel_id;
@@ -6322,7 +6323,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
             if (scheduled) {
                 return;
             }
-            TLRPC.Chat currentChat = null;
+            TLGen_Chat currentChat = null;
             if (DialogObject.isChatDialog(dialog_id)) {
                 currentChat = profileActivity.getMessagesController().getChat(-dialog_id);
             }
@@ -6552,8 +6553,8 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
             }
         } else if (id == NotificationCenter.didUpdatePollResults) {
             long pollId = (Long) args[0];
-            TLRPC.TL_poll poll = (TLRPC.TL_poll) args[1];
-            TLRPC.PollResults results = (TLRPC.PollResults) args[2];
+            TLGen_Poll_poll poll = (TLGen_Poll_poll) args[1];
+            TLGen_PollResults results = (TLGen_PollResults) args[2];
             for (int i = 0; i < mediaPages.length; ++i) {
                 if (mediaPages[i].listView.getAdapter() == pollAdapter) {
                     pollAdapter.update(mediaPages[i].listView, pollId, poll, results);
@@ -6771,7 +6772,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
         }
     }
 
-    public void setChatInfo(TLRPC.ChatFull chatInfo) {
+    public void setChatInfo(TLGen_ChatFull chatInfo) {
         boolean stories_pinned_available = this.info != null && this.info.stories_pinned_available;
         info = chatInfo;
         if (info != null && info.migrated_from_chat_id != 0 && mergeDialogId == 0) {
@@ -6792,7 +6793,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
         }
     }
 
-    public void setUserInfo(TLRPC.UserFull userInfo) {
+    public void setUserInfo(TLGen_UserFull userInfo) {
         boolean stories_pinned_available = this.userInfo != null && this.userInfo.stories_pinned_available;
         this.userInfo = userInfo;
         updateTabs(true);
@@ -6801,7 +6802,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
         }
     }
 
-    public void setChatUsers(ArrayList<Integer> sortedUsers, TLRPC.ChatFull chatInfo) {
+    public void setChatUsers(ArrayList<Integer> sortedUsers, TLGen_ChatFull chatInfo) {
         for (int a = 0; a < mediaPages.length; a++) {
             if (mediaPages[a].selectedType == TAB_GROUPUSERS) {
                 if (mediaPages[a].listView.getAdapter() != null && mediaPages[a].listView.getAdapter().getItemCount() != 0 && profileActivity.getMessagesController().getStoriesController().hasLoadingStories()) {
@@ -6912,12 +6913,12 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
         boolean hasRecommendations = false;
         boolean hasSavedDialogs = false;
         boolean hasSavedMessages = savedMessagesContainer != null && sharedMediaPreloader != null && sharedMediaPreloader.hasSavedMessages;
-        final TLRPC.User user = dialog_id <= 0 || profileActivity == null ? null : profileActivity.getMessagesController().getUser(dialog_id);
+        final TLGen_User user = dialog_id <= 0 || profileActivity == null ? null : profileActivity.getMessagesController().getUser(dialog_id);
         boolean hasEditBotPreviews = user != null && user.bot && user.bot_has_main_app && user.bot_can_edit;
         boolean hasBotPreviews = user != null && user.bot && !user.bot_can_edit && (userInfo != null && userInfo.bot_info != null && userInfo.bot_info.has_preview_medias) && !hasEditBotPreviews;
         boolean hasStories = (DialogObject.isUserDialog(dialog_id) || DialogObject.isChatDialog(dialog_id)) && !DialogObject.isEncryptedDialog(dialog_id) && (userInfo != null && userInfo.stories_pinned_available || info != null && info.stories_pinned_available || isStoriesView()) && includeStories();
         boolean hasGifts = giftsContainer != null && (userInfo != null && userInfo.stargifts_count > 0 || info != null && info.stargifts_count > 0);
-        final TLRPC.ProfileTab main_tab = info != null ? info.main_tab : userInfo != null ? userInfo.main_tab : null;
+        final TLGen_ProfileTab main_tab = info != null ? info.main_tab : userInfo != null ? userInfo.main_tab : null;
         int changed = 0;
         if (wasReordering != scrollSlidingTextTabStrip.isReordering()) {
             changed++;
@@ -7895,9 +7896,9 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
                 }
             } else if (selectedMode == TAB_LINKS) {
                 try {
-                    TLRPC.WebPage webPage = MessageObject.getMedia(message.messageOwner) != null ? MessageObject.getMedia(message.messageOwner).webpage : null;
+                    TLGen_WebPage webPage = MessageObject.getMedia(message.messageOwner) != null ? MessageObject.getMedia(message.messageOwner).webpage : null;
                     String link = null;
-                    if (webPage != null && !(webPage instanceof TLRPC.TL_webPageEmpty)) {
+                    if (webPage != null && !(webPage instanceof TLGen_WebPage_webPageEmpty)) {
                         if (webPage.cached_page != null) {
                             if (LaunchActivity.instance != null && LaunchActivity.instance.getBottomSheetTabs() != null && LaunchActivity.instance.getBottomSheetTabs().tryReopenTab(message) != null) {
                                 return;
@@ -7944,7 +7945,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
         }
     }
 
-    private void openWebView(TLRPC.WebPage webPage, MessageObject message) {
+    private void openWebView(TLGen_WebPage webPage, MessageObject message) {
         EmbedBottomSheet.show(profileActivity, message, provider, webPage.site_name, webPage.description, webPage.url, webPage.embed_url, webPage.embed_width, webPage.embed_height, false);
     }
 
@@ -7977,7 +7978,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
 
     SharedLinkCell.SharedLinkCellDelegate sharedLinkCellDelegate = new SharedLinkCell.SharedLinkCellDelegate() {
         @Override
-        public void needOpenWebView(TLRPC.WebPage webPage, MessageObject message) {
+        public void needOpenWebView(TLGen_WebPage webPage, MessageObject message) {
             openWebView(webPage, message);
         }
 
@@ -8884,11 +8885,11 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
                             }
 
                             @Override
-                            public void openSet(TLRPC.InputStickerSet set, boolean clearsInputField) {
+                            public void openSet(TLGen_InputStickerSet set, boolean clearsInputField) {
                                 if (set == null || getContext() == null) {
                                     return;
                                 }
-                                TLRPC.TL_inputStickerSetID inputStickerSet = new TLRPC.TL_inputStickerSetID();
+                                TLGen_InputStickerSet_inputStickerSetID inputStickerSet = new TLGen_InputStickerSet_inputStickerSetID();
                                 inputStickerSet.access_hash = set.access_hash;
                                 inputStickerSet.id = set.id;
                                 StickersAlert alert = new StickersAlert(getContext(), profileActivity, inputStickerSet, null, null, resourcesProvider, false);
@@ -8950,7 +8951,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
                                 msg.media = emedia;
                                 MessageObject msgObj = new MessageObject(currentAccount, msg, false, true) {
                                     @Override
-                                    public boolean canDeleteMessage(boolean inScheduleMode, TLRPC.Chat chat) {
+                                    public boolean canDeleteMessage(boolean inScheduleMode, TLGen_Chat chat) {
                                         return false;
                                     }
                                 };
@@ -8970,7 +8971,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
                                 msg.entities = messageMediaPoll.results.solution_entities;
                                 MessageObject msgObj = new MessageObject(currentAccount, msg, false, true) {
                                     @Override
-                                    public boolean canDeleteMessage(boolean inScheduleMode, TLRPC.Chat chat) {
+                                    public boolean canDeleteMessage(boolean inScheduleMode, TLGen_Chat chat) {
                                         return false;
                                     }
                                 };
@@ -8999,7 +9000,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
                             msg.entities = pollAnswer.text.entities;
                             MessageObject msgObj = new MessageObject(currentAccount, msg, false, true) {
                                 @Override
-                                public boolean canDeleteMessage(boolean inScheduleMode, TLRPC.Chat chat) {
+                                public boolean canDeleteMessage(boolean inScheduleMode, TLGen_Chat chat) {
                                     return false;
                                 }
                             };
@@ -9185,7 +9186,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
             MessagesController.getInstance(currentAccount).addToPollsQueue(dialog_id, pollsToCheck);
         }
 
-        public void update(RecyclerListView listView, long pollId, TLRPC.TL_poll poll, TLRPC.PollResults results) {
+        public void update(RecyclerListView listView, long pollId, TLGen_Poll_poll poll, TLGen_PollResults results) {
             for (int position = 0; position < groupedByDay.size(); ++position) {
                 final MessageObject messageObject = groupedByDay.get(position);
                 if (messageObject != null && messageObject.getPollId() == pollId && messageObject.messageOwner.media instanceof TLRPC.TL_messageMediaPoll) {
@@ -9304,15 +9305,15 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
                 notifyDataSetChanged();
                 return;
             }
-            TLRPC.TL_messages_search req = new TLRPC.TL_messages_search();
+            TLMethod_messages_search req = new TLMethod_messages_search();
             req.limit = 50;
             req.offset_id = max_id;
             if (currentType == 1) {
-                req.filter = new TLRPC.TL_inputMessagesFilterDocument();
+                req.filter = new TLGen_MessagesFilter_inputMessagesFilterDocument();
             } else if (currentType == 3) {
-                req.filter = new TLRPC.TL_inputMessagesFilterUrl();
+                req.filter = new TLGen_MessagesFilter_inputMessagesFilterUrl();
             } else if (currentType == 4) {
-                req.filter = new TLRPC.TL_inputMessagesFilterMusic();
+                req.filter = new TLGen_MessagesFilter_inputMessagesFilterMusic();
             }
             req.q = query;
             req.peer = profileActivity.getMessagesController().getInputPeer(did);
@@ -9333,7 +9334,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
             reqId = profileActivity.getConnectionsManager().sendRequest(req, (response, error) -> {
                 final ArrayList<MessageObject> messageObjects = new ArrayList<>();
                 if (error == null) {
-                    TLRPC.messages_Messages res = (TLRPC.messages_Messages) response;
+                    TLGen_messages_Messages res = (TLGen_messages_Messages) response;
                     for (int a = 0; a < res.messages.size(); a++) {
                         TLRPC.Message message = res.messages.get(a);
                         if (max_id != 0 && message.id > max_id) {
@@ -10043,9 +10044,9 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
                 loading = false;
                 return;
             }
-            TLRPC.TL_messages_search req = new TLRPC.TL_messages_search();
+            TLMethod_messages_search req = new TLMethod_messages_search();
             req.peer = MessagesController.getInstance(currentAccount).getInputPeer(UserConfig.getInstance(currentAccount).getClientUserId());
-            req.filter = new TLRPC.TL_inputMessagesFilterEmpty();
+            req.filter = new TLGen_MessagesFilter_inputMessagesFilterEmpty();
             req.q = lastQuery;
             if (lastReaction != null) {
                 req.flags |= 8;
@@ -10061,10 +10062,10 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
             Runnable request = () -> {
                 if (searchId != lastSearchId) return;
                 reqId = ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
-                    if (!(res instanceof TLRPC.messages_Messages) || searchId != lastSearchId) {
+                    if (!(res instanceof TLGen_messages_Messages) || searchId != lastSearchId) {
                         return;
                     }
-                    TLRPC.messages_Messages r = (TLRPC.messages_Messages) res;
+                    TLGen_messages_Messages r = (TLGen_messages_Messages) res;
                     MessagesController.getInstance(currentAccount).putUsers(r.users, false);
                     MessagesController.getInstance(currentAccount).putChats(r.chats, false);
                     MessagesStorage.getInstance(currentAccount).putUsersAndChats(r.users, r.chats, true, true);
@@ -10078,9 +10079,9 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
                         loadedMessages.add(messageObject);
                     }
                     count = r.count;
-                    if (r instanceof TLRPC.TL_messages_messagesSlice) {
+                    if (r instanceof TLGen_messages_Messages_messagesSlice) {
                         endReached = loadedMessages.size() >= r.count;
-                    } else if (r instanceof TLRPC.TL_messages_messages) {
+                    } else if (r instanceof TLGen_messages_Messages_messages) {
                         endReached = true;
                     }
                     updateMessages(false);
@@ -10220,12 +10221,12 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
                 return;
             }
             if (DialogObject.isChatDialog(dialog_id)) {
-                TLRPC.Chat thisChat = MessagesController.getInstance(profileActivity.getCurrentAccount()).getChat(-dialog_id);
+                TLGen_Chat thisChat = MessagesController.getInstance(profileActivity.getCurrentAccount()).getChat(-dialog_id);
                 if (thisChat == null || !ChatObject.isChannelAndNotMegaGroup(thisChat)) {
                     return;
                 }
             } else {
-                TLRPC.User thisUser = MessagesController.getInstance(profileActivity.getCurrentAccount()).getUser(dialog_id);
+                TLGen_User thisUser = MessagesController.getInstance(profileActivity.getCurrentAccount()).getUser(dialog_id);
                 if (thisUser == null) {
                     return;
                 }
@@ -10235,7 +10236,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
             if (rec != null) {
                 for (int i = 0; i < rec.chats.size(); ++i) {
                     TLObject obj = rec.chats.get(i);
-                    if (obj instanceof TLRPC.Chat && ChatObject.isNotInChat((TLRPC.Chat) obj)) {
+                    if (obj instanceof TLGen_Chat && ChatObject.isNotInChat((TLGen_Chat) obj)) {
                         chats.add(obj);
                     } else {
                         chats.add(obj);
@@ -10280,10 +10281,10 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
             final TLObject obj = chats.get(position);
 
             Bundle args = new Bundle();
-            if (obj instanceof TLRPC.Chat) {
-                args.putLong("chat_id", ((TLRPC.Chat) obj).id);
-            } else if (obj instanceof TLRPC.User) {
-                args.putLong("user_id", ((TLRPC.User) obj).id);
+            if (obj instanceof TLGen_Chat) {
+                args.putLong("chat_id", ((TLGen_Chat) obj).id);
+            } else if (obj instanceof TLGen_User) {
+                args.putLong("user_id", ((TLGen_User) obj).id);
             } else {
                 return;
             }
@@ -10295,8 +10296,8 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
             ActionBarPopupWindow.ActionBarPopupWindowLayout previewMenu = new ActionBarPopupWindow.ActionBarPopupWindowLayout(getContext(), R.drawable.popup_fixed_alert, resourcesProvider, ActionBarPopupWindow.ActionBarPopupWindowLayout.FLAG_SHOWN_FROM_BOTTOM);
             ThemeBind.backgroundColor(previewMenu, Theme.key_actionBarDefaultSubmenuBackground, SharedMediaLayout.this.resourcesProvider);
 
-            if (obj instanceof TLRPC.Chat) {
-                final TLRPC.Chat chat = (TLRPC.Chat) obj;
+            if (obj instanceof TLGen_Chat) {
+                final TLGen_Chat chat = (TLGen_Chat) obj;
 
                 ActionBarMenuSubItem openChannel = new ActionBarMenuSubItem(getContext(), false, false);
                 openChannel.setTextAndIcon(getString(R.string.OpenChannel2), R.drawable.msg_channel);
@@ -10327,8 +10328,8 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
                 });
                 previewMenu.addView(joinChannel);
                 profileActivity.presentFragmentAsPreviewWithMenu(fragment, previewMenu);
-            } else if (obj instanceof TLRPC.User) {
-                final TLRPC.User user = (TLRPC.User) obj;
+            } else if (obj instanceof TLGen_User) {
+                final TLGen_User user = (TLGen_User) obj;
 
                 profileActivity.presentFragmentAsPreview(fragment);
             }
@@ -10448,7 +10449,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
     private class CommonGroupsAdapter extends RecyclerListView.SelectionAdapter {
 
         private Context mContext;
-        private ArrayList<TLRPC.Chat> chats = new ArrayList<>();
+        private ArrayList<TLGen_Chat> chats = new ArrayList<>();
         private boolean loading;
         private boolean firstLoaded;
         private boolean endReached;
@@ -10462,9 +10463,9 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
             if (loading) {
                 return;
             }
-            TLRPC.TL_messages_getCommonChats req = new TLRPC.TL_messages_getCommonChats();
+            TLMethod_messages_getCommonChats req = new TLMethod_messages_getCommonChats();
             req.user_id = profileActivity.getMessagesController().getInputUser(getUserId());
-            if (req.user_id instanceof TLRPC.TL_inputUserEmpty) {
+            if (req.user_id instanceof TLGen_InputUser_inputUserEmpty) {
                 return;
             }
             req.limit = count;
@@ -10475,7 +10476,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
                 reqId = 0;
                 int oldCount = getItemCount();
                 if (error == null) {
-                    TLRPC.messages_Chats res = (TLRPC.messages_Chats) response;
+                    TLGen_messages_Chats res = (TLGen_messages_Chats) response;
                     profileActivity.getMessagesController().putChats(res.chats, false);
                     endReached = res.chats.isEmpty() || res.chats.size() != count;
                     chats.addAll(res.chats);
@@ -10509,7 +10510,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
             loading = false;
             endReached = false;
             getChats(0, 100);
-            TLRPC.User user = profileActivity.getMessagesController().getUser(getUserId());
+            TLGen_User user = profileActivity.getMessagesController().getUser(getUserId());
             if (user != null) {
                 profileActivity.getMessagesController().loadFullUser(user, profileActivity.getClassGuid(), true);
             }
@@ -10527,7 +10528,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
             if (chats.isEmpty()) {
                 return false;
             }
-            TLRPC.User user = profileActivity.getMessagesController().getUser(getUserId());
+            TLGen_User user = profileActivity.getMessagesController().getUser(getUserId());
             return user != null && !user.bot && !user.self && !UserObject.isDeleted(user);
         }
 
@@ -10592,13 +10593,13 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
                 if (hasCreateRow()) {
                     position--;
                 }
-                TLRPC.Chat chat = chats.get(position);
+                TLGen_Chat chat = chats.get(position);
                 cell.setData(chat, null, null, null, false, false);
                 cell.useSeparator = position != chats.size() - 1 || !endReached;
             } else if (holder.getItemViewType() == VIEW_TYPE_GROUP_CREATE) {
                 if (!(holder.itemView instanceof ManageChatTextCell)) return;
                 ManageChatTextCell cell = (ManageChatTextCell) holder.itemView;
-                TLRPC.User user = profileActivity.getMessagesController().getUser(getUserId());
+                TLGen_User user = profileActivity.getMessagesController().getUser(getUserId());
                 cell.setText(LocaleController.formatString(R.string.CreateGroupWith, UserObject.getFirstName(user)), null, R.drawable.msg_groups_create, true);
             }
         }
@@ -10707,7 +10708,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
             } else {
                 boolean isBot = false;
                 if (dialog_id > 0) {
-                    TLRPC.User user = MessagesController.getInstance(currentAccount).getUser(dialog_id);
+                    TLGen_User user = MessagesController.getInstance(currentAccount).getUser(dialog_id);
                     isBot = user != null && user.bot;
                 }
                 if (albumId > 0) {
@@ -10743,7 +10744,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
                     }
 
                     @Override
-                    protected boolean updateStories(ArrayList<Integer> reqIds, TL_stories.TL_stories_storyViews storyViews) {
+                    protected boolean updateStories(ArrayList<Integer> reqIds, TLGen_stories_StoryViews storyViews) {
                         storiesList.updateStoryViews(reqIds, storyViews.views);
                         return true;
                     }
@@ -10982,7 +10983,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
             if (isArchive) return false;
             if (storiesList == null) return false;
             if (storiesList instanceof StoriesController.BotPreviewsList) {
-                TLRPC.User user = MessagesController.getInstance(profileActivity.getCurrentAccount()).getUser(dialog_id);
+                TLGen_User user = MessagesController.getInstance(profileActivity.getCurrentAccount()).getUser(dialog_id);
                 return user != null && user.bot && user.bot_has_main_app && user.bot_can_edit;
             }
             if (position < 0 || position >= storiesList.messageObjects.size()) return false;
@@ -11082,7 +11083,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
     private class ChatUsersAdapter extends RecyclerListView.SelectionAdapter {
 
         private Context mContext;
-        private TLRPC.ChatFull chatInfo;
+        private TLGen_ChatFull chatInfo;
         private ArrayList<Integer> sortedUsers;
 
         public ChatUsersAdapter(Context context) {
@@ -11175,7 +11176,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
                     }
                 }
                 final String finalRole = role;
-                final TLRPC.User user = profileActivity.getMessagesController().getUser(part.user_id);
+                final TLGen_User user = profileActivity.getMessagesController().getUser(part.user_id);
                 final boolean showAddTag = UserObject.isUserSelf(user) && ChatObject.canManageMyTag(profileActivity.getMessagesController().getChat(-dialog_id));
                 userCell.setAdminRole(role, isAdmin, isOwner, showAddTag, v -> {
                     TagEditCell.showInfoSheet(getContext(), profileActivity.getCurrentAccount(), dialog_id, user, finalRole, isAdmin, isOwner, canEditAdmin, resourcesProvider);
@@ -11200,7 +11201,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
         private SearchAdapterHelper searchAdapterHelper;
         private Runnable searchRunnable;
         private int totalCount = 0;
-        private TLRPC.Chat currentChat;
+        private TLGen_Chat currentChat;
         int searchCount = 0;
 
         public GroupUsersSearchAdapter(Context context) {
@@ -11298,7 +11299,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
                             } else {
                                 continue;
                             }
-                            TLRPC.User user = profileActivity.getMessagesController().getUser(userId);
+                            TLGen_User user = profileActivity.getMessagesController().getUser(userId);
                             if (user.id == profileActivity.getUserConfig().getClientUserId()) {
                                 continue;
                             }
@@ -11424,7 +11425,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
         @Override
         public void onBindViewHolder(RecyclerView.ViewHolder holder, int position) {
             TLObject object = getItem(position);
-            TLRPC.User user;
+            TLGen_User user;
             if (object instanceof TLRPC.ChannelParticipant) {
                 user = profileActivity.getMessagesController().getUser(MessageObject.getPeerId(((TLRPC.ChannelParticipant) object).peer));
             } else if (object instanceof TLRPC.ChatParticipant) {
@@ -11692,7 +11693,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
 
         boolean onMemberClick(TLRPC.ChatParticipant participant, boolean b, boolean resultOnly, View view);
 
-        TLRPC.Chat getCurrentChat();
+        TLGen_Chat getCurrentChat();
 
         boolean isFragmentOpened();
 
@@ -11989,7 +11990,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
     public boolean canEditStories() {
         if (isBot()) {
             final int currentAccount = profileActivity.getCurrentAccount();
-            TLRPC.User user = MessagesController.getInstance(currentAccount).getUser(dialog_id);
+            TLGen_User user = MessagesController.getInstance(currentAccount).getUser(dialog_id);
             return user != null && user.bot && user.bot_can_edit;
         }
         return isStoriesView() || profileActivity != null && profileActivity.getMessagesController().getStoriesController().canEditStories(dialog_id);
@@ -12003,7 +12004,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
         return null;
     }
 
-    public TL_stories.MediaArea getStoriesArea() {
+    public TLGen_MediaArea getStoriesArea() {
         return null;
     }
 
@@ -12813,7 +12814,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
     private void shareStoryAlbum(String link, BaseFragment fragment) {
         ShareAlert alert = new ShareAlert(getContext(), null, link, false, link, false, resourcesProvider) {
             @Override
-            protected void onSend(androidx.collection.LongSparseArray<TLRPC.Dialog> dids, int count, TLRPC.TL_forumTopic topic, boolean showToast) {
+            protected void onSend(androidx.collection.LongSparseArray<TLGen_Dialog> dids, int count, TLRPC.TL_forumTopic topic, boolean showToast) {
                 AndroidUtilities.runOnUIThread(() -> {
                     UndoView undoView;
                     if (fragment instanceof ChatActivity) {
@@ -13000,24 +13001,24 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
             .getStoriesController();
     }
 
-    // Supergroups also use TL_channelFull, but only broadcast channels support profile tabs
+    // Supergroups also use TLGen_ChatFull_channelFull, but only broadcast channels support profile tabs
     private boolean isBroadcastChannelProfile() {
         if (info == null || profileActivity == null) return false;
         return ChatObject.isChannelAndNotMegaGroup(profileActivity.getMessagesController().getChat(info.id));
     }
 
-    public static TLRPC.ProfileTab getTab(int id, boolean isChannel) {
+    public static TLGen_ProfileTab getTab(int id, boolean isChannel) {
         if (id != TAB_STORIES && id != TAB_GIFTS && !isChannel)
             return null;
         switch (id) {
-            case TAB_STORIES:    return new TLRPC.TL_profileTabPosts();
-            case TAB_PHOTOVIDEO: return new TLRPC.TL_profileTabMedia();
-            case TAB_GIFTS:      return new TLRPC.TL_profileTabGifts();
-            case TAB_AUDIO:      return new TLRPC.TL_profileTabMusic();
-            case TAB_VOICE:      return new TLRPC.TL_profileTabVoice();
-            case TAB_LINKS:      return new TLRPC.TL_profileTabLinks();
-            case TAB_FILES:      return new TLRPC.TL_profileTabFiles();
-            case TAB_GIF:        return new TLRPC.TL_profileTabGifs();
+            case TAB_STORIES:    return TLGen_ProfileTab.profileTabPosts;
+            case TAB_PHOTOVIDEO: return TLGen_ProfileTab.profileTabMedia;
+            case TAB_GIFTS:      return TLGen_ProfileTab.profileTabGifts;
+            case TAB_AUDIO:      return TLGen_ProfileTab.profileTabMusic;
+            case TAB_VOICE:      return TLGen_ProfileTab.profileTabVoice;
+            case TAB_LINKS:      return TLGen_ProfileTab.profileTabLinks;
+            case TAB_FILES:      return TLGen_ProfileTab.profileTabFiles;
+            case TAB_GIF:        return TLGen_ProfileTab.profileTabGifs;
         }
         return null;
     }
@@ -13036,15 +13037,15 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
         return null;
     }
 
-    public static int getTabId(TLRPC.ProfileTab tab) {
-        if (tab instanceof TLRPC.TL_profileTabPosts) return TAB_STORIES;
-        if (tab instanceof TLRPC.TL_profileTabMedia) return TAB_PHOTOVIDEO;
-        if (tab instanceof TLRPC.TL_profileTabGifts) return TAB_GIFTS;
-        if (tab instanceof TLRPC.TL_profileTabMusic) return TAB_AUDIO;
-        if (tab instanceof TLRPC.TL_profileTabVoice) return TAB_VOICE;
-        if (tab instanceof TLRPC.TL_profileTabLinks) return TAB_LINKS;
-        if (tab instanceof TLRPC.TL_profileTabFiles) return TAB_FILES;
-        if (tab instanceof TLRPC.TL_profileTabGifs)  return TAB_GIF;
+    public static int getTabId(TLGen_ProfileTab tab) {
+        if (tab == TLGen_ProfileTab.profileTabPosts) return TAB_STORIES;
+        if (tab == TLGen_ProfileTab.profileTabMedia) return TAB_PHOTOVIDEO;
+        if (tab == TLGen_ProfileTab.profileTabGifts) return TAB_GIFTS;
+        if (tab == TLGen_ProfileTab.profileTabMusic) return TAB_AUDIO;
+        if (tab == TLGen_ProfileTab.profileTabVoice) return TAB_VOICE;
+        if (tab == TLGen_ProfileTab.profileTabLinks) return TAB_LINKS;
+        if (tab == TLGen_ProfileTab.profileTabFiles) return TAB_FILES;
+        if (tab == TLGen_ProfileTab.profileTabGifs)  return TAB_GIF;
         return -1;
     }
 
@@ -13052,9 +13053,9 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
         if (profileActivity == null || scrollSlidingTextTabStrip == null) return;
 
         final boolean isChannel = isBroadcastChannelProfile();
-        final ArrayList<TLRPC.ProfileTab> order = new ArrayList<>();
+        final ArrayList<TLGen_ProfileTab> order = new ArrayList<>();
         for (int id : scrollSlidingTextTabStrip.getTabIds()) {
-            final TLRPC.ProfileTab tab = getTab(id, isChannel);
+            final TLGen_ProfileTab tab = getTab(id, isChannel);
             if (tab != null) {
                 order.add(tab);
             }
@@ -13236,7 +13237,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
     private boolean fillOptions(int tab, OptionsSink o) {
         final boolean isStories = isAnyStoryPageType(tab);
         final int currentAccount = profileActivity.getCurrentAccount();
-        final TLRPC.User user = MessagesController.getInstance(currentAccount).getUser(dialog_id);
+        final TLGen_User user = MessagesController.getInstance(currentAccount).getUser(dialog_id);
         final boolean canEditStoryAlbums = getStoriesController().canEditStoryAlbums(dialog_id);
 
         if (isStoryAlbumPageType(tab) && canEditStoryAlbums) {
@@ -13300,7 +13301,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
                 }
             });
             o.add(R.drawable.msg_delete, getString(R.string.DeleteAll), false, true, () -> {
-                TLRPC.User currentUser = profileActivity.getUserConfig().getCurrentUser();
+                TLGen_User currentUser = profileActivity.getUserConfig().getCurrentUser();
                 AlertsCreator.createClearOrDeleteDialogAlert(profileActivity, false, null, currentUser, false, true, false, true, (param) -> {
                     profileActivity.finishFragment();
                     if (profileActivity instanceof NotificationCenter.NotificationCenterDelegate) {
@@ -13328,7 +13329,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
         }
         o.add(R.drawable.msg_calendar2, getString(R.string.Calendar), false, true, () -> showMediaCalendar(tab, false));
         if (info != null && !isStoriesView()) {
-            final TLRPC.Chat chat = MessagesController.getInstance(currentAccount).getChat(info.id);
+            final TLGen_Chat chat = MessagesController.getInstance(currentAccount).getChat(info.id);
             if (chat != null && chat.admin_rights != null && chat.admin_rights.edit_stories) {
                 o.add(R.drawable.msg_archive, getString(R.string.OpenChannelArchiveStories), false, true, () -> {
                     Bundle args = new Bundle();
@@ -13603,7 +13604,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
     }
 
 
-        public /* synthetic */ void opex_lambda$new$19(int i, TLRPC.TL_error tL_error, TLRPC.TL_messages_editMessage tL_messages_editMessage) {
+        public /* synthetic */ void opex_lambda$new$19(int i, TLRPC.TL_error tL_error, TLMethod_messages_editMessage tL_messages_editMessage) {
         AlertsCreator.processError(i, tL_error, this.profileActivity, tL_messages_editMessage, new Object[0]);
     }
 
@@ -13672,7 +13673,7 @@ public static void q0(org.telegram.ui.Components.SharedMediaLayout p0, org.teleg
     }
 
 
-public static void b(org.telegram.ui.Components.SharedMediaLayout p0, org.telegram.tgnet.TLRPC.User p1, boolean p2) {
+public static void b(org.telegram.ui.Components.SharedMediaLayout p0, TLGen_User p1, boolean p2) {
         p0.opex_lambda$fillOptions$86(p1, p2);
     }
 
@@ -13682,7 +13683,7 @@ public static void b(org.telegram.ui.Components.SharedMediaLayout p0, org.telegr
     }
 
 
-    public /* synthetic */ void opex_lambda$fillOptions$86(TLRPC.User user, boolean z) {
+    public /* synthetic */ void opex_lambda$fillOptions$86(TLGen_User user, boolean z) {
         this.profileActivity.finishFragment();
         BaseFragment baseFragment = this.profileActivity;
         if (baseFragment instanceof NotificationCenter.NotificationCenterDelegate) {

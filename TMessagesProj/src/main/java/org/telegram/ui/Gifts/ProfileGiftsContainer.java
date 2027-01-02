@@ -154,6 +154,7 @@ import org.telegram.messenger.R.drawable;
 import org.telegram.messenger.R.raw;
 import org.telegram.messenger.R.string;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow;
 import org.telegram.ui.Gifts.GiftSheet;
 import org.telegram.ui.Gifts.ProfileGiftsContainer;
@@ -183,7 +184,7 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
             ConnectionsManager.getInstance(currentAccount).cancelRequest(checkboxRequestId, true);
             checkboxRequestId = -1;
         }
-        final TL_stars.toggleChatStarGiftNotifications req = new TL_stars.toggleChatStarGiftNotifications();
+        final TLMethod_payments_toggleChatStarGiftNotifications req = new TLMethod_payments_toggleChatStarGiftNotifications();
         req.peer = MessagesController.getInstance(currentAccount).getInputPeer(dialogId);
         req.enabled = willBeNotified;
         ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> onGiftSettingsUpdated(err, fragment)));
@@ -197,7 +198,7 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
         }
     }
 
-    public void renameGiftCollection(TL_stars.TL_starGiftCollection collection, String newName) {
+    public void renameGiftCollection(TLGen_StarGiftCollection collection, String newName) {
         collections.rename(collection.collection_id, newName);
         collection.title = newName;
         fillTabs(true);
@@ -316,12 +317,12 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
 
     public static class Page extends FrameLayout implements NotificationCenter.NotificationCenterDelegate {
 
-        public void removeGiftFromCollection(TL_stars.SavedStarGift savedStarGift, ItemOptions o) {
+        public void removeGiftFromCollection(TLGen_SavedStarGift savedStarGift, ItemOptions o) {
             parent.collections.removeGift(list.collectionId, savedStarGift);
             o.dismiss();
             parent.updateTabsShown(true);
 
-            final TL_stars.TL_starGiftCollection collection = parent.collections.findById(list.collectionId);
+            final TLGen_StarGiftCollection collection = parent.collections.findById(list.collectionId);
             if (collection != null) {
                 BulletinFactory.of(parent.fragment)
                     .createSimpleMultiBulletin(
@@ -332,7 +333,7 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
             }
         }
 
-        public void toggleGiftSaved(TL_stars.SavedStarGift savedStarGift, GiftSheet.GiftCell cell) {
+        public void toggleGiftSaved(TLGen_SavedStarGift savedStarGift, GiftSheet.GiftCell cell) {
             if (!isCollection && savedStarGift.pinned_to_top && !savedStarGift.unsaved) {
                 cell.setPinned(false, true);
                 list.togglePinned(savedStarGift, false, false);
@@ -342,21 +343,21 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
             cell.setStarsGift(savedStarGift, true, isCollection);
             parent.collections.updateGiftsUnsaved(savedStarGift, savedStarGift.unsaved);
 
-            final TL_stars.saveStarGift req = new TL_stars.saveStarGift();
+            final TLMethod_payments_saveStarGift req = new TLMethod_payments_saveStarGift();
             req.stargift = list.getInput(savedStarGift);
             req.unsave = savedStarGift.unsaved;
             ConnectionsManager.getInstance(currentAccount).sendRequest(req, null);
         }
 
-        public static void n(Page page, TL_stars.SavedStarGift savedStarGift, GiftSheet.GiftCell giftCell, GiftSheet.GiftCell giftCell2) {
+        public static void n(Page page, TLGen_SavedStarGift savedStarGift, GiftSheet.GiftCell giftCell, GiftSheet.GiftCell giftCell2) {
             page.opex_lambda$onItemLongPress$12(savedStarGift, giftCell, giftCell2);
         }
 
-        public static void s(Page page, TL_stars.SavedStarGift savedStarGift, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, boolean z) {
+        public static void s(Page page, TLGen_SavedStarGift savedStarGift, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, boolean z) {
             page.opex_lambda$onItemClick$4(savedStarGift, tL_starGiftUnique, j, z);
         }
 
-        public /* synthetic */ void opex_lambda$onItemClick$4(TL_stars.SavedStarGift savedStarGift, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, boolean z) {
+        public /* synthetic */ void opex_lambda$onItemClick$4(TLGen_SavedStarGift savedStarGift, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, boolean z) {
             this.list.gifts.remove(savedStarGift);
             update(true);
             long clientUserId = UserConfig.getInstance(this.currentAccount).getClientUserId();
@@ -385,11 +386,11 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
             return BulletinFactory.of(this.parent.fragment);
         }
 
-        public /* synthetic */ void opex_lambda$onItemLongPress$12(TL_stars.SavedStarGift savedStarGift, GiftSheet.GiftCell giftCell, final View view) {
+        public /* synthetic */ void opex_lambda$onItemLongPress$12(TLGen_SavedStarGift savedStarGift, GiftSheet.GiftCell giftCell, final View view) {
             if (savedStarGift.unsaved) {
                 savedStarGift.unsaved = false;
                 giftCell.setStarsGift(savedStarGift, true, false);
-                TL_stars.saveStarGift savestargift = new TL_stars.saveStarGift();
+                TLMethod_payments_saveStarGift savestargift = new TLMethod_payments_saveStarGift();
                 savestargift.stargift = this.list.getInput(savedStarGift);
                 savestargift.unsave = savedStarGift.unsaved;
                 ConnectionsManager.getInstance(this.currentAccount).sendRequest(savestargift, null, 64);
@@ -493,18 +494,18 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
             listView.setItemAnimator(itemAnimator);
 
             reorder = new ItemTouchHelper(new ItemTouchHelper.Callback() {
-                private TL_stars.SavedStarGift getSavedGift(RecyclerView.ViewHolder holder) {
+                private TLGen_SavedStarGift getSavedGift(RecyclerView.ViewHolder holder) {
                     if (holder.itemView instanceof GiftSheet.GiftCell) {
                         final GiftSheet.GiftCell cell = (GiftSheet.GiftCell) holder.itemView;
                         return cell.getSavedGift();
                     }
                     return null;
                 }
-                private boolean isPinnedAndSaved(TL_stars.SavedStarGift gift) {
+                private boolean isPinnedAndSaved(TLGen_SavedStarGift gift) {
                     return gift != null && gift.pinned_to_top && !gift.unsaved;
                 }
 
-                private boolean canReorder(TL_stars.SavedStarGift gift) {
+                private boolean canReorder(TLGen_SavedStarGift gift) {
                     if (!reordering) return false;
                     if (list == parent.list) {
                         return gift != null && gift.pinned_to_top;
@@ -525,7 +526,7 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
 
                 @Override
                 public int getMovementFlags(@NonNull RecyclerView recyclerView, @NonNull RecyclerView.ViewHolder viewHolder) {
-                    final TL_stars.SavedStarGift savedStarGift = getSavedGift(viewHolder);
+                    final TLGen_SavedStarGift savedStarGift = getSavedGift(viewHolder);
                     if (canReorder(savedStarGift)) {
                         return makeMovementFlags(ItemTouchHelper.UP | ItemTouchHelper.DOWN | ItemTouchHelper.LEFT | ItemTouchHelper.RIGHT, 0);
                     }
@@ -767,7 +768,7 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
             return false;
         }
 
-        private ArrayList<TL_stars.SavedStarGift> reorderSnapshot;
+        private ArrayList<TLGen_SavedStarGift> reorderSnapshot;
 
         private void setReordering(boolean reordering) {
             if (this.reordering == reordering) return;
@@ -874,7 +875,7 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
             final int spanCount = Math.max(1, list == null || list.totalCount == 0 ? 3 : Math.min(3, list.totalCount));
             if (list != null) {
                 int spanCountLeft = 3;
-                for (TL_stars.SavedStarGift userGift : list.gifts) {
+                for (TLGen_SavedStarGift userGift : list.gifts) {
                     items.add(
                         GiftSheet.GiftCell.Factory.asStarGift(0, userGift, true, false, isCollection)
                             .setReordering(reordering && (list == parent.list ? userGift.pinned_to_top : true))
@@ -923,8 +924,8 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
 
         public void onItemClick(UItem item, View view, int position, float x, float y) {
             if (list == null) return;
-            if (item.object instanceof TL_stars.SavedStarGift) {
-                final TL_stars.SavedStarGift userGift = (TL_stars.SavedStarGift) item.object;
+            if (item.object instanceof TLGen_SavedStarGift) {
+                final TLGen_SavedStarGift userGift = (TLGen_SavedStarGift) item.object;
                 if (reordering) {
                     if (isCollection) return;
                     if (!(userGift.gift instanceof TL_stars.TL_starGiftUnique)) {
@@ -934,7 +935,7 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
                     if (newPinned && userGift.unsaved) {
                         userGift.unsaved = false;
 
-                        final TL_stars.saveStarGift req = new TL_stars.saveStarGift();
+                        final TLMethod_payments_saveStarGift req = new TLMethod_payments_saveStarGift();
                         req.stargift = list.getInput(userGift);
                         req.unsave = userGift.unsaved;
                         ConnectionsManager.getInstance(currentAccount).sendRequest(req, null, ConnectionsManager.RequestFlagInvokeAfter);
@@ -979,9 +980,9 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
 
         public boolean onItemLongPress(UItem item, View view, int position, float x, float y) {
             if (list == null) return false;
-            if (view instanceof GiftSheet.GiftCell && item.object instanceof TL_stars.SavedStarGift) {
+            if (view instanceof GiftSheet.GiftCell && item.object instanceof TLGen_SavedStarGift) {
                 final GiftSheet.GiftCell cell = (GiftSheet.GiftCell) view;
-                final TL_stars.SavedStarGift savedStarGift = (TL_stars.SavedStarGift) item.object;
+                final TLGen_SavedStarGift savedStarGift = (TLGen_SavedStarGift) item.object;
                 final ItemOptions o = ItemOptions.makeOptions(parent.fragment, view, true);
                 parent.currentMenu = o;
                 if (parent.collections.isMine() && (isCollection || parent.collections.getCollections().size() > 0 || true)) {
@@ -1034,7 +1035,7 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
                         });
                         collectionsLayout.addView(subitem, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT));
                     }
-                    for (final TL_stars.TL_starGiftCollection collection : parent.collections.getCollections()) {
+                    for (final TLGen_StarGiftCollection collection : parent.collections.getCollections()) {
                         final StarsController.GiftsList list = parent.collections.getListById(collection.collection_id);
                         final boolean contains = list.contains(savedStarGift);
                         final ActionBarMenuSubItem subitem = new ActionBarMenuSubItem(getContext(), 2, false, false, resourcesProvider);
@@ -1094,7 +1095,7 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
                                 savedStarGift.unsaved = false;
                                 cell.setStarsGift(savedStarGift, true, false);
 
-                                final TL_stars.saveStarGift req = new TL_stars.saveStarGift();
+                                final TLMethod_payments_saveStarGift req = new TLMethod_payments_saveStarGift();
                                 req.stargift = list.getInput(savedStarGift);
                                 req.unsave = savedStarGift.unsaved;
                                 ConnectionsManager.getInstance(currentAccount).sendRequest(req, null, ConnectionsManager.RequestFlagInvokeAfter);
@@ -1360,7 +1361,7 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
                     return getString(R.string.Gift2CollectionAll);
                 }
 
-                final TL_stars.TL_starGiftCollection collection = collections.getCollections().get(position - 1);
+                final TLGen_StarGiftCollection collection = collections.getCollections().get(position - 1);
                 if (collection == null) {
                     return null;
                 }
@@ -1431,7 +1432,7 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
                 return false;
 
             int _index = -1;
-            TL_stars.TL_starGiftCollection _collection = null;
+            TLGen_StarGiftCollection _collection = null;
             for (int i = 0; i < collections.getCollections().size(); ++i) {
                 if (collections.getCollections().get(i).collection_id == page) {
                     _index = i;
@@ -1440,7 +1441,7 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
                 }
             }
             final int index = _index;
-            final TL_stars.TL_starGiftCollection collection = _collection;
+            final TLGen_StarGiftCollection collection = _collection;
 
             final String username = DialogObject.getPublicUsername(MessagesController.getInstance(currentAccount).getUserOrChat(dialogId));
             final boolean isMine = collections.isMine();
@@ -1534,7 +1535,7 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
             checkbox.setChecked(list.chat_notifications_enabled, false);
         }
 
-        final TLRPC.User user = MessagesController.getInstance(currentAccount).getUser(dialogId);
+        final TLGen_User user = MessagesController.getInstance(currentAccount).getUser(dialogId);
         final boolean sendToSpecificDialog = dialogId < 0 || user != null && !UserObject.isUserSelf(user) && !UserObject.isBot(user);
 
         final SpannableStringBuilder sb = new SpannableStringBuilder("G " + (sendToSpecificDialog ? (dialogId < 0 ? getString(R.string.ProfileGiftsSendChannel) : formatString(R.string.ProfileGiftsSendUser, DialogObject.getShortName(dialogId))) : getString(R.string.ProfileGiftsSend)));
@@ -1660,8 +1661,8 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
     private void checkScrollToCollection() {
         if (pendingScrollToCollectionId <= 0) return;
         int index = -1;
-        TL_stars.TL_starGiftCollection collection = null;
-        final ArrayList<TL_stars.TL_starGiftCollection> collections = this.collections.getCollections();
+        TLGen_StarGiftCollection collection = null;
+        final ArrayList<TLGen_StarGiftCollection> collections = this.collections.getCollections();
         for (int i = 0; i < collections.size(); ++i) {
             if (collections.get(i).collection_id == pendingScrollToCollectionId) {
                 collection = collections.get(i);
@@ -1683,7 +1684,7 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
 
     private ArrayList<Integer> getCollectionIds() {
         final ArrayList<Integer> ids = new ArrayList<>();
-        for (final TL_stars.TL_starGiftCollection collection : collections.getCollections()) {
+        for (final TLGen_StarGiftCollection collection : collections.getCollections()) {
             ids.add(collection.collection_id);
         }
         return ids;
@@ -1826,13 +1827,13 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
     public boolean canFilterHidden() {
         if (dialogId == UserConfig.getInstance(currentAccount).getClientUserId()) return true;
         if (dialogId >= 0) return false;
-        final TLRPC.Chat chat = MessagesController.getInstance(currentAccount).getChat(-dialogId);
+        final TLGen_Chat chat = MessagesController.getInstance(currentAccount).getChat(-dialogId);
         return ChatObject.canUserDoAction(chat, ChatObject.ACTION_POST);
     }
 
     public boolean canReorder() {
         if (dialogId >= 0) return dialogId == 0 || dialogId == UserConfig.getInstance(currentAccount).getClientUserId();
-        final TLRPC.Chat chat = MessagesController.getInstance(currentAccount).getChat(-dialogId);
+        final TLGen_Chat chat = MessagesController.getInstance(currentAccount).getChat(-dialogId);
         return ChatObject.canUserDoAction(chat, ChatObject.ACTION_POST);
     }
 
@@ -1929,10 +1930,10 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
             if (page.list != null && page.list.totalCount > 0) return page.list.totalCount;
         }
         if (dialogId >= 0) {
-            final TLRPC.UserFull userFull = MessagesController.getInstance(currentAccount).getUserFull(dialogId);
+            final TLGen_UserFull userFull = MessagesController.getInstance(currentAccount).getUserFull(dialogId);
             return userFull != null ? userFull.stargifts_count : 0;
         } else {
-            final TLRPC.ChatFull chatFull = MessagesController.getInstance(currentAccount).getChatFull(-dialogId);
+            final TLGen_ChatFull chatFull = MessagesController.getInstance(currentAccount).getChatFull(-dialogId);
             return chatFull != null ? chatFull.stargifts_count : 0;
         }
     }
@@ -1954,7 +1955,7 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
         final HashSet<Long> giftsIds = new HashSet<>();
         final ArrayList<TLRPC.Document> gifts = new ArrayList<>();
         for (int i = 0; gifts.size() < 3 && i < list.gifts.size(); ++i) {
-            final TL_stars.SavedStarGift gift = list.gifts.get(i);
+            final TLGen_SavedStarGift gift = list.gifts.get(i);
             final TLRPC.Document doc = gift.gift.getDocument();
             if (doc == null) continue;
             if (giftsIds.contains(doc.id)) continue;
@@ -1983,7 +1984,7 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
         int giftsCount = 0;
         final HashSet<Long> giftsIds = new HashSet<>();
         for (int i = 0; giftsCount < 3 && i < list.gifts.size(); ++i) {
-            final TL_stars.SavedStarGift gift = list.gifts.get(i);
+            final TLGen_SavedStarGift gift = list.gifts.get(i);
             final TLRPC.Document doc = gift.gift.getDocument();
             if (doc == null) continue;
             if (!giftsIds.add(doc.id)) continue; // same dedup as getLastEmojis(), so the hash follows what's shown
@@ -2102,7 +2103,7 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
         }
 
         public /* synthetic */ void opex_lambda$new$1(ButtonWithCounterView buttonWithCounterView, UItem uItem, View view, Integer num, Float f, Float f2) {
-            long j = ((TL_stars.SavedStarGift) uItem.object).gift.id;
+            long j = ((TLGen_SavedStarGift) uItem.object).gift.id;
             if (this.selectedGift == j) {
                 this.selectedGift = 0L;
                 j = 0;
@@ -2123,19 +2124,19 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
         }
 
         public /* synthetic */ void opex_lambda$new$0(StarsController.GiftsList giftsList, ArrayList<UItem> arrayList, UniversalAdapter universalAdapter) {
-            ArrayList<TL_stars.SavedStarGift> gifts = giftsList.gifts;
+            ArrayList<TLGen_SavedStarGift> gifts = giftsList.gifts;
             for (int i = 0, size = gifts.size(); i < size; i++) {
-                TL_stars.SavedStarGift gift = gifts.get(i);
+                TLGen_SavedStarGift gift = gifts.get(i);
                 if (gift.pinned_to_top) {
                     arrayList.add(PeerColorActivity.GiftCell.Factory.asGiftCell(gift).setChecked(this.selectedGift == gift.gift.id).setSpanCount(1));
                 }
             }
         }
 
-        public /* synthetic */ void opex_lambda$new$2(StarsController.GiftsList giftsList, TL_stars.SavedStarGift savedStarGift, Utilities.Callback0Return<BulletinFactory> callback0Return, View view) {
-            ArrayList<TL_stars.SavedStarGift> pinned = giftsList.getPinned();
+        public /* synthetic */ void opex_lambda$new$2(StarsController.GiftsList giftsList, TLGen_SavedStarGift savedStarGift, Utilities.Callback0Return<BulletinFactory> callback0Return, View view) {
+            ArrayList<TLGen_SavedStarGift> pinned = giftsList.getPinned();
             int index = -1;
-            TL_stars.SavedStarGift replacing = null;
+            TLGen_SavedStarGift replacing = null;
             for (int i = 0; i < pinned.size(); i++) {
                 if (pinned.get(i).gift.id == this.selectedGift) {
                     index = i;
@@ -2155,7 +2156,7 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
                 LocaleController.formatString(R.string.Gift2ReplacedPinSubtitle, StarGiftSheet.getGiftName(replacing.gift))).show();
         }
 
-        public UnpinSheet(Context context, long dialogId, TL_stars.SavedStarGift newPinned, Theme.ResourcesProvider resourcesProvider, Utilities.Callback0Return<BulletinFactory> whenDone) {
+        public UnpinSheet(Context context, long dialogId, TLGen_SavedStarGift newPinned, Theme.ResourcesProvider resourcesProvider, Utilities.Callback0Return<BulletinFactory> whenDone) {
             super(context, false, resourcesProvider);
             fixNavigationBar();
 
@@ -2229,10 +2230,10 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
             fillTabs(true);
             updateTabsShown(true);
 
-            final TL_stars.TL_starGiftCollection collection = collections.findById(collectionId);
+            final TLGen_StarGiftCollection collection = collections.findById(collectionId);
             if (collection != null) {
                 if (gifts.size() > 1) {
-                    final TL_stars.SavedStarGift firstGift = gifts.get(0);
+                    final TLGen_SavedStarGift firstGift = gifts.get(0);
                     final Bulletin bulletin = BulletinFactory.of(fragment)
                         .createSimpleMultiBulletin(
                             firstGift.gift.getDocument(),
@@ -2241,7 +2242,7 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
                     bulletin.hideAfterBottomSheet = false;
                     bulletin.show();
                 } else if (gifts.size() == 1) {
-                    final TL_stars.SavedStarGift gift = gifts.get(0);
+                    final TLGen_SavedStarGift gift = gifts.get(0);
                     final Bulletin bulletin = BulletinFactory.of(fragment)
                         .createSimpleMultiBulletin(
                             gift.gift.getDocument(),
@@ -2267,7 +2268,7 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
     }
 
 
-        public /* synthetic */ void opex_lambda$new$6(int i, TL_stars.TL_starGiftCollection tL_starGiftCollection) {
+        public /* synthetic */ void opex_lambda$new$6(int i, TLGen_StarGiftCollection tL_starGiftCollection) {
         if (i != -1) {
             this.collections.removeCollection(tL_starGiftCollection.collection_id);
             fillTabs(true);
@@ -2280,11 +2281,11 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
         }
     }
 
-    private void shareCollection(int account, String username, TL_stars.TL_starGiftCollection collection, Context context, Theme.ResourcesProvider resourcesProvider, BaseFragment fragment) {
+    private void shareCollection(int account, String username, TLGen_StarGiftCollection collection, Context context, Theme.ResourcesProvider resourcesProvider, BaseFragment fragment) {
         final String link = MessagesController.getInstance(account).linkPrefix + "/" + username + "/c/" + collection.collection_id;
         new ShareAlert(context, null, link, false, link, false, resourcesProvider) {
             @Override
-            protected void onSend(LongSparseArray<TLRPC.Dialog> dids, int count, TLRPC.TL_forumTopic topic, boolean showToast) {
+            protected void onSend(LongSparseArray<TLGen_Dialog> dids, int count, TLRPC.TL_forumTopic topic, boolean showToast) {
                 if (!showToast) return;
                 final BulletinFactory bulletinFactory = BulletinFactory.of(fragment);
                 if (bulletinFactory != null) {
@@ -2293,10 +2294,10 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
                         if (did == UserConfig.getInstance(currentAccount).clientUserId) {
                             bulletinFactory.createSimpleBulletin(R.raw.saved_messages, AndroidUtilities.replaceTags(LocaleController.formatString(R.string.GiftCollectionSharedToSavedMessages)), Bulletin.DURATION_PROLONG).hideAfterBottomSheet(false).show();
                         } else if (did < 0) {
-                            final TLRPC.Chat chat = MessagesController.getInstance(currentAccount).getChat(-did);
+                            final TLGen_Chat chat = MessagesController.getInstance(currentAccount).getChat(-did);
                             bulletinFactory.createSimpleBulletin(R.raw.forward, AndroidUtilities.replaceTags(LocaleController.formatString(R.string.GiftCollectionSharedTo, topic != null ? topic.title : chat.title)), Bulletin.DURATION_PROLONG).hideAfterBottomSheet(false).show();
                         } else {
-                            final TLRPC.User user = MessagesController.getInstance(currentAccount).getUser(did);
+                            final TLGen_User user = MessagesController.getInstance(currentAccount).getUser(did);
                             bulletinFactory.createSimpleBulletin(R.raw.forward, AndroidUtilities.replaceTags(LocaleController.formatString(R.string.GiftCollectionSharedTo, user.first_name)), Bulletin.DURATION_PROLONG).hideAfterBottomSheet(false).show();
                         }
                     } else {
@@ -2311,7 +2312,7 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
         }.show();
     }
 
-    public static void m(ProfileGiftsContainer container, int account, String username, TL_stars.TL_starGiftCollection collection, Context context, Theme.ResourcesProvider resourcesProvider, BaseFragment fragment) {
+    public static void m(ProfileGiftsContainer container, int account, String username, TLGen_StarGiftCollection collection, Context context, Theme.ResourcesProvider resourcesProvider, BaseFragment fragment) {
         container.shareCollection(account, username, collection, context, resourcesProvider, fragment);
     }
 
@@ -2325,7 +2326,7 @@ public static void c(org.telegram.ui.Gifts.ProfileGiftsContainer p0, int p1, org
 
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ Boolean opex_lambda$new$7(int i, BaseFragment baseFragment, Context context, Theme.ResourcesProvider resourcesProvider, Integer num, View view) {
-        TL_stars.TL_starGiftCollection tL_stars$TL_starGiftCollection;
+        TLGen_StarGiftCollection tL_stars$TL_starGiftCollection;
         int i2 = -1;
         if (num.intValue() == -1 || num.intValue() == -2 || num.intValue() == 0 || this.reorderingCollections) {
             return Boolean.FALSE;
@@ -2385,7 +2386,7 @@ public static void c(org.telegram.ui.Gifts.ProfileGiftsContainer p0, int p1, org
     }
 
 
-public static void j(org.telegram.ui.Gifts.ProfileGiftsContainer p0, org.telegram.tgnet.tl.TL_stars.TL_starGiftCollection p1) {
+public static void j(org.telegram.ui.Gifts.ProfileGiftsContainer p0, TLGen_StarGiftCollection p1) {
         p0.opex_lambda$new$4(p1);
     }
 
@@ -2393,7 +2394,7 @@ public static void j(org.telegram.ui.Gifts.ProfileGiftsContainer p0, org.telegra
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void opex_lambda$new$4(TL_stars.TL_starGiftCollection tL_stars$TL_starGiftCollection) {
+    public /* synthetic */ void opex_lambda$new$4(TLGen_StarGiftCollection tL_stars$TL_starGiftCollection) {
         openEnterNameAlert(tL_stars$TL_starGiftCollection.title, new k72(this, tL_stars$TL_starGiftCollection, (byte) 27));
     }
 
@@ -2406,16 +2407,16 @@ public static void j(org.telegram.ui.Gifts.ProfileGiftsContainer p0, org.telegra
         page.update(true);
         fillTabs(true);
         updateTabsShown(true);
-        TL_stars.TL_starGiftCollection findById = this.collections.findById(i);
+        TLGen_StarGiftCollection findById = this.collections.findById(i);
         if (findById != null) {
             if (arrayList.size() > 1) {
-                Bulletin createSimpleMultiBulletin = BulletinFactory.of(this.fragment).createSimpleMultiBulletin(((TL_stars.SavedStarGift) arrayList.get(0)).gift.getDocument(), AndroidUtilities.replaceTags(LocaleController.formatPluralStringComma("Gift2AddedToCollectionMany", arrayList.size(), new Object[]{findById.title})));
+                Bulletin createSimpleMultiBulletin = BulletinFactory.of(this.fragment).createSimpleMultiBulletin(((TLGen_SavedStarGift) arrayList.get(0)).gift.getDocument(), AndroidUtilities.replaceTags(LocaleController.formatPluralStringComma("Gift2AddedToCollectionMany", arrayList.size(), new Object[]{findById.title})));
                 createSimpleMultiBulletin.hideAfterBottomSheet = false;
                 createSimpleMultiBulletin.show();
                 return;
             }
             if (arrayList.size() == 1) {
-                TL_stars.SavedStarGift savedStarGift = (TL_stars.SavedStarGift) arrayList.get(0);
+                TLGen_SavedStarGift savedStarGift = (TLGen_SavedStarGift) arrayList.get(0);
                 Bulletin createSimpleMultiBulletin2 = BulletinFactory.of(this.fragment).createSimpleMultiBulletin(savedStarGift.gift.getDocument(), AndroidUtilities.replaceTags(LocaleController.formatString(R.string.Gift2AddedToCollection, new Object[]{StarGiftSheet.getGiftName(savedStarGift.gift), findById.title})));
                 createSimpleMultiBulletin2.hideAfterBottomSheet = false;
                 createSimpleMultiBulletin2.show();

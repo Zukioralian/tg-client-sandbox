@@ -11,7 +11,7 @@ import org.telegram.messenger.SavedMessagesController;
 import org.telegram.messenger.SharedConfig;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tlgen.*;
 import org.telegram.ui.Adapters.DialogsSearchAdapter.DialogSearchResult;
 import org.telegram.ui.Business.OpeningHoursActivity;
 import org.telegram.ui.Business.QuickRepliesController;
@@ -48,7 +48,7 @@ public final /* synthetic */ class oo3 implements Comparator {
         int opex_lambda$updatePinnedOrder$5;
         switch (this.a) {
             case 0:
-                opex_lambda$processChannelsUpdatesQueue$344 = MessagesController.opex_lambda$processChannelsUpdatesQueue$344((TLRPC.Updates) obj, (TLRPC.Updates) obj2);
+                opex_lambda$processChannelsUpdatesQueue$344 = MessagesController.opex_lambda$processChannelsUpdatesQueue$344((TLGen_Updates) obj, (TLGen_Updates) obj2);
                 return opex_lambda$processChannelsUpdatesQueue$344;
             case 1:
                 opex_lambda$processLoadedMessages$203 = MessagesController.opex_lambda$processLoadedMessages$203((MessageObject) obj, (MessageObject) obj2);
@@ -63,10 +63,10 @@ public final /* synthetic */ class oo3 implements Comparator {
                 opex_lambda$processLoadedDialogFilters$26 = MessagesController.opex_lambda$processLoadedDialogFilters$26((MessagesController.DialogFilter) obj, (MessagesController.DialogFilter) obj2);
                 return opex_lambda$processLoadedDialogFilters$26;
             case 5:
-                opex_lambda$processUpdatesQueue$346 = MessagesController.opex_lambda$processUpdatesQueue$346((TLRPC.Updates) obj, (TLRPC.Updates) obj2);
+                opex_lambda$processUpdatesQueue$346 = MessagesController.opex_lambda$processUpdatesQueue$346((TLGen_Updates) obj, (TLGen_Updates) obj2);
                 return opex_lambda$processUpdatesQueue$346;
             case 6:
-                opex_lambda$processUpdatesQueue$347 = MessagesController.opex_lambda$processUpdatesQueue$347((TLRPC.Updates) obj, (TLRPC.Updates) obj2);
+                opex_lambda$processUpdatesQueue$347 = MessagesController.opex_lambda$processUpdatesQueue$347((TLGen_Updates) obj, (TLGen_Updates) obj2);
                 return opex_lambda$processUpdatesQueue$347;
             case 7:
                 opex_lambda$loadDialogFilters$83 = MessagesStorage.opex_lambda$loadDialogFilters$83((MessagesController.DialogFilter) obj, (MessagesController.DialogFilter) obj2);
@@ -85,7 +85,7 @@ public final /* synthetic */ class oo3 implements Comparator {
             case 12:
                 return OAuthSheet.compareAccountLoginTime((Integer) obj, (Integer) obj2);
             case 13:
-                return OpeningHoursActivity.compareOpeningTimes((TL_account.TL_businessWeeklyOpen) obj, (TL_account.TL_businessWeeklyOpen) obj2);
+                return OpeningHoursActivity.compareOpeningTimes((TLGen_BusinessWeeklyOpen) obj, (TLGen_BusinessWeeklyOpen) obj2);
             case Maneuver.TYPE_ON_RAMP_SLIGHT_RIGHT /* 14 */:
                 MessageObject messageObject = (MessageObject) obj;
                 MessageObject messageObject2 = (MessageObject) obj2;

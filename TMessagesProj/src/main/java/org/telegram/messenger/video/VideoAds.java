@@ -280,19 +280,19 @@ public static VideoAds make(
     private ItemOptions currentMenu;
     private float currentMenuTranslationY;
 
-    public static void q(Context context, VideoAds owner, TLRPC.TL_sponsoredMessage ad, ItemOptions o) {
+    public static void q(Context context, VideoAds owner, TLGen_SponsoredMessage ad, ItemOptions o) {
         owner.reportSponsoredMessage(context, ad, o);
     }
 
-    private void reportSponsoredMessage(Context context, TLRPC.TL_sponsoredMessage ad, ItemOptions o) {
+    private void reportSponsoredMessage(Context context, TLGen_SponsoredMessage ad, ItemOptions o) {
         ReportBottomSheet.openSponsored(currentAccount, context, dialogId, ad, bulletinFactory, new DarkBlueThemeResourcesProvider(), this::showPremium, o::dismiss);
     }
 
-    public static void c(VideoAds owner, Bulletin thisBulletin, TLRPC.TL_sponsoredMessage ad) {
+    public static void c(VideoAds owner, Bulletin thisBulletin, TLGen_SponsoredMessage ad) {
         owner.allowBulletinHide(thisBulletin, ad);
     }
 
-    private void allowBulletinHide(Bulletin thisBulletin, TLRPC.TL_sponsoredMessage ad) {
+    private void allowBulletinHide(Bulletin thisBulletin, TLGen_SponsoredMessage ad) {
         if (bulletin != null && bulletin == thisBulletin) {
             bulletin.setDuration((ad.max_display_duration - ad.min_display_duration) * 1000);
             bulletin.setCanHide(true);
@@ -941,8 +941,8 @@ public static VideoAds make(
 
         public /* synthetic */ void opex_lambda$load$0(TLObject tLObject) {
         if (this.loading) {
-            if (tLObject instanceof TLRPC.TL_messages_sponsoredMessages) {
-                TLRPC.TL_messages_sponsoredMessages tL_messages_sponsoredMessages = (TLRPC.TL_messages_sponsoredMessages) tLObject;
+            if (tLObject instanceof TLGen_messages_SponsoredMessages_sponsoredMessages) {
+                TLGen_messages_SponsoredMessages_sponsoredMessages tL_messages_sponsoredMessages = (TLGen_messages_SponsoredMessages_sponsoredMessages) tLObject;
                 MessagesController.getInstance(this.currentAccount).putUsers(tL_messages_sponsoredMessages.users, false);
                 MessagesController.getInstance(this.currentAccount).putChats(tL_messages_sponsoredMessages.chats, false);
                 this.ads.addAll(tL_messages_sponsoredMessages.messages);
@@ -963,13 +963,13 @@ public static VideoAds make(
     }
 
 
-    public static /* synthetic */ boolean opex_lambda$show$8(TLRPC.TL_sponsoredMessage tL_sponsoredMessage, View view) {
+    public static /* synthetic */ boolean opex_lambda$show$8(TLGen_SponsoredMessage tL_sponsoredMessage, View view) {
         AndroidUtilities.addToClipboard(tL_sponsoredMessage.url);
         return true;
     }
 
 
-    public /* synthetic */ void opex_lambda$show$7(ItemOptions itemOptions, TLRPC.TL_sponsoredMessage tL_sponsoredMessage, Context context, View view) {
+    public /* synthetic */ void opex_lambda$show$7(ItemOptions itemOptions, TLGen_SponsoredMessage tL_sponsoredMessage, Context context, View view) {
         itemOptions.dismiss();
         logSponsoredClicked(tL_sponsoredMessage);
         Browser.openUrl(context, Uri.parse(tL_sponsoredMessage.url), true, false, false, null, null, false, MessagesController.getInstance(this.currentAccount).config.sponsoredLinksInappAllow.get(), false);

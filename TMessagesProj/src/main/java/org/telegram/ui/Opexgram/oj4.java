@@ -26,6 +26,7 @@ import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.TLRPC.TL_messageMediaEmpty;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.Cells.ChatMessageCell;
 import org.telegram.ui.Components.AnimatedFloat;
@@ -225,13 +226,13 @@ public final class oj4 extends FrameLayout implements Theme.Colorable, Notificat
         ((TLRPC.Message) tL_message).out = z;
         ((TLRPC.Message) tL_message).flags = z ? 259 : 257;
         ((TLRPC.Message) tL_message).message = str == null ? "" : str.toString();
-        TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
+        TLGen_Peer_peerUser tL_peerUser = new TLGen_Peer_peerUser();
         ((TLRPC.Message) tL_message).from_id = tL_peerUser;
         int i3 = this.a;
-        ((TLRPC.Peer) tL_peerUser).user_id = z ? UserConfig.getInstance(i3).getClientUserId() : 777000L;
-        TLRPC.TL_peerUser tL_peerUser2 = new TLRPC.TL_peerUser();
+        ((TLGen_Peer) tL_peerUser).user_id = z ? UserConfig.getInstance(i3).getClientUserId() : 777000L;
+        TLGen_Peer_peerUser tL_peerUser2 = new TLGen_Peer_peerUser();
         ((TLRPC.Message) tL_message).peer_id = tL_peerUser2;
-        ((TLRPC.Peer) tL_peerUser2).user_id = z ? 777000L : UserConfig.getInstance(i3).getClientUserId();
+        ((TLGen_Peer) tL_peerUser2).user_id = z ? 777000L : UserConfig.getInstance(i3).getClientUserId();
         if (document != null) {
             TLRPC.TL_messageMediaDocument tL_messageMediaDocument = new TLRPC.TL_messageMediaDocument();
             ((TLRPC.MessageMedia) tL_messageMediaDocument).flags |= 3;
@@ -279,7 +280,7 @@ public final class oj4 extends FrameLayout implements Theme.Colorable, Notificat
         }
         this.I = true;
         String a = "catsunicmass";
-        TLRPC.InputStickerSet tL_inputStickerSetShortName = new TLRPC.TL_inputStickerSetShortName();
+        TLGen_InputStickerSet tL_inputStickerSetShortName = new TLGen_InputStickerSet_inputStickerSetShortName();
         tL_inputStickerSetShortName.short_name = a;
         b(15, MediaDataController.getInstance(this.a).getStickerSet(tL_inputStickerSetShortName, null, false, new w00(this, 15, (byte) 4)));
     }

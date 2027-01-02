@@ -20,6 +20,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
 
 import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.Charts.data.ChartData;
@@ -71,13 +72,13 @@ public final /* synthetic */ class js5 implements Runnable {
                 SettingsActivity.r(str, tLObject, (TLRPC.TL_error) obj3, (SettingsActivity) obj4);
                 break;
             case 1:
-                SetupEmojiStatusSheet.opex_lambda$askPermission$10((TLObject) obj2, (boolean[]) obj4, (Utilities.Callback2) obj3, (TLRPC.UserFull) obj);
+                SetupEmojiStatusSheet.opex_lambda$askPermission$10((TLObject) obj2, (boolean[]) obj4, (Utilities.Callback2) obj3, (TLGen_UserFull) obj);
                 break;
             case 2:
-                ShareAlert.C0((ShareAlert) obj4, (AtomicReference) obj3, (NotificationCenter.NotificationCenterDelegate) obj2, (TLRPC.Dialog) obj);
+                ShareAlert.C0((ShareAlert) obj4, (AtomicReference) obj3, (NotificationCenter.NotificationCenterDelegate) obj2, (TLGen_Dialog) obj);
                 break;
             case 3:
-                ((StarGiftSheet) obj4).opex_lambda$addAttributeRow$47((boolean[]) obj3, (TL_stars.StarGiftAttribute) obj2, (ButtonSpan.TextViewButtons[]) obj);
+                ((StarGiftSheet) obj4).opex_lambda$addAttributeRow$47((boolean[]) obj3, (TLGen_StarGiftAttribute) obj2, (ButtonSpan.TextViewButtons[]) obj);
                 break;
             case 4:
                 ((StarGiftSheet) obj4).opex_lambda$refreshWalletCollectibleGift$167((TLObject) obj2, (TL_wallet.nftItem) obj3, (String) obj);
@@ -89,7 +90,7 @@ public final /* synthetic */ class js5 implements Runnable {
                 ((StarGiftSheet) obj4).opex_lambda$openCrafting$4((MessageObject) obj3, (ArrayList) obj2, (TL_stars.StarGift) obj);
                 break;
             case 7:
-                ((StarGiftSheet) obj4).opex_lambda$doUpgrade$141((TLRPC.TL_error) obj3, (TLObject) obj2, (TL_stars.InputSavedStarGift) obj);
+                ((StarGiftSheet) obj4).opex_lambda$doUpgrade$141((TLRPC.TL_error) obj3, (TLObject) obj2, (TLGen_InputSavedStarGift) obj);
                 break;
             case 8:
                 ((StarGiftSheet) obj4).opex_lambda$openTONTransferPassword$197((Runnable) obj3, (Browser.Progress) obj2, (TwoStepVerificationActivity) obj);
@@ -115,7 +116,7 @@ public final /* synthetic */ class js5 implements Runnable {
                 break;
             case 15:
                 TLObject tLObject2 = (TLObject) obj2;
-                StickersAlert.E0(tLObject2, (TLRPC.TL_error) obj3, (TLRPC.TL_messages_getAttachedStickers) obj, (StickersAlert) obj4);
+                StickersAlert.E0(tLObject2, (TLRPC.TL_error) obj3, (TLMethod_messages_getAttachedStickers) obj, (StickersAlert) obj4);
                 break;
             case PeerConnectionFactory.Options.ADAPTER_TYPE_LOOPBACK /* 16 */:
                 TLObject tLObject3 = (TLObject) obj2;
@@ -161,7 +162,7 @@ public final /* synthetic */ class js5 implements Runnable {
                 UserNameResolver.b((String) obj, (UserNameResolver) obj4, (TLObject) obj2, (TLRPC.TL_error) obj3);
                 break;
             default:
-                VideoAds.q((Context) obj3, (VideoAds) obj4, (TLRPC.TL_sponsoredMessage) obj2, (ItemOptions) obj);
+                VideoAds.q((Context) obj3, (VideoAds) obj4, (TLGen_SponsoredMessage) obj2, (ItemOptions) obj);
                 break;
         }
     }

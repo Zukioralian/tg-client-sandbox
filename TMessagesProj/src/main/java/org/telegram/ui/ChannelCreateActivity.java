@@ -108,6 +108,7 @@ import org.telegram.ui.Opexgram.v20;
 import org.telegram.ui.Opexgram.wb0;
 import org.telegram.ui.Opexgram.zc0;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.ActionBarMenuItem;
 import org.telegram.ui.ChannelCreateActivity;
 import org.telegram.ui.PhotoViewer;
@@ -157,7 +158,7 @@ public class ChannelCreateActivity extends BaseFragment implements NotificationC
     private boolean lastNameAvailable;
     private boolean isPrivate;
     private boolean loadingInvite;
-    private TLRPC.TL_chatInviteExported invite;
+    private TLGen_ExportedChatInvite_chatInviteExported invite;
 
     private boolean loadingAdminedChannels;
     private TextInfoPrivacyCell adminedInfoCell;
@@ -168,8 +169,8 @@ public class ChannelCreateActivity extends BaseFragment implements NotificationC
     private long chatId;
     private boolean canCreatePublic = true;
     private Boolean forcePublic;
-    private TLRPC.InputFile inputPhoto;
-    private TLRPC.InputFile inputVideo;
+    private TLGen_InputFile inputPhoto;
+    private TLGen_InputFile inputVideo;
     private TLRPC.VideoSize inputEmojiMarkup;
     private String inputVideoPath;
     private double videoTimestamp;
@@ -191,9 +192,9 @@ public class ChannelCreateActivity extends BaseFragment implements NotificationC
             avatarDrawable = new AvatarDrawable();
             imageUpdater = new ImageUpdater(true, ImageUpdater.FOR_TYPE_CHANNEL, true);
 
-            TLRPC.TL_channels_checkUsername req = new TLRPC.TL_channels_checkUsername();
+            TLMethod_channels_checkUsername req = new TLMethod_channels_checkUsername();
             req.username = "1";
-            req.channel = new TLRPC.TL_inputChannelEmpty();
+            req.channel = new TLGen_InputChannel_inputChannelEmpty();
             ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> canCreatePublic = error == null || !error.text.equals("CHANNELS_ADMIN_PUBLIC_TOO_MUCH")));
         } else {
             if (currentStep == 1) {
@@ -774,7 +775,7 @@ public class ChannelCreateActivity extends BaseFragment implements NotificationC
             linearLayout.setOrientation(LinearLayout.VERTICAL);
             scrollView.addView(linearLayout, new ScrollView.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
-            TLRPC.Chat chat = getMessagesController().getChat(chatId);
+            TLGen_Chat chat = getMessagesController().getChat(chatId);
             isGroup = chat != null && (!ChatObject.isChannel(chat) || ChatObject.isMegagroup(chat));
             actionBar.setTitle(isGroup ? LocaleController.getString(R.string.GroupSettingsTitle) : LocaleController.getString(R.string.ChannelSettingsTitle));
             fragmentView.setTag(Theme.key_windowBackgroundGray);
@@ -981,7 +982,7 @@ public class ChannelCreateActivity extends BaseFragment implements NotificationC
         if (loadingInvite || invite != null) {
             return;
         }
-        TLRPC.ChatFull chatFull = getMessagesController().getChatFull(chatId);
+        TLGen_ChatFull chatFull = getMessagesController().getChatFull(chatId);
         if (chatFull != null) {
             invite = chatFull.exported_invite;
         }
@@ -989,15 +990,15 @@ public class ChannelCreateActivity extends BaseFragment implements NotificationC
             return;
         }
         loadingInvite = true;
-        TLRPC.TL_messages_getExportedChatInvites req = new TLRPC.TL_messages_getExportedChatInvites();
+        TLMethod_messages_getExportedChatInvites req = new TLMethod_messages_getExportedChatInvites();
         req.peer = getMessagesController().getInputPeer(-chatId);
         req.admin_id = getMessagesController().getInputUser(getUserConfig().getCurrentUser());
         req.limit = 1;
 
         ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
             if (error == null) {
-                TLRPC.TL_messages_exportedChatInvites invites = (TLRPC.TL_messages_exportedChatInvites) response;
-                invite = (TLRPC.TL_chatInviteExported) invites.invites.get(0);
+                TLGen_messages_ExportedChatInvites invites = (TLGen_messages_ExportedChatInvites) response;
+                invite = (TLGen_ExportedChatInvite_chatInviteExported) invites.invites.get(0);
             }
             loadingInvite = false;
             permanentLinkView.setLink(invite != null ? invite.link : null);
@@ -1070,7 +1071,7 @@ public class ChannelCreateActivity extends BaseFragment implements NotificationC
     }
 
     @Override
-    public void didUploadPhoto(final TLRPC.InputFile photo, final TLRPC.InputFile video, double videoStartTimestamp, String videoPath, final TLRPC.PhotoSize bigSize, final TLRPC.PhotoSize smallSize, boolean isVideo, TLRPC.VideoSize emojiMarkup) {
+    public void didUploadPhoto(final TLGen_InputFile photo, final TLGen_InputFile video, double videoStartTimestamp, String videoPath, final TLRPC.PhotoSize bigSize, final TLRPC.PhotoSize smallSize, boolean isVideo, TLRPC.VideoSize emojiMarkup) {
         AndroidUtilities.runOnUIThread(() -> {
             if (photo != null || video != null) {
                 inputPhoto = photo;
@@ -1254,16 +1255,16 @@ public class ChannelCreateActivity extends BaseFragment implements NotificationC
         }
     }
 
-    public static void l(ChannelCreateActivity owner, TLRPC.Chat channel, AlertDialog dialog, int which) {
+    public static void l(ChannelCreateActivity owner, TLGen_Chat channel, AlertDialog dialog, int which) {
         owner.revokePublicLink(channel);
     }
 
-    private void revokePublicLink(TLRPC.Chat channel) {
-        TLRPC.TL_channels_updateUsername req1 = new TLRPC.TL_channels_updateUsername();
+    private void revokePublicLink(TLGen_Chat channel) {
+        TLMethod_channels_updateUsername req1 = new TLMethod_channels_updateUsername();
         req1.channel = MessagesController.getInputChannel(channel);
         req1.username = "";
         ConnectionsManager.getInstance(currentAccount).sendRequest(req1, (response1, error1) -> {
-            if (response1 instanceof TLRPC.TL_boolTrue) {
+            if (TLGen_Bool.boolTrue.is(response1)) {
                 AndroidUtilities.runOnUIThread(new wc0(this, (byte) 3));
             }
         }, ConnectionsManager.RequestFlagInvokeAfter);
@@ -1275,7 +1276,7 @@ public class ChannelCreateActivity extends BaseFragment implements NotificationC
         }
         loadingAdminedChannels = true;
         updatePrivatePublic();
-        TLRPC.TL_channels_getAdminedPublicChannels req = new TLRPC.TL_channels_getAdminedPublicChannels();
+        TLMethod_channels_getAdminedPublicChannels req = new TLMethod_channels_getAdminedPublicChannels();
         ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
             loadingAdminedChannels = false;
             if (response != null) {
@@ -1286,12 +1287,12 @@ public class ChannelCreateActivity extends BaseFragment implements NotificationC
                     linearLayout.removeView(adminedChannelCells.get(a));
                 }
                 adminedChannelCells.clear();
-                TLRPC.TL_messages_chats res = (TLRPC.TL_messages_chats) response;
+                TLGen_messages_Chats_chats res = (TLGen_messages_Chats_chats) response;
 
                 for (int a = 0; a < res.chats.size(); a++) {
                     AdminedChannelCell adminedChannelCell = new AdminedChannelCell(getParentActivity(), view -> {
                         AdminedChannelCell cell = (AdminedChannelCell) view.getParent();
-                        final TLRPC.Chat channel = cell.getCurrentChannel();
+                        final TLGen_Chat channel = cell.getCurrentChannel();
                         AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
                         builder.setTitle(LocaleController.getString(R.string.AppName));
                         if (channel.megagroup) {
@@ -1368,13 +1369,13 @@ public class ChannelCreateActivity extends BaseFragment implements NotificationC
         ThemeBind.textColor(checkTextView, Theme.key_windowBackgroundWhiteGrayText8);
         lastCheckName = name;
         checkRunnable = () -> {
-            TLRPC.TL_channels_checkUsername req = new TLRPC.TL_channels_checkUsername();
+            TLMethod_channels_checkUsername req = new TLMethod_channels_checkUsername();
             req.username = name;
             req.channel = MessagesController.getInstance(currentAccount).getInputChannel(chatId);
             checkReqId = ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
                 checkReqId = 0;
                 if (lastCheckName != null && lastCheckName.equals(name)) {
-                    if (error == null && response instanceof TLRPC.TL_boolTrue) {
+                    if (error == null && TLGen_Bool.boolTrue.is(response)) {
                         checkTextView.setText(LocaleController.formatString("LinkAvailable", R.string.LinkAvailable, name));
                         checkTextView.setTag(Theme.key_windowBackgroundWhiteGreenText);
                         ThemeBind.textColor(checkTextView, Theme.key_windowBackgroundWhiteGreenText);
@@ -1544,17 +1545,17 @@ public class ChannelCreateActivity extends BaseFragment implements NotificationC
 
         public /* synthetic */ void opex_lambda$generateLink$13(TLRPC.TL_error tL_error, TLObject tLObject) {
         if (tL_error == null) {
-            this.invite = (TLRPC.TL_chatInviteExported) ((TLRPC.TL_messages_exportedChatInvites) tLObject).invites.get(0);
+            this.invite = (TLGen_ExportedChatInvite_chatInviteExported) ((TLGen_messages_ExportedChatInvites) tLObject).invites.get(0);
         }
         this.loadingInvite = false;
         LinkActionView linkActionView = this.permanentLinkView;
-        TLRPC.TL_chatInviteExported tL_chatInviteExported = this.invite;
+        TLGen_ExportedChatInvite_chatInviteExported tL_chatInviteExported = this.invite;
         linkActionView.setLink(tL_chatInviteExported != null ? tL_chatInviteExported.link : null);
     }
 
 
         public /* synthetic */ void opex_lambda$checkUserName$24(String str) {
-        TLRPC.TL_channels_checkUsername tL_channels_checkUsername = new TLRPC.TL_channels_checkUsername();
+        TLMethod_channels_checkUsername tL_channels_checkUsername = new TLMethod_channels_checkUsername();
         tL_channels_checkUsername.username = str;
         tL_channels_checkUsername.channel = MessagesController.getInstance(this.currentAccount).getInputChannel(this.chatId);
         this.checkReqId = ConnectionsManager.getInstance(this.currentAccount).sendRequest(tL_channels_checkUsername, new j20(this, str, tL_channels_checkUsername, (byte) 6), 2);
@@ -1571,10 +1572,10 @@ public class ChannelCreateActivity extends BaseFragment implements NotificationC
             this.linearLayout.removeView(this.adminedChannelCells.get(i));
         }
         this.adminedChannelCells.clear();
-        TLRPC.TL_messages_chats tL_messages_chats = (TLRPC.TL_messages_chats) tLObject;
+        TLGen_messages_Chats_chats tL_messages_chats = (TLGen_messages_Chats_chats) tLObject;
         for (int i2 = 0; i2 < tL_messages_chats.chats.size(); i2++) {
             AdminedChannelCell adminedChannelCell = new AdminedChannelCell(getParentActivity(), new ad0(this, b), false, 0);
-            TLRPC.Chat chat = tL_messages_chats.chats.get(i2);
+            TLGen_Chat chat = tL_messages_chats.chats.get(i2);
             boolean z = true;
             if (i2 != tL_messages_chats.chats.size() - 1) {
                 z = false;
@@ -1592,14 +1593,14 @@ public class ChannelCreateActivity extends BaseFragment implements NotificationC
     }
 
 
-        public /* synthetic */ void opex_lambda$checkUserName$22(String str, TLRPC.TL_error tL_error, TLObject tLObject, TLRPC.TL_channels_checkUsername tL_channels_checkUsername) {
+        public /* synthetic */ void opex_lambda$checkUserName$22(String str, TLRPC.TL_error tL_error, TLObject tLObject, TLMethod_channels_checkUsername tL_channels_checkUsername) {
         this.checkReqId = 0;
         String str2 = this.lastCheckName;
         if (str2 == null || !str2.equals(str)) {
             return;
         }
         if (tL_error == null) {
-            if (tLObject instanceof TLRPC.TL_boolTrue) {
+            if (TLGen_Bool.boolTrue.is(tLObject)) {
                 this.checkTextView.setText(LocaleController.formatString("LinkAvailable", R.string.LinkAvailable, str));
                 TextView textView = this.checkTextView;
                 int i = Theme.key_windowBackgroundWhiteGreenText;
@@ -1648,7 +1649,7 @@ public class ChannelCreateActivity extends BaseFragment implements NotificationC
     }
 
 
-    public /* synthetic */ void opex_lambda$checkUserName$23(String str, TLRPC.TL_channels_checkUsername tL_channels_checkUsername, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$checkUserName$23(String str, TLMethod_channels_checkUsername tL_channels_checkUsername, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new o20((BaseFragment) this, str, tL_error, tLObject, (TLObject) tL_channels_checkUsername, (byte) 7));
     }
 
@@ -1681,7 +1682,7 @@ public class ChannelCreateActivity extends BaseFragment implements NotificationC
 
 
     public /* synthetic */ void opex_lambda$loadAdminedChannels$19(View view) {
-        TLRPC.Chat currentChannel = ((AdminedChannelCell) view.getParent()).getCurrentChannel();
+        TLGen_Chat currentChannel = ((AdminedChannelCell) view.getParent()).getCurrentChannel();
         AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
         builder.setTitle(LocaleController.getString(R.string.AppName));
         if (currentChannel.megagroup) {

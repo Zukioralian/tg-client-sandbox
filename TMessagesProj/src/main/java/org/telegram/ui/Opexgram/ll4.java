@@ -13,7 +13,7 @@ import android.widget.TextView;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.LocaleController;
 import org.telegram.messenger.R;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.Components.LayoutHelper;
 
@@ -84,7 +84,7 @@ public final class ll4 extends LinearLayout implements Theme.Colorable {
             if (il4.c(str)) {
                 j = il4.b(str);
             } else {
-                TLRPC.TL_availableReaction a = il4.a(this.a, str);
+                TLGen_AvailableReaction a = il4.a(this.a, str);
                 if (a != null && a.activate_animation != null) {
                     j = a.activate_animation.id;
                 }

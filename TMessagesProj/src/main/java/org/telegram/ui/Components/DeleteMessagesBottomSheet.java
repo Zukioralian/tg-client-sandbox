@@ -33,6 +33,7 @@ import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
@@ -1346,10 +1347,10 @@ public static void M0(org.telegram.ui.Components.DeleteMessagesBottomSheet p0, j
         }
     }
 
-        public /* synthetic */ void opex_lambda$updateParticipantMessageCounts$6(TLObject tLObject, TLRPC.InputPeer inputPeer, int i, int[] iArr) {
+        public /* synthetic */ void opex_lambda$updateParticipantMessageCounts$6(TLObject tLObject, TLGen_InputPeer inputPeer, int i, int[] iArr) {
         byte b = 1;
-        if (tLObject instanceof TLRPC.TL_messages_channelMessages) {
-            this.participantMessageCounts[i] = ((TLRPC.TL_messages_channelMessages) tLObject).count - ((int) this.messages.stream().filter(new tf0(inputPeer, b)).count());
+        if (tLObject instanceof TLGen_messages_Messages_channelMessages) {
+            this.participantMessageCounts[i] = ((TLGen_messages_Messages_channelMessages) tLObject).count - ((int) this.messages.stream().filter(new tf0(inputPeer, b)).count());
         }
         int i2 = iArr[0] - 1;
         iArr[0] = i2;
@@ -1400,15 +1401,15 @@ public static void I0(org.telegram.ui.Components.DeleteMessagesBottomSheet p0, i
     }
 
 
-public static void p0(org.telegram.tgnet.TLRPC.Bool p0, org.telegram.tgnet.TLRPC.TL_error p1) {
+public static void p0(TLEnumObject<TLGen_Bool> p0, org.telegram.tgnet.TLRPC.TL_error p1) {
         org.telegram.ui.Components.DeleteMessagesBottomSheet.opex_lambda$performDelete$14(p0, p1);
     }
 
 
-    public static /* synthetic */ void opex_lambda$performDelete$14(TLRPC.Bool bool, TLRPC.TL_error tL_error) {
+    public static /* synthetic */ void opex_lambda$performDelete$14(TLEnumObject<TLGen_Bool> bool, TLRPC.TL_error tL_error) {
     }
 
-    public static boolean z0(TLRPC.InputPeer peer, org.telegram.messenger.MessageObject message) {
+    public static boolean z0(TLGen_InputPeer peer, org.telegram.messenger.MessageObject message) {
         return org.telegram.messenger.MessageObject.peersEqual(peer, message.messageOwner.from_id);
     }
 
@@ -1422,6 +1423,6 @@ public static void p0(org.telegram.tgnet.TLRPC.Bool p0, org.telegram.tgnet.TLRPC
 
     /* JADX INFO: Access modifiers changed from: private */
     public static /* synthetic */ boolean opex_lambda$performDelete$20(TLObject tLObject, MessageObject messageObject) {
-        return tLObject instanceof TLRPC.User ? messageObject.messageOwner.from_id.user_id == ((TLRPC.User) tLObject).id : (tLObject instanceof TLRPC.Chat) && messageObject.messageOwner.from_id.user_id == ((TLRPC.Chat) tLObject).id;
+        return tLObject instanceof TLGen_User ? messageObject.messageOwner.from_id.user_id == ((TLGen_User) tLObject).id : (tLObject instanceof TLGen_Chat) && messageObject.messageOwner.from_id.user_id == ((TLGen_Chat) tLObject).id;
     }
 }

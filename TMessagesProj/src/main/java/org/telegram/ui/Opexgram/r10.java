@@ -11,7 +11,7 @@ import org.telegram.messenger.ChatObject.Call.OnParticipantsLoad;
 import org.telegram.messenger.Utilities;
 import org.telegram.messenger.voip.VoIPService;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.Components.CreateRtmpStreamBottomSheet;
@@ -100,7 +100,7 @@ public final /* synthetic */ class r10 implements TwoStepVerificationActivity.Tw
         h94Var.b(str, str2);
     }
 
-    public final void didEnterPassword(TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP) {
+    public final void didEnterPassword(TLGen_InputCheckPasswordSRP inputCheckPasswordSRP) {
         BotStarsActivity.B((BotStarsActivity) this.c, this.b, (TwoStepVerificationActivity) this.d, inputCheckPasswordSRP);
     }
 
@@ -127,13 +127,13 @@ public final /* synthetic */ class r10 implements TwoStepVerificationActivity.Tw
             case 2:
             case 3:
             default:
-                StarGiftSheet.q3((StarGiftSheet) obj2, (TL_stars.InputSavedStarGift) obj, this.b, alertDialog, i);
+                StarGiftSheet.q3((StarGiftSheet) obj2, (TLGen_InputSavedStarGift) obj, this.b, alertDialog, i);
                 break;
             case 4:
                 GramEarningsWithdraw.p((BaseFragment) obj2, this.b, (Utilities.Callback2) obj, alertDialog, i);
                 break;
             case 5:
-                GroupCallActivity.w1((GroupCallActivity) obj2, (TLRPC.User) obj, this.b, alertDialog, i);
+                GroupCallActivity.w1((GroupCallActivity) obj2, (TLGen_User) obj, this.b, alertDialog, i);
                 break;
         }
     }

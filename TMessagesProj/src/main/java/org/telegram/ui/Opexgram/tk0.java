@@ -16,6 +16,7 @@ import org.telegram.messenger.R;
 import org.telegram.tgnet.ResultCallback;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.Theme;
@@ -51,7 +52,7 @@ public final /* synthetic */ class tk0 implements Runnable {
     public final void run() {
         switch (this.a) {
             case 0:
-                ChatAttachAlert.J((ChatAttachAlert) this.b, (TLRPC.TL_attachMenuBot) this.c);
+                ChatAttachAlert.J((ChatAttachAlert) this.b, (TLGen_AttachMenuBot_attachMenuBot) this.c);
                 break;
             case 1:
                 ChatAttachAlertAudioLayout.i((ChatAttachAlertAudioLayout) this.b, (ArrayList) this.c);
@@ -75,7 +76,7 @@ public final /* synthetic */ class tk0 implements Runnable {
                 ChatAttachAlertDocumentLayout.SearchAdapter.e((ChatAttachAlertDocumentLayout.SearchAdapter) this.b, (ArrayList) this.c);
                 break;
             case 8:
-                ChatAttachAlertGramLayout.A((ChatAttachAlertGramLayout) this.b, (TLRPC.User) this.c);
+                ChatAttachAlertGramLayout.A((ChatAttachAlertGramLayout) this.b, (TLGen_User) this.c);
                 break;
             case 9:
                 ChatAttachAlertGramLayout.h((ChatAttachAlertGramLayout) this.b, (Theme.ResourcesProvider) this.c);
@@ -96,7 +97,7 @@ public final /* synthetic */ class tk0 implements Runnable {
                 ChatCustomReactionsEditActivity.i((ChatCustomReactionsEditActivity) this.b, (TLRPC.TL_error) this.c);
                 break;
             case Maneuver.TYPE_ON_RAMP_NORMAL_LEFT /* 15 */:
-                ChatEditActivity.G((ChatEditActivity) this.b, (TLRPC.Chat) this.c);
+                ChatEditActivity.G((ChatEditActivity) this.b, (TLGen_Chat) this.c);
                 break;
             case 16:
                 ChatEditTypeActivity.o((ChatEditTypeActivity) this.b, (TLRPC.TL_error) this.c);
@@ -184,10 +185,10 @@ public final /* synthetic */ class tk0 implements Runnable {
                 ChatThemeController.g((ChatThemeController) this.b, (ResultCallback) this.c);
                 break;
             case Maneuver.TYPE_MERGE_RIGHT /* 28 */:
-                ChatThemeController.l((ChatThemeController) this.b, (TLRPC.ChatFull) this.c);
+                ChatThemeController.l((ChatThemeController) this.b, (TLGen_ChatFull) this.c);
                 break;
             default:
-                ChatUsersActivity.B((ChatUsersActivity) this.b, (TLRPC.Updates) this.c);
+                ChatUsersActivity.B((ChatUsersActivity) this.b, (TLGen_Updates) this.c);
                 break;
         }
     }

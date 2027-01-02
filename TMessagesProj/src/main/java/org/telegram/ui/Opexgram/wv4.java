@@ -20,8 +20,8 @@ import org.telegram.messenger.broadcast.RtmpStreamPlayer;
 import org.telegram.messenger.ringtone.RingtoneUploader;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ChatActivity;
 import org.telegram.ui.Components.ChatAvatarContainer;
@@ -87,10 +87,10 @@ public final /* synthetic */ class wv4 implements Runnable {
                 ((ProfileGiftsContainer) obj3).onGiftSettingsUpdated((TLRPC.TL_error) obj2, (BaseFragment) obj);
                 break;
             case 8:
-                ((ProfileGiftsContainer.Page) obj3).toggleGiftSaved((TL_stars.SavedStarGift) obj2, (GiftSheet.GiftCell) obj);
+                ((ProfileGiftsContainer.Page) obj3).toggleGiftSaved((TLGen_SavedStarGift) obj2, (GiftSheet.GiftCell) obj);
                 break;
             case 9:
-                ((ProfileGiftsContainer.Page) obj3).removeGiftFromCollection((TL_stars.SavedStarGift) obj2, (ItemOptions) obj);
+                ((ProfileGiftsContainer.Page) obj3).removeGiftFromCollection((TLGen_SavedStarGift) obj2, (ItemOptions) obj);
                 break;
             case 10:
                 n35 n35Var = (n35) obj3;
@@ -199,7 +199,7 @@ public final /* synthetic */ class wv4 implements Runnable {
                 ((RtmpStreamActivity) obj3).onGroupCallInviteExported((TLObject) obj2, (String) obj);
                 break;
             case 27:
-                ((RtmpStreamActivity) obj3).onChatInviteExported((TLObject) obj2, (TLRPC.ChatFull) obj);
+                ((RtmpStreamActivity) obj3).onChatInviteExported((TLObject) obj2, (TLGen_ChatFull) obj);
                 break;
             case 28:
                 ((RtmpStreamPlayer) obj3).applyVideoOutput((RtmpStreamPlayer.VideoOutput) obj2, (Runnable) obj);

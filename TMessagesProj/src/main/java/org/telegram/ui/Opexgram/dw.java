@@ -27,7 +27,7 @@ import org.telegram.messenger.browser.Browser;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.BottomSheet;
@@ -85,13 +85,13 @@ public final /* synthetic */ class dw implements Runnable {
         Object obj6 = this.b;
         switch (b) {
             case 0:
-                BillingController.i((BillingController) obj6, (Activity) obj5, (AccountInstance) obj4, (TLRPC.InputStorePaymentPurpose) obj3, (List) obj2, (iw) obj);
+                BillingController.i((BillingController) obj6, (Activity) obj5, (AccountInstance) obj4, (TLGen_InputStorePaymentPurpose) obj3, (List) obj2, (iw) obj);
                 break;
             case 1:
                 String str = (String) obj3;
                 TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
                 String str2 = (String) obj;
-                BotWebViewContainer.b(str, str2, (TLObject) obj5, tL_error, (TLRPC.TL_messages_requestUrlAuth) obj4, (BotWebViewContainer) obj6);
+                BotWebViewContainer.b(str, str2, (TLObject) obj5, tL_error, (TLMethod_messages_requestUrlAuth) obj4, (BotWebViewContainer) obj6);
                 break;
             case 2:
                 BotWebViewContainer container = (BotWebViewContainer) obj6;
@@ -125,7 +125,7 @@ public final /* synthetic */ class dw implements Runnable {
                 break;
             case 8:
                 GramWallet.SecretPhrase secretPhrase = (GramWallet.SecretPhrase) obj2;
-                TL_wallet.sendTransfer sendtransfer = (TL_wallet.sendTransfer) obj;
+                TLMethod_wallet_sendTransfer sendtransfer = (TLMethod_wallet_sendTransfer) obj;
                 GramWalletTonConnect.t0((String) obj5, (Utilities.Callback) obj4, sendtransfer, secretPhrase, (GramWalletTonConnect.Pending) obj3, (GramWalletTonConnect) obj6);
                 break;
             case 9:
@@ -144,7 +144,7 @@ public final /* synthetic */ class dw implements Runnable {
                 MessagesController.Y1((MessagesController) obj6, (AlertDialog) obj5, (Browser.Progress) obj4, (TLObject) obj3, (BaseFragment) obj2, (Bundle) obj);
                 break;
             case 14:
-                MessagesController.g4((MessagesController) obj6, (TLRPC.WallPaper) obj5, (TLRPC.TL_wallPaperSettings) obj4, (Theme.OverrideWallpaperInfo) obj3, (File) obj2, (String) obj);
+                MessagesController.g4((MessagesController) obj6, (TLGen_WallPaper) obj5, (TLGen_WallPaperSettings_wallPaperSettings) obj4, (Theme.OverrideWallpaperInfo) obj3, (File) obj2, (String) obj);
                 break;
             case 15:
                 ((NewsLinks) obj6).opex_lambda$showDateMenu$20((ItemOptions) obj5, (MessageObject) obj4, (String) obj3, (TLRPC.TL_messageEntityFormattedDate) obj2, (ScrimOptions) obj);
@@ -176,10 +176,10 @@ public final /* synthetic */ class dw implements Runnable {
                 SavedMessagesController.f((SavedMessagesController) obj6, (ArrayList) obj5, (ArrayList) obj4, (ArrayList) obj3, (ArrayList) obj2, (m33) obj);
                 break;
             case 22:
-                SecretChatHelper.p((SecretChatHelper) obj6, (Context) obj5, (AlertDialog) obj4, (TLObject) obj3, (byte[]) obj2, (TLRPC.User) obj);
+                SecretChatHelper.p((SecretChatHelper) obj6, (Context) obj5, (AlertDialog) obj4, (TLObject) obj3, (byte[]) obj2, (TLGen_User) obj);
                 break;
             case 23:
-                ((SelectChatUserSheet) obj6).opex_lambda$initTransfer$12((TLRPC.TL_error) obj5, (TLRPC.InputCheckPasswordSRP) obj4, (TLRPC.User) obj3, (TwoStepVerificationActivity) obj2, (TLRPC.TL_channels_editCreator) obj);
+                ((SelectChatUserSheet) obj6).opex_lambda$initTransfer$12((TLRPC.TL_error) obj5, (TLGen_InputCheckPasswordSRP) obj4, (TLGen_User) obj3, (TwoStepVerificationActivity) obj2, (TLMethod_channels_editCreator_layer222) obj);
                 break;
             case 24:
                 SendMessagesHelper.w0((SendMessagesHelper) obj6, (String) obj5, (String) obj4, (String) obj3, (ArrayList) obj2, (MessagesStorage.StringCallback) obj);
@@ -195,7 +195,7 @@ public final /* synthetic */ class dw implements Runnable {
                 break;
             case 28:
                 CharSequence charSequence = (CharSequence) obj4;
-                TLRPC.TL_inputInvoiceStarGiftDropOriginalDetails tL_inputInvoiceStarGiftDropOriginalDetails = (TLRPC.TL_inputInvoiceStarGiftDropOriginalDetails) obj2;
+                TLGen_InputInvoice_inputInvoiceStarGiftDropOriginalDetails tL_inputInvoiceStarGiftDropOriginalDetails = (TLGen_InputInvoice_inputInvoiceStarGiftDropOriginalDetails) obj2;
                 TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj;
                 StarGiftSheet.E0(charSequence, (TLObject) obj5, tL_error2, tL_inputInvoiceStarGiftDropOriginalDetails, (TL_stars.TL_starGiftUnique) obj3, (StarGiftSheet) obj6);
                 break;

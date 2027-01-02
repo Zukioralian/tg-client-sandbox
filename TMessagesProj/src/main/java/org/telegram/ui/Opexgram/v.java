@@ -26,8 +26,7 @@ import org.telegram.tgnet.RequestDelegateTimestamp;
 import org.telegram.tgnet.RequestTimeDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tgnet.tl.TL_aicompose;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ArticleViewer;
 import org.telegram.ui.AutoDeleteMessagesActivity;
@@ -86,7 +85,7 @@ public final /* synthetic */ class v implements AlertDialog.OnButtonClickListene
         ((BroadcastListenerSession) this.b).opex_lambda$schedule$3((v20) this.c);
     }
 
-    public final void didEnterPassword(TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP) {
+    public final void didEnterPassword(TLGen_InputCheckPasswordSRP inputCheckPasswordSRP) {
         BotStarsActivity.o(inputCheckPasswordSRP, (BotStarsActivity) this.b, (TwoStepVerificationActivity) this.c);
     }
 
@@ -135,10 +134,10 @@ public final /* synthetic */ class v implements AlertDialog.OnButtonClickListene
         Object obj2 = this.b;
         switch (b) {
             case 0:
-                AIEditorAlert.A0((AIEditorAlert) obj2, (TL_aicompose.TL_aiComposeTone) obj, alertDialog, i);
+                AIEditorAlert.A0((AIEditorAlert) obj2, (TLGen_AiComposeTone_aiComposeTone) obj, alertDialog, i);
                 break;
             case 1:
-                AlertsCreator.B((TLRPC.TL_langPackLanguage) obj2, (LaunchActivity) obj, alertDialog, i);
+                AlertsCreator.B((TLGen_LangPackLanguage) obj2, (LaunchActivity) obj, alertDialog, i);
                 break;
             case 2:
                 AlertsCreator.N0((AlertsCreator.BlockDialogCallback) obj2, (boolean[]) obj, alertDialog, i);
@@ -170,7 +169,7 @@ public final /* synthetic */ class v implements AlertDialog.OnButtonClickListene
             case Maneuver.TYPE_ON_RAMP_SHARP_RIGHT /* 18 */:
             case Maneuver.TYPE_ON_RAMP_U_TURN_LEFT /* 19 */:
             default:
-                BusinessLinksActivity.i((BusinessLinksActivity) obj2, (TL_account.TL_businessChatLink) obj, alertDialog, i);
+                BusinessLinksActivity.i((BusinessLinksActivity) obj2, (TLGen_BusinessChatLink) obj, alertDialog, i);
                 break;
             case 12:
                 AuctionBidSheet.C0((AuctionBidSheet) obj2, (EditTextCaption) obj, alertDialog, i);
@@ -185,7 +184,7 @@ public final /* synthetic */ class v implements AlertDialog.OnButtonClickListene
                 BoostDialogs.r((AtomicBoolean) obj2, (Runnable) obj, alertDialog, i);
                 break;
             case Maneuver.TYPE_ON_RAMP_SHARP_LEFT /* 17 */:
-                BoostDialogs.k((Utilities.Callback) obj2, (TLRPC.TL_premiumGiftCodeOption) obj, alertDialog, i);
+                BoostDialogs.k((Utilities.Callback) obj2, (TLGen_PremiumGiftCodeOption) obj, alertDialog, i);
                 break;
             case 20:
                 BotWebViewContainer.W((BotWebViewContainer) obj2, (String[]) obj, alertDialog, i);
@@ -230,6 +229,6 @@ public final /* synthetic */ class v implements AlertDialog.OnButtonClickListene
 
     @Override // org.telegram.messenger.MessagesStorage.BooleanCallback
     public final void run(boolean z) {
-        BotProfileWidgetActivity.e((BotProfileWidgetActivity) this.b, (TLRPC.User) this.c, z);
+        BotProfileWidgetActivity.e((BotProfileWidgetActivity) this.b, (TLGen_User) this.c, z);
     }
 }

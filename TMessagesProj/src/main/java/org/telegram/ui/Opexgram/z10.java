@@ -22,6 +22,7 @@ import org.telegram.tgnet.TLRPC;
 
 
 import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ChatActivity;
 import org.telegram.ui.ChatUsersActivity;
@@ -92,10 +93,10 @@ public final /* synthetic */ class z10 implements Runnable {
                 ((MessagesController) obj4).opex_lambda$getSponsoredMessages$463((ArrayList) obj3, this.b, (MessagesController.SponsoredMessagesInfo) obj, (Integer) obj2);
                 break;
             case 9:
-                ((MessagesController) obj4).opex_lambda$addUserToChat$321((TLRPC.Updates) obj3, (Utilities.Callback) obj2, (TLRPC.TL_messages_invitedUsers) obj, this.b);
+                ((MessagesController) obj4).opex_lambda$addUserToChat$321((TLGen_Updates) obj3, (Utilities.Callback) obj2, (TLGen_messages_InvitedUsers) obj, this.b);
                 break;
             case 10:
-                ((MessagesController) obj4).opex_lambda$getSavedReactionTags$509((TLObject) obj, this.b, (TLRPC.messages_SavedReactionTags) obj3, (TLRPC.TL_messages_getSavedReactionTags) obj2);
+                ((MessagesController) obj4).opex_lambda$getSavedReactionTags$509((TLObject) obj, this.b, (TLGen_messages_SavedReactionTags) obj3, (TLMethod_messages_getSavedReactionTags) obj2);
                 break;
             case 11:
                 ((MessagesController) obj4).opex_lambda$reportNotSpam$87((TLRPC.TL_error) obj3, (TLObject) obj, this.b, (Utilities.Callback2) obj2);
@@ -178,7 +179,7 @@ public final /* synthetic */ class z10 implements Runnable {
         this.b = j;
     }
 
-    public /* synthetic */ z10(MessagesController messagesController, TLObject tLObject, long j, TLRPC.messages_SavedReactionTags messages_savedreactiontags, TLRPC.TL_messages_getSavedReactionTags tLRPC$TL_messages_getSavedReactionTags) {
+    public /* synthetic */ z10(MessagesController messagesController, TLObject tLObject, long j, TLGen_messages_SavedReactionTags messages_savedreactiontags, TLMethod_messages_getSavedReactionTags tLRPC$TL_messages_getSavedReactionTags) {
         this.a = (byte) 10;
         this.d = messagesController;
         this.c = tLObject;
@@ -187,7 +188,7 @@ public final /* synthetic */ class z10 implements Runnable {
         this.f = tLRPC$TL_messages_getSavedReactionTags;
     }
 
-    public /* synthetic */ z10(MessagesController messagesController, TLRPC.Updates updates, Utilities.Callback callback, TLRPC.TL_messages_invitedUsers tLRPC$TL_messages_invitedUsers, long j) {
+    public /* synthetic */ z10(MessagesController messagesController, TLGen_Updates updates, Utilities.Callback callback, TLGen_messages_InvitedUsers tLRPC$TL_messages_invitedUsers, long j) {
         this.a = (byte) 9;
         this.d = messagesController;
         this.e = updates;

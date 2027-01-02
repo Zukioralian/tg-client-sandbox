@@ -3,7 +3,7 @@ package org.telegram.ui.Opexgram;
 import android.view.View;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ChatEditActivity;
 import org.telegram.ui.Stories.LiveCommentsView;
 import org.telegram.ui.Wallet.GramWallet;
@@ -34,7 +34,7 @@ public final /* synthetic */ class m00 implements Utilities.Callback3 {
                 ((ChatEditActivity) obj5).opex_lambda$createView$26((View) obj4, (Boolean) obj, (Boolean) obj2, (Boolean) obj3);
                 break;
             case 2:
-                ((GramWallet) obj5).opex_lambda$getSecretPhrase$57((Utilities.Callback2) obj4, (TL_wallet.secretPhraseParts) obj, (TLRPC.TL_error) obj2, (TLRPC.InputCheckPasswordSRP) obj3);
+                ((GramWallet) obj5).opex_lambda$getSecretPhrase$57((Utilities.Callback2) obj4, (TLGen_wallet_SecretPhraseParts) obj, (TLRPC.TL_error) obj2, (TLGen_InputCheckPasswordSRP) obj3);
                 break;
             default:
                 ((LiveCommentsView) obj5).opex_lambda$new$3((LiveCommentsView.Message) obj4, (Boolean) obj, (Boolean) obj2, (Boolean) obj3);

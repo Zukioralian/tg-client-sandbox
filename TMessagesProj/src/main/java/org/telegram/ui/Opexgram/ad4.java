@@ -4,8 +4,7 @@ import java.util.Locale;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.R;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_bots;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.ActionBar;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.Components.BulletinFactory;
@@ -27,8 +26,8 @@ public final class ad4 extends ActionBar.ActionBarMenuOnItemClick {
         if (i != 1 || bd4Var.f) {
             return;
         }
-        TLObject setbotmenubutton = new TL_bots.setBotMenuButton();
-        ((TL_bots.setBotMenuButton) setbotmenubutton).user_id = new TLRPC.TL_inputUserEmpty();
+        TLObject setbotmenubutton = new TLMethod_bots_setBotMenuButton();
+        ((TLMethod_bots_setBotMenuButton) setbotmenubutton).user_id = new TLGen_InputUser_inputUserEmpty();
         if (bd4Var.b) {
             String f = bd4.f(bd4Var.h);
             String f2 = bd4.f(bd4Var.l);
@@ -40,12 +39,12 @@ public final class ad4 extends ActionBar.ActionBarMenuOnItemClick {
                 w80.w(BulletinFactory.of(bd4Var), R.string.OpexgramBotMenuUrlInvalid);
                 return;
             }
-            TL_bots.TL_botMenuButton tL_botMenuButton = new TL_bots.TL_botMenuButton();
+            TLGen_BotMenuButton_botMenuButton tL_botMenuButton = new TLGen_BotMenuButton_botMenuButton();
             tL_botMenuButton.text = f;
             tL_botMenuButton.url = f2;
-            ((TL_bots.setBotMenuButton) setbotmenubutton).button = tL_botMenuButton;
+            ((TLMethod_bots_setBotMenuButton) setbotmenubutton).button = tL_botMenuButton;
         } else {
-            ((TL_bots.setBotMenuButton) setbotmenubutton).button = new TL_bots.TL_botMenuButtonCommands();
+            ((TLMethod_bots_setBotMenuButton) setbotmenubutton).button = new TLGen_BotMenuButton_botMenuButtonCommands();
         }
         bd4Var.f = true;
         bd4Var.g();

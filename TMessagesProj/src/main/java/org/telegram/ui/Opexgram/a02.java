@@ -10,10 +10,7 @@ import org.telegram.messenger.MessagesController;
 import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.TLRPC.TL_messages_saveGif;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tgnet.tl.TL_feed;
-import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.ActionIntroActivity;
@@ -58,7 +55,7 @@ public final /* synthetic */ class a02 implements RequestDelegate {
                 GiftRecipientSheet.o0((GiftRecipientSheet) obj2, (String) obj, tLObject, tL_error);
                 break;
             case 2:
-                GroupVoipInviteAlert.o0(tLObject, (TLRPC.TL_channels_getParticipants) obj, tL_error, (GroupVoipInviteAlert) obj2);
+                GroupVoipInviteAlert.o0(tLObject, (TLMethod_channels_getParticipants) obj, tL_error, (GroupVoipInviteAlert) obj2);
                 break;
             case 3:
                 IntroActivity.g((IntroActivity) obj2, (String) obj, tLObject, tL_error);
@@ -70,7 +67,7 @@ public final /* synthetic */ class a02 implements RequestDelegate {
                 LaunchActivity.p2((LaunchActivity) obj2, (Theme.ThemeInfo) obj, tLObject, tL_error);
                 break;
             case 6:
-                LinkActionView.l(tLObject, (TLRPC.TL_chatInviteExported) obj, tL_error, (LinkActionView) obj2);
+                LinkActionView.l(tLObject, (TLGen_ExportedChatInvite_chatInviteExported) obj, tL_error, (LinkActionView) obj2);
                 break;
             case 7:
                 LinkManager.C((LinkManager) obj2, (String) obj, tLObject, tL_error);
@@ -82,7 +79,7 @@ public final /* synthetic */ class a02 implements RequestDelegate {
                 LoginActivity.LoginActivityRecoverView.i((String) obj, tLObject, tL_error, (LoginActivity.LoginActivityRecoverView) obj2);
                 break;
             case 10:
-                LoginActivity.LoginActivitySmsView.I((LoginActivity.LoginActivitySmsView) obj2, (TL_account.confirmPhone) obj, tLObject, tL_error);
+                LoginActivity.LoginActivitySmsView.I((LoginActivity.LoginActivitySmsView) obj2, (TLMethod_account_confirmPhone) obj, tLObject, tL_error);
                 break;
             case 11:
                 LoginActivity.PhoneView.G((String) obj, tLObject, tL_error, (LoginActivity.PhoneView) obj2);
@@ -91,7 +88,7 @@ public final /* synthetic */ class a02 implements RequestDelegate {
                 ((LoginActivity.PhoneView) obj2).opex_lambda$new$14((HashMap) obj, tLObject, tL_error);
                 break;
             case 13:
-                MediaDataController.h0((MediaDataController) obj2, (TLRPC.TL_messages_saveGif) obj, tLObject, tL_error);
+                MediaDataController.h0((MediaDataController) obj2, (TLMethod_messages_saveGif) obj, tLObject, tL_error);
                 break;
             case Maneuver.TYPE_ON_RAMP_SLIGHT_RIGHT /* 14 */:
                 ((MediaDataController) obj2).opex_lambda$saveToRingtones$206((TLRPC.Document) obj, tLObject, tL_error);
@@ -112,7 +109,7 @@ public final /* synthetic */ class a02 implements RequestDelegate {
                 NewContactBottomSheet.p0((NewContactBottomSheet) obj2, (k72) obj, tLObject, tL_error);
                 break;
             case 20:
-                NewsActivity.R((NewsActivity) obj2, (TL_feed.TL_feed_setInterestCategories) obj, tLObject, tL_error);
+                NewsActivity.R((NewsActivity) obj2, (TLMethod_feed_setInterestCategories) obj, tLObject, tL_error);
                 break;
             case 21:
                 AndroidUtilities.runOnUIThread(new b04(obj2, (Object) tL_error, obj, (byte) 18));
@@ -121,19 +118,19 @@ public final /* synthetic */ class a02 implements RequestDelegate {
                 AndroidUtilities.runOnUIThread(new oh4((om4) obj2, (String) obj, tLObject, tL_error, (byte) 2));
                 break;
             case 23:
-                PassportActivity.PhoneConfirmationView.h((PassportActivity.PhoneConfirmationView) obj2, (TL_account.verifyPhone) obj, tLObject, tL_error);
+                PassportActivity.PhoneConfirmationView.h((PassportActivity.PhoneConfirmationView) obj2, (TLMethod_account_verifyPhone) obj, tLObject, tL_error);
                 break;
             case Maneuver.TYPE_OFF_RAMP_NORMAL_RIGHT /* 24 */:
                 PaymentFormActivity.j0((PaymentFormActivity) obj2, (TLObject) obj, tLObject, tL_error);
                 break;
             case Maneuver.TYPE_FORK_LEFT /* 25 */:
-                PaymentFormActivity.B0((PaymentFormActivity) obj2, (TLRPC.TL_payments_sendPaymentForm) obj, tLObject, tL_error);
+                PaymentFormActivity.B0((PaymentFormActivity) obj2, (TLMethod_payments_sendPaymentForm) obj, tLObject, tL_error);
                 break;
             case Maneuver.TYPE_FORK_RIGHT /* 26 */:
-                PaymentFormActivity.w0(tLObject, tL_error, (TL_account.getTmpPassword) obj, (PaymentFormActivity) obj2);
+                PaymentFormActivity.w0(tLObject, tL_error, (TLMethod_account_getTmpPassword) obj, (PaymentFormActivity) obj2);
                 break;
             case Maneuver.TYPE_MERGE_LEFT /* 27 */:
-                PostSuggestionsEditActivity.k(tLObject, tL_error, (TL_stars.updatePaidMessagesPrice) obj, (PostSuggestionsEditActivity) obj2);
+                PostSuggestionsEditActivity.k(tLObject, tL_error, (TLMethod_channels_updatePaidMessagesPrice) obj, (PostSuggestionsEditActivity) obj2);
                 break;
             case Maneuver.TYPE_MERGE_RIGHT /* 28 */:
                 PrivacyControlActivity.w(tLObject, tL_error, (PrivacyControlActivity) obj2, (boolean[]) obj);

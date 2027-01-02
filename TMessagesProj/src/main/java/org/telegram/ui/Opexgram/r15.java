@@ -1,7 +1,7 @@
 package org.telegram.ui.Opexgram;
 import android.view.View;
 import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ProfileActivity;
 
 public final /* synthetic */ class r15 implements Utilities.Callback {
@@ -30,7 +30,7 @@ public final /* synthetic */ class r15 implements Utilities.Callback {
                 profileActivity.opex_lambda$updatedPeerColor$121((View) obj);
                 break;
             default:
-                profileActivity.opex_lambda$createView$39((TLRPC.InputStickerSet) obj);
+                profileActivity.opex_lambda$createView$39((TLGen_InputStickerSet) obj);
                 break;
         }
     }

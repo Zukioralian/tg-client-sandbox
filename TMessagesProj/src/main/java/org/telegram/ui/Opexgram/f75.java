@@ -9,7 +9,7 @@ import java.io.File;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.ChatObject;
 import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ChatActivity;
 import org.telegram.ui.Components.RadialProgressView;
 
@@ -40,7 +40,7 @@ public final /* synthetic */ class f75 implements Runnable {
             case 2:
                 i75 i75Var3 = this.b;
                 ChatActivity chatActivity = i75Var3.a;
-                TLRPC.Chat currentChat = chatActivity.getCurrentChat();
+                TLGen_Chat currentChat = chatActivity.getCurrentChat();
                 if (chatActivity.getChatMode() != 1 && !chatActivity.isInPreviewMode()) {
                     if ((currentChat == null || ChatObject.canSendStickers(currentChat)) && i75Var3.d.d() != 0) {
                         ir5 ir5Var = i75Var3.e;

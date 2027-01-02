@@ -300,12 +300,12 @@ public class ChatBackgroundDrawable extends Drawable {
     }
 
 
-public static void a(org.telegram.ui.ChatBackgroundDrawable p0, org.telegram.tgnet.TLRPC.WallPaper p1, org.telegram.utils.wallpaper.WallpaperBitmapHolder p2) {
+public static void a(org.telegram.ui.ChatBackgroundDrawable p0, TLGen_WallPaper p1, org.telegram.utils.wallpaper.WallpaperBitmapHolder p2) {
         p0.opex_lambda$new$0(p1, p2);
     }
 
 
-    public /* synthetic */ void opex_lambda$new$0(TLRPC.WallPaper wallPaper, WallpaperBitmapHolder wallpaperBitmapHolder) {
+    public /* synthetic */ void opex_lambda$new$0(TLGen_WallPaper wallPaper, WallpaperBitmapHolder wallpaperBitmapHolder) {
         this.motionBackgroundDrawable.setPatternBitmap(wallPaper.settings.intensity, wallpaperBitmapHolder.bitmap);
         MotionBackgroundDrawable motionBackgroundDrawable = this.motionBackgroundDrawable;
         motionBackgroundDrawable.setPatternColorFilter(motionBackgroundDrawable.getPatternColor());

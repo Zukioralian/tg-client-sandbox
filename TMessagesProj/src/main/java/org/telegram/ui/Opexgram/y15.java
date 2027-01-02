@@ -11,9 +11,7 @@ import org.telegram.messenger.PushListenerController;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_fragment;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_update;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.Business.QuickRepliesController;
@@ -47,13 +45,13 @@ public final /* synthetic */ class y15 implements Runnable {
         Object obj2 = this.b;
         switch (b) {
             case 0:
-                ((ProfileActivity) obj2).opex_lambda$editRow$162((TLRPC.Chat) obj);
+                ((ProfileActivity) obj2).opex_lambda$editRow$162((TLGen_Chat) obj);
                 break;
             case 1:
                 ((ProfileActivity) obj2).opex_lambda$createView$29((View) obj);
                 break;
             case 2:
-                ((ProfileActivity) obj2).opex_lambda$processOnClickOrPress$72((TL_fragment.TL_collectibleInfo) obj);
+                ((ProfileActivity) obj2).opex_lambda$processOnClickOrPress$72((TLGen_fragment_CollectibleInfo) obj);
                 break;
             case 3:
                 ((ProfileActivity) obj2).opex_lambda$onCustomTransitionAnimation$110((ChatAvatarContainer) obj);
@@ -80,7 +78,7 @@ public final /* synthetic */ class y15 implements Runnable {
                 ((ProfileActivity.SearchAdapter) obj2).opex_lambda$loadFaqWebPage$151((ArrayList) obj);
                 break;
             case 11:
-                ProfileGiftsContainer.j((ProfileGiftsContainer) obj2, (TL_stars.TL_starGiftCollection) obj);
+                ProfileGiftsContainer.j((ProfileGiftsContainer) obj2, (TLGen_StarGiftCollection) obj);
                 break;
             case 12:
                 throw new UnsupportedOperationException();
@@ -88,10 +86,10 @@ public final /* synthetic */ class y15 implements Runnable {
                 n35 n35Var = (n35) obj2;
                 TLObject tL_savedMusic = (TLObject) obj;
                 ArrayList arrayList = n35Var.f;
-                if (tL_savedMusic instanceof TLRPC.TL_savedMusic) {
-                    TLRPC.TL_savedMusic tL_savedMusic2 = (TLRPC.TL_savedMusic) tL_savedMusic;
-                    for (int i = 0; i < ((TLRPC.SavedMusic) tL_savedMusic2).documents.size(); i++) {
-                        TLRPC.Document document = (TLRPC.Document) ((TLRPC.SavedMusic) tL_savedMusic2).documents.get(i);
+                if (tL_savedMusic instanceof TLGen_users_SavedMusic_savedMusic) {
+                    TLGen_users_SavedMusic_savedMusic tL_savedMusic2 = (TLGen_users_SavedMusic_savedMusic) tL_savedMusic;
+                    for (int i = 0; i < ((TLGen_users_SavedMusic) tL_savedMusic2).documents.size(); i++) {
+                        TLRPC.Document document = (TLRPC.Document) ((TLGen_users_SavedMusic) tL_savedMusic2).documents.get(i);
                         if (document != null && !n35Var.g.contains(Long.valueOf(document.id))) {
                             arrayList.add(document);
                         }
@@ -144,13 +142,13 @@ public final /* synthetic */ class y15 implements Runnable {
                 QrShareView.c((Utilities.Callback) obj2, (QrCodeLayer.Code) obj);
                 break;
             case 25:
-                ((QuickRepliesController) obj2).opex_lambda$processUpdate$19((TL_update.TL_updateNewQuickReply) obj);
+                ((QuickRepliesController) obj2).opex_lambda$processUpdate$19((TLGen_Update_updateNewQuickReply) obj);
                 break;
             case 26:
-                ((QuickRepliesController) obj2).opex_lambda$processUpdate$21((TL_update.TL_updateDeleteQuickReply) obj);
+                ((QuickRepliesController) obj2).opex_lambda$processUpdate$21((TLGen_Update_updateDeleteQuickReply) obj);
                 break;
             case 27:
-                ((QuickRepliesController) obj2).opex_lambda$processUpdate$22((TL_update.TL_updateDeleteQuickReplyMessages) obj);
+                ((QuickRepliesController) obj2).opex_lambda$processUpdate$22((TLGen_Update_updateDeleteQuickReplyMessages) obj);
                 break;
             case 28:
                 QuickRepliesController.opex_lambda$addReply$5((MessagesStorage) obj2, (QuickRepliesController.QuickReply) obj);

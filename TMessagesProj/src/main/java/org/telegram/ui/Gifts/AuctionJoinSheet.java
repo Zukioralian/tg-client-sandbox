@@ -108,11 +108,11 @@ public class AuctionJoinSheet extends BottomSheetWithRecyclerListView implements
         GiftAuctionController.getInstance(currentAccount).getOrRequestAcquiredGifts(giftId, gifts -> showAcquiredGiftsResult(pending, resourcesProvider, gifts));
     }
 
-    public static void p0(AuctionJoinSheet owner, boolean[] pending, Theme.ResourcesProvider resourcesProvider, List<TL_stars.TL_StarGiftAuctionAcquiredGift> gifts) {
+    public static void p0(AuctionJoinSheet owner, boolean[] pending, Theme.ResourcesProvider resourcesProvider, List<TLGen_StarGiftAuctionAcquiredGift> gifts) {
         owner.showAcquiredGiftsResult(pending, resourcesProvider, gifts);
     }
 
-    private void showAcquiredGiftsResult(boolean[] pending, Theme.ResourcesProvider resourcesProvider, List<TL_stars.TL_StarGiftAuctionAcquiredGift> gifts) {
+    private void showAcquiredGiftsResult(boolean[] pending, Theme.ResourcesProvider resourcesProvider, List<TLGen_StarGiftAuctionAcquiredGift> gifts) {
         pending[0] = false;
         if (auction != null) {
             new AcquiredGiftsSheet(getContext(), resourcesProvider, auction, gifts).show();

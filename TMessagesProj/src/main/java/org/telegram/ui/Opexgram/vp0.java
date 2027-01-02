@@ -20,6 +20,7 @@ import org.telegram.tgnet.TLRPC;
 
 
 import org.telegram.tgnet.tl.TL_keyboard;
+import org.telegram.tlgen.*;
 
 public final class vp0 {
     public final xp0 a;
@@ -36,19 +37,19 @@ public final class vp0 {
         this.d = up0Var;
     }
 
-    public static String a(TLRPC.TL_messageActionPhoneCall tL_messageActionPhoneCall) {
-        StringBuilder sb = new StringBuilder(li7.a(((TLRPC.MessageAction) tL_messageActionPhoneCall).video ? -89371700237864L : -89418944878120L));
-        if (((TLRPC.MessageAction) tL_messageActionPhoneCall).duration > 0) {
+    public static String a(TLGen_MessageAction_messageActionPhoneCall tL_messageActionPhoneCall) {
+        StringBuilder sb = new StringBuilder(li7.a(((TLGen_MessageAction) tL_messageActionPhoneCall).video ? -89371700237864L : -89418944878120L));
+        if (((TLGen_MessageAction) tL_messageActionPhoneCall).duration > 0) {
             sb.append(" (");
-            sb.append(jp0.g(((TLRPC.MessageAction) tL_messageActionPhoneCall).duration));
+            sb.append(jp0.g(((TLGen_MessageAction) tL_messageActionPhoneCall).duration));
             sb.append(")");
         } else {
-            TLRPC.PhoneCallDiscardReason phoneCallDiscardReason = ((TLRPC.MessageAction) tL_messageActionPhoneCall).reason;
-            if (phoneCallDiscardReason instanceof TLRPC.TL_phoneCallDiscardReasonMissed) {
+            TLGen_PhoneCallDiscardReason phoneCallDiscardReason = ((TLGen_MessageAction) tL_messageActionPhoneCall).reason;
+            if (phoneCallDiscardReason instanceof TLGen_PhoneCallDiscardReason_phoneCallDiscardReasonMissed) {
                 sb.append(" (missed)");
-            } else if (phoneCallDiscardReason instanceof TLRPC.TL_phoneCallDiscardReasonBusy) {
+            } else if (phoneCallDiscardReason instanceof TLGen_PhoneCallDiscardReason_phoneCallDiscardReasonBusy) {
                 sb.append(" (declined)");
-            } else if (phoneCallDiscardReason instanceof TLRPC.TL_phoneCallDiscardReasonHangup) {
+            } else if (phoneCallDiscardReason instanceof TLGen_PhoneCallDiscardReason_phoneCallDiscardReasonHangup) {
                 sb.append(" (cancelled)");
             }
         }
@@ -59,10 +60,10 @@ public final class vp0 {
         return str != null ? str : "";
     }
 
-    public static yo0 d(TLRPC.GeoPoint geoPoint, int i) {
+    public static yo0 d(TLGen_GeoPoint geoPoint, int i) {
         yo0 yo0Var = new yo0();
         yo0Var.d = i;
-        if (geoPoint instanceof TLRPC.TL_geoPoint) {
+        if (geoPoint instanceof TLGen_GeoPoint_geoPoint) {
             yo0Var.a = geoPoint.lat;
             yo0Var.b = geoPoint._long;
             yo0Var.c = true;
@@ -73,11 +74,11 @@ public final class vp0 {
     public static v30 h(TLRPC.TL_messageMediaPoll tL_messageMediaPoll) {
         v30 v30Var = new v30((byte) 1);
         ArrayList arrayList = (ArrayList) v30Var.d;
-        TLRPC.Poll poll = tL_messageMediaPoll.poll;
+        TLGen_Poll poll = tL_messageMediaPoll.poll;
         if (poll != null) {
             TLRPC.TL_textWithEntities tL_textWithEntities = poll.question;
             v30Var.c = tL_textWithEntities != null ? b(tL_textWithEntities.text) : "";
-            TLRPC.Poll poll2 = tL_messageMediaPoll.poll;
+            TLGen_Poll poll2 = tL_messageMediaPoll.poll;
             v30Var.b = poll2.closed;
             ArrayList arrayList2 = poll2.answers;
             if (arrayList2 != null) {
@@ -94,12 +95,12 @@ public final class vp0 {
                 }
             }
         }
-        TLRPC.PollResults pollResults = tL_messageMediaPoll.results;
+        TLGen_PollResults pollResults = tL_messageMediaPoll.results;
         if (pollResults != null) {
             v30Var.a = pollResults.total_voters;
             if (pollResults.results != null) {
                 for (int i2 = 0; i2 < tL_messageMediaPoll.results.results.size() && i2 < arrayList.size(); i2++) {
-                    TLRPC.PollAnswerVoters pollAnswerVoters = (TLRPC.PollAnswerVoters) tL_messageMediaPoll.results.results.get(i2);
+                    TLGen_PollAnswerVoters pollAnswerVoters = (TLGen_PollAnswerVoters) tL_messageMediaPoll.results.results.get(i2);
                     ((ep0) arrayList.get(i2)).b = pollAnswerVoters.voters;
                     ((ep0) arrayList.get(i2)).c = pollAnswerVoters.chosen;
                 }
@@ -230,7 +231,7 @@ public final class vp0 {
         return arrayList;
     }
 
-    public static long j(TLRPC.Peer peer) {
+    public static long j(TLGen_Peer peer) {
         if (peer == null) {
             return 0L;
         }
@@ -393,7 +394,7 @@ public final class vp0 {
         cp0Var.c = message.edit_date;
         long j = j(message.peer_id);
         cp0Var.e = j;
-        TLRPC.Peer peer = message.from_id;
+        TLGen_Peer peer = message.from_id;
         if (peer != null) {
             j = j(peer);
         }
@@ -403,14 +404,14 @@ public final class vp0 {
             cp0Var.n = str2;
         }
         cp0Var.m = message.via_bot_id;
-        TLRPC.MessageFwdHeader messageFwdHeader = message.fwd_from;
+        TLGen_MessageFwdHeader messageFwdHeader = message.fwd_from;
         byte b = 1;
         byte b2 = 0;
         boolean objArr = false;
         if (messageFwdHeader != null) {
             cp0Var.f = true;
             cp0Var.j = messageFwdHeader.date;
-            TLRPC.Peer peer2 = messageFwdHeader.from_id;
+            TLGen_Peer peer2 = messageFwdHeader.from_id;
             cp0Var.h = peer2 != null ? j(peer2) : 0L;
             String str3 = messageFwdHeader.from_name;
             if (str3 == null) {
@@ -422,7 +423,7 @@ public final class vp0 {
         TLRPC.MessageReplyHeader messageReplyHeader = message.reply_to;
         if (messageReplyHeader != null) {
             cp0Var.k = messageReplyHeader.reply_to_msg_id;
-            TLRPC.Peer peer3 = messageReplyHeader.reply_to_peer_id;
+            TLGen_Peer peer3 = messageReplyHeader.reply_to_peer_id;
             if (peer3 != null) {
                 cp0Var.l = j(peer3);
             }
@@ -431,26 +432,26 @@ public final class vp0 {
         if (message instanceof TLRPC.TL_messageService) {
             ni3 ni3Var = new ni3((byte) 14, objArr);
             ni3Var.b = "";
-            TLRPC.MessageAction tL_messageActionChatCreate = message.action;
+            TLGen_MessageAction tL_messageActionChatCreate = message.action;
             if (tL_messageActionChatCreate != null) {
                 long j2 = cp0Var.d;
                 xp0 xp0Var = this.a;
                 String a = xp0Var.a(j2).a();
                 String a2 = a.isEmpty() ? "Deleted" : jp0.l(a);
                 try {
-                    if (tL_messageActionChatCreate instanceof TLRPC.TL_messageActionChatCreate) {
-                        ni3Var.b = a2 + " created group &laquo;" + jp0.l(((TLRPC.MessageAction) tL_messageActionChatCreate).title) + "&raquo;";
-                    } else if (tL_messageActionChatCreate instanceof TLRPC.TL_messageActionChannelCreate) {
-                        ni3Var.b = "Channel &laquo;" + jp0.l(((TLRPC.MessageAction) ((TLRPC.TL_messageActionChannelCreate) tL_messageActionChatCreate)).title) + "&raquo; created";
-                    } else if (tL_messageActionChatCreate instanceof TLRPC.TL_messageActionChatEditTitle) {
-                        ni3Var.b = a2 + " changed group title to &laquo;" + jp0.l(((TLRPC.MessageAction) ((TLRPC.TL_messageActionChatEditTitle) tL_messageActionChatCreate)).title) + "&raquo;";
-                    } else if (tL_messageActionChatCreate instanceof TLRPC.TL_messageActionChatEditPhoto) {
+                    if (tL_messageActionChatCreate instanceof TLGen_MessageAction_messageActionChatCreate) {
+                        ni3Var.b = a2 + " created group &laquo;" + jp0.l(((TLGen_MessageAction) tL_messageActionChatCreate).title) + "&raquo;";
+                    } else if (tL_messageActionChatCreate instanceof TLGen_MessageAction_messageActionChannelCreate) {
+                        ni3Var.b = "Channel &laquo;" + jp0.l(((TLGen_MessageAction) ((TLGen_MessageAction_messageActionChannelCreate) tL_messageActionChatCreate)).title) + "&raquo; created";
+                    } else if (tL_messageActionChatCreate instanceof TLGen_MessageAction_messageActionChatEditTitle) {
+                        ni3Var.b = a2 + " changed group title to &laquo;" + jp0.l(((TLGen_MessageAction) ((TLGen_MessageAction_messageActionChatEditTitle) tL_messageActionChatCreate)).title) + "&raquo;";
+                    } else if (tL_messageActionChatCreate instanceof TLGen_MessageAction_messageActionChatEditPhoto) {
                         ni3Var.b = a2.concat(" changed group photo");
-                        ni3Var.c = g(((TLRPC.MessageAction) ((TLRPC.TL_messageActionChatEditPhoto) tL_messageActionChatCreate)).photo, false, message);
-                    } else if (tL_messageActionChatCreate instanceof TLRPC.TL_messageActionChatDeletePhoto) {
+                        ni3Var.c = g(((TLGen_MessageAction) ((TLGen_MessageAction_messageActionChatEditPhoto) tL_messageActionChatCreate)).photo, false, message);
+                    } else if (tL_messageActionChatCreate instanceof TLGen_MessageAction_messageActionChatDeletePhoto) {
                         ni3Var.b = a2.concat(" deleted group photo");
-                    } else if (tL_messageActionChatCreate instanceof TLRPC.TL_messageActionChatAddUser) {
-                        ArrayList arrayList3 = ((TLRPC.MessageAction) ((TLRPC.TL_messageActionChatAddUser) tL_messageActionChatCreate)).users;
+                    } else if (tL_messageActionChatCreate instanceof TLGen_MessageAction_messageActionChatAddUser) {
+                        ArrayList arrayList3 = ((TLGen_MessageAction) ((TLGen_MessageAction_messageActionChatAddUser) tL_messageActionChatCreate)).users;
                         StringBuilder sb2 = new StringBuilder();
                         sb2.append(a2);
                         sb2.append(" invited ");
@@ -459,8 +460,8 @@ public final class vp0 {
                         }
                         sb2.append(xp0Var.b(arrayList3));
                         ni3Var.b = sb2.toString();
-                    } else if (tL_messageActionChatCreate instanceof TLRPC.TL_messageActionChatDeleteUser) {
-                        long j3 = ((TLRPC.MessageAction) ((TLRPC.TL_messageActionChatDeleteUser) tL_messageActionChatCreate)).user_id;
+                    } else if (tL_messageActionChatCreate instanceof TLGen_MessageAction_messageActionChatDeleteUser) {
+                        long j3 = ((TLGen_MessageAction) ((TLGen_MessageAction_messageActionChatDeleteUser) tL_messageActionChatCreate)).user_id;
                         if (j3 == cp0Var.d) {
                             sb = a2.concat(" left group");
                         } else {
@@ -472,43 +473,43 @@ public final class vp0 {
                             sb = sb3.toString();
                         }
                         ni3Var.b = sb;
-                    } else if (tL_messageActionChatCreate instanceof TLRPC.TL_messageActionChatJoinedByLink) {
+                    } else if (tL_messageActionChatCreate instanceof TLGen_MessageAction_messageActionChatJoinedByLink) {
                         ni3Var.b = a2.concat(" joined group by link");
-                    } else if (tL_messageActionChatCreate instanceof TLRPC.TL_messageActionChatJoinedByRequest) {
+                    } else if (tL_messageActionChatCreate instanceof TLGen_MessageAction_messageActionChatJoinedByRequest) {
                         ni3Var.b = a2.concat(" joined group by request");
-                    } else if (tL_messageActionChatCreate instanceof TLRPC.TL_messageActionChatMigrateTo) {
+                    } else if (tL_messageActionChatCreate instanceof TLGen_MessageAction_messageActionChatMigrateTo) {
                         ni3Var.b = a2.concat(" converted this group to a supergroup");
-                    } else if (tL_messageActionChatCreate instanceof TLRPC.TL_messageActionChannelMigrateFrom) {
+                    } else if (tL_messageActionChatCreate instanceof TLGen_MessageAction_messageActionChannelMigrateFrom) {
                         ni3Var.b = a2.concat(" converted a basic group to this supergroup");
-                    } else if (tL_messageActionChatCreate instanceof TLRPC.TL_messageActionPinMessage) {
+                    } else if (tL_messageActionChatCreate instanceof TLGen_MessageAction_messageActionPinMessage) {
                         ni3Var.b = a2.concat(" pinned this message");
-                    } else if (tL_messageActionChatCreate instanceof TLRPC.TL_messageActionHistoryClear) {
+                    } else if (tL_messageActionChatCreate instanceof TLGen_MessageAction_messageActionHistoryClear) {
                         ni3Var.b = "History cleared";
-                    } else if (tL_messageActionChatCreate instanceof TLRPC.TL_messageActionGameScore) {
-                        ni3Var.b = a2 + " scored " + ((TLRPC.MessageAction) ((TLRPC.TL_messageActionGameScore) tL_messageActionChatCreate)).score + " in a game";
-                    } else if (tL_messageActionChatCreate instanceof TLRPC.TL_messageActionPaymentSent) {
-                        TLRPC.TL_messageActionPaymentSent tL_messageActionPaymentSent = (TLRPC.TL_messageActionPaymentSent) tL_messageActionChatCreate;
+                    } else if (tL_messageActionChatCreate instanceof TLGen_MessageAction_messageActionGameScore) {
+                        ni3Var.b = a2 + " scored " + ((TLGen_MessageAction) ((TLGen_MessageAction_messageActionGameScore) tL_messageActionChatCreate)).score + " in a game";
+                    } else if (tL_messageActionChatCreate instanceof TLGen_MessageAction_messageActionPaymentSent) {
+                        TLGen_MessageAction_messageActionPaymentSent tL_messageActionPaymentSent = (TLGen_MessageAction_messageActionPaymentSent) tL_messageActionChatCreate;
                         StringBuilder sb4 = new StringBuilder();
                         sb4.append(a2);
                         sb4.append(" sent a payment of ");
-                        long j4 = ((TLRPC.MessageAction) tL_messageActionPaymentSent).total_amount;
-                        String str4 = ((TLRPC.MessageAction) tL_messageActionPaymentSent).currency;
+                        long j4 = ((TLGen_MessageAction) tL_messageActionPaymentSent).total_amount;
+                        String str4 = ((TLGen_MessageAction) tL_messageActionPaymentSent).currency;
                         sb4.append(jp0.l((str4 == null || str4.isEmpty()) ? String.valueOf(j4) : String.format(Locale.US, "%.2f %s", Double.valueOf(j4 / 100.0d), str4)));
                         ni3Var.b = sb4.toString();
-                    } else if (tL_messageActionChatCreate instanceof TLRPC.TL_messageActionPhoneCall) {
-                        ni3Var.b = a((TLRPC.TL_messageActionPhoneCall) tL_messageActionChatCreate);
-                    } else if (tL_messageActionChatCreate instanceof TLRPC.TL_messageActionScreenshotTaken) {
+                    } else if (tL_messageActionChatCreate instanceof TLGen_MessageAction_messageActionPhoneCall) {
+                        ni3Var.b = a((TLGen_MessageAction_messageActionPhoneCall) tL_messageActionChatCreate);
+                    } else if (tL_messageActionChatCreate instanceof TLGen_MessageAction_messageActionScreenshotTaken) {
                         ni3Var.b = a2.concat(" took a screenshot");
-                    } else if (tL_messageActionChatCreate instanceof TLRPC.TL_messageActionCustomAction) {
-                        ni3Var.b = jp0.l(b(((TLRPC.MessageAction) ((TLRPC.TL_messageActionCustomAction) tL_messageActionChatCreate)).message));
-                    } else if (tL_messageActionChatCreate instanceof TLRPC.TL_messageActionContactSignUp) {
+                    } else if (tL_messageActionChatCreate instanceof TLGen_MessageAction_messageActionCustomAction) {
+                        ni3Var.b = jp0.l(b(((TLGen_MessageAction) ((TLGen_MessageAction_messageActionCustomAction) tL_messageActionChatCreate)).message));
+                    } else if (tL_messageActionChatCreate instanceof TLGen_MessageAction_messageActionContactSignUp) {
                         ni3Var.b = a2.concat(" joined Telegram");
-                    } else if (tL_messageActionChatCreate instanceof TLRPC.TL_messageActionGeoProximityReached) {
+                    } else if (tL_messageActionChatCreate instanceof TLGen_MessageAction_messageActionGeoProximityReached) {
                         ni3Var.b = "A user is now within proximity of another user";
-                    } else if (tL_messageActionChatCreate instanceof TLRPC.TL_messageActionGroupCall) {
+                    } else if (tL_messageActionChatCreate instanceof TLGen_MessageAction_messageActionGroupCall) {
                         ni3Var.b = a2.concat(" started a group call");
-                    } else if (tL_messageActionChatCreate instanceof TLRPC.TL_messageActionInviteToGroupCall) {
-                        ArrayList arrayList4 = ((TLRPC.MessageAction) ((TLRPC.TL_messageActionInviteToGroupCall) tL_messageActionChatCreate)).users;
+                    } else if (tL_messageActionChatCreate instanceof TLGen_MessageAction_messageActionInviteToGroupCall) {
+                        ArrayList arrayList4 = ((TLGen_MessageAction) ((TLGen_MessageAction_messageActionInviteToGroupCall) tL_messageActionChatCreate)).users;
                         StringBuilder sb5 = new StringBuilder();
                         sb5.append(a2);
                         sb5.append(" invited ");
@@ -518,65 +519,65 @@ public final class vp0 {
                         sb5.append(xp0Var.b(arrayList4));
                         sb5.append(" to the group call");
                         ni3Var.b = sb5.toString();
-                    } else if (tL_messageActionChatCreate instanceof TLRPC.TL_messageActionGroupCallScheduled) {
+                    } else if (tL_messageActionChatCreate instanceof TLGen_MessageAction_messageActionGroupCallScheduled) {
                         ni3Var.b = a2.concat(" scheduled a group call");
-                    } else if (tL_messageActionChatCreate instanceof TLRPC.TL_messageActionSetMessagesTTL) {
-                        int i = ((TLRPC.TL_messageActionSetMessagesTTL) tL_messageActionChatCreate).period;
+                    } else if (tL_messageActionChatCreate instanceof TLGen_MessageAction_messageActionSetMessagesTTL) {
+                        int i = ((TLGen_MessageAction_messageActionSetMessagesTTL) tL_messageActionChatCreate).period;
                         if (i > 0) {
                             concat3 = a2 + " set messages to auto-delete in " + jp0.g(i);
                         } else {
                             concat3 = a2.concat(" disabled message auto-deletion");
                         }
                         ni3Var.b = concat3;
-                    } else if (tL_messageActionChatCreate instanceof TLRPC.TL_messageActionSetChatTheme) {
-                        TLRPC.ChatTheme tL_chatTheme = ((TLRPC.TL_messageActionSetChatTheme) tL_messageActionChatCreate).theme;
-                        String b4 = tL_chatTheme instanceof TLRPC.TL_chatTheme ? b(((TLRPC.TL_chatTheme) tL_chatTheme).emoticon) : "";
+                    } else if (tL_messageActionChatCreate instanceof TLGen_MessageAction_messageActionSetChatTheme) {
+                        TLGen_ChatTheme tL_chatTheme = ((TLGen_MessageAction_messageActionSetChatTheme) tL_messageActionChatCreate).theme;
+                        String b4 = tL_chatTheme instanceof TLGen_ChatTheme_chatTheme ? b(((TLGen_ChatTheme_chatTheme) tL_chatTheme).emoticon) : "";
                         if (b4.isEmpty()) {
                             str = a2.concat(" disabled the chat theme");
                         } else {
                             str = a2 + " changed the chat theme to " + jp0.l(b4);
                         }
                         ni3Var.b = str;
-                    } else if (tL_messageActionChatCreate instanceof TLRPC.TL_messageActionSetChatWallPaper) {
+                    } else if (tL_messageActionChatCreate instanceof TLGen_MessageAction_messageActionSetChatWallPaper) {
                         ni3Var.b = a2.concat(" set a new background for this chat");
-                    } else if (tL_messageActionChatCreate instanceof TLRPC.TL_messageActionTopicCreate) {
-                        ni3Var.b = a2 + " created topic &laquo;" + jp0.l(((TLRPC.MessageAction) ((TLRPC.TL_messageActionTopicCreate) tL_messageActionChatCreate)).title) + "&raquo;";
-                    } else if (tL_messageActionChatCreate instanceof TLRPC.TL_messageActionTopicEdit) {
-                        TLRPC.TL_messageActionTopicEdit tL_messageActionTopicEdit = (TLRPC.TL_messageActionTopicEdit) tL_messageActionChatCreate;
-                        String str5 = ((TLRPC.MessageAction) tL_messageActionTopicEdit).title;
+                    } else if (tL_messageActionChatCreate instanceof TLGen_MessageAction_messageActionTopicCreate) {
+                        ni3Var.b = a2 + " created topic &laquo;" + jp0.l(((TLGen_MessageAction) ((TLGen_MessageAction_messageActionTopicCreate) tL_messageActionChatCreate)).title) + "&raquo;";
+                    } else if (tL_messageActionChatCreate instanceof TLGen_MessageAction_messageActionTopicEdit) {
+                        TLGen_MessageAction_messageActionTopicEdit tL_messageActionTopicEdit = (TLGen_MessageAction_messageActionTopicEdit) tL_messageActionChatCreate;
+                        String str5 = ((TLGen_MessageAction) tL_messageActionTopicEdit).title;
                         if (str5 == null || str5.isEmpty()) {
                             concat2 = a2.concat(" changed the topic");
                         } else {
-                            concat2 = a2 + " changed topic title to &laquo;" + jp0.l(((TLRPC.MessageAction) tL_messageActionTopicEdit).title) + "&raquo;";
+                            concat2 = a2 + " changed topic title to &laquo;" + jp0.l(((TLGen_MessageAction) tL_messageActionTopicEdit).title) + "&raquo;";
                         }
                         ni3Var.b = concat2;
-                    } else if (tL_messageActionChatCreate instanceof TLRPC.TL_messageActionSuggestProfilePhoto) {
+                    } else if (tL_messageActionChatCreate instanceof TLGen_MessageAction_messageActionSuggestProfilePhoto) {
                         ni3Var.b = a2.concat(" suggested a profile photo");
-                        ni3Var.c = g(((TLRPC.MessageAction) ((TLRPC.TL_messageActionSuggestProfilePhoto) tL_messageActionChatCreate)).photo, false, message);
-                    } else if (tL_messageActionChatCreate instanceof TLRPC.TL_messageActionGiftPremium) {
+                        ni3Var.c = g(((TLGen_MessageAction) ((TLGen_MessageAction_messageActionSuggestProfilePhoto) tL_messageActionChatCreate)).photo, false, message);
+                    } else if (tL_messageActionChatCreate instanceof TLGen_MessageAction_messageActionGiftPremium) {
                         ni3Var.b = a2.concat(" sent a Telegram Premium gift");
-                    } else if (tL_messageActionChatCreate instanceof TLRPC.TL_messageActionGiftCode) {
+                    } else if (tL_messageActionChatCreate instanceof TLGen_MessageAction_messageActionGiftCode) {
                         ni3Var.b = a2.concat(" sent a Telegram Premium gift code");
-                    } else if (tL_messageActionChatCreate instanceof TLRPC.TL_messageActionGiftStars) {
+                    } else if (tL_messageActionChatCreate instanceof TLGen_MessageAction_messageActionGiftStars) {
                         ni3Var.b = a2.concat(" sent a Telegram Stars gift");
-                    } else if ((tL_messageActionChatCreate instanceof TLRPC.TL_messageActionStarGift) || (tL_messageActionChatCreate instanceof TLRPC.TL_messageActionStarGiftUnique)) {
+                    } else if ((tL_messageActionChatCreate instanceof TLGen_MessageAction_messageActionStarGift) || (tL_messageActionChatCreate instanceof TLGen_MessageAction_messageActionStarGiftUnique)) {
                         ni3Var.b = a2.concat(" sent a gift");
-                    } else if (tL_messageActionChatCreate instanceof TLRPC.TL_messageActionGiveawayLaunch) {
+                    } else if (tL_messageActionChatCreate instanceof TLGen_MessageAction_messageActionGiveawayLaunch) {
                         ni3Var.b = "Giveaway started";
-                    } else if (tL_messageActionChatCreate instanceof TLRPC.TL_messageActionGiveawayResults) {
+                    } else if (tL_messageActionChatCreate instanceof TLGen_MessageAction_messageActionGiveawayResults) {
                         ni3Var.b = "Giveaway finished";
-                    } else if (tL_messageActionChatCreate instanceof TLRPC.TL_messageActionBoostApply) {
+                    } else if (tL_messageActionChatCreate instanceof TLGen_MessageAction_messageActionBoostApply) {
                         ni3Var.b = a2.concat(" boosted the group");
-                    } else if (tL_messageActionChatCreate instanceof TLRPC.TL_messageActionRequestedPeer) {
+                    } else if (tL_messageActionChatCreate instanceof TLGen_MessageAction_messageActionRequestedPeer) {
                         ni3Var.b = a2.concat(" shared a peer");
-                    } else if (tL_messageActionChatCreate instanceof TLRPC.TL_messageActionBotAllowed) {
+                    } else if (tL_messageActionChatCreate instanceof TLGen_MessageAction_messageActionBotAllowed) {
                         ni3Var.b = "You allowed this bot to message you";
-                    } else if ((tL_messageActionChatCreate instanceof TLRPC.TL_messageActionUserJoined) || (tL_messageActionChatCreate instanceof TLRPC.TL_messageActionContactSignUp)) {
+                    } else if ((tL_messageActionChatCreate instanceof TLRPC.TL_messageActionUserJoined) || (tL_messageActionChatCreate instanceof TLGen_MessageAction_messageActionContactSignUp)) {
                         ni3Var.b = a2.concat(" joined Telegram");
                     } else if (tL_messageActionChatCreate instanceof TLRPC.TL_messageActionUserUpdatedPhoto) {
                         ni3Var.b = a2.concat(" updated profile photo");
                     } else if (tL_messageActionChatCreate instanceof TLRPC.TL_messageActionTTLChange) {
-                        int i2 = ((TLRPC.MessageAction) ((TLRPC.TL_messageActionTTLChange) tL_messageActionChatCreate)).ttl;
+                        int i2 = ((TLGen_MessageAction) ((TLRPC.TL_messageActionTTLChange) tL_messageActionChatCreate)).ttl;
                         if (i2 > 0) {
                             concat = a2 + " set self-destruct timer to " + jp0.g(i2);
                         } else {
@@ -595,8 +596,8 @@ public final class vp0 {
         } else {
             cp0Var.o.addAll(i(message.message, message.entities));
             f(cp0Var, message);
-            TLRPC.TL_messageReactions tL_messageReactions = message.reactions;
-            if (tL_messageReactions != null && (arrayList2 = ((TLRPC.MessageReactions) tL_messageReactions).results) != null) {
+            TLGen_MessageReactions_messageReactions tL_messageReactions = message.reactions;
+            if (tL_messageReactions != null && (arrayList2 = ((TLGen_MessageReactions) tL_messageReactions).results) != null) {
                 int size = arrayList2.size();
                 int i3 = 0;
                 while (i3 < size) {
@@ -617,14 +618,14 @@ public final class vp0 {
                     } else {
                         b3 = 2;
                     }
-                    ArrayList arrayList5 = ((TLRPC.MessageReactions) message.reactions).recent_reactions;
+                    ArrayList arrayList5 = ((TLGen_MessageReactions) message.reactions).recent_reactions;
                     if (arrayList5 != null) {
                         int size2 = arrayList5.size();
                         int i4 = b2;
                         while (i4 < size2) {
                             Object obj2 = arrayList5.get(i4);
                             i4++;
-                            TLRPC.MessagePeerReaction messagePeerReaction = (TLRPC.MessagePeerReaction) obj2;
+                            TLGen_MessagePeerReaction messagePeerReaction = (TLGen_MessagePeerReaction) obj2;
                             TLRPC.Reaction tL_reactionEmoji2 = messagePeerReaction.reaction;
                             TLRPC.Reaction tL_reactionEmoji3 = reactionCount.reaction;
                             if (((tL_reactionEmoji2 instanceof TLRPC.TL_reactionEmoji) && (tL_reactionEmoji3 instanceof TLRPC.TL_reactionEmoji)) ? b(((TLRPC.TL_reactionEmoji) tL_reactionEmoji2).emoticon).equals(b(((TLRPC.TL_reactionEmoji) tL_reactionEmoji3).emoticon)) : !((tL_reactionEmoji2 instanceof TLRPC.TL_reactionCustomEmoji) && (tL_reactionEmoji3 instanceof TLRPC.TL_reactionCustomEmoji)) ? !((tL_reactionEmoji2 instanceof TLRPC.TL_reactionPaid) && (tL_reactionEmoji3 instanceof TLRPC.TL_reactionPaid)) : ((TLRPC.TL_reactionCustomEmoji) tL_reactionEmoji2).document_id != ((TLRPC.TL_reactionCustomEmoji) tL_reactionEmoji3).document_id) {
@@ -769,7 +770,7 @@ public final class vp0 {
                 diVar2.b = "";
                 diVar2.c = "";
                 diVar2.d = "";
-                TLRPC.TL_game tLRPC$TL_game = ((TLRPC.MessageMedia) tLRPC$TL_messageMediaGame).game;
+                TLGen_Game tLRPC$TL_game = ((TLRPC.MessageMedia) tLRPC$TL_messageMediaGame).game;
                 if (tLRPC$TL_game != null) {
                     diVar2.b = b(tLRPC$TL_game.title);
                     diVar2.c = b(((TLRPC.MessageMedia) tLRPC$TL_messageMediaGame).game.description);

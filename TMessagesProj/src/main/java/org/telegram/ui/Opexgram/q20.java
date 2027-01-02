@@ -7,6 +7,7 @@ import org.telegram.messenger.NotificationCenter;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.Cells.ChatMessageCell;
@@ -56,7 +57,7 @@ public final /* synthetic */ class q20 implements Utilities.Callback {
                 ((ChannelAdminLogActivity) obj6).opex_lambda$createMenu$16((ArrayList) obj5, (ArrayList) obj4, (ArrayList) obj2, (sb0) obj3, (TLRPC.ChannelParticipant) obj);
                 break;
             case 2:
-                ((ChatActivity) obj6).opex_lambda$didPressPhoneNumber$508((ChatMessageCell) obj5, (String) obj4, (TLRPC.TL_contact) obj2, (CharacterStyle) obj3, (TLRPC.User) obj);
+                ((ChatActivity) obj6).opex_lambda$didPressPhoneNumber$508((ChatMessageCell) obj5, (String) obj4, (TLGen_Contact) obj2, (CharacterStyle) obj3, (TLGen_User) obj);
                 break;
             case 3:
                 ((ChatActivity) obj6).opex_lambda$createView$42((TLRPC.TL_document) obj5, (String) obj4, this.e, (MessageObject.SendAnimationData) obj3, (Long) obj);
@@ -68,7 +69,7 @@ public final /* synthetic */ class q20 implements Utilities.Callback {
                 GramWallet.h((GramWallet) obj6, (AlertDialog) obj5, (GramWallet.SecretPhrase) obj2, (Utilities.Callback2) obj3, (String) obj4, (GramWallet.SecretPhrase) obj);
                 break;
             default:
-                StarGiftSheet.o2((StarGiftSheet) obj6, (TL_stars.StarGift) obj5, (TL_stars.StarGiftAttribute) obj4, (ButtonSpan.TextViewButtons[]) obj2, (boolean[]) obj3, (ArrayList) obj);
+                StarGiftSheet.o2((StarGiftSheet) obj6, (TL_stars.StarGift) obj5, (TLGen_StarGiftAttribute) obj4, (ButtonSpan.TextViewButtons[]) obj2, (boolean[]) obj3, (ArrayList) obj);
                 break;
         }
     }

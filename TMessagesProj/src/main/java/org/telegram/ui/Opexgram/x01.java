@@ -16,7 +16,7 @@ import org.telegram.messenger.ContactsLoadingObserver;
 import org.telegram.messenger.LocaleController;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionIntroActivity;
 import org.telegram.ui.Cells.CheckBoxCell;
@@ -141,10 +141,10 @@ public final /* synthetic */ class x01 implements AlertDialog.OnButtonClickListe
                 ContactsActivity.j((ContactsActivity) obj2, (String) obj, alertDialog, i);
                 break;
             case 11:
-                DialogOrContactPickerActivity.g((DialogOrContactPickerActivity) obj2, (TLRPC.User) obj, alertDialog, i);
+                DialogOrContactPickerActivity.g((DialogOrContactPickerActivity) obj2, (TLGen_User) obj, alertDialog, i);
                 break;
             case 13:
-                DialogsActivity.u0((DialogsActivity) obj2, (TLRPC.User) obj, alertDialog, i);
+                DialogsActivity.u0((DialogsActivity) obj2, (TLGen_User) obj, alertDialog, i);
                 break;
             case Maneuver.TYPE_ON_RAMP_SLIGHT_RIGHT /* 14 */:
                 EditTextCaption.o((EditTextCaption.InputDialogCallback) obj2, (EditTextBoldCursor) obj, alertDialog, i);
@@ -153,7 +153,7 @@ public final /* synthetic */ class x01 implements AlertDialog.OnButtonClickListe
                 GroupCallActivity.M0((GroupCallActivity) obj2, (TLObject) obj, alertDialog, i);
                 break;
             case 22:
-                GroupCreateActivity.u((GroupCreateActivity) obj2, (TLRPC.User) obj, alertDialog, i);
+                GroupCreateActivity.u((GroupCreateActivity) obj2, (TLGen_User) obj, alertDialog, i);
                 break;
             case 23:
                 GroupCreateActivity.r((GroupCreateActivity) obj2, (CheckBoxCell[]) obj, alertDialog, i);

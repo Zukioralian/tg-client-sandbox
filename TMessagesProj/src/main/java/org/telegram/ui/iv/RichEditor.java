@@ -352,7 +352,7 @@ public class RichEditor extends BaseFragment implements NotificationCenter.Notif
     }
 
     private SizeNotifierFrameLayout container;
-    public void opexAddRichMessage(org.telegram.tgnet.tl.TL_iv.RichMessage richMessage) {
+    public void opexAddRichMessage(TLGen_RichMessage richMessage) {
         listView.addRichMessage(richMessage);
     }
 

@@ -17,9 +17,8 @@ import org.telegram.messenger.SendMessagesHelper;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.Business.QuickRepliesController;
@@ -69,7 +68,7 @@ public final /* synthetic */ class v65 implements Runnable {
                 ((QuickRepliesController) obj5).opex_lambda$updateTopMessage$15((ArrayList) obj4, (ArrayList) obj3, (QuickRepliesController.QuickReply) obj2, (MessageObject) obj);
                 break;
             case 1:
-                ((QuickRepliesController) obj5).opex_lambda$sendQuickReplyTo$24((TLObject) obj3, (ArrayList) obj4, (TLRPC.TL_messages_sendQuickReplyMessages) obj2, (TLRPC.TL_error) obj);
+                ((QuickRepliesController) obj5).opex_lambda$sendQuickReplyTo$24((TLObject) obj3, (ArrayList) obj4, (TLMethod_messages_sendQuickReplyMessages) obj2, (TLRPC.TL_error) obj);
                 break;
             case 2:
                 ((QuickRepliesController) obj5).opex_lambda$load$0((ArrayList) obj4, (ArrayList) obj3, (ArrayList) obj2, (Runnable) obj);
@@ -78,10 +77,10 @@ public final /* synthetic */ class v65 implements Runnable {
                 ((SelectAnimatedEmojiDialog) obj5).opex_lambda$onEmojiClick$32((SelectAnimatedEmojiDialog.ImageViewEmoji) obj4, (AnimatedEmojiSpan) obj3, (TLRPC.Document) obj2, (SelectAnimatedEmojiDialog.ImageViewEmoji) obj);
                 break;
             case 4:
-                ((SelectChatUserSheet) obj5).opex_lambda$initTransfer$10((TLRPC.TL_error) obj4, (TLObject) obj3, (TwoStepVerificationActivity) obj2, (TLRPC.User) obj);
+                ((SelectChatUserSheet) obj5).opex_lambda$initTransfer$10((TLRPC.TL_error) obj4, (TLObject) obj3, (TwoStepVerificationActivity) obj2, (TLGen_User) obj);
                 break;
             case 5:
-                ((SendGiftSheet) obj5).opex_lambda$buyPremiumTier$20((TLObject) obj4, (TLRPC.TL_inputStorePaymentGiftPremium) obj3, (TLRPC.TL_error) obj2, (TLRPC.TL_payments_canPurchaseStore) obj);
+                ((SendGiftSheet) obj5).opex_lambda$buyPremiumTier$20((TLObject) obj4, (TLGen_InputStorePaymentPurpose_inputStorePaymentGiftPremium) obj3, (TLRPC.TL_error) obj2, (TLMethod_payments_canPurchaseStore) obj);
                 break;
             case 6:
                 ((SendMessagesHelper) obj5).opex_lambda$prepareImportStickers$117((SendMessagesHelper.ImportingStickers) obj4, (HashMap) obj3, (String) obj2, (MessagesStorage.StringCallback) obj);
@@ -93,22 +92,22 @@ public final /* synthetic */ class v65 implements Runnable {
                 ((SendMessagesHelper) obj5).opex_lambda$didReceivedNotification$2((File) obj4, (MessageObject) obj, (SendMessagesHelper.DelayedMessage) obj3, (String) obj2);
                 break;
             case 9:
-                StarsController.P0((StarsController) obj5, (boolean[]) obj4, (String) obj3, (TLRPC.ChatInvite) obj2, (Utilities.Callback2) obj);
+                StarsController.P0((StarsController) obj5, (boolean[]) obj4, (String) obj3, (TLGen_ChatInvite) obj2, (Utilities.Callback2) obj);
                 break;
             case 10:
                 StarsController.I0((MessagesStorage) obj5, (ArrayList) obj4, (ArrayList) obj3, (ArrayList) obj2, (Utilities.Callback5) obj);
                 break;
             case 11:
-                StarsController.G((List) obj5, (Utilities.Callback2) obj4, (TLRPC.TL_inputStorePaymentStarsTopup) obj3, (TL_stars.TL_starsTopupOption) obj2, (Activity) obj);
+                StarsController.G((List) obj5, (Utilities.Callback2) obj4, (TLGen_InputStorePaymentPurpose_inputStorePaymentStarsTopup) obj3, (TLGen_StarsTopupOption) obj2, (Activity) obj);
                 break;
             case 12:
-                StarsController.w((StarsController) obj5, (AlertDialog) obj4, (TLObject) obj3, (TL_stars.InputSavedStarGift) obj2, (Utilities.Callback) obj);
+                StarsController.w((StarsController) obj5, (AlertDialog) obj4, (TLObject) obj3, (TLGen_InputSavedStarGift) obj2, (Utilities.Callback) obj);
                 break;
             case 13:
                 ((StickersAlert) obj5).opex_lambda$checkUrlAvailable$45((String) obj4, (TLRPC.TL_error) obj3, (TLObject) obj2, (TextView) obj);
                 break;
             case 14:
-                ((SuggestBirthdayActionLayout) obj5).opex_lambda$open$0((TLObject) obj4, (TLRPC.UserFull) obj3, (TL_account.TL_birthday) obj2, (TLRPC.TL_error) obj);
+                ((SuggestBirthdayActionLayout) obj5).opex_lambda$open$0((TLObject) obj4, (TLGen_UserFull) obj3, (TLGen_Birthday) obj2, (TLRPC.TL_error) obj);
                 break;
             case 15:
                 ((TimelineView) obj5).opex_lambda$new$6((ViewGroup) obj4, (Theme.ResourcesProvider) obj3, (BlurringShader.BlurManager) obj2, (View) obj);
@@ -117,18 +116,18 @@ public final /* synthetic */ class v65 implements Runnable {
                 ((TopicsTabsView) obj5).opex_lambda$showTopicOptions$14((MessagesController) obj4, (TLRPC.TL_forumTopic) obj3, (ItemOptions) obj2, (ItemOptions) obj);
                 break;
             case 17:
-                ((UserSelectorBottomSheet) obj5).opex_lambda$openBirthdaySetup$27((TLObject) obj4, (TLRPC.UserFull) obj3, (TL_account.TL_birthday) obj2, (TLRPC.TL_error) obj);
+                ((UserSelectorBottomSheet) obj5).opex_lambda$openBirthdaySetup$27((TLObject) obj4, (TLGen_UserFull) obj3, (TLGen_Birthday) obj2, (TLRPC.TL_error) obj);
                 break;
             case Maneuver.TYPE_ON_RAMP_SHARP_RIGHT /* 18 */:
                 ((WalletEngine2) obj5).opex_lambda$emulateSendNFT$22((AtomicBoolean) obj4, (Utilities.Callback2) obj3, (TL_wallet.walletTransaction) obj2, (String) obj);
                 break;
             default:
-                ((WalletEngine2) obj5).opex_lambda$prepareSend$52((Utilities.Callback3) obj4, (TL_wallet.sendTransfer) obj3, (String) obj2, (String) obj);
+                ((WalletEngine2) obj5).opex_lambda$prepareSend$52((Utilities.Callback3) obj4, (TLMethod_wallet_sendTransfer) obj3, (String) obj2, (String) obj);
                 break;
         }
     }
 
-    public /* synthetic */ v65(ArrayList arrayList, TLObject tLObject, TLRPC.TL_error tL_error, TLRPC.TL_messages_sendQuickReplyMessages tL_messages_sendQuickReplyMessages, QuickRepliesController quickRepliesController) {
+    public /* synthetic */ v65(ArrayList arrayList, TLObject tLObject, TLRPC.TL_error tL_error, TLMethod_messages_sendQuickReplyMessages tL_messages_sendQuickReplyMessages, QuickRepliesController quickRepliesController) {
         this.a = (byte) 1;
         this.b = quickRepliesController;
         this.d = tLObject;

@@ -3,7 +3,7 @@ package org.telegram.ui.Opexgram;
 import android.os.Bundle;
 import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.play.core.integrity.IntegrityTokenResponse;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 import org.telegram.ui.LoginActivity;
 
 /* loaded from: classes3.dex */
@@ -11,11 +11,11 @@ public final /* synthetic */ class d13 implements OnSuccessListener {
     public final /* synthetic */ byte a = 0;
     public final /* synthetic */ LoginActivity b;
     public final /* synthetic */ String c;
-    public final /* synthetic */ TLRPC.auth_SentCode d;
+    public final /* synthetic */ TLGen_auth_SentCode d;
     public final /* synthetic */ Bundle e;
     public final /* synthetic */ boolean f;
 
-    public /* synthetic */ d13(LoginActivity loginActivity, Bundle bundle, TLRPC.auth_SentCode auth_sentcode, String str, boolean z) {
+    public /* synthetic */ d13(LoginActivity loginActivity, Bundle bundle, TLGen_auth_SentCode auth_sentcode, String str, boolean z) {
         this.b = loginActivity;
         this.e = bundle;
         this.d = auth_sentcode;
@@ -35,7 +35,7 @@ public final /* synthetic */ class d13 implements OnSuccessListener {
         }
     }
 
-    public /* synthetic */ d13(LoginActivity loginActivity, String str, TLRPC.auth_SentCode auth_sentcode, Bundle bundle, boolean z) {
+    public /* synthetic */ d13(LoginActivity loginActivity, String str, TLGen_auth_SentCode auth_sentcode, Bundle bundle, boolean z) {
         this.b = loginActivity;
         this.c = str;
         this.d = auth_sentcode;

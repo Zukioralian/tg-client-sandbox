@@ -55,7 +55,6 @@ import org.telegram.ui.Opexgram.z4;
 import org.telegram.messenger.LocaleController;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_communities;
 
 public class CommunityCreateActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
 
@@ -354,7 +353,7 @@ public static void j(org.telegram.ui.community.CommunityCreateActivity p0, java.
     }
 
 
-public static void l(org.telegram.ui.community.CommunityCreateActivity p0, org.telegram.tgnet.TLRPC.Chat p1, java.lang.Boolean p2) {
+public static void l(org.telegram.ui.community.CommunityCreateActivity p0, TLGen_Chat p1, java.lang.Boolean p2) {
         p0.opex_lambda$onClick$3(p1, p2);
     }
 
@@ -364,7 +363,7 @@ public static void l(org.telegram.ui.community.CommunityCreateActivity p0, org.t
     }
 
 
-    public /* synthetic */ void opex_lambda$onClick$3(TLRPC.Chat chat, Boolean bool) {
+    public /* synthetic */ void opex_lambda$onClick$3(TLGen_Chat chat, Boolean bool) {
         linkToCommunity(chat.id, bool.booleanValue());
     }
 
@@ -375,7 +374,7 @@ public static void f(org.telegram.ui.community.CommunityCreateActivity p0, java.
 
 
     public /* synthetic */ void opex_lambda$onFragmentCreate$0(ArrayList arrayList) {
-        ArrayList<TLRPC.Chat> arrayList2 = this.joinedCommunities;
+        ArrayList<TLGen_Chat> arrayList2 = this.joinedCommunities;
         boolean z = arrayList2 == null || arrayList2.isEmpty();
         this.joinedCommunities = arrayList;
         UniversalRecyclerView universalRecyclerView = this.listView;

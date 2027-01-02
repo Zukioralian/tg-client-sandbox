@@ -18,6 +18,7 @@ import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.SerializedData;
 import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.tlgen.*;
 
 /**
  * Gram staking (liquid staking through a pool): the position from wallet.getStakingInfo and the stake / unstake sends.
@@ -138,7 +139,7 @@ public class GramWalletStaking {
      */
     public boolean isAwaitingPayout(TL_wallet.walletTransaction t) {
         if (t == null || !(t.peer instanceof TL_wallet.walletTransactionPeerStaking)) return false;
-        if (!(((TL_wallet.walletTransactionPeerStaking) t.peer).action instanceof TL_wallet.walletStakingActionWithdrawPending)) return false;
+        if (!(((TL_wallet.walletTransactionPeerStaking) t.peer).action == TLGen_WalletStakingAction.walletStakingActionWithdrawPending)) return false;
         return hasPendingPayout() && t.date >= noPendingSince;
     }
 
@@ -191,7 +192,7 @@ public class GramWalletStaking {
     public void load(boolean force) {
         if (!isEnabled() || requestId >= 0) return;
         if (!force && info != null && SystemClock.elapsedRealtime() - loadedAt < FRESH_MS) return;
-        requestId = ConnectionsManager.getInstance(currentAccount).sendRequestTyped(new TL_wallet.getStakingInfo(), AndroidUtilities::runOnUIThread, (res, err) -> {
+        requestId = ConnectionsManager.getInstance(currentAccount).sendRequestTyped(new TLMethod_wallet_getStakingInfo(), AndroidUtilities::runOnUIThread, (res, err) -> {
             requestId = -1;
             if (res != null) {
                 setInfo(res);
@@ -280,7 +281,7 @@ public class GramWalletStaking {
     /** The pending payout as a transaction sheet's subject: not a history row, the amount is pending_ton. */
     public static class PendingPayoutPeer extends TL_wallet.walletTransactionPeerStaking {
         public PendingPayoutPeer() {
-            action = new TL_wallet.walletStakingActionWithdraw();
+            action = TLGen_WalletStakingAction.walletStakingActionWithdraw;
         }
     }
 
@@ -301,7 +302,7 @@ public class GramWalletStaking {
      * pool returns. {@code all}: the server attaches the whole fresh balance less its reserve.
      */
     public void stake(long amount, boolean all, Utilities.Callback<String> whenSent) {
-        final TL_wallet.stake req = new TL_wallet.stake();
+        final TLMethod_wallet_stake req = new TLMethod_wallet_stake();
         req.stake_all = all;
         req.amount = all ? 0 : amount + STAKE_GAS_RESERVE;
         final long balance = GramWallet.getInstance(currentAccount).getBalance();
@@ -310,31 +311,31 @@ public class GramWalletStaking {
                 return "WALLET_STAKING_PREPARED_MISMATCH";
             }
             return null;
-        }, prepared -> new TL_wallet.walletStakingActionDeposit(), prepared -> -(prepared.value - STAKE_GAS_RESERVE), whenSent);
+        }, prepared -> TLGen_WalletStakingAction.walletStakingActionDeposit, prepared -> -(prepared.value - STAKE_GAS_RESERVE), whenSent);
     }
 
     /** Withdraws {@code amount} of the position ({@code all}: the whole of it, which keeps growing). */
     public void unstake(long amount, boolean all, Utilities.Callback<String> whenSent) {
-        final TL_wallet.unstake req = new TL_wallet.unstake();
+        final TLMethod_wallet_unstake req = new TLMethod_wallet_unstake();
         req.withdraw_all = all;
         req.amount = all ? 0 : amount;
         prepare(req, true, prepared -> prepared.value <= 0 || prepared.value > UNSTAKE_VALUE_LIMIT ? "WALLET_STAKING_PREPARED_MISMATCH" : null,
-            prepared -> new TL_wallet.walletStakingActionWithdrawPending(), prepared -> 0, whenSent);
+            prepared -> TLGen_WalletStakingAction.walletStakingActionWithdrawPending, prepared -> 0, whenSent);
     }
 
     interface Check {
-        String check(TL_wallet.walletStakingPrepared prepared);
+        String check(TLGen_wallet_StakingPrepared prepared);
     }
 
     interface ActionOf {
-        TL_wallet.WalletStakingAction action(TL_wallet.walletStakingPrepared prepared);
+        TLGen_WalletStakingAction action(TLGen_wallet_StakingPrepared prepared);
     }
 
     interface AmountOf {
-        long amount(TL_wallet.walletStakingPrepared prepared);
+        long amount(TLGen_wallet_StakingPrepared prepared);
     }
 
-    private void prepare(org.telegram.tgnet.TLMethod<TL_wallet.walletStakingPrepared> req, boolean retry, Check check, ActionOf action, AmountOf amount, Utilities.Callback<String> sent) {
+    private void prepare(org.telegram.tgnet.TLMethod<TLGen_wallet_StakingPrepared> req, boolean retry, Check check, ActionOf action, AmountOf amount, Utilities.Callback<String> sent) {
         if (retry) {
             if (isUpdating()) {
                 sent.run("WALLET_STAKING_BUSY");
@@ -447,23 +448,23 @@ public class GramWalletStaking {
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ TL_wallet.WalletStakingAction opex_lambda$stake$2(TL_wallet.walletStakingPrepared walletstakingprepared) {
-        return new TL_wallet.walletStakingActionDeposit();
+    public static /* synthetic */ TLGen_WalletStakingAction opex_lambda$stake$2(TLGen_wallet_StakingPrepared walletstakingprepared) {
+        return TLGen_WalletStakingAction.walletStakingActionDeposit;
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ TL_wallet.WalletStakingAction opex_lambda$unstake$5(TL_wallet.walletStakingPrepared walletstakingprepared) {
-        return new TL_wallet.walletStakingActionWithdrawPending();
+    public static /* synthetic */ TLGen_WalletStakingAction opex_lambda$unstake$5(TLGen_wallet_StakingPrepared walletstakingprepared) {
+        return TLGen_WalletStakingAction.walletStakingActionWithdrawPending;
     }
 
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ String opex_lambda$unstake$4(TL_wallet.walletStakingPrepared walletstakingprepared) {
+    public static /* synthetic */ String opex_lambda$unstake$4(TLGen_wallet_StakingPrepared walletstakingprepared) {
         long j = walletstakingprepared.value;
         if (j <= 0 || j > 1500000000) {
             return "WALLET_STAKING_PREPARED_MISMATCH";
@@ -475,7 +476,7 @@ public class GramWalletStaking {
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ long opex_lambda$stake$3(TL_wallet.walletStakingPrepared walletstakingprepared) {
+    public static /* synthetic */ long opex_lambda$stake$3(TLGen_wallet_StakingPrepared walletstakingprepared) {
         return -(walletstakingprepared.value - 1000000000);
     }
 
@@ -483,7 +484,7 @@ public class GramWalletStaking {
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ long opex_lambda$unstake$6(TL_wallet.walletStakingPrepared walletstakingprepared) {
+    public static /* synthetic */ long opex_lambda$unstake$6(TLGen_wallet_StakingPrepared walletstakingprepared) {
         return 0L;
     }
 

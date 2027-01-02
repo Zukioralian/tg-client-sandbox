@@ -44,7 +44,7 @@ import org.telegram.messenger.UserObject;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.Theme;
@@ -93,11 +93,11 @@ public class SelectChatUserSheet extends BottomSheetWithRecyclerListView {
     }
 
     private void onTransferButtonClick(View v) {
-        if (!(selectedOwner instanceof TLRPC.User)) return;
+        if (!(selectedOwner instanceof TLGen_User)) return;
         if (button.isLoading()) return;
         button.setLoading(true);
 
-        initTransfer((TLRPC.User) selectedOwner, null, null);
+        initTransfer((TLGen_User) selectedOwner, null, null);
     }
     public static void l0(SelectChatUserSheet owner, ArrayList<UItem> items, UniversalAdapter adapter) {
         owner.fillItems(items, adapter);
@@ -108,7 +108,7 @@ public class SelectChatUserSheet extends BottomSheetWithRecyclerListView {
         return getString(R.string.AppointNewOwner);
     }
 
-    private TLRPC.Chat chat;
+    private TLGen_Chat chat;
     private final TLObject initialOwner;
     private final Runnable whenTransferred;
 
@@ -128,8 +128,8 @@ public class SelectChatUserSheet extends BottomSheetWithRecyclerListView {
 
     public SelectChatUserSheet(
         Context context,
-        TLRPC.Chat chat,
-        TLRPC.User futureCreator,
+        TLGen_Chat chat,
+        TLGen_User futureCreator,
         Runnable whenTransferred,
         Theme.ResourcesProvider resourcesProvider
     ) {
@@ -143,7 +143,7 @@ public class SelectChatUserSheet extends BottomSheetWithRecyclerListView {
         this.initialOwner = futureCreator;
         this.selectedOwner = futureCreator;
         this.whenTransferred = whenTransferred;
-        final TLRPC.User self = UserConfig.getInstance(currentAccount).getCurrentUser();
+        final TLGen_User self = UserConfig.getInstance(currentAccount).getCurrentUser();
 
         searchContainer = new FrameLayout(context);
         searchBox = new FrameLayout(context);
@@ -201,7 +201,7 @@ public class SelectChatUserSheet extends BottomSheetWithRecyclerListView {
             }
             private final Runnable updateSearchRunnable = () -> this.updateSearch();
             private void updateSearch() {
-                final TLRPC.TL_channelParticipantsSearch filter = new TLRPC.TL_channelParticipantsSearch();
+                final TLGen_ChannelParticipantsFilter_channelParticipantsSearch filter = new TLGen_ChannelParticipantsFilter_channelParticipantsSearch();
                 filter.q = searchEdit.getText().toString();
                 search.setFilter(filter);
                 update();
@@ -225,9 +225,9 @@ public class SelectChatUserSheet extends BottomSheetWithRecyclerListView {
         emptyImageView.setImageDrawable(new RLottieDrawable(R.raw.utyan_empty, dp(130), dp(130)));
         emptySearchView.addView(emptyImageView, LayoutHelper.createFrame(130, 130, Gravity.CENTER));
 
-        admins = new ParticipantsList(currentAccount, chat.id, new TLRPC.TL_channelParticipantsAdmins()).listen(this::update);
-        members = new ParticipantsList(currentAccount, chat.id, new TLRPC.TL_channelParticipantsRecent()).listen(this::update);
-        search = new ParticipantsList(currentAccount, chat.id, new TLRPC.TL_channelParticipantsSearch()).listen(this::update);
+        admins = new ParticipantsList(currentAccount, chat.id, new TLGen_ChannelParticipantsFilter_channelParticipantsAdmins()).listen(this::update);
+        members = new ParticipantsList(currentAccount, chat.id, new TLGen_ChannelParticipantsFilter_channelParticipantsRecent()).listen(this::update);
+        search = new ParticipantsList(currentAccount, chat.id, new TLGen_ChannelParticipantsFilter_channelParticipantsSearch()).listen(this::update);
 
         recyclerListView.setPadding(backgroundPaddingLeft, 0, backgroundPaddingLeft, dp(48 + 10 + 10));
         recyclerListView.setClipToPadding(false);
@@ -418,13 +418,13 @@ public class SelectChatUserSheet extends BottomSheetWithRecyclerListView {
     private static class ParticipantsList implements NotificationCenter.NotificationCenterDelegate {
 
         private final int currentAccount;
-        private final TLRPC.Chat chat;
-        private TLRPC.ChatFull chatInfo;
-        public TLRPC.ChannelParticipantsFilter filter;
+        private final TLGen_Chat chat;
+        private TLGen_ChatFull chatInfo;
+        public TLGen_ChannelParticipantsFilter filter;
 
         public final ArrayList<TLObject> users = new ArrayList<>();
 
-        public ParticipantsList(int currentAccount, long chatId, TLRPC.ChannelParticipantsFilter filter) {
+        public ParticipantsList(int currentAccount, long chatId, TLGen_ChannelParticipantsFilter filter) {
             this.currentAccount = currentAccount;
             this.chat = MessagesController.getInstance(currentAccount).getChat(chatId);
             this.chatInfo = MessagesController.getInstance(currentAccount).getChatFull(chatId);
@@ -435,10 +435,10 @@ public class SelectChatUserSheet extends BottomSheetWithRecyclerListView {
             }
         }
 
-        public ParticipantsList setFilter(TLRPC.ChannelParticipantsFilter filter) {
+        public ParticipantsList setFilter(TLGen_ChannelParticipantsFilter filter) {
             final boolean changed;
             final boolean changedType;
-            if (this.filter instanceof TLRPC.TL_channelParticipantsSearch && filter instanceof TLRPC.TL_channelParticipantsSearch) {
+            if (this.filter instanceof TLGen_ChannelParticipantsFilter_channelParticipantsSearch && filter instanceof TLGen_ChannelParticipantsFilter_channelParticipantsSearch) {
                 changed = !TextUtils.equals(this.filter.q, filter.q);
                 changedType = false;
             } else {
@@ -481,14 +481,14 @@ public class SelectChatUserSheet extends BottomSheetWithRecyclerListView {
         }
         public void load() {
             if (loading || endReached) return;
-            if (filter instanceof TLRPC.TL_channelParticipantsSearch && TextUtils.isEmpty(filter.q))
+            if (filter instanceof TLGen_ChannelParticipantsFilter_channelParticipantsSearch && TextUtils.isEmpty(filter.q))
                 return;
             loading = true;
 
             if (!ChatObject.isChannel(chat)) {
 
             } else {
-                final TLRPC.TL_channels_getParticipants request = new TLRPC.TL_channels_getParticipants();
+                final TLMethod_channels_getParticipants request = new TLMethod_channels_getParticipants();
                 request.channel = MessagesController.getInputChannel(chat);
                 request.filter = filter;
                 request.limit = 30;
@@ -538,7 +538,7 @@ public class SelectChatUserSheet extends BottomSheetWithRecyclerListView {
         @Override
         public void didReceivedNotification(int id, int account, Object... args) {
             if (id == NotificationCenter.chatInfoDidLoad) {
-                final TLRPC.ChatFull info = (TLRPC.ChatFull) args[0];
+                final TLGen_ChatFull info = (TLGen_ChatFull) args[0];
                 if (info.id == chat.id) {
                     this.chatInfo = info;
                     if (!ChatObject.isChannel(chat) && loading) {
@@ -565,7 +565,7 @@ public class SelectChatUserSheet extends BottomSheetWithRecyclerListView {
     }
 
     private Context context;
-    private void initTransfer(TLRPC.User user, TLRPC.InputCheckPasswordSRP srp, TwoStepVerificationActivity passwordFragment) {
+    private void initTransfer(TLGen_User user, TLGen_InputCheckPasswordSRP srp, TwoStepVerificationActivity passwordFragment) {
         if (getContext() != null) {
             context = getContext();
         }
@@ -583,15 +583,15 @@ public class SelectChatUserSheet extends BottomSheetWithRecyclerListView {
             });
             return;
         }
-        final TLRPC.TL_channels_editCreator req = new TLRPC.TL_channels_editCreator();
+        final TLMethod_channels_editCreator_layer222 req = new TLMethod_channels_editCreator_layer222();
         if (ChatObject.isChannel(chat)) {
-            req.channel = new TLRPC.TL_inputChannel();
+            req.channel = new TLGen_InputChannel_inputChannel();
             req.channel.channel_id = chat.id;
             req.channel.access_hash = chat.access_hash;
         } else {
-            req.channel = new TLRPC.TL_inputChannelEmpty();
+            req.channel = new TLGen_InputChannel_inputChannelEmpty();
         }
-        req.password = srp != null ? srp : new TLRPC.TL_inputCheckPasswordEmpty();
+        req.password = srp != null ? srp : new TLGen_InputCheckPasswordSRP_inputCheckPasswordEmpty();
         req.user_id = MessagesController.getInstance(currentAccount).getInputUser(user);
         ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
             if (error != null) {
@@ -709,10 +709,10 @@ public class SelectChatUserSheet extends BottomSheetWithRecyclerListView {
                     }
                     builder.show();
                 } else if ("SRP_ID_INVALID".equals(error.text)) {
-                    TL_account.getPassword getPasswordReq = new TL_account.getPassword();
+                    TLMethod_account_getPassword getPasswordReq = new TLMethod_account_getPassword();
                     ConnectionsManager.getInstance(currentAccount).sendRequest(getPasswordReq, (response2, error2) -> AndroidUtilities.runOnUIThread(() -> {
                         if (error2 == null) {
-                            TL_account.Password currentPassword = (TL_account.Password) response2;
+                            TLGen_account_Password currentPassword = (TLGen_account_Password) response2;
                             passwordFragment.setCurrentPasswordInfo(null, currentPassword);
                             TwoStepVerificationActivity.initPasswordNewAlgo(currentPassword);
                             initTransfer(user, passwordFragment.getNewSrpPassword(), passwordFragment);
@@ -781,7 +781,7 @@ public class SelectChatUserSheet extends BottomSheetWithRecyclerListView {
     }
 
 
-        public /* synthetic */ void opex_lambda$initTransfer$12(TLRPC.TL_error tL_error, TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP, TLRPC.User user, TwoStepVerificationActivity twoStepVerificationActivity, TLRPC.TL_channels_editCreator tL_channels_editCreator) {
+        public /* synthetic */ void opex_lambda$initTransfer$12(TLRPC.TL_error tL_error, TLGen_InputCheckPasswordSRP inputCheckPasswordSRP, TLGen_User user, TwoStepVerificationActivity twoStepVerificationActivity, TLMethod_channels_editCreator_layer222 tL_channels_editCreator) {
         int i;
         if (tL_error == null) {
             if (inputCheckPasswordSRP != null) {
@@ -813,7 +813,7 @@ public class SelectChatUserSheet extends BottomSheetWithRecyclerListView {
             }
             if (!"PASSWORD_MISSING".equals(tL_error.text) && !tL_error.text.startsWith("PASSWORD_TOO_FRESH_") && !tL_error.text.startsWith("SESSION_TOO_FRESH_")) {
                 if ("SRP_ID_INVALID".equals(tL_error.text)) {
-                    ConnectionsManager.getInstance(this.currentAccount).sendRequest(new TL_account.getPassword(), new sa3(this, twoStepVerificationActivity, user, (byte) 22), 8);
+                    ConnectionsManager.getInstance(this.currentAccount).sendRequest(new TLMethod_account_getPassword(), new sa3(this, twoStepVerificationActivity, user, (byte) 22), 8);
                     return;
                 }
                 if (!tL_error.text.equals("CHANNELS_TOO_MUCH")) {
@@ -924,7 +924,7 @@ public class SelectChatUserSheet extends BottomSheetWithRecyclerListView {
     }
 
 
-        public /* synthetic */ void opex_lambda$initTransfer$11(TwoStepVerificationActivity twoStepVerificationActivity, TLRPC.User user, TLObject tLObject, TLRPC.TL_error tL_error) {
+        public /* synthetic */ void opex_lambda$initTransfer$11(TwoStepVerificationActivity twoStepVerificationActivity, TLGen_User user, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new v65(this, tL_error, tLObject, twoStepVerificationActivity, user, (byte) 4));
     }
 
@@ -954,9 +954,9 @@ public class SelectChatUserSheet extends BottomSheetWithRecyclerListView {
     }
 
 
-    public /* synthetic */ void opex_lambda$initTransfer$10(TLRPC.TL_error tL_error, TLObject tLObject, TwoStepVerificationActivity twoStepVerificationActivity, TLRPC.User user) {
+    public /* synthetic */ void opex_lambda$initTransfer$10(TLRPC.TL_error tL_error, TLObject tLObject, TwoStepVerificationActivity twoStepVerificationActivity, TLGen_User user) {
         if (tL_error == null) {
-            TL_account.Password password = (TL_account.Password) tLObject;
+            TLGen_account_Password password = (TLGen_account_Password) tLObject;
             twoStepVerificationActivity.setCurrentPasswordInfo(null, password);
             TwoStepVerificationActivity.initPasswordNewAlgo(password);
             opex_lambda$initTransfer$4(user, twoStepVerificationActivity, twoStepVerificationActivity.getNewSrpPassword());
@@ -964,16 +964,16 @@ public class SelectChatUserSheet extends BottomSheetWithRecyclerListView {
     }
 
 
-    public void opex_lambda$initTransfer$4(TLRPC.User user, TwoStepVerificationActivity twoStepVerificationActivity, TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP) {
+    public void opex_lambda$initTransfer$4(TLGen_User user, TwoStepVerificationActivity twoStepVerificationActivity, TLGen_InputCheckPasswordSRP inputCheckPasswordSRP) {
         initTransfer(user, inputCheckPasswordSRP, twoStepVerificationActivity);
     }
 
-public static void o0(org.telegram.ui.SelectChatUserSheet p0, org.telegram.tgnet.TLRPC.User p1, org.telegram.ui.ActionBar.AlertDialog p2, int p3) {
+public static void o0(org.telegram.ui.SelectChatUserSheet p0, TLGen_User p1, org.telegram.ui.ActionBar.AlertDialog p2, int p3) {
         p0.opex_lambda$initTransfer$5(p1, p2, p3);
     }
 
 
-    public /* synthetic */ void opex_lambda$initTransfer$5(TLRPC.User user, AlertDialog alertDialog, int i) {
+    public /* synthetic */ void opex_lambda$initTransfer$5(TLGen_User user, AlertDialog alertDialog, int i) {
         BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
         if (safeLastFragment == null) {
             return;
@@ -985,7 +985,7 @@ public static void o0(org.telegram.ui.SelectChatUserSheet p0, org.telegram.tgnet
     }
 
 
-    public /* synthetic */ void opex_lambda$initTransfer$13(TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP, TLRPC.User user, TwoStepVerificationActivity twoStepVerificationActivity, TLRPC.TL_channels_editCreator tL_channels_editCreator, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$initTransfer$13(TLGen_InputCheckPasswordSRP inputCheckPasswordSRP, TLGen_User user, TwoStepVerificationActivity twoStepVerificationActivity, TLMethod_channels_editCreator_layer222 tL_channels_editCreator, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new dw(this, tL_error, inputCheckPasswordSRP, user, twoStepVerificationActivity, tL_channels_editCreator, (byte) 23));
     }
 
@@ -998,7 +998,7 @@ public static void o0(org.telegram.ui.SelectChatUserSheet p0, org.telegram.tgnet
         position--;
         final UItem item = adapter.getItem(position);
         if (item == null) return;
-        if (item.object instanceof TLRPC.User || item.object instanceof TLRPC.Chat) {
+        if (item.object instanceof TLGen_User || item.object instanceof TLGen_Chat) {
             ((ProfileSearchCell) view).setChecked(true, true);
             selectedOwner = (TLObject) item.object;
             updateButton(true);
@@ -1007,12 +1007,12 @@ public static void o0(org.telegram.ui.SelectChatUserSheet p0, org.telegram.tgnet
     }
 
 
-public static void A0(org.telegram.ui.SelectChatUserSheet p0, org.telegram.tgnet.TLRPC.User p1, org.telegram.tgnet.TLRPC.InputCheckPasswordSRP p2, org.telegram.ui.TwoStepVerificationActivity p3, long p4) {
+public static void A0(org.telegram.ui.SelectChatUserSheet p0, TLGen_User p1, TLGen_InputCheckPasswordSRP p2, org.telegram.ui.TwoStepVerificationActivity p3, long p4) {
         p0.opex_lambda$initTransfer$3(p1, p2, p3, p4);
     }
 
 
-public static void r0(org.telegram.ui.SelectChatUserSheet p0, org.telegram.tgnet.TLRPC.User p1, org.telegram.ui.TwoStepVerificationActivity p2, org.telegram.tgnet.TLRPC.InputCheckPasswordSRP p3) {
+public static void r0(org.telegram.ui.SelectChatUserSheet p0, TLGen_User p1, org.telegram.ui.TwoStepVerificationActivity p2, TLGen_InputCheckPasswordSRP p3) {
         p0.opex_lambda$initTransfer$4(p1, p2, p3);
     }
 
@@ -1021,7 +1021,7 @@ public static void r0(org.telegram.ui.SelectChatUserSheet p0, org.telegram.tgnet
 
     /* JADX INFO: Access modifiers changed from: private */
     /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ void opex_lambda$initTransfer$3(TLRPC.User user, TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP, TwoStepVerificationActivity twoStepVerificationActivity, long j) {
+    public /* synthetic */ void opex_lambda$initTransfer$3(TLGen_User user, TLGen_InputCheckPasswordSRP inputCheckPasswordSRP, TwoStepVerificationActivity twoStepVerificationActivity, long j) {
         if (j != 0) {
             this.chat = MessagesController.getInstance(((BottomSheet) this).currentAccount).getChat(Long.valueOf(j));
             opex_lambda$initTransfer$4(user, twoStepVerificationActivity, inputCheckPasswordSRP);

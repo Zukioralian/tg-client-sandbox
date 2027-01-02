@@ -25,10 +25,7 @@ import org.telegram.messenger.support.LongSparseIntArray;
 import org.telegram.messenger.voip.NativeInstance;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.TLRPC.TL_channels_createChannel;
-import org.telegram.tgnet.TLRPC.TL_channels_inviteToChannel;
-import org.telegram.tgnet.TLRPC.TL_messages_createChat;
-import org.telegram.tgnet.TLRPC.TL_messages_editChatAdmin;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.BottomSheet;
 import org.telegram.ui.ActionBar.Theme;
@@ -385,25 +382,25 @@ public final /* synthetic */ class g33 implements Runnable {
                 MessagePrivateSeenView.g((TLRPC.TL_error) this.c, (ButtonWithCounterView) this.b, (BottomSheet) this.d, (Runnable) this.e);
                 return;
             case Maneuver.TYPE_ON_RAMP_NORMAL_LEFT /* 15 */:
-                ((MessagesController) this.b).opex_lambda$getDifference$375((TLRPC.updates_Difference) this.c, (m33) this.d, (m33) this.e);
+                ((MessagesController) this.b).opex_lambda$getDifference$375((TLGen_updates_Difference) this.c, (m33) this.d, (m33) this.e);
                 return;
             case 16:
-                ((MessagesController) this.b).opex_lambda$getDifference$374((ArrayList) this.c, (TLRPC.updates_Difference) this.d, (m33) this.e);
+                ((MessagesController) this.b).opex_lambda$getDifference$374((ArrayList) this.c, (TLGen_updates_Difference) this.d, (m33) this.e);
                 return;
             case Maneuver.TYPE_ON_RAMP_SHARP_LEFT /* 17 */:
-                ((MessagesController) this.b).opex_lambda$createChat$273((TLRPC.TL_error) this.c, (BaseFragment) this.d, (TLRPC.TL_channels_createChannel) this.e);
+                ((MessagesController) this.b).opex_lambda$createChat$273((TLRPC.TL_error) this.c, (BaseFragment) this.d, (TLMethod_channels_createChannel) this.e);
                 return;
             case Maneuver.TYPE_ON_RAMP_SHARP_RIGHT /* 18 */:
-                ((MessagesController) this.b).opex_lambda$createChat$270((TLRPC.TL_error) this.c, (BaseFragment) this.d, (TLRPC.TL_messages_createChat) this.e);
+                ((MessagesController) this.b).opex_lambda$createChat$270((TLRPC.TL_error) this.c, (BaseFragment) this.d, (TLMethod_messages_createChat) this.e);
                 return;
             case Maneuver.TYPE_ON_RAMP_U_TURN_LEFT /* 19 */:
-                ((MessagesController) this.b).opex_lambda$setUserAdminRole$117((TLRPC.TL_error) this.c, (BaseFragment) this.d, (TLRPC.TL_messages_editChatAdmin) this.e);
+                ((MessagesController) this.b).opex_lambda$setUserAdminRole$117((TLRPC.TL_error) this.c, (BaseFragment) this.d, (TLMethod_messages_editChatAdmin) this.e);
                 return;
             case 20:
-                ((MessagesController) this.b).opex_lambda$addUsersToChannel$286((TLRPC.TL_error) this.c, (BaseFragment) this.d, (TLRPC.TL_channels_inviteToChannel) this.e);
+                ((MessagesController) this.b).opex_lambda$addUsersToChannel$286((TLRPC.TL_error) this.c, (BaseFragment) this.d, (TLMethod_channels_inviteToChannel) this.e);
                 return;
             case 21:
-                ((MessagesController) this.b).opex_lambda$completeDialogsReset$224((TLRPC.messages_Dialogs) this.c, (m33) this.d, (m33) this.e);
+                ((MessagesController) this.b).opex_lambda$completeDialogsReset$224((TLGen_messages_Dialogs) this.c, (m33) this.d, (m33) this.e);
                 return;
             case 22:
                 ((MessagesController) this.b).opex_lambda$saveThemeToServer$131((String) this.e, (Theme.ThemeAccent) this.c, (Theme.ThemeInfo) this.d);
@@ -412,7 +409,7 @@ public final /* synthetic */ class g33 implements Runnable {
                 ((MessagesStorage) this.b).opex_lambda$markMessagesAsRead$240((LongSparseIntArray) this.c, (LongSparseIntArray) this.d, (SparseIntArray) this.e);
                 return;
             case Maneuver.TYPE_OFF_RAMP_NORMAL_RIGHT /* 24 */:
-                ((MessagesStorage) this.b).opex_lambda$putEncryptedChat$199((TLRPC.EncryptedChat) this.c, (TLRPC.User) this.d, (TLRPC.Dialog) this.e);
+                ((MessagesStorage) this.b).opex_lambda$putEncryptedChat$199((TLRPC.EncryptedChat) this.c, (TLGen_User) this.d, (TLGen_Dialog) this.e);
                 return;
             case Maneuver.TYPE_FORK_LEFT /* 25 */:
                 ((MessagesStorage) this.b).opex_lambda$addRecentLocalFile$99((TLRPC.Document) this.c, (String) this.e, (String) this.d);

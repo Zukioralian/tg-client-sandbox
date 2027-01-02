@@ -7,7 +7,7 @@ import android.graphics.Shader;
 import android.view.View;
 import org.telegram.messenger.ImageReceiver;
 import org.telegram.messenger.UserConfig;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 import org.telegram.ui.Components.AvatarDrawable;
 
 public final class dn4 {
@@ -15,7 +15,7 @@ public final class dn4 {
     public final ImageReceiver b;
     public final AvatarDrawable c;
     public final Matrix d;
-    public final TLRPC.User e;
+    public final TLGen_User e;
     public BitmapShader f;
     public Bitmap g;
     public int h;
@@ -36,7 +36,7 @@ public final class dn4 {
         if (e74Var != null) {
             imageReceiver.setDelegate(new xx3(e74Var, (byte) 24));
         }
-        TLRPC.User currentUser = UserConfig.getInstance(i).getCurrentUser();
+        TLGen_User currentUser = UserConfig.getInstance(i).getCurrentUser();
         this.e = currentUser;
         if (currentUser != null) {
             avatarDrawable.setInfo(i, currentUser);

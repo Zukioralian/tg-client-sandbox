@@ -2386,7 +2386,7 @@ public static void m(org.telegram.ui.NotificationsCustomSettingsActivity p0, jav
         p0.opex_lambda$loadExceptions$20(p1);
     }
 
-    private void opex_lambda$loadExceptions$20(ArrayList<TLRPC.TL_topPeer> topPeers) {
+    private void opex_lambda$loadExceptions$20(ArrayList<TLGen_TopPeer> topPeers) {
         ArrayList<NotificationsSettingsActivity.NotificationException> usersResult = new ArrayList<>();
         ArrayList<NotificationsSettingsActivity.NotificationException> chatsResult = new ArrayList<>();
         ArrayList<NotificationsSettingsActivity.NotificationException> storiesResult = new ArrayList<>();
@@ -2396,8 +2396,8 @@ public static void m(org.telegram.ui.NotificationsCustomSettingsActivity p0, jav
         ArrayList<Long> usersToLoad = new ArrayList<>();
         ArrayList<Long> chatsToLoad = new ArrayList<>();
         ArrayList<Integer> encryptedChatsToLoad = new ArrayList<>();
-        ArrayList<TLRPC.User> users = new ArrayList<>();
-        ArrayList<TLRPC.Chat> chats = new ArrayList<>();
+        ArrayList<TLGen_User> users = new ArrayList<>();
+        ArrayList<TLGen_Chat> chats = new ArrayList<>();
         ArrayList<TLRPC.EncryptedChat> encryptedChats = new ArrayList<>();
         long selfId = getUserConfig().clientUserId;
         SharedPreferences preferences = getNotificationsSettings();
@@ -2425,7 +2425,7 @@ public static void m(org.telegram.ui.NotificationsCustomSettingsActivity p0, jav
                             encryptedChatsToLoad.add(encryptedChatId);
                             waitingForLoadExceptions.put(did, exception);
                         } else {
-                            TLRPC.User user = getMessagesController().getUser(encryptedChat.user_id);
+                            TLGen_User user = getMessagesController().getUser(encryptedChat.user_id);
                             if (user == null) {
                                 usersToLoad.add(encryptedChat.user_id);
                                 waitingForLoadExceptions.put(encryptedChat.user_id, exception);
@@ -2435,7 +2435,7 @@ public static void m(org.telegram.ui.NotificationsCustomSettingsActivity p0, jav
                         }
                         usersResult.add(exception);
                     } else if (DialogObject.isUserDialog(did)) {
-                        TLRPC.User user = getMessagesController().getUser(did);
+                        TLGen_User user = getMessagesController().getUser(did);
                         if (user == null) {
                             usersToLoad.add(did);
                             waitingForLoadExceptions.put(did, exception);
@@ -2444,7 +2444,7 @@ public static void m(org.telegram.ui.NotificationsCustomSettingsActivity p0, jav
                         }
                         usersResult.add(exception);
                     } else {
-                        TLRPC.Chat chat = getMessagesController().getChat(-did);
+                        TLGen_Chat chat = getMessagesController().getChat(-did);
                         if (chat == null) {
                             chatsToLoad.add(-did);
                             waitingForLoadExceptions.put(did, exception);
@@ -2474,7 +2474,7 @@ public static void m(org.telegram.ui.NotificationsCustomSettingsActivity p0, jav
                         exception.story = true;
                         exception.notify = ((Boolean) entry.getValue()) ? 0 : Integer.MAX_VALUE;
                         if (DialogObject.isUserDialog(did)) {
-                            TLRPC.User user = getMessagesController().getUser(did);
+                            TLGen_User user = getMessagesController().getUser(did);
                             if (user == null) {
                                 usersToLoad.add(did);
                                 waitingForLoadExceptions.put(did, exception);
@@ -2491,7 +2491,7 @@ public static void m(org.telegram.ui.NotificationsCustomSettingsActivity p0, jav
         if (topPeers != null) {
             Collections.sort(topPeers, Comparator.comparingDouble(a -> a.rating));
             for (int i = Math.max(0, topPeers.size() - 6); i < topPeers.size(); ++i) {
-                TLRPC.TL_topPeer topPeer = topPeers.get(i);
+                TLGen_TopPeer topPeer = topPeers.get(i);
                 final long did = DialogObject.getPeerDialogId(topPeer.peer);
                 if (!customStories.contains(did)) {
                     NotificationsSettingsActivity.NotificationException exception = new NotificationsSettingsActivity.NotificationException();
@@ -2500,7 +2500,7 @@ public static void m(org.telegram.ui.NotificationsCustomSettingsActivity p0, jav
                     exception.notify = 0;
                     exception.auto = true;
                     if (DialogObject.isUserDialog(did)) {
-                        TLRPC.User user = getMessagesController().getUser(did);
+                        TLGen_User user = getMessagesController().getUser(did);
                         if (user == null) {
                             usersToLoad.add(did);
                             waitingForLoadExceptions.put(did, exception);
@@ -2528,7 +2528,7 @@ public static void m(org.telegram.ui.NotificationsCustomSettingsActivity p0, jav
                 FileLog.e(e);
             }
             for (int a = 0, size = chats.size(); a < size; a++) {
-                TLRPC.Chat chat = chats.get(a);
+                TLGen_Chat chat = chats.get(a);
                 if (chat.left || chat.kicked || chat.migrated_to != null) {
                     continue;
                 }
@@ -2543,7 +2543,7 @@ public static void m(org.telegram.ui.NotificationsCustomSettingsActivity p0, jav
                 }
             }
             for (int a = 0, size = users.size(); a < size; a++) {
-                TLRPC.User user = users.get(a);
+                TLGen_User user = users.get(a);
                 if (user.deleted) {
                     continue;
                 }
@@ -2721,16 +2721,16 @@ public static void v(org.telegram.ui.NotificationsCustomSettingsActivity p0, and
                 if (object instanceof NotificationsSettingsActivity.NotificationException) {
                     notificationException4 = (NotificationsSettingsActivity.NotificationException) object;
                 } else {
-                    boolean z5 = object instanceof TLRPC.User;
-                    long j = z5 ? ((TLRPC.User) object).id : -((TLRPC.Chat) object).id;
+                    boolean z5 = object instanceof TLGen_User;
+                    long j = z5 ? ((TLGen_User) object).id : -((TLGen_Chat) object).id;
                     if (!this.exceptionsDict.containsKey(Long.valueOf(j))) {
                         NotificationsSettingsActivity.NotificationException notificationException6 = new NotificationsSettingsActivity.NotificationException();
                         notificationException6.story = true;
                         notificationException6.did = j;
                         if (z5) {
-                            notificationException6.did = ((TLRPC.User) object).id;
+                            notificationException6.did = ((TLGen_User) object).id;
                         } else {
-                            notificationException6.did = -((TLRPC.Chat) object).id;
+                            notificationException6.did = -((TLGen_Chat) object).id;
                         }
                         z2 = true;
                         notificationException3 = notificationException6;
@@ -2898,9 +2898,9 @@ public static void v(org.telegram.ui.NotificationsCustomSettingsActivity p0, and
                                 editor.remove("notify2_" + exception.did).remove("custom_" + exception.did);
                             }
                             getMessagesStorage().setDialogFlags(exception.did, 0);
-                            TLRPC.Dialog dialog = getMessagesController().dialogs_dict.get(exception.did);
+                            TLGen_Dialog dialog = getMessagesController().dialogs_dict.get(exception.did);
                             if (dialog != null) {
-                                dialog.notify_settings = new TLRPC.TL_peerNotifySettings();
+                                dialog.notify_settings = new TLGen_PeerNotifySettings_peerNotifySettings();
                             }
                         }
                         editor.commit();
@@ -3174,8 +3174,8 @@ public static void v(org.telegram.ui.NotificationsCustomSettingsActivity p0, and
         if (adapter2 == searchAdapter2) {
             Object object2 = searchAdapter2.getObject(i);
             if (!(object2 instanceof NotificationsSettingsActivity.NotificationException)) {
-                boolean z8 = object2 instanceof TLRPC.User;
-                long j2 = z8 ? ((TLRPC.User) object2).id : -((TLRPC.Chat) object2).id;
+                boolean z8 = object2 instanceof TLGen_User;
+                long j2 = z8 ? ((TLGen_User) object2).id : -((TLGen_Chat) object2).id;
                 if (this.exceptionsDict.containsKey(Long.valueOf(j2))) {
                     notificationException = this.exceptionsDict.get(Long.valueOf(j2));
                     z3Init = false;
@@ -3183,9 +3183,9 @@ public static void v(org.telegram.ui.NotificationsCustomSettingsActivity p0, and
                     NotificationsSettingsActivity.NotificationException notificationException7 = new NotificationsSettingsActivity.NotificationException();
                     notificationException7.did = j2;
                     if (z8) {
-                        notificationException7.did = ((TLRPC.User) object2).id;
+                        notificationException7.did = ((TLGen_User) object2).id;
                     } else {
-                        notificationException7.did = -((TLRPC.Chat) object2).id;
+                        notificationException7.did = -((TLGen_Chat) object2).id;
                     }
                     notificationException = notificationException7;
                 }

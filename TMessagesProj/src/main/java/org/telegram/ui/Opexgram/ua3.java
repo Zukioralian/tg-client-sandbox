@@ -30,8 +30,7 @@ import org.telegram.messenger.voip.NativeInstance;
 import org.telegram.messenger.voip.OpusDred;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tgnet.tl.TL_chatlists;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.BottomSheet;
 import org.telegram.ui.ActionBar.Theme;
@@ -84,7 +83,7 @@ public final /* synthetic */ class ua3 implements Runnable {
                 ((MediaDataController) obj2).opex_lambda$putPremiumPromoToCache$10((TLRPC.TL_help_premiumPromo) obj, i4);
                 break;
             case 2:
-                ((MediaDataController) obj2).opex_lambda$updateEmojiStatuses$236(i4, (TL_account.TL_emojiStatuses) obj);
+                ((MediaDataController) obj2).opex_lambda$updateEmojiStatuses$236(i4, (TLGen_account_EmojiStatuses_emojiStatuses) obj);
                 break;
             case 3:
                 MediaDataController.r((MediaDataController) obj2, (TLRPC.StickerSet) obj, i4);
@@ -99,7 +98,7 @@ public final /* synthetic */ class ua3 implements Runnable {
                 ((MessagesController) obj2).opex_lambda$loadGlobalNotificationsSettings$213((TLObject) obj, i4);
                 break;
             case 7:
-                ((MessagesController) obj2).opex_lambda$migrateDialogs$227((TLRPC.messages_Dialogs) obj, i4);
+                ((MessagesController) obj2).opex_lambda$migrateDialogs$227((TLGen_messages_Dialogs) obj, i4);
                 break;
             case 8:
                 ((MessagesController) obj2).opex_lambda$checkCanOpenChat$478(i4, (BaseFragment) obj);
@@ -111,7 +110,7 @@ public final /* synthetic */ class ua3 implements Runnable {
                 ((MessagesStorage) obj2).opex_lambda$broadcastScheduledMessagesChange$243((Long) obj, i4);
                 break;
             case 11:
-                ((MessagesStorage) obj2).opex_lambda$putDialogs$276((TLRPC.messages_Dialogs) obj, i4);
+                ((MessagesStorage) obj2).opex_lambda$putDialogs$276((TLGen_messages_Dialogs) obj, i4);
                 break;
             case 12:
                 ((MessagesStorage) obj2).opex_lambda$getNewsFeedCache$55(i4, (Utilities.Callback) obj);
@@ -246,10 +245,10 @@ public final /* synthetic */ class ua3 implements Runnable {
             pf4.a = false;
             return;
         }
-        ArrayList<TLRPC.Peer> peers = new ArrayList<>();
-        TL_chatlists.chatlist_ChatlistInvite invite = null;
-        if (response instanceof TL_chatlists.TL_chatlists_chatlistInvite) {
-            TL_chatlists.TL_chatlists_chatlistInvite result = (TL_chatlists.TL_chatlists_chatlistInvite) response;
+        ArrayList<TLGen_Peer> peers = new ArrayList<>();
+        TLGen_chatlists_ChatlistInvite invite = null;
+        if (response instanceof TLGen_chatlists_ChatlistInvite_chatlistInvite) {
+            TLGen_chatlists_ChatlistInvite_chatlistInvite result = (TLGen_chatlists_ChatlistInvite_chatlistInvite) response;
             if (result.peers.isEmpty()) {
                 return;
             }
@@ -257,8 +256,8 @@ public final /* synthetic */ class ua3 implements Runnable {
             peers.addAll(result.peers);
             MessagesController.getInstance(account).putChats(result.chats, false);
             MessagesController.getInstance(account).putUsers(result.users, false);
-        } else if (response instanceof TL_chatlists.TL_chatlists_chatlistInviteAlready) {
-            TL_chatlists.TL_chatlists_chatlistInviteAlready result = (TL_chatlists.TL_chatlists_chatlistInviteAlready) response;
+        } else if (response instanceof TLGen_chatlists_ChatlistInvite_chatlistInviteAlready) {
+            TLGen_chatlists_ChatlistInvite_chatlistInviteAlready result = (TLGen_chatlists_ChatlistInvite_chatlistInviteAlready) response;
             if (result.missing_peers.isEmpty()) {
                 rf4.b();
                 return;
@@ -284,7 +283,7 @@ public final /* synthetic */ class ua3 implements Runnable {
         ArrayList<TLObject> objects = new ArrayList<>();
         if (!peers.isEmpty()) {
             MessagesController messagesController = MessagesController.getInstance(currentAccount);
-            for (TLRPC.Peer peer : peers) {
+            for (TLGen_Peer peer : peers) {
                 long peerId = MessageObject.getPeerId(peer);
                 TLObject object = DialogObject.isUserDialog(peerId) ? messagesController.getUser(peerId) : messagesController.getChat(-peerId);
                 if (object != null) {
@@ -308,10 +307,10 @@ public final /* synthetic */ class ua3 implements Runnable {
                 TLObject object = objects.get(i);
                 avatars.d[i] = ia4.a(object);
                 AvatarDrawable avatar = avatars.c[i];
-                if (object instanceof TLRPC.User) {
-                    avatar.setInfo(currentAccount, (TLRPC.User) object);
+                if (object instanceof TLGen_User) {
+                    avatar.setInfo(currentAccount, (TLGen_User) object);
                 } else {
-                    avatar.setInfo(currentAccount, (TLRPC.Chat) object);
+                    avatar.setInfo(currentAccount, (TLGen_Chat) object);
                 }
                 avatars.b[i].setForUserOrChat(object, avatar);
             }

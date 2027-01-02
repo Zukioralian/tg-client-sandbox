@@ -1258,11 +1258,11 @@ public class ChatThemeBottomSheet extends BottomSheet implements NotificationCen
         }
 
         public void opex_lambda$parseTheme$0(TLObject tLObject, Theme.ThemeInfo themeInfo) {
-            if (!(tLObject instanceof TLRPC.TL_wallPaper)) {
+            if (!(tLObject instanceof TLGen_WallPaper_wallPaper)) {
                 themeInfo.badWallpaper = true;
                 return;
             }
-            TLRPC.WallPaper wallPaper = (TLRPC.WallPaper) tLObject;
+            TLGen_WallPaper wallPaper = (TLGen_WallPaper) tLObject;
             String attachFileName = FileLoader.getAttachFileName(wallPaper.document);
             if (this.loadingThemes.containsKey(attachFileName)) {
                 return;
@@ -1889,7 +1889,7 @@ public class ChatThemeBottomSheet extends BottomSheet implements NotificationCen
         int i = 0;
         if (this.selectedItem != null) {
             this.isLightDarkChangeAnimation = true;
-            TLRPC.WallPaper currentWallpaper = hasChanges() ? null : this.themeDelegate.getCurrentWallpaper();
+            TLGen_WallPaper currentWallpaper = hasChanges() ? null : this.themeDelegate.getCurrentWallpaper();
             EmojiThemes emojiThemes = this.selectedItem.chatTheme;
             boolean z2 = emojiThemes.showAsDefaultStub;
             ChatActivity.ThemeDelegate themeDelegate = this.themeDelegate;

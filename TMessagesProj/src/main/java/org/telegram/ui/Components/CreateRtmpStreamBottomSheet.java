@@ -31,7 +31,6 @@ import org.telegram.messenger.Utilities;
 import org.telegram.messenger.browser.Browser;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_phone;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.Theme;
@@ -49,6 +48,7 @@ import org.telegram.ui.Opexgram.ti0;
 import org.telegram.ui.Opexgram.x93;
 import org.telegram.ui.Opexgram.yc1;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tlgen.*;
 import org.telegram.ui.Components.JoinCallAlert;
 import org.telegram.ui.Components.RecyclerListView;
 import org.telegram.ui.Components.TextStyleSpan;
@@ -56,7 +56,7 @@ import org.telegram.ui.Components.UItem;
 
 public class CreateRtmpStreamBottomSheet extends BottomSheetWithRecyclerListView {
 
-    public static void z0(CreateRtmpStreamBottomSheet sheet, TLRPC.Peer peer, View view) {
+    public static void z0(CreateRtmpStreamBottomSheet sheet, TLGen_Peer peer, View view) {
         sheet.selectAfterDismiss = MessagesController.getInstance(sheet.currentAccount).getInputPeer(MessageObject.getPeerId(peer));
         sheet.dismiss();
     }
@@ -66,7 +66,7 @@ public class CreateRtmpStreamBottomSheet extends BottomSheetWithRecyclerListView
 
     private static final int CONTAINER_HEIGHT_DP = 72;
 
-    public static void show(TLRPC.Peer peer, BaseFragment fragment, long dialogId, boolean hasFewPeers, JoinCallAlert.JoinCallAlertDelegate joinCallDelegate) {
+    public static void show(TLGen_Peer peer, BaseFragment fragment, long dialogId, boolean hasFewPeers, JoinCallAlert.JoinCallAlertDelegate joinCallDelegate) {
         CreateRtmpStreamBottomSheet alert = new CreateRtmpStreamBottomSheet(fragment, peer, dialogId, hasFewPeers, joinCallDelegate);
         if (fragment != null && fragment.getParentActivity() != null) {
             fragment.showDialog(alert);
@@ -77,7 +77,7 @@ public class CreateRtmpStreamBottomSheet extends BottomSheetWithRecyclerListView
 
     private final boolean story;
     private final JoinCallAlert.JoinCallAlertDelegate joinCallDelegate;
-    private TLRPC.InputPeer selectAfterDismiss;
+    private TLGen_InputPeer selectAfterDismiss;
     private final boolean hasFewPeers;
     private String rtmpUrl;
     private String rtmpKey;
@@ -90,8 +90,8 @@ public class CreateRtmpStreamBottomSheet extends BottomSheetWithRecyclerListView
     public CreateRtmpStreamBottomSheet(
         Context context,
         int currentAccount,
-        TL_phone.getGroupCallStreamRtmpUrl request,
-        TL_phone.groupCallStreamRtmpUrl config,
+        TLMethod_phone_getGroupCallStreamRtmpUrl request,
+        TLGen_phone_GroupCallStreamRtmpUrl config,
         Utilities.Callback<Browser.Progress> start,
         Theme.ResourcesProvider resourcesProvider
     ) {
@@ -130,8 +130,8 @@ public class CreateRtmpStreamBottomSheet extends BottomSheetWithRecyclerListView
                             request.revoke = true;
                             ConnectionsManager.getInstance(currentAccount).sendRequest(request, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
                                 revokeBtn.setLoading(false);
-                                if (res instanceof TL_phone.groupCallStreamRtmpUrl) {
-                                    TL_phone.groupCallStreamRtmpUrl rtmpUrl = (TL_phone.groupCallStreamRtmpUrl) res;
+                                if (res instanceof TLGen_phone_GroupCallStreamRtmpUrl) {
+                                    TLGen_phone_GroupCallStreamRtmpUrl rtmpUrl = (TLGen_phone_GroupCallStreamRtmpUrl) res;
                                     this.rtmpUrl = rtmpUrl.url;
                                     this.rtmpKey = rtmpUrl.key;
                                     this.rtmpKeySpoiled = new SpannableStringBuilder(rtmpKey);
@@ -168,12 +168,12 @@ public class CreateRtmpStreamBottomSheet extends BottomSheetWithRecyclerListView
     }
 
     public static void n0(CreateRtmpStreamBottomSheet sheet, TLObject response) {
-        if (response != null && response instanceof TL_phone.groupCallStreamRtmpUrl) {
-            sheet.applyRtmpConfig((TL_phone.groupCallStreamRtmpUrl) response);
+        if (response != null && response instanceof TLGen_phone_GroupCallStreamRtmpUrl) {
+            sheet.applyRtmpConfig((TLGen_phone_GroupCallStreamRtmpUrl) response);
         }
     }
 
-    private void applyRtmpConfig(TL_phone.groupCallStreamRtmpUrl config) {
+    private void applyRtmpConfig(TLGen_phone_GroupCallStreamRtmpUrl config) {
         this.rtmpUrl = config.url;
         this.rtmpKey = config.key;
 
@@ -195,14 +195,14 @@ public class CreateRtmpStreamBottomSheet extends BottomSheetWithRecyclerListView
         if (revokeBtn.isLoading()) return;
         revokeBtn.setLoading(true);
 
-        final TL_phone.getGroupCallStreamRtmpUrl req = new TL_phone.getGroupCallStreamRtmpUrl();
+        final TLMethod_phone_getGroupCallStreamRtmpUrl req = new TLMethod_phone_getGroupCallStreamRtmpUrl();
         req.peer = MessagesController.getInstance(currentAccount).getInputPeer(dialogId);
         req.revoke = true;
         ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
             revokeBtn.setLoading(false);
             if (response != null) {
-                if (response instanceof TL_phone.groupCallStreamRtmpUrl) {
-                    TL_phone.groupCallStreamRtmpUrl rtmpUrl = (TL_phone.groupCallStreamRtmpUrl) response;
+                if (response instanceof TLGen_phone_GroupCallStreamRtmpUrl) {
+                    TLGen_phone_GroupCallStreamRtmpUrl rtmpUrl = (TLGen_phone_GroupCallStreamRtmpUrl) response;
                     this.rtmpUrl = rtmpUrl.url;
                     this.rtmpKey = rtmpUrl.key;
                     this.rtmpKeySpoiled = new SpannableStringBuilder(rtmpKey);
@@ -212,7 +212,7 @@ public class CreateRtmpStreamBottomSheet extends BottomSheetWithRecyclerListView
         }));
     }
 
-    public CreateRtmpStreamBottomSheet(BaseFragment fragment, TLRPC.Peer selectedPeer, long dialogId, boolean hasFewPeers, JoinCallAlert.JoinCallAlertDelegate joinCallDelegate) {
+    public CreateRtmpStreamBottomSheet(BaseFragment fragment, TLGen_Peer selectedPeer, long dialogId, boolean hasFewPeers, JoinCallAlert.JoinCallAlertDelegate joinCallDelegate) {
         super(fragment, false, false);
         this.story = false;
         this.topPadding = 0.26f;
@@ -266,7 +266,7 @@ public class CreateRtmpStreamBottomSheet extends BottomSheetWithRecyclerListView
         fixNavigationBar();
         updateTitle();
 
-        final TL_phone.getGroupCallStreamRtmpUrl req = new TL_phone.getGroupCallStreamRtmpUrl();
+        final TLMethod_phone_getGroupCallStreamRtmpUrl req = new TLMethod_phone_getGroupCallStreamRtmpUrl();
         req.peer = MessagesController.getInstance(currentAccount).getInputPeer(dialogId);
         req.revoke = false;
         ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> n0(this, response)));

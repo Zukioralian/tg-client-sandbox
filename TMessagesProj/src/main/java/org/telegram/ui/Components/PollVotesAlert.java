@@ -1572,7 +1572,7 @@ public static void a(org.telegram.ui.Components.PollVotesAlert.SectionCell p0, a
                     return;
                 }
                 loadingMore.add(votesList);
-                TLRPC.TL_messages_getPollVotes req = new TLRPC.TL_messages_getPollVotes();
+                TLMethod_messages_getPollVotes req = new TLMethod_messages_getPollVotes();
                 req.peer = peer;
                 req.id = messageObject.getId();
                 req.limit = 50;
@@ -1585,7 +1585,7 @@ public static void a(org.telegram.ui.Components.PollVotesAlert.SectionCell p0, a
                     }
                     loadingMore.remove(votesList);
                     if (response != null) {
-                        TLRPC.TL_messages_votesList res = (TLRPC.TL_messages_votesList) response;
+                        TLGen_messages_VotesList res = (TLGen_messages_VotesList) response;
                         getMessagesController().putUsers(res.users, false);
                         votesList.votes.addAll(res.votes);
                         votesList.next_offset = res.next_offset;
@@ -1613,10 +1613,10 @@ public static void a(org.telegram.ui.Components.PollVotesAlert.SectionCell p0, a
                 ProfileActivity fragment = new ProfileActivity(args);
                 if (lastFragment instanceof ChatActivity) {
                     if (userCell.currentUser != null) {
-                        TLRPC.User currentUser = ((ChatActivity) lastFragment).getCurrentUser();
+                        TLGen_User currentUser = ((ChatActivity) lastFragment).getCurrentUser();
                         fragment.setPlayProfileAnimation(currentUser != null && currentUser.id == userCell.currentUser.id ? 1 : 0);
                     } else {
-                        TLRPC.Chat currentChat = ((ChatActivity) lastFragment).getCurrentChat();
+                        TLGen_Chat currentChat = ((ChatActivity) lastFragment).getCurrentChat();
                         fragment.setPlayProfileAnimation(currentChat != null && currentChat.id == userCell.currentChat.id ? 1 : 0);
                     }
                 }
@@ -1624,14 +1624,14 @@ public static void a(org.telegram.ui.Components.PollVotesAlert.SectionCell p0, a
             }
         }
 
-    private void opex_lambda$new$0(Integer[] reqIds, int index, TLObject response, ArrayList<VotesList> loadedVoters, TLRPC.PollAnswerVoters answerVoters) {
+    private void opex_lambda$new$0(Integer[] reqIds, int index, TLObject response, ArrayList<VotesList> loadedVoters, TLGen_PollAnswerVoters answerVoters) {
         queries.remove(reqIds[index]);
         if (response == null) {
             dismiss();
             return;
         }
 
-        TLRPC.TL_messages_votesList result = (TLRPC.TL_messages_votesList) response;
+        TLGen_messages_VotesList result = (TLGen_messages_VotesList) response;
         getMessagesController().putUsers(result.users, false);
         if (!result.votes.isEmpty()) {
             loadedVoters.add(new VotesList(result, answerVoters.option));
@@ -1692,7 +1692,7 @@ public static void a(org.telegram.ui.Components.PollVotesAlert.SectionCell p0, a
         }
     }
 
-    public static void q0(PollVotesAlert alert, Integer[] reqIds, int index, TLObject response, ArrayList<VotesList> loadedVoters, TLRPC.PollAnswerVoters answerVoters) {
+    public static void q0(PollVotesAlert alert, Integer[] reqIds, int index, TLObject response, ArrayList<VotesList> loadedVoters, TLGen_PollAnswerVoters answerVoters) {
         alert.opex_lambda$new$0(reqIds, index, response, loadedVoters, answerVoters);
     }
 }

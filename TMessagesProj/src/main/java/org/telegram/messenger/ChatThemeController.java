@@ -898,7 +898,7 @@ public class ChatThemeController extends BaseController {
     }
 
 
-        public /* synthetic */ void opex_lambda$requestNextChatThemes$15(TL_account.Tl_chatThemes tl_chatThemes, List list, List list2, ResultCallback resultCallback) {
+        public /* synthetic */ void opex_lambda$requestNextChatThemes$15(TLGen_account_ChatThemes_chatThemes tl_chatThemes, List list, List list2, ResultCallback resultCallback) {
         this.giftsThemeList.offset = tl_chatThemes.next_offset;
         this.giftsThemeList.hash = tl_chatThemes.hash;
         this.giftsThemeList.lastReloadTimeMs = System.currentTimeMillis();
@@ -919,7 +919,7 @@ public class ChatThemeController extends BaseController {
         }
         Iterator it2 = list2.iterator();
         while (it2.hasNext()) {
-            TLRPC.TL_chatThemeUniqueGift tL_chatThemeUniqueGift = (TLRPC.TL_chatThemeUniqueGift) it2.next();
+            TLGen_ChatTheme_chatThemeUniqueGift tL_chatThemeUniqueGift = (TLGen_ChatTheme_chatThemeUniqueGift) it2.next();
             setGiftThemeUser(tL_chatThemeUniqueGift.gift.slug, DialogObject.getPeerDialogId(tL_chatThemeUniqueGift.gift.theme_peer));
         }
         resultCallback.onComplete(null);
@@ -930,46 +930,46 @@ public class ChatThemeController extends BaseController {
         if (list != null) {
             Iterator it = list.iterator();
             while (it.hasNext()) {
-                TLRPC.TL_chatThemeUniqueGift tL_chatThemeUniqueGift = (TLRPC.TL_chatThemeUniqueGift) it.next();
+                TLGen_ChatTheme_chatThemeUniqueGift tL_chatThemeUniqueGift = (TLGen_ChatTheme_chatThemeUniqueGift) it.next();
                 this.allChatGiftThemes.put(tL_chatThemeUniqueGift.gift.slug, new EmojiThemes(this.currentAccount, tL_chatThemeUniqueGift));
             }
         }
     }
 
 
-        public /* synthetic */ void opex_lambda$requestNextChatThemes$17(ResultCallback resultCallback, TL_account.ChatThemes chatThemes, TLRPC.TL_error tL_error) {
+        public /* synthetic */ void opex_lambda$requestNextChatThemes$17(ResultCallback resultCallback, TLGen_account_ChatThemes chatThemes, TLRPC.TL_error tL_error) {
         byte b = 1;
         if (tL_error != null) {
             AndroidUtilities.runOnUIThread(new wr0(resultCallback, tL_error, b));
             return;
         }
         ArrayList arrayList = new ArrayList();
-        if (!(chatThemes instanceof TL_account.Tl_chatThemes)) {
-            if (chatThemes instanceof TL_account.TL_chatThemesNotModified) {
+        if (!(chatThemes instanceof TLGen_account_ChatThemes_chatThemes)) {
+            if (chatThemes instanceof TLGen_account_ChatThemes_chatThemesNotModified) {
                 AndroidUtilities.runOnUIThread(new tk0(this, resultCallback, (byte) 27));
                 return;
             }
             return;
         }
-        TL_account.Tl_chatThemes tl_chatThemes = (TL_account.Tl_chatThemes) chatThemes;
+        TLGen_account_ChatThemes_chatThemes tl_chatThemes = (TLGen_account_ChatThemes_chatThemes) chatThemes;
         getMessagesStorage().putGiftChatThemes(tl_chatThemes.themes);
         getMessagesStorage().putUsersAndChats(tl_chatThemes.users, tl_chatThemes.chats, true, true);
         getMessagesController().putUsers(tl_chatThemes.users, false);
         getMessagesController().putChats(tl_chatThemes.chats, false);
-        ArrayList<TLRPC.ChatTheme> arrayList2 = tl_chatThemes.themes;
+        ArrayList<TLGen_ChatTheme> arrayList2 = tl_chatThemes.themes;
         int size = arrayList2.size();
         int i = 0;
         while (i < size) {
-            TLRPC.ChatTheme chatTheme = arrayList2.get(i);
+            TLGen_ChatTheme chatTheme = arrayList2.get(i);
             i++;
-            TLRPC.ChatTheme chatTheme2 = chatTheme;
-            if (chatTheme2 instanceof TLRPC.TL_chatThemeUniqueGift) {
-                arrayList.add((TLRPC.TL_chatThemeUniqueGift) chatTheme2);
+            TLGen_ChatTheme chatTheme2 = chatTheme;
+            if (chatTheme2 instanceof TLGen_ChatTheme_chatThemeUniqueGift) {
+                arrayList.add((TLGen_ChatTheme_chatThemeUniqueGift) chatTheme2);
             }
         }
         ArrayList arrayList3 = new ArrayList(arrayList.size());
         for (int i2 = 0; i2 < arrayList.size(); i2++) {
-            EmojiThemes emojiThemes = new EmojiThemes(this.currentAccount, (TLRPC.TL_chatThemeUniqueGift) arrayList.get(i2));
+            EmojiThemes emojiThemes = new EmojiThemes(this.currentAccount, (TLGen_ChatTheme_chatThemeUniqueGift) arrayList.get(i2));
             emojiThemes.preloadWallpaper();
             arrayList3.add(emojiThemes);
         }
@@ -977,7 +977,7 @@ public class ChatThemeController extends BaseController {
     }
 
 
-    public /* synthetic */ void opex_lambda$processUpdate$9(long j, TLRPC.UserFull userFull) {
+    public /* synthetic */ void opex_lambda$processUpdate$9(long j, TLGen_UserFull userFull) {
         NotificationCenter.getInstance(this.currentAccount).opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.userInfoDidLoad, Long.valueOf(j), userFull);
     }
 
@@ -987,7 +987,7 @@ public static void g(org.telegram.messenger.ChatThemeController p0, org.telegram
     }
 
 
-public static void l(org.telegram.messenger.ChatThemeController p0, org.telegram.tgnet.TLRPC.ChatFull p1) {
+public static void l(org.telegram.messenger.ChatThemeController p0, TLGen_ChatFull p1) {
         p0.opex_lambda$processUpdate$10(p1);
     }
 
@@ -999,7 +999,7 @@ public static void l(org.telegram.messenger.ChatThemeController p0, org.telegram
     }
 
 
-    public /* synthetic */ void opex_lambda$processUpdate$10(TLRPC.ChatFull chatFull) {
+    public /* synthetic */ void opex_lambda$processUpdate$10(TLGen_ChatFull chatFull) {
         NotificationCenter notificationCenter = NotificationCenter.getInstance(this.currentAccount);
         int i = NotificationCenter.chatInfoDidLoad;
         Boolean bool = Boolean.FALSE;

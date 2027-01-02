@@ -16,10 +16,9 @@ import org.telegram.messenger.PushListenerController;
 import org.telegram.messenger.Utilities;
 import org.telegram.messenger.browser.Browser;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_bots;
 import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BottomSheet;
 import org.telegram.ui.ActionBar.Theme;
@@ -72,25 +71,25 @@ public final /* synthetic */ class gj implements Utilities.Callback {
                 AuctionJoinSheet.p0((AuctionJoinSheet) this.b, (boolean[]) this.c, (Theme.ResourcesProvider) this.d, (List) obj);
                 break;
             case 4:
-                AudioPlayerAlert.E0((AudioPlayerAlert) this.b, (AlertDialog) this.c, (TLRPC.Document) this.d, (TLRPC.InputFile) obj);
+                AudioPlayerAlert.E0((AudioPlayerAlert) this.b, (AlertDialog) this.c, (TLRPC.Document) this.d, (TLGen_InputFile) obj);
                 break;
             case 5:
-                ChannelBoostsController.c((ChannelBoostsController.CanApplyBoost) this.b, (TL_stories.TL_premium_boostsStatus) this.c, (Utilities.Callback) this.d, (TL_stories.TL_premium_myBoosts) obj);
+                ChannelBoostsController.c((ChannelBoostsController.CanApplyBoost) this.b, (TLGen_premium_BoostsStatus) this.c, (Utilities.Callback) this.d, (TLGen_premium_MyBoosts) obj);
                 break;
             case 6:
                 ((ChatActivity) this.b).opex_lambda$processSelectedOption$360((MessageObject.GroupedMessages) this.c, (MessageObject) this.d, (Long) obj);
                 break;
             case 7:
-                ((ChatActivity) this.b).opex_lambda$didPressPhoneNumber$495((TLRPC.User) this.c, (String) this.d, (Boolean) obj);
+                ((ChatActivity) this.b).opex_lambda$didPressPhoneNumber$495((TLGen_User) this.c, (String) this.d, (Boolean) obj);
                 break;
             case 8:
-                ((ChatActivity) this.b).opex_lambda$openAttachBotLayout$245((TLRPC.User) this.c, (TLRPC.TL_attachMenuBot) this.d, (Boolean) obj);
+                ((ChatActivity) this.b).opex_lambda$openAttachBotLayout$245((TLGen_User) this.c, (TLGen_AttachMenuBot_attachMenuBot) this.d, (Boolean) obj);
                 break;
             case 9:
                 ChatAttachAlertPollLayout.u((ChatAttachAlertPollLayout) this.b, (ChatActivity) this.c, (TLRPC.TL_messageMediaToDo) this.d, (Long) obj);
                 break;
             case 10:
-                ((DialogsActivity) this.b).opex_lambda$showItemOptions$183((TLRPC.TL_attachMenuBot) this.c, (LaunchActivity) this.d, (Boolean) obj);
+                ((DialogsActivity) this.b).opex_lambda$showItemOptions$183((TLGen_AttachMenuBot_attachMenuBot) this.c, (LaunchActivity) this.d, (Boolean) obj);
                 break;
             case 11:
                 ((DialogsActivity) this.b).opex_lambda$createGroupForThis$74((AlertDialog) this.c, (Long) this.d, (Runnable) obj);
@@ -113,7 +112,7 @@ public final /* synthetic */ class gj implements Utilities.Callback {
             case 17:
                 GramWalletTonConnect gramWalletTonConnect = (GramWalletTonConnect) this.b;
                 String str = (String) obj;
-                GramWalletTonConnect.n(str, (Utilities.Callback) this.d, (TL_wallet.tonConnectSession) this.c, gramWalletTonConnect);
+                GramWalletTonConnect.n(str, (Utilities.Callback) this.d, (TLGen_TonConnectSession) this.c, gramWalletTonConnect);
                 break;
             case 18:
                 GramWalletTonConnect.z((GramWalletTonConnect) this.b, (GramWalletTonConnect.Pending) this.c, (Utilities.Callback) this.d, (String) obj);
@@ -122,10 +121,10 @@ public final /* synthetic */ class gj implements Utilities.Callback {
                 ((LaunchActivity) this.b).opex_lambda$handleIntent$10((Browser.Progress) this.c, (int[]) this.d, (Long) obj);
                 break;
             case 20:
-                LimitReachedBottomSheet.C0((LimitReachedBottomSheet) this.b, (Loadable) this.c, (TL_stories.TL_premium_myBoosts) this.d, (TL_stories.TL_premium_boostsStatus) obj);
+                LimitReachedBottomSheet.C0((LimitReachedBottomSheet) this.b, (Loadable) this.c, (TLGen_premium_MyBoosts) this.d, (TLGen_premium_BoostsStatus) obj);
                 break;
             case 21:
-                ((LinkManager) this.b).opex_lambda$handleNewBot$21((TLRPC.User[]) this.c, (ui1) this.d, (Long) obj);
+                ((LinkManager) this.b).opex_lambda$handleNewBot$21((TLGen_User[]) this.c, (ui1) this.d, (Long) obj);
                 break;
             case 22:
                 MediaDataController.k1((boolean[]) this.b, (ArrayList[]) this.c, (Runnable) this.d, (ArrayList) obj);
@@ -134,10 +133,10 @@ public final /* synthetic */ class gj implements Utilities.Callback {
                 MediaDataController.e0((String) this.b, (BackupImageView) this.c, (String) this.d, (TLRPC.TL_messages_stickerSet) obj);
                 break;
             case 24:
-                MessagesController.X5((boolean[]) this.b, (TL_bots.BotInfo[]) this.c, (Runnable) this.d, (TLRPC.UserFull) obj);
+                MessagesController.X5((boolean[]) this.b, (TLGen_BotInfo[]) this.c, (Runnable) this.d, (TLGen_UserFull) obj);
                 break;
             case 25:
-                ((NewsLinks) this.b).opex_lambda$showPhoneMenu$36((TLRPC.User) this.c, (String) this.d, (Boolean) obj);
+                ((NewsLinks) this.b).opex_lambda$showPhoneMenu$36((TLGen_User) this.c, (String) this.d, (Boolean) obj);
                 break;
             case 26:
                 OnchainGiftSale.k((TL_stars.TL_starGiftUnique) this.b, (Boolean) this.c, (String) this.d, (Boolean) obj);

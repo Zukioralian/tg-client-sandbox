@@ -622,8 +622,8 @@ public class VoIPPreNotificationService { // } extends Service implements AudioM
             }
             return;
         }
-        if (tLObject instanceof TLRPC.TL_updates) {
-            MessagesController.getInstance(i).opex_lambda$processUpdates$396((TLRPC.TL_updates) tLObject, false);
+        if (tLObject instanceof TLGen_Updates_updates) {
+            MessagesController.getInstance(i).opex_lambda$processUpdates$396((TLGen_Updates_updates) tLObject, false);
         }
         if (BuildVars.LOGS_ENABLED) {
             FileLog.d("(VoIPPreNotification) phone.discardCall " + tLObject);

@@ -614,8 +614,8 @@ public class FactCheckController {
         public /* synthetic */ void opex_lambda$applyFactCheck$15(TLObject tLObject, TLRPC.TL_textWithEntities tL_textWithEntities, boolean z, AlertDialog alertDialog) {
         int i;
         int i2;
-        if (tLObject instanceof TLRPC.Updates) {
-            Utilities.stageQueue.postRunnable(new uk1(this, (TLRPC.Updates) tLObject, (byte) 10));
+        if (tLObject instanceof TLGen_Updates) {
+            Utilities.stageQueue.postRunnable(new uk1(this, (TLGen_Updates) tLObject, (byte) 10));
             BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
             if (safeLastFragment != null) {
                 boolean z2 = tL_textWithEntities == null || TextUtils.isEmpty(tL_textWithEntities.text);
@@ -637,11 +637,11 @@ public class FactCheckController {
 
 
         public /* synthetic */ void opex_lambda$applyFactCheck$14(TLObject tLObject) {
-        MessagesController.getInstance(this.currentAccount).opex_lambda$processUpdates$396((TLRPC.Updates) tLObject, false);
+        MessagesController.getInstance(this.currentAccount).opex_lambda$processUpdates$396((TLGen_Updates) tLObject, false);
     }
 
 
-        public static /* synthetic */ void opex_lambda$saveToDatabase$6(MessagesStorage messagesStorage, TLRPC.TL_factCheck tL_factCheck) {
+        public static /* synthetic */ void opex_lambda$saveToDatabase$6(MessagesStorage messagesStorage, TLGen_FactCheck tL_factCheck) {
         SQLitePreparedStatement sQLitePreparedStatement = null;
         try {
             try {
@@ -690,7 +690,7 @@ public class FactCheckController {
                         break;
                     }
                     NativeByteBuffer byteBufferValue = sQLiteCursor.byteBufferValue(0);
-                    TLRPC.TL_factCheck TLdeserialize = TLRPC.TL_factCheck.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
+                    TLGen_FactCheck TLdeserialize = TLGen_FactCheck.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
                     if (TLdeserialize != null) {
                         int i2 = -1;
                         for (int i3 = 0; i3 < arrayList.size(); i3++) {
@@ -720,7 +720,7 @@ public class FactCheckController {
     }
 
 
-public static void q(org.telegram.messenger.FactCheckController p0, org.telegram.tgnet.TLObject p1, org.telegram.tgnet.TLRPC.TL_getFactCheck p2, java.util.ArrayList p3, java.util.HashMap p4) {
+public static void q(org.telegram.messenger.FactCheckController p0, org.telegram.tgnet.TLObject p1, TLMethod_messages_getFactCheck p2, java.util.ArrayList p3, java.util.HashMap p4) {
         p0.opex_lambda$loadMissing$1(p1, p2, p3, p4);
     }
 
@@ -734,13 +734,13 @@ public static void q(org.telegram.messenger.FactCheckController p0, org.telegram
     }
 
 
-    public /* synthetic */ void opex_lambda$loadMissing$1(TLObject tLObject, TLRPC.TL_getFactCheck tL_getFactCheck, ArrayList arrayList, HashMap hashMap) {
+    public /* synthetic */ void opex_lambda$loadMissing$1(TLObject tLObject, TLMethod_messages_getFactCheck tL_getFactCheck, ArrayList arrayList, HashMap hashMap) {
         ArrayList arrayList2 = new ArrayList();
         if (tLObject instanceof Vector) {
             ArrayList arrayList3 = ((Vector) tLObject).objects;
             for (int i = 0; i < arrayList3.size(); i++) {
-                if (arrayList3.get(i) instanceof TLRPC.TL_factCheck) {
-                    arrayList2.add((TLRPC.TL_factCheck) arrayList3.get(i));
+                if (arrayList3.get(i) instanceof TLGen_FactCheck) {
+                    arrayList2.add((TLGen_FactCheck) arrayList3.get(i));
                 }
             }
         }
@@ -748,14 +748,14 @@ public static void q(org.telegram.messenger.FactCheckController p0, org.telegram
         for (int i2 = 0; i2 < Math.min(tL_getFactCheck.msg_id.size(), arrayList2.size()); i2++) {
             Integer num = tL_getFactCheck.msg_id.get(i2);
             num.intValue();
-            hashMap2.put(num, (TLRPC.TL_factCheck) arrayList2.get(i2));
+            hashMap2.put(num, (TLGen_FactCheck) arrayList2.get(i2));
         }
         int i3 = 0;
         for (int i4 = 0; i4 < tL_getFactCheck.msg_id.size(); i4++) {
             Key key = (Key) arrayList.get(i4);
             Integer num2 = tL_getFactCheck.msg_id.get(i4);
             num2.intValue();
-            TLRPC.TL_factCheck tL_factCheck = (TLRPC.TL_factCheck) hashMap2.get(num2);
+            TLGen_FactCheck tL_factCheck = (TLGen_FactCheck) hashMap2.get(num2);
             Utilities.Callback callback = (Utilities.Callback) hashMap.get(key);
             if (tL_factCheck != null && !tL_factCheck.need_check && callback != null) {
                 callback.run(tL_factCheck);
@@ -769,7 +769,7 @@ public static void q(org.telegram.messenger.FactCheckController p0, org.telegram
     }
 
 
-    public /* synthetic */ void opex_lambda$loadMissing$2(TLRPC.TL_getFactCheck tL_getFactCheck, ArrayList arrayList, HashMap hashMap, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$loadMissing$2(TLMethod_messages_getFactCheck tL_getFactCheck, ArrayList arrayList, HashMap hashMap, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new o20(this, tLObject, tL_getFactCheck, arrayList, hashMap));
     }
 

@@ -6,6 +6,7 @@ import org.telegram.messenger.TranslateController;
 import org.telegram.messenger.UnconfirmedAuthController;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.CacheControlActivity;
@@ -39,7 +40,7 @@ public final /* synthetic */ class g70 implements Utilities.Callback {
                 CacheControlActivity.opex_lambda$cleanupFoldersInternal$13((Utilities.Callback2) obj3, (int[]) obj2, i, (Float) obj);
                 break;
             case 1:
-                CommunityUtils.opex_lambda$showChatsToAddSheet$3((BaseFragment) obj3, (TLRPC.Chat) obj2, i, (TLRPC.Chat) obj);
+                CommunityUtils.opex_lambda$showChatsToAddSheet$3((BaseFragment) obj3, (TLGen_Chat) obj2, i, (TLGen_Chat) obj);
                 break;
             case 2:
                 FolderBottomSheet.E0((FolderBottomSheet) obj3, (Utilities.Callback) obj2, i, (Boolean) obj);
@@ -58,7 +59,7 @@ public final /* synthetic */ class g70 implements Utilities.Callback {
                 ProfileGiftsContainer.c((ProfileGiftsContainer) obj3, i, (ProfileGiftsContainer.Page) obj2, (ArrayList) obj);
                 break;
             case 5:
-                SetupEmojiStatusSheet.g(i, (TLRPC.User) obj2, (TLRPC.UserFull) obj, (Utilities.Callback2) obj3);
+                SetupEmojiStatusSheet.g(i, (TLGen_User) obj2, (TLGen_UserFull) obj, (Utilities.Callback2) obj3);
                 break;
             case 6:
                 StickerMakerView.k((StickerMakerView) obj3, i, (Utilities.Callback) obj2, (List) obj);

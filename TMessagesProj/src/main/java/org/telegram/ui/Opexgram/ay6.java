@@ -1,7 +1,7 @@
 package org.telegram.ui.Opexgram;
 
 import android.content.DialogInterface;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 import org.telegram.ui.VoIPFragment;
 import org.telegram.ui.Wallet.WalletActivity;
 import org.telegram.ui.Wallet.WalletSendEnterAmount;
@@ -25,7 +25,7 @@ public final /* synthetic */ class ay6 implements DialogInterface.OnDismissListe
                 VoIPFragment.L((VoIPFragment) obj, dialogInterface);
                 break;
             case 1:
-                WalletActivity.opex_lambda$createTransactionSheetContent$70((TLRPC.User) obj, dialogInterface);
+                WalletActivity.opex_lambda$createTransactionSheetContent$70((TLGen_User) obj, dialogInterface);
                 break;
             default:
                 ((WalletSendEnterAmount) obj).opex_lambda$openAddCommentAlert$20(dialogInterface);

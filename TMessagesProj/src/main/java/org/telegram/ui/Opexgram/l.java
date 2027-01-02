@@ -22,10 +22,8 @@ import org.telegram.messenger.voip.Instance;
 import org.telegram.messenger.voip.VoIPService;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tgnet.tl.TL_aicompose;
 import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.tgnet.tl.TL_payments;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.BottomSheet;
@@ -64,7 +62,7 @@ public final /* synthetic */ class l implements Runnable {
     public final /* synthetic */ Object d;
     public final /* synthetic */ Object e;
 
-    public /* synthetic */ l(TL_payments.connectedBotStarRef connectedbotstarref, BottomSheet bottomSheet, Theme.ResourcesProvider resourcesProvider, TLRPC.User user) {
+    public /* synthetic */ l(TLGen_ConnectedBotStarRef connectedbotstarref, BottomSheet bottomSheet, Theme.ResourcesProvider resourcesProvider, TLGen_User user) {
         this.a = (byte) 13;
         this.b = connectedbotstarref;
         this.c = bottomSheet;
@@ -76,7 +74,7 @@ public final /* synthetic */ class l implements Runnable {
     public final void run() {
         switch (this.a) {
             case 0:
-                ((AIEditorAlert) this.b).opex_lambda$new$3((TL_aicompose.TL_aiComposeTone) this.c, (Context) this.d, (Theme.ResourcesProvider) this.e);
+                ((AIEditorAlert) this.b).opex_lambda$new$3((TLGen_AiComposeTone_aiComposeTone) this.c, (Context) this.d, (Theme.ResourcesProvider) this.e);
                 break;
             case 1:
                 AlertsCreator.opex_lambda$createScheduleDatePickerDialog$130((int[]) this.b, (int[]) this.c, (String[]) this.d, (TextView) this.e);
@@ -97,7 +95,7 @@ public final /* synthetic */ class l implements Runnable {
                 BotVerifySheet.b((ButtonWithCounterView) this.b, (TLObject) this.c, (BottomSheet) this.d, (Utilities.Callback) this.e);
                 break;
             case Instance.NET_TYPE_ETHERNET /* 7 */:
-                BusinessLinksController.m((BusinessLinksController) this.b, (TLObject) this.c, (TL_account.TL_businessChatLink) this.d, (Runnable) this.e);
+                BusinessLinksController.m((BusinessLinksController) this.b, (TLObject) this.c, (TLGen_BusinessChatLink) this.d, (Runnable) this.e);
                 break;
             case 8:
                 CalendarActivity calendarActivity = (CalendarActivity) this.b;
@@ -111,13 +109,13 @@ public final /* synthetic */ class l implements Runnable {
                 CameraController.opex_lambda$close$5((Runnable) this.b, (CameraSession) this.c, (CountDownLatch) this.d, (Runnable) this.e);
                 break;
             case 11:
-                ChangeUsernameActivity.n((ChangeUsernameActivity) this.b, (AlertDialog) this.c, (TLRPC.TL_error) this.d, (TL_account.updateUsername) this.e);
+                ChangeUsernameActivity.n((ChangeUsernameActivity) this.b, (AlertDialog) this.c, (TLRPC.TL_error) this.d, (TLMethod_account_updateUsername) this.e);
                 break;
             case VoIPService.STATE_EXCHANGING_KEYS /* 12 */:
-                ChannelAffiliateProgramsFragment.H((ChannelAffiliateProgramsFragment) this.b, (Context) this.d, (TLRPC.User) this.c, (TL_payments.connectedBotStarRef) this.e);
+                ChannelAffiliateProgramsFragment.H((ChannelAffiliateProgramsFragment) this.b, (Context) this.d, (TLGen_User) this.c, (TLGen_ConnectedBotStarRef) this.e);
                 break;
             case VoIPService.STATE_WAITING /* 13 */:
-                ChannelAffiliateProgramsFragment.M((TL_payments.connectedBotStarRef) this.b, (BottomSheet) this.c, (Theme.ResourcesProvider) this.e, (TLRPC.User) this.d);
+                ChannelAffiliateProgramsFragment.M((TLGen_ConnectedBotStarRef) this.b, (BottomSheet) this.c, (Theme.ResourcesProvider) this.e, (TLGen_User) this.d);
                 break;
             case VoIPService.STATE_REQUESTING /* 14 */:
                 ChatActivity.V1((ChatActivity) this.b, (BaseFragment) this.c, (MessageObject) this.d, (INavigationLayout) this.e);
@@ -161,14 +159,14 @@ public final /* synthetic */ class l implements Runnable {
                 }
                 break;
             case 25:
-                ChatLinkActivity.s((ChatLinkActivity) this.b, (AlertDialog[]) this.c, (TLRPC.Chat) this.d, (BaseFragment) this.e);
+                ChatLinkActivity.s((ChatLinkActivity) this.b, (AlertDialog[]) this.c, (TLGen_Chat) this.d, (BaseFragment) this.e);
                 break;
             case 26:
                 ChatRightsEditActivity chatRightsEditActivity = (ChatRightsEditActivity) this.b;
                 ChatRightsEditActivity.D((TLObject) this.d, (TLRPC.TL_error) this.c, chatRightsEditActivity, (TwoStepVerificationActivity) this.e);
                 break;
             case 27:
-                ChatUsersActivity.x((ChatUsersActivity) this.b, (TLObject) this.c, (TLRPC.User) this.d, (hs0) this.e);
+                ChatUsersActivity.x((ChatUsersActivity) this.b, (TLObject) this.c, (TLGen_User) this.d, (hs0) this.e);
                 break;
             case 28:
                 DialogsAdapter.g((DialogsAdapter) this.b, (oj1) this.c, (Runnable) this.d, (ArrayList) this.e);

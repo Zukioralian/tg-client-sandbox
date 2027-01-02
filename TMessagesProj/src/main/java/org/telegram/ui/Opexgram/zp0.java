@@ -1,18 +1,18 @@
 package org.telegram.ui.Opexgram;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 
 public final class zp0 {
     public final int a;
     public final long b;
     public final int c;
-    public final TLRPC.InputPeer d;
+    public final TLGen_InputPeer d;
     public final String e;
     public final String f;
     public final byte g;
     public final long h;
 
     /* JADX WARN: Multi-variable type inference failed */
-    public zp0(int i, long j, int i2, TLRPC.InputPeer inputPeer, String str, String str2, int i3, long j2) {
+    public zp0(int i, long j, int i2, TLGen_InputPeer inputPeer, String str, String str2, int i3, long j2) {
         this.a = i;
         this.b = j;
         this.c = i2;

@@ -735,7 +735,7 @@ public class ThemeSetUrlActivity extends BaseFragment implements NotificationCen
     }
 
 
-        public /* synthetic */ void opex_lambda$saveTheme$12(TL_account.updateTheme updatetheme, TLObject tLObject, TLRPC.TL_error tL_error) {
+        public /* synthetic */ void opex_lambda$saveTheme$12(TLMethod_account_updateTheme updatetheme, TLObject tLObject, TLRPC.TL_error tL_error) {
         if (tLObject instanceof TLRPC.TL_theme) {
             AndroidUtilities.runOnUIThread(new d86(this, (TLRPC.TL_theme) tLObject, (byte) 8));
         } else {
@@ -743,7 +743,7 @@ public class ThemeSetUrlActivity extends BaseFragment implements NotificationCen
         }
     }
 
-    private void opex_lambda$saveTheme$11(TLRPC.TL_error error, TL_account.updateTheme request) {
+    private void opex_lambda$saveTheme$11(TLRPC.TL_error error, TLMethod_account_updateTheme request) {
         try {
             progressDialog.dismiss();
             progressDialog = null;
@@ -782,10 +782,10 @@ public class ThemeSetUrlActivity extends BaseFragment implements NotificationCen
 
 
         public /* synthetic */ void opex_lambda$checkUrl$8(String str) {
-        TL_account.createTheme createtheme = new TL_account.createTheme();
+        TLMethod_account_createTheme createtheme = new TLMethod_account_createTheme();
         createtheme.slug = str;
         createtheme.title = "";
-        createtheme.document = new TLRPC.TL_inputDocumentEmpty();
+        createtheme.document = new TLGen_InputDocument_inputDocumentEmpty();
         this.checkReqId = ConnectionsManager.getInstance(this.currentAccount).sendRequest(createtheme, new w15(this, str, (byte) 26), 2);
     }
 
@@ -798,7 +798,7 @@ public class ThemeSetUrlActivity extends BaseFragment implements NotificationCen
         return opex_lambda$createView$0(p0, p1);
     }
 
-    public static void n(ThemeSetUrlActivity activity, TLRPC.TL_error error, TL_account.updateTheme request) {
+    public static void n(ThemeSetUrlActivity activity, TLRPC.TL_error error, TLMethod_account_updateTheme request) {
         activity.opex_lambda$saveTheme$11(error, request);
     }
 

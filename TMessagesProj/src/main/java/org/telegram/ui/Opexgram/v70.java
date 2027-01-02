@@ -5,7 +5,7 @@ import android.widget.FrameLayout;
 import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BottomSheet;
 import org.telegram.ui.ActionBar.Theme;
@@ -25,7 +25,7 @@ public final /* synthetic */ class v70 implements RequestDelegate {
     public final /* synthetic */ Object g;
     public final /* synthetic */ Object h;
 
-    public /* synthetic */ v70(TLRPC.InputGroupCall inputGroupCall, int i, String[] strArr, FrameLayout frameLayout, LinkSpanDrawable.LinksTextView linksTextView, BottomSheet bottomSheet, Theme.ResourcesProvider resourcesProvider) {
+    public /* synthetic */ v70(TLGen_InputGroupCall inputGroupCall, int i, String[] strArr, FrameLayout frameLayout, LinkSpanDrawable.LinksTextView linksTextView, BottomSheet bottomSheet, Theme.ResourcesProvider resourcesProvider) {
         this.a = (byte) 0;
         this.b = i;
         this.c = inputGroupCall;
@@ -47,16 +47,16 @@ public final /* synthetic */ class v70 implements RequestDelegate {
         Object obj6 = this.c;
         switch (b) {
             case 0:
-                CallLogActivity.opex_lambda$showCallLinkSheet$23(this.b, (TLRPC.InputGroupCall) obj6, (String[]) obj5, (FrameLayout) obj4, (LinkSpanDrawable.LinksTextView) obj3, (BottomSheet) obj2, (Theme.ResourcesProvider) obj, tLObject, tL_error);
+                CallLogActivity.opex_lambda$showCallLinkSheet$23(this.b, (TLGen_InputGroupCall) obj6, (String[]) obj5, (FrameLayout) obj4, (LinkSpanDrawable.LinksTextView) obj3, (BottomSheet) obj2, (Theme.ResourcesProvider) obj, tLObject, tL_error);
                 break;
             case 1:
-                ((ExternalActionActivity) obj6).opex_lambda$handleIntent$10((int[]) obj5, this.b, (AlertDialog) obj4, (TL_account.getAuthorizationForm) obj3, (String) obj2, (String) obj, tLObject, tL_error);
+                ((ExternalActionActivity) obj6).opex_lambda$handleIntent$10((int[]) obj5, this.b, (AlertDialog) obj4, (TLMethod_account_getAuthorizationForm) obj3, (String) obj2, (String) obj, tLObject, tL_error);
                 break;
             case 2:
-                ((ExternalActionActivity) obj6).opex_lambda$handleIntent$7((AlertDialog) obj5, this.b, (TL_account.authorizationForm) obj4, (TL_account.getAuthorizationForm) obj3, (String) obj2, (String) obj, tLObject, tL_error);
+                ((ExternalActionActivity) obj6).opex_lambda$handleIntent$7((AlertDialog) obj5, this.b, (TLGen_account_AuthorizationForm) obj4, (TLMethod_account_getAuthorizationForm) obj3, (String) obj2, (String) obj, tLObject, tL_error);
                 break;
             default:
-                ((LoginActivity.LoginPayView) obj6).opex_lambda$setParams$27((k15) obj5, this.b, (n15) obj4, (TLRPC.TL_inputStorePaymentAuthCode) obj3, (String) obj2, (TLRPC.TL_payments_canPurchaseStore) obj, tLObject, tL_error);
+                ((LoginActivity.LoginPayView) obj6).opex_lambda$setParams$27((k15) obj5, this.b, (n15) obj4, (TLGen_InputStorePaymentPurpose_inputStorePaymentAuthCode) obj3, (String) obj2, (TLMethod_payments_canPurchaseStore) obj, tLObject, tL_error);
                 break;
         }
     }

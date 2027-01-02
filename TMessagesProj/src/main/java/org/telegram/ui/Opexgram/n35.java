@@ -9,7 +9,7 @@ import org.telegram.messenger.R;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.TLRPC.TL_account_saveMusic;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.Components.BulletinFactory;
@@ -76,7 +76,7 @@ public final class n35 {
         savedMusicList.updateFirstMusic();
         if (z) {
             int i = this.c;
-            TLRPC.User user = MessagesController.getInstance(i).getUser(Long.valueOf(savedMusicList.dialogId));
+            TLGen_User user = MessagesController.getInstance(i).getUser(Long.valueOf(savedMusicList.dialogId));
             if (user != null) {
                 MessagesController.getInstance(i).loadFullUser(user, 0, true);
             }
@@ -99,26 +99,26 @@ public final class n35 {
         boolean isEmpty = arrayList.isEmpty();
         int i = this.c;
         if (isEmpty) {
-            TLObject tL_getSavedMusic = new TLRPC.TL_getSavedMusic();
-            ((TLRPC.TL_getSavedMusic) tL_getSavedMusic).id = MessagesController.getInstance(i).getInputUser(this.d.dialogId);
-            ((TLRPC.TL_getSavedMusic) tL_getSavedMusic).offset = 0;
-            ((TLRPC.TL_getSavedMusic) tL_getSavedMusic).limit = 100;
+            TLObject tL_getSavedMusic = new TLMethod_users_getSavedMusic();
+            ((TLMethod_users_getSavedMusic) tL_getSavedMusic).id = MessagesController.getInstance(i).getInputUser(this.d.dialogId);
+            ((TLMethod_users_getSavedMusic) tL_getSavedMusic).offset = 0;
+            ((TLMethod_users_getSavedMusic) tL_getSavedMusic).limit = 100;
             ConnectionsManager.getInstance(i).sendRequest(tL_getSavedMusic, new gn3(this, (byte) 17));
             return;
         }
         TLRPC.Document document = (TLRPC.Document) arrayList.remove(0);
         this.g.add(Long.valueOf(document.id));
-        TLRPC.TL_account_saveMusic tLRPC$TL_account_saveMusic = new TLRPC.TL_account_saveMusic();
+        TLMethod_account_saveMusic tLRPC$TL_account_saveMusic = new TLMethod_account_saveMusic();
         tLRPC$TL_account_saveMusic.unsave = true;
-        TLRPC.TL_inputDocument tL_inputDocument = new TLRPC.TL_inputDocument();
+        TLGen_InputDocument_inputDocument tL_inputDocument = new TLGen_InputDocument_inputDocument();
         tLRPC$TL_account_saveMusic.id = tL_inputDocument;
-        ((TLRPC.InputDocument) tL_inputDocument).id = document.id;
-        ((TLRPC.InputDocument) tL_inputDocument).access_hash = document.access_hash;
+        ((TLGen_InputDocument) tL_inputDocument).id = document.id;
+        ((TLGen_InputDocument) tL_inputDocument).access_hash = document.access_hash;
         byte[] bArr = document.file_reference;
         if (bArr == null) {
             bArr = new byte[0];
         }
-        ((TLRPC.InputDocument) tL_inputDocument).file_reference = bArr;
+        ((TLGen_InputDocument) tL_inputDocument).file_reference = bArr;
         ConnectionsManager.getInstance(i).sendRequest(tLRPC$TL_account_saveMusic, new w15(this, document, (byte) 4));
     }
 

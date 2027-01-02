@@ -343,7 +343,7 @@ public class PasskeysController {
     }
 
 
-        public static /* synthetic */ void opex_lambda$create$6(Context context, int i, TL_account.registerPasskey registerpasskey, Utilities.Callback2 callback2) {
+        public static /* synthetic */ void opex_lambda$create$6(Context context, int i, TLMethod_account_registerPasskey registerpasskey, Utilities.Callback2 callback2) {
         AlertDialog alertDialog = new AlertDialog(context, 3);
         alertDialog.showDelayed(500L);
         alertDialog.setOnCancelListener(new zw0(i, ConnectionsManager.getInstance(i).sendRequestTyped(registerpasskey, new p7((byte) 0), new ij(alertDialog, callback2, (byte) 22)), callback2, (byte) 1));
@@ -355,7 +355,7 @@ public class PasskeysController {
     }
 
 
-        public static /* synthetic */ void opex_lambda$create$4(AlertDialog alertDialog, Utilities.Callback2 callback2, TL_account.Passkey passkey, TLRPC.TL_error tL_error) {
+        public static /* synthetic */ void opex_lambda$create$4(AlertDialog alertDialog, Utilities.Callback2 callback2, TLGen_Passkey passkey, TLRPC.TL_error tL_error) {
         alertDialog.dismiss();
         if (tL_error != null) {
             callback2.run(null, tL_error.text);

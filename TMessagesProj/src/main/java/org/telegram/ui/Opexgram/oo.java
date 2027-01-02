@@ -12,7 +12,7 @@ import org.telegram.messenger.Utilities;
 import org.telegram.messenger.voip.GroupCallMessagesController;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.TLRPC.TL_messages_deleteScheduledMessages;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ChatActivity;
 import org.telegram.ui.Components.ChatNotificationsPopupWrapper;
 import org.telegram.ui.LaunchActivity;
@@ -71,16 +71,16 @@ public final /* synthetic */ class oo implements Runnable {
                 ((MediaDataController) obj2).opex_lambda$loadPinnedMessages$163(this.b, this.c, (ArrayList) obj);
                 break;
             case 8:
-                ((MessagesStorage) obj2).opex_lambda$loadPendingTasks$35(this.b, this.c, (TLRPC.TL_messages_deleteScheduledMessages) obj);
+                ((MessagesStorage) obj2).opex_lambda$loadPendingTasks$35(this.b, this.c, (TLMethod_messages_deleteScheduledMessages) obj);
                 break;
             case 9:
-                ((MessagesStorage) obj2).opex_lambda$loadPendingTasks$27(this.b, (TLRPC.InputPeer) obj, this.c);
+                ((MessagesStorage) obj2).opex_lambda$loadPendingTasks$27(this.b, (TLGen_InputPeer) obj, this.c);
                 break;
             case 10:
                 ((MessagesStorage) obj2).opex_lambda$getUnreadMention$177(this.b, this.c, (MessagesStorage.IntCallback) obj);
                 break;
             case 11:
-                ((NotificationsSettingsFacade) obj2).opex_lambda$applyDialogNotificationsSettings$1(this.b, this.c, (TLRPC.PeerNotifySettings) obj);
+                ((NotificationsSettingsFacade) obj2).opex_lambda$applyDialogNotificationsSettings$1(this.b, this.c, (TLGen_PeerNotifySettings) obj);
                 break;
             case 12:
                 xa4 xa4Var = (xa4) obj2;

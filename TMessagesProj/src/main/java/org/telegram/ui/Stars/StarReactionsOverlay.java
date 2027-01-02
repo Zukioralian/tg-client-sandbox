@@ -458,8 +458,8 @@ public class StarReactionsOverlay extends View {
 
         public /* synthetic */ void opex_lambda$new$1(ChatActivity chatActivity) {
         MessageObject messageObject;
-        TLRPC.TL_messageReactions tL_messageReactions;
-        TLRPC.TL_messageReactions tL_messageReactions2;
+        TLGen_MessageReactions_messageReactions tL_messageReactions;
+        TLGen_MessageReactions_messageReactions tL_messageReactions2;
         BaseCell baseCell = this.cell;
         if (baseCell != null) {
             try {
@@ -468,7 +468,7 @@ public class StarReactionsOverlay extends View {
             }
             onTouchEvent(MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0));
             BaseCell baseCell2 = this.cell;
-            ArrayList<TLRPC.MessageReactor> arrayList = null;
+            ArrayList<TLGen_MessageReactor> arrayList = null;
             if (baseCell2 instanceof ChatMessageCell) {
                 messageObject = ((ChatMessageCell) baseCell2).getPrimaryMessageObject();
                 if (messageObject == null) {
@@ -488,9 +488,9 @@ public class StarReactionsOverlay extends View {
                 }
             }
             MessageObject messageObject2 = messageObject;
-            ArrayList<TLRPC.MessageReactor> arrayList2 = arrayList;
+            ArrayList<TLGen_MessageReactor> arrayList2 = arrayList;
             StarsController.getInstance(messageObject2.currentAccount).commitPaidReaction();
-            TLRPC.ChatFull currentChatInfo = chatActivity.getCurrentChatInfo();
+            TLGen_ChatFull currentChatInfo = chatActivity.getCurrentChatInfo();
             StarsReactionsSheet starsReactionsSheet = new StarsReactionsSheet(getContext(), chatActivity.getCurrentAccount(), chatActivity.getDialogId(), chatActivity, messageObject2, arrayList2, currentChatInfo == null || currentChatInfo.paid_reactions_available, false, 0L, chatActivity.getResourceProvider());
             starsReactionsSheet.setMessageCell(chatActivity, messageObject2.getId(), this.cell);
             starsReactionsSheet.show();

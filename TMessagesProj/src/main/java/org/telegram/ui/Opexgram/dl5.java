@@ -12,8 +12,8 @@ import org.telegram.messenger.Utilities;
 import org.telegram.messenger.simbinding.SimBindController;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
 import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.Adapters.SearchAdapterHelper;
@@ -69,7 +69,7 @@ public final /* synthetic */ class dl5 implements Runnable {
                 ((SendMessagesHelper) obj2).showPriceChangedToast((ArrayList<MessageObject>) obj);
                 break;
             case 7:
-                ((SendMessagesHelper) obj2).applyShortSentMessage((TLRPC.TL_updateShortSentMessage) obj);
+                ((SendMessagesHelper) obj2).applyShortSentMessage((TLGen_Updates_updateShortSentMessage) obj);
                 break;
             case 8:
                 ((SendMessagesHelper.ImportingStickers) obj2).finishMediaImport((String) obj);
@@ -84,7 +84,7 @@ public final /* synthetic */ class dl5 implements Runnable {
                 ((SettingsActivity) obj2).copySettingsLink((String) obj);
                 break;
             case 12:
-                ((SettingsActivity) obj2).launchAttachMenuBot((TLRPC.TL_attachMenuBot) obj);
+                ((SettingsActivity) obj2).launchAttachMenuBot((TLGen_AttachMenuBot_attachMenuBot) obj);
                 break;
             case 13:
                 SharedMediaLayout.hideFastScrollHint((SharedMediaLayout.MediaPage) obj2, (SharedMediaFastScrollTooltip) obj);
@@ -102,7 +102,7 @@ public final /* synthetic */ class dl5 implements Runnable {
                 ((SharedMediaLayout.MediaSearchAdapter) obj2).applyMediaSearchResults((ArrayList<MessageObject>) obj);
                 break;
             case Maneuver.TYPE_ON_RAMP_SHARP_RIGHT /* 18 */:
-                ((SimBindController) obj2).applyUpdateState((TL_account.updateSimBindState) obj);
+                ((SimBindController) obj2).applyUpdateState((TLGen_Update_updateSimBindState) obj);
                 break;
             case Maneuver.TYPE_ON_RAMP_U_TURN_LEFT /* 19 */:
                 StarGiftSheet.completeWalletTransferEstimate((Runnable[]) obj2, (Utilities.Callback<Long>) obj);
@@ -114,10 +114,10 @@ public final /* synthetic */ class dl5 implements Runnable {
                 ((StarGiftSheet) obj2).continueUpgradeAfterBalanceCheck((StarsController) obj);
                 break;
             case 22:
-                ((StarGiftSheet) obj2).showWearStatistics((TLRPC.Chat) obj);
+                ((StarGiftSheet) obj2).showWearStatistics((TLGen_Chat) obj);
                 break;
             case 23:
-                ((StarGiftSheet) obj2).applyUpgradeUpdates((TLRPC.Updates) obj);
+                ((StarGiftSheet) obj2).applyUpgradeUpdates((TLGen_Updates) obj);
                 break;
             case Maneuver.TYPE_OFF_RAMP_NORMAL_RIGHT /* 24 */:
                 ((StarGiftSheet) obj2).opex_lambda$doUpgrade$145((ChatActivity) obj);
@@ -132,7 +132,7 @@ public final /* synthetic */ class dl5 implements Runnable {
                 ((StarGiftSheet) obj2).opex_lambda$showDeleteDescriptionAlert$79((CharSequence) obj);
                 break;
             case Maneuver.TYPE_MERGE_RIGHT /* 28 */:
-                ((StarGiftSheet) obj2).showLoadedUniqueGift((TL_stars.TL_payments_uniqueStarGift) obj);
+                ((StarGiftSheet) obj2).showLoadedUniqueGift((TLGen_payments_UniqueStarGift) obj);
                 break;
             default:
                 StarGiftSheet.showUniqueGiftLoadError((AlertDialog) obj2, (TLRPC.TL_error) obj);

@@ -9,8 +9,7 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
-import org.telegram.tgnet.tl.TL_bots;
-import org.telegram.tgnet.tl.TL_communities;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.Components.Paint.Views.StickerMakerView;
 import org.telegram.ui.Components.SiblingRecyclerPagerLayout;
@@ -36,43 +35,43 @@ public final /* synthetic */ class p06 implements AlertDialog.OnButtonClickListe
     public final TLObject deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
         switch (this.a) {
             case 11:
-                return TLRPC.AttachMenuPeerType.TLdeserialize(inputSerializedData, i, z);
+                return TLGen_AttachMenuPeerType.TLdeserialize(inputSerializedData, i, z);
             case VoIPService.STATE_EXCHANGING_KEYS /* 12 */:
-                return TLRPC.TL_attachMenuBotIcon.TLdeserialize(inputSerializedData, i, z);
+                return TLGen_AttachMenuBotIcon.TLdeserialize(inputSerializedData, i, z);
             case VoIPService.STATE_WAITING /* 13 */:
-                return TLRPC.TL_attachMenuBotIconColor.TLdeserialize(inputSerializedData, i, z);
+                return TLGen_AttachMenuBotIconColor.TLdeserialize(inputSerializedData, i, z);
             case VoIPService.STATE_REQUESTING /* 14 */:
-                return TLRPC.AttachMenuBot.TLdeserialize(inputSerializedData, i, z);
+                return TLGen_AttachMenuBot.TLdeserialize(inputSerializedData, i, z);
             case VoIPService.STATE_WAITING_INCOMING /* 15 */:
-                return TLRPC.User.TLdeserialize(inputSerializedData, i, z);
+                return TLGen_User.TLdeserialize(inputSerializedData, i, z);
             case 16:
-                return TLRPC.RestrictionReason.TLdeserialize(inputSerializedData, i, z);
+                return TLGen_RestrictionReason.TLdeserialize(inputSerializedData, i, z);
             case VoIPService.STATE_BUSY /* 17 */:
-                return TLRPC.TL_username.TLdeserialize(inputSerializedData, i, z);
+                return TLGen_Username.TLdeserialize(inputSerializedData, i, z);
             case 18:
-                return TL_bots.BotInfo.TLdeserialize(inputSerializedData, i, z);
+                return TLGen_BotInfo.TLdeserialize(inputSerializedData, i, z);
             case 19:
-                return TLRPC.TL_messageRange.TLdeserialize(inputSerializedData, i, z);
+                return TLGen_MessageRange.TLdeserialize(inputSerializedData, i, z);
             case 20:
-                return TLRPC.TL_channelAdminLogEvent.TLdeserialize(inputSerializedData, i, z);
+                return TLGen_ChannelAdminLogEvent.TLdeserialize(inputSerializedData, i, z);
             case 21:
-                return TLRPC.Chat.TLdeserialize(inputSerializedData, i, z);
+                return TLGen_Chat.TLdeserialize(inputSerializedData, i, z);
             case 22:
                 return TLRPC.ChannelParticipant.TLdeserialize(inputSerializedData, i, z);
             case 23:
-                return TLRPC.TL_sendAsPeer.TLdeserialize(inputSerializedData, i, z);
+                return TLGen_SendAsPeer.TLdeserialize(inputSerializedData, i, z);
             case 24:
-                return TLRPC.TL_sponsoredMessageReportOption.TLdeserialize(inputSerializedData, i, z);
+                return TLGen_SponsoredMessageReportOption.TLdeserialize(inputSerializedData, i, z);
             case 25:
                 return TLRPC.ChatParticipant.TLdeserialize(inputSerializedData, i, z);
             case 26:
-                return TLRPC.ThemeSettings.TLdeserialize(inputSerializedData, i, z);
+                return TLGen_ThemeSettings.TLdeserialize(inputSerializedData, i, z);
             case 27:
-                return TL_communities.CommunityPeer.TLdeserialize(inputSerializedData, i, z);
+                return TLGen_CommunityPeer.TLdeserialize(inputSerializedData, i, z);
             case 28:
-                return TLRPC.TL_dcOption.TLdeserialize(inputSerializedData, i, z);
+                return TLGen_DcOption.TLdeserialize(inputSerializedData, i, z);
             default:
-                return TLRPC.TL_peerBlocked.TLdeserialize(inputSerializedData, i, z);
+                return TLGen_PeerBlocked.TLdeserialize(inputSerializedData, i, z);
         }
     }
 

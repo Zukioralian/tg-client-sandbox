@@ -92,7 +92,7 @@ public class BusinessChatbotController {
 
         public /* synthetic */ void opex_lambda$load$0(TLObject tLObject) {
         this.loading = false;
-        TL_account.connectedBots connectedbots = tLObject instanceof TL_account.connectedBots ? (TL_account.connectedBots) tLObject : null;
+        TLGen_account_ConnectedBots connectedbots = tLObject instanceof TLGen_account_ConnectedBots ? (TLGen_account_ConnectedBots) tLObject : null;
         this.value = connectedbots;
         if (connectedbots != null) {
             MessagesController.getInstance(this.currentAccount).putUsers(this.value.users, false);

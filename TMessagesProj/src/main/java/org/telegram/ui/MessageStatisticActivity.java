@@ -56,8 +56,8 @@ import org.telegram.messenger.R;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stats;
 import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.ActionBar;
 import org.telegram.ui.ActionBar.ActionBarMenu;
 import org.telegram.ui.ActionBar.ActionBarMenuItem;
@@ -109,7 +109,7 @@ import org.telegram.ui.StatisticActivity;
 
 public class MessageStatisticActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
 
-    private TLRPC.ChatFull chat;
+    private TLGen_ChatFull chat;
     private final long chatId;
     private final int messageId;
     private ListAdapter listViewAdapter;
@@ -268,7 +268,7 @@ public class MessageStatisticActivity extends BaseFragment implements Notificati
     @Override
     public void didReceivedNotification(int id, int account, Object... args) {
         if (id == NotificationCenter.chatInfoDidLoad) {
-            TLRPC.ChatFull chatFull = (TLRPC.ChatFull) args[0];
+            TLGen_ChatFull chatFull = (TLGen_ChatFull) args[0];
             if (chat == null && chatFull.id == chatId) {
                 setAvatarAndTitle();
                 chat = chatFull;
@@ -579,7 +579,7 @@ public class MessageStatisticActivity extends BaseFragment implements Notificati
             }
         } else {
             avatarContainer.setTitle(LocaleController.getString(R.string.PostStatistics));
-            TLRPC.Chat chatLocal = getMessagesController().getChat(chatId);
+            TLGen_Chat chatLocal = getMessagesController().getChat(chatId);
             if (chatLocal != null && !hasThumb) {
                 avatarContainer.setChatAvatar(chatLocal);
             }
@@ -607,14 +607,14 @@ public class MessageStatisticActivity extends BaseFragment implements Notificati
             listViewAdapter.notifyDataSetChanged();
         }
         if (messageObject.isStory()) {
-            TL_stats.TL_getStoryPublicForwards req = new TL_stats.TL_getStoryPublicForwards();
+            TLMethod_stats_getStoryPublicForwards req = new TLMethod_stats_getStoryPublicForwards();
             req.limit = count;
             req.id = messageObject.storyItem.id;
             req.peer = getMessagesController().getInputPeer(-chatId);
             req.offset = nextOffset == null ? "" : nextOffset;
             int reqId = getConnectionsManager().sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
                 if (error == null) {
-                    TL_stats.TL_publicForwards res = (TL_stats.TL_publicForwards) response;
+                    TLGen_stats_PublicForwards res = (TLGen_stats_PublicForwards) response;
                     if ((res.flags & 1) != 0) {
                         nextOffset = res.next_offset;
                     } else {
@@ -629,16 +629,16 @@ public class MessageStatisticActivity extends BaseFragment implements Notificati
                     getMessagesController().putChats(res.chats, false);
                     getMessagesController().putUsers(res.users, false);
 
-                    for (TL_stats.PublicForward forward : res.forwards) {
-                        if (forward instanceof TL_stories.TL_publicForwardStory) {
-                            TL_stories.TL_publicForwardStory forwardStory = (TL_stories.TL_publicForwardStory) forward;
+                    for (TLGen_PublicForward forward : res.forwards) {
+                        if (forward instanceof TLGen_PublicForward_publicForwardStory) {
+                            TLGen_PublicForward_publicForwardStory forwardStory = (TLGen_PublicForward_publicForwardStory) forward;
                             forwardStory.story.dialogId = DialogObject.getPeerDialogId(forwardStory.peer);
                             forwardStory.story.messageId = forwardStory.story.id;
                             MessageObject msg = new MessageObject(currentAccount, forwardStory.story);
                             msg.generateThumbs(false);
                             messages.add(msg);
-                        } else if (forward instanceof TL_stats.TL_publicForwardMessage) {
-                            TL_stats.TL_publicForwardMessage forwardMessage = (TL_stats.TL_publicForwardMessage) forward;
+                        } else if (forward instanceof TLGen_PublicForward_publicForwardMessage) {
+                            TLGen_PublicForward_publicForwardMessage forwardMessage = (TLGen_PublicForward_publicForwardMessage) forward;
                             messages.add(new MessageObject(currentAccount, forwardMessage.message, false, true));
                         }
                     }
@@ -654,7 +654,7 @@ public class MessageStatisticActivity extends BaseFragment implements Notificati
             getConnectionsManager().bindRequestToGuid(reqId, classGuid);
             return;
         }
-        TL_stats.TL_getMessagePublicForwards req = new TL_stats.TL_getMessagePublicForwards();
+        TLMethod_stats_getMessagePublicForwards req = new TLMethod_stats_getMessagePublicForwards();
         req.limit = count;
         if (messageObject.messageOwner.fwd_from != null) {
             req.msg_id = messageObject.messageOwner.fwd_from.saved_from_msg_id;
@@ -666,7 +666,7 @@ public class MessageStatisticActivity extends BaseFragment implements Notificati
         req.offset = nextOffset == null ? "" : nextOffset;
         int reqId = getConnectionsManager().sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
             if (error == null) {
-                TL_stats.TL_publicForwards res = (TL_stats.TL_publicForwards) response;
+                TLGen_stats_PublicForwards res = (TLGen_stats_PublicForwards) response;
                 if ((res.flags & 1) != 0) {
                     nextOffset = res.next_offset;
                 } else {
@@ -681,16 +681,16 @@ public class MessageStatisticActivity extends BaseFragment implements Notificati
                 getMessagesController().putChats(res.chats, false);
                 getMessagesController().putUsers(res.users, false);
 
-                for (TL_stats.PublicForward forward : res.forwards) {
-                    if (forward instanceof TL_stories.TL_publicForwardStory) {
-                        TL_stories.TL_publicForwardStory forwardStory = (TL_stories.TL_publicForwardStory) forward;
+                for (TLGen_PublicForward forward : res.forwards) {
+                    if (forward instanceof TLGen_PublicForward_publicForwardStory) {
+                        TLGen_PublicForward_publicForwardStory forwardStory = (TLGen_PublicForward_publicForwardStory) forward;
                         forwardStory.story.dialogId = DialogObject.getPeerDialogId(forwardStory.peer);
                         forwardStory.story.messageId = forwardStory.story.id;
                         MessageObject msg = new MessageObject(currentAccount, forwardStory.story);
                         msg.generateThumbs(false);
                         messages.add(msg);
-                    } else if (forward instanceof TL_stats.TL_publicForwardMessage) {
-                        TL_stats.TL_publicForwardMessage forwardMessage = (TL_stats.TL_publicForwardMessage) forward;
+                    } else if (forward instanceof TLGen_PublicForward_publicForwardMessage) {
+                        TLGen_PublicForward_publicForwardMessage forwardMessage = (TLGen_PublicForward_publicForwardMessage) forward;
                         messages.add(new MessageObject(currentAccount, forwardMessage.message, false, true));
                     }
                 }
@@ -709,12 +709,12 @@ public class MessageStatisticActivity extends BaseFragment implements Notificati
     private void loadStat() {
         TLObject reqObject;
         if (messageObject.isStory()) {
-            TL_stories.TL_stats_getStoryStats req = new TL_stories.TL_stats_getStoryStats();
+            TLMethod_stats_getStoryStats req = new TLMethod_stats_getStoryStats();
             req.id = messageObject.storyItem.id;
             req.peer = getMessagesController().getInputPeer(-chatId);
             reqObject = req;
         } else {
-            TL_stats.TL_getMessageStats req = new TL_stats.TL_getMessageStats();
+            TLMethod_stats_getMessageStats req = new TLMethod_stats_getMessageStats();
             if (messageObject.messageOwner.fwd_from != null) {
                 req.msg_id = messageObject.messageOwner.fwd_from.saved_from_msg_id;
                 req.channel = getMessagesController().getInputChannel(-messageObject.getFromChatId());
@@ -732,14 +732,14 @@ public class MessageStatisticActivity extends BaseFragment implements Notificati
                 return;
             }
 
-            TL_stats.StatsGraph views_graph;
-            TL_stats.StatsGraph reactions_by_emotion_graph;
-            if (response instanceof TL_stories.TL_stats_storyStats) {
-                TL_stories.TL_stats_storyStats res = (TL_stories.TL_stats_storyStats) response;
+            TLGen_StatsGraph views_graph;
+            TLGen_StatsGraph reactions_by_emotion_graph;
+            if (response instanceof TLGen_stats_StoryStats) {
+                TLGen_stats_StoryStats res = (TLGen_stats_StoryStats) response;
                 views_graph = res.views_graph;
                 reactions_by_emotion_graph = res.reactions_by_emotion_graph;
             } else {
-                TL_stats.TL_messageStats res = (TL_stats.TL_messageStats) response;
+                TLGen_stats_MessageStats res = (TLGen_stats_MessageStats) response;
                 views_graph = res.views_graph;
                 reactions_by_emotion_graph = res.reactions_by_emotion_graph;
             }
@@ -748,7 +748,7 @@ public class MessageStatisticActivity extends BaseFragment implements Notificati
             reactionsByEmotionData = StatisticActivity.createViewData(reactions_by_emotion_graph, LocaleController.getString(R.string.ReactionsByEmotionChartTitle), 2, false);
             if (interactionsViewData != null && interactionsViewData.chartData.x.length <= 5) {
                 statsLoaded = false;
-                TL_stats.TL_loadAsyncGraph request = new TL_stats.TL_loadAsyncGraph();
+                TLMethod_stats_loadAsyncGraph request = new TLMethod_stats_loadAsyncGraph();
                 request.token = interactionsViewData.zoomToken;
                 request.x = interactionsViewData.chartData.x[interactionsViewData.chartData.x.length - 1];
                 request.flags |= 1;
@@ -756,15 +756,15 @@ public class MessageStatisticActivity extends BaseFragment implements Notificati
                 final String cacheKey = interactionsViewData.zoomToken + "_" + request.x;
                 int reqId = ConnectionsManager.getInstance(currentAccount).sendRequest(request, (response1, error1) -> {
                     ChartData childData = null;
-                    if (response1 instanceof TL_stats.TL_statsGraph) {
-                        String json = ((TL_stats.TL_statsGraph) response1).json.data;
+                    if (response1 instanceof TLGen_StatsGraph_statsGraph) {
+                        String json = ((TLGen_StatsGraph_statsGraph) response1).json.data;
                         try {
                             childData = StatisticActivity.createChartData(new JSONObject(json), 1, false);
                         } catch (JSONException e) {
                             e.printStackTrace();
                         }
-                    } else if (response1 instanceof TL_stats.TL_statsGraphError) {
-                        AndroidUtilities.runOnUIThread(() -> MessageStatisticActivity.o(this, (TL_stats.TL_statsGraphError) response1));
+                    } else if (response1 instanceof TLGen_StatsGraph_statsGraphError) {
+                        AndroidUtilities.runOnUIThread(() -> MessageStatisticActivity.o(this, (TLGen_StatsGraph_statsGraphError) response1));
                     }
 
                     ChartData finalChildData = childData;
@@ -869,7 +869,7 @@ public class MessageStatisticActivity extends BaseFragment implements Notificati
                                 return;
                             }
 
-                            TL_stats.TL_loadAsyncGraph request = new TL_stats.TL_loadAsyncGraph();
+                            TLMethod_stats_loadAsyncGraph request = new TLMethod_stats_loadAsyncGraph();
                             request.token = data.zoomToken;
                             if (x != 0) {
                                 request.x = x;
@@ -883,15 +883,15 @@ public class MessageStatisticActivity extends BaseFragment implements Notificati
 
                             int reqId = ConnectionsManager.getInstance(currentAccount).sendRequest(request, (response, error) -> {
                                 ChartData childData = null;
-                                if (response instanceof TL_stats.TL_statsGraph) {
-                                    String json = ((TL_stats.TL_statsGraph) response).json.data;
+                                if (response instanceof TLGen_StatsGraph_statsGraph) {
+                                    String json = ((TLGen_StatsGraph_statsGraph) response).json.data;
                                     try {
                                         childData = StatisticActivity.createChartData(new JSONObject(json), data.graphType, false);
                                     } catch (JSONException e) {
                                         e.printStackTrace();
                                     }
-                                } else if (response instanceof TL_stats.TL_statsGraphError) {
-                                    Toast.makeText(getContext(), ((TL_stats.TL_statsGraphError) response).error, Toast.LENGTH_LONG).show();
+                                } else if (response instanceof TLGen_StatsGraph_statsGraphError) {
+                                    Toast.makeText(getContext(), ((TLGen_StatsGraph_statsGraphError) response).error, Toast.LENGTH_LONG).show();
                                 }
 
                                 ChartData finalChildData = childData;
@@ -975,7 +975,7 @@ public class MessageStatisticActivity extends BaseFragment implements Notificati
                             object = getMessagesController().getUser(did);
                         } else {
                             object = getMessagesController().getChat(-did);
-                            TLRPC.Chat chat = (TLRPC.Chat) object;
+                            TLGen_Chat chat = (TLGen_Chat) object;
                             if (ChatObject.isChannel(chat) && !chat.megagroup) {
                                 status = LocaleController.formatPluralString("Views", item.messageOwner.views);
                             } else if (chat.participants_count != 0) {
@@ -1125,7 +1125,7 @@ public class MessageStatisticActivity extends BaseFragment implements Notificati
             primary[2].setText(AndroidUtilities.formatWholeNumber(reactions, 0));
             title[2].setText(LocaleController.formatString("Reactions", R.string.Reactions));
 
-            boolean isReactionsNotVisible = chat != null && chat.available_reactions instanceof TLRPC.TL_chatReactionsNone && reactions == 0;
+            boolean isReactionsNotVisible = chat != null && chat.available_reactions instanceof TLGen_ChatReactions_chatReactionsNone && reactions == 0;
             if (isReactionsNotVisible) {
                 ((ViewGroup) title[2].getParent()).setVisibility(GONE);
             }
@@ -1267,7 +1267,7 @@ public class MessageStatisticActivity extends BaseFragment implements Notificati
     }
 
 
-        public /* synthetic */ void opex_lambda$loadStat$9(TLRPC.TL_error tL_error, ChartData chartData, String str, TL_stats.TL_loadAsyncGraph tL_loadAsyncGraph) {
+        public /* synthetic */ void opex_lambda$loadStat$9(TLRPC.TL_error tL_error, ChartData chartData, String str, TLMethod_stats_loadAsyncGraph tL_loadAsyncGraph) {
         this.statsLoaded = true;
         if (tL_error != null || chartData == null) {
             updateRows();
@@ -1281,15 +1281,15 @@ public class MessageStatisticActivity extends BaseFragment implements Notificati
     }
 
 
-        public /* synthetic */ void opex_lambda$loadStat$10(String str, TL_stats.TL_loadAsyncGraph tL_loadAsyncGraph, TLObject tLObject, TLRPC.TL_error tL_error) {
+        public /* synthetic */ void opex_lambda$loadStat$10(String str, TLMethod_stats_loadAsyncGraph tL_loadAsyncGraph, TLObject tLObject, TLRPC.TL_error tL_error) {
         ChartData chartData = null;
-        if (tLObject instanceof TL_stats.TL_statsGraph) {
+        if (tLObject instanceof TLGen_StatsGraph_statsGraph) {
             try {
-                chartData = StatisticActivity.createChartData(new JSONObject(((TL_stats.TL_statsGraph) tLObject).json.data), 1, false);
+                chartData = StatisticActivity.createChartData(new JSONObject(((TLGen_StatsGraph_statsGraph) tLObject).json.data), 1, false);
             } catch (JSONException e) {
                 e.printStackTrace();
             }
-        } else if (tLObject instanceof TL_stats.TL_statsGraphError) {
+        } else if (tLObject instanceof TLGen_StatsGraph_statsGraphError) {
             AndroidUtilities.runOnUIThread(new s23((Object) this, tLObject, (byte) 27));
         }
         AndroidUtilities.runOnUIThread(new o13((NotificationCenter.NotificationCenterDelegate) this, tL_error, (Object) chartData, (Object) str, (Object) tL_loadAsyncGraph, (byte) 5));
@@ -1324,7 +1324,7 @@ public static void l(org.telegram.ui.MessageStatisticActivity p0, android.view.V
         activity.onMessageItemClick(view, position);
     }
 
-    public static void o(MessageStatisticActivity activity, TL_stats.TL_statsGraphError error) {
+    public static void o(MessageStatisticActivity activity, TLGen_StatsGraph_statsGraphError error) {
         if (activity.getParentActivity() != null) {
             Toast.makeText(activity.getParentActivity(), error.error, Toast.LENGTH_LONG).show();
         }

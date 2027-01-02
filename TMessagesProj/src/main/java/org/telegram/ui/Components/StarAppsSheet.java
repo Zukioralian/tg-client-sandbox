@@ -9,7 +9,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import org.telegram.messenger.MessagesController;
 import org.telegram.messenger.R;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 import android.view.View;
 
 public class StarAppsSheet extends BottomSheetWithRecyclerListView {
@@ -35,8 +35,8 @@ public class StarAppsSheet extends BottomSheetWithRecyclerListView {
         recyclerListView.setOnItemClickListener((view, position) -> {
             position--;
             Object obj = adapter.getObject(position);
-            if (obj instanceof TLRPC.User) {
-                MessagesController.getInstance(currentAccount).openApp(attachedFragment, (TLRPC.User) obj, null, 0, null);
+            if (obj instanceof TLGen_User) {
+                MessagesController.getInstance(currentAccount).openApp(attachedFragment, (TLGen_User) obj, null, 0, null);
             }
         });
     }
@@ -58,8 +58,8 @@ public class StarAppsSheet extends BottomSheetWithRecyclerListView {
 
         public /* synthetic */ void opex_lambda$new$0(View view, int i) {
         Object object = this.adapter.getObject(i - 1);
-        if (object instanceof TLRPC.User) {
-            MessagesController.getInstance(this.currentAccount).openApp(this.attachedFragment, (TLRPC.User) object, null, 0, null);
+        if (object instanceof TLGen_User) {
+            MessagesController.getInstance(this.currentAccount).openApp(this.attachedFragment, (TLGen_User) object, null, 0, null);
         }
     }
 }

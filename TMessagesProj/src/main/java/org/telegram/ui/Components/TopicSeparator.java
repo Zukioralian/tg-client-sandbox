@@ -26,6 +26,7 @@ import org.telegram.messenger.SharedConfig;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.ChatActivity;
 import org.telegram.ui.Components.Forum.ForumUtilities;
@@ -86,7 +87,7 @@ public class TopicSeparator {
             text = null;
             topicId = 0;
         } else {
-            final TLRPC.Chat chat = MessagesController.getInstance(currentAccount).getChat(-messageObject.getDialogId());
+            final TLGen_Chat chat = MessagesController.getInstance(currentAccount).getChat(-messageObject.getDialogId());
             if (ChatObject.isMonoForum(chat)) {
                 image.setRoundRadius(dp(10));
                 final long dialogId = messageObject.getMonoForumTopicId();

@@ -13,8 +13,7 @@ import org.telegram.messenger.voip.NativeInstance;
 import org.telegram.messenger.voip.VoIPService;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.tgnet.tl.TL_update;
+import org.telegram.tlgen.*;
 import org.telegram.ui.Adapters.SearchAdapter;
 import org.telegram.ui.Business.QuickRepliesController;
 import org.telegram.ui.Components.Paint.RenderView;
@@ -56,7 +55,7 @@ public final /* synthetic */ class w65 implements Runnable {
                 ((QuickRepliesController) obj2).writeRepliesToCache((MessagesStorage) obj);
                 break;
             case 1:
-                ((QuickRepliesController) obj2).applyQuickReplies((TL_update.TL_updateQuickReplies) obj);
+                ((QuickRepliesController) obj2).applyQuickReplies((TLGen_Update_updateQuickReplies) obj);
                 break;
             case 2:
                 ((QuickShareSelectorOverlayLayout) obj2).opex_lambda$open$0((String) obj);
@@ -74,13 +73,13 @@ public final /* synthetic */ class w65 implements Runnable {
                 ((RenderView) obj2).opex_lambda$performInContext$3((Runnable) obj);
                 break;
             case Instance.NET_TYPE_ETHERNET /* 7 */:
-                ReportBottomSheet.applyReportOption((View[]) obj2, (TLRPC.TL_reportResultChooseOption) obj);
+                ReportBottomSheet.applyReportOption((View[]) obj2, (TLGen_ReportResult_reportResultChooseOption) obj);
                 break;
             case 8:
-                ReportBottomSheet.applyReportOption((View[]) obj2, (TLRPC.TL_channels_sponsoredMessageReportResultChooseOption) obj);
+                ReportBottomSheet.applyReportOption((View[]) obj2, (TLGen_channels_SponsoredMessageReportResult_sponsoredMessageReportResultChooseOption) obj);
                 break;
             case Instance.NET_TYPE_OTHER_LOW_SPEED /* 9 */:
-                ReportBottomSheet.applyReportOption((View[]) obj2, (TLRPC.TL_reportResultAddComment) obj);
+                ReportBottomSheet.applyReportOption((View[]) obj2, (TLGen_ReportResult_reportResultAddComment) obj);
                 break;
             case 10:
                 ((ResaleGiftsFragment.BalancePill) obj2).openGrams((Utilities.Callback) obj);
@@ -110,7 +109,7 @@ public final /* synthetic */ class w65 implements Runnable {
                 ((RichMediaUploader) obj2).beginUpload((String) obj);
                 break;
             case 19:
-                ((RichTableCell) obj2).focusAnchor((TL_iv.pageTableCell) obj);
+                ((RichTableCell) obj2).focusAnchor((TLGen_PageTableCell) obj);
                 break;
             case 20:
                 ((RingtoneDataStore) obj2).opex_lambda$loadUserRingtones$1((TLObject) obj);

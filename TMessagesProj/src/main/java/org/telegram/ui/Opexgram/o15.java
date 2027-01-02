@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import org.telegram.messenger.FlagSecureReason;
 import org.telegram.messenger.MessagesStorage;
 import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.Components.ProfileActionsView;
 import org.telegram.ui.Components.RecyclerListView;
@@ -33,7 +33,7 @@ public final /* synthetic */ class o15 implements FlagSecureReason.FlagSecureCon
     }
 
     @Override // org.telegram.ui.GroupCreateActivity.ContactsAddActivityDelegate
-    public final void needAddBot(TLRPC.User user) {
+    public final void needAddBot(TLGen_User user) {
     }
 
     public final l77 onApplyWindowInsets(View view, l77 l77Var) {

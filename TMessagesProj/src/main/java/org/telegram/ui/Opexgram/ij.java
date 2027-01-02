@@ -17,12 +17,9 @@ import org.telegram.messenger.browser.Browser;
 import org.telegram.tgnet.ResultCallback;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tgnet.tl.TL_payments;
-import org.telegram.tgnet.tl.TL_phone;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.tgnet.TLEnumObject;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.ActionBarMenuSubItem;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
@@ -79,19 +76,19 @@ public final /* synthetic */ class ij implements Utilities.Callback2 {
                 ArticleViewer.opex_lambda$setParentActivity$37((gj) obj4, (fj) obj3, (Boolean) obj, (Boolean) obj2);
                 break;
             case 1:
-                ((BoostViaGiftsBottomSheet) obj4).opex_lambda$new$12((TL_stars.TL_starsGiveawayOption) obj3, (Boolean) obj, (String) obj2);
+                ((BoostViaGiftsBottomSheet) obj4).opex_lambda$new$12((TLGen_StarsGiveawayOption) obj3, (Boolean) obj, (String) obj2);
                 break;
             case 2:
                 ((Utilities.Callback3) obj4).run((Boolean) obj, (ix) obj2, (jx) obj3);
                 break;
             case 3:
-                ((ChatActionCell) obj4).opex_lambda$didPressCustomBotButton$11((BaseFragment) obj3, (TLRPC.Updates) obj, (TLRPC.TL_error) obj2);
+                ((ChatActionCell) obj4).opex_lambda$didPressCustomBotButton$11((BaseFragment) obj3, (TLGen_Updates) obj, (TLRPC.TL_error) obj2);
                 break;
             case 4:
                 ((ChatActivity) obj4).opex_lambda$processSelectedOption$369((MessageObject) obj3, (Long) obj, (Runnable) obj2);
                 break;
             case 5:
-                ((ChatActivity) obj4).opex_lambda$requestLinkPreview$168((Utilities.Callback2) obj3, (TL_account.webPagePreview) obj, (TLRPC.TL_error) obj2);
+                ((ChatActivity) obj4).opex_lambda$requestLinkPreview$168((Utilities.Callback2) obj3, (TLGen_messages_WebPagePreview) obj, (TLRPC.TL_error) obj2);
                 break;
             case 6:
                 ((ChatActivityEnterView) obj4).opex_lambda$aiAlwaysIntercept$77((String) obj3, (CharSequence) obj, (TLRPC.TL_error) obj2);
@@ -100,48 +97,48 @@ public final /* synthetic */ class ij implements Utilities.Callback2 {
                 ((ChatAttachAlert) obj4).opex_lambda$new$32((ActionBarMenuSubItem) obj3, (Long) obj, (Runnable) obj2);
                 break;
             case 8:
-                ((ChatAttachAlertPollLayout) obj4).opex_lambda$setAttachedMedia$28((PollAttachedMediaLink) obj3, (TLRPC.WebPage) obj, (TLObject) obj2);
+                ((ChatAttachAlertPollLayout) obj4).opex_lambda$setAttachedMedia$28((PollAttachedMediaLink) obj3, (TLGen_WebPage) obj, (TLObject) obj2);
                 break;
             case 9:
-                ((ChatThemeController) obj4).opex_lambda$requestNextChatThemes$17((ResultCallback) obj3, (TL_account.ChatThemes) obj, (TLRPC.TL_error) obj2);
+                ((ChatThemeController) obj4).opex_lambda$requestNextChatThemes$17((ResultCallback) obj3, (TLGen_account_ChatThemes) obj, (TLRPC.TL_error) obj2);
                 break;
             case 10:
-                ((DialogsBotsAdapter) obj4).opex_lambda$searchMessages$6((TLRPC.TL_contacts_search) obj3, (TLRPC.TL_contacts_found) obj, (TLRPC.TL_error) obj2);
+                ((DialogsBotsAdapter) obj4).opex_lambda$searchMessages$6((TLMethod_contacts_search) obj3, (TLGen_contacts_Found) obj, (TLRPC.TL_error) obj2);
                 break;
             case 11:
-                ((DialogsChannelsAdapter) obj4).opex_lambda$searchMessages$3((TLRPC.TL_contacts_search) obj3, (TLRPC.TL_contacts_found) obj, (TLRPC.TL_error) obj2);
+                ((DialogsChannelsAdapter) obj4).opex_lambda$searchMessages$3((TLMethod_contacts_search) obj3, (TLGen_contacts_Found) obj, (TLRPC.TL_error) obj2);
                 break;
             case 12:
-                ((GiftAuctionController) obj4).opex_lambda$requestGiftAuctionInternal$4((Utilities.Callback2) obj3, (TL_payments.TL_StarGiftAuctionState) obj, (TLRPC.TL_error) obj2);
+                ((GiftAuctionController) obj4).opex_lambda$requestGiftAuctionInternal$4((Utilities.Callback2) obj3, (TLGen_payments_StarGiftAuctionState) obj, (TLRPC.TL_error) obj2);
                 break;
             case 13:
-                GramEarningsWithdraw.opex_lambda$showAvailable$0((ButtonWithCounterView) obj4, (BaseFragment) obj3, (TLRPC.TL_starsRevenueStatus) obj, (TLRPC.TL_error) obj2);
+                GramEarningsWithdraw.opex_lambda$showAvailable$0((ButtonWithCounterView) obj4, (BaseFragment) obj3, (TLGen_StarsRevenueStatus) obj, (TLRPC.TL_error) obj2);
                 break;
             case 14:
-                GramWalletTonConnect.opex_lambda$showConnectSheet$76((TL_wallet.inputTonConnectOauthSession[]) obj4, (jb2) obj3, (TL_wallet.inputTonConnectOauthSession) obj, (String) obj2);
+                GramWalletTonConnect.opex_lambda$showConnectSheet$76((TLGen_InputTonConnectOauthSession[]) obj4, (jb2) obj3, (TLGen_InputTonConnectOauthSession) obj, (String) obj2);
                 break;
             case 15:
                 ((GroupCallActivity) obj4).opex_lambda$new$23((ChatObject.Call) obj3, (Boolean) obj, (HashSet) obj2);
                 break;
             case 16:
-                ((LinkManager) obj4).opex_lambda$handleOAuth$18((TLRPC.TL_messages_requestUrlAuth) obj3, (TLRPC.UrlAuthResult) obj, (TLRPC.TL_error) obj2);
+                ((LinkManager) obj4).opex_lambda$handleOAuth$18((TLMethod_messages_requestUrlAuth) obj3, (TLGen_UrlAuthResult) obj, (TLRPC.TL_error) obj2);
                 break;
             case 17:
-                ((LiveCommentsView) obj4).opex_lambda$pollStars$10((TL_phone.getGroupCallStars) obj3, (TL_phone.groupCallStars) obj, (TLRPC.TL_error) obj2);
+                ((LiveCommentsView) obj4).opex_lambda$pollStars$10((TLMethod_phone_getGroupCallStars) obj3, (TLGen_phone_GroupCallStars) obj, (TLRPC.TL_error) obj2);
                 break;
             case Maneuver.TYPE_ON_RAMP_SHARP_RIGHT /* 18 */:
-                ((MessagesController) obj4).opex_lambda$fetchJoinedCommunities$265((Utilities.Callback) obj3, (TLRPC.messages_Chats) obj, (TLRPC.TL_error) obj2);
+                ((MessagesController) obj4).opex_lambda$fetchJoinedCommunities$265((Utilities.Callback) obj3, (TLGen_messages_Chats) obj, (TLRPC.TL_error) obj2);
                 break;
             case Maneuver.TYPE_ON_RAMP_U_TURN_LEFT /* 19 */:
                 throw new UnsupportedOperationException();
             case 20:
-                OAuthSheet.opex_lambda$handle$7((boolean[]) obj4, (BottomSheet) obj3, (TLRPC.Bool) obj, (TLRPC.TL_error) obj2);
+                OAuthSheet.opex_lambda$handle$7((boolean[]) obj4, (BottomSheet) obj3, (TLEnumObject<TLGen_Bool>) obj, (TLRPC.TL_error) obj2);
                 break;
             case 21:
-                ((PaintView) obj4).opex_lambda$showMenuForEntity$50((EntityView) obj3, (TLRPC.MessageMedia) obj, (TL_stories.MediaArea) obj2);
+                ((PaintView) obj4).opex_lambda$showMenuForEntity$50((EntityView) obj3, (TLRPC.MessageMedia) obj, (TLGen_MediaArea) obj2);
                 break;
             case 22:
-                PasskeysController.opex_lambda$create$4((AlertDialog) obj4, (Utilities.Callback2) obj3, (TL_account.Passkey) obj, (TLRPC.TL_error) obj2);
+                PasskeysController.opex_lambda$create$4((AlertDialog) obj4, (Utilities.Callback2) obj3, (TLGen_Passkey) obj, (TLRPC.TL_error) obj2);
                 break;
             case 23:
                 PeerColorActivity.opex_lambda$buy$7((Browser.Progress) obj4, (Utilities.Callback) obj3, (Boolean) obj, (String) obj2);

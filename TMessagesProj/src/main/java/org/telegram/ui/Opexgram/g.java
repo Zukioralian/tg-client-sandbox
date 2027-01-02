@@ -9,7 +9,8 @@ import org.telegram.messenger.Utilities.Callback;
 import org.telegram.messenger.voip.Instance;
 import org.telegram.messenger.voip.VoIPService;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_aicompose;
+import org.telegram.tgnet.TLEnumObject;
+import org.telegram.tlgen.*;
 import org.telegram.ui.Business.AwayMessagesActivity;
 import org.telegram.ui.Business.BusinessIntroActivity;
 import org.telegram.ui.CallLogActivity;
@@ -80,7 +81,7 @@ public final /* synthetic */ class g implements Utilities.Callback2 {
                 ((AffiliateProgramFragment) obj3).fillItems((ArrayList) obj, (UniversalAdapter) obj2);
                 break;
             case 8:
-                AiTonesController.a((AiTonesController) obj3, (TL_aicompose.Tones) obj, (TLRPC.TL_error) obj2);
+                AiTonesController.a((AiTonesController) obj3, (TLGen_aicompose_Tones) obj, (TLRPC.TL_error) obj2);
                 break;
             case Instance.NET_TYPE_OTHER_LOW_SPEED /* 9 */:
                 AuctionBidSheet.t0((AuctionBidSheet) obj3, (ArrayList) obj, (UniversalAdapter) obj2);
@@ -104,10 +105,10 @@ public final /* synthetic */ class g implements Utilities.Callback2 {
                 ((BotShareSheet) obj3).fillItems((ArrayList) obj, (UniversalAdapter) obj2);
                 break;
             case 16:
-                BotWebViewSheet.O((BotWebViewSheet) obj3, (TLRPC.TL_webViewResultUrl) obj, (TLRPC.TL_error) obj2);
+                BotWebViewSheet.O((BotWebViewSheet) obj3, (TLGen_WebViewResult) obj, (TLRPC.TL_error) obj2);
                 break;
             case VoIPService.STATE_BUSY /* 17 */:
-                BusinessIntroActivity.h((BusinessIntroActivity) obj3, (String) obj, (TLRPC.InputDocument) obj2);
+                BusinessIntroActivity.h((BusinessIntroActivity) obj3, (String) obj, (TLGen_InputDocument) obj2);
                 break;
             case 18:
                 CallLogActivity.z((CallLogActivity) obj3, (ArrayList) obj, (UniversalAdapter) obj2);
@@ -140,7 +141,7 @@ public final /* synthetic */ class g implements Utilities.Callback2 {
                 ((ChatCustomReactionsEditActivity) obj3).fillItems((ArrayList) obj, (UniversalAdapter) obj2);
                 break;
             case 28:
-                ChatEditActivity.V((ChatEditActivity) obj3, (TLRPC.Bool) obj, (TLRPC.TL_error) obj2);
+                ChatEditActivity.V((ChatEditActivity) obj3, (TLEnumObject<TLGen_Bool>) obj, (TLRPC.TL_error) obj2);
                 break;
             default:
                 final mo0 mo0Var = (mo0) obj3;

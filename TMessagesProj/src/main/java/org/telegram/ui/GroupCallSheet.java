@@ -316,7 +316,7 @@ public class GroupCallSheet {
 
 
 
-        public static /* synthetic */ Long opex_lambda$show$3(TLRPC.GroupCallParticipant groupCallParticipant) {
+        public static /* synthetic */ Long opex_lambda$show$3(TLGen_GroupCallParticipant groupCallParticipant) {
         return Long.valueOf(DialogObject.getPeerDialogId(groupCallParticipant.peer));
     }
 
@@ -334,17 +334,17 @@ public static void g(org.telegram.ui.Components.CheckBox2 p0, android.view.View 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void opex_lambda$show$0(AlertDialog alertDialog, Browser.Progress progress, TLObject tLObject, int i, Context context, long j, TLRPC.InputGroupCall inputGroupCall, TLRPC.TL_error tL_error) {
+    public static /* synthetic */ void opex_lambda$show$0(AlertDialog alertDialog, Browser.Progress progress, TLObject tLObject, int i, Context context, long j, TLGen_InputGroupCall inputGroupCall, TLRPC.TL_error tL_error) {
         int i2;
         ConferenceCall conferenceCall;
-        TLRPC.GroupCall groupCall;
+        TLGen_GroupCall groupCall;
         if (alertDialog != null) {
             alertDialog.dismiss();
         }
         if (progress != null) {
             progress.end();
         }
-        if (!(tLObject instanceof TL_phone.groupCall)) {
+        if (!(tLObject instanceof TLGen_phone_GroupCall)) {
             if (tL_error != null) {
                 if ("GROUPCALL_INVALID".equalsIgnoreCase(tL_error.text)) {
                     BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
@@ -363,7 +363,7 @@ public static void g(org.telegram.ui.Components.CheckBox2 p0, android.view.View 
             }
             return;
         }
-        TL_phone.groupCall groupcall = (TL_phone.groupCall) tLObject;
+        TLGen_phone_GroupCall groupcall = (TLGen_phone_GroupCall) tLObject;
         MessagesController.getInstance(i).putUsers(groupcall.users, false);
         MessagesController.getInstance(i).putChats(groupcall.chats, false);
         if (VoIPService.getSharedInstance() == null || (conferenceCall = VoIPService.getSharedInstance().conference) == null || (groupCall = conferenceCall.groupCall) == null || groupcall.call.id != groupCall.id) {

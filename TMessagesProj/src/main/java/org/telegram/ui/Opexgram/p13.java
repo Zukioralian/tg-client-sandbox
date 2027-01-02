@@ -3,6 +3,7 @@ package org.telegram.ui.Opexgram;
 import android.os.Bundle;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 import org.telegram.ui.LoginActivity;
 
 /* loaded from: /home/loth/projects/opexgram-foss/work/scratch/dex/classes3.dex */
@@ -12,9 +13,9 @@ public final /* synthetic */ class p13 implements Runnable {
     public final /* synthetic */ TLObject c;
     public final /* synthetic */ Bundle d;
     public final /* synthetic */ TLRPC.TL_error e;
-    public final /* synthetic */ TLRPC.TL_auth_resetLoginEmail f;
+    public final /* synthetic */ TLMethod_auth_resetLoginEmail f;
 
-    public /* synthetic */ p13(LoginActivity.LoginActivityEmailCodeView loginActivityEmailCodeView, TLObject tLObject, Bundle bundle, TLRPC.TL_error tL_error, TLRPC.TL_auth_resetLoginEmail tL_auth_resetLoginEmail, byte b) {
+    public /* synthetic */ p13(LoginActivity.LoginActivityEmailCodeView loginActivityEmailCodeView, TLObject tLObject, Bundle bundle, TLRPC.TL_error tL_error, TLMethod_auth_resetLoginEmail tL_auth_resetLoginEmail, byte b) {
         this.a = b;
         this.b = loginActivityEmailCodeView;
         this.c = tLObject;
@@ -26,7 +27,7 @@ public final /* synthetic */ class p13 implements Runnable {
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        TLRPC.TL_auth_resetLoginEmail tL_auth_resetLoginEmail = this.f;
+        TLMethod_auth_resetLoginEmail tL_auth_resetLoginEmail = this.f;
         TLRPC.TL_error tL_error = this.e;
         Bundle bundle = this.d;
         TLObject tLObject = this.c;

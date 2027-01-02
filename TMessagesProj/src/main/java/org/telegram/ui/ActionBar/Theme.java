@@ -106,8 +106,6 @@ import org.telegram.utils.wallpaper.WallpaperMaskStore;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.SerializedData;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tgnet.tl.TL_keyboard;
 import org.telegram.ui.Cells.BaseCell;
 import org.telegram.ui.ChatActivity;
 import org.telegram.ui.Components.AudioVisualizerDrawable;
@@ -177,6 +175,7 @@ import org.telegram.ui.Opexgram.yz4;
 import java.lang.reflect.Array;
 import org.telegram.messenger.LocaleController;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tlgen.*;
 import org.telegram.ui.Opexgram.f30;
 import org.telegram.ui.Opexgram.iz5;
 import org.telegram.ui.Opexgram.gw3;
@@ -250,14 +249,14 @@ public class Theme {
         public boolean patternMotion;
 
         public TLRPC.TL_theme info;
-        public TLRPC.TL_wallPaper pattern;
+        public TLGen_WallPaper_wallPaper pattern;
         public int account;
 
         public String pathToFile;
         public String uploadingThumb;
         public String uploadingFile;
-        public TLRPC.InputFile uploadedThumb;
-        public TLRPC.InputFile uploadedFile;
+        public TLGen_InputFile uploadedThumb;
+        public TLGen_InputFile uploadedFile;
 
         public OverrideWallpaperInfo overrideWallpaper;
         public boolean isDefault;
@@ -973,7 +972,7 @@ public class Theme {
         public ThemeAccent parentAccent;
         public float uploadingProgress;
         public ArrayList<Integer> requestIds;
-        public TLRPC.WallPaper prevUserWallpaper;
+        public TLGen_WallPaper prevUserWallpaper;
 
         public OverrideWallpaperInfo() {
 
@@ -1104,8 +1103,8 @@ public class Theme {
 
         public String uploadingThumb;
         public String uploadingFile;
-        public TLRPC.InputFile uploadedThumb;
-        public TLRPC.InputFile uploadedFile;
+        public TLGen_InputFile uploadedThumb;
+        public TLGen_InputFile uploadedFile;
 
         private int previewBackgroundColor;
         public int previewBackgroundGradientColor1;
@@ -1586,7 +1585,7 @@ public class Theme {
             }
         }
 
-        public static boolean accentEquals(ThemeAccent accent, TLRPC.ThemeSettings settings) {
+        public static boolean accentEquals(ThemeAccent accent, TLGen_ThemeSettings settings) {
             int bottomColor = settings.message_colors.size() > 0 ? settings.message_colors.get(0) | 0xff000000 : 0;
             int myMessagesGradientAccentColor1 = settings.message_colors.size() > 1 ? settings.message_colors.get(1) | 0xff000000 : 0;
             if (bottomColor == myMessagesGradientAccentColor1) {
@@ -1619,7 +1618,7 @@ public class Theme {
                     backgroundGradientOverrideColor3 = getWallpaperColor(settings.wallpaper.settings.fourth_background_color);
                 }
                 backgroundRotation = AndroidUtilities.getWallpaperRotation(settings.wallpaper.settings.rotation, false);
-                if (!(settings.wallpaper instanceof TLRPC.TL_wallPaperNoFile) && settings.wallpaper.pattern) {
+                if (!(settings.wallpaper instanceof TLGen_WallPaper_wallPaperNoFile) && settings.wallpaper.pattern) {
                     patternSlug = settings.wallpaper.slug;
                     patternIntensity = settings.wallpaper.settings.intensity / 100.0f;
                 }
@@ -1640,7 +1639,7 @@ public class Theme {
                     Math.abs(patternIntensity - accent.patternIntensity) < 0.001;
         }
 
-        public static void fillAccentValues(ThemeAccent themeAccent, TLRPC.ThemeSettings settings) {
+        public static void fillAccentValues(ThemeAccent themeAccent, TLGen_ThemeSettings settings) {
             themeAccent.accentColor = settings.accent_color;
             themeAccent.accentColor2 = settings.outbox_accent_color;
             themeAccent.myMessagesAccentColor = settings.message_colors.size() > 0 ? settings.message_colors.get(0) | 0xff000000 : 0;
@@ -1673,7 +1672,7 @@ public class Theme {
                     themeAccent.backgroundGradientOverrideColor3 = getWallpaperColor(settings.wallpaper.settings.fourth_background_color);
                 }
                 themeAccent.backgroundRotation = AndroidUtilities.getWallpaperRotation(settings.wallpaper.settings.rotation, false);
-                if (!(settings.wallpaper instanceof TLRPC.TL_wallPaperNoFile) && settings.wallpaper.pattern) {
+                if (!(settings.wallpaper instanceof TLGen_WallPaper_wallPaperNoFile) && settings.wallpaper.pattern) {
                     themeAccent.patternSlug = settings.wallpaper.slug;
                     themeAccent.patternIntensity = settings.wallpaper.settings.intensity / 100.0f;
                     themeAccent.patternMotion = settings.wallpaper.settings.motion;
@@ -1681,7 +1680,7 @@ public class Theme {
             }
         }
 
-        public ThemeAccent createNewAccent(TLRPC.ThemeSettings settings) {
+        public ThemeAccent createNewAccent(TLGen_ThemeSettings settings) {
             ThemeAccent themeAccent = new ThemeAccent();
             fillAccentValues(themeAccent, settings);
             themeAccent.parentTheme = this;
@@ -1696,14 +1695,14 @@ public class Theme {
             if (info == null) {
                 return null;
             }
-            TLRPC.ThemeSettings settings = null;
+            TLGen_ThemeSettings settings = null;
             if (settingsIndex < info.settings.size()) {
                 settings = info.settings.get(settingsIndex);
             }
             return createNewAccent(info.id, settings, info, account, ignoreThemeInfoId);
         }
 
-        public ThemeAccent createNewAccent(long themeId, TLRPC.ThemeSettings settings, TLRPC.TL_theme info, int account, boolean ignoreThemeInfoId) {
+        public ThemeAccent createNewAccent(long themeId, TLGen_ThemeSettings settings, TLRPC.TL_theme info, int account, boolean ignoreThemeInfoId) {
             if (ignoreThemeInfoId) {
                 ThemeAccent themeAccent = chatAccentsByThemeId.get(themeId);
                 if (themeAccent != null) {
@@ -1825,8 +1824,8 @@ public class Theme {
         }
 
         private void applyWallpaperResponse(TLObject response, ThemeInfo themeInfo) {
-            if (response instanceof TLRPC.TL_wallPaper) {
-                TLRPC.TL_wallPaper wallPaper = (TLRPC.TL_wallPaper) response;
+            if (response instanceof TLGen_WallPaper_wallPaper) {
+                TLGen_WallPaper_wallPaper wallPaper = (TLGen_WallPaper_wallPaper) response;
                 loadingThemeWallpaperName = FileLoader.getAttachFileName(wallPaper.document);
                 addObservers();
                 FileLoader.getInstance(themeInfo.account).loadFile(wallPaper.document, wallPaper, FileLoader.PRIORITY_NORMAL, 1);
@@ -1871,8 +1870,8 @@ public class Theme {
                                         patternIntensity = themeInfo.patternIntensity;
                                         newPathToWallpaper = themeInfo.pathToWallpaper;
 
-                                        TL_account.getWallPaper req = new TL_account.getWallPaper();
-                                        TLRPC.TL_inputWallPaperSlug inputWallPaperSlug = new TLRPC.TL_inputWallPaperSlug();
+                                        TLMethod_account_getWallPaper req = new TLMethod_account_getWallPaper();
+                                        TLGen_InputWallPaper_inputWallPaperSlug inputWallPaperSlug = new TLGen_InputWallPaper_inputWallPaperSlug();
                                         inputWallPaperSlug.slug = themeInfo.slug;
                                         req.wallpaper = inputWallPaperSlug;
                                         ConnectionsManager.getInstance(themeInfo.account).sendRequest(req, (response, error) -> ThemeInfo.b(this, themeInfo, response, error));
@@ -6774,10 +6773,10 @@ public class Theme {
             }
 
             loadingCurrentTheme++;
-            TL_account.getTheme req = new TL_account.getTheme();
+            TLMethod_account_getTheme req = new TLMethod_account_getTheme();
             req.document_id = info.document.id;
             req.format = "android";
-            TLRPC.TL_inputTheme inputTheme = new TLRPC.TL_inputTheme();
+            TLGen_InputTheme_inputTheme inputTheme = new TLGen_InputTheme_inputTheme();
             inputTheme.access_hash = info.access_hash;
             inputTheme.id = info.id;
             req.theme = inputTheme;
@@ -6795,7 +6794,7 @@ public class Theme {
         boolean changed = false;
         if (response instanceof TLRPC.TL_theme) {
             TLRPC.TL_theme theme = (TLRPC.TL_theme) response;
-            TLRPC.ThemeSettings settings = null;
+            TLGen_ThemeSettings settings = null;
             if (theme.settings.size() > 0) {
                 settings = theme.settings.get(0);
             }
@@ -6831,7 +6830,7 @@ public class Theme {
             return;
         }
         loadingRemoteThemes[currentAccount] = true;
-        TL_account.getThemes req = new TL_account.getThemes();
+        TLMethod_account_getThemes req = new TLMethod_account_getThemes();
         req.format = "android";
         if (!MediaDataController.getInstance(currentAccount).defaultEmojiThemes.isEmpty()) {
             req.hash = remoteThemesHash[currentAccount];
@@ -6844,8 +6843,8 @@ public class Theme {
 
     public static void g(int currentAccount, TLObject response) {
             loadingRemoteThemes[currentAccount] = false;
-            if (response instanceof TL_account.TL_themes) {
-                TL_account.TL_themes res = (TL_account.TL_themes) response;
+            if (response instanceof TLGen_account_Themes_themes) {
+                TLGen_account_Themes_themes res = (TLGen_account_Themes_themes) response;
                 remoteThemesHash[currentAccount] = res.hash;
                 lastLoadingThemesTime[currentAccount] = (int) (System.currentTimeMillis() / 1000);
                 ArrayList<TLRPC.TL_theme> emojiPreviewThemes = new ArrayList<>();
@@ -6875,7 +6874,7 @@ public class Theme {
                     }
                     if (theme.settings != null && theme.settings.size() > 0) {
                         for (int i = 0; i < theme.settings.size(); i++) {
-                            TLRPC.ThemeSettings settings = theme.settings.get(i);
+                            TLGen_ThemeSettings settings = theme.settings.get(i);
                             if (settings != null) {
                                 String key = getBaseThemeKey(settings);
                                 if (key == null) {
@@ -6962,34 +6961,34 @@ public class Theme {
             }
     }
 
-    public static String getBaseThemeKey(TLRPC.ThemeSettings settings) {
+    public static String getBaseThemeKey(TLGen_ThemeSettings settings) {
         if (settings == null)
             return null;
-        if (settings.base_theme instanceof TLRPC.TL_baseThemeClassic) {
+        if (settings.base_theme == TLGen_BaseTheme.baseThemeClassic) {
             return "Blue";
-        } else if (settings.base_theme instanceof TLRPC.TL_baseThemeDay) {
+        } else if (settings.base_theme == TLGen_BaseTheme.baseThemeDay) {
             return "Day";
-        } else if (settings.base_theme instanceof TLRPC.TL_baseThemeTinted) {
+        } else if (settings.base_theme == TLGen_BaseTheme.baseThemeTinted) {
             return "Dark Blue";
-        } else if (settings.base_theme instanceof TLRPC.TL_baseThemeArctic) {
+        } else if (settings.base_theme == TLGen_BaseTheme.baseThemeArctic) {
             return "Arctic Blue";
-        } else if (settings.base_theme instanceof TLRPC.TL_baseThemeNight) {
+        } else if (settings.base_theme == TLGen_BaseTheme.baseThemeNight) {
             return "Night";
         }
         return null;
     }
 
-    public static TLRPC.BaseTheme getBaseThemeByKey(String key) {
+    public static TLGen_BaseTheme getBaseThemeByKey(String key) {
         if ("Blue".equals(key)) {
-            return new TLRPC.TL_baseThemeClassic();
+            return TLGen_BaseTheme.baseThemeClassic;
         } else if ("Day".equals(key)) {
-            return new TLRPC.TL_baseThemeDay();
+            return TLGen_BaseTheme.baseThemeDay;
         } else if ("Dark Blue".equals(key)) {
-            return new TLRPC.TL_baseThemeTinted();
+            return TLGen_BaseTheme.baseThemeTinted;
         } else if ("Arctic Blue".equals(key)) {
-            return new TLRPC.TL_baseThemeArctic();
+            return TLGen_BaseTheme.baseThemeArctic;
         } else if ("Night".equals(key)) {
-            return new TLRPC.TL_baseThemeNight();
+            return TLGen_BaseTheme.baseThemeNight;
         }
         return null;
     }
@@ -7015,7 +7014,7 @@ public class Theme {
         if (info == null) {
             return;
         }
-        TLRPC.ThemeSettings settings = null;
+        TLGen_ThemeSettings settings = null;
         if (info.settings.size() > 0) {
             settings = info.settings.get(0);
         }
@@ -9263,7 +9262,7 @@ public class Theme {
         if (accent != null) {
             patternSlug = accent.patternSlug;
             wallpaperMotion = accent.patternMotion;
-            TLRPC.ThemeSettings settings = null;
+            TLGen_ThemeSettings settings = null;
             if (accent.info != null && accent.info.settings.size() > 0) {
                 settings = accent.info.settings.get(0);
             }
@@ -10033,7 +10032,7 @@ public class Theme {
             return out ? textOut : textIn;
         }
 
-        public static IvButtonColors of(TL_keyboard.RichButtonStyle style) {
+        public static IvButtonColors of(TLGen_RichButtonStyle style) {
             if (style != null) {
                 if (style.bg_primary) {
                     return PRIMARY;

@@ -8,8 +8,8 @@ import java.util.TimeZone;
 import org.telegram.messenger.DialogObject;
 import org.telegram.messenger.LocaleController;
 import org.telegram.messenger.R;
-import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.Theme;
 
 public final class b56 {
@@ -53,9 +53,9 @@ public final class b56 {
     }
 
     public static long d(TL_stars.StarsTransaction starsTransaction) {
-        TLRPC.Peer peer;
-        TL_stars.StarsTransactionPeer starsTransactionPeer = starsTransaction.peer;
-        if (!(starsTransactionPeer instanceof TL_stars.TL_starsTransactionPeer) || (peer = starsTransactionPeer.peer) == null) {
+        TLGen_Peer peer;
+        TLGen_StarsTransactionPeer starsTransactionPeer = starsTransaction.peer;
+        if (!(starsTransactionPeer instanceof TLGen_StarsTransactionPeer_starsTransactionPeer) || (peer = starsTransactionPeer.peer) == null) {
             return 0L;
         }
         return DialogObject.getPeerDialogId(peer);
@@ -65,7 +65,7 @@ public final class b56 {
         TL_stars.StarsAmount starsAmount;
         if (starsTransaction != null && (starsAmount = starsTransaction.amount) != null && !starsTransaction.failed && !starsTransaction.refund) {
             if (starsAmount.negative()) {
-                return !(starsTransaction.peer instanceof TL_stars.TL_starsTransactionPeerFragment) ? 1 : 0;
+                return !(starsTransaction.peer instanceof TLGen_StarsTransactionPeer_starsTransactionPeerFragment) ? 1 : 0;
             }
             if (starsTransaction.amount.positive()) {
                 return 2;

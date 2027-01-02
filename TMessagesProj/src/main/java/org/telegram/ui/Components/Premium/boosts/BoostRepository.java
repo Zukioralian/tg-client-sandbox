@@ -937,25 +937,25 @@ public class BoostRepository {
         AndroidUtilities.runOnUIThread(new o(tLObject, messagesController, callback, (byte) 11));
     }
 
-    public static void p(TLRPC.Chat chat, int account, Utilities.Callback callback, TLObject response, TLRPC.TL_error error) {
+    public static void p(TLGen_Chat chat, int account, Utilities.Callback callback, TLObject response, TLRPC.TL_error error) {
         opex_lambda$loadGiftOptions$34(chat, account, callback, response, error);
     }
 
-    public static /* synthetic */ void opex_lambda$loadGiftOptions$32(TLRPC.Chat chat, int account, List options, Utilities.Callback callback) {
+    public static /* synthetic */ void opex_lambda$loadGiftOptions$32(TLGen_Chat chat, int account, List options, Utilities.Callback callback) {
         if (chat == null) {
             saveGiftOptionsToCache(account, options);
         }
         callback.run(options);
     }
 
-    private static void opex_lambda$loadGiftOptions$34(TLRPC.Chat chat, int account, Utilities.Callback callback, TLObject response, TLRPC.TL_error error) {
+    private static void opex_lambda$loadGiftOptions$34(TLGen_Chat chat, int account, Utilities.Callback callback, TLObject response, TLRPC.TL_error error) {
         if (!(response instanceof Vector)) {
             return;
         }
-        List<TLRPC.TL_premiumGiftCodeOption> result = new ArrayList<>();
+        List<TLGen_PremiumGiftCodeOption> result = new ArrayList<>();
         List<QueryProductDetailsParams.Product> products = new ArrayList<>();
-        Vector<TLRPC.TL_premiumGiftCodeOption> vector = (Vector<TLRPC.TL_premiumGiftCodeOption>) response;
-        for (TLRPC.TL_premiumGiftCodeOption option : vector.objects) {
+        Vector<TLGen_PremiumGiftCodeOption> vector = (Vector<TLGen_PremiumGiftCodeOption>) response;
+        for (TLGen_PremiumGiftCodeOption option : vector.objects) {
             result.add(option);
             if (option.store_product != null) {
                 products.add(QueryProductDetailsParams.Product.newBuilder()
@@ -968,7 +968,7 @@ public class BoostRepository {
             BillingController.getInstance().queryProductDetails(products, (billingResult, details) -> {
                 for (ProductDetails detailsItem : details) {
                     ProductDetails.OneTimePurchaseOfferDetails offer = detailsItem.getOneTimePurchaseOfferDetails();
-                    for (TLRPC.TL_premiumGiftCodeOption option : result) {
+                    for (TLGen_PremiumGiftCodeOption option : result) {
                         if (option.store_product != null && option.store_product.equals(detailsItem.getProductId())) {
                             option.amount = (long) ((offer.getPriceAmountMicros() / Math.pow(10, 6)) * Math.pow(10, BillingController.getInstance().getCurrencyExp(option.currency)));
                             option.currency = offer.getPriceCurrencyCode();
@@ -1030,33 +1030,33 @@ public class BoostRepository {
         public static /* synthetic */ void opex_lambda$getGiveawayInfo$46(TLRPC.TL_error tL_error, Utilities.Callback callback, TLObject tLObject, Utilities.Callback callback2) {
         if (tL_error != null) {
             callback.run(tL_error);
-        } else if (tLObject instanceof TLRPC.payments_GiveawayInfo) {
-            callback2.run((TLRPC.payments_GiveawayInfo) tLObject);
+        } else if (tLObject instanceof TLGen_payments_GiveawayInfo) {
+            callback2.run((TLGen_payments_GiveawayInfo) tLObject);
         }
     }
 
 
-public static void J(org.telegram.tgnet.TLRPC.Chat p0, int p1, java.util.List p2, org.telegram.messenger.Utilities.Callback p3) {
+public static void J(TLGen_Chat p0, int p1, java.util.List p2, org.telegram.messenger.Utilities.Callback p3) {
         org.telegram.ui.Components.Premium.boosts.BoostRepository.opex_lambda$loadGiftOptions$32(p0, p1, p2, p3);
     }
 
 
-    public static /* synthetic */ void opex_lambda$payGiveAwayByGoogle$23(Utilities.Callback callback, List list, kw kwVar, Utilities.Callback callback2, BaseFragment baseFragment, TLRPC.TL_inputStorePaymentPremiumGiveaway tL_inputStorePaymentPremiumGiveaway, TLObject tLObject, TLRPC.TL_error tL_error) {
-        AndroidUtilities.runOnUIThread(new tz(tL_error, callback, tLObject, list, kwVar, callback2, baseFragment, (TLRPC.InputStorePaymentPurpose) tL_inputStorePaymentPremiumGiveaway, (byte) 0));
+    public static /* synthetic */ void opex_lambda$payGiveAwayByGoogle$23(Utilities.Callback callback, List list, kw kwVar, Utilities.Callback callback2, BaseFragment baseFragment, TLGen_InputStorePaymentPurpose_inputStorePaymentPremiumGiveaway tL_inputStorePaymentPremiumGiveaway, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new tz(tL_error, callback, tLObject, list, kwVar, callback2, baseFragment, (TLGen_InputStorePaymentPurpose) tL_inputStorePaymentPremiumGiveaway, (byte) 0));
     }
 
 
-    public static /* synthetic */ void opex_lambda$payGiftCodeByGoogle$10(Utilities.Callback callback, List list, kw kwVar, Utilities.Callback callback2, BaseFragment baseFragment, TLRPC.TL_inputStorePaymentPremiumGiftCode tL_inputStorePaymentPremiumGiftCode, TLObject tLObject, TLRPC.TL_error tL_error) {
-        AndroidUtilities.runOnUIThread(new tz(tL_error, callback, tLObject, list, kwVar, callback2, baseFragment, (TLRPC.InputStorePaymentPurpose) tL_inputStorePaymentPremiumGiftCode, (byte) 1));
+    public static /* synthetic */ void opex_lambda$payGiftCodeByGoogle$10(Utilities.Callback callback, List list, kw kwVar, Utilities.Callback callback2, BaseFragment baseFragment, TLGen_InputStorePaymentPurpose_inputStorePaymentPremiumGiftCode tL_inputStorePaymentPremiumGiftCode, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new tz(tL_error, callback, tLObject, list, kwVar, callback2, baseFragment, (TLGen_InputStorePaymentPurpose) tL_inputStorePaymentPremiumGiftCode, (byte) 1));
     }
 
 
-public static void l(org.telegram.tgnet.TLRPC.Chat p0, int p1, java.util.ArrayList p2, org.telegram.messenger.Utilities.Callback p3) {
+public static void l(TLGen_Chat p0, int p1, java.util.ArrayList p2, org.telegram.messenger.Utilities.Callback p3) {
         org.telegram.ui.Components.Premium.boosts.BoostRepository.opex_lambda$loadGiftOptions$31(p0, p1, p2, p3);
     }
 
 
-    public static /* synthetic */ void opex_lambda$loadGiftOptions$31(TLRPC.Chat chat, int i, List list, Utilities.Callback callback) {
+    public static /* synthetic */ void opex_lambda$loadGiftOptions$31(TLGen_Chat chat, int i, List list, Utilities.Callback callback) {
         if (chat == null) {
             saveGiftOptionsToCache(i, list);
         }
@@ -1074,7 +1074,7 @@ public static void l(org.telegram.tgnet.TLRPC.Chat p0, int p1, java.util.ArrayLi
     }
 
 
-    public static void opex_lambda$payGiftCodeByGoogle$9(TLRPC.TL_error tL_error, Utilities.Callback callback, TLObject tLObject, List list, kw kwVar, Utilities.Callback callback2, BaseFragment baseFragment, TLRPC.TL_inputStorePaymentPremiumGiftCode tL_inputStorePaymentPremiumGiftCode) {
+    public static void opex_lambda$payGiftCodeByGoogle$9(TLRPC.TL_error tL_error, Utilities.Callback callback, TLObject tLObject, List list, kw kwVar, Utilities.Callback callback2, BaseFragment baseFragment, TLGen_InputStorePaymentPurpose_inputStorePaymentPremiumGiftCode tL_inputStorePaymentPremiumGiftCode) {
         if (tL_error != null) {
             callback.run(tL_error);
             return;
@@ -1102,7 +1102,7 @@ public static void D(org.telegram.tgnet.TLObject p0, org.telegram.messenger.Mess
     }
 
 
-    public static void opex_lambda$payGiveAwayByGoogle$22(TLRPC.TL_error tL_error, Utilities.Callback callback, TLObject tLObject, List list, kw kwVar, Utilities.Callback callback2, BaseFragment baseFragment, TLRPC.TL_inputStorePaymentPremiumGiveaway tL_inputStorePaymentPremiumGiveaway) {
+    public static void opex_lambda$payGiveAwayByGoogle$22(TLRPC.TL_error tL_error, Utilities.Callback callback, TLObject tLObject, List list, kw kwVar, Utilities.Callback callback2, BaseFragment baseFragment, TLGen_InputStorePaymentPurpose_inputStorePaymentPremiumGiveaway tL_inputStorePaymentPremiumGiveaway) {
         if (tL_error != null) {
             callback.run(tL_error);
             return;
@@ -1130,15 +1130,15 @@ public static void D(org.telegram.tgnet.TLObject p0, org.telegram.messenger.Mess
 
 
     public static /* synthetic */ void opex_lambda$loadChatParticipants$40(TLObject tLObject, MessagesController messagesController, Utilities.Callback callback) {
-        TLRPC.User user;
-        if (tLObject instanceof TLRPC.TL_channels_channelParticipants) {
-            TLRPC.TL_channels_channelParticipants tL_channels_channelParticipants = (TLRPC.TL_channels_channelParticipants) tLObject;
+        TLGen_User user;
+        if (tLObject instanceof TLGen_channels_ChannelParticipants_channelParticipants) {
+            TLGen_channels_ChannelParticipants_channelParticipants tL_channels_channelParticipants = (TLGen_channels_ChannelParticipants_channelParticipants) tLObject;
             messagesController.putUsers(tL_channels_channelParticipants.users, false);
             messagesController.putChats(tL_channels_channelParticipants.chats, false);
             long clientUserId = UserConfig.getInstance(UserConfig.selectedAccount).getClientUserId();
             ArrayList arrayList = new ArrayList();
             for (int i = 0; i < tL_channels_channelParticipants.participants.size(); i++) {
-                TLRPC.Peer peer = tL_channels_channelParticipants.participants.get(i).peer;
+                TLGen_Peer peer = tL_channels_channelParticipants.participants.get(i).peer;
                 if (peer != null && MessageObject.getPeerId(peer) != clientUserId && (user = messagesController.getUser(Long.valueOf(peer.user_id))) != null && !UserObject.isDeleted(user) && !user.bot) {
                     arrayList.add(messagesController.getInputPeer(peer));
                 }

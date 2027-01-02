@@ -10,6 +10,7 @@ import org.telegram.messenger.MessagesStorage;
 import org.telegram.messenger.utils.PhotoUtilities;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.BottomSheet;
@@ -37,7 +38,7 @@ public final /* synthetic */ class fa implements Runnable {
     public final /* synthetic */ Object f;
     public final /* synthetic */ Object h;
 
-    public /* synthetic */ fa(PollVotesAlert pollVotesAlert, Integer[] numArr, int i, TLObject tLObject, ArrayList arrayList, TLRPC.PollAnswerVoters pollAnswerVoters) {
+    public /* synthetic */ fa(PollVotesAlert pollVotesAlert, Integer[] numArr, int i, TLObject tLObject, ArrayList arrayList, TLGen_PollAnswerVoters pollAnswerVoters) {
         this.a = (byte) 9;
         this.c = pollVotesAlert;
         this.d = numArr;
@@ -63,7 +64,7 @@ public final /* synthetic */ class fa implements Runnable {
         Object obj5 = this.c;
         switch (b) {
             case 0:
-                AlertsCreator.f2((Context) obj5, (TLRPC.Chat) obj4, (TLRPC.User) obj, this.b, (MessagesStorage.BooleanCallback) obj3, (Theme.ResourcesProvider) obj2);
+                AlertsCreator.f2((Context) obj5, (TLGen_Chat) obj4, (TLGen_User) obj, this.b, (MessagesStorage.BooleanCallback) obj3, (Theme.ResourcesProvider) obj2);
                 break;
             case 1:
                 ArticleViewer.h((IArticleViewer) obj5, (ArticleViewer.WebpageAdapter) obj4, this.b, (ArticleViewer.BlockChannelCell) obj2, (TLObject) obj3, (TLRPC.TL_error) obj);
@@ -78,7 +79,7 @@ public final /* synthetic */ class fa implements Runnable {
                 ChatObject.Call.d((ChatObject.Call) obj5, this.b, (TLObject) obj4, (ChatObject.Call.OnParticipantsLoad) obj, (ArrayList) obj3, (HashSet) obj2);
                 break;
             case 5:
-                ContactAddActivity.r((ContactAddActivity) obj5, (TLRPC.FileLocation) obj4, (TLRPC.InputFile) obj, (TLObject) obj3, (TLRPC.FileLocation) obj2, this.b);
+                ContactAddActivity.r((ContactAddActivity) obj5, (TLRPC.FileLocation) obj4, (TLGen_InputFile) obj, (TLObject) obj3, (TLRPC.FileLocation) obj2, this.b);
                 break;
             case 6:
                 rk3 rk3Var = (rk3) obj5;
@@ -138,16 +139,16 @@ public final /* synthetic */ class fa implements Runnable {
                 }
                 break;
             case 7:
-                OAuthSheet.r((TLRPC.TL_urlAuthResultRequest) obj4, (String[]) obj, (Context) obj5, this.b, (f44) obj3, (BaseFragment) obj2);
+                OAuthSheet.r((TLGen_UrlAuthResult_urlAuthResultRequest) obj4, (String[]) obj, (Context) obj5, this.b, (f44) obj3, (BaseFragment) obj2);
                 break;
             case 8:
                 PhotoUtilities.i((TLObject) obj5, this.b, (TLRPC.PhotoSize) obj4, (TLRPC.PhotoSize) obj, (Runnable) obj3, (INavigationLayout) obj2);
                 break;
             case 9:
-                PollVotesAlert.q0((PollVotesAlert) obj5, (Integer[]) obj4, this.b, (TLObject) obj, (ArrayList) obj3, (TLRPC.PollAnswerVoters) obj2);
+                PollVotesAlert.q0((PollVotesAlert) obj5, (Integer[]) obj4, this.b, (TLObject) obj, (ArrayList) obj3, (TLGen_PollAnswerVoters) obj2);
                 break;
             case 10:
-                StarsIntroActivity.R0((ButtonWithCounterView) obj5, (TLObject) obj4, (BottomSheet[]) obj, (Theme.ResourcesProvider) obj2, this.b, (TLRPC.TL_messages_checkChatInvite) obj3);
+                StarsIntroActivity.R0((ButtonWithCounterView) obj5, (TLObject) obj4, (BottomSheet[]) obj, (Theme.ResourcesProvider) obj2, this.b, (TLMethod_messages_checkChatInvite) obj3);
                 break;
             default:
                 StoryContainsEmojiButton.b((StoryContainsEmojiButton) obj5, (TLObject) obj4, this.e, (ArrayList) obj3, (boolean[]) obj2, this.b);
@@ -155,7 +156,7 @@ public final /* synthetic */ class fa implements Runnable {
         }
     }
 
-    public /* synthetic */ fa(Context context, TLRPC.Chat chat, TLRPC.User user, int i, MessagesStorage.BooleanCallback booleanCallback, Theme.ResourcesProvider resourcesProvider) {
+    public /* synthetic */ fa(Context context, TLGen_Chat chat, TLGen_User user, int i, MessagesStorage.BooleanCallback booleanCallback, Theme.ResourcesProvider resourcesProvider) {
         this.a = (byte) 0;
         this.c = context;
         this.d = chat;
@@ -195,7 +196,7 @@ public final /* synthetic */ class fa implements Runnable {
         this.f = runnable;
     }
 
-    public /* synthetic */ fa(TLRPC.TL_urlAuthResultRequest tL_urlAuthResultRequest, String[] strArr, Context context, int i, f44 f44Var, BaseFragment baseFragment) {
+    public /* synthetic */ fa(TLGen_UrlAuthResult_urlAuthResultRequest tL_urlAuthResultRequest, String[] strArr, Context context, int i, f44 f44Var, BaseFragment baseFragment) {
         this.a = (byte) 7;
         this.d = tL_urlAuthResultRequest;
         this.e = strArr;
@@ -215,7 +216,7 @@ public final /* synthetic */ class fa implements Runnable {
         this.h = obj5;
     }
 
-    public /* synthetic */ fa(ButtonWithCounterView buttonWithCounterView, TLObject tLObject, BottomSheet[] bottomSheetArr, Theme.ResourcesProvider resourcesProvider, int i, TLRPC.TL_messages_checkChatInvite tL_messages_checkChatInvite) {
+    public /* synthetic */ fa(ButtonWithCounterView buttonWithCounterView, TLObject tLObject, BottomSheet[] bottomSheetArr, Theme.ResourcesProvider resourcesProvider, int i, TLMethod_messages_checkChatInvite tL_messages_checkChatInvite) {
         this.a = (byte) 10;
         this.c = buttonWithCounterView;
         this.d = tLObject;

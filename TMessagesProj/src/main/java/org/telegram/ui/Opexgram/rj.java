@@ -33,7 +33,7 @@ import org.telegram.messenger.Utilities;
 import org.telegram.messenger.browser.Browser;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ArticleViewer;
@@ -285,7 +285,7 @@ public final /* synthetic */ class rj implements AlertDialog.OnButtonClickListen
                 ArticleViewer.w((ArticleViewer) obj4, (String) obj3, (String) obj2, (Browser.Progress) obj, alertDialog, i);
                 break;
             case 3:
-                ChatActivity.f1((ChatActivity) obj4, (TLRPC.User) obj3, (AtomicBoolean) obj2, (TLRPC.TL_attachMenuBot) obj, alertDialog, i);
+                ChatActivity.f1((ChatActivity) obj4, (TLGen_User) obj3, (AtomicBoolean) obj2, (TLGen_AttachMenuBot_attachMenuBot) obj, alertDialog, i);
                 break;
             case 9:
                 LaunchActivity.W0((LaunchActivity) obj4, (BaseFragment) obj, (String) obj3, (String) obj2, alertDialog, i);
@@ -376,10 +376,10 @@ t32 t32Var = () -> {
         switch (b) {
             case 21:
                 Activity activity = (Activity) obj;
-                StarsController.D0(kwVar, activity, list, (Utilities.Callback2) obj3, (TLRPC.TL_inputStorePaymentStarsGiveaway) obj2, (StarsController) obj4);
+                StarsController.D0(kwVar, activity, list, (Utilities.Callback2) obj3, (TLGen_InputStorePaymentPurpose_inputStorePaymentStarsGiveaway) obj2, (StarsController) obj4);
                 break;
             default:
-                StarsController.E1((Utilities.Callback2) obj4, (TLRPC.TL_inputStorePaymentStarsTopup) obj3, (TL_stars.TL_starsTopupOption) obj2, (Activity) obj, kwVar, list);
+                StarsController.E1((Utilities.Callback2) obj4, (TLGen_InputStorePaymentPurpose_inputStorePaymentStarsTopup) obj3, (TLGen_StarsTopupOption) obj2, (Activity) obj, kwVar, list);
                 break;
         }
     }
@@ -426,7 +426,7 @@ t32 t32Var = () -> {
         Object obj4 = this.b;
         switch (b) {
             case Maneuver.TYPE_ON_RAMP_U_TURN_LEFT /* 19 */:
-                SelectChatUserSheet.A0((SelectChatUserSheet) obj4, (TLRPC.User) obj3, (TLRPC.InputCheckPasswordSRP) obj2, (TwoStepVerificationActivity) obj, j);
+                SelectChatUserSheet.A0((SelectChatUserSheet) obj4, (TLGen_User) obj3, (TLGen_InputCheckPasswordSRP) obj2, (TwoStepVerificationActivity) obj, j);
                 break;
             default:
                 ((SendMessagesHelper) obj4).opex_lambda$prepareImportHistory$110((Uri) obj3, (ArrayList) obj2, (MessagesStorage.LongCallback) obj, j);
@@ -444,6 +444,6 @@ t32 t32Var = () -> {
 
     @Override // org.telegram.messenger.MessagesStorage.BooleanCallback
     public final void run(boolean z) {
-        VoIPHelper.p((TLRPC.Chat) this.b, (TLRPC.InputPeer) this.c, (BaseFragment) this.d, (AccountInstance) this.e, z);
+        VoIPHelper.p((TLGen_Chat) this.b, (TLGen_InputPeer) this.c, (BaseFragment) this.d, (AccountInstance) this.e, z);
     }
 }

@@ -35,7 +35,6 @@ import org.telegram.messenger.browser.Browser;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.Components.AlertsCreator;
@@ -89,7 +88,7 @@ import org.telegram.ui.Opexgram.tb;
 import org.telegram.ui.Opexgram.u04;
 import org.telegram.ui.Opexgram.x93;
 import java.io.Serializable;
-import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.tlgen.*;
 import org.telegram.ui.CountrySelectActivity;
 import org.webrtc.MediaStreamTrack;
 import org.telegram.ui.Opexgram.tz;
@@ -107,14 +106,14 @@ import org.telegram.messenger.R.string;
  * (bot commands, a reply's media timestamps, a link to a message of the same chat, URL login) is left out.
  */
 public class NewsLinks {
-    public static void r(NewsLinks owner, TLRPC.User[] users) {
+    public static void r(NewsLinks owner, TLGen_User[] users) {
         owner.fragment.presentFragment(org.telegram.ui.ProfileActivity.of(users[0].id));
     }
-    public static void y(NewsLinks links, TLRPC.User user) {
+    public static void y(NewsLinks links, TLGen_User user) {
         links.fragment.presentFragment(ChatActivity.of(user.id));
     }
 
-    public static void B(NewsLinks owner, TLRPC.TL_bankCardOpenUrl url) {
+    public static void B(NewsLinks owner, TLGen_BankCardOpenUrl url) {
         owner.opex_lambda$showCardMenu$32(url);
     }
 
@@ -171,7 +170,7 @@ public class NewsLinks {
         if (span instanceof URLSpanMono) {
             copyMono(message, (URLSpanMono) span);
         } else if (span instanceof URLSpanUserMention) {
-            TLRPC.User user = controller().getUser(Utilities.parseLong(((URLSpanUserMention) span).getURL()));
+            TLGen_User user = controller().getUser(Utilities.parseLong(((URLSpanUserMention) span).getURL()));
             if (user != null) controller().openChatOrProfileWith(user, null, fragment, 0, false);
         } else if (span instanceof FormattedDateSpan) {
             FormattedDateSpan date = (FormattedDateSpan) span;
@@ -422,12 +421,12 @@ public class NewsLinks {
 
         boolean isUser = false, isChannel = false;
         final long did;
-        if (obj instanceof TLRPC.User) {
-            did = ((TLRPC.User) obj).id;
+        if (obj instanceof TLGen_User) {
+            did = ((TLGen_User) obj).id;
             isUser = true;
-        } else if (obj instanceof TLRPC.Chat) {
-            did = -((TLRPC.Chat) obj).id;
-            isChannel = ChatObject.isChannelAndNotMegaGroup((TLRPC.Chat) obj);
+        } else if (obj instanceof TLGen_Chat) {
+            did = -((TLGen_Chat) obj).id;
+            isChannel = ChatObject.isChannelAndNotMegaGroup((TLGen_Chat) obj);
         } else did = 0;
 
         final ItemOptions options = ItemOptions.makeOptions(fragment, view, true);
@@ -465,19 +464,19 @@ public class NewsLinks {
         final Utilities.Callback2<TLObject, Boolean> open = (obj, selling) ->
                 opex_lambda$showUsernameMenu$12(progress, view, username, span, obj, selling);
         final ConnectionsManager connections = ConnectionsManager.getInstance(currentAccount());
-        TL_account.checkUsername req2 = new TL_account.checkUsername();
+        TLMethod_account_checkUsername req2 = new TLMethod_account_checkUsername();
         req2.username = username;
         int reqId2 = connections.sendRequest(req2, (res2, err2) -> AndroidUtilities.runOnUIThread(() -> {
             final boolean selling = err2 != null && "USERNAME_PURCHASE_AVAILABLE".equals(err2.text);
-            if (cachedObject != null || err2 == null && res2 instanceof TLRPC.TL_boolTrue) {
+            if (cachedObject != null || err2 == null && TLGen_Bool.boolTrue.is(res2)) {
                 open.run(cachedObject, selling);
             } else {
-                TLRPC.TL_contacts_resolveUsername req = new TLRPC.TL_contacts_resolveUsername();
+                TLMethod_contacts_resolveUsername req = new TLMethod_contacts_resolveUsername();
                 req.username = username;
                 int reqId = connections.sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
                     TLObject obj = null;
-                    if (res instanceof TLRPC.TL_contacts_resolvedPeer) {
-                        TLRPC.TL_contacts_resolvedPeer r = (TLRPC.TL_contacts_resolvedPeer) res;
+                    if (res instanceof TLGen_contacts_ResolvedPeer) {
+                        TLGen_contacts_ResolvedPeer r = (TLGen_contacts_ResolvedPeer) res;
                         controller().putUsers(r.users, false);
                         controller().putChats(r.chats, false);
                         long did = DialogObject.getPeerDialogId(r.peer);
@@ -557,7 +556,7 @@ public class NewsLinks {
     private void showTonAddressMenu(LinkSpanDrawable.LinksTextView view, CharacterStyle span, String address) {
         final GramWallet wallet = GramWallet.getInstance(currentAccount());
         final boolean valid = WalletEngine2.isValidAddress(address);
-        final TLRPC.User[] user = new TLRPC.User[1];
+        final TLGen_User[] user = new TLGen_User[1];
         final Runnable show = () -> {
             if (fragment.getParentActivity() == null) return;
             final ItemOptions options = ItemOptions.makeOptions(fragment, view, true);
@@ -604,14 +603,14 @@ public class NewsLinks {
         }
     }
 
-    public /* synthetic */ void opex_lambda$showTonAddressMenu$30(boolean[] cancelled, Browser.Progress progress, TLRPC.User[] user, Runnable show, TL_wallet.walletUserAddress w, String error) {
+    public /* synthetic */ void opex_lambda$showTonAddressMenu$30(boolean[] cancelled, Browser.Progress progress, TLGen_User[] user, Runnable show, TLGen_WalletUserAddress w, String error) {
         if (cancelled[0]) return;
         if (progress != null) progress.end();
         user[0] = w != null && w.user_id != 0 ? controller().getUser(w.user_id) : null;
         show.run();
     }
 
-    private /* synthetic */ void opex_lambda$showCardMenu$32(TLRPC.TL_bankCardOpenUrl url) {
+    private /* synthetic */ void opex_lambda$showCardMenu$32(TLGen_BankCardOpenUrl url) {
         Browser.openUrl(fragment.getContext(), url.url, true, false);
     }
 
@@ -619,7 +618,7 @@ public class NewsLinks {
     private void showCardMenu(LinkSpanDrawable.LinksTextView view, CharacterStyle span, String card) {
         final Browser.Progress progress = makeProgress(view, span);
         final ConnectionsManager connections = ConnectionsManager.getInstance(currentAccount());
-        TLRPC.TL_payments_getBankCardData req = new TLRPC.TL_payments_getBankCardData();
+        TLMethod_payments_getBankCardData req = new TLMethod_payments_getBankCardData();
         req.number = card;
         int reqId = connections.sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
             progress.end();
@@ -631,9 +630,9 @@ public class NewsLinks {
                 AndroidUtilities.addToClipboard(card);
                 BulletinFactory.of(fragment).createCopyBulletin(getString(R.string.CardNumberCopied)).show();
             });
-            if (res instanceof TLRPC.TL_payments_bankCardData) {
-                TLRPC.TL_payments_bankCardData i = (TLRPC.TL_payments_bankCardData) res;
-                for (TLRPC.TL_bankCardOpenUrl d : i.open_urls) {
+            if (res instanceof TLGen_payments_BankCardData) {
+                TLGen_payments_BankCardData i = (TLGen_payments_BankCardData) res;
+                for (TLGen_BankCardOpenUrl d : i.open_urls) {
                     options.add(R.drawable.msg_payment_card, d.name, () -> Browser.openUrl(fragment.getContext(), d.url, true, false));
                 }
                 if (!TextUtils.isEmpty(i.title)) {
@@ -651,10 +650,10 @@ public class NewsLinks {
     private void showPhoneMenu(LinkSpanDrawable.LinksTextView view, CharacterStyle span, String phone) {
         final Browser.Progress progress = makeProgress(view, span);
         final ContactsController contacts = ContactsController.getInstance(currentAccount());
-        final TLRPC.TL_contact contact = contacts.contactsByPhone.get(PhoneFormat.stripExceptNumbers(phone));
-        final Utilities.Callback<TLRPC.User> open = user -> {
+        final TLGen_Contact contact = contacts.contactsByPhone.get(PhoneFormat.stripExceptNumbers(phone));
+        final Utilities.Callback<TLGen_User> open = user -> {
             if (fragment.getParentActivity() == null) return;
-            final TLRPC.UserFull userInfo = user != null ? controller().getUserFull(user.id) : null;
+            final TLGen_UserFull userInfo = user != null ? controller().getUserFull(user.id) : null;
 
             final ItemOptions options = ItemOptions.makeOptions(fragment, view, true);
             final ScrimOptions dialog = new ScrimOptions(fragment.getContext(), resourcesProvider);
@@ -750,24 +749,24 @@ public class NewsLinks {
             show(dialog, options, view, span, replaceText);
         };
         if (contact != null) {
-            TLRPC.User user = controller().getUser(contact.user_id);
+            TLGen_User user = controller().getUser(contact.user_id);
             if (user != null) {
                 open.run(user);
             } else {
                 fragment.getMessagesStorage().getStorageQueue().postRunnable(() -> {
-                    TLRPC.User user2 = fragment.getMessagesStorage().getUser(contact.user_id);
+                    TLGen_User user2 = fragment.getMessagesStorage().getUser(contact.user_id);
                     AndroidUtilities.runOnUIThread(() -> open.run(user2));
                 });
             }
         } else {
             final ConnectionsManager connections = ConnectionsManager.getInstance(currentAccount());
-            TLRPC.TL_contacts_resolvePhone req = new TLRPC.TL_contacts_resolvePhone();
+            TLMethod_contacts_resolvePhone req = new TLMethod_contacts_resolvePhone();
             req.phone = PhoneFormat.stripExceptNumbers(phone);
             int reqId = connections.sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
                 progress.end();
-                TLRPC.User user = null;
-                if (res instanceof TLRPC.TL_contacts_resolvedPeer) {
-                    TLRPC.TL_contacts_resolvedPeer r = (TLRPC.TL_contacts_resolvedPeer) res;
+                TLGen_User user = null;
+                if (res instanceof TLGen_contacts_ResolvedPeer) {
+                    TLGen_contacts_ResolvedPeer r = (TLGen_contacts_ResolvedPeer) res;
                     controller().putUsers(r.users, false);
                     controller().putChats(r.chats, false);
                     long did = DialogObject.getPeerDialogId(r.peer);
@@ -784,7 +783,7 @@ public class NewsLinks {
     private String withCountryCode(String phone) {
         if (phone.startsWith("+")) return phone;
         String thisPhone = phone;
-        TLRPC.User myself = UserConfig.getInstance(currentAccount()).getCurrentUser();
+        TLGen_User myself = UserConfig.getInstance(currentAccount()).getCurrentUser();
         HashMap<String, List<CountrySelectActivity.Country>> codesMap = new HashMap<>();
         try {
             BufferedReader reader = new BufferedReader(new InputStreamReader(ApplicationLoader.applicationContext.getResources().getAssets().open("countries.txt")));
@@ -832,12 +831,12 @@ public class NewsLinks {
     }
 
 
-        public /* synthetic */ void opex_lambda$showPhoneMenu$49(LinkSpanDrawable.LinksTextView linksTextView, String str, TLRPC.TL_contact tL_contact, ContactsController contactsController, CharacterStyle characterStyle, final TLRPC.User user) {
+        public /* synthetic */ void opex_lambda$showPhoneMenu$49(LinkSpanDrawable.LinksTextView linksTextView, String str, TLGen_Contact tL_contact, ContactsController contactsController, CharacterStyle characterStyle, final TLGen_User user) {
         SpannableString spannableString;
         if (this.fragment.getParentActivity() == null) {
             return;
         }
-        final TLRPC.UserFull userFull = user != null ? controller().getUserFull(user.id) : null;
+        final TLGen_UserFull userFull = user != null ? controller().getUserFull(user.id) : null;
         ItemOptions makeOptions = ItemOptions.makeOptions(this.fragment, (View) linksTextView, true);
         ScrimOptions scrimOptions = new ScrimOptions(this.fragment.getContext(), this.resourcesProvider);
         makeOptions.setOnDismiss(new xf0(scrimOptions, (byte) 1));
@@ -898,7 +897,7 @@ public class NewsLinks {
     }
 
 
-        public /* synthetic */ void opex_lambda$showPhoneMenu$36(TLRPC.User user, String str, Boolean bool) {
+        public /* synthetic */ void opex_lambda$showPhoneMenu$36(TLGen_User user, String str, Boolean bool) {
         Intent intent;
         if (this.fragment.getParentActivity() == null) {
             return;
@@ -953,15 +952,15 @@ public class NewsLinks {
         ItemOptions makeOptions = ItemOptions.makeOptions(this.fragment, (View) linksTextView, true);
         ScrimOptions makeScrim = makeScrim(makeOptions);
         makeOptions.add(R.drawable.msg_copy, LocaleController.getString(R.string.CopyCardNumber), new x04(this, makeScrim, str, (byte) 2));
-        if (tLObject instanceof TLRPC.TL_payments_bankCardData) {
-            TLRPC.TL_payments_bankCardData tL_payments_bankCardData = (TLRPC.TL_payments_bankCardData) tLObject;
-            ArrayList<TLRPC.TL_bankCardOpenUrl> arrayList = tL_payments_bankCardData.open_urls;
+        if (tLObject instanceof TLGen_payments_BankCardData) {
+            TLGen_payments_BankCardData tL_payments_bankCardData = (TLGen_payments_BankCardData) tLObject;
+            ArrayList<TLGen_BankCardOpenUrl> arrayList = tL_payments_bankCardData.open_urls;
             int size = arrayList.size();
             int i = 0;
             while (i < size) {
-                TLRPC.TL_bankCardOpenUrl tL_bankCardOpenUrl = arrayList.get(i);
+                TLGen_BankCardOpenUrl tL_bankCardOpenUrl = arrayList.get(i);
                 i++;
-                TLRPC.TL_bankCardOpenUrl tL_bankCardOpenUrl2 = tL_bankCardOpenUrl;
+                TLGen_BankCardOpenUrl tL_bankCardOpenUrl2 = tL_bankCardOpenUrl;
                 makeOptions.add(R.drawable.msg_payment_card, tL_bankCardOpenUrl2.name, new xt3(this, tL_bankCardOpenUrl2, (byte) 17));
             }
             if (!TextUtils.isEmpty(tL_payments_bankCardData.title)) {
@@ -973,12 +972,12 @@ public class NewsLinks {
     }
 
 
-        public /* synthetic */ void opex_lambda$showPhoneMenu$44(TLRPC.User user, TLRPC.UserFull userFull) {
+        public /* synthetic */ void opex_lambda$showPhoneMenu$44(TLGen_User user, TLGen_UserFull userFull) {
         VoIPHelper.startCall(user, false, userFull != null && userFull.video_calls_available, this.fragment.getParentActivity(), userFull, this.fragment.getAccountInstance());
     }
 
 
-        public /* synthetic */ void opex_lambda$showPhoneMenu$45(TLRPC.User user, TLRPC.UserFull userFull) {
+        public /* synthetic */ void opex_lambda$showPhoneMenu$45(TLGen_User user, TLGen_UserFull userFull) {
         VoIPHelper.startCall(user, true, userFull != null && userFull.video_calls_available, this.fragment.getParentActivity(), userFull, this.fragment.getAccountInstance());
     }
 
@@ -1071,8 +1070,8 @@ public static void A(org.telegram.ui.NewsLinks p0, org.telegram.tgnet.TLObject p
 
     public /* synthetic */ void opex_lambda$showUsernameMenu$13(TLObject tLObject, Utilities.Callback2 callback2, boolean z) {
         TLObject tLObject2;
-        if (tLObject instanceof TLRPC.TL_contacts_resolvedPeer) {
-            TLRPC.TL_contacts_resolvedPeer tL_contacts_resolvedPeer = (TLRPC.TL_contacts_resolvedPeer) tLObject;
+        if (tLObject instanceof TLGen_contacts_ResolvedPeer) {
+            TLGen_contacts_ResolvedPeer tL_contacts_resolvedPeer = (TLGen_contacts_ResolvedPeer) tLObject;
             controller().putUsers(tL_contacts_resolvedPeer.users, false);
             controller().putChats(tL_contacts_resolvedPeer.chats, false);
             long peerDialogId = DialogObject.getPeerDialogId(tL_contacts_resolvedPeer.peer);
@@ -1089,7 +1088,7 @@ public static void n(org.telegram.ui.NewsLinks p0, java.lang.String p1, org.tele
     }
 
 
-public static void C(org.telegram.ui.NewsLinks p0, org.telegram.tgnet.TLRPC.TL_contact p1, org.telegram.ui.Opexgram.jb2 p2) {
+public static void C(org.telegram.ui.NewsLinks p0, TLGen_Contact p1, org.telegram.ui.Opexgram.jb2 p2) {
         p0.opex_lambda$showPhoneMenu$51(p1, p2);
     }
 
@@ -1104,7 +1103,7 @@ public static void W(org.telegram.ui.NewsLinks p0, org.telegram.messenger.browse
     }
 
 
-public static void P(org.telegram.ui.NewsLinks p0, org.telegram.ui.Components.ScrimOptions p1, org.telegram.tgnet.TLRPC.User p2) {
+public static void P(org.telegram.ui.NewsLinks p0, org.telegram.ui.Components.ScrimOptions p1, TLGen_User p2) {
         p0.opex_lambda$showPhoneMenu$48(p1, p2);
     }
 
@@ -1128,7 +1127,7 @@ public static void L(org.telegram.ui.NewsLinks p0, org.telegram.messenger.Messag
     }
 
 
-    public /* synthetic */ void opex_lambda$showPhoneMenu$51(TLRPC.TL_contact tL_contact, Utilities.Callback callback) {
+    public /* synthetic */ void opex_lambda$showPhoneMenu$51(TLGen_Contact tL_contact, Utilities.Callback callback) {
         AndroidUtilities.runOnUIThread(new ph0(callback, this.fragment.getMessagesStorage().getUser(tL_contact.user_id), (byte) 3));
     }
 
@@ -1141,10 +1140,10 @@ public static void L(org.telegram.ui.NewsLinks p0, org.telegram.messenger.Messag
 
 
     public /* synthetic */ void opex_lambda$showPhoneMenu$52(Browser.Progress progress, TLObject tLObject, Utilities.Callback callback) {
-        TLRPC.User user;
+        TLGen_User user;
         progress.end();
-        if (tLObject instanceof TLRPC.TL_contacts_resolvedPeer) {
-            TLRPC.TL_contacts_resolvedPeer tL_contacts_resolvedPeer = (TLRPC.TL_contacts_resolvedPeer) tLObject;
+        if (tLObject instanceof TLGen_contacts_ResolvedPeer) {
+            TLGen_contacts_ResolvedPeer tL_contacts_resolvedPeer = (TLGen_contacts_ResolvedPeer) tLObject;
             controller().putUsers(tL_contacts_resolvedPeer.users, false);
             controller().putChats(tL_contacts_resolvedPeer.chats, false);
             long peerDialogId = DialogObject.getPeerDialogId(tL_contacts_resolvedPeer.peer);
@@ -1158,7 +1157,7 @@ public static void L(org.telegram.ui.NewsLinks p0, org.telegram.messenger.Messag
     }
 
 
-    public /* synthetic */ void opex_lambda$showPhoneMenu$48(ScrimOptions scrimOptions, TLRPC.User user) {
+    public /* synthetic */ void opex_lambda$showPhoneMenu$48(ScrimOptions scrimOptions, TLGen_User user) {
         scrimOptions.dismiss();
         this.fragment.presentFragment(ProfileActivity.of(user.id));
     }
@@ -1169,12 +1168,12 @@ public static void L(org.telegram.ui.NewsLinks p0, org.telegram.messenger.Messag
     }
 
 
-public static void F(org.telegram.ui.NewsLinks p0, org.telegram.ui.Components.LinkSpanDrawable.LinksTextView p1, boolean p2, java.lang.String p3, org.telegram.tgnet.TLRPC.User[] p4, android.text.style.CharacterStyle p5) {
+public static void F(org.telegram.ui.NewsLinks p0, org.telegram.ui.Components.LinkSpanDrawable.LinksTextView p1, boolean p2, java.lang.String p3, TLGen_User[] p4, android.text.style.CharacterStyle p5) {
         p0.opex_lambda$showTonAddressMenu$28(p1, p2, p3, p4, p5);
     }
 
 
-    public /* synthetic */ void opex_lambda$showTonAddressMenu$28(LinkSpanDrawable.LinksTextView linksTextView, boolean z, String str, TLRPC.User[] userArr, CharacterStyle characterStyle) {
+    public /* synthetic */ void opex_lambda$showTonAddressMenu$28(LinkSpanDrawable.LinksTextView linksTextView, boolean z, String str, TLGen_User[] userArr, CharacterStyle characterStyle) {
         if (this.fragment.getParentActivity() == null) {
             return;
         }
@@ -1204,11 +1203,11 @@ public static void F(org.telegram.ui.NewsLinks p0, org.telegram.ui.Components.Li
 
     public /* synthetic */ void opex_lambda$showUsernameMenu$16(TLRPC.TL_error tL_error, TLObject tLObject, TLObject tLObject2, Utilities.Callback2 callback2, String str, ConnectionsManager connectionsManager, Browser.Progress progress) {
         boolean z = tL_error != null && "USERNAME_PURCHASE_AVAILABLE".equals(tL_error.text);
-        if (tLObject != null || (tL_error == null && (tLObject2 instanceof TLRPC.TL_boolTrue))) {
+        if (tLObject != null || (tL_error == null && (TLGen_Bool.boolTrue.is(tLObject2)))) {
             callback2.run(tLObject, Boolean.valueOf(z));
             return;
         }
-        TLRPC.TL_contacts_resolveUsername tL_contacts_resolveUsername = new TLRPC.TL_contacts_resolveUsername();
+        TLMethod_contacts_resolveUsername tL_contacts_resolveUsername = new TLMethod_contacts_resolveUsername();
         tL_contacts_resolveUsername.username = str;
         int reqId = connectionsManager.sendRequest(tL_contacts_resolveUsername, new vz((Object) this, (Object) callback2, z, (byte) 11));
         progress.onCancel(() -> connectionsManager.cancelRequest(reqId, true));

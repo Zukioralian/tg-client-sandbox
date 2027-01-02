@@ -2,7 +2,7 @@ package org.telegram.ui.Wallet;
 
 import org.json.JSONObject;
 import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.tlgen.*;
 
 /* loaded from: classes4.dex */
 public final /* synthetic */ class r implements Runnable {
@@ -35,7 +35,7 @@ public final /* synthetic */ class r implements Runnable {
         Object obj5 = this.d;
         switch (b) {
             case 0:
-                ((GramWalletTonConnect) obj5).opex_lambda$approveSessionOnUIThread$23((GramWalletTonConnect.ConnectRequest) obj4, (TL_wallet.tonConnectSession) obj3, this.b, this.c, (GramWalletTonConnect.Prepared) obj2, (Utilities.Callback) obj);
+                ((GramWalletTonConnect) obj5).opex_lambda$approveSessionOnUIThread$23((GramWalletTonConnect.ConnectRequest) obj4, (TLGen_TonConnectSession) obj3, this.b, this.c, (GramWalletTonConnect.Prepared) obj2, (Utilities.Callback) obj);
                 break;
             default:
                 GramWalletWidget.opex_lambda$showSignData$20((JSONObject) obj5, this.b, (GramWalletWidget.Window) obj4, (GramWallet) obj3, (String) obj2, this.c, (byte[]) obj);
@@ -43,7 +43,7 @@ public final /* synthetic */ class r implements Runnable {
         }
     }
 
-    public /* synthetic */ r(GramWalletTonConnect gramWalletTonConnect, GramWalletTonConnect.ConnectRequest connectRequest, TL_wallet.tonConnectSession tonconnectsession, String str, byte[] bArr, GramWalletTonConnect.Prepared prepared, Utilities.Callback callback) {
+    public /* synthetic */ r(GramWalletTonConnect gramWalletTonConnect, GramWalletTonConnect.ConnectRequest connectRequest, TLGen_TonConnectSession tonconnectsession, String str, byte[] bArr, GramWalletTonConnect.Prepared prepared, Utilities.Callback callback) {
         this.d = gramWalletTonConnect;
         this.e = connectRequest;
         this.f = tonconnectsession;

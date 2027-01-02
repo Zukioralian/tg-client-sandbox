@@ -8,6 +8,7 @@ import org.telegram.messenger.MessageObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.tlgen.*;
 import org.telegram.ui.Components.AnimatedLinearLayout;
 import org.telegram.ui.Components.MarkdownParser;
 import org.telegram.ui.Components.ReactedUsersListView;
@@ -52,11 +53,11 @@ public final /* synthetic */ class ce implements ToIntFunction {
                 i2 = ((TLRPC.Message) obj).id;
                 return i2;
             case 9:
-                return ReactedUsersListView.a((TLRPC.MessagePeerReaction) obj);
+                return ReactedUsersListView.a((TLGen_MessagePeerReaction) obj);
             case 10:
-                return ReactedUsersListView.g((TLRPC.MessagePeerReaction) obj);
+                return ReactedUsersListView.g((TLGen_MessagePeerReaction) obj);
             case 11:
-                return SelfStoryViewsPage.ViewsModel.a((TL_stories.StoryView) obj);
+                return SelfStoryViewsPage.ViewsModel.a((TLGen_StoryView) obj);
             case 12:
                 return StarsController.y0((TL_stars.StarGift) obj);
             case 13:
@@ -73,7 +74,7 @@ public final /* synthetic */ class ce implements ToIntFunction {
                 i3 = ((TL_stories.StoryItem) obj).date;
                 return i3;
             case Maneuver.TYPE_ON_RAMP_U_TURN_LEFT /* 19 */:
-                return StoriesStorage.o((TL_stories.PeerStories) obj);
+                return StoriesStorage.o((TLGen_PeerStories) obj);
             default:
                 return TableModel.a((Object[]) obj);
         }

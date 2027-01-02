@@ -9,7 +9,7 @@ import org.telegram.messenger.PushListenerController;
 import org.telegram.messenger.browser.Browser;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionIntroActivity;
 import org.telegram.ui.Components.Bulletin;
@@ -53,7 +53,7 @@ public final /* synthetic */ class ct2 implements Runnable {
                 ((LaunchActivity) obj2).opex_lambda$didReceivedNotification$172((Bulletin) obj);
                 break;
             case 2:
-                ((LaunchActivity) obj2).opex_lambda$handleIntent$19((TL_account.Password) obj);
+                ((LaunchActivity) obj2).opex_lambda$handleIntent$19((TLGen_account_Password) obj);
                 break;
             case 3:
                 ((LaunchActivity) obj2).opex_lambda$showPasscodeActivity$6((Runnable) obj);
@@ -116,13 +116,13 @@ public final /* synthetic */ class ct2 implements Runnable {
                 ((LoginActivity.LoginActivityEmailCodeView) obj2).opex_lambda$animateSuccess$25((Runnable) obj);
                 break;
             case 23:
-                ((LoginActivity.LoginActivityPasswordView) obj2).opex_lambda$onNextPressed$9((TLRPC.TL_auth_authorization) obj);
+                ((LoginActivity.LoginActivityPasswordView) obj2).opex_lambda$onNextPressed$9((TLGen_auth_Authorization_authorization) obj);
                 break;
             case 24:
                 ((LoginActivity.LoginActivityPasswordView) obj2).opex_lambda$onNextPressed$12((String) obj);
                 break;
             case 25:
-                ((LoginActivity.LoginActivityRegisterView) obj2).opex_lambda$onNextPressed$17((TLRPC.TL_auth_authorization) obj);
+                ((LoginActivity.LoginActivityRegisterView) obj2).opex_lambda$onNextPressed$17((TLGen_auth_Authorization_authorization) obj);
                 break;
             case 26:
                 ((LoginActivity.LoginActivityRegisterView) obj2).opex_lambda$onNextPressed$16((TLRPC.FileLocation) obj);

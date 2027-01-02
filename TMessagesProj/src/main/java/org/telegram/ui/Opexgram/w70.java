@@ -15,7 +15,7 @@ import org.telegram.messenger.browser.Browser;
 import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.BottomSheet;
@@ -74,16 +74,16 @@ public final /* synthetic */ class w70 implements RequestDelegate {
                 ((ChatActivity) obj5).opex_lambda$didLongPressUsername$489((TLObject) obj4, (ig0) obj3, (String) obj2, (Browser.Progress) obj, tLObject, tL_error);
                 break;
             case 3:
-                ((LaunchActivity) obj5).opex_lambda$handleIntent$12((AlertDialog) obj4, (String) obj3, (Bundle) obj2, (TL_account.sendConfirmPhoneCode) obj, tLObject, tL_error);
+                ((LaunchActivity) obj5).opex_lambda$handleIntent$12((AlertDialog) obj4, (String) obj3, (Bundle) obj2, (TLMethod_account_sendConfirmPhoneCode) obj, tLObject, tL_error);
                 break;
             case 4:
-                ((LoginActivity.LoginPayView) obj5).opex_lambda$setParams$22((TLRPC.TL_inputStorePaymentAuthCode) obj4, (Purchase) obj3, (TLRPC.TL_payments_canPurchaseStore) obj2, (Runnable) obj, tLObject, tL_error);
+                ((LoginActivity.LoginPayView) obj5).opex_lambda$setParams$22((TLGen_InputStorePaymentPurpose_inputStorePaymentAuthCode) obj4, (Purchase) obj3, (TLMethod_payments_canPurchaseStore) obj2, (Runnable) obj, tLObject, tL_error);
                 break;
             case 5:
                 MessagePrivateSeenView.opex_lambda$showSheet$6((Context) obj5, (Theme.ResourcesProvider) obj, (ButtonWithCounterView) obj4, (BottomSheet) obj2, (Runnable) obj3, tLObject, tL_error);
                 break;
             case 6:
-                ((MessagesController) obj5).opex_lambda$didReceivedNotification$57((TLRPC.TL_theme) obj4, (Theme.ThemeInfo) obj3, (TLRPC.TL_inputThemeSettings) obj2, (Theme.ThemeAccent) obj, tLObject, tL_error);
+                ((MessagesController) obj5).opex_lambda$didReceivedNotification$57((TLRPC.TL_theme) obj4, (Theme.ThemeInfo) obj3, (TLGen_InputThemeSettings) obj2, (Theme.ThemeAccent) obj, tLObject, tL_error);
                 break;
             case 7:
                 ((MessagesController) obj5).opex_lambda$checkCanOpenChat$476((AlertDialog) obj4, (Browser.Progress) obj3, (BaseFragment) obj2, (Bundle) obj, tLObject, tL_error);
@@ -92,16 +92,16 @@ public final /* synthetic */ class w70 implements RequestDelegate {
                 ((NewsLinks) obj5).opex_lambda$showCardMenu$34((Browser.Progress) obj4, (LinkSpanDrawable.LinksTextView) obj3, (String) obj2, (CharacterStyle) obj, tLObject, tL_error);
                 break;
             case 9:
-                ((SecretChatHelper) obj5).opex_lambda$startSecretChat$28((Context) obj4, (AlertDialog) obj3, (byte[]) obj2, (TLRPC.User) obj, tLObject, tL_error);
+                ((SecretChatHelper) obj5).opex_lambda$startSecretChat$28((Context) obj4, (AlertDialog) obj3, (byte[]) obj2, (TLGen_User) obj, tLObject, tL_error);
                 break;
             case 10:
-                ((SelectChatUserSheet) obj5).opex_lambda$initTransfer$13((TLRPC.InputCheckPasswordSRP) obj4, (TLRPC.User) obj3, (TwoStepVerificationActivity) obj2, (TLRPC.TL_channels_editCreator) obj, tLObject, tL_error);
+                ((SelectChatUserSheet) obj5).opex_lambda$initTransfer$13((TLGen_InputCheckPasswordSRP) obj4, (TLGen_User) obj3, (TwoStepVerificationActivity) obj2, (TLMethod_channels_editCreator_layer222) obj, tLObject, tL_error);
                 break;
             case 11:
                 ((SendMessagesHelper) obj5).opex_lambda$performSendDelayedMessage$59((TLRPC.InputMedia) obj4, (SendMessagesHelper.DelayedMessage) obj3, (String) obj2, (MessageObject) obj, tLObject, tL_error);
                 break;
             case 12:
-                StarsController.a1((StarsController) obj5, (MessageObject) obj4, (TLRPC.InputInvoice) obj3, (Utilities.Callback) obj2, (BulletinFactory) obj, tLObject, tL_error);
+                StarsController.a1((StarsController) obj5, (MessageObject) obj4, (TLGen_InputInvoice) obj3, (Utilities.Callback) obj2, (BulletinFactory) obj, tLObject, tL_error);
                 break;
             case 13:
                 ((StickersAlert) obj5).opex_lambda$showNameEnterAlert$42((EditTextBoldCursor) obj4, (TextView) obj3, (TextView) obj2, (int[]) obj, tLObject, tL_error);

@@ -1,15 +1,15 @@
 package org.telegram.ui.Opexgram;
 
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 import org.telegram.ui.Gifts.SendGiftSheet;
 import org.telegram.ui.ProfileActivity;
 
 /* loaded from: classes4.dex */
 public final /* synthetic */ class m25 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ TLRPC.User b;
+    public final /* synthetic */ TLGen_User b;
 
-    public /* synthetic */ m25(TLRPC.User user, byte b) {
+    public /* synthetic */ m25(TLGen_User user, byte b) {
         this.a = b;
         this.b = user;
     }
@@ -17,7 +17,7 @@ public final /* synthetic */ class m25 implements Runnable {
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        TLRPC.User user = this.b;
+        TLGen_User user = this.b;
         switch (b) {
             case 0:
                 ProfileActivity.opex_lambda$createView$17(user);

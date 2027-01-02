@@ -239,12 +239,12 @@ public final class WallpaperMaskLoader implements NotificationCenter.Notificatio
     }
 
 
-public static void b(int p0, java.lang.String p1, boolean p2, org.telegram.tgnet.TLRPC.WallPaper p3, org.telegram.messenger.Utilities.Callback p4) {
+public static void b(int p0, java.lang.String p1, boolean p2, TLGen_WallPaper p3, org.telegram.messenger.Utilities.Callback p4) {
         org.telegram.utils.wallpaper.WallpaperMaskLoader.opex_lambda$load$0(p0, p1, p2, p3, p4);
     }
 
 
-    public static /* synthetic */ void opex_lambda$load$0(int i, String str, boolean z, TLRPC.WallPaper wallPaper, Utilities.Callback callback) {
+    public static /* synthetic */ void opex_lambda$load$0(int i, String str, boolean z, TLGen_WallPaper wallPaper, Utilities.Callback callback) {
         getInstance(i).loadInternal(str, z, wallPaper.document, wallPaper, callback);
     }
 }

@@ -4,7 +4,7 @@ import android.view.View;
 import org.telegram.messenger.ChannelBoostsController;
 import org.telegram.messenger.MessageSuggestionParams;
 import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.ActionBarMenuItem;
 import org.telegram.ui.ChatActivity;
 
@@ -40,7 +40,7 @@ public final /* synthetic */ class ze0 implements Utilities.Callback {
                 chatActivity.openHashtagSearch((String) obj);
                 break;
             case 5:
-                ChatActivity.O0(chatActivity, (TL_stories.TL_premium_boostsStatus) obj);
+                ChatActivity.O0(chatActivity, (TLGen_premium_BoostsStatus) obj);
                 break;
             case 6:
                 ChatActivity.p2(chatActivity, (Integer) obj);

@@ -5,6 +5,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import org.telegram.messenger.voip.Instance;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.Adapters.MentionsAdapter;
@@ -74,7 +75,7 @@ public final /* synthetic */ class da implements DialogInterface.OnDismissListen
                 VoIPFragment.M((VoIPFragment) obj2, (boolean[]) obj, dialogInterface);
                 break;
             default:
-                WalletActivity.H((TLRPC.User) obj2, (TL_wallet.walletTransactionPeerUser) obj, dialogInterface);
+                WalletActivity.H((TLGen_User) obj2, (TL_wallet.walletTransactionPeerUser) obj, dialogInterface);
                 break;
         }
     }

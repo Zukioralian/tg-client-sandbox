@@ -1,6 +1,6 @@
 package org.telegram.ui.Opexgram;
 import android.view.View;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 
 public interface vc4 {
     int getAccount();
@@ -9,7 +9,7 @@ public interface vc4 {
 
     void onAlreadyLoggedIn(int i);
 
-    void onAuthorized(TLRPC.TL_auth_authorization tL_auth_authorization);
+    void onAuthorized(TLGen_auth_Authorization_authorization tL_auth_authorization);
 
     void showAlert(String str, String str2);
 

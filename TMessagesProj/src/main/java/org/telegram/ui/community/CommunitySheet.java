@@ -1442,12 +1442,12 @@ public class CommunitySheet extends BottomSheet implements NotificationCenter.No
     }
 
 
-public static void x0(org.telegram.ui.community.CommunitySheet p0, org.telegram.tgnet.TLRPC.Chat p1, java.lang.Boolean p2) {
+public static void x0(org.telegram.ui.community.CommunitySheet p0, TLGen_Chat p1, java.lang.Boolean p2) {
         p0.opex_lambda$onClickChatToAdd$3(p1, p2);
     }
 
 
-    public /* synthetic */ void opex_lambda$onClickChatToAdd$3(TLRPC.Chat chat, Boolean bool) {
+    public /* synthetic */ void opex_lambda$onClickChatToAdd$3(TLGen_Chat chat, Boolean bool) {
         linkToCommunity(chat, this.communityId, bool.booleanValue());
     }
 

@@ -152,7 +152,7 @@ import org.telegram.ui.Opexgram.pn;
 import org.telegram.ui.Opexgram.rh0;
 
 public class BotWebViewSheet extends Dialog implements NotificationCenter.NotificationCenterDelegate, BottomSheetTabsOverlay.Sheet {
-    public static void z(BotWebViewSheet sheet, TLRPC.UserFull user) {
+    public static void z(BotWebViewSheet sheet, TLGen_UserFull user) {
         if (user != null && user.bot_info != null && user.bot_info.app_settings != null) {
             sheet.applyAppBotSettings(user.bot_info.app_settings, true);
         }
@@ -2901,11 +2901,11 @@ public class BotWebViewSheet extends Dialog implements NotificationCenter.Notifi
         }
     }
 
-public static void O(org.telegram.ui.bots.BotWebViewSheet p0, org.telegram.tgnet.TLRPC.TL_webViewResultUrl p1, org.telegram.tgnet.TLRPC.TL_error p2) {
+public static void O(org.telegram.ui.bots.BotWebViewSheet p0, TLGen_WebViewResult p1, org.telegram.tgnet.TLRPC.TL_error p2) {
         p0.opex_lambda$requestWebView$33(p1, p2);
     }
 
-    public /* synthetic */ void opex_lambda$requestWebView$33(TLRPC.TL_webViewResultUrl tL_webViewResultUrl, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$requestWebView$33(TLGen_WebViewResult tL_webViewResultUrl, TLRPC.TL_error tL_error) {
         WebViewRequestProps webViewRequestProps;
         if (tL_error != null || (webViewRequestProps = this.requestProps) == null) {
             return;
@@ -2914,8 +2914,8 @@ public static void O(org.telegram.ui.bots.BotWebViewSheet p0, org.telegram.tgnet
         loadFromResponse();
     }
 
-        public static /* synthetic */ void opex_lambda$deleteBot$47(int i, long j, TLRPC.TL_attachMenuBot tL_attachMenuBot, Runnable runnable, AlertDialog alertDialog, int i2) {
-        TLRPC.TL_messages_toggleBotInAttachMenu tL_messages_toggleBotInAttachMenu = new TLRPC.TL_messages_toggleBotInAttachMenu();
+        public static /* synthetic */ void opex_lambda$deleteBot$47(int i, long j, TLGen_AttachMenuBot_attachMenuBot tL_attachMenuBot, Runnable runnable, AlertDialog alertDialog, int i2) {
+        TLMethod_messages_toggleBotInAttachMenu tL_messages_toggleBotInAttachMenu = new TLMethod_messages_toggleBotInAttachMenu();
         tL_messages_toggleBotInAttachMenu.bot = MessagesController.getInstance(i).getInputUser(j);
         tL_messages_toggleBotInAttachMenu.enabled = false;
         ConnectionsManager.getInstance(i).sendRequest(tL_messages_toggleBotInAttachMenu, new f30(i, (byte) 0), 66);

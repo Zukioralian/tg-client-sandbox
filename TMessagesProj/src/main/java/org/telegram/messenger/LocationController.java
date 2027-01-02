@@ -33,7 +33,6 @@ import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.tgnet.tl.TL_update;
 import org.telegram.ui.Components.PermissionRequest;
 
 import java.util.ArrayList;
@@ -51,6 +50,7 @@ import org.telegram.ui.Opexgram.wq2;
 import org.telegram.messenger.ILocationServiceProvider;
 import org.telegram.messenger.NotificationCenter;
 import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tlgen.*;
 import org.telegram.ui.Opexgram.b03;
 import org.telegram.ui.Opexgram.nd;
 import org.telegram.ui.Opexgram.yz2;
@@ -221,7 +221,7 @@ public class LocationController extends BaseController implements NotificationCe
                     if (!replaced) {
                         messages.add(messageObject.messageOwner);
                     }
-                } else if (messageObject.messageOwner.action instanceof TLRPC.TL_messageActionGeoProximityReached) {
+                } else if (messageObject.messageOwner.action instanceof TLGen_MessageAction_messageActionGeoProximityReached) {
                     long dialogId = messageObject.getDialogId();
                     if (DialogObject.isUserDialog(dialogId)) {
                         setProximityLocation(dialogId, 0, false);
@@ -416,7 +416,7 @@ public class LocationController extends BaseController implements NotificationCe
                 final SharingLocationInfo info = sharingLocations.get(a);
                 if (info.messageObject.messageOwner.media != null && info.messageObject.messageOwner.media.geo != null && info.lastSentProximityMeters == info.proximityMeters) {
                     int messageDate = info.messageObject.messageOwner.edit_date != 0 ? info.messageObject.messageOwner.edit_date : info.messageObject.messageOwner.date;
-                    TLRPC.GeoPoint point = info.messageObject.messageOwner.media.geo;
+                    TLGen_GeoPoint point = info.messageObject.messageOwner.media.geo;
                     if (Math.abs(date - messageDate) < 10) {
                         Location.distanceBetween(point.lat, point._long, lastKnownLocation.getLatitude(), lastKnownLocation.getLongitude(), result);
                         if (result[0] < 1.0f) {
@@ -424,13 +424,13 @@ public class LocationController extends BaseController implements NotificationCe
                         }
                     }
                 }
-                TLRPC.TL_messages_editMessage req = new TLRPC.TL_messages_editMessage();
+                TLMethod_messages_editMessage req = new TLMethod_messages_editMessage();
                 req.peer = getMessagesController().getInputPeer(info.did);
                 req.id = info.mid;
                 req.flags |= 16384;
                 req.media = new TLRPC.TL_inputMediaGeoLive();
                 req.media.stopped = false;
-                req.media.geo_point = new TLRPC.TL_inputGeoPoint();
+                req.media.geo_point = new TLGen_InputGeoPoint_inputGeoPoint();
                 req.media.geo_point.lat = AndroidUtilities.fixLocationCoord(lastKnownLocation.getLatitude());
                 req.media.geo_point._long = AndroidUtilities.fixLocationCoord(lastKnownLocation.getLongitude());
                 req.media.geo_point.accuracy_radius = (int) lastKnownLocation.getAccuracy();
@@ -465,16 +465,16 @@ public class LocationController extends BaseController implements NotificationCe
                     if ((req.flags & 8) != 0) {
                         info.lastSentProximityMeters = req.media.proximity_notification_radius;
                     }
-                    TLRPC.Updates updates = (TLRPC.Updates) response;
+                    TLGen_Updates updates = (TLGen_Updates) response;
                     boolean updated = false;
                     for (int a1 = 0; a1 < updates.updates.size(); a1++) {
-                        TLRPC.Update update = updates.updates.get(a1);
-                        if (update instanceof TL_update.TL_updateEditMessage) {
+                        TLGen_Update update = updates.updates.get(a1);
+                        if (update instanceof TLGen_Update_updateEditMessage) {
                             updated = true;
-                            info.messageObject.messageOwner = ((TL_update.TL_updateEditMessage) update).message;
-                        } else if (update instanceof TL_update.TL_updateEditChannelMessage) {
+                            info.messageObject.messageOwner = ((TLGen_Update_updateEditMessage) update).message;
+                        } else if (update instanceof TLGen_Update_updateEditChannelMessage) {
                             updated = true;
-                            info.messageObject.messageOwner = ((TL_update.TL_updateEditChannelMessage) update).message;
+                            info.messageObject.messageOwner = ((TLGen_Update_updateEditChannelMessage) update).message;
                         }
                     }
                     if (updated) {
@@ -664,8 +664,8 @@ public class LocationController extends BaseController implements NotificationCe
     private void loadSharingLocations() {
         getMessagesStorage().getStorageQueue().postRunnable(() -> {
             final ArrayList<SharingLocationInfo> result = new ArrayList<>();
-            final ArrayList<TLRPC.User> users = new ArrayList<>();
-            final ArrayList<TLRPC.Chat> chats = new ArrayList<>();
+            final ArrayList<TLGen_User> users = new ArrayList<>();
+            final ArrayList<TLGen_Chat> chats = new ArrayList<>();
             try {
                 ArrayList<Long> usersToLoad = new ArrayList<>();
                 ArrayList<Long> chatsToLoad = new ArrayList<>();
@@ -776,18 +776,18 @@ public class LocationController extends BaseController implements NotificationCe
             final SharingLocationInfo info = sharingLocationsMap.get(did);
             sharingLocationsMap.remove(did);
             if (info != null) {
-                TLRPC.TL_messages_editMessage req = new TLRPC.TL_messages_editMessage();
+                TLMethod_messages_editMessage req = new TLMethod_messages_editMessage();
                 req.peer = getMessagesController().getInputPeer(info.did);
                 req.id = info.mid;
                 req.flags |= 16384;
                 req.media = new TLRPC.TL_inputMediaGeoLive();
                 req.media.stopped = true;
-                req.media.geo_point = new TLRPC.TL_inputGeoPointEmpty();
+                req.media.geo_point = new TLGen_InputGeoPoint_inputGeoPointEmpty();
                 getConnectionsManager().sendRequest(req, (response, error) -> {
                     if (error != null) {
                         return;
                     }
-                    getMessagesController().processUpdates((TLRPC.Updates) response, false);
+                    getMessagesController().processUpdates((TLGen_Updates) response, false);
                 });
                 sharingLocations.remove(info);
                 saveSharingLocation(info, 1);
@@ -848,18 +848,18 @@ public class LocationController extends BaseController implements NotificationCe
         Utilities.stageQueue.postRunnable(() -> {
             for (int a = 0; a < sharingLocations.size(); a++) {
                 SharingLocationInfo info = sharingLocations.get(a);
-                TLRPC.TL_messages_editMessage req = new TLRPC.TL_messages_editMessage();
+                TLMethod_messages_editMessage req = new TLMethod_messages_editMessage();
                 req.peer = getMessagesController().getInputPeer(info.did);
                 req.id = info.mid;
                 req.flags |= 16384;
                 req.media = new TLRPC.TL_inputMediaGeoLive();
                 req.media.stopped = true;
-                req.media.geo_point = new TLRPC.TL_inputGeoPointEmpty();
+                req.media.geo_point = new TLGen_InputGeoPoint_inputGeoPointEmpty();
                 getConnectionsManager().sendRequest(req, (response, error) -> {
                     if (error != null) {
                         return;
                     }
-                    getMessagesController().processUpdates((TLRPC.Updates) response, false);
+                    getMessagesController().processUpdates((TLGen_Updates) response, false);
                 });
             }
             sharingLocations.clear();
@@ -960,7 +960,7 @@ public class LocationController extends BaseController implements NotificationCe
             return;
         }
         cacheRequests.put(did, true);
-        TLRPC.TL_messages_getRecentLocations req = new TLRPC.TL_messages_getRecentLocations();
+        TLMethod_messages_getRecentLocations req = new TLMethod_messages_getRecentLocations();
         req.peer = getMessagesController().getInputPeer(did);
         req.limit = 100;
         getConnectionsManager().sendRequest(req, (response, error) -> {
@@ -969,7 +969,7 @@ public class LocationController extends BaseController implements NotificationCe
             }
             AndroidUtilities.runOnUIThread(() -> {
                 cacheRequests.delete(did);
-                TLRPC.messages_Messages res = (TLRPC.messages_Messages) response;
+                TLGen_messages_Messages res = (TLGen_messages_Messages) response;
                 for (int a = 0; a < res.messages.size(); a++) {
                     if (!(res.messages.get(a).media instanceof TLRPC.TL_messageMediaGeoLive)) {
                         res.messages.remove(a);
@@ -1001,22 +1001,22 @@ public class LocationController extends BaseController implements NotificationCe
         lastReadLocationTime.put(dialogId, currentDate);
         TLObject request;
         if (DialogObject.isChatDialog(dialogId) && ChatObject.isChannel(-dialogId, currentAccount)) {
-            TLRPC.TL_channels_readMessageContents req = new TLRPC.TL_channels_readMessageContents();
+            TLMethod_channels_readMessageContents req = new TLMethod_channels_readMessageContents();
             for (int a = 0, N = messages.size(); a < N; a++) {
                 req.id.add(messages.get(a).id);
             }
             req.channel = getMessagesController().getInputChannel(-dialogId);
             request = req;
         } else {
-            TLRPC.TL_messages_readMessageContents req = new TLRPC.TL_messages_readMessageContents();
+            TLMethod_messages_readMessageContents req = new TLMethod_messages_readMessageContents();
             for (int a = 0, N = messages.size(); a < N; a++) {
                 req.id.add(messages.get(a).id);
             }
             request = req;
         }
         getConnectionsManager().sendRequest(request, (response, error) -> {
-            if (response instanceof TLRPC.TL_messages_affectedMessages) {
-                TLRPC.TL_messages_affectedMessages res = (TLRPC.TL_messages_affectedMessages) response;
+            if (response instanceof TLGen_messages_AffectedMessages) {
+                TLGen_messages_AffectedMessages res = (TLGen_messages_AffectedMessages) response;
                 getMessagesController().processNewDifferenceParams(-1, res.pts, -1, res.pts_count);
             }
         });
@@ -1373,7 +1373,7 @@ public class LocationController extends BaseController implements NotificationCe
             }
             if (!TextUtils.isEmpty(city)) {
                 cityLocation = new TLRPC.TL_messageMediaVenue();
-                cityLocation.geo = new TLRPC.TL_geoPoint();
+                cityLocation.geo = new TLGen_GeoPoint_geoPoint();
                 cityLocation.geo.lat = location.getLatitude();
                 cityLocation.geo._long = location.getLongitude();
                 cityLocation.query_id = -1;
@@ -1397,7 +1397,7 @@ public class LocationController extends BaseController implements NotificationCe
             }
             if (!TextUtils.isEmpty(street)) {
                 streetLocation = new TLRPC.TL_messageMediaVenue();
-                streetLocation.geo = new TLRPC.TL_geoPoint();
+                streetLocation.geo = new TLGen_GeoPoint_geoPoint();
                 streetLocation.geo.lat = location.getLatitude();
                 streetLocation.geo._long = location.getLongitude();
                 streetLocation.query_id = -1;
@@ -1424,7 +1424,7 @@ public class LocationController extends BaseController implements NotificationCe
                 String ocean = detectOcean(location.getLongitude(), location.getLatitude());
                 if (ocean != null) {
                     cityLocation = new TLRPC.TL_messageMediaVenue();
-                    cityLocation.geo = new TLRPC.TL_geoPoint();
+                    cityLocation.geo = new TLGen_GeoPoint_geoPoint();
                     cityLocation.geo.lat = location.getLatitude();
                     cityLocation.geo._long = location.getLongitude();
                     cityLocation.query_id = -1;
@@ -1509,19 +1509,19 @@ public class LocationController extends BaseController implements NotificationCe
         if (error != null) {
             return;
         }
-        getMessagesController().processUpdates((TLRPC.Updates) response, false);
+        getMessagesController().processUpdates((TLGen_Updates) response, false);
     }
 
     public void opex_lambda$removeAllLocationSharings$22(TLObject response, TLRPC.TL_error error) {
         if (error != null) {
             return;
         }
-        getMessagesController().processUpdates((TLRPC.Updates) response, false);
+        getMessagesController().processUpdates((TLGen_Updates) response, false);
     }
 
     public void opex_lambda$markLiveLoactionsAsRead$27(TLObject response, TLRPC.TL_error error) {
-        if (response instanceof TLRPC.TL_messages_affectedMessages) {
-            TLRPC.TL_messages_affectedMessages result = (TLRPC.TL_messages_affectedMessages) response;
+        if (response instanceof TLGen_messages_AffectedMessages) {
+            TLGen_messages_AffectedMessages result = (TLGen_messages_AffectedMessages) response;
             getMessagesController().processNewDifferenceParams(-1, result.pts, -1, result.pts_count);
         }
     }
@@ -1551,14 +1551,14 @@ public class LocationController extends BaseController implements NotificationCe
         SharingLocationInfo sharingLocationInfo = (SharingLocationInfo) this.sharingLocationsMap.get(j);
         this.sharingLocationsMap.remove(j);
         if (sharingLocationInfo != null) {
-            TLRPC.TL_messages_editMessage tL_messages_editMessage = new TLRPC.TL_messages_editMessage();
+            TLMethod_messages_editMessage tL_messages_editMessage = new TLMethod_messages_editMessage();
             tL_messages_editMessage.peer = getMessagesController().getInputPeer(sharingLocationInfo.did);
             tL_messages_editMessage.id = sharingLocationInfo.mid;
             tL_messages_editMessage.flags |= TLObject.FLAG_14;
             TLRPC.TL_inputMediaGeoLive tL_inputMediaGeoLive = new TLRPC.TL_inputMediaGeoLive();
             tL_messages_editMessage.media = tL_inputMediaGeoLive;
             tL_inputMediaGeoLive.stopped = true;
-            tL_inputMediaGeoLive.geo_point = new TLRPC.TL_inputGeoPointEmpty();
+            tL_inputMediaGeoLive.geo_point = new TLGen_InputGeoPoint_inputGeoPointEmpty();
             getConnectionsManager().sendRequest(tL_messages_editMessage, new yz2(this, (byte) 1));
             this.sharingLocations.remove(sharingLocationInfo);
             saveSharingLocation(sharingLocationInfo, 1);
@@ -1593,7 +1593,7 @@ public class LocationController extends BaseController implements NotificationCe
 
     public /* synthetic */ void opex_lambda$loadLiveLocations$25(long j, TLObject tLObject) {
         this.cacheRequests.delete(j);
-        TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
+        TLGen_messages_Messages messages_messages = (TLGen_messages_Messages) tLObject;
         int i = 0;
         while (i < messages_messages.messages.size()) {
             if (!(messages_messages.messages.get(i).media instanceof TLRPC.TL_messageMediaGeoLive)) {
@@ -1610,7 +1610,7 @@ public class LocationController extends BaseController implements NotificationCe
     }
 
 
-    public /* synthetic */ void opex_lambda$broadcastLastKnownLocation$7(SharingLocationInfo sharingLocationInfo, int[] iArr, TLRPC.TL_messages_editMessage tL_messages_editMessage, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$broadcastLastKnownLocation$7(SharingLocationInfo sharingLocationInfo, int[] iArr, TLMethod_messages_editMessage tL_messages_editMessage, TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = 1;
         if (tL_error != null) {
             if (tL_error.text.equals("MESSAGE_ID_INVALID")) {
@@ -1626,14 +1626,14 @@ public class LocationController extends BaseController implements NotificationCe
         if ((tL_messages_editMessage.flags & 8) != 0) {
             sharingLocationInfo.lastSentProximityMeters = tL_messages_editMessage.media.proximity_notification_radius;
         }
-        TLRPC.Updates updates = (TLRPC.Updates) tLObject;
+        TLGen_Updates updates = (TLGen_Updates) tLObject;
         boolean z = false;
         for (int i = 0; i < updates.updates.size(); i++) {
-            TLRPC.Update update = updates.updates.get(i);
-            if (update instanceof TL_update.TL_updateEditMessage) {
-                sharingLocationInfo.messageObject.messageOwner = ((TL_update.TL_updateEditMessage) update).message;
-            } else if (update instanceof TL_update.TL_updateEditChannelMessage) {
-                sharingLocationInfo.messageObject.messageOwner = ((TL_update.TL_updateEditChannelMessage) update).message;
+            TLGen_Update update = updates.updates.get(i);
+            if (update instanceof TLGen_Update_updateEditMessage) {
+                sharingLocationInfo.messageObject.messageOwner = ((TLGen_Update_updateEditMessage) update).message;
+            } else if (update instanceof TLGen_Update_updateEditChannelMessage) {
+                sharingLocationInfo.messageObject.messageOwner = ((TLGen_Update_updateEditChannelMessage) update).message;
             }
             z = true;
         }

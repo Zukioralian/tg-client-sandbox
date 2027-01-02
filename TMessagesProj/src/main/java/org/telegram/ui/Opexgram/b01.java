@@ -13,6 +13,7 @@ import org.telegram.messenger.MessagesStorage;
 import org.telegram.messenger.NotificationCenter;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 
 public final /* synthetic */ class b01 implements Runnable {
     public final /* synthetic */ byte a;
@@ -209,13 +210,13 @@ public final /* synthetic */ class b01 implements Runnable {
                 ((View) obj).setLayoutParams(layoutParams);
                 break;
             case 3:
-                ((MessagesController) obj2).opex_lambda$getDifference$368((TLRPC.updates_Difference) obj, i2, i);
+                ((MessagesController) obj2).opex_lambda$getDifference$368((TLGen_updates_Difference) obj, i2, i);
                 break;
             case 4:
-                MessagesController.DialogPhotos.d((MessagesController.DialogPhotos) obj2, (TLRPC.photos_Photos) obj, i2, i);
+                MessagesController.DialogPhotos.d((MessagesController.DialogPhotos) obj2, (TLGen_photos_Photos) obj, i2, i);
                 break;
             case 5:
-                MessagesController.DialogPhotos.b((MessagesController.DialogPhotos) obj2, (TLRPC.messages_Messages) obj, i2, i);
+                MessagesController.DialogPhotos.b((MessagesController.DialogPhotos) obj2, (TLGen_messages_Messages) obj, i2, i);
                 break;
             case 6:
                 ((MessagesStorage) obj2).opex_lambda$saveSecretParams$13(i2, i, (byte[]) obj);

@@ -23,7 +23,7 @@ import org.telegram.messenger.MessagesController;
 import org.telegram.messenger.R;
 import org.telegram.messenger.UserConfig;
 import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.ActionBar;
 import org.telegram.ui.ActionBar.ActionBarMenu;
 import org.telegram.ui.ActionBar.ActionBarMenuItem;
@@ -336,7 +336,7 @@ public class BookmarksFragment extends UniversalFragment {
                 addedUrls.add(url);
                 final String domain = AndroidUtilities.getHostAuthority(url, true);
                 final WebMetadataCache.WebMetadata meta = WebMetadataCache.getInstance().get(domain);
-                final TLRPC.WebPage webpage = msg != null && msg.messageOwner != null && msg.messageOwner.media != null ? msg.messageOwner.media.webpage : null;
+                final TLGen_WebPage webpage = msg != null && msg.messageOwner != null && msg.messageOwner.media != null ? msg.messageOwner.media.webpage : null;
                 final String sitename = webpage != null && !TextUtils.isEmpty(webpage.site_name) ? webpage.site_name : (meta == null || TextUtils.isEmpty(meta.sitename) ? null : meta.sitename);
                 final String title = webpage != null && !TextUtils.isEmpty(webpage.title) ? webpage.title : null;
                 if (!matches(domain, query) && !matches(sitename, query) && !matches(title, query)) {

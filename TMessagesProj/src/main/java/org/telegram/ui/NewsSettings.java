@@ -45,7 +45,7 @@ import org.telegram.ui.Components.TranslateAlert2;
  * NotificationCenter.newsSettingsUpdated follows a server answer that changed the cache. UI thread.
  */
 public class NewsSettings {
-    public static void c(int account, TL_feed.FeedSettings settings) {
+    public static void c(int account, TLGen_FeedSettings settings) {
         apply(account, settings);
     }
 
@@ -498,15 +498,15 @@ public class NewsSettings {
 
 
     public static /* synthetic */ void opex_lambda$load$1(int i, TLObject tLObject, TLRPC.TL_error tL_error) {
-        if (tLObject instanceof TL_feed.FeedSettings) {
-            apply(i, (TL_feed.FeedSettings) tLObject);
+        if (tLObject instanceof TLGen_FeedSettings) {
+            apply(i, (TLGen_FeedSettings) tLObject);
         }
     }
 
 
     public static /* synthetic */ void opex_lambda$setSelectedTab$6(int i, TLObject tLObject, TLRPC.TL_error tL_error) {
-        if (tLObject instanceof TL_feed.FeedSettings) {
-            apply(i, (TL_feed.FeedSettings) tLObject);
+        if (tLObject instanceof TLGen_FeedSettings) {
+            apply(i, (TLGen_FeedSettings) tLObject);
         }
     }
 

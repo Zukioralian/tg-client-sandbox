@@ -437,7 +437,7 @@ public static void l(org.telegram.ui.Business.AwayMessagesActivity p0, java.util
         if (tL_error != null) {
             this.doneButton.setLoading(false, true);
             BulletinFactory.showError(tL_error);
-        } else if (!(tLObject instanceof TLRPC.TL_boolFalse)) {
+        } else if (!(TLGen_Bool.boolFalse.is(tLObject))) {
             finishFragment();
         } else {
             this.doneButton.setLoading(false, true);

@@ -1329,7 +1329,7 @@ public static void a(org.telegram.ui.Components.ChatAttachAlertContactsLayout.Sh
         return false;
     }
 
-    public /* synthetic */ void opex_lambda$new$0(TLRPC.User user, boolean notify, int scheduleDate, long effectId, boolean invertMedia, long payStars) {
+    public /* synthetic */ void opex_lambda$new$0(TLGen_User user, boolean notify, int scheduleDate, long effectId, boolean invertMedia, long payStars) {
         parentAlert.dismiss(true);
         delegate.didSelectContact(user, notify, scheduleDate, effectId, invertMedia, payStars);
     }
@@ -1371,7 +1371,7 @@ public static void a(org.telegram.ui.Components.ChatAttachAlertContactsLayout.Sh
             }
             if (item instanceof ContactsController.Contact) {
                 ContactsController.Contact contact2 = (ContactsController.Contact) item;
-                TLRPC.User user = contact2.user;
+                TLGen_User user = contact2.user;
                 if (user != null) {
                     str3 = user.first_name;
                     str4 = user.last_name;
@@ -1383,7 +1383,7 @@ public static void a(org.telegram.ui.Components.ChatAttachAlertContactsLayout.Sh
                 str2 = str4;
                 str = str3;
             } else {
-                TLRPC.User user2 = (TLRPC.User) item;
+                TLGen_User user2 = (TLGen_User) item;
                 ContactsController.Contact contact3 = new ContactsController.Contact();
                 String str5 = user2.first_name;
                 contact3.first_name = str5;
@@ -1395,7 +1395,7 @@ public static void a(org.telegram.ui.Components.ChatAttachAlertContactsLayout.Sh
                 str = str5;
                 str2 = str6;
             }
-            PhonebookShareAlert phonebookShareAlert = new PhonebookShareAlert(this.parentAlert.baseFragment, contact, (TLRPC.User) null, (Uri) null, (File) null, str, str2, resourcesProvider);
+            PhonebookShareAlert phonebookShareAlert = new PhonebookShareAlert(this.parentAlert.baseFragment, contact, (TLGen_User) null, (Uri) null, (File) null, str, str2, resourcesProvider);
             phonebookShareAlert.setDelegate(new el0(this));
             phonebookShareAlert.show();
         }

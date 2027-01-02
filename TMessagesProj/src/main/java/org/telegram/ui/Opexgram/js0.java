@@ -14,7 +14,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.RequestDelegateTimestamp;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.BottomSheet;
 import org.telegram.ui.Business.ChatbotSheet;
 import org.telegram.ui.Business.ChatbotsActivity;
@@ -62,7 +62,7 @@ public final /* synthetic */ class js0 implements Runnable {
                 ChatbotSheet.q0((ChatbotSheet) this.b, (Runnable) this.c);
                 return;
             case 1:
-                ChatbotsActivity.l((ChatbotsActivity) this.b, (TLRPC.Updates) this.c);
+                ChatbotsActivity.l((ChatbotsActivity) this.b, (TLGen_Updates) this.c);
                 return;
             case 2:
                 fu0 fu0Var = (fu0) this.b;
@@ -114,7 +114,7 @@ public final /* synthetic */ class js0 implements Runnable {
                 a();
                 return;
             case 8:
-                ConferenceCall.k((ConferenceCall) this.b, (TLRPC.Updates) this.c);
+                ConferenceCall.k((ConferenceCall) this.b, (TLGen_Updates) this.c);
                 return;
             case 9:
                 ((di) this.b).v((qz0) this.c);
@@ -132,13 +132,13 @@ public final /* synthetic */ class js0 implements Runnable {
                 ((ContactsController) this.b).opex_lambda$deleteAllContacts$8((Runnable) this.c);
                 return;
             case Maneuver.TYPE_ON_RAMP_SLIGHT_RIGHT /* 14 */:
-                ((ContactsController) this.b).opex_lambda$addContact$51((TLRPC.User) this.c);
+                ((ContactsController) this.b).opex_lambda$addContact$51((TLGen_User) this.c);
                 return;
             case Maneuver.TYPE_ON_RAMP_NORMAL_LEFT /* 15 */:
                 ((ContactsController) this.b).opex_lambda$migratePhoneBookToV7$12((SparseArray) this.c);
                 return;
             case 16:
-                ((ContactsController) this.b).opex_lambda$checkInviteText$2((TLRPC.TL_help_inviteText) this.c);
+                ((ContactsController) this.b).opex_lambda$checkInviteText$2((TLGen_help_InviteText) this.c);
                 return;
             case Maneuver.TYPE_ON_RAMP_SHARP_LEFT /* 17 */:
                 ContentPreviewViewer.d((RecyclerListView) this.b, this.c);
@@ -156,7 +156,7 @@ public final /* synthetic */ class js0 implements Runnable {
                 CreateBotAlert.b((EditTextCell) this.b, (TreeSet) this.c);
                 return;
             case 22:
-                CreateGroupCallSheet.m0((CreateGroupCallSheet) this.b, (TLRPC.Updates) this.c);
+                CreateGroupCallSheet.m0((CreateGroupCallSheet) this.b, (TLGen_Updates) this.c);
                 return;
             case 23:
                 ((a51) this.b).onResult((p41) this.c);

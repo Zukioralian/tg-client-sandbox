@@ -13,9 +13,7 @@ import org.telegram.messenger.MessagesStorage;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tgnet.tl.TL_bots;
-import org.telegram.tgnet.tl.TL_update;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.ChatActivity;
@@ -72,10 +70,10 @@ public final /* synthetic */ class nd implements Runnable {
                 ((ChatAttachAlert) obj2).opex_lambda$new$27(j, (Theme.ResourcesProvider) obj);
                 break;
             case 6:
-                ((ChatThemeController) obj2).opex_lambda$processUpdate$9(j, (TLRPC.UserFull) obj);
+                ((ChatThemeController) obj2).opex_lambda$processUpdate$9(j, (TLGen_UserFull) obj);
                 break;
             case 7:
-                ((ChatUsersActivity) obj2).opex_lambda$createMenuForParticipant$14((TLRPC.User) obj, j);
+                ((ChatUsersActivity) obj2).opex_lambda$createMenuForParticipant$14((TLGen_User) obj, j);
                 break;
             case 8:
                 ((DialogStoriesCell) obj2).opex_lambda$openStoryForCell$5((DialogStoriesCell.StoryCell) obj, j);
@@ -87,7 +85,7 @@ public final /* synthetic */ class nd implements Runnable {
                 ((GiftSheet) obj2).opex_lambda$new$2((Utilities.Callback) obj, j);
                 break;
             case 11:
-                ((GroupCallActivity) obj2).opex_lambda$new$17((TLRPC.Updates) obj, j);
+                ((GroupCallActivity) obj2).opex_lambda$new$17((TLGen_Updates) obj, j);
                 break;
             case 12:
                 ((LaunchActivity) obj2).opex_lambda$runLinkRequest$89((Long) obj, j);
@@ -102,40 +100,40 @@ public final /* synthetic */ class nd implements Runnable {
                 ((LocationController) obj2).opex_lambda$loadLiveLocations$25(j, (TLObject) obj);
                 break;
             case 16:
-                ((MediaDataController) obj2).opex_lambda$putBotInfo$203((TL_bots.BotInfo) obj, j);
+                ((MediaDataController) obj2).opex_lambda$putBotInfo$203((TLGen_BotInfo) obj, j);
                 break;
             case 17:
-                ((MediaDataController) obj2).opex_lambda$updateBotInfo$204((TL_update.TL_updateBotCommands) obj, j);
+                ((MediaDataController) obj2).opex_lambda$updateBotInfo$204((TLGen_Update_updateBotCommands) obj, j);
                 break;
             case Maneuver.TYPE_ON_RAMP_SHARP_RIGHT /* 18 */:
                 ((MediaDataController) obj2).opex_lambda$savePinnedMessages$166((ArrayList) obj, j);
                 break;
             case Maneuver.TYPE_ON_RAMP_U_TURN_LEFT /* 19 */:
-                ((MessagesController) obj2).opex_lambda$processUpdateArray$416(j, (TL_update.TL_updateMessageWidgetData) obj);
+                ((MessagesController) obj2).opex_lambda$processUpdateArray$416(j, (TLGen_Update_updateMessageWidgetData) obj);
                 break;
             case 20:
                 ((MessagesController) obj2).opex_lambda$didAddedNewTask$93(j, (SparseArray) obj);
                 break;
             case 21:
-                ((MessagesController) obj2).opex_lambda$addUserToChat$319((TLRPC.TL_chatInviteJoinResultWebView) obj, j);
+                ((MessagesController) obj2).opex_lambda$addUserToChat$319((TLGen_messages_ChatInviteJoinResult_chatInviteJoinResultWebView) obj, j);
                 break;
             case 22:
-                ((MessagesController) obj2).opex_lambda$getSavedReactionTags$511((TLRPC.messages_SavedReactionTags) obj, j);
+                ((MessagesController) obj2).opex_lambda$getSavedReactionTags$511((TLGen_messages_SavedReactionTags) obj, j);
                 break;
             case 23:
-                MessagesController.opex_lambda$convertToMegaGroup$277((MessagesStorage.LongCallback) obj2, (TLRPC.Updates) obj, j);
+                MessagesController.opex_lambda$convertToMegaGroup$277((MessagesStorage.LongCallback) obj2, (TLGen_Updates) obj, j);
                 break;
             case Maneuver.TYPE_OFF_RAMP_NORMAL_RIGHT /* 24 */:
-                ((MessagesController) obj2).opex_lambda$addUsersToChannel$287((TLRPC.TL_messages_invitedUsers) obj, j);
+                ((MessagesController) obj2).opex_lambda$addUsersToChannel$287((TLGen_messages_InvitedUsers) obj, j);
                 break;
             case Maneuver.TYPE_FORK_LEFT /* 25 */:
-                ((MessagesController) obj2).opex_lambda$saveSavedReactionsTags$513(j, (TLRPC.TL_messages_savedReactionsTags) obj);
+                ((MessagesController) obj2).opex_lambda$saveSavedReactionsTags$513(j, (TLGen_messages_SavedReactionTags_savedReactionTags) obj);
                 break;
             case Maneuver.TYPE_FORK_RIGHT /* 26 */:
-                ((MessagesController) obj2).opex_lambda$updateTimerProc$170(j, (TLRPC.TL_chatOnlines) obj);
+                ((MessagesController) obj2).opex_lambda$updateTimerProc$170(j, (TLGen_ChatOnlines) obj);
                 break;
             case Maneuver.TYPE_MERGE_LEFT /* 27 */:
-                ((MessagesStorage) obj2).opex_lambda$updateUserInfoContactBlocked$152(j, (TL_account.RequirementToContact) obj);
+                ((MessagesStorage) obj2).opex_lambda$updateUserInfoContactBlocked$152(j, (TLGen_RequirementToContact) obj);
                 break;
             case Maneuver.TYPE_MERGE_RIGHT /* 28 */:
                 ((MessagesStorage) obj2).opex_lambda$createOrEditTopic$220(j, (TLRPC.TL_forumTopic) obj);

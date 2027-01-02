@@ -15,7 +15,7 @@ import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.FileLog;
 import org.telegram.messenger.MessagesController;
 import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -174,7 +174,7 @@ public final class DictationLid {
             final long[] lastNotify = {0};
             boolean reloading = false;
             try {
-                final TLRPC.TL_transcriptionModel entry = DictationModels.find(DictationModels.fresh(), DictationModels.LID);
+                final TLGen_TranscriptionModel entry = DictationModels.find(DictationModels.fresh(), DictationModels.LID);
                 if (entry == null && !f.exists()) FileLog.d("Dictation: tinylid: not on the server");
                 if (DictationModels.hasUpdate(entry, f)) FileLog.d("Dictation: tinylid: a newer model on the server, updating");
                 final int r = DictationModels.download(entry, f, true, (read, total) -> f(lastNotify, read, total));

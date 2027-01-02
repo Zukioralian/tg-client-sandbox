@@ -80,7 +80,7 @@ import org.telegram.messenger.broadcast.RtmpStreamPlayer;
 import org.telegram.messenger.voip.VoIPService;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_phone;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.ActionBar;
 import org.telegram.ui.ActionBar.ActionBarMenuSubItem;
 import org.telegram.ui.ActionBar.AlertDialog;
@@ -122,9 +122,9 @@ public class RtmpStreamActivity extends Dialog implements NotificationCenter.Not
                 shown ? NotificationCenter.stopAllHeavyOperations : NotificationCenter.startAllHeavyOperations, HEAVY_OPERATIONS_LAYER);
     }
 
-    public void onChatInviteExported(TLObject response, TLRPC.ChatFull chatFull) {
-        if (response instanceof TLRPC.TL_chatInviteExported) {
-            final TLRPC.TL_chatInviteExported invite = (TLRPC.TL_chatInviteExported) response;
+    public void onChatInviteExported(TLObject response, TLGen_ChatFull chatFull) {
+        if (response instanceof TLGen_ExportedChatInvite_chatInviteExported) {
+            final TLGen_ExportedChatInvite_chatInviteExported invite = (TLGen_ExportedChatInvite_chatInviteExported) response;
             if (chatFull != null) {
                 chatFull.exported_invite = invite;
             }
@@ -133,8 +133,8 @@ public class RtmpStreamActivity extends Dialog implements NotificationCenter.Not
     }
 
     public void onGroupCallInviteExported(TLObject response, String chatLink) {
-        if (response instanceof TL_phone.exportedGroupCallInvite && !TextUtils.isEmpty(((TL_phone.exportedGroupCallInvite) response).link)) {
-            openShareAlert(((TL_phone.exportedGroupCallInvite) response).link, false);
+        if (response instanceof TLGen_phone_ExportedGroupCallInvite && !TextUtils.isEmpty(((TLGen_phone_ExportedGroupCallInvite) response).link)) {
+            openShareAlert(((TLGen_phone_ExportedGroupCallInvite) response).link, false);
         } else {
             openShareAlert(chatLink, true);
         }
@@ -193,7 +193,7 @@ public class RtmpStreamActivity extends Dialog implements NotificationCenter.Not
     private final LaunchActivity parentActivity;
     private final AccountInstance accountInstance;
     private final ChatObject.Call call;
-    private TLRPC.Chat chat;
+    private TLGen_Chat chat;
     private final Theme.ResourcesProvider resourcesProvider = new DarkThemeResourceProvider();
 
     private final StreamLayout contentView;
@@ -330,12 +330,12 @@ public class RtmpStreamActivity extends Dialog implements NotificationCenter.Not
         if (instance != null || activity == null || call == null) {
             return;
         }
-        final TLRPC.Chat chat = account.getMessagesController().getChat(call.chatId);
+        final TLGen_Chat chat = account.getMessagesController().getChat(call.chatId);
         instance = new RtmpStreamActivity(activity, account, call, chat);
         instance.show();
     }
 
-    private RtmpStreamActivity(LaunchActivity activity, AccountInstance account, ChatObject.Call call, TLRPC.Chat chat) {
+    private RtmpStreamActivity(LaunchActivity activity, AccountInstance account, ChatObject.Call call, TLGen_Chat chat) {
         super(activity, R.style.TransparentDialog);
         this.parentActivity = activity;
         this.accountInstance = account;
@@ -1720,7 +1720,7 @@ public static int opex_lambda$buttonColors$27(java.util.function.IntSupplier col
     // region Stream
 
     private void updateState() {
-        final TLRPC.Chat newChat = accountInstance.getMessagesController().getChat(call.chatId);
+        final TLGen_Chat newChat = accountInstance.getMessagesController().getChat(call.chatId);
         if (newChat != null) {
             chat = newChat;
         }
@@ -1792,14 +1792,14 @@ public static int opex_lambda$buttonColors$27(java.util.function.IntSupplier col
         if (id == NotificationCenter.groupCallUpdated) {
             final Long callId = (Long) args[1];
             if (call.call.id == callId) {
-                if (call.call instanceof TLRPC.TL_groupCallDiscarded) {
+                if (call.call instanceof TLGen_GroupCall_groupCallDiscarded) {
                     dismiss();
                 } else {
                     updateState();
                 }
             }
         } else if (id == NotificationCenter.chatInfoDidLoad) {
-            final TLRPC.ChatFull chatFull = (TLRPC.ChatFull) args[0];
+            final TLGen_ChatFull chatFull = (TLGen_ChatFull) args[0];
             if (chatFull.id == call.chatId) {
                 updateState();
             }
@@ -2006,7 +2006,7 @@ public static int opex_lambda$buttonColors$27(java.util.function.IntSupplier col
         final String username = ChatObject.getPublicUsername(chat);
         if (ChatObject.isPublic(chat)) {
             final String chatLink = TextUtils.isEmpty(username) ? null : controller.linkPrefix + "/" + username;
-            final TL_phone.exportGroupCallInvite req = new TL_phone.exportGroupCallInvite();
+            final TLMethod_phone_exportGroupCallInvite req = new TLMethod_phone_exportGroupCallInvite();
             req.call = call.getInputGroupCall();
             accountInstance.getConnectionsManager().sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> onGroupCallInviteExported(response, chatLink)));
             return;
@@ -2015,12 +2015,12 @@ public static int opex_lambda$buttonColors$27(java.util.function.IntSupplier col
             openShareAlert(controller.linkPrefix + "/" + username, true);
             return;
         }
-        final TLRPC.ChatFull chatFull = controller.getChatFull(chat.id);
+        final TLGen_ChatFull chatFull = controller.getChatFull(chat.id);
         if (chatFull != null && chatFull.exported_invite != null && !TextUtils.isEmpty(chatFull.exported_invite.link)) {
             openShareAlert(chatFull.exported_invite.link, true);
             return;
         }
-        final TLRPC.TL_messages_exportChatInvite req = new TLRPC.TL_messages_exportChatInvite();
+        final TLMethod_messages_exportChatInvite req = new TLMethod_messages_exportChatInvite();
         req.peer = MessagesController.getInputPeer(chat);
         accountInstance.getConnectionsManager().sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> onChatInviteExported(response, chatFull)));
     }
@@ -2032,7 +2032,7 @@ public static int opex_lambda$buttonColors$27(java.util.function.IntSupplier col
         final String message = withMessage ? LocaleController.formatString(ChatObject.isChannelOrGiga(chat) ? R.string.VoipChannelInviteText : R.string.VoipGroupInviteText, url) : url;
         shareAlert = new ShareAlert(getContext(), null, null, message, null, false, url, null, false, true) {
             @Override
-            protected void onSend(LongSparseArray<TLRPC.Dialog> dids, int count, TLRPC.TL_forumTopic topic, boolean showToast) {
+            protected void onSend(LongSparseArray<TLGen_Dialog> dids, int count, TLRPC.TL_forumTopic topic, boolean showToast) {
                 if (!showToast) {
                     return;
                 }
@@ -2316,7 +2316,7 @@ public static int opex_lambda$buttonColors$27(java.util.function.IntSupplier col
     }
 
 
-        public /* synthetic */ void opex_lambda$getLink$23(TLRPC.ChatFull chatFull, TLObject tLObject, TLRPC.TL_error tL_error) {
+        public /* synthetic */ void opex_lambda$getLink$23(TLGen_ChatFull chatFull, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new wv4((Object) this, (Object) tLObject, (Object) chatFull, (byte) 27));
     }
 }

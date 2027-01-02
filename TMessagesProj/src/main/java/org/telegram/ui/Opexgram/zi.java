@@ -2,7 +2,7 @@ package org.telegram.ui.Opexgram;
 
 import android.view.View;
 import org.telegram.messenger.video.VideoAds;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ArticleViewer;
 import org.telegram.ui.Cells.SharedPhotoVideoCell;
 import org.telegram.ui.Components.Crop.CropRotationWheel;
@@ -106,7 +106,7 @@ public final /* synthetic */ class zi implements View.OnLongClickListener {
                 opex_lambda$initViews$25 = ((StoryRecorder) obj).opex_lambda$initViews$25(view);
                 return opex_lambda$initViews$25;
             default:
-                opex_lambda$show$8 = VideoAds.opex_lambda$show$8((TLRPC.TL_sponsoredMessage) obj, view);
+                opex_lambda$show$8 = VideoAds.opex_lambda$show$8((TLGen_SponsoredMessage) obj, view);
                 return opex_lambda$show$8;
         }
     }

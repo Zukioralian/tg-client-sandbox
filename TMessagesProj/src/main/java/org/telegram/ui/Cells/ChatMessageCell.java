@@ -158,6 +158,7 @@ import org.telegram.tgnet.tl.TL_keyboard;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.MessageDrawable;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.AvatarSpan;
@@ -388,11 +389,11 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
                 if (currentChat.signature_profiles && messageObject.getDialogId() != UserObject.REPLY_BOT) {
                     final long did = DialogObject.getPeerDialogId(messageObject.messageOwner.from_id);
                     if (did >= 0) {
-                        final TLRPC.User user = MessagesController.getInstance(messageObject.currentAccount).getUser(did);
+                        final TLGen_User user = MessagesController.getInstance(messageObject.currentAccount).getUser(did);
                         avatarDrawable.setInfo(currentAccount, user);
                         avatarImage.setForUserOrChat(user, avatarDrawable);
                     } else {
-                        final TLRPC.Chat chat = MessagesController.getInstance(messageObject.currentAccount).getChat(-did);
+                        final TLGen_Chat chat = MessagesController.getInstance(messageObject.currentAccount).getChat(-did);
                         avatarDrawable.setInfo(currentAccount, chat);
                         avatarImage.setForUserOrChat(chat, avatarDrawable);
                     }
@@ -599,14 +600,14 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
         default void didPressExtendedMediaPreview(ChatMessageCell cell, TL_keyboard.KeyboardInlineButton button) {
         }
 
-        default void didPressUserStatus(ChatMessageCell cell, TLRPC.User user, TLRPC.Document document, String giftSlug) {
+        default void didPressUserStatus(ChatMessageCell cell, TLGen_User user, TLRPC.Document document, String giftSlug) {
 
         }
 
-        default void didPressUserAvatar(ChatMessageCell cell, TLRPC.User user, float touchX, float touchY, boolean asForward) {
+        default void didPressUserAvatar(ChatMessageCell cell, TLGen_User user, float touchX, float touchY, boolean asForward) {
         }
 
-        default boolean didLongPressUserAvatar(ChatMessageCell cell, TLRPC.User user, float touchX, float touchY) {
+        default boolean didLongPressUserAvatar(ChatMessageCell cell, TLGen_User user, float touchX, float touchY) {
             return false;
         }
 
@@ -622,10 +623,10 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
         default void didPressBoostCounter(ChatMessageCell cell) {
         }
 
-        default void didPressChannelAvatar(ChatMessageCell cell, TLRPC.Chat chat, int postId, float touchX, float touchY, boolean asForward) {
+        default void didPressChannelAvatar(ChatMessageCell cell, TLGen_Chat chat, int postId, float touchX, float touchY, boolean asForward) {
         }
 
-        default boolean didLongPressChannelAvatar(ChatMessageCell cell, TLRPC.Chat chat, int postId, float touchX, float touchY) {
+        default boolean didLongPressChannelAvatar(ChatMessageCell cell, TLGen_Chat chat, int postId, float touchX, float touchY) {
             return false;
         }
 
@@ -680,7 +681,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
         default void needOpenWebView(MessageObject message, String url, String title, String description, String originalUrl, int w, int h) {
         }
 
-        default void didPressWebPage(ChatMessageCell cell, TLRPC.WebPage webpage, String url, boolean safe) {
+        default void didPressWebPage(ChatMessageCell cell, TLGen_WebPage webpage, String url, boolean safe) {
             Browser.openUrl(cell.getContext(), url);
         }
 
@@ -690,7 +691,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
         default void didPressPollMedia(ChatMessageCell cell, ImageReceiver imageReceiver, TLRPC.PollAnswer answer, TLRPC.MessageMedia media, float x, float y, int unshuffledIndex) {
         }
 
-        default void didPressGroupImage(ChatMessageCell cell, ImageReceiver imageReceiver, TLRPC.MessageExtendedMedia media, float x, float y) {
+        default void didPressGroupImage(ChatMessageCell cell, ImageReceiver imageReceiver, TLGen_MessageExtendedMedia media, float x, float y) {
         }
 
         default void didPressSideButton(ChatMessageCell cell) {
@@ -747,7 +748,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
         default void didPressVoteButtons(ChatMessageCell cell, ArrayList<TLRPC.PollAnswer> buttons, int showCount, int x, int y) {
         }
 
-        default boolean didPressToDoButton(ChatMessageCell cell, TLRPC.TodoItem task, boolean enable) {
+        default boolean didPressToDoButton(ChatMessageCell cell, TLGen_TodoItem task, boolean enable) {
             return false;
         }
 
@@ -755,7 +756,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
             return false;
         }
 
-        default boolean didLongPressToDoButton(ChatMessageCell cell, TLRPC.TodoItem task) {
+        default boolean didLongPressToDoButton(ChatMessageCell cell, TLGen_TodoItem task) {
             return false;
         }
 
@@ -992,7 +993,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
         Text author;
         public AnimatedEmojiSpan.EmojiGroupedSpans animatedEmoji;
         TLRPC.PollAnswer answer;
-        TLRPC.TodoItem task;
+        TLGen_TodoItem task;
         boolean translated;
         public int selectorDrawableColor;
         public Drawable selectorDrawable;
@@ -1411,8 +1412,8 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
     boolean voteRisingCircleLength;
     float voteCurrentProgressTime;
     int pressedVoteButton;
-    TLRPC.Poll lastPoll;
-    ArrayList<TLRPC.PollAnswerVoters> lastPollResults;
+    TLGen_Poll lastPoll;
+    ArrayList<TLGen_PollAnswerVoters> lastPollResults;
     int lastPollResultsVoters;
     TimerParticles timerParticles;
     private AnimatedFloat timerParticlesAlpha;
@@ -1440,7 +1441,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
     private boolean psaButtonVisible;
     private float psaButtonProgress;
 
-    private TLRPC.TL_messageReactions lastReactions;
+    private TLGen_MessageReactions_messageReactions lastReactions;
 
     private boolean autoPlayingMedia;
 
@@ -1734,8 +1735,8 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
     private int repliesTextWidth;
     private String currentRepliesString;
 
-    TLRPC.User currentUser;
-    TLRPC.Chat currentChat;
+    TLGen_User currentUser;
+    TLGen_Chat currentChat;
     private TLRPC.FileLocation currentPhoto;
     private String currentNameString;
     private Object currentNameStatus;
@@ -1744,9 +1745,9 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
     public AnimatedEmojiDrawable.SwapAnimatedEmojiDrawable currentNameStatusDrawable;
     public AnimatedEmojiDrawable.SwapAnimatedEmojiDrawable currentNameEmojiStatusDrawable;
 
-    TLRPC.User currentForwardUser;
-    private TLRPC.User currentViaBotUser;
-    TLRPC.Chat currentForwardChannel;
+    TLGen_User currentForwardUser;
+    private TLGen_User currentViaBotUser;
+    TLGen_Chat currentForwardChannel;
     String currentForwardName;
     private String currentForwardNameString;
     private boolean replyPanelIsForward;
@@ -2174,7 +2175,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
                         delegate.didPressUserAvatar(this, currentUser, getEventX(event), getEventY(event), false);
                     } else if (currentChat != null) {
                         int id;
-                        TLRPC.Chat chat = currentChat;
+                        TLGen_Chat chat = currentChat;
                         if (currentMessageObject.messageOwner.fwd_from != null) {
                             if (chat == null && (currentMessageObject.messageOwner.fwd_from.flags & 16) != 0) {
                                 id = currentMessageObject.messageOwner.fwd_from.saved_from_msg_id;
@@ -3409,7 +3410,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
                     }
                     if (currentMessageObject.type == MessageObject.TYPE_CONTACT) {
                         long uid = MessageObject.getMedia(currentMessageObject.messageOwner).user_id;
-                        TLRPC.User user = null;
+                        TLGen_User user = null;
                         if (uid != 0) {
                             user = MessagesController.getInstance(currentAccount).getUser(uid);
                         }
@@ -3907,11 +3908,11 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
     }
 
     private static boolean hasCompactHeaderAvatar(TLObject peer) {
-        if (peer instanceof TLRPC.User) {
-            final TLRPC.User user = (TLRPC.User) peer;
+        if (peer instanceof TLGen_User) {
+            final TLGen_User user = (TLGen_User) peer;
             return user.photo != null && user.photo.photo_small != null;
-        } else if (peer instanceof TLRPC.Chat) {
-            final TLRPC.Chat chat = (TLRPC.Chat) peer;
+        } else if (peer instanceof TLGen_Chat) {
+            final TLGen_Chat chat = (TLGen_Chat) peer;
             return chat.photo != null && chat.photo.photo_small != null;
         }
         return false;
@@ -3937,7 +3938,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
         if (!isCompactIn() || currentPosition != null && currentPosition.minY != 0) {
             return;
         }
-        final TLRPC.MessageFwdHeader fwd = messageObject.messageOwner.fwd_from;
+        final TLGen_MessageFwdHeader fwd = messageObject.messageOwner.fwd_from;
         final boolean hasForward = forwardedNameLayout[0] != null && messageObject.type != MessageObject.TYPE_STORY && fwd != null;
         final boolean hasReply = replyNameLayout != null;
         if (!hasForward && !hasReply) {
@@ -4000,8 +4001,8 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
             TLObject peer = null;
             if (showAuthor && authorId != 0) {
                 peer = getPeerObject(authorId);
-                if (peer instanceof TLRPC.User && !((TLRPC.User) peer).bot) {
-                    authorName = UserObject.getForcedFirstName((TLRPC.User) peer);
+                if (peer instanceof TLGen_User && !((TLGen_User) peer).bot) {
+                    authorName = UserObject.getForcedFirstName((TLGen_User) peer);
                 } else {
                     authorName = getNameFromDialogId(authorId);
                 }
@@ -4690,7 +4691,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
                                 }
                             } else if (currentChat != null) {
                                 int id;
-                                TLRPC.Chat chat = currentChat;
+                                TLGen_Chat chat = currentChat;
                                 if (currentMessageObject.messageOwner.fwd_from != null) {
                                     if ((currentMessageObject.messageOwner.fwd_from.flags & 16) != 0) {
                                         id = currentMessageObject.messageOwner.fwd_from.saved_from_msg_id;
@@ -5516,7 +5517,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
             }
         } else if (currentMessageObject.type == MessageObject.TYPE_CONTACT) {
             long uid = MessageObject.getMedia(currentMessageObject.messageOwner).user_id;
-            TLRPC.User user = null;
+            TLGen_User user = null;
             if (uid != 0) {
                 user = MessagesController.getInstance(currentAccount).getUser(uid);
             }
@@ -5566,7 +5567,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
             }
         } else if (documentAttachType == DOCUMENT_ATTACH_TYPE_GIF) {
             if (buttonState == -1) {
-                TLRPC.WebPage webPage = MessageObject.getMedia(currentMessageObject.messageOwner).webpage;
+                TLGen_WebPage webPage = MessageObject.getMedia(currentMessageObject.messageOwner).webpage;
                 if (webPage != null) {
                     if (webPage.embed_url != null && webPage.embed_url.length() != 0) {
                         delegate.needOpenWebView(currentMessageObject, webPage.embed_url, webPage.site_name, webPage.description, webPage.url, webPage.embed_width, webPage.embed_height);
@@ -5678,7 +5679,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
         return currentMessageObject.getRepliesCount();
     }
 
-    private ArrayList<TLRPC.Peer> getRecentRepliers() {
+    private ArrayList<TLGen_Peer> getRecentRepliers() {
         if (currentMessagesGroup != null && !currentMessagesGroup.messages.isEmpty()) {
             MessageObject messageObject = currentMessagesGroup.messages.get(0);
             if (messageObject.messageOwner.replies != null) {
@@ -5708,7 +5709,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
     }
 
     private boolean isUserDataChanged() {
-        if (currentMessageObject != null && (!hasLinkPreview && !currentMessageObject.linksHidden && MessageObject.getMedia(currentMessageObject.messageOwner) != null && MessageObject.getMedia(currentMessageObject.messageOwner).webpage instanceof TLRPC.TL_webPage)) {
+        if (currentMessageObject != null && (!hasLinkPreview && !currentMessageObject.linksHidden && MessageObject.getMedia(currentMessageObject.messageOwner) != null && MessageObject.getMedia(currentMessageObject.messageOwner).webpage instanceof TLGen_WebPage_webPage)) {
             return true;
         }
         if (currentMessageObject == null || currentUser == null && currentChat == null) {
@@ -5832,11 +5833,11 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
         this.overridenAudioVisualizer = audioVisualizerDrawable;
     }
 
-    public TLRPC.User getCurrentUser() {
+    public TLGen_User getCurrentUser() {
         return currentUser;
     }
 
-    public TLRPC.Chat getCurrentChat() {
+    public TLGen_Chat getCurrentChat() {
         return currentChat;
     }
 
@@ -6305,8 +6306,8 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
             setCurrentDiceValue(isUpdating);
         }
         if (!messageChanged && messageObject.isPoll()) {
-            ArrayList<TLRPC.PollAnswerVoters> newResults = null;
-            TLRPC.Poll newPoll = null;
+            ArrayList<TLGen_PollAnswerVoters> newResults = null;
+            TLGen_Poll newPoll = null;
             int newVoters = 0;
             if (MessageObject.getMedia(messageObject.messageOwner) instanceof TLRPC.TL_messageMediaPoll) {
                 TLRPC.TL_messageMediaPoll mediaPoll = (TLRPC.TL_messageMediaPoll) MessageObject.getMedia(messageObject.messageOwner);
@@ -6341,11 +6342,11 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
             if (!messageIdChanged && newPoll != null && lastPoll != null && lastPoll.quiz && newPoll.quiz && currentMessageObject != null && !pollVoted && messageObject != null && messageObject.isVoted()) {
                 TLRPC.TL_messageMediaPoll mediaPoll = (TLRPC.TL_messageMediaPoll) MessageObject.getMedia(messageObject.messageOwner);
                 if (mediaPoll.results != null && !mediaPoll.results.results.isEmpty()) {
-                    TLRPC.PollAnswerVoters chosenAnswer = null;
+                    TLGen_PollAnswerVoters chosenAnswer = null;
                     int a;
                     final int count = mediaPoll.results.results.size();
                     for (a = 0; a < count; a++) {
-                        TLRPC.PollAnswerVoters answer = mediaPoll.results.results.get(a);
+                        TLGen_PollAnswerVoters answer = mediaPoll.results.results.get(a);
                         if (answer.chosen) {
                             chosenAnswer = answer;
                             break;
@@ -6808,7 +6809,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
                         } else {
                             comment = commentCount == 0 ? getString("LeaveAComment", R.string.LeaveAComment) : LocaleController.getPluralString("CommentsNoNumber", commentCount);
                         }
-                        ArrayList<TLRPC.Peer> recentRepliers = getRecentRepliers();
+                        ArrayList<TLGen_Peer> recentRepliers = getRecentRepliers();
                         if (commentCount != 0 && recentRepliers != null && !recentRepliers.isEmpty()) {
                             createCommentUI();
                             int size = recentRepliers.size();
@@ -6816,8 +6817,8 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
                                 if (a < size) {
                                     commentAvatarImages[a].setImageCoords(0, 0, dp(24), dp(24));
                                     long id = MessageObject.getPeerId(recentRepliers.get(a));
-                                    TLRPC.User user;
-                                    TLRPC.Chat chat;
+                                    TLGen_User user;
+                                    TLGen_Chat chat;
                                     if (DialogObject.isUserDialog(id)) {
                                         user = MessagesController.getInstance(currentAccount).getUser(id);
                                         chat = null;
@@ -6960,7 +6961,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
                 }
                 timeMore += getExtraTimeX();
 
-                hasGamePreview = MessageObject.getMedia(messageObject.messageOwner) instanceof TLRPC.TL_messageMediaGame && MessageObject.getMedia(messageObject.messageOwner).game instanceof TLRPC.TL_game;
+                hasGamePreview = MessageObject.getMedia(messageObject.messageOwner) instanceof TLRPC.TL_messageMediaGame && MessageObject.getMedia(messageObject.messageOwner).game instanceof TLGen_Game;
                 hasInvoicePrice = hasInvoicePreview = MessageObject.getMedia(messageObject.messageOwner) instanceof TLRPC.TL_messageMediaInvoice;
                 if (hasInvoicePrice) {
                     TLRPC.TL_messageMediaInvoice invoice = (TLRPC.TL_messageMediaInvoice) MessageObject.getMedia(messageObject.messageOwner);
@@ -6968,8 +6969,8 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
                         hasInvoicePrice = false;
                     }
                 }
-                hasLinkPreview = !messageObject.isRestrictedMessage && !messageObject.linksHidden && MessageObject.getMedia(messageObject.messageOwner) instanceof TLRPC.TL_messageMediaWebPage && MessageObject.getMedia(messageObject.messageOwner).webpage instanceof TLRPC.TL_webPage;
-                TLRPC.WebPage webpage = hasLinkPreview ? MessageObject.getMedia(messageObject.messageOwner).webpage : null;
+                hasLinkPreview = !messageObject.isRestrictedMessage && !messageObject.linksHidden && MessageObject.getMedia(messageObject.messageOwner) instanceof TLRPC.TL_messageMediaWebPage && MessageObject.getMedia(messageObject.messageOwner).webpage instanceof TLGen_WebPage_webPage;
+                TLGen_WebPage webpage = hasLinkPreview ? MessageObject.getMedia(messageObject.messageOwner).webpage : null;
                 if (messageObject.isStoryMention()) {
                     hasLinkPreview = true;
                     webpage = messageObject.getStoryMentionWebpage();
@@ -6982,7 +6983,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
                 String webpageType = webpage != null ? webpage.type : null;
                 TLRPC.Document androidThemeDocument = null;
                 TL_stories.StoryItem storyItem = null;
-                TLRPC.ThemeSettings androidThemeSettings = null;
+                TLGen_ThemeSettings androidThemeSettings = null;
                 ArrayList<TLRPC.Document> stickers = null;
                 long emoji_id = 0;
                 TLRPC.TL_webPageAttributeStarGiftAuction starGiftAuction = null;
@@ -7229,7 +7230,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
                     }
                 } else if (siteName != null) {
                     siteName = siteName.toLowerCase();
-                    if ((siteName.equals("instagram") || siteName.equals("twitter") || "telegram_album".equals(webpageType) || "telegram_story_album".equals(webpageType)) && webpage.cached_page instanceof TL_iv.TL_page &&
+                    if ((siteName.equals("instagram") || siteName.equals("twitter") || "telegram_album".equals(webpageType) || "telegram_story_album".equals(webpageType)) && webpage.cached_page instanceof TLGen_Page_page &&
                             (webpage.photo instanceof TLRPC.TL_photo || MessageObject.isVideoDocument(webpage.document))) {
                         drawInstantView = false;
                         slideshow = true;
@@ -7423,7 +7424,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
                         smallImage = false;
                     } else if (drawInstantViewType == 17) {
                         site_name = null;
-                        TLRPC.User user = storyItem == null ? null : MessagesController.getInstance(currentAccount).getUser(storyItem.dialogId);
+                        TLGen_User user = storyItem == null ? null : MessagesController.getInstance(currentAccount).getUser(storyItem.dialogId);
                         if (storyItem instanceof TL_stories.TL_storyItemDeleted) {
                             site_name_additionalWidth += dp(14);
                             site_name = StoriesUtilities.createExpiredStoryString();
@@ -7444,7 +7445,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
                         isSmallImage = false;
                         linkPreviewAbove = currentMessageObject.messageOwner != null && currentMessageObject.messageOwner.invert_media;
                     } else if (hasLinkPreview) {
-                        TLRPC.TL_webPage webPage = (TLRPC.TL_webPage) webpage;
+                        TLGen_WebPage_webPage webPage = (TLGen_WebPage_webPage) webpage;
                         site_name = webPage.site_name;
                         title = drawInstantViewType != 6 && drawInstantViewType != 7 ? webPage.title : null;
                         if (instantViewTypeIsGiftAuction != null) {
@@ -7501,7 +7502,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
                         photo = null;
                         author = null;
                         document = null;
-                        if (invoice.webPhoto instanceof TLRPC.TL_webDocument) {
+                        if (invoice.webPhoto instanceof TLGen_WebDocument_webDocument) {
                             webDocument = WebFile.createWithWebDocument(invoice.webPhoto);
                         } else {
                             webDocument = null;
@@ -7512,7 +7513,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
                         linkPreviewAbove = false;
                         smallImage = false;
                     } else {
-                        TLRPC.TL_game game = MessageObject.getMedia(messageObject.messageOwner).game;
+                        TLGen_Game game = MessageObject.getMedia(messageObject.messageOwner).game;
                         site_name = game.title;
                         title = null;
                         webDocument = null;
@@ -8008,12 +8009,12 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
                         }
                     } else if (peerPhoto != null) {
                         checkOnlyButtonPressed = false;
-                        if (peerPhoto instanceof TLRPC.User) {
-                            TLRPC.UserProfilePhoto userProfilePhoto = ((TLRPC.User) peerPhoto).photo;
+                        if (peerPhoto instanceof TLGen_User) {
+                            TLRPC.UserProfilePhoto userProfilePhoto = ((TLGen_User) peerPhoto).photo;
                             photoParentObject = userProfilePhoto;
                             currentPhotoObjectThumbStripped = userProfilePhoto.strippedBitmap;
-                        } else if (peerPhoto instanceof TLRPC.Chat) {
-                            TLRPC.ChatPhoto chatPhoto = ((TLRPC.Chat) peerPhoto).photo;
+                        } else if (peerPhoto instanceof TLGen_Chat) {
+                            TLRPC.ChatPhoto chatPhoto = ((TLGen_Chat) peerPhoto).photo;
                             photoParentObject = chatPhoto;
                             currentPhotoObjectThumbStripped = chatPhoto.strippedBitmap;
                         }
@@ -8325,7 +8326,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
                                 try {
                                     long bot_id = messageObject.messageOwner.via_bot_id != 0 ? messageObject.messageOwner.via_bot_id : messageObject.messageOwner.from_id.user_id;
                                     if (bot_id != 0) {
-                                        TLRPC.User botUser = MessagesController.getInstance(currentAccount).getUser(bot_id);
+                                        TLGen_User botUser = MessagesController.getInstance(currentAccount).getUser(bot_id);
                                         if (botUser != null && botUser.username != null && botUser.username.equals("donate")) {
                                             showGameOverlay = false;
                                         }
@@ -8419,7 +8420,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
                 availableTimeWidth = backgroundWidth - dp(31);
 
                 long uid = MessageObject.getMedia(messageObject.messageOwner).user_id;
-                TLRPC.User user = null;
+                TLGen_User user = null;
                 if (uid != 0) {
                     user = MessagesController.getInstance(currentAccount).getUser(uid);
                 }
@@ -8793,7 +8794,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
                     }
                 } else if (messageObject.type == MessageObject.TYPE_GEO) {
                     ensureLocation();
-                    TLRPC.GeoPoint point = MessageObject.getMedia(messageObject.messageOwner).geo;
+                    TLGen_GeoPoint point = MessageObject.getMedia(messageObject.messageOwner).geo;
                     double lat = point.lat;
                     double lon = point._long;
 
@@ -9236,7 +9237,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
                         int imageW = 0;
                         int imageH = 0;
                         if (messageObject.hasExtendedMediaPreview()) {
-                            TLRPC.TL_messageExtendedMediaPreview preview = (TLRPC.TL_messageExtendedMediaPreview) messageObject.messageOwner.media.extended_media.get(0);
+                            TLGen_MessageExtendedMedia_messageExtendedMediaPreview preview = (TLGen_MessageExtendedMedia_messageExtendedMediaPreview) messageObject.messageOwner.media.extended_media.get(0);
                             if (preview.w != 0 && preview.h != 0) {
                                 imageW = preview.w;
                                 imageH = preview.h;
@@ -10106,7 +10107,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
                 int linkPreviewMaxWidth = backgroundWidth - dp(41);
                 hasOldCaptionPreview = true;
                 linkPreviewHeight = 0;
-                TLRPC.WebPage webPage = MessageObject.getMedia(currentMessageObject.messageOwner).webpage;
+                TLGen_WebPage webPage = MessageObject.getMedia(currentMessageObject.messageOwner).webpage;
                 try {
                     int width = siteNameWidth = (int) Math.ceil(Theme.chat_replyNamePaint.measureText(webPage.site_name) + 1);
                     siteNameLayout = new StaticLayout(webPage.site_name, Theme.chat_replyNamePaint, Math.min(width, linkPreviewMaxWidth), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
@@ -11336,7 +11337,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
             documentAttach = messageObject.sponsoredMedia.document;
         } else if (messageObject.type == MessageObject.TYPE_TEXT) {
             TLRPC.MessageMedia media = MessageObject.getMedia(messageObject.messageOwner);
-            TLRPC.WebPage webpage = media == null ? null : media.webpage;
+            TLGen_WebPage webpage = media == null ? null : media.webpage;
             documentAttach = webpage == null ? null : webpage.document;
         } else {
             documentAttach = messageObject.getDocument();
@@ -12128,7 +12129,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
             } else if (drawInstantViewType == 7) {
                 str = getString(R.string.OpenTheme);
             } else if (drawInstantViewType == 9 || drawInstantViewType == 11) {
-                TLRPC.TL_webPage webPage = (TLRPC.TL_webPage) MessageObject.getMedia(currentMessageObject.messageOwner).webpage;
+                TLGen_WebPage_webPage webPage = (TLGen_WebPage_webPage) MessageObject.getMedia(currentMessageObject.messageOwner).webpage;
                 if (webPage != null && webPage.url.contains("voicechat=")) {
                     str = getString(R.string.VoipGroupJoinAsSpeaker);
                 } else {
@@ -12421,7 +12422,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
             if (currentMessageObject.type == MessageObject.TYPE_EXTENDED_MEDIA_PREVIEW && currentUnlockString != null) {
                 unlockLayout = new StaticLayout(currentUnlockString, Theme.chat_unlockExtendedMediaTextPaint, unlockTextWidth, Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
 
-                TLRPC.TL_messageExtendedMediaPreview preview = (TLRPC.TL_messageExtendedMediaPreview) currentMessageObject.messageOwner.media.extended_media.get(0);
+                TLGen_MessageExtendedMedia_messageExtendedMediaPreview preview = (TLGen_MessageExtendedMedia_messageExtendedMediaPreview) currentMessageObject.messageOwner.media.extended_media.get(0);
                 if (preview.video_duration != 0) {
                     String str = AndroidUtilities.formatDuration(preview.video_duration, false);
                     durationWidth = (int) Math.ceil(Theme.chat_durationPaint.measureText(str));
@@ -15682,7 +15683,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
         if (messageObject.scheduled) {
             signString = null;
         } else if (primaryMessageObject.messageOwner.via_business_bot_id != 0) {
-            TLRPC.User botUser = MessagesController.getInstance(messageObject.currentAccount).getUser(primaryMessageObject.messageOwner.via_business_bot_id);
+            TLGen_User botUser = MessagesController.getInstance(messageObject.currentAccount).getUser(primaryMessageObject.messageOwner.via_business_bot_id);
             if (botUser == null) {
                 signString = null;
             } else {
@@ -15703,7 +15704,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
                 signString = LocaleController.formatImportedDate(messageObject.messageOwner.fwd_from.date) + " " + getString("ImportedMessage", R.string.ImportedMessage);
             }
         } else if (!messageObject.isOutOwner() && fromId > 0 && messageObject.messageOwner.post) {
-            TLRPC.User signUser = MessagesController.getInstance(currentAccount).getUser(fromId);
+            TLGen_User signUser = MessagesController.getInstance(currentAccount).getUser(fromId);
             if (signUser != null) {
                 signString = ContactsController.formatName(signUser.first_name, signUser.last_name).replace('\n', ' ');
             } else {
@@ -15713,13 +15714,13 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
             signString = null;
         }
         if (messageObject.getDialogId() < 0) {
-            TLRPC.Chat chat = MessagesController.getInstance(currentAccount).getChat(-messageObject.getDialogId());
+            TLGen_Chat chat = MessagesController.getInstance(currentAccount).getChat(-messageObject.getDialogId());
             if (chat != null && chat.signature_profiles && (messageObject.messageOwner.flags & 256) != 0) {
                 signString = null;
             }
         }
         String timeString;
-        TLRPC.User author = null;
+        TLGen_User author = null;
         if (currentMessageObject.isFromUser()) {
             author = MessagesController.getInstance(currentAccount).getUser(fromId);
         }
@@ -15824,7 +15825,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
             reactionsLayoutInBubble.measure(Integer.MAX_VALUE, Gravity.LEFT);
             timeWidth += reactionsLayoutInBubble.width;
         }
-        TLRPC.TL_availableEffect effect = getEffect();
+        TLGen_AvailableEffect effect = getEffect();
         if (effectId != (effect != null ? effect.id : 0)) {
             if (effectDrawable == null) {
                 effectDrawable = new AnimatedEmojiDrawable.SwapAnimatedEmojiDrawable(this, !(delegate != null && delegate.canDrawOutboundsContent()), dp(14), AnimatedEmojiDrawable.CACHE_TYPE_MESSAGE_EFFECT_MINI);
@@ -15936,9 +15937,9 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
             return;
         }
         MessagesController messagesController = MessagesController.getInstance(currentAccount);
-        TLRPC.MessageFwdHeader fwd_from = currentMessageObject.messageOwner.fwd_from;
+        TLGen_MessageFwdHeader fwd_from = currentMessageObject.messageOwner.fwd_from;
         long currentUserId = UserConfig.getInstance(currentAccount).getClientUserId();
-        if (fwd_from != null && fwd_from.from_id instanceof TLRPC.TL_peerChannel && (currentMessageObject.getDialogId() == currentUserId || currentMessageObject.getDialogId() == UserObject.REPLY_BOT)) {
+        if (fwd_from != null && fwd_from.from_id instanceof TLGen_Peer_peerChannel && (currentMessageObject.getDialogId() == currentUserId || currentMessageObject.getDialogId() == UserObject.REPLY_BOT)) {
             currentChat = MessagesController.getInstance(currentAccount).getChat(fwd_from.from_id.channel_id);
         } else if (fwd_from != null && currentMessageObject.getDialogId() == UserObject.VERIFY) {
             long did = DialogObject.getPeerDialogId(fwd_from.from_id);
@@ -15949,31 +15950,31 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
             }
         } else if (fwd_from != null && fwd_from.saved_from_peer != null) {
             if (fwd_from.saved_from_peer.user_id != 0) {
-                if (!isSavedChat && fwd_from.from_id instanceof TLRPC.TL_peerUser) {
+                if (!isSavedChat && fwd_from.from_id instanceof TLGen_Peer_peerUser) {
                     currentUser = messagesController.getUser(fwd_from.from_id.user_id);
                 } else {
                     currentUser = messagesController.getUser(fwd_from.saved_from_peer.user_id);
                 }
             } else if (fwd_from.saved_from_peer.channel_id != 0) {
-                if (currentMessageObject.isSavedFromMegagroup() && fwd_from.from_id instanceof TLRPC.TL_peerUser) {
+                if (currentMessageObject.isSavedFromMegagroup() && fwd_from.from_id instanceof TLGen_Peer_peerUser) {
                     currentUser = messagesController.getUser(fwd_from.from_id.user_id);
                 } else {
                     currentChat = messagesController.getChat(fwd_from.saved_from_peer.channel_id);
                 }
             } else if (fwd_from.saved_from_peer.chat_id != 0) {
-                if (fwd_from.from_id instanceof TLRPC.TL_peerUser) {
+                if (fwd_from.from_id instanceof TLGen_Peer_peerUser) {
                     currentUser = messagesController.getUser(fwd_from.from_id.user_id);
                 } else {
                     currentChat = messagesController.getChat(fwd_from.saved_from_peer.chat_id);
                 }
             }
-        } else if (fwd_from != null && fwd_from.from_id instanceof TLRPC.TL_peerUser && (fwd_from.imported || currentMessageObject.getDialogId() == currentUserId)) {
+        } else if (fwd_from != null && fwd_from.from_id instanceof TLGen_Peer_peerUser && (fwd_from.imported || currentMessageObject.getDialogId() == currentUserId)) {
             currentUser = messagesController.getUser(fwd_from.from_id.user_id);
         } else if (fwd_from != null && !TextUtils.isEmpty(fwd_from.saved_from_name) && (fwd_from.imported || currentMessageObject.getDialogId() == currentUserId)) {
-            currentUser = new TLRPC.TL_user();
+            currentUser = new TLGen_User_user();
             currentUser.first_name = fwd_from.saved_from_name;
         } else if (fwd_from != null && !TextUtils.isEmpty(fwd_from.from_name) && (fwd_from.imported || currentMessageObject.getDialogId() == currentUserId)) {
-            currentUser = new TLRPC.TL_user();
+            currentUser = new TLGen_User_user();
             currentUser.first_name = fwd_from.from_name;
         } /*else if (currentMessageObject.isWelcomeAnchored()) {
             final long did = currentMessageObject.getDialogId();
@@ -15985,11 +15986,11 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
         } */else {
             long did = currentMessageObject.getDialogId();
             long fromId = currentMessageObject.getFromChatId();
-            TLRPC.Chat fromChat = null;
+            TLGen_Chat fromChat = null;
             if (DialogObject.isChatDialog(fromId)) {
                 fromChat = messagesController.getChat(-fromId);
             }
-            TLRPC.Chat chat = null;
+            TLGen_Chat chat = null;
             if (DialogObject.isChatDialog(did)) {
                 chat = messagesController.getChat(-did);
             }
@@ -16066,7 +16067,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
         String viaUsername = null;
         CharSequence viaString = null;
         if (messageObject.isWelcomeMessage() && !messageObject.isWelcomeAnchored() && delegate != null && delegate.getChatMode() == ChatActivity.MODE_DEFAULT && messageObject.messageOwner.from_id != null && messageObject.messageOwner.from_id.user_id != 0) {
-            final TLRPC.User botUser = MessagesController.getInstance(currentAccount).getUser(messageObject.messageOwner.from_id.user_id);
+            final TLGen_User botUser = MessagesController.getInstance(currentAccount).getUser(messageObject.messageOwner.from_id.user_id);
             final String botUsername = UserObject.getPublicUsername(botUser);
             if (botUser != null && !TextUtils.isEmpty(botUsername)) {
                 viaUsername = "@" + botUsername;
@@ -16075,7 +16076,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
                 currentViaBotUser = botUser;
             }
         } else if (messageObject.messageOwner.via_bot_id != 0) {
-            final TLRPC.User botUser = MessagesController.getInstance(currentAccount).getUser(messageObject.messageOwner.via_bot_id);
+            final TLGen_User botUser = MessagesController.getInstance(currentAccount).getUser(messageObject.messageOwner.via_bot_id);
             final String botUsername = UserObject.getPublicUsername(botUser);
             if (botUser != null && !TextUtils.isEmpty(botUsername)) {
                 viaUsername = "@" + botUsername;
@@ -16333,11 +16334,11 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
         replyPanelIsForward = false;
         forwardedNameWidth = 0;
         if (messageObject.isForwarded()) {
-            if (messageObject.messageOwner.fwd_from.from_id instanceof TLRPC.TL_peerChannel) {
+            if (messageObject.messageOwner.fwd_from.from_id instanceof TLGen_Peer_peerChannel) {
                 currentForwardChannel = MessagesController.getInstance(currentAccount).getChat(messageObject.messageOwner.fwd_from.from_id.channel_id);
-            } else if (messageObject.messageOwner.fwd_from.from_id instanceof TLRPC.TL_peerChat) {
+            } else if (messageObject.messageOwner.fwd_from.from_id instanceof TLGen_Peer_peerChat) {
                 currentForwardChannel = MessagesController.getInstance(currentAccount).getChat(messageObject.messageOwner.fwd_from.from_id.chat_id);
-            } else if (messageObject.messageOwner.fwd_from.from_id instanceof TLRPC.TL_peerUser) {
+            } else if (messageObject.messageOwner.fwd_from.from_id instanceof TLGen_Peer_peerUser) {
                 currentForwardUser = MessagesController.getInstance(currentAccount).getUser(messageObject.messageOwner.fwd_from.from_id.user_id);
             }
         }
@@ -16627,12 +16628,12 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
                     } else if (messageObject.hideSendersName) {
                         if (messageObject.sendAsPeer != null) {
                             if (messageObject.sendAsPeer.channel_id != 0) {
-                                TLRPC.Chat chat = MessagesController.getInstance(currentAccount).getChat(messageObject.sendAsPeer.channel_id);
+                                TLGen_Chat chat = MessagesController.getInstance(currentAccount).getChat(messageObject.sendAsPeer.channel_id);
                                 if (chat != null) {
                                     name = AndroidUtilities.removeDiacritics(chat.title);
                                 }
                             } else {
-                                TLRPC.User user = MessagesController.getInstance(currentAccount).getUser(messageObject.sendAsPeer.user_id);
+                                TLGen_User user = MessagesController.getInstance(currentAccount).getUser(messageObject.sendAsPeer.user_id);
                                 name = AndroidUtilities.removeDiacritics(UserObject.getUserName(user));
                             }
                         } else {
@@ -16650,17 +16651,17 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
                         if (name == null) {
                             long fromId = messageObject.replyMessageObject.getFromChatId();
                             if (fromId > 0) {
-                                TLRPC.User user = MessagesController.getInstance(currentAccount).getUser(fromId);
+                                TLGen_User user = MessagesController.getInstance(currentAccount).getUser(fromId);
                                 if (user != null) {
                                     name = AndroidUtilities.removeDiacritics(UserObject.getUserName(user));
                                 }
                             } else if (fromId < 0) {
-                                TLRPC.Chat chat = MessagesController.getInstance(currentAccount).getChat(-fromId);
+                                TLGen_Chat chat = MessagesController.getInstance(currentAccount).getChat(-fromId);
                                 if (chat != null) {
                                     name = AndroidUtilities.removeDiacritics(chat.title);
                                 }
                             } else if (messageObject.replyMessageObject.messageOwner != null && messageObject.replyMessageObject.messageOwner.peer_id != null) {
-                                TLRPC.Chat chat = MessagesController.getInstance(currentAccount).getChat(messageObject.replyMessageObject.messageOwner.peer_id.channel_id);
+                                TLGen_Chat chat = MessagesController.getInstance(currentAccount).getChat(messageObject.replyMessageObject.messageOwner.peer_id.channel_id);
                                 if (chat != null) {
                                     name = AndroidUtilities.removeDiacritics(chat.title);
                                 }
@@ -16673,7 +16674,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
                         name = getString("Loading", R.string.Loading);
                     }
                     if (messageObject.messageOwner.reply_to != null && (messageObject.messageOwner.reply_to.flags & 2048) != 0 && messageObject.replyMessageObject != null && MessageObject.getMedia(messageObject.replyMessageObject) instanceof TLRPC.TL_messageMediaToDo) {
-                        TLRPC.TodoItem task = MessageObject.findTodoItem(messageObject.replyMessageObject, messageObject.messageOwner.reply_to.todo_item_id);
+                        TLGen_TodoItem task = MessageObject.findTodoItem(messageObject.replyMessageObject, messageObject.messageOwner.reply_to.todo_item_id);
                         if (task != null) {
                             isReplyTaskOrPollOption = true;
                             stringFinalText = MessageObject.formatTextWithEntities(task.title, messageObject.isOutOwner(), textPaint);
@@ -16783,11 +16784,11 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
                     needReplyImage = false;
                     replyPanelIsForward = true;
                     if (messageObject.messageOwner.fwd_from != null) {
-                        if (messageObject.messageOwner.fwd_from.from_id instanceof TLRPC.TL_peerChannel) {
+                        if (messageObject.messageOwner.fwd_from.from_id instanceof TLGen_Peer_peerChannel) {
                             currentForwardChannel = MessagesController.getInstance(currentAccount).getChat(messageObject.messageOwner.fwd_from.from_id.channel_id);
-                        } else if (messageObject.messageOwner.fwd_from.from_id instanceof TLRPC.TL_peerChat) {
+                        } else if (messageObject.messageOwner.fwd_from.from_id instanceof TLGen_Peer_peerChat) {
                             currentForwardChannel = MessagesController.getInstance(currentAccount).getChat(messageObject.messageOwner.fwd_from.from_id.chat_id);
-                        } else if (messageObject.messageOwner.fwd_from.from_id instanceof TLRPC.TL_peerUser) {
+                        } else if (messageObject.messageOwner.fwd_from.from_id instanceof TLGen_Peer_peerUser) {
                             currentForwardUser = MessagesController.getInstance(currentAccount).getUser(messageObject.messageOwner.fwd_from.from_id.user_id);
                         }
                         if (messageObject.messageOwner.fwd_from.from_name != null) {
@@ -16953,7 +16954,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
                 }
             }
         } else if ((!isThreadChat || messageObject.isQuickReply() || isMonoForum) && messageObject.getReplyMsgId() != 0 && !messageObject.isGiveawayResults() && !messageObject.isRepostPreview) {
-            if (!(messageObject.replyMessageObject != null && (messageObject.replyMessageObject.messageOwner instanceof TLRPC.TL_messageEmpty ||  messageObject.replyMessageObject.messageOwner != null && messageObject.replyMessageObject.messageOwner.action instanceof TLRPC.TL_messageActionTopicCreate)) && (delegate == null || delegate.doNotShowLoadingReply(messageObject))) {
+            if (!(messageObject.replyMessageObject != null && (messageObject.replyMessageObject.messageOwner instanceof TLRPC.TL_messageEmpty ||  messageObject.replyMessageObject.messageOwner != null && messageObject.replyMessageObject.messageOwner.action instanceof TLGen_MessageAction_messageActionTopicCreate)) && (delegate == null || delegate.doNotShowLoadingReply(messageObject))) {
                 if (isSideMenued && !drawBackground || !messageObject.isAnyKindOfSticker() && messageObject.type != MessageObject.TYPE_ROUND_VIDEO) {
                     // As tall as the loaded reply's header: the message doesn't move when the reply arrives.
                     namesOffset += dp(20) + (Theme.chat_replyTextPaint.getTextSize() + Theme.chat_replyNamePaint.getTextSize());
@@ -17130,12 +17131,12 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
     private String getNameFromDialogId(long fromId) {
         String name = null;
         if (fromId > 0) {
-            TLRPC.User user = MessagesController.getInstance(currentAccount).getUser(fromId);
+            TLGen_User user = MessagesController.getInstance(currentAccount).getUser(fromId);
             if (user != null) {
                 name = UserObject.getUserName(user);
             }
         } else if (fromId < 0) {
-            TLRPC.Chat chat = MessagesController.getInstance(currentAccount).getChat(-fromId);
+            TLGen_Chat chat = MessagesController.getInstance(currentAccount).getChat(-fromId);
             if (chat != null) {
                 name = chat.title;
             }
@@ -17181,10 +17182,10 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
             if (currentMessageObject != null && (currentMessageObject.getDialogId() != UserObject.REPLY_BOT) && currentChat.signature_profiles) {
                 long did = DialogObject.getPeerDialogId(currentMessageObject.messageOwner.from_id);
                 if (did >= 0) {
-                    TLRPC.User user = MessagesController.getInstance(currentAccount).getUser(did);
+                    TLGen_User user = MessagesController.getInstance(currentAccount).getUser(did);
                     if (user != null) return UserObject.getUserName(user);
                 } else {
-                    TLRPC.Chat chat = MessagesController.getInstance(currentAccount).getChat(-did);
+                    TLGen_Chat chat = MessagesController.getInstance(currentAccount).getChat(-did);
                     if (chat != null) return chat.title;
                 }
             }
@@ -17210,13 +17211,13 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
             if (currentMessageObject != null && (currentMessageObject.getDialogId() != UserObject.REPLY_BOT) && currentChat.signature_profiles) {
                 long did = DialogObject.getPeerDialogId(currentMessageObject.messageOwner.from_id);
                 if (did >= 0) {
-                    TLRPC.User user = MessagesController.getInstance(currentAccount).getUser(did);
+                    TLGen_User user = MessagesController.getInstance(currentAccount).getUser(did);
                     if (user != null && user.emoji_status instanceof TLRPC.TL_emojiStatusCollectible) {
                         nameStatusSlug = ((TLRPC.TL_emojiStatusCollectible) user.emoji_status).slug;
                     }
                     return UserObject.getEmojiStatusDocumentId(user);
                 } else {
-                    TLRPC.Chat chat = MessagesController.getInstance(currentAccount).getChat(-did);
+                    TLGen_Chat chat = MessagesController.getInstance(currentAccount).getChat(-did);
                     if (chat != null) {
                         if (chat.emoji_status instanceof TLRPC.TL_emojiStatusCollectible) {
                             nameStatusSlug = ((TLRPC.TL_emojiStatusCollectible) chat.emoji_status).slug;
@@ -17236,10 +17237,10 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
             if (currentMessageObject != null && (currentMessageObject.getDialogId() != UserObject.REPLY_BOT) && currentChat.signature_profiles) {
                 long did = DialogObject.getPeerDialogId(currentMessageObject.messageOwner.from_id);
                 if (did >= 0) {
-                    TLRPC.User user = MessagesController.getInstance(currentAccount).getUser(did);
+                    TLGen_User user = MessagesController.getInstance(currentAccount).getUser(did);
                     if (user != null) return DialogObject.getBotVerificationIcon(user);
                 } else {
-                    TLRPC.Chat chat = MessagesController.getInstance(currentAccount).getChat(-did);
+                    TLGen_Chat chat = MessagesController.getInstance(currentAccount).getChat(-did);
                     if (chat != null) return DialogObject.getBotVerificationIcon(chat);
                 }
             }
@@ -20000,12 +20001,12 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
                     }
                     int colorId = 5;
                     if (dialogId < 0) {
-                        TLRPC.Chat chat = MessagesController.getInstance(currentAccount).getChat(-dialogId);
+                        TLGen_Chat chat = MessagesController.getInstance(currentAccount).getChat(-dialogId);
                         if (chat != null) {
                             colorId = ChatObject.getColorId(chat);
                         }
                     } else {
-                        TLRPC.User user = MessagesController.getInstance(currentAccount).getUser(dialogId);
+                        TLGen_User user = MessagesController.getInstance(currentAccount).getUser(dialogId);
                         if (user != null) {
                             colorId = UserObject.getColorId(user);
                         }
@@ -20869,7 +20870,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
         arrow.setColorFilter(null);
         arrow.setAlpha(255);
         cx += size - dp(COMPACT_COMMENT_ARROW_INSET);
-        final TLRPC.MessageReplies replies = currentMessagesGroup != null && !currentMessagesGroup.messages.isEmpty() ? (currentMessagesGroup.messages.get(0).hasReplies() ? currentMessagesGroup.messages.get(0).messageOwner.replies : null) : (currentMessageObject.hasReplies() ? currentMessageObject.messageOwner.replies : null);
+        final TLGen_MessageReplies replies = currentMessagesGroup != null && !currentMessagesGroup.messages.isEmpty() ? (currentMessagesGroup.messages.get(0).hasReplies() ? currentMessagesGroup.messages.get(0).messageOwner.replies : null) : (currentMessageObject.hasReplies() ? currentMessageObject.messageOwner.replies : null);
         if (replies != null && replies.read_max_id != 0 && replies.read_max_id < replies.max_id) {
             Theme.chat_docBackPaint.setColor(getThemedColor(Theme.key_chat_inInstant));
             canvas.drawCircle(cx + dp(8), y + size / 2f, dp(2.5f), Theme.chat_docBackPaint);
@@ -21083,7 +21084,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
                     if (drawCommentNumber) {
                         commentUnreadX += commentNumberWidth + dp(4);
                     }
-                    TLRPC.MessageReplies replies = null;
+                    TLGen_MessageReplies replies = null;
                     if (currentMessagesGroup != null && !currentMessagesGroup.messages.isEmpty()) {
                         MessageObject messageObject = currentMessagesGroup.messages.get(0);
                         if (messageObject.hasReplies()) {
@@ -24555,7 +24556,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
         return FileLoader.getInstance(currentAccount).checkUploadCaughtPremiumFloodWait(getFilename());
     }
 
-    public TLRPC.TL_availableEffect getEffect() {
+    public TLGen_AvailableEffect getEffect() {
         if (currentPosition != null && !currentPosition.last) {
             return null;
         }

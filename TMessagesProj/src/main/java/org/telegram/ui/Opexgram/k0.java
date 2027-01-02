@@ -13,8 +13,7 @@ import org.telegram.messenger.voip.Instance;
 import org.telegram.messenger.voip.VoIPService;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.tgnet.tl.TL_stats;
-import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ArticleViewer;
@@ -90,7 +89,7 @@ public final /* synthetic */ class k0 implements Utilities.Callback {
                 ChannelBoostsController.opex_lambda$userCanBoostChannel$3((ChannelBoostsController.CanApplyBoost) obj3, (Utilities.Callback) obj2, (TLRPC.TL_error) obj);
                 break;
             case Instance.NET_TYPE_OTHER_LOW_SPEED /* 9 */:
-                ChannelColorActivity.x((ChannelColorActivity) obj3, (TLRPC.Chat) obj2, (TL_stories.TL_premium_boostsStatus) obj);
+                ChannelColorActivity.x((ChannelColorActivity) obj3, (TLGen_Chat) obj2, (TLGen_premium_BoostsStatus) obj);
                 break;
             case 10:
                 ChannelMonetizationLayout.W((ChannelMonetizationLayout) obj3, (LimitReachedBottomSheet) obj2, (ChannelBoostsController.CanApplyBoost) obj);
@@ -99,7 +98,7 @@ public final /* synthetic */ class k0 implements Utilities.Callback {
                 ChatActivity.P1((ChatActivity) obj3, (ItemOptions) obj, (RevenueSharingAdsInfoBottomSheet[]) obj2);
                 break;
             case VoIPService.STATE_EXCHANGING_KEYS /* 12 */:
-                ChatActivity.Q3((ChatActivity) obj3, (AlertDialog[]) obj2, (TL_stats.TL_statsPollStats) obj);
+                ChatActivity.Q3((ChatActivity) obj3, (AlertDialog[]) obj2, (TLGen_stats_PollStats) obj);
                 break;
             case VoIPService.STATE_WAITING /* 13 */:
                 ChatActivity.k3((ChatActivity) obj3, (MessageObject) obj2, (MessageSuggestionParams) obj);
@@ -108,7 +107,7 @@ public final /* synthetic */ class k0 implements Utilities.Callback {
                 ChatActivity.i2((ChatActivity) obj3, (QuickRepliesController.QuickReply) obj2, (Long) obj);
                 break;
             case VoIPService.STATE_WAITING_INCOMING /* 15 */:
-                ChatActivity.v6((ChatActivity) obj3, (TLRPC.BotInlineResult) obj2, (Long) obj);
+                ChatActivity.v6((ChatActivity) obj3, (TLGen_BotInlineResult) obj2, (Long) obj);
                 break;
             case 16:
                 ChatActivity.C8((ChatActivity) obj3, (zc0) obj2, (Boolean) obj);
@@ -129,16 +128,16 @@ public final /* synthetic */ class k0 implements Utilities.Callback {
                 ChatAttachAlertRichLayout.L((ChatAttachAlertRichLayout) obj3, (TL_iv.pageBlockMath) obj2, (String) obj);
                 break;
             case 22:
-                ChatBackgroundDrawable.a((ChatBackgroundDrawable) obj3, (TLRPC.WallPaper) obj2, (WallpaperBitmapHolder) obj);
+                ChatBackgroundDrawable.a((ChatBackgroundDrawable) obj3, (TLGen_WallPaper) obj2, (WallpaperBitmapHolder) obj);
                 break;
             case 23:
-                CommunityCreateActivity.l((CommunityCreateActivity) obj3, (TLRPC.Chat) obj2, (Boolean) obj);
+                CommunityCreateActivity.l((CommunityCreateActivity) obj3, (TLGen_Chat) obj2, (Boolean) obj);
                 break;
             case 24:
                 CommunityCreateActivity.j((CommunityCreateActivity) obj3, (String) obj2, (Boolean) obj);
                 break;
             case 25:
-                CommunitySheet.x0((CommunitySheet) obj3, (TLRPC.Chat) obj2, (Boolean) obj);
+                CommunitySheet.x0((CommunitySheet) obj3, (TLGen_Chat) obj2, (Boolean) obj);
                 break;
             case 26:
                 ContentPreviewViewer.o((ContentPreviewViewer) obj3, (BaseFragment) obj2, (Long) obj);

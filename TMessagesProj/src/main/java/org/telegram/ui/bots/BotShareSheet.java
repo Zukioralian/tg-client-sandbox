@@ -83,7 +83,7 @@ import org.telegram.messenger.BotInlineKeyboard.ButtonCustom;
 
 public class BotShareSheet extends BottomSheetWithRecyclerListView {
     public static void n0(AlertDialog progressDialog, Context context, int currentAccount, long botId,
-            TLRPC.TL_messages_preparedInlineMessage result, File[] finalFile, Theme.ResourcesProvider resourcesProvider,
+            TLGen_messages_PreparedInlineMessage result, File[] finalFile, Theme.ResourcesProvider resourcesProvider,
             Runnable whenOpened, Utilities.Callback2<String, ArrayList<Long>> whenDone) {
         progressDialog.dismiss();
         new BotShareSheet(context, currentAccount, botId, result, finalFile[0], null, resourcesProvider, whenOpened, whenDone).show();
@@ -807,23 +807,23 @@ public class BotShareSheet extends BottomSheetWithRecyclerListView {
     }
 
 
-public static void p0(int[] p0, org.telegram.messenger.Utilities.Callback p1, org.telegram.messenger.NotificationCenter.NotificationCenterDelegate[] p2, int p3, org.telegram.tgnet.tl.TL_account.webPagePreview p4, org.telegram.tgnet.TLRPC.TL_error p5) {
+public static void p0(int[] p0, org.telegram.messenger.Utilities.Callback p1, org.telegram.messenger.NotificationCenter.NotificationCenterDelegate[] p2, int p3, TLGen_messages_WebPagePreview p4, org.telegram.tgnet.TLRPC.TL_error p5) {
         org.telegram.ui.bots.BotShareSheet.opex_lambda$loadWebPagePreview$7(p0, p1, p2, p3, p4, p5);
     }
 
 
-    public static /* synthetic */ void opex_lambda$loadWebPagePreview$7(int[] iArr, final Utilities.Callback callback, final NotificationCenter.NotificationCenterDelegate[] notificationCenterDelegateArr, final int i, TL_account.webPagePreview webpagepreview, TLRPC.TL_error tL_error) {
+    public static /* synthetic */ void opex_lambda$loadWebPagePreview$7(int[] iArr, final Utilities.Callback callback, final NotificationCenter.NotificationCenterDelegate[] notificationCenterDelegateArr, final int i, TLGen_messages_WebPagePreview webpagepreview, TLRPC.TL_error tL_error) {
         iArr[0] = -1;
         TLRPC.MessageMedia messageMedia = webpagepreview.media;
         if (!(messageMedia instanceof TLRPC.TL_messageMediaEmpty)) {
-            TLRPC.WebPage webPage = messageMedia.webpage;
-            if (!(webPage instanceof TLRPC.TL_webPageEmpty)) {
+            TLGen_WebPage webPage = messageMedia.webpage;
+            if (!(webPage instanceof TLGen_WebPage_webPageEmpty)) {
                 if (!(messageMedia instanceof TLRPC.TL_messageMediaWebPage)) {
                     callback.run(null);
                     return;
                 }
-                if (!(webPage instanceof TLRPC.TL_webPagePending)) {
-                    callback.run(webPage instanceof TLRPC.TL_webPage ? webPage : null);
+                if (!(webPage instanceof TLGen_WebPage_webPagePending)) {
+                    callback.run(webPage instanceof TLGen_WebPage_webPage ? webPage : null);
                     return;
                 }
                 final long j = webPage.id;
@@ -833,13 +833,13 @@ public static void p0(int[] p0, org.telegram.messenger.Utilities.Callback p1, or
                         m33 m33Var;
                         int i4 = NotificationCenter.didReceivedWebpagesInUpdates;
                         if (i2 == i4 && (m33Var = (m33) objArr[0]) != null && m33Var.d(j)) {
-                            TLRPC.WebPage webPage2 = (TLRPC.WebPage) m33Var.f(j);
+                            TLGen_WebPage webPage2 = (TLGen_WebPage) m33Var.f(j);
                             if (notificationCenterDelegateArr[0] != null) {
                                 NotificationCenter.getInstance(i).removeObserver(notificationCenterDelegateArr[0], i4);
                                 notificationCenterDelegateArr[0] = null;
                             }
                             Utilities.Callback callback2 = callback;
-                            if (!(webPage2 instanceof TLRPC.TL_webPage)) {
+                            if (!(webPage2 instanceof TLGen_WebPage_webPage)) {
                                 webPage2 = null;
                             }
                             callback2.run(webPage2);
@@ -859,22 +859,22 @@ public static void p0(int[] p0, org.telegram.messenger.Utilities.Callback p1, or
 
     /* JADX INFO: Access modifiers changed from: private */
     public static /* synthetic */ void opex_lambda$share$5(TLObject tLObject, final int i, final AlertDialog alertDialog, final Context context, final long j, final Theme.ResourcesProvider resourcesProvider, final Runnable runnable, final Utilities.Callback2 callback2) {
-        if (!(tLObject instanceof TLRPC.TL_messages_preparedInlineMessage)) {
+        if (!(tLObject instanceof TLGen_messages_PreparedInlineMessage)) {
             if (callback2 != null) {
                 callback2.run("MESSAGE_EXPIRED", (Object) null);
                 return;
             }
             return;
         }
-        final TLRPC.TL_messages_preparedInlineMessage tL_messages_preparedInlineMessage = (TLRPC.TL_messages_preparedInlineMessage) tLObject;
-        TLRPC.BotInlineMessage botInlineMessage = tL_messages_preparedInlineMessage.result.send_message;
-        if (botInlineMessage instanceof TLRPC.TL_botInlineMessageMediaWebPage) {
-            TLRPC.TL_botInlineMessageMediaWebPage tL_botInlineMessageMediaWebPage = (TLRPC.TL_botInlineMessageMediaWebPage) botInlineMessage;
+        final TLGen_messages_PreparedInlineMessage tL_messages_preparedInlineMessage = (TLGen_messages_PreparedInlineMessage) tLObject;
+        TLGen_BotInlineMessage botInlineMessage = tL_messages_preparedInlineMessage.result.send_message;
+        if (botInlineMessage instanceof TLGen_BotInlineMessage_botInlineMessageMediaWebPage) {
+            TLGen_BotInlineMessage_botInlineMessageMediaWebPage tL_botInlineMessageMediaWebPage = (TLGen_BotInlineMessage_botInlineMessageMediaWebPage) botInlineMessage;
             if (!TextUtils.isEmpty(tL_botInlineMessageMediaWebPage.url)) {
                 final Runnable cancelPreview = loadWebPagePreview(i, tL_botInlineMessageMediaWebPage.url, new Utilities.Callback() { // from class: k10
                     @Override // org.telegram.messenger.Utilities$Callback
                     public final void run(Object obj) {
-                        BotShareSheet.opex_lambda$share$0(alertDialog, context, i, j, tL_messages_preparedInlineMessage, resourcesProvider, runnable, callback2, (TLRPC.WebPage) obj);
+                        BotShareSheet.opex_lambda$share$0(alertDialog, context, i, j, tL_messages_preparedInlineMessage, resourcesProvider, runnable, callback2, (TLGen_WebPage) obj);
                     }
                 });
                 alertDialog.setOnCancelListener(d -> {
@@ -887,11 +887,11 @@ public static void p0(int[] p0, org.telegram.messenger.Utilities.Callback p1, or
         }
         File[] fileArr = new File[1];
         m10 m10Var = new m10(alertDialog, context, i, j, tL_messages_preparedInlineMessage, fileArr, resourcesProvider, runnable, callback2);
-        TLRPC.WebDocument webDocument = tL_messages_preparedInlineMessage.result.content;
+        TLGen_WebDocument webDocument = tL_messages_preparedInlineMessage.result.content;
         if (webDocument != null && !TextUtils.isEmpty(webDocument.url)) {
-            TLRPC.BotInlineResult botInlineResult = tL_messages_preparedInlineMessage.result;
-            TLRPC.BotInlineMessage botInlineMessage2 = botInlineResult.send_message;
-            if ((botInlineMessage2 instanceof TLRPC.TL_botInlineMessageMediaAuto) || (botInlineMessage2 instanceof TLRPC.TL_botInlineMessageMediaWebPage)) {
+            TLGen_BotInlineResult botInlineResult = tL_messages_preparedInlineMessage.result;
+            TLGen_BotInlineMessage botInlineMessage2 = botInlineResult.send_message;
+            if ((botInlineMessage2 instanceof TLGen_BotInlineMessage_botInlineMessageMediaAuto) || (botInlineMessage2 instanceof TLGen_BotInlineMessage_botInlineMessageMediaWebPage)) {
                 String str = botInlineResult.content.url;
                 String httpUrlExtension = ImageLoader.getHttpUrlExtension(str, (String) null);
                 String extensionByMimeType = TextUtils.isEmpty(httpUrlExtension) ? FileLoader.getExtensionByMimeType(tL_messages_preparedInlineMessage.result.content.mime_type) : yz4.j(".", httpUrlExtension);
@@ -915,7 +915,7 @@ public static void p0(int[] p0, org.telegram.messenger.Utilities.Callback p1, or
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void opex_lambda$share$0(AlertDialog alertDialog, Context context, int i, long j, TLRPC.TL_messages_preparedInlineMessage tL_messages_preparedInlineMessage, Theme.ResourcesProvider resourcesProvider, Runnable runnable, Utilities.Callback2 callback2, TLRPC.WebPage webPage) {
+    public static /* synthetic */ void opex_lambda$share$0(AlertDialog alertDialog, Context context, int i, long j, TLGen_messages_PreparedInlineMessage tL_messages_preparedInlineMessage, Theme.ResourcesProvider resourcesProvider, Runnable runnable, Utilities.Callback2 callback2, TLGen_WebPage webPage) {
         alertDialog.dismiss();
         new BotShareSheet(context, i, j, tL_messages_preparedInlineMessage, null, webPage, resourcesProvider, runnable, callback2).show();
     }

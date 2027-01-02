@@ -212,7 +212,6 @@ import org.telegram.ui.Opexgram.yz4;
 import java.util.Objects;
 import org.scilab.forge.jlatexmath.TeXSymbolParser;
 import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.tl.TL_payments;
 import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.ActionBar.INavigationLayout;
 import org.telegram.ui.ChatEditActivity;
@@ -6390,7 +6389,7 @@ public static void m1(boolean p0, int p1, java.lang.String p2, org.telegram.mess
                 if (i2 >= tL_messages_stickerSet.packs.size()) {
                     break;
                 }
-                TLRPC.TL_stickerPack tL_stickerPack = tL_messages_stickerSet.packs.get(i2);
+                TLGen_StickerPack tL_stickerPack = tL_messages_stickerSet.packs.get(i2);
                 if (TextUtils.equals(tL_stickerPack.emoticon, str) && !tL_stickerPack.documents.isEmpty()) {
                     long longValue = tL_stickerPack.documents.get(0).longValue();
                     for (int i3 = 0; i3 < tL_messages_stickerSet.documents.size(); i3++) {
@@ -6446,19 +6445,19 @@ public static void m1(boolean p0, int p1, java.lang.String p2, org.telegram.mess
     }
 
 
-public static void R0(org.telegram.ui.Stories.recorder.ButtonWithCounterView p0, org.telegram.tgnet.TLObject p1, org.telegram.ui.ActionBar.BottomSheet[] p2, org.telegram.ui.ActionBar.Theme.ResourcesProvider p3, int p4, org.telegram.tgnet.TLRPC.TL_messages_checkChatInvite p5) {
+public static void R0(org.telegram.ui.Stories.recorder.ButtonWithCounterView p0, org.telegram.tgnet.TLObject p1, org.telegram.ui.ActionBar.BottomSheet[] p2, org.telegram.ui.ActionBar.Theme.ResourcesProvider p3, int p4, TLMethod_messages_checkChatInvite p5) {
         org.telegram.ui.Stars.StarsIntroActivity.opex_lambda$showSubscriptionSheet$83(p0, p1, p2, p3, p4, p5);
     }
 
 
-    public static /* synthetic */ void opex_lambda$showSubscriptionSheet$83(ButtonWithCounterView buttonWithCounterView, TLObject tLObject, BottomSheet[] bottomSheetArr, Theme.ResourcesProvider resourcesProvider, final int i, TLRPC.TL_messages_checkChatInvite tL_messages_checkChatInvite) {
+    public static /* synthetic */ void opex_lambda$showSubscriptionSheet$83(ButtonWithCounterView buttonWithCounterView, TLObject tLObject, BottomSheet[] bottomSheetArr, Theme.ResourcesProvider resourcesProvider, final int i, TLMethod_messages_checkChatInvite tL_messages_checkChatInvite) {
         buttonWithCounterView.setLoading(false);
-        if (!(tLObject instanceof TLRPC.ChatInvite)) {
+        if (!(tLObject instanceof TLGen_ChatInvite)) {
             BulletinFactory.of(bottomSheetArr[0].topBulletinContainer, resourcesProvider).createErrorBulletin(LocaleController.getString(R.string.LinkHashExpired)).show(false);
             return;
         }
-        TLRPC.ChatInvite chatInvite = (TLRPC.ChatInvite) tLObject;
-        TL_stars.TL_starsSubscriptionPricing tL_starsSubscriptionPricing = chatInvite.subscription_pricing;
+        TLGen_ChatInvite chatInvite = (TLGen_ChatInvite) tLObject;
+        TLGen_StarsSubscriptionPricing tL_starsSubscriptionPricing = chatInvite.subscription_pricing;
         if (tL_starsSubscriptionPricing == null) {
             BulletinFactory.of(bottomSheetArr[0].topBulletinContainer, resourcesProvider).createErrorBulletin(LocaleController.getString(R.string.UnknownError)).show(false);
         } else {
@@ -6504,7 +6503,7 @@ public static void u0(org.telegram.ui.ActionBar.BottomSheet[] p0, long p1, org.t
         if (safeLastFragment != null) {
             ChatActivity of = ChatActivity.of(l.longValue());
             safeLastFragment.presentFragment(of);
-            TLRPC.Chat chat = MessagesController.getInstance(i).getChat(Long.valueOf(-l.longValue()));
+            TLGen_Chat chat = MessagesController.getInstance(i).getChat(Long.valueOf(-l.longValue()));
             if (chat != null) {
                 AndroidUtilities.runOnUIThread(new ys2(of, j, chat, (byte) 1), 250L);
             }
@@ -6525,12 +6524,12 @@ public static androidx.recyclerview.widget.RecyclerView P0(android.view.View p0)
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void opex_lambda$showSubscriptionSheet$80(BaseFragment baseFragment, long j, TLRPC.Chat chat) {
+    public static /* synthetic */ void opex_lambda$showSubscriptionSheet$80(BaseFragment baseFragment, long j, TLGen_Chat chat) {
         BulletinFactory.of(baseFragment).createSimpleBulletin(R.raw.stars_send, LocaleController.getString(R.string.StarsSubscriptionCompleted), AndroidUtilities.replaceTags(LocaleController.formatPluralString("StarsSubscriptionCompletedText", (int) j, new Object[]{chat.title}))).show(true);
     }
 
 
-public static void I0(int p0, android.content.Context p1, org.telegram.ui.ActionBar.Theme.ResourcesProvider p2, org.telegram.tgnet.tl.TL_stars.SavedStarGift p3) {
+public static void I0(int p0, android.content.Context p1, org.telegram.ui.ActionBar.Theme.ResourcesProvider p2, TLGen_SavedStarGift p3) {
         org.telegram.ui.Stars.StarsIntroActivity.opex_lambda$showTransactionSheet$38(p0, p1, p2, p3);
     }
 
@@ -6538,7 +6537,7 @@ public static void I0(int p0, android.content.Context p1, org.telegram.ui.Action
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void opex_lambda$showTransactionSheet$38(int i, Context context, Theme.ResourcesProvider resourcesProvider, TL_stars.SavedStarGift savedStarGift) {
+    public static /* synthetic */ void opex_lambda$showTransactionSheet$38(int i, Context context, Theme.ResourcesProvider resourcesProvider, TLGen_SavedStarGift savedStarGift) {
         new StarGiftSheet(context, i, UserConfig.getInstance(i).getClientUserId(), resourcesProvider).set(savedStarGift, (StarsController.IGiftsList) null).show();
     }
 }

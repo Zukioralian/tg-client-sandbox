@@ -7,6 +7,7 @@ import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 import org.telegram.ui.Stars.StarGiftSheet;
 
 /* loaded from: classes.dex */
@@ -17,7 +18,7 @@ public final /* synthetic */ class wa3 implements RequestDelegate {
     public final /* synthetic */ long d;
     public final /* synthetic */ Object e;
 
-    public /* synthetic */ wa3(MediaDataController mediaDataController, long j, long j2, TLRPC.TL_channels_getMessages tL_channels_getMessages) {
+    public /* synthetic */ wa3(MediaDataController mediaDataController, long j, long j2, TLMethod_channels_getMessages tL_channels_getMessages) {
         this.a = (byte) 1;
         this.b = mediaDataController;
         this.c = j;
@@ -35,7 +36,7 @@ public final /* synthetic */ class wa3 implements RequestDelegate {
                 MediaDataController.z1((MediaDataController) obj2, (int[]) obj, this.c, this.d, tLObject, tL_error);
                 break;
             case 1:
-                ((MediaDataController) obj2).opex_lambda$loadPinnedMessageInternal$164(this.c, this.d, (TLRPC.TL_channels_getMessages) obj, tLObject, tL_error);
+                ((MediaDataController) obj2).opex_lambda$loadPinnedMessageInternal$164(this.c, this.d, (TLMethod_channels_getMessages) obj, tLObject, tL_error);
                 break;
             case 2:
                 ((MessagesController) obj2).opex_lambda$requestContactToken$500((Utilities.Callback) obj, this.c, this.d, tLObject, tL_error);

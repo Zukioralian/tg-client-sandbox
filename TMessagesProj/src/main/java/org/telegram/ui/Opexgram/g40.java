@@ -18,9 +18,8 @@ import org.telegram.messenger.broadcast.BroadcastNetwork;
 import org.telegram.messenger.camera.CameraController;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.TLRPC.TL_messages_invitedUsers;
 import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.Business.QuickRepliesController;
@@ -68,10 +67,10 @@ public final /* synthetic */ class g40 implements Runnable {
                 ((ChatMessagesMetadataController) obj3).opex_lambda$loadStoriesForMessages$1((MessageObject) obj2, j, (TL_stories.StoryItem) obj);
                 break;
             case 4:
-                DialogsActivity.l2((DialogsActivity) obj3, (MessagesController.DialogFilter) obj2, (TLRPC.Dialog) obj, j);
+                DialogsActivity.l2((DialogsActivity) obj3, (MessagesController.DialogFilter) obj2, (TLGen_Dialog) obj, j);
                 break;
             case 5:
-                GramWallet.u0((GramWallet) obj3, (TL_wallet.encryptedSecretPhrasePart[]) obj2, j, (w) obj);
+                GramWallet.u0((GramWallet) obj3, (TLGen_wallet_EncryptedSecretPhrasePart[]) obj2, j, (w) obj);
                 break;
             case 6:
                 GramWalletStorage.c((GramWalletStorage) obj3, (Utilities.Callback) obj2, j, (String) obj);
@@ -81,34 +80,34 @@ public final /* synthetic */ class g40 implements Runnable {
                 GramWalletStorage.e(j, callback, (GramWallet.SecretPhrase) obj2, (GramWalletStorage) obj3);
                 break;
             case 8:
-                GroupCallActivity.S0((GroupCallActivity) obj3, j, (AlertDialog[]) obj2, (TLRPC.User) obj);
+                GroupCallActivity.S0((GroupCallActivity) obj3, j, (AlertDialog[]) obj2, (TLGen_User) obj);
                 break;
             case 9:
                 ((MediaDataController) obj3).opex_lambda$loadReplyMessagesForMessages$170((Timer.Task) obj, j, (ArrayList) obj2);
                 break;
             case 10:
-                ((MessagesController) obj3).opex_lambda$checkChatInviter$392(j, (ArrayList) obj2, (TLRPC.TL_channels_channelParticipant) obj);
+                ((MessagesController) obj3).opex_lambda$checkChatInviter$392(j, (ArrayList) obj2, (TLGen_channels_ChannelParticipant) obj);
                 break;
             case 11:
-                ((MessagesController) obj3).opex_lambda$addUserToChat$315((Utilities.Callback) obj2, (TLRPC.TL_messages_invitedUsers) obj, j);
+                ((MessagesController) obj3).opex_lambda$addUserToChat$315((Utilities.Callback) obj2, (TLGen_messages_InvitedUsers) obj, j);
                 break;
             case 12:
                 ((MessagesController) obj3).opex_lambda$updateChannelUserName$305(j, (String) obj2, (Runnable) obj);
                 break;
             case 13:
-                ((MessagesController) obj3).opex_lambda$checkPromoInfoInternal$178((TLRPC.TL_help_promoData) obj2, (TLRPC.TL_messages_peerDialogs) obj, j);
+                ((MessagesController) obj3).opex_lambda$checkPromoInfoInternal$178((TLGen_help_PromoData_promoData) obj2, (TLGen_messages_PeerDialogs) obj, j);
                 break;
             case Maneuver.TYPE_ON_RAMP_SLIGHT_RIGHT /* 14 */:
                 ((MessagesController) obj3).opex_lambda$reloadMessages$80(j, (ArrayList) obj2, (ArrayList) obj);
                 break;
             case Maneuver.TYPE_ON_RAMP_NORMAL_LEFT /* 15 */:
-                ((MessagesStorage) obj3).opex_lambda$loadPendingTasks$20((TLRPC.TL_dialog) obj2, (TLRPC.InputPeer) obj, j);
+                ((MessagesStorage) obj3).opex_lambda$loadPendingTasks$20((TLGen_Dialog_dialog) obj2, (TLGen_InputPeer) obj, j);
                 break;
             case 16:
-                ((MessagesStorage) obj3).opex_lambda$onReactionsUpdate$124((TLRPC.TL_messageReactions) obj2, (TLRPC.TL_messageReactions) obj, j);
+                ((MessagesStorage) obj3).opex_lambda$onReactionsUpdate$124((TLGen_MessageReactions_messageReactions) obj2, (TLGen_MessageReactions_messageReactions) obj, j);
                 break;
             case Maneuver.TYPE_ON_RAMP_SHARP_LEFT /* 17 */:
-                ((MessagesStorage) obj3).opex_lambda$getUserSync$281((TLRPC.User[]) obj2, j, (CountDownLatch) obj);
+                ((MessagesStorage) obj3).opex_lambda$getUserSync$281((TLGen_User[]) obj2, j, (CountDownLatch) obj);
                 break;
             case Maneuver.TYPE_ON_RAMP_SHARP_RIGHT /* 18 */:
                 ((MessagesStorage) obj3).opex_lambda$deleteUserChatHistory$102((ArrayList) obj2, j, (ArrayList) obj);
@@ -120,13 +119,13 @@ public final /* synthetic */ class g40 implements Runnable {
                 ((MessagesStorage) obj3).opex_lambda$getChannelPtsSync$280(j, (Integer[]) obj2, (CountDownLatch) obj);
                 break;
             case 21:
-                ((MessagesStorage) obj3).opex_lambda$getChatSync$282((TLRPC.Chat[]) obj2, j, (CountDownLatch) obj);
+                ((MessagesStorage) obj3).opex_lambda$getChatSync$282((TLGen_Chat[]) obj2, j, (CountDownLatch) obj);
                 break;
             case 22:
                 ((MessagesStorage) obj3).opex_lambda$getEncryptedChat$198(j, (ArrayList) obj2, (CountDownLatch) obj);
                 break;
             case 23:
-                ((MessagesStorage) obj3).opex_lambda$updateMessagePollResults$118(j, (TLRPC.Poll) obj2, (TLRPC.PollResults) obj);
+                ((MessagesStorage) obj3).opex_lambda$updateMessagePollResults$118(j, (TLGen_Poll) obj2, (TLGen_PollResults) obj);
                 break;
             case Maneuver.TYPE_OFF_RAMP_NORMAL_RIGHT /* 24 */:
                 ((od4) obj3).h(j, (TLObject) obj, (TLRPC.TL_error) obj2);

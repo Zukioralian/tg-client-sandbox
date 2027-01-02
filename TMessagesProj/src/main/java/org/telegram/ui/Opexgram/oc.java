@@ -8,6 +8,7 @@ import java.util.concurrent.atomic.AtomicReference;
 import org.telegram.messenger.TranslateController;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
@@ -79,7 +80,7 @@ public final /* synthetic */ class oc implements View.OnClickListener {
                 LiveCommentsView.opex_lambda$openDeleteMessage$22((CheckBoxCell) obj5, (CheckBoxCell) obj4, (CheckBoxCell) obj3, (Utilities.Callback3) obj2, (BottomSheet) obj, view);
                 break;
             case 7:
-                ((LoginActivity.LoginPayView) obj5).opex_lambda$setParams$25((n15) obj4, (TLRPC.TL_inputStorePaymentAuthCode) obj3, (String) obj2, (TLRPC.TL_payments_canPurchaseStore) obj, view);
+                ((LoginActivity.LoginPayView) obj5).opex_lambda$setParams$25((n15) obj4, (TLGen_InputStorePaymentPurpose_inputStorePaymentAuthCode) obj3, (String) obj2, (TLMethod_payments_canPurchaseStore) obj, view);
                 break;
             case 8:
                 throw new UnsupportedOperationException();

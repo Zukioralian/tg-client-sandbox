@@ -10,6 +10,7 @@ import org.telegram.messenger.MessageObject;
 import org.telegram.messenger.NotificationCenter;
 import org.telegram.messenger.R;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 import org.telegram.ui.Cells.NotificationsCheckCell;
 import org.telegram.ui.Cells.TextCheckCell;
 import org.telegram.ui.Components.AnimatedEmojiDrawable;
@@ -104,7 +105,7 @@ public final class ol4 extends UniversalFragment implements NotificationCenter.N
                     str2 = LocaleController.getString(R.string.Emoji);
                 }
             } else {
-                TLRPC.TL_availableReaction a2 = il4.a(i2, str);
+                TLGen_AvailableReaction a2 = il4.a(i2, str);
                 if (a2 != null && !android.text.TextUtils.isEmpty(a2.title)) {
                     str2 = a2.title;
                 } else {

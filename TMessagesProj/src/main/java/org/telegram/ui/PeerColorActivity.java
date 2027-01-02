@@ -4304,7 +4304,7 @@ public class PeerColorActivity extends BaseFragment implements NotificationCente
         while (i < size) {
             Object obj = arrayList.get(i);
             i++;
-            sendColorRequest((TL_account.updateColor) obj);
+            sendColorRequest((TLMethod_account_updateColor) obj);
         }
     }
 

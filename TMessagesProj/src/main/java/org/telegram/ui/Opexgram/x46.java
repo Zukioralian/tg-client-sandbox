@@ -2,8 +2,8 @@ package org.telegram.ui.Opexgram;
 import java.util.ArrayList;
 import java.util.HashSet;
 import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tlgen.*;
 
 public final class x46 {
     public static final x46[] m = new x46[5];
@@ -71,8 +71,8 @@ public final class x46 {
     }
 
     public final void e(int i, String str, boolean z) {
-        TL_stars.TL_payments_getStarsTransactions tL_payments_getStarsTransactions = new TL_stars.TL_payments_getStarsTransactions();
-        tL_payments_getStarsTransactions.peer = new TLRPC.TL_inputPeerSelf();
+        TLMethod_payments_getStarsTransactions tL_payments_getStarsTransactions = new TLMethod_payments_getStarsTransactions();
+        tL_payments_getStarsTransactions.peer = new TLGen_InputPeer_inputPeerSelf();
         tL_payments_getStarsTransactions.offset = str;
         tL_payments_getStarsTransactions.limit = 100;
         this.k = ConnectionsManager.getInstance(this.a).sendRequest(tL_payments_getStarsTransactions, new ec2(this, i, z, (byte) 2));

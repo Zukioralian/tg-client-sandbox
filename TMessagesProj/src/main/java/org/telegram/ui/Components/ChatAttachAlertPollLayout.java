@@ -3723,7 +3723,7 @@ public static void o(org.telegram.ui.Components.ChatAttachAlertPollLayout p0, an
     }
 
 
-        public /* synthetic */ void opex_lambda$setAttachedMedia$28(PollAttachedMedia pollAttachedMedia, TLRPC.WebPage webPage, TLObject tLObject) {
+        public /* synthetic */ void opex_lambda$setAttachedMedia$28(PollAttachedMedia pollAttachedMedia, TLGen_WebPage webPage, TLObject tLObject) {
         checkPollLinkMedia((PollAttachedMediaLink) pollAttachedMedia, true);
     }
 

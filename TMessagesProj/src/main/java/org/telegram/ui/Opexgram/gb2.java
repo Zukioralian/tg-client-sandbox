@@ -19,10 +19,8 @@ import org.telegram.messenger.PushListenerController;
 import org.telegram.messenger.SaveToGallerySettingsHelper.DialogException;
 import org.telegram.messenger.TranslateController;
 import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_chatlists;
 import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
@@ -134,7 +132,7 @@ public final /* synthetic */ class gb2 implements View.OnClickListener {
                 break;
             case 10:
                 BaseFragment baseFragment2 = (BaseFragment) obj2;
-                TL_chatlists.chatlist_ChatlistInvite chatlist_chatlistinvite = (TL_chatlists.chatlist_ChatlistInvite) obj;
+                TLGen_chatlists_ChatlistInvite chatlist_chatlistinvite = (TLGen_chatlists_ChatlistInvite) obj;
                 rf4.b();
                 BottomSheet bottomSheet2 = ((BottomSheet[]) obj3)[0];
                 if (bottomSheet2 != null) {
@@ -143,7 +141,7 @@ public final /* synthetic */ class gb2 implements View.OnClickListener {
                 AndroidUtilities.runOnUIThread(new ra4(new WeakReference(baseFragment2), chatlist_chatlistinvite, (byte) 18), 180L);
                 break;
             case 11:
-                PermanentLinkBottomSheet.n0((PermanentLinkBottomSheet) obj3, (TLRPC.ChatFull) obj2, (BaseFragment) obj, view);
+                PermanentLinkBottomSheet.n0((PermanentLinkBottomSheet) obj3, (TLGen_ChatFull) obj2, (BaseFragment) obj, view);
                 break;
             case 12:
                 PhotoViewerCoverEditor.a((PhotoViewerCoverEditor) obj3, (Context) obj2, (Theme.ResourcesProvider) obj, view);
@@ -166,7 +164,7 @@ public final /* synthetic */ class gb2 implements View.OnClickListener {
                 WalletActivity.r0((WalletActivity) obj3, (Context) obj2, (SimpleActionBarMenuItem) obj, view);
                 break;
             case 19:
-                WalletActivity.p((GramWallet) obj3, (TL_wallet.currencyRate) obj2, (ItemOptions) obj, view);
+                WalletActivity.p((GramWallet) obj3, (TLGen_CurrencyRate) obj2, (ItemOptions) obj, view);
                 break;
             default:
                 WalletRecipientView.a((WalletRecipientView) obj3, (AlertDialog[]) obj2, (Runnable) obj, view);

@@ -18,7 +18,7 @@ import org.telegram.messenger.UserConfig;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.TLRPC.TL_messages_getHistory;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.Components.AlertsCreator;
 import org.telegram.ui.Components.BackupImageView;
@@ -131,12 +131,12 @@ public final class up4 implements NotificationCenter.NotificationCenterDelegate 
         s = true;
         w = System.currentTimeMillis();
         TLObject userOrChat = MessagesController.getInstance(i).getUserOrChat("opexgramCI");
-        if (userOrChat instanceof TLRPC.Chat) {
-            k(i, (TLRPC.Chat) userOrChat, runnable);
+        if (userOrChat instanceof TLGen_Chat) {
+            k(i, (TLGen_Chat) userOrChat, runnable);
             return;
         }
-        TLObject tL_contacts_resolveUsername = new TLRPC.TL_contacts_resolveUsername();
-        ((TLRPC.TL_contacts_resolveUsername) tL_contacts_resolveUsername).username = "opexgramCI";
+        TLObject tL_contacts_resolveUsername = new TLMethod_contacts_resolveUsername();
+        ((TLMethod_contacts_resolveUsername) tL_contacts_resolveUsername).username = "opexgramCI";
         ConnectionsManager.getInstance(i).sendRequest(tL_contacts_resolveUsername, new rp4(i, runnable));
     }
 
@@ -231,8 +231,8 @@ public final class up4 implements NotificationCenter.NotificationCenterDelegate 
         return (i * 100000) + i2;
     }
 
-    public static void k(int i, TLRPC.Chat chat, Runnable runnable) {
-        TLRPC.InputPeer inputPeer = MessagesController.getInstance(i).getInputPeer(-chat.id);
+    public static void k(int i, TLGen_Chat chat, Runnable runnable) {
+        TLGen_InputPeer inputPeer = MessagesController.getInstance(i).getInputPeer(-chat.id);
         if (inputPeer == null) {
             s = false;
             if (runnable != null) {
@@ -241,7 +241,7 @@ public final class up4 implements NotificationCenter.NotificationCenterDelegate 
             }
             return;
         }
-        TL_messages_getHistory tLRPC$TL_messages_getHistory = new TL_messages_getHistory();
+        TLMethod_messages_getHistory tLRPC$TL_messages_getHistory = new TLMethod_messages_getHistory();
         tLRPC$TL_messages_getHistory.peer = inputPeer;
         tLRPC$TL_messages_getHistory.limit = 40;
         ConnectionsManager.getInstance(i).sendRequest(tLRPC$TL_messages_getHistory, new rp4(runnable, i));

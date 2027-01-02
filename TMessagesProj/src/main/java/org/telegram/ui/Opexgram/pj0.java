@@ -2,7 +2,7 @@ package org.telegram.ui.Opexgram;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.TLRPC.TL_error;
-import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.tlgen.*;
 import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.Wallet.GramWallet;
 import org.telegram.ui.Wallet.WalletSendSelectSender;
@@ -33,10 +33,10 @@ public final /* synthetic */ class pj0 implements Utilities.Callback3 {
                 ChatActivityEnterView.C0((ChatActivityEnterView) obj7, (boolean[]) obj6, (Runnable) obj5, (String) obj4, (Boolean) obj, (Integer) obj2, (Integer) obj3);
                 break;
             case 1:
-                ((GramWallet) obj7).opex_lambda$importWallet$73((Utilities.Callback) obj6, (byte[]) obj5, (GramWallet.SecretPhrase) obj4, (TL_wallet.WalletState) obj, (TLRPC.TL_error) obj2, (TLRPC.InputCheckPasswordSRP) obj3);
+                ((GramWallet) obj7).opex_lambda$importWallet$73((Utilities.Callback) obj6, (byte[]) obj5, (GramWallet.SecretPhrase) obj4, (TLGen_WalletState) obj, (TLRPC.TL_error) obj2, (TLGen_InputCheckPasswordSRP) obj3);
                 break;
             default:
-                ((WalletSendSelectSender) obj7).opex_lambda$selectRecipient$1((GramWallet) obj6, (TLRPC.User) obj5, (String) obj4, (String) obj, (Boolean) obj2, (Utilities.Callback) obj3);
+                ((WalletSendSelectSender) obj7).opex_lambda$selectRecipient$1((GramWallet) obj6, (TLGen_User) obj5, (String) obj4, (String) obj, (Boolean) obj2, (Utilities.Callback) obj3);
                 break;
         }
     }

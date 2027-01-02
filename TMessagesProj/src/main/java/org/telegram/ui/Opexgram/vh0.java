@@ -1,7 +1,7 @@
 package org.telegram.ui.Opexgram;
 import org.telegram.messenger.MessageObject;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ChatActivity;
 
 public final class vh0 implements Runnable {
@@ -12,11 +12,11 @@ public final class vh0 implements Runnable {
     public final TLObject e;
     public final int f;
     public final MessageObject h;
-    public final TLRPC.TL_messages_getDiscussionMessage l;
-    public final TLRPC.Chat n;
+    public final TLMethod_messages_getDiscussionMessage l;
+    public final TLGen_Chat n;
     public final MessageObject p;
 
-    public vh0(ChatActivity chatActivity, int i, int i2, long j, TLObject tLObject, int i3, MessageObject messageObject, TLRPC.TL_messages_getDiscussionMessage tL_messages_getDiscussionMessage, TLRPC.Chat chat, MessageObject messageObject2) {
+    public vh0(ChatActivity chatActivity, int i, int i2, long j, TLObject tLObject, int i3, MessageObject messageObject, TLMethod_messages_getDiscussionMessage tL_messages_getDiscussionMessage, TLGen_Chat chat, MessageObject messageObject2) {
         this.a = chatActivity;
         this.b = i;
         this.c = i2;

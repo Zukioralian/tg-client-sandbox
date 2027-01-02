@@ -58,6 +58,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.INavigationLayout;
 import org.telegram.ui.ActionBar.Theme;
@@ -132,11 +133,11 @@ import org.telegram.ui.Components.Premium.GiftPremiumBottomSheet.GiftTier;
 import org.telegram.ui.Components.Premium.GiftPremiumBottomSheet.GiftTier;
 
 public class SendGiftSheet extends BottomSheetWithRecyclerListView implements NotificationCenter.NotificationCenterDelegate, GiftAuctionController.OnAuctionUpdateListener {
-    public static void H0(SendGiftSheet owner, TLRPC.User user, Void result) {
+    public static void H0(SendGiftSheet owner, TLGen_User user, Void result) {
         owner.onPremiumTierBought(user, result);
     }
 
-    private void onPremiumTierBought(TLRPC.User user, Void result) {
+    private void onPremiumTierBought(TLGen_User user, Void result) {
         if (closeParentSheet != null) {
             closeParentSheet.run();
         }
@@ -169,7 +170,7 @@ public class SendGiftSheet extends BottomSheetWithRecyclerListView implements No
 //    private final ChatActionCell payActionCell;
     private final ChatActionCell actionCell;
 
-    private final TLRPC.MessageAction action;
+    private final TLGen_MessageAction action;
     private final MessageObject messageObject;
 
     private final LinearLayout buttonContainer;
@@ -235,10 +236,10 @@ public class SendGiftSheet extends BottomSheetWithRecyclerListView implements No
         topPadding = 0.2f;
 
         if (dialogId >= 0) {
-            final TLRPC.User user = MessagesController.getInstance(currentAccount).getUser(dialogId);
+            final TLGen_User user = MessagesController.getInstance(currentAccount).getUser(dialogId);
             this.name = UserObject.getForcedFirstName(user);
         } else {
-            final TLRPC.Chat chat = MessagesController.getInstance(currentAccount).getChat(-dialogId);
+            final TLGen_Chat chat = MessagesController.getInstance(currentAccount).getChat(-dialogId);
             this.name = chat == null ? "" : chat.title;
         }
 
@@ -322,7 +323,7 @@ public class SendGiftSheet extends BottomSheetWithRecyclerListView implements No
         chatLinearLayout.setOrientation(LinearLayout.VERTICAL);
 
         if (starGift != null) {
-            TLRPC.TL_messageActionStarGift action = new TLRPC.TL_messageActionStarGift();
+            TLGen_MessageAction_messageActionStarGift action = new TLGen_MessageAction_messageActionStarGift();
             action.gift = starGift;
             action.flags |= 2;
             action.message = new TLRPC.TL_textWithEntities();
@@ -330,7 +331,7 @@ public class SendGiftSheet extends BottomSheetWithRecyclerListView implements No
             action.forceIn = true;
             this.action = action;
         } else if (premiumTier != null && premiumTier.giftCodeOption != null) {
-            TLRPC.TL_messageActionGiftCode action = new TLRPC.TL_messageActionGiftCode();
+            TLGen_MessageAction_messageActionGiftCode action = new TLGen_MessageAction_messageActionGiftCode();
             action.unclaimed = true;
             action.via_giveaway = false;
             action.months = premiumTier.getMonths();
@@ -344,7 +345,7 @@ public class SendGiftSheet extends BottomSheetWithRecyclerListView implements No
             action.message = new TLRPC.TL_textWithEntities();
             this.action = action;
         } else if (premiumTier != null && premiumTier.giftOption != null) {
-            TLRPC.TL_messageActionGiftPremium action = new TLRPC.TL_messageActionGiftPremium();
+            TLGen_MessageAction_messageActionGiftPremium action = new TLGen_MessageAction_messageActionGiftPremium();
             action.months = premiumTier.getMonths();
             action.currency = premiumTier.getCurrency();
             action.amount = premiumTier.getPrice();
@@ -357,8 +358,8 @@ public class SendGiftSheet extends BottomSheetWithRecyclerListView implements No
         } else {
             throw new RuntimeException("SendGiftSheet with no star gift and no premium tier");
         }
-        if (action instanceof TLRPC.TL_messageActionStarGift) {
-            TLRPC.TL_messageActionStarGift thisAction = (TLRPC.TL_messageActionStarGift) action;
+        if (action instanceof TLGen_MessageAction_messageActionStarGift) {
+            TLGen_MessageAction_messageActionStarGift thisAction = (TLGen_MessageAction_messageActionStarGift) action;
             thisAction.can_upgrade = upgrade || self && starGift != null && starGift.can_upgrade;
             thisAction.upgrade_stars = self ? 0 : upgrade ? this.starGift.upgrade_stars : 0;
             thisAction.convert_stars = upgrade ? 0 : this.starGift.convert_stars;
@@ -396,14 +397,14 @@ public class SendGiftSheet extends BottomSheetWithRecyclerListView implements No
             @Override
             protected void onTextChanged(CharSequence newText) {
                 TLRPC.TL_textWithEntities txt;
-                if (action instanceof TLRPC.TL_messageActionStarGift) {
-                    txt = ((TLRPC.TL_messageActionStarGift) action).message = new TLRPC.TL_textWithEntities();
-                } else if (action instanceof TLRPC.TL_messageActionGiftCode) {
-                    ((TLRPC.TL_messageActionGiftCode) action).flags |= 16;
-                    txt = ((TLRPC.TL_messageActionGiftCode) action).message = new TLRPC.TL_textWithEntities();
-                } else if (action instanceof TLRPC.TL_messageActionGiftPremium) {
-                    ((TLRPC.TL_messageActionGiftPremium) action).flags |= 16;
-                    txt = ((TLRPC.TL_messageActionGiftPremium) action).message = new TLRPC.TL_textWithEntities();
+                if (action instanceof TLGen_MessageAction_messageActionStarGift) {
+                    txt = ((TLGen_MessageAction_messageActionStarGift) action).message = new TLRPC.TL_textWithEntities();
+                } else if (action instanceof TLGen_MessageAction_messageActionGiftCode) {
+                    ((TLGen_MessageAction_messageActionGiftCode) action).flags |= 16;
+                    txt = ((TLGen_MessageAction_messageActionGiftCode) action).message = new TLRPC.TL_textWithEntities();
+                } else if (action instanceof TLGen_MessageAction_messageActionGiftPremium) {
+                    ((TLGen_MessageAction_messageActionGiftPremium) action).flags |= 16;
+                    txt = ((TLGen_MessageAction_messageActionGiftPremium) action).message = new TLRPC.TL_textWithEntities();
                 } else return;
                 CharSequence[] msg = new CharSequence[] { messageEdit.getText() };
                 txt.entities = MediaDataController.getInstance(currentAccount).getEntities(msg, true);
@@ -610,8 +611,8 @@ public class SendGiftSheet extends BottomSheetWithRecyclerListView implements No
             if (item == null) return;
             if (item.id == 1) {
                 anonymous = !anonymous;
-                if (action instanceof TLRPC.TL_messageActionStarGift) {
-                    ((TLRPC.TL_messageActionStarGift) action).name_hidden = anonymous;
+                if (action instanceof TLGen_MessageAction_messageActionStarGift) {
+                    ((TLGen_MessageAction_messageActionStarGift) action).name_hidden = anonymous;
                 }
                 messageObject.updateMessageText();
                 actionCell.setMessageObject(messageObject, true);
@@ -622,8 +623,8 @@ public class SendGiftSheet extends BottomSheetWithRecyclerListView implements No
                     return;
                 }
                 upgrade = !upgrade;
-                if (action instanceof TLRPC.TL_messageActionStarGift) {
-                    TLRPC.TL_messageActionStarGift thisAction = (TLRPC.TL_messageActionStarGift) action;
+                if (action instanceof TLGen_MessageAction_messageActionStarGift) {
+                    TLGen_MessageAction_messageActionStarGift thisAction = (TLGen_MessageAction_messageActionStarGift) action;
                     thisAction.can_upgrade = upgrade || self && starGift != null && starGift.can_upgrade;
                     thisAction.upgrade_stars = self ? 0 : upgrade ? this.starGift.upgrade_stars : 0;
                     thisAction.convert_stars = upgrade ? 0 : this.starGift.convert_stars;
@@ -634,8 +635,8 @@ public class SendGiftSheet extends BottomSheetWithRecyclerListView implements No
                 setButtonText(true);
             } else if (item.id == 3) {
                 useStars = !useStars;
-                if (action instanceof TLRPC.TL_messageActionGiftPremium) {
-                    final TLRPC.TL_messageActionGiftPremium thisAction = (TLRPC.TL_messageActionGiftPremium) action;
+                if (action instanceof TLGen_MessageAction_messageActionGiftPremium) {
+                    final TLGen_MessageAction_messageActionGiftPremium thisAction = (TLGen_MessageAction_messageActionGiftPremium) action;
                     if (useStars) {
                         thisAction.currency = "XTR";
                         thisAction.amount = premiumTier.getStarsPrice();
@@ -646,8 +647,8 @@ public class SendGiftSheet extends BottomSheetWithRecyclerListView implements No
                             thisAction.amount = (long) (thisAction.amount * Math.pow(10, BillingController.getInstance().getCurrencyExp(thisAction.currency) - 6));
                         }
                     }
-                } else if (action instanceof TLRPC.TL_messageActionGiftCode) {
-                    final TLRPC.TL_messageActionGiftCode thisAction = (TLRPC.TL_messageActionGiftCode) action;
+                } else if (action instanceof TLGen_MessageAction_messageActionGiftCode) {
+                    final TLGen_MessageAction_messageActionGiftCode thisAction = (TLGen_MessageAction_messageActionGiftCode) action;
                     if (useStars) {
                         thisAction.currency = "XTR";
                         thisAction.amount = premiumTier.getStarsPrice();
@@ -744,12 +745,12 @@ public class SendGiftSheet extends BottomSheetWithRecyclerListView implements No
         if (paidMessagesStarsPrice > 0) {
             return null;
         }
-        if (action instanceof TLRPC.TL_messageActionStarGift) {
-            return ((TLRPC.TL_messageActionStarGift) action).message;
-        } else if (action instanceof TLRPC.TL_messageActionGiftCode) {
-            return ((TLRPC.TL_messageActionGiftCode) action).message;
-        } else if (action instanceof TLRPC.TL_messageActionGiftPremium) {
-            return ((TLRPC.TL_messageActionGiftPremium) action).message;
+        if (action instanceof TLGen_MessageAction_messageActionStarGift) {
+            return ((TLGen_MessageAction_messageActionStarGift) action).message;
+        } else if (action instanceof TLGen_MessageAction_messageActionGiftCode) {
+            return ((TLGen_MessageAction_messageActionGiftCode) action).message;
+        } else if (action instanceof TLGen_MessageAction_messageActionGiftPremium) {
+            return ((TLGen_MessageAction_messageActionGiftPremium) action).message;
         } else {
             return null;
         }
@@ -796,7 +797,7 @@ public class SendGiftSheet extends BottomSheetWithRecyclerListView implements No
     }
 
     private void buyPremiumTier() {
-        final TLRPC.User user = MessagesController.getInstance(currentAccount).getUser(dialogId);
+        final TLGen_User user = MessagesController.getInstance(currentAccount).getUser(dialogId);
         if (user == null) {
             button.setLoading(false);
             return;
@@ -814,8 +815,8 @@ public class SendGiftSheet extends BottomSheetWithRecyclerListView implements No
                 return;
             }
         }
-        if (option instanceof TLRPC.TL_premiumGiftCodeOption) {
-            final TLRPC.TL_premiumGiftCodeOption o = (TLRPC.TL_premiumGiftCodeOption) option;
+        if (option instanceof TLGen_PremiumGiftCodeOption) {
+            final TLGen_PremiumGiftCodeOption o = (TLGen_PremiumGiftCodeOption) option;
             if ("XTR".equalsIgnoreCase(o.currency)) {
                 StarsController.getInstance(currentAccount).buyPremiumGift(dialogId, o, getMessage(), (status, err) -> {
                     if (status) {
@@ -888,7 +889,7 @@ public class SendGiftSheet extends BottomSheetWithRecyclerListView implements No
                 }
             } else {
                 if (BillingController.getInstance().isReady() && premiumTier.googlePlayProductDetails != null) {
-                    TLRPC.TL_inputStorePaymentGiftPremium giftPremium = new TLRPC.TL_inputStorePaymentGiftPremium();
+                    TLGen_InputStorePaymentPurpose_inputStorePaymentGiftPremium giftPremium = new TLGen_InputStorePaymentPurpose_inputStorePaymentGiftPremium();
                     giftPremium.user_id = MessagesController.getInstance(currentAccount).getInputUser(user);
                     ProductDetails.OneTimePurchaseOfferDetails offerDetails = premiumTier.googlePlayProductDetails.getOneTimePurchaseOfferDetails();
                     giftPremium.currency = offerDetails.getPriceCurrencyCode();
@@ -900,7 +901,7 @@ public class SendGiftSheet extends BottomSheetWithRecyclerListView implements No
                         }
                     });
 
-                    TLRPC.TL_payments_canPurchaseStore req = new TLRPC.TL_payments_canPurchaseStore();
+                    TLMethod_payments_canPurchaseStore req = new TLMethod_payments_canPurchaseStore();
                     req.purpose = giftPremium;
                     ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> D0(response, error, giftPremium, req, this));
                 }
@@ -909,13 +910,13 @@ public class SendGiftSheet extends BottomSheetWithRecyclerListView implements No
     }
 
     private void onGiftSuccess(boolean fromGooglePlay) {
-        TLRPC.UserFull full = MessagesController.getInstance(currentAccount).getUserFull(dialogId);
+        TLGen_UserFull full = MessagesController.getInstance(currentAccount).getUserFull(dialogId);
         final TLObject user = MessagesController.getInstance(currentAccount).getUserOrChat(dialogId);
         if (full != null) {
-            if (user instanceof TLRPC.User) {
-                ((TLRPC.User) user).premium = true;
-                MessagesController.getInstance(currentAccount).putUser((TLRPC.User) user, true);
-                NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.userInfoDidLoad, ((TLRPC.User) user).id, full);
+            if (user instanceof TLGen_User) {
+                ((TLGen_User) user).premium = true;
+                MessagesController.getInstance(currentAccount).putUser((TLGen_User) user, true);
+                NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.userInfoDidLoad, ((TLGen_User) user).id, full);
             }
         }
 
@@ -1202,22 +1203,22 @@ public class SendGiftSheet extends BottomSheetWithRecyclerListView implements No
     }
 
 
-    public static /* synthetic */ void opex_lambda$buyPremiumTier$12(TLRPC.User user) {
+    public static /* synthetic */ void opex_lambda$buyPremiumTier$12(TLGen_User user) {
         PremiumPreviewGiftSentBottomSheet.show(new ArrayList(Arrays.asList(user)));
     }
 
 
-    public static /* synthetic */ void opex_lambda$buyPremiumTier$15(TLRPC.User user) {
+    public static /* synthetic */ void opex_lambda$buyPremiumTier$15(TLGen_User user) {
         PremiumPreviewGiftSentBottomSheet.show(new ArrayList(Arrays.asList(user)));
     }
 
 
-    public static void D0(TLObject response, TLRPC.TL_error error, TLRPC.TL_inputStorePaymentGiftPremium purpose, TLRPC.TL_payments_canPurchaseStore request, SendGiftSheet sheet) {
+    public static void D0(TLObject response, TLRPC.TL_error error, TLGen_InputStorePaymentPurpose_inputStorePaymentGiftPremium purpose, TLMethod_payments_canPurchaseStore request, SendGiftSheet sheet) {
         AndroidUtilities.runOnUIThread(() -> sheet.opex_lambda$buyPremiumTier$20(response, purpose, error, request));
     }
 
-    public void opex_lambda$buyPremiumTier$20(TLObject response, TLRPC.TL_inputStorePaymentGiftPremium giftPremium, TLRPC.TL_error error, TLRPC.TL_payments_canPurchaseStore req) {
-        if (response instanceof TLRPC.TL_boolTrue) {
+    public void opex_lambda$buyPremiumTier$20(TLObject response, TLGen_InputStorePaymentPurpose_inputStorePaymentGiftPremium giftPremium, TLRPC.TL_error error, TLMethod_payments_canPurchaseStore req) {
+        if (TLGen_Bool.boolTrue.is(response)) {
             BillingController.getInstance().launchBillingFlow(getBaseFragment().getParentActivity(), AccountInstance.getInstance(currentAccount), giftPremium, Collections.singletonList(BillingFlowParams.ProductDetailsParams.newBuilder()
                     .setProductDetails(premiumTier.googlePlayProductDetails)
                     .build()));
@@ -1227,7 +1228,7 @@ public class SendGiftSheet extends BottomSheetWithRecyclerListView implements No
     }
 
 
-    public static /* synthetic */ void opex_lambda$buyPremiumTier$10(TLRPC.User user) {
+    public static /* synthetic */ void opex_lambda$buyPremiumTier$10(TLGen_User user) {
         PremiumPreviewGiftSentBottomSheet.show(new ArrayList(Arrays.asList(user)));
     }
 

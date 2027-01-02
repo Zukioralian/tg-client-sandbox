@@ -31,6 +31,7 @@ import org.telegram.ui.Opexgram.ti1;
 import org.telegram.ui.Opexgram.ua3;
 import org.telegram.messenger.voip.OpusDred;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tlgen.*;
 import org.telegram.ui.Opexgram.f30;
 import org.telegram.ui.Opexgram.hp3;
 
@@ -282,7 +283,7 @@ public final class OpusDred {
             failed("account " + account + " is not logged in");
             return;
         }
-        final TLRPC.TL_messages_getVoipModels request = new TLRPC.TL_messages_getVoipModels();
+        final TLMethod_messages_getVoipModels request = new TLMethod_messages_getVoipModels();
         request.version = VOIP_MODELS_VERSION;
         ConnectionsManager.getInstance(account).sendRequest(request, (response, error) -> AndroidUtilities.runOnUIThread(() -> l(account, response, error)));
     }
@@ -291,8 +292,8 @@ public final class OpusDred {
         TLRPC.Document document = null;
         if (response instanceof Vector) {
             final Vector<?> models = (Vector<?>) response;
-            if (!models.objects.isEmpty() && models.objects.get(0) instanceof TLRPC.TL_voipModel) {
-                document = ((TLRPC.TL_voipModel) models.objects.get(0)).document;
+            if (!models.objects.isEmpty() && models.objects.get(0) instanceof TLGen_VoipModel) {
+                document = ((TLGen_VoipModel) models.objects.get(0)).document;
             }
         }
         if (document == null || document.size != WEIGHTS_SIZE) {

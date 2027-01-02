@@ -12,8 +12,7 @@ import org.telegram.messenger.support.LongSparseIntArray;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.TLRPC.TL_error;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.tgnet.tl.TL_stories.TL_stories_allStories;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.BottomSheet;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.Cells.StickerSetCell;
@@ -58,7 +57,7 @@ public final /* synthetic */ class c16 implements Runnable {
                 ((StarReactionsOverlay) obj2).opex_lambda$new$1((ChatActivity) obj);
                 break;
             case 1:
-                StarsController.j1((StarsController) obj2, (TLRPC.Updates) obj);
+                StarsController.j1((StarsController) obj2, (TLGen_Updates) obj);
                 break;
             case 2:
                 StarsController.GiftsList.b((StarsController.GiftsList) obj2, (TLObject) obj);
@@ -166,7 +165,7 @@ public final /* synthetic */ class c16 implements Runnable {
                 StoriesController.StoriesList.h((StoriesController.StoriesList) obj2, (Utilities.Callback) obj);
                 break;
             case 15:
-                StoriesController.UploadingStory.f((StoriesController.UploadingStory) obj2, (TL_stories.TL_updateStory) obj);
+                StoriesController.UploadingStory.f((StoriesController.UploadingStory) obj2, (TLGen_Update_updateStory) obj);
                 break;
             case PeerConnectionFactory.Options.ADAPTER_TYPE_LOOPBACK /* 16 */:
                 StoriesController.UploadingStory.a((StoriesController.UploadingStory) obj2, (TLRPC.TL_error) obj);
@@ -175,7 +174,7 @@ public final /* synthetic */ class c16 implements Runnable {
                 StoriesController.UploadingStory.e((StoriesController.UploadingStory) obj2, (File) obj);
                 break;
             case 18:
-                ((StoriesStorage) obj2).opex_lambda$processUpdate$9((TL_stories.TL_updateStory) obj);
+                ((StoriesStorage) obj2).opex_lambda$processUpdate$9((TLGen_Update_updateStory) obj);
                 break;
             case 19:
                 ((StoriesStorage) obj2).opex_lambda$fillMessagesWithStories$13((ArrayList) obj);
@@ -184,7 +183,7 @@ public final /* synthetic */ class c16 implements Runnable {
                 ((Utilities.Callback) obj2).run((LongSparseIntArray) obj);
                 break;
             case 21:
-                ((Utilities.Callback) obj2).run((TL_stories.TL_stories_allStories) obj);
+                ((Utilities.Callback) obj2).run((TLGen_stories_AllStories_allStories) obj);
                 break;
             case 22:
                 StoriesUtilities.b((StoriesUtilities.EnsureStoryFileLoadedObject) obj2, (Runnable) obj);

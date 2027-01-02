@@ -125,6 +125,7 @@ import org.telegram.ui.Opexgram.xt3;
 import java.util.Iterator;
 import org.telegram.messenger.MrzRecognizer;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tlgen.*;
 import org.telegram.ui.CameraScanActivity;
 import org.telegram.ui.CountrySelectActivity;
 import org.telegram.ui.NewContactBottomSheet;
@@ -133,8 +134,8 @@ import org.telegram.ui.Opexgram.ph0;
 
 public class NewContactBottomSheet extends BottomSheet implements AdapterView.OnItemSelectedListener {
 
-    public void loadContactPhoneUser(TLRPC.TL_contact contact, Utilities.Callback<TLRPC.User> onUser) {
-        final TLRPC.User user2 = MessagesStorage.getInstance(currentAccount).getUser(contact.user_id);
+    public void loadContactPhoneUser(TLGen_Contact contact, Utilities.Callback<TLGen_User> onUser) {
+        final TLGen_User user2 = MessagesStorage.getInstance(currentAccount).getUser(contact.user_id);
         AndroidUtilities.runOnUIThread(() -> onUser.run(user2));
     }
 
@@ -145,7 +146,7 @@ public class NewContactBottomSheet extends BottomSheet implements AdapterView.On
         getContext().startActivity(intent);
     }
 
-    private void openContactProfile(TLRPC.User user) {
+    private void openContactProfile(TLGen_User user) {
         dismiss();
         final BaseFragment lastFragment = LaunchActivity.getSafeLastFragment();
         if (lastFragment != null) {
@@ -153,7 +154,7 @@ public class NewContactBottomSheet extends BottomSheet implements AdapterView.On
         }
     }
 
-    public void onPhoneUserResolved(String phone, TLRPC.User user) {
+    public void onPhoneUserResolved(String phone, TLGen_User user) {
         if (user == null) {
             phoneStatusView.setImageDrawable(null);
             underPhoneTextView.setText(AndroidUtilities.replaceArrows(AndroidUtilities.replaceSingleTag(
@@ -805,7 +806,7 @@ public class NewContactBottomSheet extends BottomSheet implements AdapterView.On
         Collections.sort(countriesArray, Comparator.comparing(o -> o.name));
 
         if (!TextUtils.isEmpty(initialPhoneNumber)) {
-            TLRPC.User user = parentFragment.getUserConfig().getCurrentUser();
+            TLGen_User user = parentFragment.getUserConfig().getCurrentUser();
             if (initialPhoneNumber.startsWith("+")) {
                 codeField.setText(initialPhoneNumber.substring(1));
             } else if (initialPhoneNumberWithCountryCode || user == null || TextUtils.isEmpty(user.phone)) {
@@ -1010,23 +1011,23 @@ public class NewContactBottomSheet extends BottomSheet implements AdapterView.On
         underPhoneTextView.setText("");
         updateBottomTranslation(true);
 
-        final Utilities.Callback<TLRPC.User> onUser = user -> onPhoneUserResolved(phone, user);
+        final Utilities.Callback<TLGen_User> onUser = user -> onPhoneUserResolved(phone, user);
 
-        final TLRPC.TL_contact contact = ContactsController.getInstance(currentAccount).contactsByPhone.get(PhoneFormat.stripExceptNumbers(phone));
+        final TLGen_Contact contact = ContactsController.getInstance(currentAccount).contactsByPhone.get(PhoneFormat.stripExceptNumbers(phone));
         if (contact != null) {
-            final TLRPC.User user = MessagesController.getInstance(currentAccount).getUser(contact.user_id);
+            final TLGen_User user = MessagesController.getInstance(currentAccount).getUser(contact.user_id);
             if (user != null) {
                 onUser.run(user);
             } else {
                 MessagesStorage.getInstance(currentAccount).getStorageQueue().postRunnable(() -> loadContactPhoneUser(contact, onUser));
             }
         } else {
-            final TLRPC.TL_contacts_resolvePhone req = new TLRPC.TL_contacts_resolvePhone();
+            final TLMethod_contacts_resolvePhone req = new TLMethod_contacts_resolvePhone();
             req.phone = PhoneFormat.stripExceptNumbers(phone);
             requestingPhoneId = ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
-                TLRPC.User user = null;
-                if (res instanceof TLRPC.TL_contacts_resolvedPeer) {
-                    final TLRPC.TL_contacts_resolvedPeer r = (TLRPC.TL_contacts_resolvedPeer) res;
+                TLGen_User user = null;
+                if (res instanceof TLGen_contacts_ResolvedPeer) {
+                    final TLGen_contacts_ResolvedPeer r = (TLGen_contacts_ResolvedPeer) res;
                     MessagesController.getInstance(currentAccount).putUsers(r.users, false);
                     MessagesController.getInstance(currentAccount).putChats(r.chats, false);
 
@@ -1090,8 +1091,8 @@ public class NewContactBottomSheet extends BottomSheet implements AdapterView.On
         final String lastName = lastNameField.getEditText().getText().toString();
         final String notes = notesField.getVisibility() == View.VISIBLE ? notesField.getEditText().getText().toString() : "";
 
-        final TLRPC.TL_contacts_importContacts req = new TLRPC.TL_contacts_importContacts();
-        final TLRPC.TL_inputPhoneContact inputPhoneContact = new TLRPC.TL_inputPhoneContact();
+        final TLMethod_contacts_importContacts req = new TLMethod_contacts_importContacts();
+        final TLGen_InputContact inputPhoneContact = new TLGen_InputContact();
         inputPhoneContact.first_name = firstName;
         inputPhoneContact.last_name = lastName;
         inputPhoneContact.phone = phone;
@@ -1102,7 +1103,7 @@ public class NewContactBottomSheet extends BottomSheet implements AdapterView.On
         }
         req.contacts.add(inputPhoneContact);
         int reqId = ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> {
-            final TLRPC.TL_contacts_importedContacts res = (TLRPC.TL_contacts_importedContacts) response;
+            final TLGen_contacts_ImportedContacts res = (TLGen_contacts_ImportedContacts) response;
             AndroidUtilities.runOnUIThread(() -> {
                 donePressed = false;
                 if (res != null) {
@@ -1145,7 +1146,7 @@ public class NewContactBottomSheet extends BottomSheet implements AdapterView.On
         AndroidUtilities.updateViewVisibilityAnimated(progressView, show, 0.5f, animated);
     }
 
-    public static String getPhoneNumber(Context context, TLRPC.User user, String number, boolean withCoutryCode) {
+    public static String getPhoneNumber(Context context, TLGen_User user, String number, boolean withCoutryCode) {
         HashMap<String, String> codesMap = new HashMap<>();
         try {
             BufferedReader reader = new BufferedReader(new InputStreamReader(context.getResources().getAssets().open("countries.txt")));
@@ -1180,7 +1181,7 @@ public class NewContactBottomSheet extends BottomSheet implements AdapterView.On
         initialPhoneNumberWithCountryCode = withCountryCode;
 
         if (!TextUtils.isEmpty(initialPhoneNumber)) {
-            TLRPC.User user = UserConfig.getInstance(currentAccount).getCurrentUser();
+            TLGen_User user = UserConfig.getInstance(currentAccount).getCurrentUser();
             if (initialPhoneNumber.startsWith("+")) {
                 codeField.setText(initialPhoneNumber.substring(1));
             } else if (initialPhoneNumberWithCountryCode || user == null || TextUtils.isEmpty(user.phone)) {
@@ -1574,7 +1575,7 @@ public static void p0(org.telegram.ui.NewContactBottomSheet p0, org.telegram.ui.
     }
 
 
-        public /* synthetic */ void opex_lambda$done$22(TLRPC.TL_contacts_importedContacts tL_contacts_importedContacts, TLRPC.TL_inputPhoneContact tL_inputPhoneContact, TLRPC.TL_error tL_error, TLRPC.TL_contacts_importContacts tL_contacts_importContacts) {
+        public /* synthetic */ void opex_lambda$done$22(TLGen_contacts_ImportedContacts tL_contacts_importedContacts, TLGen_InputContact tL_inputPhoneContact, TLRPC.TL_error tL_error, TLMethod_contacts_importContacts tL_contacts_importContacts) {
         this.donePressed = false;
         if (tL_contacts_importedContacts == null) {
             showEditDoneProgress(false, true);
@@ -1600,7 +1601,7 @@ public static void p0(org.telegram.ui.NewContactBottomSheet p0, org.telegram.ui.
     }
 
 
-        public /* synthetic */ void opex_lambda$done$23(TLRPC.TL_inputPhoneContact tL_inputPhoneContact, TLRPC.TL_contacts_importContacts tL_contacts_importContacts, TLObject tLObject, TLRPC.TL_error tL_error) {
+        public /* synthetic */ void opex_lambda$done$23(TLGen_InputContact tL_inputPhoneContact, TLMethod_contacts_importContacts tL_contacts_importContacts, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new o13((Object) this, tLObject, (Object) tL_inputPhoneContact, (Object) tL_error, (Object) tL_contacts_importContacts, (byte) 15));
     }
 
@@ -1627,9 +1628,9 @@ public static void C0(org.telegram.ui.NewContactBottomSheet p0, org.telegram.tgn
 
 
     public /* synthetic */ void opex_lambda$updatedPhone$19(TLObject tLObject, Utilities.Callback callback) {
-        TLRPC.User user;
-        if (tLObject instanceof TLRPC.TL_contacts_resolvedPeer) {
-            TLRPC.TL_contacts_resolvedPeer tL_contacts_resolvedPeer = (TLRPC.TL_contacts_resolvedPeer) tLObject;
+        TLGen_User user;
+        if (tLObject instanceof TLGen_contacts_ResolvedPeer) {
+            TLGen_contacts_ResolvedPeer tL_contacts_resolvedPeer = (TLGen_contacts_ResolvedPeer) tLObject;
             MessagesController.getInstance(this.currentAccount).putUsers(tL_contacts_resolvedPeer.users, false);
             MessagesController.getInstance(this.currentAccount).putChats(tL_contacts_resolvedPeer.chats, false);
             long peerDialogId = DialogObject.getPeerDialogId(tL_contacts_resolvedPeer.peer);
@@ -1647,7 +1648,7 @@ public static void C0(org.telegram.ui.NewContactBottomSheet p0, org.telegram.tgn
         return true;
     }
 
-    public static void z0(NewContactBottomSheet sheet, TLRPC.User user) {
+    public static void z0(NewContactBottomSheet sheet, TLGen_User user) {
         sheet.openContactProfile(user);
     }
 

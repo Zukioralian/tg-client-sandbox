@@ -104,7 +104,6 @@ import org.telegram.ui.Opexgram.z9;
 import java.util.Objects;
 import java.util.List;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.Stories.HighlightMessageSheet;
 import org.telegram.ui.Opexgram.rl;
 
@@ -125,11 +124,11 @@ public class AuctionBidSheet extends BottomSheetWithRecyclerListView implements 
         GiftAuctionController.getInstance(currentAccount).getOrRequestAcquiredGifts(giftId, gifts -> showAcquiredGiftsResult(pending, resourcesProvider, gifts));
     }
 
-    public static void p0(AuctionBidSheet owner, boolean[] pending, Theme.ResourcesProvider resourcesProvider, List<TL_stars.TL_StarGiftAuctionAcquiredGift> gifts) {
+    public static void p0(AuctionBidSheet owner, boolean[] pending, Theme.ResourcesProvider resourcesProvider, List<TLGen_StarGiftAuctionAcquiredGift> gifts) {
         owner.showAcquiredGiftsResult(pending, resourcesProvider, gifts);
     }
 
-    private void showAcquiredGiftsResult(boolean[] pending, Theme.ResourcesProvider resourcesProvider, List<TL_stars.TL_StarGiftAuctionAcquiredGift> gifts) {
+    private void showAcquiredGiftsResult(boolean[] pending, Theme.ResourcesProvider resourcesProvider, List<TLGen_StarGiftAuctionAcquiredGift> gifts) {
         pending[0] = false;
         new AcquiredGiftsSheet(getContext(), resourcesProvider, this.auction, gifts).show();
     }

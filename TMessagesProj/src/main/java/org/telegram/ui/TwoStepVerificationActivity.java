@@ -51,7 +51,6 @@ import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.ActionBar.ActionBar;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
@@ -91,6 +90,7 @@ import org.telegram.ui.Opexgram.rq5;
 import org.telegram.ui.Opexgram.u65;
 import org.telegram.ui.Opexgram.xu0;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tlgen.*;
 
 public class TwoStepVerificationActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
 
@@ -118,7 +118,7 @@ public class TwoStepVerificationActivity extends BaseFragment implements Notific
     private boolean loading;
     private boolean destroyed;
     private boolean paused;
-    private TL_account.Password currentPassword;
+    private TLGen_account_Password currentPassword;
     private boolean passwordEntered = true;
     private byte[] currentPasswordHash = new byte[0];
     private long currentSecretId;
@@ -154,7 +154,7 @@ public class TwoStepVerificationActivity extends BaseFragment implements Notific
     private TwoStepVerificationActivityDelegate delegate;
 
     public interface TwoStepVerificationActivityDelegate {
-        void didEnterPassword(TLRPC.InputCheckPasswordSRP password);
+        void didEnterPassword(TLGen_InputCheckPasswordSRP password);
     }
 
     public TwoStepVerificationActivity() {
@@ -167,12 +167,12 @@ public class TwoStepVerificationActivity extends BaseFragment implements Notific
         currentAccount = account;
     }
 
-    public void setPassword(TL_account.Password password) {
+    public void setPassword(TLGen_account_Password password) {
         currentPassword = password;
         passwordEntered = false;
     }
 
-    public void setCurrentPasswordParams(TL_account.Password password, byte[] passwordHash, long secretId, byte[] secret) {
+    public void setCurrentPasswordParams(TLGen_account_Password password, byte[] passwordHash, long secretId, byte[] secret) {
         currentPassword = password;
         currentPasswordHash = passwordHash;
         currentSecret = secret;
@@ -484,7 +484,7 @@ public class TwoStepVerificationActivity extends BaseFragment implements Notific
         }
         AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
         builder.setPositiveButton(getString(R.string.CancelPasswordResetYes), (dialog, which) -> {
-            TL_account.declinePasswordReset req = new TL_account.declinePasswordReset();
+            TLMethod_account_declinePasswordReset req = new TLMethod_account_declinePasswordReset();
             getConnectionsManager().sendRequest(req, new jo6(this, (byte) 2));
         });
         builder.setNegativeButton(getString(R.string.CancelPasswordResetNo), null);
@@ -495,7 +495,7 @@ public class TwoStepVerificationActivity extends BaseFragment implements Notific
 
     public static void D(TLRPC.TL_error error, TLObject response, TwoStepVerificationActivity owner) {
         AndroidUtilities.runOnUIThread(() -> {
-            if (response instanceof TLRPC.TL_boolTrue) {
+            if (TLGen_Bool.boolTrue.is(response)) {
                 owner.currentPassword.pending_reset_date = 0;
                 owner.updateBottomButton();
             }
@@ -508,7 +508,7 @@ public class TwoStepVerificationActivity extends BaseFragment implements Notific
 
     private void resetPassword() {
         needShowProgress(true);
-        TL_account.resetPassword req = new TL_account.resetPassword();
+        TLMethod_account_resetPassword req = new TLMethod_account_resetPassword();
         getConnectionsManager().sendRequest(req, new jo6(this, (byte) 0));
     }
 
@@ -519,7 +519,7 @@ public class TwoStepVerificationActivity extends BaseFragment implements Notific
     private void onResetPasswordResponse(TLObject response) {
         AndroidUtilities.runOnUIThread(() -> {
             needHideProgress();
-            if (response instanceof TL_account.resetPasswordOk) {
+            if (response instanceof TLGen_account_ResetPasswordResult_resetPasswordOk) {
                 AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
                 builder.setNegativeButton(getString(R.string.OK), null);
                 builder.setTitle(getString(R.string.ResetPassword));
@@ -528,12 +528,12 @@ public class TwoStepVerificationActivity extends BaseFragment implements Notific
                     getNotificationCenter().postNotificationName(NotificationCenter.didSetOrRemoveTwoStepPassword);
                     finishFragment();
                 });
-            } else if (response instanceof TL_account.resetPasswordRequestedWait) {
-                TL_account.resetPasswordRequestedWait res = (TL_account.resetPasswordRequestedWait) response;
+            } else if (response instanceof TLGen_account_ResetPasswordResult_resetPasswordRequestedWait) {
+                TLGen_account_ResetPasswordResult_resetPasswordRequestedWait res = (TLGen_account_ResetPasswordResult_resetPasswordRequestedWait) response;
                 currentPassword.pending_reset_date = res.until_date;
                 updateBottomButton();
-            } else if (response instanceof TL_account.resetPasswordFailedWait) {
-                TL_account.resetPasswordFailedWait res = (TL_account.resetPasswordFailedWait) response;
+            } else if (response instanceof TLGen_account_ResetPasswordResult_resetPasswordFailedWait) {
+                TLGen_account_ResetPasswordResult_resetPasswordFailedWait res = (TLGen_account_ResetPasswordResult_resetPasswordFailedWait) response;
                 int time = res.retry_date - getConnectionsManager().getCurrentTime();
                 String timeString;
                 if (time > 24 * 60 * 60) {
@@ -601,7 +601,7 @@ public class TwoStepVerificationActivity extends BaseFragment implements Notific
     private void onPasswordForgot() {
         if (currentPassword.pending_reset_date == 0 && currentPassword.has_recovery) {
             needShowProgress(true);
-            TLRPC.TL_auth_requestPasswordRecovery req = new TLRPC.TL_auth_requestPasswordRecovery();
+            TLMethod_auth_requestPasswordRecovery req = new TLMethod_auth_requestPasswordRecovery();
             ConnectionsManager.getInstance(currentAccount).sendRequest(req, new jo6(this, (byte) 1), ConnectionsManager.RequestFlagFailOnServerErrors | ConnectionsManager.RequestFlagWithoutLogin);
         } else {
             if (getParentActivity() == null) {
@@ -644,7 +644,7 @@ public class TwoStepVerificationActivity extends BaseFragment implements Notific
             showPasswordRequestError(error);
             return;
         }
-        TLRPC.TL_auth_passwordRecovery res = (TLRPC.TL_auth_passwordRecovery) response;
+        TLGen_auth_PasswordRecovery res = (TLGen_auth_PasswordRecovery) response;
         currentPassword.email_unconfirmed_pattern = res.email_pattern;
         TwoStepVerificationSetupActivity fragment = new TwoStepVerificationSetupActivity(currentAccount, TwoStepVerificationSetupActivity.TYPE_EMAIL_RECOVERY, currentPassword) {
             @Override
@@ -691,7 +691,7 @@ public class TwoStepVerificationActivity extends BaseFragment implements Notific
         AndroidUtilities.requestAdjustResize(getParentActivity(), classGuid);
     }
 
-    public void setCurrentPasswordInfo(byte[] hash, TL_account.Password password) {
+    public void setCurrentPasswordInfo(byte[] hash, TLGen_account_Password password) {
         if (hash != null) {
             currentPasswordHash = hash;
         }
@@ -707,31 +707,31 @@ public class TwoStepVerificationActivity extends BaseFragment implements Notific
         delegateTypeString = string;
     }
 
-    public static boolean canHandleCurrentPassword(TL_account.Password password, boolean login) {
+    public static boolean canHandleCurrentPassword(TLGen_account_Password password, boolean login) {
         if (login) {
-            if (password.current_algo instanceof TLRPC.TL_passwordKdfAlgoUnknown) {
+            if (password.current_algo instanceof TLGen_PasswordKdfAlgo_passwordKdfAlgoUnknown) {
                 return false;
             }
         } else {
-            if (password.new_algo instanceof TLRPC.TL_passwordKdfAlgoUnknown ||
-                    password.current_algo instanceof TLRPC.TL_passwordKdfAlgoUnknown ||
-                    password.new_secure_algo instanceof TLRPC.TL_securePasswordKdfAlgoUnknown) {
+            if (password.new_algo instanceof TLGen_PasswordKdfAlgo_passwordKdfAlgoUnknown ||
+                    password.current_algo instanceof TLGen_PasswordKdfAlgo_passwordKdfAlgoUnknown ||
+                    password.new_secure_algo instanceof TLGen_SecurePasswordKdfAlgo_securePasswordKdfAlgoUnknown) {
                 return false;
             }
         }
         return true;
     }
 
-    public static void initPasswordNewAlgo(TL_account.Password password) {
-        if (password.new_algo instanceof TLRPC.TL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow) {
-            TLRPC.TL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow algo = (TLRPC.TL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow) password.new_algo;
+    public static void initPasswordNewAlgo(TLGen_account_Password password) {
+        if (password.new_algo instanceof TLGen_PasswordKdfAlgo_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow) {
+            TLGen_PasswordKdfAlgo_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow algo = (TLGen_PasswordKdfAlgo_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow) password.new_algo;
             byte[] salt = new byte[algo.salt1.length + 32];
             Utilities.random.nextBytes(salt);
             System.arraycopy(algo.salt1, 0, salt, 0, algo.salt1.length);
             algo.salt1 = salt;
         }
-        if (password.new_secure_algo instanceof TLRPC.TL_securePasswordKdfAlgoPBKDF2HMACSHA512iter100000) {
-            TLRPC.TL_securePasswordKdfAlgoPBKDF2HMACSHA512iter100000 algo = (TLRPC.TL_securePasswordKdfAlgoPBKDF2HMACSHA512iter100000) password.new_secure_algo;
+        if (password.new_secure_algo instanceof TLGen_SecurePasswordKdfAlgo_securePasswordKdfAlgoPBKDF2HMACSHA512iter100000) {
+            TLGen_SecurePasswordKdfAlgo_securePasswordKdfAlgoPBKDF2HMACSHA512iter100000 algo = (TLGen_SecurePasswordKdfAlgo_securePasswordKdfAlgoPBKDF2HMACSHA512iter100000) password.new_secure_algo;
             byte[] salt = new byte[algo.salt.length + 32];
             Utilities.random.nextBytes(salt);
             System.arraycopy(algo.salt, 0, salt, 0, algo.salt.length);
@@ -746,11 +746,11 @@ public class TwoStepVerificationActivity extends BaseFragment implements Notific
                 listAdapter.notifyDataSetChanged();
             }
         }
-        TL_account.getPassword req = new TL_account.getPassword();
+        TLMethod_account_getPassword req = new TLMethod_account_getPassword();
         ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
             if (error == null) {
                 loading = false;
-                currentPassword = (TL_account.Password) response;
+                currentPassword = (TLGen_account_Password) response;
                 if (!canHandleCurrentPassword(currentPassword, false)) {
                     AlertsCreator.showUpdateAppAlert(getParentActivity(), getString(R.string.UpdateAppAlert), true);
                     return;
@@ -942,28 +942,28 @@ public class TwoStepVerificationActivity extends BaseFragment implements Notific
     }
 
     private void clearPassword() {
-        final TL_account.updatePasswordSettings req = new TL_account.updatePasswordSettings();
+        final TLMethod_account_updatePasswordSettings req = new TLMethod_account_updatePasswordSettings();
         if (currentPasswordHash == null || currentPasswordHash.length == 0) {
-            req.password = new TLRPC.TL_inputCheckPasswordEmpty();
+            req.password = new TLGen_InputCheckPasswordSRP_inputCheckPasswordEmpty();
         }
-        req.new_settings = new TL_account.passwordInputSettings();
+        req.new_settings = new TLGen_account_PasswordInputSettings();
 
         UserConfig.getInstance(currentAccount).resetSavedPassword();
         currentSecret = null;
         req.new_settings.flags = 3;
         req.new_settings.hint = "";
         req.new_settings.new_password_hash = new byte[0];
-        req.new_settings.new_algo = new TLRPC.TL_passwordKdfAlgoUnknown();
+        req.new_settings.new_algo = new TLGen_PasswordKdfAlgo_passwordKdfAlgoUnknown();
         req.new_settings.email = "";
 
         needShowProgress();
         Utilities.globalQueue.postRunnable(() -> sendClearPasswordRequest(req));
     }
 
-    private void sendClearPasswordRequest(TL_account.updatePasswordSettings req) {
+    private void sendClearPasswordRequest(TLMethod_account_updatePasswordSettings req) {
         if (req.password == null) {
             if (currentPassword.current_algo == null) {
-                TL_account.getPassword getPasswordReq = new TL_account.getPassword();
+                TLMethod_account_getPassword getPasswordReq = new TLMethod_account_getPassword();
                 ConnectionsManager.getInstance(currentAccount).sendRequest(getPasswordReq, new jo6(this, (byte) 3), ConnectionsManager.RequestFlagWithoutLogin);
                 return;
             }
@@ -986,7 +986,7 @@ public class TwoStepVerificationActivity extends BaseFragment implements Notific
 
     private void onPasswordReloaded(TLObject response, TLRPC.TL_error error, boolean retryClearPassword) {
         if (error == null) {
-            currentPassword = (TL_account.Password) response;
+            currentPassword = (TLGen_account_Password) response;
             initPasswordNewAlgo(currentPassword);
             NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.didSetOrRemoveTwoStepPassword, currentPassword);
             if (retryClearPassword) {
@@ -1003,12 +1003,12 @@ public class TwoStepVerificationActivity extends BaseFragment implements Notific
 
     private void onClearPasswordResponse(TLObject response, TLRPC.TL_error error) {
         if (error != null && "SRP_ID_INVALID".equals(error.text)) {
-            TL_account.getPassword getPasswordReq = new TL_account.getPassword();
+            TLMethod_account_getPassword getPasswordReq = new TLMethod_account_getPassword();
             ConnectionsManager.getInstance(currentAccount).sendRequest(getPasswordReq, new jo6(this, (byte) 6), ConnectionsManager.RequestFlagWithoutLogin);
             return;
         }
         needHideProgress();
-        if (error == null && response instanceof TLRPC.TL_boolTrue) {
+        if (error == null && TLGen_Bool.boolTrue.is(response)) {
             currentPassword = null;
             currentPasswordHash = new byte[0];
             NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.didRemoveTwoStepPassword);
@@ -1019,23 +1019,23 @@ public class TwoStepVerificationActivity extends BaseFragment implements Notific
         }
     }
 
-    public TLRPC.TL_inputCheckPasswordSRP getNewSrpPassword() {
-        if (currentPassword.current_algo instanceof TLRPC.TL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow) {
-            TLRPC.TL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow algo = (TLRPC.TL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow) currentPassword.current_algo;
+    public TLGen_InputCheckPasswordSRP_inputCheckPasswordSRP getNewSrpPassword() {
+        if (currentPassword.current_algo instanceof TLGen_PasswordKdfAlgo_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow) {
+            TLGen_PasswordKdfAlgo_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow algo = (TLGen_PasswordKdfAlgo_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow) currentPassword.current_algo;
             return SRPHelper.startCheck(currentPasswordHash, currentPassword.srp_id, currentPassword.srp_B, algo);
         }
         return null;
     }
 
-    private boolean checkSecretValues(byte[] passwordBytes, TL_account.passwordSettings passwordSettings) {
+    private boolean checkSecretValues(byte[] passwordBytes, TLGen_account_PasswordSettings passwordSettings) {
         if (passwordSettings.secure_settings != null) {
             currentSecret = passwordSettings.secure_settings.secure_secret;
             byte[] passwordHash;
-            if (passwordSettings.secure_settings.secure_algo instanceof TLRPC.TL_securePasswordKdfAlgoPBKDF2HMACSHA512iter100000) {
-                TLRPC.TL_securePasswordKdfAlgoPBKDF2HMACSHA512iter100000 algo = (TLRPC.TL_securePasswordKdfAlgoPBKDF2HMACSHA512iter100000) passwordSettings.secure_settings.secure_algo;
+            if (passwordSettings.secure_settings.secure_algo instanceof TLGen_SecurePasswordKdfAlgo_securePasswordKdfAlgoPBKDF2HMACSHA512iter100000) {
+                TLGen_SecurePasswordKdfAlgo_securePasswordKdfAlgoPBKDF2HMACSHA512iter100000 algo = (TLGen_SecurePasswordKdfAlgo_securePasswordKdfAlgoPBKDF2HMACSHA512iter100000) passwordSettings.secure_settings.secure_algo;
                 passwordHash = Utilities.computePBKDF2(passwordBytes, algo.salt);
-            } else if (passwordSettings.secure_settings.secure_algo instanceof TLRPC.TL_securePasswordKdfAlgoSHA512) {
-                TLRPC.TL_securePasswordKdfAlgoSHA512 algo = (TLRPC.TL_securePasswordKdfAlgoSHA512) passwordSettings.secure_settings.secure_algo;
+            } else if (passwordSettings.secure_settings.secure_algo instanceof TLGen_SecurePasswordKdfAlgo_securePasswordKdfAlgoSHA512) {
+                TLGen_SecurePasswordKdfAlgo_securePasswordKdfAlgoSHA512 algo = (TLGen_SecurePasswordKdfAlgo_securePasswordKdfAlgoSHA512) passwordSettings.secure_settings.secure_algo;
                 passwordHash = Utilities.computeSHA512(algo.salt, passwordBytes, algo.salt);
             } else {
                 return false;
@@ -1047,12 +1047,12 @@ public class TwoStepVerificationActivity extends BaseFragment implements Notific
             System.arraycopy(passwordHash, 32, iv, 0, 16);
             Utilities.aesCbcEncryptionByteArraySafe(currentSecret, key, iv, 0, currentSecret.length, 0, 0);
             if (!PassportActivity.checkSecret(passwordSettings.secure_settings.secure_secret, passwordSettings.secure_settings.secure_secret_id)) {
-                TL_account.updatePasswordSettings req = new TL_account.updatePasswordSettings();
+                TLMethod_account_updatePasswordSettings req = new TLMethod_account_updatePasswordSettings();
                 req.password = getNewSrpPassword();
-                req.new_settings = new TL_account.passwordInputSettings();
-                req.new_settings.new_secure_settings = new TLRPC.TL_secureSecretSettings();
+                req.new_settings = new TLGen_account_PasswordInputSettings();
+                req.new_settings.new_secure_settings = new TLGen_SecureSecretSettings();
                 req.new_settings.new_secure_settings.secure_secret = new byte[0];
-                req.new_settings.new_secure_settings.secure_algo = new TLRPC.TL_securePasswordKdfAlgoUnknown();
+                req.new_settings.new_secure_settings.secure_algo = new TLGen_SecurePasswordKdfAlgo_securePasswordKdfAlgoUnknown();
                 req.new_settings.new_secure_settings.secure_secret_id = 0;
                 req.new_settings.flags |= 4;
                 ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> {
@@ -1073,7 +1073,7 @@ public class TwoStepVerificationActivity extends BaseFragment implements Notific
     }
 
     private void onPasswordSettingsLoaded(byte[] oldPasswordBytes, TLObject response, byte[] x_bytes) {
-        boolean secretOk = checkSecretValues(oldPasswordBytes, (TL_account.passwordSettings) response);
+        boolean secretOk = checkSecretValues(oldPasswordBytes, (TLGen_account_PasswordSettings) response);
         AndroidUtilities.runOnUIThread(() -> onPasswordSecretChecked(secretOk, x_bytes));
     }
 
@@ -1114,7 +1114,7 @@ public class TwoStepVerificationActivity extends BaseFragment implements Notific
 
     private void onPasswordSettingsError(TLRPC.TL_error error) {
         if ("SRP_ID_INVALID".equals(error.text)) {
-            TL_account.getPassword getPasswordReq = new TL_account.getPassword();
+            TLMethod_account_getPassword getPasswordReq = new TLMethod_account_getPassword();
             ConnectionsManager.getInstance(currentAccount).sendRequest(getPasswordReq, new jo6(this, (byte) 5), ConnectionsManager.RequestFlagWithoutLogin);
             return;
         }
@@ -1137,10 +1137,10 @@ public class TwoStepVerificationActivity extends BaseFragment implements Notific
 
             needShowProgress();
             Utilities.globalQueue.postRunnable(() -> {
-                final TL_account.getPasswordSettings req = new TL_account.getPasswordSettings();
+                final TLMethod_account_getPasswordSettings req = new TLMethod_account_getPasswordSettings();
                 final byte[] x_bytes;
-                if (currentPassword.current_algo instanceof TLRPC.TL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow) {
-                    TLRPC.TL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow algo = (TLRPC.TL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow) currentPassword.current_algo;
+                if (currentPassword.current_algo instanceof TLGen_PasswordKdfAlgo_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow) {
+                    TLGen_PasswordKdfAlgo_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow algo = (TLGen_PasswordKdfAlgo_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow) currentPassword.current_algo;
                     x_bytes = SRPHelper.getX(oldPasswordBytes, algo);
                 } else {
                     x_bytes = null;
@@ -1154,8 +1154,8 @@ public class TwoStepVerificationActivity extends BaseFragment implements Notific
                     }
                 };
 
-                if (currentPassword.current_algo instanceof TLRPC.TL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow) {
-                    TLRPC.TL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow algo = (TLRPC.TL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow) currentPassword.current_algo;
+                if (currentPassword.current_algo instanceof TLGen_PasswordKdfAlgo_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow) {
+                    TLGen_PasswordKdfAlgo_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow algo = (TLGen_PasswordKdfAlgo_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow) currentPassword.current_algo;
                     req.password = SRPHelper.startCheck(x_bytes, currentPassword.srp_id, currentPassword.srp_B, algo);
                     if (req.password == null) {
                         TLRPC.TL_error error = new TLRPC.TL_error();
@@ -1369,19 +1369,19 @@ public class TwoStepVerificationActivity extends BaseFragment implements Notific
 
 
         public /* synthetic */ void opex_lambda$processDone$35(byte[] bArr) {
-        TL_account.getPasswordSettings getpasswordsettings = new TL_account.getPasswordSettings();
-        TLRPC.PasswordKdfAlgo passwordKdfAlgo = this.currentPassword.current_algo;
-        byte[] x = passwordKdfAlgo instanceof TLRPC.TL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow ? SRPHelper.getX(bArr, (TLRPC.TL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow) passwordKdfAlgo) : null;
+        TLMethod_account_getPasswordSettings getpasswordsettings = new TLMethod_account_getPasswordSettings();
+        TLGen_PasswordKdfAlgo passwordKdfAlgo = this.currentPassword.current_algo;
+        byte[] x = passwordKdfAlgo instanceof TLGen_PasswordKdfAlgo_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow ? SRPHelper.getX(bArr, (TLGen_PasswordKdfAlgo_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow) passwordKdfAlgo) : null;
         iz5 iz5Var = new iz5(this, bArr, x, (byte) 7);
-        TL_account.Password password = this.currentPassword;
-        TLRPC.PasswordKdfAlgo passwordKdfAlgo2 = password.current_algo;
-        if (!(passwordKdfAlgo2 instanceof TLRPC.TL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow)) {
+        TLGen_account_Password password = this.currentPassword;
+        TLGen_PasswordKdfAlgo passwordKdfAlgo2 = password.current_algo;
+        if (!(passwordKdfAlgo2 instanceof TLGen_PasswordKdfAlgo_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow)) {
             TLRPC.TL_error tL_error = new TLRPC.TL_error();
             tL_error.text = "PASSWORD_HASH_INVALID";
             iz5Var.run(null, tL_error);
             return;
         }
-        TLRPC.TL_inputCheckPasswordSRP startCheck = SRPHelper.startCheck(x, password.srp_id, password.srp_B, (TLRPC.TL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow) passwordKdfAlgo2);
+        TLGen_InputCheckPasswordSRP_inputCheckPasswordSRP startCheck = SRPHelper.startCheck(x, password.srp_id, password.srp_B, (TLGen_PasswordKdfAlgo_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow) passwordKdfAlgo2);
         getpasswordsettings.password = startCheck;
         if (startCheck != null) {
             ConnectionsManager.getInstance(this.currentAccount).sendRequest(getpasswordsettings, iz5Var, 10);
@@ -1398,7 +1398,7 @@ public class TwoStepVerificationActivity extends BaseFragment implements Notific
     }
 
 
-    public /* synthetic */ void opex_lambda$clearPassword$27(TL_account.updatePasswordSettings updatepasswordsettings) {
+    public /* synthetic */ void opex_lambda$clearPassword$27(TLMethod_account_updatePasswordSettings updatepasswordsettings) {
         sendClearPasswordRequest(updatepasswordsettings);
     }
 

@@ -8,7 +8,7 @@ import org.telegram.messenger.NotificationCenter;
 import org.telegram.messenger.voip.NativeInstance;
 import org.telegram.messenger.voip.VoIPService;
 import org.telegram.messenger.voip.broadcast.BroadcastListenerSession;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.Cells.CheckBoxCell;
 import org.telegram.ui.Components.ChatThemeBottomSheet;
@@ -37,7 +37,7 @@ public final /* synthetic */ class f86 implements AlertDialog.OnButtonClickListe
 
     @Override // org.telegram.messenger.ImageReceiver.ImageReceiverDelegate
     public final void didSetImage(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
-        ((ThemeSmallPreviewView) this.b).opex_lambda$setItem$1((ChatThemeBottomSheet.ChatThemeItem) this.c, (TLRPC.WallPaper) this.d, imageReceiver, z, z2, z3);
+        ((ThemeSmallPreviewView) this.b).opex_lambda$setItem$1((ChatThemeBottomSheet.ChatThemeItem) this.c, (TLGen_WallPaper) this.d, imageReceiver, z, z2, z3);
     }
 
     @Override // org.telegram.messenger.ImageReceiver.ImageReceiverDelegate

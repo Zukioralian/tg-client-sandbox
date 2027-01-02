@@ -17,7 +17,7 @@ import org.telegram.messenger.ImageReceiver;
 import org.telegram.messenger.LocaleController;
 import org.telegram.messenger.R;
 import org.telegram.messenger.UserConfig;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.Components.AnimatedEmojiDrawable;
 import org.telegram.ui.Components.AvatarDrawable;
@@ -56,7 +56,7 @@ public final class va4 extends View {
         textPaint.setTextSize(AndroidUtilities.dp(17.0f));
         textPaint.setTypeface(AndroidUtilities.bold());
         textPaint2.setTextSize(AndroidUtilities.dp(14.0f));
-        TLRPC.User currentUser = UserConfig.getInstance(i).getCurrentUser();
+        TLGen_User currentUser = UserConfig.getInstance(i).getCurrentUser();
         if (currentUser != null) {
             this.n = ContactsController.formatName(currentUser.first_name, currentUser.last_name);
             avatarDrawable.setInfo(i, currentUser);

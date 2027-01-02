@@ -49,6 +49,7 @@ import org.telegram.ui.Opexgram.w80;
 import org.telegram.ui.Opexgram.y9;
 import org.telegram.ui.Opexgram.ya;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.ActionBarMenuSubItem;
 import org.telegram.ui.Opexgram.ck5;
 import org.telegram.ui.Opexgram.oc;
@@ -177,7 +178,7 @@ public class StickersDialogs {
                 .setMessage(LocaleController.getString(R.string.StickersDeleteStickerSetDescription))
                 .setPositiveButton(LocaleController.getString(R.string.Delete), (di, w) -> {
                     callback.run();
-                    TLRPC.TL_stickers_deleteStickerSet req = new TLRPC.TL_stickers_deleteStickerSet();
+                    TLMethod_stickers_deleteStickerSet req = new TLMethod_stickers_deleteStickerSet();
                     req.stickerset = MediaDataController.getInputStickerSet(set);
                     ConnectionsManager.getInstance(UserConfig.selectedAccount).sendRequest(req, StickersDialogs::opex_lambda$showDeleteForEveryOneDialog$6);
                 })
@@ -213,7 +214,7 @@ public class StickersDialogs {
             emoji = "\uD83D\uDE00";
         }
         AlertDialog progressDialog = new AlertDialog(context, AlertDialog.ALERT_TYPE_SPINNER);
-        TLRPC.TL_stickers_addStickerToSet req = new TLRPC.TL_stickers_addStickerToSet();
+        TLMethod_stickers_addStickerToSet req = new TLMethod_stickers_addStickerToSet();
         req.stickerset = MediaDataController.getInputStickerSet(stickerSet.set);
         req.sticker = MediaDataController.getInputStickerSetItem(document, emoji);
         ConnectionsManager.getInstance(UserConfig.selectedAccount).sendRequest(req, (response, error) ->
@@ -327,7 +328,7 @@ public static void b(org.telegram.ui.Components.EditTextBoldCursor p0, org.teleg
     }
 
 
-public static void d(org.telegram.ui.ActionBar.AlertDialog p0, int p1, org.telegram.tgnet.TLRPC.Document p2, java.lang.Object p3, org.telegram.tgnet.TLRPC.TL_stickers_addStickerToSet p4, org.telegram.tgnet.TLObject p5, org.telegram.tgnet.TLRPC.TL_error p6) {
+public static void d(org.telegram.ui.ActionBar.AlertDialog p0, int p1, org.telegram.tgnet.TLRPC.Document p2, java.lang.Object p3, TLMethod_stickers_addStickerToSet p4, org.telegram.tgnet.TLObject p5, org.telegram.tgnet.TLRPC.TL_error p6) {
         org.telegram.ui.Components.StickersDialogs.opex_lambda$openStickerPickerDialog$9(p0, p5, p1, p2, p6, p3, p4);
     }
 
@@ -337,7 +338,7 @@ public static void f(java.lang.Runnable p0, org.telegram.tgnet.TLRPC.StickerSet 
     }
 
 
-    public static /* synthetic */ void opex_lambda$openStickerPickerDialog$9(AlertDialog alertDialog, TLObject tLObject, int i, TLRPC.Document document, TLRPC.TL_error tL_error, Object obj, TLRPC.TL_stickers_addStickerToSet tL_stickers_addStickerToSet) {
+    public static /* synthetic */ void opex_lambda$openStickerPickerDialog$9(AlertDialog alertDialog, TLObject tLObject, int i, TLRPC.Document document, TLRPC.TL_error tL_error, Object obj, TLMethod_stickers_addStickerToSet tL_stickers_addStickerToSet) {
         alertDialog.dismiss();
         if (tLObject instanceof TLRPC.TL_messages_stickerSet) {
             TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) tLObject;
@@ -360,7 +361,7 @@ public static void f(java.lang.Runnable p0, org.telegram.tgnet.TLRPC.StickerSet 
 
     public static /* synthetic */ void opex_lambda$showDeleteForEveryOneDialog$7(Runnable runnable, TLRPC.StickerSet stickerSet, AlertDialog alertDialog, int i) {
         runnable.run();
-        TLRPC.TL_stickers_deleteStickerSet tL_stickers_deleteStickerSet = new TLRPC.TL_stickers_deleteStickerSet();
+        TLMethod_stickers_deleteStickerSet tL_stickers_deleteStickerSet = new TLMethod_stickers_deleteStickerSet();
         tL_stickers_deleteStickerSet.stickerset = MediaDataController.getInputStickerSet(stickerSet);
         ConnectionsManager.getInstance(UserConfig.selectedAccount).sendRequest(tL_stickers_deleteStickerSet, new u65((byte) 7));
     }

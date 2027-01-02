@@ -4,7 +4,7 @@ import android.graphics.Path;
 import android.graphics.RectF;
 import android.view.View;
 import org.telegram.messenger.AndroidUtilities;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.Adapters.DialogsAdapter;
 import org.telegram.ui.Cells.DialogCell;
@@ -121,8 +121,8 @@ public abstract class n73 {
             return 0;
         }
         Object item = dialogsAdapter.getItem(i);
-        if (item instanceof TLRPC.Dialog) {
-            return ((item instanceof TLRPC.TL_dialogFolder) || ((TLRPC.Dialog) item).isFolder || dialogsAdapter.isPinnedItem(i)) ? 1 : 2;
+        if (item instanceof TLGen_Dialog) {
+            return ((item instanceof TLGen_Dialog_dialogFolder) || ((TLGen_Dialog) item).isFolder || dialogsAdapter.isPinnedItem(i)) ? 1 : 2;
         }
         return 0;
     }

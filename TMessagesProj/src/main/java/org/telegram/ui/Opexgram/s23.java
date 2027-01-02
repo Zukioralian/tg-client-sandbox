@@ -20,9 +20,7 @@ import org.telegram.messenger.MessageObject;
 import org.telegram.messenger.MessagesController;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stats;
-import org.telegram.tgnet.tl.TL_update;
-import org.telegram.tgnet.tl.TL_update.TL_updateServiceNotification;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.ActionBar;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.Adapters.MentionsAdapter;
@@ -112,7 +110,7 @@ public final /* synthetic */ class s23 implements Runnable {
                 MediaDataController.Y0((MediaDataController) obj2, (TLRPC.StickerSet) obj);
                 break;
             case Maneuver.TYPE_ON_RAMP_NORMAL_LEFT /* 15 */:
-                ((MediaDataController) obj2).opex_lambda$loadHints$147((TLRPC.TL_contacts_topPeers) obj);
+                ((MediaDataController) obj2).opex_lambda$loadHints$147((TLGen_contacts_TopPeers_topPeers) obj);
                 break;
             case 16:
                 ((wi3) obj2).getClass();
@@ -188,13 +186,13 @@ public final /* synthetic */ class s23 implements Runnable {
                 MessageSendPreview.m((MessageSendPreview) obj2, (View) obj);
                 break;
             case Maneuver.TYPE_MERGE_LEFT /* 27 */:
-                MessageStatisticActivity.o((MessageStatisticActivity) obj2, (TL_stats.TL_statsGraphError) obj);
+                MessageStatisticActivity.o((MessageStatisticActivity) obj2, (TLGen_StatsGraph_statsGraphError) obj);
                 break;
             case Maneuver.TYPE_MERGE_RIGHT /* 28 */:
-                ((MessagesController) obj2).opex_lambda$processMessageIDUpdate$395((TL_update.TL_updateMessageID) obj);
+                ((MessagesController) obj2).opex_lambda$processMessageIDUpdate$395((TLGen_Update_updateMessageID) obj);
                 break;
             default:
-                ((MessagesController) obj2).opex_lambda$processUpdateArray$414((TL_update.TL_updateServiceNotification) obj);
+                ((MessagesController) obj2).opex_lambda$processUpdateArray$414((TLGen_Update_updateServiceNotification) obj);
                 break;
         }
     }

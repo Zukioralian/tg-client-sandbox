@@ -23,7 +23,7 @@ import org.telegram.messenger.R;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.ActionBar.ThemeBind;
@@ -35,7 +35,7 @@ public class TermsOfServiceView extends FrameLayout {
 
     private TextView textView;
     private TermsOfServiceViewDelegate delegate;
-    private TLRPC.TL_help_termsOfService currentTos;
+    private TLGen_help_TermsOfService currentTos;
     @SuppressWarnings("FieldCanBeLocal")
     private TextView titleTextView;
     @SuppressWarnings("FieldCanBeLocal")
@@ -109,7 +109,7 @@ public class TermsOfServiceView extends FrameLayout {
                     final AlertDialog progressDialog = new AlertDialog(getContext(), AlertDialog.ALERT_TYPE_SPINNER);
                     progressDialog.setCanCancel(false);
 
-                    TL_account.deleteAccount req = new TL_account.deleteAccount();
+                    TLMethod_account_deleteAccount_layer142 req = new TLMethod_account_deleteAccount_layer142();
                     req.reason = "Decline ToS update";
                     ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) ->
                         AndroidUtilities.runOnUIThread(() -> onAccountDeletionResult(progressDialog, response, error)));
@@ -163,7 +163,7 @@ public class TermsOfServiceView extends FrameLayout {
         } catch (Exception e) {
             FileLog.e(e);
         }
-        if (response instanceof TLRPC.TL_boolTrue) {
+        if (TLGen_Bool.boolTrue.is(response)) {
             MessagesController.getInstance(currentAccount).performLogout(0);
         } else if (error == null || error.code != -1000) {
             String errorText = LocaleController.getString(R.string.ErrorOccurred);
@@ -180,14 +180,14 @@ public class TermsOfServiceView extends FrameLayout {
 
     private void accept() {
         delegate.onAcceptTerms(currentAccount);
-        TLRPC.TL_help_acceptTermsOfService req = new TLRPC.TL_help_acceptTermsOfService();
+        TLMethod_help_acceptTermsOfService req = new TLMethod_help_acceptTermsOfService();
         req.id = currentTos.id;
         ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> {
 
         });
     }
 
-    public void show(int account, TLRPC.TL_help_termsOfService tos) {
+    public void show(int account, TLGen_help_TermsOfService tos) {
         if (getVisibility() != VISIBLE) {
             setVisibility(VISIBLE);
         }

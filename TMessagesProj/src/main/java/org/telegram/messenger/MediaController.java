@@ -99,6 +99,7 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.tlgen.*;
 import org.telegram.utils.recorder.audio.AudioRecordingSession;
 import org.telegram.utils.settings.SharedSettings;
 import org.telegram.ui.ActionBar.AlertDialog;
@@ -545,7 +546,7 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
             stream.writeBool(freeform);
             stream.writeFloat(lockedAspectRatio);
             if (useMatrix == null) {
-                stream.writeInt32(TLRPC.TL_null.constructor);
+                stream.writeInt32(TLGen_Null.constructor);
             } else {
                 stream.writeInt32(0xaa23a61);
                 useMatrix.getValues(values);
@@ -584,7 +585,7 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
         public SavedFilterState savedFilterState;
         public ArrayList<VideoEditedInfo.MediaEntity> mediaEntities;
         public ArrayList<VideoEditedInfo.MediaEntity> croppedMediaEntities;
-        public ArrayList<TLRPC.InputDocument> stickers;
+        public ArrayList<TLGen_InputDocument> stickers;
         public VideoEditedInfo editedInfo;
         public long averageDuration;
         public boolean isFiltered;
@@ -1088,7 +1089,7 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
         public TLRPC.Photo photo;
         public TLRPC.PhotoSize photoSize;
         public TLRPC.PhotoSize thumbPhotoSize;
-        public TLRPC.BotInlineResult inlineResult;
+        public TLGen_BotInlineResult inlineResult;
         public HashMap<String, String> params;
 
         @Override
@@ -1488,7 +1489,7 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
     private long lastChatLeaveTime;
     private long lastMediaCheckTime;
     private TLRPC.EncryptedChat lastSecretChat;
-    private TLRPC.User lastUser;
+    private TLGen_User lastUser;
     private int lastMessageId;
     private ArrayList<Long> lastChatVisibleMessages;
     private int startObserverToken;
@@ -1930,7 +1931,7 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
         }
     }
 
-    public void setLastVisibleMessageIds(int account, long enterTime, long leaveTime, TLRPC.User user, TLRPC.EncryptedChat encryptedChat, ArrayList<Long> visibleMessages, int visibleMessage) {
+    public void setLastVisibleMessageIds(int account, long enterTime, long leaveTime, TLGen_User user, TLRPC.EncryptedChat encryptedChat, ArrayList<Long> visibleMessages, int visibleMessage) {
         lastChatEnterTime = enterTime;
         lastChatLeaveTime = leaveTime;
         lastChatAccount = account;
@@ -2858,10 +2859,10 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
                 int currentAccount = playlist.get(0).currentAccount;
                 TLObject request;
                 if (playlistGlobalSearchParams.dialogId != 0) {
-                    final TLRPC.TL_messages_search req = new TLRPC.TL_messages_search();
+                    final TLMethod_messages_search req = new TLMethod_messages_search();
                     req.q = playlistGlobalSearchParams.query;
                     req.limit = 20;
-                    req.filter = playlistGlobalSearchParams.filter == null ? new TLRPC.TL_inputMessagesFilterEmpty() : playlistGlobalSearchParams.filter.filter;
+                    req.filter = playlistGlobalSearchParams.filter == null ? new TLGen_MessagesFilter_inputMessagesFilterEmpty() : playlistGlobalSearchParams.filter.filter;
                     req.peer = AccountInstance.getInstance(currentAccount).getMessagesController().getInputPeer(playlistGlobalSearchParams.dialogId);
                     MessageObject lastMessage = playlist.get(playlist.size() - 1);
                     req.offset_id = lastMessage.getId();
@@ -2873,7 +2874,7 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
                     }
                     request = req;
                 } else {
-                    final TLRPC.TL_messages_searchGlobal req = new TLRPC.TL_messages_searchGlobal();
+                    final TLMethod_messages_searchGlobal req = new TLMethod_messages_searchGlobal();
                     req.limit = 20;
                     req.q = playlistGlobalSearchParams.query;
                     req.filter = playlistGlobalSearchParams.filter.filter;
@@ -2909,7 +2910,7 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
                     }
                     loadingPlaylist = false;
 
-                    TLRPC.messages_Messages res = (TLRPC.messages_Messages) response;
+                    TLGen_messages_Messages res = (TLGen_messages_Messages) response;
                     playlistGlobalSearchParams.nextSearchRate = res.next_rate;
                     MessagesStorage.getInstance(currentAccount).putUsersAndChats(res.users, res.chats, true, true);
                     MessagesController.getInstance(currentAccount).putUsers(res.users, false);
@@ -4104,7 +4105,7 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
                         reporter = new MusicListenReporter(messageObject.currentAccount);
                     }
                     final TLRPC.Document document = messageObject.getDocument();
-                    final TLRPC.TL_inputDocument id = new TLRPC.TL_inputDocument();
+                    final TLGen_InputDocument_inputDocument id = new TLGen_InputDocument_inputDocument();
                     id.id = document.id;
                     id.access_hash = document.access_hash;
                     id.file_reference = document.file_reference;
@@ -5454,7 +5455,7 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
                             break;
                         }
                     }
-                    TLRPC.TL_messages_messages messagesRes = new TLRPC.TL_messages_messages();
+                    TLGen_messages_Messages_messages messagesRes = new TLGen_messages_Messages_messages();
                     messagesRes.messages.add(messageObject1.messageOwner);
                     MessagesStorage.getInstance(messageObject1.currentAccount).putMessages(messagesRes, messageObject1.getDialogId(), -1, 0, false, messageObject.scheduled ? 1 : 0, 0);
                     ArrayList<MessageObject> arrayList = new ArrayList<>();
@@ -7370,13 +7371,13 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
     private static class MusicListenReporter {
 
         public final int currentAccount;
-        private TLRPC.InputDocument audio;
+        private TLGen_InputDocument audio;
 
         public MusicListenReporter(int currentAccount) {
             this.currentAccount = currentAccount;
         }
 
-        public void setup(TLRPC.InputDocument document) {
+        public void setup(TLGen_InputDocument document) {
             AndroidUtilities.cancelRunOnUIThread(reportRunnable);
             if (document != null && document.id == 0) {
                 document = null;
@@ -7462,7 +7463,7 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
             final long ms = getTotalListened();
             if (ms < 3_000) return;
 
-            final TLRPC.TL_messages_reportMusicListen req = new TLRPC.TL_messages_reportMusicListen();
+            final TLMethod_messages_reportMusicListen req = new TLMethod_messages_reportMusicListen();
             req.id = audio;
             req.listened_duration = (int) Math.round(getTotalListened() / 1000.0);
             ConnectionsManager.getInstance(currentAccount).sendRequest(req, null);
@@ -7597,9 +7598,9 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
             }
             i++;
         }
-        TLRPC.TL_messages_messages tL_messages_messages = new TLRPC.TL_messages_messages();
+        TLGen_messages_Messages_messages tL_messages_messages = new TLGen_messages_Messages_messages();
         tL_messages_messages.messages.add(remove.messageOwner);
-        MessagesStorage.getInstance(remove.currentAccount).putMessages((TLRPC.messages_Messages) tL_messages_messages, remove.getDialogId(), -1, 0, false, messageObject.scheduled ? 1 : 0, 0L);
+        MessagesStorage.getInstance(remove.currentAccount).putMessages((TLGen_messages_Messages) tL_messages_messages, remove.getDialogId(), -1, 0, false, messageObject.scheduled ? 1 : 0, 0L);
         NotificationCenter.getInstance(remove.currentAccount).opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.replaceMessagesObjects, Long.valueOf(remove.getDialogId()), x93.n(remove));
     }
 

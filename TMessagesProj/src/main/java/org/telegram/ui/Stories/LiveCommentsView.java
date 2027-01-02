@@ -2181,10 +2181,10 @@ public class LiveCommentsView extends FrameLayout implements NotificationCenter.
 
 
 
-        public /* synthetic */ void opex_lambda$pollStars$10(TL_phone.getGroupCallStars getgroupcallstars, TL_phone.groupCallStars groupcallstars, TLRPC.TL_error tL_error) {
+        public /* synthetic */ void opex_lambda$pollStars$10(TLMethod_phone_getGroupCallStars getgroupcallstars, TLGen_phone_GroupCallStars groupcallstars, TLRPC.TL_error tL_error) {
         boolean z;
         this.polling = false;
-        TLRPC.InputGroupCall inputGroupCall = this.inputCall;
+        TLGen_InputGroupCall inputGroupCall = this.inputCall;
         if (inputGroupCall == null || inputGroupCall.id != getgroupcallstars.call.id) {
             return;
         }
@@ -2228,14 +2228,14 @@ public class LiveCommentsView extends FrameLayout implements NotificationCenter.
 
     public /* synthetic */ void opex_lambda$new$3(Message message, Boolean bool, Boolean bool2, Boolean bool3) {
         if (bool2.booleanValue()) {
-            TL_phone.deleteGroupCallParticipantMessages deletegroupcallparticipantmessages = new TL_phone.deleteGroupCallParticipantMessages();
+            TLMethod_phone_deleteGroupCallParticipantMessages deletegroupcallparticipantmessages = new TLMethod_phone_deleteGroupCallParticipantMessages();
             deletegroupcallparticipantmessages.call = this.inputCall;
             deletegroupcallparticipantmessages.participant = MessagesController.getInstance(this.currentAccount).getInputPeer(message.dialogId);
             deletegroupcallparticipantmessages.report_spam = bool.booleanValue();
             ConnectionsManager.getInstance(this.currentAccount).sendRequest(deletegroupcallparticipantmessages, null);
             deleteAllFrom(message.dialogId);
         } else {
-            TL_phone.deleteGroupCallMessages deletegroupcallmessages = new TL_phone.deleteGroupCallMessages();
+            TLMethod_phone_deleteGroupCallMessages deletegroupcallmessages = new TLMethod_phone_deleteGroupCallMessages();
             deletegroupcallmessages.call = this.inputCall;
             deletegroupcallmessages.messages.add(Integer.valueOf(message.id));
             ConnectionsManager.getInstance(this.currentAccount).sendRequest(deletegroupcallmessages, null);
@@ -2288,7 +2288,7 @@ public static void f(org.telegram.ui.Stories.LiveCommentsView p0, org.telegram.u
             openDeleteMessage(getContext(), message.dialogId, new m00(this, message, (byte) 3));
             return;
         }
-        TL_phone.deleteGroupCallMessages deletegroupcallmessages = new TL_phone.deleteGroupCallMessages();
+        TLMethod_phone_deleteGroupCallMessages deletegroupcallmessages = new TLMethod_phone_deleteGroupCallMessages();
         deletegroupcallmessages.call = this.inputCall;
         deletegroupcallmessages.messages.add(Integer.valueOf(message.id));
         ConnectionsManager.getInstance(this.currentAccount).sendRequest(deletegroupcallmessages, null);

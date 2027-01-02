@@ -149,12 +149,12 @@ public static void a(org.telegram.ui.Dictation.DictationAi.Result p0) {
     }
 
 
-public static void c(org.telegram.ui.Dictation.DictationAi.Result p0, org.telegram.tgnet.TLRPC.TL_composedMessageWithAI p1) {
+public static void c(org.telegram.ui.Dictation.DictationAi.Result p0, TLGen_messages_ComposedMessageWithAI p1) {
         org.telegram.ui.Dictation.DictationAi.opex_lambda$apply$2(p0, p1);
     }
 
 
-    public static /* synthetic */ void opex_lambda$apply$2(Result result, TLRPC.TL_composedMessageWithAI tL_composedMessageWithAI) {
+    public static /* synthetic */ void opex_lambda$apply$2(Result result, TLGen_messages_ComposedMessageWithAI tL_composedMessageWithAI) {
         result.done(tL_composedMessageWithAI.result_text.text, null);
     }
 

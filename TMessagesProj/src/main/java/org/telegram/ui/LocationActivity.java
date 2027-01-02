@@ -3284,7 +3284,7 @@ public class LocationActivity extends BaseFragment implements NotificationCenter
     public /* synthetic */ void opex_lambda$getRecentLocations$43(TLObject tLObject, long j) {
         byte b;
         if (this.map != null) {
-            TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
+            TLGen_messages_Messages messages_messages = (TLGen_messages_Messages) tLObject;
             int i = 0;
             while (true) {
                 b = 1;
@@ -3348,7 +3348,7 @@ public static void O(org.telegram.ui.LocationActivity p0, boolean p1) {
         this.showAllButton.setVisibility(8);
     }
 
-    private boolean applyProximityAlert(TLRPC.User user, int radius) {
+    private boolean applyProximityAlert(TLGen_User user, int radius) {
         LocationController.SharingLocationInfo info = getLocationController().getSharingLocationInfo(dialogId);
         if (info == null) {
             AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
@@ -3417,7 +3417,7 @@ public static void O(org.telegram.ui.LocationActivity p0, boolean p1) {
         return true;
     }
 
-    public static boolean l(int p0, org.telegram.tgnet.TLRPC.User p1, org.telegram.ui.LocationActivity p2, boolean p3) {
+    public static boolean l(int p0, TLGen_User p1, org.telegram.ui.LocationActivity p2, boolean p3) {
         return p2.applyProximityAlert(p1, p0);
     }
 
@@ -3441,7 +3441,7 @@ public static void O(org.telegram.ui.LocationActivity p0, boolean p1) {
         activity.opex_lambda$getRecentLocations$44(dialogId, response, error);
     }
 
-    public static /* synthetic */ void g(LocationActivity activity, TLRPC.User user, int radius, AlertDialog dialog, int which) {
+    public static /* synthetic */ void g(LocationActivity activity, TLGen_User user, int radius, AlertDialog dialog, int which) {
         activity.opex_lambda$openProximityAlert$28(user, radius, dialog, which);
     }
 
@@ -3514,7 +3514,7 @@ public static void O(org.telegram.ui.LocationActivity p0, boolean p1) {
         owner.pokeMapSnapshot();
     }
 
-    private /* synthetic */ void opex_lambda$openProximityAlert$28(TLRPC.User user, int radius, AlertDialog dialog, int which) {
+    private /* synthetic */ void opex_lambda$openProximityAlert$28(TLGen_User user, int radius, AlertDialog dialog, int which) {
         shareLiveLocation(user, 900, radius);
     }
 

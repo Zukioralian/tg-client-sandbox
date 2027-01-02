@@ -9,6 +9,7 @@ import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.Theme;
@@ -31,7 +32,7 @@ public final /* synthetic */ class g10 implements RequestDelegate {
     public final /* synthetic */ Object g;
     public final /* synthetic */ Object h;
 
-    public /* synthetic */ g10(int i, Utilities.Callback2 callback2, TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP, TwoStepVerificationActivity twoStepVerificationActivity, Runnable runnable, BaseFragment baseFragment, long j) {
+    public /* synthetic */ g10(int i, Utilities.Callback2 callback2, TLGen_InputCheckPasswordSRP inputCheckPasswordSRP, TwoStepVerificationActivity twoStepVerificationActivity, Runnable runnable, BaseFragment baseFragment, long j) {
         this.b = i;
         this.c = callback2;
         this.f = inputCheckPasswordSRP;
@@ -55,14 +56,14 @@ public final /* synthetic */ class g10 implements RequestDelegate {
                 break;
             case 1:
                 long j = this.e;
-                GramEarningsWithdraw.opex_lambda$doWithdraw$18(this.b, (Utilities.Callback2) obj, (TLRPC.InputCheckPasswordSRP) obj3, (TwoStepVerificationActivity) obj5, (Runnable) obj2, (BaseFragment) obj4, j, tLObject, tL_error);
+                GramEarningsWithdraw.opex_lambda$doWithdraw$18(this.b, (Utilities.Callback2) obj, (TLGen_InputCheckPasswordSRP) obj3, (TwoStepVerificationActivity) obj5, (Runnable) obj2, (BaseFragment) obj4, j, tLObject, tL_error);
                 break;
             case 2:
                 ((GroupCallActivity) obj3).opex_lambda$new$22(this.e, (HashSet) obj5, (AtomicInteger) obj4, this.b, (ChatObject.Call) obj2, (String) obj, tLObject, tL_error);
                 break;
             case 3:
                 long j2 = this.e;
-                ((LaunchActivity) obj3).opex_lambda$processAttachMenuBot$137(this.b, (String) obj5, (String) obj4, (TLRPC.User) obj2, (String) obj, j2, tLObject, tL_error);
+                ((LaunchActivity) obj3).opex_lambda$processAttachMenuBot$137(this.b, (String) obj5, (String) obj4, (TLGen_User) obj2, (String) obj, j2, tLObject, tL_error);
                 break;
             default:
                 int i = this.b;
@@ -101,7 +102,7 @@ public final /* synthetic */ class g10 implements RequestDelegate {
         this.c = str;
     }
 
-    public /* synthetic */ g10(LaunchActivity launchActivity, int i, String str, String str2, TLRPC.User user, String str3, long j) {
+    public /* synthetic */ g10(LaunchActivity launchActivity, int i, String str, String str2, TLGen_User user, String str3, long j) {
         this.f = launchActivity;
         this.b = i;
         this.g = str;

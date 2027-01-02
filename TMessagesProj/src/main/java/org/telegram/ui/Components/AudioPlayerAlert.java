@@ -3934,8 +3934,8 @@ public class AudioPlayerAlert extends BottomSheet implements NotificationCenter.
     public /* synthetic */ void opex_lambda$onSubItemClick$20(AlertDialog alertDialog, TLObject tLObject) {
         alertDialog.dismiss();
         if (tLObject instanceof TLRPC.TL_messageMediaDocument) {
-            TLRPC.TL_account_saveMusic tL_account_saveMusic = new TLRPC.TL_account_saveMusic();
-            TLRPC.TL_inputDocument tL_inputDocument = new TLRPC.TL_inputDocument();
+            TLMethod_account_saveMusic tL_account_saveMusic = new TLMethod_account_saveMusic();
+            TLGen_InputDocument_inputDocument tL_inputDocument = new TLGen_InputDocument_inputDocument();
             tL_account_saveMusic.id = tL_inputDocument;
             TLRPC.Document document = ((TLRPC.TL_messageMediaDocument) tLObject).document;
             tL_inputDocument.id = document.id;
@@ -3952,12 +3952,12 @@ public class AudioPlayerAlert extends BottomSheet implements NotificationCenter.
         }
     }
 
-    public /* synthetic */ void opex_lambda$onSubItemClick$22(AlertDialog alertDialog, TLRPC.Document document, TLRPC.InputFile inputFile) {
+    public /* synthetic */ void opex_lambda$onSubItemClick$22(AlertDialog alertDialog, TLRPC.Document document, TLGen_InputFile inputFile) {
         if (inputFile == null) {
             alertDialog.dismiss();
             return;
         }
-        TLRPC.TL_messages_uploadMedia tL_messages_uploadMedia = new TLRPC.TL_messages_uploadMedia();
+        TLMethod_messages_uploadMedia tL_messages_uploadMedia = new TLMethod_messages_uploadMedia();
         tL_messages_uploadMedia.peer = MessagesController.getInstance(this.currentAccount).getInputPeer(UserConfig.getInstance(this.currentAccount).getClientUserId());
         TLRPC.TL_inputMediaUploadedDocument tL_inputMediaUploadedDocument = new TLRPC.TL_inputMediaUploadedDocument();
         tL_messages_uploadMedia.media = tL_inputMediaUploadedDocument;
@@ -3982,8 +3982,8 @@ public class AudioPlayerAlert extends BottomSheet implements NotificationCenter.
             }
             return;
         }
-        TLRPC.TL_account_saveMusic tL_account_saveMusic = new TLRPC.TL_account_saveMusic();
-        TLRPC.TL_inputDocument tL_inputDocument = new TLRPC.TL_inputDocument();
+        TLMethod_account_saveMusic tL_account_saveMusic = new TLMethod_account_saveMusic();
+        TLGen_InputDocument_inputDocument tL_inputDocument = new TLGen_InputDocument_inputDocument();
         tL_account_saveMusic.id = tL_inputDocument;
         tL_inputDocument.id = document.id;
         tL_inputDocument.access_hash = document.access_hash;
@@ -4005,7 +4005,7 @@ public class AudioPlayerAlert extends BottomSheet implements NotificationCenter.
     public /* synthetic */ void opex_lambda$saveToProfile$34(long j, boolean z, TLRPC.Document document, Runnable runnable) {
         MessagesController.getInstance(this.currentAccount).getSavedMusicIds().update(j, z);
         long clientUserId = UserConfig.getInstance(this.currentAccount).getClientUserId();
-        TLRPC.UserFull userFull = MessagesController.getInstance(this.currentAccount).getUserFull(clientUserId);
+        TLGen_UserFull userFull = MessagesController.getInstance(this.currentAccount).getUserFull(clientUserId);
         if (userFull != null) {
             if (z) {
                 userFull.flags2 |= TLObject.FLAG_21;
@@ -4092,7 +4092,7 @@ public class AudioPlayerAlert extends BottomSheet implements NotificationCenter.
         opex_lambda$new$11();
     }
 
-    public static /* synthetic */ void E0(AudioPlayerAlert audioPlayerAlert, AlertDialog alertDialog, TLRPC.Document document, TLRPC.InputFile inputFile) {
+    public static /* synthetic */ void E0(AudioPlayerAlert audioPlayerAlert, AlertDialog alertDialog, TLRPC.Document document, TLGen_InputFile inputFile) {
         audioPlayerAlert.opex_lambda$onSubItemClick$22(alertDialog, document, inputFile);
     }
 

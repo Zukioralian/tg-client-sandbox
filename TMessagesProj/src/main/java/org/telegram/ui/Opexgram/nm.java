@@ -8,6 +8,7 @@ import org.telegram.messenger.TranslateController;
 
 import org.telegram.messenger.voip.ConferenceCall;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 import org.telegram.ui.Components.DeleteMessagesBottomSheet;
 import org.telegram.ui.CountrySelectActivity;
 import org.telegram.ui.GroupCallActivity;
@@ -36,7 +37,7 @@ public final /* synthetic */ class nm implements Function {
             case 0:
                 return Integer.valueOf(Integer.bitCount(((Integer) obj).intValue()));
             case 1:
-                return Long.valueOf(DialogObject.getPeerDialogId((TLRPC.Peer) obj));
+                return Long.valueOf(DialogObject.getPeerDialogId((TLGen_Peer) obj));
             case 2:
                 return Long.valueOf(((MessageObject) obj).getFromChatId());
             case 3:
@@ -46,10 +47,10 @@ public final /* synthetic */ class nm implements Function {
             case 5:
                 return DeleteMessagesBottomSheet.v0((TLRPC.ChannelParticipant) obj);
             case 6:
-                opex_lambda$new$16 = GroupCallActivity.opex_lambda$new$16((TLRPC.GroupCallParticipant) obj);
+                opex_lambda$new$16 = GroupCallActivity.opex_lambda$new$16((TLGen_GroupCallParticipant) obj);
                 return opex_lambda$new$16;
             case 7:
-                opex_lambda$show$3 = GroupCallSheet.opex_lambda$show$3((TLRPC.GroupCallParticipant) obj);
+                opex_lambda$show$3 = GroupCallSheet.opex_lambda$show$3((TLGen_GroupCallParticipant) obj);
                 return opex_lambda$show$3;
             case 8:
                 str = ((CountrySelectActivity.Country) obj).name;

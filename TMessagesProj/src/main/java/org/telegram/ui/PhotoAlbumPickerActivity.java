@@ -1003,7 +1003,7 @@ public class PhotoAlbumPickerActivity extends BaseFragment implements Notificati
         ChatActivity chatActivity = this.chatActivity;
         if (chatActivity != null && this.maxSelectedPhotos != 1) {
             chatActivity.getCurrentChat();
-            TLRPC.User currentUser = this.chatActivity.getCurrentUser();
+            TLGen_User currentUser = this.chatActivity.getCurrentUser();
             byte b = 2;
             if (this.sendPopupLayout == null) {
                 ActionBarPopupWindow.ActionBarPopupWindowLayout actionBarPopupWindowLayout = new ActionBarPopupWindow.ActionBarPopupWindowLayout(getParentActivity());

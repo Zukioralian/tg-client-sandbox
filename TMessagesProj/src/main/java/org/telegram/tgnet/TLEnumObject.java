@@ -1,4 +1,5 @@
 package org.telegram.tgnet;
+import org.telegram.tgnet.TLEnumObject;
 
 /** A {@link TLEnum} as a {@link TLObject}: the response of a method that returns an enum. */
 public final class TLEnumObject<T extends TLEnum> extends TLObject {

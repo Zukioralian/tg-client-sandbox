@@ -4917,7 +4917,7 @@ public static void d(org.telegram.messenger.LocaleController p0, org.telegram.tg
         }
         int size2 = vector.objects.size();
         for (int i3 = 0; i3 < size2; i3++) {
-            TLRPC.TL_langPackLanguage tL_langPackLanguage = (TLRPC.TL_langPackLanguage) vector.objects.get(i3);
+            TLGen_LangPackLanguage tL_langPackLanguage = (TLGen_LangPackLanguage) vector.objects.get(i3);
             if (BuildVars.LOGS_ENABLED) {
                 of4.u(tL_langPackLanguage.name, new StringBuilder("loaded lang "));
             }

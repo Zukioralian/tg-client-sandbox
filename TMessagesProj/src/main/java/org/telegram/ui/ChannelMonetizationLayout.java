@@ -56,10 +56,8 @@ import org.telegram.messenger.browser.Browser;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
 import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.tgnet.tl.TL_stats;
-import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.ActionBar.ActionBar;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
@@ -123,6 +121,7 @@ import org.telegram.ui.Opexgram.zc0;
 import java.util.HashSet;
 import org.telegram.messenger.ChannelBoostsController;
 import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ChannelMonetizationLayout;
 import org.telegram.ui.Charts.data.ChartData;
 import org.telegram.ui.StatisticActivity;
@@ -148,7 +147,7 @@ public class ChannelMonetizationLayout extends SiblingRecyclerPagerLayout implem
     private final Theme.ResourcesProvider resourcesProvider;
     private final int currentAccount;
     public final long dialogId;
-    private TL_stories.TL_premium_boostsStatus boostsStatus;
+    private TLGen_premium_BoostsStatus boostsStatus;
     private int currentBoostLevel;
 
     private final CharSequence titleInfo;
@@ -255,7 +254,7 @@ public class ChannelMonetizationLayout extends SiblingRecyclerPagerLayout implem
         this.dialogId = dialogId;
         initLevel();
 
-        final TLRPC.Chat chat = MessagesController.getInstance(currentAccount).getChat(-dialogId);
+        final TLGen_Chat chat = MessagesController.getInstance(currentAccount).getChat(-dialogId);
 
         titleInfo = AndroidUtilities.replaceArrows(AndroidUtilities.replaceSingleTag(formatString(R.string.MonetizationInfo, 50), -1, REPLACING_TAG_TYPE_LINK_NBSP, () -> {
             fragment.showDialog(makeLearnSheet(context, false, resourcesProvider));
@@ -463,11 +462,11 @@ public class ChannelMonetizationLayout extends SiblingRecyclerPagerLayout implem
             if (!v.isEnabled() || starsAdsButton.isLoading()) return;
 
             starsAdsButton.setLoading(true);
-            TLRPC.TL_payments_getStarsRevenueAdsAccountUrl req = new TLRPC.TL_payments_getStarsRevenueAdsAccountUrl();
+            TLMethod_payments_getStarsRevenueAdsAccountUrl req = new TLMethod_payments_getStarsRevenueAdsAccountUrl();
             req.peer = MessagesController.getInstance(currentAccount).getInputPeer(dialogId);
             ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
-                if (res instanceof TLRPC.TL_payments_starsRevenueAdsAccountUrl) {
-                    Browser.openUrl(context, ((TLRPC.TL_payments_starsRevenueAdsAccountUrl) res).url);
+                if (res instanceof TLGen_payments_StarsRevenueAdsAccountUrl) {
+                    Browser.openUrl(context, ((TLGen_payments_StarsRevenueAdsAccountUrl) res).url);
                 }
                 AndroidUtilities.runOnUIThread(() -> {
                     starsAdsButton.setLoading(false);
@@ -621,26 +620,26 @@ public class ChannelMonetizationLayout extends SiblingRecyclerPagerLayout implem
     }
 
 
-    private void initWithdraw(boolean stars, TLRPC.InputCheckPasswordSRP password, TwoStepVerificationActivity passwordFragment) {
+    private void initWithdraw(boolean stars, TLGen_InputCheckPasswordSRP password, TwoStepVerificationActivity passwordFragment) {
         if (fragment == null) return;
         Activity parentActivity = fragment.getParentActivity();
-        TLRPC.User currentUser = UserConfig.getInstance(currentAccount).getCurrentUser();
+        TLGen_User currentUser = UserConfig.getInstance(currentAccount).getCurrentUser();
         if (parentActivity == null || currentUser == null) return;
 
         TLObject r;
         if (stars) {
-            TLRPC.TL_payments_getStarsRevenueWithdrawalUrl req = new TLRPC.TL_payments_getStarsRevenueWithdrawalUrl();
+            TLMethod_payments_getStarsRevenueWithdrawalUrl req = new TLMethod_payments_getStarsRevenueWithdrawalUrl();
             req.ton = false;
             req.peer = MessagesController.getInstance(currentAccount).getInputPeer(dialogId);
-            req.password = password != null ? password : new TLRPC.TL_inputCheckPasswordEmpty();
+            req.password = password != null ? password : new TLGen_InputCheckPasswordSRP_inputCheckPasswordEmpty();
             req.flags |= 2;
             req.amount = starsBalanceEditTextValue;
             r = req;
         } else {
-            TLRPC.TL_payments_getStarsRevenueWithdrawalUrl req = new TLRPC.TL_payments_getStarsRevenueWithdrawalUrl();
+            TLMethod_payments_getStarsRevenueWithdrawalUrl req = new TLMethod_payments_getStarsRevenueWithdrawalUrl();
             req.ton = true;
             req.peer = MessagesController.getInstance(currentAccount).getInputPeer(dialogId);
-            req.password = password != null ? password : new TLRPC.TL_inputCheckPasswordEmpty();
+            req.password = password != null ? password : new TLGen_InputCheckPasswordSRP_inputCheckPasswordEmpty();
             r = req;
         }
         ConnectionsManager.getInstance(currentAccount).sendRequest(r, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
@@ -727,10 +726,10 @@ public class ChannelMonetizationLayout extends SiblingRecyclerPagerLayout implem
                         fragment.showDialog(builder.create());
                     }
                 } else if ("SRP_ID_INVALID".equals(error.text)) {
-                    TL_account.getPassword getPasswordReq = new TL_account.getPassword();
+                    TLMethod_account_getPassword getPasswordReq = new TLMethod_account_getPassword();
                     ConnectionsManager.getInstance(currentAccount).sendRequest(getPasswordReq, (response2, error2) -> AndroidUtilities.runOnUIThread(() -> {
                         if (error2 == null) {
-                            TL_account.Password currentPassword = (TL_account.Password) response2;
+                            TLGen_account_Password currentPassword = (TLGen_account_Password) response2;
                             passwordFragment.setCurrentPasswordInfo(null, currentPassword);
                             TwoStepVerificationActivity.initPasswordNewAlgo(currentPassword);
                             initWithdraw(stars, passwordFragment.getNewSrpPassword(), passwordFragment);
@@ -746,8 +745,8 @@ public class ChannelMonetizationLayout extends SiblingRecyclerPagerLayout implem
             } else {
                 passwordFragment.needHideProgress();
                 passwordFragment.finishFragment();
-                if (response instanceof TLRPC.TL_payments_starsRevenueWithdrawalUrl) {
-                    Browser.openUrl(getContext(), ((TLRPC.TL_payments_starsRevenueWithdrawalUrl) response).url);
+                if (response instanceof TLGen_payments_StarsRevenueWithdrawalUrl) {
+                    Browser.openUrl(getContext(), ((TLGen_payments_StarsRevenueWithdrawalUrl) response).url);
                     if (stars) {
                         loadStarsStats(true);
                     }
@@ -816,25 +815,25 @@ public class ChannelMonetizationLayout extends SiblingRecyclerPagerLayout implem
     private void loadStarsStats(boolean force) {
         if (!starsRevenueAvailable) return;
 
-        TLRPC.TL_payments_starsRevenueStats cachedStats = BotStarsController.getInstance(currentAccount).getStarsRevenueStats(dialogId, force);
+        TLGen_payments_StarsRevenueStats cachedStats = BotStarsController.getInstance(currentAccount).getStarsRevenueStats(dialogId, force);
         if (cachedStats != null) {
             AndroidUtilities.runOnUIThread(() -> {
                 applyStarsStats(cachedStats);
             });
         } else {
-            TLRPC.TL_payments_getStarsRevenueStats req2 = new TLRPC.TL_payments_getStarsRevenueStats();
+            TLMethod_payments_getStarsRevenueStats req2 = new TLMethod_payments_getStarsRevenueStats();
             req2.peer = MessagesController.getInstance(currentAccount).getInputPeer(dialogId);
             req2.dark = Theme.isCurrentThemeDark();
             ConnectionsManager.getInstance(currentAccount).sendRequest(req2, (res2, err) -> AndroidUtilities.runOnUIThread(() -> {
-                if (res2 instanceof TLRPC.TL_payments_starsRevenueStats) {
-                    TLRPC.TL_payments_starsRevenueStats stats = (TLRPC.TL_payments_starsRevenueStats) res2;
+                if (res2 instanceof TLGen_payments_StarsRevenueStats) {
+                    TLGen_payments_StarsRevenueStats stats = (TLGen_payments_StarsRevenueStats) res2;
                     applyStarsStats(stats);
                 }
             }));
         }
     }
 
-    private void applyStarsStats(TLRPC.TL_payments_starsRevenueStats stats) {
+    private void applyStarsStats(TLGen_payments_StarsRevenueStats stats) {
         final boolean first = starsRevenueChart == null;
         stars_rate = stats.usd_rate;
         starsRevenueChart = StatisticActivity.createViewData(stats.revenue_graph, getString(R.string.MonetizationGraphStarsRevenue), 2);
@@ -859,7 +858,7 @@ public class ChannelMonetizationLayout extends SiblingRecyclerPagerLayout implem
     }
 
     private void initLevel() {
-        TLRPC.Chat chat = MessagesController.getInstance(currentAccount).getChat(-dialogId);
+        TLGen_Chat chat = MessagesController.getInstance(currentAccount).getChat(-dialogId);
         if (chat != null) {
             currentBoostLevel = chat.level;
         }
@@ -876,20 +875,20 @@ public class ChannelMonetizationLayout extends SiblingRecyclerPagerLayout implem
         loadStarsStats(false);
 
         if (tonRevenueAvailable) {
-            TLRPC.TL_payments_getStarsRevenueStats req = new TLRPC.TL_payments_getStarsRevenueStats();
+            TLMethod_payments_getStarsRevenueStats req = new TLMethod_payments_getStarsRevenueStats();
             req.dark = Theme.isCurrentThemeDark();
             req.ton = true;
             req.peer = MessagesController.getInstance(currentAccount).getInputPeer(dialogId);
 //            int stats_dc = -1;
-            TLRPC.ChatFull chatFull = MessagesController.getInstance(currentAccount).getChatFull(-dialogId);
+            TLGen_ChatFull chatFull = MessagesController.getInstance(currentAccount).getChatFull(-dialogId);
             if (chatFull != null) {
 //                stats_dc = chatFull.stats_dc;
                 initialSwitchOffValue = switchOffValue = chatFull.restricted_sponsored;
             }
 //            if (stats_dc == -1) return;
             ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
-                if (res instanceof TLRPC.TL_payments_starsRevenueStats) {
-                    TLRPC.TL_payments_starsRevenueStats stats = (TLRPC.TL_payments_starsRevenueStats) res;
+                if (res instanceof TLGen_payments_StarsRevenueStats) {
+                    TLGen_payments_StarsRevenueStats stats = (TLGen_payments_StarsRevenueStats) res;
 
                     impressionsChart = StatisticActivity.createViewData(stats.top_hours_graph, getString(R.string.MonetizationGraphImpressions), 0);
                     if (stats.revenue_graph != null) {
@@ -913,7 +912,7 @@ public class ChannelMonetizationLayout extends SiblingRecyclerPagerLayout implem
         }
     }
 
-    public void setupBalances(boolean ton, TLRPC.TL_starsRevenueStatus balances) {
+    public void setupBalances(boolean ton, TLGen_StarsRevenueStatus balances) {
         if (ton) {
             availableValue.contains1 = true;
             availableValue.crypto_amount = balances.available_balance.amount;
@@ -1012,8 +1011,8 @@ public class ChannelMonetizationLayout extends SiblingRecyclerPagerLayout implem
     private void fillItems(ArrayList<UItem> items, UniversalAdapter adapter) {
         transactionsRow = RecyclerView.NO_POSITION;
         int stats_dc = -1;
-        TLRPC.Chat chat = MessagesController.getInstance(currentAccount).getChat(-dialogId);
-        TLRPC.ChatFull chatFull = MessagesController.getInstance(currentAccount).getChatFull(-dialogId);
+        TLGen_Chat chat = MessagesController.getInstance(currentAccount).getChat(-dialogId);
+        TLGen_ChatFull chatFull = MessagesController.getInstance(currentAccount).getChatFull(-dialogId);
         if (chatFull != null) {
             stats_dc = chatFull.stats_dc;
         }
@@ -1097,7 +1096,7 @@ public class ChannelMonetizationLayout extends SiblingRecyclerPagerLayout implem
         if (switchOffValue == initialSwitchOffValue)
             return;
 
-        TLRPC.TL_channels_restrictSponsoredMessages req = new TLRPC.TL_channels_restrictSponsoredMessages();
+        TLMethod_channels_restrictSponsoredMessages req = new TLMethod_channels_restrictSponsoredMessages();
         req.channel = MessagesController.getInstance(currentAccount).getInputChannel(-dialogId);
         req.restricted = switchOffValue;
         ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> {
@@ -1105,11 +1104,11 @@ public class ChannelMonetizationLayout extends SiblingRecyclerPagerLayout implem
                 AndroidUtilities.runOnUIThread(() -> {
                     BulletinFactory.showError(err);
                 });
-            } else if (res instanceof TLRPC.Updates) {
+            } else if (res instanceof TLGen_Updates) {
                 AndroidUtilities.runOnUIThread(() -> {
                     initialSwitchOffValue = switchOffValue;
                 });
-                MessagesController.getInstance(currentAccount).processUpdates((TLRPC.Updates) res, false);
+                MessagesController.getInstance(currentAccount).processUpdates((TLGen_Updates) res, false);
             }
         });
     }
@@ -1597,11 +1596,11 @@ public class ChannelMonetizationLayout extends SiblingRecyclerPagerLayout implem
             String ownerName;
             TLObject owner;
             if (dialogId < 0) {
-                TLRPC.Chat chat = MessagesController.getInstance(currentAccount).getChat(-dialogId);
+                TLGen_Chat chat = MessagesController.getInstance(currentAccount).getChat(-dialogId);
                 ownerName = chat == null ? "" : chat.title;
                 owner = chat;
             } else {
-                TLRPC.User user = MessagesController.getInstance(currentAccount).getUser(dialogId);
+                TLGen_User user = MessagesController.getInstance(currentAccount).getUser(dialogId);
                 ownerName = UserObject.getUserName(user);
                 owner = user;
             }
@@ -1976,14 +1975,14 @@ public class ChannelMonetizationLayout extends SiblingRecyclerPagerLayout implem
                 if (tonTransactionsLastOffset == null || !tonRevenueAvailable)
                     return;
                 loadingTransactions[type] = true;
-                TL_stars.TL_payments_getStarsTransactions req = new TL_stars.TL_payments_getStarsTransactions();
+                TLMethod_payments_getStarsTransactions req = new TLMethod_payments_getStarsTransactions();
                 req.ton = true;
                 req.peer = MessagesController.getInstance(currentAccount).getInputPeer(dialogId);
                 req.offset = tonTransactionsLastOffset;
                 req.limit = tonTransactions.isEmpty() ? 5 : 20;
                 ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
-                    if (res instanceof TL_stars.StarsStatus) {
-                        TL_stars.StarsStatus r = (TL_stars.StarsStatus) res;
+                    if (res instanceof TLGen_payments_StarsStatus) {
+                        TLGen_payments_StarsStatus r = (TLGen_payments_StarsStatus) res;
                         MessagesController.getInstance(currentAccount).putUsers(r.users, false);
                         MessagesController.getInstance(currentAccount).putChats(r.chats, false);
                         tonTransactions.addAll(r.history);
@@ -2004,14 +2003,14 @@ public class ChannelMonetizationLayout extends SiblingRecyclerPagerLayout implem
                 if (starsLastOffset == null || !starsRevenueAvailable)
                     return;
                 loadingTransactions[type] = true;
-                TL_stars.TL_payments_getStarsTransactions req = new TL_stars.TL_payments_getStarsTransactions();
+                TLMethod_payments_getStarsTransactions req = new TLMethod_payments_getStarsTransactions();
                 req.ton = false;
                 req.peer = MessagesController.getInstance(currentAccount).getInputPeer(dialogId);
                 req.offset = starsLastOffset;
                 req.limit = starsTransactions.isEmpty() ? 5 : 20;
                 ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
-                    if (res instanceof TL_stars.StarsStatus) {
-                        TL_stars.StarsStatus r = (TL_stars.StarsStatus) res;
+                    if (res instanceof TLGen_payments_StarsStatus) {
+                        TLGen_payments_StarsStatus r = (TLGen_payments_StarsStatus) res;
                         MessagesController.getInstance(currentAccount).putUsers(r.users, false);
                         MessagesController.getInstance(currentAccount).putChats(r.chats, false);
                         starsTransactions.addAll(r.history);
@@ -2204,12 +2203,12 @@ public static void Z(org.telegram.ui.ChannelMonetizationLayout p0, java.util.Arr
     }
 
 
-        public /* synthetic */ void opex_lambda$initLevel$32(TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus) {
+        public /* synthetic */ void opex_lambda$initLevel$32(TLGen_premium_BoostsStatus tL_premium_boostsStatus) {
         AndroidUtilities.runOnUIThread(new zc0(this, tL_premium_boostsStatus, (byte) 1));
     }
 
 
-        public /* synthetic */ void opex_lambda$initLevel$31(TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus) {
+        public /* synthetic */ void opex_lambda$initLevel$31(TLGen_premium_BoostsStatus tL_premium_boostsStatus) {
         UniversalAdapter universalAdapter;
         this.boostsStatus = tL_premium_boostsStatus;
         if (tL_premium_boostsStatus != null) {
@@ -2233,7 +2232,7 @@ public static void Z(org.telegram.ui.ChannelMonetizationLayout p0, java.util.Arr
     }
 
 
-        public void opex_lambda$loadStarsStats$27(TLRPC.TL_payments_starsRevenueStats tL_payments_starsRevenueStats) {
+        public void opex_lambda$loadStarsStats$27(TLGen_payments_StarsRevenueStats tL_payments_starsRevenueStats) {
         FrameLayout frameLayout;
         ChartData chartData;
         ArrayList<ChartData.Line> arrayList;
@@ -2260,8 +2259,8 @@ public static void Z(org.telegram.ui.ChannelMonetizationLayout p0, java.util.Arr
 
 
         public /* synthetic */ void opex_lambda$new$13(TLObject tLObject, Context context) {
-        if (tLObject instanceof TLRPC.TL_payments_starsRevenueAdsAccountUrl) {
-            Browser.openUrl(context, ((TLRPC.TL_payments_starsRevenueAdsAccountUrl) tLObject).url);
+        if (tLObject instanceof TLGen_payments_StarsRevenueAdsAccountUrl) {
+            Browser.openUrl(context, ((TLGen_payments_StarsRevenueAdsAccountUrl) tLObject).url);
         }
         AndroidUtilities.runOnUIThread(new hd0(this, (byte) 4), 1000L);
     }
@@ -2338,7 +2337,7 @@ public static void K(org.telegram.ui.ChannelMonetizationLayout p0, org.telegram.
 
     public /* synthetic */ void opex_lambda$initWithdraw$23(TLRPC.TL_error tL_error, TLObject tLObject, TwoStepVerificationActivity twoStepVerificationActivity, boolean z) {
         if (tL_error == null) {
-            TL_account.Password password = (TL_account.Password) tLObject;
+            TLGen_account_Password password = (TLGen_account_Password) tLObject;
             twoStepVerificationActivity.setCurrentPasswordInfo(null, password);
             TwoStepVerificationActivity.initPasswordNewAlgo(password);
             initWithdraw(z, twoStepVerificationActivity.getNewSrpPassword(), twoStepVerificationActivity);
@@ -2352,8 +2351,8 @@ public static void K(org.telegram.ui.ChannelMonetizationLayout p0, org.telegram.
         if (tL_error == null) {
             twoStepVerificationActivity.needHideProgress();
             twoStepVerificationActivity.finishFragment();
-            if (tLObject instanceof TLRPC.TL_payments_starsRevenueWithdrawalUrl) {
-                Browser.openUrl(getContext(), ((TLRPC.TL_payments_starsRevenueWithdrawalUrl) tLObject).url);
+            if (tLObject instanceof TLGen_payments_StarsRevenueWithdrawalUrl) {
+                Browser.openUrl(getContext(), ((TLGen_payments_StarsRevenueWithdrawalUrl) tLObject).url);
                 if (z) {
                     loadStarsStats(true);
                 }
@@ -2363,7 +2362,7 @@ public static void K(org.telegram.ui.ChannelMonetizationLayout p0, org.telegram.
         }
         if (!"PASSWORD_MISSING".equals(tL_error.text) && !tL_error.text.startsWith("PASSWORD_TOO_FRESH_") && !tL_error.text.startsWith("SESSION_TOO_FRESH_")) {
             if ("SRP_ID_INVALID".equals(tL_error.text)) {
-                ConnectionsManager.getInstance(this.currentAccount).sendRequest(new TL_account.getPassword(), new vz(this, twoStepVerificationActivity, z, b), 8);
+                ConnectionsManager.getInstance(this.currentAccount).sendRequest(new TLMethod_account_getPassword(), new vz(this, twoStepVerificationActivity, z, b), 8);
                 return;
             }
             if (twoStepVerificationActivity != null) {
@@ -2481,7 +2480,7 @@ public static void K(org.telegram.ui.ChannelMonetizationLayout p0, org.telegram.
     }
 
 
-    public /* synthetic */ void opex_lambda$new$9(TwoStepVerificationActivity twoStepVerificationActivity, TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP) {
+    public /* synthetic */ void opex_lambda$new$9(TwoStepVerificationActivity twoStepVerificationActivity, TLGen_InputCheckPasswordSRP inputCheckPasswordSRP) {
         initWithdraw(true, inputCheckPasswordSRP, twoStepVerificationActivity);
     }
 
@@ -2492,7 +2491,7 @@ public static void K(org.telegram.ui.ChannelMonetizationLayout p0, org.telegram.
     }
 
 
-    public /* synthetic */ void opex_lambda$new$16(TwoStepVerificationActivity twoStepVerificationActivity, TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP) {
+    public /* synthetic */ void opex_lambda$new$16(TwoStepVerificationActivity twoStepVerificationActivity, TLGen_InputCheckPasswordSRP inputCheckPasswordSRP) {
         initWithdraw(true, inputCheckPasswordSRP, twoStepVerificationActivity);
     }
 
@@ -2503,7 +2502,7 @@ public static void K(org.telegram.ui.ChannelMonetizationLayout p0, org.telegram.
     }
 
 
-    public /* synthetic */ void opex_lambda$new$4(TwoStepVerificationActivity twoStepVerificationActivity, TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP) {
+    public /* synthetic */ void opex_lambda$new$4(TwoStepVerificationActivity twoStepVerificationActivity, TLGen_InputCheckPasswordSRP inputCheckPasswordSRP) {
         initWithdraw(false, inputCheckPasswordSRP, twoStepVerificationActivity);
     }
 

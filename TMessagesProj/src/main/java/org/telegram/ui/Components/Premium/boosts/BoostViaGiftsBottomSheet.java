@@ -361,11 +361,11 @@ public class BoostViaGiftsBottomSheet extends BottomSheetWithRecyclerListView im
         NotificationCenter.getInstance(currentAccount).addWeakObserver(this, NotificationCenter.starGiveawayOptionsLoaded);
     }
 
-    public static void L0(long dialogId, long stars, TL_stories.PrepaidGiveaway prepaidGiveaway, TL_stories.TL_prepaidStarsGiveaway starsGiveaway, BoostViaGiftsBottomSheet sheet) {
+    public static void L0(long dialogId, long stars, TLGen_PrepaidGiveaway prepaidGiveaway, TLGen_PrepaidGiveaway_prepaidStarsGiveaway starsGiveaway, BoostViaGiftsBottomSheet sheet) {
         sheet.launchPreparedGiveaway(prepaidGiveaway, starsGiveaway, dialogId, stars);
     }
 
-    private void launchPreparedGiveaway(TL_stories.PrepaidGiveaway prepaidGiveaway, TL_stories.TL_prepaidStarsGiveaway starsGiveaway, long dialogId, long stars) {
+    private void launchPreparedGiveaway(TLGen_PrepaidGiveaway prepaidGiveaway, TLGen_PrepaidGiveaway_prepaidStarsGiveaway starsGiveaway, long dialogId, long stars) {
         int dateInt = BoostRepository.prepareServerDate(selectedEndDate);
         boolean onlyNewSubscribers = selectedParticipantsType == ParticipantsTypeCell.TYPE_NEW;
         actionBtn.updateLoading(true);
@@ -392,7 +392,7 @@ public class BoostViaGiftsBottomSheet extends BottomSheetWithRecyclerListView im
                 });
     }
 
-    public static void q0(ChatActivity chatActivity, TL_stars.TL_starsGiveawayOption option) {
+    public static void q0(ChatActivity chatActivity, TLGen_StarsGiveawayOption option) {
         BulletinFactory.of(chatActivity)
                 .createSimpleBulletin(
                         R.raw.stars_send,
@@ -403,7 +403,7 @@ public class BoostViaGiftsBottomSheet extends BottomSheetWithRecyclerListView im
                 .show(true);
     }
 
-    public static void E0(BoostViaGiftsBottomSheet sheet, TL_stories.PrepaidGiveaway prepaidGiveaway) {
+    public static void E0(BoostViaGiftsBottomSheet sheet, TLGen_PrepaidGiveaway prepaidGiveaway) {
         NotificationCenter.getInstance(UserConfig.selectedAccount).postNotificationName(
                 NotificationCenter.boostByChannelCreated, sheet.currentChat, true, prepaidGiveaway);
     }
@@ -898,7 +898,7 @@ public class BoostViaGiftsBottomSheet extends BottomSheetWithRecyclerListView im
             return;
         }
         if (view instanceof DurationCell) {
-            this.selectedMonths = ((TLRPC.TL_premiumGiftCodeOption) ((DurationCell) view).getGifCode()).months;
+            this.selectedMonths = ((TLGen_PremiumGiftCodeOption) ((DurationCell) view).getGifCode()).months;
             updateRows(false, false);
             this.adapter.notifyAllVisibleTextDividers();
             return;
@@ -923,7 +923,7 @@ public class BoostViaGiftsBottomSheet extends BottomSheetWithRecyclerListView im
             }
             return;
         }
-        TL_stars.TL_starsGiveawayOption option = ((StarGiveawayOptionCell) view).getOption();
+        TLGen_StarsGiveawayOption option = ((StarGiveawayOptionCell) view).getOption();
         if (option != null) {
             this.selectedStars = option.stars;
             updateRows(true, true);
@@ -933,7 +933,7 @@ public class BoostViaGiftsBottomSheet extends BottomSheetWithRecyclerListView im
     }
 
 
-        public /* synthetic */ void opex_lambda$new$12(TL_stars.TL_starsGiveawayOption tL_starsGiveawayOption, Boolean bool, String str) {
+        public /* synthetic */ void opex_lambda$new$12(TLGen_StarsGiveawayOption tL_starsGiveawayOption, Boolean bool, String str) {
         this.actionBtn.button.setLoading(false);
         if (getContext() != null) {
             BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();

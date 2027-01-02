@@ -57,7 +57,6 @@ import org.telegram.messenger.MessagesController;
 import org.telegram.messenger.NotificationCenter;
 import org.telegram.messenger.R;
 import org.telegram.messenger.UserConfig;
-import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.ActionBar.ActionBar;
 import org.telegram.ui.ActionBar.ActionBarMenuItem;
@@ -119,6 +118,7 @@ import org.telegram.ui.Opexgram.x93;
 import java.util.HashSet;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tlgen.*;
 import org.telegram.ui.Components.UniversalRecyclerView;
 import org.telegram.ui.Wallet.WalletSendEnterAmount;
 
@@ -441,7 +441,7 @@ public class WalletSendEnterAmount extends UniversalFragment implements Notifica
                 ThemeBind.editHandlesColor(editText, cursorColorKey, resourcesProvider);
                 ThemeBind.highlightColor(editText, ThemeBind.multAlpha(inCurrency ? Theme.key_wallet_inputCurrency : Theme.key_featuredStickers_addButton, .3f), resourcesProvider);
             }
-            final TL_wallet.currencyRate rate = wallet.currencies.getSelectedCurrencyRate();
+            final TLGen_CurrencyRate rate = wallet.currencies.getSelectedCurrencyRate();
             final String code = wallet.currencies.getCurrency();
             final boolean usd = TextUtils.equals(code, "USD");
             final String symbol = rate != null && !TextUtils.isEmpty(rate.symbol) ? rate.symbol : usd ? "$" : code;
@@ -873,8 +873,8 @@ public class WalletSendEnterAmount extends UniversalFragment implements Notifica
         }
     }
 
-    private TL_wallet.walletUserAddress recipient;
-    private TLRPC.User recipientUser;
+    private TLGen_WalletUserAddress recipient;
+    private TLGen_User recipientUser;
     private String recipientAddress;
     private String recipientDomain;
     private boolean loadingRecipient;
@@ -968,7 +968,7 @@ public class WalletSendEnterAmount extends UniversalFragment implements Notifica
     private int keyboardInset;
     private boolean inputInCurrency;
 
-    public WalletSendEnterAmount(TLRPC.User user) {
+    public WalletSendEnterAmount(TLGen_User user) {
         this.recipientUser = user;
         this.recipientAddress = null;
 
@@ -1795,7 +1795,7 @@ public class WalletSendEnterAmount extends UniversalFragment implements Notifica
     }
 
     private char getCurrencyDecimalSeparator() {
-        final TL_wallet.currencyRate rate = getSelectedCurrencyRate();
+        final TLGen_CurrencyRate rate = getSelectedCurrencyRate();
         return rate == null || TextUtils.isEmpty(rate.decimalSeparator)
                 ? '.'
                 : rate.decimalSeparator.charAt(0);
@@ -1916,20 +1916,20 @@ public class WalletSendEnterAmount extends UniversalFragment implements Notifica
     }
 
     private int getCurrencyFractionDigits() {
-        final TL_wallet.currencyRate rate = getSelectedCurrencyRate();
+        final TLGen_CurrencyRate rate = getSelectedCurrencyRate();
         if (rate != null) {
             return rate.exp;
         }
         return TextUtils.equals(GramWallet.getInstance(currentAccount).currencies.getCurrency(), "USD") ? 2 : 0;
     }
 
-    private TL_wallet.currencyRate getSelectedCurrencyRate() {
+    private TLGen_CurrencyRate getSelectedCurrencyRate() {
         final GramWallet wallet = GramWallet.getInstance(currentAccount);
-        final TL_wallet.currencyRates rates = wallet.currencies.getCurrencies();
+        final TLGen_payments_CurrencyRates rates = wallet.currencies.getCurrencies();
         if (rates == null) {
             return null;
         }
-        for (TL_wallet.currencyRate rate : rates.rates) {
+        for (TLGen_CurrencyRate rate : rates.rates) {
             if (rate != null && TextUtils.equals(rate.currency, wallet.currencies.getCurrency())) {
                 return rate;
             }

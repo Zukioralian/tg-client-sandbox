@@ -2,10 +2,8 @@ package org.telegram.ui.Opexgram;
 
 import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
-import org.telegram.tgnet.tl.TL_bots;
-import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tlgen.*;
 
 public final /* synthetic */ class id4 implements Runnable {
     public final /* synthetic */ byte a;
@@ -22,13 +20,13 @@ public final /* synthetic */ class id4 implements Runnable {
     public final void run() {
         switch (this.a) {
             case 0:
-                if (this.c instanceof TL_stars.StarsStatus) {
-                    this.b.f = ((TL_stars.StarsStatus) this.c).balance;
+                if (this.c instanceof TLGen_payments_StarsStatus) {
+                    this.b.f = ((TLGen_payments_StarsStatus) this.c).balance;
                     this.b.f();
                 }
                 return;
             case 1:
-                if (this.c instanceof TLRPC.TL_users_userFull) {
+                if (this.c instanceof TLGen_users_UserFull) {
                     this.b.c = pb4.f(this.c, false);
                     this.b.d = pb4.f(this.c, true);
                     this.b.e = true;
@@ -44,8 +42,8 @@ public final /* synthetic */ class id4 implements Runnable {
                 this.b.f();
                 return;
             default:
-                if (this.c instanceof TL_bots.BotMenuButton) {
-                    this.b.b = (TL_bots.BotMenuButton) this.c;
+                if (this.c instanceof TLGen_BotMenuButton) {
+                    this.b.b = (TLGen_BotMenuButton) this.c;
                     this.b.f();
                 }
                 return;

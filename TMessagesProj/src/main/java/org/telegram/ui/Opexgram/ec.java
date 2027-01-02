@@ -4,7 +4,7 @@ import android.content.Intent;
 import androidx.car.app.hardware.common.CarResultStub;
 import com.google.android.gms.tasks.Continuation;
 import com.google.android.gms.tasks.Task;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.CallLogActivity;
@@ -40,11 +40,11 @@ public final /* synthetic */ class ec implements AlertDialog.OnButtonClickListen
         throw new UnsupportedOperationException();
     }
 
-    public final void didEnterPassword(TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP) {
+    public final void didEnterPassword(TLGen_InputCheckPasswordSRP inputCheckPasswordSRP) {
         StarGiftSheet.q2((StarGiftSheet) this.c, (TwoStepVerificationActivity) this.d, this.b, inputCheckPasswordSRP);
     }
 
-    public final void didSelectContact(TLRPC.User user, String str, ContactsActivity contactsActivity) {
+    public final void didSelectContact(TLGen_User user, String str, ContactsActivity contactsActivity) {
         LaunchActivity.I1((LaunchActivity) this.c, this.b, (int[]) this.d, user, str, contactsActivity);
     }
 
@@ -55,7 +55,7 @@ public final /* synthetic */ class ec implements AlertDialog.OnButtonClickListen
         Object obj2 = this.c;
         switch (b) {
             case 0:
-                AlertsCreator.o0((BaseFragment) obj2, (TLRPC.User) obj, z, alertDialog, i);
+                AlertsCreator.o0((BaseFragment) obj2, (TLGen_User) obj, z, alertDialog, i);
                 break;
             case 1:
                 CallLogActivity.y((CallLogActivity) obj2, z, (boolean[]) obj, alertDialog, i);
@@ -64,7 +64,7 @@ public final /* synthetic */ class ec implements AlertDialog.OnButtonClickListen
                 LoginActivity.m(z, (String) obj, (BaseFragment) obj2, alertDialog, i);
                 break;
             default:
-                PassportActivity.B((PassportActivity) obj2, (TLRPC.TL_secureRequiredType) obj, z, alertDialog, i);
+                PassportActivity.B((PassportActivity) obj2, (TLGen_SecureRequiredType_secureRequiredType) obj, z, alertDialog, i);
                 break;
         }
     }

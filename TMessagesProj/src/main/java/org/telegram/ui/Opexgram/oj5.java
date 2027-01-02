@@ -8,7 +8,7 @@ import org.telegram.messenger.SecretChatHelper;
 import org.telegram.messenger.SharedConfig;
 import org.telegram.messenger.UserConfig;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.ActionBar.ThemeColors;
 import org.telegram.ui.Adapters.SearchAdapterHelper;
@@ -88,8 +88,8 @@ public final class oj5 implements Comparator {
             }
             case 12:
             case 13: {
-                TL_stars.SavedStarGift left = (TL_stars.SavedStarGift) first;
-                TL_stars.SavedStarGift right = (TL_stars.SavedStarGift) second;
+                TLGen_SavedStarGift left = (TLGen_SavedStarGift) first;
+                TLGen_SavedStarGift right = (TLGen_SavedStarGift) second;
                 return right.date - left.date;
             }
             case 14: {

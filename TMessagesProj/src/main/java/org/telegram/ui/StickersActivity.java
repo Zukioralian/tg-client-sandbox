@@ -1129,7 +1129,7 @@ public static int i(org.telegram.ui.StickersActivity p0, org.telegram.tgnet.TLRP
             this.needReorder = false;
             MediaDataController.getInstance(this.currentAccount).calcNewHash(this.currentType);
             this.activeReorderingRequests++;
-            TLRPC.TL_messages_reorderStickerSets tL_messages_reorderStickerSets = new TLRPC.TL_messages_reorderStickerSets();
+            TLMethod_messages_reorderStickerSets tL_messages_reorderStickerSets = new TLMethod_messages_reorderStickerSets();
             int i = this.currentType;
             tL_messages_reorderStickerSets.masks = i == 1;
             tL_messages_reorderStickerSets.emojis = i == 5;

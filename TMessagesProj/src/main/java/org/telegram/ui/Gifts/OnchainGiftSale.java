@@ -1083,16 +1083,16 @@ public class OnchainGiftSale {
     }
 
 
-        public static /* synthetic */ void opex_lambda$quoteStarsLot$14(org.telegram.messenger.Utilities.Callback r5, org.telegram.messenger.Utilities.Callback2 r6, org.telegram.tgnet.tl.TL_stars.TL_starGiftUnique r7, org.telegram.tgnet.tl.TL_stars.StarGiftOnchainSalePayload r8, org.telegram.tgnet.TLRPC.TL_error r9) {
+        public static /* synthetic */ void opex_lambda$quoteStarsLot$14(org.telegram.messenger.Utilities.Callback r5, org.telegram.messenger.Utilities.Callback2 r6, org.telegram.tgnet.tl.TL_stars.TL_starGiftUnique r7, TLGen_payments_StarGiftOnchainSalePayload r8, org.telegram.tgnet.TLRPC.TL_error r9) {
         /*
             if (r5 == 0) goto L7
             java.lang.Boolean r0 = java.lang.Boolean.FALSE
             r5.run(r0)
         L7:
-            boolean r5 = r8 instanceof org.telegram.tgnet.tl.TL_stars.TL_payments_starGiftOnchainSalePayload
+            boolean r5 = r8 instanceof TLGen_payments_StarGiftOnchainSalePayload_starGiftOnchainSalePayload
             r0 = 0
             if (r5 == 0) goto L2e
-            org.telegram.tgnet.tl.TL_stars$TL_payments_starGiftOnchainSalePayload r8 = (org.telegram.tgnet.tl.TL_stars.TL_payments_starGiftOnchainSalePayload) r8
+            org.telegram.tgnet.tl.TL_stars$TL_payments_starGiftOnchainSalePayload r8 = (TLGen_payments_StarGiftOnchainSalePayload_starGiftOnchainSalePayload) r8
             java.lang.String r5 = r8.nft_address
             boolean r5 = android.text.TextUtils.isEmpty(r5)
             if (r5 != 0) goto L2e

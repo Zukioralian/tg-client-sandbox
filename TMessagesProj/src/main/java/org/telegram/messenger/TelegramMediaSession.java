@@ -814,8 +814,8 @@ public class TelegramMediaSession {
 
 public static void b(org.telegram.messenger.TelegramMediaSession p0, org.telegram.messenger.MessagesStorage p1, int p2) {
         ArrayList<Long> loadedDialogs = new ArrayList<>();
-        LongSparseArray<TLRPC.User> loadedUsers = new LongSparseArray<>();
-        LongSparseArray<TLRPC.Chat> loadedChats = new LongSparseArray<>();
+        LongSparseArray<TLGen_User> loadedUsers = new LongSparseArray<>();
+        LongSparseArray<TLGen_Chat> loadedChats = new LongSparseArray<>();
         try {
             ArrayList<Long> usersToLoad = new ArrayList<>();
             ArrayList<Long> chatsToLoad = new ArrayList<>();
@@ -834,16 +834,16 @@ public static void b(org.telegram.messenger.TelegramMediaSession p0, org.telegra
             }
             cursor.dispose();
             if (!usersToLoad.isEmpty()) {
-                ArrayList<TLRPC.User> usersArrayList = new ArrayList<>();
+                ArrayList<TLGen_User> usersArrayList = new ArrayList<>();
                 p1.getUsersInternal(usersToLoad, usersArrayList);
-                for (TLRPC.User user : usersArrayList) {
+                for (TLGen_User user : usersArrayList) {
                     loadedUsers.put(user.id, user);
                 }
             }
             if (!chatsToLoad.isEmpty()) {
-                ArrayList<TLRPC.Chat> chatsArrayList = new ArrayList<>();
+                ArrayList<TLGen_Chat> chatsArrayList = new ArrayList<>();
                 p1.getChatsInternal(TextUtils.join(",", chatsToLoad), chatsArrayList);
-                for (TLRPC.Chat chat : chatsArrayList) {
+                for (TLGen_Chat chat : chatsArrayList) {
                     loadedChats.put(chat.id, chat);
                 }
             }

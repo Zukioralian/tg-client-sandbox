@@ -885,15 +885,15 @@ public class ChatbotsActivity extends BaseFragment {
     }
 
 
-        public /* synthetic */ void opex_lambda$setValue$21(TL_account.connectedBots connectedbots) {
+        public /* synthetic */ void opex_lambda$setValue$21(TLGen_account_ConnectedBots connectedbots) {
         UniversalAdapter universalAdapter;
         this.currentValue = connectedbots;
-        TL_account.TL_connectedBot tL_connectedBot = (connectedbots == null || connectedbots.connected_bots.isEmpty()) ? null : this.currentValue.connected_bots.get(0);
+        TLGen_ConnectedBot tL_connectedBot = (connectedbots == null || connectedbots.connected_bots.isEmpty()) ? null : this.currentValue.connected_bots.get(0);
         this.currentBot = tL_connectedBot;
         this.selectedBot = tL_connectedBot == null ? null : getMessagesController().getUser(Long.valueOf(this.currentBot.bot_id));
-        TL_account.TL_connectedBot tL_connectedBot2 = this.currentBot;
+        TLGen_ConnectedBot tL_connectedBot2 = this.currentBot;
         this.rights = tL_connectedBot2 != null ? TL_account.TL_businessBotRights.clone(tL_connectedBot2.rights) : TL_account.TL_businessBotRights.makeDefault();
-        TL_account.TL_connectedBot tL_connectedBot3 = this.currentBot;
+        TLGen_ConnectedBot tL_connectedBot3 = this.currentBot;
         this.exclude = tL_connectedBot3 != null ? tL_connectedBot3.recipients.exclude_selected : true;
         BusinessRecipientsHelper businessRecipientsHelper = this.recipientsHelper;
         if (businessRecipientsHelper != null) {
@@ -926,17 +926,17 @@ public class ChatbotsActivity extends BaseFragment {
     }
 
 
-public static void l(org.telegram.ui.Business.ChatbotsActivity p0, org.telegram.tgnet.TLRPC.Updates p1) {
+public static void l(org.telegram.ui.Business.ChatbotsActivity p0, TLGen_Updates p1) {
         p0.opex_lambda$processDone$18(p1);
     }
 
 
     public /* synthetic */ void opex_lambda$processDone$18(TLObject tLObject) {
-        MessagesController.getInstance(this.currentAccount).opex_lambda$processUpdates$396((TLRPC.Updates) tLObject, false);
+        MessagesController.getInstance(this.currentAccount).opex_lambda$processUpdates$396((TLGen_Updates) tLObject, false);
     }
 
 
-    public /* synthetic */ void opex_lambda$processDone$20(int[] iArr, ArrayList arrayList, boolean z, TLRPC.User user, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$processDone$20(int[] iArr, ArrayList arrayList, boolean z, TLGen_User user, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new ps0(arrayList, tLObject, tL_error, user, this, z, iArr));
     }
 
@@ -944,20 +944,20 @@ public static void l(org.telegram.ui.Business.ChatbotsActivity p0, org.telegram.
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void opex_lambda$processDone$19(TLRPC.TL_error tL_error, TLObject tLObject, int[] iArr, ArrayList arrayList, boolean z, TLRPC.User user) {
+    public /* synthetic */ void opex_lambda$processDone$19(TLRPC.TL_error tL_error, TLObject tLObject, int[] iArr, ArrayList arrayList, boolean z, TLGen_User user) {
         BaseFragment safeLastFragment;
         if (tL_error != null) {
             this.doneButton.setLoading(false, true);
             BulletinFactory.showError(tL_error);
             return;
         }
-        if (tLObject instanceof TLRPC.TL_boolFalse) {
+        if (TLGen_Bool.boolFalse.is(tLObject)) {
             this.doneButton.setLoading(false, true);
             w80.w(BulletinFactory.of(this), R.string.UnknownError);
             return;
         }
-        if (tLObject instanceof TLRPC.Updates) {
-            Utilities.stageQueue.postRunnable(new js0(this, (TLRPC.Updates) tLObject, (byte) 1));
+        if (tLObject instanceof TLGen_Updates) {
+            Utilities.stageQueue.postRunnable(new js0(this, (TLGen_Updates) tLObject, (byte) 1));
         }
         int i = iArr[0] + 1;
         iArr[0] = i;

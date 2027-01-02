@@ -12,8 +12,8 @@ import org.telegram.messenger.voip.VoIPService;
 import org.telegram.tgnet.RequestTimeDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_phone;
 import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.ActionBarMenuSubItem;
 import org.telegram.ui.Components.ItemOptions;
 import org.telegram.ui.Wallet.GramWallet;
@@ -51,7 +51,7 @@ public final /* synthetic */ class ky6 implements Runnable {
                 VoIPPreNotificationService.c((Context) obj2, (Runnable) obj, (TLObject) obj4, (TLRPC.TL_error) obj3);
                 break;
             case 1:
-                VoIPService.N0((VoIPService) obj2, (TLObject) obj4, (TLRPC.TL_error) obj3, (TL_phone.checkGroupCall) obj);
+                VoIPService.N0((VoIPService) obj2, (TLObject) obj4, (TLRPC.TL_error) obj3, (TLMethod_phone_checkGroupCall) obj);
                 break;
             case 2:
                 VoIPService.J((AccountInstance) obj, (VoIPService) obj2, (TLObject) obj4, (TLRPC.TL_error) obj3);
@@ -60,7 +60,7 @@ public final /* synthetic */ class ky6 implements Runnable {
                 VoIPService.s((VoIPService) obj2, (TLObject) obj4, (TLRPC.TL_error) obj3, (byte[]) obj);
                 break;
             case 4:
-                VoIPService.r0((VoIPService) obj3, (TLObject) obj4, (TL_phone.PhoneCall) obj2, (TL_phone.exportGroupCallInvite) obj);
+                VoIPService.r0((VoIPService) obj3, (TLObject) obj4, (TLGen_PhoneCall) obj2, (TLMethod_phone_exportGroupCallInvite) obj);
                 break;
             case 5:
                 WalletActivity.n0((WalletActivity) obj4, (LinearLayout) obj3, (GramWallet) obj2, (ItemOptions) obj);
@@ -97,7 +97,7 @@ public final /* synthetic */ class ky6 implements Runnable {
         this.e = obj4;
     }
 
-    public /* synthetic */ ky6(VoIPService voIPService, TLObject tLObject, TL_phone.PhoneCall phoneCall, TL_phone.exportGroupCallInvite exportgroupcallinvite) {
+    public /* synthetic */ ky6(VoIPService voIPService, TLObject tLObject, TLGen_PhoneCall phoneCall, TLMethod_phone_exportGroupCallInvite exportgroupcallinvite) {
         this.a = (byte) 4;
         this.b = voIPService;
         this.c = tLObject;

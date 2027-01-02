@@ -66,6 +66,7 @@ import org.telegram.messenger.browser.Browser;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.ActionBar;
 import org.telegram.ui.ActionBar.SimpleActionBarDoneButton;
@@ -2824,12 +2825,12 @@ public class ChatEditActivity extends BaseFragment implements ImageUpdater.Image
     }
 
 
-public static void V(org.telegram.ui.ChatEditActivity p0, org.telegram.tgnet.TLRPC.Bool p1, org.telegram.tgnet.TLRPC.TL_error p2) {
+public static void V(org.telegram.ui.ChatEditActivity p0, TLEnumObject<TLGen_Bool> p1, org.telegram.tgnet.TLRPC.TL_error p2) {
         p0.opex_lambda$createView$47(p1, p2);
     }
 
 
-public static void g0(org.telegram.ui.ChatEditActivity p0, org.telegram.tgnet.tl.TL_bots.setBotInfo p1, org.telegram.tgnet.TLObject p2, org.telegram.tgnet.TLRPC.TL_error p3) {
+public static void g0(org.telegram.ui.ChatEditActivity p0, TLMethod_bots_setBotInfo p1, org.telegram.tgnet.TLObject p2, org.telegram.tgnet.TLRPC.TL_error p3) {
         p0.opex_lambda$processDone$65(p1, p2, p3);
     }
 
@@ -2846,7 +2847,7 @@ public static void g0(org.telegram.ui.ChatEditActivity p0, org.telegram.tgnet.tl
         AndroidUtilities.runOnUIThread(new wn0(this, (byte) 4));
     }
 
-    public /* synthetic */ void opex_lambda$createView$47(TLRPC.Bool bool, TLRPC.TL_error tL_error) {
+    public /* synthetic */ void opex_lambda$createView$47(TLEnumObject<TLGen_Bool> bool, TLRPC.TL_error tL_error) {
         if (tL_error != null) {
             BulletinFactory.of(this).showForError(tL_error);
         }
@@ -2856,8 +2857,8 @@ public static void g0(org.telegram.ui.ChatEditActivity p0, org.telegram.tgnet.tl
     }
 
 
-    public /* synthetic */ void opex_lambda$processDone$65(TL_bots.setBotInfo setbotinfo, TLObject tLObject, TLRPC.TL_error tL_error) {
-        TLRPC.UserFull userFull = this.userInfo;
+    public /* synthetic */ void opex_lambda$processDone$65(TLMethod_bots_setBotInfo setbotinfo, TLObject tLObject, TLRPC.TL_error tL_error) {
+        TLGen_UserFull userFull = this.userInfo;
         if (userFull != null) {
             userFull.about = setbotinfo.about;
             getMessagesStorage().updateUserInfo(this.userInfo, false);
@@ -2884,7 +2885,7 @@ public static void g0(org.telegram.ui.ChatEditActivity p0, org.telegram.tgnet.tl
             presentFragment(enableTopicsActivity);
             return;
         }
-        TLRPC.ChatFull chatFull = this.info;
+        TLGen_ChatFull chatFull = this.info;
         BulletinFactory.of(this).createSimpleBulletin(R.raw.topics, (chatFull == null || chatFull.linked_chat_id == 0) ? AndroidUtilities.replaceTags(LocaleController.formatPluralString("ChannelTopicsForbidden", getMessagesController().config.forumUpgradeParticipantsMin.get(), new Object[0])) : AndroidUtilities.replaceTags(LocaleController.getString("ChannelTopicsDiscussionForbidden", R.string.ChannelTopicsDiscussionForbidden))).show();
         try {
             frameLayout.performHapticFeedback(3);
@@ -2907,7 +2908,7 @@ public static void g0(org.telegram.ui.ChatEditActivity p0, org.telegram.tgnet.tl
 
         public /* synthetic */ void opex_lambda$loadLinksCount$0(TLRPC.TL_error tL_error, TLObject tLObject) {
         if (tL_error == null) {
-            this.info.invitesCount = ((TLRPC.TL_messages_exportedChatInvites) tLObject).count;
+            this.info.invitesCount = ((TLGen_messages_ExportedChatInvites) tLObject).count;
             getMessagesStorage().saveChatLinksCount(this.chatId, this.info.invitesCount);
             updateFields(false, false);
         }
@@ -2971,7 +2972,7 @@ public static void g0(org.telegram.ui.ChatEditActivity p0, org.telegram.tgnet.tl
         public /* synthetic */ void opex_lambda$openSetPhotoAlert$53() {
         this.avatarImage.setImageDrawable(this.avatarDrawable);
         this.setAvatarCell.setTextAndIcon((CharSequence) LocaleController.getString("ChatSetPhotoOrVideo", R.string.ChatSetPhotoOrVideo), R.drawable.msg_addphoto, true);
-        TLRPC.User user = this.currentUser;
+        TLGen_User user = this.currentUser;
         if (user != null) {
             user.photo = null;
             getMessagesController().putUser(this.currentUser, true);
@@ -2990,10 +2991,10 @@ public static void g0(org.telegram.ui.ChatEditActivity p0, org.telegram.tgnet.tl
         if (this.userId == 0) {
             MessagesController.getInstance(this.currentAccount).changeChatAvatar(this.chatId, null, null, null, null, 0.0d, null, null, null, null);
         } else {
-            TLRPC.TL_photos_updateProfilePhoto tL_photos_updateProfilePhoto = new TLRPC.TL_photos_updateProfilePhoto();
+            TLMethod_photos_updateProfilePhoto tL_photos_updateProfilePhoto = new TLMethod_photos_updateProfilePhoto();
             tL_photos_updateProfilePhoto.bot = getMessagesController().getInputUser(this.userId);
             tL_photos_updateProfilePhoto.flags |= 2;
-            tL_photos_updateProfilePhoto.id = new TLRPC.TL_inputPhotoEmpty();
+            tL_photos_updateProfilePhoto.id = new TLGen_InputPhoto_inputPhotoEmpty();
             getConnectionsManager().sendRequest(tL_photos_updateProfilePhoto, new un0(this, (byte) 2));
         }
         showAvatarProgress(false, true);
@@ -3036,7 +3037,7 @@ public static void g0(org.telegram.ui.ChatEditActivity p0, org.telegram.tgnet.tl
         if (this.donePressed) {
             return;
         }
-        TLRPC.Chat chat = this.currentChat;
+        TLGen_Chat chat = this.currentChat;
         if (chat.forum == this.forum && chat.forum_tabs == this.forumTabs && chat.forum_sidebar == this.forumSidebar) {
             return;
         }
@@ -3061,12 +3062,12 @@ public static void g0(org.telegram.ui.ChatEditActivity p0, org.telegram.tgnet.tl
     }
 
 
-public static void G(org.telegram.ui.ChatEditActivity p0, org.telegram.tgnet.TLRPC.Chat p1) {
+public static void G(org.telegram.ui.ChatEditActivity p0, TLGen_Chat p1) {
         p0.opex_lambda$createView$14(p1);
     }
 
 
-    public /* synthetic */ void opex_lambda$createView$14(TLRPC.Chat chat) {
+    public /* synthetic */ void opex_lambda$createView$14(TLGen_Chat chat) {
         presentFragment(StatisticActivity.create(chat));
     }
 
@@ -3083,10 +3084,10 @@ public static void K(org.telegram.ui.ChatEditActivity p0, boolean p1) {
 
 
     public /* synthetic */ void opex_lambda$createView$18(boolean z, TLObject tLObject, TLRPC.TL_error tL_error) {
-        if (!(tLObject instanceof TLRPC.Updates)) {
+        if (!(tLObject instanceof TLGen_Updates)) {
             AndroidUtilities.runOnUIThread(new wn0(this, (byte) 3));
         } else {
-            getMessagesController().opex_lambda$processUpdates$396((TLRPC.Updates) tLObject, false);
+            getMessagesController().opex_lambda$processUpdates$396((TLGen_Updates) tLObject, false);
             AndroidUtilities.runOnUIThread(new org.telegram.ui.Opexgram.n((byte) 9, this, z));
         }
     }

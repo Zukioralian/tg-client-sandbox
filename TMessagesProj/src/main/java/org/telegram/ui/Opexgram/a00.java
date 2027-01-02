@@ -14,7 +14,7 @@ import org.telegram.messenger.TopicsController;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.Components.ChatNotificationsPopupWrapper;
@@ -48,7 +48,7 @@ public final /* synthetic */ class a00 implements Runnable {
         Object obj3 = this.d;
         switch (b) {
             case 0:
-                BoostViaGiftsBottomSheet.L0(this.b, this.c, (TL_stories.PrepaidGiveaway) obj2, (TL_stories.TL_prepaidStarsGiveaway) obj, (BoostViaGiftsBottomSheet) obj3);
+                BoostViaGiftsBottomSheet.L0(this.b, this.c, (TLGen_PrepaidGiveaway) obj2, (TLGen_PrepaidGiveaway_prepaidStarsGiveaway) obj, (BoostViaGiftsBottomSheet) obj3);
                 break;
             case 1:
                 ChatNotificationsPopupWrapper.m((ItemOptions) obj3, this.b, this.c, (BaseFragment) obj2, (Theme.ResourcesProvider) obj);

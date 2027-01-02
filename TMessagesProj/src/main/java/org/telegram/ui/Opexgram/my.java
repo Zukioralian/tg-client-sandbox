@@ -18,7 +18,7 @@ import org.telegram.messenger.browser.Browser;
 import org.telegram.messenger.camera.CameraController;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.Theme;
@@ -93,7 +93,7 @@ public final /* synthetic */ class my implements Runnable {
                 MediaDataController.I((String) obj3, (MediaDataController) obj4, (TLObject) obj, (TLRPC.TL_error) obj2, z);
                 break;
             case 9:
-                ((MessagesController) obj4).opex_lambda$setParticipantBannedRole$102((TLRPC.TL_error) obj3, (BaseFragment) obj2, (TLRPC.TL_channels_editBanned) obj, z);
+                ((MessagesController) obj4).opex_lambda$setParticipantBannedRole$102((TLRPC.TL_error) obj3, (BaseFragment) obj2, (TLMethod_channels_editBanned) obj, z);
                 break;
             case 10:
                 ((MessagesStorage) obj4).opex_lambda$replaceMessageIfExists$255((TLRPC.Message) obj3, z, (ArrayList) obj2, (ArrayList) obj);
@@ -102,7 +102,7 @@ public final /* synthetic */ class my implements Runnable {
                 ((MessagesStorage) obj4).opex_lambda$putChannelViews$212((m33) obj3, (m33) obj2, (m33) obj, z);
                 break;
             case 12:
-                PaymentFormActivity.z0((PaymentFormActivity) obj4, z, (String) obj3, (String) obj2, (TL_account.updatePasswordSettings) obj);
+                PaymentFormActivity.z0((PaymentFormActivity) obj4, z, (String) obj3, (String) obj2, (TLMethod_account_updatePasswordSettings) obj);
                 break;
             case 13:
                 TLObject tLObject2 = (TLObject) obj;
@@ -116,7 +116,7 @@ public final /* synthetic */ class my implements Runnable {
                 ((SendMessagesHelper) obj4).opex_lambda$performSendMessageRequest$85((TLRPC.Message) obj3, z, (TLObject) obj2, (SendMessagesHelper.DelayedMessage) obj);
                 break;
             case 16:
-                ((SendMessagesHelper) obj4).opex_lambda$sendEditRichMessageRequest$26((TLRPC.TL_messages_editMessage) obj3, (MessageObject) obj2, (BaseFragment) obj, z);
+                ((SendMessagesHelper) obj4).opex_lambda$sendEditRichMessageRequest$26((TLMethod_messages_editMessage) obj3, (MessageObject) obj2, (BaseFragment) obj, z);
                 break;
             case Maneuver.TYPE_ON_RAMP_SHARP_LEFT /* 17 */:
                 StickersAlert.q0((BaseFragment) obj4, (TLRPC.TL_messages_stickerSet) obj3, (TLRPC.Document) obj2, (ChatActivity) obj, z);
@@ -125,7 +125,7 @@ public final /* synthetic */ class my implements Runnable {
                 StoryRecorder.e0((StoryRecorder) obj4, (Bitmap) obj2, z, (File) obj3, (StoryEntry) obj);
                 break;
             case Maneuver.TYPE_ON_RAMP_U_TURN_LEFT /* 19 */:
-                TwoStepVerificationSetupActivity.Y((TwoStepVerificationSetupActivity) obj4, (TLObject) obj2, z, (String) obj3, (TL_account.passwordInputSettings) obj);
+                TwoStepVerificationSetupActivity.Y((TwoStepVerificationSetupActivity) obj4, (TLObject) obj2, z, (String) obj3, (TLGen_account_PasswordInputSettings) obj);
                 break;
             default:
                 ((UnconfirmedAuthController) obj4).opex_lambda$updateList$7((boolean[]) obj3, (ArrayList) obj2, z, (Utilities.Callback) obj);
@@ -187,7 +187,7 @@ public final /* synthetic */ class my implements Runnable {
         this.f = textView;
     }
 
-    public /* synthetic */ my(PaymentFormActivity paymentFormActivity, boolean z, String str, String str2, TL_account.updatePasswordSettings updatepasswordsettings) {
+    public /* synthetic */ my(PaymentFormActivity paymentFormActivity, boolean z, String str, String str2, TLMethod_account_updatePasswordSettings updatepasswordsettings) {
         this.a = (byte) 12;
         this.c = paymentFormActivity;
         this.b = z;

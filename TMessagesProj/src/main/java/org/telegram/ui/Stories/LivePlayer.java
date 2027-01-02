@@ -592,8 +592,8 @@ public abstract class LivePlayer implements NotificationCenter.NotificationCente
         if (this.destroyed) {
             return;
         }
-        if (tLObject instanceof TL_phone.groupCall) {
-            TL_phone.groupCall groupcall = (TL_phone.groupCall) tLObject;
+        if (tLObject instanceof TLGen_phone_GroupCall) {
+            TLGen_phone_GroupCall groupcall = (TLGen_phone_GroupCall) tLObject;
             MessagesController.getInstance(this.currentAccount).putUsers(groupcall.users, false);
             MessagesController.getInstance(this.currentAccount).putChats(groupcall.chats, false);
             this.call = groupcall.call;
@@ -661,8 +661,8 @@ public static void n(org.telegram.ui.Stories.LivePlayer p0, int p1, org.telegram
                 } else {
                     onJoinMissing();
                 }
-            } else if (tLObject instanceof TL_phone.groupCall) {
-                TL_phone.groupCall groupcall = (TL_phone.groupCall) tLObject;
+            } else if (tLObject instanceof TLGen_phone_GroupCall) {
+                TLGen_phone_GroupCall groupcall = (TLGen_phone_GroupCall) tLObject;
                 MessagesController.getInstance(this.currentAccount).putUsers(groupcall.users, false);
                 MessagesController.getInstance(this.currentAccount).putChats(groupcall.chats, false);
                 this.call = groupcall.call;
@@ -699,7 +699,7 @@ public static void l(org.telegram.ui.Stories.LivePlayer p0, java.util.ArrayList 
         while (i < size) {
             Object obj = arrayList.get(i);
             i++;
-            TL_update.TL_updateGroupCallMessage tL_updateGroupCallMessage = (TL_update.TL_updateGroupCallMessage) obj;
+            TLGen_Update_updateGroupCallMessage tL_updateGroupCallMessage = (TLGen_Update_updateGroupCallMessage) obj;
             NotificationCenter.getInstance(this.currentAccount).opex_lambda$postNotificationNameOnUIThread$1(NotificationCenter.liveStoryMessageUpdate, Long.valueOf(tL_updateGroupCallMessage.call.id), tL_updateGroupCallMessage, Boolean.TRUE);
         }
     }

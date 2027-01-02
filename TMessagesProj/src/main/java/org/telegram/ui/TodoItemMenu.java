@@ -1053,7 +1053,7 @@ public class TodoItemMenu extends Dialog {
     }
 
 
-        public /* synthetic */ void opex_lambda$setCell$5(TLRPC.TodoItem todoItem) {
+        public /* synthetic */ void opex_lambda$setCell$5(TLGen_TodoItem todoItem) {
         AndroidUtilities.addToClipboard(MessageObject.formatTextWithEntities(todoItem.title, false));
         dismiss(true);
     }
@@ -1091,7 +1091,7 @@ public static void k(org.telegram.ui.TodoItemMenu p0, org.telegram.ui.ChatActivi
     }
 
 
-public static void h(org.telegram.ui.TodoItemMenu p0, org.telegram.ui.ChatActivity p1, org.telegram.tgnet.TLRPC.TodoItem p2) {
+public static void h(org.telegram.ui.TodoItemMenu p0, org.telegram.ui.ChatActivity p1, TLGen_TodoItem p2) {
         p0.opex_lambda$setCell$3(p1, p2);
     }
 
@@ -1136,7 +1136,7 @@ public static void d(org.telegram.ui.TodoItemMenu p0, boolean p1) {
     public /* synthetic */ void opex_lambda$setCell$8(TLRPC.TL_messageMediaToDo tL_messageMediaToDo, int i, ChatActivity chatActivity) {
         int i2 = 0;
         while (i2 < tL_messageMediaToDo.todo.list.size()) {
-            if (((TLRPC.TodoItem) tL_messageMediaToDo.todo.list.get(i2)).id == i) {
+            if (((TLGen_TodoItem) tL_messageMediaToDo.todo.list.get(i2)).id == i) {
                 tL_messageMediaToDo.todo.list.remove(i2);
                 i2--;
             }
@@ -1144,7 +1144,7 @@ public static void d(org.telegram.ui.TodoItemMenu p0, boolean p1) {
         }
         int i3 = 0;
         while (i3 < tL_messageMediaToDo.completions.size()) {
-            if (((TLRPC.TodoCompletion) tL_messageMediaToDo.completions.get(i3)).id == i) {
+            if (((TLGen_TodoCompletion) tL_messageMediaToDo.completions.get(i3)).id == i) {
                 tL_messageMediaToDo.completions.remove(i3);
                 if (tL_messageMediaToDo.completions.isEmpty()) {
                     ((TLRPC.MessageMedia) tL_messageMediaToDo).flags &= -2;
@@ -1163,7 +1163,7 @@ public static void d(org.telegram.ui.TodoItemMenu p0, boolean p1) {
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void opex_lambda$setCell$3(ChatActivity chatActivity, TLRPC.TodoItem todoItem) {
+    public /* synthetic */ void opex_lambda$setCell$3(ChatActivity chatActivity, TLGen_TodoItem todoItem) {
         MessageObject messageObject = this.messageObject;
         chatActivity.showFieldPanelForReplyQuote(messageObject, ChatActivity.ReplyQuote.from(messageObject, todoItem.id));
         dismiss(false);
