@@ -3,7 +3,6 @@ import android.view.Choreographer;
 import org.telegram.messenger.utils.FrameMetricsOverlayView;
 import org.telegram.ui.Components.MapGlassSnapshot;
 import org.telegram.utils.twidget.WidgetSandboxSession;
-import org.webrtc.RenderSynchronizer;
 
 public final /* synthetic */ class m32 implements Choreographer.FrameCallback {
     public final /* synthetic */ byte a;
@@ -37,8 +36,7 @@ public final /* synthetic */ class m32 implements Choreographer.FrameCallback {
                 ((Runnable) obj).run();
                 break;
             case 4:
-                RenderSynchronizer.b((RenderSynchronizer) obj, j);
-                break;
+                throw new UnsupportedOperationException();
             default:
                 WidgetSandboxSession.q((WidgetSandboxSession) obj, j);
                 break;
