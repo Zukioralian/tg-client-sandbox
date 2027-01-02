@@ -73,14 +73,14 @@ public class GroupCallMessagesController extends BaseController {
         }
 
         Utilities.globalQueue.postRunnable(() -> {
-            TLRPC.TL_groupCallMessage_layer216_layer216 result = null;
+            TLRPC.TL_groupCallMessage_layer216 result = null;
             try {
                 final byte[] decrypted = groupCallMessageDecrypt(callId, fromId, encrypted);
                 if (decrypted != null && decrypted.length <= 8192) {
                     final String jsonString = new String(decrypted);
                     final JSONObject jsonObject = new JSONObject(jsonString);
 
-                    result = TLRPC.TL_groupCallMessage_layer216_layer216.TLJsonDeserialize(new TLJsonParser(jsonObject));
+                    result = TLRPC.TL_groupCallMessage_layer216.TLJsonDeserialize(new TLJsonParser(jsonObject));
                 }
             } catch (Exception | StackOverflowError e) {
                 FileLog.e(e);
@@ -90,7 +90,7 @@ public class GroupCallMessagesController extends BaseController {
                 final GroupCallMessage message = new GroupCallMessage(currentAccount, fromId, result.random_id, result.message);
                 AndroidUtilities.runOnUIThread(() -> pushMessageToList(callId, message));
             } else {
-                result = new TLRPC.TL_groupCallMessage_layer216_layer216();
+                result = new TLRPC.TL_groupCallMessage_layer216();
                 result.message = new TLRPC.TL_textWithEntities();
                 result.message.text = LocaleController.getString(R.string.GroupCalMessageDecryptionError);
                 final GroupCallMessage message = new GroupCallMessage(currentAccount, fromId, 0, result.message);
@@ -114,7 +114,7 @@ public class GroupCallMessagesController extends BaseController {
             final long localCallId = service.conference.getCallId();
             if (localCallId == -1) return false;
 
-            final TLRPC.TL_groupCallMessage_layer216_layer216 callMessage = new TLRPC.TL_groupCallMessage_layer216_layer216();
+            final TLRPC.TL_groupCallMessage_layer216 callMessage = new TLRPC.TL_groupCallMessage_layer216();
             callMessage.message = message;
             callMessage.random_id = randomId;
 
