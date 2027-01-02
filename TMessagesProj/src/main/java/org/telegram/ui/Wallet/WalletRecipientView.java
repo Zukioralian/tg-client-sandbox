@@ -488,4 +488,9 @@ public class WalletRecipientView extends FrameLayout {
         textView2.setOnClickListener(new gb2(this, alertDialogArr, runnable2, (byte) 20));
         alertDialogArr[0] = new AlertDialog.Builder(getContext(), resourcesProvider).setView(linearLayout).setPositiveButton(LocaleController.getString(R.string.OK), null).show();
     }
+
+
+public static void a(org.telegram.ui.Wallet.WalletRecipientView p0, org.telegram.ui.ActionBar.AlertDialog[] p1, java.lang.Runnable p2, android.view.View p3) {
+        p0.lambda$new$1(p1, p2, p3);
+    }
 }

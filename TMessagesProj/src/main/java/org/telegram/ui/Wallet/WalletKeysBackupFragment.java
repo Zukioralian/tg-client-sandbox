@@ -1030,4 +1030,9 @@ public static void P(org.telegram.ui.ActionBar.AlertDialog p0, int p1) {
             wallet.importWallet(true, false, imported, error2 -> B(fragment, done2, error2));
         }
     }
+
+
+public static void i(org.telegram.ui.Wallet.WalletKeysBackupFragment p0, org.telegram.ui.Cells.CheckBoxCell p1, org.telegram.ui.Wallet.GramWallet p2, java.lang.Long p3, org.telegram.ui.ActionBar.AlertDialog p4, int p5) {
+        p0.lambda$onClick$20(p1, p2, p3, p4, p5);
+    }
 }

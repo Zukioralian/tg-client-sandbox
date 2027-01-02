@@ -297,4 +297,69 @@ public class StealthModeAlert extends BottomSheet {
     public static /* synthetic */ void lambda$new$2(TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new nc5((byte) 17));
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$new$3(TLRPC.User user, int i, Theme.ResourcesProvider resourcesProvider, View view) {
+        if (!user.premium) {
+            dismiss();
+            BaseFragment lastFragment = LaunchActivity.getLastFragment();
+            if (lastFragment != null) {
+                lastFragment.showDialog(new PremiumFeatureBottomSheet(lastFragment, 14, false));
+                return;
+            }
+            return;
+        }
+        if (this.stealthModeIsActive) {
+            dismiss();
+            Listener listener = this.listener;
+            if (listener != null) {
+                listener.onButtonClicked(false);
+                return;
+            }
+            return;
+        }
+        StoriesController storiesController = MessagesController.getInstance(this.currentAccount).getStoriesController();
+        TL_stories.TL_storiesStealthMode stealthMode = storiesController.getStealthMode();
+        if (stealthMode != null && ConnectionsManager.getInstance(this.currentAccount).getCurrentTime() <= stealthMode.cooldown_until_date) {
+            if (!this.stealthModeIsActive) {
+                BulletinFactory of = BulletinFactory.of(this.container, resourcesProvider);
+                if (of != null) {
+                    of.createErrorBulletin(AndroidUtilities.replaceTags(LocaleController.getString(R.string.StealthModeCooldownHint))).show(true);
+                    return;
+                }
+                return;
+            }
+            dismiss();
+            Listener listener2 = this.listener;
+            if (listener2 != null) {
+                listener2.onButtonClicked(false);
+                return;
+            }
+            return;
+        }
+        TL_stories.TL_stories_activateStealthMode tL_stories_activateStealthMode = new TL_stories.TL_stories_activateStealthMode();
+        tL_stories_activateStealthMode.future = true;
+        tL_stories_activateStealthMode.past = true;
+        TL_stories.TL_storiesStealthMode tL_storiesStealthMode = new TL_stories.TL_storiesStealthMode();
+        tL_storiesStealthMode.flags |= 3;
+        tL_storiesStealthMode.cooldown_until_date = ConnectionsManager.getInstance(this.currentAccount).getCurrentTime() + ((int) MessagesController.getInstance(this.currentAccount).config.stealthModeCooldown.getSeconds());
+        tL_storiesStealthMode.active_until_date = ConnectionsManager.getInstance(this.currentAccount).getCurrentTime() + ((int) MessagesController.getInstance(this.currentAccount).config.stealthModeFuture.getSeconds());
+        storiesController.setStealthMode(tL_storiesStealthMode);
+        ConnectionsManager.getInstance(this.currentAccount).sendRequest(tL_stories_activateStealthMode, new u65((byte) 6));
+        try {
+            this.containerView.performHapticFeedback(3);
+        } catch (Exception unused) {
+        }
+        dismiss();
+        if (i == 0) {
+            showStealthModeEnabledBulletin();
+        }
+        Listener listener3 = this.listener;
+        if (listener3 != null) {
+            listener3.onButtonClicked(true);
+        }
+    }
 }

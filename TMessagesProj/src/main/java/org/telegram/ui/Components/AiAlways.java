@@ -606,4 +606,20 @@ public class AiAlways {
             nextSpawn = now + (alive == 0 ? 200 + rnd.nextInt(250) : 300 + rnd.nextInt(600));
         }
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ void lambda$request$0(Utilities.Callback2 callback2, TLRPC.TL_composedMessageWithAI tL_composedMessageWithAI, TLRPC.TL_error tL_error) {
+        TLRPC.TL_textWithEntities tL_textWithEntities;
+        if (tL_error == null && tL_composedMessageWithAI != null && (tL_textWithEntities = tL_composedMessageWithAI.result_text) != null) {
+            callback2.run(MessageObject.formatTextWithEntities(tL_textWithEntities), (Object) null);
+            return;
+        }
+        if (tL_error == null) {
+            tL_error = new TLRPC.TL_error();
+        }
+        callback2.run((Object) null, tL_error);
+    }
 }

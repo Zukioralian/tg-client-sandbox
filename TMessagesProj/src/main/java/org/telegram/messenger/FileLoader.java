@@ -2042,4 +2042,51 @@ public static void e(org.telegram.messenger.FileLoader p0, boolean p1) {
             it2.next().getValue().onNetworkChanged(z);
         }
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ void lambda$deleteFiles$18(ArrayList arrayList, int i) {
+        for (int i2 = 0; i2 < arrayList.size(); i2++) {
+            File file = (File) arrayList.get(i2);
+            File file2 = new File(file.getAbsolutePath() + ".enc");
+            if (file2.exists()) {
+                try {
+                    if (!file2.delete()) {
+                        file2.deleteOnExit();
+                    }
+                } catch (Exception e) {
+                    FileLog.e(e);
+                }
+                try {
+                    File file3 = new File(getInternalCacheDir(), file.getName() + ".enc.key");
+                    if (!file3.delete()) {
+                        file3.deleteOnExit();
+                    }
+                } catch (Exception e2) {
+                    FileLog.e(e2);
+                }
+            } else if (file.exists()) {
+                try {
+                    if (!file.delete()) {
+                        file.deleteOnExit();
+                    }
+                } catch (Exception e3) {
+                    FileLog.e(e3);
+                }
+            }
+            try {
+                File file4 = new File(file.getParentFile(), "q_" + file.getName());
+                if (file4.exists() && !file4.delete()) {
+                    file4.deleteOnExit();
+                }
+            } catch (Exception e4) {
+                FileLog.e(e4);
+            }
+        }
+        if (i == 2) {
+            ImageLoader.getInstance().clearMemory();
+        }
+    }
 }

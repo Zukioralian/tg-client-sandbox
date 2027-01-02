@@ -1180,4 +1180,9 @@ public static void r() {
     public static /* synthetic */ void lambda$renameReply$11(TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new tf4((byte) 27));
     }
+
+
+public static void c(org.telegram.ui.Business.QuickRepliesController p0, org.telegram.tgnet.TLRPC.Message p1, java.lang.String p2, int p3) {
+        p0.lambda$processUpdate$17(p1, p2, p3);
+    }
 }

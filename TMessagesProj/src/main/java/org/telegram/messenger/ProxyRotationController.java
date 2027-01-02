@@ -152,4 +152,21 @@ public class ProxyRotationController implements NotificationCenter.NotificationC
         public static /* synthetic */ void lambda$new$1(SharedConfig.ProxyInfo proxyInfo, long j) {
         AndroidUtilities.runOnUIThread(new f55(proxyInfo, j, (byte) 1));
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ void lambda$new$0(SharedConfig.ProxyInfo proxyInfo, long j) {
+        proxyInfo.availableCheckTime = SystemClock.elapsedRealtime();
+        proxyInfo.checking = false;
+        if (j == -1) {
+            proxyInfo.available = false;
+            proxyInfo.ping = 0L;
+        } else {
+            proxyInfo.ping = j;
+            proxyInfo.available = true;
+        }
+        NotificationCenter.getGlobalInstance().lambda$postNotificationNameOnUIThread$1(NotificationCenter.proxyCheckDone, proxyInfo);
+    }
 }

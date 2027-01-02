@@ -997,4 +997,9 @@ public class PremiumFeatureBottomSheet extends BottomSheet implements Notificati
         }
         return true;
     }
+
+
+public static void k0(org.telegram.ui.Components.Premium.PremiumFeatureBottomSheet p0, org.telegram.ui.ActionBar.BaseFragment p1, boolean p2, org.telegram.ui.PremiumPreviewFragment.PremiumFeatureData p3, android.view.View p4) {
+        p0.lambda$new$1(p1, p2, p3, p4);
+    }
 }

@@ -1025,4 +1025,12 @@ public static void a(org.telegram.ui.ActionBar.AlertDialog[] p0, int p1) {
             }
         }
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ void lambda$openUrl$2(int i, DialogInterface dialogInterface) {
+        ConnectionsManager.getInstance(UserConfig.selectedAccount).cancelRequest(i, true);
+    }
 }

@@ -186,4 +186,9 @@ public class TimezonesController {
         public /* synthetic */ void lambda$load$1(SharedPreferences sharedPreferences, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new h76(this, tLObject, sharedPreferences, (byte) 12));
     }
+
+
+public static void b(org.telegram.ui.Business.TimezonesController p0, org.telegram.tgnet.TLObject p1, android.content.SharedPreferences p2) {
+        p0.lambda$load$0(p1, p2);
+    }
 }

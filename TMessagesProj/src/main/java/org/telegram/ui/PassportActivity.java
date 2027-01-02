@@ -8147,6 +8147,24 @@ public static void d(org.telegram.ui.PassportActivity.PhoneConfirmationView p0, 
 
 
 
+
+
+
+
+        /* JADX INFO: Access modifiers changed from: private */
+        public /* synthetic */ void lambda$onBackPressed$8(AlertDialog alertDialog, int i) {
+            onBackPressed(true);
+            PassportActivity.this.setPage(0, true, null);
+        }
+
+
+
+
+        /* JADX INFO: Access modifiers changed from: private */
+        public /* synthetic */ void lambda$resendCode$1(AlertDialog alertDialog, int i) {
+            onBackPressed(true);
+            PassportActivity.this.finishFragment();
+        }
 }
 
     private int appliedLineColor, appliedActiveLineColor, appliedErrorLineColor;
@@ -8766,5 +8784,54 @@ public static void v0(org.telegram.ui.PassportActivity p0, java.util.ArrayList p
 
     public static void G(TLObject response, TLRPC.TL_error error) {
         org.telegram.messenger.AndroidUtilities.runOnUIThread(new tp3(response, (byte) 1));
+    }
+
+
+public static void B(org.telegram.ui.PassportActivity p0, org.telegram.tgnet.TLRPC.TL_secureRequiredType p1, boolean p2, org.telegram.ui.ActionBar.AlertDialog p3, int p4) {
+        p0.lambda$addField$63(p1, p2, p3, p4);
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$addDocumentView$56(SecureDocument secureDocument, int i, SecureDocumentCell secureDocumentCell, String str, AlertDialog alertDialog, int i2) {
+        this.documentsCells.remove(secureDocument);
+        if (i == 1) {
+            this.selfieDocument = null;
+            this.selfieLayout.removeView(secureDocumentCell);
+        } else if (i == 4) {
+            this.translationDocuments.remove(secureDocument);
+            this.translationLayout.removeView(secureDocumentCell);
+        } else if (i == 2) {
+            this.frontDocument = null;
+            this.frontLayout.removeView(secureDocumentCell);
+        } else if (i == 3) {
+            this.reverseDocument = null;
+            this.reverseLayout.removeView(secureDocumentCell);
+        } else {
+            this.documents.remove(secureDocument);
+            this.documentsLayout.removeView(secureDocumentCell);
+        }
+        if (str != null) {
+            HashMap<String, String> hashMap = this.documentsErrors;
+            if (hashMap != null) {
+                hashMap.remove(str);
+            }
+            HashMap<String, String> hashMap2 = this.errorsValues;
+            if (hashMap2 != null) {
+                hashMap2.remove(str);
+            }
+        }
+        updateUploadText(i);
+        String str2 = secureDocument.path;
+        if (str2 == null || this.uploadingDocuments.remove(str2) == null) {
+            return;
+        }
+        if (this.uploadingDocuments.isEmpty()) {
+            this.doneItem.setEnabled(true);
+            this.doneItem.setAlpha(1.0f);
+        }
+        FileLoader.getInstance(this.currentAccount).cancelFileUpload(secureDocument.path, false);
     }
 }

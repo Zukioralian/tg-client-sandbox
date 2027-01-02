@@ -2472,4 +2472,59 @@ public static void D(org.telegram.ui.Wallet.GramWalletTonConnect p0, org.telegra
             Utilities.globalQueue.postRunnable(new ta2(this, secretPhrase, tonconnectsession, str, bArr, jSONArray, tL_urlAuthResultRequest, tonconnectchallenge, callback2, (byte) 0));
         }
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$approveSessionOnUIThread$23(ConnectRequest connectRequest, TL_wallet.tonConnectSession tonconnectsession, String str, byte[] bArr, final Prepared prepared, final Utilities.Callback callback) {
+        if (!canSubmit(connectRequest, tonconnectsession, str, bArr)) {
+            Arrays.fill(prepared.challengeAnswer, (byte) 0);
+            callback.run("Wallet or TON Connect session changed. Open the request again.");
+            return;
+        }
+        TL_wallet.tonConnectSubmitConnectResult tonconnectsubmitconnectresult = new TL_wallet.tonConnectSubmitConnectResult();
+        tonconnectsubmitconnectresult.session_id = tonconnectsession.id;
+        tonconnectsubmitconnectresult.challenge_answer = prepared.challengeAnswer;
+        tonconnectsubmitconnectresult.body = prepared.body;
+        tonconnectsubmitconnectresult.trace_id = connectRequest.traceId;
+        this.connections.sendRequestTyped(tonconnectsubmitconnectresult, new p7((byte) 0), new Utilities.Callback2() { // from class: org.telegram.ui.Wallet.s
+            public final void run(Object obj, Object obj2) {
+                GramWalletTonConnect.this.lambda$approveSessionOnUIThread$22(prepared, callback, (TLRPC.Bool) obj, (TLRPC$TL_error) obj2);
+            }
+        });
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$prepareOauthSession$32(String str, byte[] bArr, Prepared prepared, Utilities.Callback2 callback2, TL_wallet.tonConnectSession tonconnectsession) {
+        if (!TextUtils.equals(str, this.wallet.getAddress()) || !Arrays.equals(bArr, this.wallet.getPublicKey())) {
+            Arrays.fill(prepared.challengeAnswer, (byte) 0);
+            callback2.run((Object) null, "Wallet changed. Open the request again.");
+            return;
+        }
+        TL_wallet.inputTonConnectOauthSession inputtonconnectoauthsession = new TL_wallet.inputTonConnectOauthSession();
+        inputtonconnectoauthsession.session_id = tonconnectsession.id;
+        inputtonconnectoauthsession.challenge_answer = prepared.challengeAnswer;
+        inputtonconnectoauthsession.body = prepared.body;
+        inputtonconnectoauthsession.proof = prepared.proof;
+        callback2.run(inputtonconnectoauthsession, (Object) null);
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$disconnectSessionOnUIThread$12(String str, byte[] bArr, Utilities.Callback callback, TL_wallet.tonConnectSession tonconnectsession, Prepared prepared) {
+        if (!TextUtils.equals(str, this.wallet.getAddress()) || !Arrays.equals(bArr, this.wallet.getPublicKey())) {
+            callback.run("Wallet or TON Connect session changed. Open the request again.");
+            return;
+        }
+        TL_wallet.tonConnectCloseSession tonconnectclosesession = new TL_wallet.tonConnectCloseSession();
+        tonconnectclosesession.session_id = tonconnectsession.id;
+        tonconnectclosesession.body = prepared.body;
+        this.connections.sendRequestTyped(tonconnectclosesession, new p7((byte) 0), new r62(callback, (byte) 1));
+    }
 }

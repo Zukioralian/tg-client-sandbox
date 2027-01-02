@@ -878,4 +878,14 @@ public static void g(org.telegram.ui.Cells.FeedPromptCell p0) {
     public /* synthetic */ void lambda$bind$4() {
         apply(this.bound, false);
     }
+
+
+public static void d(org.telegram.ui.Cells.FeedPromptCell p0, java.lang.CharSequence p1) {
+        p0.lambda$updateInPlace$8(p1);
+    }
+
+
+public static void a(boolean[] p0, java.lang.Runnable p1) {
+        org.telegram.ui.Cells.FeedPromptCell.lambda$foldAway$1(p0, p1);
+    }
 }

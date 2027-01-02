@@ -640,4 +640,39 @@ public class GramEarningsWithdraw {
     public static void o(org.telegram.messenger.Utilities.Callback2 done, TLObject response, TLRPC.TL_error error) {
         org.telegram.messenger.AndroidUtilities.runOnUIThread(new d01(done, response, error, (byte) 1));
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ void lambda$doWithdraw$14(TLRPC$TL_error tLRPC$TL_error, TLObject tLObject, TwoStepVerificationActivity twoStepVerificationActivity, BaseFragment baseFragment, long j, Utilities.Callback2 callback2, Runnable runnable, int i) {
+        if (tLRPC$TL_error != null) {
+            withdrawing[i] = false;
+            twoStepVerificationActivity.needHideProgress();
+            BulletinFactory.showError(tLRPC$TL_error);
+        } else {
+            TL_account.Password password = (TL_account.Password) tLObject;
+            twoStepVerificationActivity.setCurrentPasswordInfo((byte[]) null, password);
+            TwoStepVerificationActivity.initPasswordNewAlgo(password);
+            doWithdraw(baseFragment, j, twoStepVerificationActivity.getNewSrpPassword(), twoStepVerificationActivity, callback2, runnable);
+        }
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ void lambda$loadBalance$2(Utilities.Callback2 callback2, TLRPC$TL_starsRevenueStatus tLRPC$TL_starsRevenueStatus, TLRPC$TL_error tLRPC$TL_error) {
+        TL_stars$StarsAmount tL_stars$StarsAmount;
+        callback2.run(Long.valueOf(Math.max(0L, (tLRPC$TL_starsRevenueStatus == null || (tL_stars$StarsAmount = tLRPC$TL_starsRevenueStatus.current_balance) == null || !tLRPC$TL_starsRevenueStatus.withdrawal_enabled) ? 0L : tL_stars$StarsAmount.amount)), tLRPC$TL_error);
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ void lambda$loadAvailable$1(Utilities.Callback2 callback2, TLRPC$TL_starsRevenueStatus tLRPC$TL_starsRevenueStatus, TLRPC$TL_error tLRPC$TL_error) {
+        TL_stars$StarsAmount tL_stars$StarsAmount;
+        callback2.run(Long.valueOf(Math.max(0L, (tLRPC$TL_starsRevenueStatus == null || (tL_stars$StarsAmount = tLRPC$TL_starsRevenueStatus.available_balance) == null || !tLRPC$TL_starsRevenueStatus.withdrawal_enabled) ? 0L : tL_stars$StarsAmount.amount)), tLRPC$TL_error);
+    }
 }

@@ -556,4 +556,19 @@ public static void f(boolean[] p0, boolean[] p1, org.telegram.messenger.Utilitie
         zArr2[0] = true;
         callback.run("USER_DECLINED");
     }
+
+
+public static void g(int p0, org.telegram.tgnet.TLRPC.User p1, org.telegram.tgnet.TLRPC.UserFull p2, org.telegram.messenger.Utilities.Callback2 p3) {
+        org.telegram.ui.bots.SetupEmojiStatusSheet.lambda$askPermission$9(p3, p0, p1, p2);
+    }
+
+
+public static void l(org.telegram.tgnet.TLObject p0, boolean[] p1, org.telegram.messenger.Utilities.Callback p2, int p3, org.telegram.tgnet.tl.TL_account.updateEmojiStatus p4) {
+        org.telegram.ui.bots.SetupEmojiStatusSheet.lambda$show$4(p0, p1, p2, p3, p4);
+    }
+
+
+public static void b(int p0, org.telegram.tgnet.TLRPC.User p1, org.telegram.tgnet.TLRPC.UserFull p2, org.telegram.messenger.Utilities.Callback2 p3) {
+        org.telegram.ui.bots.SetupEmojiStatusSheet.lambda$askPermission$8(p2, p3, p0, p1);
+    }
 }

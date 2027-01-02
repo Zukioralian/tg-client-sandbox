@@ -313,4 +313,27 @@ public class PasswordRequest {
         }
     }
 
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ void lambda$init$4(RequestScope requestScope, boolean z, TwoStepVerificationActivity twoStepVerificationActivity) {
+        BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
+        if (requestScope.finished) {
+            return;
+        }
+        if (safeLastFragment == null) {
+            requestScope.close();
+            return;
+        }
+        if (!z) {
+            safeLastFragment.presentFragment(twoStepVerificationActivity);
+            return;
+        }
+        BaseFragment.BottomSheetParams bottomSheetParams = new BaseFragment.BottomSheetParams();
+        bottomSheetParams.transitionFromLeft = true;
+        bottomSheetParams.allowNestedScroll = false;
+        safeLastFragment.showAsSheet(twoStepVerificationActivity, bottomSheetParams);
+    }
 }

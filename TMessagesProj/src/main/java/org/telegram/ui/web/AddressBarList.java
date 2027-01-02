@@ -1217,4 +1217,12 @@ public static void i(org.telegram.ui.web.AddressBarList p0, java.lang.Runnable p
         }
         this.listView.adapter.update(true);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$setInput$6(boolean z, String str) {
+        AndroidUtilities.runOnUIThread(new d7(this, str, z, (byte) 0));
+    }
 }

@@ -489,4 +489,9 @@ public static void j0(org.telegram.ui.Components.UniversalRecyclerView p0, org.t
         }
         callback5.run(item, view, Integer.valueOf(i), Float.valueOf(f), Float.valueOf(f2));
     }
+
+
+public static boolean i0(org.telegram.ui.Components.UniversalRecyclerView p0, org.telegram.messenger.Utilities.Callback5Return p1, android.view.View p2, int p3, float p4, float p5) {
+        return p0.lambda$new$1(p1, p2, p3, p4, p5);
+    }
 }

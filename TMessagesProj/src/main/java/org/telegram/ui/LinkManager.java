@@ -2226,4 +2226,9 @@ public static void D(org.telegram.ui.LinkManager p0, org.telegram.ui.Notificatio
             scrollTo("priorityRow");
         }
     }
+
+
+public static void r(java.lang.Runnable p0, java.lang.String p1) {
+        org.telegram.ui.LinkManager.lambda$handleInvoiceSlug$14(p0, p1);
+    }
 }

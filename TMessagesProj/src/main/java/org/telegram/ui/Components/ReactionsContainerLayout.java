@@ -2748,4 +2748,9 @@ public class ReactionsContainerLayout extends FrameLayout implements Notificatio
         delegate.onReactionClicked(owner, ((ReactionHolderView) view).currentReaction, true, false);
         return true;
     }
+
+
+public static void d(org.telegram.ui.Components.ReactionsContainerLayout p0, boolean p1, android.view.View p2) {
+        p0.lambda$updateSelected$4(p1, p2);
+    }
 }

@@ -412,4 +412,9 @@ public class DiamondSurfaceView extends GLSurfaceView implements Choreographer.F
 public static void f(java.lang.Runnable p0) {
         p0.run();
     }
+
+
+public static void a(org.telegram.ui.Components.Premium.GLIcon.DiamondSurfaceView p0, float p1, float p2, android.animation.ValueAnimator p3) {
+        p0.lambda$returnToRest$2(p1, p2, p3);
+    }
 }

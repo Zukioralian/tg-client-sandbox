@@ -1235,4 +1235,9 @@ public class WalletActionLayout {
         this.diamondReturning = floatValue > 0.0f;
         this.parentView.invalidate();
     }
+
+
+public static void g(org.telegram.ui.Wallet.WalletActionLayout p0, float p1, android.animation.ValueAnimator p2) {
+        p0.lambda$playReceiveAnimation$1(p1, p2);
+    }
 }

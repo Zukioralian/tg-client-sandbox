@@ -910,4 +910,9 @@ public static void n0(org.telegram.ui.ActionBar.BaseFragment p0, org.telegram.tg
         progress.end();
         alertDialog.dismiss();
     }
+
+
+public static void u0(org.telegram.ui.Stars.GiftOfferSheet p0, android.view.View p1) {
+        p0.lambda$new$1(p1);
+    }
 }

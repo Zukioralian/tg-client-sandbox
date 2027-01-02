@@ -552,4 +552,12 @@ public static void g(org.telegram.ui.Components.DialogsChannelsAdapter p0) {
     public /* synthetic */ void lambda$new$4() {
         searchMessages(false);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$searchMessages$1(int i, TLRPC.TL_messages_searchGlobal tL_messages_searchGlobal, boolean z, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new rh1(this, i, tL_messages_searchGlobal, z, tLObject, (byte) 1));
+    }
 }

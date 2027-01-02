@@ -155,4 +155,9 @@ public class VoipAudioManager {
     public static void c(android.media.AudioManager manager, android.media.AudioDeviceInfo device) {
         manager.setCommunicationDevice(device);
     }
+
+
+public static void b(org.telegram.messenger.voip.VoipAudioManager p0, org.telegram.messenger.Utilities.Callback2 p1) {
+        p0.lambda$isBluetoothAndSpeakerOnAsync$4(p1);
+    }
 }

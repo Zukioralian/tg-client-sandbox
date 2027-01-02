@@ -618,4 +618,14 @@ public static void t(org.telegram.ui.Stories.RtcLivePlayer p0, org.telegram.tgne
             }
         }
     }
+
+
+public static void q(int[] p0, float[] p1, boolean[] p2) {
+        org.telegram.ui.Stories.RtcLivePlayer.lambda$init$4(p0, p1, p2);
+    }
+
+
+public static void y(org.telegram.ui.Stories.RtcLivePlayer p0, org.telegram.messenger.voip.NativeInstance p1, boolean p2, boolean p3) {
+        p0.lambda$init$7(p1, p2, p3);
+    }
 }

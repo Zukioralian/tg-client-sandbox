@@ -157,4 +157,12 @@ class WalletGiftCell extends GiftSheet.GiftCell {
         @Override
         public boolean isClickable() { return true; }
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$animateDrawnScale$0(ValueAnimator valueAnimator) {
+        setDrawnScale(((Float) valueAnimator.getAnimatedValue()).floatValue());
+    }
 }

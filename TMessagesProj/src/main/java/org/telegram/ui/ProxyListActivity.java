@@ -355,7 +355,29 @@ public class ProxyListActivity extends BaseFragment implements NotificationCente
         protected void onDraw(Canvas canvas) {
             canvas.drawLine(LocaleController.isRTL ? 0 : AndroidUtilities.dp(20), getMeasuredHeight() - 1, getMeasuredWidth() - (LocaleController.isRTL ? AndroidUtilities.dp(20) : 0), getMeasuredHeight() - 1, Theme.dividerPaint);
         }
-    }
+
+
+
+
+        /* JADX INFO: Access modifiers changed from: private */
+        public /* synthetic */ void lambda$setSelectionEnabled$1(float f, float f2, ValueAnimator valueAnimator) {
+            float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+            float lerp = AndroidUtilities.lerp(f, f2, floatValue);
+            this.textView.setTranslationX(lerp);
+            this.valueTextView.setTranslationX(lerp);
+            this.checkImageView.setTranslationX(lerp);
+            this.checkBox.setTranslationX((LocaleController.isRTL ? AndroidUtilities.dp(32.0f) : -AndroidUtilities.dp(32.0f)) + lerp);
+            float f3 = (floatValue * 0.5f) + 0.5f;
+            this.checkBox.setScaleX(f3);
+            this.checkBox.setScaleY(f3);
+            this.checkBox.setAlpha(floatValue);
+            float f4 = 1.0f - floatValue;
+            float f5 = (f4 * 0.5f) + 0.5f;
+            this.checkImageView.setScaleX(f5);
+            this.checkImageView.setScaleY(f5);
+            this.checkImageView.setAlpha(f4);
+        }
+}
 
     @Override
     public boolean onFragmentCreate() {
@@ -1192,5 +1214,22 @@ public static void e(org.telegram.ui.ProxyListActivity p0, android.view.View p1,
             TextView button = (TextView) dialog.getButton(DialogInterface.BUTTON_POSITIVE);
             if (button != null) ThemeBind.textColor(button, Theme.key_text_RedBold);
         }
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ void lambda$checkProxyList$4(SharedConfig.ProxyInfo proxyInfo, long j) {
+        proxyInfo.availableCheckTime = SystemClock.elapsedRealtime();
+        proxyInfo.checking = false;
+        if (j == -1) {
+            proxyInfo.available = false;
+            proxyInfo.ping = 0L;
+        } else {
+            proxyInfo.ping = j;
+            proxyInfo.available = true;
+        }
+        NotificationCenter.getGlobalInstance().lambda$postNotificationNameOnUIThread$1(NotificationCenter.proxyCheckDone, proxyInfo);
     }
 }

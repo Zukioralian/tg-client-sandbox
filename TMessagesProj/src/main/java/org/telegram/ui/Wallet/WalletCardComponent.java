@@ -824,4 +824,12 @@ public class WalletCardComponent extends FrameLayout implements NotificationCent
         }
         return cardNumberTypeface;
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$drawCardNumber$0(float f, float f2, float f3, int i) {
+        this.cardNumberPaint.setShadowLayer(f * 2.0f, f3, -f2, cw0.o(i, Math.round(Color.alpha(i) * 0.5f)));
+    }
 }

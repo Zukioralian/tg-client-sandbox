@@ -2556,4 +2556,9 @@ public static void C(org.telegram.messenger.SecretChatHelper p0, org.telegram.tg
             FileLog.e(e);
         }
     }
+
+
+public static void z(org.telegram.messenger.SecretChatHelper p0, org.telegram.tgnet.TLRPC.Message p1, org.telegram.tgnet.TLRPC.messages_SentEncryptedMessage p2, int p3) {
+        p0.lambda$performSendEncryptedRequest$5(p1, p2, p3);
+    }
 }

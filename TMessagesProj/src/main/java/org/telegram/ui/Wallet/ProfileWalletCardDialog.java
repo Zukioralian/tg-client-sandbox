@@ -542,4 +542,21 @@ public class ProfileWalletCardDialog extends Dialog {
 public static void f(org.telegram.ui.Wallet.ProfileWalletCardDialog p0, android.graphics.Bitmap p1, android.graphics.Bitmap p2) {
         p0.lambda$show$12(p1, p2);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$show$12(Bitmap bitmap, Bitmap bitmap2) {
+        if (this.closed || this.dismissing) {
+            bitmap.recycle();
+            bitmap2.recycle();
+            return;
+        }
+        this.blurBitmap = bitmap;
+        this.blurView.invalidate();
+        updateNoteColor();
+        this.buttonBlur.setBitmap(bitmap2);
+        this.root.post(new x35(this, (byte) 0));
+    }
 }

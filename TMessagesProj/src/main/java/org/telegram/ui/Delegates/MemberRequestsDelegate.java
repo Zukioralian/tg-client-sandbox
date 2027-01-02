@@ -1192,4 +1192,69 @@ public static void f(org.telegram.ui.Delegates.MemberRequestsDelegate p0, boolea
             previewDialog.show();
         }
     }
+
+
+public static void h(org.telegram.ui.Delegates.MemberRequestsDelegate p0, boolean p1, java.lang.Runnable p2, java.lang.String p3, org.telegram.tgnet.TLRPC.TL_error p4, org.telegram.tgnet.TLObject p5, boolean p6) {
+        p0.lambda$loadMembers$3(p1, p2, p3, p4, p5, p6);
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$hideChatJoinRequest$6(TLRPC$TL_error tLRPC$TL_error, TLObject tLObject, TLRPC.TL_chatInviteImporter tL_chatInviteImporter, boolean z, TLRPC.User user, TLRPC$TL_messages_hideChatJoinRequest tLRPC$TL_messages_hideChatJoinRequest) {
+        BaseFragment baseFragment = this.fragment;
+        if (baseFragment == null || baseFragment.getParentActivity() == null) {
+            return;
+        }
+        if (tLRPC$TL_error != null) {
+            AlertsCreator.processError(this.currentAccount, tLRPC$TL_error, this.fragment, tLRPC$TL_messages_hideChatJoinRequest, new Object[0]);
+            return;
+        }
+        TLRPC.TL_updates tL_updates = (TLRPC.TL_updates) tLObject;
+        if (!((TLRPC.Updates) tL_updates).chats.isEmpty()) {
+            MessagesController.getInstance(this.currentAccount).loadFullChat(((TLRPC.Chat) ((TLRPC.Updates) tL_updates).chats.get(0)).id, 0, true);
+        }
+        int i = 0;
+        while (true) {
+            if (i >= this.allImporters.size()) {
+                break;
+            }
+            if (this.allImporters.get(i).user_id == tL_chatInviteImporter.user_id) {
+                this.allImporters.remove(i);
+                break;
+            }
+            i++;
+        }
+        this.adapter.removeItem(tL_chatInviteImporter);
+        onImportersChanged(this.query, false, true);
+        if (z) {
+            Bulletin.MultiLineLayout multiLineLayout = new Bulletin.MultiLineLayout(this.fragment.getParentActivity(), this.fragment.getResourceProvider());
+            multiLineLayout.imageView.setRoundRadius(AndroidUtilities.dp(15.0f));
+            multiLineLayout.imageView.setForUserOrChat(user, new AvatarDrawable(user));
+            String firstName = UserObject.getFirstName(user);
+            String formatString = this.isChannel ? LocaleController.formatString("HasBeenAddedToChannel", R.string.HasBeenAddedToChannel, new Object[]{firstName}) : LocaleController.formatString("HasBeenAddedToGroup", R.string.HasBeenAddedToGroup, new Object[]{firstName});
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(formatString);
+            int indexOf = formatString.indexOf(firstName);
+            spannableStringBuilder.setSpan(new TypefaceSpan(AndroidUtilities.bold()), indexOf, firstName.length() + indexOf, 18);
+            multiLineLayout.textView.setText(spannableStringBuilder);
+            if (this.allImporters.isEmpty()) {
+                Bulletin.make(this.fragment, multiLineLayout, 2750).show();
+            } else {
+                Bulletin.make(this.layoutContainer, multiLineLayout, 2750).show();
+            }
+        }
+        ActionBarMenu createMenu = this.fragment.getActionBar().createMenu();
+        if (TextUtils.isEmpty(this.query) && this.showSearchMenu) {
+            createMenu.getItem(0).setVisibility(this.allImporters.isEmpty() ? 8 : 0);
+        }
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$loadMembers$4(boolean z, Runnable runnable, String str, boolean z2, TLObject tLObject, TLRPC$TL_error tLRPC$TL_error) {
+        AndroidUtilities.runOnUIThread(new ic3(this, z, runnable, str, tLRPC$TL_error, tLObject, z2));
+    }
 }

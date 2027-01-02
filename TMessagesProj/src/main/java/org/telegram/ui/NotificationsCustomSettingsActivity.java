@@ -2370,4 +2370,19 @@ public static void t(org.telegram.ui.NotificationsCustomSettingsActivity p0, and
         }
         ((TextSettingsCell) view).setTextAndValue(LocaleController.getString("Vibrate", R.string.Vibrate), string, true, true);
     }
+
+
+public static void o(org.telegram.ui.NotificationsCustomSettingsActivity p0, android.content.SharedPreferences p1, java.lang.String p2, boolean[] p3, org.telegram.ui.ActionBar.AlertDialog p4, int p5) {
+        p0.lambda$createView$16(p1, p2, p3, p4, p5);
+    }
+
+
+public static void m(org.telegram.ui.NotificationsCustomSettingsActivity p0, java.util.ArrayList p1) {
+        p0.lambda$loadExceptions$20(p1);
+    }
+
+
+public static void v(org.telegram.ui.NotificationsCustomSettingsActivity p0, android.content.Context p1, android.view.View p2, int p3, float p4, float p5) {
+        p0.lambda$createView$17(p1, p2, p3, p4, p5);
+    }
 }

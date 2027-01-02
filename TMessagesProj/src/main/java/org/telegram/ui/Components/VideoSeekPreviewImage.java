@@ -736,4 +736,14 @@ public class VideoSeekPreviewImage extends View implements NotificationCenter.No
         }
         this.progressRunnable = null;
     }
+
+
+public static void c(org.telegram.ui.Components.VideoSeekPreviewImage p0, org.telegram.ui.Components.VideoPlayer.VideoUri p1, org.telegram.messenger.MessageObject p2) {
+        p0.lambda$open$5(p1, p2);
+    }
+
+
+public static void h(org.telegram.ui.Components.VideoSeekPreviewImage p0, android.net.Uri p1, org.telegram.messenger.MessageObject p2) {
+        p0.lambda$open$7(p1, p2);
+    }
 }

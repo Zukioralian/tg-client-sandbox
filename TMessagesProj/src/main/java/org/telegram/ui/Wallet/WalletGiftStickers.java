@@ -428,7 +428,40 @@ final class WalletGiftStickers extends View {
                 });
             });
         }
-    }
+
+
+
+
+        /* JADX INFO: Access modifiers changed from: private */
+        public /* synthetic */ void lambda$outline$1(int[] iArr, Bitmap bitmap) {
+            this.outlining = false;
+            if (WalletGiftStickers.this.disposed) {
+                return;
+            }
+            if (this.art == null) {
+                this.art = Bitmap.createBitmap(288, 288, Bitmap.Config.ARGB_8888);
+                if (WalletGiftStickers.this.card.isShown() && WalletGiftStickers.this.card.getAlpha() > 0.0f) {
+                    this.appear.set(0.0f).to(1.0f);
+                }
+            }
+            this.art.setPixels(iArr, 0, 288, 0, 0, 288, 288);
+            if (bitmap != null && this.shadow == null) {
+                this.shadow = bitmap;
+            }
+            if (this.outlineStale) {
+                outline();
+            }
+            WalletGiftStickers.this.wake();
+        }
+
+
+
+
+        /* JADX INFO: Access modifiers changed from: private */
+        public /* synthetic */ void lambda$new$0(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
+            WalletGiftStickers.this.wake();
+        }
+}
 
     void bind(WalletGiftCell cell) {
         if (!cells.contains(cell)) cells.add(cell);
@@ -2352,5 +2385,93 @@ final class WalletGiftStickers extends View {
         if (a > 180) a -= 360;
         if (a < -180) a += 360;
         return a;
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ void lambda$toss$6(WalletGiftCell walletGiftCell) {
+        walletGiftCell.animate().rotation(0.0f).setDuration(120L).start();
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$loadCard$8(TLRPC.UserFull userFull) {
+        if (this.disposed || userFull == null) {
+            return;
+        }
+        this.cardLoadedAt = SystemClock.elapsedRealtime();
+        TL_wallet.card cardVar = userFull.wallet_card;
+        if (cardVar == null) {
+            cardVar = new TL_wallet.card();
+        }
+        applyCard(cardVar);
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$new$1() {
+        if (!this.pending || this.touched == null) {
+            return;
+        }
+        claim();
+        performHapticFeedback(4);
+        WalletGiftCell cell = cell(this.touched);
+        if (cell != null) {
+            cell.takeDrawnScale();
+            cell.animate().scaleX(0.94f).scaleY(0.94f).setDuration(100L).start();
+        }
+        wake();
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$new$0() {
+        WalletGiftCell cell;
+        Sticker sticker = this.touched;
+        if (sticker == null || this.dragging) {
+            return;
+        }
+        if (!this.fromCard) {
+            if (!this.ownsTouch || (cell = cell(sticker)) == null) {
+                return;
+            }
+            showMenu(cell);
+            return;
+        }
+        this.holding = true;
+        this.selected = sticker;
+        this.knobAngle = Float.NaN;
+        this.knobDistance = Float.NaN;
+        this.knobTotal = 0.0f;
+        this.snapped = false;
+        this.knobBase = sticker.rotation.target;
+        sticker.realSize.set(0.0f);
+        this.touched.press.with(260.0f, 0.58f).to(1.0f);
+        Sticker sticker2 = this.touched;
+        long j = this.z + 1;
+        this.z = j;
+        sticker2.z = j;
+        sticker2.image.setAllowStartLottieAnimation(true);
+        this.touched.image.startAnimation();
+        performHapticFeedback(0);
+        wake();
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$showMenu$5() {
+        this.menuOpen = false;
+        this.touched = null;
+        wake();
     }
 }

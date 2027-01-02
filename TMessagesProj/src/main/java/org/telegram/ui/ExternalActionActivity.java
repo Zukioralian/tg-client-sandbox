@@ -743,4 +743,39 @@ public static void h(android.view.View p0) {
 
     public static /* synthetic */ void lambda$onCreate$1(View view) {
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$handleIntent$7(AlertDialog alertDialog, int i, TL_account.authorizationForm authorizationform, TL_account.getAuthorizationForm getauthorizationform, String str, String str2, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new yx(this, alertDialog, tLObject, i, authorizationform, getauthorizationform, str, str2));
+    }
+
+
+
+    protected INavigationLayout actionBarLayout;
+    protected SizeNotifierFrameLayout backgroundTablet;
+    protected DrawerLayoutContainer drawerLayoutContainer;
+    private boolean finished;
+    protected INavigationLayout layersActionBarLayout;
+    private Runnable lockRunnable;
+    private Intent passcodeSaveIntent;
+    private int passcodeSaveIntentAccount;
+    private boolean passcodeSaveIntentIsNew;
+    private boolean passcodeSaveIntentIsRestore;
+    private int passcodeSaveIntentState;
+    private PasscodeView passcodeView;
+    private static final ArrayList<BaseFragment> mainFragmentsStack = new ArrayList<>();
+    private static final ArrayList<BaseFragment> layerFragmentsStack = new ArrayList<>();
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$handleIntent$10(int[] iArr, int i, AlertDialog alertDialog, TL_account.getAuthorizationForm getauthorizationform, String str, String str2, TLObject tLObject, TLRPC.TL_error tL_error) {
+        TL_account.authorizationForm authorizationform = (TL_account.authorizationForm) tLObject;
+        if (authorizationform == null) {
+            AndroidUtilities.runOnUIThread(new oz0(this, alertDialog, tL_error, (byte) 26));
+        } else {
+            iArr[0] = ConnectionsManager.getInstance(i).sendRequest(new TL_account.getPassword(), new v70(this, alertDialog, i, authorizationform, getauthorizationform, str, str2, (byte) 2));
+        }
+    }
 }

@@ -2743,4 +2743,9 @@ public static void Y(org.telegram.ui.iv.RichEditor p0, long p1) {
             }
         }, getResourceProvider());
     }
+
+
+public static void p(org.telegram.ui.iv.RichEditor p0, org.telegram.ui.iv.BlockRow p1, org.telegram.ui.Components.ChatAttachAlert p2, org.telegram.tgnet.TLRPC.MessageMedia p3, int p4, boolean p5, int p6, long p7) {
+        p0.lambda$openLocationPicker$48(p1, p2, p3, p4, p5, p6, p7);
+    }
 }

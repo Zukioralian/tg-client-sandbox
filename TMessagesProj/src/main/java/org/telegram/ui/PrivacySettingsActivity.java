@@ -1584,4 +1584,15 @@ public static void h(org.telegram.ui.PrivacySettingsActivity p0, org.telegram.ui
 public static void m(org.telegram.ui.PrivacySettingsActivity p0, org.telegram.tgnet.tl.TL_account.Passkeys p1, org.telegram.tgnet.TLRPC.TL_error p2) {
         p0.lambda$loadPasskeys$23(p1, p2);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$loadPasskeys$23(TL_account.Passkeys passkeys, TLRPC.TL_error tL_error) {
+        if (passkeys != null) {
+            this.currentPasskeys = passkeys.passkeys;
+            updateRows();
+        }
+    }
 }

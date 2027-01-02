@@ -647,4 +647,9 @@ public static void k(android.view.View p0, org.telegram.ui.Components.EditTextBo
         AndroidUtilities.hideKeyboard(editTextBoldCursor);
         AndroidUtilities.runOnUIThread(runnable, 80L);
     }
+
+
+public static void m(org.telegram.ui.Components.EditTextBoldCursor p0, int p1, org.telegram.tgnet.tl.TL_account.TL_businessChatLink p2, org.telegram.ui.ActionBar.AlertDialog p3, int p4) {
+        org.telegram.ui.Business.BusinessLinksActivity.lambda$openRenameAlert$1(p0, p1, p2, p3, p4);
+    }
 }

@@ -13561,4 +13561,30 @@ public static void W4(org.telegram.ui.ActionBar.AlertDialog p0, int p1) {
                     LocaleController.getString(unsave ? R.string.Gift2ChannelMadePrivate : R.string.Gift2ChannelMadePublic)).show();
         }
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$repollMessage$109(int i, TLObject tLObject, TLRPC$TL_error tLRPC$TL_error) {
+        MessageObject messageObject;
+        if (tLObject instanceof TLRPC.messages_Messages) {
+            TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
+            for (int i2 = 0; i2 < messages_messages.messages.size(); i2++) {
+                TLRPC.Message message = (TLRPC.Message) messages_messages.messages.get(i2);
+                if (message != null && message.id == i) {
+                    TLRPC.MessageAction messageAction = message.action;
+                    if ((messageAction instanceof TLRPC$TL_messageActionStarGift) || (messageAction instanceof TLRPC.TL_messageActionStarGiftUnique)) {
+                        messageObject = new MessageObject(((BottomSheet) this).currentAccount, message, false, false);
+                        messageObject.setType();
+                        break;
+                    }
+                }
+            }
+        }
+        messageObject = null;
+        if (messageObject != null) {
+            AndroidUtilities.runOnUIThread(new fl5(this, tLObject, messageObject, (byte) 12));
+        }
+    }
 }

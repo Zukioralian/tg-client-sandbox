@@ -3615,4 +3615,15 @@ public static void q0(org.telegram.ui.Components.AIEditorAlert p0, android.conte
             }
         }, resourcesProvider);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$new$1(TL_aicompose.AiComposeTone aiComposeTone) {
+        if (aiComposeTone instanceof TL_aicompose.TL_aiComposeTone) {
+            this.tonesController.edit((TL_aicompose.TL_aiComposeTone) aiComposeTone);
+        }
+        updateStyles();
+    }
 }

@@ -1,4 +1,6 @@
 package org.telegram.ui.Opexgram;
+
+import org.telegram.messenger.R;
 import android.database.Cursor;
 import android.view.View;
 import android.widget.AdapterView;

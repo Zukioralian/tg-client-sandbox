@@ -1368,4 +1368,9 @@ public static void p(org.telegram.messenger.camera.CameraController p0, boolean 
         }
         AndroidUtilities.runOnUIThread(new v20(this, runnable, (byte) 12), 1000L);
     }
+
+
+public static void c(org.telegram.messenger.camera.CameraController p0, java.lang.Object p1, boolean p2, boolean p3) {
+        p0.lambda$stopVideoRecording$17(p1, p2, p3);
+    }
 }

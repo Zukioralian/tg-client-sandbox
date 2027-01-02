@@ -282,4 +282,14 @@ public static void i(org.telegram.tgnet.TLObject p0, int p1, org.telegram.tgnet.
             BulletinFactory.of(iNavigationLayout.getLastFragment()).createUsersBulletin(Collections.singletonList(user), AndroidUtilities.replaceTags(LocaleController.getString(R.string.ApplyAvatarHintTitle)), AndroidUtilities.replaceSingleTag(LocaleController.getString(R.string.ApplyAvatarHint), new v92(i, (Object) iNavigationLayout, (byte) 20)), null).show();
         }
     }
+
+
+public static void g(int p0, org.telegram.ui.ActionBar.INavigationLayout p1) {
+        org.telegram.messenger.utils.PhotoUtilities.lambda$setImageAsAvatar$0(p0, p1);
+    }
+
+
+public static void b(org.telegram.ui.ChatActivity p0, org.telegram.tgnet.TLRPC.FileLocation[] p1, org.telegram.tgnet.TLRPC.FileLocation[] p2, long p3, org.telegram.tgnet.TLRPC.InputFile p4, org.telegram.tgnet.TLRPC.InputFile p5, double p6, java.lang.String p7, org.telegram.tgnet.TLRPC.PhotoSize p8, org.telegram.tgnet.TLRPC.PhotoSize p9, boolean p10, org.telegram.tgnet.TLRPC.VideoSize p11) {
+        org.telegram.messenger.utils.PhotoUtilities.lambda$showAvatartConstructorForUpdateUserPhoto$8(p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11);
+    }
 }

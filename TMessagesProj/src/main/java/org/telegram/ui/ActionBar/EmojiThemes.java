@@ -904,4 +904,9 @@ public class EmojiThemes {
             resultCallback.onComplete(new Pair(Long.valueOf(j), wallpaperBitmapHolder));
         }
     }
+
+
+public static void f(org.telegram.messenger.Utilities.Callback p0, int p1, long p2, org.telegram.messenger.ImageReceiver p3, boolean p4, boolean p5, boolean p6) {
+        org.telegram.ui.ActionBar.EmojiThemes.lambda$loadWallpaperImage$2(p0, p1, p2, p3, p4, p5, p6);
+    }
 }

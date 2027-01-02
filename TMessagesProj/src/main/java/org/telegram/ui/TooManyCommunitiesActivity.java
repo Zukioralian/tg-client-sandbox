@@ -776,4 +776,28 @@ public class TooManyCommunitiesActivity extends BaseFragment {
         keys.add(Theme.key_actionBarDefaultSelector);
         keys.add(Theme.key_actionBarDefault);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$loadInactiveChannels$5(TLObject tLObject, TLRPC.TL_error tL_error) {
+        if (tL_error == null) {
+            TLRPC.TL_messages_inactiveChats tL_messages_inactiveChats = (TLRPC.TL_messages_inactiveChats) tLObject;
+            ArrayList arrayList = new ArrayList();
+            for (int i = 0; i < tL_messages_inactiveChats.chats.size(); i++) {
+                TLRPC.Chat chat = (TLRPC.Chat) tL_messages_inactiveChats.chats.get(i);
+                int currentTime = (getConnectionsManager().getCurrentTime() - ((Integer) tL_messages_inactiveChats.dates.get(i)).intValue()) / 86400;
+                String formatPluralString = currentTime < 30 ? LocaleController.formatPluralString("Days", currentTime, new Object[0]) : currentTime < 365 ? LocaleController.formatPluralString("Months", currentTime / 30, new Object[0]) : LocaleController.formatPluralString("Years", currentTime / 365, new Object[0]);
+                if (ChatObject.isMegagroup(chat)) {
+                    arrayList.add(LocaleController.formatString("InactiveChatSignature", R.string.InactiveChatSignature, new Object[]{LocaleController.formatPluralString("Members", chat.participants_count, new Object[0]), formatPluralString}));
+                } else if (ChatObject.isChannel(chat)) {
+                    arrayList.add(LocaleController.formatString("InactiveChannelSignature", R.string.InactiveChannelSignature, new Object[]{formatPluralString}));
+                } else {
+                    arrayList.add(LocaleController.formatString("InactiveChatSignature", R.string.InactiveChatSignature, new Object[]{LocaleController.formatPluralString("Members", chat.participants_count, new Object[0]), formatPluralString}));
+                }
+            }
+            AndroidUtilities.runOnUIThread(new h76(this, arrayList, tL_messages_inactiveChats, (byte) 14));
+        }
+    }
 }

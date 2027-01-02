@@ -2313,4 +2313,78 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
     public static void m(ProfileGiftsContainer container, int account, String username, TL_stars.TL_starGiftCollection collection, Context context, Theme.ResourcesProvider resourcesProvider, BaseFragment fragment) {
         container.shareCollection(account, username, collection, context, resourcesProvider, fragment);
     }
+
+
+public static void c(org.telegram.ui.Gifts.ProfileGiftsContainer p0, int p1, org.telegram.ui.Gifts.ProfileGiftsContainer.Page p2, java.util.ArrayList p3) {
+        p0.lambda$addGifts$16(p1, p2, p3);
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ Boolean lambda$new$7(int i, BaseFragment baseFragment, Context context, Theme.ResourcesProvider resourcesProvider, Integer num, View view) {
+        TL_stars$TL_starGiftCollection tL_stars$TL_starGiftCollection;
+        int i2 = -1;
+        if (num.intValue() == -1 || num.intValue() == -2 || num.intValue() == 0 || this.reorderingCollections) {
+            return Boolean.FALSE;
+        }
+        int i3 = 0;
+        while (true) {
+            if (i3 >= this.collections.getCollections().size()) {
+                tL_stars$TL_starGiftCollection = null;
+                break;
+            }
+            if (this.collections.getCollections().get(i3).collection_id == num.intValue()) {
+                tL_stars$TL_starGiftCollection = this.collections.getCollections().get(i3);
+                i2 = i3;
+                break;
+            }
+            i3++;
+        }
+        String publicUsername = DialogObject.getPublicUsername(MessagesController.getInstance(i).getUserOrChat(this.dialogId));
+        boolean isMine = this.collections.isMine();
+        if (TextUtils.isEmpty(publicUsername) && !isMine) {
+            return Boolean.FALSE;
+        }
+        byte b = 1;
+        ItemOptions addIf = ItemOptions.makeOptions(baseFragment, view).setScrimViewBackground(new Drawable() { // from class: org.telegram.ui.Gifts.ProfileGiftsContainer.3
+            private final Drawable bg;
+            private final Rect bgBounds = new Rect();
+
+            {
+                this.bg = Theme.createRoundRectDrawable(AndroidUtilities.dp(16.0f), AndroidUtilities.dp(16.0f), ProfileGiftsContainer.this.backgroundColor);
+            }
+
+            @Override // android.graphics.drawable.Drawable
+            public void draw(Canvas canvas) {
+                this.bgBounds.set(getBounds());
+                this.bgBounds.inset(AndroidUtilities.dp(2.0f), AndroidUtilities.dp(8.0f));
+                this.bg.setBounds(this.bgBounds);
+                this.bg.draw(canvas);
+            }
+
+            @Override // android.graphics.drawable.Drawable
+            public int getOpacity() {
+                return -2;
+            }
+
+            @Override // android.graphics.drawable.Drawable
+            public void setAlpha(int i4) {
+                this.bg.setAlpha(i4);
+            }
+
+            @Override // android.graphics.drawable.Drawable
+            public void setColorFilter(ColorFilter colorFilter) {
+            }
+        }).addIf(isMine, R.drawable.menu_gift_add, LocaleController.getString(R.string.Gift2CollectionsAdd), new w25(this, (byte) 2)).addIf(!TextUtils.isEmpty(publicUsername), R.drawable.msg_share, LocaleController.getString(R.string.Gift2CollectionsShare), new uj(this, i, publicUsername, tL_stars$TL_starGiftCollection, context, resourcesProvider, baseFragment)).addIf(isMine, R.drawable.msg_edit, LocaleController.getString(R.string.Gift2CollectionsRename), new y15(this, tL_stars$TL_starGiftCollection, (byte) 11)).addIf(isMine, R.drawable.tabs_reorder, LocaleController.getString(R.string.Gift2CollectionsReorder), new w25(this, b)).addIf(isMine, R.drawable.msg_delete, LocaleController.getString(R.string.Gift2CollectionsDelete), true, new b25(this, i2, tL_stars$TL_starGiftCollection, b));
+        this.currentMenu = addIf;
+        addIf.show();
+        return Boolean.TRUE;
+    }
+
+
+public static void j(org.telegram.ui.Gifts.ProfileGiftsContainer p0, org.telegram.tgnet.tl.TL_stars.TL_starGiftCollection p1) {
+        p0.lambda$new$4(p1);
+    }
 }

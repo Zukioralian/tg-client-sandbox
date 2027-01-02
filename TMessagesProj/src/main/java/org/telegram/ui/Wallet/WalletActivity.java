@@ -5352,4 +5352,43 @@ public static void H(org.telegram.tgnet.TLRPC.User p0, org.telegram.tgnet.tl.TL_
         before.run();
         options.openSwipeback(page);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ void lambda$createTransactionSheetContent$66(ImageView imageView, AtomicBoolean atomicBoolean, boolean[] zArr, Theme.ResourcesProvider resourcesProvider, ValueAnimator valueAnimator) {
+        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+        float abs = ((Math.abs(floatValue - 0.5f) / 0.5f) * 0.25f) + 0.75f;
+        imageView.setScaleX(abs);
+        imageView.setScaleY(abs);
+        if (floatValue < 0.5f || atomicBoolean.get()) {
+            return;
+        }
+        atomicBoolean.set(true);
+        ThemeBind.colorFilter(imageView, zArr[0] ? Theme.key_featuredStickers_addButton : Theme.key_windowBackgroundWhiteGrayText2, resourcesProvider, PorterDuff.Mode.SRC_IN);
+        imageView.setImageResource(zArr[0] ? R.drawable.wallet_comment_locked : R.drawable.wallet_comment_unlocked);
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ void lambda$createTransactionSheetContent$70(TLRPC.User user, DialogInterface dialogInterface) {
+        BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
+        if (safeLastFragment == null) {
+            return;
+        }
+        safeLastFragment.presentFragment(new WalletSendEnterAmount(user));
+    }
+
+
+public static void r0(org.telegram.ui.Wallet.WalletActivity p0, android.content.Context p1, org.telegram.ui.ActionBar.SimpleActionBarMenuItem p2, android.view.View p3) {
+        p0.lambda$createView$16(p1, p2, p3);
+    }
+
+
+public static void b1(android.widget.LinearLayout p0, android.widget.TextView p1, android.widget.TextView p2, org.telegram.ui.Wallet.NewBottomSheet[] p3, org.telegram.ui.ActionBar.Theme.ResourcesProvider p4, int p5, org.telegram.ui.Components.TableView p6, org.telegram.messenger.Utilities.Callback3 p7, android.content.Context p8, android.widget.TextView[] p9, android.text.SpannableString[] p10, org.telegram.tgnet.tl.TL_wallet.walletTransaction p11) {
+        org.telegram.ui.Wallet.WalletActivity.lambda$createTransactionSheetContent$87(p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11);
+    }
 }

@@ -373,4 +373,13 @@ public class PasskeysController {
             runnable.run();
         }
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ void lambda$create$5(int i, int i2, Utilities.Callback2 callback2, DialogInterface dialogInterface) {
+        ConnectionsManager.getInstance(i).cancelRequest(i2, true);
+        callback2.run(null, "CANCELLED");
+    }
 }

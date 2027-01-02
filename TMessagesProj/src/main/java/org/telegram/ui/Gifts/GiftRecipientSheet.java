@@ -1321,4 +1321,9 @@ public static void t0(org.telegram.ui.Gifts.GiftRecipientSheet p0, org.telegram.
     public /* synthetic */ void lambda$openOptions$10(TLRPC.User user) {
         openFragment(new ProfileActivity(userArgs(user)));
     }
+
+
+public static void y0(org.telegram.ui.Gifts.GiftRecipientSheet p0, android.view.View p1) {
+        p0.lambda$new$5(p1);
+    }
 }

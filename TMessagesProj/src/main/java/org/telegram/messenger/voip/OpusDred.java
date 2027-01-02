@@ -490,4 +490,9 @@ public static void h(boolean[] p0, java.lang.Runnable[] p1, java.lang.Runnable[]
         AndroidUtilities.cancelRunOnUIThread(runnableArr2[0]);
         runnable.run();
     }
+
+
+public static void i(boolean p0) {
+        org.telegram.messenger.voip.OpusDred.lambda$loadDocument$9(p0);
+    }
 }

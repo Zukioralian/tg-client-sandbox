@@ -854,4 +854,56 @@ public static void p0(int[] p0, org.telegram.messenger.Utilities.Callback p1, or
         }
         callback.run(null);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ void lambda$share$5(TLObject tLObject, final int i, final AlertDialog alertDialog, final Context context, final long j, final Theme.ResourcesProvider resourcesProvider, final Runnable runnable, final Utilities.Callback2 callback2) {
+        if (!(tLObject instanceof TLRPC.TL_messages_preparedInlineMessage)) {
+            if (callback2 != null) {
+                callback2.run("MESSAGE_EXPIRED", (Object) null);
+                return;
+            }
+            return;
+        }
+        final TLRPC.TL_messages_preparedInlineMessage tL_messages_preparedInlineMessage = (TLRPC.TL_messages_preparedInlineMessage) tLObject;
+        TLRPC.BotInlineMessage botInlineMessage = tL_messages_preparedInlineMessage.result.send_message;
+        if (botInlineMessage instanceof TLRPC.TL_botInlineMessageMediaWebPage) {
+            TLRPC.TL_botInlineMessageMediaWebPage tL_botInlineMessageMediaWebPage = (TLRPC.TL_botInlineMessageMediaWebPage) botInlineMessage;
+            if (!TextUtils.isEmpty(tL_botInlineMessageMediaWebPage.url)) {
+                alertDialog.setOnCancelListener(new l10(loadWebPagePreview(i, tL_botInlineMessageMediaWebPage.url, new Utilities$Callback() { // from class: k10
+                    @Override // org.telegram.messenger.Utilities$Callback
+                    public final void run(Object obj) {
+                        BotShareSheet.lambda$share$0(alertDialog, context, i, j, tL_messages_preparedInlineMessage, resourcesProvider, runnable, callback2, (TLRPC.WebPage) obj);
+                    }
+                }), (byte) 0));
+                return;
+            }
+        }
+        File[] fileArr = new File[1];
+        m10 m10Var = new m10(alertDialog, context, i, j, tL_messages_preparedInlineMessage, fileArr, resourcesProvider, runnable, callback2);
+        TLRPC.WebDocument webDocument = tL_messages_preparedInlineMessage.result.content;
+        if (webDocument != null && !TextUtils.isEmpty(webDocument.url)) {
+            TLRPC.BotInlineResult botInlineResult = tL_messages_preparedInlineMessage.result;
+            TLRPC.BotInlineMessage botInlineMessage2 = botInlineResult.send_message;
+            if ((botInlineMessage2 instanceof TLRPC.TL_botInlineMessageMediaAuto) || (botInlineMessage2 instanceof TLRPC.TL_botInlineMessageMediaWebPage)) {
+                String str = botInlineResult.content.url;
+                String httpUrlExtension = ImageLoader.getHttpUrlExtension(str, (String) null);
+                String extensionByMimeType = TextUtils.isEmpty(httpUrlExtension) ? FileLoader.getExtensionByMimeType(tL_messages_preparedInlineMessage.result.content.mime_type) : yz4.j(".", httpUrlExtension);
+                File file = new File(FileLoader.getDirectory(4), Utilities.MD5(str) + extensionByMimeType);
+                if (file.exists()) {
+                    m10Var.run();
+                    return;
+                }
+                HttpGetFileTask httpGetFileTask = new HttpGetFileTask(new k0(fileArr, m10Var, (byte) 5), (Utilities$Callback) null);
+                httpGetFileTask.setDestFile(file);
+                httpGetFileTask.setMaxSize(8388608L);
+                httpGetFileTask.execute(str);
+                alertDialog.setOnCancelListener(new n10(httpGetFileTask, (byte) 0));
+                return;
+            }
+        }
+        m10Var.run();
+    }
 }

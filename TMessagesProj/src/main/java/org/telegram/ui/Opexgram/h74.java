@@ -1,6 +1,5 @@
 package org.telegram.ui.Opexgram;
 
-import com.opexgram.core.OpexgramSecrets;
 import android.text.TextUtils;
 import java.io.ByteArrayOutputStream;
 import java.io.File;

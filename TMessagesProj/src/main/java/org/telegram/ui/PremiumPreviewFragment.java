@@ -2758,4 +2758,14 @@ public static void z(int p0, org.telegram.tgnet.TLRPC.TL_error p1, org.telegram.
     public static /* synthetic */ void lambda$buyPremium$10(int i, TLRPC.TL_error tL_error, BaseFragment baseFragment, TLRPC.TL_payments_assignPlayMarketTransaction tL_payments_assignPlayMarketTransaction) {
         AlertsCreator.processError(i, tL_error, baseFragment, tL_payments_assignPlayMarketTransaction, new Object[0]);
     }
+
+
+public static void s(org.telegram.ui.ActionBar.BaseFragment p0, boolean p1) {
+        org.telegram.ui.PremiumPreviewFragment.lambda$buyPremium$9(p0, p1);
+    }
+
+
+public static void h(org.telegram.ui.PremiumPreviewFragment p0, android.view.View p1, int p2) {
+        p0.lambda$createView$5(p1, p2);
+    }
 }

@@ -1150,4 +1150,9 @@ public static int i(org.telegram.ui.StickersActivity p0, org.telegram.tgnet.TLRP
     public /* synthetic */ void lambda$sendReorder$5() {
         this.activeReorderingRequests--;
     }
+
+
+public static void m(org.telegram.ui.StickersActivity p0, java.util.ArrayList p1, int p2, org.telegram.ui.ActionBar.AlertDialog p3, int p4) {
+        p0.lambda$processSelectionMenu$12(p1, p2, p3, p4);
+    }
 }

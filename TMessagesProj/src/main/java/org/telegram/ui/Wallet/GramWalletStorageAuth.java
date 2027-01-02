@@ -198,4 +198,46 @@ public final class GramWalletStorageAuth {
         }
 
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static void lambda$authenticate$0(Request request, Current current, boolean z) {
+        boolean lambda$authenticate$7;
+        if (request.expired) {
+            return;
+        }
+        try {
+            j jVar = (j) current;
+            lambda$authenticate$7 = jVar.a.lambda$authenticate$7(jVar.b);
+            if (!lambda$authenticate$7) {
+                request.finish("STORAGE_CANCELED");
+                return;
+            }
+            active = request;
+            LaunchActivity launchActivity = LaunchActivity.instance;
+            if (launchActivity == null || launchActivity.isFinishing() || launchActivity.isDestroyed() || launchActivity.getSupportFragmentManager().K()) {
+                request.finish("AUTH_UNAVAILABLE");
+            } else {
+                request.activity = launchActivity;
+                request.start(z);
+            }
+        } catch (Exception e) {
+            FileLog.e(e);
+            request.finish("AUTH_UNAVAILABLE");
+        }
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ void lambda$authenticate$1(Request request) {
+        request.finish("AUTH_CANCELED");
+        request.stopBiometrics();
+        if (active == request) {
+            active = null;
+        }
+    }
 }

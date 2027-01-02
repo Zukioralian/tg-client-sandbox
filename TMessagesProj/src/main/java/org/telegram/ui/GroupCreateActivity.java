@@ -2039,4 +2039,9 @@ public static void r(org.telegram.ui.GroupCreateActivity p0, org.telegram.ui.Cel
         }
         onAddToGroupDone(i2);
     }
+
+
+public static void q(org.telegram.ui.GroupCreateActivity p0, int p1) {
+        p0.lambda$showItemsAnimated$11(p1);
+    }
 }

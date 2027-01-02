@@ -747,7 +747,12 @@ public class AlertDialog extends Dialog implements Drawable.Callback, Notificati
             }
             super.dispatchDraw(canvas);
         }
+
+
+public static int c(org.telegram.ui.ActionBar.AlertDialog p0, org.telegram.ui.ActionBar.Theme.ResourcesProvider p1, boolean p2) {
+        return p0.lambda$prepareBlurSnapshot$8(p1, p2);
     }
+}
 
     private boolean needStarsBalance;
 

@@ -278,4 +278,9 @@ public class RLottieDiceDrawable extends RLottieDrawable {
             rLottieNative2.recycle();
         }
     }
+
+
+public static void l(org.telegram.ui.Components.RLottieDiceDrawable p0, int p1) {
+        p0.lambda$setDiceNumber$1(p1);
+    }
 }

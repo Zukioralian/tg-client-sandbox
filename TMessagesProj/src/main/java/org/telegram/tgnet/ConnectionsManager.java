@@ -1781,4 +1781,38 @@ public static void z(ConnectionsManager manager, Executor executor, Utilities.Ca
         completionBlock.run(result, err);
     }
 }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ void lambda$onIntegrityCheckClassic$26(int i, long j, int i2, String str, IntegrityTokenResponse integrityTokenResponse) {
+        String str2 = integrityTokenResponse.token();
+        if (str2 == null) {
+            StringBuilder r = rq5.r(i, "account", ": integrity check gave null token in ");
+            r.append(System.currentTimeMillis() - j);
+            r.append("ms");
+            FileLog.e(r.toString());
+            native_receivedIntegrityCheckClassic(i, i2, str, "PLAYINTEGRITY_FAILED_EXCEPTION_NULL");
+            return;
+        }
+        FileLog.d("account" + i + ": integrity check successfully gave token: " + str2 + " in " + (System.currentTimeMillis() - j) + "ms");
+        try {
+            native_receivedIntegrityCheckClassic(i, i2, str, str2);
+        } catch (Exception e) {
+            FileLog.e("receivedIntegrityCheckClassic failed", e);
+        }
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ void lambda$onIntegrityCheckClassic$27(int i, long j, int i2, String str, Exception exc) {
+        StringBuilder r = rq5.r(i, "account", ": integrity check failed to give a token in ");
+        r.append(System.currentTimeMillis() - j);
+        r.append("ms");
+        FileLog.e(r.toString(), exc);
+        native_receivedIntegrityCheckClassic(i, i2, str, "PLAYINTEGRITY_FAILED_EXCEPTION_" + LoginActivity.errorString(exc));
+    }
 }

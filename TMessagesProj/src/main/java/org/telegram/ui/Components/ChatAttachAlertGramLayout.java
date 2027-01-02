@@ -2005,4 +2005,9 @@ public static void n(org.telegram.ui.Components.ChatAttachAlertGramLayout p0, lo
             showAddCommentAlert();
         }
     }
+
+
+public static void w(org.telegram.ui.Components.ChatAttachAlertGramLayout p0, org.telegram.ui.Opexgram.im1 p1, boolean p2, float p3, float p4) {
+        p0.lambda$startIntroAnimation$33(p1, p2, p3, p4);
+    }
 }

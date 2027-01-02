@@ -1161,4 +1161,9 @@ public static void g(org.telegram.ui.IntroActivity p0, java.lang.String p1, org.
         this.switchLanguageTextView.setText(langPackString.value);
         MessagesController.getGlobalMainSettings().edit().putString("language_showed2", str.toLowerCase()).apply();
     }
+
+
+public static void e(org.telegram.ui.IntroActivity.EGLThread p0, int p1) {
+        org.telegram.ui.IntroActivity.lambda$reloadGlTextures$7(p0, p1);
+    }
 }

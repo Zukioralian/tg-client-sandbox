@@ -2997,4 +2997,9 @@ public static void d(org.telegram.messenger.LocationController.SharingLocationIn
         playbackSpeedChanged(false, f, MediaController.getInstance().getPlaybackSpeed(this.isMusic));
     }
 
+
+
+public static void b(org.telegram.ui.Components.FragmentContextView p0, float[] p1, android.view.View p2) {
+        p0.lambda$createPlaybackSpeedButton$11(p1, p2);
+    }
 }

@@ -8553,4 +8553,14 @@ public static boolean a1(View view, android.view.MotionEvent motionEvent) {
     public void lambda$animateGalleryListView$75(boolean open) {
         animateGalleryListView(open);
     }
+
+
+public static void U(org.telegram.ui.Stories.recorder.StoryRecorder p0, android.graphics.Bitmap p1, java.lang.Runnable p2) {
+        p0.lambda$saveLastCameraBitmap$102(p1, p2);
+    }
+
+
+public static void N(org.telegram.ui.Stories.recorder.StoryRecorder p0, org.telegram.ui.Stories.recorder.StoryEntry p1, java.io.File p2) {
+        p0.lambda$prepareThumb$64(p1, p2);
+    }
 }

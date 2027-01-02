@@ -1224,4 +1224,9 @@ public class PhonebookShareAlert extends BottomSheet {
             Browser.openUrl(this.parentFragment.getParentActivity(), value);
         }
     }
+
+
+public static void o0(org.telegram.ui.Components.PhonebookShareAlert p0, org.telegram.messenger.AndroidUtilities.VcardItem p1, android.content.DialogInterface p2, int p3) {
+        p0.lambda$new$1(p1, p2, p3);
+    }
 }

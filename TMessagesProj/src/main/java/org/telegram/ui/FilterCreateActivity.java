@@ -3125,4 +3125,19 @@ public static void y(org.telegram.ui.FilterCreateActivity p0, boolean p1, int p2
         }
         of.createSimpleBulletin(i2, formatPluralString, LocaleController.getString(R.string.FolderLinkChatlistUpdate)).setDuration(5000).show();
     }
+
+
+public static void E(org.telegram.ui.FilterCreateActivity p0, org.telegram.ui.ActionBar.AlertDialog p1) {
+        p0.lambda$deleteFolder$16(p1);
+    }
+
+
+public static void p(org.telegram.ui.FilterCreateActivity p0, org.telegram.tgnet.TLObject p1) {
+        p0.lambda$loadInvites$0(p1);
+    }
+
+
+public static void u(org.telegram.ui.FilterCreateActivity p0, java.lang.Runnable p1) {
+        p0.lambda$save$25(p1);
+    }
 }

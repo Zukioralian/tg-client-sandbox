@@ -725,4 +725,9 @@ public class GramWalletStorage {
         public static /* synthetic */ Thread lambda$static$0(Runnable runnable) {
         return new Thread(runnable, "GramWalletStorage");
     }
+
+
+public static void f(org.telegram.ui.Wallet.GramWalletStorage p0, long p1, java.lang.String p2, boolean p3, org.telegram.messenger.Utilities.Callback p4) {
+        p0.lambda$getSecretPhrase$5(p1, p2, p3, p4);
+    }
 }

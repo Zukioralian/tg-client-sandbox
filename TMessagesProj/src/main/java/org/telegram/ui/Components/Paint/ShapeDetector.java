@@ -562,4 +562,9 @@ public class ShapeDetector {
         }
         this.onShapeDetected.run(shape);
     }
+
+
+public static void b(org.telegram.ui.Components.Paint.ShapeDetector p0, java.util.ArrayList p1, android.content.DialogInterface p2, int p3) {
+        p0.lambda$showSaveLearnDialog$3(p1, p2, p3);
+    }
 }

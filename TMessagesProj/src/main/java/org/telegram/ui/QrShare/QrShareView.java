@@ -7297,4 +7297,9 @@ public static void a(org.telegram.ui.QrShare.QrShareView p0, int p1, java.lang.S
     public static /* synthetic */ void lambda$buildCode$3(String str, Utilities.Callback callback) {
         AndroidUtilities.runOnUIThread(new y15(callback, QrCodeLayer.build(str, AndroidUtilities.dp(240.0f)), (byte) 24));
     }
+
+
+public static void j(org.telegram.ui.QrShare.QrShareView p0, org.telegram.ui.QrShare.QrCodeLayer.Code p1) {
+        p0.lambda$swapCode$8(p1);
+    }
 }

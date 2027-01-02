@@ -452,4 +452,9 @@ public static void a() {
         getValue(false);
     }
 
+
+
+public static void b(boolean p0) {
+        org.telegram.messenger.LiteMode.lambda$onPowerSaverApplied$1(p0);
+    }
 }

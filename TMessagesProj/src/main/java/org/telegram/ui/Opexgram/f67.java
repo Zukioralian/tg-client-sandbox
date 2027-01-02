@@ -50,4 +50,10 @@ public final /* synthetic */ class f67 {
     public static /* synthetic */ void f(int i, Object obj) {
         throw new IllegalStateException("Source subfield " + i + ((Object) " is present but null: ") + ((Object) obj.toString()));
     }
+
+
+
+    public static /* bridge */ /* synthetic */ WindowInsetsAnimation b(Object obj) {
+        return (WindowInsetsAnimation) obj;
+    }
 }

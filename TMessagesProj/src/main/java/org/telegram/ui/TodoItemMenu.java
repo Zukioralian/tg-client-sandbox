@@ -1087,4 +1087,19 @@ public static void k(org.telegram.ui.TodoItemMenu p0, org.telegram.ui.ChatActivi
         this.messageObject.messageOwner.media = messageMedia;
         chatActivity.getSendMessagesHelper().editMessage(this.messageObject, null, null, null, null, null, null, false, false, null);
     }
+
+
+public static void h(org.telegram.ui.TodoItemMenu p0, org.telegram.ui.ChatActivity p1, org.telegram.tgnet.TLRPC.TodoItem p2) {
+        p0.lambda$setCell$3(p1, p2);
+    }
+
+
+public static void i(org.telegram.ui.TodoItemMenu p0, org.telegram.tgnet.TLRPC.TL_messageMediaToDo p1, int p2, org.telegram.ui.ChatActivity p3) {
+        p0.lambda$setCell$8(p1, p2, p3);
+    }
+
+
+public static void d(org.telegram.ui.TodoItemMenu p0, boolean p1) {
+        p0.lambda$dismiss$15(p1);
+    }
 }

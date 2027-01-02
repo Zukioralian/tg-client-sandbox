@@ -688,4 +688,9 @@ public static void k(org.telegram.ui.Components.TranslateButton p0, boolean[] p1
         actionBarPopupWindow.dismiss();
         updateText();
     }
+
+
+public static void n(org.telegram.ui.Components.TranslateButton p0, org.telegram.messenger.TranslateController p1, org.telegram.ui.ActionBar.ActionBarPopupWindow p2, android.view.View p3) {
+        p0.lambda$onMenuClick$10(p1, p2, p3);
+    }
 }

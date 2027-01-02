@@ -256,4 +256,55 @@ public class j53 implements vj4, b54, lh, i63, bz1 {
         Object g = ((pr1) this.b).g(new k91(cz1Var, (byte) 0), j21Var);
         return g == c31.a ? g : kr6.a;
     }
+
+
+
+
+    public final void p(tg3 tg3Var, xf3 xf3Var, ArrayList arrayList) {
+        a82 a82Var = (a82) this.b;
+        if (tg3Var != a82Var.y || xf3Var == null) {
+            if (tg3Var == a82Var.e) {
+                if (xf3Var != null) {
+                    a82Var.n(a82Var.d, xf3Var);
+                }
+                a82Var.d.n(arrayList);
+                return;
+            }
+            return;
+        }
+        bh3 bh3Var = a82Var.x.a;
+        String d2 = xf3Var.d();
+        ch3 ch3Var = new ch3(bh3Var, d2, a82Var.b(bh3Var, d2), false);
+        ch3Var.i(xf3Var);
+        if (a82Var.d != ch3Var) {
+            a82Var.h(a82Var, ch3Var, a82Var.y, 3, a82Var.x, arrayList);
+            a82Var.x = null;
+            a82Var.y = null;
+        }
+    }
+
+
+
+
+    public final void l() {
+        Logger logger;
+        ArrayList arrayList = (ArrayList) this.b;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            if (obj != null) {
+                be4.c();
+                return;
+            }
+            try {
+                throw null;
+            } catch (Exception e2) {
+                logger = fz3.LOG;
+                logger.log(Level.WARNING, "could not delete file ", (Throwable) e2);
+            }
+        }
+        arrayList.clear();
+    }
 }

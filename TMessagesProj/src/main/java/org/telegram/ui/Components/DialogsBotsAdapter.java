@@ -755,4 +755,12 @@ public static void m(org.telegram.ui.Components.DialogsBotsAdapter p0, org.teleg
             alertDialog.dismiss();
         }
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$searchMessages$4(int i, TLRPC.TL_messages_searchGlobal tL_messages_searchGlobal, boolean z, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new rh1(this, i, tL_messages_searchGlobal, z, tLObject, (byte) 0));
+    }
 }

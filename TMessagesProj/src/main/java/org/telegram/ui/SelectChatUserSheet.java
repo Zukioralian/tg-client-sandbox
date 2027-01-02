@@ -1031,4 +1031,14 @@ public static void o0(org.telegram.ui.SelectChatUserSheet p0, org.telegram.tgnet
             adapter.update(true);
         }
     }
+
+
+public static void A0(org.telegram.ui.SelectChatUserSheet p0, org.telegram.tgnet.TLRPC.User p1, org.telegram.tgnet.TLRPC.InputCheckPasswordSRP p2, org.telegram.ui.TwoStepVerificationActivity p3, long p4) {
+        p0.lambda$initTransfer$3(p1, p2, p3, p4);
+    }
+
+
+public static void r0(org.telegram.ui.SelectChatUserSheet p0, org.telegram.tgnet.TLRPC.User p1, org.telegram.ui.TwoStepVerificationActivity p2, org.telegram.tgnet.TLRPC.InputCheckPasswordSRP p3) {
+        p0.lambda$initTransfer$4(p1, p2, p3);
+    }
 }

@@ -1309,4 +1309,9 @@ public static void C(org.telegram.ui.ActionBar.BottomSheet p0, org.telegram.tgne
             safeLastFragment.presentFragment(ProfileActivity.of(connectedbotstarref.bot_id));
         }
     }
+
+
+public static void W(long[] p0, int p1, org.telegram.ui.Components.BackupImageView p2, org.telegram.ui.Components.BackupImageView p3, android.widget.TextView p4) {
+        org.telegram.ui.bots.ChannelAffiliateProgramsFragment.lambda$showConnectAffiliateAlert$15(p0, p1, p2, p3, p4);
+    }
 }

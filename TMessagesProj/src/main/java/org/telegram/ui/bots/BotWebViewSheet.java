@@ -3004,4 +3004,11 @@ public static void a(org.telegram.ui.bots.BotWebViewSheet p0, org.telegram.ui.bo
     public static void e0(BotWebViewSheet owner, String message) {
         owner.showBulletin(new org.telegram.ui.Opexgram.h30(message, (byte) 0));
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ void lambda$openOptions$34() {
+    }
 }

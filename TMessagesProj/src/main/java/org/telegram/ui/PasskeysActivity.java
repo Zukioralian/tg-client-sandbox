@@ -544,4 +544,16 @@ public static void f(org.telegram.ui.Stories.recorder.ButtonWithCounterView p0, 
             }
         }
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ void lambda$showLearnSheet$9(ButtonWithCounterView buttonWithCounterView, Context context, int i, BottomSheet bottomSheet, View view) {
+        if (buttonWithCounterView.isLoading()) {
+            return;
+        }
+        buttonWithCounterView.setLoading(true);
+        PasskeysController.create(context, i, new d(buttonWithCounterView, context, bottomSheet, i, (byte) 7));
+    }
 }

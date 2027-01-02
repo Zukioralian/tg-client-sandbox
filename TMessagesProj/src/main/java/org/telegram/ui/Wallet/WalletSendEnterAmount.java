@@ -2370,4 +2370,21 @@ public static void lambda$openAddCommentAlert$17(org.telegram.ui.ActionBar.Alert
         alertDialog.dismiss();
         loadFee();
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$openAddCommentAlert$20(DialogInterface dialogInterface) {
+        EditTextBoldCursor editTextBoldCursor = this.amountEdit;
+        if (editTextBoldCursor != null) {
+            editTextBoldCursor.requestFocus();
+            AndroidUtilities.showKeyboard(this.amountEdit);
+        }
+    }
+
+
+public static void F(org.telegram.ui.Wallet.WalletSendEnterAmount p0, org.telegram.ui.Opexgram.im1 p1, boolean p2, float p3, float p4) {
+        p0.lambda$startIntroAnimation$12(p1, p2, p3, p4);
+    }
 }

@@ -976,4 +976,9 @@ public class SearchTagsList extends FrameLayout implements NotificationCenter.No
         public /* synthetic */ void lambda$updateTags$12() {
         this.premiumLayout.setVisibility(8);
     }
+
+
+public static void b(org.telegram.ui.Components.EditTextBoldCursor p0, int p1, org.telegram.tgnet.TLRPC.Reaction p2, org.telegram.ui.ActionBar.AlertDialog p3, int p4) {
+        org.telegram.ui.Components.SearchTagsList.lambda$openRenameTagAlert$5(p0, p1, p2, p3, p4);
+    }
 }

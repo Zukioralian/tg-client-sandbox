@@ -2383,4 +2383,110 @@ public static void a0(org.telegram.ui.TwoStepVerificationSetupActivity p0, byte[
     /* JADX INFO: Access modifiers changed from: private */
     public static /* synthetic */ void lambda$createView$19(TLObject tLObject, TLRPC.TL_error tL_error) {
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$setNewPassword$48(TLRPC.TL_error tL_error, boolean z, TLObject tLObject, byte[] bArr, String str, TL_account.passwordInputSettings passwordinputsettings) {
+        TL_account.Password password;
+        byte b = 8;
+        if (tL_error != null && "SRP_ID_INVALID".equals(tL_error.text)) {
+            ConnectionsManager.getInstance(this.currentAccount).sendRequest(new TL_account.getPassword(), new s70(b, this, z), 8);
+            return;
+        }
+        needHideProgress();
+        if (tL_error != null) {
+            if (!"EMAIL_UNCONFIRMED".equals(tL_error.text) && !tL_error.text.startsWith("EMAIL_UNCONFIRMED_")) {
+                if ("EMAIL_INVALID".equals(tL_error.text)) {
+                    showAlertWithText(LocaleController.getString(R.string.AppName), LocaleController.getString(R.string.PasswordEmailInvalid));
+                    return;
+                }
+                if ("EMAIL_NOT_ALLOWED".equals(tL_error.text)) {
+                    showAlertWithText(LocaleController.getString(R.string.AppName), LocaleController.getString(R.string.EmailNotAllowed));
+                    return;
+                } else if (!tL_error.text.startsWith("FLOOD_WAIT")) {
+                    showAlertWithText(LocaleController.getString(R.string.AppName), tL_error.text);
+                    return;
+                } else {
+                    int intValue = Utilities.parseInt(tL_error.text).intValue();
+                    showAlertWithText(LocaleController.getString(R.string.AppName), LocaleController.formatString("FloodWaitTime", R.string.FloodWaitTime, new Object[]{intValue < 60 ? LocaleController.formatPluralString("Seconds", intValue, new Object[0]) : LocaleController.formatPluralString("Minutes", intValue / 60, new Object[0])}));
+                    return;
+                }
+            }
+            NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.twoStepPasswordChanged, new Object[0]);
+            int size = this.fragmentsToClose.size();
+            for (int i = 0; i < size; i++) {
+                this.fragmentsToClose.get(i).removeSelfFromStack();
+            }
+            NotificationCenter notificationCenter = NotificationCenter.getInstance(this.currentAccount);
+            int i2 = NotificationCenter.twoStepPasswordChanged;
+            TLRPC.PasswordKdfAlgo passwordKdfAlgo = passwordinputsettings.new_algo;
+            TL_account.Password password2 = this.currentPassword;
+            TLRPC.SecurePasswordKdfAlgo securePasswordKdfAlgo = password2.new_secure_algo;
+            byte[] bArr2 = password2.secure_random;
+            String str2 = this.email;
+            notificationCenter.lambda$postNotificationNameOnUIThread$1(i2, bArr, passwordKdfAlgo, securePasswordKdfAlgo, bArr2, str2, this.hint, str2, this.firstPassword);
+            TL_account.Password password3 = this.currentPassword;
+            password3.email_unconfirmed_pattern = this.email;
+            TwoStepVerificationSetupActivity twoStepVerificationSetupActivity = new TwoStepVerificationSetupActivity(5, password3);
+            twoStepVerificationSetupActivity.fromRegistration = this.fromRegistration;
+            twoStepVerificationSetupActivity.setCurrentPasswordParams(bArr != null ? bArr : this.currentPasswordHash, this.currentSecretId, this.currentSecret, this.emailOnly);
+            twoStepVerificationSetupActivity.closeAfterSet = this.closeAfterSet;
+            twoStepVerificationSetupActivity.setBlockingAlert(this.otherwiseReloginDays);
+            presentFragment(twoStepVerificationSetupActivity, true);
+            return;
+        }
+        if ((tLObject instanceof TLRPC.TL_boolTrue) || (tLObject instanceof TLRPC.auth_Authorization)) {
+            getMessagesController().removeSuggestion(0L, "VALIDATE_PASSWORD");
+            if (z) {
+                int size2 = this.fragmentsToClose.size();
+                for (int i3 = 0; i3 < size2; i3++) {
+                    this.fragmentsToClose.get(i3).removeSelfFromStack();
+                }
+                NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.didRemoveTwoStepPassword, new Object[0]);
+                NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.didSetOrRemoveTwoStepPassword, new Object[0]);
+                finishFragment();
+                return;
+            }
+            if (getParentActivity() != null) {
+                if (this.currentPassword.has_password) {
+                    AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
+                    builder.setPositiveButton(LocaleController.getString(R.string.OK), new a25(this, bArr, (byte) 28));
+                    if (str == null && (password = this.currentPassword) != null && password.has_password) {
+                        builder.setMessage(LocaleController.getString(R.string.YourEmailSuccessText));
+                    } else {
+                        builder.setMessage(LocaleController.getString(R.string.YourPasswordChangedSuccessText));
+                    }
+                    builder.setTitle(LocaleController.getString(R.string.YourPasswordSuccess));
+                    Dialog showDialog = showDialog(builder.create());
+                    if (showDialog != null) {
+                        showDialog.setCanceledOnTouchOutside(false);
+                        showDialog.setCancelable(false);
+                        return;
+                    }
+                    return;
+                }
+                int size3 = this.fragmentsToClose.size();
+                for (int i4 = 0; i4 < size3; i4++) {
+                    this.fragmentsToClose.get(i4).removeSelfFromStack();
+                }
+                TL_account.Password password4 = this.currentPassword;
+                password4.has_password = true;
+                if (!password4.has_recovery) {
+                    password4.has_recovery = !TextUtils.isEmpty(password4.email_unconfirmed_pattern);
+                }
+                if (this.closeAfterSet) {
+                    NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.twoStepPasswordChanged, new Object[0]);
+                }
+                TwoStepVerificationSetupActivity twoStepVerificationSetupActivity2 = new TwoStepVerificationSetupActivity(7, this.currentPassword);
+                twoStepVerificationSetupActivity2.fromRegistration = this.fromRegistration;
+                twoStepVerificationSetupActivity2.setCurrentPasswordParams(bArr != null ? bArr : this.currentPasswordHash, this.currentSecretId, this.currentSecret, this.emailOnly);
+                twoStepVerificationSetupActivity2.closeAfterSet = this.closeAfterSet;
+                twoStepVerificationSetupActivity2.setBlockingAlert(this.otherwiseReloginDays);
+                presentFragment(twoStepVerificationSetupActivity2, true);
+                NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.didSetOrRemoveTwoStepPassword, this.currentPassword);
+            }
+        }
+    }
 }

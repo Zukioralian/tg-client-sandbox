@@ -4072,4 +4072,20 @@ public static void k(int p0, org.telegram.messenger.ContactsController p1, org.t
         }
         AndroidUtilities.runOnUIThread(new b9((Object) this, (Object) arrayList2, z, (Object) str, (byte) 12));
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ int lambda$processLoadedContacts$31(m33 m33Var, Collator collator, TLRPC$TL_contact tLRPC$TL_contact, TLRPC$TL_contact tLRPC$TL_contact2) {
+        return collator.compare(UserObject.getFirstName((TLRPC.User) m33Var.f(tLRPC$TL_contact.user_id)), UserObject.getFirstName((TLRPC.User) m33Var.f(tLRPC$TL_contact2.user_id)));
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ int lambda$buildContactsSectionsArrays$44(Collator collator, TLRPC$TL_contact tLRPC$TL_contact, TLRPC$TL_contact tLRPC$TL_contact2) {
+        return collator.compare(UserObject.getFirstName(getMessagesController().getUser(Long.valueOf(tLRPC$TL_contact.user_id))), UserObject.getFirstName(getMessagesController().getUser(Long.valueOf(tLRPC$TL_contact2.user_id))));
+    }
 }

@@ -4544,4 +4544,12 @@ public static void m(org.telegram.ui.ChatUsersActivity p0, long p1, org.telegram
         // The price is applied locally in processDone; the original completion only posts to the UI thread.
         AndroidUtilities.runOnUIThread(() -> {});
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ void lambda$createMenuForParticipant$12(Utilities.Callback callback, AlertDialog alertDialog, int i) {
+        callback.run(1);
+    }
 }

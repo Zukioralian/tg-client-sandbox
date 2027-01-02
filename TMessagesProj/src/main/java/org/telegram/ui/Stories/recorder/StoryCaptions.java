@@ -921,4 +921,14 @@ public class StoryCaptions {
         }
         runnable.run();
     }
+
+
+public static void b(org.telegram.ui.Stories.recorder.StoryCaptions p0, org.telegram.ui.Dictation.DictationAsr.Model p1, long[] p2) {
+        p0.lambda$transcribe$4(p1, p2);
+    }
+
+
+public static void f(org.telegram.ui.Stories.recorder.StoryCaptions p0, long p1, long p2, org.telegram.ui.Stories.recorder.StoryCaptions.Source p3) {
+        p0.lambda$new$1(p1, p2, p3);
+    }
 }

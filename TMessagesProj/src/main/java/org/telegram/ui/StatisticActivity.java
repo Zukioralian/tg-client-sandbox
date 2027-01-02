@@ -1697,7 +1697,27 @@ public class StatisticActivity extends BaseFragment implements NotificationCente
         public void loadData(ChartViewData viewData) {
             viewData.load(currentAccount, classGuid, chat.stats_dc, getFindChartCell(data));
         }
-    }
+
+
+
+
+        /* JADX INFO: Access modifiers changed from: private */
+        public /* synthetic */ void lambda$onZoomed$1(String str, ZoomCancelable zoomCancelable, TLObject tLObject, TLRPC.TL_error tL_error) {
+            ChartData chartData = null;
+            if (tLObject instanceof TL_stats.TL_statsGraph) {
+                try {
+                    JSONObject jSONObject = new JSONObject(((TL_stats.TL_statsGraph) tLObject).json.data);
+                    ChartViewData chartViewData = this.data;
+                    chartData = StatisticActivity.createChartData(jSONObject, chartViewData.graphType, chartViewData == StatisticActivity.this.languagesData);
+                } catch (JSONException e) {
+                    e.printStackTrace();
+                }
+            } else if (tLObject instanceof TL_stats.TL_statsGraphError) {
+                Toast.makeText(getContext(), ((TL_stats.TL_statsGraphError) tLObject).error, 1).show();
+            }
+            AndroidUtilities.runOnUIThread(new js5(this, chartData, str, zoomCancelable, (byte) 11));
+        }
+}
 
     public static abstract class BaseChartCell extends FrameLayout implements Theme.Colorable {
         final @Nullable Window window;

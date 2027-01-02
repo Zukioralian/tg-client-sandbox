@@ -4111,7 +4111,15 @@ public class ChannelAdminLogActivity extends BaseFragment implements Notificatio
                 chatMessageCellsCache.add((ChatMessageCell) view);
             }
         }
-    }
+
+
+
+
+        /* JADX INFO: Access modifiers changed from: private */
+        public /* synthetic */ void lambda$onEndAnimation$0() {
+            ChannelAdminLogActivity.this.getNotificationCenter().onAnimationFinish(ChannelAdminLogActivity.this.scrollCallbackAnimationIndex);
+        }
+}
 
     private long savedScrollEventId;
     private int savedScrollPosition = -1;
@@ -4747,5 +4755,16 @@ public static void q(org.telegram.ui.ChannelAdminLogActivity p0, java.util.Array
         chatScrimPopupContainerLayout.setMaxHeight(height - i);
         this.scrimPopupWindow.showAtLocation(this.chatListView, 51, left, i);
         this.scrimPopupWindow.dimBehind();
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$createMenu$13(int i, ArrayList arrayList, Integer num, View view) {
+        if (this.selectedObject == null || i >= arrayList.size()) {
+            return;
+        }
+        processSelectedOption(num.intValue());
     }
 }

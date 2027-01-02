@@ -3151,4 +3151,26 @@ public static void q0(org.telegram.ui.ActionBar.BaseFragment p0, org.telegram.tg
     public /* synthetic */ void lambda$showNameEnterAlert$42(EditTextBoldCursor editTextBoldCursor, TextView textView, TextView textView2, int[] iArr, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new s16((Object) this, (Object) tLObject, (Object) editTextBoldCursor, (Object) textView, (Object) textView2, (Object) iArr, (byte) 5));
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ void lambda$editSticker$0(File file, ArrayList arrayList, BaseFragment baseFragment, ChatActivity chatActivity, TLRPC.Document document, boolean z, TLRPC.TL_messages_stickerSet tL_messages_stickerSet) {
+        arrayList.add(new MediaController.PhotoEntry(0, 0, 0L, file.getAbsolutePath(), 0, false, 0, 0, 0L));
+        PhotoViewer.getInstance().setParentActivity(baseFragment.getParentActivity(), baseFragment.getResourceProvider());
+        PhotoViewer.getInstance().openPhotoForSelect(arrayList, 0, 11, false, new PhotoViewer$EmptyPhotoViewerProvider() { // from class: org.telegram.ui.Components.StickersAlert.2
+            @Override // org.telegram.ui.PhotoViewer$EmptyPhotoViewerProvider
+            public boolean allowCaption() {
+                return false;
+            }
+
+            @Override // org.telegram.ui.PhotoViewer$EmptyPhotoViewerProvider
+            public boolean isEditingSticker() {
+                return true;
+            }
+        }, chatActivity);
+        PhotoViewer.getInstance().enableStickerMode(document, z ? document : null, false, (Utilities.Callback2) null);
+        ContentPreviewViewer.getInstance().setStickerSetForCustomSticker(z ? tL_messages_stickerSet : null);
+    }
 }

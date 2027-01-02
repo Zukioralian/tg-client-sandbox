@@ -658,4 +658,9 @@ public class RestrictedLanguagesSelectActivity extends BaseFragment implements N
         keys.add(Theme.key_actionBarDefault);
         keys.add(Theme.key_windowBackgroundWhite);
     }
+
+
+public static void g(org.telegram.ui.RestrictedLanguagesSelectActivity p0, android.view.View p1, int p2) {
+        p0.lambda$createView$1(p1, p2);
+    }
 }

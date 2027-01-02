@@ -10216,4 +10216,14 @@ public class Theme {
     }
 
 
+
+
+public static void q(int p0, java.lang.Runnable p1, android.util.SparseIntArray p2, java.lang.Runnable p3) {
+        org.telegram.ui.ActionBar.Theme.lambda$applyThemeInBackground$3(p0, p1, p2, p3);
+    }
+
+
+public static void h(boolean p0) {
+        org.telegram.ui.ActionBar.Theme.lambda$refreshThemeColors$5(p0);
+    }
 }

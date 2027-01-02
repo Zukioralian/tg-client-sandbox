@@ -375,4 +375,9 @@ public static void a(org.telegram.messenger.voip.GroupCallMessagesController p0,
             }
         }
     }
+
+
+public static void d(org.telegram.messenger.voip.GroupCallMessagesController p0, long p1, long p2, byte[] p3) {
+        p0.lambda$processUpdate$3(p1, p2, p3);
+    }
 }

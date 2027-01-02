@@ -1495,4 +1495,9 @@ public static void i(org.telegram.ui.FiltersSetupActivity p0, android.content.Co
             presentFragment(new FilterCreateActivity(dialogFilter));
         }
     }
+
+
+public static void h(org.telegram.ui.FiltersSetupActivity p0, org.telegram.tgnet.TLRPC.TL_messages_toggleDialogFilterTags p1) {
+        p0.lambda$createView$3(p1);
+    }
 }

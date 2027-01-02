@@ -500,4 +500,17 @@ public class NewsSettings {
             apply(i, (TL_feed.FeedSettings) tLObject);
         }
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ void lambda$setChannelHidden$7(TLRPC.TL_error tL_error, boolean z, int i, long j, Utilities.Callback callback) {
+        if (tL_error != null && z && "HIDDEN_CHANNELS_LIMIT".equals(tL_error.text)) {
+            removeHiddenChannel(i, j);
+        }
+        if (callback != null) {
+            callback.run(tL_error);
+        }
+    }
 }

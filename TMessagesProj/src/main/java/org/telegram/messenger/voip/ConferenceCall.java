@@ -858,4 +858,9 @@ public static void k(org.telegram.messenger.voip.ConferenceCall p0, org.telegram
     public /* synthetic */ void lambda$processUpdates$4(TLObject tLObject) {
         MessagesController.getInstance(this.currentAccount).lambda$processUpdates$396((TLRPC.Updates) tLObject, false);
     }
+
+
+public static java.lang.String l(org.telegram.messenger.voip.ConferenceCall.CallParticipant p0) {
+        return org.telegram.messenger.voip.ConferenceCall.lambda$poll$9(p0);
+    }
 }

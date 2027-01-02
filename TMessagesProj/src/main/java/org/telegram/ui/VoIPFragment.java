@@ -3300,4 +3300,9 @@ public static void r(java.lang.Boolean p0, java.util.HashSet p1) {
             sharedInstance.convertToConferenceCall(bool.booleanValue(), hashSet);
         }
     }
+
+
+public static void q(org.telegram.ui.VoIPFragment p0, boolean[] p1, org.telegram.ui.ActionBar.AlertDialog p2, int p3) {
+        p0.lambda$updateViewState$29(p1, p2, p3);
+    }
 }

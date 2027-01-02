@@ -1284,4 +1284,9 @@ public static boolean z0(org.telegram.ui.Components.Premium.boosts.UserSelectorB
             w80.s(R.string.OK, new AlertDialog.Builder(getContext(), this.resourcesProvider).setTitle(LocaleController.getString(R.string.PrivacyBirthdayTooOftenTitle)).setMessage(LocaleController.getString(R.string.PrivacyBirthdayTooOftenMessage)), null);
         }
     }
+
+
+public static void n0(org.telegram.ui.Components.Premium.boosts.UserSelectorBottomSheet p0, int p1, org.telegram.ui.ActionBar.Theme.ResourcesProvider p2, int p3, android.view.View p4, int p5, float p6, float p7) {
+        p0.lambda$new$8(p1, p2, p3, p4, p5, p6, p7);
+    }
 }

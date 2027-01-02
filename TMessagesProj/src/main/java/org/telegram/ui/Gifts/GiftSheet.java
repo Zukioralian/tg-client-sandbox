@@ -3905,4 +3905,33 @@ public static void J0(org.telegram.ui.Gifts.GiftSheet p0, org.telegram.ui.Stars.
     public static void D0(org.telegram.ui.Stars.StarGiftSheet sheet, TLRPC.TL_error error) {
         sheet.getBulletinFactory().showForError(error);
     }
+
+
+public static void r0(org.telegram.ui.Gifts.GiftSheet p0, android.content.Context p1, int p2, org.telegram.tgnet.tl.TL_stars.StarGift p3, org.telegram.messenger.Utilities.Callback p4) {
+        p0.lambda$new$15(p1, p2, p3, p4);
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ boolean lambda$fillItems$31(TL_stars.StarGift starGift) {
+        boolean z;
+        if (starGift instanceof TL_stars.TL_starGiftUnique) {
+            z = this.userSettings.disallow_unique_stargifts;
+        } else {
+            boolean z2 = starGift.limited;
+            TLRPC.DisallowedGiftsSettings disallowedGiftsSettings = this.userSettings;
+            if (z2) {
+                return !disallowedGiftsSettings.disallow_limited_stargifts || (starGift.can_upgrade && !disallowedGiftsSettings.disallow_unique_stargifts);
+            }
+            z = disallowedGiftsSettings.disallow_unlimited_stargifts;
+        }
+        return !z;
+    }
+
+
+public static void K0(org.telegram.ui.Gifts.GiftSheet p0, org.telegram.messenger.browser.Browser.Progress p1, org.telegram.messenger.Utilities.Callback p2, org.telegram.ui.Stars.StarGiftSheet p3, org.telegram.tgnet.TLRPC.TL_error p4) {
+        p0.lambda$new$9(p1, p2, p3, p4);
+    }
 }

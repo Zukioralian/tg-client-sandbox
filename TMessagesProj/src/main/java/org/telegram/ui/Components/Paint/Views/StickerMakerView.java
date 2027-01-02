@@ -1771,4 +1771,23 @@ public class StickerMakerView extends FrameLayout implements NotificationCenter.
         vi2 label = labels.get(0);
         view.applyDetectedLabel(label.c, label.a);
     }
+
+
+public static void k(org.telegram.ui.Components.Paint.Views.StickerMakerView p0, int p1, org.telegram.messenger.Utilities.Callback p2, java.util.List p3) {
+        p0.lambda$segmentImage$6(p1, p2, p3);
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$segment$9(Bitmap bitmap, int i, Utilities$Callback utilities$Callback, Utilities$Callback utilities$Callback2, Exception exc) {
+        this.segmentingLoading = false;
+        FileLog.e(exc);
+        if (isWaitingMlKitError(exc) && isAttachedToWindow()) {
+            AndroidUtilities.runOnUIThread(new x65((Object) this, (Object) bitmap, i, (Object) utilities$Callback, (byte) 11), 2000L);
+        } else {
+            utilities$Callback2.run(new ArrayList());
+        }
+    }
 }

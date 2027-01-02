@@ -8687,4 +8687,105 @@ public static void M0(org.telegram.ui.Stories.StoryViewer p0, android.view.View 
             storyViewer.switchToPip();
         }
     }
+
+
+public static void U(org.telegram.ui.Stories.PeerStoriesView p0, boolean p1, android.view.View p2) {
+        p0.lambda$createQualityItem$14(p1, p2);
+    }
+
+
+public static void b0(org.telegram.ui.Stories.PeerStoriesView p0, boolean p1, android.net.Uri p2) {
+        p0.lambda$saveToGallery$32(p1, p2);
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    /* JADX WARN: Removed duplicated region for block: B:24:0x0066  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public /* synthetic */ void lambda$openRepostStory$37(StoryRecorder storyRecorder, Long l, Runnable runnable, Boolean bool, Long l2) {
+        long j;
+        DialogStoriesCell dialogStoriesCell;
+        BaseFragment baseFragment;
+        INavigationLayout parentLayout;
+        if (!bool.booleanValue()) {
+            long currentTimeMillis = System.currentTimeMillis();
+            VideoPlayerSharedScope videoPlayerSharedScope = this.playerSharedScope;
+            if (videoPlayerSharedScope != null && videoPlayerSharedScope.player == null) {
+                this.delegate.setPopupIsVisible(false);
+                setActive(true);
+                this.editOpened = false;
+                this.onImageReceiverThumbLoaded = new a01(runnable, (byte) 11);
+                if (bool.booleanValue()) {
+                    updatePosition();
+                }
+                AndroidUtilities.runOnUIThread(runnable, 400L);
+                return;
+            }
+            StoryViewer.VideoPlayerHolder videoPlayerHolder = videoPlayerSharedScope.player;
+            ((VideoPlayerHolderBase) videoPlayerHolder).firstFrameRendered = false;
+            videoPlayerSharedScope.firstFrameRendered = false;
+            videoPlayerHolder.setOnReadyListener(new kj(runnable, currentTimeMillis, (byte) 20));
+            this.delegate.setPopupIsVisible(false);
+            RLottieImageView rLottieImageView = this.muteIconView;
+            if (rLottieImageView != null) {
+                rLottieImageView.setAnimation(this.sharedResources.muteDrawable);
+            }
+            setActive(((this.videoDuration <= 0 || l.longValue() <= this.videoDuration - 1400) ? l : 0L).longValue(), true);
+            this.editOpened = false;
+            AndroidUtilities.runOnUIThread(runnable, 400L);
+            if (bool.booleanValue()) {
+                updatePosition();
+                return;
+            }
+            return;
+        }
+        BaseFragment baseFragment2 = this.storyViewer.fragment;
+        if (baseFragment2 != null && (parentLayout = baseFragment2.getParentLayout()) != null) {
+            List fragmentStack = parentLayout.getFragmentStack();
+            ArrayList arrayList = new ArrayList();
+            for (int size = fragmentStack.size() - 1; size >= 0; size--) {
+                DialogsActivity dialogsActivity = (BaseFragment) fragmentStack.get(size);
+                if (dialogsActivity instanceof DialogsActivity) {
+                    DialogsActivity dialogsActivity2 = dialogsActivity;
+                    dialogsActivity2.closeSearching();
+                    DialogStoriesCell dialogStoriesCell2 = dialogsActivity2.dialogStoriesCell;
+                    r5 = dialogStoriesCell2 != null ? dialogStoriesCell2.findStoryCell(l2.longValue()) : null;
+                    for (int i = 0; i < arrayList.size(); i++) {
+                        parentLayout.removeFragmentFromStack((BaseFragment) arrayList.get(i));
+                    }
+                    j = 400;
+                    dialogStoriesCell = dialogStoriesCell2;
+                    baseFragment = this.storyViewer.fragment;
+                    if (baseFragment != null) {
+                        baseFragment.clearSheets();
+                    }
+                    this.storyViewer.instantClose();
+                    this.editOpened = false;
+                    if (dialogStoriesCell == null && dialogStoriesCell.scrollTo(l2.longValue())) {
+                        dialogStoriesCell.afterNextLayout(new o13(r5, dialogStoriesCell, l2, storyRecorder, runnable, (byte) 23));
+                        return;
+                    } else {
+                        storyRecorder.replaceSourceView(StoryRecorder.SourceView.fromStoryCell(r5));
+                        AndroidUtilities.runOnUIThread(runnable, j);
+                    }
+                }
+                arrayList.add(dialogsActivity);
+            }
+        }
+        j = 400;
+        dialogStoriesCell = null;
+        baseFragment = this.storyViewer.fragment;
+        if (baseFragment != null) {
+        }
+        this.storyViewer.instantClose();
+        this.editOpened = false;
+        if (dialogStoriesCell == null) {
+        }
+        storyRecorder.replaceSourceView(StoryRecorder.SourceView.fromStoryCell(r5));
+        AndroidUtilities.runOnUIThread(runnable, j);
+    }
 }

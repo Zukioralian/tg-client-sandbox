@@ -7675,4 +7675,18 @@ public static void H(org.telegram.messenger.MediaController p0, java.io.File p1,
     public static void V(AlertDialog alertDialog) {
         lambda$saveFile$45(alertDialog);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$setPlaybackSpeed$13(MessageObject messageObject, float f) {
+        if (this.audioPlayer == null || this.playingMessageObject == null || this.isPaused) {
+            return;
+        }
+        if (isSamePlayingMessage(messageObject)) {
+            seekToProgress(this.playingMessageObject, f);
+        }
+        this.audioPlayer.play();
+    }
 }

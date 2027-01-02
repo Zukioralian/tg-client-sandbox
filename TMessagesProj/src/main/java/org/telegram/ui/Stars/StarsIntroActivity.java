@@ -6519,4 +6519,17 @@ public static androidx.recyclerview.widget.RecyclerView P0(android.view.View p0)
     public static /* synthetic */ RecyclerView lambda$attachMainList$11(View view) {
         return ((StarsTransactionsLayout.Page) view).listView;
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ void lambda$showSubscriptionSheet$80(BaseFragment baseFragment, long j, TLRPC.Chat chat) {
+        BulletinFactory.of(baseFragment).createSimpleBulletin(R.raw.stars_send, LocaleController.getString(R.string.StarsSubscriptionCompleted), AndroidUtilities.replaceTags(LocaleController.formatPluralString("StarsSubscriptionCompletedText", (int) j, new Object[]{chat.title}))).show(true);
+    }
+
+
+public static void I0(int p0, android.content.Context p1, org.telegram.ui.ActionBar.Theme.ResourcesProvider p2, org.telegram.tgnet.tl.TL_stars.SavedStarGift p3) {
+        org.telegram.ui.Stars.StarsIntroActivity.lambda$showTransactionSheet$38(p0, p1, p2, p3);
+    }
 }

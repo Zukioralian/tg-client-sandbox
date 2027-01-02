@@ -441,4 +441,56 @@ public class GramWalletStaking {
         }
         return null;
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ TL_wallet.WalletStakingAction lambda$stake$2(TL_wallet.walletStakingPrepared walletstakingprepared) {
+        return new TL_wallet.walletStakingActionDeposit();
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ TL_wallet.WalletStakingAction lambda$unstake$5(TL_wallet.walletStakingPrepared walletstakingprepared) {
+        return new TL_wallet.walletStakingActionWithdrawPending();
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ String lambda$unstake$4(TL_wallet.walletStakingPrepared walletstakingprepared) {
+        long j = walletstakingprepared.value;
+        if (j <= 0 || j > 1500000000) {
+            return "WALLET_STAKING_PREPARED_MISMATCH";
+        }
+        return null;
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ long lambda$stake$3(TL_wallet.walletStakingPrepared walletstakingprepared) {
+        return -(walletstakingprepared.value - 1000000000);
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ long lambda$unstake$6(TL_wallet.walletStakingPrepared walletstakingprepared) {
+        return 0L;
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$prepare$8(TLMethod tLMethod, Check check, ActionOf actionOf, AmountOf amountOf, Utilities.Callback callback) {
+        prepare(tLMethod, false, check, actionOf, amountOf, callback);
+    }
 }

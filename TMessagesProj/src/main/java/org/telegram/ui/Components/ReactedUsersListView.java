@@ -526,4 +526,83 @@ public static void b(org.telegram.ui.Components.ReactedUsersListView p0, org.tel
     public /* synthetic */ void lambda$load$7(TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new o85(this, tLObject, (byte) 0));
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$load$5(TLObject tLObject) {
+        byte b;
+        if (!(tLObject instanceof TLRPC.TL_messages_messageReactionsList)) {
+            this.isLoading = false;
+            return;
+        }
+        TLRPC.TL_messages_messageReactionsList tL_messages_messageReactionsList = (TLRPC.TL_messages_messageReactionsList) tLObject;
+        MessagesController.getInstance(this.currentAccount).putUsers(tL_messages_messageReactionsList.users, false);
+        MessagesController.getInstance(this.currentAccount).putChats(tL_messages_messageReactionsList.chats, false);
+        HashSet hashSet = new HashSet();
+        int i = 0;
+        while (true) {
+            b = 1;
+            if (i >= tL_messages_messageReactionsList.reactions.size()) {
+                break;
+            }
+            this.userReactions.add(tL_messages_messageReactionsList.reactions.get(i));
+            long peerId = MessageObject.getPeerId(tL_messages_messageReactionsList.reactions.get(i).peer_id);
+            ArrayList<TLRPC.MessagePeerReaction> arrayList = this.peerReactionMap.get(peerId);
+            if (arrayList == null) {
+                arrayList = new ArrayList<>();
+            }
+            int i2 = 0;
+            while (i2 < arrayList.size()) {
+                if (arrayList.get(i2).reaction == null) {
+                    arrayList.remove(i2);
+                    i2--;
+                }
+                i2++;
+            }
+            ReactionsLayoutInBubble.VisibleReaction fromTL = ReactionsLayoutInBubble.VisibleReaction.fromTL(tL_messages_messageReactionsList.reactions.get(i).reaction);
+            if (fromTL.documentId != 0) {
+                hashSet.add(fromTL);
+            }
+            arrayList.add(tL_messages_messageReactionsList.reactions.get(i));
+            this.peerReactionMap.put(peerId, arrayList);
+            i++;
+        }
+        if (this.filter == null) {
+            this.customReactionsEmoji.clear();
+            this.customReactionsEmoji.addAll(hashSet);
+            updateCustomReactionsButton();
+        }
+        Collections.sort(this.userReactions, Comparator.-CC.comparingInt(new ce((byte) 10)));
+        this.adapter.notifyDataSetChanged();
+        if (!this.isLoaded) {
+            ValueAnimator duration = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration(150L);
+            duration.setInterpolator(CubicBezierInterpolator.DEFAULT);
+            duration.addUpdateListener(new n85(this, b));
+            duration.addListener(new AnimatorListenerAdapter() { // from class: org.telegram.ui.Components.ReactedUsersListView.5
+                @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+                public void onAnimationEnd(Animator animator) {
+                    ReactedUsersListView.this.loadingView.setVisibility(8);
+                }
+            });
+            duration.start();
+            updateHeight();
+            this.isLoaded = true;
+        }
+        String str = tL_messages_messageReactionsList.next_offset;
+        this.offset = str;
+        if (str == null) {
+            this.canLoadMore = false;
+        }
+        this.isLoading = false;
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$load$6(TLObject tLObject) {
+        NotificationCenter.getInstance(this.currentAccount).doOnIdle(new o85(this, tLObject, (byte) 1));
+    }
 }

@@ -2881,4 +2881,35 @@ public class FileLoadOperation {
             runnable.run();
         }
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$startDownloadRequest$29(int i, RequestInfo requestInfo, TLObject tLObject, TLRPC.TL_error tL_error) {
+        this.reuploadingCdn = false;
+        if (tLObject instanceof Vector) {
+            Vector vector = (Vector) tLObject;
+            if (!vector.objects.isEmpty()) {
+                if (this.cdnHashes == null) {
+                    this.cdnHashes = new HashMap<>();
+                }
+                for (int i2 = 0; i2 < vector.objects.size(); i2++) {
+                    TLRPC.TL_fileHash tL_fileHash = (TLRPC.TL_fileHash) vector.objects.get(i2);
+                    this.cdnHashes.put(Long.valueOf(tL_fileHash.offset), tL_fileHash);
+                }
+            }
+            startDownloadRequest(i);
+            return;
+        }
+        if (tL_error != null) {
+            if (!tL_error.text.equals("FILE_TOKEN_INVALID") && !tL_error.text.equals("REQUEST_TOKEN_INVALID")) {
+                onFail(false, 0);
+                return;
+            }
+            this.isCdn = false;
+            clearOperation(requestInfo, false, false);
+            startDownloadRequest(i);
+        }
+    }
 }

@@ -1919,6 +1919,16 @@ public static void d(org.telegram.ui.Stories.bots.BotPreviewsEditContainer.BotPr
                 botPreviewsEditContainer.deleteLang(this.list.lang_code);
             }
         }
+
+
+
+
+        /* JADX INFO: Access modifiers changed from: private */
+        public /* synthetic */ void lambda$updateFooter$0() {
+            BotPreviewsEditContainer botPreviewsEditContainer = BotPreviewsEditContainer.this;
+            StoriesController.BotPreviewsList botPreviewsList = this.list;
+            botPreviewsEditContainer.createStory(botPreviewsList == null ? "" : botPreviewsList.lang_code);
+        }
 }
 
     private static class ChooseLanguageSheet extends BottomSheetWithRecyclerListView {

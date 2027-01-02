@@ -331,4 +331,52 @@ public static void g(org.telegram.ui.Components.CheckBox2 p0, android.view.View 
         checkBox2.setChecked(!checkBox2.isChecked(), true);
         MessagesController.getGlobalMainSettings().edit().putBoolean("callmiconstart", checkBox2.isChecked()).apply();
     }
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ void lambda$show$0(AlertDialog alertDialog, Browser.Progress progress, TLObject tLObject, int i, Context context, long j, TLRPC.InputGroupCall inputGroupCall, TLRPC.TL_error tL_error) {
+        int i2;
+        ConferenceCall conferenceCall;
+        TLRPC.GroupCall groupCall;
+        if (alertDialog != null) {
+            alertDialog.dismiss();
+        }
+        if (progress != null) {
+            progress.end();
+        }
+        if (!(tLObject instanceof TL_phone.groupCall)) {
+            if (tL_error != null) {
+                if ("GROUPCALL_INVALID".equalsIgnoreCase(tL_error.text)) {
+                    BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
+                    if (safeLastFragment != null) {
+                        x93.t(R.string.LinkIsNoActive, BulletinFactory.of(safeLastFragment), R.raw.error);
+                        return;
+                    }
+                    return;
+                }
+                BaseFragment safeLastFragment2 = LaunchActivity.getSafeLastFragment();
+                if (safeLastFragment2 != null) {
+                    BulletinFactory.of(safeLastFragment2).showForError(tL_error);
+                    return;
+                }
+                return;
+            }
+            return;
+        }
+        TL_phone.groupCall groupcall = (TL_phone.groupCall) tLObject;
+        MessagesController.getInstance(i).putUsers(groupcall.users, false);
+        MessagesController.getInstance(i).putChats(groupcall.chats, false);
+        if (VoIPService.getSharedInstance() == null || (conferenceCall = VoIPService.getSharedInstance().conference) == null || (groupCall = conferenceCall.groupCall) == null || groupcall.call.id != groupCall.id) {
+            i2 = i;
+        } else {
+            i2 = i;
+            LaunchActivity launchActivity = LaunchActivity.instance;
+            if (launchActivity != null) {
+                GroupCallActivity.create(launchActivity, AccountInstance.getInstance(VoIPService.getSharedInstance().getAccount()), null, null, false, null);
+                return;
+            }
+        }
+        show(context, i2, j, inputGroupCall, groupcall.call, groupcall.participants);
+    }
 }

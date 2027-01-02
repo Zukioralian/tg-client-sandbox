@@ -9622,7 +9622,39 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
         public int getItemViewType(int i) {
             return VIEW_TYPE_SEARCH_DOCUMENT;
         }
-    }
+
+
+
+
+        /* JADX INFO: Access modifiers changed from: private */
+        public /* synthetic */ void lambda$queryServerSearch$0(int i, ArrayList arrayList, String str) {
+            if (this.reqId != 0) {
+                if (i == this.lastReqId) {
+                    int itemCount = getItemCount();
+                    this.globalSearch = arrayList;
+                    this.searchesInProgress--;
+                    int itemCount2 = getItemCount();
+                    if (this.searchesInProgress == 0 || itemCount2 != 0) {
+                        SharedMediaLayout.this.switchToCurrentSelectedMode(false);
+                    }
+                    for (int i2 = 0; i2 < SharedMediaLayout.this.mediaPages.length; i2++) {
+                        if (SharedMediaLayout.this.mediaPages[i2].selectedType == this.currentType) {
+                            if (this.searchesInProgress == 0 && itemCount2 == 0) {
+                                SharedMediaLayout.this.mediaPages[i2].emptyView.title.setText(LocaleController.formatString("NoResultFoundFor", R.string.NoResultFoundFor, new Object[]{str}));
+                                SharedMediaLayout.this.mediaPages[i2].emptyView.button.setVisibility(8);
+                                SharedMediaLayout.this.mediaPages[i2].emptyView.showProgress(false, true);
+                            } else if (itemCount == 0) {
+                                SharedMediaLayout sharedMediaLayout = SharedMediaLayout.this;
+                                sharedMediaLayout.animateItemsEnter(sharedMediaLayout.mediaPages[i2].listView, 0, null);
+                            }
+                        }
+                    }
+                    notifyDataSetChanged();
+                }
+                this.reqId = 0;
+            }
+        }
+}
 
     private class GifAdapter extends RecyclerListView.SelectionAdapter {
 
@@ -13659,5 +13691,10 @@ public static void b(org.telegram.ui.Components.SharedMediaLayout p0, org.telegr
         this.profileActivity.getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.closeChats, new Object[0]);
         this.profileActivity.getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.needDeleteDialog, Long.valueOf(this.dialog_id), user, null, Boolean.valueOf(z));
         this.profileActivity.getMessagesController().setSavedViewAs(false);
+    }
+
+
+public static void I0(org.telegram.ui.Components.SharedMediaLayout p0, android.view.View p1, int p2, int p3, int p4, int p5, int p6, int p7, int p8, int p9) {
+        p0.lambda$new$27(p1, p2, p3, p4, p5, p6, p7, p8, p9);
     }
 }

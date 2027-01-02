@@ -735,4 +735,22 @@ public class WalletCard2DView extends FrameLayout implements SensorEventListener
         this.dragRotationX = f * floatValue;
         this.dragRotationY = f2 * floatValue;
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$new$1(WalletCard2DMaterial walletCard2DMaterial, Runnable runnable) {
+        this.material = walletCard2DMaterial;
+        walletCard2DMaterial.setIcon(this.requestedCardIcon);
+        this.renderedX = Float.NaN;
+        applyRotation(this.currentRotationX, this.currentRotationY);
+        this.projectedCard.setVisibility(0);
+        runnable.run();
+        Runnable runnable2 = this.onMaterialReady;
+        if (runnable2 != null) {
+            this.onMaterialReady = null;
+            runnable2.run();
+        }
+    }
 }

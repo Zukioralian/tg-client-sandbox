@@ -3064,4 +3064,17 @@ public static void a(org.telegram.ui.Components.ItemOptions.DimView p0, android.
     public static void e(org.telegram.ui.Components.ItemOptions p0, android.view.View p1, int p2, int p3, int p4, int p5, int p6, int p7, int p8, int p9) {
         if (p0.isShown()) p0.reposition();
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$showInMenuOverlay$20() {
+        this.menuOverlayShown = false;
+        Runnable runnable = this.dismissListener;
+        if (runnable != null) {
+            this.dismissListener = null;
+            runnable.run();
+        }
+    }
 }

@@ -2146,4 +2146,38 @@ public static void A(org.telegram.tgnet.TLObject p0, int p1, org.telegram.ui.Act
             }
         }
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ void lambda$showCallLinkSheet$20(FrameLayout frameLayout, AtomicBoolean atomicBoolean, LinkSpanDrawable.LinksTextView linksTextView, String str, ValueAnimator valueAnimator) {
+        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+        float abs = (Math.abs(floatValue - 0.5f) / 5.0f) + 0.9f;
+        frameLayout.setScaleX(abs);
+        frameLayout.setScaleY(abs);
+        if (floatValue < 0.5f || atomicBoolean.get()) {
+            return;
+        }
+        atomicBoolean.set(true);
+        linksTextView.setText(str);
+    }
+
+
+public static void y(org.telegram.ui.CallLogActivity p0, boolean p1, boolean[] p2, org.telegram.ui.ActionBar.AlertDialog p3, int p4) {
+        p0.lambda$showDeleteAlert$10(p1, p2, p3, p4);
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ void lambda$showCallLinkSheet$23(int i, TLRPC.InputGroupCall inputGroupCall, String[] strArr, FrameLayout frameLayout, LinkSpanDrawable.LinksTextView linksTextView, BottomSheet bottomSheet, Theme.ResourcesProvider resourcesProvider, TLObject tLObject, TLRPC.TL_error tL_error) {
+        if (tLObject instanceof TLRPC.Updates) {
+            MessagesController.getInstance(i).processUpdates((TLRPC.Updates) tLObject, false);
+        }
+        TL_phone.exportGroupCallInvite exportgroupcallinvite = new TL_phone.exportGroupCallInvite();
+        exportgroupcallinvite.call = inputGroupCall;
+        ConnectionsManager.getInstance(i).sendRequest(exportgroupcallinvite, new w70(strArr, frameLayout, linksTextView, bottomSheet, resourcesProvider, (byte) 0));
+    }
 }

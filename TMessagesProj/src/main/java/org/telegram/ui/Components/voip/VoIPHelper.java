@@ -864,4 +864,14 @@ public static void n(android.app.Activity p0, int p1, org.telegram.tgnet.TLRPC.I
         lastCallTime = 0L;
         joinConference(activity, i, inputGroupCall, z, groupCall, hashSet);
     }
+
+
+public static void p(org.telegram.tgnet.TLRPC.Chat p0, org.telegram.tgnet.TLRPC.InputPeer p1, org.telegram.ui.ActionBar.BaseFragment p2, org.telegram.messenger.AccountInstance p3, boolean p4) {
+        org.telegram.ui.Components.voip.VoIPHelper.lambda$showGroupCallAlert$22(p0, p1, p2, p3, p4);
+    }
+
+
+public static void r(android.content.Context p0, java.io.File p1, org.telegram.ui.ActionBar.AlertDialog p2, int p3) {
+        org.telegram.ui.Components.voip.VoIPHelper.lambda$showRateAlert$15(p0, p1, p2, p3);
+    }
 }

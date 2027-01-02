@@ -351,4 +351,9 @@ public class DialogsEmptyCell extends LinearLayout {
 public static boolean e(android.view.View p0, android.view.MotionEvent p1) {
         return org.telegram.ui.Cells.DialogsEmptyCell.lambda$new$0(p0, p1);
     }
+
+
+public static void c(org.telegram.ui.Cells.DialogsEmptyCell p0, android.view.View p1) {
+        p0.lambda$new$1(p1);
+    }
 }

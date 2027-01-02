@@ -3749,4 +3749,9 @@ public static void D(org.telegram.ui.Components.ChatAttachAlertPollLayout p0) {
     public static void z(ChatAttachAlertPollLayout layout, ChatActivity chatActivity, TLRPC.TL_messageMediaPoll poll, ArrayList<Integer> correctAnswers, Long payStars) {
         layout.sendConfirmedPoll(chatActivity, poll, correctAnswers, payStars);
     }
+
+
+public static void h(org.telegram.ui.Components.ChatAttachAlertPollLayout p0, org.telegram.tgnet.TLRPC.TL_messageMediaPoll p1, java.util.ArrayList p2, java.lang.Long p3, boolean p4, int p5, int p6) {
+        p0.lambda$onPollDoneButtonClick$7(p1, p2, p3, p4, p5, p6);
+    }
 }

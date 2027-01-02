@@ -4349,4 +4349,43 @@ public static void v(org.telegram.ui.ActionBar.AlertDialog p0, int p1) {
 public static void lambda$deleteTopics$15(org.telegram.ui.ActionBar.AlertDialog p0, int p1) {
         p0.dismiss();
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$showChatPreview$17(TLRPC.TL_forumTopic tL_forumTopic, ActionBarPopupWindow.ActionBarPopupWindowLayout[] actionBarPopupWindowLayoutArr, int i, View view) {
+        if (!getMessagesController().isDialogMuted(-this.chatId, tL_forumTopic.id)) {
+            actionBarPopupWindowLayoutArr[0].getSwipeBack().openForeground(i);
+            return;
+        }
+        getNotificationsController().muteDialog(-this.chatId, tL_forumTopic.id, false);
+        finishPreviewFragment();
+        if (BulletinFactory.canShowBulletin(this)) {
+            BulletinFactory.createMuteBulletin(this, 4, 0, getResourceProvider()).show();
+        }
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$deleteTopics$14(HashSet hashSet, ArrayList arrayList, Runnable runnable, AlertDialog alertDialog, int i) {
+        HashSet<Integer> hashSet2 = new HashSet<>();
+        this.excludeTopics = hashSet2;
+        hashSet2.addAll(hashSet);
+        updateTopicsList(true, false);
+        BulletinFactory.of(this).createUndoBulletin(LocaleController.getPluralString("TopicsDeleted", hashSet.size()), new y02(this, (byte) 4), new h76(this, arrayList, runnable, (byte) 15)).show();
+        clearSelectedTopics();
+        alertDialog.dismiss();
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$deleteTopics$13(ArrayList arrayList, Runnable runnable) {
+        this.topicsController.deleteTopics(this.chatId, arrayList);
+        runnable.run();
+    }
 }

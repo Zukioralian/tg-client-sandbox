@@ -249,4 +249,27 @@ class WalletSearchTabs extends FrameLayout {
         field.setVisibility(open ? VISIBLE : INVISIBLE);
         super.onDetachedFromWindow();
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$new$1(View view) {
+        setOpen(!this.open);
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$setOpen$2(ValueAnimator valueAnimator) {
+        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+        this.progress = floatValue;
+        this.onProgress.run(Float.valueOf(floatValue));
+        this.tabs.setAlpha(1.0f - smooth(0.05f, 0.45f, this.progress));
+        this.tabs.setScaleX(1.0f - (this.progress * 0.06f));
+        this.field.setAlpha(smooth(0.3f, 0.9f, this.progress));
+        this.field.setTranslationX((1.0f - this.progress) * of4.A(80.0f, getWidth(), 0));
+        invalidate();
+    }
 }

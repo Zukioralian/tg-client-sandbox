@@ -1244,4 +1244,19 @@ public static void n(org.telegram.ui.QrShare.QrShareActivity p0, org.telegram.ui
     public void lambda$styleEmojiTabs$11(QrEmojiPanel.Tabs tabs, Canvas canvas, float f, float f2, float f3, float f4) {
         stripUnder(canvas, tabs, f, f2, f3, f4);
     }
+
+
+public static void m(org.telegram.ui.QrShare.QrShareActivity p0, java.io.File p1) {
+        p0.lambda$saveToGallery$2(p1);
+    }
+
+
+public static void o(org.telegram.ui.QrShare.QrShareActivity p0, org.telegram.ui.QrShare.QrScanOverlay p1) {
+        p0.lambda$openScanner$5(p1);
+    }
+
+
+public static void h(org.telegram.ui.QrShare.QrShareActivity p0, android.graphics.Bitmap p1) {
+        p0.lambda$saveToGallery$3(p1);
+    }
 }

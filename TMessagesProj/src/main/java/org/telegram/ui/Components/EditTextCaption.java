@@ -1052,4 +1052,9 @@ public class EditTextCaption extends EditTextBoldCursor implements FloatingToolb
         boolean show = showPaste && (TextUtils.isEmpty(editText.getText()) || TextUtils.equals(editText.getText().toString(), def)) && clipboardManager != null && clipboardManager.hasPrimaryClip();
         x93.y(pasteTextView.animate().alpha(show ? 1f : 0f).scaleX(show ? 1f : .7f).scaleY(show ? 1f : .7f), CubicBezierInterpolator.EASE_OUT_QUINT, 300L);
     }
+
+
+public static void r(org.telegram.ui.Components.EditTextCaption p0, int p1, int p2, java.lang.Runnable p3, java.lang.String p4) {
+        p0.lambda$makeSelectedUrl$3(p1, p2, p3, p4);
+    }
 }

@@ -518,4 +518,9 @@ public static void q0(org.telegram.ui.Stars.MessageSuggestionOfferSheet p0, andr
     public /* synthetic */ void lambda$new$2(View view, boolean z) {
         this.starsCountEditOutline.animateSelection(z, !TextUtils.isEmpty(this.starsCountEditField.getText()));
     }
+
+
+public static void l0(org.telegram.ui.Stars.MessageSuggestionOfferSheet p0, android.content.Context p1, org.telegram.ui.ActionBar.Theme.ResourcesProvider p2, android.view.View p3) {
+        p0.lambda$new$4(p1, p2, p3);
+    }
 }

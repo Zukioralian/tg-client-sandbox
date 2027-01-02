@@ -139,4 +139,9 @@ public class ViewsForPeerStoriesRequester {
             }
         }
     }
+
+
+public static void a(org.telegram.ui.Stories.ViewsForPeerStoriesRequester p0, org.telegram.tgnet.TLObject p1, org.telegram.tgnet.tl.TL_stories.TL_stories_getStoriesViews p2) {
+        p0.lambda$requestInternal$1(p1, p2);
+    }
 }

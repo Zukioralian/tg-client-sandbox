@@ -703,4 +703,13 @@ public static void y(org.telegram.ui.Components.CaptionPhotoViewer p0, android.v
         MessagesController.getGlobalMainSettings().edit().putInt("aihintshown", 3).apply();
         new AIEditorAlert(getContext(), new DarkThemeResourceProvider()).setText(this.editText.getText()).setOnUse(new z4(this, (byte) 11)).setOnSend(0L, true, new nk0(this, (byte) 2)).show();
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$new$1(CharSequence charSequence, Integer num, Integer num2, Boolean bool) {
+        ((CaptionContainerView) this).editText.setText(charSequence);
+        done();
+    }
 }

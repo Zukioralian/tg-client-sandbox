@@ -1398,4 +1398,9 @@ public class CropView extends FrameLayout implements CropAreaView.AreaViewListen
         areaView.getCropRect(cropRect);
         return cropRect;
     }
+
+
+public static void a(org.telegram.ui.Components.Crop.CropView p0, java.lang.Integer[][] p1, android.content.DialogInterface p2, int p3) {
+        p0.lambda$showAspectRatioDialog$3(p1, p2, p3);
+    }
 }

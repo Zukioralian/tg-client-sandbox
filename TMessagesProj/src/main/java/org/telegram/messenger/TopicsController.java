@@ -1666,4 +1666,33 @@ public class TopicsController extends BaseController {
     public /* synthetic */ void lambda$getTopicRepliesCount$34(TLRPC.TL_forumTopic tL_forumTopic, long j, long j2, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new a00((Object) this, tLObject, (TLObject) tL_forumTopic, j, j2, (byte) 9));
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$loadTopics$0(long j, ArrayList arrayList, boolean z, int i) {
+        if (BuildVars.LOGS_ENABLED) {
+            w80.p(arrayList == null ? 0 : arrayList.size(), yz4.k(j, "loaded from cache ", " topics_count="));
+        }
+        this.topicsIsLoading.put(j, 0);
+        processTopics(j, arrayList, null, z, i, -1);
+        sortTopics(j);
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$reloadTopics$14(TLObject tLObject, long j, TLRPC$TL_messages_forumTopics tLRPC$TL_messages_forumTopics, m33 m33Var, Runnable runnable) {
+        TLRPC$TL_messages_forumTopics tLRPC$TL_messages_forumTopics2 = (TLRPC$TL_messages_forumTopics) tLObject;
+        getMessagesController().putUsers(tLRPC$TL_messages_forumTopics2.users, false);
+        getMessagesController().putChats(tLRPC$TL_messages_forumTopics2.chats, false);
+        processTopics(j, tLRPC$TL_messages_forumTopics.topics, m33Var, false, 2, -1);
+        getMessagesStorage().saveTopics(-j, (List) this.topicsByChatId.f(j), true, true, getConnectionsManager().getCurrentTime());
+        getMessagesStorage().putMessages(tLRPC$TL_messages_forumTopics.messages, false, true, false, 0, false, 0, 0L);
+        if (runnable != null) {
+            runnable.run();
+        }
+    }
 }

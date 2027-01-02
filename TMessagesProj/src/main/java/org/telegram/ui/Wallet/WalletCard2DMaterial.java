@@ -565,4 +565,19 @@ final class WalletCard2DMaterial {
     private static float broad(double a){double c=Math.cos(a);return (float)Math.pow(Math.abs(c),c>=0?2/.649:5);}
     private static float secondary(double a){return (float)Math.pow(1+Math.pow(Math.sin(a)/(.32*SECOND_LIGHT_WIDTH),2),-2);}
     private static float studio(float x,float y,float z){return mix(.061f,.356f,smooth(-.45f,.72f,y))+.2556f*(float)Math.pow(Math.max(0,y*.2191+z*.9757),3.365)+.1133f*(float)Math.pow(Math.max(0,y*.821+z*.571),4.65)+2.5191f*(float)Math.pow(Math.max(0,-x*.52+y*.46+z*.72),16.55)+.7832f*(float)Math.pow(Math.max(0,x*.72+y*.12+z*.68),31.15);}
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ void lambda$prewarm$1(Context context) {
+        new WalletCard2DMaterial(context.getApplicationContext(), R.drawable.wallet_card_qr, 46, new e((byte) 1));
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ void lambda$prewarm$0() {
+    }
 }

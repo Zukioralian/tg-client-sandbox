@@ -1412,4 +1412,12 @@ public static void p0(org.telegram.tgnet.TLRPC.Bool p0, org.telegram.tgnet.TLRPC
         sheet.restrictUserCollapsed = !sheet.restrictUserCollapsed;
         adapter.update(true);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ boolean lambda$performDelete$20(TLObject tLObject, MessageObject messageObject) {
+        return tLObject instanceof TLRPC.User ? messageObject.messageOwner.from_id.user_id == ((TLRPC.User) tLObject).id : (tLObject instanceof TLRPC.Chat) && messageObject.messageOwner.from_id.user_id == ((TLRPC.Chat) tLObject).id;
+    }
 }

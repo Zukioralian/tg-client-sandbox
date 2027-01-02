@@ -558,4 +558,15 @@ public class Weather {
             iArr[0] = 0;
         }
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ void lambda$fetch$0(boolean z, AlertDialog alertDialog, Utilities.Callback callback, State state) {
+        if (z) {
+            alertDialog.dismissUnless(350L);
+        }
+        callback.run(state);
+    }
 }

@@ -921,4 +921,9 @@ public class SpeechSettingsActivity extends UniversalFragment {
         this.listView.draw(canvas);
         canvas.restore();
     }
+
+
+public static void g(org.telegram.ui.Dictation.SpeechSettingsActivity p0, boolean p1, java.lang.Integer p2) {
+        p0.lambda$onClick$13(p1, p2);
+    }
 }

@@ -658,4 +658,9 @@ public class VideoPlayerHolderBase {
             this.videoPlayer.play();
         }
     }
+
+
+public static void b(org.telegram.messenger.video.VideoPlayerHolderBase p0, org.telegram.tgnet.TLRPC.Document p1, java.lang.Runnable p2) {
+        p0.lambda$release$3(p1, p2);
+    }
 }

@@ -2436,4 +2436,19 @@ public static void a(org.telegram.ui.Components.TopicsTabsView p0, long p1, bool
             ((ChatActivity) baseFragment).performHistoryClear(j, false, true);
         }
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$showTopicOptions$7(TLObject tLObject, TLRPC.TL_error tL_error) {
+        if (tLObject != null) {
+            TLRPC.Updates updates = (TLRPC.Updates) tLObject;
+            MessagesController.getInstance(this.currentAccount).processUpdates(updates, false);
+            if (updates.chats.isEmpty()) {
+                return;
+            }
+            AndroidUtilities.runOnUIThread(new d86(this, updates, (byte) 17), 1000L);
+        }
+    }
 }

@@ -667,4 +667,9 @@ public class WalletDiamondView extends FrameLayout {
             }
         }
     }
+
+
+public static void f(org.telegram.ui.Wallet.WalletDiamondView p0, org.telegram.ui.Opexgram.im1 p1, boolean p2, float p3, float p4) {
+        p0.lambda$animateDragScale$3(p1, p2, p3, p4);
+    }
 }

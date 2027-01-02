@@ -396,4 +396,12 @@ public class gg implements qw {
         objArr[i5 + 1] = nt1Var;
         this.b = i4 + 1;
     }
+
+
+
+
+    public final boolean j() {
+        ColorStateList colorStateList;
+        return ((Shader) this.c) == null && (colorStateList = (ColorStateList) this.d) != null && colorStateList.isStateful();
+    }
 }

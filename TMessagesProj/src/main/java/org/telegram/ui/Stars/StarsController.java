@@ -5363,4 +5363,43 @@ public static void e1(org.telegram.ui.ProfileActivity p0, org.telegram.tgnet.tl.
             done.run(amount, status);
         }
     }
+
+
+public static void E1(org.telegram.messenger.Utilities.Callback2 p0, org.telegram.tgnet.TLRPC.TL_inputStorePaymentStarsTopup p1, org.telegram.tgnet.tl.TL_stars.TL_starsTopupOption p2, android.app.Activity p3, org.telegram.ui.Opexgram.kw p4, java.util.List p5) {
+        org.telegram.ui.Stars.StarsController.lambda$buy$36(p0, p1, p2, p3, p4, p5);
+    }
+
+
+public static void d(org.telegram.ui.Stars.StarsController p0, boolean p1, java.util.HashSet p2) {
+        p0.lambda$beforeSendingMessage$151(p1, p2);
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static void lambda$buyGiveaway$56(kw kwVar, Utilities.Callback2 callback2, kw kwVar2) {
+        int i = kwVar.a;
+        boolean z = i == 0;
+        AndroidUtilities.runOnUIThread(new o16(callback2, z, z ? null : BillingController.getResponseCodeString(i), (byte) 2));
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static void lambda$buyGift$43(kw kwVar, Utilities.Callback2 callback2, kw kwVar2) {
+        int i = kwVar.a;
+        boolean z = i == 0;
+        AndroidUtilities.runOnUIThread(new o16(callback2, z, z ? null : BillingController.getResponseCodeString(i), (byte) 1));
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$buyPremiumGift$116(boolean[] zArr, long j, Object obj, TLRPC.TL_textWithEntities tL_textWithEntities, Utilities.Callback2 callback2) {
+        zArr[0] = true;
+        buyPremiumGift(j, obj, tL_textWithEntities, callback2);
+    }
 }

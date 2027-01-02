@@ -852,4 +852,13 @@ public static void f(org.telegram.ui.ActionBar.AlertDialog[] p0, org.telegram.ui
             x93.t(R.string.CommunityNoChatsToAdd, BulletinFactory.of(baseFragment), R.raw.info);
         }
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ void lambda$showChatsToAddToCommunity$1(int i, int i2, AlertDialog[] alertDialogArr, DialogInterface dialogInterface) {
+        ConnectionsManager.getInstance(i).cancelRequest(i2, true);
+        alertDialogArr[0] = null;
+    }
 }

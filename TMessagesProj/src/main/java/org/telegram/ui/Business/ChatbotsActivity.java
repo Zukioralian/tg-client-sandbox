@@ -938,4 +938,43 @@ public static void l(org.telegram.ui.Business.ChatbotsActivity p0, org.telegram.
     public /* synthetic */ void lambda$processDone$20(int[] iArr, ArrayList arrayList, boolean z, TLRPC.User user, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new ps0(arrayList, tLObject, tL_error, user, this, z, iArr));
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$processDone$19(TLRPC.TL_error tL_error, TLObject tLObject, int[] iArr, ArrayList arrayList, boolean z, TLRPC.User user) {
+        BaseFragment safeLastFragment;
+        if (tL_error != null) {
+            this.doneButton.setLoading(false, true);
+            BulletinFactory.showError(tL_error);
+            return;
+        }
+        if (tLObject instanceof TLRPC.TL_boolFalse) {
+            this.doneButton.setLoading(false, true);
+            w80.w(BulletinFactory.of(this), R.string.UnknownError);
+            return;
+        }
+        if (tLObject instanceof TLRPC.Updates) {
+            Utilities.stageQueue.postRunnable(new js0(this, (TLRPC.Updates) tLObject, (byte) 1));
+        }
+        int i = iArr[0] + 1;
+        iArr[0] = i;
+        if (i == arrayList.size()) {
+            BusinessChatbotController.getInstance(this.currentAccount).invalidate(true);
+            getMessagesController().clearFullUsers();
+            finishFragment();
+            if (!z || user == null) {
+                if (user == null || (safeLastFragment = LaunchActivity.getSafeLastFragment()) == null) {
+                    return;
+                }
+                x93.u(R.string.BusinessBotUpdated, new Object[]{UserObject.getUserName(user)}, BulletinFactory.of(safeLastFragment), R.raw.contact_check);
+                return;
+            }
+            BaseFragment safeLastFragment2 = LaunchActivity.getSafeLastFragment();
+            if (safeLastFragment2 != null) {
+                x93.u(R.string.BusinessBotDone, new Object[]{UserObject.getUserName(user)}, BulletinFactory.of(safeLastFragment2), R.raw.contact_check);
+            }
+        }
+    }
 }

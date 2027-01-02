@@ -1588,7 +1588,12 @@ public class UsersSelectActivity extends BaseFragment implements NotificationCen
                 notifyDataSetChanged();
             });
         }
+
+
+public static void e(org.telegram.ui.UsersSelectActivity p0, android.view.View p1) {
+        p0.lambda$createView$0(p1);
     }
+}
 
     @Override
     public ArrayList<ThemeDescription> getThemeDescriptions() {

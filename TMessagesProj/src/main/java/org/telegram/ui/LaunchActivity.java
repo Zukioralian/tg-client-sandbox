@@ -10775,4 +10775,17 @@ public static void B(android.os.Bundle p0, java.lang.String p1, org.telegram.tgn
     public static void N1(org.telegram.ui.LaunchActivity p0, org.telegram.messenger.LocaleController.LocaleInfo[] p1, org.telegram.ui.ActionBar.AlertDialog p2, int p3) {
         p0.lambda$showLanguageAlertInternal$178(p1, p2, p3);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ void lambda$runLinkRequest$88(BaseFragment baseFragment, long j, TLRPC.Chat chat) {
+        BulletinFactory.of(baseFragment).createSimpleBulletin(R.raw.stars_send, LocaleController.getString(R.string.StarsSubscriptionCompleted), AndroidUtilities.replaceTags(LocaleController.formatPluralString("StarsSubscriptionCompletedText", (int) j, new Object[]{chat.title}))).show(true);
+    }
+
+
+public static void y2(java.lang.Runnable p0, java.lang.String p1) {
+        org.telegram.ui.LaunchActivity.lambda$runLinkRequest$61(p0, p1);
+    }
 }

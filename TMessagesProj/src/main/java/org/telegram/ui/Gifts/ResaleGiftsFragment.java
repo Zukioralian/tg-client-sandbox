@@ -3553,4 +3553,48 @@ public static void F(org.telegram.ui.Gifts.ResaleGiftsFragment p0, org.telegram.
             actionBarMenuSubItem3.setChecked(this.list.fragmentOnly);
         }
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ void lambda$createView$28(ItemOptions itemOptions) {
+        ActionBarPopupWindow actionBarPopupWindow = itemOptions.actionBarPopupWindow;
+        if (actionBarPopupWindow != null) {
+            AndroidUtilities.hideKeyboard(actionBarPopupWindow.getContentView());
+        }
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ void lambda$showCollectionsMenu$35(ItemOptions itemOptions) {
+        ActionBarPopupWindow actionBarPopupWindow = itemOptions.actionBarPopupWindow;
+        if (actionBarPopupWindow != null) {
+            AndroidUtilities.hideKeyboard(actionBarPopupWindow.getContentView());
+        }
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ void lambda$createView$16(ItemOptions itemOptions) {
+        ActionBarPopupWindow actionBarPopupWindow = itemOptions.actionBarPopupWindow;
+        if (actionBarPopupWindow != null) {
+            AndroidUtilities.hideKeyboard(actionBarPopupWindow.getContentView());
+        }
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ void lambda$createView$22(ItemOptions itemOptions) {
+        ActionBarPopupWindow actionBarPopupWindow = itemOptions.actionBarPopupWindow;
+        if (actionBarPopupWindow != null) {
+            AndroidUtilities.hideKeyboard(actionBarPopupWindow.getContentView());
+        }
+    }
 }

@@ -369,4 +369,14 @@ public class FirebasePhoneNumberVerificationHelper {
             return null;
         }
     }
+
+
+public static void e(org.telegram.messenger.Utilities.Callback p0, java.util.List p1) {
+        org.telegram.messenger.FirebasePhoneNumberVerificationHelper.lambda$getVerificationSupportInfo$0(p0, p1);
+    }
+
+
+public static void c(org.telegram.messenger.Utilities.Callback p0, java.lang.Exception p1) {
+        org.telegram.messenger.FirebasePhoneNumberVerificationHelper.lambda$getVerificationSupportInfo$1(p0, p1);
+    }
 }

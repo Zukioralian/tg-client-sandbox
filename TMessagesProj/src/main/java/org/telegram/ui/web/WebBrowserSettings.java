@@ -792,4 +792,9 @@ public class WebBrowserSettings extends UniversalFragment implements Notificatio
             owner.listView.adapter.update(true);
         }
     }
+
+
+public static void h(org.telegram.ui.web.WebBrowserSettings p0, java.lang.String p1) {
+        p0.lambda$onClick$8(p1);
+    }
 }

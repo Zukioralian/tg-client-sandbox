@@ -333,4 +333,9 @@ public class SimBindController extends BaseController {
     }
 
     // endregion
+
+
+public static void i(org.telegram.messenger.simbinding.SimBindController p0, int p1) {
+        p0.lambda$onForeground$4(p1);
+    }
 }

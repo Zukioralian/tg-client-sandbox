@@ -353,4 +353,9 @@ public class QRScanner {
             return !hasQrResult && animatedQr.get() <= 0;
         }
     }
+
+
+public static void c(org.telegram.ui.Stories.recorder.QRScanner p0, android.content.Context p1) {
+        p0.lambda$new$0(p1);
+    }
 }

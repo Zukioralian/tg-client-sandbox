@@ -645,4 +645,9 @@ public class UserConfig extends BaseController {
         }
         return selectedAccount;
     }
+
+
+public static void b(org.telegram.messenger.UserConfig p0, boolean p1) {
+        p0.lambda$saveConfig$0(p1);
+    }
 }

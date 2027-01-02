@@ -15945,4 +15945,35 @@ public static void y1(org.telegram.ui.DialogsActivity p0, boolean p1) {
             this.delegate = null;
         }
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$showItemOptions$181(TLRPC.TL_attachMenuBot tL_attachMenuBot, LaunchActivity launchActivity) {
+        tL_attachMenuBot.side_menu_disclaimer_needed = false;
+        tL_attachMenuBot.inactive = false;
+        LaunchActivity.showAttachMenuBot(launchActivity, this.currentAccount, tL_attachMenuBot, null, true);
+        MediaDataController.getInstance(this.currentAccount).updateAttachMenuBotsInCache();
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$showItemOptions$184(TLRPC.TL_attachMenuBot tL_attachMenuBot, LaunchActivity launchActivity) {
+        if (tL_attachMenuBot.inactive || tL_attachMenuBot.side_menu_disclaimer_needed) {
+            WebAppDisclaimerAlert.show(getContext(), new gj(this, tL_attachMenuBot, launchActivity, (byte) 10), (TLRPC.User) null, (Runnable) null);
+        } else {
+            LaunchActivity.showAttachMenuBot(launchActivity, this.currentAccount, tL_attachMenuBot, null, true);
+        }
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public int md3SurfaceColor() {
+        return md3CardList() ? n73.b(getResourceProvider()) : getThemedColor(Theme.key_windowBackgroundWhite);
+    }
 }

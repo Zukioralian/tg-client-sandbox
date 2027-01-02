@@ -3373,4 +3373,9 @@ public static void C(org.telegram.ui.CacheControlActivity p0, long p1) {
         createSimpleBulletin.hideAfterBottomSheet = false;
         createSimpleBulletin.show();
     }
+
+
+public static void z(org.telegram.messenger.Utilities.Callback p0) {
+        org.telegram.ui.CacheControlActivity.lambda$calculateTotalSize$1(p0);
+    }
 }

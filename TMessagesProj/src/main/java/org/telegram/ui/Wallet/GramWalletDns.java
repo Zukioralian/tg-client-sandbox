@@ -49,4 +49,21 @@ final class GramWalletDns {
         final String address = record.optString("dns_wallet", "");
         return WalletEngine2.isValidAddress(address) ? address : null;
     }
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ void lambda$resolve$0(String str, Utilities.Callback callback, TL_toncenter$apiResponse tL_toncenter$apiResponse, TLRPC$TL_error tLRPC$TL_error) {
+        String str2;
+        if (tLRPC$TL_error == null && tL_toncenter$apiResponse != null && tL_toncenter$apiResponse.response != null) {
+            try {
+                str2 = parseWalletAddress(str, new JSONObject(tL_toncenter$apiResponse.response.data));
+            } catch (JSONException e) {
+                FileLog.e(e);
+            }
+            callback.run(str2);
+        }
+        str2 = null;
+        callback.run(str2);
+    }
 }

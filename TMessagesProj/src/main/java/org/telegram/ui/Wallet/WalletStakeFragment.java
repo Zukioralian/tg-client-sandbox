@@ -680,4 +680,13 @@ public class WalletStakeFragment extends UniversalFragment implements Notificati
         center.setScaleY(scale);
         center.setTranslationY(top + available / 2f - center.getTop() - center.getHeight() / 2f);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$createView$1(Context context, View view) {
+        hideKeyboard();
+        WalletStakingUI.showIntro(context, ((BaseFragment) this).currentAccount, getResourceProvider(), null);
+    }
 }

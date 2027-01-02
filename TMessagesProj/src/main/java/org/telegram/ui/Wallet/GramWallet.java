@@ -4833,4 +4833,57 @@ public static void n(org.telegram.ui.Wallet.GramWallet p0, org.telegram.ui.Walle
         transactionsList.invalidate();
         onWalletPageUpdate();
     }
+
+
+public static void Y(org.telegram.ui.Wallet.GramWallet p0, org.telegram.messenger.Utilities.Callback p1, boolean p2, boolean p3) {
+        p0.lambda$makeSureSecretPhraseBackedUpLocally$68(p1, p2, p3);
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$getSecretPhrase$54(Utilities.Callback2 callback2, boolean z, SecretPhrase secretPhrase) {
+        if (secretPhrase != null) {
+            callback2.run(secretPhrase, (Object) null);
+            return;
+        }
+        Exception lastError = this.storage.getLastError();
+        String message = lastError != null ? lastError.getMessage() : null;
+        if (!"AUTH_CANCELED".equals(message)) {
+            err(yz4.j("getSecretPhrase: local phrase unavailable: ", message));
+            callback2.run((Object) null, (message == null || !message.startsWith("AUTH_")) ? "LOCAL_STORAGE_ERROR" : "WALLET_UNLOCK_FAILED");
+        } else {
+            log("getSecretPhrase: unlock canceled");
+            if (z) {
+                callback2.run((Object) null, "WALLET_SEND_CANCELLED");
+            }
+        }
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$prepareDisableBackup$15(Utilities.Callback2 callback2, TL_wallet.sendTransfer sendtransfer, SecretPhrase secretPhrase, byte[] bArr, String str) {
+        if (sendtransfer == null || secretPhrase == null || bArr == null) {
+            err("prepare disable backup, failed to prepare transfer: ".concat(str == null ? "NULL_ERROR" : str));
+            if (str == null) {
+                str = "NULL_ERROR";
+            }
+            callback2.run((Object) null, str);
+            return;
+        }
+        log("prepare disable backup: transfer ready, initing storage with new secret phrase!");
+        PreparedDisableBackup preparedDisableBackup = new PreparedDisableBackup();
+        preparedDisableBackup.newPublicKey = bArr;
+        preparedDisableBackup.newSecretPhrase = secretPhrase.copy();
+        preparedDisableBackup.transfer = sendtransfer;
+        this.storage.init(UserConfig.getInstance(this.currentAccount).getClientUserId(), bArr, secretPhrase, new gj(this, preparedDisableBackup, callback2, (byte) 15));
+    }
+
+
+public static void h(org.telegram.ui.Wallet.GramWallet p0, org.telegram.ui.ActionBar.AlertDialog p1, org.telegram.ui.Wallet.GramWallet.SecretPhrase p2, org.telegram.messenger.Utilities.Callback2 p3, java.lang.String p4, org.telegram.ui.Wallet.GramWallet.SecretPhrase p5) {
+        p0.lambda$completeFetchingSecretPhrase$61(p1, p2, p3, p4, p5);
+    }
 }

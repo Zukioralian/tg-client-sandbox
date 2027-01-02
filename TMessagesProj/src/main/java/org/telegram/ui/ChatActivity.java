@@ -53226,4 +53226,31 @@ public static void X2(org.telegram.ui.ChatActivity p0, org.telegram.ui.Component
         AndroidUtilities.createCalendarEvent(parentActivity, j, concat, str2, z);
         scrimOptions.dismiss();
     }
+
+
+public static void f1(org.telegram.ui.ChatActivity p0, org.telegram.tgnet.TLRPC.User p1, java.util.concurrent.atomic.AtomicBoolean p2, org.telegram.tgnet.TLRPC.TL_attachMenuBot p3, org.telegram.ui.ActionBar.AlertDialog p4, int p5) {
+        p0.lambda$openAttachBotLayout$248(p1, p2, p3, p4, p5);
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$didPressTonAddress$470(String str) {
+        String str2 = getMessagesController().config.tonBlockchainExplorerUrl.get();
+        if (TextUtils.isEmpty(str2)) {
+            str2 = "https://tonviewer.com/";
+        } else if (!str2.endsWith("/")) {
+            str2 = str2.concat("/");
+        }
+        Browser.openUrlInSystemBrowser(getContext(), str2 + Uri.encode(str));
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$didPressTonAddress$468(String str) {
+        presentFragment((BaseFragment) new WalletSendEnterAmount(str));
+    }
 }

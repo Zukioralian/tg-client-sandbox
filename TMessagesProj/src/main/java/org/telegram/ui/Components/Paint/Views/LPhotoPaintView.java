@@ -4251,4 +4251,14 @@ public static void S(org.telegram.ui.Components.Paint.Views.LPhotoPaintView p0, 
         }
         return true;
     }
+
+
+public static void A0(org.telegram.ui.Components.Paint.Views.LPhotoPaintView p0, int p1) {
+        p0.lambda$new$12(p1);
+    }
+
+
+public static void T(org.telegram.ui.Components.Paint.Views.LPhotoPaintView p0, android.content.Context p1, android.graphics.Bitmap p2, android.view.View p3) {
+        p0.lambda$new$11(p1, p2, p3);
+    }
 }

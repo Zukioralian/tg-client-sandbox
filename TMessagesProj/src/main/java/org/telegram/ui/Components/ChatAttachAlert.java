@@ -10112,4 +10112,29 @@ public static java.lang.Long Y0(org.telegram.ui.Components.ChatAttachAlert p0) {
     public /* synthetic */ void lambda$dismiss$77(int i) {
         containerView.invalidate();
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$new$16(CharSequence charSequence, Integer num, Integer num2, Boolean bool) {
+        this.commentTextView.setText(charSequence);
+        this.commentTextView.setSelection(charSequence.length(), charSequence.length());
+        onWriteButtonPressed();
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$new$20(CharSequence charSequence, Integer num, Integer num2, Boolean bool) {
+        this.topCommentTextView.setText(charSequence);
+        this.topCommentTextView.setSelection(charSequence.length(), charSequence.length());
+        onWriteButtonPressed();
+    }
+
+
+public static void k1(org.telegram.ui.Components.ChatAttachAlert p0, boolean p1, android.view.View p2) {
+        p0.lambda$new$3(p1, p2);
+    }
 }

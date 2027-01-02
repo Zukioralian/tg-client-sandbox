@@ -5791,4 +5791,47 @@ public static void q(long p0) {
     public static boolean f0(View view, MotionEvent event) {
         return true;
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$goToNextStep$40() {
+        getMessagesController().newMessageCallback = null;
+        if (this.invoiceStatus != InvoiceStatus.PENDING || isFinishing()) {
+            if (this.invoiceStatus != InvoiceStatus.PAID || isFinishing()) {
+                return;
+            }
+            finishFragment();
+            return;
+        }
+        InvoiceStatus invoiceStatus = InvoiceStatus.FAILED;
+        this.invoiceStatus = invoiceStatus;
+        PaymentFormCallback paymentFormCallback = this.paymentFormCallback;
+        if (paymentFormCallback != null) {
+            paymentFormCallback.onInvoiceStatusChanged(invoiceStatus);
+        }
+        finishFragment();
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$loadPasswordInfo$33() {
+        if (this.shortPollRunnable == null) {
+            return;
+        }
+        loadPasswordInfo();
+        this.shortPollRunnable = null;
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$onTransitionAnimationEnd$38() {
+        this.inputFields[0].requestFocus();
+        AndroidUtilities.showKeyboard(this.inputFields[0]);
+    }
 }

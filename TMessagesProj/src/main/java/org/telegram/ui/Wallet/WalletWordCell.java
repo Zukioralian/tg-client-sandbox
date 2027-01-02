@@ -575,4 +575,9 @@ public static void c(org.telegram.ui.Wallet.WalletWordCell p0, android.view.View
         }
         updateActionView();
     }
+
+
+public static void d(org.telegram.ui.Wallet.WalletWordCell p0, int p1, android.view.View p2) {
+        p0.lambda$updateTooltip$4(p1, p2);
+    }
 }

@@ -1189,4 +1189,9 @@ public static void a(org.telegram.ui.EmojiAnimationsOverlay p0, org.telegram.tgn
         make.hash = messageObject.getId();
         make.show();
     }
+
+
+public static void b(org.telegram.ui.EmojiAnimationsOverlay p0, org.telegram.messenger.MessageObject p1) {
+        p0.lambda$showStickerSetBulletin$3(p1);
+    }
 }
