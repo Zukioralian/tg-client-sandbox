@@ -10137,4 +10137,77 @@ public static java.lang.Long Y0(org.telegram.ui.Components.ChatAttachAlert p0) {
 public static void k1(org.telegram.ui.Components.ChatAttachAlert p0, boolean p1, android.view.View p2) {
         p0.lambda$new$3(p1, p2);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$new$3(boolean z, View view) {
+        if (this.avatarPicker != 0) {
+            this.delegate.openAvatarsSearch();
+            dismiss();
+            return;
+        }
+        final HashMap hashMap = new HashMap();
+        final ArrayList arrayList = new ArrayList();
+        PhotoPickerSearchActivity photoPickerSearchActivity = new PhotoPickerSearchActivity(hashMap, arrayList, 0, true, this.baseFragment);
+        photoPickerSearchActivity.setDelegate(new PhotoPickerActivity.PhotoPickerActivityDelegate() { // from class: org.telegram.ui.Components.ChatAttachAlert.9
+            private boolean sendPressed;
+
+            public void actionButtonPressed(boolean z2, boolean z3, int i, int i2) {
+                if (z2 || hashMap.isEmpty() || this.sendPressed) {
+                    return;
+                }
+                this.sendPressed = true;
+                ArrayList arrayList2 = new ArrayList();
+                for (int i3 = 0; i3 < arrayList.size(); i3++) {
+                    Object obj = hashMap.get(arrayList.get(i3));
+                    SendMessagesHelper.SendingMediaInfo sendingMediaInfo = new SendMessagesHelper.SendingMediaInfo();
+                    arrayList2.add(sendingMediaInfo);
+                    MediaController.SearchImage searchImage = (MediaController.SearchImage) obj;
+                    String str = ((MediaController.MediaEditState) searchImage).imagePath;
+                    if (str != null) {
+                        sendingMediaInfo.path = str;
+                    } else {
+                        sendingMediaInfo.searchImage = searchImage;
+                    }
+                    sendingMediaInfo.thumbPath = ((MediaController.MediaEditState) searchImage).thumbPath;
+                    sendingMediaInfo.videoEditedInfo = ((MediaController.MediaEditState) searchImage).editedInfo;
+                    CharSequence charSequence = searchImage.caption;
+                    sendingMediaInfo.caption = charSequence != null ? charSequence.toString() : null;
+                    sendingMediaInfo.entities = ((MediaController.MediaEditState) searchImage).entities;
+                    sendingMediaInfo.masks = ((MediaController.MediaEditState) searchImage).stickers;
+                    sendingMediaInfo.ttl = ((MediaController.MediaEditState) searchImage).ttl;
+                    TLRPC.BotInlineResult botInlineResult = searchImage.inlineResult;
+                    if (botInlineResult != null && searchImage.type == 1) {
+                        sendingMediaInfo.inlineResult = botInlineResult;
+                        sendingMediaInfo.params = searchImage.params;
+                    }
+                    searchImage.date = (int) (System.currentTimeMillis() / 1000);
+                }
+                ChatAttachAlert.this.baseFragment.didSelectSearchPhotos(arrayList2, z3, i);
+            }
+
+            public final boolean canFinishFragment() {
+                return true;
+            }
+
+            public void onCaptionChanged(CharSequence charSequence) {
+            }
+
+            public final void onOpenInPressed() {
+            }
+
+            public void selectedPhotosChanged() {
+            }
+        });
+        photoPickerSearchActivity.setMaxSelectedPhotos(this.maxSelectedPhotos, this.allowOrder);
+        BaseFragment baseFragment = this.baseFragment;
+        if (z) {
+            baseFragment.showAsSheet(photoPickerSearchActivity);
+        } else {
+            baseFragment.presentFragment(photoPickerSearchActivity);
+        }
+        dismiss();
+    }
 }

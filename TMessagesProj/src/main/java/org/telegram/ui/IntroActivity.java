@@ -1166,4 +1166,16 @@ public static void g(org.telegram.ui.IntroActivity p0, java.lang.String p1, org.
 public static void e(org.telegram.ui.IntroActivity.EGLThread p0, int p1) {
         org.telegram.ui.IntroActivity.lambda$reloadGlTextures$7(p0, p1);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ void lambda$reloadGlTextures$7(EGLThread eGLThread, int i) {
+        eGLThread.loadTexture(R.drawable.intro_powerful_mask, 17, i, true);
+        eGLThread.updatePowerfulTextures();
+        eGLThread.loadTexture(eGLThread.telegramMaskProvider, 23, true);
+        eGLThread.updateTelegramTextures();
+        Intro.setBackgroundColor(i);
+    }
 }

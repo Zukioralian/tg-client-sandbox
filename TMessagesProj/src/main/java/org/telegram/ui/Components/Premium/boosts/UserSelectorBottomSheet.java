@@ -1289,4 +1289,121 @@ public static boolean z0(org.telegram.ui.Components.Premium.boosts.UserSelectorB
 public static void n0(org.telegram.ui.Components.Premium.boosts.UserSelectorBottomSheet p0, int p1, org.telegram.ui.ActionBar.Theme.ResourcesProvider p2, int p3, android.view.View p4, int p5, float p6, float p7) {
         p0.lambda$new$8(p1, p2, p3, p4, p5, p6, p7);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:52:0x00b0  */
+    /* JADX WARN: Removed duplicated region for block: B:55:0x00d5  */
+    /* JADX WARN: Removed duplicated region for block: B:57:0x00e2  */
+    /* JADX WARN: Removed duplicated region for block: B:77:0x00b8  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public /* synthetic */ void lambda$new$8(int i, Theme.ResourcesProvider resourcesProvider, int i2, View view, int i3, float f, float f2) {
+        long j;
+        boolean z;
+        boolean contains;
+        if (view instanceof TextCell) {
+            if (i != 4) {
+                openBirthdaySetup();
+                return;
+            }
+            Runnable runnable = this.onShareCallLinkListener;
+            if (runnable != null) {
+                runnable.run();
+                dismiss();
+                return;
+            }
+            return;
+        }
+        if (view instanceof SelectorUserCell) {
+            SelectorUserCell selectorUserCell = (SelectorUserCell) view;
+            TLRPC.User user = selectorUserCell.getUser();
+            TLRPC.Chat chat = selectorUserCell.getChat();
+            if (user != null) {
+                j = user.id;
+            } else if (chat == null) {
+                return;
+            } else {
+                j = -chat.id;
+            }
+            long j2 = j;
+            if (i == 1) {
+                SelectorSearchCell selectorSearchCell = this.searchField;
+                if (selectorSearchCell != null) {
+                    AndroidUtilities.hideKeyboard(selectorSearchCell.getEditText());
+                }
+                StarsIntroActivity.GiftStarsSheet giftStarsSheet = new StarsIntroActivity.GiftStarsSheet(getContext(), resourcesProvider, user, new ss6(this, (byte) 12));
+                if (!AndroidUtilities.isTablet()) {
+                    giftStarsSheet.makeAttached(((BottomSheet) this).attachedFragment);
+                }
+                giftStarsSheet.show();
+                return;
+            }
+            if (i != 0) {
+                byte b = 2;
+                if (i != 2) {
+                    if (i == 4) {
+                        boolean isEmpty = this.selectedIds.isEmpty();
+                        HashSet<Long> hashSet = this.selectedIds;
+                        if (isEmpty) {
+                            hashSet.add(Long.valueOf(j2));
+                            Utilities.Callback2<Boolean, HashSet<Long>> callback2 = this.onUsersSelectedListener;
+                            if (callback2 != null) {
+                                CheckBox2 checkBox2 = this.videoCheckbox;
+                                callback2.run(Boolean.valueOf(checkBox2 != null && checkBox2.isChecked()), this.selectedIds);
+                                this.onUsersSelectedListener = null;
+                            }
+                            dismiss();
+                            return;
+                        }
+                        if (hashSet.isEmpty()) {
+                            z = false;
+                            contains = this.selectedIds.contains(Long.valueOf(j2));
+                            HashSet<Long> hashSet2 = this.selectedIds;
+                            if (contains) {
+                                hashSet2.add(Long.valueOf(j2));
+                                this.allSelectedObjects.put(Long.valueOf(j2), user);
+                            } else {
+                                hashSet2.remove(Long.valueOf(j2));
+                            }
+                            if (this.selectedIds.size() != getLimit() + 1) {
+                                this.selectedIds.remove(Long.valueOf(j2));
+                                showMaximumUsersToast();
+                                return;
+                            }
+                            boolean z2 = (i == 4 && this.selectedIds.isEmpty()) ? false : true;
+                            if (z != z2) {
+                                this.buttonContainer.setVisibility(0);
+                                this.buttonContainer.animate().alpha(z2 ? 1.0f : 0.0f).translationY(z2 ? 0.0f : AndroidUtilities.dp(12.0f)).setInterpolator(CubicBezierInterpolator.EASE_OUT_QUINT).setDuration(320L).withEndAction(!z2 ? new ss6(this, r2 ? (byte) 1 : (byte) 0) : null).start();
+                                this.selectorAdapter.setCallButtonsVisible(!z2);
+                            }
+                            checkEditTextHint();
+                            this.searchField.updateSpans(true, this.selectedIds, new ss6(this, b), null);
+                            updateList(true, true);
+                            clearSearchAfterSelect();
+                            return;
+                        }
+                    }
+                    z = true;
+                    contains = this.selectedIds.contains(Long.valueOf(j2));
+                    HashSet<Long> hashSet22 = this.selectedIds;
+                    if (contains) {
+                    }
+                    if (this.selectedIds.size() != getLimit() + 1) {
+                    }
+                }
+            }
+            if (UserObject.areGiftsDisabled(j2)) {
+                BulletinFactory.of(((BottomSheet) this).container, resourcesProvider).createSimpleBulletin(R.raw.error, AndroidUtilities.replaceTags(LocaleController.formatString(R.string.UserDisallowedGifts, new Object[]{DialogObject.getShortName(j2)}))).show();
+                return;
+            }
+            GiftSheet giftSheet = new GiftSheet(getContext(), i2, j2, BoostRepository.filterGiftOptionsByBilling(BoostRepository.filterGiftOptions(this.paymentOptions, 1)), new ts6(this, r2 ? (byte) 1 : (byte) 0));
+            BirthdayController.BirthdayState birthdayState = this.birthdays;
+            giftSheet.setBirthday(birthdayState != null && birthdayState.contains(j2)).show();
+        }
+    }
 }

@@ -746,4 +746,99 @@ public static void c(org.telegram.ui.Components.VideoSeekPreviewImage p0, org.te
 public static void h(org.telegram.ui.Components.VideoSeekPreviewImage p0, android.net.Uri p1, org.telegram.messenger.MessageObject p2) {
         p0.lambda$open$7(p1, p2);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$open$7(Uri uri, MessageObject messageObject) {
+        AnimatedFileDrawable animatedFileDrawable;
+        String absolutePath;
+        if ("tg".equals(uri.getScheme())) {
+            int intValue = Utilities.parseInt(uri.getQueryParameter("account")).intValue();
+            Object parentObject = FileLoader.getInstance(intValue).getParentObject(Utilities.parseInt(uri.getQueryParameter("rid")).intValue());
+            TLRPC.TL_document tL_document = new TLRPC.TL_document();
+            tL_document.access_hash = Utilities.parseLong(uri.getQueryParameter("hash")).longValue();
+            tL_document.id = Utilities.parseLong(uri.getQueryParameter("id")).longValue();
+            tL_document.size = Utilities.parseLong(uri.getQueryParameter("size")).longValue();
+            tL_document.dc_id = Utilities.parseInt(uri.getQueryParameter("dc")).intValue();
+            tL_document.mime_type = uri.getQueryParameter("mime");
+            tL_document.file_reference = Utilities.hexToBytes(uri.getQueryParameter("reference"));
+            TLRPC.TL_documentAttributeFilename tL_documentAttributeFilename = new TLRPC.TL_documentAttributeFilename();
+            tL_documentAttributeFilename.file_name = uri.getQueryParameter("name");
+            tL_document.attributes.add(tL_documentAttributeFilename);
+            tL_document.attributes.add(new TLRPC.TL_documentAttributeVideo());
+            if (FileLoader.getInstance(intValue).isLoadingFile(FileLoader.getAttachFileName(tL_document))) {
+                File directory = FileLoader.getDirectory(4);
+                StringBuilder sb = new StringBuilder();
+                sb.append(tL_document.dc_id);
+                sb.append("_");
+                absolutePath = new File(directory, x93.i(tL_document.id, ".temp", sb)).getAbsolutePath();
+            } else {
+                absolutePath = FileLoader.getInstance(intValue).getPathToAttach(tL_document, false).getAbsolutePath();
+            }
+            animatedFileDrawable = new AnimatedFileDrawable(new File(absolutePath), true, tL_document.size, 1, tL_document, null, parentObject, 0L, intValue, true, null);
+            this.fileDrawable = animatedFileDrawable;
+        } else {
+            AnimatedFileDrawable animatedFileDrawable2 = new AnimatedFileDrawable(new File(uri.getPath()), true, 0L, 0, null, null, null, 0L, 0, true, null);
+            this.fileDrawable = animatedFileDrawable2;
+            animatedFileDrawable = animatedFileDrawable2;
+        }
+        this.duration = animatedFileDrawable.getDurationMs();
+        float f = this.pendingProgress;
+        if (f != 0.0f) {
+            setProgress(messageObject, f, this.pixelWidth);
+            this.pendingProgress = 0.0f;
+        }
+        AndroidUtilities.runOnUIThread(new pv6(this, (byte) 1));
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$open$5(VideoPlayer.VideoUri videoUri, MessageObject messageObject) {
+        Object obj;
+        String absolutePath;
+        AnimatedFileDrawable animatedFileDrawable;
+        if (videoUri.isCached()) {
+            animatedFileDrawable = new AnimatedFileDrawable(new File(videoUri.uri.getPath()), true, 0L, 0, null, null, null, 0L, 0, true, null);
+            this.fileDrawable = animatedFileDrawable;
+        } else {
+            int i = UserConfig.selectedAccount;
+            try {
+                i = Utilities.parseInt(videoUri.uri.getQueryParameter("account")).intValue();
+            } catch (Exception e) {
+                FileLog.e(e);
+            }
+            int i2 = i;
+            try {
+                obj = FileLoader.getInstance(i2).getParentObject(Utilities.parseInt(videoUri.uri.getQueryParameter("rid")).intValue());
+            } catch (Exception e2) {
+                FileLog.e(e2);
+                obj = null;
+            }
+            Object obj2 = obj;
+            TLRPC.Document document = videoUri.document;
+            if (FileLoader.getInstance(i2).isLoadingFile(FileLoader.getAttachFileName(document))) {
+                File directory = FileLoader.getDirectory(4);
+                StringBuilder sb = new StringBuilder();
+                sb.append(document.dc_id);
+                sb.append("_");
+                absolutePath = new File(directory, x93.i(document.id, ".temp", sb)).getAbsolutePath();
+            } else {
+                absolutePath = FileLoader.getInstance(i2).getPathToAttach(document, false).getAbsolutePath();
+            }
+            AnimatedFileDrawable animatedFileDrawable2 = new AnimatedFileDrawable(new File(absolutePath), true, document.size, 1, document, null, obj2, 0L, i2, true, null);
+            this.fileDrawable = animatedFileDrawable2;
+            animatedFileDrawable = animatedFileDrawable2;
+        }
+        this.duration = animatedFileDrawable.getDurationMs();
+        float f = this.pendingProgress;
+        if (f != 0.0f) {
+            setProgress(messageObject, f, this.pixelWidth);
+            this.pendingProgress = 0.0f;
+        }
+        AndroidUtilities.runOnUIThread(new pv6(this, (byte) 2));
+    }
 }

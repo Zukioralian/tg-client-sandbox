@@ -10226,4 +10226,25 @@ public static void q(int p0, java.lang.Runnable p1, android.util.SparseIntArray 
 public static void h(boolean p0) {
         org.telegram.ui.ActionBar.Theme.lambda$refreshThemeColors$5(p0);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ void lambda$refreshThemeColors$5(boolean z) {
+        NotificationCenter.getGlobalInstance().lambda$postNotificationNameOnUIThread$1(NotificationCenter.didSetNewTheme, Boolean.FALSE, Boolean.valueOf(z));
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ void lambda$applyThemeInBackground$3(int i, Runnable runnable, SparseIntArray sparseIntArray, Runnable runnable2) {
+        if (i == applyThemeGeneration) {
+            currentColorsNoAccent = sparseIntArray;
+            runnable2.run();
+        } else if (runnable != null) {
+            runnable.run();
+        }
+    }
 }

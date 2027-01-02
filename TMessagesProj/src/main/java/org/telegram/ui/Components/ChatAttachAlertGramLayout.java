@@ -2010,4 +2010,14 @@ public static void n(org.telegram.ui.Components.ChatAttachAlertGramLayout p0, lo
 public static void w(org.telegram.ui.Components.ChatAttachAlertGramLayout p0, org.telegram.ui.Opexgram.im1 p1, boolean p2, float p3, float p4) {
         p0.lambda$startIntroAnimation$33(p1, p2, p3, p4);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$startIntroAnimation$33(im1 im1Var, boolean z, float f, float f2) {
+        this.introAnimator = null;
+        this.introProgress = 1.0f;
+        updateIntroGeometry();
+    }
 }

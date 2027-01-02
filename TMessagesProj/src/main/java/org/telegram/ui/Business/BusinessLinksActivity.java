@@ -652,4 +652,18 @@ public static void k(android.view.View p0, org.telegram.ui.Components.EditTextBo
 public static void m(org.telegram.ui.Components.EditTextBoldCursor p0, int p1, org.telegram.tgnet.tl.TL_account.TL_businessChatLink p2, org.telegram.ui.ActionBar.AlertDialog p3, int p4) {
         org.telegram.ui.Business.BusinessLinksActivity.lambda$openRenameAlert$1(p0, p1, p2, p3, p4);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ void lambda$openRenameAlert$1(EditTextBoldCursor editTextBoldCursor, int i, TL_account.TL_businessChatLink tL_businessChatLink, AlertDialog alertDialog, int i2) {
+        String obj = editTextBoldCursor.getText().toString();
+        if (obj.length() > 32) {
+            AndroidUtilities.shakeView(editTextBoldCursor);
+        } else {
+            BusinessLinksController.getInstance(i).editLinkTitle(tL_businessChatLink.link, obj);
+            alertDialog.dismiss();
+        }
+    }
 }

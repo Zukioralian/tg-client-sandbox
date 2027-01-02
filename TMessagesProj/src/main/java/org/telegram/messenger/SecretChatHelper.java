@@ -2561,4 +2561,16 @@ public static void C(org.telegram.messenger.SecretChatHelper p0, org.telegram.tg
 public static void z(org.telegram.messenger.SecretChatHelper p0, org.telegram.tgnet.TLRPC.Message p1, org.telegram.tgnet.TLRPC.messages_SentEncryptedMessage p2, int p3) {
         p0.lambda$performSendEncryptedRequest$5(p1, p2, p3);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$performSendEncryptedRequest$5(TLRPC.Message message, TLRPC.messages_SentEncryptedMessage messages_sentencryptedmessage, int i) {
+        if (isSecretInvisibleMessage(message)) {
+            messages_sentencryptedmessage.date = 0;
+        }
+        getMessagesStorage().updateMessageStateAndId(message.random_id, 0L, Integer.valueOf(message.id), message.id, messages_sentencryptedmessage.date, false, 0, 0);
+        AndroidUtilities.runOnUIThread(new b25(this, message, i, (byte) 7));
+    }
 }

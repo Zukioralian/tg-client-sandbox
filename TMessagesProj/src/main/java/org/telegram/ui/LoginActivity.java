@@ -12611,4 +12611,73 @@ public static void m(boolean p0, java.lang.String p1, org.telegram.ui.ActionBar.
 public static org.telegram.ui.MainTabsActivity k(boolean p0, java.lang.Void p1) {
         return org.telegram.ui.LoginActivity.lambda$needFinishActivity$17(p0, p1);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ MainTabsActivity lambda$needFinishActivity$17(boolean z, Void r1) {
+        Bundle o = xu0.o("afterSignup", z);
+        MainTabsActivity mainTabsActivity = new MainTabsActivity();
+        mainTabsActivity.prepareDialogsActivity(o);
+        return mainTabsActivity;
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ void lambda$needShowInvalidAlert$12(boolean z, String str, BaseFragment baseFragment, AlertDialog alertDialog, int i) {
+        try {
+            PackageInfo packageInfo = ApplicationLoader.applicationContext.getPackageManager().getPackageInfo(ApplicationLoader.applicationContext.getPackageName(), 0);
+            Locale locale = Locale.US;
+            String str2 = packageInfo.versionName + " (" + packageInfo.versionCode + ")";
+            Intent intent = new Intent("android.intent.action.SENDTO");
+            intent.setData(Uri.parse("mailto:"));
+            intent.putExtra("android.intent.extra.EMAIL", new String[]{z ? "recover@telegram.org" : "login@stel.com"});
+            if (z) {
+                intent.putExtra("android.intent.extra.SUBJECT", "Banned phone number: " + str);
+                intent.putExtra("android.intent.extra.TEXT", "I'm trying to use my mobile phone number: " + str + "\nBut Telegram says it's banned. Please help.\n\nApp version: " + str2 + "\nOS version: SDK " + Build.VERSION.SDK_INT + "\nDevice Name: " + Build.MANUFACTURER + Build.MODEL + "\nLocale: " + Locale.getDefault());
+            } else {
+                intent.putExtra("android.intent.extra.SUBJECT", "Invalid phone number: " + str);
+                intent.putExtra("android.intent.extra.TEXT", "I'm trying to use my mobile phone number: " + str + "\nBut Telegram says it's invalid. Please help.\n\nApp version: " + str2 + "\nOS version: SDK " + Build.VERSION.SDK_INT + "\nDevice Name: " + Build.MANUFACTURER + Build.MODEL + "\nLocale: " + Locale.getDefault());
+            }
+            baseFragment.getParentActivity().startActivity(Intent.createChooser(intent, "Send email..."));
+        } catch (Exception unused) {
+            AlertDialog.Builder builder = new AlertDialog.Builder(baseFragment.getParentActivity());
+            builder.setTitle(LocaleController.getString(R.string.RestorePasswordNoEmailTitle));
+            builder.setMessage(LocaleController.getString("NoMailInstalled", R.string.NoMailInstalled));
+            builder.setPositiveButton(LocaleController.getString("OK", R.string.OK), null);
+            baseFragment.showDialog(builder.create());
+        }
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$tryResetAccount$34(String str, String str2, String str3, AlertDialog alertDialog, int i) {
+        needShowProgress(0);
+        TL_account.deleteAccount deleteaccount = new TL_account.deleteAccount();
+        deleteaccount.reason = "Forgot password";
+        ConnectionsManager.getInstance(this.currentAccount).sendRequest(deleteaccount, new n20(this, str, str2, str3), 10);
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$setCustomKeyboardVisible$6(ValueAnimator valueAnimator) {
+        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+        this.keyboardView.setAlpha(floatValue);
+        this.keyboardView.setTranslationY((1.0f - floatValue) * AndroidUtilities.dp(230.0f));
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ void lambda$onRequestPermissionsResultFragment$8(LoginActivityRegisterView loginActivityRegisterView) {
+        loginActivityRegisterView.imageUpdater.openGallery();
+    }
 }

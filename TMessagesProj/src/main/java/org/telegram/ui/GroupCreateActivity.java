@@ -2044,4 +2044,25 @@ public static void r(org.telegram.ui.GroupCreateActivity p0, org.telegram.ui.Cel
 public static void q(org.telegram.ui.GroupCreateActivity p0, int p1) {
         p0.lambda$showItemsAnimated$11(p1);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$showItemsAnimated$11(int i) {
+        AnimatorSet animatorSet = new AnimatorSet();
+        int childCount = this.listView.getChildCount();
+        for (int i2 = 0; i2 < childCount; i2++) {
+            View childAt = this.listView.getChildAt(i2);
+            if (this.listView.getChildAdapterPosition(childAt) >= i) {
+                childAt.setAlpha(0.0f);
+                int min = (int) ((Math.min(this.listView.getMeasuredHeight(), Math.max(0, childAt.getTop())) / this.listView.getMeasuredHeight()) * 100.0f);
+                ObjectAnimator ofFloat = ObjectAnimator.ofFloat(childAt, (Property<View, Float>) View.ALPHA, 0.0f, 1.0f);
+                ofFloat.setStartDelay(min);
+                ofFloat.setDuration(200L);
+                animatorSet.playTogether(ofFloat);
+            }
+        }
+        animatorSet.start();
+    }
 }

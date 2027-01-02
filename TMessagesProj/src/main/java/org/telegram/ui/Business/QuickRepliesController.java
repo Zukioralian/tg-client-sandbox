@@ -1185,4 +1185,55 @@ public static void r() {
 public static void c(org.telegram.ui.Business.QuickRepliesController p0, org.telegram.tgnet.TLRPC.Message p1, java.lang.String p2, int p3) {
         p0.lambda$processUpdate$17(p1, p2, p3);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$processUpdate$17(TLRPC.Message message, String str, int i) {
+        if ((message.flags & 1073741824) != 0) {
+            QuickReply findReply = findReply(message.quick_reply_shortcut_id);
+            if (findReply == null) {
+                QuickReply quickReply = new QuickReply();
+                quickReply.id = message.quick_reply_shortcut_id;
+                quickReply.topMessageId = message.id;
+                MessageObject messageObject = new MessageObject(this.currentAccount, message, false, true);
+                quickReply.topMessage = messageObject;
+                messageObject.generateThumbs(false);
+                if (str != null) {
+                    quickReply.name = str;
+                    deleteLocalReply(str);
+                }
+                quickReply.topMessage.applyQuickReply(str, i);
+                quickReply.messagesCount = 1;
+                this.replies.add(quickReply);
+                updateOrder();
+                addReply(quickReply);
+            } else {
+                int i2 = findReply.topMessageId;
+                int i3 = message.id;
+                if (i2 == i3) {
+                    findReply.topMessageId = i3;
+                    MessageObject messageObject2 = new MessageObject(this.currentAccount, message, false, true);
+                    findReply.topMessage = messageObject2;
+                    messageObject2.generateThumbs(false);
+                    saveToCache();
+                    NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.quickRepliesUpdated, new Object[0]);
+                } else if ((message.flags & 32768) == 0) {
+                    findReply.messagesCount++;
+                    saveToCache();
+                    NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.quickRepliesUpdated, new Object[0]);
+                }
+            }
+        }
+        if (str == null && i == 0) {
+            ArrayList arrayList = new ArrayList();
+            arrayList.add(message);
+            MessagesStorage.getInstance(this.currentAccount).putMessages(arrayList, true, true, false, DownloadController.getInstance(this.currentAccount).getAutodownloadMask(), 5, message.quick_reply_shortcut_id);
+            long clientUserId = UserConfig.getInstance(this.currentAccount).getClientUserId();
+            ArrayList arrayList2 = new ArrayList();
+            arrayList2.add(new MessageObject(this.currentAccount, message, true, true));
+            MessagesController.getInstance(this.currentAccount).updateInterfaceWithMessages(clientUserId, arrayList2, 5);
+        }
+    }
 }

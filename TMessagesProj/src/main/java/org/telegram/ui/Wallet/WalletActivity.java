@@ -1784,7 +1784,20 @@ public class WalletActivity extends UniversalFragment implements NotificationCen
             recyclerView.removeCallbacks(snapWhenIdle);
             recyclerView.post(snapWhenIdle);
         }
-    }
+
+
+
+
+        /* JADX INFO: Access modifiers changed from: private */
+        public /* synthetic */ void lambda$new$0() {
+            View findSnapView;
+            int i;
+            if (!isIdle() || (findSnapView = findSnapView(this.recyclerView.layoutManager)) == null || (i = calculateDistanceToFinalSnap(this.recyclerView.layoutManager, findSnapView)[1]) == 0) {
+                return;
+            }
+            this.recyclerView.smoothScrollBy(0, i);
+        }
+}
 
     private class WalletNestedLayout extends SizeNotifierFrameLayout implements NestedScrollingParent3 {
         private final NestedScrollingParentHelper nestedHelper = new NestedScrollingParentHelper(this);
@@ -5390,5 +5403,208 @@ public static void r0(org.telegram.ui.Wallet.WalletActivity p0, android.content.
 
 public static void b1(android.widget.LinearLayout p0, android.widget.TextView p1, android.widget.TextView p2, org.telegram.ui.Wallet.NewBottomSheet[] p3, org.telegram.ui.ActionBar.Theme.ResourcesProvider p4, int p5, org.telegram.ui.Components.TableView p6, org.telegram.messenger.Utilities.Callback3 p7, android.content.Context p8, android.widget.TextView[] p9, android.text.SpannableString[] p10, org.telegram.tgnet.tl.TL_wallet.walletTransaction p11) {
         org.telegram.ui.Wallet.WalletActivity.lambda$createTransactionSheetContent$87(p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11);
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ void lambda$createView$16(Context context, SimpleActionBarMenuItem simpleActionBarMenuItem, View view) {
+        GramWallet gramWallet = GramWallet.getInstance(((BaseFragment) this).currentAccount);
+        final byte b = 1;
+        final ItemOptions makeOptions = ItemOptions.makeOptions(this, view, true);
+        makeOptions.translate(0.0f, -AndroidUtilities.dp(48.0f));
+        final byte b2 = 0;
+        makeOptions.setDimAlpha(0);
+        makeOptions.setGravity(5);
+        ItemOptions makeSwipeback = makeOptions.makeSwipeback();
+        makeSwipeback.add(R.drawable.ic_ab_back, LocaleController.getString(R.string.WalletBack), new rh0(makeOptions, b2));
+        makeSwipeback.addGap();
+        ScrollView scrollView = new ScrollView(context);
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        scrollView.addView(linearLayout);
+        ky6 ky6Var = new ky6((Object) this, (Object) linearLayout, (Object) gramWallet, (Object) makeOptions, (byte) 5);
+        makeSwipeback.addView(scrollView, LayoutHelper.createLinear(-1, 350));
+        ActionBarMenuSubItem last = makeOptions.add(R.drawable.wallet_globe, LocaleController.getString(R.string.WalletCurrency), new tx6(ky6Var, makeOptions, makeSwipeback, (byte) 4)).getLast();
+        String currencyTitle = gramWallet.currencies.getCurrencyTitle();
+        boolean isEmpty = TextUtils.isEmpty(currencyTitle);
+        String str = currencyTitle;
+        if (isEmpty) {
+            last.setSubtext("USD");
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(LocaleController.getString(R.string.Loading));
+            spannableStringBuilder.setSpan(new LoadingSpan(last.subtextView, AndroidUtilities.dp(75.0f)), 0, spannableStringBuilder.length(), 33);
+            str = spannableStringBuilder;
+        }
+        last.setSubtext(str);
+        final ky6 ky6Var2 = new ky6((Object) gramWallet, (Object) new boolean[]{gramWallet.currencies.getCurrencies() != null}, (Object) last, (Object) ky6Var, (byte) 6);
+        this.updateRunnables.add(ky6Var2);
+        ky6Var.run();
+        final byte b3 = 2;
+        final byte b4 = 3;
+        makeOptions.add(R.drawable.wallet_lock, LocaleController.getString(R.string.Passcode), new Runnable(this) { // from class: w07
+            public final /* synthetic */ WalletActivity b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b5 = b2;
+                ItemOptions itemOptions = makeOptions;
+                WalletActivity walletActivity = this.b;
+                switch (b5) {
+                    case 0:
+                        walletActivity.lambda$createView$9(itemOptions);
+                        break;
+                    case 1:
+                        walletActivity.lambda$createView$10(itemOptions);
+                        break;
+                    case 2:
+                        walletActivity.lambda$createView$11(itemOptions);
+                        break;
+                    default:
+                        walletActivity.lambda$createView$12(itemOptions);
+                        break;
+                }
+            }
+        }).add(R.drawable.wallet_key, LocaleController.getString(R.string.WalletKeysAndBackup), new Runnable(this) { // from class: w07
+            public final /* synthetic */ WalletActivity b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b5 = b;
+                ItemOptions itemOptions = makeOptions;
+                WalletActivity walletActivity = this.b;
+                switch (b5) {
+                    case 0:
+                        walletActivity.lambda$createView$9(itemOptions);
+                        break;
+                    case 1:
+                        walletActivity.lambda$createView$10(itemOptions);
+                        break;
+                    case 2:
+                        walletActivity.lambda$createView$11(itemOptions);
+                        break;
+                    default:
+                        walletActivity.lambda$createView$12(itemOptions);
+                        break;
+                }
+            }
+        }).addIf(!gramWallet.tonConnect.sessions.isEmpty(), R.drawable.wallet_apps, LocaleController.getString(R.string.WalletConnectedApps), new Runnable(this) { // from class: w07
+            public final /* synthetic */ WalletActivity b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b5 = b3;
+                ItemOptions itemOptions = makeOptions;
+                WalletActivity walletActivity = this.b;
+                switch (b5) {
+                    case 0:
+                        walletActivity.lambda$createView$9(itemOptions);
+                        break;
+                    case 1:
+                        walletActivity.lambda$createView$10(itemOptions);
+                        break;
+                    case 2:
+                        walletActivity.lambda$createView$11(itemOptions);
+                        break;
+                    default:
+                        walletActivity.lambda$createView$12(itemOptions);
+                        break;
+                }
+            }
+        }).addGap().add(R.drawable.wallet_help, LocaleController.getString(R.string.WalletWhatIsWallet), new Runnable(this) { // from class: w07
+            public final /* synthetic */ WalletActivity b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b5 = b4;
+                ItemOptions itemOptions = makeOptions;
+                WalletActivity walletActivity = this.b;
+                switch (b5) {
+                    case 0:
+                        walletActivity.lambda$createView$9(itemOptions);
+                        break;
+                    case 1:
+                        walletActivity.lambda$createView$10(itemOptions);
+                        break;
+                    case 2:
+                        walletActivity.lambda$createView$11(itemOptions);
+                        break;
+                    default:
+                        walletActivity.lambda$createView$12(itemOptions);
+                        break;
+                }
+            }
+        });
+        SimpleActionBarMenuOverlay simpleMenuOverlay = getSimpleMenuOverlay();
+        if (simpleMenuOverlay != null) {
+            simpleMenuOverlay.setOutlineProvider(null);
+            simpleMenuOverlay.setTranslationZ(AndroidUtilities.dp(20.0f));
+            if ((makeOptions.getLayout() instanceof ActionBarPopupWindow.ActionBarPopupWindowLayout) && ((BaseFragment) this).simpleActionBar.openMenu(simpleActionBarMenuItem, makeOptions.getLayout())) {
+                makeOptions.setOnDismiss(new k30(simpleMenuOverlay, (byte) 3));
+                simpleMenuOverlay.setOnClosed(new Runnable(this) { // from class: v07
+                    public final /* synthetic */ WalletActivity b;
+
+                    {
+                        this.b = this;
+                    }
+
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b5 = b;
+                        ky6 ky6Var3 = ky6Var2;
+                        WalletActivity walletActivity = this.b;
+                        switch (b5) {
+                            case 0:
+                                walletActivity.lambda$createView$15(ky6Var3);
+                                break;
+                            default:
+                                walletActivity.lambda$createView$14(ky6Var3);
+                                break;
+                        }
+                    }
+                });
+                return;
+            }
+        }
+        makeOptions.setOnDismiss(new Runnable(this) { // from class: v07
+            public final /* synthetic */ WalletActivity b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b5 = b2;
+                ky6 ky6Var3 = ky6Var2;
+                WalletActivity walletActivity = this.b;
+                switch (b5) {
+                    case 0:
+                        walletActivity.lambda$createView$15(ky6Var3);
+                        break;
+                    default:
+                        walletActivity.lambda$createView$14(ky6Var3);
+                        break;
+                }
+            }
+        });
+        makeOptions.show();
     }
 }

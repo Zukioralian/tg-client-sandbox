@@ -1326,4 +1326,12 @@ public static void t0(org.telegram.ui.Gifts.GiftRecipientSheet p0, org.telegram.
 public static void y0(org.telegram.ui.Gifts.GiftRecipientSheet p0, android.view.View p1) {
         p0.lambda$new$5(p1);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$new$5(View view) {
+        done();
+    }
 }

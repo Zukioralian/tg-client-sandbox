@@ -4261,4 +4261,81 @@ public static void A0(org.telegram.ui.Components.Paint.Views.LPhotoPaintView p0,
 public static void T(org.telegram.ui.Components.Paint.Views.LPhotoPaintView p0, android.content.Context p1, android.graphics.Bitmap p2, android.view.View p3) {
         p0.lambda$new$11(p1, p2, p3);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$new$11(Context context, final Bitmap bitmap, View view) {
+        if (this.isColorListShown) {
+            new ColorPickerBottomSheet(context, this.resourcesProvider).setColor(this.colorSwatch.color).setPipetteDelegate(new ColorPickerBottomSheet.PipetteDelegate() { // from class: org.telegram.ui.Components.Paint.Views.LPhotoPaintView.10
+                private boolean hasPipette;
+
+                @Override // org.telegram.ui.Components.Paint.ColorPickerBottomSheet.PipetteDelegate
+                public ViewGroup getContainerView() {
+                    return LPhotoPaintView.this.pipetteContainerLayout;
+                }
+
+                @Override // org.telegram.ui.Components.Paint.ColorPickerBottomSheet.PipetteDelegate
+                public View getSnapshotDrawingView() {
+                    return LPhotoPaintView.this;
+                }
+
+                @Override // org.telegram.ui.Components.Paint.ColorPickerBottomSheet.PipetteDelegate
+                public boolean isPipetteAvailable() {
+                    return bitmap != null;
+                }
+
+                @Override // org.telegram.ui.Components.Paint.ColorPickerBottomSheet.PipetteDelegate
+                public boolean isPipetteVisible() {
+                    return this.hasPipette;
+                }
+
+                @Override // org.telegram.ui.Components.Paint.ColorPickerBottomSheet.PipetteDelegate
+                public void onColorSelected(int i) {
+                    LPhotoPaintView.this.showColorList(false);
+                    LPhotoPaintView.this.palette.selectColor(i);
+                    LPhotoPaintView.this.palette.saveColors();
+                    LPhotoPaintView.this.setNewColor(i);
+                    LPhotoPaintView.this.colorsListView.setSelectedColorIndex(LPhotoPaintView.this.palette.getCurrentColorPosition());
+                    LPhotoPaintView.this.colorsListView.getAdapter().notifyDataSetChanged();
+                }
+
+                @Override // org.telegram.ui.Components.Paint.ColorPickerBottomSheet.PipetteDelegate
+                public void onDrawImageOverCanvas(Bitmap bitmap2, Canvas canvas) {
+                    Matrix matrix = LPhotoPaintView.this.renderView.getMatrix();
+                    canvas.save();
+                    canvas.translate(LPhotoPaintView.this.renderView.getX(), LPhotoPaintView.this.renderView.getY());
+                    canvas.concat(matrix);
+                    canvas.scale(LPhotoPaintView.this.renderView.getWidth() / bitmap.getWidth(), LPhotoPaintView.this.renderView.getHeight() / bitmap.getHeight(), 0.0f, 0.0f);
+                    canvas.drawBitmap(bitmap, 0.0f, 0.0f, (Paint) null);
+                    canvas.restore();
+                }
+
+                @Override // org.telegram.ui.Components.Paint.ColorPickerBottomSheet.PipetteDelegate
+                public void onStartColorPipette() {
+                    this.hasPipette = true;
+                }
+
+                @Override // org.telegram.ui.Components.Paint.ColorPickerBottomSheet.PipetteDelegate
+                public void onStopColorPipette() {
+                    this.hasPipette = false;
+                }
+            }).setColorListener(new sq2(this, (byte) 1)).show();
+            return;
+        }
+        Runnable runnable = this.onDoneButtonClickedListener;
+        if (runnable != null) {
+            runnable.run();
+        }
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$new$12(int i) {
+        setCurrentSwatch(this.colorSwatch, true);
+        PersistColorPalette.getInstance(i).setCurrentWeight(this.colorSwatch.brushWeight);
+    }
 }

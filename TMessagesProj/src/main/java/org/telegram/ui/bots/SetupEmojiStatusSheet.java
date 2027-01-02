@@ -571,4 +571,50 @@ public static void l(org.telegram.tgnet.TLObject p0, boolean[] p1, org.telegram.
 public static void b(int p0, org.telegram.tgnet.TLRPC.User p1, org.telegram.tgnet.TLRPC.UserFull p2, org.telegram.messenger.Utilities.Callback2 p3) {
         org.telegram.ui.bots.SetupEmojiStatusSheet.lambda$askPermission$8(p2, p3, p0, p1);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ void lambda$askPermission$8(TLRPC.UserFull userFull, Utilities.Callback2 callback2, int i, TLRPC.User user) {
+        if (userFull == null) {
+            callback2.run(Boolean.FALSE, "cancelled");
+        } else {
+            askPermission(i, user, userFull, callback2);
+        }
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ void lambda$show$4(TLObject tLObject, boolean[] zArr, Utilities.Callback callback, int i, TL_account.updateEmojiStatus updateemojistatus) {
+        if (!(tLObject instanceof TLRPC.TL_boolTrue)) {
+            if (zArr[0]) {
+                return;
+            }
+            zArr[0] = true;
+            callback.run("SERVER_ERROR");
+            return;
+        }
+        TLRPC.User currentUser = UserConfig.getInstance(i).getCurrentUser();
+        if (currentUser != null) {
+            currentUser.emoji_status = updateemojistatus.emoji_status;
+            NotificationCenter.getInstance(i).postNotificationName(NotificationCenter.userEmojiStatusUpdated, new Object[]{currentUser});
+            MessagesController.getInstance(i).updateEmojiStatusUntilUpdate(currentUser.id, currentUser.emoji_status);
+        }
+        if (zArr[0]) {
+            return;
+        }
+        zArr[0] = true;
+        callback.run((Object) null);
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ void lambda$askPermission$9(Utilities.Callback2 callback2, int i, TLRPC.User user, TLRPC.UserFull userFull) {
+        AndroidUtilities.runOnUIThread(new x65(userFull, callback2, i, user, (byte) 3));
+    }
 }

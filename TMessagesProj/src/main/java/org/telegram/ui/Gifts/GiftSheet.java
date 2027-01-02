@@ -3934,4 +3934,59 @@ public static void r0(org.telegram.ui.Gifts.GiftSheet p0, android.content.Contex
 public static void K0(org.telegram.ui.Gifts.GiftSheet p0, org.telegram.messenger.browser.Browser.Progress p1, org.telegram.messenger.Utilities.Callback p2, org.telegram.ui.Stars.StarGiftSheet p3, org.telegram.tgnet.TLRPC.TL_error p4) {
         p0.lambda$new$9(p1, p2, p3, p4);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$new$9(Browser.Progress progress, Utilities.Callback callback, StarGiftSheet starGiftSheet, TLRPC$TL_error tLRPC$TL_error) {
+        progress.end();
+        if (callback != null) {
+            callback.run(Boolean.FALSE);
+        }
+        dismiss();
+        if (tLRPC$TL_error != null) {
+            AndroidUtilities.runOnUIThread(new j72(starGiftSheet, tLRPC$TL_error, (byte) 0));
+        } else {
+            dismiss();
+        }
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$new$15(Context context, int i, TL_stars.StarGift starGift, Utilities.Callback callback) {
+        boolean z;
+        Context context2;
+        int i2;
+        TL_stars.StarGift starGift2;
+        GiftSheet giftSheet;
+        TLRPC.DisallowedGiftsSettings disallowedGiftsSettings;
+        TLRPC.DisallowedGiftsSettings disallowedGiftsSettings2;
+        long j = this.dialogId;
+        e72 e72Var = new e72(this, callback, (byte) 2);
+        boolean z2 = starGift.limited;
+        boolean z3 = z2 && (disallowedGiftsSettings2 = this.userSettings) != null && disallowedGiftsSettings2.disallow_limited_stargifts;
+        if (z2 && (disallowedGiftsSettings = this.userSettings) != null && disallowedGiftsSettings.disallow_unique_stargifts) {
+            z = true;
+            giftSheet = this;
+            i2 = i;
+            starGift2 = starGift;
+            context2 = context;
+        } else {
+            z = false;
+            context2 = context;
+            i2 = i;
+            starGift2 = starGift;
+            giftSheet = this;
+        }
+        new SendGiftSheet(context2, i2, starGift2, j, e72Var, z3, z) { // from class: org.telegram.ui.Gifts.GiftSheet.10
+            @Override // org.telegram.ui.Gifts.SendGiftSheet
+            public BulletinFactory getParentBulletinFactory() {
+                GiftSheet giftSheet2 = GiftSheet.this;
+                return BulletinFactory.of(((BottomSheet) giftSheet2).container, ((BottomSheet) giftSheet2).resourcesProvider);
+            }
+        }.show();
+    }
 }

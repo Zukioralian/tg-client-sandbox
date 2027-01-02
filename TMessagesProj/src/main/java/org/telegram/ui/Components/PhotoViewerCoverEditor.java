@@ -161,4 +161,18 @@ public static void b(org.telegram.ui.Components.PhotoViewerCoverEditor p0) {
 public static void a(org.telegram.ui.Components.PhotoViewerCoverEditor p0, android.content.Context p1, org.telegram.ui.ActionBar.Theme.ResourcesProvider p2, android.view.View p3) {
         p0.lambda$new$1(p1, p2, p3);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$new$1(Context context, Theme.ResourcesProvider resourcesProvider, View view) {
+        if (this.gallerySheet == null) {
+            GallerySheet gallerySheet = new GallerySheet(context, resourcesProvider, LocaleController.getString(R.string.VideoChooseCover), true, this.aspectRatio);
+            this.gallerySheet = gallerySheet;
+            gallerySheet.setOnDismissListener(new as4(this, (byte) 8));
+            this.gallerySheet.setOnGalleryImage(this.onGalleryListener);
+        }
+        this.gallerySheet.show();
+    }
 }

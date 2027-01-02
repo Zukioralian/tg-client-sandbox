@@ -523,4 +523,12 @@ public static void q0(org.telegram.ui.Stars.MessageSuggestionOfferSheet p0, andr
 public static void l0(org.telegram.ui.Stars.MessageSuggestionOfferSheet p0, android.content.Context p1, org.telegram.ui.ActionBar.Theme.ResourcesProvider p2, android.view.View p3) {
         p0.lambda$new$4(p1, p2, p3);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$new$4(Context context, Theme.ResourcesProvider resourcesProvider, View view) {
+        AlertsCreator.createSuggestedMessageDatePickerDialog(context, this.selectedTime, new hr2(this, (byte) 24), resourcesProvider, 0).show();
+    }
 }

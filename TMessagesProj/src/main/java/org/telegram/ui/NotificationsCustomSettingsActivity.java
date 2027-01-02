@@ -2385,4 +2385,730 @@ public static void m(org.telegram.ui.NotificationsCustomSettingsActivity p0, jav
 public static void v(org.telegram.ui.NotificationsCustomSettingsActivity p0, android.content.Context p1, android.view.View p2, int p3, float p4, float p5) {
         p0.lambda$createView$17(p1, p2, p3, p4, p5);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:269:0x05e6  */
+    /* JADX WARN: Removed duplicated region for block: B:271:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:44:0x0128  */
+    /* JADX WARN: Removed duplicated region for block: B:63:? A[RETURN, SYNTHETIC] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public /* synthetic */ void lambda$createView$17(Context context, final View view, final int i, float f, float f2) {
+        int i2;
+        NotificationsSettingsActivity.NotificationException notificationException;
+        ArrayList<NotificationsSettingsActivity.NotificationException> arrayList;
+        final NotificationsSettingsActivity.NotificationException notificationException2;
+        boolean z;
+        final boolean z2;
+        final NotificationsSettingsActivity.NotificationException notificationException3;
+        NotificationsSettingsActivity.NotificationException notificationException4;
+        if (getParentActivity() == null) {
+            return;
+        }
+        ItemInner itemInner = (this.listView.getAdapter() != this.adapter || i < 0 || i >= this.items.size()) ? null : this.items.get(i);
+        final boolean z3 = true;
+        boolean z4 = true;
+        if (itemInner != null && ((AdapterWithDiffUtils.Item) itemInner).viewType == 8) {
+            this.expanded = !this.expanded;
+            updateRows(true);
+            return;
+        }
+        int i3 = this.currentType;
+        byte b = 3;
+        final byte b2 = 0;
+        if (i3 != 3 || itemInner == null) {
+            i2 = i3;
+        } else {
+            i2 = i3;
+            final NotificationsSettingsActivity.NotificationException notificationException5 = itemInner.exception;
+            if (notificationException5 != null) {
+                final byte b3 = 3;
+                ItemOptions addIf = ItemOptions.makeOptions(this, view).setGravity(3).addIf(notificationException5.notify <= 0 || notificationException5.auto, R.drawable.msg_mute, LocaleController.getString(R.string.NotificationsStoryMute), false, new Runnable(this) { // from class: m34
+                    public final /* synthetic */ NotificationsCustomSettingsActivity b;
+
+                    {
+                        this.b = this;
+                    }
+
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b4 = b3;
+                        int i4 = i;
+                        View view2 = view;
+                        NotificationsSettingsActivity.NotificationException notificationException6 = notificationException5;
+                        NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this.b;
+                        switch (b4) {
+                            case 0:
+                                notificationsCustomSettingsActivity.lambda$createView$2(notificationException6, view2, i4);
+                                break;
+                            case 1:
+                                notificationsCustomSettingsActivity.lambda$createView$3(notificationException6, view2, i4);
+                                break;
+                            case 2:
+                                notificationsCustomSettingsActivity.lambda$createView$6(notificationException6, view2, i4);
+                                break;
+                            default:
+                                notificationsCustomSettingsActivity.lambda$createView$1(notificationException6, view2, i4);
+                                break;
+                        }
+                    }
+                });
+                final byte b4 = 0;
+                final byte b5 = 1;
+                addIf.addIf(notificationException5.notify > 0 || notificationException5.auto, R.drawable.msg_unmute, LocaleController.getString(R.string.NotificationsStoryUnmute), false, new Runnable(this) { // from class: m34
+                    public final /* synthetic */ NotificationsCustomSettingsActivity b;
+
+                    {
+                        this.b = this;
+                    }
+
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b42 = b4;
+                        int i4 = i;
+                        View view2 = view;
+                        NotificationsSettingsActivity.NotificationException notificationException6 = notificationException5;
+                        NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this.b;
+                        switch (b42) {
+                            case 0:
+                                notificationsCustomSettingsActivity.lambda$createView$2(notificationException6, view2, i4);
+                                break;
+                            case 1:
+                                notificationsCustomSettingsActivity.lambda$createView$3(notificationException6, view2, i4);
+                                break;
+                            case 2:
+                                notificationsCustomSettingsActivity.lambda$createView$6(notificationException6, view2, i4);
+                                break;
+                            default:
+                                notificationsCustomSettingsActivity.lambda$createView$1(notificationException6, view2, i4);
+                                break;
+                        }
+                    }
+                }).addIf(!notificationException5.auto, R.drawable.msg_delete, LocaleController.getString("DeleteException", R.string.DeleteException), true, new Runnable(this) { // from class: m34
+                    public final /* synthetic */ NotificationsCustomSettingsActivity b;
+
+                    {
+                        this.b = this;
+                    }
+
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b42 = b5;
+                        int i4 = i;
+                        View view2 = view;
+                        NotificationsSettingsActivity.NotificationException notificationException6 = notificationException5;
+                        NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this.b;
+                        switch (b42) {
+                            case 0:
+                                notificationsCustomSettingsActivity.lambda$createView$2(notificationException6, view2, i4);
+                                break;
+                            case 1:
+                                notificationsCustomSettingsActivity.lambda$createView$3(notificationException6, view2, i4);
+                                break;
+                            case 2:
+                                notificationsCustomSettingsActivity.lambda$createView$6(notificationException6, view2, i4);
+                                break;
+                            default:
+                                notificationsCustomSettingsActivity.lambda$createView$1(notificationException6, view2, i4);
+                                break;
+                        }
+                    }
+                }).setScrimViewBackground(this.listView.getClipBackground(view)).show();
+                return;
+            }
+        }
+        if (i2 == 3) {
+            SearchAdapter adapter = this.listView.getAdapter();
+            SearchAdapter searchAdapter = this.searchAdapter;
+            if (adapter == searchAdapter) {
+                Object object = searchAdapter.getObject(i);
+                if (object instanceof NotificationsSettingsActivity.NotificationException) {
+                    notificationException4 = (NotificationsSettingsActivity.NotificationException) object;
+                } else {
+                    boolean z5 = object instanceof TLRPC.User;
+                    long j = z5 ? ((TLRPC.User) object).id : -((TLRPC.Chat) object).id;
+                    if (!this.exceptionsDict.containsKey(Long.valueOf(j))) {
+                        NotificationsSettingsActivity.NotificationException notificationException6 = new NotificationsSettingsActivity.NotificationException();
+                        notificationException6.story = true;
+                        notificationException6.did = j;
+                        if (z5) {
+                            notificationException6.did = ((TLRPC.User) object).id;
+                        } else {
+                            notificationException6.did = -((TLRPC.Chat) object).id;
+                        }
+                        z2 = true;
+                        notificationException3 = notificationException6;
+                        if (notificationException3 == null) {
+                            final byte b6 = 0;
+                            ItemOptions addIf2 = ItemOptions.makeOptions(this, view).setGravity(3).addIf(notificationException3.notify <= 0 || notificationException3.auto, R.drawable.msg_mute, LocaleController.getString(R.string.NotificationsStoryMute), false, new Runnable(this) { // from class: n34
+                                public final /* synthetic */ NotificationsCustomSettingsActivity b;
+
+                                {
+                                    this.b = this;
+                                }
+
+                                @Override // java.lang.Runnable
+                                public final void run() {
+                                    byte b7 = b6;
+                                    boolean z6 = z2;
+                                    View view2 = view;
+                                    NotificationsSettingsActivity.NotificationException notificationException7 = notificationException3;
+                                    NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this.b;
+                                    switch (b7) {
+                                        case 0:
+                                            notificationsCustomSettingsActivity.lambda$createView$4(notificationException7, view2, z6);
+                                            break;
+                                        default:
+                                            notificationsCustomSettingsActivity.lambda$createView$5(notificationException7, view2, z6);
+                                            break;
+                                    }
+                                }
+                            });
+                            final byte b7 = 1;
+                            ItemOptions addIf3 = addIf2.addIf(notificationException3.notify > 0 || notificationException3.auto, R.drawable.msg_unmute, LocaleController.getString(R.string.NotificationsStoryUnmute), false, new Runnable(this) { // from class: n34
+                                public final /* synthetic */ NotificationsCustomSettingsActivity b;
+
+                                {
+                                    this.b = this;
+                                }
+
+                                @Override // java.lang.Runnable
+                                public final void run() {
+                                    byte b72 = b7;
+                                    boolean z6 = z2;
+                                    View view2 = view;
+                                    NotificationsSettingsActivity.NotificationException notificationException7 = notificationException3;
+                                    NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this.b;
+                                    switch (b72) {
+                                        case 0:
+                                            notificationsCustomSettingsActivity.lambda$createView$4(notificationException7, view2, z6);
+                                            break;
+                                        default:
+                                            notificationsCustomSettingsActivity.lambda$createView$5(notificationException7, view2, z6);
+                                            break;
+                                    }
+                                }
+                            });
+                            final byte b8 = 2;
+                            addIf3.addIf((z2 || notificationException3.auto) ? false : true, R.drawable.msg_delete, LocaleController.getString("DeleteException", R.string.DeleteException), true, new Runnable(this) { // from class: m34
+                                public final /* synthetic */ NotificationsCustomSettingsActivity b;
+
+                                {
+                                    this.b = this;
+                                }
+
+                                @Override // java.lang.Runnable
+                                public final void run() {
+                                    byte b42 = b8;
+                                    int i4 = i;
+                                    View view2 = view;
+                                    NotificationsSettingsActivity.NotificationException notificationException62 = notificationException3;
+                                    NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this.b;
+                                    switch (b42) {
+                                        case 0:
+                                            notificationsCustomSettingsActivity.lambda$createView$2(notificationException62, view2, i4);
+                                            break;
+                                        case 1:
+                                            notificationsCustomSettingsActivity.lambda$createView$3(notificationException62, view2, i4);
+                                            break;
+                                        case 2:
+                                            notificationsCustomSettingsActivity.lambda$createView$6(notificationException62, view2, i4);
+                                            break;
+                                        default:
+                                            notificationsCustomSettingsActivity.lambda$createView$1(notificationException62, view2, i4);
+                                            break;
+                                    }
+                                }
+                            }).setScrimViewBackground(this.listView.getClipBackground(view)).show();
+                            return;
+                        }
+                        return;
+                    }
+                    notificationException4 = this.exceptionsDict.get(Long.valueOf(j));
+                }
+                notificationException3 = notificationException4;
+                z2 = false;
+                if (notificationException3 == null) {
+                }
+            }
+        }
+        if (this.listView.getAdapter() != this.searchAdapter) {
+            if (itemInner == null) {
+                return;
+            }
+            if (itemInner.exception == null) {
+                int i4 = itemInner.id;
+                final byte b9 = 2;
+                if (i4 == 6) {
+                    Bundle bundle = new Bundle();
+                    bundle.putBoolean("onlySelect", true);
+                    bundle.putBoolean("checkCanWrite", false);
+                    int i5 = this.currentType;
+                    if (i5 == 0) {
+                        bundle.putInt("dialogsType", 6);
+                    } else if (i5 == 2) {
+                        bundle.putInt("dialogsType", 5);
+                    } else {
+                        bundle.putInt("dialogsType", 4);
+                    }
+                    DialogsActivity dialogsActivity = new DialogsActivity(bundle);
+                    dialogsActivity.setDelegate(new o34(this));
+                    presentFragment(dialogsActivity);
+                    return;
+                }
+                if (i4 == 7) {
+                    AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
+                    builder.setTitle(LocaleController.getString("NotificationsDeleteAllExceptionTitle", R.string.NotificationsDeleteAllExceptionTitle));
+                    builder.setMessage(LocaleController.getString("NotificationsDeleteAllExceptionAlert", R.string.NotificationsDeleteAllExceptionAlert));
+                    builder.setPositiveButton(LocaleController.getString("Delete", R.string.Delete), new o34(this));
+                    builder.setNegativeButton(LocaleController.getString("Cancel", R.string.Cancel), null);
+                    AlertDialog create = builder.create();
+                    showDialog(create);
+                    TextView textView = (TextView) create.getButton(-1);
+                    if (textView != null) {
+                        ThemeBind.textColor(textView, Theme.key_text_RedBold);
+                        return;
+                    }
+                    return;
+                }
+                if (i4 == 100 || i4 == 101) {
+                    boolean isGlobalNotificationsEnabled = getNotificationsController().isGlobalNotificationsEnabled(this.currentType);
+                    this.listView.findViewHolderForAdapterPosition(i);
+                    int i6 = this.currentType;
+                    if (i6 != 3) {
+                        if (isGlobalNotificationsEnabled) {
+                            AlertsCreator.showCustomNotificationsDialog(this, 0L, 0, i6, this.exceptions, this.autoExceptions, this.currentAccount, new ob0(this, b));
+                            return;
+                        } else {
+                            getNotificationsController().setGlobalNotificationsEnabled(this.currentType, 0);
+                            updateRows(true);
+                            return;
+                        }
+                    }
+                    SharedPreferences.Editor edit = getNotificationsSettings().edit();
+                    Boolean bool = this.storiesEnabled;
+                    boolean z6 = bool != null && bool.booleanValue();
+                    if (this.storiesAuto && z6) {
+                        edit.remove("EnableAllStories");
+                        this.storiesEnabled = null;
+                    } else {
+                        boolean z7 = !z6;
+                        edit.putBoolean("EnableAllStories", z7);
+                        this.storiesEnabled = Boolean.valueOf(z7);
+                    }
+                    edit.apply();
+                    getNotificationsController().updateServerNotificationsSettings(this.currentType);
+                    updateRows(true);
+                    if (this.showAutoExceptions != (this.storiesEnabled == null)) {
+                        toggleShowAutoExceptions();
+                    }
+                    checkRowsEnabled();
+                    return;
+                }
+                if (i4 == 3) {
+                    if (view.isEnabled()) {
+                        try {
+                            Bundle bundle2 = new Bundle();
+                            bundle2.putInt("type", this.currentType);
+                            presentFragment(new NotificationsSoundActivity(bundle2, getResourceProvider()));
+                            return;
+                        } catch (Exception e) {
+                            FileLog.e(e);
+                            return;
+                        }
+                    }
+                    return;
+                }
+                if (((AdapterWithDiffUtils.Item) itemInner).viewType == 3) {
+                    if (view.isEnabled()) {
+                        showDialog(AlertsCreator.createColorSelectDialog(getParentActivity(), 0L, 0, this.currentType, new Runnable(this) { // from class: p34
+                            public final /* synthetic */ NotificationsCustomSettingsActivity b;
+
+                            {
+                                this.b = this;
+                            }
+
+                            @Override // java.lang.Runnable
+                            public final void run() {
+                                byte b10 = b2;
+                                int i7 = i;
+                                View view2 = view;
+                                NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this.b;
+                                switch (b10) {
+                                    case 0:
+                                        notificationsCustomSettingsActivity.lambda$createView$11(view2, i7);
+                                        break;
+                                    case 1:
+                                        notificationsCustomSettingsActivity.lambda$createView$12(view2, i7);
+                                        break;
+                                    default:
+                                        notificationsCustomSettingsActivity.lambda$createView$14(view2, i7);
+                                        break;
+                                }
+                            }
+                        }));
+                        return;
+                    }
+                    return;
+                }
+                if (i4 == 2) {
+                    if (view.isEnabled()) {
+                        Activity parentActivity = getParentActivity();
+                        int i7 = this.currentType;
+                        final byte b10 = z3 ? (byte) 1 : (byte) 0;
+                        showDialog(AlertsCreator.createPopupSelectDialog(parentActivity, i7, new Runnable(this) { // from class: p34
+                            public final /* synthetic */ NotificationsCustomSettingsActivity b;
+
+                            {
+                                this.b = this;
+                            }
+
+                            @Override // java.lang.Runnable
+                            public final void run() {
+                                byte b102 = b10;
+                                int i72 = i;
+                                View view2 = view;
+                                NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this.b;
+                                switch (b102) {
+                                    case 0:
+                                        notificationsCustomSettingsActivity.lambda$createView$11(view2, i72);
+                                        break;
+                                    case 1:
+                                        notificationsCustomSettingsActivity.lambda$createView$12(view2, i72);
+                                        break;
+                                    default:
+                                        notificationsCustomSettingsActivity.lambda$createView$14(view2, i72);
+                                        break;
+                                }
+                            }
+                        }));
+                        return;
+                    }
+                    return;
+                }
+                if (i4 == 1) {
+                    if (view.isEnabled()) {
+                        int i8 = this.currentType;
+                        String str = i8 == 1 ? "vibrate_messages" : i8 == 0 ? "vibrate_group" : i8 == 3 ? "vibrate_stories" : (i8 == 4 || i8 == 5) ? "vibrate_react" : "vibrate_channel";
+                        showDialog(AlertsCreator.createVibrationSelectDialog(getParentActivity(), 0L, 0L, str, new fy2(this, view, str, i, (byte) 15)));
+                        return;
+                    }
+                    return;
+                }
+                if (i4 == 4) {
+                    if (view.isEnabled()) {
+                        showDialog(AlertsCreator.createPrioritySelectDialog(getParentActivity(), 0L, 0, this.currentType, new Runnable(this) { // from class: p34
+                            public final /* synthetic */ NotificationsCustomSettingsActivity b;
+
+                            {
+                                this.b = this;
+                            }
+
+                            @Override // java.lang.Runnable
+                            public final void run() {
+                                byte b102 = b9;
+                                int i72 = i;
+                                View view2 = view;
+                                NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this.b;
+                                switch (b102) {
+                                    case 0:
+                                        notificationsCustomSettingsActivity.lambda$createView$11(view2, i72);
+                                        break;
+                                    case 1:
+                                        notificationsCustomSettingsActivity.lambda$createView$12(view2, i72);
+                                        break;
+                                    default:
+                                        notificationsCustomSettingsActivity.lambda$createView$14(view2, i72);
+                                        break;
+                                }
+                            }
+                        }));
+                        return;
+                    }
+                    return;
+                }
+                if (i4 == 102) {
+                    if (view.isEnabled()) {
+                        SharedPreferences notificationsSettings = getNotificationsSettings();
+                        if (notificationsSettings.getBoolean("EnableAllStories", false)) {
+                            return;
+                        }
+                        SharedPreferences.Editor edit2 = notificationsSettings.edit();
+                        if (this.storiesEnabled != null) {
+                            edit2.remove("EnableAllStories");
+                            this.storiesEnabled = null;
+                            this.storiesAuto = true;
+                            itemInner.checked = true;
+                        } else {
+                            edit2.putBoolean("EnableAllStories", false);
+                            this.storiesEnabled = Boolean.FALSE;
+                            this.storiesAuto = false;
+                            itemInner.checked = false;
+                            z4 = false;
+                        }
+                        if (view instanceof TextCheckCell) {
+                            ((TextCheckCell) view).setChecked(z4);
+                        }
+                        edit2.commit();
+                        if (this.storiesAuto != this.showAutoExceptions) {
+                            toggleShowAutoExceptions();
+                        }
+                        getNotificationsController().updateServerNotificationsSettings(this.currentType);
+                        checkRowsEnabled();
+                        return;
+                    }
+                    return;
+                }
+                if (i4 == 0) {
+                    if (view.isEnabled()) {
+                        SharedPreferences notificationsSettings2 = getNotificationsSettings();
+                        SharedPreferences.Editor edit3 = notificationsSettings2.edit();
+                        int i9 = this.currentType;
+                        if (i9 == 1) {
+                            z = notificationsSettings2.getBoolean("EnablePreviewAll", true);
+                            edit3.putBoolean("EnablePreviewAll", !z);
+                        } else if (i9 == 0) {
+                            z = notificationsSettings2.getBoolean("EnablePreviewGroup", true);
+                            edit3.putBoolean("EnablePreviewGroup", !z);
+                        } else if (i9 == 3) {
+                            z = !notificationsSettings2.getBoolean("EnableHideStoriesSenders", false);
+                            edit3.putBoolean("EnableHideStoriesSenders", z);
+                        } else if (i9 == 4 || i9 == 5) {
+                            z = notificationsSettings2.getBoolean("EnableReactionsPreview", true);
+                            edit3.putBoolean("EnableReactionsPreview", !z);
+                        } else {
+                            z = notificationsSettings2.getBoolean("EnablePreviewChannel", true);
+                            edit3.putBoolean("EnablePreviewChannel", !z);
+                        }
+                        edit3.commit();
+                        getNotificationsController().updateServerNotificationsSettings(this.currentType);
+                        if (view instanceof TextCheckCell) {
+                            ((TextCheckCell) view).setChecked(!z);
+                            return;
+                        }
+                        return;
+                    }
+                    return;
+                }
+                if (i4 == 103 || i4 == 104) {
+                    Object[] objArr = !LocaleController.isRTL ? f <= ((float) (view.getMeasuredWidth() - AndroidUtilities.dp(76.0f))) : f >= ((float) AndroidUtilities.dp(76.0f));
+                    SharedPreferences notificationsSettings3 = getNotificationsSettings();
+                    int i10 = itemInner.id;
+                    if (objArr == true) {
+                        String str2 = i10 == 103 ? "EnableReactionsMessages" : "EnableReactionsStories";
+                        SharedPreferences.Editor edit4 = notificationsSettings3.edit();
+                        edit4.putBoolean(str2, !notificationsSettings3.getBoolean(str2, true));
+                        edit4.apply();
+                        updateRows(true);
+                        getNotificationsController().updateServerNotificationsSettings(this.currentType);
+                        return;
+                    }
+                    String str3 = i10 == 103 ? "EnableReactionsMessagesContacts" : "EnableReactionsStoriesContacts";
+                    LinearLayout m = of4.m(context, 1);
+                    boolean[] zArr = {notificationsSettings3.getBoolean(str3, false)};
+                    RadioColorCell[] radioColorCellArr = new RadioColorCell[2];
+                    int i11 = 0;
+                    while (i11 < 2) {
+                        RadioColorCell radioColorCell = new RadioColorCell(context, getResourceProvider());
+                        radioColorCellArr[i11] = radioColorCell;
+                        radioColorCell.setPadding(AndroidUtilities.dp(4.0f), 0, AndroidUtilities.dp(4.0f), 0);
+                        radioColorCellArr[i11].setCheckColor(Theme.getColor(Theme.key_radioBackground), Theme.getColor(Theme.key_dialogRadioBackgroundChecked));
+                        radioColorCellArr[i11].setTextAndValue(LocaleController.getString(i11 == 0 ? R.string.NotifyAboutReactionsFromEveryone : R.string.NotifyAboutReactionsFromContacts), i11 == 0 ? !zArr[0] : zArr[0]);
+                        RadioColorCell radioColorCell2 = radioColorCellArr[i11];
+                        int i12 = Theme.key_listSelector;
+                        ThemeBind.selectorBackground(radioColorCell2, Theme.createSelectorDrawable(Theme.getColor(i12), 2), null, ThemeBind.of(i12));
+                        m.addView(radioColorCellArr[i11]);
+                        radioColorCellArr[i11].setOnClickListener(new w8(zArr, i11, radioColorCellArr, (byte) 9));
+                        i11++;
+                    }
+                    showDialog(new AlertDialog.Builder(getContext(), this.resourceProvider).setTitle(LocaleController.getString(R.string.NotifyAboutReactionsFrom)).setView(m).setNegativeButton(LocaleController.getString(R.string.Cancel), null).setPositiveButton(LocaleController.getString(R.string.Save), new rj(this, notificationsSettings3, str3, zArr, (byte) 11)).create());
+                    return;
+                }
+                return;
+            }
+        }
+        SearchAdapter adapter2 = this.listView.getAdapter();
+        SearchAdapter searchAdapter2 = this.searchAdapter;
+        if (adapter2 == searchAdapter2) {
+            Object object2 = searchAdapter2.getObject(i);
+            if (!(object2 instanceof NotificationsSettingsActivity.NotificationException)) {
+                boolean z8 = object2 instanceof TLRPC.User;
+                long j2 = z8 ? ((TLRPC.User) object2).id : -((TLRPC.Chat) object2).id;
+                if (this.exceptionsDict.containsKey(Long.valueOf(j2))) {
+                    notificationException = this.exceptionsDict.get(Long.valueOf(j2));
+                    z3 = false;
+                } else {
+                    NotificationsSettingsActivity.NotificationException notificationException7 = new NotificationsSettingsActivity.NotificationException();
+                    notificationException7.did = j2;
+                    if (z8) {
+                        notificationException7.did = ((TLRPC.User) object2).id;
+                    } else {
+                        notificationException7.did = -((TLRPC.Chat) object2).id;
+                    }
+                    notificationException = notificationException7;
+                }
+                arrayList = this.exceptions;
+                notificationException2 = notificationException;
+                final ArrayList<NotificationsSettingsActivity.NotificationException> arrayList2 = arrayList;
+                if (notificationException2 != null) {
+                    return;
+                }
+                final long j3 = notificationException2.did;
+                final boolean isGlobalNotificationsEnabled2 = NotificationsController.getInstance(this.currentAccount).isGlobalNotificationsEnabled(j3, false, false);
+                ChatNotificationsPopupWrapper chatNotificationsPopupWrapper = new ChatNotificationsPopupWrapper(context, this.currentAccount, (PopupSwipeBackLayout) null, true, true, new ChatNotificationsPopupWrapper.Callback() { // from class: org.telegram.ui.NotificationsCustomSettingsActivity.3
+                    /* JADX INFO: Access modifiers changed from: private */
+                    public void setDefault() {
+                        int indexOf;
+                        if (z3) {
+                            return;
+                        }
+                        if (arrayList2 != NotificationsCustomSettingsActivity.this.exceptions && (indexOf = NotificationsCustomSettingsActivity.this.exceptions.indexOf(notificationException2)) >= 0) {
+                            NotificationsCustomSettingsActivity.this.exceptions.remove(indexOf);
+                            NotificationsCustomSettingsActivity.this.exceptionsDict.remove(Long.valueOf(notificationException2.did));
+                        }
+                        arrayList2.remove(notificationException2);
+                        ArrayList arrayList3 = arrayList2;
+                        ArrayList arrayList4 = NotificationsCustomSettingsActivity.this.exceptions;
+                        NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = NotificationsCustomSettingsActivity.this;
+                        if (arrayList3 == arrayList4) {
+                            notificationsCustomSettingsActivity.updateRows(true);
+                            NotificationsCustomSettingsActivity.this.checkRowsEnabled();
+                        } else {
+                            notificationsCustomSettingsActivity.updateRows(true);
+                            NotificationsCustomSettingsActivity.this.searchAdapter.notifyItemChanged(i);
+                        }
+                        ((BaseFragment) NotificationsCustomSettingsActivity.this).simpleActionBar.closeSearchField();
+                    }
+
+                    private void setNotDefault() {
+                        SharedPreferences notificationsSettings4 = NotificationsCustomSettingsActivity.this.getNotificationsSettings();
+                        notificationException2.hasCustom = notificationsSettings4.getBoolean("custom_" + notificationException2.did, false);
+                        notificationException2.notify = notificationsSettings4.getInt("notify2_" + notificationException2.did, 0);
+                        if (notificationException2.notify != 0) {
+                            int i13 = notificationsSettings4.getInt("notifyuntil_" + notificationException2.did, -1);
+                            if (i13 != -1) {
+                                notificationException2.muteUntil = i13;
+                            }
+                        }
+                        boolean z9 = z3;
+                        NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = NotificationsCustomSettingsActivity.this;
+                        if (z9) {
+                            notificationsCustomSettingsActivity.exceptions.add(notificationException2);
+                            NotificationsCustomSettingsActivity.this.exceptionsDict.put(Long.valueOf(notificationException2.did), notificationException2);
+                            NotificationsCustomSettingsActivity.this.updateRows(true);
+                        } else {
+                            notificationsCustomSettingsActivity.listView.getAdapter().notifyItemChanged(i);
+                        }
+                        ((BaseFragment) NotificationsCustomSettingsActivity.this).simpleActionBar.closeSearchField();
+                    }
+
+                    private void update() {
+                        if (NotificationsCustomSettingsActivity.this.getMessagesController().isDialogMuted(j3, NotificationsCustomSettingsActivity.this.topicId) != isGlobalNotificationsEnabled2) {
+                            setDefault();
+                        } else {
+                            setNotDefault();
+                        }
+                    }
+
+                    public final void dismiss() {
+                    }
+
+                    public void muteFor(int i13) {
+                        NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = NotificationsCustomSettingsActivity.this;
+                        if (i13 == 0) {
+                            if (notificationsCustomSettingsActivity.getMessagesController().isDialogMuted(j3, NotificationsCustomSettingsActivity.this.topicId)) {
+                                toggleMute();
+                            }
+                            if (BulletinFactory.canShowBulletin(NotificationsCustomSettingsActivity.this)) {
+                                NotificationsCustomSettingsActivity notificationsCustomSettingsActivity2 = NotificationsCustomSettingsActivity.this;
+                                BulletinFactory.createMuteBulletin(notificationsCustomSettingsActivity2, 4, i13, notificationsCustomSettingsActivity2.getResourceProvider()).show();
+                            }
+                        } else {
+                            notificationsCustomSettingsActivity.getNotificationsController().muteUntil(j3, NotificationsCustomSettingsActivity.this.topicId, i13);
+                            if (BulletinFactory.canShowBulletin(NotificationsCustomSettingsActivity.this)) {
+                                NotificationsCustomSettingsActivity notificationsCustomSettingsActivity3 = NotificationsCustomSettingsActivity.this;
+                                BulletinFactory.createMuteBulletin(notificationsCustomSettingsActivity3, 5, i13, notificationsCustomSettingsActivity3.getResourceProvider()).show();
+                            }
+                        }
+                        update();
+                    }
+
+                    public final void openExceptions() {
+                    }
+
+                    public void showCustomize() {
+                        if (j3 != 0) {
+                            Bundle bundle3 = new Bundle();
+                            bundle3.putLong("dialog_id", j3);
+                            ProfileNotificationsActivity profileNotificationsActivity = new ProfileNotificationsActivity(bundle3);
+                            profileNotificationsActivity.setDelegate(new ProfileNotificationsActivity.ProfileNotificationsActivityDelegate() { // from class: org.telegram.ui.NotificationsCustomSettingsActivity.3.1
+                                @Override // org.telegram.ui.ProfileNotificationsActivity.ProfileNotificationsActivityDelegate
+                                public void didCreateNewException(NotificationsSettingsActivity.NotificationException notificationException8) {
+                                }
+
+                                @Override // org.telegram.ui.ProfileNotificationsActivity.ProfileNotificationsActivityDelegate
+                                public void didRemoveException(long j4) {
+                                    setDefault();
+                                }
+                            });
+                            NotificationsCustomSettingsActivity.this.presentFragment(profileNotificationsActivity);
+                        }
+                    }
+
+                    public void toggleMute() {
+                        NotificationsCustomSettingsActivity.this.getNotificationsController().muteDialog(j3, NotificationsCustomSettingsActivity.this.topicId, !NotificationsCustomSettingsActivity.this.getMessagesController().isDialogMuted(j3, NotificationsCustomSettingsActivity.this.topicId));
+                        NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = NotificationsCustomSettingsActivity.this;
+                        BulletinFactory.createMuteBulletin(notificationsCustomSettingsActivity, notificationsCustomSettingsActivity.getMessagesController().isDialogMuted(j3, NotificationsCustomSettingsActivity.this.topicId), (Theme.ResourcesProvider) null).show();
+                        update();
+                    }
+
+                    public void toggleSound() {
+                        String sharedPrefKey = NotificationsController.getSharedPrefKey(j3, NotificationsCustomSettingsActivity.this.topicId);
+                        SharedPreferences notificationsSettings4 = MessagesController.getNotificationsSettings(((BaseFragment) NotificationsCustomSettingsActivity.this).currentAccount);
+                        boolean z9 = notificationsSettings4.getBoolean("sound_enabled_" + sharedPrefKey, true);
+                        boolean z10 = !z9;
+                        notificationsSettings4.edit().putBoolean("sound_enabled_" + sharedPrefKey, z10).apply();
+                        if (BulletinFactory.canShowBulletin(NotificationsCustomSettingsActivity.this)) {
+                            NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = NotificationsCustomSettingsActivity.this;
+                            BulletinFactory.createSoundEnabledBulletin(notificationsCustomSettingsActivity, z9 ? 1 : 0, notificationsCustomSettingsActivity.getResourceProvider()).show();
+                        }
+                    }
+                }, getResourceProvider());
+                chatNotificationsPopupWrapper.update(j3, this.topicId, (HashSet) null);
+                chatNotificationsPopupWrapper.showAsOptions(this, view, f, f2, false);
+                return;
+            }
+            arrayList = this.searchAdapter.searchResult;
+            notificationException = (NotificationsSettingsActivity.NotificationException) object2;
+        } else {
+            notificationException = itemInner.exception;
+            if (notificationException.auto) {
+                return;
+            } else {
+                arrayList = this.exceptions;
+            }
+        }
+        z3 = false;
+        notificationException2 = notificationException;
+        final ArrayList arrayList22 = arrayList;
+        if (notificationException2 != null) {
+        }
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$createView$16(SharedPreferences sharedPreferences, String str, boolean[] zArr, AlertDialog alertDialog, int i) {
+        SharedPreferences.Editor edit = sharedPreferences.edit();
+        edit.putBoolean(str, zArr[0]);
+        edit.apply();
+        updateRows(true);
+        getNotificationsController().updateServerNotificationsSettings(this.currentType);
+    }
 }

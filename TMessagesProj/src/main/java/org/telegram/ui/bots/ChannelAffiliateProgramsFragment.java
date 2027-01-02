@@ -1314,4 +1314,44 @@ public static void C(org.telegram.ui.ActionBar.BottomSheet p0, org.telegram.tgne
 public static void W(long[] p0, int p1, org.telegram.ui.Components.BackupImageView p2, org.telegram.ui.Components.BackupImageView p3, android.widget.TextView p4) {
         org.telegram.ui.bots.ChannelAffiliateProgramsFragment.lambda$showConnectAffiliateAlert$15(p0, p1, p2, p3, p4);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ void lambda$showConnectAffiliateAlert$15(long[] jArr, int i, BackupImageView backupImageView, BackupImageView backupImageView2, TextView textView) {
+        if (jArr[0] >= 0) {
+            TLRPC.User user = MessagesController.getInstance(i).getUser(Long.valueOf(jArr[0]));
+            AvatarDrawable avatarDrawable = new AvatarDrawable();
+            avatarDrawable.setInfo(user);
+            backupImageView.setForUserOrChat(user, avatarDrawable);
+        } else {
+            TLRPC.Chat chat = MessagesController.getInstance(i).getChat(Long.valueOf(-jArr[0]));
+            AvatarDrawable avatarDrawable2 = new AvatarDrawable();
+            avatarDrawable2.setInfo(chat);
+            backupImageView.setForUserOrChat(chat, avatarDrawable2);
+        }
+        if (jArr[0] >= 0) {
+            TLRPC.User user2 = MessagesController.getInstance(i).getUser(Long.valueOf(jArr[0]));
+            if (backupImageView2 != null) {
+                AvatarDrawable avatarDrawable3 = new AvatarDrawable();
+                avatarDrawable3.setInfo(user2);
+                backupImageView2.setForUserOrChat(user2, avatarDrawable3);
+            }
+            if (textView != null) {
+                textView.setText(UserObject.getUserName(user2));
+                return;
+            }
+            return;
+        }
+        TLRPC.Chat chat2 = MessagesController.getInstance(i).getChat(Long.valueOf(-jArr[0]));
+        if (backupImageView2 != null) {
+            AvatarDrawable avatarDrawable4 = new AvatarDrawable();
+            avatarDrawable4.setInfo(chat2);
+            backupImageView2.setForUserOrChat(chat2, avatarDrawable4);
+        }
+        if (textView != null) {
+            textView.setText(chat2 == null ? "" : chat2.title);
+        }
+    }
 }

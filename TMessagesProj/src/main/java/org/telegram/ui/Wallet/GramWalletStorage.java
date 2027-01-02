@@ -730,4 +730,66 @@ public class GramWalletStorage {
 public static void f(org.telegram.ui.Wallet.GramWalletStorage p0, long p1, java.lang.String p2, boolean p3, org.telegram.messenger.Utilities.Callback p4) {
         p0.lambda$getSecretPhrase$5(p1, p2, p3, p4);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ boolean lambda$authenticate$7(long j) {
+        return j == epoch();
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$getSecretPhrase$5(long j, String str, boolean z, Utilities.Callback callback) {
+        Exception exc;
+        GramWallet.SecretPhrase secretPhrase;
+        Wallet load;
+        GramWallet.SecretPhrase secretPhrase2 = null;
+        try {
+            this.lastError = null;
+            Object obj = LOCK;
+            synchronized (obj) {
+                checkEpoch(j);
+                load = load();
+            }
+            if (load.records.containsKey(str)) {
+                secretPhrase = decryptAuthenticated(load, str, j);
+                try {
+                    synchronized (obj) {
+                        checkEpoch(j);
+                        if (z) {
+                            try {
+                                load.lastUsage = now();
+                                if (this.file.exists()) {
+                                    persist(load, new LinkedHashMap());
+                                } else {
+                                    if (!legacyPrefs().edit().putInt("lastUsageDate", load.lastUsage).commit()) {
+                                        throw new IOException("usage write");
+                                    }
+                                    notifyChanged();
+                                }
+                            } catch (Exception e) {
+                                failed(e);
+                            }
+                        }
+                    }
+                    secretPhrase2 = secretPhrase;
+                } catch (Exception e2) {
+                    exc = e2;
+                    failed(exc);
+                    if (secretPhrase != null) {
+                        secretPhrase.close();
+                    }
+                    AndroidUtilities.runOnUIThread(new g40(this, secretPhrase2, callback, j, (byte) 7));
+                }
+            }
+        } catch (Exception e3) {
+            exc = e3;
+            secretPhrase = null;
+        }
+        AndroidUtilities.runOnUIThread(new g40(this, secretPhrase2, callback, j, (byte) 7));
+    }
 }

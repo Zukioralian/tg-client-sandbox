@@ -1102,4 +1102,68 @@ public static void i(org.telegram.ui.TodoItemMenu p0, org.telegram.tgnet.TLRPC.T
 public static void d(org.telegram.ui.TodoItemMenu p0, boolean p1) {
         p0.lambda$dismiss$15(p1);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$dismiss$15(boolean z) {
+        AndroidUtilities.runOnUIThread(new vg6(this, (byte) 1));
+        ChatMessageCell chatMessageCell = this.cell;
+        if (chatMessageCell != null) {
+            chatMessageCell.setVisibility(0);
+            if (!z) {
+                ChatMessageCell chatMessageCell2 = this.cell;
+                chatMessageCell2.syncTodoCheck(chatMessageCell2.getTodoIndex(this.taskId), this.myTaskCell);
+            }
+            ChatMessageCell chatMessageCell3 = this.cell;
+            chatMessageCell3.doNotDrawTaskId = -1;
+            chatMessageCell3.invalidate();
+        }
+        Runnable runnable = this.dismissListener;
+        if (runnable != null) {
+            AndroidUtilities.runOnUIThread(runnable);
+            this.dismissListener = null;
+        }
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$setCell$8(TLRPC.TL_messageMediaToDo tL_messageMediaToDo, int i, ChatActivity chatActivity) {
+        int i2 = 0;
+        while (i2 < tL_messageMediaToDo.todo.list.size()) {
+            if (((TLRPC.TodoItem) tL_messageMediaToDo.todo.list.get(i2)).id == i) {
+                tL_messageMediaToDo.todo.list.remove(i2);
+                i2--;
+            }
+            i2++;
+        }
+        int i3 = 0;
+        while (i3 < tL_messageMediaToDo.completions.size()) {
+            if (((TLRPC.TodoCompletion) tL_messageMediaToDo.completions.get(i3)).id == i) {
+                tL_messageMediaToDo.completions.remove(i3);
+                if (tL_messageMediaToDo.completions.isEmpty()) {
+                    ((TLRPC.MessageMedia) tL_messageMediaToDo).flags &= -2;
+                }
+                i3--;
+            }
+            i3++;
+        }
+        this.messageObject.messageOwner.media = tL_messageMediaToDo;
+        chatActivity.getSendMessagesHelper().editMessage(this.messageObject, (TLRPC.TL_photo) null, (VideoEditedInfo) null, (TLRPC.TL_document) null, (String) null, (TLRPC.PhotoSize) null, (HashMap) null, false, false, (Object) null);
+        chatActivity.updateVisibleRows();
+        dismiss(false);
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$setCell$3(ChatActivity chatActivity, TLRPC.TodoItem todoItem) {
+        MessageObject messageObject = this.messageObject;
+        chatActivity.showFieldPanelForReplyQuote(messageObject, ChatActivity.ReplyQuote.from(messageObject, todoItem.id));
+        dismiss(false);
+    }
 }

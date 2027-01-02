@@ -1403,4 +1403,31 @@ public class CropView extends FrameLayout implements CropAreaView.AreaViewListen
 public static void a(org.telegram.ui.Components.Crop.CropView p0, java.lang.Integer[][] p1, android.content.DialogInterface p2, int p3) {
         p0.lambda$showAspectRatioDialog$3(p1, p2, p3);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$showAspectRatioDialog$3(Integer[][] numArr, DialogInterface dialogInterface, int i) {
+        this.hasAspectRatioDialog = false;
+        if (i == 0) {
+            float baseRotation = this.state.getBaseRotation() % 180.0f;
+            CropState cropState = this.state;
+            float height = baseRotation != 0.0f ? cropState.getHeight() : cropState.getWidth();
+            float baseRotation2 = this.state.getBaseRotation() % 180.0f;
+            CropState cropState2 = this.state;
+            setLockedAspectRatio(height / (baseRotation2 != 0.0f ? cropState2.getWidth() : cropState2.getHeight()));
+            return;
+        }
+        if (i == 1) {
+            setLockedAspectRatio(1.0f);
+            return;
+        }
+        Integer[] numArr2 = numArr[i - 2];
+        if (this.areaView.getAspectRatio() > 1.0f) {
+            setLockedAspectRatio(numArr2[0].intValue() / numArr2[1].intValue());
+        } else {
+            setLockedAspectRatio(numArr2[1].intValue() / numArr2[0].intValue());
+        }
+    }
 }

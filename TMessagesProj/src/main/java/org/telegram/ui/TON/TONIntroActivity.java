@@ -935,4 +935,16 @@ public static void F(org.telegram.ui.TON.TONIntroActivity p0) {
     public static /* synthetic */ void lambda$createView$1(Context context) {
         new ExplainStarsSheet(context).show();
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$new$0() {
+        SiblingRecyclerPagerLayout siblingRecyclerPagerLayout = this.scrollCoordinator;
+        if (siblingRecyclerPagerLayout == null || this.transactionsRow == -1) {
+            return;
+        }
+        siblingRecyclerPagerLayout.alignCommonBoundaryToPin();
+    }
 }

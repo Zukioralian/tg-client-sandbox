@@ -2180,4 +2180,22 @@ public static void y(org.telegram.ui.CallLogActivity p0, boolean p1, boolean[] p
         exportgroupcallinvite.call = inputGroupCall;
         ConnectionsManager.getInstance(i).sendRequest(exportgroupcallinvite, new w70(strArr, frameLayout, linksTextView, bottomSheet, resourcesProvider, (byte) 0));
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$showDeleteAlert$10(boolean z, boolean[] zArr, AlertDialog alertDialog, int i) {
+        if (z) {
+            deleteAllMessages(zArr[0]);
+            this.calls.clear();
+            this.loading = false;
+            this.endReached = true;
+            this.otherItem.setVisibility(8);
+            this.listView.adapter.update(true);
+        } else {
+            getMessagesController().deleteMessages(new ArrayList(this.selectedIds), (ArrayList) null, (TLRPC.EncryptedChat) null, 0L, 0, zArr[0], 0);
+        }
+        hideActionMode(false);
+    }
 }

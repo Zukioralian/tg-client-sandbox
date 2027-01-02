@@ -797,4 +797,14 @@ public class WebBrowserSettings extends UniversalFragment implements Notificatio
 public static void h(org.telegram.ui.web.WebBrowserSettings p0, java.lang.String p1) {
         p0.lambda$onClick$8(p1);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ void lambda$onClick$8(String str) {
+        getMessagesController().removeWebBrowserException(str);
+        ((UniversalFragment) this).listView.adapter.update(true);
+    }
 }

@@ -2387,4 +2387,38 @@ public static void c(org.telegram.ui.Gifts.ProfileGiftsContainer p0, int p1, org
 public static void j(org.telegram.ui.Gifts.ProfileGiftsContainer p0, org.telegram.tgnet.tl.TL_stars.TL_starGiftCollection p1) {
         p0.lambda$new$4(p1);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$new$4(TL_stars$TL_starGiftCollection tL_stars$TL_starGiftCollection) {
+        openEnterNameAlert(tL_stars$TL_starGiftCollection.title, new k72(this, tL_stars$TL_starGiftCollection, (byte) 27));
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$addGifts$16(int i, Page page, ArrayList arrayList) {
+        this.collections.addGifts(i, arrayList, true);
+        page.update(true);
+        fillTabs(true);
+        updateTabsShown(true);
+        TL_stars$TL_starGiftCollection findById = this.collections.findById(i);
+        if (findById != null) {
+            if (arrayList.size() > 1) {
+                Bulletin createSimpleMultiBulletin = BulletinFactory.of(this.fragment).createSimpleMultiBulletin(((TL_stars.SavedStarGift) arrayList.get(0)).gift.getDocument(), AndroidUtilities.replaceTags(LocaleController.formatPluralStringComma("Gift2AddedToCollectionMany", arrayList.size(), new Object[]{findById.title})));
+                createSimpleMultiBulletin.hideAfterBottomSheet = false;
+                createSimpleMultiBulletin.show();
+                return;
+            }
+            if (arrayList.size() == 1) {
+                TL_stars.SavedStarGift savedStarGift = (TL_stars.SavedStarGift) arrayList.get(0);
+                Bulletin createSimpleMultiBulletin2 = BulletinFactory.of(this.fragment).createSimpleMultiBulletin(savedStarGift.gift.getDocument(), AndroidUtilities.replaceTags(LocaleController.formatString(R.string.Gift2AddedToCollection, new Object[]{StarGiftSheet.getGiftName(savedStarGift.gift), findById.title})));
+                createSimpleMultiBulletin2.hideAfterBottomSheet = false;
+                createSimpleMultiBulletin2.show();
+            }
+        }
+    }
 }

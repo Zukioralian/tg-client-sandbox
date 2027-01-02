@@ -3378,4 +3378,32 @@ public static void C(org.telegram.ui.CacheControlActivity p0, long p1) {
 public static void z(org.telegram.messenger.Utilities.Callback p0) {
         org.telegram.ui.CacheControlActivity.lambda$calculateTotalSize$1(p0);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ void lambda$calculateTotalSize$1(Utilities.Callback callback) {
+        canceled = false;
+        long directorySize = getDirectorySize(FileLoader.checkDirectory(4), 5);
+        long directorySize2 = getDirectorySize(FileLoader.checkDirectory(4), 4);
+        long directorySize3 = getDirectorySize(FileLoader.checkDirectory(0), 0) + getDirectorySize(FileLoader.checkDirectory(100), 0);
+        long directorySize4 = getDirectorySize(FileLoader.checkDirectory(2), 0) + getDirectorySize(FileLoader.checkDirectory(101), 0);
+        long directorySize5 = getDirectorySize(FileLoader.checkDirectory(3), 1) + getDirectorySize(FileLoader.checkDirectory(5), 1);
+        long directorySize6 = getDirectorySize(FileLoader.checkDirectory(3), 2) + getDirectorySize(FileLoader.checkDirectory(5), 2);
+        long directorySize7 = getDirectorySize(new File(FileLoader.checkDirectory(4), "acache"), 0) + getDirectorySize(FileLoader.checkDirectory(4), 3);
+        long directorySize8 = getDirectorySize(FileLoader.checkDirectory(1), 0);
+        long directorySize9 = getDirectorySize(FileLoader.checkDirectory(6), 0);
+        long directorySize10 = getDirectorySize(AndroidUtilities.getLogsDir(), 1);
+        if (!BuildVars.DEBUG_VERSION && directorySize10 < 268435456) {
+            directorySize10 = 0;
+        }
+        long j = directorySize + directorySize2 + directorySize4 + directorySize8 + directorySize3 + directorySize5 + directorySize6 + directorySize7 + directorySize9 + directorySize10;
+        lastTotalSizeCalculated = Long.valueOf(j);
+        lastTotalSizeCalculatedTime = System.currentTimeMillis();
+        if (canceled) {
+            return;
+        }
+        AndroidUtilities.runOnUIThread(new q9(callback, j, (byte) 1));
+    }
 }

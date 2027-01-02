@@ -457,4 +457,18 @@ public static void a() {
 public static void b(boolean p0) {
         org.telegram.messenger.LiteMode.lambda$onPowerSaverApplied$1(p0);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ void lambda$onPowerSaverApplied$1(boolean z) {
+        Iterator<Utilities.Callback<Boolean>> it = onPowerSaverAppliedListeners.iterator();
+        while (it.hasNext()) {
+            Utilities.Callback<Boolean> next = it.next();
+            if (next != null) {
+                next.run(Boolean.valueOf(z));
+            }
+        }
+    }
 }

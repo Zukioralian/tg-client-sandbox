@@ -1002,4 +1002,50 @@ public class PremiumFeatureBottomSheet extends BottomSheet implements Notificati
 public static void k0(org.telegram.ui.Components.Premium.PremiumFeatureBottomSheet p0, org.telegram.ui.ActionBar.BaseFragment p1, boolean p2, org.telegram.ui.PremiumPreviewFragment.PremiumFeatureData p3, android.view.View p4) {
         p0.lambda$new$1(p1, p2, p3, p4);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$new$1(BaseFragment baseFragment, boolean z, PremiumPreviewFragment.PremiumFeatureData premiumFeatureData, View view) {
+        if (baseFragment instanceof ChatActivity) {
+            ChatActivity chatActivity = (ChatActivity) baseFragment;
+            chatActivity.closeMenu();
+            ChatAttachAlert chatAttachAlert = chatActivity.chatAttachAlert;
+            if (chatAttachAlert != null) {
+                chatAttachAlert.dismiss(true);
+            }
+        }
+        BaseFragment lastFragment = LaunchActivity.getLastFragment();
+        int i = 0;
+        while (i < 2) {
+            BaseFragment baseFragment2 = i == 0 ? baseFragment : lastFragment;
+            if (baseFragment2 != null && baseFragment2.getLastStoryViewer() != null) {
+                baseFragment2.getLastStoryViewer().dismissVisibleDialogs();
+            }
+            if (baseFragment2 != null && baseFragment2.getVisibleDialog() != null) {
+                baseFragment2.getVisibleDialog().dismiss();
+            }
+            i++;
+        }
+        if (z || this.forceAbout) {
+            PremiumPreviewFragment premiumPreviewFragment = new PremiumPreviewFragment(PremiumPreviewFragment.featureTypeToServerString(premiumFeatureData.type));
+            if (baseFragment instanceof ThemePreviewActivity) {
+                BaseFragment.BottomSheetParams bottomSheetParams = new BaseFragment.BottomSheetParams();
+                bottomSheetParams.transitionFromLeft = true;
+                bottomSheetParams.allowNestedScroll = false;
+                baseFragment.showAsSheet(premiumPreviewFragment, bottomSheetParams);
+            } else if (baseFragment != null) {
+                baseFragment.presentFragment(premiumPreviewFragment);
+            } else {
+                BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
+                if (safeLastFragment != null) {
+                    safeLastFragment.presentFragment(premiumPreviewFragment);
+                }
+            }
+        } else {
+            PremiumPreviewFragment.buyPremium(baseFragment, this.selectedTier, PremiumPreviewFragment.featureTypeToServerString(premiumFeatureData.type));
+        }
+        dismiss();
+    }
 }

@@ -53253,4 +53253,16 @@ public static void f1(org.telegram.ui.ChatActivity p0, org.telegram.tgnet.TLRPC.
     public /* synthetic */ void lambda$didPressTonAddress$468(String str) {
         presentFragment((BaseFragment) new WalletSendEnterAmount(str));
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$openAttachBotLayout$248(TLRPC.User user, AtomicBoolean atomicBoolean, TLRPC.TL_attachMenuBot tL_attachMenuBot, AlertDialog alertDialog, int i) {
+        TLRPC.TL_messages_toggleBotInAttachMenu tL_messages_toggleBotInAttachMenu = new TLRPC.TL_messages_toggleBotInAttachMenu();
+        tL_messages_toggleBotInAttachMenu.bot = MessagesController.getInstance(this.currentAccount).getInputUser(user.id);
+        tL_messages_toggleBotInAttachMenu.enabled = true;
+        tL_messages_toggleBotInAttachMenu.write_allowed = atomicBoolean.get();
+        ConnectionsManager.getInstance(this.currentAccount).sendRequest(tL_messages_toggleBotInAttachMenu, new hi0(this, tL_attachMenuBot, user, (byte) 0), 66);
+    }
 }

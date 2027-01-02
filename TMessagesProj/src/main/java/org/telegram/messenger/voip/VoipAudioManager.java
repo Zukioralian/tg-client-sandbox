@@ -160,4 +160,12 @@ public class VoipAudioManager {
 public static void b(org.telegram.messenger.voip.VoipAudioManager p0, org.telegram.messenger.Utilities.Callback2 p1) {
         p0.lambda$isBluetoothAndSpeakerOnAsync$4(p1);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$isBluetoothAndSpeakerOnAsync$4(Utilities.Callback2 callback2) {
+        AndroidUtilities.runOnUIThread(new uo1(callback2, isBluetoothOn(), getAudioManager().isSpeakerphoneOn(), (byte) 4));
+    }
 }

@@ -283,4 +283,19 @@ public class RLottieDiceDrawable extends RLottieDrawable {
 public static void l(org.telegram.ui.Components.RLottieDiceDrawable p0, int p1) {
         p0.lambda$setDiceNumber$1(p1);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$setDiceNumber$1(int i) {
+        this.secondLoadingInBackground = false;
+        if (this.destroyAfterLoading) {
+            recycle(true);
+            return;
+        }
+        this.secondFramesCount = i;
+        scheduleNextGetFrame();
+        invalidateInternal();
+    }
 }

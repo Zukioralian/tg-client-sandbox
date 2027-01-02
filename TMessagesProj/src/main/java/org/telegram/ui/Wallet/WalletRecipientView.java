@@ -421,7 +421,16 @@ public class WalletRecipientView extends FrameLayout {
         private float clamp(float value) {
             return Math.max(0, Math.min(1, value));
         }
-    }
+
+
+
+
+        /* JADX INFO: Access modifiers changed from: private */
+        public /* synthetic */ void lambda$startReveal$0(ValueAnimator valueAnimator) {
+            this.elapsed = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+            invalidate();
+        }
+}
 
 
 
@@ -492,5 +501,15 @@ public class WalletRecipientView extends FrameLayout {
 
 public static void a(org.telegram.ui.Wallet.WalletRecipientView p0, org.telegram.ui.ActionBar.AlertDialog[] p1, java.lang.Runnable p2, android.view.View p3) {
         p0.lambda$new$1(p1, p2, p3);
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$new$1(AlertDialog[] alertDialogArr, Runnable runnable, View view) {
+        alertDialogArr[0].dismiss();
+        AndroidUtilities.addToClipboard(this.address);
+        runnable.run();
     }
 }

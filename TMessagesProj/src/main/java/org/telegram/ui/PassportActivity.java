@@ -8834,4 +8834,13 @@ public static void B(org.telegram.ui.PassportActivity p0, org.telegram.tgnet.TLR
         }
         FileLoader.getInstance(this.currentAccount).cancelFileUpload(secureDocument.path, false);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$addField$63(TLRPC.TL_secureRequiredType tL_secureRequiredType, boolean z, AlertDialog alertDialog, int i) {
+        needShowProgress();
+        deleteValueInternal(tL_secureRequiredType, null, null, true, new qs4(this, (byte) 4), new d(this, (byte) 18), z);
+    }
 }

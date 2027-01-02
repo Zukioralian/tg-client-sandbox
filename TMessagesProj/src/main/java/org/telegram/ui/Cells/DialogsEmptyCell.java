@@ -356,4 +356,16 @@ public static boolean e(android.view.View p0, android.view.MotionEvent p1) {
 public static void c(org.telegram.ui.Cells.DialogsEmptyCell p0, android.view.View p1) {
         p0.lambda$new$1(p1);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$new$1(View view) {
+        if (this.imageView.isPlaying()) {
+            return;
+        }
+        this.imageView.setProgress(0.0f);
+        this.imageView.playAnimation();
+    }
 }

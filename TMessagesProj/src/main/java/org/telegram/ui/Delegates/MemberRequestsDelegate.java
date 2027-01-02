@@ -1257,4 +1257,21 @@ public static void h(org.telegram.ui.Delegates.MemberRequestsDelegate p0, boolea
     public /* synthetic */ void lambda$loadMembers$4(boolean z, Runnable runnable, String str, boolean z2, TLObject tLObject, TLRPC$TL_error tLRPC$TL_error) {
         AndroidUtilities.runOnUIThread(new ic3(this, z, runnable, str, tLRPC$TL_error, tLObject, z2));
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$loadMembers$3(boolean z, Runnable runnable, String str, TLRPC$TL_error tLRPC$TL_error, TLObject tLObject, boolean z2) {
+        this.isLoading = false;
+        this.isDataLoaded = true;
+        if (z) {
+            AndroidUtilities.cancelRunOnUIThread(runnable);
+        }
+        setViewVisible(this.loadingView, false, false);
+        if (TextUtils.equals(str, this.query) && tLRPC$TL_error == null) {
+            this.isDataLoaded = true;
+            onImportersLoaded((TLRPC.TL_messages_chatInviteImporters) tLObject, str, z2, false);
+        }
+    }
 }

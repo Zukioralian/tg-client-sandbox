@@ -250,7 +250,62 @@ public class GramWallet implements GramWalletStreaming.IGramWalletStreamingSubsc
                 owned.close();
             }
         }
-    }
+
+
+
+
+        /* JADX INFO: Access modifiers changed from: private */
+        public static /* synthetic */ void lambda$disableBackup$0() {
+            BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
+            if (safeLastFragment == null) {
+                return;
+            }
+            BulletinFactory.of(safeLastFragment).createSimpleBulletin(R.raw.contact_check, LocaleController.getString(R.string.WalletBackupDisabled), LocaleController.getString(R.string.WalletBackupDisabledInfo)).setDuration(5000).show();
+        }
+
+
+
+
+        /* JADX INFO: Access modifiers changed from: private */
+        public /* synthetic */ void lambda$disableBackup$1(TL_wallet.WalletState walletState, TLRPC$TL_error tLRPC$TL_error) {
+            GramWallet gramWallet = GramWallet.this;
+            if (walletState != null) {
+                gramWallet.updateState(walletState);
+                GramWallet.this.onWalletChanged();
+                AndroidUtilities.runOnUIThread(new e((byte) 0), 1000L);
+            } else {
+                StringBuilder sb = new StringBuilder("disable backup: failed to disable backup on server: ");
+                Object obj = tLRPC$TL_error;
+                if (tLRPC$TL_error == null) {
+                    obj = "NULL_ERROR";
+                }
+                sb.append(obj);
+                gramWallet.err(sb.toString());
+            }
+        }
+
+
+
+
+        /* JADX INFO: Access modifiers changed from: private */
+        public /* synthetic */ void lambda$disableBackup$2(WalletEngine2.ImportedWalletProof importedWalletProof, String str) {
+            if (importedWalletProof == null) {
+                GramWallet gramWallet = GramWallet.this;
+                if (str == null) {
+                    str = "NULL_ERROR";
+                }
+                gramWallet.err("disable backup: failed to prove challenge: ".concat(str));
+                return;
+            }
+            TL_wallet.disableBackup disablebackup = new TL_wallet.disableBackup();
+            disablebackup.new_public_key = this.publicKey;
+            TL_wallet.walletOwnershipProof walletownershipproof = new TL_wallet.walletOwnershipProof();
+            disablebackup.proof = walletownershipproof;
+            walletownershipproof.signature = importedWalletProof.signature;
+            walletownershipproof.timestamp = importedWalletProof.timestamp;
+            GramWallet.this.getConnectionsManager().sendRequestTyped(disablebackup, new p7((byte) 0), new d(this, (byte) 1));
+        }
+}
 
     @Nullable
     private GramWalletStreaming streaming;
@@ -3952,7 +4007,7 @@ public class GramWallet implements GramWalletStreaming.IGramWalletStreamingSubsc
         private void notifyUpdate() {
             NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.walletTransactionsUpdate, this, GramWallet.this);
         }
-    
+
 
 public static int c(org.telegram.tgnet.tl.TL_wallet.walletTransaction p0, org.telegram.tgnet.tl.TL_wallet.walletTransaction p1) {
         return org.telegram.ui.Wallet.GramWallet.TransactionsList.lambda$updatedTransactions$2(p0, p1);
@@ -4885,5 +4940,35 @@ public static void Y(org.telegram.ui.Wallet.GramWallet p0, org.telegram.messenge
 
 public static void h(org.telegram.ui.Wallet.GramWallet p0, org.telegram.ui.ActionBar.AlertDialog p1, org.telegram.ui.Wallet.GramWallet.SecretPhrase p2, org.telegram.messenger.Utilities.Callback2 p3, java.lang.String p4, org.telegram.ui.Wallet.GramWallet.SecretPhrase p5) {
         p0.lambda$completeFetchingSecretPhrase$61(p1, p2, p3, p4, p5);
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$completeFetchingSecretPhrase$61(AlertDialog alertDialog, SecretPhrase secretPhrase, Utilities.Callback2 callback2, String str, SecretPhrase secretPhrase2) {
+        GramWalletStorage gramWalletStorage;
+        alertDialog.dismiss();
+        if (secretPhrase != null && !secretPhrase.isEmpty()) {
+            TL_wallet.WalletState walletState = this.state;
+            if ((walletState instanceof TL_wallet.TL_walletState) && (gramWalletStorage = this.storage) != null && !gramWalletStorage.containsSecretPhrase(((TL_wallet.TL_walletState) walletState).public_key)) {
+                this.storage.init(UserConfig.getInstance(this.currentAccount).getClientUserId(), ((TL_wallet.TL_walletState) this.state).public_key, secretPhrase, null);
+            }
+        }
+        callback2.run(secretPhrase2, str);
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$makeSureSecretPhraseBackedUpLocally$68(Utilities.Callback callback, boolean z, boolean z2) {
+        TL_wallet.TL_walletState tL_walletState = (TL_wallet.TL_walletState) this.state;
+        GramWalletStorage gramWalletStorage = this.storage;
+        if (gramWalletStorage != null && TextUtils.equals(gramWalletStorage.getAddress(), tL_walletState.address) && this.storage.containsSecretPhrase(tL_walletState.public_key)) {
+            callback.run((Object) null);
+        } else {
+            getSecretPhrase(z, z2, new org.telegram.ui.Opexgram.w(this, callback, tL_walletState, (byte) 10));
+        }
     }
 }

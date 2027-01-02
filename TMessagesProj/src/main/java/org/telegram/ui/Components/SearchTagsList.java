@@ -981,4 +981,18 @@ public class SearchTagsList extends FrameLayout implements NotificationCenter.No
 public static void b(org.telegram.ui.Components.EditTextBoldCursor p0, int p1, org.telegram.tgnet.TLRPC.Reaction p2, org.telegram.ui.ActionBar.AlertDialog p3, int p4) {
         org.telegram.ui.Components.SearchTagsList.lambda$openRenameTagAlert$5(p0, p1, p2, p3, p4);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ void lambda$openRenameTagAlert$5(EditTextBoldCursor editTextBoldCursor, int i, TLRPC.Reaction reaction, AlertDialog alertDialog, int i2) {
+        String obj = editTextBoldCursor.getText().toString();
+        if (obj.length() > 12) {
+            AndroidUtilities.shakeView(editTextBoldCursor);
+        } else {
+            MessagesController.getInstance(i).renameSavedReactionTag(ReactionsLayoutInBubble.VisibleReaction.fromTL(reaction), obj);
+            alertDialog.dismiss();
+        }
+    }
 }

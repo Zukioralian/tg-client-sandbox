@@ -2768,4 +2768,119 @@ public static void s(org.telegram.ui.ActionBar.BaseFragment p0, boolean p1) {
 public static void h(org.telegram.ui.PremiumPreviewFragment p0, android.view.View p1, int p2) {
         p0.lambda$createView$5(p1, p2);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$createView$5(View view, int i) {
+        if (getUserConfig().isClientActivated()) {
+            if (i == this.showAdsRow) {
+                TLRPC.UserFull userFull = getMessagesController().getUserFull(getUserConfig().getClientUserId());
+                if (userFull != null) {
+                    TextCell textCell = (TextCell) view;
+                    textCell.setChecked(!textCell.isChecked());
+                    userFull.sponsored_enabled = textCell.isChecked();
+                    TL_account.toggleSponsoredMessages togglesponsoredmessages = new TL_account.toggleSponsoredMessages();
+                    togglesponsoredmessages.enabled = userFull.sponsored_enabled;
+                    getConnectionsManager().sendRequest(togglesponsoredmessages, new gn3(this, (byte) 13));
+                    getMessagesStorage().updateUserInfo(userFull, false);
+                    return;
+                }
+                return;
+            }
+            if (view instanceof PremiumFeatureCell) {
+                PremiumFeatureCell premiumFeatureCell = (PremiumFeatureCell) view;
+                SubscriptionTier subscriptionTier = null;
+                if (this.type != 1 || !getUserConfig().isPremium()) {
+                    sentShowFeaturePreview(this.currentAccount, premiumFeatureCell.data.type);
+                    int i2 = this.selectedTierIndex;
+                    if (i2 >= 0 && i2 < this.subscriptionTiers.size()) {
+                        subscriptionTier = this.subscriptionTiers.get(this.selectedTierIndex);
+                    }
+                    showDialog(new PremiumFeatureBottomSheet(this, getContext(), this.currentAccount, this.type == 1, premiumFeatureCell.data.type, false, subscriptionTier));
+                    return;
+                }
+                int i3 = premiumFeatureCell.data.type;
+                if (i3 == 29) {
+                    presentFragment(new org.telegram.ui.Business.LocationActivity());
+                    return;
+                }
+                if (i3 == 32) {
+                    presentFragment(new GreetMessagesActivity());
+                    return;
+                }
+                if (i3 == 33) {
+                    presentFragment(new AwayMessagesActivity());
+                    return;
+                }
+                if (i3 == 30) {
+                    presentFragment(new OpeningHoursActivity());
+                    return;
+                }
+                if (i3 == 34) {
+                    presentFragment(new ChatbotsActivity());
+                    return;
+                }
+                if (i3 == 31) {
+                    presentFragment(new QuickRepliesActivity());
+                    return;
+                }
+                if (i3 == 14) {
+                    Bundle bundle = new Bundle();
+                    bundle.putLong("dialog_id", UserConfig.getInstance(this.currentAccount).getClientUserId());
+                    bundle.putInt("type", 1);
+                    presentFragment(new MediaActivity(bundle, (SharedMediaLayout.SharedMediaPreloader) null));
+                    return;
+                }
+                if (i3 == 12) {
+                    showSelectStatusDialog(premiumFeatureCell, UserObject.getEmojiStatusDocumentId(getUserConfig().getCurrentUser()), new ij(this, premiumFeatureCell, (byte) 25));
+                    return;
+                }
+                if (i3 == 35) {
+                    presentFragment(new FiltersSetupActivity().highlightTags());
+                } else if (i3 == 36) {
+                    presentFragment((BaseFragment) new BusinessIntroActivity());
+                } else if (i3 == 37) {
+                    presentFragment((BaseFragment) new BusinessLinksActivity());
+                }
+            }
+        }
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ void lambda$buyPremium$9(BaseFragment baseFragment, boolean z) {
+        if (baseFragment instanceof PremiumPreviewFragment) {
+            PremiumPreviewFragment premiumPreviewFragment = (PremiumPreviewFragment) baseFragment;
+            if (z) {
+                premiumPreviewFragment.setForcePremium();
+            }
+            premiumPreviewFragment.getMediaDataController().loadPremiumPromo(false);
+            premiumPreviewFragment.listView.smoothScrollToPosition(0);
+        } else {
+            PremiumPreviewFragment premiumPreviewFragment2 = new PremiumPreviewFragment(null);
+            if (z) {
+                premiumPreviewFragment2.setForcePremium();
+            }
+            if (baseFragment != null) {
+                baseFragment.presentFragment(premiumPreviewFragment2);
+            } else {
+                BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
+                if (safeLastFragment != null) {
+                    safeLastFragment.presentFragment(premiumPreviewFragment2);
+                }
+            }
+        }
+        if (baseFragment == null || !(baseFragment.getParentActivity() instanceof LaunchActivity)) {
+            return;
+        }
+        try {
+            baseFragment.getFragmentView().performHapticFeedback(3, 2);
+        } catch (Exception unused) {
+        }
+        ((LaunchActivity) baseFragment.getParentActivity()).getFireworksOverlay().start();
+    }
 }

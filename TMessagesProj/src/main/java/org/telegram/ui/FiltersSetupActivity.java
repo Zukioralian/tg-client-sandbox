@@ -1500,4 +1500,17 @@ public static void i(org.telegram.ui.FiltersSetupActivity p0, android.content.Co
 public static void h(org.telegram.ui.FiltersSetupActivity p0, org.telegram.tgnet.TLRPC.TL_messages_toggleDialogFilterTags p1) {
         p0.lambda$createView$3(p1);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$createView$3(TLRPC.TL_messages_toggleDialogFilterTags tL_messages_toggleDialogFilterTags) {
+        if (!tL_messages_toggleDialogFilterTags.enabled || this.loadedColors) {
+            return;
+        }
+        this.loadingFiltersForColors = true;
+        this.loadedColors = true;
+        saveFiltersOrder(new ww1(this, (byte) 3));
+    }
 }

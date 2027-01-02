@@ -292,4 +292,42 @@ public static void g(int p0, org.telegram.ui.ActionBar.INavigationLayout p1) {
 public static void b(org.telegram.ui.ChatActivity p0, org.telegram.tgnet.TLRPC.FileLocation[] p1, org.telegram.tgnet.TLRPC.FileLocation[] p2, long p3, org.telegram.tgnet.TLRPC.InputFile p4, org.telegram.tgnet.TLRPC.InputFile p5, double p6, java.lang.String p7, org.telegram.tgnet.TLRPC.PhotoSize p8, org.telegram.tgnet.TLRPC.PhotoSize p9, boolean p10, org.telegram.tgnet.TLRPC.VideoSize p11) {
         org.telegram.messenger.utils.PhotoUtilities.lambda$showAvatartConstructorForUpdateUserPhoto$8(p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ void lambda$showAvatartConstructorForUpdateUserPhoto$8(ChatActivity chatActivity, TLRPC.FileLocation[] fileLocationArr, TLRPC.FileLocation[] fileLocationArr2, long j, TLRPC.InputFile inputFile, TLRPC.InputFile inputFile2, double d, String str, TLRPC.PhotoSize photoSize, TLRPC.PhotoSize photoSize2, boolean z, TLRPC.VideoSize videoSize) {
+        if (inputFile == null && inputFile2 == null && videoSize == null) {
+            fileLocationArr[0] = photoSize2.location;
+            fileLocationArr2[0] = photoSize.location;
+            return;
+        }
+        TLRPC.TL_photos_uploadProfilePhoto tL_photos_uploadProfilePhoto = new TLRPC.TL_photos_uploadProfilePhoto();
+        if (inputFile != null) {
+            tL_photos_uploadProfilePhoto.file = inputFile;
+            tL_photos_uploadProfilePhoto.flags |= 1;
+        }
+        if (inputFile2 != null) {
+            tL_photos_uploadProfilePhoto.video = inputFile2;
+            int i = tL_photos_uploadProfilePhoto.flags;
+            tL_photos_uploadProfilePhoto.video_start_ts = d;
+            tL_photos_uploadProfilePhoto.flags = i | 6;
+        }
+        if (videoSize != null) {
+            tL_photos_uploadProfilePhoto.video_emoji_markup = videoSize;
+            tL_photos_uploadProfilePhoto.flags |= 16;
+        }
+        chatActivity.getConnectionsManager().sendRequest(tL_photos_uploadProfilePhoto, new dz0(chatActivity, fileLocationArr, str, fileLocationArr2, j));
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ void lambda$setImageAsAvatar$0(int i, INavigationLayout iNavigationLayout) {
+        Bundle bundle = new Bundle();
+        bundle.putLong("user_id", UserConfig.getInstance(i).clientUserId);
+        iNavigationLayout.getLastFragment().presentFragment(new ProfileActivity(bundle));
+    }
 }

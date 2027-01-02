@@ -580,4 +580,20 @@ public static void c(org.telegram.ui.Wallet.WalletWordCell p0, android.view.View
 public static void d(org.telegram.ui.Wallet.WalletWordCell p0, int p1, android.view.View p2) {
         p0.lambda$updateTooltip$4(p1, p2);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$updateTooltip$4(int i, View view) {
+        TextView textView = this.tooltipItems[i];
+        if (textView == null || TextUtils.isEmpty(textView.getText())) {
+            return;
+        }
+        String charSequence = this.tooltipItems[i].getText().toString();
+        this.editText.setText(charSequence);
+        this.editText.setSelection(charSequence.length());
+        hideTooltip();
+        goNext();
+    }
 }

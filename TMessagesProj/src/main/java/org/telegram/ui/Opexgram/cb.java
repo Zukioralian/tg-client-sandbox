@@ -8,6 +8,8 @@ import com.google.android.gms.tasks.OnFailureListener;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
+import com.android.billingclient.api.BillingResult;
+import com.android.billingclient.api.ProductDetails;
 import org.telegram.messenger.BillingController;
 import org.telegram.messenger.MediaDataController;
 import org.telegram.messenger.NotificationCenter;
@@ -66,8 +68,12 @@ public final /* synthetic */ class cb implements NumberPicker.OnValueChangeListe
     }
 
     @Override // org.telegram.messenger.BillingController.ProductDetailsResponseListenerLegacy
-    public final void onProductDetailsResponse(kw kwVar, List list) {
-        ((LoginActivity.LoginPayView) this.c).lambda$setParams$29((String) this.d, (String) this.e, (String) this.f, this.b, kwVar, list);
+    public final void onProductDetailsResponse(BillingResult billingResult, List<ProductDetails> productDetails) {
+        kw kwVar = new kw();
+        kwVar.a = billingResult.getResponseCode();
+        kwVar.b = billingResult.getOnPurchasesUpdatedSubResponseCode();
+        kwVar.c = billingResult.getDebugMessage();
+        ((LoginActivity.LoginPayView) this.c).lambda$setParams$29((String) this.d, (String) this.e, (String) this.f, this.b, kwVar, productDetails);
     }
 
     @Override // org.telegram.ui.Components.NumberPicker.OnValueChangeListener

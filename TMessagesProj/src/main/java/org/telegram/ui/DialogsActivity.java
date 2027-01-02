@@ -15976,4 +15976,15 @@ public static void y1(org.telegram.ui.DialogsActivity p0, boolean p1) {
     public int md3SurfaceColor() {
         return md3CardList() ? n73.b(getResourceProvider()) : getThemedColor(Theme.key_windowBackgroundWhite);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public boolean md3CardList() {
+        int i;
+        RectF rectF = n73.a;
+        int[] iArr = g73.a;
+        return (!SharedConfig.md3ChatList || (i = this.initialDialogsType) == 2 || i == 15) ? false : true;
+    }
 }

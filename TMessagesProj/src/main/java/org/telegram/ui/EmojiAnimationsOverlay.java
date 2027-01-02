@@ -1194,4 +1194,18 @@ public static void a(org.telegram.ui.EmojiAnimationsOverlay p0, org.telegram.tgn
 public static void b(org.telegram.ui.EmojiAnimationsOverlay p0, org.telegram.messenger.MessageObject p1) {
         p0.lambda$showStickerSetBulletin$3(p1);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$showStickerSetBulletin$3(MessageObject messageObject) {
+        Activity parentActivity = this.chatActivity.getParentActivity();
+        ChatActivity chatActivity = this.chatActivity;
+        TLRPC.InputStickerSet inputStickerSet = messageObject.getInputStickerSet();
+        ChatActivity chatActivity2 = this.chatActivity;
+        StickersAlert stickersAlert = new StickersAlert(parentActivity, chatActivity, inputStickerSet, (TLRPC.TL_messages_stickerSet) null, chatActivity2.chatActivityEnterView, chatActivity2.getResourceProvider(), false);
+        stickersAlert.setCalcMandatoryInsets(this.chatActivity.isKeyboardVisible());
+        this.chatActivity.showDialog(stickersAlert);
+    }
 }

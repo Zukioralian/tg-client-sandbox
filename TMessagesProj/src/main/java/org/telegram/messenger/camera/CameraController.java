@@ -1373,4 +1373,58 @@ public static void p(org.telegram.messenger.camera.CameraController p0, boolean 
 public static void c(org.telegram.messenger.camera.CameraController p0, java.lang.Object p1, boolean p2, boolean p3) {
         p0.lambda$stopVideoRecording$17(p1, p2, p3);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$stopVideoRecording$17(Object obj, boolean z, boolean z2) {
+        try {
+            MediaRecorder mediaRecorder = this.recorder;
+            if (mediaRecorder != null) {
+                this.recorder = null;
+                try {
+                    mediaRecorder.stop();
+                } catch (Exception e) {
+                    FileLog.e(e);
+                }
+                try {
+                    mediaRecorder.release();
+                } catch (Exception e2) {
+                    FileLog.e(e2);
+                }
+            }
+            if (obj instanceof CameraSession) {
+                CameraSession cameraSession = (CameraSession) obj;
+                Camera camera = cameraSession.cameraInfo.camera;
+                if (camera != null) {
+                    try {
+                        camera.reconnect();
+                        camera.startPreview();
+                    } catch (Exception e3) {
+                        FileLog.e(e3);
+                    }
+                    try {
+                        cameraSession.stopVideoRecording();
+                    } catch (Exception e4) {
+                        FileLog.e(e4);
+                    }
+                }
+                try {
+                    Camera.Parameters parameters = camera.getParameters();
+                    parameters.setFlashMode("off");
+                    camera.setParameters(parameters);
+                } catch (Exception e5) {
+                    FileLog.e(e5);
+                }
+                this.threadPool.execute(new v20(camera, cameraSession, (byte) 13));
+            }
+            if (z || this.onVideoTakeCallback == null) {
+                this.onVideoTakeCallback = null;
+            } else {
+                lambda$recordVideo$11(z2);
+            }
+        } catch (Exception unused) {
+        }
+    }
 }

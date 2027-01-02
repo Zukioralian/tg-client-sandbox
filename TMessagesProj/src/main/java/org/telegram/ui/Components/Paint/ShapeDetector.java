@@ -567,4 +567,63 @@ public class ShapeDetector {
 public static void b(org.telegram.ui.Components.Paint.ShapeDetector p0, java.util.ArrayList p1, android.content.DialogInterface p2, int p3) {
         p0.lambda$showSaveLearnDialog$3(p1, p2, p3);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$showSaveLearnDialog$3(ArrayList arrayList, DialogInterface dialogInterface, int i) {
+        String sb;
+        int i2 = 0;
+        if (i != 0) {
+            Template template = new Template(i2);
+            template.shapeType = i - 1;
+            template.points = arrayList;
+            this.templates.add(template);
+            String string = this.preferences.getString("moretemplates", null);
+            if (string == null) {
+                sb = String.valueOf(template.shapeType);
+            } else {
+                StringBuilder l = yz4.l(string, "|");
+                l.append(template.shapeType);
+                sb = l.toString();
+            }
+            while (i2 < arrayList.size()) {
+                StringBuilder l2 = yz4.l(sb, ",");
+                l2.append(Math.round(((Point) arrayList.get(i2)).x));
+                l2.append(",");
+                l2.append(Math.round(((Point) arrayList.get(i2)).y));
+                sb = l2.toString();
+                i2++;
+            }
+            this.preferences.edit().putString("moretemplates", sb).apply();
+            return;
+        }
+        StringBuilder sb2 = new StringBuilder("[");
+        for (int i3 = 0; i3 < this.templates.size(); i3++) {
+            Template template2 = this.templates.get(i3);
+            if (i3 > 0) {
+                sb2.append(",\n");
+            }
+            sb2.append("\t{\n\t\t\"shape\": ");
+            sb2.append(template2.shapeType);
+            sb2.append(",\n\t\t\"points\": [");
+            for (int i4 = 0; i4 < template2.points.size(); i4++) {
+                if (i4 > 0) {
+                    sb2.append(",");
+                }
+                Point point = template2.points.get(i4);
+                sb2.append("[");
+                sb2.append(Math.round(point.x));
+                sb2.append(",");
+                sb2.append(Math.round(point.y));
+                sb2.append("]");
+            }
+            sb2.append("],\n\t\t\"freq\": ");
+            sb2.append(Math.round(((template2.score / this.templatesUsageScore) * 100.0f) * 100.0f) / 100.0f);
+            sb2.append("\n\t}");
+        }
+        sb2.append("\n]");
+        Log.i("shapedetector", sb2.toString());
+    }
 }

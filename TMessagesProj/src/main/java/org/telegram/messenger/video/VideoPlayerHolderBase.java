@@ -663,4 +663,26 @@ public class VideoPlayerHolderBase {
 public static void b(org.telegram.messenger.video.VideoPlayerHolderBase p0, org.telegram.tgnet.TLRPC.Document p1, java.lang.Runnable p2) {
         p0.lambda$release$3(p1, p2);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$release$3(TLRPC.Document document, Runnable runnable) {
+        VideoPlayer videoPlayer = this.videoPlayer;
+        if (videoPlayer != null) {
+            videoPlayer.setSurface((Surface) null);
+            this.videoPlayer.setTextureView((TextureView) null);
+            this.videoPlayer.setSurfaceView((SurfaceView) null);
+            this.videoPlayer.releasePlayer(false);
+        }
+        if (document != null) {
+            FileLoader.getInstance(this.currentAccount).cancelLoadFile(document);
+        }
+        if (runnable != null) {
+            AndroidUtilities.runOnUIThread(runnable);
+        }
+        this.videoPlayer = null;
+        this.dispatchQueue.cancelRunnable(this.progressRunnable);
+    }
 }

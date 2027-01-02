@@ -863,4 +863,12 @@ public static void k(org.telegram.messenger.voip.ConferenceCall p0, org.telegram
 public static java.lang.String l(org.telegram.messenger.voip.ConferenceCall.CallParticipant p0) {
         return org.telegram.messenger.voip.ConferenceCall.lambda$poll$9(p0);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ String lambda$poll$9(CallParticipant callParticipant) {
+        return "[" + callParticipant.user_id + "]: " + DialogObject.getName(callParticipant.user_id);
+    }
 }

@@ -6532,4 +6532,12 @@ public static androidx.recyclerview.widget.RecyclerView P0(android.view.View p0)
 public static void I0(int p0, android.content.Context p1, org.telegram.ui.ActionBar.Theme.ResourcesProvider p2, org.telegram.tgnet.tl.TL_stars.SavedStarGift p3) {
         org.telegram.ui.Stars.StarsIntroActivity.lambda$showTransactionSheet$38(p0, p1, p2, p3);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ void lambda$showTransactionSheet$38(int i, Context context, Theme.ResourcesProvider resourcesProvider, TL_stars.SavedStarGift savedStarGift) {
+        new StarGiftSheet(context, i, UserConfig.getInstance(i).getClientUserId(), resourcesProvider).set(savedStarGift, (StarsController.IGiftsList) null).show();
+    }
 }

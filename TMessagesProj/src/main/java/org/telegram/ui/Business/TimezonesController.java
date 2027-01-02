@@ -191,4 +191,21 @@ public class TimezonesController {
 public static void b(org.telegram.ui.Business.TimezonesController p0, org.telegram.tgnet.TLObject p1, android.content.SharedPreferences p2) {
         p0.lambda$load$0(p1, p2);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$load$0(TLObject tLObject, SharedPreferences sharedPreferences) {
+        if (tLObject instanceof TLRPC.TL_help_timezonesList) {
+            this.timezones.clear();
+            this.timezones.addAll(((TLRPC.help_timezonesList) ((TLRPC.TL_help_timezonesList) tLObject)).timezones);
+            SerializedData serializedData = new SerializedData(tLObject.getObjectSize());
+            tLObject.serializeToStream(serializedData);
+            sharedPreferences.edit().putString("timezones", Utilities.bytesToHex(serializedData.toByteArray())).apply();
+            NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.timezonesUpdated, new Object[0]);
+        }
+        this.loaded = true;
+        this.loading = false;
+    }
 }

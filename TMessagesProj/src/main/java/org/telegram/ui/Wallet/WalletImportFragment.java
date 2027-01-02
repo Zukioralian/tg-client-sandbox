@@ -442,4 +442,25 @@ public class WalletImportFragment extends BaseFragment {
 public static void l(org.telegram.ui.Wallet.WalletImportFragment p0, android.view.View p1, int p2, int p3, int p4, int p5, int p6, int p7, int p8, int p9) {
         p0.lambda$createView$0(p1, p2, p3, p4, p5, p6, p7, p8, p9);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$createView$0(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+        if (i4 - i2 < i8 - i6) {
+            ArrayList<WalletWordCell> arrayList = this.cells;
+            int size = arrayList.size();
+            int i9 = 0;
+            while (i9 < size) {
+                WalletWordCell walletWordCell = arrayList.get(i9);
+                i9++;
+                WalletWordCell walletWordCell2 = walletWordCell;
+                if (walletWordCell2.hasFocus()) {
+                    walletWordCell2.requestRectangleOnScreen(new Rect(0, 0, walletWordCell2.getWidth(), walletWordCell2.getHeight()), true);
+                    return;
+                }
+            }
+        }
+    }
 }

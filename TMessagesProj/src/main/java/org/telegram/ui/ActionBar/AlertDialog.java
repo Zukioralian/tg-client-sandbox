@@ -2620,4 +2620,12 @@ public static void o(org.telegram.ui.ActionBar.AlertDialog p0, android.view.View
     public static void p(AlertDialog alertDialog) {
         alertDialog.lambda$startExitAnimation$15();
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ int lambda$prepareBlurSnapshot$8(Theme.ResourcesProvider resourcesProvider, boolean z) {
+        return getBlurTint();
+    }
 }

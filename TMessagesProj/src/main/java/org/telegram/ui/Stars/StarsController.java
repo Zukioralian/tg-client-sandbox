@@ -5402,4 +5402,22 @@ public static void d(org.telegram.ui.Stars.StarsController p0, boolean p1, java.
         zArr[0] = true;
         buyPremiumGift(j, obj, tL_textWithEntities, callback2);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$beforeSendingMessage$151(boolean z, HashSet hashSet) {
+        if (z) {
+            SendMessagesHelper.getInstance(this.currentAccount).cancelSendingMessage(new ArrayList(hashSet));
+        }
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ void lambda$buy$36(Utilities.Callback2 callback2, TLRPC$TL_inputStorePaymentStarsTopup tLRPC$TL_inputStorePaymentStarsTopup, TL_stars$TL_starsTopupOption tL_stars$TL_starsTopupOption, Activity activity, kw kwVar, List list) {
+        AndroidUtilities.runOnUIThread(new v65(list, callback2, tLRPC$TL_inputStorePaymentStarsTopup, tL_stars$TL_starsTopupOption, activity, (byte) 11));
+    }
 }

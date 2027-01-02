@@ -874,4 +874,23 @@ public static void p(org.telegram.tgnet.TLRPC.Chat p0, org.telegram.tgnet.TLRPC.
 public static void r(android.content.Context p0, java.io.File p1, org.telegram.ui.ActionBar.AlertDialog p2, int p3) {
         org.telegram.ui.Components.voip.VoIPHelper.lambda$showRateAlert$15(p0, p1, p2, p3);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ void lambda$showRateAlert$15(Context context, File file, AlertDialog alertDialog, int i) {
+        Intent intent = new Intent(context, (Class<?>) LaunchActivity.class);
+        intent.setAction("android.intent.action.SEND");
+        intent.putExtra("android.intent.extra.STREAM", Uri.fromFile(file));
+        context.startActivity(intent);
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ void lambda$showGroupCallAlert$22(TLRPC.Chat chat, TLRPC.InputPeer inputPeer, BaseFragment baseFragment, AccountInstance accountInstance, boolean z) {
+        startCall(chat, inputPeer, null, true, baseFragment.getParentActivity(), baseFragment, accountInstance);
+    }
 }

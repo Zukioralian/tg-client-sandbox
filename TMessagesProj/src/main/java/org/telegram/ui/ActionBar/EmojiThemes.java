@@ -909,4 +909,49 @@ public class EmojiThemes {
 public static void f(org.telegram.messenger.Utilities.Callback p0, int p1, long p2, org.telegram.messenger.ImageReceiver p3, boolean p4, boolean p5, boolean p6) {
         org.telegram.ui.ActionBar.EmojiThemes.lambda$loadWallpaperImage$2(p0, p1, p2, p3, p4, p5, p6);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    /* JADX WARN: Removed duplicated region for block: B:10:0x001e  */
+    /* JADX WARN: Removed duplicated region for block: B:15:0x0032  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static /* synthetic */ void lambda$loadWallpaperImage$2(Utilities.Callback callback, int i, long j, ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
+        List list;
+        Bitmap bitmap;
+        ImageReceiver.BitmapHolder bitmapSafe = imageReceiver.getBitmapSafe();
+        ImageReceiver.BitmapHolder drawableSafe = imageReceiver.getDrawableSafe();
+        if (!z || bitmapSafe == null) {
+            return;
+        }
+        if (drawableSafe != null) {
+            WallpaperGiftBitmapDrawable wallpaperGiftBitmapDrawable = drawableSafe.drawable;
+            if (wallpaperGiftBitmapDrawable instanceof WallpaperGiftBitmapDrawable) {
+                list = wallpaperGiftBitmapDrawable.patternPositions;
+                bitmap = bitmapSafe.bitmap;
+                if (bitmap == null) {
+                    Drawable drawable = bitmapSafe.drawable;
+                    if (drawable instanceof BitmapDrawable) {
+                        bitmap = ((BitmapDrawable) drawable).getBitmap();
+                    }
+                }
+                WallpaperBitmapHolder wallpaperBitmapHolder = new WallpaperBitmapHolder(bitmap, 0, list);
+                if (callback != null) {
+                    callback.run(wallpaperBitmapHolder);
+                }
+                ChatThemeController.getInstance(i).saveWallpaperBitmap(wallpaperBitmapHolder, j);
+            }
+        }
+        list = null;
+        bitmap = bitmapSafe.bitmap;
+        if (bitmap == null) {
+        }
+        WallpaperBitmapHolder wallpaperBitmapHolder2 = new WallpaperBitmapHolder(bitmap, 0, list);
+        if (callback != null) {
+        }
+        ChatThemeController.getInstance(i).saveWallpaperBitmap(wallpaperBitmapHolder2, j);
+    }
 }

@@ -494,4 +494,16 @@ public static void j0(org.telegram.ui.Components.UniversalRecyclerView p0, org.t
 public static boolean i0(org.telegram.ui.Components.UniversalRecyclerView p0, org.telegram.messenger.Utilities.Callback5Return p1, android.view.View p2, int p3, float p4, float p5) {
         return p0.lambda$new$1(p1, p2, p3, p4, p5);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ boolean lambda$new$1(Utilities.Callback5Return callback5Return, View view, int i, float f, float f2) {
+        UItem item = this.adapter.getItem(i);
+        if (item == null) {
+            return false;
+        }
+        return ((Boolean) callback5Return.run(item, view, Integer.valueOf(i), Float.valueOf(f), Float.valueOf(f2))).booleanValue();
+    }
 }

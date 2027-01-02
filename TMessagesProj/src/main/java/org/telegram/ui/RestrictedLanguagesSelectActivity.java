@@ -663,4 +663,72 @@ public class RestrictedLanguagesSelectActivity extends BaseFragment implements N
 public static void g(org.telegram.ui.RestrictedLanguagesSelectActivity p0, android.view.View p1, int p2) {
         p0.lambda$createView$1(p1, p2);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$createView$1(View view, int i) {
+        TranslateController$Language translateController$Language;
+        ArrayList<TranslateController$Language> arrayList;
+        if (getParentActivity() == null || this.parentLayout == null || !(view instanceof TextCheckbox2Cell)) {
+            return;
+        }
+        int i2 = 0;
+        boolean z = this.listView.getAdapter() == this.searchListViewAdapter;
+        if (!z || (arrayList = this.searchResult) == null) {
+            int i3 = this.separatorRow;
+            if (i3 >= 0 && i > i3) {
+                i--;
+            }
+            translateController$Language = (i < 0 || i >= this.allLanguages.size()) ? null : this.allLanguages.get(i);
+        } else {
+            translateController$Language = arrayList.get(i);
+        }
+        if (translateController$Language == null || translateController$Language.code == null) {
+            return;
+        }
+        LocaleController.LocaleInfo currentLocaleInfo = LocaleController.getInstance().getCurrentLocaleInfo();
+        String str = translateController$Language.code;
+        boolean contains = this.selectedLanguages.contains(str);
+        HashSet<String> hashSet = this.selectedLanguages;
+        if (contains) {
+            Collection.-EL.removeIf(hashSet, new or2(str, (byte) 2));
+        } else {
+            hashSet.add(str);
+        }
+        if (this.customLanguages != null) {
+            Utilities.Callback<HashSet<String>> callback = this.onCustomChanged;
+            if (callback != null) {
+                callback.run(new HashSet(this.selectedLanguages));
+            }
+        } else if (this.selectedLanguages.size() == 1 && this.selectedLanguages.contains(currentLocaleInfo.pluralLangCode)) {
+            updateRestrictedLanguages(null, null);
+        } else {
+            updateRestrictedLanguages(this.selectedLanguages, Boolean.TRUE);
+        }
+        if (z) {
+            int i4 = 0;
+            while (i2 < this.searchResult.size()) {
+                if (TextUtils.equals(str, this.searchResult.get(i2).code)) {
+                    rebind(i4);
+                }
+                i2++;
+                i4++;
+            }
+        } else {
+            int i5 = 0;
+            while (i2 < this.allLanguages.size()) {
+                if (i5 == this.separatorRow) {
+                    i5++;
+                }
+                if (TextUtils.equals(str, this.allLanguages.get(i2).code)) {
+                    rebind(i5);
+                }
+                i2++;
+                i5++;
+            }
+        }
+        MessagesController.getInstance(this.currentAccount).getTranslateController().checkRestrictedLanguagesUpdate();
+    }
 }

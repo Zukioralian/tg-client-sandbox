@@ -931,4 +931,129 @@ public static void b(org.telegram.ui.Stories.recorder.StoryCaptions p0, org.tele
 public static void f(org.telegram.ui.Stories.recorder.StoryCaptions p0, long p1, long p2, org.telegram.ui.Stories.recorder.StoryCaptions.Source p3) {
         p0.lambda$new$1(p1, p2, p3);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$new$1(long j, long j2, Source source) {
+        StoryCaptions storyCaptions;
+        String str;
+        long j3;
+        long j4;
+        StoryCaptions storyCaptions2;
+        String str2;
+        int i = 1;
+        DictationAsr.Route route = null;
+        try {
+            int i2 = 0;
+            long[] jArr = {j};
+            long[] jArr2 = DETECT_MS;
+            int length = jArr2.length;
+            DictationAsr.Route route2 = null;
+            int i3 = 0;
+            while (true) {
+                if (i3 >= length) {
+                    storyCaptions = this;
+                    break;
+                }
+                try {
+                    long j5 = jArr2[i3];
+                    int i4 = (j2 <= j || j2 > (j + j5) + 500) ? i2 : i;
+                    long elapsedRealtime = SystemClock.elapsedRealtime();
+                    if (i4 != 0) {
+                        j3 = j2;
+                        storyCaptions2 = this;
+                        j4 = j;
+                    } else {
+                        j3 = j + j5;
+                        j4 = j;
+                        storyCaptions2 = this;
+                    }
+                    try {
+                        float[] decode = storyCaptions2.decode(source, j4, j3, jArr);
+                        storyCaptions = storyCaptions2;
+                        float f = 0.0f;
+                        int i5 = i2;
+                        while (decode != null) {
+                            try {
+                                if (i5 >= decode.length) {
+                                    break;
+                                }
+                                f = Math.max(f, Math.abs(decode[i5]));
+                                i5 += 7;
+                            } catch (Throwable th) {
+                                th = th;
+                                route = route2;
+                                FileLog.e("Dictation: captions: can't hear the video", th);
+                                AndroidUtilities.runOnUIThread(new c16(storyCaptions, route, (byte) 26));
+                            }
+                        }
+                        StringBuilder sb = new StringBuilder();
+                        sb.append("Dictation: captions: ");
+                        if (decode == null) {
+                            str2 = "no audio";
+                        } else {
+                            str2 = (decode.length / 16) + " ms of audio (peak " + Math.round(f * 100.0f) + "%)";
+                        }
+                        sb.append(str2);
+                        sb.append(" from ");
+                        sb.append(j4);
+                        sb.append(" ms, decoded in ");
+                        sb.append(SystemClock.elapsedRealtime() - elapsedRealtime);
+                        sb.append(" ms");
+                        FileLog.d(sb.toString());
+                        if (decode == null || storyCaptions.destroyed || (route2 = DictationAsr.detectRoute(decode)) != null || i4 != 0 || decode.length / 16 < j5 - 2000) {
+                            break;
+                        }
+                        i3++;
+                        i = 1;
+                        i2 = 0;
+                    } catch (Throwable th2) {
+                        th = th2;
+                        storyCaptions = storyCaptions2;
+                    }
+                } catch (Throwable th3) {
+                    th = th3;
+                    storyCaptions = this;
+                }
+            }
+            route = route2;
+        } catch (Throwable th4) {
+            th = th4;
+            storyCaptions = this;
+        }
+        try {
+            StringBuilder sb2 = new StringBuilder();
+            sb2.append("Dictation: captions: ");
+            if (route != null) {
+                str = "can be made, " + route;
+            } else {
+                str = "can't be made (no speech in a language with a model)";
+            }
+            sb2.append(str);
+            FileLog.d(sb2.toString());
+        } catch (Throwable th5) {
+            th = th5;
+            FileLog.e("Dictation: captions: can't hear the video", th);
+            AndroidUtilities.runOnUIThread(new c16(storyCaptions, route, (byte) 26));
+        }
+        AndroidUtilities.runOnUIThread(new c16(storyCaptions, route, (byte) 26));
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$transcribe$4(DictationAsr.Model model, long[] jArr) {
+        if (this.listener == null || this.progressListener == null) {
+            return;
+        }
+        if (DictationAsr.isDownloading(model)) {
+            DictationAsr.missingProgress(jArr);
+            this.listener.onDownload(true, jArr[0], jArr[1]);
+        } else if (DictationAsr.isDownloaded(model)) {
+            stopProgress();
+        }
+    }
 }

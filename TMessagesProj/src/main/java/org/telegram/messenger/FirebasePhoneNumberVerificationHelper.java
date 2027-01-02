@@ -379,4 +379,29 @@ public static void e(org.telegram.messenger.Utilities.Callback p0, java.util.Lis
 public static void c(org.telegram.messenger.Utilities.Callback p0, java.lang.Exception p1) {
         org.telegram.messenger.FirebasePhoneNumberVerificationHelper.lambda$getVerificationSupportInfo$1(p0, p1);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ void lambda$getVerificationSupportInfo$1(Utilities.Callback callback, Exception exc) {
+        FileLog.e(exc);
+        callback.run(Collections.EMPTY_LIST);
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static void lambda$getVerificationSupportInfo$0(Utilities.Callback callback, List list) {
+        ArrayList arrayList = new ArrayList();
+        Iterator it = list.iterator();
+        while (it.hasNext()) {
+            eu6 eu6Var = (eu6) it.next();
+            if (eu6Var.c == 1) {
+                arrayList.add(eu6Var);
+            }
+        }
+        callback.run(arrayList);
+    }
 }

@@ -2387,4 +2387,14 @@ public static void lambda$openAddCommentAlert$17(org.telegram.ui.ActionBar.Alert
 public static void F(org.telegram.ui.Wallet.WalletSendEnterAmount p0, org.telegram.ui.Opexgram.im1 p1, boolean p2, float p3, float p4) {
         p0.lambda$startIntroAnimation$12(p1, p2, p3, p4);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$startIntroAnimation$12(im1 im1Var, boolean z, float f, float f2) {
+        this.introAnimator = null;
+        this.introProgress = 1.0f;
+        updateIntroGeometry();
+    }
 }

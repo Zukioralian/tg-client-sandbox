@@ -1685,4 +1685,14 @@ public static void e(org.telegram.ui.UsersSelectActivity p0, android.view.View p
         keys.add(Theme.key_actionBarDefault);
         keys.add(Theme.key_windowBackgroundWhite);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$createView$0(View view) {
+        this.editText.clearFocus();
+        this.editText.requestFocus();
+        AndroidUtilities.showKeyboard(this.editText);
+    }
 }

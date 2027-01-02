@@ -1092,4 +1092,9 @@ public static void E(org.telegram.tgnet.tl.TL_stars.TL_starGiftUnique p0, java.l
 public static void o(android.content.Context p0, int p1, org.telegram.ui.ActionBar.Theme.ResourcesProvider p2, org.telegram.ui.ActionBar.AlertDialog p3, int p4) {
         org.telegram.ui.Gifts.OnchainGiftSale.lambda$showNotEnough$34(p0, p1, p2, p3, p4);
     }
+
+
+public static void lambda$showNotEnough$34(android.content.Context p0, int p1, org.telegram.ui.ActionBar.Theme.ResourcesProvider p2, org.telegram.ui.ActionBar.AlertDialog p3, int p4) {
+        org.telegram.ui.Wallet.WalletActivity.openWalletQRAlert(p0, p1, p2);
+    }
 }

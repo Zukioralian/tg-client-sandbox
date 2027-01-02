@@ -7302,4 +7302,20 @@ public static void a(org.telegram.ui.QrShare.QrShareView p0, int p1, java.lang.S
 public static void j(org.telegram.ui.QrShare.QrShareView p0, org.telegram.ui.QrShare.QrCodeLayer.Code p1) {
         p0.lambda$swapCode$8(p1);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$swapCode$8(QrCodeLayer.Code code) {
+        if (this.qr.inIntro()) {
+            this.qr.replaceSilently(code);
+            invalidate();
+        } else {
+            long currentAnimationTimeMillis = AnimationUtils.currentAnimationTimeMillis();
+            this.qrBounceFrom = bounce(this.qrBounceStart, 0.03f, 0.005f);
+            this.qrBounceStart = currentAnimationTimeMillis;
+            this.qr.swapTo(code);
+        }
+    }
 }

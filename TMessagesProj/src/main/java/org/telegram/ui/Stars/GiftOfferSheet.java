@@ -915,4 +915,12 @@ public static void n0(org.telegram.ui.ActionBar.BaseFragment p0, org.telegram.tg
 public static void u0(org.telegram.ui.Stars.GiftOfferSheet p0, android.view.View p1) {
         p0.lambda$new$1(p1);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$new$1(View view) {
+        showDurations(this.durationValue);
+    }
 }

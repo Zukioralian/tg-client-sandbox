@@ -3305,4 +3305,25 @@ public static void r(java.lang.Boolean p0, java.util.HashSet p1) {
 public static void q(org.telegram.ui.VoIPFragment p0, boolean[] p1, org.telegram.ui.ActionBar.AlertDialog p2, int p3) {
         p0.lambda$updateViewState$29(p1, p2, p3);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$updateViewState$29(boolean[] zArr, AlertDialog alertDialog, int i) {
+        zArr[0] = true;
+        this.currentState = 17;
+        Intent intent = new Intent(this.activity, (Class<?>) VoIPService.class);
+        intent.putExtra("user_id", this.callingUser.id);
+        intent.putExtra("is_outgoing", true);
+        intent.putExtra("start_incall_activity", false);
+        intent.putExtra("video_call", false);
+        intent.putExtra("can_video_call", false);
+        intent.putExtra("account", this.currentAccount);
+        try {
+            this.activity.startService(intent);
+        } catch (Throwable th) {
+            FileLog.e(th);
+        }
+    }
 }

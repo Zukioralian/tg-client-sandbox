@@ -1756,4 +1756,42 @@ public class WalletEngine2 implements AutoCloseable {
         }
         callback2.run(wallettransaction, str);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$rotateKey$55(RotationCallbacks rotationCallbacks, byte[] bArr, String str) {
+        try {
+            try {
+                resolveBeforeNewSend();
+                rotationCallbacks.state(SendPhase.VALIDATING.nativeValue, null, null);
+                nativeRotateKey(this.ptr, bArr, str, rotationCallbacks);
+            } catch (RuntimeException e) {
+                rotationCallbacks.failed(errorMessage(e));
+            }
+        } finally {
+            Arrays.fill(bArr, (byte) 0);
+        }
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$prepareRotateKey$37(Utilities.Callback4 callback4, PreparedRotation preparedRotation, String str) {
+        try {
+            if (this.closed) {
+                callback4.run((Object) null, (Object) null, (Object) null, "NO_WALLET_ENGINE");
+            } else if (preparedRotation == null) {
+                callback4.run((Object) null, (Object) null, (Object) null, str);
+            } else {
+                callback4.run(preparedRotation.transfer, preparedRotation.newSecretPhrase, preparedRotation.newPublicKey, (Object) null);
+            }
+        } finally {
+            if (preparedRotation != null) {
+                preparedRotation.newSecretPhrase.close();
+            }
+        }
+    }
 }

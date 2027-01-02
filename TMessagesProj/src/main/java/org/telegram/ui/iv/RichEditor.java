@@ -2748,4 +2748,31 @@ public static void Y(org.telegram.ui.iv.RichEditor p0, long p1) {
 public static void p(org.telegram.ui.iv.RichEditor p0, org.telegram.ui.iv.BlockRow p1, org.telegram.ui.Components.ChatAttachAlert p2, org.telegram.tgnet.TLRPC.MessageMedia p3, int p4, boolean p5, int p6, long p7) {
         p0.lambda$openLocationPicker$48(p1, p2, p3, p4, p5, p6, p7);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$openLocationPicker$48(BlockRow blockRow, ChatAttachAlert chatAttachAlert, TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
+        if (messageMedia == null || messageMedia.geo == null) {
+            return;
+        }
+        RichEditorHistory richEditorHistory = this.listView.history;
+        if (richEditorHistory != null) {
+            richEditorHistory.flush();
+        }
+        TL_iv$pageBlockMap tL_iv$pageBlockMap = (TL_iv$pageBlockMap) blockRow.block;
+        tL_iv$pageBlockMap.geo = messageMedia.geo;
+        tL_iv$pageBlockMap.zoom = 15;
+        if (tL_iv$pageBlockMap.w <= 0 || tL_iv$pageBlockMap.h <= 0) {
+            tL_iv$pageBlockMap.w = 600;
+            tL_iv$pageBlockMap.h = 400;
+        }
+        RichEditorHistory richEditorHistory2 = this.listView.history;
+        if (richEditorHistory2 != null) {
+            richEditorHistory2.record();
+        }
+        chatAttachAlert.dismiss(true);
+        this.listView.post(new cf5(this, blockRow, (byte) 0));
+    }
 }

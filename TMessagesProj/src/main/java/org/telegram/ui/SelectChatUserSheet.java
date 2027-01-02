@@ -1041,4 +1041,16 @@ public static void A0(org.telegram.ui.SelectChatUserSheet p0, org.telegram.tgnet
 public static void r0(org.telegram.ui.SelectChatUserSheet p0, org.telegram.tgnet.TLRPC.User p1, org.telegram.ui.TwoStepVerificationActivity p2, org.telegram.tgnet.TLRPC.InputCheckPasswordSRP p3) {
         p0.lambda$initTransfer$4(p1, p2, p3);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ void lambda$initTransfer$3(TLRPC.User user, TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP, TwoStepVerificationActivity twoStepVerificationActivity, long j) {
+        if (j != 0) {
+            this.chat = MessagesController.getInstance(((BottomSheet) this).currentAccount).getChat(Long.valueOf(j));
+            lambda$initTransfer$4(user, inputCheckPasswordSRP, twoStepVerificationActivity);
+        }
+    }
 }

@@ -1259,4 +1259,50 @@ public static void o(org.telegram.ui.QrShare.QrShareActivity p0, org.telegram.ui
 public static void h(org.telegram.ui.QrShare.QrShareActivity p0, android.graphics.Bitmap p1) {
         p0.lambda$saveToGallery$3(p1);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$saveToGallery$3(Bitmap bitmap) {
+        File file = new File(AndroidUtilities.getCacheDir(), "qr_code_" + System.currentTimeMillis() + ".png");
+        boolean z = false;
+        try {
+            FileOutputStream fileOutputStream = new FileOutputStream(file);
+            try {
+                z = bitmap.compress(Bitmap.CompressFormat.PNG, 100, fileOutputStream);
+                fileOutputStream.close();
+            } finally {
+            }
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+        bitmap.recycle();
+        if (z) {
+            AndroidUtilities.runOnUIThread(new y15(this, file, (byte) 22));
+        }
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$openScanner$5(QrScanOverlay qrScanOverlay) {
+        if (QrScanOverlay.checkGalleryPermission(getParentActivity())) {
+            qrScanOverlay.close();
+            QrScanOverlay.pickFromGallery(this, new m7((byte) 27), new j65(this, (byte) 0));
+        }
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$saveToGallery$2(File file) {
+        Activity parentActivity = getParentActivity();
+        if (parentActivity == null) {
+            return;
+        }
+        MediaController.saveFile(file.getAbsolutePath(), parentActivity, 0, file.getName(), "image/png", new j65(this, (byte) 1), false);
+    }
 }

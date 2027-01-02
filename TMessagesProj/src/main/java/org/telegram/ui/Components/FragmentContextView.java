@@ -3002,4 +3002,28 @@ public static void d(org.telegram.messenger.LocationController.SharingLocationIn
 public static void b(org.telegram.ui.Components.FragmentContextView p0, float[] p1, android.view.View p2) {
         p0.lambda$createPlaybackSpeedButton$11(p1, p2);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$createPlaybackSpeedButton$11(float[] fArr, View view) {
+        float playbackSpeed = MediaController.getInstance().getPlaybackSpeed(this.isMusic);
+        int i = 0;
+        while (true) {
+            if (i >= fArr.length) {
+                i = -1;
+                break;
+            } else if (playbackSpeed - 0.1f <= fArr[i]) {
+                break;
+            } else {
+                i++;
+            }
+        }
+        int i2 = i + 1;
+        float f = fArr[i2 < fArr.length ? i2 : 0];
+        MediaController.getInstance().setPlaybackSpeed(this.isMusic, f);
+        playbackSpeedChanged(true, playbackSpeed, f);
+        checkSpeedHint();
+    }
 }

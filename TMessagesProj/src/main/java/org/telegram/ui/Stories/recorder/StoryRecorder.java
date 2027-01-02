@@ -8563,4 +8563,42 @@ public static void U(org.telegram.ui.Stories.recorder.StoryRecorder p0, android.
 public static void N(org.telegram.ui.Stories.recorder.StoryRecorder p0, org.telegram.ui.Stories.recorder.StoryEntry p1, java.io.File p2) {
         p0.lambda$prepareThumb$64(p1, p2);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$prepareThumb$64(StoryEntry storyEntry, File file) {
+        storyEntry.draftThumbFile = file;
+        MultipleStoriesSelector multipleStoriesSelector = this.storiesSelector;
+        if (multipleStoriesSelector != null) {
+            multipleStoriesSelector.update();
+        }
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$saveLastCameraBitmap$102(Bitmap bitmap, Runnable runnable) {
+        if (bitmap != null) {
+            try {
+                Bitmap createBitmap = Bitmap.createBitmap(bitmap, 0, 0, bitmap.getWidth(), bitmap.getHeight(), this.cameraView.getMatrix(), true);
+                bitmap.recycle();
+                Bitmap createScaledBitmap = Bitmap.createScaledBitmap(createBitmap, 80, (int) (createBitmap.getHeight() / (createBitmap.getWidth() / 80.0f)), true);
+                if (createScaledBitmap != null) {
+                    if (createScaledBitmap != createBitmap) {
+                        createBitmap.recycle();
+                    }
+                    Utilities.blurBitmap(createScaledBitmap, 7);
+                    FileOutputStream fileOutputStream = new FileOutputStream(new File(ApplicationLoader.getFilesDirFixed(), "cthumb.jpg"));
+                    createScaledBitmap.compress(Bitmap.CompressFormat.JPEG, 87, fileOutputStream);
+                    createScaledBitmap.recycle();
+                    fileOutputStream.close();
+                }
+            } catch (Throwable unused) {
+            }
+        }
+        AndroidUtilities.runOnUIThread(runnable);
+    }
 }

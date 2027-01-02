@@ -1035,4 +1035,70 @@ public static void P(org.telegram.ui.ActionBar.AlertDialog p0, int p1) {
 public static void i(org.telegram.ui.Wallet.WalletKeysBackupFragment p0, org.telegram.ui.Cells.CheckBoxCell p1, org.telegram.ui.Wallet.GramWallet p2, java.lang.Long p3, org.telegram.ui.ActionBar.AlertDialog p4, int p5) {
         p0.lambda$onClick$20(p1, p2, p3, p4, p5);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$onClick$20(CheckBoxCell checkBoxCell, final GramWallet gramWallet, Long l, AlertDialog alertDialog, int i) {
+        if (checkBoxCell.isEnabled()) {
+            boolean isChecked = checkBoxCell.isChecked();
+            final byte b = 0;
+            checkBoxCell.setEnabled(false);
+            final Browser.Progress makeButtonLoading = alertDialog.makeButtonLoading(i);
+            makeButtonLoading.init();
+            if (!isChecked) {
+                gramWallet.getSecretPhrase(new Utilities.Callback2(this) { // from class: d27
+                    public final /* synthetic */ WalletKeysBackupFragment b;
+
+                    {
+                        this.b = this;
+                    }
+
+                    public final void run(Object obj, Object obj2) {
+                        byte b2 = b;
+                        GramWallet gramWallet2 = gramWallet;
+                        Browser.Progress progress = makeButtonLoading;
+                        WalletKeysBackupFragment walletKeysBackupFragment = this.b;
+                        switch (b2) {
+                            case 0:
+                                walletKeysBackupFragment.lambda$onClick$13(progress, gramWallet2, (GramWallet.SecretPhrase) obj, (String) obj2);
+                                break;
+                            default:
+                                walletKeysBackupFragment.lambda$onClick$19(progress, gramWallet2, (GramWallet.PreparedDisableBackup) obj, (String) obj2);
+                                break;
+                        }
+                    }
+                });
+                return;
+            }
+            final byte b2 = 1;
+            if (gramWallet.getBalance() < l.longValue()) {
+                new AlertDialog.Builder(getContext(), getResourceProvider()).setTitle(LocaleController.getString(R.string.WalletNotEnoughGram)).setMessage(LocaleController.formatSpannable(R.string.WalletUpdateSecretPhraseInsufficientFunds, new Object[]{GramWallet.formatGramCapital(l.longValue()), gramWallet.formatCurrency(l.longValue(), true)})).setNegativeButton(LocaleController.getString(R.string.WalletNotNow), new le6((byte) 26)).setPositiveButton(LocaleController.getString(R.string.WalletTopUp), new o76(this, (byte) 24)).show();
+            } else {
+                gramWallet.prepareDisableBackup(new Utilities.Callback2(this) { // from class: d27
+                    public final /* synthetic */ WalletKeysBackupFragment b;
+
+                    {
+                        this.b = this;
+                    }
+
+                    public final void run(Object obj, Object obj2) {
+                        byte b22 = b2;
+                        GramWallet gramWallet2 = gramWallet;
+                        Browser.Progress progress = makeButtonLoading;
+                        WalletKeysBackupFragment walletKeysBackupFragment = this.b;
+                        switch (b22) {
+                            case 0:
+                                walletKeysBackupFragment.lambda$onClick$13(progress, gramWallet2, (GramWallet.SecretPhrase) obj, (String) obj2);
+                                break;
+                            default:
+                                walletKeysBackupFragment.lambda$onClick$19(progress, gramWallet2, (GramWallet.PreparedDisableBackup) obj, (String) obj2);
+                                break;
+                        }
+                    }
+                });
+            }
+        }
+    }
 }

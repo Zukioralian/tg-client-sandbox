@@ -1790,4 +1790,12 @@ public static void k(org.telegram.ui.Components.Paint.Views.StickerMakerView p0,
             utilities$Callback2.run(new ArrayList());
         }
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$segmentImage$6(int i, Utilities$Callback utilities$Callback, List list) {
+        Utilities.themeQueue.postRunnable(new a46(this, i, list, new ArrayList(), utilities$Callback, (byte) 1));
+    }
 }

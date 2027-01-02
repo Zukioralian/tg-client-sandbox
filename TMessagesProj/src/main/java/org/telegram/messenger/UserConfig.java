@@ -650,4 +650,90 @@ public class UserConfig extends BaseController {
 public static void b(org.telegram.messenger.UserConfig p0, boolean p1) {
         p0.lambda$saveConfig$0(p1);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$saveConfig$0(boolean z) {
+        if (this.configLoaded) {
+            synchronized (this.sync) {
+                try {
+                    SharedPreferences.Editor edit = getPreferences().edit();
+                    if (this.currentAccount == 0) {
+                        edit.putInt("selectedAccount", selectedAccount);
+                    }
+                    edit.putBoolean("registeredForPush", this.registeredForPush);
+                    edit.putInt("lastSendMessageId", this.lastSendMessageId);
+                    edit.putInt("contactsSavedCount", this.contactsSavedCount);
+                    edit.putInt("lastBroadcastId", this.lastBroadcastId);
+                    edit.putInt("lastContactsSyncTime", this.lastContactsSyncTime);
+                    edit.putInt("lastHintsSyncTime", this.lastHintsSyncTime);
+                    edit.putBoolean("draftsLoaded", this.draftsLoaded);
+                    edit.putBoolean("unreadDialogsLoaded", this.unreadDialogsLoaded);
+                    edit.putInt("ratingLoadTime", this.ratingLoadTime);
+                    edit.putInt("botRatingLoadTime", this.botRatingLoadTime);
+                    edit.putInt("botGuestRatingLoadTime", this.botGuestRatingLoadTime);
+                    edit.putInt("webappRatingLoadTime", this.webappRatingLoadTime);
+                    edit.putBoolean("contactsReimported", this.contactsReimported);
+                    edit.putInt("loginTime", this.loginTime);
+                    edit.putBoolean("syncContacts", this.syncContacts);
+                    edit.putBoolean("showCallsTab", this.showCallsTab);
+                    edit.putBoolean("suggestContacts", this.suggestContacts);
+                    edit.putBoolean("hasSecureData", this.hasSecureData);
+                    edit.putBoolean("notificationsSettingsLoaded4", this.notificationsSettingsLoaded);
+                    edit.putBoolean("notificationsSignUpSettingsLoaded", this.notificationsSignUpSettingsLoaded);
+                    edit.putLong("autoDownloadConfigLoadTime", this.autoDownloadConfigLoadTime);
+                    edit.putBoolean("hasValidDialogLoadIds", this.hasValidDialogLoadIds);
+                    edit.putInt("sharingMyLocationUntil", this.sharingMyLocationUntil);
+                    edit.putInt("lastMyLocationShareTime", this.lastMyLocationShareTime);
+                    edit.putBoolean("filtersLoaded", this.filtersLoaded);
+                    edit.putString("premiumGiftsStickerPack", this.premiumGiftsStickerPack);
+                    edit.putLong("lastUpdatedPremiumGiftsStickerPack", this.lastUpdatedPremiumGiftsStickerPack);
+                    edit.putString("genericAnimationsStickerPack", this.genericAnimationsStickerPack);
+                    edit.putLong("lastUpdatedGenericAnimations", this.lastUpdatedGenericAnimations);
+                    edit.putInt("6migrateOffsetId", this.migrateOffsetId);
+                    if (this.migrateOffsetId != -1) {
+                        edit.putInt("6migrateOffsetDate", this.migrateOffsetDate);
+                        edit.putLong("6migrateOffsetUserId", this.migrateOffsetUserId);
+                        edit.putLong("6migrateOffsetChatId", this.migrateOffsetChatId);
+                        edit.putLong("6migrateOffsetChannelId", this.migrateOffsetChannelId);
+                        edit.putLong("6migrateOffsetAccess", this.migrateOffsetAccess);
+                    }
+                    TLRPC.TL_help_termsOfService tL_help_termsOfService = this.unacceptedTermsOfService;
+                    if (tL_help_termsOfService != null) {
+                        try {
+                            SerializedData serializedData = new SerializedData(tL_help_termsOfService.getObjectSize());
+                            this.unacceptedTermsOfService.serializeToStream(serializedData);
+                            edit.putString("terms", Base64.encodeToString(serializedData.toByteArray(), 0));
+                            serializedData.cleanup();
+                        } catch (Exception unused) {
+                        }
+                    } else {
+                        edit.remove("terms");
+                    }
+                    SharedConfig.saveConfig();
+                    if (this.tmpPassword != null) {
+                        SerializedData serializedData2 = new SerializedData();
+                        this.tmpPassword.serializeToStream(serializedData2);
+                        edit.putString("tmpPassword", Base64.encodeToString(serializedData2.toByteArray(), 0));
+                        serializedData2.cleanup();
+                    } else {
+                        edit.remove("tmpPassword");
+                    }
+                    if (this.currentUser == null) {
+                        edit.remove("user");
+                    } else if (z) {
+                        SerializedData serializedData3 = new SerializedData();
+                        this.currentUser.serializeToStream(serializedData3);
+                        edit.putString("user", Base64.encodeToString(serializedData3.toByteArray(), 0));
+                        serializedData3.cleanup();
+                    }
+                    edit.apply();
+                } catch (Exception e) {
+                    FileLog.e(e);
+                }
+            }
+        }
+    }
 }

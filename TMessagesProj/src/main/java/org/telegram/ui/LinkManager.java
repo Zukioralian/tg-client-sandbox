@@ -2231,4 +2231,15 @@ public static void D(org.telegram.ui.LinkManager p0, org.telegram.ui.Notificatio
 public static void r(java.lang.Runnable p0, java.lang.String p1) {
         org.telegram.ui.LinkManager.lambda$handleInvoiceSlug$14(p0, p1);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ void lambda$handleInvoiceSlug$14(Runnable runnable, String str) {
+        if (runnable == null || !"paid".equals(str)) {
+            return;
+        }
+        runnable.run();
+    }
 }

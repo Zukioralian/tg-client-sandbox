@@ -888,4 +888,27 @@ public static void d(org.telegram.ui.Cells.FeedPromptCell p0, java.lang.CharSequ
 public static void a(boolean[] p0, java.lang.Runnable p1) {
         org.telegram.ui.Cells.FeedPromptCell.lambda$foldAway$1(p0, p1);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ void lambda$foldAway$1(boolean[] zArr, Runnable runnable) {
+        if (zArr[0]) {
+            return;
+        }
+        zArr[0] = true;
+        if (runnable != null) {
+            runnable.run();
+        }
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$updateInPlace$8(CharSequence charSequence) {
+        this.title.setText(charSequence);
+        this.title.animate().alpha(1.0f).setDuration(125L).withEndAction(null).start();
+    }
 }

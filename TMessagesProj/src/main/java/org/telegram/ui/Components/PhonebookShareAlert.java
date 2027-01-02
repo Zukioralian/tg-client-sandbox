@@ -1229,4 +1229,21 @@ public class PhonebookShareAlert extends BottomSheet {
 public static void o0(org.telegram.ui.Components.PhonebookShareAlert p0, org.telegram.messenger.AndroidUtilities.VcardItem p1, android.content.DialogInterface p2, int p3) {
         p0.lambda$new$1(p1, p2, p3);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$new$1(AndroidUtilities.VcardItem vcardItem, DialogInterface dialogInterface, int i) {
+        if (i == 0) {
+            try {
+                ((ClipboardManager) ApplicationLoader.applicationContext.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", vcardItem.getValue(false)));
+                if (AndroidUtilities.shouldShowClipboardToast()) {
+                    Toast.makeText(this.parentFragment.getParentActivity(), LocaleController.getString(R.string.TextCopied), 0).show();
+                }
+            } catch (Exception e) {
+                FileLog.e(e);
+            }
+        }
+    }
 }

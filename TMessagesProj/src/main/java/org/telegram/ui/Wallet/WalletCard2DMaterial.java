@@ -571,7 +571,7 @@ final class WalletCard2DMaterial {
 
     /* JADX INFO: Access modifiers changed from: private */
     public static /* synthetic */ void lambda$prewarm$1(Context context) {
-        new WalletCard2DMaterial(context.getApplicationContext(), R.drawable.wallet_card_qr, 46, new e((byte) 1));
+        new WalletCard2DMaterial(context.getApplicationContext(), org.telegram.messenger.R.drawable.wallet_card_qr, 46, new e((byte) 1));
     }
 
 

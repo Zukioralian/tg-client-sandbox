@@ -628,4 +628,26 @@ public static void q(int[] p0, float[] p1, boolean[] p2) {
 public static void y(org.telegram.ui.Stories.RtcLivePlayer p0, org.telegram.messenger.voip.NativeInstance p1, boolean p2, boolean p3) {
         p0.lambda$init$7(p1, p2, p3);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$init$7(NativeInstance nativeInstance, boolean z, boolean z2) {
+        if (((LivePlayer) this).destroyed || this.instance != nativeInstance || z || ((LivePlayer) this).isRtmpStream) {
+            return;
+        }
+        if (z2) {
+            startBroadcastListenerSession();
+        } else {
+            stopBroadcastListenerSession();
+        }
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ void lambda$init$4(int[] iArr, float[] fArr, boolean[] zArr) {
+    }
 }

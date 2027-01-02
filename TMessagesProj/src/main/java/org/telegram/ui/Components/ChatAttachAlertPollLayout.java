@@ -3754,4 +3754,13 @@ public static void D(org.telegram.ui.Components.ChatAttachAlertPollLayout p0) {
 public static void h(org.telegram.ui.Components.ChatAttachAlertPollLayout p0, org.telegram.tgnet.TLRPC.TL_messageMediaPoll p1, java.util.ArrayList p2, java.lang.Long p3, boolean p4, int p5, int p6) {
         p0.lambda$onPollDoneButtonClick$7(p1, p2, p3, p4, p5, p6);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$onPollDoneButtonClick$7(TLRPC.TL_messageMediaPoll tL_messageMediaPoll, ArrayList arrayList, Long l, boolean z, int i, int i2) {
+        this.delegate.sendPoll(tL_messageMediaPoll, this.descriptionString, this.attachedMedia, arrayList, z, i, l.longValue());
+        this.parentAlert.dismiss(true);
+    }
 }

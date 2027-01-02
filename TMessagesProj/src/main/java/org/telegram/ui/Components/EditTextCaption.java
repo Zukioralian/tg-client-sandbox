@@ -1057,4 +1057,39 @@ public class EditTextCaption extends EditTextBoldCursor implements FloatingToolb
 public static void r(org.telegram.ui.Components.EditTextCaption p0, int p1, int p2, java.lang.Runnable p3, java.lang.String p4) {
         p0.lambda$makeSelectedUrl$3(p1, p2, p3, p4);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$makeSelectedUrl$3(int i, int i2, Runnable runnable, String str) {
+        Editable text = getText();
+        CharacterStyle[] characterStyleArr = (CharacterStyle[]) text.getSpans(i, i2, CharacterStyle.class);
+        if (characterStyleArr != null && characterStyleArr.length > 0) {
+            for (CharacterStyle characterStyle : characterStyleArr) {
+                if (!(characterStyle instanceof AnimatedEmojiSpan) && !(characterStyle instanceof QuoteSpan.QuoteStyleSpan)) {
+                    int spanStart = text.getSpanStart(characterStyle);
+                    int spanEnd = text.getSpanEnd(characterStyle);
+                    text.removeSpan(characterStyle);
+                    if (spanStart < i) {
+                        text.setSpan(characterStyle, spanStart, i, 33);
+                    }
+                    if (spanEnd > i2) {
+                        text.setSpan(characterStyle, i2, spanEnd, 33);
+                    }
+                }
+            }
+        }
+        try {
+            text.setSpan(createUrlSpan(str), i, i2, 33);
+        } catch (Exception unused) {
+        }
+        EditTextCaptionDelegate editTextCaptionDelegate = this.delegate;
+        if (editTextCaptionDelegate != null) {
+            editTextCaptionDelegate.onSpansChanged();
+        }
+        if (runnable != null) {
+            runnable.run();
+        }
+    }
 }

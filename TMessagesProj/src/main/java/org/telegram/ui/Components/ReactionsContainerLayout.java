@@ -2753,4 +2753,16 @@ public class ReactionsContainerLayout extends FrameLayout implements Notificatio
 public static void d(org.telegram.ui.Components.ReactionsContainerLayout p0, boolean p1, android.view.View p2) {
         p0.lambda$updateSelected$4(p1, p2);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$updateSelected$4(boolean z, View view) {
+        int childAdapterPosition = this.recyclerListView.getChildAdapterPosition(view);
+        if (childAdapterPosition < 0 || childAdapterPosition >= this.items.size() || !(view instanceof ReactionHolderView)) {
+            return;
+        }
+        ((ReactionHolderView) view).updateSelected(this.items.get(childAdapterPosition).reaction, z);
+    }
 }

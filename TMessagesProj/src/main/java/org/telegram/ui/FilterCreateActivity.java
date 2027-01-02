@@ -3140,4 +3140,53 @@ public static void p(org.telegram.ui.FilterCreateActivity p0, org.telegram.tgnet
 public static void u(org.telegram.ui.FilterCreateActivity p0, java.lang.Runnable p1) {
         p0.lambda$save$25(p1);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$save$25(Runnable runnable) {
+        this.hasUserChanged = false;
+        this.creatingNew = false;
+        this.filter.flags = this.newFilterFlags;
+        checkDoneButton(true);
+        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.dialogFiltersUpdated, new Object[0]);
+        if (runnable != null) {
+            runnable.run();
+        }
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$loadInvites$0(TLObject tLObject) {
+        this.loadingInvites = false;
+        if (tLObject instanceof TL_chatlists.TL_chatlists_exportedInvites) {
+            TL_chatlists.TL_chatlists_exportedInvites tL_chatlists_exportedInvites = (TL_chatlists.TL_chatlists_exportedInvites) tLObject;
+            getMessagesController().putChats(tL_chatlists_exportedInvites.chats, false);
+            getMessagesController().putUsers(tL_chatlists_exportedInvites.users, false);
+            this.invites.clear();
+            this.invites.addAll(tL_chatlists_exportedInvites.invites);
+            updateRows();
+        }
+        this.requestingInvitesReqId = 0;
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$deleteFolder$16(AlertDialog alertDialog) {
+        if (alertDialog != null) {
+            try {
+                alertDialog.dismiss();
+            } catch (Exception e) {
+                FileLog.e(e);
+            }
+        }
+        getMessagesController().removeFilter(this.filter);
+        getMessagesStorage().deleteDialogFilter(this.filter);
+        finishFragment();
+    }
 }
