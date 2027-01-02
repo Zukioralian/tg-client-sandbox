@@ -133,10 +133,8 @@ public final /* synthetic */ class pz6 implements Runnable {
                 return;
             case 22:
                 throw new UnsupportedOperationException();
-                return;
             case 23:
                 throw new UnsupportedOperationException();
-                return;
             case 24:
                 ((WebProxyTransport) this.b).lambda$onWebMessage$3((String) this.c);
                 return;

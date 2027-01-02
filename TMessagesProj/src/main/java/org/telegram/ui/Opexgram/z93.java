@@ -37,7 +37,7 @@ public final class z93 extends Binder implements oh2 {
     }
 
     @Override // android.os.Binder
-    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
+    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) throws android.os.RemoteException {
         if (i == 3) {
             parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
             i(parcel.readInt() != 0 ? nx4.CREATOR.createFromParcel(parcel) : null);

@@ -469,12 +469,12 @@ public final class fv0 extends hv0 {
                 throw im2.e();
             }
             this.f = i6 + 1;
-            if (bArr[i6] < 0) {
-                i3++;
+            if (bArr[i6] >= 0) {
+                return true;
             }
+            i3++;
         }
         throw im2.c();
-        return true;
     }
 
     public final int z() {

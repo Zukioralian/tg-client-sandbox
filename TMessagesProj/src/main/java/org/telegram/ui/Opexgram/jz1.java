@@ -36,61 +36,54 @@ public final class jz1 implements cz1 {
         Object obj4 = this.b;
         switch (b) {
             case 0:
-                if (j21Var instanceof iz1) {
+                if (j21Var instanceof iz1 && (((iz1) j21Var).e & Integer.MIN_VALUE) != 0) {
                     iz1Var = (iz1) j21Var;
-                    int i2 = iz1Var.e;
-                    if ((i2 & Integer.MIN_VALUE) != 0) {
-                        iz1Var.e = i2 - Integer.MIN_VALUE;
-                        obj2 = iz1Var.c;
-                        i = iz1Var.e;
-                        if (i == 0) {
-                            if (i != 1) {
-                                if (i == 2) {
-                                    obj = iz1Var.b;
-                                    a09.b(obj2);
-                                } else if (i != 3) {
-                                    le6.f("call to 'resume' before 'invoke' with coroutine");
-                                    return null;
-                                }
-                            }
-                            a09.b(obj2);
-                            return kr6Var;
-                        }
-                        a09.b(obj2);
-                        if (!((z95) obj4).a) {
-                            iz1Var.a = this;
-                            iz1Var.b = obj;
-                            iz1Var.e = 2;
-                            obj2 = ((h91) qb6Var).invoke(obj, iz1Var);
-                            break;
-                        } else {
-                            iz1Var.e = 1;
-                            if (((cz1) obj3).c(obj, iz1Var) != c31Var) {
-                                return kr6Var;
-                            }
-                        }
-                        return c31Var;
-                        if (!((Boolean) obj2).booleanValue()) {
-                            return kr6Var;
-                        }
-                        ((z95) this.b).a = true;
-                        cz1 cz1Var = (cz1) this.c;
-                        iz1Var.a = null;
-                        iz1Var.b = null;
-                        iz1Var.e = 3;
-                        if (cz1Var.c(obj, iz1Var) != c31Var) {
-                            return kr6Var;
-                        }
-                        return c31Var;
-                    }
+                    iz1Var.e -= Integer.MIN_VALUE;
+                } else {
+                    iz1Var = new iz1(this, j21Var);
                 }
-                iz1Var = new iz1(this, j21Var);
                 obj2 = iz1Var.c;
                 i = iz1Var.e;
+                jz1 self = this;
                 if (i == 0) {
+                    a09.b(obj2);
+                    if (((z95) obj4).a) {
+                        iz1Var.e = 1;
+                        if (((cz1) obj3).c(obj, iz1Var) == c31Var) {
+                            return c31Var;
+                        }
+                        return kr6Var;
+                    }
+                    iz1Var.a = this;
+                    iz1Var.b = obj;
+                    iz1Var.e = 2;
+                    obj2 = ((h91) qb6Var).invoke(obj, iz1Var);
+                    if (obj2 == c31Var) {
+                        return c31Var;
+                    }
+                } else if (i == 1 || i == 3) {
+                    a09.b(obj2);
+                    return kr6Var;
+                } else if (i == 2) {
+                    obj = iz1Var.b;
+                    self = iz1Var.a;
+                    a09.b(obj2);
+                } else {
+                    le6.f("call to 'resume' before 'invoke' with coroutine");
+                    return null;
                 }
                 if (!((Boolean) obj2).booleanValue()) {
+                    return kr6Var;
                 }
+                ((z95) self.b).a = true;
+                cz1 cz1Var = (cz1) self.c;
+                iz1Var.a = null;
+                iz1Var.b = null;
+                iz1Var.e = 3;
+                if (cz1Var.c(obj, iz1Var) == c31Var) {
+                    return c31Var;
+                }
+                return kr6Var;
             default:
                 Object a = jy7.a((t21) obj4, obj, obj3, (f81) qb6Var, j21Var);
                 return a == c31Var ? a : kr6Var;

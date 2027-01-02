@@ -239,37 +239,39 @@ public final class ny0 implements gy0, wa6 {
                                 i5 = 1;
                             } else {
                                 if (cb0Var.e()) {
-                                    f = cb0Var.f(3) + 3;
+                                    i5 = cb0Var.f(3) + 3;
                                     z = z5;
                                     i4 = cb0Var.f(2);
                                 } else {
                                     if (cb0Var.e()) {
                                         z = z5;
                                         i5 = 1;
+                                        i4 = 0;
                                     } else {
                                         int f6 = cb0Var.f(2);
                                         if (f6 == 0) {
                                             z = true;
+                                            i4 = 0;
+                                            i5 = 0;
                                         } else if (f6 == 1) {
                                             z = z5;
                                             i5 = 2;
+                                            i4 = 0;
                                         } else if (f6 == 2) {
                                             i5 = cb0Var.f(4) + 12;
                                             i4 = cb0Var.f(2);
                                             z = z5;
                                         } else if (f6 != 3) {
                                             z = z5;
+                                            i4 = 0;
+                                            i5 = 0;
                                         } else {
-                                            f = cb0Var.f(8) + 29;
+                                            i5 = cb0Var.f(8) + 29;
                                             i4 = cb0Var.f(2);
                                             z = z5;
                                         }
-                                        i4 = 0;
-                                        i5 = 0;
                                     }
-                                    i4 = 0;
                                 }
-                                i5 = f;
                             }
                             if (i5 == 0 || paint2 == null) {
                                 i6 = i13;
@@ -309,23 +311,24 @@ public final class ny0 implements gy0, wa6 {
                                     if (f8 == 0) {
                                         z2 = z6;
                                         i7 = 1;
+                                        i8 = 0;
                                     } else if (f8 != 1) {
                                         if (f8 == i17) {
                                             i7 = cb0Var.f(i18) + 9;
-                                            f2 = cb0Var.f(i18);
+                                            i8 = cb0Var.f(i18);
                                         } else if (f8 != i16) {
                                             z2 = z6;
                                             i7 = 0;
+                                            i8 = 0;
                                         } else {
                                             i7 = cb0Var.f(i15) + 25;
-                                            f2 = cb0Var.f(i18);
+                                            i8 = cb0Var.f(i18);
                                         }
-                                        i8 = f2;
                                     } else {
                                         z2 = z6;
                                         i7 = i17;
+                                        i8 = 0;
                                     }
-                                    i8 = 0;
                                 } else {
                                     i7 = cb0Var.f(i17) + 4;
                                     i8 = cb0Var.f(i18);
@@ -370,6 +373,7 @@ public final class ny0 implements gy0, wa6 {
                             }
                         }
                     case Maneuver.TYPE_ON_RAMP_SHARP_RIGHT /* 18 */:
+                        z3 = false;
                         while (true) {
                             int f10 = cb0Var.f(8);
                             if (f10 != 0) {
@@ -399,7 +403,10 @@ public final class ny0 implements gy0, wa6 {
                                 canvas.drawRect(i13, i14, i13 + f3, i14 + 1, paint2);
                             }
                             i13 = i12 + f3;
-                            z3 = z4 ? false : z4;
+                            if (z4) {
+                                break;
+                            }
+                            z3 = z4;
                         }
                         break;
                     default:

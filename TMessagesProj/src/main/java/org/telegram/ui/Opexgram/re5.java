@@ -14,7 +14,7 @@ public final class re5 extends Binder implements zh2 {
     }
 
     @Override // android.os.Binder
-    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
+    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) throws android.os.RemoteException {
         String str = zh2.h;
         if (i >= 1 && i <= 16777215) {
             parcel.enforceInterface(str);

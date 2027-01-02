@@ -53,7 +53,7 @@ public final class o88 extends Binder implements IInterface {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
+    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) throws android.os.RemoteException {
         switch (this.a) {
             case 0:
                 if (i > 16777215) {

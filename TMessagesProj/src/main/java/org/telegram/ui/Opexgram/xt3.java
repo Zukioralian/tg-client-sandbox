@@ -192,10 +192,8 @@ public final /* synthetic */ class xt3 implements Runnable {
                 return;
             case Maneuver.TYPE_ON_RAMP_SHARP_RIGHT /* 18 */:
                 throw new UnsupportedOperationException();
-                return;
             case Maneuver.TYPE_ON_RAMP_U_TURN_LEFT /* 19 */:
                 throw new UnsupportedOperationException();
-                return;
             case 20:
                 NotificationsController.U((Uri) obj2, (File) obj);
                 return;

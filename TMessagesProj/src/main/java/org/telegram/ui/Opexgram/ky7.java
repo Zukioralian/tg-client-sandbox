@@ -100,6 +100,7 @@ public final class ky7 extends ot7 implements ow7 {
     public static void j(ky7 ky7Var) {
         at7 at7Var;
         at7 at7Var2 = null;
+        outer:
         while (true) {
             ky7Var.getClass();
             for (it7 b = ot7.h.b(ky7Var); b != null; b = b.b) {
@@ -138,7 +139,8 @@ public final class ky7 extends ot7 implements ow7 {
                     ky7Var = xs7Var.a;
                     if (ky7Var.a == xs7Var) {
                         if (ot7.h.f(ky7Var, xs7Var, h(xs7Var.b))) {
-                            break;
+                            at7Var2 = at7Var;
+                            continue outer;
                         }
                     } else {
                         continue;
@@ -151,7 +153,6 @@ public final class ky7 extends ot7 implements ow7 {
                 at7Var4 = at7Var;
             }
             return;
-            at7Var2 = at7Var;
         }
     }
 

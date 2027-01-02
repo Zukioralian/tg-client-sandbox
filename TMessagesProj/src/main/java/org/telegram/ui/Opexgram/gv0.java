@@ -687,12 +687,12 @@ public final class gv0 extends hv0 {
             }
             int i6 = this.g;
             this.g = i6 + 1;
-            if (bArr[i6] < 0) {
-                i3++;
+            if (bArr[i6] >= 0) {
+                return true;
             }
+            i3++;
         }
         throw im2.c();
-        return true;
     }
 
     public final byte[] z(int i) {

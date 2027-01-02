@@ -41,25 +41,21 @@ public final class vn8 implements Parcelable.Creator {
             case 0:
                 ArrayList arrayList = null;
                 int z3 = b09.z(parcel);
-                while (true) {
-                    ArrayList arrayList2 = arrayList;
-                    while (parcel.dataPosition() < z3) {
-                        readInt = parcel.readInt();
-                        char c = (char) readInt;
-                        if (c == 2) {
-                            i2 = b09.u(parcel, readInt);
-                        } else if (c == 3) {
-                            j = b09.w(parcel, readInt);
-                        } else if (c != 4) {
-                            b09.y(parcel, readInt);
-                        }
+                while (parcel.dataPosition() < z3) {
+                    readInt = parcel.readInt();
+                    char c = (char) readInt;
+                    if (c == 2) {
+                        i2 = b09.u(parcel, readInt);
+                    } else if (c == 3) {
+                        j = b09.w(parcel, readInt);
+                    } else if (c == 4) {
+                        arrayList = b09.l(parcel, readInt, pj8.CREATOR);
+                    } else {
+                        b09.y(parcel, readInt);
                     }
-                    b09.m(parcel, z3);
-                    return new pn8(i2, j, arrayList2);
-                    arrayList = b09.l(parcel, readInt, pj8.CREATOR);
-                    break;
                 }
-                break;
+                b09.m(parcel, z3);
+                return new pn8(i2, j, arrayList);
             case 1:
                 String str = null;
                 float f = 0.0f;

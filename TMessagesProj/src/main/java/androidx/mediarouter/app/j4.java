@@ -98,13 +98,10 @@ public final class j4 implements View.OnClickListener {
                         break;
                     } else {
                         throw new IllegalStateException("There is no currently selected dynamic group route.");
-                        break;
                     }
                 } else {
                     throw new NullPointerException("route must not be null");
-                    break;
                 }
-                break;
             case 5:
                 ng3 ng3Var = (ng3) obj;
                 boolean c2 = ng3Var.c(ng3Var.a);
@@ -117,13 +114,11 @@ public final class j4 implements View.OnClickListener {
                     eh3Var2.getClass();
                     if (ch3Var2 == null) {
                         throw new NullPointerException("route must not be null");
-                        break;
                     } else {
                         eh3.b();
                         a82 c3 = eh3.c();
                         if (!(c3.e instanceof tg3)) {
                             throw new IllegalStateException("There is no currently selected dynamic group route.");
-                            break;
                         } else {
                             j53 b3 = c3.d.b(ch3Var2);
                             if (Collections.unmodifiableList(c3.d.v).contains(ch3Var2) || b3 == null || (sg3Var3 = (sg3) b3.b) == null || !sg3Var3.d) {
@@ -139,13 +134,11 @@ public final class j4 implements View.OnClickListener {
                     eh3Var3.getClass();
                     if (ch3Var3 == null) {
                         throw new NullPointerException("route must not be null");
-                        break;
                     } else {
                         eh3.b();
                         a82 c4 = eh3.c();
                         if (!(c4.e instanceof tg3)) {
                             throw new IllegalStateException("There is no currently selected dynamic group route.");
-                            break;
                         } else {
                             j53 b4 = c4.d.b(ch3Var3);
                             if (!Collections.unmodifiableList(c4.d.v).contains(ch3Var3) || b4 == null || ((sg3Var2 = (sg3) b4.b) != null && !sg3Var2.c)) {
