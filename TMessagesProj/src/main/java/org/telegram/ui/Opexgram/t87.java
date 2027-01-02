@@ -27,30 +27,7 @@ public final class t87 {
     public final ArrayList d = new ArrayList();
     public final HashSet e = new HashSet();
     public final Object f = new Object();
-    public final ga7 k = new IBinder.DeathRecipient() { // from class: ga7
-        @Override // android.os.IBinder.DeathRecipient
-        public final void binderDied() {
-            t87 t87Var = t87.this;
-            int i = 0;
-            t87Var.b.b("reportBinderDeath", new Object[0]);
-            if (t87Var.j.get() != null) {
-                be4.c();
-                return;
-            }
-            t87Var.b.b("%s : Binder has died.", t87Var.c);
-            ArrayList arrayList = t87Var.d;
-            int size = arrayList.size();
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                ((ea7) obj).a(new RemoteException(String.valueOf(t87Var.c).concat(" : Binder has died.")));
-            }
-            t87Var.d.clear();
-            synchronized (t87Var.f) {
-                t87Var.e();
-            }
-        }
-    };
+    public final ga7 k = new ga7(this);
     public final AtomicInteger l = new AtomicInteger(0);
     public final WeakReference j = new WeakReference(null);
 
