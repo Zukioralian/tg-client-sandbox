@@ -693,7 +693,7 @@ public static void g(org.telegram.ui.RestrictedLanguagesSelectActivity p0, andro
         boolean contains = this.selectedLanguages.contains(str);
         HashSet<String> hashSet = this.selectedLanguages;
         if (contains) {
-            Collection.-EL.removeIf(hashSet, new or2(str, (byte) 2));
+            hashSet.removeIf(s -> s != null && s.equals(str));
         } else {
             hashSet.add(str);
         }
