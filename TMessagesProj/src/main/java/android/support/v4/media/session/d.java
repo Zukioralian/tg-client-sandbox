@@ -91,7 +91,7 @@ public final class d extends Binder implements th2 {
     }
 
     @Override // android.os.Binder
-    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
+    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) throws android.os.RemoteException {
         int i3;
         if (i >= 1 && i <= 16777215) {
             parcel.enforceInterface("android.support.v4.media.session.IMediaSession");
