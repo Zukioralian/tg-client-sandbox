@@ -334,7 +334,7 @@ public abstract class nu7 {
                             propertyValuesHolderArr = null;
                         }
                         if (propertyValuesHolderArr != null && (valueAnimator2 instanceof ValueAnimator)) {
-                            valueAnimator2.setValues(propertyValuesHolderArr);
+                            ((ValueAnimator) valueAnimator2).setValues(propertyValuesHolderArr);
                         }
                         i10 = i24;
                         if (animatorSet != null) {

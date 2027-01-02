@@ -7,7 +7,6 @@
  */
 
 package org.telegram.ui;
-import org.telegram.ui.Opexgram.q9;
 
 import static org.telegram.messenger.AndroidUtilities.dp;
 import org.telegram.utils.glass.BaseFragmentSimpleGlass;
@@ -3405,6 +3404,10 @@ public static void z(org.telegram.messenger.Utilities.Callback p0) {
         if (canceled) {
             return;
         }
-        AndroidUtilities.runOnUIThread(new q9(callback, j, (byte) 1));
+        AndroidUtilities.runOnUIThread(() -> {
+            if (callback != null) {
+                callback.run(j);
+            }
+        });
     }
 }

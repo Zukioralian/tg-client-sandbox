@@ -688,6 +688,6 @@ public class WalletStakeFragment extends UniversalFragment implements Notificati
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void lambda$createView$1(Context context, View view) {
         hideKeyboard();
-        WalletStakingUI.showIntro(context, ((BaseFragment) this).currentAccount, getResourceProvider(), null);
+        WalletStakingUI.showIntro(context, this.currentAccount, getResourceProvider(), null);
     }
 }

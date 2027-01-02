@@ -116,7 +116,7 @@ public final /* synthetic */ class x4 implements TextView.OnEditorActionListener
                 if (i != 6) {
                     return false;
                 }
-                wc4Var.lambda$onNextPressed$17(null);
+                wc4Var.onNextPressed(null);
                 return true;
             case 17:
                 lambda$createView$11 = ((PasscodeActivity) obj).lambda$createView$11(textView, i, keyEvent);

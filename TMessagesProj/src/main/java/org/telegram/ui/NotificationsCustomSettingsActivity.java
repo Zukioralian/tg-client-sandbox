@@ -3002,7 +3002,7 @@ public static void v(org.telegram.ui.NotificationsCustomSettingsActivity p0, and
                     if (view.isEnabled()) {
                         Activity parentActivity = getParentActivity();
                         int i7 = this.currentType;
-                        final byte b10 = z3 ? (byte) 1 : (byte) 0;
+                        final byte b10 = z3Init ? (byte) 1 : (byte) 0;
                         showDialog(AlertsCreator.createPopupSelectDialog(parentActivity, i7, new Runnable() { // from class: p34
                             public final /* synthetic */ NotificationsCustomSettingsActivity _self = NotificationsCustomSettingsActivity.this;
 

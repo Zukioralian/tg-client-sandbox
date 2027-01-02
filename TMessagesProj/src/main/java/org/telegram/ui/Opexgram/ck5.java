@@ -76,7 +76,7 @@ public final /* synthetic */ class ck5 implements Utilities.Callback {
             case 8:
                 throw new UnsupportedOperationException();
             case 9:
-                WalletActivity.lambda$createTransactionSheetContent$89((TL_wallet.walletTransaction) obj4, (a17) obj3, (TL_wallet.walletTransaction[]) obj2, (TL_wallet.walletTransaction) obj);
+                WalletActivity.lambda$createTransactionSheetContent$89((TL_wallet.walletTransaction) obj4, (Utilities.Callback) obj3, (TL_wallet.walletTransaction[]) obj2, (TL_wallet.walletTransaction) obj);
                 break;
             case 10:
                 WalletActivity.lambda$createTransactionSheetContent$90((ButtonWithCounterView) obj4, (NewBottomSheet[]) obj3, (Theme.ResourcesProvider) obj2, (String) obj);

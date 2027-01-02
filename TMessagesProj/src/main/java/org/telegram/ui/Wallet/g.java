@@ -45,7 +45,7 @@ public final /* synthetic */ class g implements Runnable {
                 ((GramWalletTonConnect) obj6).lambda$prepareOauthSession$32((String) obj5, (byte[]) obj4, (GramWalletTonConnect.Prepared) obj3, (Utilities.Callback2) obj2, (TL_wallet.tonConnectSession) obj);
                 break;
             default:
-                GramWalletWidget.lambda$showTransaction$4((GramWalletWidget.Window) obj6, (int[]) obj5, (TextView) obj4, (w) obj3, (GramWallet) obj2, (GramWalletTonConnect.Transaction) obj);
+                GramWalletWidget.lambda$showTransaction$4((GramWalletWidget.Window) obj6, (int[]) obj5, (TextView) obj4, (Runnable) obj3, (GramWallet) obj2, (GramWalletTonConnect.Transaction) obj);
                 break;
         }
     }

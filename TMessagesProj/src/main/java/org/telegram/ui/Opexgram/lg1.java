@@ -27,7 +27,8 @@ public final /* synthetic */ class lg1 implements AlertDialog.OnButtonClickListe
     private final void c(View view, int i, float f, float f2) {
     }
 
-    public final void d(int i, int i2) {
+    @Override // org.telegram.ui.Components.ShareTopView.OnModeChangeListener
+    public final void onModeChanged(int i, int i2) {
         this.b.lambda$attachShareTopView$139(i, i2);
     }
 

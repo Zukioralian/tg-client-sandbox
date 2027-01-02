@@ -367,10 +367,7 @@ public static void c(org.telegram.ui.Stories.recorder.QRScanner p0, android.cont
 
     /* JADX INFO: Access modifiers changed from: private */
     public void lambda$new$0(Context context) {
-        AtomicReference<du> atomicReference = this.detector;
-        s19 s19Var = new s19();
-        s19Var.a = 256;
-        atomicReference.set(new du(new yk7(context, s19Var)));
+        this.detector.set(new BarcodeDetector.Builder(context).setBarcodeFormats(Barcode.QR_CODE).build());
         attach(this.cameraView);
     }
 }

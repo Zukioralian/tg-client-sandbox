@@ -198,4 +198,8 @@ public abstract /* synthetic */ class rq5 {
     public static void u(int i, BaseFragment baseFragment) {
         baseFragment.presentFragment(new ThemeActivity(i));
     }
+
+    public static float y(float p0, float p1, float p2, float p3) {
+        return p3 - ((p0 / p1) * p2);
+    }
 }

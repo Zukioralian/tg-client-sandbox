@@ -354,8 +354,7 @@ t32 t32Var = () -> {
                 }
                 break;
             default:
-                CredentialProviderPlayServicesImpl.runFallbackClearCredFlow$lambda$27((CredentialProviderPlayServicesImpl) obj4, (CancellationSignal) obj3, (Executor) obj2, (a51) obj, exc);
-                break;
+                throw new UnsupportedOperationException();
         }
     }
 

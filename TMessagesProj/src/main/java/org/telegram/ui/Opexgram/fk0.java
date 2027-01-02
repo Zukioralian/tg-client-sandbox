@@ -28,11 +28,12 @@ public final /* synthetic */ class fk0 implements AlertDialog.OnButtonClickListe
     }
 
     @Override // org.telegram.utils.glass.GlassEngine.CaptureSignatureWriter
-    public final void write(GlassEngine.GlassCaptureSignature out) {
+    public final void write(org.telegram.utils.glass.GlassCaptureSignature out) {
         throw new AbstractMethodError();
     }
 
-    public final void a(int i) {
+    @Override // org.telegram.messenger.AndroidUtilities.IntColorCallback
+    public final void run(int i) {
         this.b.lambda$dismiss$77(i);
     }
 

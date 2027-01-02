@@ -93,7 +93,7 @@ public final /* synthetic */ class pz6 implements Runnable {
                 WalletActivity.lambda$createTransactionSheetContent$63((TextView[]) this.b, (SpannableString[]) this.c);
                 return;
             case 9:
-                WalletActivity.lambda$createTransactionSheetContent$88((a17) this.b, (TL_wallet.walletTransaction[]) this.c);
+                WalletActivity.lambda$createTransactionSheetContent$88((Utilities.Callback) this.b, (TL_wallet.walletTransaction[]) this.c);
                 return;
             case 10:
                 WalletActivity.lambda$createTransactionSheetContent$71((NewBottomSheet[]) this.b, (TLRPC.User) this.c);
