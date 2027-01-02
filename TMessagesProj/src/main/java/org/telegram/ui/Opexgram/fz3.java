@@ -103,6 +103,7 @@ public abstract class fz3 {
     }
 
     public void start(int i, boolean z) {
+        try {
         ((cp9) getServerSocketFactory()).getClass();
         this.myServerSocket = new ServerSocket();
         this.myServerSocket.setReuseAddress(true);
@@ -122,6 +123,8 @@ public abstract class fz3 {
         if (iOException != null) {
             throw iOException;
         }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public void stop() {

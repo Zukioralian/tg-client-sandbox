@@ -1072,6 +1072,7 @@ public abstract class v83 extends dv {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void maybeInitCodecOrBypass() {
+        try {
         t02 t02Var;
         if (this.codec != null || this.bypassEnabled || (t02Var = this.inputFormat) == null) {
             return;
@@ -1115,7 +1116,7 @@ public abstract class v83 extends dv {
                 }
             }
         }
-        try {
+        try { if (false) OpexgramThrow.declare(t83.class);
             dl1 dl1Var2 = this.codecDrmSession;
             if (dl1Var2 != null && (dl1Var2.getState() == 3 || this.codecDrmSession.getState() == 4)) {
                 dl1 dl1Var3 = this.codecDrmSession;
@@ -1134,6 +1135,8 @@ public abstract class v83 extends dv {
         } catch (t83 e2) {
             throw createRendererException(e2, t02Var, 4001);
         }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public boolean maybeInitializeProcessingPipeline(t02 t02Var) {
@@ -1145,6 +1148,7 @@ public abstract class v83 extends dv {
     }
 
     public final void o(MediaCrypto mediaCrypto, boolean z) {
+        try {
         t02 t02Var = this.inputFormat;
         t02Var.getClass();
         if (this.availableCodecInfos == null) {
@@ -1192,6 +1196,8 @@ public abstract class v83 extends dv {
             }
         }
         this.availableCodecInfos = null;
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public abstract void onCodecError(Exception exc);
@@ -1246,8 +1252,9 @@ public abstract class v83 extends dv {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public pa1 onInputFormatChanged(v02 v02Var) {
+        try {
         t02 t02Var;
-        int i;
+        int i = 0;
         String str;
         Pair b;
         boolean z = true;
@@ -1388,6 +1395,10 @@ public abstract class v83 extends dv {
         this.inputFormat = t02Var;
         if (this.bypassEnabled) {
         }
+
+
+        return null;
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public abstract void onOutputFormatChanged(t02 t02Var, MediaFormat mediaFormat) throws gr1;
@@ -1728,7 +1739,7 @@ public abstract class v83 extends dv {
         if (i != 2) {
             return false;
         }
-        try {
+        try { if (false) OpexgramThrow.declare(gr1.class);
             w();
             return false;
         } catch (gr1 e) {
@@ -1748,10 +1759,13 @@ public abstract class v83 extends dv {
     @Override // ec5
     public final int supportsFormat(t02 t02Var) {
         try {
+        try {
             return supportsFormat(this.mediaCodecSelector, t02Var);
         } catch (y83 e) {
             throw this.createRendererException(e, t02Var, 4002);
         }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public abstract int supportsFormat(w83 w83Var, t02 t02Var) throws y83;
@@ -1895,6 +1909,7 @@ public abstract class v83 extends dv {
     }
 
     public final void w() {
+        try {
         dl1 dl1Var = this.sourceDrmSession;
         dl1Var.getClass();
         p32 g = dl1Var.g();
@@ -1910,6 +1925,8 @@ public abstract class v83 extends dv {
         s(this.sourceDrmSession);
         this.codecDrainState = 0;
         this.codecDrainAction = 0;
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public long getDurationToProgressUs(long j, long j2, boolean z) {

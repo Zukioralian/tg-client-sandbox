@@ -191,7 +191,7 @@ public class GoogleLocationProvider implements ILocationServiceProvider {
 
         public static /* synthetic */ void lambda$checkLocationSettings$1(n01 n01Var, Task task) {
         try {
-            task.getResult(we.class);
+            ((Task<?>) task).getResult(we.class);
             n01Var.accept(0);
         } catch (we e) {
             int statusCode = e.getStatusCode();

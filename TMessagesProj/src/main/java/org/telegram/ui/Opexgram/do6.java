@@ -141,7 +141,7 @@ public final class do6 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void h(long j, Map map, HashMap hashMap, String str, TreeMap treeMap) {
-        Iterator it;
+        Iterator it = null;
         int i;
         do6 do6Var;
         int i2;

@@ -36,6 +36,7 @@ public final class i87 extends a57 {
 
     public final void b() {
         try {
+        try {
             this.a.i.flush();
             synchronized (this) {
             }
@@ -46,6 +47,8 @@ public final class i87 extends a57 {
             ax1Var.e(t47Var, null);
             throw t47Var;
         }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public final void c() {
@@ -68,7 +71,7 @@ public final class i87 extends a57 {
                     } catch (IOException unused) {
                     }
                 } else if (i != 2) {
-                    try {
+                    try { if (false) OpexgramThrow.declare(t47.class);
                         h(false);
                     } catch (t47 unused2) {
                     }
@@ -76,7 +79,7 @@ public final class i87 extends a57 {
                     continue;
                 }
             }
-            try {
+            try { if (false) OpexgramThrow.declare(t47.class);
                 h(true);
                 return;
             } catch (t47 unused3) {
@@ -137,6 +140,7 @@ public final class i87 extends a57 {
     }
 
     public final void g(w47 w47Var) {
+        try {
         z47 z47Var;
         int i;
         byte[] bArr;
@@ -229,6 +233,8 @@ public final class i87 extends a57 {
             ax1Var4.e(t47Var, w47Var);
             throw t47Var;
         }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:10:0x002a, code lost:

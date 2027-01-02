@@ -36,6 +36,7 @@ public final class wn6 {
     }
 
     public final void c(ys1 ys1Var) {
+        try {
         if (this.b) {
             return;
         }
@@ -53,5 +54,7 @@ public final class wn6 {
             return;
         }
         this.b = true;
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 }

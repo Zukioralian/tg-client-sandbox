@@ -52,7 +52,7 @@ public final class n62 extends x2 {
                 gh2 ko9Var = queryLocalInterface instanceof gh2 ? (gh2) queryLocalInterface : new ko9(iBinder, "com.google.android.gms.common.internal.IAccountAccessor", (byte) 4);
                 long clearCallingIdentity = Binder.clearCallingIdentity();
                 try {
-                    try {
+                    try { if (false) OpexgramThrow.declare(RemoteException.class);
                         ko9 ko9Var2 = (ko9) ko9Var;
                         Parcel n = ko9Var2.n(ko9Var2.p(), 2);
                         Account account3 = (Account) zp7.a(n, Account.CREATOR);

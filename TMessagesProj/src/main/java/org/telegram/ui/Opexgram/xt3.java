@@ -59,7 +59,7 @@ public final /* synthetic */ class xt3 implements Runnable {
     public final void run() {
         Exception e = null;
         Throwable th;
-        String str;
+        String str = null;
         byte b = this.a;
         byte b2 = 5;
         int i = 0;
@@ -232,7 +232,7 @@ public final /* synthetic */ class xt3 implements Runnable {
                 try {
                     try {
                         str = x94.d(file, file2);
-                        try {
+                        try { if (false) OpexgramThrow.declare(fk.class);
                             if (TextUtils.isEmpty(str)) {
                                 str2 = LocaleController.getString(R.string.OpexgramAsrNoSpeech);
                             }

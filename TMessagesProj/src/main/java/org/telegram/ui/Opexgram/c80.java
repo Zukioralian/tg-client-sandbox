@@ -30,7 +30,10 @@ public final class c80 implements hx2 {
 
     @Override // java.util.concurrent.Future
     public final Object get() {
+        try {
         return this.b.get();
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     @Override // java.util.concurrent.Future
@@ -49,6 +52,9 @@ public final class c80 implements hx2 {
 
     @Override // java.util.concurrent.Future
     public final Object get(long j, TimeUnit timeUnit) {
+        try {
         return this.b.get(j, timeUnit);
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 }

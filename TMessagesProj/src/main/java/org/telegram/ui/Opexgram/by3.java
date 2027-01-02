@@ -75,7 +75,7 @@ public final class by3 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final boolean equals(Object obj) {
-        boolean z;
+        boolean z = false;
         if (obj instanceof by3) {
             LinkedHashMap linkedHashMap = ((by3) obj).a;
             LinkedHashMap linkedHashMap2 = this.a;

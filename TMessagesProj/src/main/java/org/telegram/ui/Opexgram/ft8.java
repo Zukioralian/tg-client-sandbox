@@ -116,6 +116,7 @@ public final class ft8 {
 
     public final void a(byte b) {
         try {
+        try {
             byte[] bArr = this.b;
             int i = this.d;
             this.d = i + 1;
@@ -123,6 +124,8 @@ public final class ft8 {
         } catch (IndexOutOfBoundsException e2) {
             throw new gt8(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(this.c), 1), e2);
         }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public final void b(int i) {
@@ -138,6 +141,7 @@ public final class ft8 {
     }
 
     public final void d(long j) {
+        try {
         boolean z = f;
         byte[] bArr = this.b;
         if (!z || e() < 10) {
@@ -173,6 +177,8 @@ public final class ft8 {
                 }
             }
         }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public final int e() {
@@ -180,6 +186,7 @@ public final class ft8 {
     }
 
     public final void g(int i) {
+        try {
         boolean z = f;
         byte[] bArr = this.b;
         if (z && !do8.a() && e() >= 5) {
@@ -244,9 +251,12 @@ public final class ft8 {
                 throw new gt8(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(this.c), 1), e2);
             }
         }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public final void j(long j) {
+        try {
         try {
             byte[] bArr = this.b;
             int i = this.d;
@@ -276,18 +286,24 @@ public final class ft8 {
         } catch (IndexOutOfBoundsException e2) {
             throw new gt8(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(this.c), 1), e2);
         }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public final void k(byte[] bArr, int i, int i2) {
+        try {
         try {
             System.arraycopy(bArr, i, this.b, this.d, i2);
             this.d += i2;
         } catch (IndexOutOfBoundsException e2) {
             throw new gt8(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(this.c), Integer.valueOf(i2)), e2);
         }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public final void l(int i) {
+        try {
         try {
             byte[] bArr = this.b;
             int i2 = this.d;
@@ -305,5 +321,7 @@ public final class ft8 {
         } catch (IndexOutOfBoundsException e2) {
             throw new gt8(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(this.c), 1), e2);
         }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 }

@@ -2,7 +2,14 @@ package org.telegram.ui.Opexgram;
 import java.util.concurrent.CancellationException;
 
 public final class g90 extends ux0 {
-    public static final /* synthetic */ long c = ak.a.objectFieldOffset(g90.class.getDeclaredField("_resumed$volatile"));
+    public static final /* synthetic */ long c;
+    static {
+        try {
+            c = ak.a.objectFieldOffset(g90.class.getDeclaredField("_resumed$volatile"));
+        } catch (Throwable _opexEx) {
+            throw OpexgramThrow.sneaky(_opexEx);
+        }
+    }
     private volatile /* synthetic */ int _resumed$volatile;
 
     /* JADX WARN: Illegal instructions before constructor call */

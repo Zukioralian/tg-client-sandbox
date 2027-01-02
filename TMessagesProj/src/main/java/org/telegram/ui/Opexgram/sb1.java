@@ -259,7 +259,7 @@ public final class sb1 implements dl1 {
         long min;
         long j;
         String str;
-        String str2;
+        String str2 = null;
         Set set;
         if (this.f) {
             return;
@@ -408,7 +408,7 @@ public final class sb1 implements dl1 {
         if (j()) {
             return true;
         }
-        try {
+        try { if (false) OpexgramThrow.declare(NotProvisionedException.class);
             byte[] f = this.b.f();
             this.v = f;
             this.b.n(f, this.j);

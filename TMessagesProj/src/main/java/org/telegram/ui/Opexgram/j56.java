@@ -4,7 +4,14 @@ import java.util.concurrent.atomic.AtomicReference;
 import sun.misc.Unsafe;
 
 public final class j56 implements bz1, x42, cz1 {
-    public static final /* synthetic */ long e = ak.a.objectFieldOffset(j56.class.getDeclaredField("_state$volatile"));
+    public static final /* synthetic */ long e;
+    static {
+        try {
+            e = ak.a.objectFieldOffset(j56.class.getDeclaredField("_state$volatile"));
+        } catch (Throwable _opexEx) {
+            throw OpexgramThrow.sneaky(_opexEx);
+        }
+    }
     private volatile /* synthetic */ Object _state$volatile;
     public k56[] a;
     public int b;

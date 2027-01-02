@@ -8,15 +8,13 @@ public final class p32 {
     public final byte[] b;
 
     static {
-        boolean z;
+        boolean z = false;
         if ("Amazon".equals(Build.MANUFACTURER)) {
             String str = Build.MODEL;
             if ("AFTM".equals(str) || "AFTB".equals(str)) {
                 z = true;
-                c = z;
             }
         }
-        z = false;
         c = z;
     }
 

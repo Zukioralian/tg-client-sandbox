@@ -34,7 +34,7 @@ public final class qa0 extends x2 {
     public final void b() {
         rk7 rk7Var = this.c;
         if (rk7Var != null) {
-            try {
+            try { if (false) OpexgramThrow.declare(RemoteException.class);
                 Parcel r = rk7Var.r(rk7Var.p(), 2);
                 xh2 r2 = p44.r(r.readStrongBinder());
                 r.recycle();

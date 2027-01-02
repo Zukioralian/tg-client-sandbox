@@ -25,7 +25,7 @@ public final class zu5 extends f82 {
     }
 
     public final void B(la7 la7Var) {
-        try {
+        try { if (false) OpexgramThrow.declare(RemoteException.class);
             this.G.getClass();
             Account account = new Account("<<default account>>", "com.google");
             GoogleSignInAccount b = "<<default account>>".equals(account.name) ? x66.a(this.h).b() : null;
@@ -40,7 +40,7 @@ public final class zu5 extends f82 {
             ec7Var.d(c, 12);
         } catch (RemoteException e) {
             Log.w("SignInClientImpl", "Remote service probably died when signIn is called");
-            try {
+            try { if (false) OpexgramThrow.declare(RemoteException.class);
                 la7Var.s(new rc7(1, new sz0(8, null, null), null));
             } catch (RemoteException unused) {
                 Log.wtf("SignInClientImpl", "ISignInCallbacks#onSignInComplete should be executed from the same process, unexpected RemoteException.", e);

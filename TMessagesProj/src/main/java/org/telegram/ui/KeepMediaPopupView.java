@@ -390,7 +390,8 @@ public static boolean j(org.telegram.ui.KeepMediaPopupView p0, org.telegram.ui.D
         };
         cacheChatsExceptionsFragment.setExceptions(this.exceptions);
         this.parentFragment.presentFragment(cacheChatsExceptionsFragment);
-        AndroidUtilities.runOnUIThread(() -> cacheChatsExceptionsFragment.showPopupFor(keepMediaException), 150L);
+        final CacheByChatsController.KeepMediaException finalKeepMediaException = keepMediaException;
+        AndroidUtilities.runOnUIThread(() -> cacheChatsExceptionsFragment.showPopupFor(finalKeepMediaException), 150L);
         return true;
     }
 }

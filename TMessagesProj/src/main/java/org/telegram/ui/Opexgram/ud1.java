@@ -24,7 +24,7 @@ public final class ud1 extends vd1 {
     public pr1 e;
 
     public final pr1 k(Context context) {
-        Animation loadAnimation;
+        Animation loadAnimation = null;
         pr1 pr1Var;
         if (this.d) {
             return this.e;

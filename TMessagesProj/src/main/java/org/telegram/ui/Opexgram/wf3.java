@@ -7,9 +7,9 @@ import java.util.HashSet;
 
 public final class wf3 {
     public final Bundle a;
-    public final ArrayList b;
-    public final ArrayList c;
-    public final HashSet d;
+    public ArrayList b;
+    public ArrayList c;
+    public HashSet d;
 
     public wf3(String str, String str2) {
         this.b = new ArrayList();

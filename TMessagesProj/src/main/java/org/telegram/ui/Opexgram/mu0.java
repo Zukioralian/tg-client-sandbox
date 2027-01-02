@@ -8,6 +8,7 @@ public final class mu0 extends f12 {
 
     public mu0(kg6 kg6Var, long j, long j2, boolean z) {
         super(kg6Var);
+        try {
         if (j2 != Long.MIN_VALUE && j2 < j) {
             throw new nu0(2, j, j2);
         }
@@ -35,6 +36,8 @@ public final class mu0 extends f12 {
             z2 = true;
         }
         this.i = z2;
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     @Override // f12, kg6

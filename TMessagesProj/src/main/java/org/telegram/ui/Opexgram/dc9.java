@@ -30,8 +30,9 @@ public final class dc9 implements jy0, ei8, g44, ag2, k83, v41, pu0, qu4, cm7, z
     }
 
     public static by3 g(FileInputStream fileInputStream) {
-        byte[] bArr;
         try {
+        byte[] bArr;
+        try { if (false) OpexgramThrow.declare(im2.class);
             uz4 o = uz4.o(fileInputStream);
             by3 by3Var = new by3(false);
             qz4[] qz4VarArr = (qz4[]) Arrays.copyOf(new qz4[0], 0);
@@ -104,6 +105,8 @@ public final class dc9 implements jy0, ei8, g44, ag2, k83, v41, pu0, qu4, cm7, z
         } catch (im2 e2) {
             throw new g31("Unable to parse preferences proto.", e2);
         }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public static void i(Object obj, yq6 yq6Var) {

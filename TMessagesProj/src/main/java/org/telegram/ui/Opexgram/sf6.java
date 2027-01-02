@@ -2,7 +2,14 @@ package org.telegram.ui.Opexgram;
 import java.util.Arrays;
 
 public abstract class sf6 {
-    public static final /* synthetic */ long b = ak.a.objectFieldOffset(sf6.class.getDeclaredField("_size$volatile"));
+    public static final /* synthetic */ long b;
+    static {
+        try {
+            b = ak.a.objectFieldOffset(sf6.class.getDeclaredField("_size$volatile"));
+        } catch (Throwable _opexEx) {
+            throw OpexgramThrow.sneaky(_opexEx);
+        }
+    }
     private volatile /* synthetic */ int _size$volatile;
     public gq1[] a;
 
@@ -36,7 +43,7 @@ public abstract class sf6 {
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:14:0x0061, code lost:
-    
+
         if (r5.compareTo(r6) >= 0) goto L15;
      */
     /*

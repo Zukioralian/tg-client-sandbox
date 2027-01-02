@@ -5,7 +5,7 @@ import java.util.Arrays;
 import java.util.Iterator;
 
 public final class q50 implements AutoCloseable {
-    public final String[] a;
+    public String[] a;
     public final ArrayDeque b;
 
     public q50(Object obj, String str, ArrayDeque arrayDeque) {

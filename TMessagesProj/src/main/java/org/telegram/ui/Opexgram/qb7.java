@@ -21,7 +21,7 @@ public final class qb7 implements kc7 {
         Bundle bundle = this.a;
         c63 c63Var = (c63) pw3Var.b;
         d69 d69Var = (d69) pw3Var.c;
-        try {
+        try { if (false) OpexgramThrow.declare(RemoteException.class);
             Bundle bundle2 = new Bundle();
             cr7.b(bundle, bundle2);
             Parcel p = d69Var.p();

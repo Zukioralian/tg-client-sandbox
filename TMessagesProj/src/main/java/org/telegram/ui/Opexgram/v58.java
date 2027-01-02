@@ -48,11 +48,14 @@ public final class v58 {
 
     public final void d(int i, byte[] bArr) {
         try {
+        try {
             System.arraycopy(bArr, 0, this.b, this.d, i);
             this.d += i;
         } catch (IndexOutOfBoundsException e2) {
             throw new iv0(this.d, this.c, i, e2);
         }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public final void e(int i, s48 s48Var) {
@@ -67,6 +70,7 @@ public final class v58 {
     }
 
     public final void g(int i) {
+        try {
         int i2 = this.d;
         try {
             byte[] bArr = this.b;
@@ -78,6 +82,8 @@ public final class v58 {
         } catch (IndexOutOfBoundsException e2) {
             throw new iv0(i2, this.c, 4, e2);
         }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public final void h(int i, long j) {
@@ -86,6 +92,7 @@ public final class v58 {
     }
 
     public final void i(long j) {
+        try {
         int i = this.d;
         try {
             byte[] bArr = this.b;
@@ -101,6 +108,8 @@ public final class v58 {
         } catch (IndexOutOfBoundsException e2) {
             throw new iv0(i, this.c, 8, e2);
         }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public final void j(int i, int i2) {
@@ -117,6 +126,7 @@ public final class v58 {
     }
 
     public final void l(int i, String str) {
+        try {
         o((i << 3) | 2);
         int i2 = this.d;
         try {
@@ -150,6 +160,8 @@ public final class v58 {
                 throw new iv0(e4);
             }
         }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public final void m(int i, int i2) {
@@ -162,6 +174,7 @@ public final class v58 {
     }
 
     public final void o(int i) {
+        try {
         int i2 = this.d;
         while (true) {
             int i3 = i & (-128);
@@ -188,6 +201,8 @@ public final class v58 {
                 throw new iv0(i2, this.c, 1, e4);
             }
         }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public final void p(int i, long j) {
@@ -196,6 +211,7 @@ public final class v58 {
     }
 
     public final void q(long j) {
+        try {
         int i;
         int i2 = this.d;
         boolean z = f;
@@ -233,5 +249,7 @@ public final class v58 {
             hp8.c.u(bArr, hp8.f + i6, (byte) j3);
         }
         this.d = i;
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 }

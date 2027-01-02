@@ -21,9 +21,9 @@ public final class co8 {
     }
 
     public final int a() {
-        int b;
-        int c;
-        int b2;
+        int b = 0;
+        int c = 0;
+        int b2 = 0;
         int i = this.d;
         if (i != -1) {
             return i;

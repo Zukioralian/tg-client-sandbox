@@ -88,6 +88,7 @@ public class ue9 implements ow7 {
     }
 
     public static final Object h(Object obj) {
+        try {
         if (obj instanceof a38) {
             CancellationException cancellationException = ((a38) obj).a;
             CancellationException cancellationException2 = new CancellationException("Task was cancelled.");
@@ -101,6 +102,8 @@ public class ue9 implements ow7 {
             return null;
         }
         return obj;
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     @Override // ow7
@@ -147,8 +150,8 @@ public class ue9 implements ow7 {
         Object obj;
         boolean z = false;
         while (true) {
-            try {
-                try {
+            try { if (false) OpexgramThrow.declare(ExecutionException.class);
+                try { if (false) OpexgramThrow.declare(InterruptedException.class);
                     obj = get();
                     break;
                 } catch (InterruptedException unused) {
@@ -209,6 +212,7 @@ public class ue9 implements ow7 {
 
     @Override // java.util.concurrent.Future
     public final Object get(long j, TimeUnit timeUnit) {
+        try {
         long nanos = timeUnit.toNanos(j);
         if (Thread.interrupted()) {
             throw new InterruptedException();
@@ -287,6 +291,8 @@ public class ue9 implements ow7 {
             throw new TimeoutException(str.concat(" but future completed as timeout expired"));
         }
         throw new TimeoutException(x93.j(str, " for ", ue9Var));
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     @Override // java.util.concurrent.Future
@@ -330,6 +336,7 @@ public class ue9 implements ow7 {
 
     @Override // java.util.concurrent.Future
     public final Object get() {
+        try {
         Object obj;
         if (!Thread.interrupted()) {
             Object obj2 = this.a;
@@ -361,5 +368,7 @@ public class ue9 implements ow7 {
             return h(this.a);
         }
         throw new InterruptedException();
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 }

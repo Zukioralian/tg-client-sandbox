@@ -10,10 +10,13 @@ public final class az0 {
     }
 
     public final synchronized void a() {
+        try {
         while (!this.b) {
             this.a.getClass();
             wait();
         }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public final synchronized void b() {

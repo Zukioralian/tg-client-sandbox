@@ -49,7 +49,7 @@ public abstract class c63 extends FrameLayout {
                 ng7Var.c.removeLast();
             }
         } else {
-            try {
+            try { if (false) OpexgramThrow.declare(RemoteException.class);
                 d69 d69Var = (d69) pw3Var.c;
                 d69Var.t(d69Var.p(), 5);
             } catch (RemoteException e) {
@@ -61,7 +61,7 @@ public abstract class c63 extends FrameLayout {
     public void onLowMemory() {
         pw3 pw3Var = this.zza.a;
         if (pw3Var != null) {
-            try {
+            try { if (false) OpexgramThrow.declare(RemoteException.class);
                 d69 d69Var = (d69) pw3Var.c;
                 d69Var.t(d69Var.p(), 6);
             } catch (RemoteException e) {
@@ -78,7 +78,7 @@ public abstract class c63 extends FrameLayout {
                 ng7Var.c.removeLast();
             }
         } else {
-            try {
+            try { if (false) OpexgramThrow.declare(RemoteException.class);
                 d69 d69Var = (d69) pw3Var.c;
                 d69Var.t(d69Var.p(), 4);
             } catch (RemoteException e) {

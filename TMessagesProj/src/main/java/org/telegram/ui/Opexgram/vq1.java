@@ -26,6 +26,7 @@ public class vq1 extends InputStream implements DataInput {
     }
 
     public final void a(int i) {
+        try {
         int i2 = 0;
         while (i2 < i) {
             int i3 = i - i2;
@@ -43,11 +44,16 @@ public class vq1 extends InputStream implements DataInput {
             i2 += skip;
         }
         this.c += i2;
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     @Override // java.io.InputStream
     public final int available() {
+        try {
         return this.a.available();
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     @Override // java.io.InputStream
@@ -57,30 +63,42 @@ public class vq1 extends InputStream implements DataInput {
 
     @Override // java.io.InputStream
     public final int read() {
+        try {
         this.c++;
         return this.a.read();
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     @Override // java.io.DataInput
     public final boolean readBoolean() {
+        try {
         this.c++;
         return this.a.readBoolean();
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     @Override // java.io.DataInput
     public final byte readByte() {
+        try {
         this.c++;
         int read = this.a.read();
         if (read >= 0) {
             return (byte) read;
         }
         throw new EOFException();
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     @Override // java.io.DataInput
     public final char readChar() {
+        try {
         this.c += 2;
         return this.a.readChar();
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     @Override // java.io.DataInput
@@ -95,12 +113,16 @@ public class vq1 extends InputStream implements DataInput {
 
     @Override // java.io.DataInput
     public final void readFully(byte[] bArr) {
+        try {
         this.c += bArr.length;
         this.a.readFully(bArr);
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     @Override // java.io.DataInput
     public final int readInt() {
+        try {
         this.c += 4;
         DataInputStream dataInputStream = this.a;
         int read = dataInputStream.read();
@@ -119,6 +141,8 @@ public class vq1 extends InputStream implements DataInput {
         }
         za.e(this.b, "Invalid byte order: ");
         return 0;
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     @Override // java.io.DataInput
@@ -129,6 +153,7 @@ public class vq1 extends InputStream implements DataInput {
 
     @Override // java.io.DataInput
     public final long readLong() {
+        try {
         this.c += 8;
         DataInputStream dataInputStream = this.a;
         int read = dataInputStream.read();
@@ -151,10 +176,13 @@ public class vq1 extends InputStream implements DataInput {
         }
         za.e(this.b, "Invalid byte order: ");
         return 0L;
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     @Override // java.io.DataInput
     public final short readShort() {
+        try {
         this.c += 2;
         DataInputStream dataInputStream = this.a;
         int read = dataInputStream.read();
@@ -171,22 +199,31 @@ public class vq1 extends InputStream implements DataInput {
         }
         za.e(this.b, "Invalid byte order: ");
         return (short) 0;
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     @Override // java.io.DataInput
     public final String readUTF() {
+        try {
         this.c += 2;
         return this.a.readUTF();
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     @Override // java.io.DataInput
     public final int readUnsignedByte() {
+        try {
         this.c++;
         return this.a.readUnsignedByte();
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     @Override // java.io.DataInput
     public final int readUnsignedShort() {
+        try {
         this.c += 2;
         DataInputStream dataInputStream = this.a;
         int read = dataInputStream.read();
@@ -203,6 +240,8 @@ public class vq1 extends InputStream implements DataInput {
         }
         za.e(this.b, "Invalid byte order: ");
         return 0;
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     @Override // java.io.InputStream
@@ -217,15 +256,21 @@ public class vq1 extends InputStream implements DataInput {
 
     @Override // java.io.DataInput
     public final void readFully(byte[] bArr, int i, int i2) {
+        try {
         this.c += i2;
         this.a.readFully(bArr, i, i2);
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     @Override // java.io.InputStream
     public final int read(byte[] bArr, int i, int i2) {
+        try {
         int read = this.a.read(bArr, i, i2);
         this.c += read;
         return read;
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */

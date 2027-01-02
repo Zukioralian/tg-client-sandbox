@@ -706,7 +706,7 @@ public static void d(org.telegram.ui.Components.PostsSearchContainer p0, long p1
 
 
     public /* synthetic */ void lambda$load$2(long j) {
-        Theme.ResourcesProvider darkThemeResourceProvider;
+        Theme.ResourcesProvider darkThemeResourceProvider = null;
         Activity activity = AndroidUtilities.getActivity();
         BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
         if (!PhotoViewer.getInstance().isVisible()) {
@@ -714,10 +714,12 @@ public static void d(org.telegram.ui.Components.PostsSearchContainer p0, long p1
                 darkThemeResourceProvider = null;
             } else if (!safeLastFragment.hasShownSheet()) {
                 darkThemeResourceProvider = safeLastFragment.getResourceProvider();
+            } else {
+                darkThemeResourceProvider = new DarkThemeResourceProvider();
             }
-            new StarsIntroActivity.StarsNeededSheet(activity, darkThemeResourceProvider, j, 15, "", new bz4(this, (byte) 0), 0L).show();
+        } else {
+            darkThemeResourceProvider = new DarkThemeResourceProvider();
         }
-        darkThemeResourceProvider = new DarkThemeResourceProvider();
         new StarsIntroActivity.StarsNeededSheet(activity, darkThemeResourceProvider, j, 15, "", new bz4(this, (byte) 0), 0L).show();
     }
 }

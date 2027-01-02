@@ -1,7 +1,14 @@
 package org.telegram.ui.Opexgram;
 
 public final class yj1 extends ak1 implements d31, j21 {
-    public static final /* synthetic */ long l = ak.a.objectFieldOffset(yj1.class.getDeclaredField("_reusableCancellableContinuation$volatile"));
+    public static final /* synthetic */ long l;
+    static {
+        try {
+            l = ak.a.objectFieldOffset(yj1.class.getDeclaredField("_reusableCancellableContinuation$volatile"));
+        } catch (Throwable _opexEx) {
+            throw OpexgramThrow.sneaky(_opexEx);
+        }
+    }
     private volatile /* synthetic */ Object _reusableCancellableContinuation$volatile;
     public final w21 d;
     public final k21 e;

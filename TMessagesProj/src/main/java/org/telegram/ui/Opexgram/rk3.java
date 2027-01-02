@@ -54,7 +54,7 @@ public final class rk3 extends Binder implements IInterface {
     }
 
     public static void u(wi3 wi3Var, rh3 rh3Var, int i, rr5 rr5Var) {
-        try {
+        try { if (false) OpexgramThrow.declare(RemoteException.class);
             qh3 qh3Var = rh3Var.e;
             qh3Var.getClass();
             qh3Var.g(i, rr5Var);

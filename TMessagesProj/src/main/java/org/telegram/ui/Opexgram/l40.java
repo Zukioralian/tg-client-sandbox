@@ -36,6 +36,7 @@ public class l40 implements lb0 {
     private volatile /* synthetic */ long sendersAndCloseStatus$volatile;
 
     static {
+        try {
         Unsafe unsafe = ak.a;
         w = unsafe.objectFieldOffset(l40.class.getDeclaredField("sendersAndCloseStatus$volatile"));
         c = AtomicLongFieldUpdater.newUpdater(l40.class, "receivers$volatile");
@@ -50,6 +51,8 @@ public class l40 implements lb0 {
         n = unsafe.objectFieldOffset(l40.class.getDeclaredField("bufferEndSegment$volatile"));
         h = unsafe.objectFieldOffset(l40.class.getDeclaredField("_closeCause$volatile"));
         p = unsafe.objectFieldOffset(l40.class.getDeclaredField("closeHandler$volatile"));
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public l40(int i) {
@@ -356,8 +359,8 @@ public class l40 implements lb0 {
         Object obj3;
         Object q;
         Object obj4;
-        String str;
-        int i;
+        String str = null;
+        int i = 0;
         l40 l40Var = this;
         Unsafe unsafe = ak.a;
         long j = v;
@@ -1338,7 +1341,7 @@ public class l40 implements lb0 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final String toString() {
-        String str;
+        String str = null;
         StringBuilder sb = new StringBuilder();
         Unsafe unsafe = ak.a;
         int longVolatile = (int) (unsafe.getLongVolatile(this, w) >> 60);

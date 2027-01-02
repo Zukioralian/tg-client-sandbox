@@ -118,6 +118,7 @@ public final /* synthetic */ class h12 implements GalleryPhotoPool.Keep, Gallery
 
     @Override // com.google.android.gms.tasks.Continuation
     public final Object then(Task task) throws Exception {
+        try {
         Bundle bundle = (Bundle) task.getResult(IOException.class);
         if (bundle == null) {
             cn1.f("SERVICE_NOT_AVAILABLE");
@@ -143,5 +144,7 @@ public final /* synthetic */ class h12 implements GalleryPhotoPool.Keep, Gallery
         Log.w("FirebaseMessaging", "Unexpected response: " + bundle, new Throwable());
         cn1.f("SERVICE_NOT_AVAILABLE");
         return null;
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 }

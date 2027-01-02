@@ -21,10 +21,11 @@ public final class ry3 implements Runnable {
 
     @Override // java.lang.Runnable
     public final void run() {
+        try {
         Exception e = null;
         Throwable th = null;
         Logger logger;
-        OutputStream outputStream;
+        OutputStream outputStream = null;
         ez3 ez3Var;
         InputStream inputStream = this.a;
         fz3 fz3Var = this.c;
@@ -70,5 +71,7 @@ public final class ry3 implements Runnable {
         fz3.a(inputStream);
         fz3.a(socket);
         ((List) ((ws0) fz3Var.asyncRunner).c).remove(this);
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 }

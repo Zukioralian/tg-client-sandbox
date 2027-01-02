@@ -41,6 +41,7 @@ public final class vn5 implements un5, ny2, q83, vp2, WebMessageListenerBoundary
 
     @Override // pb5
     public final void accept(Object obj, Object obj2) {
+        try {
         byte b = this.a;
         byte b2 = 2;
         byte b3 = 1;
@@ -134,6 +135,8 @@ public final class vn5 implements un5, ny2, q83, vp2, WebMessageListenerBoundary
                 ((hh2) jh2Var).a(obtain2, 6);
                 return;
         }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     @Override // q83

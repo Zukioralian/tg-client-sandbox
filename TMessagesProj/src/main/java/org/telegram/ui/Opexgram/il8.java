@@ -373,6 +373,7 @@ public abstract class il8 {
     }
 
     public static void p(int i, List list, k95 k95Var, boolean z) {
+        try {
         if (list == null || list.isEmpty()) {
             return;
         }
@@ -419,6 +420,8 @@ public abstract class il8 {
                 throw new iv0(i9, i2, 1, e2);
             }
         }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public static void q(int i, List list, k95 k95Var, boolean z) {

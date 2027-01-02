@@ -19,6 +19,7 @@ public class go5 {
     private volatile /* synthetic */ Object tail$volatile;
 
     static {
+        try {
         Unsafe unsafe = ak.a;
         f = unsafe.objectFieldOffset(go5.class.getDeclaredField("head$volatile"));
         b = AtomicLongFieldUpdater.newUpdater(go5.class, "deqIdx$volatile");
@@ -26,6 +27,8 @@ public class go5 {
         c = AtomicLongFieldUpdater.newUpdater(go5.class, "enqIdx$volatile");
         d = AtomicIntegerFieldUpdater.newUpdater(go5.class, "_availablePermits$volatile");
         e = unsafe.objectFieldOffset(go5.class.getDeclaredField("_availablePermits$volatile"));
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public go5() {

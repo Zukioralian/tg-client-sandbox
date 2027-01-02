@@ -7,6 +7,7 @@ public final class ex7 extends PathClassLoader {
     }
     @Override // java.lang.ClassLoader
     public final Class loadClass(String str, boolean z) {
+        try {
         if (!str.startsWith("java.") && !str.startsWith("android.")) {
             try {
                 return findClass(str);
@@ -14,5 +15,7 @@ public final class ex7 extends PathClassLoader {
             }
         }
         return super.loadClass(str, z);
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 }

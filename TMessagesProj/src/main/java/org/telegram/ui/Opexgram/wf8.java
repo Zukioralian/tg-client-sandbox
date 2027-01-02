@@ -80,6 +80,7 @@ public final class wf8 implements jy0, wm6, g44, fr1, q81, h87, ei8, zo9, pb5 {
 
     @Override // pb5
     public final void accept(Object obj, Object obj2) {
+        try {
         fm8 fm8Var = (fm8) ((ar9) obj).k();
         o88 o88Var = new o88((TaskCompletionSource) obj2, (byte) 2);
         Parcel obtain = Parcel.obtain();
@@ -94,12 +95,14 @@ public final class wf8 implements jy0, wm6, g44, fr1, q81, h87, ei8, zo9, pb5 {
             obtain.recycle();
             obtain2.recycle();
         }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     @Override // wm6
     public final Object apply(Object obj) {
         ud9 ud9Var = (ud9) obj;
-        try {
+        try { if (false) OpexgramThrow.declare(IOException.class);
             int i = ud9Var.i();
             byte[] bArr = new byte[i];
             go9 go9Var = new go9(bArr, i);
@@ -156,7 +159,10 @@ public final class wf8 implements jy0, wm6, g44, fr1, q81, h87, ei8, zo9, pb5 {
 
     @Override // fr1
     public final byte[] f() {
+        try {
         throw new MediaDrmException("Attempting to open a session using a dummy ExoMediaDrm.");
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     /* JADX WARN: Removed duplicated region for block: B:126:0x025c  */
@@ -175,7 +181,8 @@ public final class wf8 implements jy0, wm6, g44, fr1, q81, h87, ei8, zo9, pb5 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final rx g(String str, eu euVar, EnumMap enumMap) {
-        int i;
+        try {
+        int i = 0;
         gp1 gp1Var;
         pm1 pm1Var;
         boolean z;
@@ -348,9 +355,11 @@ public final class wf8 implements jy0, wm6, g44, fr1, q81, h87, ei8, zo9, pb5 {
                                                                 z4 = z5;
                                                                 i8 = i15;
                                                                 if (i17 < i8) {
+                                                                    break;
                                                                 }
                                                             } else {
                                                                 z4 = z5;
+                                                                break;
                                                             }
                                                         }
                                                         i5 = i16 - i10;
@@ -465,9 +474,12 @@ public final class wf8 implements jy0, wm6, g44, fr1, q81, h87, ei8, zo9, pb5 {
                                                 }
                                                 i22 = i21;
                                                 i21++;
+                                            } else {
+                                                break;
                                             }
                                         } else {
                                             i21 = i22;
+                                            break;
                                         }
                                     }
                                     if (iArr2 == null) {
@@ -509,6 +521,8 @@ public final class wf8 implements jy0, wm6, g44, fr1, q81, h87, ei8, zo9, pb5 {
                                                         if (i35 >= 1) {
                                                             cArr[i35] = (char) ((cArr[i35 - 1] + (929 - ((iArr[parseInt2][i35] * charAt6) % 929))) % 929);
                                                             i35--;
+                                                        } else {
+                                                            break;
                                                         }
                                                     }
                                                     cArr[0] = (char) ((929 - ((charAt6 * iArr[parseInt2][0]) % 929)) % 929);
@@ -650,6 +664,8 @@ public final class wf8 implements jy0, wm6, g44, fr1, q81, h87, ei8, zo9, pb5 {
                 }
                 return null;
         }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     @Override // fr1

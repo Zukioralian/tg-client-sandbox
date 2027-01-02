@@ -742,6 +742,8 @@ public static void b() {
                     }
                 }
             }
+        } catch (Throwable _ex) {
+            throw org.telegram.ui.Opexgram.OpexgramThrow.sneaky(_ex);
         } finally {
             try {
             } finally {

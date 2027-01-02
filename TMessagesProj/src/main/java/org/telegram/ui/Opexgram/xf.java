@@ -74,7 +74,7 @@ public final class xf extends mf implements xl3, LayoutInflater.Factory2 {
     public boolean U;
     public boolean V;
     public Configuration W;
-    public final int X;
+    public int X;
     public int Y;
     public int Z;
     public boolean a0;

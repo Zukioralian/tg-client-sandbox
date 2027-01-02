@@ -59,7 +59,7 @@ public abstract class w0 implements q30 {
 
     public final synchronized void c() {
         if (!this.isRead) {
-            try {
+            try { if (false) OpexgramThrow.declare(IOException.class);
                 LOG.b("mem mapping " + getType());
                 throw null;
             } catch (IOException e) {
@@ -70,6 +70,7 @@ public abstract class w0 implements q30 {
 
     @Override // q30
     public void getBox(WritableByteChannel writableByteChannel) {
+        try {
         if (!this.isRead) {
             ByteBuffer allocate = ByteBuffer.allocate((b() ? 8 : 16) + ("uuid".equals(getType()) ? 16 : 0));
             a(allocate);
@@ -94,6 +95,8 @@ public abstract class w0 implements q30 {
             }
         }
         writableByteChannel.write((ByteBuffer) allocate3.rewind());
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public long getContentSize() {

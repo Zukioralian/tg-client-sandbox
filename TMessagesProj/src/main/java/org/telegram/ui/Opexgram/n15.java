@@ -17,6 +17,7 @@ public final class n15 {
     public final ArrayList i;
 
     public n15(String str) {
+        try {
         this.a = str;
         JSONObject jSONObject = new JSONObject(str);
         this.b = jSONObject;
@@ -65,6 +66,8 @@ public final class n15 {
             arrayList2.add(new k15(optJSONObject));
             this.i = arrayList2;
         }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public final k15 a() {

@@ -330,6 +330,7 @@ public final class ab6 extends u61 implements View.OnClickListener {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final Drawable e(String str) {
+        try {
         WeakHashMap weakHashMap = this.v;
         Context context = this.t;
         Drawable drawable = null;
@@ -357,7 +358,7 @@ public final class ab6 extends u61 implements View.OnClickListener {
                     return newDrawable2;
                 }
                 Uri parse = Uri.parse(str);
-                try {
+                try { if (false) OpexgramThrow.declare(FileNotFoundException.class);
                 } catch (FileNotFoundException e) {
                     Log.w("SuggestionsAdapter", "Icon not found: " + parse + ", " + e.getMessage());
                 }
@@ -391,6 +392,8 @@ public final class ab6 extends u61 implements View.OnClickListener {
             }
         }
         return drawable;
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public final Cursor f(SearchableInfo searchableInfo, String str) {

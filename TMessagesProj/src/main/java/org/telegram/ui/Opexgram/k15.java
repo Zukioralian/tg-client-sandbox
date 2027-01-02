@@ -14,6 +14,7 @@ public final class k15 {
     public final ke2 g;
 
     public k15(JSONObject jSONObject) {
+        try {
         this.a = jSONObject.optString("formattedPrice");
         this.b = jSONObject.optLong("priceAmountMicros");
         this.c = jSONObject.optString("priceCurrencyCode");
@@ -86,5 +87,7 @@ public final class k15 {
                 }
             }
         }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 }

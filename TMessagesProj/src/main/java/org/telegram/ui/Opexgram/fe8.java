@@ -6,7 +6,7 @@ import java.util.Arrays;
 
 public abstract class fe8 {
     public static final void b(fe8 fe8Var, byte[] bArr, int i) {
-        try {
+        try { if (false) OpexgramThrow.declare(IOException.class);
             j95 j95Var = new j95(bArr, i);
             fe8Var.a(j95Var);
             ByteBuffer byteBuffer = (ByteBuffer) j95Var.b;
@@ -98,15 +98,18 @@ public abstract class fe8 {
     }
 
     public final fe8 d() {
+        try {
         fe8 fe8Var = (fe8) super.clone();
         Object obj = df8.a;
         return fe8Var;
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public final String toString() {
         String valueOf;
         StringBuffer stringBuffer = new StringBuffer();
-        try {
+        try { if (false) OpexgramThrow.declare(InvocationTargetException.class); if (false) OpexgramThrow.declare(IllegalAccessException.class);
             g89.a(null, this, new StringBuffer(), stringBuffer);
             return stringBuffer.toString();
         } catch (IllegalAccessException e) {

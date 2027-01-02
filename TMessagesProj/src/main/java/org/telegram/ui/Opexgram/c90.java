@@ -13,10 +13,13 @@ public class c90 extends ak1 implements a90, d31, e07 {
     public final t21 e;
 
     static {
+        try {
         Unsafe unsafe = ak.a;
         f = unsafe.objectFieldOffset(c90.class.getDeclaredField("_decisionAndIndex$volatile"));
         l = unsafe.objectFieldOffset(c90.class.getDeclaredField("_state$volatile"));
         h = unsafe.objectFieldOffset(c90.class.getDeclaredField("_parentHandle$volatile"));
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public c90(int i, j21 j21Var) {
@@ -387,6 +390,7 @@ public class c90 extends ak1 implements a90, d31, e07 {
     }
 
     public final Object q() {
+        try {
         c90 current = this;
         boolean reusable = current.w();
         while (true) {
@@ -429,6 +433,8 @@ public class c90 extends ak1 implements a90, d31, e07 {
             }
             current = receiver;
         }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public final Object r() {

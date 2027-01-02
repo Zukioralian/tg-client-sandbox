@@ -60,7 +60,7 @@ public abstract class vo9 extends in9 {
         if (vo9Var != null) {
             return vo9Var;
         }
-        try {
+        try { if (false) OpexgramThrow.declare(InstantiationException.class);
             vo9 vo9Var2 = (vo9) ((vo9) gr9.a.allocateInstance(cls)).h(6, null);
             if (vo9Var2 != null) {
                 map.put(cls, vo9Var2);

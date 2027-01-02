@@ -351,6 +351,7 @@ public class j95 implements xv6, ok5, qu4, pb5, OnSuccessListener, jx2, OnComple
     }
 
     public final void h(int i, String str) {
+        try {
         ByteBuffer byteBuffer = (ByteBuffer) this.b;
         o(i, 2);
         try {
@@ -375,9 +376,12 @@ public class j95 implements xv6, ok5, qu4, pb5, OnSuccessListener, jx2, OnComple
             iv0Var.initCause(e);
             throw iv0Var;
         }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public final void i(int i, byte[] bArr) {
+        try {
         o(i, 2);
         m(bArr.length);
         int length = bArr.length;
@@ -386,6 +390,8 @@ public class j95 implements xv6, ok5, qu4, pb5, OnSuccessListener, jx2, OnComple
             throw new iv0(byteBuffer.position(), byteBuffer.limit());
         }
         byteBuffer.put(bArr, 0, length);
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     @Override // qu4
@@ -401,12 +407,15 @@ public class j95 implements xv6, ok5, qu4, pb5, OnSuccessListener, jx2, OnComple
     }
 
     public final void l(int i) {
+        try {
         byte b = (byte) i;
         ByteBuffer byteBuffer = (ByteBuffer) this.b;
         if (!byteBuffer.hasRemaining()) {
             throw new iv0(byteBuffer.position(), byteBuffer.limit());
         }
         byteBuffer.put(b);
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public final void m(int i) {

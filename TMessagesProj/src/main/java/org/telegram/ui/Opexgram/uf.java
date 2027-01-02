@@ -38,7 +38,7 @@ public final class uf extends vd1 {
     @Override // vd1
     public final int f() {
         Location location;
-        boolean z;
+        boolean z = false;
         long j;
         Location location2;
         byte b = this.c;

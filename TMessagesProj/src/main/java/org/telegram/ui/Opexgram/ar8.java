@@ -20,17 +20,20 @@ public final class ar8 extends wb8 {
     /* JADX WARN: Type inference failed for: r1v2, types: [uk8] */
     /* JADX WARN: Type inference failed for: r2v1, types: [java.lang.Object, wb8] */
     public static ar8 n(byte[] bArr, h78 h78Var) {
+        try {
         ar8 ar8Var = zzb;
         int length = bArr.length;
         if (length != 0) {
             ar8 r2 = (ar8) ar8Var.d(4);
-            try {
+            try { if (false) OpexgramThrow.declare(IOException.class);
                 uk8 a = ck8.c.a(r2.getClass());
                 j87 j87Var = new j87();
                 h78Var.getClass();
                 a.a(r2, bArr, 0, length, j87Var);
                 a.zzf(r2);
                 ar8Var = r2;
+            } catch (nd8 e2) {
+                throw e2;
             } catch (IOException e) {
                 if (e.getCause() instanceof nd8) {
                     throw ((nd8) e.getCause());
@@ -39,8 +42,6 @@ public final class ar8 extends wb8 {
             } catch (IndexOutOfBoundsException unused) {
                 f67.n("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
                 return null;
-            } catch (nd8 e2) {
-                throw e2;
             } catch (on8 e3) {
                 f67.n(e3.getMessage());
                 return null;
@@ -51,6 +52,8 @@ public final class ar8 extends wb8 {
         }
         f67.n(new on8().getMessage());
         return null;
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public static void p(ar8 ar8Var, xt8 xt8Var) {

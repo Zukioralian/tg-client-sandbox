@@ -125,6 +125,7 @@ public final class yv3 implements Callable {
                                         if (readInt == 0) {
                                             kq7.g("BillingClient", "highestLevelSupportedForSubs: " + i4);
                                             i3 = readInt;
+                                            break;
                                         } else {
                                             i4--;
                                             i3 = readInt;
@@ -137,9 +138,11 @@ public final class yv3 implements Callable {
                                         hm7Var.d.k(0);
                                         hm7Var.b(z2 ? et7.h : et7.f, i5, a, z);
                                         hm7Var.c(z2 ? et7.h : et7.f);
+                                        break;
                                     }
                                 } else {
                                     i4 = 0;
+                                    break;
                                 }
                             }
                             yvVar2.k = i4 >= 3;
@@ -163,10 +166,13 @@ public final class yv3 implements Callable {
                                         yvVar2.l = i2;
                                         kq7.g("BillingClient", "mHighestLevelSupportedForInApp: " + i2);
                                         i3 = readInt2;
+                                        break;
                                     } else {
                                         i2--;
                                         i3 = readInt2;
                                     }
+                                } else {
+                                    break;
                                 }
                             }
                             int i6 = yvVar2.l;

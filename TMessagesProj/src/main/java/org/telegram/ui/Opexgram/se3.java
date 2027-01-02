@@ -442,6 +442,8 @@ public final class se3 {
                                     }
                                     i28++;
                                     iArr10 = iArr3;
+                                } else {
+                                    break;
                                 }
                             }
                             i27 = i2 + 1;

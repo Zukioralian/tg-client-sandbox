@@ -204,16 +204,16 @@ public final class jk1 {
         char charAt;
         int i3;
         vt1 vt1Var;
-        gd2 gd2Var2;
+        gd2 gd2Var2 = null;
         char c;
-        je2 je2Var;
+        je2 je2Var = null;
         int i4;
-        StringBuilder Q;
+        StringBuilder Q = null;
         int i5;
         int i6;
         int i7;
         int i8;
-        mw2 mw2Var;
+        mw2 mw2Var = null;
         char charAt2;
         mw2 mw2Var2;
         int i9;
@@ -314,7 +314,6 @@ public final class jk1 {
                                             gd2Var.b = i23;
                                             break;
                                         }
-                                        break;
                                     case 1:
                                         v0Var = v0Var3;
                                         z = isEmpty;
@@ -334,9 +333,13 @@ public final class jk1 {
                                                         i28++;
                                                     } else if (charAt6 == '~') {
                                                         i29++;
+                                                    } else {
+                                                        break;
                                                     }
                                                     i27++;
                                                     i26 = i3;
+                                                } else {
+                                                    break;
                                                 }
                                             }
                                             int i30 = 3;
@@ -349,10 +352,13 @@ public final class jk1 {
                                                             c = '`';
                                                             if (str5.charAt(i31) != '`') {
                                                                 i31++;
+                                                            } else {
+                                                                break;
                                                             }
                                                         } else {
                                                             c = '`';
                                                             i31 = -1;
+                                                            break;
                                                         }
                                                     }
                                                     if (i31 == -1) {
@@ -405,12 +411,15 @@ public final class jk1 {
                                                         while (true) {
                                                             if (length4 < i33) {
                                                                 length4 = i33 - 1;
+                                                                break;
                                                             } else {
                                                                 char charAt8 = str6.charAt(length4);
                                                                 if (charAt8 == c5 || charAt8 == c4) {
                                                                     length4--;
                                                                     c5 = '\t';
                                                                     c4 = ' ';
+                                                                } else {
+                                                                    break;
                                                                 }
                                                             }
                                                         }
@@ -418,8 +427,11 @@ public final class jk1 {
                                                         while (true) {
                                                             if (i34 < i33) {
                                                                 i34 = i33 - 1;
+                                                                break;
                                                             } else if (str6.charAt(i34) == '#') {
                                                                 i34--;
+                                                            } else {
+                                                                break;
                                                             }
                                                         }
                                                         int i35 = i34;
@@ -431,9 +443,11 @@ public final class jk1 {
                                                                     i35 = i36 - 1;
                                                                 } else {
                                                                     i5 = i36;
+                                                                    break;
                                                                 }
                                                             } else {
                                                                 i5 = i33 - 1;
+                                                                break;
                                                             }
                                                         }
                                                         je2Var = i5 != i34 ? new je2(b, str6.subSequence(i33, i5 + 1).toString()) : new je2(b, str6.subSequence(i33, length4 + 1).toString());
@@ -547,8 +561,10 @@ public final class jk1 {
                                             while (true) {
                                                 if (i42 >= length5) {
                                                     i6 = length5 - i41;
+                                                    break;
                                                 } else if ('$' != str8.charAt(i42)) {
                                                     i6 = i42 - i41;
+                                                    break;
                                                 } else {
                                                     i42++;
                                                 }
@@ -601,10 +617,12 @@ public final class jk1 {
                                                                     i50++;
                                                                 } else {
                                                                     i9 = 1;
+                                                                    break;
                                                                 }
                                                                 i48 = i51 + 1;
                                                             } else {
                                                                 i9 = i;
+                                                                break;
                                                             }
                                                         }
                                                         if (i7 == 0 || ((!(lw2Var instanceof bq4) || ((bq4) lw2Var).f == 1) && i9 != 0)) {
@@ -689,6 +707,7 @@ public final class jk1 {
                                                         }
                                                     } else {
                                                         i8 = i45;
+                                                        break;
                                                     }
                                                 }
                                                 if (i54 >= 1 && ((i10 = i53 + 1) >= str9.length() || (charAt4 = str9.charAt(i10)) == '\t' || charAt4 == ' ')) {
@@ -848,12 +867,15 @@ public final class jk1 {
                                     i14 = i;
                                     v0Var3 = v0Var;
                                     isEmpty = z;
+                                } else {
+                                    break;
                                 }
                             } else {
                                 i = i14;
                                 v0Var = v0Var3;
                                 z = isEmpty;
                                 gd2Var = null;
+                                break;
                             }
                         }
                         if (gd2Var == null) {
@@ -898,6 +920,7 @@ public final class jk1 {
             } else {
                 v0Var = v0Var3;
                 z = isEmpty;
+                break;
             }
         }
         if (!z && !this.h && h().c()) {

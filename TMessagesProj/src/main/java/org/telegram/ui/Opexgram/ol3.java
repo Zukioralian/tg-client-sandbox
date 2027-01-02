@@ -238,7 +238,7 @@ public final class ol3 {
             Collection g2 = new tx3(tj2Var, new j53((Object) new m50((byte) 12), (byte) 19)).g();
             zd7 zd7Var = j;
             zd7Var.getClass();
-            try {
+            try { if (false) OpexgramThrow.declare(IOException.class);
                 zd7Var.c(sb, g2.iterator());
             } catch (IOException e) {
                 gk3.d(e);

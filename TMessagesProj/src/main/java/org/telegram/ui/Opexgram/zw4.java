@@ -18,7 +18,7 @@ public final class zw4 extends Surface {
     }
 
     public static int a(Context context) {
-        try {
+        try { if (false) OpexgramThrow.declare(q72.class);
             int i = Build.VERSION.SDK_INT;
             if ((i < 24 || (i < 26 && ("samsung".equals(Build.MANUFACTURER) || "XT1650".equals(Build.MODEL) || !context.getPackageManager().hasSystemFeature("android.hardware.vr.high_performance")))) ? false : qo8.b("EGL_EXT_protected_content")) {
                 return qo8.b("EGL_KHR_surfaceless_context") ? 1 : 2;

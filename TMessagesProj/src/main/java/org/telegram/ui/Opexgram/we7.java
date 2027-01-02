@@ -11,6 +11,7 @@ public final class we7 implements IInterface {
     }
 
     public final void a(dx7 dx7Var, n62 n62Var) {
+        try {
         Parcel obtain = Parcel.obtain();
         Parcel obtain2 = Parcel.obtain();
         try {
@@ -24,6 +25,8 @@ public final class we7 implements IInterface {
             obtain2.recycle();
             obtain.recycle();
         }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     @Override // android.os.IInterface

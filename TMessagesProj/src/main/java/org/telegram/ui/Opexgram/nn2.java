@@ -4,9 +4,9 @@ import java.util.Iterator;
 public final class nn2 extends tr6 {
     public int b;
     public Object c;
-    public final /* synthetic */ byte d;
-    public final Iterator e;
-    public final /* synthetic */ Object f;
+    public /* synthetic */ byte d;
+    public Iterator e;
+    public /* synthetic */ Object f;
 
     /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
     public nn2(cs5 cs5Var) {

@@ -317,7 +317,7 @@ task checkVisibility {
 }
 
 tasks.withType(JavaCompile).configureEach {
-    options.compilerArgs += ['-Xmaxerrs', '1000', '-XDcompilePolicy=simple', '-XDshould-stop.ifError=GENERATE']
+    options.compilerArgs += ['-Xmaxerrs', '10000', '-XDcompilePolicy=simple', '-XDshould-stop.ifError=GENERATE']
 }
 
 preBuild.dependsOn checkVisibility

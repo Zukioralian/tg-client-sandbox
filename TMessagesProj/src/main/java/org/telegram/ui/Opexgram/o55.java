@@ -27,7 +27,7 @@ public final class o55 extends x2 {
     public final ml p;
     public final wp r;
     public final String s;
-    public final ResultReceiver t;
+    public ResultReceiver t;
 
     public o55(r55 r55Var, u55 u55Var, byte[] bArr, ArrayList arrayList, Double d, ArrayList arrayList2, dq dqVar, Integer num, mh6 mh6Var, String str, wp wpVar, String str2, ResultReceiver resultReceiver) {
         this.t = resultReceiver;
@@ -65,7 +65,7 @@ public final class o55 extends x2 {
         this.l = num;
         this.n = mh6Var;
         if (str != null) {
-            try {
+            try { if (false) OpexgramThrow.declare(ll.class);
                 this.p = ml.a(str);
             } catch (ll e2) {
                 throw new IllegalArgumentException(e2);
@@ -207,7 +207,7 @@ public final class o55 extends x2 {
             wpVar = null;
         }
         if (jSONObject.has("attestation")) {
-            try {
+            try { if (false) OpexgramThrow.declare(ll.class);
                 mlVar = ml.a(jSONObject.getString("attestation"));
             } catch (ll e) {
                 Log.w("PKCCreationOptions", "Invalid AttestationConveyancePreference", e);

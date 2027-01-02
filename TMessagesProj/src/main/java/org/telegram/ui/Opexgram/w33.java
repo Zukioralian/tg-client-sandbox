@@ -56,7 +56,7 @@ public final class w33 {
     public final synchronized int b() {
         PackageInfo packageInfo;
         if (this.a == 0) {
-            try {
+            try { if (false) OpexgramThrow.declare(NameNotFoundException.class);
                 packageInfo = e87.a((Context) this.c).a(0, "com.google.android.gms");
             } catch (PackageManager.NameNotFoundException e2) {
                 Log.w("Metadata", "Failed to find package ".concat(e2.toString()));

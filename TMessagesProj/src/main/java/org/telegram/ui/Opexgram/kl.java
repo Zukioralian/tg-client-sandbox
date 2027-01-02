@@ -16,12 +16,15 @@ public enum kl implements Parcelable {
     }
 
     public static kl a(String str) {
+        try {
         for (kl klVar : values()) {
             if (str.equals(klVar.a)) {
                 return klVar;
             }
         }
         throw new jl(x93.j("Attachment ", str, " not supported"));
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     @Override // android.os.Parcelable

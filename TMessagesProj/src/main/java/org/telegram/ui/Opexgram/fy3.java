@@ -4,7 +4,14 @@ import sun.misc.Unsafe;
 
 public final class fy3 extends go5 implements dy3 {
     public static final /* synthetic */ AtomicReferenceFieldUpdater h = AtomicReferenceFieldUpdater.newUpdater(fy3.class, Object.class, "owner$volatile");
-    public static final /* synthetic */ long i = ak.a.objectFieldOffset(fy3.class.getDeclaredField("owner$volatile"));
+    public static final /* synthetic */ long i;
+    static {
+        try {
+            i = ak.a.objectFieldOffset(fy3.class.getDeclaredField("owner$volatile"));
+        } catch (Throwable _opexEx) {
+            throw OpexgramThrow.sneaky(_opexEx);
+        }
+    }
     private volatile /* synthetic */ Object owner$volatile = nk7.a;
 
     public final Object c(j21 j21Var) {

@@ -14,7 +14,7 @@ public abstract class mp8 implements Comparable {
         try {
             return s89.a(cq8Var);
         } finally {
-            try {
+            try { if (false) OpexgramThrow.declare(IOException.class);
                 cq8Var.close();
             } catch (IOException unused) {
             }
@@ -26,10 +26,13 @@ public abstract class mp8 implements Comparable {
     }
 
     public final mp8 b(Class cls) {
+        try {
         if (cls.isInstance(this)) {
             return (mp8) cls.cast(this);
         }
         throw new cp8(nv1.m("Expected a ", cls.getName(), " value, but got ", getClass().getName()));
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public int zza() {

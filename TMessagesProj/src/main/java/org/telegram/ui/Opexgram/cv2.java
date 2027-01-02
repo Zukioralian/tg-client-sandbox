@@ -4,7 +4,14 @@ import sun.misc.Unsafe;
 
 public final class cv2 extends w21 implements xe1 {
     public static final /* synthetic */ AtomicIntegerFieldUpdater l = AtomicIntegerFieldUpdater.newUpdater(cv2.class, "runningWorkers$volatile");
-    public static final /* synthetic */ long n = ak.a.objectFieldOffset(cv2.class.getDeclaredField("runningWorkers$volatile"));
+    public static final /* synthetic */ long n;
+    static {
+        try {
+            n = ak.a.objectFieldOffset(cv2.class.getDeclaredField("runningWorkers$volatile"));
+        } catch (Throwable _opexEx) {
+            throw OpexgramThrow.sneaky(_opexEx);
+        }
+    }
     public final /* synthetic */ xe1 c;
     public final w21 d;
     public final int e;

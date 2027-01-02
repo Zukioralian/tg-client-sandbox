@@ -14,9 +14,12 @@ public abstract class wo2 implements io2, ys0 {
     private volatile /* synthetic */ Object _state$volatile;
 
     static {
+        try {
         Unsafe unsafe = ak.a;
         b = unsafe.objectFieldOffset(wo2.class.getDeclaredField("_state$volatile"));
         a = unsafe.objectFieldOffset(wo2.class.getDeclaredField("_parentHandle$volatile"));
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public wo2(boolean z) {
@@ -433,6 +436,7 @@ public abstract class wo2 implements io2, ys0 {
     }
 
     public final Object h(j21 j21Var) {
+        try {
         Object v;
         do {
             v = v();
@@ -447,6 +451,8 @@ public abstract class wo2 implements io2, ys0 {
         no2Var.s();
         no2Var.v(new x80(ns8.b(this, true, new te5(no2Var)), (byte) 2));
         return no2Var.q();
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:12:0x0035, code lost:
@@ -689,7 +695,7 @@ public abstract class wo2 implements io2, ys0 {
     public final Object p(po2 po2Var, Object obj) {
         po2 po2Var2;
         Throwable th;
-        Throwable r;
+        Throwable r = null;
         wo2 wo2Var;
         po2 po2Var3;
         ux0 ux0Var = obj instanceof ux0 ? (ux0) obj : null;
@@ -755,6 +761,7 @@ public abstract class wo2 implements io2, ys0 {
     }
 
     public final Object q() {
+        try {
         Object v = v();
         if (v instanceof hk2) {
             le6.f("This job has not completed yet");
@@ -764,6 +771,8 @@ public abstract class wo2 implements io2, ys0 {
             throw ((ux0) v).a;
         }
         return zj7.a(v);
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public final Throwable r(po2 po2Var, ArrayList arrayList) {
@@ -892,8 +901,8 @@ public abstract class wo2 implements io2, ys0 {
     public final ek1 z(boolean z, mo2 mo2Var) {
         wo2 wo2Var;
         mo2 mo2Var2;
-        q14 q14Var;
-        boolean c2;
+        q14 q14Var = null;
+        boolean c2 = false;
         mo2Var.d = this;
         loop0: while (true) {
             Object v = this.v();

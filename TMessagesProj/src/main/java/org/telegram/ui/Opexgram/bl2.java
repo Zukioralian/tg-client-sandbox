@@ -221,8 +221,8 @@ public final class bl2 implements TextWatcher {
         int i5;
         TextPaint textPaint;
         ReplacementSpan replacementSpan;
-        boolean z;
-        float measureText;
+        boolean z = false;
+        float measureText = 0.0f;
         boolean z2;
         ReplacementSpan replacementSpan2;
         boolean z3;

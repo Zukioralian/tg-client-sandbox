@@ -25,6 +25,7 @@ public final class yw4 extends HandlerThread implements Handler.Callback {
     }
 
     public final void a(int i) {
+        try {
         EGLSurface eglCreatePbufferSurface;
         this.a.getClass();
         qm1 qm1Var = this.a;
@@ -93,6 +94,8 @@ public final class yw4 extends HandlerThread implements Handler.Callback {
         SurfaceTexture surfaceTexture2 = this.a.f;
         surfaceTexture2.getClass();
         this.e = new zw4(this, surfaceTexture2, i != 0);
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     /* JADX WARN: Multi-variable type inference failed */
@@ -138,7 +141,7 @@ public final class yw4 extends HandlerThread implements Handler.Callback {
         int i = message.what;
         try {
             if (i == 1) {
-                try {
+                try { if (false) OpexgramThrow.declare(q72.class);
                     try {
                         a(message.arg1);
                         synchronized (this) {
@@ -174,7 +177,6 @@ public final class yw4 extends HandlerThread implements Handler.Callback {
                     } finally {
                     }
                 }
-                return true;
             }
             return true;
         } catch (Throwable th) {

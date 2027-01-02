@@ -422,6 +422,7 @@ public class di implements ty2, il2, c53, y42 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void J(j81 j81Var, Uri uri, Map map, long j, long j2, i45 i45Var) {
+        try {
         xs1 xs1Var;
         bc1 bc1Var = new bc1(j81Var, j, j2);
         this.d = bc1Var;
@@ -477,6 +478,8 @@ public class di implements ty2, il2, c53, y42 {
             xs1Var = xs1Var3;
         }
         xs1Var.init(i45Var);
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public final boolean K(rh3 rh3Var) {

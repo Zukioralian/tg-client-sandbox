@@ -5,7 +5,7 @@ public abstract class k18 {
     protected int zza;
 
     public final byte[] a() {
-        try {
+        try { if (false) OpexgramThrow.declare(IOException.class);
             wb8 wb8Var = (wb8) this;
             int e = wb8Var.e();
             byte[] bArr = new byte[e];

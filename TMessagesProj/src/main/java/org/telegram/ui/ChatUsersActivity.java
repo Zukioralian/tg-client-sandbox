@@ -4259,7 +4259,7 @@ public class ChatUsersActivity extends BaseFragment implements NotificationCente
         int i;
         ArrayList<TLObject> arrayList3;
         LongSparseArray<TLObject> m33Var;
-        int i2;
+        int i2 = 0;
         TLRPC.Chat chat;
         LongSparseArray<TLRPC.GroupCallParticipant> m33Var2;
         boolean z = false;

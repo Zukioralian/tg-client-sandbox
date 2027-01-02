@@ -83,7 +83,7 @@ public final class hb7 implements l82, m82 {
             if (j(ub7Var.b) != null) {
                 it.remove();
             } else {
-                try {
+                try { if (false) OpexgramThrow.declare(RemoteException.class); if (false) OpexgramThrow.declare(DeadObjectException.class);
                     ub7Var.e.a.accept(f82Var, new TaskCompletionSource());
                 } catch (DeadObjectException unused) {
                     onConnectionSuspended(3);
@@ -162,7 +162,7 @@ public final class hb7 implements l82, m82 {
             by5 by5Var = this.d;
             f82 f82Var = this.b;
             mc7Var.c(by5Var, f82Var.w());
-            try {
+            try { if (false) OpexgramThrow.declare(DeadObjectException.class);
                 mc7Var.d(this);
                 return true;
             } catch (DeadObjectException unused) {
@@ -177,7 +177,7 @@ public final class hb7 implements l82, m82 {
             by5 by5Var2 = this.d;
             f82 f82Var2 = this.b;
             mc7Var.c(by5Var2, f82Var2.w());
-            try {
+            try { if (false) OpexgramThrow.declare(DeadObjectException.class);
                 mc7Var.d(this);
                 return true;
             } catch (DeadObjectException unused2) {

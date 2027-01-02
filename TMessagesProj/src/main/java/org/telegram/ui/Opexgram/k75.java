@@ -188,7 +188,7 @@ public final class k75 extends RecyclerListView {
         int y;
         int measuredHeight;
         c75 c75Var;
-        int y2;
+        int y2 = 0;
         int i;
         ImageReceiver photoImage;
         boolean drawChild = super.drawChild(canvas, view, j);

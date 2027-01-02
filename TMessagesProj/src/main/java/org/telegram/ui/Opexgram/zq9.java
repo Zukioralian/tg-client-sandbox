@@ -117,7 +117,7 @@ public final class zq9 extends f82 {
             }
             if (zq9Var != null) {
                 B();
-                try {
+                try { if (false) OpexgramThrow.declare(RemoteException.class);
                     try {
                         ((lg7) k()).x();
                     } finally {

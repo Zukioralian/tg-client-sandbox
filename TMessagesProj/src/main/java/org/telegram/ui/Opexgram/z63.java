@@ -35,7 +35,7 @@ public final class z63 extends f87 {
     */
     public final void A(kg6 kg6Var) {
         long j;
-        x63 x63Var;
+        x63 x63Var = null;
         w63 w63Var;
         Object obj;
         uk3 a;

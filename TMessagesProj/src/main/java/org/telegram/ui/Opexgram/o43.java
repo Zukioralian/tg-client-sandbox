@@ -459,7 +459,7 @@ public final class o43 extends View {
     public final void o(int i) {
         float f;
         String str;
-        String string;
+        String string = null;
         int i2;
         int i3;
         float f2;

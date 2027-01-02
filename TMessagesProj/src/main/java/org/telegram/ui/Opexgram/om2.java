@@ -1,7 +1,14 @@
 package org.telegram.ui.Opexgram;
 
 public final class om2 extends mo2 {
-    public static final /* synthetic */ long f = ak.a.objectFieldOffset(om2.class.getDeclaredField("_invoked$volatile"));
+    public static final /* synthetic */ long f;
+    static {
+        try {
+            f = ak.a.objectFieldOffset(om2.class.getDeclaredField("_invoked$volatile"));
+        } catch (Throwable _opexEx) {
+            throw OpexgramThrow.sneaky(_opexEx);
+        }
+    }
     private volatile /* synthetic */ int _invoked$volatile = 0;
     public final v32 e;
 

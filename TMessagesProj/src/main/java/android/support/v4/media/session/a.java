@@ -46,6 +46,7 @@ public class a {
             this.d.put(rf3Var, ba3Var);
             rf3Var.c = ba3Var;
             try {
+                if (false) org.telegram.ui.Opexgram.OpexgramThrow.declare(RemoteException.class);
                 mediaSessionCompat$Token.a().l(ba3Var);
                 rf3Var.e(13, null, null);
             } catch (RemoteException e) {
@@ -60,6 +61,7 @@ public class a {
         synchronized (this.b) {
             if (this.e.a() != null) {
                 try {
+                    if (false) org.telegram.ui.Opexgram.OpexgramThrow.declare(RemoteException.class);
                     ba3 ba3Var = (ba3) this.d.remove(rf3Var);
                     if (ba3Var != null) {
                         rf3Var.c = null;

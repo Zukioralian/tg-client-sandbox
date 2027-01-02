@@ -32,6 +32,7 @@ public final class fy1 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final int a(ys1 ys1Var, zy4 zy4Var) {
+        try {
         while (true) {
             nw nwVar = this.c;
             nwVar.getClass();
@@ -84,6 +85,10 @@ public final class fy1 {
                 nwVar.h = nw.a(nwVar.b, nwVar.d, j6, nwVar.f, j7, nwVar.c);
             }
         }
+
+
+        return 0;
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public final void d(long j) {

@@ -182,13 +182,14 @@ public final class wq1 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final Serializable g(ByteOrder byteOrder) {
+        try {
         Exception e = null;
         Throwable th = null;
         vq1 vq1Var;
-        InputStream inputStream;
+        InputStream inputStream = null;
         String str;
         byte b;
-        
+
         byte[] bArr = this.d;
         InputStream inputStream2 = null;
         try {
@@ -362,6 +363,10 @@ public final class wq1 {
             }
             throw th;
         }
+
+
+        return null;
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public final String toString() {

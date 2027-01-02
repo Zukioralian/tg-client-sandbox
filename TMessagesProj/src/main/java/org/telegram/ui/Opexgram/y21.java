@@ -7,7 +7,14 @@ import sun.misc.Unsafe;
 
 public final class y21 extends Thread {
     public static final /* synthetic */ AtomicIntegerFieldUpdater n = AtomicIntegerFieldUpdater.newUpdater(y21.class, "workerCtl$volatile");
-    public static final /* synthetic */ long p = ak.a.objectFieldOffset(y21.class.getDeclaredField("workerCtl$volatile"));
+    public static final /* synthetic */ long p;
+    static {
+        try {
+            p = ak.a.objectFieldOffset(y21.class.getDeclaredField("workerCtl$volatile"));
+        } catch (Throwable _opexEx) {
+            throw OpexgramThrow.sneaky(_opexEx);
+        }
+    }
     public final c87 a;
     public final ca5 b;
     public z21 c;
@@ -289,15 +296,15 @@ public final class y21 extends Thread {
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:72:0x0004, code lost:
-    
+
         continue;
      */
     /* JADX WARN: Code restructure failed: missing block: B:73:0x0004, code lost:
-    
+
         continue;
      */
     /* JADX WARN: Code restructure failed: missing block: B:74:0x0004, code lost:
-    
+
         continue;
      */
     @Override // java.lang.Thread, java.lang.Runnable

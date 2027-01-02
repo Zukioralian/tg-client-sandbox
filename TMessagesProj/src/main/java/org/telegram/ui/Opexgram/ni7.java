@@ -114,6 +114,7 @@ public final class ni7 {
     }
 
     public static int[] j(JSONArray jSONArray) {
+        try {
         if (jSONArray == null) {
             return null;
         }
@@ -122,6 +123,8 @@ public final class ni7 {
             iArr[i] = jSONArray.getInt(i);
         }
         return iArr;
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public final void a(ui7 ui7Var, int i, Integer num) {
@@ -363,10 +366,13 @@ public final class ni7 {
     }
 
     public final long p() {
+        try {
         jl3 jl3Var = this.f;
         if (jl3Var != null) {
             return jl3Var.b;
         }
         throw new ci7();
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 }

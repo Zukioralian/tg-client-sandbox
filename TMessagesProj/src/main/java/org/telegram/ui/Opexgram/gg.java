@@ -106,6 +106,7 @@ public class gg implements qw {
 
     @Override
     public pw a(ys1 ys1Var, long j) {
+        try {
         if (this.a == 2) {
             long position = ys1Var.getPosition();
             long firstTime = h(ys1Var);
@@ -162,6 +163,8 @@ public class gg implements qw {
             return new pw(-2, lastTime, position + lastPacketEnd);
         }
         return pw.d;
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     @Override
@@ -197,6 +200,7 @@ public class gg implements qw {
     }
 
     public final long h(ys1 ys1Var) {
+        try {
         hy1 hy1Var = (hy1) this.d;
         jy1 jy1Var = (jy1) this.c;
         while (ys1Var.g() < ys1Var.getLength() - 6) {
@@ -230,6 +234,8 @@ public class gg implements qw {
         }
         ys1Var.h((int) (ys1Var.getLength() - ys1Var.g()));
         return jy1Var.j;
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public final Object i(int i) {

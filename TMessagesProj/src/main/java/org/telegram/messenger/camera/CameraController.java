@@ -1123,7 +1123,11 @@ public static int h(org.telegram.messenger.camera.Size p0, org.telegram.messenge
             runnable.run();
         }
         cameraSession.configurePhotoCamera();
-        camera.setPreviewTexture(surfaceTexture);
+        try {
+            camera.setPreviewTexture(surfaceTexture);
+        } catch (Throwable _ex) {
+            throw org.telegram.ui.Opexgram.OpexgramThrow.sneaky(_ex);
+        }
         camera.startPreview();
         if (runnable2 != null) {
             AndroidUtilities.runOnUIThread(runnable2);

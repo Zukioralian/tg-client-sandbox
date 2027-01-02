@@ -56,6 +56,7 @@ public final /* synthetic */ class wa1 implements lx2, jy0, AlertDialog.OnButton
     }
 
     public final Constructor a() {
+        try {
         switch (this.a) {
             case 10:
                 if (Boolean.TRUE.equals(Class.forName("androidx.media3.decoder.flac.FlacLibrary").getMethod("isAvailable", null).invoke(null, null))) {
@@ -65,6 +66,8 @@ public final /* synthetic */ class wa1 implements lx2, jy0, AlertDialog.OnButton
             default:
                 return Class.forName("androidx.media3.decoder.midi.MidiExtractor").asSubclass(xs1.class).getConstructor(null);
         }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     @Override // jy0

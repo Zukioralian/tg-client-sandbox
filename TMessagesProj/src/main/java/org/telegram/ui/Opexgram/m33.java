@@ -93,12 +93,15 @@ public final class m33 implements Cloneable {
 
     /* renamed from: c, reason: merged with bridge method [inline-methods] */
     public final m33 clone() {
+        try {
         Object clone = super.clone();
         clone.getClass();
         m33 m33Var = (m33) clone;
         m33Var.b = (long[]) this.b.clone();
         m33Var.c = (Object[]) this.c.clone();
         return m33Var;
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public final boolean d(long j) {

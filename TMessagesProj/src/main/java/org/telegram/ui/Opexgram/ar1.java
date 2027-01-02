@@ -291,6 +291,7 @@ public final class ar1 {
     }
 
     public final void e(zq1 zq1Var) {
+        try {
         String str;
         String str2;
         String str3;
@@ -362,14 +363,16 @@ public final class ar1 {
         } finally {
             mediaMetadataRetriever.release();
         }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:88:0x0194, code lost:
-    
+
         r23.b = r22.g;
      */
     /* JADX WARN: Code restructure failed: missing block: B:89:0x0198, code lost:
-    
+
         return;
      */
     /* JADX WARN: Removed duplicated region for block: B:37:0x00aa A[FALL_THROUGH] */
@@ -377,6 +380,7 @@ public final class ar1 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void f(vq1 vq1Var, int i, int i2) {
+        try {
         boolean z2 = m;
         if (z2) {
             Log.d("ExifInterface", "getJpegAttributes starting with: " + vq1Var);
@@ -507,55 +511,57 @@ public final class ar1 {
                 b = -1;
             }
         }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     /* JADX WARN: Can't wrap try/catch for region: R(14:14|15|(4:16|17|18|19)|(6:21|(2:23|24)(1:145)|26|(1:28)|29|(11:31|(3:32|33|(4:35|36|37|(3:39|(1:56)(3:41|(1:43)(2:53|(1:55))|(3:46|47|48))|51)(1:57))(2:142|143))|58|59|60|61|62|63|(1:121)(1:67)|68|(1:70)(8:71|72|74|75|76|(1:78)|79|(1:81)(2:82|(2:83|(2:85|(4:88|89|(2:90|(2:92|(1:94)(1:95))(3:97|98|(2:99|(2:101|(1:104)(1:103))(2:105|106))))|96)(1:87))(2:107|108))))))|146|59|60|61|62|63|(1:65)|121|68|(0)(0)) */
     /* JADX WARN: Code restructure failed: missing block: B:124:0x00f8, code lost:
-    
+
         if (r3 != null) goto L81;
      */
     /* JADX WARN: Code restructure failed: missing block: B:125:0x00fa, code lost:
-    
+
         r3.close();
      */
     /* JADX WARN: Code restructure failed: missing block: B:126:0x00fd, code lost:
-    
+
         r0 = r19;
      */
     /* JADX WARN: Code restructure failed: missing block: B:127:0x00ed, code lost:
-    
+
         r0 = th;
      */
     /* JADX WARN: Code restructure failed: missing block: B:128:0x00ee, code lost:
-    
+
         r4 = r3;
      */
     /* JADX WARN: Code restructure failed: missing block: B:129:0x00f1, code lost:
-    
+
         if (r4 != null) goto L77;
      */
     /* JADX WARN: Code restructure failed: missing block: B:130:0x00f3, code lost:
-    
+
         r4.close();
      */
     /* JADX WARN: Code restructure failed: missing block: B:131:0x00f6, code lost:
-    
+
         throw r0;
      */
     /* JADX WARN: Code restructure failed: missing block: B:133:0x00f7, code lost:
-    
+
         r3 = null;
      */
     /* JADX WARN: Code restructure failed: missing block: B:134:0x00f0, code lost:
-    
+
         r0 = th;
      */
     /* JADX WARN: Code restructure failed: missing block: B:141:0x00c9, code lost:
-    
+
         if (r7 != null) goto L52;
      */
     /* JADX WARN: Code restructure failed: missing block: B:25:0x005b, code lost:
-    
+
         if (r8 < 16) goto L28;
      */
     /* JADX WARN: Removed duplicated region for block: B:152:0x0174  */
@@ -567,15 +573,16 @@ public final class ar1 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final int g(BufferedInputStream bufferedInputStream) {
+        try {
         Exception e = null;
         Throwable th = null;
         int i;
         vq1 vq1Var;
-        int i2;
+        int i2 = 0;
         int i3;
-        vq1 vq1Var2;
-        long readInt;
-        byte[] bArr;
+        vq1 vq1Var2 = null;
+        long readInt = 0L;
+        byte[] bArr = null;
         long j;
         bufferedInputStream.mark(5000);
         byte[] bArr2 = new byte[5000];
@@ -761,6 +768,8 @@ public final class ar1 {
             }
             i4++;
         }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public final void h(zq1 zq1Var) {
@@ -819,6 +828,7 @@ public final class ar1 {
     }
 
     public final void i(vq1 vq1Var) {
+        try {
         if (m) {
             Log.d("ExifInterface", "getPngAttributes starting with: " + vq1Var);
         }
@@ -866,9 +876,12 @@ public final class ar1 {
                 return;
             }
         }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public final void j(vq1 vq1Var) {
+        try {
         boolean z2 = m;
         if (z2) {
             Log.d("ExifInterface", "getRafAttributes starting with: " + vq1Var);
@@ -912,6 +925,8 @@ public final class ar1 {
             }
             vq1Var.a(readUnsignedShort2);
         }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public final void k(zq1 zq1Var) {
@@ -956,6 +971,7 @@ public final class ar1 {
     }
 
     public final void m(vq1 vq1Var) {
+        try {
         if (m) {
             Log.d("ExifInterface", "getWebpAttributes starting with: " + vq1Var);
         }
@@ -1000,9 +1016,12 @@ public final class ar1 {
                 return;
             }
         }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public final void n(vq1 vq1Var, HashMap hashMap) {
+        try {
         wq1 wq1Var = (wq1) hashMap.get("JPEGInterchangeFormat");
         wq1 wq1Var2 = (wq1) hashMap.get("JPEGInterchangeFormatLength");
         if (wq1Var == null || wq1Var2 == null) {
@@ -1020,6 +1039,8 @@ public final class ar1 {
         if (m) {
             Log.d("ExifInterface", "Setting thumbnail attributes with offset: " + e + ", length: " + e2);
         }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public final void o(String str) {
@@ -1090,7 +1111,7 @@ public final class ar1 {
             return;
         }
         for (int i = 0; i < I.length; i++) {
-            try {
+            try { if (false) OpexgramThrow.declare(IOException.class);
                 try {
                     this.e[i] = new HashMap();
                 } finally {
@@ -1144,6 +1165,7 @@ public final class ar1 {
     }
 
     public final void r(zq1 zq1Var) {
+        try {
         ByteOrder t2 = t(zq1Var);
         this.g = t2;
         zq1Var.b = t2;
@@ -1162,6 +1184,8 @@ public final class ar1 {
         if (i2 > 0) {
             zq1Var.a(i2);
         }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public final void s() {
@@ -1207,13 +1231,13 @@ public final class ar1 {
         long j2;
         boolean z3;
         int i5;
-        short s3;
+        short s3 = (short) 0;
         int i6;
         long j3;
         HashMap[] hashMapArr2;
         int i7;
-        int readUnsignedShort;
-        long j4;
+        int readUnsignedShort = 0;
+        long j4 = 0L;
         int i8 = i;
         Integer valueOf = Integer.valueOf(zq1Var.c);
         HashSet hashSet = this.f;
@@ -1450,6 +1474,7 @@ public final class ar1 {
     }
 
     public final void x(vq1 vq1Var) {
+        try {
         wq1 wq1Var;
         int e;
         HashMap hashMap = this.e[4];
@@ -1535,6 +1560,8 @@ public final class ar1 {
         if (m) {
             Log.d("ExifInterface", "Unsupported data type value");
         }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public final void y(int i, int i2) {
@@ -1579,6 +1606,7 @@ public final class ar1 {
     }
 
     public final void z(zq1 zq1Var, int i) {
+        try {
         wq1 c;
         wq1 c2;
         HashMap[] hashMapArr = this.e;
@@ -1640,6 +1668,8 @@ public final class ar1 {
             zq1Var.read(bArr);
             f(new vq1(bArr), e5, i);
         }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public ar1(String str) {

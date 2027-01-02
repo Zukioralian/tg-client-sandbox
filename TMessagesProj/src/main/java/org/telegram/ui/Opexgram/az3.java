@@ -59,10 +59,13 @@ public final class az3 implements Closeable {
 
     @Override // java.io.Closeable, java.lang.AutoCloseable
     public final void close() {
+        try {
         InputStream inputStream = this.c;
         if (inputStream != null) {
             inputStream.close();
         }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public final void d(OutputStream outputStream) {
@@ -136,6 +139,7 @@ public final class az3 implements Closeable {
     }
 
     public final void e(OutputStream outputStream, long j) {
+        try {
         byte[] bArr = new byte[16384];
         boolean z = j == -1;
         while (true) {
@@ -151,6 +155,8 @@ public final class az3 implements Closeable {
                 j -= read;
             }
         }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public final long f(PrintWriter printWriter, long j) {

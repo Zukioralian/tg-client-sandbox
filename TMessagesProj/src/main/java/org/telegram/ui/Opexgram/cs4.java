@@ -112,7 +112,7 @@ public final class cs4 {
         int i2;
         String str;
         int i3;
-        int i4;
+        int i4 = 0;
         int i5;
         float nextFloat;
         float e;

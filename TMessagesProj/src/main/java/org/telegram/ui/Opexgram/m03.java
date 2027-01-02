@@ -2,7 +2,14 @@ package org.telegram.ui.Opexgram;
 import sun.misc.Unsafe;
 
 public class m03 {
-    public static final /* synthetic */ long a = ak.a.objectFieldOffset(m03.class.getDeclaredField("_cur$volatile"));
+    public static final /* synthetic */ long a;
+    static {
+        try {
+            a = ak.a.objectFieldOffset(m03.class.getDeclaredField("_cur$volatile"));
+        } catch (Throwable _opexEx) {
+            throw OpexgramThrow.sneaky(_opexEx);
+        }
+    }
     private volatile /* synthetic */ Object _cur$volatile = new o03(8, false);
 
     public final boolean a(Runnable runnable) {

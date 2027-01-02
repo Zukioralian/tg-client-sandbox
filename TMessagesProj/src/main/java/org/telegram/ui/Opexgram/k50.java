@@ -160,7 +160,6 @@ public final class k50 implements q44, z83 {
 
     public k50(kf9 kf9Var, boolean z) {
         this.a = (byte) 6;
-        this.a = (byte) 6;
         this.c = kf9Var;
         this.b = z;
     }

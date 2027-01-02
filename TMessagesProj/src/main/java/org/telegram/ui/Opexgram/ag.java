@@ -227,6 +227,7 @@ public final class ag {
     }
 
     public final void j(String str, Bundle bundle, boolean z) {
+        try {
         String str2;
         String str3;
         bundle.putString("scope", "*");
@@ -292,6 +293,8 @@ public final class ag {
             bundle.putString("Firebase-Client-Log-Type", Integer.toString(i));
             bundle.putString("Firebase-Client", pe1Var.a());
         }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public final void l(kg6 kg6Var) {

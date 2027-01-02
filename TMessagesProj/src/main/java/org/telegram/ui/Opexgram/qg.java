@@ -50,7 +50,6 @@ public final class qg implements ViewTreeObserver.OnGlobalLayoutListener {
                     ygVar.e();
                     break;
                 }
-                break;
             case 2:
                 ma0 ma0Var = (ma0) obj;
                 ArrayList arrayList = ma0Var.l;

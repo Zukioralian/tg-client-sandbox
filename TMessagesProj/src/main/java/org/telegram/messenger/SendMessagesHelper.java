@@ -12891,7 +12891,7 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
 
         public /* synthetic */ void lambda$prepareImportHistory$115(ArrayList arrayList, long j, Uri uri, final MessagesStorage.LongCallback longCallback) {
         int i;
-        ZipInputStream zipInputStream;
+        ZipInputStream zipInputStream = null;
         ArrayList arrayList2 = arrayList != null ? arrayList : new ArrayList();
         ImportingHistory importingHistory = new ImportingHistory();
         importingHistory.mediaPaths = arrayList2;
@@ -12987,6 +12987,8 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
                         } catch (Exception e3) {
                             FileLog.e(e3);
                         }
+                    } catch (Exception eZip) {
+                        FileLog.e(eZip);
                     } finally {
                     }
                 }

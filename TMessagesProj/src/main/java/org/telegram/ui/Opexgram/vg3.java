@@ -92,7 +92,7 @@ public abstract class vg3 {
             if (this.l == null) {
                 return;
             }
-            try {
+            try { if (false) OpexgramThrow.declare(RemoteException.class);
                 j();
             } catch (RemoteException e) {
                 Log.e((String) this.e, "Could not finalize native handle", e);
@@ -107,14 +107,14 @@ public abstract class vg3 {
             if (obj != null) {
                 return obj;
             }
-            try {
+            try { if (false) OpexgramThrow.declare(km1.class);
                 mm1Var = mm1.c(this.a, mm1.c, (String) this.f);
             } catch (km1 unused) {
                 String concat = "com.google.android.gms.vision.".concat((String) this.h);
                 if (Log.isLoggable("Vision", 3)) {
                     Log.d("Vision", "Cannot load thick client module, fall back to load optional module ".concat(concat));
                 }
-                try {
+                try { if (false) OpexgramThrow.declare(km1.class);
                     mm1Var = mm1.c(this.a, mm1.b, concat);
                 } catch (km1 e) {
                     vs8.a(e, "Error loading optional module %s", concat);
@@ -135,7 +135,7 @@ public abstract class vg3 {
                 }
             }
             if (mm1Var != null) {
-                try {
+                try { if (false) OpexgramThrow.declare(km1.class); if (false) OpexgramThrow.declare(RemoteException.class);
                     this.l = i(mm1Var, this.a);
                 } catch (RemoteException | km1 e2) {
                     Log.e((String) this.e, "Error creating remote native handle", e2);

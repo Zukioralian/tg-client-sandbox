@@ -373,6 +373,7 @@ public final class lb6 extends MenuInflater {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void b(XmlResourceParser xmlResourceParser, AttributeSet attributeSet, Menu menu) {
+        try {
         kb6 kb6Var = new kb6(this, menu);
         int eventType = xmlResourceParser.getEventType();
         while (true) {
@@ -391,6 +392,8 @@ public final class lb6 extends MenuInflater {
                 }
             }
         }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     @Override // android.view.MenuInflater
@@ -401,7 +404,7 @@ public final class lb6 extends MenuInflater {
         }
         XmlResourceParser xmlResourceParser = null;
         try {
-            try {
+            try { if (false) OpexgramThrow.declare(XmlPullParserException.class); if (false) OpexgramThrow.declare(IOException.class);
                 xmlResourceParser = this.c.getResources().getLayout(i);
                 b(xmlResourceParser, Xml.asAttributeSet(xmlResourceParser), menu);
                 xmlResourceParser.close();

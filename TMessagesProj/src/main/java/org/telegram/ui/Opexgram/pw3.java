@@ -99,6 +99,7 @@ public class pw3 implements hm5, z45, ma6, OnCompleteListener, pb5 {
 
     public static Object c(Task task) {
         try {
+        try {
             return Tasks.await(task, 30L, TimeUnit.SECONDS);
         } catch (InterruptedException e2) {
             throw new IOException("SERVICE_NOT_AVAILABLE", e2);
@@ -114,6 +115,8 @@ public class pw3 implements hm5, z45, ma6, OnCompleteListener, pb5 {
         } catch (TimeoutException e4) {
             throw new IOException("SERVICE_NOT_AVAILABLE", e4);
         }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public static pw3 f(SharedPreferences sharedPreferences, ScheduledThreadPoolExecutor scheduledThreadPoolExecutor) {
@@ -312,10 +315,10 @@ public class pw3 implements hm5, z45, ma6, OnCompleteListener, pb5 {
                     new Handler(Looper.getMainLooper()).post(new w65(ehVar, typeface, (byte) 11));
                     return typeface;
                 }
-                try {
+                try { if (false) OpexgramThrow.declare(XmlPullParserException.class); if (false) OpexgramThrow.declare(IOException.class);
                     if (!charSequence2.toLowerCase().endsWith(".xml")) {
                         ehVar2 = ehVar;
-                        try {
+                        try { if (false) OpexgramThrow.declare(XmlPullParserException.class); if (false) OpexgramThrow.declare(IOException.class);
                             int i4 = typedValue.assetCookie;
                             Typeface d = lq6.a.d(context, resources, resourceId, charSequence2, i2);
                             if (d != null) {
@@ -339,7 +342,7 @@ public class pw3 implements hm5, z45, ma6, OnCompleteListener, pb5 {
                     }
                     m02 a = eo8.a(resources.getXml(resourceId), resources);
                     if (a != null) {
-                        try {
+                        try { if (false) OpexgramThrow.declare(XmlPullParserException.class); if (false) OpexgramThrow.declare(IOException.class);
                             return lq6.a(context, a, resources, resourceId, charSequence2, typedValue.assetCookie, i2, ehVar);
                         } catch (IOException e4) {
                             ehVar2 = ehVar;
@@ -355,7 +358,7 @@ public class pw3 implements hm5, z45, ma6, OnCompleteListener, pb5 {
                             return null;
                         }
                     }
-                    try {
+                    try { if (false) OpexgramThrow.declare(XmlPullParserException.class); if (false) OpexgramThrow.declare(IOException.class);
                         Log.e("ResourcesCompat", "Failed to find font-family tag");
                         ehVar.b();
                         return null;
@@ -391,7 +394,7 @@ public class pw3 implements hm5, z45, ma6, OnCompleteListener, pb5 {
     }
 
     public final void k(s54 s54Var) {
-        try {
+        try { if (false) OpexgramThrow.declare(RemoteException.class);
             d69 d69Var = (d69) this.c;
             ie7 ie7Var = new ie7(s54Var);
             Parcel p = d69Var.p();
@@ -482,6 +485,7 @@ public class pw3 implements hm5, z45, ma6, OnCompleteListener, pb5 {
 
     /* JADX WARN: Finally extract failed */
     public final void q(String str, String str2, String str3, String str4) {
+        try {
         kx1 kx1Var = (kx1) this.c;
         if (str2 == null || str3 == null) {
             cn1.f("FIS auth token or FIS ID is empty");
@@ -566,6 +570,8 @@ public class pw3 implements hm5, z45, ma6, OnCompleteListener, pb5 {
             httpURLConnection.disconnect();
             throw th;
         }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public final void r(pe5 pe5Var, Serializable serializable) {
@@ -631,7 +637,6 @@ public class pw3 implements hm5, z45, ma6, OnCompleteListener, pb5 {
                     }
                     str = ", ";
                 }
-                break;
             case 2:
                 return (String) this.b;
             case 16:
@@ -655,7 +660,6 @@ public class pw3 implements hm5, z45, ma6, OnCompleteListener, pb5 {
                     }
                     str = ", ";
                 }
-                break;
             case Maneuver.TYPE_ON_RAMP_U_TURN_LEFT /* 19 */:
                 StringBuilder sb3 = new StringBuilder(32);
                 sb3.append((String) this.b);
@@ -731,7 +735,9 @@ public class pw3 implements hm5, z45, ma6, OnCompleteListener, pb5 {
             default:
                 return super.toString();
         }
-    }
+
+        return super.toString();
+        }
 
     public final boolean u(Object obj) {
         boolean remove;

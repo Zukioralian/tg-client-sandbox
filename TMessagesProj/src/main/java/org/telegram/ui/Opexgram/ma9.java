@@ -43,7 +43,6 @@ public abstract class ma9 {
                             sb.append((char) g);
                             break;
                         }
-                        break;
                 }
             } else {
                 sb.append("\\\\");

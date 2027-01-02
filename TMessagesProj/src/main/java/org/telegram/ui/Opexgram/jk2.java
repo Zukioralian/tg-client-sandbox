@@ -16,6 +16,7 @@ public final class jk2 implements uw5 {
     }
 
     public jk2(t44 t44Var, s44 s44Var) {
+        try {
         this.a = (byte) 1;
         byte b = s44Var.a;
         ByteBuffer byteBuffer = s44Var.b;
@@ -62,6 +63,8 @@ public final class jk2 implements uw5 {
             cb0Var.n(3);
         }
         this.b = ((f == 3 || f == 0) ? 255 : cb0Var.f(8)) != 0;
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public final void a(boolean z) {

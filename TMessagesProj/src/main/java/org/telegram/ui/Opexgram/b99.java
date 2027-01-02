@@ -217,7 +217,10 @@ public class b99 implements jy0, uw5, wm6, ky0, com.google.firebase.components.C
     }
 
     public Signature[] k(PackageManager packageManager, String str) {
+        try {
         return packageManager.getPackageInfo(str, 64).signatures;
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public boolean l(CharSequence charSequence) {

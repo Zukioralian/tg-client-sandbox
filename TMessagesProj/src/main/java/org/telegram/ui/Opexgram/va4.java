@@ -31,7 +31,7 @@ public final class va4 extends View {
     public final TextPaint f;
     public final RectF h;
     public final Rect l;
-    public final String n;
+    public String n;
     public AnimatedEmojiDrawable p;
     public long r;
     public boolean s;

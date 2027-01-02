@@ -164,7 +164,7 @@ public final class oi3 {
         synchronized (bi3Var.d) {
             int beginBroadcast = bi3Var.e.beginBroadcast() - 1;
             while (beginBroadcast >= 0) {
-                try {
+                try { if (false) OpexgramThrow.declare(RemoteException.class);
                     ((ph2) bi3Var.e.getBroadcastItem(beginBroadcast)).m(playbackStateCompat);
                 } catch (RemoteException e2) {
                 }
@@ -262,7 +262,7 @@ public final class oi3 {
             synchronized (bi3Var.d) {
                 int beginBroadcast = bi3Var.e.beginBroadcast() - 1;
                 while (beginBroadcast >= 0) {
-                    try {
+                    try { if (false) OpexgramThrow.declare(RemoteException.class);
                         ((ph2) bi3Var.e.getBroadcastItem(beginBroadcast)).onRepeatModeChanged(i);
                     } catch (RemoteException e2) {
                     }
@@ -291,7 +291,7 @@ public final class oi3 {
             synchronized (bi3Var.d) {
                 int beginBroadcast = bi3Var.e.beginBroadcast() - 1;
                 while (beginBroadcast >= 0) {
-                    try {
+                    try { if (false) OpexgramThrow.declare(RemoteException.class);
                         ((ph2) bi3Var.e.getBroadcastItem(beginBroadcast)).h(i);
                     } catch (RemoteException e2) {
                     }

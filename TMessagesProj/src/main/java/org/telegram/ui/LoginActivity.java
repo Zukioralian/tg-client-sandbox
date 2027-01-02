@@ -3861,7 +3861,7 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
                 }
             }
         }
-    
+
 
 public static void p(org.telegram.ui.LoginActivity.PhoneView p0, int p1, org.telegram.ui.ActionBar.AlertDialog p2, int p3) {
         p0.lambda$onNextPressed$19(p1, p2, p3);
@@ -5749,7 +5749,7 @@ p0.currentDoneType = previousDoneType;
                 openTime = t2;
             }
         }
-    
+
 
 public static void s() {
         org.telegram.ui.LoginActivity.LoginActivitySmsView.lambda$onNextPressed$35();
@@ -6586,7 +6586,7 @@ public static void D(org.telegram.ui.LoginActivity.LoginActivityRegisterView p0)
                 codeField.setText(code);
             }
         }
-    
+
 
         public /* synthetic */ void lambda$onNextPressed$9(TLObject tLObject) {
             LoginActivity.this.needHideProgress(false, false);
@@ -6976,7 +6976,7 @@ public static void D(org.telegram.ui.LoginActivity.LoginActivityRegisterView p0)
                 setParams(currentParams, true);
             }
         }
-    
+
 
 public static void c(org.telegram.ui.LoginActivity.LoginActivityResetWaitView p0, android.view.View p1) {
         p0.lambda$new$3(p1);
@@ -7325,7 +7325,7 @@ public static void c(org.telegram.ui.LoginActivity.LoginActivityResetWaitView p0
                 emailField.setText(email);
             }
         }
-    
+
 
         public void lambda$onNextPressed$5(TLObject response, Bundle params, TLRPC.TL_error error, TL_account.verifyEmail verifyEmail) {
             if (response instanceof TL_account.TL_emailVerified && activityMode == MODE_CHANGE_LOGIN_EMAIL) {
@@ -7425,7 +7425,7 @@ public static void h(org.telegram.ui.LoginActivity p0, java.lang.String p1, java
                     NotificationCenter.getGlobalInstance().removeObserver(this, NotificationCenter.onActivityResultReceived);
                     if (intValue == 200) {
                         try {
-                            LoginActivitySetupEmail.this.googleAccount = (GoogleSignInAccount) uo8.b(intent).getResult(we.class);
+                            LoginActivitySetupEmail.this.googleAccount = (GoogleSignInAccount) ((Task<?>) uo8.b(intent)).getResult(we.class);
                             LoginActivitySetupEmail.this.onNextPressed(null);
                         } catch (we e) {
                             FileLog.e(e);
@@ -7469,7 +7469,7 @@ x82 a = uo8.a(context, builder.build());
                     NotificationCenter.getGlobalInstance().removeObserver(this, NotificationCenter.onActivityResultReceived);
                     if (intValue == 200) {
                         try {
-                            LoginActivityEmailCodeView.this.googleAccount = (GoogleSignInAccount) uo8.b(intent).getResult(we.class);
+                            LoginActivityEmailCodeView.this.googleAccount = (GoogleSignInAccount) ((Task<?>) uo8.b(intent)).getResult(we.class);
                             LoginActivityEmailCodeView.this.onNextPressed(null);
                         } catch (we e) {
                             FileLog.e(e);
@@ -8288,7 +8288,7 @@ x82 a = uo8.a(context, builder.build());
                 codeFieldContainer.setText(code);
             }
         }
-    
+
 
         public /* synthetic */ void lambda$setParams$14(View view, boolean z) {
             if (z) {
@@ -8843,7 +8843,7 @@ public static void n(org.telegram.ui.Components.OutlineTextContainerView p0, org
                 codeFieldContainer.setText(code);
             }
         }
-    
+
 
         public /* synthetic */ void lambda$onNextPressed$7(TLObject tLObject, String str, TLRPC.TL_error tL_error) {
             LoginActivity.this.needHideProgress(false);
@@ -9233,7 +9233,7 @@ public static void i(java.lang.String p0, org.telegram.tgnet.TLObject p1, org.te
                 setParams(currentParams, true);
             }
         }
-    
+
 
         public /* synthetic */ void lambda$recoverPassword$9(String str, String str2, TLRPC.TL_auth_recoverPassword tL_auth_recoverPassword) {
             byte[] stringBytes = str != null ? AndroidUtilities.getStringBytes(str) : null;
@@ -9969,7 +9969,7 @@ public static void g(org.telegram.ui.LoginActivity p0, android.os.Bundle p1, org
         private void hidePrivacyView() {
             privacyView.animate().alpha(0f).setDuration(150).setStartDelay(0).setInterpolator(AndroidUtilities.accelerateInterpolator).start();
         }
-    
+
 
 public static void h(org.telegram.ui.LoginActivity.LoginActivityRegisterView p0, org.telegram.tgnet.TLRPC.auth_Authorization p1, org.telegram.tgnet.TLRPC.TL_error p2) {
         p0.lambda$onNextPressed$18(p1, p2);
@@ -11489,7 +11489,7 @@ public static void h(org.telegram.ui.LoginActivity.LoginActivityRegisterView p0,
 //                    }
             return ((st > 0) || (len < str.length())) ? str.substring(st, len) : str;
         }
-    
+
 
         public /* synthetic */ boolean lambda$new$2(TextView textView, int i, KeyEvent keyEvent) {
             if (i == 5) {
@@ -12026,7 +12026,7 @@ public static void h(org.telegram.ui.LoginActivity.LoginActivityRegisterView p0,
             super.onHide();
             stopPoll();
         }
-    
+
 
         public void lambda$setParams$10(TLObject res, TLRPC.TL_inputInvoicePremiumAuthCode invoice, TLRPC.TL_inputStorePaymentAuthCode purpose, TLRPC.TL_error err) {
             button.setLoading(false);
@@ -12779,6 +12779,7 @@ public static void i(org.telegram.ui.LoginActivity p0, java.lang.String p1, java
             boolean optBoolean = jSONObject.optBoolean("basicIntegrity");
             boolean optBoolean2 = jSONObject.optBoolean("ctsProfileMatch");
             try {
+                if (false) org.telegram.ui.Opexgram.OpexgramThrow.declare(JSONException.class);
                 if (!optBoolean) {
                     if (optBoolean2) {
                         FileLog.d("{SAFETYNET_BASICINTEGRITY_FALSE} Resend firebase sms because basicIntegrity = false");

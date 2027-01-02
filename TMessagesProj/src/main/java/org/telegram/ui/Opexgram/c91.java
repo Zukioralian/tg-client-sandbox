@@ -31,7 +31,7 @@ public final class c91 {
     public final Object a(i81 i81Var, k21 k21Var) {
         b91 b91Var;
         int i;
-        z95 z95Var;
+        z95 z95Var = null;
         ca5 ca5Var;
         z91 z91Var;
         fy3 fy3Var = null;
@@ -151,7 +151,7 @@ public final class c91 {
             if (fy3Var != null) {
                 fy3Var.e(null);
             }
-            throw th3;
+            throw OpexgramThrow.sneaky(th3);
         }
         b91Var = new b91(this, k21Var);
         Object obj22 = b91Var.f;
@@ -159,5 +159,7 @@ public final class c91 {
         c31 c31Var2 = c31.a;
         if (i != 0) {
         }
-    }
+
+        return null;
+        }
 }

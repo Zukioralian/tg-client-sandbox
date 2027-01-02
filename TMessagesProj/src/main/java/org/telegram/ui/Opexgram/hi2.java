@@ -36,7 +36,7 @@ public final class hi2 implements su3 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public static hi2 d(Map map) {
-        boolean z;
+        boolean z = false;
         int i;
         List list;
         String str;

@@ -45,7 +45,7 @@ public abstract class zm7 extends BasePendingResult<com.google.android.gms.commo
                 }
             }
         }
-        try {
+        try { if (false) OpexgramThrow.declare(ci7.class);
             synchronized (this.q.a) {
                 n();
             }

@@ -67,7 +67,7 @@ public final class c3 implements in1 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void a(sr4 sr4Var) {
-        String str;
+        String str = null;
         int i;
         int i2;
         int i3;
@@ -85,7 +85,7 @@ public final class c3 implements in1 {
         int i15;
         int i16;
         int i17;
-        long j;
+        long j = 0L;
         byte b = this.a;
         int i18 = this.e;
         String str2 = this.d;
@@ -548,6 +548,5 @@ public final class c3 implements in1 {
     /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
     public c3(String str) {
         this(null, 0, str, (byte) 0);
-        this.a = (byte) 0;
     }
 }

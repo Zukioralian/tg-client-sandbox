@@ -200,6 +200,7 @@ public final class wv0 implements z45, y43, ma6 {
     }
 
     public final db6 h(int i) {
+        try {
         db6 db6Var;
         HashMap hashMap = (HashMap) this.b;
         db6 db6Var2 = (db6) hashMap.get(Integer.valueOf(i));
@@ -306,6 +307,8 @@ public final class wv0 implements z45, y43, ma6 {
         }
         hashMap.put(Integer.valueOf(i), db6Var);
         return db6Var;
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public final void k(String str, String... strArr) {
@@ -430,7 +433,7 @@ public final class wv0 implements z45, y43, ma6 {
         ag agVar = (ag) this.d;
         String b3 = lk.b((kx1) agVar.a);
         Bundle bundle = new Bundle();
-        try {
+        try { if (false) OpexgramThrow.declare(ExecutionException.class); if (false) OpexgramThrow.declare(InterruptedException.class);
             agVar.j(b3, bundle, g);
             lh5 lh5Var = (lh5) agVar.c;
             an7 an7Var = an7.c;

@@ -2832,23 +2832,27 @@ public class FileLoadOperation {
             filesQueueByteBuffer.writeLong(range.end);
         }
         synchronized (this) {
-            RandomAccessFile randomAccessFile = this.filePartsStream;
-            if (randomAccessFile == null) {
-                return;
-            }
-            randomAccessFile.seek(0L);
-            this.filePartsStream.write(filesQueueByteBuffer.buf, 0, i);
-            this.writingToFilePartsStream = false;
-            if (this.closeFilePartsStreamOnWriteEnd) {
-                try {
-                    this.filePartsStream.getChannel().close();
-                } catch (Exception e2) {
-                    FileLog.e(e2);
+            try {
+                RandomAccessFile randomAccessFile = this.filePartsStream;
+                if (randomAccessFile == null) {
+                    return;
                 }
-                this.filePartsStream.close();
-                this.filePartsStream = null;
+                randomAccessFile.seek(0L);
+                this.filePartsStream.write(filesQueueByteBuffer.buf, 0, i);
+                this.writingToFilePartsStream = false;
+                if (this.closeFilePartsStreamOnWriteEnd) {
+                    try {
+                        this.filePartsStream.getChannel().close();
+                    } catch (Exception e2) {
+                        FileLog.e(e2);
+                    }
+                    this.filePartsStream.close();
+                    this.filePartsStream = null;
+                }
+                this.totalTime = (System.currentTimeMillis() - currentTimeMillis) + this.totalTime;
+            } catch (Throwable _ex) {
+                throw org.telegram.ui.Opexgram.OpexgramThrow.sneaky(_ex);
             }
-            this.totalTime = (System.currentTimeMillis() - currentTimeMillis) + this.totalTime;
         }
     }
 

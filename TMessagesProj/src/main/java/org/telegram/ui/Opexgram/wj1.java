@@ -10,6 +10,7 @@ public final class wj1 implements fm6 {
 
     @Override // fm6
     public final int sampleData(j81 j81Var, int i, boolean z, int i2) {
+        try {
         byte[] bArr = this.a;
         int read = j81Var.read(bArr, 0, Math.min(bArr.length, i));
         if (read != -1) {
@@ -19,6 +20,8 @@ public final class wj1 implements fm6 {
             return -1;
         }
         throw new EOFException();
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     @Override // fm6
@@ -28,7 +31,10 @@ public final class wj1 implements fm6 {
 
     @Override // fm6
     public final /* synthetic */ int sampleData(j81 j81Var, int i, boolean z) {
+        try {
         return rq5.f(this, j81Var, i, z);
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     @Override // fm6

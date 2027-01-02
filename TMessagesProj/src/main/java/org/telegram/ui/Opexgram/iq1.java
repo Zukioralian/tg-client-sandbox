@@ -12,10 +12,13 @@ public abstract class iq1 extends dq1 implements xe1 {
     private volatile /* synthetic */ Object _queue$volatile;
 
     static {
+        try {
         Unsafe unsafe = ak.a;
         n = unsafe.objectFieldOffset(iq1.class.getDeclaredField("_queue$volatile"));
         h = unsafe.objectFieldOffset(iq1.class.getDeclaredField("_delayed$volatile"));
         l = unsafe.objectFieldOffset(iq1.class.getDeclaredField("_isCompleted$volatile"));
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     @Override // xe1
@@ -163,7 +166,7 @@ public abstract class iq1 extends dq1 implements xe1 {
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:13:0x0075, code lost:
-    
+
         return true;
      */
     /*
@@ -192,6 +195,8 @@ public abstract class iq1 extends dq1 implements xe1 {
                     }
                     if (unsafe4.getObjectVolatile(iq1Var, j) == null) {
                         runnable = runnable2;
+                    } else {
+                        break;
                     }
                 }
                 runnable = runnable2;
@@ -359,6 +364,8 @@ public abstract class iq1 extends dq1 implements xe1 {
                         break loop0;
                     } else if (unsafe2.getObjectVolatile(this, j) == null) {
                         j01Var2 = j01Var;
+                    } else {
+                        break;
                     }
                 }
                 j01Var2 = j01Var;

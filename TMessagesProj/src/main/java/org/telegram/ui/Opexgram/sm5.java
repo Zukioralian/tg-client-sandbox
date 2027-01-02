@@ -4,7 +4,14 @@ import sun.misc.Unsafe;
 
 public abstract class sm5 extends zy0 implements r14 {
     public static final /* synthetic */ AtomicIntegerFieldUpdater e = AtomicIntegerFieldUpdater.newUpdater(sm5.class, "cleanedAndPointers$volatile");
-    public static final /* synthetic */ long f = ak.a.objectFieldOffset(sm5.class.getDeclaredField("cleanedAndPointers$volatile"));
+    public static final /* synthetic */ long f;
+    static {
+        try {
+            f = ak.a.objectFieldOffset(sm5.class.getDeclaredField("cleanedAndPointers$volatile"));
+        } catch (Throwable _opexEx) {
+            throw OpexgramThrow.sneaky(_opexEx);
+        }
+    }
     private volatile /* synthetic */ int cleanedAndPointers$volatile;
     public final long d;
 

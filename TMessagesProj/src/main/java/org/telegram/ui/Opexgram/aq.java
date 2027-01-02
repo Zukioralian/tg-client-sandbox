@@ -38,7 +38,7 @@ public final class aq extends cq {
         Exception e = null;
         long j = 0;
         long j2 = 0;
-        mp8 mp8Var;
+        mp8 mp8Var = null;
         byte[] bArr;
         String[] strArr = this.d;
         jk8 jk8Var = this.c;
@@ -56,11 +56,11 @@ public final class aq extends cq {
             }
             try {
                 jSONObject.put("transports", jSONArray);
-                try {
-                    try {
+                try { if (false) OpexgramThrow.declare(jo8.class); if (false) OpexgramThrow.declare(cp8.class);
+                    try { if (false) OpexgramThrow.declare(cp8.class);
                         mp8 mp8Var2 = (mp8) ((xo8) mp8.d(jk8Var.p()).b(xo8.class)).b.get(new bp8("authData"));
                         if (mp8Var2 == null) {
-                            try {
+                            try { if (false) OpexgramThrow.declare(cp8.class);
                                 throw new IllegalArgumentException("attestation object missing authData");
                             } catch (cp8 e1) {
                                 e = e;
@@ -83,14 +83,14 @@ public final class aq extends cq {
                             asReadOnlyBuffer.position(asReadOnlyBuffer.position() + 4);
                             asReadOnlyBuffer.position(asReadOnlyBuffer.position() + 16);
                             asReadOnlyBuffer.position(asReadOnlyBuffer.position() + asReadOnlyBuffer.getShort());
-                            try {
-                                try {
+                            try { if (false) OpexgramThrow.declare(jo8.class);
+                                try { if (false) OpexgramThrow.declare(cp8.class);
                                     int position = asReadOnlyBuffer.position();
                                     int n = jk8.n(position, bArr2.length, jk8Var2.k());
                                     cq8 cq8Var = new cq8((n == 0 ? jk8.c : new sj8(bArr2, position, n)).m());
                                     try {
                                         mp8 a = s89.a(cq8Var);
-                                        try {
+                                        try { if (false) OpexgramThrow.declare(IOException.class);
                                             cq8Var.close();
                                         } catch (IOException unused) {
                                         }
@@ -100,13 +100,13 @@ public final class aq extends cq {
                                         if (mp8Var3 == null || mp8Var4 == null) {
                                             throw new IllegalArgumentException("COSE key missing required fields");
                                         }
-                                        try {
+                                        try { if (false) OpexgramThrow.declare(cp8.class);
                                             j = ((oo8) mp8Var3.b(oo8.class)).a;
                                             j2 = ((oo8) mp8Var4.b(oo8.class)).a;
                                         } catch (cp8 e3) {
                                             e = e3;
                                         }
-                                        try {
+                                        try { if (false) OpexgramThrow.declare(cp8.class);
                                             if (j2 != 1) {
                                                 if (j2 != 2) {
                                                     bArr = null;
@@ -157,10 +157,9 @@ public final class aq extends cq {
                                             e = e4;
                                             throw new IllegalArgumentException("COSE key ill-formed", e);
                                         }
-                                        mp8Var = (mp8) bt7Var.get(new oo8(-1L));
                                     } catch (Throwable th) {
-                                        try {
-                                            try {
+                                        try { if (false) OpexgramThrow.declare(IOException.class);
+                                            try { if (false) OpexgramThrow.declare(cp8.class);
                                                 cq8Var.close();
                                             } catch (cp8 e5) {
                                                 e = e5;
@@ -168,7 +167,7 @@ public final class aq extends cq {
                                             }
                                         } catch (IOException unused2) {
                                         }
-                                        try {
+                                        try { if (false) OpexgramThrow.declare(jo8.class);
                                             throw th;
                                         } catch (jo8 e6) {
                                             e = e6;
@@ -204,7 +203,9 @@ public final class aq extends cq {
         } catch (JSONException e14) {
             e = e14;
         }
-    }
+
+        return null;
+        }
 
     public final boolean equals(Object obj) {
         if (!(obj instanceof aq)) {

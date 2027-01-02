@@ -1838,6 +1838,7 @@ public final class gs1 implements Handler.Callback, qe3, su6 {
 
     @Override // android.os.Handler.Callback
     public final boolean handleMessage(Message message) {
+        try {
         cc6 cc6Var;
         int i2;
         se3 se3Var;
@@ -2099,6 +2100,8 @@ public final class gs1 implements Handler.Callback, qe3, su6 {
         }
         D(message.what);
         return true;
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public final void i(se3 se3Var, int i, boolean z, long j) throws gr1 {

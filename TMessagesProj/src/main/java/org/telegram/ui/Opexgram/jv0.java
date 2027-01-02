@@ -188,8 +188,11 @@ public final class jv0 {
     }
 
     public final void j() {
+        try {
         this.e.a.write(this.b, 0, this.d);
         this.d = 0;
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public final void k(int i) {
@@ -208,6 +211,7 @@ public final class jv0 {
     }
 
     public final void m(byte[] bArr, int i, int i2) {
+        try {
         int i3 = this.d;
         int i4 = this.c;
         int i5 = i4 - i3;
@@ -228,6 +232,8 @@ public final class jv0 {
             System.arraycopy(bArr, i6, bArr2, 0, i7);
             this.d = i7;
         }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public final void n(int i, boolean z) {
@@ -306,6 +312,7 @@ public final class jv0 {
 
     public final void z(String str) {
         try {
+        try {
             int length = str.length() * 3;
             int h = h(length);
             int i = h + length;
@@ -354,5 +361,7 @@ public final class jv0 {
                 throw new iv0(e4);
             }
         }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 }

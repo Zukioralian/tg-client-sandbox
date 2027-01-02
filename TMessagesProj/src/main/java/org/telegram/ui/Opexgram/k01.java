@@ -15,12 +15,15 @@ public final class k01 implements wh7 {
     }
 
     public static void a(String str) {
+        try {
         if (str == null || str.length() == 0) {
             throw new vp("Invalid Publishable Key: You must use a valid publishable key to create a token.  For more info, see https://stripe.com/docs/stripe.js.", null);
         }
         if (str.startsWith("sk_")) {
             throw new vp("Invalid Publishable Key: You are using a secret key to create a token, instead of the publishable one. For more info, see https://stripe.com/docs/stripe.js", null);
         }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     @Override // wh7

@@ -12,10 +12,13 @@ public final class po2 implements hk2 {
     public final p14 a;
 
     static {
+        try {
         Unsafe unsafe = ak.a;
         c = unsafe.objectFieldOffset(po2.class.getDeclaredField("_isCompleting$volatile"));
         d = unsafe.objectFieldOffset(po2.class.getDeclaredField("_rootCause$volatile"));
         b = unsafe.objectFieldOffset(po2.class.getDeclaredField("_exceptionsHolder$volatile"));
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public po2(p14 p14Var, Throwable th) {

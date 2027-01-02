@@ -48,7 +48,7 @@ public abstract class hx8 extends jn8 {
         if (hx8Var != null) {
             return hx8Var;
         }
-        try {
+        try { if (false) OpexgramThrow.declare(InstantiationException.class);
             hx8 hx8Var2 = (hx8) ((hx8) ca9.a.allocateInstance(cls)).d(6);
             if (hx8Var2 != null) {
                 zzd.put(cls, hx8Var2);

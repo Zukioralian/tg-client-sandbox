@@ -97,7 +97,9 @@ public final class gx2 implements View.OnTouchListener {
         f4 = b(interpolation, -1.0f, 1.0f);
         if (f4 != 0.0f) {
         }
-    }
+
+        return 0.0f;
+        }
 
     public final float c(float f, float f2) {
         if (f2 != 0.0f && f < f2) {

@@ -10,10 +10,13 @@ public abstract class ry0 extends bv {
 
     @Override // wk3
     public void c() {
+        try {
         Iterator it = this.i.values().iterator();
         while (it.hasNext()) {
             ((qy0) it.next()).a.c();
         }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     @Override // bv

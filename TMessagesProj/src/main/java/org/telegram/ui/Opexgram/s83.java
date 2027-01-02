@@ -375,7 +375,9 @@ public final class s83 {
         z2 = false;
         if (d != null) {
         }
-    }
+
+        return false;
+        }
 
     public final boolean d(t02 t02Var) {
         return (Objects.equals(t02Var.t, "audio/flac") && t02Var.Q == 22 && Build.VERSION.SDK_INT < 34 && this.a.equals("c2.android.flac.decoder")) ? false : true;

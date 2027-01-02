@@ -53,6 +53,7 @@ public abstract class hv0 {
     public abstract boolean x(int i);
 
     public final void y() {
+        try {
         int u;
         do {
             u = u();
@@ -66,5 +67,7 @@ public abstract class hv0 {
             this.a = i + 1;
             this.a--;
         } while (x(u));
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 }

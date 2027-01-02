@@ -29,9 +29,9 @@ public final class c43 {
     public final b43 a() {
         long[] copyOf;
         int i;
-        long[] copyOf2;
+        long[] copyOf2 = null;
         int i2;
-        long[] copyOf3;
+        long[] copyOf3 = null;
         if (this.h) {
             return null;
         }

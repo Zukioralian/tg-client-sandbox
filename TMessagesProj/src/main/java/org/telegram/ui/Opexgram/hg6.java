@@ -68,7 +68,7 @@ public final class hg6 {
     }
 
     public final int c(long j2) {
-        int i2;
+        int i2 = 0;
         t6 t6Var = t6.c;
         int i3 = t6Var.a;
         int i4 = i3 - 1;

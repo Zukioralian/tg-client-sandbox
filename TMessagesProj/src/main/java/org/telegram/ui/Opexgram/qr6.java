@@ -33,9 +33,9 @@ public final class qr6 {
     }
 
     public final int b() {
-        int g;
-        int i;
-        int g2;
+        int g = 0;
+        int i = 0;
+        int g2 = 0;
         int i2 = this.d;
         if (i2 != -1) {
             return i2;

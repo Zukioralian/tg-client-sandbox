@@ -109,16 +109,16 @@ public final class fx3 implements xs1 {
         int i3;
         ex3 ex3Var;
         long j2;
-        int i4;
-        tu3 tu3Var4;
+        int i4 = 0;
+        tu3 tu3Var4 = null;
         t02 t02Var;
-        int i5;
+        int i5 = 0;
         int i6;
         ex3 ex3Var2;
         int size;
         int i7;
-        int i8;
-        int i9;
+        int i8 = 0;
+        int i9 = 0;
         int i10;
         int i11;
         ArrayList arrayList5;
@@ -634,8 +634,9 @@ public final class fx3 implements xs1 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final int read(ys1 ys1Var, zy4 zy4Var) {
+        try {
         long j;
-        boolean equals;
+        boolean equals = false;
         char c;
         int i;
         int i2;
@@ -652,7 +653,7 @@ public final class fx3 implements xs1 {
         boolean z;
         su3 su3Var;
         boolean z2;
-        boolean z3;
+        boolean z3 = false;
         ax3 ax3Var;
         if (!this.c || !this.B) {
             while (true) {
@@ -720,7 +721,6 @@ public final class fx3 implements xs1 {
                         if (this.y) {
                         }
                         if (z3) {
-                            break;
                             break;
                         }
                         continue;
@@ -1284,6 +1284,8 @@ public final class fx3 implements xs1 {
             }
         }
         return -1;
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     @Override // xs1

@@ -10,10 +10,13 @@ public abstract class l03 {
     private volatile /* synthetic */ Object _removedRef$volatile;
 
     static {
+        try {
         Unsafe unsafe = ak.a;
         a = unsafe.objectFieldOffset(l03.class.getDeclaredField("_next$volatile"));
         b = unsafe.objectFieldOffset(l03.class.getDeclaredField("_prev$volatile"));
         c = unsafe.objectFieldOffset(l03.class.getDeclaredField("_removedRef$volatile"));
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public final boolean c(l03 node, int permissions) {

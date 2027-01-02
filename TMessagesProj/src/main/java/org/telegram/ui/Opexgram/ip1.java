@@ -16,6 +16,7 @@ public abstract class ip1 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public static void a(String str, uv3 uv3Var, qx qxVar, Charset charset) {
+        try {
         int i;
         int ordinal = uv3Var.ordinal();
         int i2 = 0;
@@ -104,6 +105,8 @@ public abstract class ip1 {
             if (i != -1) {
             }
         }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:180:0x0475, code lost:
@@ -131,21 +134,22 @@ public abstract class ip1 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public static lm6 b(String str, xp1 xp1Var, Map map) {
+        try {
         boolean z;
         boolean z2;
-        boolean z3;
-        Charset forName;
-        int i;
+        boolean z3 = false;
+        Charset forName = null;
+        int i = 0;
         int i2;
         uv3 uv3Var;
         int i3;
         gu6 gu6Var;
         int i4;
-        int i5;
-        int e;
+        int i5 = 0;
+        int e = 0;
         int i6;
-        gu6 gu6Var2;
-        qx qxVar;
+        gu6 gu6Var2 = null;
+        qx qxVar = null;
         ke0 a2;
         int length;
         int i7;
@@ -159,8 +163,8 @@ public abstract class ip1 {
         int i14;
         int i15;
         int i16;
-        int i17;
-        int i18;
+        int i17 = 0;
+        int i18 = 0;
         int i19 = 0;
         int i20 = 1;
         if (map != null) {
@@ -676,6 +680,8 @@ public abstract class ip1 {
                                                         i104++;
                                                         i101 = i105;
                                                         i102 = i13;
+                                                    } else {
+                                                        break;
                                                     }
                                                 }
                                                 i102 = i13 + 1;
@@ -784,6 +790,10 @@ public abstract class ip1 {
         i8 = i41222 << 3;
         if (qxVar.b <= i8) {
         }
+
+
+        return null;
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public static boolean c(String str) {

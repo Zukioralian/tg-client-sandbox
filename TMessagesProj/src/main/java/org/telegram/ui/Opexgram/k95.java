@@ -592,14 +592,18 @@ public final class k95 implements xv6, ny2, pa6, u5, i57, bb7, lb7, pb5, ui7, e6
     }
 
     public final void y() {
+        try {
         ArrayDeque arrayDeque = (ArrayDeque) this.b;
         if (arrayDeque.isEmpty()) {
             return;
         }
         throw new IOException("data item not completed, stackSize: " + arrayDeque.size() + " scope: " + A());
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public final void z(long j) {
+        try {
         long A = A();
         if (A != j) {
             if (A != -1) {
@@ -613,6 +617,8 @@ public final class k95 implements xv6, ny2, pa6, u5, i57, bb7, lb7, pb5, ui7, e6
             k.append(A);
             throw new IOException(k.toString());
         }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     @Override // ei8
@@ -671,7 +677,6 @@ public final class k95 implements xv6, ny2, pa6, u5, i57, bb7, lb7, pb5, ui7, e6
     /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
     public k95(vw6 vw6Var, uw6 uw6Var) {
         this(vw6Var, uw6Var, u41.b);
-        this.a = (byte) 7;
         vw6Var.getClass();
     }
 
@@ -690,7 +695,6 @@ public final class k95 implements xv6, ny2, pa6, u5, i57, bb7, lb7, pb5, ui7, e6
     /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
     public k95(r12 r12Var) {
         this(r12Var.getViewModelStore(), r12Var.getDefaultViewModelProviderFactory(), r12Var.getDefaultViewModelCreationExtras());
-        this.a = (byte) 7;
         r12Var.getClass();
     }
 

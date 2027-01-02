@@ -87,7 +87,7 @@ public final class ui3 implements xx4 {
             wy8.p(kg6Var.p() || qr5Var.a.b < kg6Var.o());
             g.s = new gy4(hx4Var, i2, qr5Var, yx4Var, yx4Var2, i3, jx4Var, i4, z, uv6Var, kg6Var, i5, he3Var, f, f2, fmVar, i, n61Var, tf1Var, i6, z2, z3, i7, i8, i9, z4, z5, he3Var2, j, j2, j3, nm6Var, km6Var);
             g.c.a(true, true);
-            try {
+            try { if (false) OpexgramThrow.declare(RemoteException.class);
                 g.h.k.getClass();
             } catch (RemoteException e) {
                 ak7.d("MediaSessionImpl", "Exception in using media1 API", e);
@@ -106,7 +106,7 @@ public final class ui3 implements xx4 {
             gy4 gy4Var = g.s;
             g.s = gy4Var.b(gy4Var.w, i, gy4Var.v);
             g.c.a(true, true);
-            try {
+            try { if (false) OpexgramThrow.declare(RemoteException.class);
                 pj3 pj3Var = (pj3) g.h.k.e;
                 wi3 wi3Var = pj3Var.i;
                 wi3Var.t();
@@ -181,7 +181,7 @@ public final class ui3 implements xx4 {
             wy8.p(kg6Var.p() || qr5Var.a.b < kg6Var.o());
             g.s = new gy4(hx4Var, i, qr5Var, yx4Var, yx4Var2, i2, jx4Var, i3, z, uv6Var, kg6Var, i4, he3Var, f, f2, fmVar, i5, n61Var, tf1Var, i6, z2, z3, i7, i8, i9, z4, z5, he3Var2, j, j2, j3, nm6Var, km6Var);
             g.c.a(true, true);
-            try {
+            try { if (false) OpexgramThrow.declare(RemoteException.class);
                 pj3 pj3Var = (pj3) g.h.k.e;
                 wi3 wi3Var = pj3Var.i;
                 wi3Var.t();
@@ -237,7 +237,7 @@ public final class ui3 implements xx4 {
             wy8.p(kg6Var.p() || qr5Var.a.b < kg6Var.o());
             g.s = new gy4(hx4Var, i, qr5Var, yx4Var, yx4Var2, i2, jx4Var, i3, z2, uv6Var, kg6Var, i4, he3Var, f, f2, fmVar, i5, n61Var, tf1Var, i6, z3, z4, i7, i8, i9, z5, z, he3Var2, j, j2, j3, nm6Var, km6Var);
             g.c.a(true, true);
-            try {
+            try { if (false) OpexgramThrow.declare(RemoteException.class);
                 g.h.k.getClass();
             } catch (RemoteException e) {
                 ak7.d("MediaSessionImpl", "Exception in using media1 API", e);
@@ -257,7 +257,7 @@ public final class ui3 implements xx4 {
             gy4 gy4Var = g.s;
             g.s = gy4Var.b(i, gy4Var.z, z);
             g.c.a(true, true);
-            try {
+            try { if (false) OpexgramThrow.declare(RemoteException.class);
                 pj3 pj3Var = (pj3) g.h.k.e;
                 wi3 wi3Var = pj3Var.i;
                 wi3Var.t();
@@ -314,7 +314,7 @@ public final class ui3 implements xx4 {
         wy8.p(kg6Var.p() || qr5Var.a.b < kg6Var.o());
         g.s = new gy4(hx4Var, i, qr5Var, yx4Var, yx4Var2, i2, jx4Var, i3, z, uv6Var, kg6Var, i4, he3Var, f, f2, fmVar, i5, n61Var, tf1Var, i6, z2, z3, i7, i8, i9, z4, z5, he3Var2, j, j2, j3, nm6Var, km6Var);
         g.c.a(true, true);
-        try {
+        try { if (false) OpexgramThrow.declare(RemoteException.class);
             g.h.k.getClass();
         } catch (RemoteException e) {
             ak7.d("MediaSessionImpl", "Exception in using media1 API", e);
@@ -365,7 +365,7 @@ public final class ui3 implements xx4 {
             wy8.p(kg6Var.p() || qr5Var.a.b < kg6Var.o());
             g.s = new gy4(hx4Var, i, qr5Var, yx4Var, yx4Var2, i2, jx4Var, i3, z2, uv6Var, kg6Var, i4, he3Var, f, f2, fmVar, i5, n61Var, tf1Var, i6, z3, z4, i7, i8, i9, z, z5, he3Var2, j, j2, j3, nm6Var, km6Var);
             g.c.a(true, true);
-            try {
+            try { if (false) OpexgramThrow.declare(RemoteException.class);
                 pj3 pj3Var = (pj3) g.h.k.e;
                 wi3 wi3Var = pj3Var.i;
                 wi3Var.t();
@@ -421,7 +421,7 @@ public final class ui3 implements xx4 {
             wy8.p(kg6Var.p() || qr5Var.a.b < kg6Var.o());
             g.s = new gy4(hx4Var, i, qr5Var, yx4Var, yx4Var2, i2, jx4Var, i3, z, uv6Var, kg6Var, i4, he3Var, f, f2, fmVar, i5, n61Var, tf1Var, i6, z2, z3, i7, i8, i9, z4, z5, he3Var2, j, j2, j3, nm6Var, km6Var);
             g.c.a(true, true);
-            try {
+            try { if (false) OpexgramThrow.declare(RemoteException.class);
                 pj3 pj3Var = (pj3) g.h.k.e;
                 wi3 wi3Var = pj3Var.i;
                 wi3Var.t();
@@ -480,7 +480,7 @@ public final class ui3 implements xx4 {
             wy8.p(kg6Var.p() || qr5Var.a.b < kg6Var.o());
             g.s = new gy4(N, i2, qr5Var, yx4Var, yx4Var2, i3, jx4Var, i4, z, uv6Var, kg6Var, i5, he3Var, f, f2, fmVar, i6, n61Var, tf1Var, i7, z2, z3, i8, i9, i, z5, z4, he3Var2, j, j2, j3, nm6Var, km6Var);
             g.c.a(true, true);
-            try {
+            try { if (false) OpexgramThrow.declare(RemoteException.class);
                 nj3 nj3Var = g.h.k;
                 ky4Var.N();
                 pj3 pj3Var = (pj3) nj3Var.e;
@@ -537,7 +537,7 @@ public final class ui3 implements xx4 {
             wy8.p(kg6Var.p() || qr5Var.a.b < kg6Var.o());
             g.s = new gy4(hx4Var, i, qr5Var, yx4Var, yx4Var2, i2, jx4Var, i3, z, uv6Var, kg6Var, i4, he3Var, f, f2, fmVar, i5, n61Var, tf1Var, i6, z2, z3, i7, i8, i9, z4, z5, he3Var2, j, j2, j3, nm6Var, km6Var);
             g.c.a(true, true);
-            try {
+            try { if (false) OpexgramThrow.declare(RemoteException.class);
                 pj3 pj3Var = (pj3) g.h.k.e;
                 wi3 wi3Var = pj3Var.i;
                 wi3Var.t();
@@ -594,7 +594,7 @@ public final class ui3 implements xx4 {
             wy8.p(kg6Var.p() || qr5Var.a.b < kg6Var.o());
             g.s = new gy4(hx4Var, i2, qr5Var, yx4Var, yx4Var2, i, jx4Var, i3, z, uv6Var, kg6Var, i4, he3Var, f, f2, fmVar, i5, n61Var, tf1Var, i6, z2, z3, i7, i8, i9, z4, z5, he3Var2, j, j2, j3, nm6Var, km6Var);
             g.c.a(true, true);
-            try {
+            try { if (false) OpexgramThrow.declare(RemoteException.class);
                 pj3 pj3Var = (pj3) g.h.k.e;
                 wi3 wi3Var = pj3Var.i;
                 wi3Var.t();
@@ -664,7 +664,7 @@ public final class ui3 implements xx4 {
             wy8.p(kg6Var.p() || qr5Var.a.b < kg6Var.o());
             g.s = new gy4(hx4Var, i2, qr5Var, yx4Var, yx4Var2, i3, jx4Var, i, z, uv6Var, kg6Var, i4, he3Var, f, f2, fmVar, i5, n61Var, tf1Var, i6, z2, z3, i7, i8, i9, z4, z5, he3Var2, j, j2, j3, nm6Var, km6Var);
             g.c.a(true, true);
-            try {
+            try { if (false) OpexgramThrow.declare(RemoteException.class);
                 g.h.k.o(i);
             } catch (RemoteException e) {
                 ak7.d("MediaSessionImpl", "Exception in using media1 API", e);
@@ -743,7 +743,7 @@ public final class ui3 implements xx4 {
         wy8.p(kg6Var.p() || qr5Var.a.b < kg6Var.o());
         g.s = new gy4(hx4Var, i, qr5Var, yx4Var, yx4Var2, i2, jx4Var, i3, z, uv6Var, kg6Var, i4, he3Var, f, f2, fmVar, i5, n61Var, tf1Var, i6, z2, z3, i7, i8, i9, z4, z5, he3Var2, j, j2, j3, nm6Var, km6Var);
         g.c.a(true, true);
-        try {
+        try { if (false) OpexgramThrow.declare(RemoteException.class);
             g.h.k.getClass();
         } catch (RemoteException e) {
             ak7.d("MediaSessionImpl", "Exception in using media1 API", e);
@@ -794,7 +794,7 @@ public final class ui3 implements xx4 {
             wy8.p(kg6Var.p() || qr5Var.a.b < kg6Var.o());
             g.s = new gy4(hx4Var, i, qr5Var, yx4Var, yx4Var2, i2, jx4Var, i3, z, uv6Var, kg6Var, i4, he3Var, f, f2, fmVar, i5, n61Var, tf1Var, i6, z2, z3, i7, i8, i9, z4, z5, he3Var2, j, j2, j3, nm6Var, km6Var);
             g.c.a(true, true);
-            try {
+            try { if (false) OpexgramThrow.declare(RemoteException.class);
                 g.h.k.l(zd3Var);
             } catch (RemoteException e) {
                 ak7.d("MediaSessionImpl", "Exception in using media1 API", e);
@@ -846,7 +846,7 @@ public final class ui3 implements xx4 {
             wy8.p(kg6Var.p() || qr5Var.a.b < kg6Var.o());
             g.s = new gy4(hx4Var, i, qr5Var, yx4Var, yx4Var2, i2, jx4Var, i3, z, uv6Var, kg6Var, i4, he3Var, f, f2, fmVar, i5, n61Var, tf1Var, i6, z2, z3, i7, i8, i9, z4, z5, he3Var2, j, j2, j3, nm6Var, km6Var);
             g.c.a(true, true);
-            try {
+            try { if (false) OpexgramThrow.declare(RemoteException.class);
                 g.h.k.p(z);
             } catch (RemoteException e) {
                 ak7.d("MediaSessionImpl", "Exception in using media1 API", e);
@@ -949,7 +949,7 @@ public final class ui3 implements xx4 {
             wy8.p(kg6Var.p() || qr5Var.a.b < kg6Var.o());
             g.s = new gy4(hx4Var, i, qr5Var, yx4Var, yx4Var2, i2, jx4Var, i3, z, uv6Var, kg6Var, i4, he3Var2, f, f2, fmVar, i5, n61Var, tf1Var, i6, z2, z3, i7, i8, i9, z4, z5, he3Var, j, j2, j3, nm6Var, km6Var);
             g.c.a(true, true);
-            try {
+            try { if (false) OpexgramThrow.declare(RemoteException.class);
                 g.h.k.r();
             } catch (RemoteException e) {
                 ak7.d("MediaSessionImpl", "Exception in using media1 API", e);
@@ -1000,7 +1000,7 @@ public final class ui3 implements xx4 {
         wy8.p(kg6Var.p() || qr5Var.a.b < kg6Var.o());
         g.s = new gy4(hx4Var, i, qr5Var, yx4Var, yx4Var2, i2, jx4Var, i3, z, uv6Var, kg6Var, i4, he3Var, f, f2, fmVar, i5, n61Var, tf1Var, i6, z2, z3, i7, i8, i9, z4, z5, he3Var2, j, j2, j3, nm6Var, km6Var);
         g.c.a(true, true);
-        try {
+        try { if (false) OpexgramThrow.declare(RemoteException.class);
             g.h.k.n(he3Var);
         } catch (RemoteException e) {
             ak7.d("MediaSessionImpl", "Exception in using media1 API", e);
@@ -1070,7 +1070,7 @@ public final class ui3 implements xx4 {
             }
             g.s = g.s.c(kg6Var, J0, i);
             g.c.a(false, true);
-            try {
+            try { if (false) OpexgramThrow.declare(RemoteException.class);
                 g.h.k.q(kg6Var);
             } catch (RemoteException e) {
                 ak7.d("MediaSessionImpl", "Exception in using media1 API", e);

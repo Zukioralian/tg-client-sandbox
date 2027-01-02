@@ -74,6 +74,7 @@ public final class go9 {
 
     public final void a(byte b) {
         try {
+        try {
             byte[] bArr = this.b;
             int i = this.d;
             this.d = i + 1;
@@ -81,15 +82,20 @@ public final class go9 {
         } catch (IndexOutOfBoundsException e2) {
             throw new iv0(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(this.c), 1), e2);
         }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public final void b(int i, byte[] bArr) {
+        try {
         try {
             System.arraycopy(bArr, 0, this.b, this.d, i);
             this.d += i;
         } catch (IndexOutOfBoundsException e2) {
             throw new iv0(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(this.c), Integer.valueOf(i)), e2);
         }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public final void c(int i, wn9 wn9Var) {
@@ -104,6 +110,7 @@ public final class go9 {
     }
 
     public final void e(int i) {
+        try {
         try {
             byte[] bArr = this.b;
             int i2 = this.d;
@@ -121,6 +128,8 @@ public final class go9 {
         } catch (IndexOutOfBoundsException e2) {
             throw new iv0(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(this.c), 1), e2);
         }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public final void f(int i, long j) {
@@ -129,6 +138,7 @@ public final class go9 {
     }
 
     public final void g(long j) {
+        try {
         try {
             byte[] bArr = this.b;
             int i = this.d;
@@ -158,9 +168,12 @@ public final class go9 {
         } catch (IndexOutOfBoundsException e2) {
             throw new iv0(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(this.c), 1), e2);
         }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public final void h(int i, String str) {
+        try {
         j((i << 3) | 2);
         int i2 = this.d;
         try {
@@ -194,6 +207,8 @@ public final class go9 {
         } catch (IndexOutOfBoundsException e4) {
             throw new iv0(e4);
         }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public final void i(int i, int i2) {
@@ -201,6 +216,7 @@ public final class go9 {
     }
 
     public final void j(int i) {
+        try {
         while (true) {
             int i2 = i & (-128);
             try {
@@ -219,6 +235,8 @@ public final class go9 {
                 throw new iv0(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(this.c), 1), e2);
             }
         }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public final void k(int i, long j) {
@@ -227,6 +245,7 @@ public final class go9 {
     }
 
     public final void l(long j) {
+        try {
         boolean z = f;
         byte[] bArr = this.b;
         int i = this.c;
@@ -264,5 +283,7 @@ public final class go9 {
                 }
             }
         }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 }

@@ -48,7 +48,7 @@ public final class bd {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void b() {
-        Cursor query;
+        Cursor query = null;
         AtomicBoolean atomicBoolean = this.e;
         boolean z = atomicBoolean.get();
         boolean z2 = false;

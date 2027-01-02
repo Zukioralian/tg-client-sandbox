@@ -17,12 +17,15 @@ public enum ml implements Parcelable {
     }
 
     public static ml a(String str) {
+        try {
         for (ml mlVar : values()) {
             if (str.equals(mlVar.a)) {
                 return mlVar;
             }
         }
         throw new ll(x93.j("Attestation conveyance preference ", str, " not supported"));
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     @Override // android.os.Parcelable

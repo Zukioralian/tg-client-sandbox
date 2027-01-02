@@ -1073,10 +1073,10 @@ public class hx6 extends ViewGroup {
     public void onLayout(boolean z, int i, int i2, int i3, int i4) {
         boolean z2;
         yw6 infoForChild;
-        int max;
-        int i5;
-        int max2;
-        int i6;
+        int max = 0;
+        int i5 = 0;
+        int max2 = 0;
+        int i6 = 0;
         int childCount = getChildCount();
         int i7 = i3 - i;
         int i8 = i4 - i2;
@@ -1253,8 +1253,8 @@ public class hx6 extends ViewGroup {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public void onPageScrolled(int i, float f, int i2) {
-        int max;
-        int i3;
+        int max = 0;
+        int i3 = 0;
         int left;
         if (this.mDecorChildCount > 0) {
             int scrollX = getScrollX();

@@ -73,6 +73,7 @@ public class gj5 implements fm6 {
     }
 
     public final synchronized boolean C(long j, boolean z) {
+        try {
         gj5 gj5Var;
         Throwable th;
         int p;
@@ -151,6 +152,8 @@ public class gj5 implements fm6 {
             throw th;
         }
         return false;
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public final synchronized void D(long j) {
@@ -354,7 +357,7 @@ public class gj5 implements fm6 {
     public final void d(long j, boolean z) {
         Throwable th;
         gj5 gj5Var;
-        long j2;
+        long j2 = 0L;
         cj5 cj5Var = this.a;
         synchronized (this) {
             try {
@@ -643,6 +646,7 @@ public class gj5 implements fm6 {
 
     @Override // fm6
     public final int sampleData(j81 j81Var, int i, boolean z, int i2) {
+        try {
         cj5 cj5Var = this.a;
         int c = cj5Var.c(i);
         t30 t30Var = cj5Var.f;
@@ -661,6 +665,8 @@ public class gj5 implements fm6 {
             cj5Var.f = (t30) t30Var2.d;
         }
         return read;
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     @Override // fm6
@@ -744,6 +750,7 @@ public class gj5 implements fm6 {
     }
 
     public final void v() {
+        try {
         dl1 dl1Var = this.h;
         if (dl1Var == null || dl1Var.getState() != 1) {
             return;
@@ -751,6 +758,8 @@ public class gj5 implements fm6 {
         cl1 f = this.h.f();
         f.getClass();
         throw f;
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public final void w(t02 t02Var, v02 v02Var) {
@@ -925,7 +934,10 @@ public class gj5 implements fm6 {
 
     @Override // fm6
     public final /* synthetic */ int sampleData(j81 j81Var, int i, boolean z) {
+        try {
         return rq5.f(this, j81Var, i, z);
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     @Override // fm6

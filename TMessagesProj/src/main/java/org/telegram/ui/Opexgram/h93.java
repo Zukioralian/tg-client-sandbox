@@ -1832,7 +1832,7 @@ public class h93 extends v83 {
             if (isEnded()) {
                 return Math.max(10000L, (long) (((this.nextOutputBufferToProcessPresentationTimeUs - j) / getPlaybackSpeed()) / 2.0f));
             }
-            try {
+            try { if (false) OpexgramThrow.declare(gr1.class);
                 if (this.videoFrameReleaseControl.a(this.nextOutputBufferToProcessPresentationTimeUs, j, j2, getOutputStreamStartPositionUs(), false, false, this.frameRateEstimator.a(), this.frameRateEstimator.h, this.videoFrameReleaseInfo) != 5) {
                     return 0L;
                 }
@@ -2156,15 +2156,18 @@ public class h93 extends v83 {
 
     @Override // v83
     public boolean maybeInitializeProcessingPipeline(t02 t02Var) {
+        try {
         tv6 tv6Var = this.videoSink;
         if (tv6Var == null || tv6Var.t()) {
             return true;
         }
-        try {
+        try { if (false) OpexgramThrow.declare(sv6.class);
             return this.videoSink.k(t02Var);
         } catch (sv6 e) {
             throw this.createRendererException(e, t02Var, 7000);
         }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     @Override // v83
@@ -2773,15 +2776,18 @@ public class h93 extends v83 {
 
     @Override // v83, cc5
     public void render(long j, long j2) {
+        try {
         tv6 tv6Var = this.videoSink;
         if (tv6Var != null) {
-            try {
+            try { if (false) OpexgramThrow.declare(sv6.class);
                 tv6Var.render(j, j2);
             } catch (sv6 e) {
                 throw createRendererException(e, e.a, 7001);
             }
         }
         super.render(j, j2);
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public void renderOutputBufferV21(o83 o83Var, int i, long j, long j2) {
@@ -2940,7 +2946,7 @@ public class h93 extends v83 {
                                             if ((b2 == 3 && !z4) || ((b2 != 6 && b2 != 3) || (t44Var = dsVar.b) == null)) {
                                                 break;
                                             }
-                                            try {
+                                            try { if (false) OpexgramThrow.declare(r44.class);
                                                 jk2Var = new jk2(t44Var, s44Var);
                                             } catch (r44 unused) {
                                                 jk2Var = null;

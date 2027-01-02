@@ -18,12 +18,15 @@ public enum ys6 implements Parcelable {
     }
 
     public static ys6 a(String str) {
+        try {
         for (ys6 ys6Var : values()) {
             if (str.equals(ys6Var.a)) {
                 return ys6Var;
             }
         }
         throw new tl7(x93.j("User verification requirement ", str, " not supported"));
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     @Override // android.os.Parcelable

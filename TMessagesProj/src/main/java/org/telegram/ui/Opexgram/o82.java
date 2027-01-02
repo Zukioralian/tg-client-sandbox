@@ -311,9 +311,11 @@ public final class o82 implements Handler.Callback {
                     if (it2.hasNext()) {
                         hb7Var = (hb7) it2.next();
                         if (hb7Var.i == i2) {
+                            break;
                         }
                     } else {
                         hb7Var = null;
+                        break;
                     }
                 }
                 if (hb7Var == null) {

@@ -49,10 +49,13 @@ public final class q02 {
                 while (true) {
                     if (i >= size) {
                         z = true;
+                        break;
                     } else {
                         xf3 xf3Var = (xf3) list.get(i);
                         if (xf3Var != null && xf3Var.e()) {
                             i++;
+                        } else {
+                            break;
                         }
                     }
                 }

@@ -263,10 +263,13 @@ public final class se1 implements tv6 {
     @Override // tv6
     public final void render(long j, long j2) {
         try {
+        try { if (false) OpexgramThrow.declare(gr1.class);
             this.c.a(j, j2);
         } catch (gr1 e) {
             throw new sv6(e, this.g);
         }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     @Override // tv6

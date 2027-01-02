@@ -146,8 +146,8 @@ public final class r75 extends FrameLayout {
     }
 
     public final int c() {
-        int i;
-        int g;
+        int i = 0;
+        int g = 0;
         RecyclerListView recyclerListView = this.f;
         int childCount = recyclerListView.getChildCount();
         for (int i2 = 0; i2 < recyclerListView.getChildCount(); i2++) {

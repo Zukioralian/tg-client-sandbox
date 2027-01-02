@@ -3,7 +3,14 @@ import java.util.ArrayList;
 import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
 
 public final class qs extends mo2 {
-    public static final /* synthetic */ long l = ak.a.objectFieldOffset(qs.class.getDeclaredField("_disposer$volatile"));
+    public static final /* synthetic */ long l;
+    static {
+        try {
+            l = ak.a.objectFieldOffset(qs.class.getDeclaredField("_disposer$volatile"));
+        } catch (Throwable _opexEx) {
+            throw OpexgramThrow.sneaky(_opexEx);
+        }
+    }
     private volatile /* synthetic */ Object _disposer$volatile;
     public final c90 e;
     public ek1 f;

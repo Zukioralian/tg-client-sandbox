@@ -86,6 +86,7 @@ public final class kf9 implements jy0, k98, wm6, h87, g44, l21, z83, j35, v41, x
     }
 
     public static void o(JsonReader jsonReader, pj2 pj2Var) {
+        try {
         jsonReader.beginArray();
         boolean z = false;
         while (jsonReader.hasNext()) {
@@ -176,9 +177,12 @@ public final class kf9 implements jy0, k98, wm6, h87, g44, l21, z83, j35, v41, x
         if (!z) {
             throw wr4.c("The PATHWAY-CLONES array is present but empty");
         }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public static void p(JsonReader jsonReader, pj2 pj2Var) {
+        try {
         HashSet hashSet = new HashSet();
         jsonReader.beginArray();
         while (jsonReader.hasNext()) {
@@ -196,6 +200,8 @@ public final class kf9 implements jy0, k98, wm6, h87, g44, l21, z83, j35, v41, x
         if (hashSet.isEmpty()) {
             throw wr4.c("The PATHWAY-PRIORITY array is present but empty");
         }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public static synchronized void q() {
@@ -272,7 +278,7 @@ public final class kf9 implements jy0, k98, wm6, h87, g44, l21, z83, j35, v41, x
     /* JADX WARN: Type inference failed for: r9v5, types: [qx] */
     /* JADX WARN: Type inference failed for: r9v7 */
     public final rx g(String str, eu euVar, EnumMap enumMap) {
-        int i;
+        int i = 0;
         int i2;
         int i3;
         int i4;
@@ -655,6 +661,7 @@ public final class kf9 implements jy0, k98, wm6, h87, g44, l21, z83, j35, v41, x
 
     @Override // xr4
     public final Object j(Uri uri, w81 w81Var) {
+        try {
         JsonReader jsonReader = new JsonReader(new InputStreamReader(w81Var));
         try {
             if (!jsonReader.peek().equals(JsonToken.BEGIN_OBJECT)) {
@@ -699,6 +706,8 @@ public final class kf9 implements jy0, k98, wm6, h87, g44, l21, z83, j35, v41, x
                 throw th;
             }
         }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     @Override // z83

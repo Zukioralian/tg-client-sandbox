@@ -174,7 +174,7 @@ public final class nj3 implements y42, qh3 {
                 while (true) {
                     RemoteCallbackList remoteCallbackList = di3Var.f;
                     if (beginBroadcast >= 0) {
-                        try {
+                        try { if (false) OpexgramThrow.declare(RemoteException.class);
                             ((oh2) remoteCallbackList.getBroadcastItem(beginBroadcast)).onRepeatModeChanged(b);
                         } catch (RemoteException | SecurityException e) {
                             ak7.d("MediaSessionCompat", "Dead object in setRepeatMode.", e);
@@ -211,7 +211,7 @@ public final class nj3 implements y42, qh3 {
                 while (true) {
                     RemoteCallbackList remoteCallbackList = di3Var.f;
                     if (beginBroadcast >= 0) {
-                        try {
+                        try { if (false) OpexgramThrow.declare(RemoteException.class);
                             ((oh2) remoteCallbackList.getBroadcastItem(beginBroadcast)).h(z ? 1 : 0);
                         } catch (RemoteException | SecurityException e) {
                             ak7.d("MediaSessionCompat", "Dead object in setShuffleMode.", e);

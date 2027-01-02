@@ -21,6 +21,7 @@ public final class xh {
     public final Object[] a = new Object[2];
 
     public final View a(Context context, String str, String str2) {
+        try {
         String concat;
         nv5 nv5Var = h;
         Constructor constructor = (Constructor) nv5Var.get(str);
@@ -39,5 +40,7 @@ public final class xh {
         }
         constructor.setAccessible(true);
         return (View) constructor.newInstance(this.a);
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 }

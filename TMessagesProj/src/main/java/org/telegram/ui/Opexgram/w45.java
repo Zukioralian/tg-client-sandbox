@@ -41,6 +41,7 @@ public final class w45 implements m44 {
     }
 
     public final void b(zt1 zt1Var, int i, boolean z) {
+        try {
         if (z && i == 0) {
             return;
         }
@@ -62,6 +63,8 @@ public final class w45 implements m44 {
             i((t45Var.tag() << 3) | 5);
             this.a.write(ByteBuffer.allocate(4).order(ByteOrder.LITTLE_ENDIAN).putInt(i).array());
         }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     @Override // m44
@@ -77,6 +80,7 @@ public final class w45 implements m44 {
     }
 
     public final void e(zt1 zt1Var, long j, boolean z) {
+        try {
         if (z && j == 0) {
             return;
         }
@@ -98,9 +102,12 @@ public final class w45 implements m44 {
             i((t45Var.tag() << 3) | 1);
             this.a.write(ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN).putLong(j).array());
         }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public final void f(zt1 zt1Var, Object obj, boolean z) {
+        try {
         if (obj != null) {
             if (obj instanceof CharSequence) {
                 CharSequence charSequence = (CharSequence) obj;
@@ -185,9 +192,12 @@ public final class w45 implements m44 {
                 g(zl7.a, zt1Var, obj, z);
             }
         }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public final void g(l44 l44Var, zt1 zt1Var, Object obj, boolean z) {
+        try {
         bu2 bu2Var = new bu2((byte) 0);
         bu2Var.b = 0L;
         try {
@@ -216,9 +226,12 @@ public final class w45 implements m44 {
             }
             throw th2;
         }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public final void i(int i) {
+        try {
         while (true) {
             long j = i & (-128);
             OutputStream outputStream = this.a;
@@ -230,9 +243,12 @@ public final class w45 implements m44 {
                 i >>>= 7;
             }
         }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public final void j(long j) {
+        try {
         while (true) {
             long j2 = (-128) & j;
             OutputStream outputStream = this.a;
@@ -244,5 +260,7 @@ public final class w45 implements m44 {
                 j >>>= 7;
             }
         }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 }

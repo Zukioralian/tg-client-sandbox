@@ -171,7 +171,7 @@ public final class my4 extends kg6 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final int k(int i, int i2, boolean z) {
-        int i3;
+        int i3 = 0;
         int s = s(i);
         int v = v(s);
         int k = x(s).k(i - v, i2 == 2 ? 0 : i2, z);

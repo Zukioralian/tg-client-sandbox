@@ -50,7 +50,7 @@ public final class vu6 {
         int i4;
         long j8;
         long j9;
-        boolean z3;
+        boolean z3 = false;
         long j10;
         long j11;
         long j12;

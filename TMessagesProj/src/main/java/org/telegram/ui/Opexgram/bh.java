@@ -29,7 +29,7 @@ public final class bh extends Spinner {
     public static final int[] n = {R.attr.spinnerMode};
     public final gf a;
     public final Context b;
-    public final pg c;
+    public pg c;
     public SpinnerAdapter d;
     public final boolean e;
     public final ah f;

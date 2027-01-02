@@ -195,7 +195,6 @@ public final class j4 implements View.OnClickListener {
             default:
                 ((Toolbar) obj).collapseActionView();
                 break;
-                break;
         }
     }
 }

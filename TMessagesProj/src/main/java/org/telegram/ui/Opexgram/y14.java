@@ -8,9 +8,9 @@ public final class y14 {
     public IconCompat b;
     public final qb5[] c;
     public final boolean d;
-    public final boolean e;
+    public boolean e;
     public final byte f;
-    public final int g;
+    public int g;
     public final CharSequence h;
     public final PendingIntent i;
 

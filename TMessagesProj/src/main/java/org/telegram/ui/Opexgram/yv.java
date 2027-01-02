@@ -54,7 +54,7 @@ public class yv extends xv {
     public boolean v;
     public boolean w;
     public final dc9 x;
-    public final boolean y;
+    public boolean y;
     public ExecutorService z;
     public final Object a = new Object();
     public volatile byte b = 0;
@@ -689,7 +689,7 @@ public class yv extends xv {
     public final void l(zv zvVar) {
         int i;
         kw kwVar;
-        kw kwVar2;
+        kw kwVar2 = null;
         synchronized (this.a) {
             if (o()) {
                 kwVar = t();

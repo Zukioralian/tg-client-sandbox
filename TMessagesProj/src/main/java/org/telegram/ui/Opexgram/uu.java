@@ -341,7 +341,7 @@ public abstract class uu {
         if (x()) {
             n62Var.t = true;
         }
-        try {
+        try { if (false) OpexgramThrow.declare(RemoteException.class); if (false) OpexgramThrow.declare(DeadObjectException.class);
             synchronized (this.m) {
                 we7 we7Var = this.n;
                 if (we7Var != null) {
@@ -367,6 +367,7 @@ public abstract class uu {
     }
 
     public final IInterface k() {
+        try {
         IInterface iInterface;
         synchronized (this.l) {
             if (this.s == 5) {
@@ -380,6 +381,8 @@ public abstract class uu {
             iInterface = iInterface2;
         }
         return iInterface;
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public String l() {

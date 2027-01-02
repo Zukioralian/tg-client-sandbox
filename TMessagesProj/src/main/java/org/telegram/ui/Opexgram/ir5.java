@@ -133,7 +133,7 @@ public final class ir5 implements d90, y42, wa6, gy0, z45 {
 
     public final Bitmap B(r75 r75Var, Bitmap bitmap, int i, int i2, int i3, int i4, boolean z) {
         int i5;
-        int i6;
+        int i6 = 0;
         int i7;
         int i8;
         int i9;
@@ -279,7 +279,7 @@ public final class ir5 implements d90, y42, wa6, gy0, z45 {
         m61 m61Var;
         int i3;
         int i4;
-        int i5;
+        int i5 = 0;
         int D;
         av4 av4Var = (av4) this.d;
         int[] iArr = av4Var.b;
@@ -437,10 +437,11 @@ public final class ir5 implements d90, y42, wa6, gy0, z45 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final Object D(k21 k21Var) {
+        try {
         ir5 current = this;
         ii5 ii5Var;
         int i;
-        fy3 fy3Var;
+        fy3 fy3Var = null;
         Throwable th;
         fy3 fy3Var2;
         ir5 ir5Var;
@@ -521,6 +522,10 @@ public final class ir5 implements d90, y42, wa6, gy0, z45 {
         c31 c31Var2 = c31.a;
         if (i != 0) {
         }
+
+
+        return null;
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public final fv E(List list) {
@@ -649,6 +654,7 @@ public final class ir5 implements d90, y42, wa6, gy0, z45 {
     }
 
     public final Object clone() {
+        try {
         switch (this.a) {
             case Maneuver.TYPE_ON_RAMP_NORMAL_LEFT /* 15 */:
                 ir5 ir5Var = new ir5((byte) 15);
@@ -660,6 +666,8 @@ public final class ir5 implements d90, y42, wa6, gy0, z45 {
             default:
                 return super.clone();
         }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     @Override // gy0
@@ -741,7 +749,7 @@ public final class ir5 implements d90, y42, wa6, gy0, z45 {
         ir5 current = this;
         a91 a91Var;
         int i;
-        u71 u71Var;
+        u71 u71Var = null;
         z91 z91Var = (z91) current.e;
         if (k21Var instanceof a91) {
             a91Var = (a91) k21Var;
@@ -965,7 +973,7 @@ public final class ir5 implements d90, y42, wa6, gy0, z45 {
                     }
                     tz0 tz0Var = new tz0(rk3Var, sj2Var3, sj2Var4, gb5Var, mr5Var, vx4Var, i, bundle, bundle2, y, token);
                     if (!wi3Var.i()) {
-                        try {
+                        try { if (false) OpexgramThrow.declare(RemoteException.class);
                             ((kh2) lh2Var).a(E.b(), tz0Var.a(rh3Var.c));
                             z = true;
                         } catch (RemoteException unused) {

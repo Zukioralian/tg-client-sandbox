@@ -19,7 +19,7 @@ public final class v61 extends Filter {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final Filter.FilterResults performFiltering(CharSequence charSequence) {
-        Cursor cursor;
+        Cursor cursor = null;
         ab6 ab6Var = (ab6) this.a;
         SearchView searchView = ab6Var.r;
         String charSequence2 = charSequence == null ? "" : charSequence.toString();

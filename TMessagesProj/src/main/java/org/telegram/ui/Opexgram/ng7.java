@@ -82,7 +82,7 @@ public final class ng7 {
         if (j95Var == null || this.a != null) {
             return;
         }
-        try {
+        try { if (false) OpexgramThrow.declare(v82.class); if (false) OpexgramThrow.declare(RemoteException.class);
             synchronized (k63.class) {
                 k63.a(context);
             }

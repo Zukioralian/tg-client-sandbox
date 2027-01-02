@@ -6,7 +6,7 @@ import java.util.Iterator;
 
 public final class f54 {
     public final Runnable a;
-    public final yj c;
+    public yj c;
     public final OnBackInvokedCallback d;
     public OnBackInvokedDispatcher e;
     public final ArrayDeque b = new ArrayDeque();

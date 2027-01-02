@@ -88,12 +88,7 @@ public final class z91 implements z81 {
             if (fy3Var != null) {
                 fy3Var.e(null);
             }
-            throw th;
-        }
-        m91Var = new m91(current, k21Var);
-        Object obj2 = m91Var.c;
-        i = m91Var.e;
-        if (i != 0) {
+            throw OpexgramThrow.sneaky(th);
         }
     }
 
@@ -160,8 +155,8 @@ public final class z91 implements z81 {
         int i;
         Throwable th;
         Throwable a;
-        rx0 rx0Var;
-        z91 r9;
+        rx0 rx0Var = null;
+        z91 r9 = null;
         Object b;
         rx0 rx0Var2;
         if (k21Var instanceof n91) {
@@ -248,14 +243,6 @@ public final class z91 implements z81 {
                     }
                     return kr6.a;
                 }
-                j42 j42Var2 = en3Var.a;
-                t21 t21Var2 = en3Var.d;
-                n91Var.a = rx0Var;
-                n91Var.b = null;
-                n91Var.c = null;
-                n91Var.f = 3;
-                b = r9.b().b(new v91((z91) r9, t21Var2, j42Var2, (j21) null), n91Var);
-                rx0Var2 = rx0Var;
             }
         }
         n91Var = new n91(current, k21Var);
@@ -272,6 +259,7 @@ public final class z91 implements z81 {
         n91Var.f = 3;
         b = r9.b().b(new v91((z91) r9, t21Var22, j42Var22, (j21) null), n91Var);
         rx0Var2 = rx0Var;
+        return kr6.a;
     }
 
     /* JADX WARN: Removed duplicated region for block: B:13:0x004d A[Catch: all -> 0x0061, TRY_LEAVE, TryCatch #0 {all -> 0x0061, blocks: (B:11:0x0046, B:13:0x004d), top: B:10:0x0046 }] */
@@ -336,13 +324,7 @@ public final class z91 implements z81 {
             if (fy3Var != null) {
                 fy3Var.e(null);
             }
-            throw th;
-        }
-        o91Var = new o91(current, k21Var);
-        Object obj2 = o91Var.c;
-        i = o91Var.e;
-        j21 j21Var2 = null;
-        if (i != 0) {
+            throw OpexgramThrow.sneaky(th);
         }
     }
 
@@ -364,8 +346,9 @@ public final class z91 implements z81 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final Object e(k21 k21Var) {
+        try {
         z91 current = this;
-        q91 q91Var;
+        q91 q91Var = null;
         int i;
         int intValue = 0;
         z91 z91Var;
@@ -431,6 +414,10 @@ public final class z91 implements z81 {
         if (i != 0) {
         }
         intValue = ((Number) obj3).intValue();
+
+
+        return null;
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     @Override // z81
@@ -457,7 +444,7 @@ public final class z91 implements z81 {
         int i;
         c31 c31Var;
         z91 z91Var;
-        h56 h56Var;
+        h56 h56Var = null;
         boolean z2;
         z91 z91Var2;
         gr4 gr4Var;
@@ -613,6 +600,7 @@ public final class z91 implements z81 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final Object h(boolean z, k21 k21Var) {
+        try {
         z91 current = this;
         u91 u91Var;
         int i;
@@ -622,7 +610,7 @@ public final class z91 implements z81 {
         boolean z2;
         ca5 ca5Var2;
         g31 g31Var2;
-        Object b;
+        Object b = null;
         aa5 aa5Var;
         ca5 ca5Var3;
         z91 z91Var2;
@@ -656,7 +644,6 @@ public final class z91 implements z81 {
                             obj2 = ((tv1) current.p.a()).a(new i91(i4, j21Var), u91Var);
                             break;
                         }
-                        return c31Var;
                     case 1:
                         z = u91Var.e;
                         current = (z91) u91Var.a;
@@ -682,7 +669,7 @@ public final class z91 implements z81 {
                         z = u91Var.e;
                         obj = u91Var.b;
                         z91Var2 = (z91) u91Var.a;
-                        try {
+                        try { if (false) OpexgramThrow.declare(g31.class);
                             a09.b(obj2);
                             return new u71(obj, i2, ((Number) obj2).intValue());
                         } catch (g31 e) {
@@ -795,6 +782,10 @@ public final class z91 implements z81 {
         c31 c31Var2 = c31.a;
         switch (i) {
         }
+
+
+        return null;
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     /* JADX WARN: Removed duplicated region for block: B:15:0x002e  */
@@ -805,7 +796,7 @@ public final class z91 implements z81 {
     public final Object i(Object obj, boolean z, k21 k21Var) {
         x91 x91Var;
         int i;
-        aa5 aa5Var;
+        aa5 aa5Var = null;
         if (k21Var instanceof x91) {
             x91Var = (x91) k21Var;
             int i2 = x91Var.d;

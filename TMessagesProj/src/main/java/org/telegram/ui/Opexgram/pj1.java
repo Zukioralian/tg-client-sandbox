@@ -69,6 +69,8 @@ public final class pj1 {
                     iArr[i9] = (i10 << 5) | i11;
                     iArr2[i10] = (i9 << 5) | i11;
                     i7++;
+                } else {
+                    break;
                 }
             }
             size--;
@@ -209,6 +211,8 @@ public final class pj1 {
                         kvVar.onChanged(i27, 1, oj1Var.getChangePayload(i27, sj1Var.b + i26));
                     }
                     i26--;
+                } else {
+                    break;
                 }
             }
             i4 = sj1Var.b;

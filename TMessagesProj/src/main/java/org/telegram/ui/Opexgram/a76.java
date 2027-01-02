@@ -61,6 +61,7 @@ public final class a76 implements xl3, pb5, lb7, OnFailureListener, jx2, OnCompl
 
     @Override // pb5
     public final void accept(Object obj, Object obj2) {
+        try {
         byte b = this.a;
         Object obj3 = this.b;
         byte b2 = 1;
@@ -122,6 +123,8 @@ public final class a76 implements xl3, pb5, lb7, OnFailureListener, jx2, OnCompl
                 ((hh2) jh2Var).a(obtain4, 1);
                 return;
         }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     @Override // jx2

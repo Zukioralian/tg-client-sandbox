@@ -82,7 +82,6 @@ public final class w47 {
                         str = String.format("0x%X", Integer.valueOf(i));
                         break;
                     }
-                    break;
             }
         } else {
             str = "BINARY";

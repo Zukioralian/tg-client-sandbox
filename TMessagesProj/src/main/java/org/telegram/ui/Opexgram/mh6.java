@@ -15,7 +15,7 @@ public final class mh6 extends x2 {
 
     public mh6(String str, String str2) {
         vy8.h(str);
-        try {
+        try { if (false) OpexgramThrow.declare(lh6.class);
             this.a = kh6.a(str);
             this.b = str2;
         } catch (lh6 e) {

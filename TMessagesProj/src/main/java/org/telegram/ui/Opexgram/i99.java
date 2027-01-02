@@ -75,7 +75,7 @@ public final class i99 {
     }
 
     public final int d() {
-        int n;
+        int n = 0;
         int i = this.d;
         if (i != -1) {
             return i;

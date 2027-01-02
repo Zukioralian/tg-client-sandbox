@@ -13,6 +13,7 @@ public final class rh2 implements th2 {
 
     @Override // th2
     public final PlaybackStateCompat g() {
+        try {
         Parcel obtain = Parcel.obtain();
         Parcel obtain2 = Parcel.obtain();
         try {
@@ -24,10 +25,13 @@ public final class rh2 implements th2 {
             obtain2.recycle();
             obtain.recycle();
         }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     @Override // th2
     public final void k(ph2 ph2Var) {
+        try {
         Parcel obtain = Parcel.obtain();
         Parcel obtain2 = Parcel.obtain();
         try {
@@ -39,10 +43,13 @@ public final class rh2 implements th2 {
             obtain2.recycle();
             obtain.recycle();
         }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     @Override // th2
     public final void l(ph2 ph2Var) {
+        try {
         Parcel obtain = Parcel.obtain();
         Parcel obtain2 = Parcel.obtain();
         try {
@@ -54,5 +61,7 @@ public final class rh2 implements th2 {
             obtain2.recycle();
             obtain.recycle();
         }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 }

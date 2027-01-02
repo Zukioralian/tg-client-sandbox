@@ -89,6 +89,7 @@ public final class mm1 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public static mm1 c(Context context, wv3 wv3Var, String str) {
+        try {
         int i2;
         mm1 mm1Var;
         int i3;
@@ -152,7 +153,7 @@ public final class mm1 {
                         throw new km1(sb2.toString());
                     }
                     try {
-                        try {
+                        try { if (false) OpexgramThrow.declare(km1.class);
                             i3 = o.b;
                         } catch (km1 e2) {
                             String message = e2.getMessage();
@@ -179,8 +180,8 @@ public final class mm1 {
                         }
                         throw new km1("Remote load failed. No local fallback found.", e3);
                     }
-                    try {
-                        try {
+                    try { if (false) OpexgramThrow.declare(RemoteException.class);
+                        try { if (false) OpexgramThrow.declare(km1.class); if (false) OpexgramThrow.declare(RemoteException.class);
                             try {
                                 synchronized (mm1.class) {
                                     try {
@@ -313,6 +314,8 @@ public final class mm1 {
             }
             i.set(tc9Var);
         }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:42:0x017a, code lost:
@@ -323,7 +326,7 @@ public final class mm1 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public static int d(Context context, String str, boolean z) {
-        Field declaredField;
+        Field declaredField = null;
         Throwable th;
         RemoteException remoteException;
         int readInt;
@@ -334,7 +337,7 @@ public final class mm1 {
                 boolean z2 = true;
                 Cursor cursor2 = null;
                 if (bool == null) {
-                    try {
+                    try { if (false) OpexgramThrow.declare(IllegalAccessException.class);
                         declaredField = context.getApplicationContext().getClassLoader().loadClass(DynamiteModule.DynamiteLoaderClassLoader.class.getName()).getDeclaredField("sClassLoader");
                     } catch (ClassNotFoundException | IllegalAccessException | NoSuchFieldException e2) {
                         String obj = e2.toString();
@@ -345,11 +348,12 @@ public final class mm1 {
                         bool = Boolean.FALSE;
                     }
                     synchronized (declaredField.getDeclaringClass()) {
+                        try {
                         ClassLoader classLoader = (ClassLoader) declaredField.get(null);
                         if (classLoader == ClassLoader.getSystemClassLoader()) {
                             bool = Boolean.FALSE;
                         } else if (classLoader != null) {
-                            try {
+                            try { if (false) OpexgramThrow.declare(km1.class);
                                 g(classLoader);
                             } catch (km1 unused) {
                             }
@@ -361,7 +365,7 @@ public final class mm1 {
                             if (!f) {
                                 Boolean bool2 = Boolean.TRUE;
                                 if (!bool2.equals(null)) {
-                                    try {
+                                    try { if (false) OpexgramThrow.declare(km1.class);
                                         int f2 = f(context, str, z, true);
                                         String str2 = e;
                                         if (str2 == null || str2.isEmpty()) {
@@ -393,10 +397,13 @@ public final class mm1 {
                             bool = Boolean.FALSE;
                         }
                         d = bool;
+                        } catch (Throwable _opexEx) {
+                            throw OpexgramThrow.sneaky(_opexEx);
+                        }
                     }
                 }
                 if (bool.booleanValue()) {
-                    try {
+                    try { if (false) OpexgramThrow.declare(km1.class);
                         return f(context, str, z, false);
                     } catch (km1 e3) {
                         String message = e3.getMessage();
@@ -424,7 +431,7 @@ public final class mm1 {
                             }
                             Cursor cursor3 = (Cursor) p44.s(h2.z(new p44(context), str, z, ((Long) j.get()).longValue()));
                             if (cursor3 != null) {
-                                try {
+                                try { if (false) OpexgramThrow.declare(RemoteException.class);
                                     if (cursor3.moveToFirst()) {
                                         readInt = cursor3.getInt(0);
                                         if (readInt > 0) {
@@ -501,7 +508,9 @@ public final class mm1 {
             }
         } finally {
         }
-    }
+
+        return 0;
+        }
 
     public static boolean e(Context context) {
         ApplicationInfo applicationInfo;
@@ -540,7 +549,7 @@ public final class mm1 {
         Exception exc;
         MatrixCursor matrixCursor;
         boolean z3;
-        Cursor query;
+        Cursor query = null;
         MatrixCursor matrixCursor2 = null;
         try {
             try {
@@ -661,9 +670,12 @@ public final class mm1 {
         } catch (Throwable th4) {
             th = th4;
         }
-    }
+
+        return 0;
+        }
 
     public static void g(ClassLoader classLoader) {
+        try {
         try {
             hj9 hj9Var = null;
             IBinder iBinder = (IBinder) classLoader.loadClass("com.google.android.gms.dynamiteloader.DynamiteLoaderV2").getConstructor(null).newInstance(null);
@@ -675,6 +687,8 @@ public final class mm1 {
         } catch (ClassNotFoundException | IllegalAccessException | InstantiationException | NoSuchMethodException | InvocationTargetException e2) {
             throw new km1("Failed to instantiate dynamite loader", e2);
         }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public static ih9 h(Context context) {
@@ -709,9 +723,12 @@ public final class mm1 {
 
     public final IBinder b(String str) {
         try {
+        try {
             return (IBinder) this.a.getClassLoader().loadClass(str).newInstance();
         } catch (ClassNotFoundException | IllegalAccessException | InstantiationException e2) {
             throw new km1("Failed to instantiate module class: ".concat(str), e2);
         }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 }

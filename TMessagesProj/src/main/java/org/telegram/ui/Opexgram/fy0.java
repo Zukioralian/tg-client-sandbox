@@ -523,7 +523,10 @@ public abstract class fy0 extends ey0 implements ww6, ae2, yj5, g54, n6, l54, y5
     @Override // android.app.Activity
     @Deprecated
     public void startIntentSenderForResult(IntentSender intentSender, int i, Intent intent, int i2, int i3, int i4) {
+        try {
         super.startIntentSenderForResult(intentSender, i, intent, i2, i3, i4);
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     @Override // android.app.Activity
@@ -535,7 +538,10 @@ public abstract class fy0 extends ey0 implements ww6, ae2, yj5, g54, n6, l54, y5
     @Override // android.app.Activity
     @Deprecated
     public void startIntentSenderForResult(IntentSender intentSender, int i, Intent intent, int i2, int i3, int i4, Bundle bundle) {
+        try {
         super.startIntentSenderForResult(intentSender, i, intent, i2, i3, i4, bundle);
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     @Override // android.app.Activity

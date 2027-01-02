@@ -528,7 +528,7 @@ public final class n50 implements cl7 {
         Context context = (Context) this.b;
         Log.d("LegacyLabelDelegate", "Try to load legacy label module.");
         if (((sw7) this.e) == null) {
-            try {
+            try { if (false) OpexgramThrow.declare(km1.class);
                 IBinder b = mm1.c(context, mm1.b, str).b("com.google.android.gms.vision.label.ChimeraNativeImageLabelerCreator");
                 int i = i88.b;
                 if (b == null) {

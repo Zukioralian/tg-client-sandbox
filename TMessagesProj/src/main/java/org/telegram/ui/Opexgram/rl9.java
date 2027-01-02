@@ -61,7 +61,7 @@ public abstract class rl9 implements hx2 {
         Object obj;
         boolean z = false;
         while (true) {
-            try {
+            try { if (false) OpexgramThrow.declare(InterruptedException.class);
                 obj = rl9Var.get();
                 break;
             } catch (InterruptedException unused) {
@@ -116,6 +116,7 @@ public abstract class rl9 implements hx2 {
     }
 
     public static final Object j(Object obj) {
+        try {
         if (obj instanceof jl9) {
             RuntimeException runtimeException = ((jl9) obj).b;
             CancellationException cancellationException = new CancellationException("Task was cancelled.");
@@ -129,6 +130,8 @@ public abstract class rl9 implements hx2 {
             return null;
         }
         return obj;
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     @Override // hx2
@@ -178,7 +181,7 @@ public abstract class rl9 implements hx2 {
     }
 
     public final void f(StringBuilder sb) {
-        try {
+        try { if (false) OpexgramThrow.declare(ExecutionException.class);
             Object e2 = e(this);
             sb.append("SUCCESS, result=[");
             if (e2 == null) {
@@ -212,6 +215,7 @@ public abstract class rl9 implements hx2 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final Object get(long j, TimeUnit timeUnit) {
+        try {
         long j2;
         long nanoTime;
         pl9 pl9Var = pl9.c;
@@ -309,6 +313,10 @@ public abstract class rl9 implements hx2 {
         nanos = nanoTime;
         if (nanos <= j2) {
         }
+
+
+        return null;
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public final void i(pl9 pl9Var) {
@@ -399,6 +407,7 @@ public abstract class rl9 implements hx2 {
 
     @Override // java.util.concurrent.Future
     public final Object get() {
+        try {
         Object obj;
         pl9 pl9Var = pl9.c;
         if (!Thread.interrupted()) {
@@ -432,5 +441,7 @@ public abstract class rl9 implements hx2 {
             return j(obj3);
         }
         throw new InterruptedException();
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 }

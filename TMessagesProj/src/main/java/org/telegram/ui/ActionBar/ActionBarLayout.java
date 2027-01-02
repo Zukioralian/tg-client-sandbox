@@ -3878,7 +3878,7 @@ public class ActionBarLayout extends FrameLayout implements INavigationLayout, F
 
 
         public /* synthetic */ void lambda$animateThemedValues$7(int i, final INavigationLayout.ThemeAnimationSettings themeAnimationSettings, Runnable runnable) {
-        BaseFragment baseFragment;
+        BaseFragment baseFragment = null;
         boolean z = false;
         for (int i2 = 0; i2 < i; i2++) {
             if (i2 == 0) {

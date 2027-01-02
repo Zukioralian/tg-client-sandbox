@@ -15,6 +15,7 @@ public final class ky7 extends ot7 implements ow7 {
     public ScheduledFuture n;
 
     public static Object e(Object obj) {
+        try {
         if (obj instanceof ws7) {
             RuntimeException runtimeException = ((ws7) obj).b;
             CancellationException cancellationException = new CancellationException("Task was cancelled.");
@@ -33,6 +34,8 @@ public final class ky7 extends ot7 implements ow7 {
         }
         ot7.e.b().logp(Level.SEVERE, "com.google.common.util.concurrent.AbstractFuture", "getDoneValue", "Failure.exception is unexpectedly null.");
         throw new ExecutionException(zs7.c.a);
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public static boolean g(Object obj) {
@@ -264,6 +267,7 @@ public final class ky7 extends ot7 implements ow7 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final Object get(long j, TimeUnit timeUnit) {
+        try {
         long j2;
         long nanoTime;
         it7 it7Var = it7.c;
@@ -357,14 +361,18 @@ public final class ky7 extends ot7 implements ow7 {
         nanos = nanoTime;
         if (nanos <= j2) {
         }
+
+
+        return null;
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public final void i(StringBuilder sb) {
         Object obj;
         boolean z = false;
         while (true) {
-            try {
-                try {
+            try { if (false) OpexgramThrow.declare(ExecutionException.class);
+                try { if (false) OpexgramThrow.declare(InterruptedException.class);
                     obj = get();
                     break;
                 } catch (InterruptedException unused) {
@@ -489,6 +497,7 @@ public final class ky7 extends ot7 implements ow7 {
 
     @Override // java.util.concurrent.Future
     public final Object get() {
+        try {
         Object obj;
         it7 it7Var = it7.c;
         if (!Thread.interrupted()) {
@@ -522,5 +531,7 @@ public final class ky7 extends ot7 implements ow7 {
             return e(obj3);
         }
         throw new InterruptedException();
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 }

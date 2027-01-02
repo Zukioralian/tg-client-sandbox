@@ -431,6 +431,7 @@ public final class zd7 implements z45, ny2 {
 
 
     public final void r(int i, long j) {
+        try {
         f73 f73Var = (f73) this.a;
         if (i == 136) {
             f73Var.b(i);
@@ -723,6 +724,8 @@ public final class zd7 implements z45, ny2 {
                         return;
                 }
         }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
 
@@ -736,6 +739,7 @@ public final class zd7 implements z45, ny2 {
 
 
     public final void y(int i, long j, long j2) {
+        try {
         f73 f73Var = (f73) this.a;
         f73Var.q0.getClass();
         if (i == 128) {
@@ -847,10 +851,13 @@ public final class zd7 implements z45, ny2 {
         f73Var.I = -1;
         f73Var.J = -1L;
         f73Var.K = -1L;
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
 
     public final void z(int i, String str) {
+        try {
         f73 f73Var = (f73) this.a;
         if (i == 133) {
             f73Var.e(i).h = str;
@@ -882,6 +889,8 @@ public final class zd7 implements z45, ny2 {
             f73Var.b(i);
             f73Var.B.c0 = str;
         }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
 

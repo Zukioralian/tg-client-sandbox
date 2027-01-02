@@ -50,6 +50,7 @@ public final class zk implements n83, pb5 {
     @Override // n83
     /* renamed from: b, reason: merged with bridge method [inline-methods] */
     public final al a(m83 m83Var) {
+        try {
         MediaCodec mediaCodec;
         q83 dlVar;
         int i;
@@ -83,6 +84,8 @@ public final class zk implements n83, pb5 {
             }
             throw e3;
         }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public final synchronized kx2 c() {
@@ -90,12 +93,12 @@ public final class zk implements n83, pb5 {
     }
 
     public final byte[] d() {
-        ei7 ei7Var;
-        l44 l44Var;
-        hu7 hu7Var;
-        l44 l44Var2;
-        ds7 ds7Var;
-        l44 l44Var3;
+        ei7 ei7Var = null;
+        l44 l44Var = null;
+        hu7 hu7Var = null;
+        l44 l44Var2 = null;
+        ds7 ds7Var = null;
+        l44 l44Var3 = null;
         switch (this.a) {
             case 4:
                 ke2 ke2Var = ke2.f;
@@ -104,7 +107,7 @@ public final class zk implements n83, pb5 {
                 i29 i29Var = (i29) this.d;
                 i29Var.f = Boolean.FALSE;
                 ir5Var.b = new u29(i29Var);
-                try {
+                try { if (false) OpexgramThrow.declare(UnsupportedEncodingException.class);
                     b99.n();
                     bs8 bs8Var = new bs8(ir5Var);
                     x45 x45Var = new x45((byte) 2);
@@ -112,7 +115,7 @@ public final class zk implements n83, pb5 {
                     HashMap hashMap = new HashMap(x45Var.b);
                     HashMap hashMap2 = new HashMap(x45Var.c);
                     ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-                    try {
+                    try { if (false) OpexgramThrow.declare(IOException.class);
                         ei7Var = new ei7(byteArrayOutputStream, hashMap, hashMap2);
                         l44Var = (l44) hashMap.get(bs8.class);
                     } catch (IOException unused) {
@@ -132,7 +135,7 @@ public final class zk implements n83, pb5 {
                 i29 i29Var2 = (i29) this.d;
                 i29Var2.f = Boolean.FALSE;
                 agVar.a = new xa9(i29Var2);
-                try {
+                try { if (false) OpexgramThrow.declare(UnsupportedEncodingException.class);
                     kf9.q();
                     i39 i39Var = new i39(agVar);
                     x45 x45Var2 = new x45((byte) 4);
@@ -140,7 +143,7 @@ public final class zk implements n83, pb5 {
                     HashMap hashMap3 = new HashMap(x45Var2.b);
                     HashMap hashMap4 = new HashMap(x45Var2.c);
                     ByteArrayOutputStream byteArrayOutputStream2 = new ByteArrayOutputStream();
-                    try {
+                    try { if (false) OpexgramThrow.declare(IOException.class);
                         hu7Var = new hu7(byteArrayOutputStream2, hashMap3, hashMap4);
                         l44Var2 = (l44) hashMap3.get(i39.class);
                     } catch (IOException unused2) {
@@ -160,7 +163,7 @@ public final class zk implements n83, pb5 {
                 i29 i29Var3 = (i29) this.d;
                 i29Var3.f = Boolean.FALSE;
                 sk6Var.a = new an9(i29Var3);
-                try {
+                try { if (false) OpexgramThrow.declare(UnsupportedEncodingException.class);
                     cp9.c();
                     nf9 nf9Var = new nf9(sk6Var);
                     x45 x45Var3 = new x45((byte) 3);
@@ -168,7 +171,7 @@ public final class zk implements n83, pb5 {
                     HashMap hashMap5 = new HashMap(x45Var3.b);
                     HashMap hashMap6 = new HashMap(x45Var3.c);
                     ByteArrayOutputStream byteArrayOutputStream3 = new ByteArrayOutputStream();
-                    try {
+                    try { if (false) OpexgramThrow.declare(IOException.class);
                         ds7Var = new ds7(byteArrayOutputStream3, hashMap5, hashMap6);
                         l44Var3 = (l44) hashMap5.get(nf9.class);
                     } catch (IOException unused3) {

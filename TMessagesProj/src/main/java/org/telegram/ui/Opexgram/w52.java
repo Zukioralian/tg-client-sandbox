@@ -34,7 +34,7 @@ public abstract class w52 extends l2 {
         if (w52Var != null) {
             return w52Var;
         }
-        try {
+        try { if (false) OpexgramThrow.declare(InstantiationException.class);
             w52 w52Var2 = (w52) ((w52) fs6.a.allocateInstance(cls)).c(6);
             if (w52Var2 != null) {
                 defaultInstanceMap.put(cls, w52Var2);

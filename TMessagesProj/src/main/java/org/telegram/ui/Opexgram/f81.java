@@ -142,7 +142,6 @@ public final class f81 extends qb6 implements j42 {
                 } finally {
                     threadLocal.set(Boolean.FALSE);
                 }
-                threadLocal.set(Boolean.FALSE);
             default:
                 boolean z5 = this.b;
                 if (!z5) {

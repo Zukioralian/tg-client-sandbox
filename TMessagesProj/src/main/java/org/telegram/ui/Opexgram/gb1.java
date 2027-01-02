@@ -113,7 +113,7 @@ public final class gb1 implements um6 {
     }
 
     public final long c(int i) {
-        long longValue;
+        long longValue = 0L;
         Integer valueOf = Integer.valueOf(i);
         wj2 wj2Var = this.b;
         Long l = (Long) wj2Var.get(valueOf);

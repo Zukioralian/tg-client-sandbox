@@ -16,6 +16,7 @@ public final class k91 implements cz1 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final Object c(Object obj, j21 j21Var) {
+        try {
         j91 j91Var;
         int i;
         Object g;
@@ -73,5 +74,7 @@ public final class k91 implements cz1 {
                 ((ca5) obj2).a = obj;
                 throw new p0(this);
         }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 }

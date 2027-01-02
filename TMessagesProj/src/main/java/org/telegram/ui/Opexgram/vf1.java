@@ -66,6 +66,7 @@ public final class vf1 {
 
     public final FileInputStream a(AssetManager assetManager, String str) {
         try {
+        try {
             return assetManager.openFd(str).createInputStream();
         } catch (FileNotFoundException e) {
             String message = e.getMessage();
@@ -75,6 +76,8 @@ public final class vf1 {
             ((j35) this.c).r();
             return null;
         }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public final void b(int i, Serializable serializable) {
@@ -82,7 +85,7 @@ public final class vf1 {
     }
 
     public final void c() {
-        int i;
+        int i = 0;
         a82 a82Var = (a82) this.c;
         PackageManager packageManager = (PackageManager) this.e;
         ArrayList arrayList = (ArrayList) this.f;

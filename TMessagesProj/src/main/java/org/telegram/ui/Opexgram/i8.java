@@ -380,6 +380,7 @@ public final class i8 implements xx, uw5 {
     }
 
     public final long q(ys1 ys1Var) {
+        try {
         sr4 sr4Var = (sr4) this.c;
         int i = 0;
         ys1Var.a(0, 1, sr4Var.a);
@@ -401,6 +402,8 @@ public final class i8 implements xx, uw5 {
         }
         this.b = i4 + 1 + this.b;
         return i5;
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public final void r(Object obj) {

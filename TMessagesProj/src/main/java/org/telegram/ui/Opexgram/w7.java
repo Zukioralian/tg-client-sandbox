@@ -171,7 +171,10 @@ public final class w7 extends Handler {
                                                 xa5 xa5Var3 = (xa5) obj3;
                                                 if (xa5Var3.a() == i4) {
                                                     xa5Var2 = xa5Var3;
+                                                    break;
                                                 }
+                                            } else {
+                                                break;
                                             }
                                         }
                                         if (xa5Var2 instanceof ab5) {
@@ -192,7 +195,10 @@ public final class w7 extends Handler {
                                         xa5 xa5Var4 = (xa5) obj4;
                                         if (xa5Var4.a() == i4) {
                                             xa5Var = xa5Var4;
+                                            break;
                                         }
+                                    } else {
+                                        break;
                                     }
                                 }
                                 gs4 gs4Var = cb5Var.x;

@@ -15,7 +15,7 @@ public final class dq extends x2 {
         if (str == null) {
             a = null;
         } else {
-            try {
+            try { if (false) OpexgramThrow.declare(vd5.class); if (false) OpexgramThrow.declare(tl7.class); if (false) OpexgramThrow.declare(jl.class);
                 a = kl.a(str);
             } catch (jl | tl7 | vd5 e) {
                 throw new IllegalArgumentException(e);

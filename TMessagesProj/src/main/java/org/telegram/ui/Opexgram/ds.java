@@ -10,7 +10,7 @@ public final class ds {
         t44 t44Var;
         for (int i = 0; i < arrayList.size(); i++) {
             if (((s44) arrayList.get(i)).a == 1) {
-                try {
+                try { if (false) OpexgramThrow.declare(r44.class);
                     t44Var = new t44((s44) arrayList.get(i));
                 } catch (r44 unused) {
                     t44Var = null;

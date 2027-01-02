@@ -18,7 +18,10 @@ public final class vx implements ri2 {
     }
 
     public final PackageInfo a(int i, String str) {
+        try {
         return this.a.getPackageManager().getPackageInfo(str, i);
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */

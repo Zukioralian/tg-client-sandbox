@@ -231,7 +231,7 @@ public final class ej4 {
     }
 
     public final boolean d(final int i) {
-        dj4 dj4Var;
+        dj4 dj4Var = null;
         Bitmap photoBitmap;
         final String B;
         if (!this.L && i == this.C && !this.H && (B = B(dj4Var.getPhotoKey(), (photoBitmap = (dj4Var = this.a).getPhotoBitmap()))) != null) {
@@ -552,7 +552,9 @@ public final class ej4 {
             th = th2;
             bitmap2 = null;
         }
-    }
+
+        return null;
+        }
 
     public final boolean n() {
         dj4 dj4Var = this.a;

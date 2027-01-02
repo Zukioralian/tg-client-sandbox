@@ -18,12 +18,15 @@ public enum kh6 implements Parcelable {
     }
 
     public static kh6 a(String str) {
+        try {
         for (kh6 kh6Var : values()) {
             if (str.equals(kh6Var.a)) {
                 return kh6Var;
             }
         }
         throw new lh6(x93.j("TokenBindingStatus ", str, " not supported"));
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     @Override // android.os.Parcelable

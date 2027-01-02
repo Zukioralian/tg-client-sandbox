@@ -61,6 +61,7 @@ public final class ie extends Drawable implements Drawable.Callback {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public static ie c(Context context, Resources resources, XmlResourceParser xmlResourceParser, AttributeSet attributeSet, Resources.Theme theme) {
+        try {
         int depth;
         int next;
         int next2;
@@ -204,6 +205,10 @@ public final class ie extends Drawable implements Drawable.Callback {
                 i3 = 3;
             }
         }
+
+
+        return null;
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     /* JADX WARN: Removed duplicated region for block: B:11:0x003d  */

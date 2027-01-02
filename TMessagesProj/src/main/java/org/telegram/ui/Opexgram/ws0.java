@@ -44,7 +44,10 @@ public final class ws0 implements t71, qy3, ys1, zs1, OnFailureListener {
 
     @Override // ys1
     public final void a(int i, int i2, byte[] bArr) {
+        try {
         ((ys1) this.c).a(i, i2, bArr);
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     @Override // t71
@@ -54,17 +57,26 @@ public final class ws0 implements t71, qy3, ys1, zs1, OnFailureListener {
 
     @Override // ys1
     public final boolean c(byte[] bArr, int i, int i2, boolean z) {
+        try {
         return ((ys1) this.c).c(bArr, 0, i2, z);
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     @Override // ys1
     public final int d(int i, int i2, byte[] bArr) {
+        try {
         return ((ys1) this.c).d(i, i2, bArr);
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     @Override // ys1
     public final boolean e(int i, boolean z) {
+        try {
         return ((ys1) this.c).e(i, true);
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     @Override // zs1
@@ -74,7 +86,10 @@ public final class ws0 implements t71, qy3, ys1, zs1, OnFailureListener {
 
     @Override // ys1
     public final boolean f(byte[] bArr, int i, int i2, boolean z) {
+        try {
         return ((ys1) this.c).f(bArr, i, i2, z);
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     @Override // ys1
@@ -94,7 +109,10 @@ public final class ws0 implements t71, qy3, ys1, zs1, OnFailureListener {
 
     @Override // ys1
     public final void h(int i) {
+        try {
         ((ys1) this.c).h(i);
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     @Override // t71
@@ -109,12 +127,18 @@ public final class ws0 implements t71, qy3, ys1, zs1, OnFailureListener {
 
     @Override // ys1
     public final void k(int i) {
+        try {
         ((ys1) this.c).k(i);
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     @Override // ys1
     public final boolean l(int i, boolean z) {
+        try {
         return ((ys1) this.c).l(i, true);
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public final void m(int i) {
@@ -188,12 +212,18 @@ public final class ws0 implements t71, qy3, ys1, zs1, OnFailureListener {
 
     @Override // j81
     public final int read(byte[] bArr, int i, int i2) {
+        try {
         return ((ys1) this.c).read(bArr, i, i2);
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     @Override // ys1
     public final void readFully(byte[] bArr, int i, int i2) {
+        try {
         ((ys1) this.c).readFully(bArr, i, i2);
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public final void s(ry3 ry3Var) {
@@ -212,7 +242,10 @@ public final class ws0 implements t71, qy3, ys1, zs1, OnFailureListener {
 
     @Override // ys1
     public final int skip(int i) {
+        try {
         return ((ys1) this.c).skip(i);
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public final boolean t(int i) {

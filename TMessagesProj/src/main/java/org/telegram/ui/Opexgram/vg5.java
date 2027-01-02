@@ -294,12 +294,15 @@ public final class vg5 implements fx2, sm3, q44, dm3, g44, z45, ty2, c02, e6, vo
 
     @Override // ty2
     public final void b() {
+        try {
         s71 s71Var = (s71) this.b;
         s71Var.F.b();
         IOException iOException = s71Var.H;
         if (iOException != null) {
             throw iOException;
         }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     @Override // sm3
@@ -454,9 +457,10 @@ public final class vg5 implements fx2, sm3, q44, dm3, g44, z45, ty2, c02, e6, vo
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final oa1 m(ax1 ax1Var) {
+        try {
         uv3 uv3Var;
         xp1 xp1Var;
-        int i;
+        int i = 0;
         int e2;
         int e3;
         gu6 x = ax1Var.x();
@@ -632,7 +636,7 @@ public final class vg5 implements fx2, sm3, q44, dm3, g44, z45, ty2, c02, e6, vo
             for (int i50 = 0; i50 < length4; i50++) {
                 iArr2[i50] = bArr3[i50] & 255;
             }
-            try {
+            try { if (false) OpexgramThrow.declare(y95.class);
                 int O = ((w72) this.b).O(bArr3.length - b3, iArr2);
                 for (int i51 = 0; i51 < b3; i51++) {
                     bArr3[i51] = (byte) iArr2[i51];
@@ -774,6 +778,10 @@ public final class vg5 implements fx2, sm3, q44, dm3, g44, z45, ty2, c02, e6, vo
                 throw u02.a();
             }
         }
+
+
+        return null;
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     @Override // fx2
@@ -882,7 +890,8 @@ public final class vg5 implements fx2, sm3, q44, dm3, g44, z45, ty2, c02, e6, vo
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final tu3 r(ys1 ys1Var, ji2 ji2Var, int i) {
-        int i2;
+        try {
+        int i2 = 0;
         sr4 sr4Var = (sr4) this.b;
         int i3 = 0;
         tu3 tu3Var = null;
@@ -932,6 +941,8 @@ public final class vg5 implements fx2, sm3, q44, dm3, g44, z45, ty2, c02, e6, vo
         ys1Var.j();
         ys1Var.h(i3);
         return tu3Var;
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public final String toString() {

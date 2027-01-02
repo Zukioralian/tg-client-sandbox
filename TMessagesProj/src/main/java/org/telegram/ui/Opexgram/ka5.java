@@ -9,7 +9,7 @@ public abstract class ka5 {
 
     static {
         wz8 ia5Var;
-        try {
+        try { if (false) OpexgramThrow.declare(ReflectiveOperationException.class);
             ia5Var = new ja5();
         } catch (ReflectiveOperationException unused) {
             ia5Var = new ia5();

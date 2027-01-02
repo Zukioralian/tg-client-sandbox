@@ -357,7 +357,7 @@ public final class mp0 implements cq0 {
         ag agVar;
         String h;
         String str;
-        String sb2;
+        String sb2 = null;
         boolean z;
         String sb3;
         List list;

@@ -120,7 +120,7 @@ public final class by5 implements hm5, b54, wa6, OnCompleteListener, wh7, pb5, r
         sr4Var.L(i + i2, bArr);
         sr4Var.N(i);
         ArrayList arrayList = new ArrayList();
-        try {
+        try { if (false) OpexgramThrow.declare(wr4.class);
             s57.d(sr4Var);
             while (!TextUtils.isEmpty(sr4Var.n(StandardCharsets.UTF_8))) {
             }
@@ -246,11 +246,13 @@ public final class by5 implements hm5, b54, wa6, OnCompleteListener, wh7, pb5, r
                                                             while (true) {
                                                                 if (z6) {
                                                                     sb = sb3.toString();
+                                                                    break;
                                                                 } else {
                                                                     int i12 = sr4Var2.b;
                                                                     String b2 = j57.b(sr4Var2, sb2);
                                                                     if (b2 == null) {
                                                                         sb = null;
+                                                                        break;
                                                                     } else if ("}".equals(b2) || ";".equals(b2)) {
                                                                         sr4Var2.N(i12);
                                                                         z6 = true;
@@ -461,6 +463,7 @@ public final class by5 implements hm5, b54, wa6, OnCompleteListener, wh7, pb5, r
 
     @Override // pb5
     public final void accept(Object obj, Object obj2) {
+        try {
         tv7 tv7Var;
         long j;
         nt1 nt1Var;
@@ -486,9 +489,12 @@ public final class by5 implements hm5, b54, wa6, OnCompleteListener, wh7, pb5, r
                             nt1Var = nt1VarArr[i2];
                             if (!"location_updates_with_callback".equals(nt1Var.a)) {
                                 i2++;
+                            } else {
+                                break;
                             }
                         } else {
                             nt1Var = null;
+                            break;
                         }
                     }
                     if (nt1Var != null && nt1Var.b() >= 1) {
@@ -556,7 +562,7 @@ public final class by5 implements hm5, b54, wa6, OnCompleteListener, wh7, pb5, r
                 qw7 qw7Var = (qw7) obj;
                 o88 o88Var = new o88(wt1Var, (TaskCompletionSource) obj2);
                 Context context = wt1Var.a;
-                try {
+                try { if (false) OpexgramThrow.declare(NameNotFoundException.class);
                     i = e87.a(context).a(0, context.getPackageName()).versionCode;
                 } catch (PackageManager.NameNotFoundException unused) {
                     i = 0;
@@ -584,6 +590,8 @@ public final class by5 implements hm5, b54, wa6, OnCompleteListener, wh7, pb5, r
                     obtain2.recycle();
                 }
         }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     @Override // oe7

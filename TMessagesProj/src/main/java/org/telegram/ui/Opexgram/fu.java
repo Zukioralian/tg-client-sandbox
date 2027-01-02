@@ -25,15 +25,21 @@ public final class fu {
     }
 
     public static void G(int i) {
+        try {
         if ((i & 3) != 0) {
             throw new im2("Failed to parse the message.");
         }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public static void H(int i) {
+        try {
         if ((i & 7) != 0) {
             throw new im2("Failed to parse the message.");
         }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public final synchronized void A(t30 t30Var) {
@@ -53,15 +59,21 @@ public final class fu {
     }
 
     public final void B(int i) {
+        try {
         if (((hv0) this.d).b() != i) {
             throw im2.e();
         }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public final void C(int i) {
+        try {
         if ((this.a & 7) != i) {
             throw im2.b();
         }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public final synchronized void D(int i) {
@@ -168,6 +180,7 @@ public final class fu {
     }
 
     public final void f(Object obj, ik5 ik5Var, ss1 ss1Var) {
+        try {
         int i = this.b;
         this.b = ((this.a >>> 3) << 3) | 4;
         try {
@@ -179,9 +192,12 @@ public final class fu {
         } finally {
             this.b = i;
         }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public final void g(Object obj, ik5 ik5Var, ss1 ss1Var) {
+        try {
         hv0 hv0Var = (hv0) this.d;
         int v = hv0Var.v();
         if (hv0Var.a >= 100) {
@@ -193,9 +209,12 @@ public final class fu {
         hv0Var.a(0);
         hv0Var.a--;
         hv0Var.d(e);
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public final void h(yl2 yl2Var) {
+        try {
         int u;
         hv0 hv0Var = (hv0) this.d;
         int i = this.a & 7;
@@ -219,6 +238,8 @@ public final class fu {
             yl2Var.add(Boolean.valueOf(hv0Var.f()));
         } while (hv0Var.b() < b);
         B(b);
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public final t60 i() {
@@ -227,6 +248,7 @@ public final class fu {
     }
 
     public final void j(yl2 yl2Var) {
+        try {
         int u;
         hv0 hv0Var = (hv0) this.d;
         if ((this.a & 7) != 2) {
@@ -241,9 +263,12 @@ public final class fu {
             }
         } while (u == this.a);
         this.c = u;
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public final void k(yl2 yl2Var) {
+        try {
         int u;
         hv0 hv0Var = (hv0) this.d;
         int i = this.a & 7;
@@ -268,9 +293,12 @@ public final class fu {
         do {
             yl2Var.add(Double.valueOf(hv0Var.h()));
         } while (hv0Var.b() < b);
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public final void l(yl2 yl2Var) {
+        try {
         int u;
         hv0 hv0Var = (hv0) this.d;
         int i = this.a & 7;
@@ -294,6 +322,8 @@ public final class fu {
             yl2Var.add(Integer.valueOf(hv0Var.i()));
         } while (hv0Var.b() < b);
         B(b);
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public final Object m(w77 w77Var, Class cls, ss1 ss1Var) {
@@ -361,6 +391,7 @@ public final class fu {
     }
 
     public final void n(yl2 yl2Var) {
+        try {
         int u;
         hv0 hv0Var = (hv0) this.d;
         int i = this.a & 7;
@@ -385,9 +416,12 @@ public final class fu {
             }
         } while (u == this.a);
         this.c = u;
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public final void o(yl2 yl2Var) {
+        try {
         int u;
         hv0 hv0Var = (hv0) this.d;
         int i = this.a & 7;
@@ -412,9 +446,12 @@ public final class fu {
         do {
             yl2Var.add(Long.valueOf(hv0Var.k()));
         } while (hv0Var.b() < b);
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public final void p(yl2 yl2Var) {
+        try {
         int u;
         hv0 hv0Var = (hv0) this.d;
         int i = this.a & 7;
@@ -439,9 +476,12 @@ public final class fu {
             }
         } while (u == this.a);
         this.c = u;
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public final void q(yl2 yl2Var) {
+        try {
         int u;
         hv0 hv0Var = (hv0) this.d;
         int i = this.a & 7;
@@ -465,9 +505,12 @@ public final class fu {
             yl2Var.add(Integer.valueOf(hv0Var.m()));
         } while (hv0Var.b() < b);
         B(b);
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public final void r(yl2 yl2Var) {
+        try {
         int u;
         hv0 hv0Var = (hv0) this.d;
         int i = this.a & 7;
@@ -491,9 +534,12 @@ public final class fu {
             yl2Var.add(Long.valueOf(hv0Var.n()));
         } while (hv0Var.b() < b);
         B(b);
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public final void s(yl2 yl2Var) {
+        try {
         int u;
         hv0 hv0Var = (hv0) this.d;
         int i = this.a & 7;
@@ -518,9 +564,12 @@ public final class fu {
             }
         } while (u == this.a);
         this.c = u;
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public final void t(yl2 yl2Var) {
+        try {
         int u;
         hv0 hv0Var = (hv0) this.d;
         int i = this.a & 7;
@@ -545,9 +594,12 @@ public final class fu {
         do {
             yl2Var.add(Long.valueOf(hv0Var.p()));
         } while (hv0Var.b() < b);
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public final void u(yl2 yl2Var) {
+        try {
         int u;
         hv0 hv0Var = (hv0) this.d;
         int i = this.a & 7;
@@ -571,9 +623,12 @@ public final class fu {
             yl2Var.add(Integer.valueOf(hv0Var.q()));
         } while (hv0Var.b() < b);
         B(b);
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public final void v(yl2 yl2Var) {
+        try {
         int u;
         hv0 hv0Var = (hv0) this.d;
         int i = this.a & 7;
@@ -597,9 +652,12 @@ public final class fu {
             yl2Var.add(Long.valueOf(hv0Var.r()));
         } while (hv0Var.b() < b);
         B(b);
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public final void w(yl2 yl2Var, boolean z) {
+        try {
         String s;
         int u;
         hv0 hv0Var = (hv0) this.d;
@@ -622,9 +680,12 @@ public final class fu {
             }
         } while (u == this.a);
         this.c = u;
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public final void x(yl2 yl2Var) {
+        try {
         int u;
         hv0 hv0Var = (hv0) this.d;
         int i = this.a & 7;
@@ -648,9 +709,12 @@ public final class fu {
             yl2Var.add(Integer.valueOf(hv0Var.v()));
         } while (hv0Var.b() < b);
         B(b);
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public final void y(yl2 yl2Var) {
+        try {
         int u;
         hv0 hv0Var = (hv0) this.d;
         int i = this.a & 7;
@@ -674,6 +738,8 @@ public final class fu {
             yl2Var.add(Long.valueOf(hv0Var.w()));
         } while (hv0Var.b() < b);
         B(b);
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public final synchronized void z(tc tcVar) {

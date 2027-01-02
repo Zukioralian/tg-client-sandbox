@@ -2005,7 +2005,7 @@ public static void d(int p0) {
 
 
     public static /* synthetic */ void lambda$checkLogsToDelete$3(int i) {
-        File logsDir;
+        File logsDir = null;
         long j = i - 864000;
         try {
             logsDir = AndroidUtilities.getLogsDir();

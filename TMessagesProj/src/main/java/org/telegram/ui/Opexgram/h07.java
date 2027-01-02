@@ -26,13 +26,14 @@ public final class h07 implements cl7 {
 
     @Override // cl7
     public final ArrayList a(kl2 kl2Var) {
+        try {
         if (((pf9) this.e) == null) {
             zzb();
         }
         pf9 pf9Var = (pf9) this.e;
         vy8.h(pf9Var);
         if (!this.a) {
-            try {
+            try { if (false) OpexgramThrow.declare(RemoteException.class);
                 pf9Var.t(pf9Var.p(), 1);
                 this.a = true;
             } catch (RemoteException e) {
@@ -46,7 +47,7 @@ public final class h07 implements cl7 {
         Bitmap bitmap = kl2Var.a;
         vy8.h(bitmap);
         p44 p44Var = new p44(bitmap);
-        try {
+        try { if (false) OpexgramThrow.declare(RemoteException.class);
             Parcel p = pf9Var.p();
             int i3 = iq7.a;
             p.writeStrongBinder(p44Var);
@@ -79,6 +80,8 @@ public final class h07 implements cl7 {
         } catch (RemoteException e2) {
             throw new pv3("Failed to run thin image labeler.", e2);
         }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public final void b(boolean z, boolean z2) {
@@ -104,12 +107,13 @@ public final class h07 implements cl7 {
 
     @Override // cl7
     public final void zzb() {
+        try {
         wf9 rf9Var;
         Context context = (Context) this.c;
         if (((pf9) this.e) != null) {
             return;
         }
-        try {
+        try { if (false) OpexgramThrow.declare(km1.class); if (false) OpexgramThrow.declare(RemoteException.class);
             IBinder b = mm1.c(context, mm1.b, "com.google.android.gms.vision.ica").b("com.google.android.gms.vision.label.mlkit.ImageLabelerCreator");
             int i = uf9.b;
             if (b == null) {
@@ -128,13 +132,15 @@ public final class h07 implements cl7 {
             }
             throw new pv3("Waiting for the label optional module to be downloaded. Please wait.", 14);
         }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     @Override // cl7
     public final void zzc() {
         pf9 pf9Var = (pf9) this.e;
         if (pf9Var != null) {
-            try {
+            try { if (false) OpexgramThrow.declare(RemoteException.class);
                 pf9Var.t(pf9Var.p(), 2);
             } catch (RemoteException unused) {
                 Log.e("DecoupledImageLabeler", "Failed to release thin image labeler.");

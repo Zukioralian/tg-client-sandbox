@@ -2,7 +2,14 @@ package org.telegram.ui.Opexgram;
 import sun.misc.Unsafe;
 
 public final class zj1 extends mk5 {
-    public static final /* synthetic */ long f = ak.a.objectFieldOffset(zj1.class.getDeclaredField("_decision$volatile"));
+    public static final /* synthetic */ long f;
+    static {
+        try {
+            f = ak.a.objectFieldOffset(zj1.class.getDeclaredField("_decision$volatile"));
+        } catch (Throwable _opexEx) {
+            throw OpexgramThrow.sneaky(_opexEx);
+        }
+    }
     private volatile /* synthetic */ int _decision$volatile;
 
     @Override // mk5, wo2

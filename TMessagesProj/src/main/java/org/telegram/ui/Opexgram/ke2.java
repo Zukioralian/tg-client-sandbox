@@ -39,12 +39,15 @@ public class ke2 implements s21, v41, pb5, jy0, wm6, k98, g44, xr4, yz1, zs1, rk
     }
 
     public static MediaCodec f(m83 m83Var) {
+        try {
         m83Var.a.getClass();
         String str = m83Var.a.a;
         Trace.beginSection("createCodec:" + str);
         MediaCodec createByCodecName = MediaCodec.createByCodecName(str);
         Trace.endSection();
         return createByCodecName;
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     @Override // g44
@@ -55,7 +58,7 @@ public class ke2 implements s21, v41, pb5, jy0, wm6, k98, g44, xr4, yz1, zs1, rk
     @Override // n83
     public final o83 a(m83 m83Var) {
         MediaCodec mediaCodec = null;
-        try {
+        try { if (false) OpexgramThrow.declare(IOException.class);
             mediaCodec = f(m83Var);
             Trace.beginSection("configureCodec");
             Surface surface = m83Var.d;

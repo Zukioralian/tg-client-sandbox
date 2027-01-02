@@ -36,6 +36,7 @@ public final class pw8 extends i53 {
 
     @Override // xv3
     public final synchronized void b() {
+        try {
         qp9 op9Var;
         long elapsedRealtime = SystemClock.elapsedRealtime();
         boolean z = false;
@@ -68,7 +69,7 @@ public final class pw8 extends i53 {
                 mp9Var = ((op9) op9Var).x(p44Var, new xp9(false, ja6Var.a, ja6Var.b, false, ja6Var.c));
                 this.j = mp9Var;
             }
-            try {
+            try { if (false) OpexgramThrow.declare(RemoteException.class);
                 mp9Var.getClass();
                 Parcel obtain = Parcel.obtain();
                 obtain.writeInterfaceToken(mp9Var.c);
@@ -82,12 +83,14 @@ public final class pw8 extends i53 {
             f(if9.f, elapsedRealtime);
             throw new pv3("Failed to load subject segmentation module", e3);
         }
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     @Override // xv3
     public final synchronized void c() {
         try {
-            try {
+            try { if (false) OpexgramThrow.declare(RemoteException.class);
                 mp9 mp9Var = this.j;
                 if (mp9Var != null) {
                     Parcel obtain = Parcel.obtain();
@@ -116,6 +119,7 @@ public final class pw8 extends i53 {
 
     @Override // i53
     public final Object e(kl2 kl2Var) {
+        try {
         ha6 ha6Var;
         synchronized (this) {
             long elapsedRealtime = SystemClock.elapsedRealtime();
@@ -124,7 +128,7 @@ public final class pw8 extends i53 {
             fp9 fp9Var = new fp9(-1, kl2Var.b, kl2Var.c, SystemClock.elapsedRealtime(), a08.a(kl2Var.d));
             Bitmap bitmap = kl2Var.a;
             vy8.h(bitmap);
-            try {
+            try { if (false) OpexgramThrow.declare(RemoteException.class);
                 vp9 x = mp9Var.x(new p44(bitmap), fp9Var);
                 ArrayList arrayList = new ArrayList();
                 if (this.e.b) {
@@ -159,6 +163,8 @@ public final class pw8 extends i53 {
             }
         }
         return ha6Var;
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public final void f(if9 if9Var, long j) {

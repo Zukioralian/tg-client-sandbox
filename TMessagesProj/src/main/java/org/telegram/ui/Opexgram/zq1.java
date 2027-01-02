@@ -14,6 +14,7 @@ public final class zq1 extends vq1 {
     }
 
     public final void b(long j) {
+        try {
         int i = this.c;
         if (i > j) {
             this.c = 0;
@@ -22,6 +23,8 @@ public final class zq1 extends vq1 {
             j -= i;
         }
         a((int) j);
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public zq1(byte[] bArr) {

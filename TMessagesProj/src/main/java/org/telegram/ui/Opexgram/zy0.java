@@ -9,9 +9,12 @@ public abstract class zy0 {
     private volatile /* synthetic */ Object _prev$volatile;
 
     static {
+        try {
         Unsafe unsafe = ak.a;
         a = unsafe.objectFieldOffset(zy0.class.getDeclaredField("_next$volatile"));
         b = unsafe.objectFieldOffset(zy0.class.getDeclaredField("_prev$volatile"));
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public zy0(sm5 sm5Var) {
@@ -55,13 +58,14 @@ public abstract class zy0 {
                     c2 = zy0Var.c();
                 }
             } while (c2 != null);
+            outer:
             while (true) {
                 Object objectVolatile = ak.a.getObjectVolatile(zy0Var, j);
                 zy0 zy0Var3 = ((zy0) objectVolatile) == null ? null : zy0Var2;
                 do {
                     unsafe = ak.a;
                     if (unsafe.compareAndSwapObject(zy0Var, b, objectVolatile, zy0Var3)) {
-                        break;
+                        break outer;
                     }
                 } while (unsafe.getObjectVolatile(zy0Var, j) == objectVolatile);
             }

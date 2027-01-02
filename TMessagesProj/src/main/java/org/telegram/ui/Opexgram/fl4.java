@@ -94,8 +94,8 @@ public abstract class fl4 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public static void d() {
-        boolean z;
-        ConnectivityManager connectivityManager;
+        boolean z = false;
+        ConnectivityManager connectivityManager = null;
         NetworkCapabilities networkCapabilities;
         if (!c) {
             return;
@@ -149,8 +149,6 @@ public abstract class fl4 {
         } catch (Throwable unused) {
             return;
         }
-        z = false;
-        e = z;
     }
 
     public static void e(boolean z) {

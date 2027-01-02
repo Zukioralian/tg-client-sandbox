@@ -46,7 +46,7 @@ public abstract class wb8 extends k18 {
         if (wb8Var != null) {
             return wb8Var;
         }
-        try {
+        try { if (false) OpexgramThrow.declare(InstantiationException.class);
             wb8 wb8Var2 = (wb8) ((wb8) hp8.a.allocateInstance(cls)).d(6);
             if (wb8Var2 != null) {
                 map.put(cls, wb8Var2);

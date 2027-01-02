@@ -28,7 +28,7 @@ import org.telegram.ui.Components.LayoutHelper;
 public final class m43 extends FrameLayout {
     public static final int[] z = {R.string.OpexgramLyricsTextSizeSmall, R.string.OpexgramLyricsTextSizeDefault, R.string.OpexgramLyricsTextSizeLarge, R.string.OpexgramLyricsTextSizeXLarge, R.string.OpexgramLyricsTextSizeHuge};
     public final Theme.ResourcesProvider a;
-    public final ActionBar b;
+    public ActionBar b;
     public final o43 c;
     public final e43 d;
     public final e43 e;

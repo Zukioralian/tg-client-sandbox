@@ -17,12 +17,15 @@ public enum wd5 implements Parcelable {
     }
 
     public static wd5 a(String str) {
+        try {
         for (wd5 wd5Var : values()) {
             if (str.equals(wd5Var.a)) {
                 return wd5Var;
             }
         }
         throw new vd5(x93.j("Resident key requirement ", str, " not supported"));
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     @Override // android.os.Parcelable

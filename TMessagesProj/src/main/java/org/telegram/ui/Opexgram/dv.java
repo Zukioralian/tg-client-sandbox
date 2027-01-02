@@ -63,10 +63,10 @@ public abstract class dv implements cc5, ec5 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final gr1 createRendererException(Throwable th, t02 t02Var, boolean z, int i) {
-        int i2;
+        int i2 = 0;
         if (t02Var != null && !this.throwRendererExceptionIsExecuting) {
             this.throwRendererExceptionIsExecuting = true;
-            try {
+            try { if (false) OpexgramThrow.declare(gr1.class);
                 i2 = supportsFormat(t02Var) & 7;
             } catch (gr1 unused) {
             } finally {
@@ -233,9 +233,12 @@ public abstract class dv implements cc5, ec5 {
 
     @Override // cc5
     public final void maybeThrowStreamError() {
+        try {
         ij5 ij5Var = this.stream;
         ij5Var.getClass();
         ij5Var.b();
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public abstract void onDisabled();

@@ -323,7 +323,7 @@ public final class q47 {
                 }
                 w72 w72Var = new w72((Object) this, (byte) 17);
                 String b;
-                try {
+                try { if (false) OpexgramThrow.declare(IOException.class);
                     b = nv3.b(x47Var);
                 } catch (IOException failure) {
                     throw new t47(5, "Failed to read an opening handshake response from the server: " + failure.getMessage(), failure);
@@ -341,7 +341,7 @@ public final class q47 {
                             StringBuilder sb2 = null;
                             while (true) {
                                 String b2;
-                                try {
+                                try { if (false) OpexgramThrow.declare(IOException.class);
                                     b2 = nv3.b(x47Var);
                                 } catch (IOException e) {
                                     throw new t47(9, "An error occurred while HTTP header section was being read: " + e.getMessage(), e);

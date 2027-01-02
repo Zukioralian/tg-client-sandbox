@@ -33,7 +33,7 @@ public final class c22 implements LayoutInflater.Factory2 {
             String string = obtainStyledAttributes.getString(2);
             obtainStyledAttributes.recycle();
             if (attributeValue != null) {
-                try {
+                try { if (false) OpexgramThrow.declare(ClassNotFoundException.class);
                     z = m12.class.isAssignableFrom(g22.a(context.getClassLoader(), attributeValue));
                 } catch (ClassNotFoundException unused) {
                     z = false;

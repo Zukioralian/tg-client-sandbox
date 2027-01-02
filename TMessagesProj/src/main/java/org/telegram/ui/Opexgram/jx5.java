@@ -57,12 +57,15 @@ public final class jx5 implements Cloneable {
 
     /* renamed from: b, reason: merged with bridge method [inline-methods] */
     public final jx5 clone() {
+        try {
         Object clone = super.clone();
         clone.getClass();
         jx5 jx5Var = (jx5) clone;
         jx5Var.a = (int[]) this.a.clone();
         jx5Var.b = (Object[]) this.b.clone();
         return jx5Var;
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public final void c(int i, Object obj) {

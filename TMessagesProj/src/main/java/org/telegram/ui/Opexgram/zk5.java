@@ -67,7 +67,7 @@ public abstract class zk5 extends IntentService {
     */
     public final boolean c(String str, Intent intent, yk5 yk5Var) {
         String message;
-        boolean b;
+        boolean b = false;
         if (str.equals("com.google.android.googlequicksearchbox") || str.equals("com.google.android.apps.assistant")) {
             if (a() || l09.a(this, str)) {
                 if (intent.hasExtra("SearchActionVerificationClientExtraIntent")) {
@@ -88,7 +88,7 @@ public abstract class zk5 extends IntentService {
                         }
                     }
                     if (yk5Var.a()) {
-                        try {
+                        try { if (false) OpexgramThrow.declare(RemoteException.class);
                             ai2 ai2Var = (ai2) yk5Var.a;
                             ai2Var.getClass();
                             Parcel obtain = Parcel.obtain();
@@ -223,6 +223,8 @@ public abstract class zk5 extends IntentService {
                         Log.d("SAVerificationClientS", sb.toString());
                     }
                 }
+            } else {
+                break;
             }
         }
         if (c("com.google.android.googlequicksearchbox", intent, this.searchActionVerificationServiceConnection)) {

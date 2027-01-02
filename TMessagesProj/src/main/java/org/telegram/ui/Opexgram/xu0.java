@@ -13,10 +13,13 @@ import org.telegram.utils.server.config.ConfigTime;
 
 public abstract /* synthetic */ class xu0 {
     public static void A(SQLiteDatabase sQLiteDatabase, String str, String str2, String str3, String str4) {
+        try {
         sQLiteDatabase.executeFast(str).stepThis().dispose();
         sQLiteDatabase.executeFast(str2).stepThis().dispose();
         sQLiteDatabase.executeFast(str3).stepThis().dispose();
         sQLiteDatabase.executeFast(str4).stepThis().dispose();
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public static float B(float f, float f2, float f3, float f4) {
@@ -203,17 +206,26 @@ public abstract /* synthetic */ class xu0 {
     }
 
     public static void x(SQLiteDatabase sQLiteDatabase, String str) {
+        try {
         sQLiteDatabase.executeFast(str).stepThis().dispose();
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public static void y(SQLiteDatabase sQLiteDatabase, String str, String str2) {
+        try {
         sQLiteDatabase.executeFast(str).stepThis().dispose();
         sQLiteDatabase.executeFast(str2).stepThis().dispose();
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 
     public static void z(SQLiteDatabase sQLiteDatabase, String str, String str2, String str3) {
+        try {
         sQLiteDatabase.executeFast(str).stepThis().dispose();
         sQLiteDatabase.executeFast(str2).stepThis().dispose();
         sQLiteDatabase.executeFast(str3).stepThis().dispose();
+
+        } catch (Throwable _opexEx) { throw OpexgramThrow.sneaky(_opexEx); }
     }
 }
